@@ -12,7 +12,7 @@
 /* ---------- Header-Leiste (REFINEMENT-05) ----------
    Eine transparente Leiste über der Hero-Bühne: Start links, EN/DE mittig,
    CTA rechts. Dünner Rand in exakt der Farbe des „Mehr erfahren"-Buttons,
-   innen transparent, Rundung rechts unten betont. */
+   innen transparent, Rundung links unten betont. */
 .lp2-header {
   position: absolute;
   top: 0;
@@ -36,7 +36,8 @@
   padding: 0.55rem 0.7rem 0.55rem 1.1rem;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 12px 12px 26px 12px;
+  /* Betonte Rundung links unten (war rechts unten). */
+  border-radius: 12px 12px 12px 26px;
 }
 
 .lp2-brand {
@@ -251,6 +252,17 @@
   border-radius: 999px;
   font-weight: 700;
   box-shadow: 0 2px 16px rgba(8, 30, 60, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.lp2-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(8, 30, 60, 0.35);
+}
+
+.lp2-cta-primary:focus-visible {
+  outline: 2px solid #2afff1;
+  outline-offset: 2px;
 }
 
 .lp2-cta-secondary {
@@ -262,6 +274,18 @@
   border: 1px solid rgba(255, 255, 255, 0.75);
   background: rgba(255, 255, 255, 0.1);
   font-weight: 600;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.lp2-cta-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #fff;
+}
+
+.lp2-cta-secondary:focus-visible {
+  outline: 2px solid #2afff1;
+  outline-offset: 2px;
 }
 
 /* ---------- Content ---------- */
@@ -324,6 +348,20 @@
     padding-top: 4.5rem;
   }
 
+  /* Menüleiste auf Tablet schmaler (Desktop >900px unverändert). */
+  .lp2-nav {
+    gap: 0.6rem;
+  }
+
+  .lp2-nav-link {
+    font-size: 0.85rem;
+  }
+
+  .lp2-login {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
   .lp2-cards {
     grid-template-columns: 1fr;
   }
@@ -355,6 +393,11 @@
   .lp2-bar {
     gap: 0.5rem;
     padding: 0.45rem 0.5rem 0.45rem 0.8rem;
+  }
+
+  /* Menüleiste auf Handy noch schmaler (Links bereits ausgeblendet). */
+  .lp2-nav {
+    gap: 0.5rem;
   }
 
   /* Brand führt bereits nach "/" — Start-Link auf Mobile ausblenden,
