@@ -115,3 +115,47 @@ CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-05 (Branch: main, HEAD: 6925253)
 - Current resume point: bereit zu Commit/Push
 
 ==================================================
+==================================================
+CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-06 (Branch: main, HEAD: 117807b)
+==================================================
+
+- Current status: Titel-Staffelung neu + schwarze Kontur (vitest 6/6, tsc Exit 0)
+- Audit date/time: 2026-10-02 UTC
+- Current Git branch and HEAD: main, 117807b
+- Audit scope: nur src/landingpage2.css
+- Completed audit sections: title-main Desktop 4/3 Ausgangstext (2.65rem/6.6vw/4.65rem, nur >=901px; Tablet/Mobil 2/3 wie bisher); accent Desktop 8/9 (1.78rem/4.4vw/3.1rem); Kontur beider Zeilen 0.5px rgba(0,0,0,0.6)
+- Actual findings (nur verifizierte Fakten): Hinweis — nowrap + 4/3 kann auf schmalem Desktop (~1024px) seitlich überstehen (zentriert, kein Scroll durch overflow-x hidden); auf >=1280px passt es in 80%-Box
+- Evidence / file references: landingpage2.css (title-main/accent/Kontur)
+- Classification: GREEN (mit obigem Hinweis)
+- Terraform checks actually executed and their results: keine (Frontend, n/a)
+- Git status: M landingpage2.css (+ dieser Log), uncommitted
+- Files changed, if any: landingpage2.css, dieser Log
+- Explicit confirmation when no files were changed: entfällt
+- Open questions: keine
+- Risks: gering (s. Hinweis)
+- Recommended next actions: Browser-Check ~1024px -> Commit/Push nach Freigabe
+- Current resume point: umgesetzt+verifiziert, NICHT committet
+
+==================================================
+==================================================
+CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-07 (Branch: main, HEAD: 117807b)
+==================================================
+
+- Current status: Menü-Link-Hover umgesetzt (vitest 6/6, tsc Exit 0)
+- Audit date/time: 2026-10-02 UTC
+- Current Git branch and HEAD: main, 117807b
+- Audit scope: nur src/landingpage2.css (.lp2-nav-link)
+- Completed audit sections: Hover (weiß + Unterstrich 2px/Offset 4px + Shadow), transition, focus-visible-Ring
+- Actual findings (nur verifizierte Fakten): keine (reiner Hover)
+- Evidence / file references: landingpage2.css (.lp2-nav-link)
+- Classification: GREEN
+- Terraform checks actually executed and their results: keine (Frontend, n/a)
+- Git status: M landingpage2.css (+ dieser Log), uncommitted
+- Files changed, if any: landingpage2.css, dieser Log
+- Explicit confirmation when no files were changed: entfällt
+- Open questions: keine
+- Risks: keine
+- Recommended next actions: Commit/Push nach Freigabe
+- Current resume point: umgesetzt+verifiziert, NICHT committet
+
+==================================================
