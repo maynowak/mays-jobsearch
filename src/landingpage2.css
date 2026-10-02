@@ -179,7 +179,9 @@
 .lp2-hero-content {
   position: relative;
   z-index: 3;
-  max-width: 720px;
+  /* Mitte nutzt min. 80% der Breite (Desktop + Tablet). */
+  width: 80%;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0 1rem;
   text-align: center;

@@ -93,3 +93,25 @@ CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-04 (Branch: main, HEAD: 73b050b)
 - Current resume point: bereit zu Commit/Push
 
 ==================================================
+==================================================
+CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-05 (Branch: main, HEAD: 6925253)
+==================================================
+
+- Current status: Hero-Kasten 80% Breite (vitest 6/6, tsc Exit 0)
+- Audit date/time: 2026-10-02 UTC
+- Current Git branch and HEAD: main, 6925253
+- Audit scope: nur src/landingpage2.css (.lp2-hero-content)
+- Completed audit sections: max-width 720px -> width 80% (+box-sizing) fuer Desktop+Tablet; Mobile erbt (passt: 80%+2rem < 100%)
+- Actual findings (nur verifizierte Fakten): keine (reines Layout)
+- Evidence / file references: landingpage2.css (.lp2-hero-content)
+- Classification: GREEN
+- Terraform checks actually executed and their results: keine (Frontend, n/a)
+- Git status: M landingpage2.css (+ dieser Log)
+- Files changed, if any: landingpage2.css, dieser Log
+- Explicit confirmation when no files were changed: entfällt
+- Open questions: keine
+- Risks: keine (zentriert, Subtitle weiter 34rem begrenzt)
+- Recommended next actions: Commit + Push (beauftragt)
+- Current resume point: bereit zu Commit/Push
+
+==================================================
