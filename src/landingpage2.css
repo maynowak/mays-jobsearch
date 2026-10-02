@@ -12,7 +12,7 @@
 /* ---------- Header-Leiste (REFINEMENT-05) ----------
    Eine transparente Leiste über der Hero-Bühne: Start links, EN/DE mittig,
    CTA rechts. Dünner Rand in exakt der Farbe des „Mehr erfahren"-Buttons,
-   innen transparent, Rundung links unten betont. */
+   innen transparent, Rundung unten beidseitig angeglichen. */
 .lp2-header {
   position: absolute;
   top: 0;
@@ -36,8 +36,8 @@
   padding: 0.55rem 0.7rem 0.55rem 1.1rem;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.75);
-  /* Betonte Rundung links unten (war rechts unten). */
-  border-radius: 12px 12px 12px 26px;
+  /* Unten beidseitig angeglichen (links + rechts 26px), oben 12px. */
+  border-radius: 12px 12px 26px 26px;
 }
 
 .lp2-brand {
