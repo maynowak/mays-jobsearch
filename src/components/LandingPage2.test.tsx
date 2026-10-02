@@ -22,9 +22,9 @@ function renderPage() {
 describe("LandingPage2 (LANDINGPAGE-02 Prototype)", () => {
   it("rendert Header, Hero-Bühne, Content und Footer", () => {
     const { container } = renderPage();
-    expect(screen.getByText("May's Job Matcher")).toBeTruthy();
+    expect(screen.getByText("May's Job Matcher", { selector: ".lp2-brand" })).toBeTruthy();
     expect(screen.getByLabelText("Visuelle Bühne")).toBeTruthy();
-    expect(screen.getByText("Jobsearch")).toBeTruthy();
+    expect(screen.getByText("May's Job Matcher", { selector: ".lp2-kicker" })).toBeTruthy();
     expect(screen.getByText(/Dein nächster Karriereschritt/)).toBeTruthy();
     expect(screen.getByText("mit KI")).toBeTruthy();
     expect(screen.getByText(/die zu dir passen/)).toBeTruthy();

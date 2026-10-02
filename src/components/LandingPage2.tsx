@@ -14,7 +14,7 @@ type Lp2Lang = "de" | "en";
 const STRINGS: Record<Lp2Lang, Record<string, string>> = {
   de: {
     cta: "Zum Job-Matcher",
-    kicker: "Jobsearch",
+    kicker: "May's Job Matcher",
     titleA: "Dein nächster Karriereschritt",
     titleAccent: "mit KI",
     titleB: "die zu dir passen",
@@ -32,7 +32,7 @@ const STRINGS: Record<Lp2Lang, Record<string, string>> = {
   },
   en: {
     cta: "Open Job Matcher",
-    kicker: "Jobsearch",
+    kicker: "May's Job Matcher",
     titleA: "Your next career move",
     titleAccent: "with AI",
     titleB: "that truly fit you",
