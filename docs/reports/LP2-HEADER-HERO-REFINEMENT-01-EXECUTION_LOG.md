@@ -159,3 +159,25 @@ CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-07 (Branch: main, HEAD: 117807b)
 - Current resume point: umgesetzt+verifiziert, NICHT committet
 
 ==================================================
+==================================================
+CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-08 (Branch: main, HEAD: c439a49)
+==================================================
+
+- Current status: Weiß-Blende oben verlängert (vitest 6/6, tsc Exit 0)
+- Audit date/time: 2026-10-02 UTC
+- Current Git branch and HEAD: main, c439a49
+- Audit scope: nur src/landingpage2.css (.lp2-overlay Top-Gradient)
+- Completed audit sections: Stops 0.9/0%/0.35/12%/0/24% -> 0.95/0%+3%/0.4/10%/0/18% (deckend weiß bis ~1/3 Menüzone, dann Fade)
+- Actual findings (nur verifizierte Fakten): keine (reiner Verlauf)
+- Evidence / file references: landingpage2.css (.lp2-overlay)
+- Classification: GREEN
+- Terraform checks actually executed and their results: keine (Frontend, n/a)
+- Git status: M landingpage2.css (+ dieser Log), uncommitted
+- Files changed, if any: landingpage2.css, dieser Log
+- Explicit confirmation when no files were changed: entfällt
+- Open questions: keine
+- Risks: keine
+- Recommended next actions: Browser-Check -> Commit/Push nach Freigabe
+- Current resume point: umgesetzt+verifiziert, NICHT committet
+
+==================================================
