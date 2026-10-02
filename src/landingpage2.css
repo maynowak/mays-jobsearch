@@ -223,9 +223,19 @@
   color: rgba(42, 255, 241, 0.85);
 }
 
-/* REFINEMENT-03: dritte Headline-Zeile auf Subtitle-Maß. */
+/* REFINEMENT-03: dritte Headline-Zeile exakt wie Subtitle darunter. */
 .lp2-title-sub {
   font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 14px rgba(8, 30, 60, 0.6);
+}
+
+/* Ganz dünner Rand um die Buchstaben von Zeile 1 + 2. */
+.lp2-title-main,
+.lp2-title-accent {
+  -webkit-text-stroke: 0.5px rgba(8, 30, 60, 0.4);
+  paint-order: stroke fill;
 }
 
 .lp2-subtitle {

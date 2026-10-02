@@ -71,3 +71,25 @@ CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-03 (Branch: main, HEAD: 1a75b3e)
 - Current resume point: umgesetzt+verifiziert, NICHT committet
 
 ==================================================
+==================================================
+CHECKPOINT: 2026-10-02 UTC — LP2-REFINEMENT-04 (Branch: main, HEAD: 73b050b)
+==================================================
+
+- Current status: Titel-Sub angleichen + Kontur umgesetzt (vitest 6/6, tsc Exit 0)
+- Audit date/time: 2026-10-02 UTC
+- Current Git branch and HEAD: main, 73b050b
+- Audit scope: nur src/landingpage2.css
+- Completed audit sections: .lp2-title-sub exakt wie .lp2-subtitle (Farbe rgba(255,255,255,0.94), line-height 1.5, Shadow); .lp2-title-main + .lp2-title-accent -webkit-text-stroke 0.5px dunkel + paint-order
+- Actual findings (nur verifizierte Fakten): keine (reine Styles)
+- Evidence / file references: landingpage2.css (title-sub, Kontur-Block)
+- Classification: GREEN
+- Terraform checks actually executed and their results: keine (Frontend, n/a)
+- Git status: M landingpage2.css (+ dieser Log)
+- Files changed, if any: landingpage2.css, dieser Log
+- Explicit confirmation when no files were changed: entfällt
+- Open questions: keine
+- Risks: keine (text-stroke wirkt nur wo unterstützt, sonst ignoriert)
+- Recommended next actions: Commit + Push (beauftragt)
+- Current resume point: bereit zu Commit/Push
+
+==================================================
