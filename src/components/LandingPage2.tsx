@@ -20,7 +20,7 @@ const STRINGS: Record<Lp2Lang, Record<string, string>> = {
     titleB: "die zu dir passen",
     subA: "Stellenangebote aus mehreren Quellen,",
     subB: "Persönlich auf dich abgestimmt.",
-    findJobs: "Jobs finden",
+    findJobs: "Jobs finden →",
     learnMore: "Mehr erfahren",
     card1t: "Mehrere Quellen",
     card1p: "Arbeitnow, Arbeitsagentur, Adzuna, JobsPipe, Theirstack und ATS-Boards — eine Suche, ein Ergebnis.",
@@ -38,7 +38,7 @@ const STRINGS: Record<Lp2Lang, Record<string, string>> = {
     titleB: "that truly fit you",
     subA: "Job postings from multiple sources,",
     subB: "Personally matched to you.",
-    findJobs: "Find jobs",
+    findJobs: "Find jobs →",
     learnMore: "Learn more",
     card1t: "Multiple sources",
     card1p: "Arbeitnow, Arbeitsagentur, Adzuna, JobsPipe, Theirstack and ATS boards — one search, one result.",
@@ -76,6 +76,14 @@ export default function LandingPage2(): React.ReactElement {
           <a className="lp2-brand" href="/">
             May&apos;s Job Matcher
           </a>
+          <nav className="lp2-nav" aria-label="Bereiche">
+            <a className="lp2-nav-link" href="/top">
+              {lang === "de" ? "Suche" : "Search"}
+            </a>
+            <a className="lp2-nav-link" href="/top">
+              {lang === "de" ? "Benachrichtigungen" : "Alerts"}
+            </a>
+          </nav>
           <div className="lp2-lang" role="group" aria-label="Language / Sprache">
             <button
               type="button"
@@ -94,18 +102,10 @@ export default function LandingPage2(): React.ReactElement {
               DE
             </button>
           </div>
-          <nav className="lp2-nav" aria-label="Bereiche">
-            <a className="lp2-nav-link" href="/top">
-              {lang === "de" ? "Suche" : "Search"}
-            </a>
-            <a className="lp2-nav-link" href="/top">
-              {lang === "de" ? "Benachrichtigungen" : "Alerts"}
-            </a>
-            {/* Login noch ohne Funktion (Prototype) */}
-            <button type="button" className="lp2-login" aria-disabled="true">
-              Login
-            </button>
-          </nav>
+          {/* Login noch ohne Funktion (Prototype) */}
+          <button type="button" className="lp2-login" aria-disabled="true">
+            Login
+          </button>
         </div>
       </header>
 

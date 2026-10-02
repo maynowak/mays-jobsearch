@@ -57,7 +57,7 @@ describe("LandingPage2 (LANDINGPAGE-02 Prototype)", () => {
     const ctas = screen.getAllByText("Zum Job-Matcher") as HTMLAnchorElement[];
     expect(ctas.length).toBeGreaterThan(0);
     for (const cta of ctas) expect(cta.href).toContain("/top");
-    const jobs = screen.getByText("Jobs finden") as HTMLAnchorElement;
+    const jobs = screen.getByText("Jobs finden \u2192") as HTMLAnchorElement;
     expect(jobs.href).toContain("/top");
   });
 
@@ -76,11 +76,11 @@ describe("LandingPage2 (LANDINGPAGE-02 Prototype)", () => {
   it("EN/DE-Schalter wechselt die Sprache und merkt sie sich", () => {
     renderPage();
     fireEvent.click(screen.getByText("EN"));
-    expect(screen.getByText("Find jobs")).toBeTruthy();
+    expect(screen.getByText("Find jobs \u2192")).toBeTruthy();
     expect(screen.getByText("Search")).toBeTruthy();
     expect(window.localStorage.getItem("lp2-lang")).toBe("en");
     fireEvent.click(screen.getByText("DE"));
-    expect(screen.getByText("Jobs finden")).toBeTruthy();
+    expect(screen.getByText("Jobs finden \u2192")).toBeTruthy();
     expect(screen.getByText("Suche")).toBeTruthy();
     expect(window.localStorage.getItem("lp2-lang")).toBe("de");
   });
