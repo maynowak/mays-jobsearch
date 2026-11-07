@@ -68,6 +68,29 @@ describe("RIS consent/application activation separation", () => {
     expect(risConsentConfig(config).enabled).toBe(true);
   });
 
+  it("leitet die Notice-Freigabe nur aus APPROVED/ACTIVE ab", () => {
+    const base = {
+      RIS_CONSENT_SERVICE_ENABLED: "true",
+      RIS_CONSENT_NOTICE_VERSION: "1.0",
+    };
+    expect(risConsentConfig(env({ ...base, RIS_CONSENT_NOTICE_STATE: "DRAFT" }))).toMatchObject({
+      noticeState: "DRAFT",
+      noticeApproved: false,
+    });
+    expect(risConsentConfig(env({ ...base, RIS_CONSENT_NOTICE_STATE: "SUPERSEDED" }))).toMatchObject({
+      noticeState: "SUPERSEDED",
+      noticeApproved: false,
+    });
+    expect(risConsentConfig(env({ ...base, RIS_CONSENT_NOTICE_STATE: "APPROVED" }))).toMatchObject({
+      noticeState: "APPROVED",
+      noticeApproved: true,
+    });
+    expect(risConsentConfig(env({ ...base, RIS_CONSENT_NOTICE_STATE: "ACTIVE" }))).toMatchObject({
+      noticeState: "ACTIVE",
+      noticeApproved: true,
+    });
+  });
+
   it("Consent ON mit fehlenden gemeinsamen Verbindungsdaten", () => {
     const config = env({
       RIS_CONSENT_SERVICE_ENABLED: "true",

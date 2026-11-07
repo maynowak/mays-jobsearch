@@ -128,6 +128,7 @@ The RIS application storage path is disabled unless all required server values a
 |---|---|---|---|
 | `RIS_APPLICATION_STORAGE_ENABLED` | Explicit application-storage opt-in; default/absent = OFF | Yes, `true` for remote application mode | No |
 | `RIS_CONSENT_SERVICE_ENABLED` | Independent consent-BFF opt-in; default/absent = OFF; does not require application storage | Yes, `true` for consent mode | No |
+| `RIS_CONSENT_NOTICE_STATE` | Server-side notice lifecycle gate: `DRAFT`, `APPROVED`, `ACTIVE`, `SUPERSEDED`; default/absent = `DRAFT`; only `APPROVED`/`ACTIVE` allow new grants | Yes for grants | No |
 | `RIS_API_BASE_URL` | Official HTTPS RIS partner base URL | Yes | No |
 | `RIS_PARTNER_CREDENTIAL` | Server-side partner credential sent as `X-Api-Credential` | Yes | Yes |
 | `RIS_API_KEY` | Supported compatibility alias for the partner credential | Alternative to `RIS_PARTNER_CREDENTIAL` | Yes |

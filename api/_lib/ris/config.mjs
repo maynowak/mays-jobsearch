@@ -2,6 +2,7 @@ const DEFAULT_TIMEOUT_MS = 10000;
 const DEFAULT_PATH = "/v1/partner/me/applications";
 const CONSENT_PATH = "/v1/partner/me/consents";
 const CONSENT_PURPOSE = "application-storage";
+const CONSENT_NOTICE_STATES = new Set(["DRAFT", "APPROVED", "ACTIVE", "SUPERSEDED"]);
 
 function httpsUrl(value) {
   try {
@@ -89,10 +90,15 @@ export function risConfig(env = process.env) {
 export function risConsentConfig(env = process.env) {
   const enabled = String(env.RIS_CONSENT_SERVICE_ENABLED ?? "").toLowerCase() === "true";
   const noticeVersion = String(env.RIS_CONSENT_NOTICE_VERSION ?? "").trim();
+  const rawState = String(env.RIS_CONSENT_NOTICE_STATE ?? "").trim().toUpperCase() || "DRAFT";
+  const noticeState = CONSENT_NOTICE_STATES.has(rawState) ? rawState : "UNKNOWN";
+  const noticeApproved = noticeState === "APPROVED" || noticeState === "ACTIVE";
   const consent = {
     path: CONSENT_PATH,
     purpose: CONSENT_PURPOSE,
     noticeVersion: noticeVersion || null,
+    noticeState,
+    noticeApproved,
   };
 
   if (!enabled) {

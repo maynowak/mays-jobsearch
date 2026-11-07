@@ -106,7 +106,8 @@ export default async function handler(req, res) {
       return send(res, 200, {
         consent: item,
         noticeVersion: cfg.noticeVersion,
-        grantAllowed: Boolean(cfg.noticeVersion),
+        noticeState: cfg.noticeState,
+        grantAllowed: Boolean(cfg.noticeVersion) && cfg.noticeApproved === true,
       });
     }
     if (req.method === "POST") {
@@ -126,6 +127,10 @@ export default async function handler(req, res) {
       if (!noticeVersion) {
         return fail(res, 503, "notice_version_not_mapped",
           "The consent notice version has not been approved for this app yet");
+      }
+      if (cfg.noticeApproved !== true) {
+        return fail(res, 503, "notice_not_approved",
+          "The consent notice is not approved for new grants");
       }
       const result = await risRequest(
         { ...cfg, path: cfg.path }, token, "POST",

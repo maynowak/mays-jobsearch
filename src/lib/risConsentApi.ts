@@ -19,6 +19,7 @@ export interface RisConsent {
 export interface RisConsentState {
   consent: RisConsent | null;
   noticeVersion: string | null;
+  noticeState: string | null;
   grantAllowed: boolean;
 }
 
@@ -59,11 +60,13 @@ export async function fetchRisConsent(token: string): Promise<RisConsentState> {
   const data = await request<{
     consent: RisConsent | null;
     noticeVersion?: string | null;
+    noticeState?: string | null;
     grantAllowed?: boolean;
   }>(token, { method: "GET" });
   return {
     consent: data.consent ?? null,
     noticeVersion: data.noticeVersion ?? null,
+    noticeState: data.noticeState ?? null,
     grantAllowed: data.grantAllowed === true,
   };
 }

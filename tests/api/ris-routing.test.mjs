@@ -143,6 +143,7 @@ afterEach(() => {
     "RIS_COGNITO_CLIENT_ID",
     "RIS_TEST_USER_ALLOWLIST",
     "RIS_CONSENT_NOTICE_VERSION",
+    "RIS_CONSENT_NOTICE_STATE",
   ]) delete process.env[key];
 });
 
@@ -226,6 +227,7 @@ describe("RIS single-entry routing", () => {
 
   it("erhält Methode und Body für Consent-Grant", async () => {
     process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
+    process.env.RIS_CONSENT_NOTICE_STATE = "APPROVED";
     risResponse = response(200, {
       consent: { purpose: "application-storage", status: "GRANTED", noticeVersion: "1.0", version: 1 },
     });

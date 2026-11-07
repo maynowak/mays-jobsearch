@@ -57,6 +57,7 @@ beforeEach(() => {
   process.env.RIS_COGNITO_CLIENT_ID = CLIENT;
   process.env.RIS_TEST_USER_ALLOWLIST = `${ISSUER}|user-1`;
   delete process.env.RIS_CONSENT_NOTICE_VERSION;
+  delete process.env.RIS_CONSENT_NOTICE_STATE;
 
   risResponse = response(200, {
     items: [{ purpose: "application-storage", status: "NOT_GRANTED", noticeVersion: null, version: 0 }],
@@ -73,7 +74,7 @@ afterEach(() => {
   for (const key of [
     "RIS_APPLICATION_STORAGE_ENABLED", "RIS_CONSENT_SERVICE_ENABLED", "RIS_API_BASE_URL",
     "RIS_PARTNER_CREDENTIAL", "RIS_COGNITO_ISSUER", "RIS_COGNITO_CLIENT_ID",
-    "RIS_TEST_USER_ALLOWLIST", "RIS_CONSENT_NOTICE_VERSION",
+    "RIS_TEST_USER_ALLOWLIST", "RIS_CONSENT_NOTICE_VERSION", "RIS_CONSENT_NOTICE_STATE",
   ]) delete process.env[key];
 });
 
@@ -117,13 +118,34 @@ describe("/api/ris/consents", () => {
     expect(res.body.grantAllowed).toBe(false);
   });
 
-  it("bestätigt grantAllowed nur mit serverseitiger Notice-Version", async () => {
+  it("bestätigt grantAllowed nur mit Version und freigegebenem Notice-State", async () => {
     process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
+    process.env.RIS_CONSENT_NOTICE_STATE = "APPROVED";
     const res = makeRes();
     await handler({ method: "GET", headers: { authorization: `Bearer ${token()}` }, query: {} }, res);
     expect(res.statusCode).toBe(200);
     expect(res.body.noticeVersion).toBe("1.0");
+    expect(res.body.noticeState).toBe("APPROVED");
     expect(res.body.grantAllowed).toBe(true);
+  });
+
+  it("sperrt grantAllowed bei DRAFT trotz vorhandener Version", async () => {
+    process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
+    process.env.RIS_CONSENT_NOTICE_STATE = "DRAFT";
+    const res = makeRes();
+    await handler({ method: "GET", headers: { authorization: `Bearer ${token()}` }, query: {} }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.noticeState).toBe("DRAFT");
+    expect(res.body.grantAllowed).toBe(false);
+  });
+
+  it("sperrt grantAllowed bei SUPERSEDED", async () => {
+    process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
+    process.env.RIS_CONSENT_NOTICE_STATE = "SUPERSEDED";
+    const res = makeRes();
+    await handler({ method: "GET", headers: { authorization: `Bearer ${token()}` }, query: {} }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.grantAllowed).toBe(false);
   });
 
   it("blockiert Grant ohne freigegebene Erklärungsversion", async () => {
@@ -134,8 +156,29 @@ describe("/api/ris/consents", () => {
     expect(risCalls().length).toBe(0);
   });
 
+  it("blockiert Grant bei DRAFT trotz vorhandener Version", async () => {
+    process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
+    process.env.RIS_CONSENT_NOTICE_STATE = "DRAFT";
+    const res = makeRes();
+    await handler({ method: "POST", headers: { authorization: `Bearer ${token()}` }, query: {}, body: { purpose: "application-storage" } }, res);
+    expect(res.statusCode).toBe(503);
+    expect(res.body.code).toBe("notice_not_approved");
+    expect(risCalls()).toHaveLength(0);
+  });
+
+  it("blockiert Grant bei SUPERSEDED trotz vorhandener Version", async () => {
+    process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
+    process.env.RIS_CONSENT_NOTICE_STATE = "SUPERSEDED";
+    const res = makeRes();
+    await handler({ method: "POST", headers: { authorization: `Bearer ${token()}` }, query: {}, body: { purpose: "application-storage" } }, res);
+    expect(res.statusCode).toBe(503);
+    expect(res.body.code).toBe("notice_not_approved");
+    expect(risCalls()).toHaveLength(0);
+  });
+
   it("sendet die serverseitige Version an RIS", async () => {
     process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
+    process.env.RIS_CONSENT_NOTICE_STATE = "APPROVED";
     risResponse = response(200, { consent: { purpose: "application-storage", status: "GRANTED", noticeVersion: "1.0", version: 1 } });
     const res = makeRes();
     await handler({ method: "POST", headers: { authorization: `Bearer ${token()}` }, query: {}, body: { purpose: "application-storage", noticeVersion: "9.9" } }, res);

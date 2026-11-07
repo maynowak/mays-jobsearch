@@ -39,6 +39,7 @@ describe("StorageConsentLive", () => {
           version: 0,
         },
         noticeVersion: null,
+        noticeState: "DRAFT",
         grantAllowed: false,
       })
     );
@@ -63,13 +64,14 @@ describe("StorageConsentLive", () => {
           version: 0,
         },
         noticeVersion: "1.0",
+        noticeState: "APPROVED",
         grantAllowed: true,
       })
     );
 
     render(<StorageConsentLive />);
 
-    await waitFor(() => expect(screen.getByText(/Textversion 1.0/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Textversion 1.0, Status APPROVED/)).toBeInTheDocument());
     expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeEnabled();
     expect(screen.queryByText(/noch nicht freigegeben/)).toBeNull();
   });

@@ -18,6 +18,7 @@ export default function StorageConsentLive() {
   const auth = useAuth();
   const token = auth.user?.access_token ?? "";
   const [consent, setConsent] = useState<RisConsent | null>(null);
+  const [noticeState, setNoticeState] = useState<string | null>(null);
   const [grantAllowed, setGrantAllowed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,6 +31,7 @@ export default function StorageConsentLive() {
       .then((state) => {
         if (!active) return;
         setConsent(state.consent);
+        setNoticeState(state.noticeState);
         setGrantAllowed(state.grantAllowed);
       })
       .catch((err) => { if (active) setError(messageOf(err)); });
@@ -56,7 +58,9 @@ export default function StorageConsentLive() {
       <h3 id="storage-consent-live-title">Speicherung von Bewerbungen</h3>
       <p role="status">
         Status: <strong>{label(status)}</strong>
-        {consent?.noticeVersion ? ` (Textversion ${consent.noticeVersion})` : ""}
+        {consent?.noticeVersion
+          ? ` (Textversion ${consent.noticeVersion}${noticeState ? `, Status ${noticeState}` : ""})`
+          : ""}
       </p>
       {error && <p role="alert">{error}</p>}
       {!grantAllowed && status !== "GRANTED" && (
@@ -116,7 +120,7 @@ function label(status: string): string {
 
 function messageOf(err: unknown): string {
   if (err instanceof RisConsentApiError) {
-    if (err.code === "notice_version_not_mapped") {
+    if (err.code === "notice_version_not_mapped" || err.code === "notice_not_approved") {
       return "Die Einwilligungs-Textversion ist noch nicht freigegeben.";
     }
     if (err.code === "test_user_not_allowed") {
