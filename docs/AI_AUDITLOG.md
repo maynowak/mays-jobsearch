@@ -1,3 +1,23 @@
+2026-11-07 · JM-RIS-PRIVACY-RG09-ALIGNMENT-01
+- Typ: Cross-Repository Privacy Alignment/RG-09/P0-Sicherheit
+- Status: **JOBSEARCH SIDE COMPLETE · RIS SIDE BLOCKED BY REPOSITORY BOUNDARY · NO PUSH · NO DEPLOYMENT · NO PRODUCTION CHANGE**
+- Audit-Zeitpunkt: 2026-11-07 (Europe/Berlin)
+- Git-Baseline: Jobsearch `main` `a2225c4`; `origin/main` `a2225c4`; Code-Commit `5cee3ac`; RIS-HEAD `fdc6fc9` gemeldet, **nicht verifiziert** (kein RIS-Zugriff); 4 untracked Dokumente unangetastet.
+- P0-01: Production enthält `RIS_APPLICATION_STORAGE_ENABLED`; RIS `APPLICATION_CONSENT_ENFORCED=false` laut Auftrag/Auditlog. Allgemeine ApplicationV1-Freigabe bleibt blockiert; Allowlist begrenzt den Testzugang, ersetzt aber kein serverseitiges Enforcement. Empfehlung: Application-Storage in Production bis RIS-Enforcement OFF.
+- P0-02: Production enthält `RIS_CONSENT_NOTICE_VERSION=1.0`; RIS-Notice ist `DRAFT`, `legalApprovalRef=NONE`. Bisheriger BFF leitete `grantAllowed` nur aus der Version ab. Neuer Code: `RIS_CONSENT_NOTICE_STATE` Default `DRAFT`; nur `APPROVED`/`ACTIVE` erlauben Grants; `DRAFT`/`SUPERSEDED`/unbekannt → `503 notice_not_approved`; GET liefert `noticeState`; UI deaktiviert Grant ohne Freigabe.
+- P0-03: Keine bestehenden Grants umdatiert, neu zugeordnet oder gelöscht. Historische DRAFT-E2E-Daten sind laut Auditlog bereinigt; RIS-seitige Bestandsprüfung bleibt `RIS_EVIDENCE_REQUIRED`.
+- Dokumente: `docs/legal/MAYS-JOBSEARCH-DATENSCHUTZERKLAERUNG-V1-REVIEW.md`, `MAYS-JOBSEARCH-APPLICATION-STORAGE-CONSENT-V1-REVIEW.md`, `JM-RIS-CONSENT-VERSION-MAPPING-V1.md`, `JM-RIS-PRIVACY-ALIGNMENT-V1-PROPOSED.md`, `JM-RIS-RETENTION-MATRIX-V1-PROPOSED.md`, `RG09-METRICS-PRIVACY-ASSESSMENT-JOBSEARCH-SIDE.md`.
+- Notice-Mapping: Jobsearch `2026-11-04-draft-1` ≠ RIS `1.0/DRAFT`; Content-SHA-256 des Consent-Review-Textes `310a1659aaf294a1f5a3da0bfb39c198f620d5944baa1fd9c4b8dbb3f3e24423`; Legal Approval NONE; Effective From ungesetzt.
+- RG-09: technisch `PARTIAL` (Jobsearch-Pfad, Auth, Allowlist, no-store, keine CV-Rohdaten); RIS-Felder/Isolation `RIS_EVIDENCE_REQUIRED`; Live `NOT TESTED`; rechtlich `REVIEW_REQUIRED`.
+- Tests: Gesamtsuite **1536 passed / 5 skipped**; Build PASS; API-Syntax PASS; `git diff --check` PASS; Vercel-Build **12 Functions**.
+- RIS-seitige Dateien: **nicht erstellt/aktualisiert** (`docs/privacy/JM-RIS-PRIVACY-ALIGNMENT-V1.md`, RIS-RG09-Report, Processing-/Retention-Dokumente) — harte Repository-Grenze; separater RIS-scoped Auftrag erforderlich.
+- Geänderte Dateien: `api/_lib/ris/config.mjs`, `api/_lib/ris/consentsHandler.mjs`, `src/lib/risConsentApi.ts`, `src/components/StorageConsentLive.tsx`, `src/components/StorageConsentLive.test.tsx`, `tests/api/ris-consents.test.mjs`, `tests/api/ris-config-separation.test.mjs`, `tests/api/ris-routing.test.mjs`, `.env.example`, `docs/DEPLOYMENT.md`, `docs/legal/*`, `docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01.md`, `docs/AI_AUDITLOG.md`.
+- Bestätigung: keine RIS-/AWS-/Cognito-/CloudFront-/DNS-/Terraform-Änderung, keine Vercel-Env-/Secret-Mutation, kein Deployment, kein Push, keine produktiven Bewerberdaten.
+- Offene Entscheidungen: L-01–L-08 (Rollen, Rechtsgrundlage, Art. 9, Retention, Erasure, Drittland, Metrics, Notice-Freigabe); O-01/O-02 (Production Application-Storage/DRAFT-Version), O-03 (RIS Enforcement), O-04 (historische DRAFT-Daten), O-05 (öffentliche Datenschutzseite).
+- Nächste Aktionen: Betreiberentscheidung zu O-01/O-02; separaten RIS-scoped Auftrag für Privacy-Matrix/RG-09/Enforcement erteilen; danach Notice APPROVED/ACTIVE und Hash bestätigen.
+- Resume-Punkt: DRAFT-Grant-Sperre lokal verifiziert; RIS-Seite blockiert.
+- Log: `docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01.md`
+
 2026-11-06 · JM-RIS-VERCEL-SAFE-RELEASE-05
 - Typ: Safe Preview Release/Consent-Integration/E2E-Vorbereitung
 - Status: **BLOCKED — PREVIEW RELEASE NOT AUTHORIZED · P0 SECRET ISOLATION/PROTECTION/ENV/COGNITO · NO PUSH · NO DEPLOYMENT**
