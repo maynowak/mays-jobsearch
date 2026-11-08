@@ -1,3 +1,16 @@
+2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-INTEGRATION-CLOSURE
+- Typ: Docs-only Integration/Provider-Code-Nachweis (read-only RIS OpenAPI/Consent)
+- Status: **DOCS INTEGRATED ON INTEGRATION BRANCH · PREVIEW BLOCKED · PRODUCTION EVIDENCE NOT MATCHED · NO PUSH/DEPLOY/LIVE E2E**
+- Git: neuer Branch `feature/jm-ris-vercel-test-env-05-integration` von `origin/main` `c3da077`; lokaler `main` `05a0e3e` unverändert (4 local-only / 70 remote-only); 4 untracked Dokumente unverändert.
+- Docs übernommen: legal/consent review package + RG09 report aus `73aa572`; aktueller Readiness-Report aus `05a0e3e`; Auditnachweise hier ergänzt. `5cee3ac` nicht übernommen, da `origin/main` `324ad18` + `b8074a0` (Live-Katalog, APPROVED/ACTIVE) bereits die neuere Implementierung enthält.
+- RIS-Provider-Evidence: RIS `fdc6fc9`; `jobsearch/openapi.yaml` enthält ApplicationV1-Routen und `JwtAuth`/`ApiCredential`, aber **keine Consent-Pfade**; Consent-Vertrag separat in `docs/contracts/CONSENT-V1.md` und `jobsearch/consent_contract.py`. Notice `application-storage/1.0` = `DRAFT`, `legalApprovalRef=null`; `CONSENT_NOTICE_STATE_ENFORCED` default false; `GRANTABLE_NOTICE_STATES={APPROVED,ACTIVE}`; Jobsearch-Draft `2026-11-04-draft-1` nicht äquivalent. Keine RIS-/AWS-Mutation, keine Live-Anfrage.
+- Production: weiterhin keine Build-Commit-Zuordnung (`commitSha=""`/`branch=""`); Live-Partnerbindung/Notice-State nicht verifiziert. Preview: nur `RIS_API_KEY`; übrige RIS-/VITE-Variablen fehlen; Testidentität fehlt.
+- Tests: Integration-Branch RIS BFF/Consent/Routing/Boundary/Config **92/92 PASS**; Build PASS; API-Syntax PASS; keine Codeänderung.
+- Klassifikation: **PARTIAL / PREVIEW BLOCKED**; keine Vercel-/RIS-/AWS-/Cognito-/CloudFront-/Terraform-Änderung, kein Push/Deploy, keine Secrets.
+- Offene Freigaben: RIS-Consent-OpenAPI-Lücke/Provider-Attestation, Production-Build-Identity, Preview-Env/Partnerbindung, Testidentität, Push/Deploy/E2E.
+- Resume-Punkt: Docs auf Integrationsbranch committed; Preview-E2E blockiert.
+- Log: `docs/reports/JM-RIS-VERCEL-TEST-ENV-05.md` + `...-RIS-PROVIDER-EVIDENCE.md`.
+
 2026-11-07 · JM-RIS-PRIVACY-RG09-ALIGNMENT-01
 - Typ: Cross-Repo-Privacy-Konsolidierung/Anzeige/Review
 - Status: CROSS-REPO PRIVACY ALIGNMENT VERIFIED — JOBSEARCH PRIVACY DISPLAY READY — READY FOR CONTROLLED RELEASE (kein Push/Deploy)
