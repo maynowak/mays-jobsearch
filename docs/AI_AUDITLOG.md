@@ -1,3 +1,18 @@
+2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-FINAL-RECONCILIATION
+- Typ: Git-/Production-/Contract-/Preview-Finalabgleich (read-only)
+- Status: **FINAL RECONCILIATION — PREVIEW BLOCKED · GIT DIVERGED · PRODUCTION EVIDENCE NOT MATCHED · RIS CONTRACT BOUNDARY-LIMITED · NO MUTATIONS · NO LIVE E2E**
+- Audit-Zeitpunkt: 2026-11-08 (Europe/Berlin)
+- Git: lokaler `main` `1432b35`; `origin/main` `c3da077`; Merge-Base `a2225c4`; **3 local-only / 70 remote-only**. Lokal-only: `5cee3ac` (env notice-state gate), `73aa572` (legal/privacy package), `1432b35` (readiness report). `5cee3ac` ist durch `origin/main` `324ad18` + `b8074a0` (live catalogue, APPROVED/ACTIVE) funktional überholt; `73aa572` und `1432b35` sind als Docs-only auf einem neuen Branch von `origin/main` zu erhalten. Kein Merge/Rebase/Push.
+- Production: Projekt `maymilly/mays-job-matcher` bestätigt; aktuelle Production `2g7ge16s5` (Ready, 2026-11-08 17:10 CET) hat `commitSha=""`/`branch=""`; keine Git-Zuordnung. Alte `6e7rcjrz0`-Evidence nicht auflösbar. Production-Code-Revision/Consent-Verhalten **NOT CERTIFIED**.
+- Production-Env: RIS-Verbindungsvariablen vorhanden; `RIS_CONSENT_NOTICE_STATE` fehlt. Lokaler BFF würde DRAFT defaulten; `origin/main` nutzt Live-Katalog. Welche Implementierung deployed ist, ist nicht belegbar; tatsächlicher Notice-State **NOT VERIFIED** (kein RIS-/AWS-Zugriff).
+- RIS-Vertrag: tatsächliche RIS-Implementierung/API-Spezifikation **nicht gelesen** (AGENTS-Repository-Grenze); vorhandene jobsearch-seitige Evidence beschreibt Consent-Katalog und `GRANTABLE_NOTICE_STATES={APPROVED,ACTIVE}`, ist aber keine direkte Provider-Attestation. **PARTIAL / BOUNDARY-LIMITED**; separater RIS-scoped Read-Mandat erforderlich.
+- Preview: nur `RIS_API_KEY`; Base URL, Partner-Credential, Issuer/Client, Allowlist, Application-/Consent-Flags, Notice-State und VITE-Flags fehlen. Testidentität nicht bestätigt; **TEST USER BLOCKED**.
+- Tests: RIS BFF/Consent/Routing/Boundary/Config **67/67 PASS**; Vollsuite seriell **1536 passed / 5 skipped**; Build PASS; API-Syntax PASS; `git diff --check` PASS.
+- Klassifikation: **PARTIAL / BLOCKED** für Preview; keine Vercel-/RIS-/AWS-/Cognito-/CloudFront-/Terraform-Änderung, kein Push/Deploy, keine Secrets.
+- Offene Freigaben: Git-Integrationsbranch/Freigabe, RIS-Repo-Read-Mandat oder Provider-Attestation, Production-Build-Identity, Preview-Env, Testidentität, Push/Deploy/E2E.
+- Resume-Punkt: Final reconciliation dokumentiert; Preview-E2E blockiert.
+- Log: `docs/reports/JM-RIS-VERCEL-TEST-ENV-05.md` §0.
+
 2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-CONTINUATION
 - Typ: Vercel-/Production-Evidence-/Contract-Readiness (read-only)
 - Status: **PREVIEW BLOCKED · PRODUCTION EVIDENCE NOT MATCHED · GIT DIVERGED · NO MUTATIONS · NO LIVE E2E**

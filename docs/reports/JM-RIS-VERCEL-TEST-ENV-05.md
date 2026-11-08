@@ -3,7 +3,7 @@
 **Art:** Read-only Vercel-/BFF-/Contract-Readiness
 **Datum:** 2026-11-06
 **Repository:** `Mays-Jobsearch`
-**Status:** **CONTINUATION 2026-11-08 — PREVIEW BLOCKED · PRODUCTION EVIDENCE NOT MATCHED · GIT DIVERGED · NO VERCEL MUTATION · NO LIVE E2E**
+**Status:** **FINAL RECONCILIATION 2026-11-08 — PREVIEW BLOCKED · PRODUCTION EVIDENCE NOT MATCHED · GIT DIVERGED · RIS CONTRACT BOUNDARY-LIMITED · NO VERCEL MUTATION · NO LIVE E2E**
 
 ---
 
@@ -15,10 +15,10 @@
 | Element | Current value |
 |---|---|
 | Branch | `main` |
-| Local HEAD | `73aa5720cff031a2aa02618d241ae37db757f606` |
+| Local HEAD | `1432b3507b1b2cd0dcd5d2015b318071befb411a` |
 | `origin/main` after fetch | `c3da077908f72c2fd483279613c10e8a59119d37` |
 | Merge base | `a2225c4bd9e4ee4e7d441f76ba732e0ffc99aad0` |
-| Divergence | **2 commits local-only / 70 commits remote-only** |
+| Divergence | **3 commits local-only / 70 commits remote-only** |
 | Working tree | only 4 pre-existing untracked docs; no tracked changes |
 
 The local `main` is **not** the current remote `main`. No merge, rebase,
@@ -139,6 +139,80 @@ REGRESSION:                PASS (1536/5 serialized)
 PREVIEW DEPLOYMENT:        NOT AUTHORIZED
 LIVE E2E:                  NOT EXECUTED
 PRODUCTION STORAGE:        CONFIGURED / VALUE NOT READ
+RIS CHANGES:               NONE
+PUSH:                      NOT AUTHORIZED
+```
+
+
+
+### Final reconciliation — Git integration path
+
+Local-only commits:
+
+| Commit | Content | Integration decision |
+|---|---|---|
+| `5cee3ac` | env-based notice-state gate | **Superseded** by `origin/main` commits `324ad18` (live catalogue gate) and `b8074a0` (`APPROVED`/`ACTIVE`); do not reapply the old gate |
+| `73aa572` | legal/privacy review package | **Preserve**; reapply as docs-only on an integration branch after review (files are absent on `origin/main`) |
+| `1432b35` | this readiness report update | **Preserve**; reapply/update on the integration branch |
+
+The local `5cee3ac` is not patch-equivalent to the remote implementation, but
+it is functionally obsolete: `origin/main` now reads the live RIS notice
+catalogue and accepts `APPROVED` or `ACTIVE`, whereas the local commit only
+gates on a server env state. No local commit is deleted or rewritten.
+
+Prepared lossless path (not executed):
+
+```text
+1. Keep local main 1432b35 reachable (archive branch/tag optional; no deletion).
+2. After approval: git switch -c feature/jm-ris-vercel-test-env-05 origin/main
+3. Reapply 73aa572 and 1432b35 as docs-only commits after conflict review.
+4. Do not reapply 5cee3ac; retain it as superseded local history.
+5. Run the relevant RIS/BFF tests and full regression on the integration branch.
+6. No merge, rebase, push or deployment without separate approval.
+```
+
+This preserves every local commit while avoiding a 70-commit merge into the
+diverged local main.
+
+### Final reconciliation — production, contract, consent
+
+- Production deployment `2g7ge16s5` is Ready and aliased, but its bundle has
+  `commitSha=""` and `branch=""`; **no Git revision can be assigned**. The
+  older `6e7rcjrz0` evidence is not resolvable. Production code revision and
+  consent behavior are therefore **NOT CERTIFIED**.
+- Production has the RIS connection variables, but `RIS_CONSENT_NOTICE_STATE`
+  is absent. The current local BFF would default to `DRAFT`; the remote
+  `origin/main` implementation uses a live RIS catalogue. Which implementation
+  is deployed is not identifiable from the artifact, so the actual notice
+  state is **NOT VERIFIED**.
+- The actual RIS implementation/API specification was **not independently read**
+  because `AGENTS.md` forbids RIS-repository access without a separate explicit
+  mandate. The available `origin/main` jobsearch-side contract evidence
+  describes `GET /v1/partner/me/consents?purpose=application-storage`, a
+  top-level `catalog`, and `GRANTABLE_NOTICE_STATES={APPROVED,ACTIVE}`, but it is
+  not a substitute for direct provider attestation. **RIS CONTRACT: PARTIAL /
+  BOUNDARY-LIMITED.**
+- Preview has only `RIS_API_KEY`; all other RIS connection, allowlist,
+  consent/application flags and VITE flags are missing. The test identity is
+  not confirmed. Preview E2E remains blocked.
+
+### Final reconciliation status
+
+```text
+GIT BASELINE:              DIVERGED (3 local-only / 70 remote-only)
+INTEGRATION PATH:          PREPARED — origin/main + docs-only reapply; 5cee3ac superseded
+PROJECT TARGET:            VERIFIED (mays-job-matcher)
+PRODUCTION EVIDENCE:       NOT MATCHED (empty build commit identity)
+PRODUCTION CODE REVISION:  NOT CERTIFIED
+PRODUCTION CONSENT STATE:  NOT VERIFIED (notice-state variable absent; live RIS not queried)
+RIS API CONTRACT:          PARTIAL / BOUNDARY-LIMITED
+PREVIEW ENV:               BLOCKED
+TEST USER:                 BLOCKED
+BFF SECURITY:              PASS
+BOUNDARY TESTS:            PASS
+REGRESSION:                PASS (1536/5 serialized)
+PREVIEW DEPLOYMENT:        NOT AUTHORIZED
+LIVE E2E:                  NOT EXECUTED
 RIS CHANGES:               NONE
 PUSH:                      NOT AUTHORIZED
 ```
