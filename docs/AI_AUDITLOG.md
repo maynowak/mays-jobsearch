@@ -1,3 +1,15 @@
+2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-BUILD-IDENTITY
+- Typ: Reproduzierbare Build-Identität für CLI-Deployments
+- Status: **LOCAL VERIFIED · NO VERCEL CONFIG CHANGE · NO DEPLOYMENT**
+- Änderung: `buildInfo.ts` akzeptiert die nicht-geheimen Build-Time-Overrides `BUILD_COMMIT_SHA` und `BUILD_BRANCH` vor `VERCEL_GIT_*`/Git/`dev`-Fallbacks; `package.json` wird über `process.cwd()` gelesen, damit Vite/Vitest identisch arbeiten.
+- Doku: `.env.example` und `docs/DEPLOYMENT.md` um Build-Identity-Hinweise und den `vercel deploy --build-env`-Pfad ergänzt (keine Ausführung).
+- Tests: `buildInfo.test.ts` + `appInfo.test.ts` **7/7 PASS**; `npm run build` PASS; keine vollständige Suite-Wiederholung, da nur Build-Identity-Code betroffen ist.
+- Wirkung: Künftige CLI-Deployments können Commit/Branch explizit einbacken; aktuelle Production `2g7ge16s5` bleibt ohne Commit-Zuordnung, bis neu deployed.
+- Keine Vercel-Env-/Secret-/RIS-/AWS-/Cognito-/CloudFront-/Terraform-Änderung, kein Push/Deploy.
+- Offene Freigabe: Deployment mit `BUILD_COMMIT_SHA`/`BUILD_BRANCH` und anschließende Footer-/Deployment-Prüfung.
+- Resume-Punkt: Build-Identity lokal vorbereitet; Preview weiterhin blockiert.
+- Log: `docs/reports/JM-RIS-VERCEL-TEST-ENV-05.md`.
+
 2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-INTEGRATION-CLOSURE
 - Typ: Docs-only Integration/Provider-Code-Nachweis (read-only RIS OpenAPI/Consent)
 - Status: **DOCS INTEGRATED ON INTEGRATION BRANCH · PREVIEW BLOCKED · PRODUCTION EVIDENCE NOT MATCHED · NO PUSH/DEPLOY/LIVE E2E**

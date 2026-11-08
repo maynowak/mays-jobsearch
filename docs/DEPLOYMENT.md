@@ -191,6 +191,25 @@ Activation implication: setting `RIS_CONSENT_NOTICE_VERSION=1.0` while RIS keeps
 
 **Defence in depth status.** RIS wired `CONSENT_NOTICE_STATE_ENFORCED` into Terraform in `81634d8`, but the variable defaults to `false` and is not enabled in any deployed environment. Until it is explicitly enabled, the Jobsearch BFF gate is the only effective notice-approval barrier.
 
+## Build identity for explicit CLI deployments
+
+Vercel CLI deployments do not automatically provide `VERCEL_GIT_COMMIT_SHA`/`VERCEL_GIT_COMMIT_REF`. To make the deployed artifact traceable, set the non-secret build-time overrides `BUILD_COMMIT_SHA` and `BUILD_BRANCH` for the deployment. `buildInfo.ts` precedence is:
+
+1. `BUILD_COMMIT_SHA` / `BUILD_BRANCH`
+2. `VERCEL_GIT_COMMIT_SHA` / `VERCEL_GIT_COMMIT_REF`
+3. local Git fallback (`git rev-parse`)
+4. `dev`
+
+Example (do not run without deployment approval):
+
+```bash
+vercel deploy --scope maymilly \
+  --build-env BUILD_COMMIT_SHA="$(git rev-parse HEAD)" \
+  --build-env BUILD_BRANCH="$(git branch --show-current)"
+```
+
+The footer build SHA must match the deployment commit. These values are public metadata, never secrets.
+
 ## Add an environment variable (CLI)
 
 ```bash

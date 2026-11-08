@@ -20,8 +20,8 @@
 - **Provider notice:** `application-storage` `1.0` is `DRAFT`, `legalApprovalRef=null`; enforcement default `false`; Jobsearch draft ID is not equivalent.
 - **Production mapping:** still not certifiable; production bundle has no commit SHA.
 - **Preview:** still blocked; only `RIS_API_KEY` exists, no partner/issuer/client/allowlist/consent flags.
-- **Tests on integration branch:** RIS BFF/Consent/Routing/Boundary/Config **92/92 PASS**; Build PASS; API syntax PASS.
-- **No code changes** in the integration closure; docs-only commit follows.
+- **Tests on integration branch:** RIS BFF/Consent/Routing/Boundary/Config **92/92 PASS**; build-identity tests **7/7 PASS**; Build PASS; API syntax PASS.
+- **Build identity:** `buildInfo.ts` now accepts non-secret `BUILD_COMMIT_SHA`/`BUILD_BRANCH` overrides before Vercel/Git fallbacks; tested in `buildInfo.test.ts`. This enables reproducible CLI deployment identity without changing Vercel config. No Vercel env was written.
 
 
 ## 0. Continuation 2026-11-08 — current baseline reconciliation
