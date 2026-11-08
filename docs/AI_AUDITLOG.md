@@ -1,3 +1,19 @@
+2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-CONTINUATION
+- Typ: Vercel-/Production-Evidence-/Contract-Readiness (read-only)
+- Status: **PREVIEW BLOCKED · PRODUCTION EVIDENCE NOT MATCHED · GIT DIVERGED · NO MUTATIONS · NO LIVE E2E**
+- Audit-Zeitpunkt: 2026-11-08 (Europe/Berlin)
+- Git-Baseline: lokaler `main` `73aa572`; `origin/main` nach Fetch `c3da077`; Merge-Base `a2225c4`; **2 local-only / 70 remote-only**; 4 untracked Dokumente unangetastet; kein Merge/Rebase/Push.
+- Projekt: `maymilly/mays-job-matcher` über `.vercel/project.json`, `vercel project inspect` und Production-Alias `www.mays-job-matcher.app` bestätigt; separates `maymilly/mays-jobsearch` nicht verlinkt und ohne Env.
+- Production-Evidence: alte `6e7rcjrz0`-Evidence unter aktuellem Projekt nicht auflösbar; aktuelle Production `2g7ge16s5` (Ready, 2026-11-08 17:10 CET) hat Build-Identity `2.2.0 / production / commitSha="" / branch=""`; keine Zuordnung zu Git-HEAD. Historischer Live-Consent-Nachweis vom 2026-11-07 nicht ausreichend.
+- Production-RIS-Env: Application/Consent/Base/Issuer/Client/Partner-Credential/Allowlist/UI-Flags vorhanden; `RIS_CONSENT_NOTICE_STATE` fehlt → Code-Default `DRAFT`, Grants fail-closed. `RIS_API_KEY` aktuell Preview + Development, nicht Production. Keine Werte gelesen.
+- Preview: nur `RIS_API_KEY` vorhanden; Base URL, Partner-Credential, Issuer/Client, Allowlist, Application/Consent-Flags, Notice-State und VITE-Flags fehlen. Preview nicht testbereit.
+- Contract: Jobsearch-Handoffs sind `PROPOSED`; keine offizielle RIS-Partner-OpenAPI/Attestation im Repo. Endpunkte/Auth/Fehlermapping lokal verifiziert, Anbieterbindung/Notice-Freigabe offen.
+- Tests: RIS BFF/Consent/Routing/Boundary/Config **67/67 PASS**; Vollsuite seriell **1536 passed / 5 skipped**; Build PASS; API-Syntax PASS; `git diff --check` PASS.
+- Klassifikation: **PARTIAL / PREVIEW BLOCKED / GIT BASELINE DIVERGED**; keine Vercel-/RIS-/AWS-/Cognito-/CloudFront-/Terraform-Änderung, kein Push/Deploy, keine Secret-Werte.
+- Offene Freigaben: Git-Divergenz klären, Preview-Env setzen, Preview-Key-Zuordnung bestätigen, Testidentität/Allowlist bereitstellen, RIS-Partner/Surface bestätigen, Build-Identity für Production nachweisen, Push/Deploy/E2E separat freigeben.
+- Resume-Punkt: Current baseline reconciled; Preview-E2E blockiert.
+- Log: `docs/reports/JM-RIS-VERCEL-TEST-ENV-05.md` §0.
+
 2026-11-07 · JM-RIS-PRIVACY-RG09-ALIGNMENT-01
 - Typ: Cross-Repository Privacy Alignment/RG-09/P0-Sicherheit
 - Status: **JOBSEARCH SIDE COMPLETE · RIS SIDE BLOCKED BY REPOSITORY BOUNDARY · NO PUSH · NO DEPLOYMENT · NO PRODUCTION CHANGE**
