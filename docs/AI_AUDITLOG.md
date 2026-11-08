@@ -3,7 +3,7 @@
 - Status: **LOCAL VERIFIED · NO VERCEL CONFIG CHANGE · NO DEPLOYMENT**
 - Änderung: `buildInfo.ts` akzeptiert die nicht-geheimen Build-Time-Overrides `BUILD_COMMIT_SHA` und `BUILD_BRANCH` vor `VERCEL_GIT_*`/Git/`dev`-Fallbacks; `package.json` wird über `process.cwd()` gelesen, damit Vite/Vitest identisch arbeiten.
 - Doku: `.env.example` und `docs/DEPLOYMENT.md` um Build-Identity-Hinweise und den `vercel deploy --build-env`-Pfad ergänzt (keine Ausführung).
-- Tests: `buildInfo.test.ts` + `appInfo.test.ts` **7/7 PASS**; `npm run build` PASS; keine vollständige Suite-Wiederholung, da nur Build-Identity-Code betroffen ist.
+- Tests: `buildInfo.test.ts` + `appInfo.test.ts` **7/7 PASS**; `npm run build` PASS; Vollsuite seriell **1624 passed / 5 skipped**.
 - Wirkung: Künftige CLI-Deployments können Commit/Branch explizit einbacken; aktuelle Production `2g7ge16s5` bleibt ohne Commit-Zuordnung, bis neu deployed.
 - Keine Vercel-Env-/Secret-/RIS-/AWS-/Cognito-/CloudFront-/Terraform-Änderung, kein Push/Deploy.
 - Offene Freigabe: Deployment mit `BUILD_COMMIT_SHA`/`BUILD_BRANCH` und anschließende Footer-/Deployment-Prüfung.
