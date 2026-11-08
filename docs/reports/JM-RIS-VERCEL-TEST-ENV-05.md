@@ -22,6 +22,7 @@
 - **Preview:** still blocked; only `RIS_API_KEY` exists, no partner/issuer/client/allowlist/consent flags.
 - **Tests on integration branch:** RIS BFF/Consent/Routing/Boundary/Config **92/92 PASS**; build-identity tests **7/7 PASS**; Build PASS; API syntax PASS.
 - **Build identity:** `buildInfo.ts` now accepts non-secret `BUILD_COMMIT_SHA`/`BUILD_BRANCH` overrides before Vercel/Git fallbacks; tested in `buildInfo.test.ts`. This enables reproducible CLI deployment identity without changing Vercel config. No Vercel env was written.
+- **Commits:** `73073df` (docs integration), `a54a6ca` (build identity); this report commit follows.
 
 
 ## 0. Continuation 2026-11-08 — current baseline reconciliation
