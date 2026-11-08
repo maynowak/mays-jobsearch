@@ -1,3 +1,18 @@
+2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-PRODUCTION-DEPLOY
+- Typ: Production-Deployment/Build-Identity/Browser-Smoke
+- Status: **PRODUCTION DEPLOYED · BUILD IDENTITY VERIFIED · PUBLIC BROWSER SMOKE PASS · PREVIEW/E2E BLOCKED**
+- Deployment: `dpl_6DiPJxotbPSC8K5u8C8ZYkizTYdA`, URL `https://mays-job-matcher-g997tkrur-maymilly.vercel.app`, Alias `https://www.mays-job-matcher.app`, Ready, Production.
+- Source: Integrationsbranch `feature/jm-ris-vercel-test-env-05-integration` @ `e5716f1`; Deployment aus temporärem Git-Archive ohne die 4 untracked Dokumente. Kein Push/Merge.
+- Build Identity: `Version 2.2.0 · production · feature/jm-ris-vercel-test-env-05-integration · e5716f1`; Footer == Deployment-Commit. `BUILD_COMMIT_SHA`/`BUILD_BRANCH` wurden als Build-Env übergeben; keine Vercel-Env-/Secret-Mutation.
+- Browser Smoke (Playwright, öffentlich, ohne Login): `/`, `/datenschutz`, `/impressum` HTTP 200, keine Console-Errors. Authentifizierter Consent-/Application-Test **NOT EXECUTED** (keine synthetische Testidentität bereitgestellt).
+- Production-RIS-Env vorhanden; `RIS_CONSENT_NOTICE_STATE` fehlt weiterhin. RIS Provider-Code: Notice `1.0` DRAFT, `legalApprovalRef=null`, Enforcement default false; Live-Partnerbindung/Notice-State nicht verifiziert.
+- Preview: nur `RIS_API_KEY`; übrige RIS-/VITE-Variablen fehlen; Testidentität fehlt. Preview/E2E blockiert.
+- Tests: RIS-Suiten 92/92 PASS; Build-Identity/AppInfo 7/7 PASS; Vollsuite 1624/5 PASS; Build PASS; API-Syntax PASS.
+- Keine RIS-/AWS-/Cognito-/CloudFront-/Terraform-Änderung, kein Secret-Write, keine echten Bewerberdaten.
+- Offene Freigaben: Preview-Env/Testidentität, RIS-Partner-/Notice-Attestation, authentifizierter E2E, Push/Merge separat.
+- Resume-Punkt: Production live; manueller Browser-Test durch Betreiber.
+- Log: `docs/reports/JM-RIS-VERCEL-TEST-ENV-05.md`.
+
 2026-11-08 · JM-RIS-VERCEL-TEST-ENV-05-BUILD-IDENTITY
 - Typ: Reproduzierbare Build-Identität für CLI-Deployments
 - Status: **LOCAL VERIFIED · NO VERCEL CONFIG CHANGE · NO DEPLOYMENT**

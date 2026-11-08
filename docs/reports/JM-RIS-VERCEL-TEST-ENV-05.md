@@ -3,7 +3,7 @@
 **Art:** Read-only Vercel-/BFF-/Contract-Readiness
 **Datum:** 2026-11-06
 **Repository:** `Mays-Jobsearch`
-**Status:** **INTEGRATION CLOSURE 2026-11-08 — DOCS INTEGRATED ON NEW BRANCH · PREVIEW BLOCKED · PRODUCTION EVIDENCE NOT MATCHED · RIS CONTRACT PARTIAL · NO PUSH/DEPLOY/LIVE E2E**
+**Status:** **PRODUCTION DEPLOYED & BUILD IDENTITY VERIFIED 2026-11-08 — PREVIEW/E2E STILL BLOCKED · RIS CONTRACT PARTIAL · NO PUSH/MERGE**
 
 ---
 
@@ -18,8 +18,9 @@
 - **Not applied:** `5cee3ac` (env-state gate), because `origin/main` already contains the newer live-catalogue gate (`324ad18` + `b8074a0`).
 - **Provider evidence:** `JM-RIS-VERCEL-TEST-ENV-05-RIS-PROVIDER-EVIDENCE.md`; RIS `fdc6fc9` OpenAPI covers ApplicationV1, but consent endpoints are absent from OpenAPI and live in the separate consent contract/code.
 - **Provider notice:** `application-storage` `1.0` is `DRAFT`, `legalApprovalRef=null`; enforcement default `false`; Jobsearch draft ID is not equivalent.
-- **Production mapping:** still not certifiable; production bundle has no commit SHA.
-- **Preview:** still blocked; only `RIS_API_KEY` exists, no partner/issuer/client/allowlist/consent flags.
+- **Production deployment 2026-11-08:** `dpl_6DiPJxotbPSC8K5u8C8ZYkizTYdA`, URL `mays-job-matcher-g997tkrur-maymilly.vercel.app`, alias `www.mays-job-matcher.app`; footer identity `Version 2.2.0 · production · feature/jm-ris-vercel-test-env-05-integration · e5716f1`. Build commit mapping now **VERIFIED** for this deployment. Deployment was from the integration branch (no push/merge).
+- **Preview:** still blocked; only `RIS_API_KEY` exists, no partner/issuer/client/allowlist/consent flags. Production deployment used existing Production env; no env write.
+- **Browser smoke:** public Playwright checks PASS for `/`, `/datenschutz`, `/impressum` (HTTP 200, no console errors); authenticated consent/login test not performed because no synthetic test identity was provided.
 - **Tests on integration branch:** RIS BFF/Consent/Routing/Boundary/Config **92/92 PASS**; build-identity tests **7/7 PASS**; full suite seriell **1624 passed / 5 skipped**; Build PASS; API syntax PASS.
 - **Build identity:** `buildInfo.ts` now accepts non-secret `BUILD_COMMIT_SHA`/`BUILD_BRANCH` overrides before Vercel/Git fallbacks; tested in `buildInfo.test.ts`. This enables reproducible CLI deployment identity without changing Vercel config. No Vercel env was written.
 - **Commits:** `73073df` (docs integration), `a54a6ca` (build identity); this report commit follows.
@@ -55,14 +56,15 @@ variables. **PROJECT TARGET: VERIFIED (mays-job-matcher).**
 | Evidence | Current finding |
 |---|---|
 | Previously recorded production deployment `6e7rcjrz0` | Not resolvable under the current project via `vercel inspect`; treat as historical/stale |
-| Current production deployment | `mays-job-matcher-2g7ge16s5-maymilly.vercel.app`, Ready, created 2026-11-08 17:10 CET, aliases include `www.mays-job-matcher.app` |
-| Current production bundle identity | `version=2.2.0`, `env=production`, `commitSha=""`, `branch=""` |
-| Production/Git match | **NOT VERIFIED** — the deployed bundle contains no commit SHA; current Git HEAD cannot be tied to the production artifact |
-| Existing live-consent evidence | Historical 2026-11-07 evidence; not sufficient to certify the current production deployment or current Git state |
+| Previous production deployment `2g7ge16s5` | Superseded by the 2026-11-08 deployment; its bundle had empty `commitSha`/`branch` |
+| Current production deployment | `dpl_6DiPJxotbPSC8K5u8C8ZYkizTYdA` / `mays-job-matcher-g997tkrur-maymilly.vercel.app`, Ready, alias `www.mays-job-matcher.app` |
+| Current production bundle identity | `version=2.2.0`, `env=production`, `commitSha=e5716f1`, `branch=feature/jm-ris-vercel-test-env-05-integration` |
+| Production/Git match | **VERIFIED for this deployment** — footer build SHA `e5716f1` equals the deployment source commit |
+| Existing live-consent evidence | Historical 2026-11-07 evidence; still not a substitute for an authenticated consent E2E |
 
-The empty production build identity is consistent with an explicit CLI
-deployment without Vercel Git metadata. It is an audit traceability gap,
-not proof that the deployment is invalid.
+The previous empty production build identity was an audit traceability gap.
+The 2026-11-08 deployment closes it by passing `BUILD_COMMIT_SHA`/`BUILD_BRANCH`
+at build time; no Vercel env or secret was changed.
 
 ### Current Production RIS configuration (names/targets only)
 
@@ -144,7 +146,7 @@ No tests were disabled or timeouts raised.
 ```text
 GIT BASELINE:              DIVERGED (2 local-only / 70 remote-only)
 PROJECT TARGET:            VERIFIED (mays-job-matcher)
-PRODUCTION EVIDENCE:       NOT MATCHED (empty build commit identity)
+PRODUCTION EVIDENCE:       VERIFIED for deployment dpl_6DiPJxotbPSC8K5u8C8ZYkizTYdA / e5716f1
 PRODUCTION RIS CONFIG:     PRESENT / VALUES NOT READ
 PREVIEW ENV:               BLOCKED
 RIS API CONTRACT:          PARTIAL (provider documentation gap)
@@ -219,7 +221,7 @@ diverged local main.
 GIT BASELINE:              DIVERGED (3 local-only / 70 remote-only)
 INTEGRATION PATH:          PREPARED — origin/main + docs-only reapply; 5cee3ac superseded
 PROJECT TARGET:            VERIFIED (mays-job-matcher)
-PRODUCTION EVIDENCE:       NOT MATCHED (empty build commit identity)
+PRODUCTION EVIDENCE:       VERIFIED for deployment dpl_6DiPJxotbPSC8K5u8C8ZYkizTYdA / e5716f1
 PRODUCTION CODE REVISION:  NOT CERTIFIED
 PRODUCTION CONSENT STATE:  NOT VERIFIED (notice-state variable absent; live RIS not queried)
 RIS API CONTRACT:          PARTIAL / BOUNDARY-LIMITED
