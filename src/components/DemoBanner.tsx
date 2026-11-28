@@ -40,12 +40,23 @@ export function DemoBanner(): React.ReactNode | null {
 
   // Zustand über Reload/Routing hinweg persistente Speicherung
   useEffect(() => {
-    localStorage.setItem("tour-01a-banner-expanded", JSON.stringify(expanded));
+    try {
+      localStorage.setItem("tour-01a-banner-expanded", JSON.stringify(expanded));
+    } catch {
+      /* noop - localStorage full or unavailable */
+    }
   }, [expanded]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("tour-01a-banner-expanded");
-    if (saved !== null) setExpanded(JSON.parse(saved));
+    try {
+      const saved = localStorage.getItem("tour-01a-banner-expanded");
+      if (saved !== null) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed === "boolean") setExpanded(parsed);
+      }
+    } catch {
+      /* invalid localStorage value - fall back to default expanded state */
+    }
   }, []);
 
   // Demo-Ausstieg
@@ -77,43 +88,61 @@ export function DemoBanner(): React.ReactNode | null {
         background: bgColor,
         color: "white",
         margin: "0.5rem",
+        maxWidth: "25rem",
+        width: "100%",
+        maxHeight: "min(30vh, 15rem)",
         padding: expanded ? "0.75rem 1rem" : "0.35rem",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
         boxShadow: glassEffect,
         borderRadius: "0.5rem",
+        overflow: "hidden",
       }}
     >
       <span style={{ flex: 1, marginRight: "0.5rem" }}>
-        {expanded ? demoModeText : "● DEMO [" + lang[0].toUpperCase() + lang.slice(1) + "]"}
+        {expanded
+          ? `${demoModeText} | Beispieldaten | Demo beenden [−]`
+          : `● DEMO [${lang[0].toUpperCase() + lang.slice(1)}]`}
       </span>
 
       {/* Kollabierbarer Bereich */}
       {expanded ? (
-        <div
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded="true"
+          aria-label="Banner einklappen"
           style={{
             flex: "0 0 auto",
             marginLeft: "0.5rem",
             cursor: "pointer",
+            background: "none",
+            border: "none",
+            color: "rgba(255, 255, 255, 0.7)",
+            fontStyle: "italic",
+            padding: 0,
           }}
-          onClick={() => setExpanded(!expanded)}
         >
-          <span>−</span>
-          <span style={{ marginLeft: "0.5rem", color: "rgba(255, 255, 255, 0.7)", fontStyle: "italic" }}>Beispieldaten</span>
-        </div>
+          −
+        </button>
       ) : (
-        <span
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded="false"
+          aria-label="Banner ausklappen"
           style={{
             flex: "0 0 1.2rem",
             marginLeft: "0.5rem",
-            fontSize: "1.2rem",
             cursor: "pointer",
+            background: "none",
+            border: "none",
+            fontSize: "1.2rem",
           }}
-          onClick={() => setExpanded(!expanded)}
         >
           {expanded ? "−" : "+"}
-        </span>
+        </button>
       )}
 
       {/* Exit-Button */}
