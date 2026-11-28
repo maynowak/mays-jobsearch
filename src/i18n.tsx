@@ -828,7 +828,7 @@ const en: Dict = {
   "dashboard.authStatus": "Authenticated",
   "dashboard.demoMode": "Demo mode",
   "tour.01a.banner.expanded": "DEMO-MODUS",
-  "tour.01a.banner.collapsed": "DEMO [kollabiert]",
+  "tour.01a.banner.collapsed": "DEMO [+]",
   "demo.exitLabel": "Exit",
   "dashboard.active": "Active",
   "dashboard.modality": "Modality",

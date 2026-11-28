@@ -16,7 +16,7 @@ import { useLang } from "../i18n";
  * - Excludes authentifizierte Benutzer und Startseite.
  */
 export function DemoBanner(): React.ReactNode | null {
-  const { t, lang } = useLang();
+  const { t } = useLang();
 
   // Demo-Modus aus lokaler Speicherung lesen
   const demoMode = typeof window !== "undefined" && localStorage.getItem("mj-demo-mode-open") === "true";
@@ -88,7 +88,7 @@ export function DemoBanner(): React.ReactNode | null {
         background: bgColor,
         color: "white",
         margin: "0.5rem",
-        maxWidth: "25rem",
+        maxWidth: expanded ? "25rem" : "max(12rem, 20vw)",
         width: "100%",
         maxHeight: "min(30vh, 15rem)",
         padding: expanded ? "0.75rem 1rem" : "0.35rem",
@@ -103,7 +103,7 @@ export function DemoBanner(): React.ReactNode | null {
       <span style={{ flex: 1, marginRight: "0.5rem" }}>
         {expanded
           ? `${demoModeText} | Beispieldaten | Demo beenden [−]`
-          : `● DEMO [${lang[0].toUpperCase() + lang.slice(1)}]`}
+          : `● ${t("tour.01a.banner.collapsed")}`}
       </span>
 
       {/* Kollabierbarer Bereich */}

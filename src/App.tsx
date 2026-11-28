@@ -4599,7 +4599,7 @@ const isSearch = window.location.pathname === "/search";
           />
         </main>
         {cvProcessingUI}
-        {isProfile && <DemoBanner />}
+        {(isProfile || isSearch) && <DemoBanner />}
         {cvBuilderUi}
         {letterModalNode}
         <Footer />
