@@ -17,8 +17,8 @@ import { useLang } from "../i18n";
 export function DemoBanner() {
   const { t } = useLang();
 
+  // Demo-Modus aus lokaler Speicherung lesen
   const demoMode = typeof window !== "undefined" && window.localStorage.getItem("mj-demo-mode-open") === "true";
-  if (!demoMode) return null;
 
   // Bestimme die Route: Demo erscheint auf /profil ODER /search, NICHT auf /
   const isProfileRoute = typeof window !== "undefined" && window.location.pathname === "/profil";
@@ -33,7 +33,7 @@ export function DemoBanner() {
   // Demo-Banner nur auf erlaubten Routen und bei anonymem User zeigen
   if (!isDemoRoute || isHomeRoute || isAuthenticated) return null;
 
-  // Einklappzustand direkt aus localStorage lesen (lazy Initialisierung)
+  // State für Einklappzustand (lazy Initialisierung aus localStorage)
   const [expanded, setExpanded] = useState(() => {
     try {
       const saved = localStorage.getItem("tour-01a-banner-expanded");
@@ -47,7 +47,7 @@ export function DemoBanner() {
     return true; // default: expanded
   });
 
-  // persistentere Speicherung beim Ändern (ohne den Initialisierungs-Effekt zu überschreiben)
+  // Zustands-speicherung und Reload-Erhalt
   useEffect(() => {
     try {
       localStorage.setItem("tour-01a-banner-expanded", JSON.stringify(expanded));
@@ -62,7 +62,7 @@ export function DemoBanner() {
     window.location.replace("/");
   };
 
-  // Texte über t()-Funktion holen
+  // Texte aus messages holen
   const demoModeKey = expanded ? "tour.01a.banner.expanded" : "tour.01a.banner.collapsed";
   const exitKey = "demo.exitLabel";
   const demoModeText = t(demoModeKey) || "DEMO-MODUS";
