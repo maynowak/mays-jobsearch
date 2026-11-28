@@ -827,6 +827,9 @@ const en: Dict = {
   "dashboard.accountStatus": "Account status",
   "dashboard.authStatus": "Authenticated",
   "dashboard.demoMode": "Demo mode",
+  "tour.01a.banner.expanded": "DEMO-MODUS",
+  "tour.01a.banner.collapsed": "DEMO [kollabiert]",
+  "demo.exitLabel": "Exit",
   "dashboard.active": "Active",
   "dashboard.modality": "Modality",
   "dashboard.online": "Online",
@@ -3851,6 +3854,9 @@ const de: Dict = {
   "accountErasure.signOut": "Bitte melde dich ab und erneut an, um den Kontostatus zu prüfen.",
   "privacyStorage.actions.unavailable": "Diese Bedienelemente sind vorbereitet, aber erst mit einem verifizierten Consent-Backend aktiv.",
   "privacyStorage.openSettings": "Datenschutz & Speicherung ansehen",
+  "tour.01a.banner.expanded": "DEMO-MODUS",
+  "tour.01a.banner.collapsed": "DEMO [kollabiert]",
+  "demo.exitLabel": "Exit",
 };
 
 const translations: Record<Lang, Dict> = { en, de };

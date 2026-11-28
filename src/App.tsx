@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { DemoBanner } from "./components/DemoBanner";
 import { createPortal } from "react-dom";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "./lib/scrollLock";
 import { applyRouteSeoHead } from "./lib/seoHead";
@@ -224,6 +225,7 @@ export default function App() {
   })();
   const isAuthCallback = window.location.pathname === "/auth/callback";
   const isProfile = window.location.pathname === "/profil";
+const isSearch = window.location.pathname === "/search";
   const isDevDashboard = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/dashboard";
   const isDevUiComponents = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/ui-components";
   const isDevDashboardV2 = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/dashboard-v2";
@@ -4576,7 +4578,7 @@ export default function App() {
     );
   }
 
-  if (isProfile) {
+  if (isProfile || isSearch) {
     return (
       <ErrorBoundary
         title={t("error.boundaryTitle")}
@@ -4597,6 +4599,7 @@ export default function App() {
           />
         </main>
         {cvProcessingUI}
+        {isProfile && <DemoBanner />}
         {cvBuilderUi}
         {letterModalNode}
         <Footer />
