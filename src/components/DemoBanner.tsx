@@ -15,9 +15,10 @@ import { useLang } from "../i18n";
  * - Excludes authentifizierte Benutzer und Startseite.
  */
 export function DemoBanner() {
+  // ⚡ Alle React-Hooks DIESE Reihenfolge vor allen Returns (Rules of Hooks)
   const { t } = useLang();
 
-  // Demo-Modus aus lokaler Speicherung lesen
+  // Demo-Modus aus lokaler Speicherung lesen (vor alle Returns)
   const demoMode = typeof window !== "undefined" && window.localStorage.getItem("mj-demo-mode-open") === "true";
 
   // Bestimme die Route: Demo erscheint auf /profil ODER /search, NICHT auf /
@@ -30,10 +31,8 @@ export function DemoBanner() {
   const isAuthenticated =
     typeof window !== "undefined" && localStorage.getItem("mj-auth-token") !== null;
 
-  // Demo-Banner nur auf erlaubten Routen und bei anonymem User zeigen
-  if (!isDemoRoute || isHomeRoute || isAuthenticated) return null;
-
   // State für Einklappzustand (lazy Initialisierung aus localStorage)
+  // Hooks stehen vor allen Returns – React Rules of Hooks konform
   const [expanded, setExpanded] = useState(() => {
     try {
       const saved = localStorage.getItem("tour-01a-banner-expanded");
@@ -55,6 +54,10 @@ export function DemoBanner() {
       /* noop */
     }
   }, [expanded]);
+
+  // Early Returns auf Top-Ebene – alle Hooks davor garantiert ausgeführt
+  if (!demoMode) return null;
+  if (!isDemoRoute || isHomeRoute || isAuthenticated) return null;
 
   // Demo-Ausstieg
   const handleExit = () => {
