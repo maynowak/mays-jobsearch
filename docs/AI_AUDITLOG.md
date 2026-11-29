@@ -1,7 +1,7 @@
 2026-11-29 · JM-CV-MOBILE-UPLOAD-01 — MOBILE CV-PDF-UPLOAD REPARIERT
 - Typ: Bugfix, mobile Dateiauswahl/PDF-Validierung, persistenter Upload, i18n-Fehlermeldung, E2E-Regression
 - Status: **VERIFIED** (Branch gepusht; kein Main-Merge, kein Deployment)
-- Branch: `feature/jm-cv-mobile-upload-01`; Basis `origin/main` `c9f3cf9`; HEAD/Remote `7ba58b5`; Commits `8802914`, `8c2a7c6`, `f1cf2f4`, `7ba58b5`; jeder Schritt einzeln gepusht.
+- Branch: `feature/jm-cv-mobile-upload-01`; Basis `origin/main` `c9f3cf9`; Implementierungs-HEAD `7ba58b5`; Doku-Nachtrag `0089623`; Commits `8802914`, `8c2a7c6`, `f1cf2f4`, `7ba58b5`, `0089623`; jeder Schritt einzeln gepusht.
 - Ursache: `isPdfFile()` lehnte Android-`application/octet-stream` und iOS-leere MIME-Typen trotz `.pdf`-Endung ab; `uploadCvBytes()` übernahm den Filepicker-MIME in den signierten PDF-PUT. Beides ist vor dem Fix als rot reproduziert (3 FAIL/9 PASS Validierung, 1 FAIL/3 PASS Storage).
 - Fix: Explizite PDF-MIME-Typen genügen auch ohne Endung; generische Binärtypen weiterhin nur mit `.pdf`; andere MIME-Typen bleiben hart abgelehnt; 0-Byte/10-MB unverändert. Persistenter PUT sendet immer `Content-Type: application/pdf`. DE/EN-Hinweis nennt Dateien-App und 10 MB. PDF-only und DOCX-Scope unverändert.
 - Workflow geprüft: Auswahl → `validateCvFile` → `App.handleCvUploadStart` → Consent-Gate → Anonymisierung/Modellwahl → `extractPdfText(doc.file)` → `createCvDocument`/`requestCvUpload`/`uploadCvBytes`/`completeCvUpload` → Liste mit `limit=50` (`cvStorageApi.ts:125`, Test `usePersistentCvStorage.test.tsx:117`); kein `limit=100`-GET.

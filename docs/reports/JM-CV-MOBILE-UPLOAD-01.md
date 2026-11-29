@@ -5,7 +5,7 @@
 - Datum: 2026-11-29
 - Branch: `feature/jm-cv-mobile-upload-01`
 - Basis: `origin/main` `c9f3cf97abd7f8740191d27b558fb527deaa1cb3`
-- Feature-HEAD / Remote: `7ba58b5526b16a7e8f71f3651d0a99138dbfe4d4`
+- Implementierungs-HEAD: `7ba58b5526b16a7e8f71f3651d0a99138dbfe4d4` (Doku-Nachtrag `008962359009e83cbefc4940c13da02de27236c5`)
 - Kein Main-Merge, kein Force-Push, kein Deployment, keine Consent-/RIS-/AWS-/Produktivinfrastruktur-Änderung.
 
 ## Auftrag
