@@ -163,7 +163,11 @@ export async function uploadCvBytes(ticket: CvUploadTicket, file: File): Promise
     method: "PUT",
     headers: {
       ...ticket.requiredHeaders,
-      "Content-Type": file.type || "application/pdf",
+      // JM-CV-MOBILE-UPLOAD-01: Der PDF-only-Upload darf nicht den MIME-Typ
+      // des Filepickers übernehmen. Mobile Provider melden häufig
+      // `application/octet-stream` oder gar keinen Typ; das passe nicht zur
+      // signierten PDF-Upload-Ticket und kann den PUT fehlschlagen lassen.
+      "Content-Type": "application/pdf",
     },
     body: file,
   });
