@@ -67,9 +67,11 @@ export function DemoBanner() {
 
   // Texte aus messages holen
   const demoModeKey = expanded ? "tour.01a.banner.expanded" : "tour.01a.banner.collapsed";
-  const exitKey = "demo.exitLabel";
-  const demoModeText = t(demoModeKey) || "DEMO-MODUS";
-  const exitLabel = t(exitKey) || "Exit";
+  const demoModeText = t(demoModeKey);
+  // Eigene, eindeutige Bezeichnung: der Dashboard-Exit heißt bereits
+  // "Demo beenden" und muss per Rolle/Name eindeutig adressierbar bleiben.
+  const exitLabel = t("tour.01a.banner.exit");
+  const toggleLabel = t(expanded ? "tour.01a.banner.collapse" : "tour.01a.banner.expand");
 
   // Farben: Aurora-Glass
   const bgColor = "rgba(0, 150, 200, 0.95)";
@@ -78,7 +80,7 @@ export function DemoBanner() {
   return (
     <div
       className="demo-banner"
-      aria-label={exitLabel}
+      aria-label={t("tour.01a.banner.collapsed")}
       role="banner"
       style={{
         position: "fixed",
@@ -110,7 +112,7 @@ export function DemoBanner() {
       <button
         onClick={() => setExpanded(!expanded)}
         aria-expanded={expanded}
-        aria-label={expanded ? t("banner einklappen") : t("banner ausklappen")}
+        aria-label={toggleLabel}
         style={{
           flex: "0 0 auto",
           marginLeft: "0.5rem",
