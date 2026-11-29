@@ -138,7 +138,7 @@ bearbeitet, unterdrückt oder gefiltert.
 | `npx vitest run tests/integration/ip-quota-parallel.test.mjs` | 6 PASS (isoliert; transient Docker-Race im ersten Gesamtlauf) |
 | `npx tsc -b` | PASS |
 | `npm run build` | PASS (nur bekannte Chunk-Size-/Dynamic-Import-Warnungen) |
-| CodeQL Branch-Run | siehe Auditlog-Nachtrag (Run-ID nach Push) |
+| CodeQL Branch-Run | `46293826538` `success` auf `70c96e8` (Analyse `2272456550`, Kategorie `/language:javascript-typescript`), 0 offene Branch-Alerts |
 | CodeQL Main-Runs | `46280903732`, `46282048883` success; danach Legacy-Migration oben |
 
 Der erste Vollsuite-Lauf hatte einen transienten Fehler im Docker-abhängigen
@@ -150,7 +150,9 @@ stand in keinem Zusammenhang mit den hier geprüften Fundorten.
 
 - **Feature-Branch** `feature/jm-sec-codeql-main-remediation-01`: 0 offene Alerts
   unter der aktiven Kategorie `/language:javascript-typescript`; keine
-  Legacy-Instanzen, da der Branch von `main`@`66cf5b3` abstammt.
+  Legacy-Instanzen, da der Branch von `main`@`66cf5b3` abstammt. Der
+  `workflow_dispatch`-Lauf `46293826538` auf `70c96e8` war `success`
+  (Analyse `2272456550` vom `2026-11-29T18:15:04Z`, 0 Findings).
 - **`main`**: vor der Migration 21 Legacy-Instanzen, danach 0 offene Alerts.
   Die Schließung erfolgte ausschließlich durch echte Analyse-Uploads auf
   `main`@`66cf5b3`, nicht durch Dismissal und nicht durch einen Main-Code-Push.
