@@ -1299,8 +1299,64 @@
   }
 
   .lp2-cta-row {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Demo-Button erhält das gleiche styling wie die anderen CTAs:
+     inline-flex, Min-Höhe, Padding, abgerundete Ecken, Fokus-Visible. */
+  .lp2-cta-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.72rem 1.7rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* Hover nur auf echten Zeigegeräten (Touch-Geräte bekommen keinen hängenden Hover) */
+  @media (hover: hover) and (pointer: fine) {
+    .lp2-cta-demo:hover {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: rgba(165, 243, 252, 0.92);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 10px 30px rgba(34, 211, 238, 0.42),
+        0 2px 10px rgba(8, 30, 60, 0.22);
+    }
+  }
+
+  /* Fokus-Visible für Tastaturbedienung */
+  .lp2-cta-demo:focus-visible {
+    outline: 2px solid #a5f3fc;
+    outline-offset: 2px;
+  }
+
+  /* Auf kleinen Bildschirmen (max-width: 768px) CTAs untereinander statt nebeneinander */
+  @media (max-width: 768px) {
+    .lp2-cta-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .lp2-cta-primary,
+    .lp2-cta-secondary,
+    .lp2-cta-demo {
+      width: 100%;
+    }
   }
 
   .lp2-cta-primary,
