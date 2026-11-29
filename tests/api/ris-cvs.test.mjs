@@ -21,7 +21,10 @@ function token(overrides = {}) {
   const header = b64u(JSON.stringify({ alg: "RS256", kid: "test-key", typ: "JWT" }));
   const payload = b64u(JSON.stringify({
     iss: ISSUER, client_id: CLIENT, token_use: "access", sub: "user-1",
-    exp: Math.floor(Date.now() / 1000) + 300, ...overrides,
+    // Feste, weit in der Zukunft liegende Expiration: der Token wird für
+    // Request und Assertion separat erzeugt; Date.now() konnte beim
+    // Sekundenwechsel zu unterschiedlichen Tokens führen.
+    exp: 4102444800, ...overrides,
   }));
   const signature = cryptoSign("RSA-SHA256", Buffer.from(`${header}.${payload}`), privateKey)
     .toString("base64url");

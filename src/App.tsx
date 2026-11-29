@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { DemoBanner } from "./components/DemoBanner";
 import { createPortal } from "react-dom";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "./lib/scrollLock";
 import { applyRouteSeoHead } from "./lib/seoHead";
@@ -225,6 +226,7 @@ export default function App() {
   const isAuthCallback = window.location.pathname === "/auth/callback";
   const isProfile = window.location.pathname === "/profil";
   const isDevDashboard = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/dashboard";
+const isSearch = window.location.pathname === "/search";
   const isDevUiComponents = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/ui-components";
   const isDevDashboardV2 = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/dashboard-v2";
   const isDevDashboardV2Auth = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/dashboard-v2-auth";
@@ -4621,6 +4623,7 @@ export default function App() {
         <main className="container legal-main layout-dashboard layout-profile-command">
           <ProfileParticles />
           {profileDashboard}
+          <DemoBanner />
         </main>
         {cvProcessingUI}
         {cvBuilderUi}
@@ -4831,6 +4834,9 @@ export default function App() {
             />
           )}
           {cvBuilderUi}
+          {/* TOUR-01A: globaler Demo-Hinweis auch auf /search, ohne die
+              Suchroute durch die Profilansicht zu ersetzen. */}
+          {isSearch && <DemoBanner />}
           <Footer />
           {/* SEARCH-WORLD-09: Halbrundes Podium als letzter visueller Abschluss.
               Das BESTEHENDE Boden-Element wird hier weiterverwendet und nur

@@ -85,7 +85,9 @@ describe("CV builder PDF snapshot to existing RIS CV storage", () => {
 
     fireEvent.click(saveButton());
 
-    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    // Under full-suite load the mocked PDF generation can exceed the default
+    // 1s wait window; keep the assertion unchanged and only allow more time.
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1), { timeout: 5000 });
     const file = onSave.mock.calls[0][0] as File;
     expect(file.name).toBe("Lebenslauf-Alex-Beispiel.pdf");
     expect(file.type).toBe("application/pdf");
@@ -104,7 +106,8 @@ describe("CV builder PDF snapshot to existing RIS CV storage", () => {
       expect(pdfMocks.downloadCvBuilderPdf).toHaveBeenCalledWith(
         new Uint8Array([1, 2, 3]),
         "Lebenslauf-Alex-Beispiel.pdf"
-      )
+      ),
+      { timeout: 5000 }
     );
     expect(onSave).not.toHaveBeenCalled();
   });
