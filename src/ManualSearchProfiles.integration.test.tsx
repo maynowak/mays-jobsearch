@@ -153,7 +153,10 @@ describe("MAYS-SEARCH-PROFILE-MANUAL-01: Dashboard und Suchintegration", () => {
     expect(analyzeATS).not.toHaveBeenCalled();
     expect(fetchMatches).not.toHaveBeenCalled();
     expect(fetchJobs).not.toHaveBeenCalled();
-  });
+    // This integration case is close to the default 5s test timeout even in
+    // isolation (~4.4s); allow headroom under parallel CI load. Assertions
+    // are unchanged.
+  }, 20000);
 
   it("hands the profile to the existing search path with exactly one /api/jobs request", async () => {
     const { fetchJobs, fetchMatches, createProfile, analyzeATS } = await import("./api");
