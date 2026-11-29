@@ -271,7 +271,9 @@ export default function LandingPage2(): React.ReactElement {
               {t.learnMore}
             </a>
             <button className="lp2-cta-demo" aria-label={t.demoButtonLabel} onClick={() => {
-              window.localStorage.setItem('mj-demo-mode-open', 'true');}
+              window.localStorage.setItem('mj-demo-mode-open', 'true');
+              window.location.href = '/profil';
+            }}>
               ▶{t.demoButtonLabel}
             </button>
           </div>
