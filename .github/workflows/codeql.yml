@@ -9,6 +9,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - "tsconfig*.json"
+      - "docs/**"
       - ".github/workflows/codeql.yml"
   pull_request:
     branches: [main]
@@ -18,6 +19,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - "tsconfig*.json"
+      - "docs/**"
       - ".github/workflows/codeql.yml"
   schedule:
     - cron: "0 6 * * 1"
