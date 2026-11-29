@@ -1,12 +1,13 @@
 2026-11-29 · JM-CV-MOBILE-UPLOAD-01 — MOBILE CV-PDF-UPLOAD REPARIERT
 - Typ: Bugfix, mobile Dateiauswahl/PDF-Validierung, persistenter Upload, i18n-Fehlermeldung, E2E-Regression
-- Status: **VERIFIED** (Branch gepusht; kein Main-Merge, kein Deployment)
+- Status: **VERIFIED & MERGED** (kontrolliert auf `origin/main`; kein Deployment)
 - Branch: `feature/jm-cv-mobile-upload-01`; Basis `origin/main` `c9f3cf9`; Implementierungs-HEAD `7ba58b5`; Doku-Nachtrag `0089623`; Commits `8802914`, `8c2a7c6`, `f1cf2f4`, `7ba58b5`, `0089623`; jeder Schritt einzeln gepusht.
+- Merge: PR [#85](https://github.com/maynowak/mays-jobsearch/pull/85) `MERGED` am `2026-11-29T15:53:12Z` durch `maynowak`; Merge-Commit `73c5f3b1dd5bdb18e87488ff53f51dc25e472ae1`, Eltern `c9f3cf97abd7f8740191d27b558fb527deaa1cb3` + `8c1a022086ea058016c6fc9bfb68b55bef64fe6a`; `gh pr merge --merge --match-head-commit`; PR-Checks grün (CodeQL `46280598001`, Vercel Preview/Deployments); kein Force-Push, kein Branch-Löschen.
 - Ursache: `isPdfFile()` lehnte Android-`application/octet-stream` und iOS-leere MIME-Typen trotz `.pdf`-Endung ab; `uploadCvBytes()` übernahm den Filepicker-MIME in den signierten PDF-PUT. Beides ist vor dem Fix als rot reproduziert (3 FAIL/9 PASS Validierung, 1 FAIL/3 PASS Storage).
 - Fix: Explizite PDF-MIME-Typen genügen auch ohne Endung; generische Binärtypen weiterhin nur mit `.pdf`; andere MIME-Typen bleiben hart abgelehnt; 0-Byte/10-MB unverändert. Persistenter PUT sendet immer `Content-Type: application/pdf`. DE/EN-Hinweis nennt Dateien-App und 10 MB. PDF-only und DOCX-Scope unverändert.
 - Workflow geprüft: Auswahl → `validateCvFile` → `App.handleCvUploadStart` → Consent-Gate → Anonymisierung/Modellwahl → `extractPdfText(doc.file)` → `createCvDocument`/`requestCvUpload`/`uploadCvBytes`/`completeCvUpload` → Liste mit `limit=50` (`cvStorageApi.ts:125`, Test `usePersistentCvStorage.test.tsx:117`); kein `limit=100`-GET.
 - Gates: fokussiert 12/12, 124, 28 und 102 PASS; Mobile-E2E `npm run test:e2e:cv-mobile-upload` 4/4 PASS (390px, Android/iOS-MIME-Varianten, mobile Fehlermeldung, 0 Overflow); `tsc -b`/Build PASS; `node --check`, `git diff --check`, Secret-Scan PASS; Vollsuite 2197 PASS / 5 SKIP (Lauf 1 transienter, isoliert grüner Fehler in unbeteiligtem `CvBuilderEditorPdf.test.tsx`; Basis `c9f3cf9` 2189 PASS / 5 SKIP). CodeQL `workflow_dispatch` auf `9b73545`: Run `46279897625` `success`, `Run tests` + `Perform CodeQL Analysis` grün, 0 Alerts für den Branch; 21 offene Main-Alerts sind Legacy-Kategorie `/language:javascript`, keine neuen Findings.
-- Grenzen: keine echten Android/iOS-Geräte, kein DOCX, keine Consent-/RIS-/AWS-/Infrastrukturänderung, kein Main-Merge/Deployment.
+- Grenzen: keine echten Android/iOS-Geräte, kein DOCX, keine Consent-/RIS-/AWS-/Infrastrukturänderung, kein Deployment.
 - Bericht: `docs/reports/JM-CV-MOBILE-UPLOAD-01.md`.
 
 2026-11-25 · JM-RELEASE-DOCS-CONSOLIDATION-02 — RELEASE DOCUMENTATION CONSOLIDATION
