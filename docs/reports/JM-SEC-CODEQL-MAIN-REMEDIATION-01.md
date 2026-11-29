@@ -4,7 +4,8 @@
 **Repository:** `maynowak/mays-jobsearch`
 **Branch:** `feature/jm-sec-codeql-main-remediation-01`
 **Basis:** `origin/main` `66cf5b38650d15ecab2046275a247989a8cb55ba`
-**Ergebnis:** **VERIFIED** — 21/21 Main-Alerts regulär über CodeQL-Lifecycle geschlossen, 0 Dismissals, 0 offene Alerts
+**Merge:** PR [#87](https://github.com/maynowak/mays-jobsearch/pull/87) `MERGED` am `2026-11-29T19:02:23Z`, Merge-Commit `51d97eae1de34f3acc13f2536afd64e54520be10`
+**Ergebnis:** **VERIFIED & MERGED** — 21/21 Main-Alerts regulär über CodeQL-Lifecycle geschlossen, 0 Dismissals, 0 offene Alerts
 
 ---
 
@@ -139,7 +140,9 @@ bearbeitet, unterdrückt oder gefiltert.
 | `npx tsc -b` | PASS |
 | `npm run build` | PASS (nur bekannte Chunk-Size-/Dynamic-Import-Warnungen) |
 | CodeQL Branch-Run | `46293826538` `success` auf `70c96e8` (Analyse `2272456550`, Kategorie `/language:javascript-typescript`), 0 offene Branch-Alerts |
-| CodeQL Main-Runs | `46280903732`, `46282048883` success; danach Legacy-Migration oben |
+| CodeQL Main-Runs | `46280903732`, `46282048883`, `46298594578` (Merge-Commit `51d97ea`) success; danach Legacy-Migration oben |
+| PR-Checks #87 | CodeQL-Analyse `46298229927` success; CodeQL-PR-Check `neutral`/`CLEAN` (Hinweis auf Legacy-Konfigurationen); alle Vercel-PR-Checks success |
+| Post-Merge-CI #87 | kombinierter Commit-Status `success`; Vercel-Production-Deployments `8149884710` / `8149877463` success (automatisch, kein manuelles Deployment) |
 
 Der erste Vollsuite-Lauf hatte einen transienten Fehler im Docker-abhängigen
 `tests/integration/ip-quota-parallel.test.mjs`; der Test ist isoliert 6/6 grün
@@ -162,8 +165,9 @@ stand in keinem Zusammenhang mit den hier geprüften Fundorten.
 ## 6. Grenzen und neue Erkenntnisse
 
 - Kein Quellcode, kein Test, keine Workflow-Datei und kein CodeQL-Gate wurde
-  geändert; kein Force-Push, kein Branch-Löschen, kein Main-Merge, kein
-  Production-Deployment.
+  geändert; kein Force-Push, kein Branch-Löschen. PR #87 wurde kontrolliert
+  gemergt (`51d97ea`); Vercel-Deployments liefen automatisch, ein manuelles
+  Deployment wurde nicht ausgelöst.
 - Keine Alert-Dismissals; keine SARIF-Results-Manipulation; keine historische
   Analyse wurde gelöscht oder überschrieben.
 - Die 88 bereits unter `/language:javascript-typescript` geschlossenen Alerts
@@ -172,14 +176,16 @@ stand in keinem Zusammenhang mit den hier geprüften Fundorten.
 - Die active Kategorie ist weiterhin `/language:javascript-typescript`; eine
   erneute Kategorie-Umstellung ist nicht nötig. Die Legacy-Kategorien werden
   nicht wieder verwendet.
-- Die vorherige Freigabe betraf ausschließlich PR #85/#86; für diesen Task
-  wurde kein Main-Merge und kein Deployment vorgenommen.
+- Die Freigabe für PR #87 lag vor; der Merge erfolgte nach grüner CI und
+  unverändert dokumentarischem Diff. Ein manuelles Deployment wurde nicht
+  vorgenommen.
 
 ## 7. Status
 
-**`JM-SEC-CODEQL-MAIN-REMEDIATION-01 — VERIFIED`**
+**`JM-SEC-CODEQL-MAIN-REMEDIATION-01 — VERIFIED & MERGED`**
 
 Alle 21 zunächst offenen Main-Alerts sind auf ihre Code-Korrektur geprüft,
 technisch als bereits behoben eingeordnet und über eine reguläre, echte
 CodeQL-Analyse unter den beiden historischen Kategorien geschlossen worden.
-Der aktive Branch ist grün; `main` weist 0 offene CodeQL-Alerts auf.
+Der Feature-Branch und der Merge-Commit sind grün; `main` weist 0 offene
+CodeQL-Alerts auf.
