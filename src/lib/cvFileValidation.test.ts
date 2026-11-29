@@ -40,6 +40,44 @@ describe("isPdfFile", () => {
   });
 });
 
+describe("mobile filepicker MIME quirks", () => {
+  const bytes = () => new Uint8Array([37, 80, 68, 70]);
+
+  it("accepts Android Chrome files with generic octet-stream MIME and .pdf name", () => {
+    const file = new File([bytes()], "Lebenslauf.pdf", { type: "application/octet-stream" });
+    expect(isPdfFile(file)).toBe(true);
+    expect(validateCvFile(file)).toBeNull();
+  });
+
+  it("accepts iOS Safari files without MIME and with uppercase extension", () => {
+    const file = new File([bytes()], "LEBENSLAUF.PDF", { type: "" });
+    expect(isPdfFile(file)).toBe(true);
+    expect(validateCvFile(file)).toBeNull();
+  });
+
+  it("accepts an exact PDF MIME when a mobile file provider omits the extension", () => {
+    const file = new File([bytes()], "cv", { type: "application/pdf" });
+    expect(isPdfFile(file)).toBe(true);
+    expect(validateCvFile(file)).toBeNull();
+  });
+
+  it("still rejects explicit non-PDF MIME types even with a .pdf name", () => {
+    expect(validateCvFile(new File(["x"], "photo.pdf", { type: "image/png" }))).toBe("not-pdf");
+    expect(validateCvFile(new File(["x"], "notes.pdf", { type: "text/plain" }))).toBe("not-pdf");
+  });
+
+  it("keeps size and empty checks for mobile files", () => {
+    expect(validateCvFile(new File([], "cv.pdf", { type: "application/octet-stream" }))).toBe("empty");
+    expect(
+      validateCvFile(
+        new File([new Uint8Array(MAX_CV_FILE_SIZE_BYTES + 1)], "cv.pdf", {
+          type: "application/octet-stream",
+        })
+      )
+    ).toBe("too-large");
+  });
+});
+
 describe("partitionCvFiles", () => {
   it("separates accepted and rejected files in a multi upload", () => {
     const good = pdf("good.pdf", 2048);

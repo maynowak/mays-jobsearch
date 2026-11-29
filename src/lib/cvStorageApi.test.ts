@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloadCvFile } from "./cvStorageApi";
+import { downloadCvFile, uploadCvBytes, type CvUploadTicket } from "./cvStorageApi";
 
 function jsonResponse(status: number, body: unknown): Response {
   return { ok: status < 400, status, json: async () => body } as unknown as Response;
@@ -7,6 +7,35 @@ function jsonResponse(status: number, body: unknown): Response {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe("uploadCvBytes", () => {
+  const ticket: CvUploadTicket = {
+    cvId: "cv-1",
+    documentId: "doc-1",
+    uploadUrl: "https://s3.example/put/cv-1",
+    expiresAt: "2026-11-30T00:00:00Z",
+    requiredHeaders: { "Content-Type": "application/pdf" },
+  };
+
+  it("always sends the PDF content type for mobile files with generic MIME", async () => {
+    const fetchMock = vi.fn(async () => ({ ok: true, status: 200 }) as Response);
+    vi.stubGlobal("fetch", fetchMock);
+
+    const mobileFile = new File([new Uint8Array([37, 80, 68, 70])], "cv.pdf", {
+      type: "application/octet-stream",
+    });
+    await uploadCvBytes(ticket, mobileFile);
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      ticket.uploadUrl,
+      expect.objectContaining({
+        method: "PUT",
+        headers: expect.objectContaining({ "Content-Type": "application/pdf" }),
+        body: mobileFile,
+      })
+    );
+  });
 });
 
 describe("downloadCvFile", () => {
