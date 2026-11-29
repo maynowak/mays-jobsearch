@@ -60,6 +60,7 @@ Nicht geändert: `CvConsentGate`, `handleCvConsentAccept`, RIS-/AWS-/Terraform-/
 | `node --check tests/e2e/jm-cv-mobile-upload-01.mjs` | **PASS** |
 | `git diff --check`, Secret-Pattern-Scan im Diff | **PASS** (keine Treffer) |
 | Vollsuite Lauf 1 | 1 transienter Fehler in `src/components/CvBuilderEditorPdf.test.tsx` (unbeteiligter PDF-Editor-Export); isoliert **4/4 PASS**, Basis-HEAD `c9f3cf9` **2189 PASS / 5 SKIP**, anschließend Lauf 2 auf dem Feature-Branch **2197 PASS / 5 SKIP** (204 Dateien, 3 optionale Live-Suiten übersprungen). |
+| CodeQL `workflow_dispatch` auf Branch-HEAD `9b73545` | **success** — Run [`46279897625`](https://github.com/maynowak/mays-jobsearch/actions/runs/46279897625), Job `CodeQL Analysis (javascript-typescript, none)` inkl. `Build TypeScript (frontend)`, `Run tests` und `Perform CodeQL Analysis` grün. **0 Code-Scanning-Alerts** für `feature/jm-cv-mobile-upload-01` (alle States). Die 21 offenen Main-Alerts gehören zur retired Kategorie `/language:javascript` und stammen nicht aus diesem Branch; es gab keine neuen Findings zu beheben. |
 
 ## Grenzen / Offene Punkte
 
