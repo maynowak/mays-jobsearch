@@ -827,6 +827,46 @@
   font-weight: 600;
 }
 
+/* JM-TOUR-01A-FIX-04: Demo-Button mit denselben Button-Grundstyles wie
+   .lp2-cta-secondary, auf Top-Level (auch bei Desktop-Breite wirksam). */
+.lp2-cta-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.72rem 1.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+/* JM-TOUR-01A-FIX-04: Hover nur auf echten Zeigegeräten, eigenständig auf
+   Top-Level, damit Touch-Geräte keinen hängenden Hover-Zustand bekommen. */
+@media (hover: hover) and (pointer: fine) {
+  .lp2-cta-demo:hover {
+    background: rgba(34, 211, 238, 0.18);
+    border-color: rgba(165, 243, 252, 0.92);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(34, 211, 238, 0.24);
+  }
+}
+
+/* JM-TOUR-01A-FIX-04: Fokus-Visible für Tastaturbedienung, auf Top-Level. */
+.lp2-cta-demo:focus-visible {
+  outline: 2px solid #a5f3fc;
+  outline-offset: 2px;
+}
+
 /* JM-MARKETING-02B: Hover nur auf echten Zeigegeräten, damit Touch-Geräte
    keinen dauerhaft hängenden Hover-Zustand bekommen. */
 @media (hover: hover) and (pointer: fine) {
@@ -1304,59 +1344,6 @@
     gap: 14px;
   }
 
-  /* Demo-Button erhält das gleiche styling wie die anderen CTAs:
-     inline-flex, Min-Höhe, Padding, abgerundete Ecken, Fokus-Visible. */
-  .lp2-cta-demo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0.72rem 1.7rem;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    transition:
-      transform 0.2s ease,
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      color 0.2s ease;
-  }
-
-  /* Hover nur auf echten Zeigegeräten (Touch-Geräte bekommen keinen hängenden Hover) */
-  @media (hover: hover) and (pointer: fine) {
-    .lp2-cta-demo:hover {
-      background: rgba(34, 211, 238, 0.18);
-      border-color: rgba(165, 243, 252, 0.92);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.24);
-    }
-  }
-
-  /* Fokus-Visible für Tastaturbedienung */
-  .lp2-cta-demo:focus-visible {
-    outline: 2px solid #a5f3fc;
-    outline-offset: 2px;
-  }
-
-  /* Auf kleinen Bildschirmen (max-width: 768px) CTAs untereinander statt nebeneinander */
-  @media (max-width: 768px) {
-    .lp2-cta-row {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .lp2-cta-primary,
-    .lp2-cta-secondary,
-    .lp2-cta-demo {
-      width: 100%;
-    }
-  }
-
   .lp2-cta-primary,
   .lp2-cta-secondary {
     justify-content: center;
@@ -1365,6 +1352,22 @@
   .lp2-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* JM-TOUR-01A-FIX-04: eigenständige Media Query auf Top-Level. Bewusst nach
+   dem 600px-Block platziert, damit die Spalten-Anordnung auch bei ≤600px
+   greift (spätere Quelle gewinnt). */
+@media (max-width: 768px) {
+  .lp2-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lp2-cta-primary,
+  .lp2-cta-secondary,
+  .lp2-cta-demo {
+    width: 100%;
   }
 }
 
