@@ -55,4 +55,35 @@ describe("JM-CV-UPLOAD-PRIVACY-INFO-05", () => {
     (summary as HTMLElement).focus();
     expect(document.activeElement).toBe(summary);
   });
+
+  it("starts the workflow for a mobile PDF file with generic MIME", () => {
+    const onWorkflowStart = vi.fn();
+    render(
+      <LangProvider>
+        <CvUpload onManual={vi.fn()} onWorkflowStart={onWorkflowStart} />
+      </LangProvider>
+    );
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(input, {
+      target: {
+        files: [new File([new Uint8Array([37, 80, 68, 70])], "cv.pdf", { type: "application/octet-stream" })],
+      },
+    });
+
+    expect(onWorkflowStart).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("gives a mobile user a specific hint when the picker returns a non-PDF", () => {
+    renderUpload();
+    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(input, {
+      target: { files: [new File(["x"], "photo.pdf", { type: "image/png" })] },
+    });
+
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Bitte wähle eine PDF-Datei aus.");
+    expect(alert).toHaveTextContent("Dateien-App");
+    expect(alert).toHaveTextContent("10 MB");
+  });
 });

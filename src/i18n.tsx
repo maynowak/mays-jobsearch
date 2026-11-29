@@ -70,7 +70,8 @@ const en: Dict = {
   "cv.privacyDisclosureTitle": "Privacy & AI processing",
   "cv.privacyNote":
     "Private: Your PDF is read locally in your browser for this feature. The extracted text may be sent to an external AI provider to create your profile. Whether personal details are removed first depends on the anonymization option you choose; with “Not anonymized” they may be included. Complete anonymity cannot be guaranteed.",
-  "cv.notPdf": "Please select a PDF file.",
+  "cv.notPdf":
+    "Please select a PDF file. On smartphones, choose the PDF directly from the Files app (max. 10 MB).",
   "cv.emptyFile":
     "This PDF file is empty (0 bytes) and cannot be processed. Please select a valid PDF file.",
   "cv.emptyFilesSkipped": "Empty PDF files (0 bytes) were skipped.",
@@ -2008,7 +2009,8 @@ const de: Dict = {
   "cv.privacyDisclosureTitle": "Datenschutz & KI-Verarbeitung",
   "cv.privacyNote":
     "Privat: Deine PDF wird für diese Funktion lokal in deinem Browser ausgelesen. Der ausgelesene Text kann zur Profilerstellung an einen externen KI-Anbieter übermittelt werden. Ob personenbezogene Angaben vorher entfernt werden, hängt von deiner gewählten Anonymisierungsoption ab; bei „Nicht anonymisiert“ können sie enthalten sein. Eine vollständige Anonymität kann nicht garantiert werden.",
-  "cv.notPdf": "Bitte wähle eine PDF-Datei aus.",
+  "cv.notPdf":
+    "Bitte wähle eine PDF-Datei aus. Auf Smartphones bitte die PDF direkt aus der Dateien-App auswählen (max. 10 MB).",
   "cv.emptyFile":
     "Diese PDF-Datei ist leer (0 Byte) und kann nicht verarbeitet werden. Bitte wähle eine gültige PDF-Datei.",
   "cv.emptyFilesSkipped": "Leere PDF-Dateien (0 Byte) wurden übersprungen.",
