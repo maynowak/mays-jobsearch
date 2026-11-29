@@ -4578,7 +4578,7 @@ const isSearch = window.location.pathname === "/search";
     );
   }
 
-  if (isProfile || isSearch) {
+  if (isProfile) {
     // STEP 1: Demo-Modus für anonyme Benutzer priorisieren.
     // Authentifizierte Nutzer sehen immer ihr eigenes Profil; synthetische
     // Demo-Daten dürfen deren Daten niemals überlagern.
@@ -4834,6 +4834,9 @@ const isSearch = window.location.pathname === "/search";
             />
           )}
           {cvBuilderUi}
+          {/* TOUR-01A: globaler Demo-Hinweis auch auf /search, ohne die
+              Suchroute durch die Profilansicht zu ersetzen. */}
+          {isSearch && <DemoBanner />}
           <Footer />
           {/* SEARCH-WORLD-09: Halbrundes Podium als letzter visueller Abschluss.
               Das BESTEHENDE Boden-Element wird hier weiterverwendet und nur
