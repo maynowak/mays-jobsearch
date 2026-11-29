@@ -1313,7 +1313,7 @@
     min-height: 48px;
     padding: 0.72rem 1.7rem;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
     color: #fff;
@@ -1332,10 +1332,8 @@
     .lp2-cta-demo:hover {
       background: rgba(34, 211, 238, 0.18);
       border-color: rgba(165, 243, 252, 0.92);
-      transform: translateY(-2px) scale(1.02);
-      box-shadow:
-        0 10px 30px rgba(34, 211, 238, 0.42),
-        0 2px 10px rgba(8, 30, 60, 0.22);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.24);
     }
   }
 
