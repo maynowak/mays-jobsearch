@@ -6,12 +6,13 @@ import Card from "./ui/Card";
 import PasswordChangeForm from "./PasswordChangeForm";
 import PasswordResetForm from "./PasswordResetForm";
 import EmailChangeForm from "./EmailChangeForm";
+import type { StorageConsentLiveState } from "./StorageConsentLive";
 
-// JM-ACCOUNT-MANAGEMENT-01 / JM-16 — Bereich "Mein Konto" in den Einstellungen.
-//
-// Zeigt ausschließlich tatsächlich vorhandene Kontoinformationen (OIDC-Claims)
-// und führt zu den bestehenden Flächen. Beim Öffnen werden KEINE API-Aufrufe
-// ausgelöst; es wird keine Funktion behauptet, die die App nicht anbietet.
+// JM-ACCOUNT-MANAGEMENT-01 / JM-16 + JM-22 — Bereich "Mein Konto" in den
+// Einstellungen: vorhandene Kontodaten (OIDC-Claims), Selbstverwaltungs-
+// Funktionen (Passwort/E-Mail) und die Verwaltung der Datenschutz- und
+// Einwilligungsflächen. Beim Öffnen werden KEINE API-Aufrufe ausgelöst; es
+// wird keine Funktion behauptet, die die App nicht anbietet.
 
 export interface AccountUser {
   sub?: string;
@@ -23,6 +24,44 @@ interface Props {
   user: AccountUser;
   /** True, wenn `iss + sub` verifiziert sind (gleiche Quelle wie die Consent-Flächen). */
   identityVerified?: boolean;
+  cvStorageEnabled?: boolean;
+  cvStorageConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
+  searchProfileStorageEnabled?: boolean;
+  searchProfileConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
+  /** Live-Status der Bewerbungsspeicherung aus der Datenschutzfläche. */
+  applicationConsent?: StorageConsentLiveState | null;
+}
+
+type PrivacySummary = "granted" | "required" | "unknown" | "not-available" | "checking";
+
+const SUMMARY_KEYS: Record<PrivacySummary, string> = {
+  granted: "granted",
+  required: "required",
+  unknown: "unknown",
+  "not-available": "notAvailable",
+  checking: "checking",
+};
+
+/**
+ * Ableitung aus den vorhandenen Consent-Statuswerten — ohne eigene Abfrage.
+ * Ein unbekannter Status wird NICHT als fehlende Zustimmung dargestellt.
+ */
+function summarizePurpose(
+  enabled: boolean,
+  status: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null
+): PrivacySummary {
+  if (!enabled) return "not-available";
+  if (status === "GRANTED") return "granted";
+  if (status === "NOT_GRANTED" || status === "WITHDRAWN") return "required";
+  return "unknown";
+}
+
+function summarizeApplication(state: StorageConsentLiveState | null): PrivacySummary | null {
+  if (!state) return null;
+  if (!state.loaded && !state.error) return "checking";
+  if (state.error) return "unknown";
+  if (state.status === "GRANTED") return "granted";
+  return "required";
 }
 
 /** Scrollt sanft zu einer Ankerfläche und gibt ihr den Fokus (Tastatur/Nutzer). */
@@ -35,15 +74,34 @@ export function scrollToAccountTarget(id: string): void {
   target.focus({ preventScroll: true });
 }
 
-export default function AccountSection({ user, identityVerified = false }: Props) {
+function PrivacySummaryRow({ labelKey, state }: { labelKey: string; state: PrivacySummary }) {
   const { t } = useLang();
-  // JM-17/JM-18: Formulare nur auf Klick einblenden (kompakte Übersicht);
-  // genau eines der beiden ist gleichzeitig geöffnet.
+  return (
+    <li className="account-section__privacy-row" data-state={state}>
+      <span className="account-section__privacy-label">{t(labelKey)}</span>
+      <span className="account-section__privacy-state">
+        {t(`account.privacy.state.${SUMMARY_KEYS[state]}`)}
+      </span>
+    </li>
+  );
+}
+
+export default function AccountSection({
+  user,
+  identityVerified = false,
+  cvStorageEnabled = false,
+  cvStorageConsentStatus = null,
+  searchProfileStorageEnabled = false,
+  searchProfileConsentStatus = null,
+  applicationConsent = null,
+}: Props) {
+  const { t } = useLang();
+  // JM-17/JM-18/JM-21: Formulare nur auf Klick einblenden (kompakte
+  // Übersicht); genau eins ist gleichzeitig geöffnet.
   const [showPasswordChange, setShowPasswordChange] = useState(false);
   const [showPasswordReset, setShowPasswordReset] = useState(false);
   const [showEmailChange, setShowEmailChange] = useState(false);
 
-  // Genau eines der drei Formulare ist gleichzeitig geöffnet.
   const exclusiveToggle = (
     open: boolean,
     setter: (value: (current: boolean) => boolean) => void
@@ -54,6 +112,8 @@ export default function AccountSection({ user, identityVerified = false }: Props
     setShowEmailChange(false);
     setter(() => !open);
   };
+
+  const applicationSummary = summarizeApplication(applicationConsent);
 
   return (
     <Card className="account-section" id="account-section">
@@ -80,8 +140,45 @@ export default function AccountSection({ user, identityVerified = false }: Props
         </div>
       </dl>
 
+      {/* JM-22: Datenschutz- und Einwilligungsverwaltung — Zusammenfassung
+          aus den vorhandenen Statuswerten, Verwaltung erfolgt im Bereich
+          direkt unterhalb (keine zweite Abfrage, keine Duplikate). */}
+      <section
+        className="account-section__privacy"
+        aria-labelledby="account-privacy-title"
+      >
+        <div className="dashboard-v2__card-heading">
+          <h3 id="account-privacy-title">{t("account.privacy.title")}</h3>
+        </div>
+        <p className="field-hint">{t("account.privacy.hint")}</p>
+        <ul className="account-section__privacy-list">
+          <PrivacySummaryRow
+            labelKey="account.privacy.purposeCv"
+            state={summarizePurpose(cvStorageEnabled, cvStorageConsentStatus)}
+          />
+          <PrivacySummaryRow
+            labelKey="account.privacy.purposeSearch"
+            state={summarizePurpose(searchProfileStorageEnabled, searchProfileConsentStatus)}
+          />
+          {applicationSummary ? (
+            <PrivacySummaryRow
+              labelKey="account.privacy.purposeApplications"
+              state={applicationSummary}
+            />
+          ) : null}
+        </ul>
+        <div className="account-section__actions">
+          <Button
+            variant="ghost"
+            className="account-section__action"
+            onClick={() => scrollToAccountTarget("privacy-consent")}
+          >
+            {t("account.action.privacy")}
+          </Button>
+        </div>
+      </section>
+
       <div className="account-section__actions">
-        {/* JM-18/JM-21 ergänzen hier ihre Formular-Buttons. */}
         <Button
           variant="ghost"
           className="account-section__action"
@@ -108,13 +205,6 @@ export default function AccountSection({ user, identityVerified = false }: Props
           onClick={() => exclusiveToggle(showEmailChange, setShowEmailChange)}
         >
           {t("account.action.emailChange")}
-        </Button>
-        <Button
-          variant="ghost"
-          className="account-section__action"
-          onClick={() => scrollToAccountTarget("privacy-consent")}
-        >
-          {t("account.action.privacy")}
         </Button>
       </div>
 

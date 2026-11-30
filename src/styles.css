@@ -16864,3 +16864,62 @@ body {
   color: var(--text);
   font-weight: 600;
 }
+
+/* JM-ACCOUNT-MANAGEMENT-01 / JM-22: Zusammenfassung der Einwilligungen. */
+.account-section__privacy {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border);
+}
+
+.account-section__privacy-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-section__privacy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.account-section__privacy-label {
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.account-section__privacy-state {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+}
+
+.account-section__privacy-row[data-state="granted"] .account-section__privacy-state {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.account-section__privacy-row[data-state="required"] .account-section__privacy-state {
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  color: var(--amber);
+}
+
+.account-section__privacy-row[data-state="checking"] .account-section__privacy-state {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}

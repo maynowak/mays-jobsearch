@@ -40,6 +40,12 @@ interface Props {
   cvConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
   searchProfileStorageEnabled?: boolean;
   searchProfileConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
+  /**
+   * JM-ACCOUNT-MANAGEMENT-01 / JM-22: meldet den Live-Status der
+   * Bewerbungsspeicherung an die übergeordnete Ansicht (Mein Konto), damit
+   * keine zweite Abfrage ausgelöst wird.
+   */
+  onApplicationConsentState?: (state: StorageConsentLiveState) => void;
 }
 
 const PURPOSE_LABEL_KEYS: Record<StorageConsentPurpose, string> = {
@@ -61,6 +67,7 @@ export default function StorageConsentSection({
   cvConsentStatus = null,
   searchProfileStorageEnabled = false,
   searchProfileConsentStatus = null,
+  onApplicationConsentState,
 }: Props) {
   const { t, lang } = useLang();
   const unavailable = STORAGE_CONSENT_BACKEND_UNAVAILABLE;
@@ -72,8 +79,11 @@ export default function StorageConsentSection({
     error: false,
   });
   const handleLiveState = useCallback(
-    (state: StorageConsentLiveState) => setLiveState(state),
-    []
+    (state: StorageConsentLiveState) => {
+      setLiveState(state);
+      onApplicationConsentState?.(state);
+    },
+    [onApplicationConsentState]
   );
   const display: StorageConsentDisplayState = { liveEnabled, ...liveState };
   const cvGranted = cvStorageEnabled && cvConsentStatus === "GRANTED";
