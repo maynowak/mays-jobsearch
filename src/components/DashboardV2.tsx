@@ -11,6 +11,7 @@ import MayHelp, { type MayContext } from './MayHelp';
 import StorageConsentOverview from './StorageConsentOverview';
 import StorageConsentSection from './StorageConsentSection';
 import AccountSection from './AccountSection';
+import type { StorageConsentLiveState } from './StorageConsentLive';
 
 export interface DashboardUser {
   sub?: string;
@@ -86,6 +87,10 @@ const DashboardV2 = ({
   const { t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
   const [mayOpen, setMayOpen] = useState(initialMayOpen);
+  // JM-ACCOUNT-MANAGEMENT-01 / JM-22: Live-Status der Bewerbungsspeicherung
+  // für die Zusammenfassung in „Mein Konto“ (keine zweite Abfrage).
+  const [applicationConsent, setApplicationConsent] =
+    useState<StorageConsentLiveState | null>(null);
   // JM-DEMO-01: Nur der explizit übergebene Demo-Status zählt. Ein eventuell
   // verbliebener localStorage-Schlüssel darf authentifizierte Profile niemals
   // mit synthetischen Daten überlagern.
@@ -215,6 +220,11 @@ const DashboardV2 = ({
               <AccountSection
                 user={user}
                 identityVerified={storageConsentIdentityVerified}
+                cvStorageEnabled={cvStorageEnabled}
+                cvStorageConsentStatus={cvStorageConsentStatus}
+                searchProfileStorageEnabled={searchProfileStorageEnabled}
+                searchProfileConsentStatus={searchProfileConsentStatus}
+                applicationConsent={applicationConsent}
               />
               <StorageConsentSection
                 identityVerified={storageConsentIdentityVerified}
@@ -222,6 +232,7 @@ const DashboardV2 = ({
                 cvConsentStatus={cvStorageConsentStatus}
                 searchProfileStorageEnabled={searchProfileStorageEnabled}
                 searchProfileConsentStatus={searchProfileConsentStatus}
+                onApplicationConsentState={setApplicationConsent}
               />
             </>
           ) : (

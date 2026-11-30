@@ -1,6 +1,6 @@
 // JM-ACCOUNT-MANAGEMENT-01 / JM-16 — Tests für den Bereich "Mein Konto".
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { LangProvider } from "../i18n";
@@ -142,6 +142,71 @@ describe("AccountSection (JM-16)", () => {
     expect(
       screen.getByRole("heading", { name: "Passwort zurücksetzen", level: 3 })
     ).toBeInTheDocument();
+  });
+
+  it("fasst die Einwilligungen zusammen und führt zum Datenschutzbereich (JM-22)", () => {
+    renderSection({
+      cvStorageEnabled: true,
+      cvStorageConsentStatus: "GRANTED",
+      searchProfileStorageEnabled: true,
+      searchProfileConsentStatus: "NOT_GRANTED",
+      applicationConsent: { status: "GRANTED", loaded: true, error: false },
+    });
+
+    const privacy = screen.getByRole("region", { name: "Deine Einwilligungen" });
+    expect(within(privacy).getByText("CV-Speicherung")).toBeInTheDocument();
+    expect(within(privacy).getAllByText("Erteilt")).toHaveLength(2);
+    expect(within(privacy).getByText("Suchprofil-Speicherung")).toBeInTheDocument();
+    expect(within(privacy).getByText("Zustimmung erforderlich")).toBeInTheDocument();
+    // Der Live-Status der Bewerbungsspeicherung wird ohne eigene Abfrage übernommen.
+    expect(within(privacy).getByText("Bewerbungsspeicherung")).toBeInTheDocument();
+
+    fireEvent.click(within(privacy).getByRole("button", { name: "Datenschutz & Einwilligungen" }));
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(document.getElementById("privacy-consent"));
+  });
+
+  it("stellt unbekannte, prüfende und nicht freigegebene Zustände nicht als fehlend dar (JM-22)", () => {
+    // Noch keine Antwort (status null): "Noch nicht geprüft" statt "fehlend".
+    const { unmount } = renderSection({
+      cvStorageEnabled: true,
+      cvStorageConsentStatus: null,
+      searchProfileStorageEnabled: false,
+    });
+    expect(screen.getAllByText("Noch nicht geprüft").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Zustimmung erforderlich")).toBeNull();
+    // CV aktiv (Status unbekannt), Suche nicht freigegeben: eigener Zustand,
+    // kein Consent-Zwang für eine nicht freigegebene Funktion.
+    expect(screen.getAllByText("Nicht freigegeben").length).toBe(1);
+    unmount();
+
+    // Bewerbungsspeicherung: Lade- und Fehlerzustand, Zeile fehlt ohne Status.
+    renderSection({ applicationConsent: { status: "NOT_GRANTED", loaded: false, error: false } });
+    expect(screen.getByText("Wird geprüft")).toBeInTheDocument();
+    cleanup();
+
+    renderSection({ applicationConsent: { status: "NOT_GRANTED", loaded: true, error: true } });
+    expect(screen.getAllByText("Noch nicht geprüft").length).toBeGreaterThan(0);
+    cleanup();
+
+    renderSection();
+    expect(screen.queryByText("Bewerbungsspeicherung")).toBeNull();
+  });
+
+  it("liefert die englischen Übersetzungen der Einwilligungszusammenfassung", () => {
+    localStorage.setItem("mj-lang", "en");
+    render(
+      <LangProvider>
+        <AccountSection
+          user={user}
+          cvStorageEnabled
+          cvStorageConsentStatus="GRANTED"
+        />
+      </LangProvider>
+    );
+    expect(screen.getByRole("region", { name: "Your consents" })).toBeInTheDocument();
+    expect(screen.getByText("CV storage")).toBeInTheDocument();
+    expect(screen.getByText("Granted")).toBeInTheDocument();
   });
 
   it("behauptet keinen verfügbaren Datenexport", () => {

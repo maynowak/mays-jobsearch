@@ -1,3 +1,13 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-22 — DATENSCHUTZ- UND EINWILLIGUNGSVERWALTUNG
+- Typ: G03 Konto-Verwaltung, Consent-Übersicht ohne eigene Abfragen, DE/EN
+- Status: **PASS**
+- Branch: `feature/jm-account-management-01`; keine Consent-Vertrags-, Textversions-, Hash-, Allowlist- oder RIS-Änderung; keine zweite Statusabfrage (der Live-Status wird aus der bestehenden Datenschutzfläche übernommen); kein Merge, kein Deployment.
+- Ergebnis: In „Mein Konto“ erscheint die Zusammenfassung „Deine Einwilligungen“ mit den vorhandenen Statuswerten (CV-Speicherung, Suchprofil-Speicherung, bei vorhandenem Live-Status auch Bewerbungsspeicherung) und den Zuständen Erteilt / Zustimmung erforderlich / Noch nicht geprüft / Nicht freigegeben / Wird geprüft — ein unbekannter Status wird nie als fehlende Zustimmung dargestellt, eine nicht freigegebene Funktion erzwingt keine Zustimmung. Direkter Sprung in den Datenschutzbereich darunter (Anker `#privacy-consent`, sanfter Scroll + Fokus).
+- Änderungen: `StorageConsentSection.tsx` (optionale Rückmeldung `onApplicationConsentState` — der vorhandene `liveState` wird gemeldet, keine neue Abfrage); `DashboardV2.tsx` (State `applicationConsent`, Props an `AccountSection`); `AccountSection.tsx` (Privatsphäre-Karte mit Summary-Zeilen, `summarizePurpose`/`summarizeApplication`, Privacy-Button in die Karte verschoben); i18n `account.privacy.*` DE+EN; `styles.css` (`.account-section__privacy*`, Status-Pillen mit Farbe + Text).
+- Tests: `AccountSection` **12/12** (Zusammenfassung, Scroll-Navigation, unbekannt ≠ fehlend, nicht freigegeben ≠ Zustimmung, Lade-/Fehlerzustand der Bewerbungsspeicherung, EN), `StorageConsentSection.active` **4/4** (inkl. Status-Meldung an die Elternansicht), `StorageConsentSection.test` und `DashboardV2.test` grün (Fokus-Batch **40/40**); `npx tsc -b` PASS.
+- Abhängigkeiten: baut auf den vorhandenen Consent-Statuswerten aus `cvStorageApi`/`searchProfilesApi` und dem Live-Consent der Datenschutzfläche auf; G01-PRs #89/#90/#91 unverändert (Hinweis: PR #91 führt später ein eigenes `consentStatus`-Modell — bei Merge von #91 könnte diese lokale Ableitung darauf konsolidiert werden, nicht in diesem PR).
+- Bericht: `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-21 — E-MAIL-ADRESSE VERWALTEN UND VERIFIZIEREN
 - Typ: G03 Konto-Verwaltung, Cognito-Selbstservice (`UpdateUserAttributes`/`VerifyUserAttribute`/`ResendVerificationCode`), DE/EN
 - Status: **PASS**
