@@ -1,3 +1,15 @@
+2026-11-30 · JM-RELEASE-MANAGEMENT-01B — REPORT CLASSIFICATION MODULE IMPLEMENTIERT UND VERIFIZIERT
+- Typ: Modul-Implementierung (`scripts/release-management/`), Tests, Schema-v2-Index, Doku (G01_DOCUMENTATION)
+- Status: **READY FOR MODULE REVIEW** — STOP nach erfolgreicher Modulverifikation; kein funktionaler Produktcode.
+- Branch: `feature/jm-release-management-01` (Basis EXPECTED_BASE_HEAD `0189ecf`); Steps einzeln committet/gedrückt; kein Merge, kein Tag, kein Deployment, kein Versions-Bump, keine Footer-/CI-Änderung, keine Parallel-Branches, keine RIS-/AWS-/Terraform-/DSGVO-Änderung, keine neuen Dependencies, keine Reports/Assets gelöscht oder umbenannt.
+- Modul: deterministischer Generator (`--write` = einziger Schreibpfad, Default read-only Drift-Check), Read-only-Validator, Klassifikationsschema v2 mit Enums + `unclassified`-Fallback, Erhalt von `classification: "verified"` (nie überschrieben), eingefrorene 01A-Baseline samt Evidenz (`lib/baseline-01a.mjs`), explizites Accounting task-eigener Reports (`ACCOUNTED_REPORTS`), Exit-Codes 0/1/2 (fail-closed).
+- Baseline-C (01A unverändert erfüllt): 611 klassifiziert historisch (aktuelles Inventar live berechnet, **kein** hartkodierter 611er-Zähler), 2 fehlende Reports, 2 unresolved SHA-Tokens, 317 unreferenced, 840 verwaiste Assets, 32 Link-Exceptions nach Klasse, 0 Duplikate, 41/41 PRs — historical exceptions getrennt von neu eingeführten Regressions, `resolvedSinceBaseline` ausgewiesen.
+- Tests: `tests/release-management/report-index.test.mjs` **19/19 PASS** (Determinismus, Idempotenz, new/missing/duplicate/unclassified, Invalid-Classification, Historical-Exceptions, Verified-Preservation, Drift, Read-only-Snapshot, Write-Modus, 5× fail-closed, Real-Repo-Integration); Bestehende Gates: `npm run build` PASS, serielle Vollsuite **2216 PASS / 5 SKIP (208 Dateien)** = Basis 2197 + 19, keine Regression.
+- Im Build behobene Defekte (dokumentiert): Self-Reference-Fixed-Point des generierten MD im Link-Scan (Scan-Ausschluss + link-freier generierter MD), Key-order-abhängiger Drift-Vergleich (kanonischer Vergleich), Derived-Summary-Staleness (Zähler nur noch beim Rendern), Kontext-Falle der Erst-Vorkommen-SHA-Klassifikation (01A-Eintrag umformuliert → wieder 2 unresolved), Referenz-Definitions-Differenz vs. 01A (317 unverändert).
+- Doku: `docs/release-management/README.md` (Nutzung/Kommandos/Exit-Codes/Schema/Validierung), `scripts/release-management/README.md`, Report `docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md`.
+- Gates: Documentation link check 32 Broken = alle vorbestehend, 0 in Dateien dieser Task; `git diff --check` PASS; Secret-Scan ohne Funde; Determinismus byte-identisch bei zweitem `--write`, Read-only ohne FS-Mutation (mtime-Snapshot).
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md`.
+
 2026-11-30 · JM-RELEASE-MANAGEMENT-01A — RELEASE-MANAGEMENT DISCOVERY & REPORT CLASSIFICATION
 - Typ: Discovery/Report-Klassifikation, Version-/Footer-/Release-Mechanismen-Analyse, Modul-Design (kein funktionaler Code)
 - Status: **READY FOR RELEASE MANAGEMENT DESIGN REVIEW** — STOP vor funktioneller Implementierung
