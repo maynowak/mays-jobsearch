@@ -209,6 +209,44 @@ describe("AccountSection (JM-16)", () => {
     expect(screen.getByText("Granted")).toBeInTheDocument();
   });
 
+  it("bereitet die Kontolöschung vor, ohne sie falsch darzustellen (JM-19)", () => {
+    // Ohne Freigabe: kein Sprung-Button, klare Verfügbarkeitsaussage.
+    renderSection({ identityVerified: true });
+    const unavailable = screen.getByRole("region", { name: "Kontolöschung" });
+    expect(
+      within(unavailable).getByText(
+        "Die Kontolöschung ist für dieses Konto derzeit nicht verfügbar."
+      )
+    ).toBeInTheDocument();
+    expect(within(unavailable).queryByRole("button")).toBeNull();
+    // Kein Vollversprechen über eine vollständige Löschung.
+    expect(unavailable.textContent).not.toMatch(/endgültig.*gelöscht|alles gelöscht/i);
+    cleanup();
+
+    // Mit Freigabe: Sprung zur EINZIGEN bestehenden Löschfläche (mit Zielen).
+    vi.stubEnv("VITE_RIS_ACCOUNT_ERASURE_ENABLED", "true");
+    vi.stubEnv("VITE_RIS_CONSENT_UI_ENABLED", "true");
+    render(
+      <LangProvider>
+        <AccountSection user={user} identityVerified />
+        <div id="account-erasure" tabIndex={-1} />
+      </LangProvider>
+    );
+    const available = screen.getByRole("region", { name: "Kontolöschung" });
+    expect(within(available).getByText(/bestätigten Prozess/)).toBeInTheDocument();
+    fireEvent.click(
+      within(available).getByRole("button", { name: "Zur Kontolöschung gehen" })
+    );
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(document.getElementById("account-erasure"));
+    cleanup();
+
+    // Identität nicht verifiziert: trotz Flags nicht verfügbar.
+    renderSection({ identityVerified: false });
+    expect(screen.queryByRole("button", { name: "Zur Kontolöschung gehen" })).toBeNull();
+    vi.unstubAllEnvs();
+  });
+
   it("behauptet keinen verfügbaren Datenexport", () => {
     renderSection();
     expect(screen.getByTestId("account-export-status")).toHaveTextContent(
@@ -235,6 +273,7 @@ describe("AccountSection (JM-16)", () => {
     expect(css).toMatch(/\.account-section__actions > button \{[^}]*min-height: 44px/s);
     expect(css).toMatch(/@media \(max-width: 560px\) \{[^}]*\.account-section__details/s);
     expect(css).toContain(".account-form");
+    expect(css).toContain(".account-section__erasure");
     expect(css).toMatch(/\.account-form \.field input \{[^}]*min-height: 44px/s);
   });
 });

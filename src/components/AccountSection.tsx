@@ -7,6 +7,7 @@ import PasswordChangeForm from "./PasswordChangeForm";
 import PasswordResetForm from "./PasswordResetForm";
 import EmailChangeForm from "./EmailChangeForm";
 import type { StorageConsentLiveState } from "./StorageConsentLive";
+import { isRisAccountErasureEnabled } from "../lib/accountErasureApi";
 
 // JM-ACCOUNT-MANAGEMENT-01 / JM-16 + JM-22 — Bereich "Mein Konto" in den
 // Einstellungen: vorhandene Kontodaten (OIDC-Claims), Selbstverwaltungs-
@@ -114,6 +115,13 @@ export default function AccountSection({
   };
 
   const applicationSummary = summarizeApplication(applicationConsent);
+  // JM-19: spiegelt exakt die Freigabe der bestehenden Löschfläche wider
+  // (Consent-UI-Env-Flag + verifizierte Identität + Erasure-Flag), damit nie
+  // auf eine nicht gerenderte Fläche gesprungen wird.
+  const erasureAvailable =
+    identityVerified &&
+    isRisAccountErasureEnabled() &&
+    import.meta.env.VITE_RIS_CONSENT_UI_ENABLED === "true";
 
   return (
     <Card className="account-section" id="account-section">
@@ -229,6 +237,29 @@ export default function AccountSection({
           }}
         />
       )}
+
+      {/* JM-19: Kontolöschung vorbereiten — der eigene, bestätigte Prozess
+          bleibt die einzige Löschfläche (kein zweites Löscheingang, kein
+          Vollversprechen). */}
+      <section className="account-section__erasure" aria-labelledby="account-erasure-heading">
+        <div className="dashboard-v2__card-heading">
+          <h3 id="account-erasure-heading">{t("account.erasure.title")}</h3>
+        </div>
+        <p className="field-hint" data-testid="account-erasure-hint">
+          {erasureAvailable ? t("account.erasure.hint") : t("account.erasure.notAvailable")}
+        </p>
+        {erasureAvailable ? (
+          <div className="account-section__actions">
+            <Button
+              variant="ghost"
+              className="account-section__action"
+              onClick={() => scrollToAccountTarget("account-erasure")}
+            >
+              {t("account.erasure.open")}
+            </Button>
+          </div>
+        ) : null}
+      </section>
 
       {/* JM-23 (Datenexport) bleibt bis zur verifizierten Schnittstelle BLOCKED
           und wird ausdrücklich NICHT als verfügbar dargestellt. */}
