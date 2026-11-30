@@ -53,15 +53,37 @@ export class RisConsentApiError extends Error {
 
 const PATH = "/api/ris/consents";
 
+/** Client-Timeout: eine hängende Anfrage darf den Dialog nicht endlos blockieren. */
+export const CONSENT_REQUEST_TIMEOUT_MS = 15_000;
+
 async function request<T>(token: string, init: RequestInit, search = ""): Promise<T> {
-  const response = await fetch(PATH + search, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      ...(init.headers ?? {}),
-    },
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CONSENT_REQUEST_TIMEOUT_MS);
+  let response: Response;
+  try {
+    response = await fetch(PATH + search, {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        ...(init.headers ?? {}),
+      },
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (controller.signal.aborted) {
+      // JM-CONSENT-MOBILE-UX-01: abgebrochene Anfrage = unklares Ergebnis,
+      // wird in consentResult als Netzwerk-/Timeout-Fehler behandelt.
+      throw new RisConsentApiError(
+        "consent_request_timeout",
+        undefined,
+        "consent_request_timeout"
+      );
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
     throw new RisConsentApiError(

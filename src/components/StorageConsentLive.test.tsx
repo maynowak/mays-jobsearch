@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { LangProvider } from "../i18n";
+import { RisConsentApiError } from "../lib/risConsentApi";
 import StorageConsentLive from "./StorageConsentLive";
 import {
   APPLICATION_STORAGE_CONSENT_PARAGRAPHS,
@@ -7,8 +9,10 @@ import {
   APPLICATION_STORAGE_CONSENT_TEXT_VERSION,
 } from "../lib/applicationStorageConsent";
 
+let accessToken = "test-token";
+
 vi.mock("react-oidc-context", () => ({
-  useAuth: () => ({ user: { access_token: "test-token" } }),
+  useAuth: () => ({ user: { access_token: accessToken } }),
 }));
 
 const fetchMock = vi.fn();
@@ -65,7 +69,17 @@ function mockState(state: Record<string, unknown>) {
   fetchMock.mockResolvedValue(consentResponse(state));
 }
 
+function renderLive(props: Partial<React.ComponentProps<typeof StorageConsentLive>> = {}) {
+  localStorage.setItem("mj-lang", "de");
+  return render(
+    <LangProvider>
+      <StorageConsentLive {...props} />
+    </LangProvider>
+  );
+}
+
 beforeEach(() => {
+  localStorage.setItem("mj-lang", "de");
   fetchMock.mockReset();
   vi.stubGlobal("fetch", fetchMock);
 });
@@ -73,13 +87,15 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  localStorage.removeItem("mj-lang");
+  accessToken = "test-token";
 });
 
 describe("StorageConsentLive", () => {
   it("zeigt die vollständige Einwilligungserklärung vor dem Zustimmungs-Button", async () => {
     mockState(consentState());
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     expect(
@@ -102,7 +118,7 @@ describe("StorageConsentLive", () => {
   it("zeigt Textversion, SHA-256 und Kandidatenstatus an", async () => {
     mockState(consentState());
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     expect(screen.getByText(/application-storage-consent-2026-11-07-v4/)).toBeInTheDocument();
@@ -112,9 +128,14 @@ describe("StorageConsentLive", () => {
     // be contradicted by a client-side DRAFT label.
     expect(screen.queryByText(/Entwurf \(DRAFT\)/)).toBeNull();
     expect(screen.queryByText(/Text-Kandidat/)).toBeNull();
-    expect(
-      screen.getByRole("link", { name: "Datenschutzhinweise zur Bewerbungsspeicherung" })
-    ).toHaveAttribute("href", "/datenschutz");
+    // JM-CONSENT-MOBILE-UX-01: Die Erklärung öffnet als Dialog; die Seite
+    // (und damit Zustand + Scrollposition) bleibt erhalten.
+    const pathBefore = window.location.pathname;
+    fireEvent.click(
+      screen.getByRole("button", { name: "Datenschutzhinweise zur Bewerbungsspeicherung" })
+    );
+    expect(await screen.findByRole("dialog", { name: "Datenschutzerklärung" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe(pathBefore);
   });
 
   it("sperrt bei DRAFT-Textstatus, obwohl die Notice freigegeben ist", async () => {
@@ -127,7 +148,7 @@ describe("StorageConsentLive", () => {
       })
     );
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
@@ -152,7 +173,7 @@ describe("StorageConsentLive", () => {
       })
     );
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
@@ -173,7 +194,7 @@ describe("StorageConsentLive", () => {
       })
     );
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
@@ -185,7 +206,7 @@ describe("StorageConsentLive", () => {
   it("sperrt die Zustimmung, bis die Art.-9-Einwilligung ausdrücklich gesetzt ist", async () => {
     mockState(consentState());
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     const checkbox = screen.getByRole("checkbox", {
@@ -216,7 +237,7 @@ describe("StorageConsentLive", () => {
       })
     );
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: erteilt/));
     const checkbox = screen.getByRole("checkbox", {
@@ -230,7 +251,7 @@ describe("StorageConsentLive", () => {
     const onStateChange = vi.fn();
     mockState(consentState({ consent: { ...consent("GRANTED") } }));
 
-    render(<StorageConsentLive onStateChange={onStateChange} />);
+    renderLive({ onStateChange });
 
     await waitFor(() =>
       expect(onStateChange).toHaveBeenLastCalledWith({
@@ -259,7 +280,7 @@ describe("StorageConsentLive", () => {
       return consentResponse(consentState());
     });
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
@@ -269,7 +290,7 @@ describe("StorageConsentLive", () => {
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: erteilt/));
     expect(
-      screen.getByText(/Die Einwilligung zur dauerhaften Speicherung wurde gespeichert/)
+      screen.getByText(/Deine Zustimmung wurde erfolgreich gespeichert/)
     ).toBeInTheDocument();
     const grantCall = fetchMock.mock.calls.find(
       ([url, init]) =>
@@ -311,7 +332,7 @@ describe("StorageConsentLive", () => {
       return consentResponse(consentState());
     });
 
-    render(<StorageConsentLive />);
+    renderLive();
 
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     const checkbox = screen.getByRole("checkbox", {
@@ -370,16 +391,16 @@ describe("StorageConsentLive", () => {
       return consentResponse(consentState());
     });
 
-    render(<StorageConsentLive />);
+    renderLive();
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
     const button = screen.getByRole("button", { name: "Speicherung zustimmen" });
     await waitFor(() => expect(button).toBeEnabled());
     button.click();
 
-    expect(await screen.findByRole("button", { name: "Einwilligung wird geprüft …" })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Deine Zustimmung wird überprüft und gespeichert …" })).toBeDisabled();
     expect(
-      await screen.findByText("Einwilligung wird geprüft …", { selector: "p" })
+      await screen.findByText("Deine Zustimmung wird überprüft und gespeichert …", { selector: "p" })
     ).toBeInTheDocument();
     expect(screen.queryByText(/wurde gespeichert/)).toBeNull();
     finishGrant?.();
@@ -399,7 +420,7 @@ describe("StorageConsentLive", () => {
       return consentResponse(consentState());
     });
 
-    render(<StorageConsentLive />);
+    renderLive();
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
     screen.getByRole("button", { name: "Speicherung zustimmen" }).click();
@@ -412,8 +433,8 @@ describe("StorageConsentLive", () => {
   });
 
   it.each([
-    [401, "unauthenticated", /Anmeldung abgelaufen/],
-    [403, "forbidden", /nicht freigegeben/],
+    [401, "unauthenticated", /melde dich erneut an/],
+    [403, "forbidden", /steht deinem Konto derzeit nicht zur Verfügung/],
     [503, "unavailable", /nicht erreichbar/],
   ])("erklärt Status %i mit einer Handlungsmöglichkeit", async (status, code, expected) => {
     fetchMock.mockImplementation(async (url: string, init?: { method?: string }) => {
@@ -427,7 +448,7 @@ describe("StorageConsentLive", () => {
       return consentResponse(consentState());
     });
 
-    render(<StorageConsentLive />);
+    renderLive();
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
     screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
     screen.getByRole("button", { name: "Speicherung zustimmen" }).click();
@@ -435,4 +456,173 @@ describe("StorageConsentLive", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(expected);
     expect(screen.queryByText(/wurde gespeichert/)).toBeNull();
   });
+  // ---- JM-CONSENT-MOBILE-UX-01: Status, Verarbeitung, Ergebnis ----
+
+  it("zeigt den Datenschutzstatus unmittelbar als Prüfung", async () => {
+    // Antwort hängt → Ladezustand bleibt sichtbar.
+    fetchMock.mockImplementation(() => new Promise(() => undefined));
+    renderLive();
+    const line = document.querySelector(".consent-status-line");
+    expect(line).toBeTruthy();
+    expect(line?.getAttribute("data-status")).toBe("checking");
+    expect(line).toHaveTextContent("Deine Datenschutzeinstellungen werden überprüft.");
+  });
+
+  it("zeigt nach der Statusabfrage eine klare Handlungsaufforderung", async () => {
+    mockState(consentState());
+    renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    const line = document.querySelector(".consent-status-line");
+    expect(line?.getAttribute("data-status")).toBe("required");
+    expect(line).toHaveTextContent("Für diese Funktion benötigen wir deine Zustimmung.");
+  });
+
+  it("zeigt einen unbekannten Status nicht als fehlende Zustimmung", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: async () => ({ error: "boom" }),
+    } as unknown as Response);
+    renderLive();
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    const line = document.querySelector(".consent-status-line");
+    expect(line?.getAttribute("data-status")).toBe("unknown");
+    expect(line).toHaveTextContent("Dein Datenschutzstatus konnte derzeit nicht ermittelt werden.");
+    expect(line?.textContent).not.toContain("Für diese Funktion benötigen wir deine Zustimmung.");
+  });
+
+  it("blockiert Mehrfachklicks und sendet nur eine Schreiboperation", async () => {
+    mockState(consentState());
+    const grantHolder: { resolve?: (value: Response) => void } = {};
+    fetchMock.mockImplementation(async (url: string, init?: { method?: string }) => {
+      if (String(init?.method ?? "").toUpperCase() === "POST" && !String(url).includes("action=")) {
+        return new Promise<Response>((resolve) => {
+          grantHolder.resolve = resolve;
+        });
+      }
+      return consentResponse(consentState());
+    });
+
+    renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
+    const button = screen.getByRole("button", { name: "Speicherung zustimmen" });
+    fireEvent.click(button);
+    fireEvent.click(button);
+
+    const posts = fetchMock.mock.calls.filter(
+      ([url, init]) =>
+        String(init?.method ?? "").toUpperCase() === "POST" && !String(url).includes("action=")
+    );
+    expect(posts).toHaveLength(1);
+    expect(
+      await screen.findByRole("button", { name: "Deine Zustimmung wird überprüft und gespeichert …" })
+    ).toBeDisabled();
+
+    grantHolder.resolve?.(
+      consentResponse({ consent: { ...consent("GRANTED"), specialCategoriesConsent: true } })
+    );
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: erteilt/));
+    expect(screen.getByText(/wurde erfolgreich gespeichert/)).toBeInTheDocument();
+  });
+
+  it("prüft bei einem Netzwerkfehler den Status neu, bevor erneut gesendet wird", async () => {
+    let gets = 0;
+    fetchMock.mockImplementation(async (url: string, init?: { method?: string }) => {
+      if (String(init?.method ?? "").toUpperCase() === "POST" && !String(url).includes("action=")) {
+        throw new TypeError("Failed to fetch");
+      }
+      gets += 1;
+      return consentResponse(consentState());
+    });
+
+    renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
+    fireEvent.click(screen.getByRole("button", { name: "Speicherung zustimmen" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /Verbindung konnte nicht hergestellt werden/
+    );
+    // Initial-Statusabfrage + Statusprüfung nach dem unklaren Schreibfehler.
+    expect(gets).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByText(/wurde erfolgreich gespeichert/)).toBeNull();
+  });
+
+  it("prüft bei einem Timeout nach der Schreiboperation den tatsächlichen Status", async () => {
+    fetchMock.mockImplementation(async (url: string, init?: { method?: string }) => {
+      if (String(init?.method ?? "").toUpperCase() === "POST" && !String(url).includes("action=")) {
+        throw new RisConsentApiError(
+          "consent_request_timeout",
+          undefined,
+          "consent_request_timeout"
+        );
+      }
+      return consentResponse(consentState());
+    });
+
+    renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
+    fireEvent.click(screen.getByRole("button", { name: "Speicherung zustimmen" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /Verbindung konnte nicht hergestellt werden/
+    );
+    expect(screen.queryByText(/wurde erfolgreich gespeichert/)).toBeNull();
+  });
+
+  it("behauptet keinen Erfolg ohne bestätigte Speicherung", async () => {
+    mockState(consentState());
+    fetchMock.mockImplementation(async (url: string, init?: { method?: string }) => {
+      if (String(init?.method ?? "").toUpperCase() === "POST" && !String(url).includes("action=")) {
+        return consentResponse({ consent: consent("NOT_GRANTED") });
+      }
+      return consentResponse(consentState());
+    });
+
+    renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
+    fireEvent.click(screen.getByRole("button", { name: "Speicherung zustimmen" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/konnte nicht bestätigt werden/);
+    expect(screen.queryByText(/wurde erfolgreich gespeichert/)).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/);
+  });
+
+  it("verwirft Status und Meldungen beim Kontowechsel", async () => {
+    mockState(consentState());
+    fetchMock.mockImplementation(async (url: string, init?: { method?: string }) => {
+      if (String(init?.method ?? "").toUpperCase() === "POST" && !String(url).includes("action=")) {
+        return consentResponse({
+          consent: { ...consent("GRANTED"), specialCategoriesConsent: true },
+        });
+      }
+      return consentResponse(consentState());
+    });
+
+    const view = renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }).click();
+    fireEvent.click(screen.getByRole("button", { name: "Speicherung zustimmen" }));
+    await waitFor(() => expect(screen.getByText(/wurde erfolgreich gespeichert/)).toBeInTheDocument());
+
+    accessToken = "second-account-token";
+    view.rerender(
+      <LangProvider>
+        <StorageConsentLive />
+      </LangProvider>
+    );
+
+    // Keine Meldungen oder Status des vorherigen Kontos.
+    await waitFor(() =>
+      expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+        "checking"
+      )
+    );
+    expect(screen.queryByText(/wurde erfolgreich gespeichert/)).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
 });
