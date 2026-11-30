@@ -296,7 +296,7 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
           {successMessage}
         </p>
       )}
-      {status !== "GRANTED" && textBlocked && (
+      {status !== "GRANTED" && loaded && textBlocked && (
         <p className="field-hint" role="note">
           {t("consent.blocked.message")}
           {noticeReason ? ` ${reasonOf(noticeReason, t)}` : ""}
@@ -367,7 +367,7 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
         <input
           type="checkbox"
           checked={specialCategoriesConsent}
-          disabled={busy || status === "GRANTED"}
+          disabled={busy || status === "GRANTED" || (loaded && textBlocked)}
           onChange={(event) => setSpecialCategoriesConsent(event.target.checked)}
         />
         <span>{t("consent.art9.checkbox")}</span>

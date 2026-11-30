@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLang } from "../i18n";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 import PrivacyDocument from "./PrivacyDocument";
@@ -93,7 +94,10 @@ export default function PrivacyPolicyDialog({ open, onClose }: Props) {
 
   if (!open) return null;
 
-  return (
+  // Portal auf document.body: feste Dialoge dürfen keinen Elternteil mit
+  // backdrop-filter als containing block erben (sonst liegen Bedienelemente
+  // außerhalb des Viewports, besonders auf kleinen Displays).
+  return createPortal(
     <div
       className="consent-policy-dialog"
       onMouseDown={(event) => {
@@ -128,6 +132,7 @@ export default function PrivacyPolicyDialog({ open, onClose }: Props) {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
