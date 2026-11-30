@@ -65,8 +65,6 @@ export interface ProfileStatusSignals {
   };
   searchProfiles: {
     available: boolean;
-    /** 403: für dieses Konto nicht freigeschaltet. */
-    denied: boolean;
     loading: boolean;
     error: boolean;
     consent: ProfileConsentSignal;
@@ -74,6 +72,8 @@ export interface ProfileStatusSignals {
   applicationStorage: {
     /** Env-Flag + Einwilligungs-UI + verifizierte Identität. */
     released: boolean;
+    /** Env-Flag der Bewerbungs-Speicherung: ohne gibt es nie eine Prüfung. */
+    capabilityEnabled: boolean;
     /** Fähigkeits-Abfrage läuft oder ist noch nicht ausgewertet. */
     probing: boolean;
     /** Ergebnis der serverseitigen Fähigkeitsprüfung; null = unbekannt. */
@@ -217,15 +217,13 @@ function deriveCvsRow(signals: ProfileStatusSignals): ProfileStatusRow {
   const cv = signals.cvStorage;
   if (!cv.available) return row("cvs", "not-available");
   if (cv.listLoading || cv.consent.loading) return row("cvs", "loading");
-  // Fehler vor der ersten Einwilligungs-Antwort: technischer Fehler mit Retry.
-  if (cv.error && !cv.consent.checked) {
-    return row("cvs", "error", { retryable: true });
-  }
+  // Die letzte Abfrage ist fehlgeschlagen: das ist der ehrlichere Zustand als
+  // ein älterer Consent-Status aus einer früheren Antwort.
+  if (cv.error) return row("cvs", "error", { retryable: true });
   if (consentStatusGranted(cv.consent.status)) return row("cvs", "consent-granted");
   if (consentStatusMissing(cv.consent.status)) {
     return row("cvs", "consent-required", { actionable: true });
   }
-  if (cv.error) return row("cvs", "error", { retryable: true });
   // Antwort ohne auswertbaren Status: NICHT als fehlende Einwilligung zeigen.
   if (cv.consent.checked) return row("cvs", "unavailable", { retryable: true });
   return row("cvs", "loading");
@@ -240,6 +238,9 @@ function deriveApplicationsRow(signals: ProfileStatusSignals): ProfileStatusRow 
 
   const app = signals.applicationStorage;
   if (!app.released) return row("applications", "not-available");
+  // Ohne freigeschaltete Speicherung läuft die Prüfung nie an — der Zustand
+  // ist endgültig "nicht freigegeben", ein Retry wäre sinnlos.
+  if (!app.capabilityEnabled) return row("applications", "not-available");
   if (app.probing || app.allowed === null) return row("applications", "loading");
   if (app.allowed === false) {
     // Für dieses Konto freigegeben-prüfung ohne Ergebnis: Funktion nicht
@@ -294,13 +295,13 @@ export function loadingProfileStatusSignals(
     },
     searchProfiles: {
       available: false,
-      denied: false,
       loading: false,
       error: false,
       consent: { ...pendingConsent },
     },
     applicationStorage: {
       released: false,
+      capabilityEnabled: false,
       probing: false,
       allowed: null,
       consent: { ...pendingConsent },
