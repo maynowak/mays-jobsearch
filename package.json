@@ -32,6 +32,7 @@
     "test:e2e:profile-storage-consent": "node tests/e2e/profile-storage-consent.mjs",
     "test:e2e:profile-ux-final": "node tests/e2e/profile-ux-final-polish.mjs",
     "test:e2e:profile-loading-ux-01": "node tests/e2e/jm-profile-loading-ux-01.mjs",
+    "test:e2e:consent-mobile-ux-01": "node tests/e2e/jm-consent-mobile-ux-01.mjs",
     "test:e2e:mobile-visual": "node tests/e2e/mobile-visual-review.mjs",
     "test:e2e:live-browser": "node tests/e2e/live-production-browser.mjs",
     "test:e2e:direct-search": "node tests/e2e/direct-search-from-profiles.mjs",
