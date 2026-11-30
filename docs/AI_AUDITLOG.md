@@ -1,3 +1,13 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-19 — SICHEREN KONTOLÖCHUNGSPROZESS VORBEREITEN
+- Typ: G03 Konto-Verwaltung, Vorbereitung ohne neue Löschlogik, DE/EN
+- Status: **PASS** (Vorbereitung — die Ausführung bleibt der bestätigte, bestehende Prozess; JM-20 bleibt BLOCKED)
+- Branch: `feature/jm-account-management-01`; keine AWS-/Terraform-/Cognito-Konfigurations- oder RIS-Vertragsänderung; **keine isolierte Cognito-Kontolöschung implementiert**, keine echten Löschungen in Tests, kein Vollversprechen einer vollständigen Löschung; kein Merge, kein Deployment.
+- Ergebnis: In „Mein Konto“ erscheint die Karte „Kontolöschung“ mit ehrlicher Verfügbarkeitsaussage. Nur wenn die bestehende Löschfläche tatsächlich gerendert ist (Consent-UI-Env-Flag + verifizierte Identität + `VITE_RIS_ACCOUNT_ERASURE_ENABLED`) gibt es den Sprung dorthin — die Einzelfläche mit ausdrücklicher Bestätigung (`LÖSCHEN`), Busy-/Ergebniszeile und Limits-Hinweis bleibt die einzige Löschfläche (kein zweites Eingangstor). Sonst: „Für dieses Konto derzeit nicht verfügbar.“ Ohne Garantie-Wording für physische Löschung (Backups/Protokolle ausdrücklich nicht behauptet).
+- Änderungen: `AccountSection.tsx` (Karte `account-section__erasure`, Gate-Spiegelung, Sprung `#account-erasure`) + Test; `AccountErasureAction.tsx` (Anker `id`/`tabIndex`, Verhalten unverändert); i18n `account.erasure.*` DE+EN; `styles.css` (`.account-section__erasure`).
+- Tests: `AccountSection` **13/13** (nicht verfügbar ohne Flags, kein Button, kein Vollversprechen-Wording, Sprung + Fokus mit Flags, trotz Flag ohne verifizierte Identität nicht verfügbar); Fokus-Batch AccountSection+Consent+DashboardV2 zuvor **40/40**; `npx tsc -b` PASS; `tests/e2e/account-erasure.mjs` (Regression, existierender Weg) in der Gruppen-QA.
+- Abhängigkeiten: bestehende `accountErasureApi`/`AccountErasureAction`/RIS-Weiterleitung unverändert; G01-PRs #89/#90/#91 unverändert; **JM-20 (systemübergreifende Vertragsprüfung) bleibt BLOCKED** bis zum RIS-DSGVO-Nachweis.
+- Bericht: `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-22 — DATENSCHUTZ- UND EINWILLIGUNGSVERWALTUNG
 - Typ: G03 Konto-Verwaltung, Consent-Übersicht ohne eigene Abfragen, DE/EN
 - Status: **PASS**
