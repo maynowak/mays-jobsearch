@@ -3,16 +3,16 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1580,
-    "topLevelReports": 613,
+    "reportFilesTotal": 1581,
+    "topLevelReports": 614,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183932084
+    "bytes": 183934101
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 256,
+      "entries": 258,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-11-30",
       "reportRefs": 298,
@@ -268,6 +268,7 @@
       "docs/reports/JAVA-ONLY-SOURCES-01-EXECUTION_LOG.md",
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PERSISTENT-PROFILES-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01-REPORT.md",
@@ -464,10 +465,10 @@
       "docs/reports/TOP-MENU-02-EXECUTION_LOG.md",
       "docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md"
     ],
-    "unreferencedCount": 317,
+    "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 628,
+      "tokens": 629,
       "verified": true,
       "numericRunOrDeploymentIds": 23,
       "uuidFragments": 21,
@@ -547,36 +548,17 @@
     "unclassified": [],
     "accountedReportsPresent": [
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md"
     ]
   },
   "linkCheck": {
-    "files": 699,
-    "links": 202,
-    "localLinks": 91,
+    "files": 700,
+    "links": 203,
+    "localLinks": 92,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
-        "link": "docs/reports/18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md",
-        "class": "root-relative-written-in-docs"
-      },
-      {
-        "file": "docs/AI_AUDITLOG.md",
-        "link": "docs/reports/18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md",
-        "class": "root-relative-written-in-docs"
-      },
-      {
-        "file": "docs/AI_AUDITLOG.md",
-        "link": "docs/reports/18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md",
-        "class": "root-relative-written-in-docs"
-      },
-      {
-        "file": "docs/AI_AUDITLOG.md",
-        "link": "docs/reports/18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md",
-        "class": "root-relative-written-in-docs"
-      },
-      {
-        "file": "docs/AI_AUDITLOG.md",
         "link": "reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md",
         "class": "missing-target"
       },
@@ -584,16 +566,6 @@
         "file": "docs/AI_AUDITLOG.md",
         "link": "reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md",
         "class": "missing-target"
-      },
-      {
-        "file": "docs/API_CV_IMPROVEMENT.md",
-        "link": "/docs/API_MIGRATION_PLAN.md",
-        "class": "absolute-path-github-valid"
-      },
-      {
-        "file": "docs/API_CV_IMPROVEMENT.md",
-        "link": "/docs/API_MIGRATION_PLAN.md#cv-improvement-api",
-        "class": "absolute-path-github-valid"
       },
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -7641,6 +7613,24 @@
       "auditlogEntries": [
         "2026-11-30 · JM-RELEASE-MANAGEMENT-01B"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
+      "bytes": 2017,
+      "contentHash": "909815041bab9bc1",
+      "title": "",
+      "category": "execution",
+      "classification": "auto",
+      "status": "COMPLETE — alle 19 Fokus-Tests PASS, Vollsuite 2216 PASS / 5 SKIP",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []

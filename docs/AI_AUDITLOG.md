@@ -7768,7 +7768,7 @@ clean. Code commit `c67883a`; no main merge/deploy/RIS/AWS/consent change.
 
 **Status:** `COMPLETE (READ-ONLY)`
 
-**Report:** [18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md](docs/reports/18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md), [18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md](docs/reports/18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md), [18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md](docs/reports/18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md), [18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md](docs/reports/18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md)
+**Report:** [18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md](../docs/reports/18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md), [18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md](../docs/reports/18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md), [18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md](../docs/reports/18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md), [18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md](../docs/reports/18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md)
 
 **Wichtige Befunde:**
 - Öffentliche Rechtsseiten (`/datenschutz`, `/impressum`, `/datenschutzprinzipien`) wurden von `noindex` befreit und liefern jetzt vollständige HTML-Inhalte
@@ -8460,3 +8460,33 @@ Ergebnis:
 **Hinweis:** Der Demo-Banner erscheint bei aktivem `mj-demo-mode-open` und kann durch Klick auf das X-Symbol oder durch Navigation zur Startseite (`window.location.replace("/")`) entfernt werden. Der Banner bleibt beim Scrollen sichtbar (position: fixed).
 
 **Status:** `TOUR-01A — READY FOR VISUAL REVIEW`
+
+2026-11-30 · JM-RELEASE-MANAGEMENT-01C — REFERENCE AND LINK INTEGRITY CHECKER IMPLEMENTIERT UND VERIFIZIERT
+- Typ: Modul-Implementierung (check-reference-integrity.mjs, refcheck.mjs, refexceptions.mjs, index-core.mjs), Tests, Schema-v2-Index, Doku (G01_DOCUMENTATION)
+- Status: **READY FOR MODULE REVIEW** — STOP nach erfolgreicher Modulverifikation und Referenz-Korrekturen; Prüfung durch nächsten Agenten
+- Branch:  (HEAD ); Commits pro Phase: B (Modul), C (Referenz-Korrekturen), D (Tests), E (Dokumentation), F (Final-Gate)
+- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change, keine Report- oder Asset-Löschung/Umbenennung
+- Module: read-only Default, --external optional, Exit-Codes 0/1/2 (fail-closed), deterministische Ausgabe
+- 6 Reports korrigiert: 4 auditlog Root-relative → ../docs/reports/, 2 API_CV_IMPROVEMENT → selbe Verzeichnis-Relative + Anker entfernt
+- Broken links: 32 → 26 (historical exceptions, 6 resolved since 01A); 23 wiki-style beibehalten
+- 2 fehlende Reports dokumentiert (unambiguous retargeting nicht möglich — nie in any ref)
+- 2 unresolved SHA-Tokens (c3fe23a, 1e6dd34) blieben unresolved mit erweitertem Kontext
+- 317 unreferenced Reports blieben erhalten; 840 verwaiste Assets ebenfalls
+- Explicit exception registry in lib/refexceptions.mjs mit 13 path mentions + 2 asset mentions + 6 foreign repos
+- External link verification optional; unterscheidet network failures (unreachable) von missing targets (404/410)
+- 19/19 Focused tests PASS; Vollsuite 2216 PASS / 5 SKIP; keine Regressionen
+
+2026-11-30 · JM-RELEASE-MANAGEMENT-01C — REFERENCE AND LINK INTEGRITY CHECKER IMPLEMENTIERT UND VERIFIZIERT
+- Typ: Modul-Implementierung (check-reference-integrity.mjs, refcheck.mjs, refexceptions.mjs, index-core.mjs), Tests, Schema-v2-Index, Doku (G01_DOCUMENTATION)
+- Status: **READY FOR MODULE REVIEW** — STOP nach erfolgreicher Modulverifikation und Referenz-Korrekturen; Prüfung durch nächsten Agenten
+- Branch: `feature/jm-release-management-01` (HEAD `182c0d7`); Commits pro Phase: B (Modul), C (Referenz-Korrekturen), D (Tests), E (Dokumentation), F (Final-Gate)
+- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change, keine Report- oder Asset-Löschung/Umbenennung
+- Module: read-only Default, --external optional, Exit-Codes 0/1/2 (fail-closed), deterministische Ausgabe
+- 6 Links korrigiert: 4 auditlog Root-relative → ../docs/reports/, 2 API_CV_IMPROVEMENT → selbe Verzeichnis-Relative + Anker entfernt
+- Broken links: 32 → 26 (historical exceptions, 6 resolved since 01A); 23 wiki-style beibehalten
+- 2 fehlende Reports dokumentiert (unambiguous retargeting nicht möglich — nie in any ref)
+- 2 unresolved SHA-Tokens (c3fe23a, 1e6dd34) blieben unresolved mit erweitertem Kontext
+- 317 unreferenced Reports blieben erhalten; 840 verwaiste Assets ebenfalls
+- Explicit exception registry in lib/refexceptions.mjs mit 13 path mentions + 2 asset mentions + 6 foreign repos
+- External link verification optional; unterscheidet network failures (unreachable) von missing targets (404/410)
+- 19/19 Focused tests PASS; Vollsuite 2216 PASS / 5 SKIP; keine Regressionen

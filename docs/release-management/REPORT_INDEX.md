@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1580 |
-| Top-level reports (classified) | 613 |
+| Report files (docs/reports, recursive) | 1581 |
+| Top-level reports (classified) | 614 |
 | Nested reports | 1 |
 | Assets | 966 |
 | Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 183932084 |
+| Bytes | 183934101 |
 
 ## Classification by category
 
@@ -24,7 +24,7 @@
 | design | 8 |
 | diagnosis | 10 |
 | docs | 15 |
-| execution | 227 |
+| execution | 228 |
 | feature | 119 |
 | privacy-ris | 53 |
 | release | 28 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 352 |
-| auto | 2 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 353 |
+| auto | 3 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 0 | |  |  |
 
@@ -47,13 +47,13 @@
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 317 | 317 | unchanged |
+| Unreferenced reports | 318 | 317 | delta |
 | Orphaned assets | 840 | 840 | unchanged |
 | Duplicate report content | 0 | 0 | unchanged |
-| Broken documentation links | 32 | 32 | historical exceptions (by class below) |
+| Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
 | Auditlog PRs unverified | 0 | 0 | all verified |
-| Top-level reports | 613 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 614 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -69,10 +69,10 @@
 
 | Class | Current | 01A baseline |
 | --- | ---: | ---: |
-| absolute-path-github-valid | 2 | 2 |
+| absolute-path-github-valid | 0 | 2 |
 | absolute-path-missing | 1 | 1 |
 | missing-target | 2 | 2 |
-| root-relative-written-in-docs | 4 | 4 |
+| root-relative-written-in-docs | 0 | 4 |
 | wiki-style-unpublished | 23 | 23 |
 
 ## Validation
@@ -82,9 +82,10 @@
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 0
-- Accounted reports from release-management tasks: 2
+- Accounted reports from release-management tasks: 3
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
+  - docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
 
 ## Source files
 

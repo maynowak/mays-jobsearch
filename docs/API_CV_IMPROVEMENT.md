@@ -350,11 +350,11 @@ Recommendations with `DO_NOT_GENERATE` or `REVIEW_REQUIRED` status should not be
 
 **Target**: `POST /api/v1/cv-improvement`
 
-**Migration Status**: See [API Migration Plan](/docs/API_MIGRATION_PLAN.md)
+**Migration Status**: See [API Migration Plan](API_MIGRATION_PLAN.md)
 
 **Breaking Changes (Legacy → Target)**:
 - Response in `data`-Envelope (Standard-Endpoint heute flach)
 - `meta.version` bleibt `"v1"`, plus `requestId` + `timestamp` in meta
 - (Doppelte „Response wrapped"-Zeile bereinigt.)
 
-**Migration Guide**: See [API Migration Plan v1→v2](/docs/API_MIGRATION_PLAN.md#cv-improvement-api)
+**Migration Guide**: See [API Migration Plan v1→v2](API_MIGRATION_PLAN.md)
