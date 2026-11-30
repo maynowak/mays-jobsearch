@@ -115,9 +115,10 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
         applyConsentState(state);
         setLoaded(true);
       })
-      .catch((err) => {
+      .catch(() => {
         if (!active) return;
-        setError(t(consentResultMessageKey(err)));
+        // Statusabfrage, keine Schreiboperation: eigene, eindeutige Meldung.
+        setError(t("consentResult.loadFailed"));
         setLoaded(true);
       });
     return () => { active = false; };
