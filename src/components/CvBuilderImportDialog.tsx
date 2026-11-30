@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLang } from "../i18n";
 import type { PersistentCv } from "../lib/cvStorageApi";
 import { validateCvFile } from "../lib/cvFileValidation";
-import { extractPdfText } from "../lib/pdf";
-import type { PdfDocumentStructure } from "../lib/cvBuilder/documentStructure";
+// JM-CV-MOBILE-UPLOAD-02: nur EIN Extraktionsversuch je Datei. Der bisherige
+// stille Zweitversuch (Fehlschlag -> erneut extractPdfText) las dieselbe Datei
+// doppelt und verdeckte die echte Fehlerursache.
+import { extractPdfDocument } from "../lib/pdf";
 import type { CvBuilderDraftV1 } from "../lib/cvBuilder/contractTypes";
 import {
   CV_BUILDER_IMPORT_SECTIONS,
@@ -47,6 +49,7 @@ function importErrorKey(error: unknown): string {
     const code = String((error as { code?: string }).code ?? "");
     if (name === "PasswordException" || code === "password") return "cvBuilder.import.errorPassword";
     if (name === "InvalidPDFException" || code === "invalid_pdf") return "cvBuilder.import.errorInvalid";
+    if (code === "file_read_failed") return "cvBuilder.import.errorRead";
     if (code === "no_text") return "cvBuilder.import.errorNoText";
     if (code === "no_structure") return "cvBuilder.import.errorNoStructure";
     if (code === "download_failed") return "cvBuilder.import.errorDownload";
@@ -217,16 +220,10 @@ export default function CvBuilderImportDialog({
     setError(null);
     setStep("loading");
     try {
-      let document: PdfDocumentStructure | null = null;
-      try {
-        const pdfModule = await import("../lib/pdf");
-        if (typeof pdfModule.extractPdfDocument === "function") {
-          document = await pdfModule.extractPdfDocument(file);
-        }
-      } catch {
-        document = null;
-      }
-      const text = document?.text ?? await extractPdfText(file);
+      // Ein einziger Extraktionsversuch: Fehler (inkl. mobile Lesefehler mit
+      // code "file_read_failed") laufen in den Catch und werden konkret gemappt.
+      const document = await extractPdfDocument(file);
+      const text = document.text;
       if (!text.trim()) {
         const noText = new Error("no_text") as Error & { code: string };
         noText.code = "no_text";
