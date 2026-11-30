@@ -6,6 +6,11 @@ import { resolve } from "node:path";
 import { LangProvider } from "../i18n";
 import AccountSection from "./AccountSection";
 
+// Das Passwortformular (JM-17) nutzt die OIDC-Sitzung; hier ohne Provider.
+vi.mock("react-oidc-context", () => ({
+  useAuth: () => ({ user: { access_token: "test-token" } }),
+}));
+
 const user = {
   email: "konto@example.invalid",
   name: "Ada Lovelace",
@@ -67,6 +72,27 @@ describe("AccountSection (JM-16)", () => {
     expect(screen.queryByRole("checkbox")).toBeNull();
   });
 
+  it("blendet das Passwortformular nur auf Klick ein (JM-17)", () => {
+    renderSection();
+    const button = screen.getByRole("button", { name: "Passwort ändern" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByRole("heading", { name: "Passwort ändern", level: 3 })
+    ).toBeNull();
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("heading", { name: "Passwort ändern", level: 3 })
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Aktuelles Passwort")).toBeInTheDocument();
+
+    fireEvent.click(button);
+    expect(
+      screen.queryByRole("heading", { name: "Passwort ändern", level: 3 })
+    ).toBeNull();
+  });
+
   it("behauptet keinen verfügbaren Datenexport", () => {
     renderSection();
     expect(screen.getByTestId("account-export-status")).toHaveTextContent(
@@ -92,5 +118,7 @@ describe("AccountSection (JM-16)", () => {
     expect(css).toContain(".account-section__details");
     expect(css).toMatch(/\.account-section__actions > button \{[^}]*min-height: 44px/s);
     expect(css).toMatch(/@media \(max-width: 560px\) \{[^}]*\.account-section__details/s);
+    expect(css).toContain(".account-form");
+    expect(css).toMatch(/\.account-form \.field input \{[^}]*min-height: 44px/s);
   });
 });

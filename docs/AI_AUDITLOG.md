@@ -1,3 +1,13 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-17 — PASSWORT ÄNDERN
+- Typ: G03 Konto-Verwaltung, Cognito-Selbstservice (`ChangePassword`), DE/EN
+- Status: **PASS**
+- Branch: `feature/jm-account-management-01`; keine Cognito-Konfigurations-, AWS-, Terraform- oder RIS-Änderung; kein Merge, kein Deployment; Passwörter nie geloggt, nie gespeichert und nach Erfolg aus dem Formular entfernt.
+- Ergebnis: „Passwort ändern“ im Bereich Mein Konto — aktuelles Passwort als Identitätsprüfung (Cognito `ChangePassword` mit AccessToken der bestehenden OIDC-Sitzung), clientseitige Policy-Prüfung, Lade-/Erfolg-/Fehlerzustände (`role=status`/`role=alert`), synchroner Doppel-Submit-Schutz (genau 1 Request bei Doppelklick), für extern verwaltete Konten ein verständlicher Hinweis statt eines technischen Fehlers.
+- Änderungen: `src/lib/passwordPolicy.ts` (neu, aus `RegisterForm` extrahiert — eine Quelle für Registrierung und Änderung) + `RegisterForm.tsx` (Import); `src/lib/cognitoAuthApi.ts` (`cognitoChangePassword`; RPC-Option `clientId: false` für AccessToken-Operationen; Fehlerzuordnung liest jetzt `code` **und** `__type` — vorher liefen Cognito-Fehlertypen über `__type` in den generischen `invalid-parameter`-Zweig; Rohe Cognito-Meldungen werden nie durchgereicht); `src/components/PasswordChangeForm.tsx` (+9 Tests); `AccountSection.tsx` (Button mit `aria-expanded`/`aria-controls`, Formular ein-/ausblendbar) + Test; i18n `account.password.*`, `account.action.passwordChange` DE+EN; `styles.css` (`.account-form`, 44-px-Eingaben).
+- Tests: `passwordPolicy` **4/4**, `cognitoAuthApi` **4/4** (Request ohne `ClientId`, Fehler-Mapping inkl. `__type`, Netzwerkfehler, SignUp-Client-Regression), `PasswordChangeForm` **9/9** (Validierung, Erfolg + Felder geleert, Doppelklick = 1 Request, Busy-Label, „aktuelles Passwort/Sitzung“, „extern verwaltet“, ohne Anmeldung, EN), `AccountSection` **7/7**; `npx tsc -b` PASS.
+- Abhängigkeiten: baut auf der bestehenden OIDC-/Cognito-RPC-Schicht auf (kein SDK, keine neue Auth-Architektur); G01-PRs #89/#90/#91 unverändert; Folgeaufgaben JM-18 (Reset), JM-21 (E-Mail).
+- Bericht: `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-16 — BEREICH „MEIN KONTO“ IN DEN EINSTELLUNGEN
 - Typ: G03 Konto-Verwaltung, Einstellungs-UX, DE/EN, responsiv/touch-freundlich
 - Status: **PASS**
