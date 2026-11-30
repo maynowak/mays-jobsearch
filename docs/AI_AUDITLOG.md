@@ -1,3 +1,13 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-18 — PASSWORT ZURÜCKSETZEN
+- Typ: G03 Konto-Verwaltung, Cognito-Selbstservice (`ForgotPassword`/`ConfirmForgotPassword`), DE/EN
+- Status: **PASS**
+- Branch: `feature/jm-account-management-01`; keine Cognito-Konfigurations-, AWS-, Terraform- oder RIS-Änderung; kein Merge, kein Deployment; in Tests ausschließlich synthetische Mocks (keine echten Codes, keine echten Zurücksetzungen).
+- Ergebnis: zweistufiger Reset in „Mein Konto“ — Schritt 1 E-Mail (aus den OIDC-Claims vorausgefüllt, änderbar) mit **neutraler Sendenachricht ohne Konto-Enumeration** (auch bei `InvalidParameterException`/`UserNotFoundException`); Schritt 2 Code + neues Passwort mit Policy-/Bestätigungs-Validierung, Erfolgsnachricht und „Zur Anmeldung“ über den bestehenden `signIn`-Flow; Rückweg zu Schritt 1; Busy- und synchroner Doppelklick-Schutz.
+- Änderungen: `src/lib/cognitoAuthApi.ts` (`cognitoForgotPassword`, `cognitoConfirmForgotPassword`, neuer Code `user-not-found`, Header-Doku erweitert); `src/components/PasswordResetForm.tsx` (neu) + 9 Tests; `AccountSection.tsx` (Reset-Button mit `aria-expanded`/`aria-controls`, exklusives Ein-/Ausblenden gegenüber Passwortänderung) + Test; i18n `account.reset.*`, `account.action.passwordReset` DE+EN; `styles.css` (`.account-form__notice`).
+- Tests: `cognitoAuthApi` **8/8** (ClientId-Pflicht bei Reset-Operationen, Username/Code/Passwort nur im Body, Fehler-Mapping `__type`, keine Rohtextweitergabe), `PasswordResetForm` **9/9** (Senden, E-Mail-Validierung, neutrale Nachricht ohne Enumeration, Ratenlimit, Schritt-2-Validierung, Erfolg + Anmeldung, ungültiger Code, Doppelklick=1 Request, EN/Rückweg), `AccountSection` **8/8**; `npx tsc -b` PASS.
+- Abhängigkeiten: vorhandene Cognito-RPC-Schicht und `authFlow.signIn` (kein SDK, keine neue Auth-Architektur); G01-PRs #89/#90/#91 unverändert; Folgeaufgabe JM-21 (E-Mail).
+- Bericht: `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-17 — PASSWORT ÄNDERN
 - Typ: G03 Konto-Verwaltung, Cognito-Selbstservice (`ChangePassword`), DE/EN
 - Status: **PASS**

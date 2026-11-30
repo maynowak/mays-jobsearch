@@ -93,6 +93,36 @@ describe("AccountSection (JM-16)", () => {
     ).toBeNull();
   });
 
+  it("blendet Passwort-Reset ein und schließt das andere Formular (JM-18)", () => {
+    renderSection();
+    const resetButton = screen.getByRole("button", { name: "Passwort vergessen" });
+    expect(resetButton).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(resetButton);
+    expect(resetButton).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("heading", { name: "Passwort zurücksetzen", level: 3 })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Passwort ändern", level: 3 })).toBeNull();
+
+    // Öffnen der Passwortänderung schließt den Reset — nie beide offen.
+    fireEvent.click(screen.getByRole("button", { name: "Passwort ändern" }));
+    expect(
+      screen.queryByRole("heading", { name: "Passwort zurücksetzen", level: 3 })
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Passwort ändern", level: 3 })
+    ).toBeInTheDocument();
+
+    fireEvent.click(resetButton);
+    expect(
+      screen.queryByRole("heading", { name: "Passwort ändern", level: 3 })
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Passwort zurücksetzen", level: 3 })
+    ).toBeInTheDocument();
+  });
+
   it("behauptet keinen verfügbaren Datenexport", () => {
     renderSection();
     expect(screen.getByTestId("account-export-status")).toHaveTextContent(

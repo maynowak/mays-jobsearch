@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   CognitoAuthError,
   cognitoChangePassword,
+  cognitoConfirmForgotPassword,
+  cognitoForgotPassword,
   cognitoSignUp,
 } from "./cognitoAuthApi";
 
@@ -106,5 +108,70 @@ describe("cognitoChangePassword (JM-17)", () => {
     >;
     expect(body.ClientId).toBeTruthy();
     expect(body.Username).toBe("neu@example.invalid");
+  });
+});
+
+describe("cognitoForgotPassword / cognitoConfirmForgotPassword (JM-18)", () => {
+  it("ForgotPassword sendet Username und ClientId, nie in der URL", async () => {
+    fetchMock.mockResolvedValue(okResponse());
+    await cognitoForgotPassword({ username: "nutzer@example.invalid" });
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect((init.headers as Record<string, string>)["X-Amz-Target"]).toBe(
+      "AWSCognitoIdentityProviderService.ForgotPassword"
+    );
+    expect(String(url)).not.toContain("nutzer@example.invalid");
+    expect(JSON.parse(String(init.body))).toEqual({
+      ClientId: expect.any(String),
+      Username: "nutzer@example.invalid",
+    });
+  });
+
+  it("ConfirmForgotPassword sendet Code und neues Passwort mit ClientId", async () => {
+    fetchMock.mockResolvedValue(okResponse());
+    await cognitoConfirmForgotPassword({
+      username: "nutzer@example.invalid",
+      code: "123456",
+      password: "Abcdef12",
+    });
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect((init.headers as Record<string, string>)["X-Amz-Target"]).toBe(
+      "AWSCognitoIdentityProviderService.ConfirmForgotPassword"
+    );
+    expect(String(url)).not.toContain("Abcdef12");
+    expect(JSON.parse(String(init.body))).toEqual({
+      ClientId: expect.any(String),
+      Username: "nutzer@example.invalid",
+      ConfirmationPassword: "123456",
+      Password: "Abcdef12",
+    });
+  });
+
+  it("mappt unbekannte Konten und ungültige Codes auf typisierte Codes", async () => {
+    fetchMock.mockResolvedValue(
+      errorResponse(400, { __type: "UserNotFoundException", message: "x" })
+    );
+    await expect(cognitoForgotPassword({ username: "a@b.de" })).rejects.toMatchObject({
+      code: "user-not-found",
+    });
+
+    fetchMock.mockResolvedValue(
+      errorResponse(400, { __type: "CodeMismatchException", message: "y" })
+    );
+    await expect(
+      cognitoConfirmForgotPassword({ username: "a@b.de", code: "1", password: "Abcdef12" })
+    ).rejects.toMatchObject({ code: "code-mismatch" });
+  });
+
+  it("gibt rohe Cognito-Meldungen nie weiter", async () => {
+    fetchMock.mockResolvedValue(
+      errorResponse(400, { __type: "UserNotFoundException", message: "secret-detail" })
+    );
+    const caught = await cognitoForgotPassword({ username: "a@b.de" }).then(
+      () => null,
+      (err: unknown) => err as CognitoAuthError
+    );
+    expect(caught?.message).not.toContain("secret-detail");
   });
 });

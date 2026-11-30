@@ -16854,3 +16854,13 @@ body {
   color: var(--green);
   font-weight: 700;
 }
+
+/* JM-ACCOUNT-MANAGEMENT-01 / JM-18: neutraler Hinweis im Reset-Dialog. */
+.account-form__notice {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}

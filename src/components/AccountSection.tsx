@@ -4,6 +4,7 @@ import Badge from "./ui/Badge";
 import Button from "./ui/Button";
 import Card from "./ui/Card";
 import PasswordChangeForm from "./PasswordChangeForm";
+import PasswordResetForm from "./PasswordResetForm";
 
 // JM-ACCOUNT-MANAGEMENT-01 / JM-16 — Bereich "Mein Konto" in den Einstellungen.
 //
@@ -35,8 +36,10 @@ export function scrollToAccountTarget(id: string): void {
 
 export default function AccountSection({ user, identityVerified = false }: Props) {
   const { t } = useLang();
-  // JM-17: Passwortformular nur auf Klick einblenden (kompakte Übersicht).
+  // JM-17/JM-18: Formulare nur auf Klick einblenden (kompakte Übersicht);
+  // genau eines der beiden ist gleichzeitig geöffnet.
   const [showPasswordChange, setShowPasswordChange] = useState(false);
+  const [showPasswordReset, setShowPasswordReset] = useState(false);
 
   return (
     <Card className="account-section" id="account-section">
@@ -70,9 +73,24 @@ export default function AccountSection({ user, identityVerified = false }: Props
           className="account-section__action"
           aria-expanded={showPasswordChange}
           aria-controls="account-password-change"
-          onClick={() => setShowPasswordChange((open) => !open)}
+          onClick={() => {
+            setShowPasswordChange((open) => !open);
+            setShowPasswordReset(false);
+          }}
         >
           {t("account.action.passwordChange")}
+        </Button>
+        <Button
+          variant="ghost"
+          className="account-section__action"
+          aria-expanded={showPasswordReset}
+          aria-controls="account-password-reset"
+          onClick={() => {
+            setShowPasswordReset((open) => !open);
+            setShowPasswordChange(false);
+          }}
+        >
+          {t("account.action.passwordReset")}
         </Button>
         <Button
           variant="ghost"
@@ -87,6 +105,14 @@ export default function AccountSection({ user, identityVerified = false }: Props
         <div id="account-password-change">
           <PasswordChangeForm onCancel={() => setShowPasswordChange(false)} />
         </div>
+      )}
+
+      {showPasswordReset && (
+        <PasswordResetForm
+          onCancel={() => {
+            setShowPasswordReset(false);
+          }}
+        />
       )}
 
       {/* JM-23 (Datenexport) bleibt bis zur verifizierten Schnittstelle BLOCKED
