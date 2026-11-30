@@ -5,7 +5,10 @@ import {
   cognitoChangePassword,
   cognitoConfirmForgotPassword,
   cognitoForgotPassword,
+  cognitoResendEmailCode,
   cognitoSignUp,
+  cognitoUpdateEmail,
+  cognitoVerifyEmail,
 } from "./cognitoAuthApi";
 
 const fetchMock = vi.fn();
@@ -173,5 +176,55 @@ describe("cognitoForgotPassword / cognitoConfirmForgotPassword (JM-18)", () => {
       (err: unknown) => err as CognitoAuthError
     );
     expect(caught?.message).not.toContain("secret-detail");
+  });
+});
+
+describe("E-Mail-Verwaltung (JM-21)", () => {
+  it("UpdateUserAttributes sendet das neue Attribut ohne ClientId", async () => {
+    fetchMock.mockResolvedValue(okResponse());
+    await cognitoUpdateEmail({ accessToken: "tok", email: "neu@example.invalid" });
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect((init.headers as Record<string, string>)["X-Amz-Target"]).toBe(
+      "AWSCognitoIdentityProviderService.UpdateUserAttributes"
+    );
+    expect(String(url)).not.toContain("neu@example.invalid");
+    expect(JSON.parse(String(init.body))).toEqual({
+      AccessToken: "tok",
+      UserAttributes: [{ Name: "email", Value: "neu@example.invalid" }],
+    });
+  });
+
+  it("VerifyUserAttribute und ResendVerificationCode senden AccessToken ohne ClientId", async () => {
+    fetchMock.mockResolvedValue(okResponse());
+    await cognitoVerifyEmail({ accessToken: "tok", code: "123456" });
+    expect(JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body))).toEqual({
+      AccessToken: "tok",
+      AttributeName: "email",
+      Code: "123456",
+    });
+
+    fetchMock.mockResolvedValue(okResponse());
+    await cognitoResendEmailCode({ accessToken: "tok" });
+    expect(JSON.parse(String((fetchMock.mock.calls[1][1] as RequestInit).body))).toEqual({
+      AccessToken: "tok",
+      AttributeName: "email",
+    });
+  });
+
+  it("mappt Ablehnungen der E-Mail-Operationen", async () => {
+    fetchMock.mockResolvedValue(
+      errorResponse(400, { __type: "InvalidParameterException", message: "x" })
+    );
+    await expect(cognitoUpdateEmail({ accessToken: "tok", email: "a@b.de" })).rejects.toMatchObject(
+      { code: "invalid-parameter" }
+    );
+
+    fetchMock.mockResolvedValue(
+      errorResponse(401, { __type: "NotAuthorizedException", message: "expired" })
+    );
+    await expect(cognitoVerifyEmail({ accessToken: "tok", code: "1" })).rejects.toMatchObject({
+      code: "not-authorized",
+    });
   });
 });
