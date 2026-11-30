@@ -226,6 +226,10 @@ describe('MAYS-SEARCH-PROFILE-MANUAL-01: Job preferences navigation', () => {
     renderDashboard();
     expect(screen.getByText(/wird vorbereitet und ist derzeit noch nicht verfügbar/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Datenschutz & Speicherung ansehen" }));
+    // JM-ACCOUNT-MANAGEMENT-01 / JM-16: "Mein Konto" steht in den
+    // Einstellungen über der unveränderten Datenschutzfläche.
+    expect(screen.getByRole("heading", { name: "Mein Konto" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Datenschutz & Einwilligungen" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Datenschutz & Datenspeicherung" })).toBeInTheDocument();
     expect(screen.getByText(/wird vorbereitet und ist derzeit noch nicht verfügbar/)).toBeInTheDocument();
     expect(screen.queryByRole("checkbox")).toBeNull();

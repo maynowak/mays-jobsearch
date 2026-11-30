@@ -1,3 +1,13 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-16 — BEREICH „MEIN KONTO“ IN DEN EINSTELLUNGEN
+- Typ: G03 Konto-Verwaltung, Einstellungs-UX, DE/EN, responsiv/touch-freundlich
+- Status: **PASS**
+- Branch: `feature/jm-account-management-01`; Basis `origin/main` `9c5b3b8ae47220d1b3aa340492b8c850044361c5`; keine Änderungen an Authentifizierungsarchitektur, Cognito-Konfiguration, AWS, Terraform oder RIS; kein Merge, kein Deployment.
+- Ergebnis: neuer Bereich „Mein Konto“ oben in den Einstellungen — Kontodaten ausschließlich aus vorhandenen OIDC-Claims (E-Mail, Name, Konto-ID), Identitäts-Badge (`iss`+`sub` verifiziert), Button zur bestehenden Datenschutz-/Einwilligungsfläche (Anker `#privacy-consent`, sanfter Scroll + Fokus) und ehrlicher Datenexport-Hinweis („wird vorbereitet, noch nicht verfügbar“ — kein verfügbarer Export behauptet). Beim Öffnen keine API-Aufrufe.
+- Änderungen: `src/components/AccountSection.tsx` (neu) + `AccountSection.test.tsx`; `DashboardV2.tsx` (Settings-Zweig rendert `AccountSection` über `StorageConsentSection`); `StorageConsentSection.tsx` (Anker `id`/`tabIndex`, Inhalt unverändert); `src/i18n.tsx` (`account.*` DE+EN); `src/styles.css` (`.account-section*`, 44-px-Buttons, einspaltig ≤560 px); `DashboardV2.test.tsx` (Settings-Test erweitert).
+- Tests: `AccountSection.test.tsx` **6/6** (Kontodaten, Identitäts-Badge DE/EN, Scroll-Navigation ohne Checkbox-Duplikat, kein Export-Button, Responsive-Regeln); Fokus-Batch DashboardV2 + Consent-Suiten **36/36** (5 Dateien); `npx tsc -b` PASS.
+- Abhängigkeiten: G01-PRs #89/#90/#91 berücksichtigt, **nicht verändert/nicht integriert** (Konflikt-Hotspots `i18n.tsx`, `App.tsx`, `DashboardV2(.test).tsx`, `styles.css`, `package.json`, Auditlog dokumentiert; Kern-Auth-/Account-Dateien von keinem G01-PR berührt). Folgeaufgaben JM-17/18/21/22/19 auf diesem Branch; JM-20/JM-23 BLOCKED (RIS-DSGVO-Nachweis ausstehend).
+- Bericht (Gruppenbericht G03): `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-29 · JM-SEC-CODEQL-MAIN-REMEDIATION-01 — 21 OFFENE MAIN-ALERTS AUFGEKLÄRT
 - Typ: CodeQL-Alert-Reconciliation, Kategorie-Migration, Security-/Quality-Nachweis, Doku
 - Status: **VERIFIED & MERGED** — 21/21 Main-Alerts `fixed`, 0 Dismissals, 0 offene Alerts; kontrolliert auf `origin/main`, kein manuelles Deployment

@@ -112,7 +112,12 @@ export default function StorageConsentSection({
       : storageConsentSessionTextKey(display);
 
   return (
-    <section className="aurora-card storage-consent" aria-labelledby="storage-consent-title">
+    <section
+      id="privacy-consent"
+      tabIndex={-1}
+      className="aurora-card storage-consent"
+      aria-labelledby="storage-consent-title"
+    >
       <div className="storage-consent__head">
         <div>
           <h2 id="storage-consent-title">{t("privacyStorage.title")}</h2>

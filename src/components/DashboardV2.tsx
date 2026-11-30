@@ -10,6 +10,7 @@ import DashboardNavigation, { DashboardSectionSwitcher, type DashboardNavigation
 import MayHelp, { type MayContext } from './MayHelp';
 import StorageConsentOverview from './StorageConsentOverview';
 import StorageConsentSection from './StorageConsentSection';
+import AccountSection from './AccountSection';
 
 export interface DashboardUser {
   sub?: string;
@@ -208,13 +209,21 @@ const DashboardV2 = ({
 
         <main className="dashboard-v2__main">
           {activeId === 'cv' && cvSection ? cvSection : activeId === 'applications' && applicationsSection ? applicationsSection : activeId === 'preferences' && preferencesSection ? preferencesSection : activeId === 'settings' ? (
-            <StorageConsentSection
-              identityVerified={storageConsentIdentityVerified}
-              cvStorageEnabled={cvStorageEnabled}
-              cvConsentStatus={cvStorageConsentStatus}
-              searchProfileStorageEnabled={searchProfileStorageEnabled}
-              searchProfileConsentStatus={searchProfileConsentStatus}
-            />
+            // JM-ACCOUNT-MANAGEMENT-01 / JM-16: "Mein Konto" steht oben,
+            // darunter die unveränderte Datenschutz- und Einwilligungsfläche.
+            <>
+              <AccountSection
+                user={user}
+                identityVerified={storageConsentIdentityVerified}
+              />
+              <StorageConsentSection
+                identityVerified={storageConsentIdentityVerified}
+                cvStorageEnabled={cvStorageEnabled}
+                cvConsentStatus={cvStorageConsentStatus}
+                searchProfileStorageEnabled={searchProfileStorageEnabled}
+                searchProfileConsentStatus={searchProfileConsentStatus}
+              />
+            </>
           ) : (
             <>
           <Card variant="primary" className="dashboard-v2__profile-card">
