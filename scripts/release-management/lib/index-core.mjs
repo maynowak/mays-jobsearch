@@ -182,35 +182,63 @@ export function collectAssetRefs(root) {
 
 /* ------------------------------------------------------------------- links */
 
-export function checkLinks(root) {
+export function collectMarkdownFiles(root) {
   const indexMd = join(root, ...INDEX_MD.split("/"));
-  const files = [
+  return [
     ...walk(join(root, "docs")).filter((f) => f.endsWith(".md")),
     ...readdirSync(root).filter((f) => f.endsWith(".md")).map((f) => join(root, f)),
   ].filter((f) => f !== indexMd).sort();
-  let links = 0;
-  let localLinks = 0;
-  const broken = [];
-  for (const f of files) {
+}
+
+// Extracts every markdown link of the scanned markdown files.
+// kind: "external" (http/https/mailto), "fragment" (#anchor-only),
+// "local-ok", "local-broken". Order is stable (sorted file list, file order).
+export function scanLinks(root) {
+  const out = [];
+  for (const f of collectMarkdownFiles(root)) {
     let text;
     try { text = readText(f); } catch { continue; }
     for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
-      links++;
       const link = m[1];
-      if (/^(https?:|mailto:|#)/.test(link)) continue;
-      localLinks++;
-      const target = resolve(dirname(f), link.split("#")[0]);
-      if (link.split("#")[0] && existsSync(target)) continue;
-      let cls;
-      if (f.includes("/wiki/")) cls = "wiki-style-unpublished";
-      else if (link.startsWith("/")) cls = existsSync(join(root, link.split("#")[0])) ? "absolute-path-github-valid" : "absolute-path-missing";
-      else if (existsSync(join(root, link.split("#")[0]))) cls = "root-relative-written-in-docs";
-      else cls = "missing-target";
-      broken.push({ file: rel(root, f), link, class: cls });
+      const file = rel(root, f);
+      if (/^(https?:|mailto:)/.test(link)) {
+        out.push({ file, link, kind: "external" });
+        continue;
+      }
+      if (link.startsWith("#")) {
+        out.push({ file, link, kind: "fragment" });
+        continue;
+      }
+      const parts = link.split("#");
+      const pathPart = parts[0];
+      const anchor = parts.length > 1 ? parts.slice(1).join("#") : "";
+      const target = resolve(dirname(f), pathPart);
+      const exists = Boolean(pathPart) && existsSync(target);
+      out.push({ file, link, kind: exists ? "local-ok" : "local-broken", path: pathPart, anchor, target });
     }
   }
+  return out;
+}
+
+export function checkLinks(root) {
+  const scanned = scanLinks(root);
+  const broken = [];
+  for (const l of scanned) {
+    if (l.kind !== "local-broken") continue;
+    let cls;
+    if (l.file.includes("/wiki/")) cls = "wiki-style-unpublished";
+    else if (l.path.startsWith("/")) cls = existsSync(join(root, l.path)) ? "absolute-path-github-valid" : "absolute-path-missing";
+    else if (existsSync(join(root, l.path))) cls = "root-relative-written-in-docs";
+    else cls = "missing-target";
+    broken.push({ file: l.file, link: l.link, class: cls });
+  }
   broken.sort((a, b) => `${a.file}|${a.link}`.localeCompare(`${b.file}|${b.link}`));
-  return { files: files.length, links, localLinks, broken };
+  return {
+    files: collectMarkdownFiles(root).length,
+    links: scanned.length,
+    localLinks: scanned.filter((l) => l.kind === "local-ok" || l.kind === "local-broken").length,
+    broken,
+  };
 }
 
 /* ------------------------------------------------------------ git helpers */
