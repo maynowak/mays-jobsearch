@@ -7,6 +7,7 @@ import PersistentCvProfilesOverlay from "./PersistentCvProfilesOverlay";
 function profiles(overrides: Partial<PersistentSearchProfiles> = {}): PersistentSearchProfiles {
   return {
     available: true,
+    denied: false,
     active: false,
     persistentView: false,
     loading: false,
