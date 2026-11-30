@@ -1,6 +1,8 @@
 // JM-CONSENT-MOBILE-UX-01 — Tests für die Consent-Statuszeile.
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { LangProvider } from "../i18n";
 import ConsentStatusLine from "./ConsentStatusLine";
 import type { ConsentPurposeStatus } from "../lib/consentStatus";
@@ -90,6 +92,18 @@ describe("ConsentStatusLine", () => {
     renderLine({ status: "granted" });
     expect(document.querySelector(".consent-status-line__spinner")).toBeNull();
     expect(document.querySelector(".consent-status-line__icon")?.textContent).toBe("✓");
+  });
+
+  it("enthält Status-, Dialog- und Touch-Regeln im Stylesheet", () => {
+    const css = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
+    expect(css).toContain(".consent-status-line[data-status=\"granted\"]");
+    expect(css).toContain(".consent-status-line__spinner");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(css).toContain(".consent-policy-dialog");
+    expect(css).toContain('.storage-consent__special-categories input[type="checkbox"]');
+    expect(css).toContain(".dashboard-v2__manual-consent");
+    // Ausreichend große Touch-Flächen für Checkboxen und Aktionen.
+    expect(css).toMatch(/\.storage-consent__special-categories,\n\.cv-storage-consent__checkbox \{[^}]*min-height: 44px/s);
   });
 
   it("liefert die englischen Übersetzungen", () => {
