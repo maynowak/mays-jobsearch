@@ -16820,3 +16820,37 @@ body {
     width: 100%;
   }
 }
+
+/* JM-ACCOUNT-MANAGEMENT-01 / JM-17: Formular Passwort ändern (inline). */
+.account-form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 3%, var(--surface));
+}
+
+.account-form h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.account-form .field {
+  display: grid;
+  gap: 4px;
+}
+
+.account-form .field input {
+  min-height: 44px;
+}
+
+.account-form__success {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--green);
+  font-weight: 700;
+}

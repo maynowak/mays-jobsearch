@@ -5,6 +5,7 @@ import {
   CognitoAuthError,
   cognitoSignUp,
 } from "../lib/cognitoAuthApi";
+import { meetsPasswordPolicy } from "../lib/passwordPolicy";
 
 /**
  * EMAIL-ONLY-REGISTRATION-01 — Registrierung mit lokalem Formular.
@@ -17,10 +18,6 @@ import {
  * ausschließlich an Cognito übertragen — nie geloggt, nie gespeichert.
  */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function meetsPasswordPolicy(pw: string): boolean {
-  return pw.length >= 8 && /[a-z]/.test(pw) && /[A-Z]/.test(pw) && /[0-9]/.test(pw);
-}
 
 export default function RegisterForm() {
   const { t } = useLang();

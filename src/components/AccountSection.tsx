@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useLang } from "../i18n";
 import Badge from "./ui/Badge";
 import Button from "./ui/Button";
 import Card from "./ui/Card";
+import PasswordChangeForm from "./PasswordChangeForm";
 
 // JM-ACCOUNT-MANAGEMENT-01 / JM-16 — Bereich "Mein Konto" in den Einstellungen.
 //
@@ -33,6 +35,8 @@ export function scrollToAccountTarget(id: string): void {
 
 export default function AccountSection({ user, identityVerified = false }: Props) {
   const { t } = useLang();
+  // JM-17: Passwortformular nur auf Klick einblenden (kompakte Übersicht).
+  const [showPasswordChange, setShowPasswordChange] = useState(false);
 
   return (
     <Card className="account-section" id="account-section">
@@ -60,7 +64,16 @@ export default function AccountSection({ user, identityVerified = false }: Props
       </dl>
 
       <div className="account-section__actions">
-        {/* JM-17/JM-18/JM-21 ergänzen hier ihre Formular-Buttons. */}
+        {/* JM-18/JM-21 ergänzen hier ihre Formular-Buttons. */}
+        <Button
+          variant="ghost"
+          className="account-section__action"
+          aria-expanded={showPasswordChange}
+          aria-controls="account-password-change"
+          onClick={() => setShowPasswordChange((open) => !open)}
+        >
+          {t("account.action.passwordChange")}
+        </Button>
         <Button
           variant="ghost"
           className="account-section__action"
@@ -69,6 +82,12 @@ export default function AccountSection({ user, identityVerified = false }: Props
           {t("account.action.privacy")}
         </Button>
       </div>
+
+      {showPasswordChange && (
+        <div id="account-password-change">
+          <PasswordChangeForm onCancel={() => setShowPasswordChange(false)} />
+        </div>
+      )}
 
       {/* JM-23 (Datenexport) bleibt bis zur verifizierten Schnittstelle BLOCKED
           und wird ausdrücklich NICHT als verfügbar dargestellt. */}
