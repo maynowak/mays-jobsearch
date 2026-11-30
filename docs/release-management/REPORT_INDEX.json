@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1579,
-    "topLevelReports": 612,
+    "reportFilesTotal": 1580,
+    "topLevelReports": 613,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183924050
+    "bytes": 183932084
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 255,
+      "entries": 256,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-11-30",
-      "reportRefs": 297,
+      "reportRefs": 298,
       "prs": [
         2,
         4,
@@ -467,7 +467,7 @@
     "unreferencedCount": 317,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 627,
+      "tokens": 628,
       "verified": true,
       "numericRunOrDeploymentIds": 23,
       "uuidFragments": 21,
@@ -546,11 +546,12 @@
     "resolvedSinceBaseline": [],
     "unclassified": [],
     "accountedReportsPresent": [
-      "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md"
     ]
   },
   "linkCheck": {
-    "files": 698,
+    "files": 699,
     "links": 202,
     "localLinks": 91,
     "broken": [
@@ -7623,6 +7624,26 @@
       "flags": [
         "self-declared-superseded-or-historical"
       ]
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
+      "bytes": 8034,
+      "contentHash": "3465ee0ffe0eb2eb",
+      "title": "JM-RELEASE-MANAGEMENT-01B — Execution Log (Report Classification Module)",
+      "category": "execution",
+      "classification": "auto",
+      "status": "** MODULE COMPLETE — **READY FOR MODULE REVIEW** (STOP vor weiterer Implementierung)",
+      "firstDate": "2026-11-30",
+      "era": "auditlog-era",
+      "lastCommit": "a51e2bb 2026-11-30",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-11-30 · JM-RELEASE-MANAGEMENT-01B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-REMOTE-MAIN-MERGE-02.md",
