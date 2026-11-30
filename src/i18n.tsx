@@ -81,6 +81,8 @@ const en: Dict = {
     "This CV does not appear to contain readable text. Please use a text-based PDF or enter your profile manually.",
   "cv.processError":
     "We couldn't process your CV right now. You can still enter your profile manually.",
+  "cv.readError":
+    "The file could not be read on this device. Please save the PDF locally (e.g. in the Files app) and select it again.",
   "cv.resultHeading": "Your suggested search profile",
   "cv.skills": "Skills",
   "cv.experienceLevel": "Experience level",
@@ -1836,6 +1838,7 @@ const en: Dict = {
   "cvBuilder.import.errorNoText": "This CV contains no reliably readable text. Scanned documents are planned for a later version.",
   "cvBuilder.import.errorNoStructure": "No structured CV details could be recognised. Please check the PDF or create the CV manually.",
   "cvBuilder.import.errorDownload": "The stored CV could not be downloaded.",
+  "cvBuilder.import.errorRead": "The file could not be read. Please select a locally stored PDF again.",
   "cvBuilder.import.errorSession": "The session ended. Please sign in again.",
   "cvBuilder.import.errorGeneric": "The CV could not be imported.",
   "cvBuilder.import.existingDraft": "An unsaved CV draft exists. Adopt or save it first.",
@@ -2020,6 +2023,8 @@ const de: Dict = {
     "Dieser Lebenslauf enthält offenbar keinen auslesbaren Text. Bitte verwende eine textbasierte PDF oder nutze die manuelle Eingabe.",
   "cv.processError":
     "Dein Lebenslauf konnte gerade nicht ausgewertet werden. Du kannst dein Profil weiterhin manuell eingeben.",
+  "cv.readError":
+    "Die Datei konnte vom Gerät nicht gelesen werden. Bitte speichere die PDF lokal (z. B. in der Dateien-App) und wähle sie erneut aus.",
   "cv.resultHeading": "Dein vorgeschlagenes Suchprofil",
   "cv.skills": "Skills",
   "cv.experienceLevel": "Erfahrungslevel",
@@ -3773,6 +3778,7 @@ const de: Dict = {
   "cvBuilder.import.errorNoText": "Dieser Lebenslauf enthält keinen zuverlässig auslesbaren Text. Die Unterstützung für gescannte Dokumente ist für eine spätere Version vorgesehen.",
   "cvBuilder.import.errorNoStructure": "Es konnten keine strukturierten Angaben erkannt werden. Bitte prüfe die PDF oder lege den Lebenslauf manuell an.",
   "cvBuilder.import.errorDownload": "Der gespeicherte Lebenslauf konnte nicht heruntergeladen werden.",
+  "cvBuilder.import.errorRead": "Die Datei konnte nicht gelesen werden. Bitte wähle eine lokal gespeicherte PDF erneut aus.",
   "cvBuilder.import.errorSession": "Die Sitzung wurde beendet. Bitte melde dich erneut an.",
   "cvBuilder.import.errorGeneric": "Der Lebenslauf konnte nicht importiert werden.",
   "cvBuilder.import.existingDraft": "Es gibt einen ungespeicherten Entwurf. Übernimm oder speichere ihn zuerst.",

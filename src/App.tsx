@@ -117,6 +117,7 @@ import {
 import { isDevOnlyRoute } from "./lib/devRoute";
 import { buildCvSearchProfile } from "./lib/cvSearchConfig";
 import { partitionCvFiles, validateCvFile } from "./lib/cvFileValidation";
+import { isCvFileReadError } from "./lib/cvFileRead";
 import ManualSearchProfilesSection from "./components/ManualSearchProfilesSection";
 import {
   createManualSearchProfileRepository,
@@ -979,16 +980,49 @@ const isSearch = window.location.pathname === "/search";
       ...(options?.risCvId ? { risCvId: options.risCvId } : {}),
     };
     setConsentDismissed(false);
-    setCvState((prev) => ({
-      ...prev,
-      documents: [...prev.documents, doc].slice(0, 10),
-      selectedDocumentIds: [doc.id, ...prev.selectedDocumentIds],
-      // Consent bereits erteilt (Sitzung): direkt zu den Optionen; sonst
-      // zuerst die Einwilligung im Overlay (Consent vor jedem AI-Call).
-      step: prev.consentGiven ? "creating-profile" : "consent-required",
-      error: null,
-      errorBackStep: null,
-    }));
+    // JM-CV-MOBILE-UPLOAD-02: Eine erneute Auswahl derselben Datei (z. B. nach
+    // abgebrochenem Consent oder nach einem fehlgeschlagenen Lesefehler) darf
+    // keinen zweiten Eintrag in der Dokumentenliste anlegen. Ein noch nicht
+    // verarbeiteter Eintrag mit gleichem Namen und gleicher Groesse wird
+    // wiederverwendet: er bekommt die frische Datei-Referenz und die neue ID,
+    // abgeleitete Felder (hash/letterText/processedAt) werden zurueckgesetzt.
+    setCvState((prev) => {
+      const reusable = prev.documents.find(
+        (existing) =>
+          (existing.processedAt ?? null) === null &&
+          existing.name === doc.name &&
+          existing.size === doc.size &&
+          (existing.risCvId ?? null) === (doc.risCvId ?? null)
+      );
+      const documents = reusable
+        ? prev.documents.map((existing) =>
+            existing.id === reusable.id
+              ? {
+                  ...existing,
+                  id: doc.id,
+                  file: doc.file,
+                  hash: null,
+                  letterText: undefined,
+                  processedAt: null,
+                }
+              : existing
+          )
+        : [...prev.documents, doc].slice(0, 10);
+      const selectedDocumentIds = [
+        doc.id,
+        ...prev.selectedDocumentIds.filter((id) => id !== doc.id && id !== reusable?.id),
+      ];
+      return {
+        ...prev,
+        documents,
+        selectedDocumentIds,
+        // Consent bereits erteilt (Sitzung): direkt zu den Optionen; sonst
+        // zuerst die Einwilligung im Overlay (Consent vor jedem AI-Call).
+        step: prev.consentGiven ? "creating-profile" : "consent-required",
+        error: null,
+        errorBackStep: null,
+      };
+    });
     return doc.id;
   };
 
@@ -2011,6 +2045,11 @@ const isSearch = window.location.pathname === "/search";
         error:
           isFreeQuotaExceeded(err)
             ? t("model.quotaExceeded")
+            : // JM-CV-MOBILE-UPLOAD-02: mobile Lesefehler (NotReadableError/
+              // Timeout auf echten Geraeten) bekommen einen konkreten,
+              // handlungsfaehigen Hinweis statt der generischen Meldung.
+              isCvFileReadError(err)
+            ? t("cv.readError")
             : modelError
             ? t("model.unavailable")
             : t("cv.processError"),

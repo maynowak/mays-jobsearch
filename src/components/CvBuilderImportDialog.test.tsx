@@ -5,7 +5,20 @@ import CvBuilderImportDialog from "./CvBuilderImportDialog";
 import { extractPdfText } from "../lib/pdf";
 import type { PersistentCv } from "../lib/cvStorageApi";
 
-vi.mock("../lib/pdf", () => ({ extractPdfText: vi.fn() }));
+// JM-CV-MOBILE-UPLOAD-02: Die Komponente importiert jetzt nur noch
+// `extractPdfDocument` (ein einziger Extraktionsversuch je Datei). Der Mock
+// bildet das ueber dieselbe Textquelle ab, damit alle bestehenden
+// Szenarien unveraendert greifen.
+vi.mock("../lib/pdf", async () => {
+  const { documentFromText } = await import("../lib/cvBuilder/documentStructure");
+  const extractPdfText = vi.fn();
+  return {
+    extractPdfText,
+    extractPdfDocument: vi.fn(async (file: File) =>
+      documentFromText(await extractPdfText(file))
+    ),
+  };
+});
 
 const pdfText = `Max Mustermann
 E-Mail: max@example.com
@@ -248,6 +261,20 @@ describe("CvBuilderImportDialog", () => {
     const { container } = renderDialog();
     await chooseLocal(container);
     expect(await screen.findByRole("alert")).toHaveTextContent("passwortgeschützt");
+  });
+
+  // JM-CV-MOBILE-UPLOAD-02: Android-Content-Provider-Lesefehler (NotReadableError
+  // auf echten Geraeten) duerfen nicht als generischer Importfehler enden, und
+  // die Datei wird nur EINMAL gelesen (kein stiller Zweitversuch).
+  it("shows a concrete hint for a device read failure and reads the file only once", async () => {
+    const readError = Object.assign(new Error("read failed"), { code: "file_read_failed" });
+    vi.mocked(extractPdfText).mockRejectedValue(readError);
+    const { container } = renderDialog();
+    await chooseLocal(container);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Die Datei konnte nicht gelesen werden."
+    );
+    expect(extractPdfText).toHaveBeenCalledTimes(1);
   });
 
   it("rejects an invalid file before extraction", async () => {
