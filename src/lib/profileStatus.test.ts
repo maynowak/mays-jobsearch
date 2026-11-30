@@ -27,13 +27,13 @@ function baseSignals(): ProfileStatusSignals {
     },
     searchProfiles: {
       available: true,
-      denied: false,
       loading: false,
       error: false,
       consent: granted(),
     },
     applicationStorage: {
       released: true,
+      capabilityEnabled: true,
       probing: false,
       allowed: true,
       consent: granted(),
@@ -189,6 +189,14 @@ describe("deriveProfileStatusRows", () => {
       signals.applicationStorage.released = false;
     });
     expect(rowOf(notReleased, "applications").state).toBe("not-available");
+
+    // Ohne freigeschaltete Speicherung läuft die Prüfung nie an.
+    const capabilityOff = rowsWith((signals) => {
+      signals.applicationStorage.capabilityEnabled = false;
+    });
+    const capabilityRow = rowOf(capabilityOff, "applications");
+    expect(capabilityRow.state).toBe("not-available");
+    expect(capabilityRow.retryable).toBe(false);
   });
 
   it("fasst laufende Einwilligungs-Prüfungen in der Datenschutz-Zeile zusammen", () => {
@@ -233,15 +241,17 @@ describe("deriveProfileStatusRows", () => {
     expect(privacy.state).not.toBe("consent-required");
   });
 
-  it("bleibt 'geprüft', wenn nur nachgelagerte Listen fehlschlagen", () => {
+  it("hält die Datenschutz-Zeile 'geprüft', wenn nur nachgelagerte Listen fehlschlagen", () => {
     const rows = rowsWith((signals) => {
       signals.cvStorage.error = true; // Liste fehlgeschlagen, Consent beantwortet
-      signals.searchProfiles.denied = true; // 403 = keine Prüfung nötig
-      signals.searchProfiles.available = false;
+      signals.searchProfiles.available = false; // 403 = für dieses Konto gesperrt, keine Prüfung nötig
       signals.searchProfiles.consent = { loading: false, error: false, checked: false, status: null };
     });
     expect(rowOf(rows, "privacy").state).toBe("loaded");
-    expect(rowOf(rows, "cvs").state).toBe("consent-granted");
+    // Die betroffene Zeile zeigt den Fehler trotz beantwortetem Consent.
+    const cvs = rowOf(rows, "cvs");
+    expect(cvs.state).toBe("error");
+    expect(cvs.retryable).toBe(true);
   });
 
   it("behandelt Signale eines anderen Kontos als Ladezustand", () => {

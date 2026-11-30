@@ -60,8 +60,10 @@ export default function ProfileStatusOverview({ rows, onRetry, onOpenSettings, c
       <div className="dashboard-v2__card-heading">
         <h2 id="profile-status-title">{t("profileStatus.title")}</h2>
       </div>
-      {/* Änderungen werden assistiven Technologien höflich gemeldet. */}
-      <p className="visually-hidden" role="status">
+      {/* Änderungen werden assistiven Technologien höflich gemeldet
+          (aria-live statt extra role, damit die Ladeansicht weiterhin genau
+          einen role=status-Statusbereich besitzt). */}
+      <p className="visually-hidden" aria-live="polite" aria-atomic="true">
         {t("profileStatus.srSummary", {
           loaded: String(summary.loaded),
           loading: String(summary.loading),

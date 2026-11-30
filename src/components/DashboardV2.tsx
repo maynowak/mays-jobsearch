@@ -10,6 +10,8 @@ import DashboardNavigation, { DashboardSectionSwitcher, type DashboardNavigation
 import MayHelp, { type MayContext } from './MayHelp';
 import StorageConsentOverview from './StorageConsentOverview';
 import StorageConsentSection from './StorageConsentSection';
+import ProfileStatusOverview from './ProfileStatusOverview';
+import { deriveProfileStatusRows, type ProfileStatusRowId, type ProfileStatusSignals } from '../lib/profileStatus';
 
 export interface DashboardUser {
   sub?: string;
@@ -32,6 +34,10 @@ export interface DashboardV2Props {
   cvStorageConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
   searchProfileStorageEnabled?: boolean;
   searchProfileConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
+  // JM-PROFILE-LOADING-UX-01: technische Signale der Statusübersicht; ohne
+  // Signale (z. B. Demo) wird keine Statusübersicht gerendert.
+  statusOverview?: ProfileStatusSignals;
+  onRetryStatus?: (row: ProfileStatusRowId) => void;
 }
 
 export const DEMO_USER: DashboardUser = {
@@ -81,6 +87,8 @@ const DashboardV2 = ({
   cvStorageConsentStatus = null,
   searchProfileStorageEnabled = false,
   searchProfileConsentStatus = null,
+  statusOverview,
+  onRetryStatus,
 }: DashboardV2Props) => {
   const { t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
@@ -217,6 +225,13 @@ const DashboardV2 = ({
             />
           ) : (
             <>
+          {statusOverview && !effectiveDemo ? (
+            <ProfileStatusOverview
+              rows={deriveProfileStatusRows(statusOverview)}
+              onRetry={onRetryStatus}
+              onOpenSettings={() => setActiveId('settings')}
+            />
+          ) : null}
           <Card variant="primary" className="dashboard-v2__profile-card">
             <div className="dashboard-v2__card-heading">
               <h2>{t('dashboard.personalData')}</h2>
@@ -296,22 +311,6 @@ const DashboardV2 = ({
             searchProfileStorageEnabled={searchProfileStorageEnabled}
             searchProfileConsentStatus={searchProfileConsentStatus}
           />
-
-          <Card className="dashboard-v2__status-card">
-            <div className="dashboard-v2__card-heading">
-              <h2>{t('dashboard.accountStatus')}</h2>
-              <Badge tone={isDemo ? 'neutral' : 'active'}>{isDemo ? t('dashboard.demo') : t('dashboard.authStatus')}</Badge>
-            </div>
-            <div className="dashboard-v2__status-grid">
-              <div>
-                <span className="dashboard-v2__status-icon" aria-hidden="true">✓</span>
-                <div>
-                  <p>{effectiveDemo ? t('dashboard.demo') : t('dashboard.authStatus')}</p>
-                  <strong>{isDemo ? t('dashboard.demoMode') : t('dashboard.active')}</strong>
-                </div>
-              </div>
-            </div>
-          </Card>
 
           <Card variant="features" className="dashboard-v2__features-card">
             <div className="dashboard-v2__card-heading">

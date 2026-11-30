@@ -23,13 +23,13 @@ function signals(overrides?: (value: ProfileStatusSignals) => void): ProfileStat
     cvStorage: { available: true, listLoading: false, error: false, consent: granted() },
     searchProfiles: {
       available: true,
-      denied: false,
       loading: false,
       error: false,
       consent: granted(),
     },
     applicationStorage: {
       released: true,
+      capabilityEnabled: true,
       probing: false,
       allowed: true,
       consent: granted(),
@@ -189,9 +189,10 @@ describe("ProfileStatusOverview", () => {
     for (const icon of icons) {
       expect(icon.getAttribute("aria-hidden")).toBe("true");
     }
-    const live = screen.getByRole("status");
-    expect(live.className).toContain("visually-hidden");
-    expect(live.textContent).toContain("5 bereit");
+    const live = document.querySelector('.profile-status-overview [aria-live="polite"]');
+    expect(live).toBeTruthy();
+    expect(live?.getAttribute('aria-atomic')).toBe('true');
+    expect(live?.textContent).toContain('5 bereit');
   });
 
   it("enthält responsive und barrierearme Regeln im Stylesheet", () => {
