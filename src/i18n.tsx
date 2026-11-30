@@ -1942,6 +1942,15 @@ const en: Dict = {
   "accountErasure.signOut": "Please sign out and sign in again to verify the account state.",
   "privacyStorage.actions.unavailable": "These controls are prepared but not active until a verified consent backend is available.",
   "privacyStorage.openSettings": "View privacy & storage",
+  "account.title": "My account",
+  "account.intro": "Your account details and the self-service functions that are available for this account.",
+  "account.identity.verified": "Identity confirmed",
+  "account.identity.unverified": "Identity not confirmed",
+  "account.info.email": "Email address",
+  "account.info.name": "Name",
+  "account.info.id": "Account ID",
+  "account.action.privacy": "Privacy & consents",
+  "account.export.status": "The personal data export is being prepared and is not available yet.",
 };
 
 const de: Dict = {
@@ -3879,6 +3888,15 @@ const de: Dict = {
   "accountErasure.signOut": "Bitte melde dich ab und erneut an, um den Kontostatus zu prüfen.",
   "privacyStorage.actions.unavailable": "Diese Bedienelemente sind vorbereitet, aber erst mit einem verifizierten Consent-Backend aktiv.",
   "privacyStorage.openSettings": "Datenschutz & Speicherung ansehen",
+  "account.title": "Mein Konto",
+  "account.intro": "Deine Kontodaten und die für dieses Konto verfügbaren Selbstverwaltungs-Funktionen.",
+  "account.identity.verified": "Identität bestätigt",
+  "account.identity.unverified": "Identität nicht bestätigt",
+  "account.info.email": "E-Mail-Adresse",
+  "account.info.name": "Name",
+  "account.info.id": "Konto-ID",
+  "account.action.privacy": "Datenschutz & Einwilligungen",
+  "account.export.status": "Der personenbezogene Datenexport wird derzeit vorbereitet und steht noch nicht zur Verfügung.",
 };
 
 const translations: Record<Lang, Dict> = { en, de };

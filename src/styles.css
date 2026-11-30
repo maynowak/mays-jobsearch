@@ -16762,3 +16762,61 @@ body {
     width: 100%;
   }
 }
+
+/* =====================================================================
+   JM-ACCOUNT-MANAGEMENT-01 / JM-16: Bereich "Mein Konto" in den
+   Einstellungen — kompakt, responsiv, große Touch-Flächen.
+   ===================================================================== */
+
+.account-section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.account-section__details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.account-section__details > div {
+  min-width: 0;
+}
+
+.account-section__details dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.account-section__details dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.account-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.account-section__actions > button {
+  min-height: 44px;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .account-section__details {
+    grid-template-columns: 1fr;
+  }
+
+  .account-section__actions > button {
+    width: 100%;
+  }
+}

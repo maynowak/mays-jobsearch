@@ -1,0 +1,80 @@
+import { useLang } from "../i18n";
+import Badge from "./ui/Badge";
+import Button from "./ui/Button";
+import Card from "./ui/Card";
+
+// JM-ACCOUNT-MANAGEMENT-01 / JM-16 — Bereich "Mein Konto" in den Einstellungen.
+//
+// Zeigt ausschließlich tatsächlich vorhandene Kontoinformationen (OIDC-Claims)
+// und führt zu den bestehenden Flächen. Beim Öffnen werden KEINE API-Aufrufe
+// ausgelöst; es wird keine Funktion behauptet, die die App nicht anbietet.
+
+export interface AccountUser {
+  sub?: string;
+  email?: string;
+  name?: string;
+}
+
+interface Props {
+  user: AccountUser;
+  /** True, wenn `iss + sub` verifiziert sind (gleiche Quelle wie die Consent-Flächen). */
+  identityVerified?: boolean;
+}
+
+/** Scrollt sanft zu einer Ankerfläche und gibt ihr den Fokus (Tastatur/Nutzer). */
+export function scrollToAccountTarget(id: string): void {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (typeof target.scrollIntoView === "function") {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  target.focus({ preventScroll: true });
+}
+
+export default function AccountSection({ user, identityVerified = false }: Props) {
+  const { t } = useLang();
+
+  return (
+    <Card className="account-section" id="account-section">
+      <div className="dashboard-v2__card-heading">
+        <h2 id="account-section-title">{t("account.title")}</h2>
+        <Badge tone={identityVerified ? "active" : "soon"}>
+          {identityVerified ? t("account.identity.verified") : t("account.identity.unverified")}
+        </Badge>
+      </div>
+      <p className="field-hint">{t("account.intro")}</p>
+
+      <dl className="account-section__details">
+        <div>
+          <dt>{t("account.info.email")}</dt>
+          <dd data-testid="account-email">{user.email || "-"}</dd>
+        </div>
+        <div>
+          <dt>{t("account.info.name")}</dt>
+          <dd>{user.name || "-"}</dd>
+        </div>
+        <div>
+          <dt>{t("account.info.id")}</dt>
+          <dd>{user.sub || "-"}</dd>
+        </div>
+      </dl>
+
+      <div className="account-section__actions">
+        {/* JM-17/JM-18/JM-21 ergänzen hier ihre Formular-Buttons. */}
+        <Button
+          variant="ghost"
+          className="account-section__action"
+          onClick={() => scrollToAccountTarget("privacy-consent")}
+        >
+          {t("account.action.privacy")}
+        </Button>
+      </div>
+
+      {/* JM-23 (Datenexport) bleibt bis zur verifizierten Schnittstelle BLOCKED
+          und wird ausdrücklich NICHT als verfügbar dargestellt. */}
+      <p className="field-hint" data-testid="account-export-status">
+        {t("account.export.status")}
+      </p>
+    </Card>
+  );
+}
