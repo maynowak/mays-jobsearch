@@ -1,3 +1,12 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-23 — PERSÖNLICHEN DATENEXPORT PRÜFEN
+- Typ: G03 Konto-Verwaltung, Schnittstellenprüfung (nur Dokumentation, keine Integration)
+- Status: **BLOCKED**
+- Branch: `feature/jm-account-management-01`; keine neue Exportfunktion, kein RIS-Vertrags-/BFF-Änderung, kein Main-Merge, kein Deployment; keine echten personenbezogenen Testdaten.
+- Prüfergebnis: (1) Im Jobsearch-BFF existiert **kein** Konten-/Datenexport: `api/_lib/ris/client.mjs` erlaubt ausschließlich ressourcenbezogene Suffixe (`""`, `/status`, `/history`, `/cover-letter-versions`, `/export`, `/metrics`); der einzige `/export` ist ein Einzel-Export einer Bewerbung (`api/_lib/ris/applicationsHandler.mjs:164-168`). (2) RIS besitzt laut Cross-Repo-Analyse Privacy-Inspect/-Export-Verträge, die aber „documented, but no Jobsearch BFF/UI exposes it" sind (`docs/reports/XREPO-PARALLEL-ORCHESTRATION-01-REPORT.md:24`, P2) und nicht verifiziert. (3) Im Client gibt es nur Einzel-Downloads (Bewerbungs-JSON, CV-PDF, Anschreiben-TXT) — kein Art.-20-kompatibler Gesamtexport; die vorhandene Schaltfläche „Gespeicherte Daten exportieren“ ist dauerhaft deaktiviert (`StorageConsentSection.tsx:209-228`, E2E/Unit testen die Sperre).
+- Entscheidung: Integration entfällt, weil keine vorhandene **sichere** Schnittstelle nachgewiesen ist (Aufgabe: „bei vorhandener sicherer Schnittstelle integrieren“). Die Oberfläche behauptet keinen Export: Bereich „Mein Konto“ zeigt den ehrlichen Hinweis „wird derzeit vorbereitet und steht noch nicht zur Verfügung“ (`account.export.status`), der deaktivierte Platzhalter bleibt unverändert. JM-23 bleibt bis zur verifizierten RIS-Export-Schnittstelle (G02, nach dem DSGVO-Nachweis) BLOCKED.
+- Abhängigkeiten: G02 RIS-DSGVO-Nachweis/RIS-Upgrade; verwandt mit JM-20 (gleicher Blocker).
+- Bericht: `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-20 — SYSTEMÜBERGREIFENDE DATENLÖSCHUNG: VERTRAGSPRÜFUNG
 - Typ: G03 Konto-Verwaltung, Vertrags-/Schnittstellenprüfung (nur Dokumentation, kein Code)
 - Status: **BLOCKED**
