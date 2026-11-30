@@ -80,6 +80,12 @@ const failCloudReads = `(() => {
   };
 })();`;
 
+const browserName = (process.env.BROWSER ?? "chromium").trim();
+const ANDROID_UA =
+  "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";
+const IOS_UA =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+
 async function newAndroidContext(browser, { failReads = false } = {}) {
   const context = await browser.newContext({
     viewport: { width: 393, height: 851 },
@@ -87,8 +93,7 @@ async function newAndroidContext(browser, { failReads = false } = {}) {
     isMobile: true,
     hasTouch: true,
     locale: "de-DE",
-    userAgent:
-      "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+    userAgent: browserName === "webkit" ? IOS_UA : ANDROID_UA,
   });
   if (failReads) await context.addInitScript(failCloudReads);
   const page = await context.newPage();
@@ -161,7 +166,7 @@ const vite = process.env.BASE ? null : startVite();
 let browser;
 try {
   if (vite) await waitForServer();
-  browser = await playwright.chromium.launch({ headless: true });
+  browser = await playwright[browserName].launch({ headless: true });
 
   // A) Echter Tap + Filechooser + Consent
   {
@@ -341,5 +346,5 @@ try {
   }
 }
 
-console.log(JSON.stringify({ status: failures.length ? "FAIL" : "PASS", results, failures }, null, 2));
+console.log(JSON.stringify({ status: failures.length ? "FAIL" : "PASS", browser: browserName, results, failures }, null, 2));
 process.exitCode = failures.length ? 1 : 0;
