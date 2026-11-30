@@ -123,6 +123,27 @@ describe("AccountSection (JM-16)", () => {
     ).toBeInTheDocument();
   });
 
+  it("blendet die E-Mail-Verwaltung ein und schließt die anderen Formulare (JM-21)", () => {
+    renderSection();
+    const emailButton = screen.getByRole("button", { name: "E-Mail-Adresse ändern" });
+    expect(emailButton).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(emailButton);
+    expect(emailButton).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("heading", { name: "E-Mail-Adresse verwalten", level: 3 })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Passwort ändern", level: 3 })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Passwort vergessen" }));
+    expect(
+      screen.queryByRole("heading", { name: "E-Mail-Adresse verwalten", level: 3 })
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Passwort zurücksetzen", level: 3 })
+    ).toBeInTheDocument();
+  });
+
   it("behauptet keinen verfügbaren Datenexport", () => {
     renderSection();
     expect(screen.getByTestId("account-export-status")).toHaveTextContent(

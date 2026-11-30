@@ -5,6 +5,7 @@ import Button from "./ui/Button";
 import Card from "./ui/Card";
 import PasswordChangeForm from "./PasswordChangeForm";
 import PasswordResetForm from "./PasswordResetForm";
+import EmailChangeForm from "./EmailChangeForm";
 
 // JM-ACCOUNT-MANAGEMENT-01 / JM-16 — Bereich "Mein Konto" in den Einstellungen.
 //
@@ -40,6 +41,19 @@ export default function AccountSection({ user, identityVerified = false }: Props
   // genau eines der beiden ist gleichzeitig geöffnet.
   const [showPasswordChange, setShowPasswordChange] = useState(false);
   const [showPasswordReset, setShowPasswordReset] = useState(false);
+  const [showEmailChange, setShowEmailChange] = useState(false);
+
+  // Genau eines der drei Formulare ist gleichzeitig geöffnet.
+  const exclusiveToggle = (
+    open: boolean,
+    setter: (value: (current: boolean) => boolean) => void
+  ) => {
+    // Zuerst alle schließen, dann das Ziel umschalten (Batching-Reihenfolge).
+    setShowPasswordChange(false);
+    setShowPasswordReset(false);
+    setShowEmailChange(false);
+    setter(() => !open);
+  };
 
   return (
     <Card className="account-section" id="account-section">
@@ -73,10 +87,7 @@ export default function AccountSection({ user, identityVerified = false }: Props
           className="account-section__action"
           aria-expanded={showPasswordChange}
           aria-controls="account-password-change"
-          onClick={() => {
-            setShowPasswordChange((open) => !open);
-            setShowPasswordReset(false);
-          }}
+          onClick={() => exclusiveToggle(showPasswordChange, setShowPasswordChange)}
         >
           {t("account.action.passwordChange")}
         </Button>
@@ -85,12 +96,18 @@ export default function AccountSection({ user, identityVerified = false }: Props
           className="account-section__action"
           aria-expanded={showPasswordReset}
           aria-controls="account-password-reset"
-          onClick={() => {
-            setShowPasswordReset((open) => !open);
-            setShowPasswordChange(false);
-          }}
+          onClick={() => exclusiveToggle(showPasswordReset, setShowPasswordReset)}
         >
           {t("account.action.passwordReset")}
+        </Button>
+        <Button
+          variant="ghost"
+          className="account-section__action"
+          aria-expanded={showEmailChange}
+          aria-controls="account-email-change"
+          onClick={() => exclusiveToggle(showEmailChange, setShowEmailChange)}
+        >
+          {t("account.action.emailChange")}
         </Button>
         <Button
           variant="ghost"
@@ -111,6 +128,14 @@ export default function AccountSection({ user, identityVerified = false }: Props
         <PasswordResetForm
           onCancel={() => {
             setShowPasswordReset(false);
+          }}
+        />
+      )}
+
+      {showEmailChange && (
+        <EmailChangeForm
+          onCancel={() => {
+            setShowEmailChange(false);
           }}
         />
       )}

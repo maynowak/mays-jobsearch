@@ -1,3 +1,13 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-21 — E-MAIL-ADRESSE VERWALTEN UND VERIFIZIEREN
+- Typ: G03 Konto-Verwaltung, Cognito-Selbstservice (`UpdateUserAttributes`/`VerifyUserAttribute`/`ResendVerificationCode`), DE/EN
+- Status: **PASS**
+- Branch: `feature/jm-account-management-01`; keine Cognito-Konfigurations-, AWS-, Terraform- oder RIS-Änderung; kein Merge, kein Deployment; in Tests ausschließlich synthetische Mocks (keine echten Adressen oder Codes).
+- Ergebnis: E-Mail-Verwaltung in „Mein Konto“ — aktuelle Adresse mit Verifizierungsstatus aus den OIDC-Claims (ehrlich: der Wert aktualisiert sich erst nach der nächsten Anmeldung), Schritt 1 neue Adresse mit Format-/Gleiche-Adresse-Validierung, Schritt 2 Bestätigungscode mit Erfolgsmeldung, „Code erneut senden“, Rückweg; Busy- und synchroner Doppelklick-Schutz; bei nicht änderbaren Konten verständliche Meldung statt Technikfehler.
+- Änderungen: `src/lib/cognitoAuthApi.ts` (`cognitoUpdateEmail`, `cognitoVerifyEmail`, `cognitoResendEmailCode` — AccessToken-Operationen ohne `ClientId`, Header-Doku erweitert) + 3 Tests; `src/components/EmailChangeForm.tsx` (neu) + 9 Tests; `AccountSection.tsx` (E-Mail-Button, exklusives Ein-/Ausblenden aller drei Formulare über `exclusiveToggle`) + Test; i18n `account.email.*`, `account.action.emailChange` DE+EN.
+- Tests: `cognitoAuthApi` **11/11**, `EmailChangeForm` **9/9** (Claims-Anzeige, Validierung inkl. „identisch“, Senden, nicht änderbar, Sitzung, Code-Bestätigung + Erfolg + Claim-Hinweis, ungültiger Code, Resend, Doppelklick=1 Request, EN), `AccountSection` **9/9**; `npx tsc -b` PASS.
+- Abhängigkeiten: OIDC-Claims + vorhandene Cognito-RPC-Schicht (kein SDK); G01-PRs #89/#90/#91 unverändert; nutzt die Sitzung erst nach JM-17/JM-18 (Kontobereich steht).
+- Bericht: `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-18 — PASSWORT ZURÜCKSETZEN
 - Typ: G03 Konto-Verwaltung, Cognito-Selbstservice (`ForgotPassword`/`ConfirmForgotPassword`), DE/EN
 - Status: **PASS**

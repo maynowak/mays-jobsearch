@@ -2,8 +2,9 @@
  * JOBMATCHER-RIS-COGNITO-INTEGRATION-04 — Cognito self-service API.
  *
  * Ruft die Cognito-User-Pool-Operationen SignUp, ConfirmSignUp,
- * ResendConfirmationCode, ChangePassword, ForgotPassword und
- * ConfirmForgotPassword als dokumentierte Operationen
+ * ResendConfirmationCode, ChangePassword, ForgotPassword,
+ * ConfirmForgotPassword, UpdateUserAttributes, VerifyUserAttribute und
+ * ResendVerificationCode als dokumentierte Operationen
  * direkt über global fetch() auf (AWS-JSON-1.1-RPC, X-Amz-Target-Header).
  * Kein AWS-SDK, kein Amplify, keine neue Abhängigkeit, kein serverseitiger
  * Proxy, keine AWS-Credentials im Browser (AGENTS.md: "prefer global fetch").
@@ -199,6 +200,52 @@ export async function cognitoConfirmForgotPassword(input: {
     ConfirmationPassword: input.code,
     Password: input.password,
   });
+}
+
+/**
+ * JM-ACCOUNT-MANAGEMENT-01 / JM-21 — neue E-Mail-Adresse anfordern.
+ *
+ * Setzt das `email`-Attribut der bestehenden Sitzung; Cognito sendet danach
+ * einen Bestätigungscode an die neue Adresse. Erst nach `VerifyUserAttribute`
+ * gilt die Adresse als bestätigt. AccessToken-Operation ohne ClientId.
+ */
+export async function cognitoUpdateEmail(input: {
+  accessToken: string;
+  email: string;
+}): Promise<void> {
+  await cognitoRpc(
+    "UpdateUserAttributes",
+    {
+      AccessToken: input.accessToken,
+      UserAttributes: [{ Name: "email", Value: input.email }],
+    },
+    { clientId: false }
+  );
+}
+
+/** JM-ACCOUNT-MANAGEMENT-01 / JM-21 — Bestätigungscode für die neue Adresse. */
+export async function cognitoVerifyEmail(input: {
+  accessToken: string;
+  code: string;
+}): Promise<void> {
+  await cognitoRpc(
+    "VerifyUserAttribute",
+    {
+      AccessToken: input.accessToken,
+      AttributeName: "email",
+      Code: input.code,
+    },
+    { clientId: false }
+  );
+}
+
+/** JM-ACCOUNT-MANAGEMENT-01 / JM-21 — Bestätigungscode erneut senden. */
+export async function cognitoResendEmailCode(input: { accessToken: string }): Promise<void> {
+  await cognitoRpc(
+    "ResendVerificationCode",
+    { AccessToken: input.accessToken, AttributeName: "email" },
+    { clientId: false }
+  );
 }
 
 export async function cognitoChangePassword(input: {
