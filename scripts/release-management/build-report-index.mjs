@@ -11,7 +11,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   MalformedError, parseIndexJson, buildIndex, compareIndex, renderMarkdown,
-  stableStringify, validateIndexObject, INDEX_JSON, INDEX_MD, SCHEMA_VERSION,
+  stableStringify, validateIndexObject, loadBaselineOverride, INDEX_JSON, INDEX_MD,
+  SCHEMA_VERSION,
 } from "./lib/index-core.mjs";
 import { BASELINE_01A, ACCOUNTED_REPORTS } from "./lib/baseline-01a.mjs";
 
@@ -24,10 +25,12 @@ Builds the deterministic report index from docs/reports/**, docs/AI_AUDITLOG.md,
 git history and the documentation link scan.
 
 Options:
-  --write      Explicit write mode: update REPORT_INDEX.json and REPORT_INDEX.md.
-               Without this flag the filesystem is never modified (read-only drift check).
-  --root <dir> Repository root (default: repository containing this script; mainly for tests).
-  --help       Show this help.
+  --write        Explicit write mode: update REPORT_INDEX.json and REPORT_INDEX.md.
+                 Without this flag the filesystem is never modified (read-only drift check).
+  --root <dir>   Repository root (default: repository containing this script; mainly for tests).
+  --baseline <f> JSON file with {"baseline": ..., "accounted": ...} overriding the 01A
+                 baseline (tests / alternate roots only).
+  --help         Show this help.
 
 Exit codes:
   0  index in sync (or written, no regressions)
@@ -35,8 +38,8 @@ Exit codes:
   2  malformed input or internal error (fail-closed, nothing written)
 `;
 
-function parseArgs(argv) {
-  const opts = { root: DEFAULT_ROOT, write: false, help: false };
+export function parseArgs(argv) {
+  const opts = { root: DEFAULT_ROOT, write: false, help: false, baselineFile: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--write") opts.write = true;
@@ -46,6 +49,11 @@ function parseArgs(argv) {
       if (!v) throw new MalformedError("--root requires a value");
       opts.root = resolve(v);
     } else if (a.startsWith("--root=")) opts.root = resolve(a.slice("--root=".length));
+    else if (a === "--baseline") {
+      const v = argv[++i];
+      if (!v) throw new MalformedError("--baseline requires a value");
+      opts.baselineFile = resolve(v);
+    } else if (a.startsWith("--baseline=")) opts.baselineFile = resolve(a.slice("--baseline=".length));
     else throw new MalformedError(`unknown argument: ${a}`);
   }
   return opts;
@@ -66,6 +74,10 @@ try {
   const jsonPath = join(opts.root, INDEX_JSON);
   const mdPath = join(opts.root, INDEX_MD);
 
+  let baseline = BASELINE_01A;
+  let accounted = ACCOUNTED_REPORTS;
+  if (opts.baselineFile) ({ baseline, accounted } = loadBaselineOverride(opts.baselineFile));
+
   let parsed = null;
   if (existsSync(jsonPath)) {
     parsed = parseIndexJson(readFileSync(jsonPath, "utf8"), INDEX_JSON);
@@ -73,8 +85,8 @@ try {
   const existing = parsed ? parsed.index : null;
   const index = buildIndex(opts.root, {
     existing,
-    baseline: BASELINE_01A,
-    accounted: ACCOUNTED_REPORTS,
+    baseline,
+    accounted,
   });
 
   console.log(`reports: ${index.counts.topLevelReports} top-level, ${index.counts.nestedReports} nested, ${index.counts.assets} assets, ${index.counts.orphanedAssets} orphaned`);

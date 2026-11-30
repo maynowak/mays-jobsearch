@@ -30,6 +30,20 @@ export class MalformedError extends Error {
   constructor(message) { super(message); this.name = "MalformedError"; }
 }
 
+// Loads a {"baseline": ..., "accounted": ...} JSON override (tests / alternate roots).
+export function loadBaselineOverride(file) {
+  let obj;
+  try {
+    obj = JSON.parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    throw new MalformedError(`baseline file not valid JSON: ${e.message}`);
+  }
+  if (!obj || typeof obj !== "object" || typeof obj.baseline !== "object" || typeof obj.accounted !== "object") {
+    throw new MalformedError('baseline file must be an object {"baseline": {...}, "accounted": {...}}');
+  }
+  return { baseline: obj.baseline, accounted: obj.accounted };
+}
+
 /* ------------------------------------------------------------------ utils */
 
 export function walk(dir, out = []) {
@@ -169,10 +183,11 @@ export function collectAssetRefs(root) {
 /* ------------------------------------------------------------------- links */
 
 export function checkLinks(root) {
+  const indexMd = join(root, ...INDEX_MD.split("/"));
   const files = [
     ...walk(join(root, "docs")).filter((f) => f.endsWith(".md")),
     ...readdirSync(root).filter((f) => f.endsWith(".md")).map((f) => join(root, f)),
-  ].sort();
+  ].filter((f) => f !== indexMd).sort();
   let links = 0;
   let localLinks = 0;
   const broken = [];
@@ -326,9 +341,6 @@ export function normalizeExisting(obj, sourceLabel) {
       generator: GENERATOR,
       scope: "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
       counts: obj.totals || {},
-      categories: {},
-      classificationStates: {},
-      eras: {},
       reconciliation: {
         auditlog: {},
         missingReports: [],
@@ -359,7 +371,7 @@ export function validateIndexObject(obj) {
   const add = (m) => errors.push(m);
   if (obj.schemaVersion !== SCHEMA_VERSION) add(`schemaVersion must be ${SCHEMA_VERSION}`);
   if (typeof obj.generator !== "string" || !obj.generator) add("generator must be a non-empty string");
-  for (const key of ["counts", "categories", "classificationStates", "reconciliation", "validation", "linkCheck"]) {
+  for (const key of ["counts", "reconciliation", "validation", "linkCheck"]) {
     if (!obj[key] || typeof obj[key] !== "object" || Array.isArray(obj[key])) add(`${key} must be an object`);
   }
   if (!Array.isArray(obj.reports)) add("reports must be an array");
@@ -460,16 +472,24 @@ function computeValidation(current, existingIndexData, baseline, accounted) {
   }
 
   // New / disappeared reports relative to the previously stored index.
-  const existingByPath = new Map((existingIndexData?.reports || []).map((r) => [r.path, r]));
-  const currentPaths = new Set(current.reports.map((r) => r.path));
-  const accountedExisting = Object.entries(accounted).filter(([p]) => currentPaths.has(p));
-  for (const r of current.reports) {
-    if (!existingByPath.has(r.path) && !accountedExisting.some(([p]) => p === r.path)) {
-      regressions.push(`new report without explicit accounting: ${r.path}`);
+  // Skipped on the very first generation (no prior state exists to compare against).
+  let accountedPresent = [];
+  if (existingIndexData) {
+    const existingByPath = new Map((existingIndexData.reports || []).map((r) => [r.path, r]));
+    const currentPaths = new Set(current.reports.map((r) => r.path));
+    const accountedExisting = Object.entries(accounted).filter(([p]) => currentPaths.has(p));
+    for (const r of current.reports) {
+      if (!existingByPath.has(r.path) && !accountedExisting.some(([p]) => p === r.path)) {
+        regressions.push(`new report without explicit accounting: ${r.path}`);
+      }
     }
-  }
-  for (const [path] of existingByPath) {
-    if (!currentPaths.has(path)) regressions.push(`indexed report disappeared from repository: ${path}`);
+    for (const [path] of existingByPath) {
+      if (!currentPaths.has(path)) regressions.push(`indexed report disappeared from repository: ${path}`);
+    }
+    accountedPresent = accountedExisting.map(([p]) => p).sort();
+  } else {
+    const currentPaths = new Set(current.reports.map((r) => r.path));
+    accountedPresent = Object.entries(accounted).filter(([p]) => currentPaths.has(p)).map(([p]) => p).sort();
   }
 
   // Duplicate reports.
@@ -546,7 +566,7 @@ function computeValidation(current, existingIndexData, baseline, accounted) {
     historicalExceptions,
     resolvedSinceBaseline,
     unclassified,
-    accountedReportsPresent: accountedExisting.map(([p]) => p).sort(),
+    accountedReportsPresent: accountedPresent,
   };
 }
 
@@ -657,23 +677,11 @@ export function buildIndex(root, { existing = null, baseline = BASELINE_01A, acc
     bytes: files.reduce((s, f) => s + statSync(f).size, 0),
   };
 
-  const byCategory = {};
-  for (const c of CATEGORIES) byCategory[c] = 0;
-  for (const r of reports) byCategory[r.category] = (byCategory[r.category] || 0) + 1;
-  const byClassification = {};
-  for (const c of CLASSIFICATIONS) byClassification[c] = 0;
-  for (const r of reports) byClassification[r.classification] = (byClassification[r.classification] || 0) + 1;
-  const byEra = { "auditlog-era": 0, "pre-auditlog": 0 };
-  for (const r of reports) byEra[r.era] = (byEra[r.era] || 0) + 1;
-
   const index = {
     schemaVersion: SCHEMA_VERSION,
     generator: GENERATOR,
     scope: "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
     counts,
-    categories: byCategory,
-    classificationStates: byClassification,
-    eras: byEra,
     reconciliation: {
       auditlog: {
         entries: audit.entryCount,
@@ -730,6 +738,17 @@ export function buildIndex(root, { existing = null, baseline = BASELINE_01A, acc
 
 /* ------------------------------------------------------------------- drift */
 
+// Recursively sorts object keys so equality checks are key-order invariant.
+export function canonicalize(value) {
+  if (Array.isArray(value)) return value.map(canonicalize);
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const k of Object.keys(value).sort()) out[k] = canonicalize(value[k]);
+    return out;
+  }
+  return value;
+}
+
 export function compareIndex(existingIndex, currentIndex) {
   const existingByPath = new Map((existingIndex.reports || []).map((r) => [r.path, r]));
   const currentByPath = new Map((currentIndex.reports || []).map((r) => [r.path, r]));
@@ -742,7 +761,8 @@ export function compareIndex(existingIndex, currentIndex) {
     const fields = ["contentHash", "category", "classification", "status", "era", "lastCommit", "auditlogReferenced", "bytes"];
     if (fields.some((k) => JSON.stringify(prev[k]) !== JSON.stringify(cur[k]))) changed.push(path);
   }
-  const jsonEqual = stableStringify(existingIndex) === stableStringify(currentIndex);
+  const jsonEqual =
+    JSON.stringify(canonicalize(existingIndex)) === JSON.stringify(canonicalize(currentIndex));
   return { drift: !jsonEqual || added.length > 0 || removed.length > 0, jsonEqual, added, removed, changed };
 }
 
@@ -751,11 +771,22 @@ export function compareIndex(existingIndex, currentIndex) {
 export function renderMarkdown(index) {
   const L = [];
   const c = index.counts;
+  // Derived summaries — computed at render time, never stored (keeps the JSON
+  // free of stale-state-prone derived values; entry edits stay authoritative).
+  const byCategory = {};
+  for (const cat of CATEGORIES) byCategory[cat] = 0;
+  for (const r of index.reports) byCategory[r.category] = (byCategory[r.category] || 0) + 1;
+  const byClassification = {};
+  for (const cl of CLASSIFICATIONS) byClassification[cl] = 0;
+  for (const r of index.reports) byClassification[r.classification] = (byClassification[r.classification] || 0) + 1;
+  const byEra = { "auditlog-era": 0, "pre-auditlog": 0 };
+  for (const r of index.reports) byEra[r.era] = (byEra[r.era] || 0) + 1;
   L.push("# REPORT_INDEX — generated representation");
   L.push("");
   L.push("> Generated by `node scripts/release-management/build-report-index.mjs --write`.");
   L.push("> Do not edit manually. To verify a classification, set `classification: \"verified\"` on its entry in `REPORT_INDEX.json`.");
-  L.push("> Machine-readable source of truth: [`REPORT_INDEX.json`](REPORT_INDEX.json).");
+  L.push("> Machine-readable source of truth: `docs/release-management/REPORT_INDEX.json`.");
+  L.push("> This file intentionally contains no markdown links (it is excluded from the link scan as a derived artifact).");
   L.push("");
   L.push("## Inventory (computed from repository state)");
   L.push("");
@@ -772,14 +803,14 @@ export function renderMarkdown(index) {
   L.push("");
   L.push("| Category | Reports |");
   L.push("| --- | ---: |");
-  for (const [k, v] of Object.entries(index.categories).sort()) L.push(`| ${k} | ${v} |`);
+  for (const [k, v] of Object.entries(byCategory).sort()) L.push(`| ${k} | ${v} |`);
   L.push("");
   L.push("## Classification states & era");
   L.push("");
   L.push("| State | Reports | | Era | Reports |");
   L.push("| --- | ---: | --- | --- | ---: |");
-  const stateEntries = Object.entries(index.classificationStates);
-  const eraEntries = Object.entries(index.eras);
+  const stateEntries = Object.entries(byClassification);
+  const eraEntries = Object.entries(byEra);
   const rows = Math.max(stateEntries.length, eraEntries.length);
   for (let i = 0; i < rows; i++) {
     const s = stateEntries[i] ? `${stateEntries[i][0]} | ${stateEntries[i][1]}` : " | ";
@@ -836,11 +867,11 @@ export function renderMarkdown(index) {
   L.push("");
   L.push("## Source files");
   L.push("");
-  L.push("- Machine-readable index: [`REPORT_INDEX.json`](REPORT_INDEX.json)");
-  L.push("- Module usage: [`docs/release-management/README.md`](README.md)");
-  L.push("- Module design & plan: [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md)");
-  L.push("- Generator: [`scripts/release-management/`](../../scripts/release-management/)");
-  L.push("- 01A baseline evidence: [`docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md`](../reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md)");
+  L.push("- Machine-readable index: `docs/release-management/REPORT_INDEX.json`");
+  L.push("- Module usage: `docs/release-management/README.md`");
+  L.push("- Module design & plan: `docs/release-management/IMPLEMENTATION_PLAN.md`");
+  L.push("- Generator: `scripts/release-management/`");
+  L.push("- 01A baseline evidence: `docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md`");
   L.push("");
   return L.join("\n");
 }

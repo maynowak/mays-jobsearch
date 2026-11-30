@@ -10,30 +10,6 @@
     "orphanedAssets": 840,
     "bytes": 183924050
   },
-  "categories": {
-    "bugfix": 8,
-    "design": 8,
-    "diagnosis": 10,
-    "docs": 15,
-    "execution": 226,
-    "feature": 119,
-    "privacy-ris": 53,
-    "release": 28,
-    "security": 8,
-    "ux": 127,
-    "verification": 10,
-    "unclassified": 0
-  },
-  "classificationStates": {
-    "baseline": 611,
-    "auto": 1,
-    "verified": 0,
-    "unclassified": 0
-  },
-  "eras": {
-    "auditlog-era": 351,
-    "pre-auditlog": 261
-  },
   "reconciliation": {
     "auditlog": {
       "entries": 255,
@@ -574,9 +550,9 @@
     ]
   },
   "linkCheck": {
-    "files": 699,
-    "links": 208,
-    "localLinks": 97,
+    "files": 698,
+    "links": 202,
+    "localLinks": 91,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",

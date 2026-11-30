@@ -10,19 +10,23 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   MalformedError, parseIndexJson, buildIndex, compareIndex,
-  INDEX_JSON, SCHEMA_VERSION,
+  loadBaselineOverride, INDEX_JSON, SCHEMA_VERSION,
 } from "./lib/index-core.mjs";
 import { BASELINE_01A, ACCOUNTED_REPORTS } from "./lib/baseline-01a.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
 
-const USAGE = `Usage: node scripts/release-management/validate-report-index.mjs [--root <dir>]
+const USAGE = `Usage: node scripts/release-management/validate-report-index.mjs [--root <dir>] [--baseline <file>]
 
 Read-only validation of REPORT_INDEX.json against the repository.
 Checks: schema, index drift, auditlog reference validation, report and asset
 reference validation, duplicate detection, historical exception handling and
 explicit accounting for reports added by release-management tasks.
+
+Options:
+  --baseline <f> JSON file with {"baseline": ..., "accounted": ...} overriding the 01A
+                 baseline (tests / alternate roots only).
 
 Exit codes:
   0  validation pass
@@ -31,7 +35,7 @@ Exit codes:
 `;
 
 function parseArgs(argv) {
-  const opts = { root: DEFAULT_ROOT, help: false };
+  const opts = { root: DEFAULT_ROOT, help: false, baselineFile: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--help" || a === "-h") opts.help = true;
@@ -40,6 +44,11 @@ function parseArgs(argv) {
       if (!v) throw new MalformedError("--root requires a value");
       opts.root = resolve(v);
     } else if (a.startsWith("--root=")) opts.root = resolve(a.slice("--root=".length));
+    else if (a === "--baseline") {
+      const v = argv[++i];
+      if (!v) throw new MalformedError("--baseline requires a value");
+      opts.baselineFile = resolve(v);
+    } else if (a.startsWith("--baseline=")) opts.baselineFile = resolve(a.slice("--baseline=".length));
     else throw new MalformedError(`unknown argument: ${a}`);
   }
   return opts;
@@ -51,6 +60,10 @@ try {
     console.log(USAGE);
     process.exit(0);
   }
+
+  let baseline = BASELINE_01A;
+  let accounted = ACCOUNTED_REPORTS;
+  if (opts.baselineFile) ({ baseline, accounted } = loadBaselineOverride(opts.baselineFile));
 
   const jsonPath = join(opts.root, INDEX_JSON);
   if (!existsSync(jsonPath)) {
@@ -65,8 +78,8 @@ try {
 
   const current = buildIndex(opts.root, {
     existing: index,
-    baseline: BASELINE_01A,
-    accounted: ACCOUNTED_REPORTS,
+    baseline,
+    accounted,
   });
   const drift = compareIndex(index, current);
   const findings = [...current.validation.regressions];
@@ -82,11 +95,13 @@ try {
 
   const r = index.reconciliation;
   console.log(`index: ${index.counts.topLevelReports} reports, schema v${index.schemaVersion}`);
-  console.log(`auditlog: ${r.auditlog.entries} entries (${r.auditlog.firstEntry} .. ${r.auditlog.lastEntry}), ${r.auditlog.reportRefs} report refs, missing refs: ${r.missingReports.length} (01A baseline: ${BASELINE_01A.missingReports.length})`);
-  console.log(`references: ${index.counts.topLevelReports - r.unreferencedCount} referenced, ${r.unreferencedCount} unreferenced (baseline ${BASELINE_01A.unreferencedReports}), assets ${index.counts.orphanedAssets}/${index.counts.assets} orphaned (baseline ${BASELINE_01A.orphanAssets})`);
+  console.log(`auditlog: ${r.auditlog.entries} entries (${r.auditlog.firstEntry} .. ${r.auditlog.lastEntry}), ${r.auditlog.reportRefs} report refs, missing refs: ${r.missingReports.length} (baseline: ${baseline.missingReports.length})`);
+  console.log(`references: ${index.counts.topLevelReports - r.unreferencedCount} referenced, ${r.unreferencedCount} unreferenced (baseline ${baseline.unreferencedReports}), assets ${index.counts.orphanedAssets}/${index.counts.assets} orphaned (baseline ${baseline.orphanAssets})`);
   console.log(`prs: ${r.auditlog.prs.length} in auditlog, unverified: ${r.auditlog.prsUnverified.length}`);
-  console.log(`sha tokens: ${r.shaTokenClasses.tokens} (verified=${r.shaTokenClasses.verified}), unresolved: ${r.shaTokenClasses.unresolved.length} (baseline ${BASELINE_01A.unresolvedShaTokens.length})`);
+  console.log(`sha tokens: ${r.shaTokenClasses.tokens} (verified=${r.shaTokenClasses.verified}), unresolved: ${r.shaTokenClasses.unresolved.length} (baseline ${baseline.unresolvedShaTokens.length})`);
   console.log(`historical exceptions acknowledged: ${current.validation.historicalExceptions.length}, resolved since 01A: ${current.validation.resolvedSinceBaseline.length}`);
+  for (const x of current.validation.historicalExceptions) console.log(`  historical: ${x}`);
+  for (const x of current.validation.resolvedSinceBaseline) console.log(`  resolved: ${x}`);
   console.log(`accounted task reports present: ${current.validation.accountedReportsPresent.join(", ") || "none"}`);
   console.log(`unclassified reports: ${current.validation.unclassified.length}`);
 
