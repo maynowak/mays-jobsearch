@@ -648,6 +648,172 @@ body {
   font-weight: 800;
 }
 
+/* JM-PROFILE-LOADING-UX-01: kompakte Statusübersicht im oberen Profilbereich.
+   Statusfarben immer zusammen mit Text-Label; mobile Spalten ohne horizontales
+   Scrollen; Ladeanimation respektiert prefers-reduced-motion. */
+
+.profile-status-overview {
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+}
+
+.profile-status-overview__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-status-overview__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.profile-status-overview__icon {
+  display: inline-grid;
+  flex: 0 0 26px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.profile-status-overview__row[data-state="loaded"] .profile-status-overview__icon,
+.profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green);
+}
+
+.profile-status-overview__row[data-state="consent-required"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--amber);
+}
+
+.profile-status-overview__row[data-state="error"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+  color: var(--red);
+}
+
+.profile-status-overview__row[data-state="loading"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.profile-status-overview__copy {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.profile-status-overview__area {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.profile-status-overview__label {
+  display: inline-block;
+  margin: 3px 0 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.06);
+  overflow-wrap: anywhere;
+}
+
+.profile-status-overview__row[data-state="loaded"] .profile-status-overview__label,
+.profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.profile-status-overview__row[data-state="consent-required"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  color: var(--amber);
+}
+
+.profile-status-overview__row[data-state="error"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+  color: var(--red);
+}
+
+.profile-status-overview__row[data-state="loading"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text);
+}
+
+.profile-status-overview__text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.profile-status-overview__actions {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.profile-status-overview__action {
+  white-space: normal;
+}
+
+.profile-status-overview__spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-top-color: var(--accent);
+  animation: profile-status-spin 0.9s linear infinite;
+}
+
+@keyframes profile-status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-status-overview__spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-status-overview {
+    padding: var(--space-3);
+  }
+
+  .profile-status-overview__list {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-status-overview__actions {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
 .dashboard-v2__features-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
