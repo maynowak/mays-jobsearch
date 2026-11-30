@@ -1,3 +1,12 @@
+2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-20 — SYSTEMÜBERGREIFENDE DATENLÖSCHUNG: VERTRAGSPRÜFUNG
+- Typ: G03 Konto-Verwaltung, Vertrags-/Schnittstellenprüfung (nur Dokumentation, kein Code)
+- Status: **BLOCKED**
+- Branch: `feature/jm-account-management-01`; **keine** Implementierung, kein Cognito-Admin-Löschaufruf, keine RIS-Vertragsänderung, kein Main-Merge, kein Deployment.
+- Prüfergebnis: (1) Der bestehende Löschpfad leitet verifizierte Token an RIS weiter (`api/_lib/ris/accountErasureHandler.mjs` → `POST /v1/partner/me/erasure`, `api/_lib/ris/config.mjs:240-254`) — Jobsearch implementiert bewusst keine zweite Löschengine. (2) Der RIS-Report (`docs/reports/RIS-ACCOUNT-ERASURE-SEARCH-PROFILES-01-REPORT.md:51-69`) beschreibt die Phasen (ATS → CV-Suchprofile → manuelle Profile, Dokumente, Profilzeile) und sagt explizit, dass CVDocument/S3 nicht Teil sind; `docs/DEPLOYMENT.md:299-313` hält fest: ein abgeschlossener Vorgang beweist keine physische Löschung von S3-Versionen, Backups, Protokollen oder PITR-History. (3) Ein vollständiges, verifiziertes Löschvertrag-Paket (RIS + Jobsearch + DSGVO-Nachweis) liegt nicht vor; G02: RIS führt aktuell den DSGVO-Nachweis durch.
+- Entscheidung: solange keine verifizierten Schnittstellen und Löschverträge vorliegen, bleibt JM-20 BLOCKED. Ausdrücklich NICHT umgesetzt: eine isolierte Cognito-Kontolöschung (würde personenbezogene Daten in RIS/Jobsearch unzugänglich zurücklassen) und jedes Vollversprechen einer vollständigen Löschung in der Oberfläche. Die UI-Aussagen aus JM-19 bleiben bewusst neutral (Backups/Protokolle nicht gelöscht behauptet).
+- Abhängigkeiten: RIS-DSGVO-Nachweis → RIS-Upgrade (G02); hängt mit JM-19 (Vorbereitung, PASS) und JM-23 (Export) zusammen.
+- Bericht: `docs/reports/JM-ACCOUNT-MANAGEMENT-01.md`.
+
 2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-19 — SICHEREN KONTOLÖCHUNGSPROZESS VORBEREITEN
 - Typ: G03 Konto-Verwaltung, Vorbereitung ohne neue Löschlogik, DE/EN
 - Status: **PASS** (Vorbereitung — die Ausführung bleibt der bestätigte, bestehende Prozess; JM-20 bleibt BLOCKED)
