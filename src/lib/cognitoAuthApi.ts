@@ -2,7 +2,8 @@
  * JOBMATCHER-RIS-COGNITO-INTEGRATION-04 — Cognito self-service API.
  *
  * Ruft die Cognito-User-Pool-Operationen SignUp, ConfirmSignUp,
- * ResendConfirmationCode und ChangePassword als dokumentierte Operationen
+ * ResendConfirmationCode, ChangePassword, ForgotPassword und
+ * ConfirmForgotPassword als dokumentierte Operationen
  * direkt über global fetch() auf (AWS-JSON-1.1-RPC, X-Amz-Target-Header).
  * Kein AWS-SDK, kein Amplify, keine neue Abhängigkeit, kein serverseitiger
  * Proxy, keine AWS-Credentials im Browser (AGENTS.md: "prefer global fetch").
@@ -19,6 +20,7 @@ const COGNITO_ENDPOINT = `https://cognito-idp.${REGION}.amazonaws.com/`;
 
 export type CognitoAuthErrorCode =
   | "user-exists"
+  | "user-not-found"
   | "invalid-password"
   | "invalid-parameter"
   | "code-mismatch"
@@ -52,6 +54,8 @@ function mapException(exc: CognitoRpcException, httpStatus: number): CognitoAuth
   switch (exc.code ?? exc.__type) {
     case "UsernameExistsException":
       return new CognitoAuthError("user-exists", "user exists");
+    case "UserNotFoundException":
+      return new CognitoAuthError("user-not-found", "user not found");
     case "InvalidPasswordException":
       return new CognitoAuthError("invalid-password", "password policy violated");
     case "CodeMismatchException":
@@ -169,6 +173,34 @@ export async function cognitoResendConfirmationCode(input: {
  * gespeichert. Für extern verwaltete (federated) Konten lehnt Cognito die
  * Operation ab — die Oberfläche meldet das verständlich (siehe Formular).
  */
+/**
+ * JM-ACCOUNT-MANAGEMENT-01 / JM-18 — Passwort zurücksetzen, Schritt 1.
+ *
+ * Cognito sendet einen Bestätigungscode an die hinterlegte E-Mail-Adresse.
+ * Ob ein Konto existiert, wird aus Sicherheitsgründen NICHT verraten: bei
+ * unbekannten/unzulässigen Konten liefert Cognito InvalidParameterException
+ * und die Oberfläche zeigt dieselbe neutrale Nachricht.
+ */
+export async function cognitoForgotPassword(input: { username: string }): Promise<void> {
+  await cognitoRpc("ForgotPassword", { Username: input.username });
+}
+
+/**
+ * JM-ACCOUNT-MANAGEMENT-01 / JM-18 — Passwort zurücksetzen, Schritt 2.
+ * Bestätigungscode + neues Passwort; ClientId ist hier Pflicht.
+ */
+export async function cognitoConfirmForgotPassword(input: {
+  username: string;
+  code: string;
+  password: string;
+}): Promise<void> {
+  await cognitoRpc("ConfirmForgotPassword", {
+    Username: input.username,
+    ConfirmationPassword: input.code,
+    Password: input.password,
+  });
+}
+
 export async function cognitoChangePassword(input: {
   accessToken: string;
   previousPassword: string;
