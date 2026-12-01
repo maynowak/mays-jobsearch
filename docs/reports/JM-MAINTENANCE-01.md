@@ -72,12 +72,33 @@ Konsolidierungsumfang (dieser Branch, **unveränderte Originale**):
 
 ## 4. Phase D — Group QA
 
-*(nach C)*
+*(Ergebnisse werden nach den konsolidierten Läufen ergänzt)*
 
-## 5. Phase E — Konsolidierte Testmatrix / Historische Bewertung
+## 5. Kompatibilität zu PR #95 (separater temporärer Integrationsworktree)
+
+- Worktree `/tmp/opencode/mays-jobsearch-compat-01`, Branch `tmp/jm-maintenance-x-pr95`
+  (Basis = PR-#95-Branch `integration/jm-release-consolidation-01` @ `d206ca2`,
+  **nicht gepusht**, PR-95-Branch unverändert).
+- Merge `feature/jm-maintenance-01` → **ein** Konflikt (`docs/AI_AUDITLOG.md`,
+  Verein beider Eintragsköpfe); `tests/e2e/profile-navbar-glass-01.mjs`
+  **auto-merge**: #95s `_lib`-Bypass **und** die JM-45-Vertrags-Assertions
+  liegen zusammen im Ergebnis (verschiedene Regionen, geprüft).
+- Ancestor-Nachweis im Kompat-Baum: **alle fünf PR-Heads** (`417ca27`,
+  `5fed573`, `96e5c8d`, `971830e`, `02e5166`) **plus** `d206ca2` (#95) **plus**
+  `feature/jm-maintenance-01` ✓.
+- **GRÜN-Nachweis JM-45** im Kompat-Baum: `node tests/e2e/profile-navbar-glass-01.mjs`
+  → `{"status": "PASS"}` (RC=0) — dort greifen Routing-Bypass (#95) und die
+  neuen funktionalen Assertions (hier) zusammen. ROT-Basis vorher frisch
+  belegt (`applications navbar position sticky, expected relative` @ `d206ca2`).
+- Erwartete Merge-Fälle mit #95: nur `docs/AI_AUDITLOG.md` (textuell) und
+  `profile-navbar-glass-01.mjs` (verschmelzbar); alle anderen Dateien
+  eindeutig getrennt (Maintenance ändert nur `tests/`+`docs/`, kein
+  Produktcode). Keine Pushes auf den PR-95-Branch.
+
+## 6. Phase E — Konsolidierte Testmatrix / Historische Bewertung
 
 *(Nachtrag)*
 
-## 6. Phase F — Release Gate
+## 7. Phase F — Release Gate
 
 *(Nachtrag)*
