@@ -256,6 +256,12 @@ async function preparePage(browser, viewport, options) {
   await page.route("**/api/**", async (route) => {
     const request = route.request();
     const url = new URL(request.url());
+      // G04/JM-MOBILE-RESPONSIVE-01: App-Import /api/_lib/htmlText.mjs
+      // (src/lib/jobMeta.ts u. a.) nicht von der API-Mock abfangen —
+      // sonst rendert die Seite leer (404 im Modul-Graph).
+      if (new URL(route.request().url()).pathname.startsWith("/api/_lib/")) {
+        return route.continue();
+      }
     const path = url.pathname;
     const method = request.method();
 

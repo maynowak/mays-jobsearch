@@ -19,6 +19,7 @@
     "test:e2e:cv-management-02b": "node tests/e2e/cv-management-02b.mjs",
     "test:e2e:cv-management-02c": "node tests/e2e/cv-management-02c.mjs",
     "test:e2e:mobile-nav": "node tests/e2e/mobile-nav.mjs",
+    "test:e2e:mobile-responsive-01": "node tests/e2e/jm-mobile-responsive-01.mjs",
     "test:e2e:applications": "node tests/e2e/applications-dashboard.mjs",
     "test:e2e:cv-builder": "node tests/e2e/cv-builder.mjs",
     "test:e2e:cv-builder-pdf": "node tests/e2e/cv-builder-pdf.mjs",

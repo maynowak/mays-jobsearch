@@ -190,48 +190,20 @@ body {
   will-change: top;
 }
 
-/* Small hamburger button that appears when scrolled down */
-.navbar .hamburger-small {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: none;
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-  z-index: 45;
-}
-
-.navbar .hamburger-small::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 2px;
-  background: var(--text);
-}
-
-.navbar .hamburger-small:hover {
-  background: rgba(255, 255, 255, 0.9);
-}
-
 /* JM-NAV-SCROLL-UX-02: hidden state uses the dynamic navbar height so normal
    and glass variants slide fully out without a layout jump. */
 .navbar.scrolled {
   top: calc(0px - var(--navbar-height, 70px));
+  /* JM-MOBILE-RESPONSIVE-01: will-change/backdrop-filter machen den Header
+     zum containing block für position:fixed-Nachfolger — das Mini-Hamburger
+     würde dann mit dem ausgeblendeten Header außerhalb des Viewports liegen.
+     Im ausgeblendeten Zustand braucht der Header weder Blur noch Layer-Hinweis
+     (das Mini-Hamburger hat einen eigenen Blur). */
+  will-change: auto;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-.navbar.scrolled .hamburger-small {
-  display: block;
-}
 
 /* JM-NAV-SCROLL-UX-02: accessible floating back-to-top action. */
 .back-to-top {
@@ -1780,12 +1752,6 @@ body {
   .mobile-lang .lang-toggle button {
     min-height: 44px;
   }
-}
-
-#search-form,
-#matches,
-#alerts {
-  scroll-margin-top: 76px;
 }
 
 .hero {
@@ -12177,7 +12143,6 @@ body {
   gap: 14px;
   margin-bottom: 18px;
   padding: 14px 16px;
-  scroll-margin-top: 86px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
   border-radius: var(--radius-md);
   background:
@@ -12266,10 +12231,6 @@ body {
 .match-btn__icon {
   font-size: 1.05em;
   line-height: 1;
-}
-
-.results {
-  scroll-margin-top: 86px;
 }
 
 #matches-heading:focus-visible {
@@ -16931,6 +16892,7 @@ body {
 
 /* =====================================================================
 /* =====================================================================
+/* =====================================================================
    JM-CONSENT-MOBILE-UX-01: Einwilligungsstatus, Datenschutz-Dialog,
    sichtbare Verarbeitung und große Touch-Flächen.
    ===================================================================== */
@@ -17358,4 +17320,140 @@ body {
   gap: var(--space-2);
   padding-top: var(--space-3);
   border-top: 1px dashed var(--border);
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-24: globale Sprungmarken-Regel.
+   Der sticky Header (sticky top:0, Höhe als --navbar-height) überdeckt sonst
+   jedes Anker-/scrollIntoView-Ziel, das keine eigene scroll-margin-Regel hat.
+   scroll-padding gilt für Ankersprünge, scrollIntoView und Fokus-Scrolls des
+   Root-Scrollers; die dynamische Höhe liefert die Navbar (ResizeObserver).
+   ===================================================================== */
+html {
+  scroll-padding-top: calc(var(--navbar-height, 74px) + 8px);
+}
+
+/* JM-MOBILE-RESPONSIVE-01/JM-30: der Demo-Hinweis pinnt unter dem Header —
+   Sprungziele müssen zusätzlich um seine Höhe tiefer liegen. */
+html:has(.demo-banner) {
+  scroll-padding-top: calc(
+    var(--navbar-height, 74px) + var(--demo-banner-height, 0px) + 8px
+  );
+}
+
+/* JM-MOBILE-RESPONSIVE-01 / JM-24: Das Mini-Menü wandert im ausgeblendeten
+   Zustand per Portal nach document.body. position:fixed würde sonst wegen
+   backdrop-filter der Navbar-Eltern (enthaltend .nav-inner) am außerhalb
+   liegenden Header hängen — nachweislich top=-71px statt im Viewport. */
+.navbar-mini-menu {
+  position: fixed;
+  top: calc(var(--navbar-height, 74px) / 2);
+  right: max(12px, env(safe-area-inset-right));
+  transform: translateY(-50%);
+  z-index: 41;
+}
+
+/* Header ausgeblendet: Mini-Menü rückt nach oben und bekommt eine eigene,
+   über Inhalt lesbare Fläche. */
+.navbar-mini-menu--tucked {
+  top: max(10px, env(safe-area-inset-top));
+  transform: none;
+}
+
+.navbar-mini-menu--tucked .burger {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius);
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-30: Demo-Hinweis (TOUR-01A).
+   Zuvor: position: fixed; top: 0; z-index: 9999 (Inline) — verdeckte
+   Header-Bedienelemente und fing Klicks ab, weil <main> mit
+   `isolation: isolate` einen eigenen Stacking-Context bildet und die
+   Navbar (z 40) daher darüber lag. Jetzt: im Fluss nach dem Header,
+   sticky darunter gepinnt, Touch-Flächen ≥ 44px.
+   ===================================================================== */
+.demo-banner {
+  position: sticky;
+  top: calc(var(--navbar-height, 68px) + 8px);
+  /* über `.dashboard-v2` (z 2) im selben isolated main-Context */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(34rem, 100%);
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 150, 200, 0.95);
+  color: #ffffff;
+  border-radius: var(--radius, 0.3rem);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(0, 150, 200, 0.1);
+}
+
+.demo-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* JM-30: kompakte Glyph-Buttons — vorher 15px/21px Fläche (Inline-Styles). */
+.demo-banner__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.demo-banner__btn--exit {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.demo-banner__btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-25: „Nach oben"-Button.
+   Reproduziert (rot): bei 390px nahm die Label-Pille 116×44px der
+   unteren Ecke ein; bei offenem CV-Workflow-Dialog und scrollY>480
+   stand der Button weiterhin hinter dem Overlay im Weg (Zähler 1).
+   ===================================================================== */
+
+/* Kompakte Icon-Fläche auf Smartphones: 44×44 (min-width/min-height der
+   Basisklasse), Beschriftung bleibt über aria-label für AT erhalten. */
+@media (max-width: 430px) {
+  .back-to-top {
+    gap: 0;
+    padding: 10px;
+  }
+
+  .back-to-top span:not([aria-hidden="true"]) {
+    display: none;
+  }
+}
+
+/* Bei offenen Dialogen/Overlays ausblenden: der Button liegt hinter dem
+   Overlay (z 30 < 70) und würde sonst dort durchscheinen, wo Nutzer:innen
+   gerade mit Dialog-Inhalt interagieren. Menü-/Overlay-Fall ist zusätzlich
+   über den JS-Zustand der Navbar abgesichert. */
+body:has(.cv-workflow-overlay) .back-to-top,
+body:has(.cv-import-modal) .back-to-top,
+body:has(.modal-backdrop) .back-to-top,
+body:has(.mobile-overlay) .back-to-top {
+  display: none;
 }
