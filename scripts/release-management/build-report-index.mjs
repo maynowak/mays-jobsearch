@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import {
   MalformedError, parseIndexJson, buildIndex, compareIndex, renderMarkdown,
   stableStringify, validateIndexObject, loadBaselineOverride, INDEX_JSON, INDEX_MD,
-  SCHEMA_VERSION,
+  SCHEMA_VERSION, diffIndex,
 } from "./lib/index-core.mjs";
 import { BASELINE_01A, ACCOUNTED_REPORTS } from "./lib/baseline-01a.mjs";
 
@@ -116,6 +116,7 @@ try {
     process.exit(index.validation.regressions.length ? 1 : 0);
   }
   console.log(`DRIFT: index differs from repository state (jsonEqual=${drift.jsonEqual})`);
+  for (const line of diffIndex(existing, index)) console.log(`  drift detail: ${line}`);
   for (const p of drift.added) console.log(`  new report not in index: ${p}`);
   for (const p of drift.removed) console.log(`  indexed report gone: ${p}`);
   for (const p of drift.changed) console.log(`  changed report: ${p}`);
