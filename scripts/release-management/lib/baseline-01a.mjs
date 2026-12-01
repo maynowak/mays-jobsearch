@@ -61,4 +61,6 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-REL-01C (reference and link integrity checker execution report); registered in Phase C.",
   "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md":
     "Added by JM-REL-01E-QA (reconciliation and hardening execution report); registered at creation.",
+  "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md":
+    "Added by JM-REL-01F (changelog reconciliation and final review); registered at creation.",
 });

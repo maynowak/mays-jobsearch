@@ -8,6 +8,13 @@
 - **Branch:** `feature/jm-release-management-01`
 - **Beobachteter Remote-HEAD:** `9e90e5393c73336a72153a5e017702355f067787`
 - **Vorheriger erwarteter HEAD:** `47d6b39`
+> **Nachtrag 2026-12-01 (JM-REL-01F):** Die hier offenen drei Abdeckungslücken (#68, #70, #85) sind
+> mit echten Changelog-Einträgen geschlossen; `check-version-consistency.mjs` und
+> `check-release-readiness.mjs` enden jetzt mit Exit 0. Die unten als „vorbestehend" geführten
+> 8 Testfehler sind in 01F als Artefakt der Verifikationsumgebung klassifiziert (Symlink-`node_modules`,
+> `pdfjs-dist`-Worker-`?url`) — mit echter lokaler Installation 52/52 bzw. Vollsuite 2289 PASS / 0 FAIL.
+> Siehe `docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md`.
+
 - **Scope:** Reconcilen und Härten von JM-REL-01D/01E; kein Reset, kein Verwerfen bestehender Arbeit,
   kein Merge/Tag/Deploy, kein Version-Bump, keine neuen Dependencies, keine CI-Aktivierung,
   kein Produktcode (nur Tests), keine AWS-/RIS-/Terraform-Änderung.
@@ -176,3 +183,15 @@ die verbleibenden Fehlschläge sind unverändert vorbestehend (JSON-Reporter-Dif
 | `e01a1e1` | `test(release-mgmt)`: JM-REL-01E Footer-/Build-Identität + Moduldokumentation |
 
 Index-Regeneration und dieser Bericht folgen als eigene Commits (deterministischer Index).
+
+## 9. Nachtrag (JM-REL-01F, 2026-12-01)
+
+- **Abdeckung geschlossen:** PR #68, #70 und #85 sind jetzt echte, aus Merge-Evidenz abgeleitete
+  Changelog-Einträge; keine Ausnahme für Produktänderungen. Coverage: 10 Auditlog-PRs,
+  6 covered, 4 excepted, 0 unresolved.
+- **Testfehler-Klassifikation präzisiert:** Die 8 Assertions + 6 Suiten-Ladefehler waren ein
+  Artefakt des Symlink-`node_modules` (Vite `server.fs` verweigert `pdfjs-dist`-Worker-`?url`
+  außerhalb des Projekt-Roots). Mit echter lokaler Installation: 52/52 PASS in den acht Dateien,
+  Basis `9e90e53` 2226 PASS / 3 FAIL / 5 SKIP, aktueller Stand 2289 PASS / 0 FAIL / 5 SKIP.
+  Damit ist die frühere Einordnung „8 Release-Blocker" widerlegt; es bleibt kein Blocker.
+- Unverändert: kein Produktcode, kein Version-Bump, kein Tag/Merge/Deployment.

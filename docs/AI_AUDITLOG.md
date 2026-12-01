@@ -1,3 +1,14 @@
+2026-12-01 · JM-RELEASE-MANAGEMENT-01F — CHANGELOG-RECONCILIATION & FINAL REVIEW
+- Typ: Changelog-Reconciliation, Abschlussprüfung, Doku
+- Status: **READY FOR RELEASE MANAGEMENT REVIEW** — alle Modul-Gates grün; kein Version-Bump, kein Tag, kein Main-Merge, kein Deployment, kein Produktcode, keine neuen Dependencies.
+- Basis: `feature/jm-release-management-01`, EXPECTED_HEAD `5f31e48` bestätigt (= `origin`, clean); JM-REL-01E-QA als abgeschlossen übernommen, keine erneute Validator-Entwicklung.
+- Changelog: drei echte Release-Einträge ergänzt — `2026-11-29` mobiler CV-PDF-Upload (PR #85, Merge `73c5f3b`), `2026-11-25` Übersetzungs-JSON-Wrapper (PR #70, Merge `ee2ce6f`), `2026-11-25` Security/sichere Stellenanzeigen-Darstellung (PR #68, Merge `b4157e5`); Inhalte ausschließlich aus Merge-Metadaten, Reports und Auditlog; Struktur und `2.2.0` unverändert; keine Ausnahmen für Produktänderungen (Registry unverändert: #4, #56 historisch; #67, #87 docs-only).
+- Coverage: 10 Auditlog-PRs, 6 covered, 4 excepted, 0 unresolved; Ordering 7 Release-Einträge newest-first.
+- Gates: `check-version-consistency` PASS (Exit 0, 0 Findings); `check-release-readiness` PASS (Exit 0); `validate-report-index` PASS (Drift 0, Regressionen 0, historical 7, unclassified 0); `check-reference-integrity` PASS (0 neue Regressionen); fokussiert **111/111 PASS** (7 Dateien); `tsc -b`/Build PASS; Vollsuite **2289 PASS / 0 FAIL / 5 SKIP** (2294 Tests).
+- Klassifikation der „acht vorbestehenden Testfehler": **Umgebungsartefakt**, kein Produkt-/Baseline-Defekt und kein Release-Blocker. Root Cause: `node_modules` als Symlink außerhalb des Projekt-Roots → Vite verweigert `pdfjs-dist`-Worker-`?url` (`Error: Denied ID …/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url`). Gegenprobe mit echter lokaler Installation: die 8 Dateien 52/52 PASS; Basis `9e90e53` 2226 PASS / 3 FAIL (genau die in 01E-QA behobenen Defekte) / 5 SKIP; aktueller Stand 2289 / 0 / 5.
+- Grenzen: keine Live-/Preview-/Production-Prüfung; keine Reparatur unbeteiligter Produktfunktionen; keine Versionszuordnung erfunden.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md`.
+
 2026-12-01 · JM-REL-01E-QA — RECONCILE & HARDEN (BUILD METADATA, REL-F01–F06)
 - Typ: Reconciliation, Modul-Härtung (read-only Validatoren), Regressionstests, Doku
 - Status: **READY FOR BUILD METADATA REVIEW** — Modul-Gates PASS; 3 offene, belegte Changelog-Abdeckungslücken (#68/#70/#85) als Eigentümer-Aktion; kein Release-PASS behauptet
