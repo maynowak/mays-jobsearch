@@ -1,193 +1,115 @@
 #!/usr/bin/env node
-// Release Readiness Dry-Run (JM-REL-01D/F).
-// Read-only: keine FS-Mutation, keine Netzwerk-Zugriffe, kein Deploy, kein Push.
-// Erkennt: Aktuelle Version, vorgeschlagene Next-Version, Release-Impact-Klassifikation,
-// Changelog-Readiness, fehlende/inkonsistente Evidenz.
-// Exit-Codes: 0 = PASS, 1 = FAIL (Findings), 2 = BLOCKED (unaufgelöst)
+// Release readiness dry-run (JM-REL-01D/F, hardened in JM-REL-01E).
+//
+// Read-only: no filesystem mutation, no network, no deploy, no push, no tag.
+// A proposed version is NOT an approved release.
+//
+// The gate reuses lib/release-consistency.mjs — the same rules as
+// check-version-consistency.mjs — so a readiness PASS can only be printed when
+// every consistency finding is resolved. There is no unconditional PASS path.
+//
+// Exit codes: 0 = PASS, 1 = FAIL (blocking findings), 2 = malformed input.
+import { existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { MalformedError } from "./lib/index-core.mjs";
+import {
+  collectConsistencyFindings,
+  classifyPendingImpact,
+  REPORT_INDEX_REL,
+} from "./lib/release-consistency.mjs";
+import { bumpVersion, parseSemver } from "./lib/changelog.mjs";
 
-import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+const HERE = dirname(fileURLToPath(import.meta.url));
+const DEFAULT_ROOT = resolve(HERE, "..", "..");
 
-const ROOT = resolve(process.cwd());
-const PKG_JSON = join(ROOT, "package.json");
-const CHANGELOG_MD = join(ROOT, "docs", "CHANGELOG.md");
-const AUDITLOG_MD = join(ROOT, "docs", "AI_AUDITLOG.md");
-const REPORT_INDEX_MD = join(ROOT, "docs", "release-management", "REPORT_INDEX.md");
+const USAGE = `Usage: node scripts/release-management/check-release-readiness.mjs [--root <dir>]
 
-function parseVersion(v) {
-  const m = String(v).match(/^(\d+)\.(\d+)\.(\d+)$/);
-  return m ? { major: Number(m[1]), minor: Number(m[2]), patch: Number(m[3]) } : null;
+Release readiness dry-run (read-only):
+  - current version and strict SemVer validity
+  - package.json / package-lock.json consistency (both lock version fields)
+  - Footer build identity order (version · env · branch · commitSha)
+  - changelog ordering and auditlog PR coverage (with explicit exceptions)
+  - report index presence
+
+Options:
+  --root <dir>  Repository root (default: repository containing this script; for tests).
+  --help        Show this help.
+
+Exit codes:
+  0  PASS (no blocking findings, report index present)
+  1  FAIL (blocking findings reported above)
+  2  MALFORMED (missing/unreadable file, invalid JSON, unknown argument)
+
+A proposed version is NOT an approved release. No deploy, push, tag or merge.
+`;
+
+function parseArgs(argv) {
+  const opts = { root: DEFAULT_ROOT, help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--help" || arg === "-h") opts.help = true;
+    else if (arg === "--root") {
+      const value = argv[++i];
+      if (!value) throw new MalformedError("--root requires a value");
+      opts.root = resolve(value);
+    } else if (arg.startsWith("--root=")) opts.root = resolve(arg.slice("--root=".length));
+    else throw new MalformedError(`unknown argument: ${arg}`);
+  }
+  return opts;
 }
 
-function nextVersion(current, impact) {
-  const p = parseVersion(current);
-  if (!p) return null;
-  if (impact === "NONE") return current;
-  if (impact === "PATCH") return `${p.major}.${p.minor}.${p.patch + 1}`;
-  if (impact === "MINOR") return `${p.major}.${p.minor + 1}.0`;
-  if (impact === "MAJOR") return `${p.major + 1}.0.0`;
-  return null;
-}
-
-// Klassifikation: sucht nach Versions-Sprüngen im Changelog und in den impacted files
-function classifyReleaseImpact() {
-  const impact = { category: "NONE", reason: "" };
-
-  if (!existsSync(CHANGELOG_MD)) return impact;
-
-  const content = readFileSync(CHANGELOG_MD, "utf8");
-
-  // Suche nach Version-Headings im Changelog
-  const versionHeadings = content.match(/## [^]+? — [\s\S]*?PR #(\d+)/g) || [];
-
-  // Wenn es keine Version-Änderungen im Changelog gibt → NONE
-  if (versionHeadings.length === 0) {
-    impact.category = "NONE";
-    impact.reason = "Keine Versions-Headings im Changelog gefunden";
-    return impact;
-  }
-
-  // Einfache Heuristik: wenn changelog Einträge für neue Versionen enthält,
-  // klassifiziere basierend auf der Art der Änderungen
-  const hasMinorCandidates = /CV Improvement|API Improvement| neue Funkt/i.test(content);
-  const hasPatchCandidates = /Bugfix|Bug-Fix| Fehlerbehebung|Klein/i.test(content);
-  const hasMajorCandidates = /Breaking Change|major|Migration/i.test(content);
-
-  if (hasMajorCandidates) {
-    impact.category = "MAJOR";
-    impact.reason = "Breaking Changes im Changelog erkannt";
-  } else if (hasMinorCandidates) {
-    impact.category = "MINOR";
-    impact.reason = "Neue Funktionalität (CV/ API Improvements) erkannt";
-  } else if (hasPatchCandidates) {
-    impact.category = "PATCH";
-    impact.reason = "Bugfixes oder Kleinigkeiten erkannt";
-  } else {
-    impact.category = "NONE";
-    impact.reason = "Keine klaren Versions-Signale im Changelog";
-  }
-
-  return impact;
-}
-
-// Prüft die Changelog-Readiness
-function checkChangelogReadiness() {
-  const issues = [];
-
-  if (!existsSync(CHANGELOG_MD)) {
-    issues.push("CHANGELOG.md fehlt");
-    return { ready: false, issues };
-  }
-
-  const content = readFileSync(CHANGELOG_MD, "utf8");
-
-  // Prüfe auf "Unreleased" Heading
-  if (!/^## Unreleased —/m.test(content)) {
-    issues.push("Fehlendes 'Unreleased' Heading im Changelog");
-  }
-
-  // Prüfe auf PR-Referenzen (die auditlog PRs #85, #87, #88 sollten dokumentiert sein)
-  const auditlogHas85 = /#85/.test(readFileSync(AUDITLOG_MD, "utf8")) ? "present" : "absent";
-  const auditlogHas87 = /#87/.test(readFileSync(AUDITLOG_MD, "utf8")) ? "present" : "absent";
-  const auditlogHas88 = /#88/.test(readFileSync(AUDITLOG_MD, "utf8")) ? "present" : "absent";
-
-  if (auditlogHas85 === "absent") issues.push("PR #85 im Auditlog, aber nicht im Changelog dokumentiert");
-  if (auditlogHas87 === "absent") issues.push("PR #87 im Auditlog, aber nicht im Changelog dokumentiert");
-  if (auditlogHas88 === "absent") issues.push("PR #88 im Auditlog, aber nicht im Changelog dokumentiert");
-
-  return { ready: issues.length === 0, issues };
-}
-
-// Hauptfunktion
 function main() {
-  try {
-    const version = readFileSync(PKG_JSON, "utf8");
-    const pkg = JSON.parse(version);
-    const currentVersion = pkg.version;
-
-    // Release-Impact klassifizieren
-    const impact = classifyReleaseImpact();
-
-    // Changelog-Readiness prüfen
-    const cl = checkChangelogReadiness();
-
-    // Aktuelle Berichtsstände
-    const reportIndexExists = existsSync(join(ROOT, "docs", "release-management", "REPORT_INDEX.json"));
-
-    const findings = [];
-
-    // Release-Impact und vorgeschlagene Next-Version
-    let proposedNext = null;
-    if (impact.category !== "NONE") {
-      proposedNext = nextVersion(currentVersion, impact.category);
-    }
-
-    if (impact.category === "NONE") {
-      findings.push(`Release-Impact: NONE → aktuelle Version beibehalten: ${currentVersion}`);
-    } else if (impact.category === "PATCH") {
-      findings.push(`Release-Impact: PATCH → nächste Version: ${proposedNext}`);
-    } else if (impact.category === "MINOR") {
-      findings.push(`Release-Impact: MINOR → nächste Version: ${proposedNext}`);
-    } else if (impact.category === "MAJOR") {
-      findings.push(`Release-Impact: MAJOR → nächste Version: ${proposedNext}`);
-    }
-
-    // Changelog-Readiness
-    if (!cl.ready) {
-      findings.push("Changelog-Readiness: BLOCKED");
-      for (const i of cl.issues) findings.push("  - " + i);
-    } else {
-      findings.push("Changelog-Readiness: OK");
-    }
-
-    // Index-Status
-    if (reportIndexExists) {
-      findings.push("REPORT_INDEX.json: vorhanden");
-    } else {
-      findings.push("REPORT_INDEX.json: fehlend");
-    }
-
-    // Final Status
-    if (impact.category === "NONE" && cl.ready && reportIndexExists) {
-      console.log("release readiness: PASS");
-      findings.forEach(f => console.log("  " + f));
-      console.log(`  Current version: ${currentVersion}`);
-      if (proposedNext) console.log(`  Proposed next (NONE, no change): ${proposedNext}`);
-      return 0;
-    } else {
-      console.log("release readiness: FAIL");
-      findings.forEach(f => console.log("  " + f));
-      return 1;
-    }
-  } catch (e) {
-    console.error("malformed: " + e.message);
-    return 2;
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help) {
+    console.log(USAGE);
+    return 0;
   }
+
+  const { findings, info, details } = collectConsistencyFindings(opts.root);
+  const { pkgVersion } = details;
+  const reportIndexExists = existsSync(join(opts.root, REPORT_INDEX_REL));
+
+  // Impact is derived from pending Unreleased text only; historical appendix
+  // sections never influence the proposal.
+  const impact = classifyPendingImpact(details.changelog);
+  const proposedNext = parseSemver(pkgVersion) ? bumpVersion(pkgVersion, impact.category) : null;
+
+  const lines = [];
+  lines.push(`current version: ${pkgVersion}`);
+  lines.push(`release impact: ${impact.category} — ${impact.reason}`);
+  lines.push(
+    proposedNext === null
+      ? "proposed next version: none (current version is not strict SemVer)"
+      : `proposed next version: ${proposedNext} (proposal only, never an approved release)`
+  );
+  lines.push(`report index: ${reportIndexExists ? `${REPORT_INDEX_REL} present` : `${REPORT_INDEX_REL} MISSING`}`);
+  lines.push(`consistency: ${findings.length} finding(s)`);
+
+  const blocking = [...findings];
+  if (!reportIndexExists) blocking.push(`report index missing: ${REPORT_INDEX_REL}`);
+
+  if (blocking.length === 0) {
+    console.log("release readiness: PASS");
+    for (const line of lines) console.log(`  ${line}`);
+    for (const line of info) console.log(`  + ${line}`);
+    return 0;
+  }
+
+  console.log(`release readiness: FAIL — ${blocking.length} blocking finding(s)`);
+  for (const line of lines) console.log(`  ${line}`);
+  for (const line of blocking) console.log(`  - ${line}`);
+  for (const line of info) console.log(`  + ${line}`);
+  return 1;
 }
 
-// CLI
-const arg = process.argv[2];
-if (arg === "--help" || arg === "-h") {
-  console.log("Usage: node scripts/release-management/check-release-readiness.mjs [--help]");
-  console.log("");
-  console.log("Release Readiness Dry-Run (read-only):");
-  console.log("  Prüft: Version, Impact-Klassifikation, Next-Version, Changelog-Readiness");
-  console.log("");
-  console.log("Example scenarios (based on 2.2.0):");
-  console.log("  NONE  → 2.2.0  (keine Änderung, Impact: NONE)");
-  console.log("  PATCH → 2.2.1  (Bugfix, Impact: PATCH)");
-  console.log("  MINOR → 2.3.0  (Neue Funktionalität, Impact: MINOR)");
-  console.log("  MAJOR → 3.0.0  (Breaking Change, Impact: MAJOR)");
-  console.log("");
-  console.log("A proposed version is NOT an approved release.");
-  console.log("Kein Deploy, kein Push, kein Tag, kein Haupt-Merge.");
-  console.log("");
-  console.log("Exit codes:");
-  console.log("  0   PASS (all checks pass, no release required)");
-  console.log("  1   FAIL (findings reported above)");
-  console.log("  2   MALFORMED (input errors)");
-  process.exit(0);
-} else {
-  const exitCode = main();
-  process.exit(exitCode);
+try {
+  process.exit(main());
+} catch (error) {
+  if (error instanceof MalformedError) {
+    console.error(`malformed: ${error.message}`);
+    process.exit(2);
+  }
+  console.error(`error: ${error && error.stack ? error.stack : error}`);
+  process.exit(2);
 }
