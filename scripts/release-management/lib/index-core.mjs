@@ -353,6 +353,39 @@ export function classifyShaTokens(auditText, root) {
 
 /* -------------------------------------------------------- existing index */
 
+// Human-readable diff between the committed and the freshly computed index.
+// Used by the drift check to distinguish content drift from checkout-specific
+// metadata without dumping the whole JSON.
+export function diffIndex(committed, fresh, { limit = 20 } = {}) {
+  if (!committed) return ["index missing"];
+  const lines = [];
+  for (const key of Object.keys(fresh)) {
+    if (key === "reports") continue;
+    if (stableStringify(committed[key] ?? null) !== stableStringify(fresh[key])) {
+      lines.push(`section differs: ${key}`);
+    }
+  }
+  const freshMap = new Map((fresh.reports || []).map((report) => [report.path, report]));
+  const committedPaths = new Set();
+  for (const report of committed.reports || []) {
+    committedPaths.add(report.path);
+    const other = freshMap.get(report.path);
+    if (!other) {
+      lines.push(`report removed: ${report.path}`);
+      continue;
+    }
+    for (const field of Object.keys(report)) {
+      if (stableStringify(report[field]) !== stableStringify(other[field])) {
+        lines.push(`report differs: ${report.path} (${field})`);
+      }
+    }
+  }
+  for (const report of fresh.reports || []) {
+    if (!committedPaths.has(report.path)) lines.push(`report added: ${report.path}`);
+  }
+  return lines.slice(0, limit);
+}
+
 export function parseIndexJson(raw, sourceLabel) {
   let obj;
   try {
