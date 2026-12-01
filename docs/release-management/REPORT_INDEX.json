@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183996091
+    "bytes": 183996357
   },
   "reconciliation": {
     "auditlog": {
@@ -7759,15 +7759,15 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md",
-      "bytes": 11252,
-      "contentHash": "404aa23876f9e790",
+      "bytes": 11518,
+      "contentHash": "42f276d2154f9b70",
       "title": "JM-RELEASE-MANAGEMENT-02 — Final Acceptance (Review, Remediation & Verification)",
       "category": "release",
       "classification": "auto",
       "status": "`ACCEPTED — READY FOR CONTROLLED CI INTEGRATION REVIEW`**",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "e8c6686 2026-12-01",
+      "lastCommit": "ff934b2 2026-12-01",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
