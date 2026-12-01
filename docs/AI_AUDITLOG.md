@@ -1,3 +1,14 @@
+2026-12-01 · JM-MAINTENANCE-01/G05-B — C2: JM-42 WEBKIT-TESTUMGEBUNG
+- Untersucht: WebKit-Binaries sind im Cache vorhanden (`~/.cache/ms-playwright/webkit-2359`, `webkit-2388`), der **Launch scheitert** reproduzierbar an fehlenden Systembibliotheken: Playwright-Fehlerbox „Host system is missing dependencies … `sudo npx playwright install-deps` … alternatively `sudo apt-get install libavif16`".
+- Reproduzierbarer Installations-/Ausführungsweg (dokumentiert, nicht ausgeführt — keine Root-Rechte):
+  1. `npx playwright install webkit` (Binaries — hier bereits vorhanden);
+  2. Systemabhängigkeiten: `npx playwright install-deps webkit` (benötigt sudo; `--dry-run` listet hier **36 Pakete**, u. a. `libavif16`, `fonts-freefont-ttf`, `gstreamer1.0-plugins-bad`, `libdca0`);
+  3. danach Launch-Verifikation `node -e "import('playwright').then(p => p.webkit.launch())"` und Ausführung einer beliebigen E2E-Suite mit WebKit-Launch.
+- Berechtigung: `sudo -n` scheitert mit „Ein Passwort ist notwendig" → **keine eigenmächtige Installation mit erhöhten Rechten** (Sicherheitsgrenze eingehalten).
+- Bestehende CI-Möglichkeiten: im Repo existieren nur `codeql.yml`, `xrepo-receive.yml`, `xrepo-send.yml` — **kein Browser-/WebKit-Workflow**, keine bestehende CI-Option für WebKit-Läufe.
+- Konsequenz: WebKit-Regressionen in diesem Durchlauf nicht ausführbar → **ENVIRONMENT_BLOCKER** (JM-42); Chromium- und Firefox-Läufe laufen unverändert weiter. Kein Produkt- oder Testcode geändert.
+- Commit: C2 dieses Branches (nur Doku). Status: **ENVIRONMENT_BLOCKER (dokumentiert)**. Verbleibender Blocker:WebKit-/iPhone-Abnahme erst nach Installation der 36 Pakete mit Berechtigung.
+
 2026-12-01 · JM-MAINTENANCE-01/G05-B — C3: JM-43 TESTSTABILITÄT (IP-QUOTA-PARALLEL)
 - Reproduktion/Vergleich: 3 serielle Einzelläufe + 1 Ordner-Parallel-Lauf (`tests/integration`, 3 Docker-Suiten) **vor** dem Fix je 6/6 bzw. 34/34 grün — der historische „erster Lauf"-Flacker (JM-43, dokumentiert in PR #90: Docker-Race, isoliert 6/6) war auf dieser Maschine bei warmem `redis:7-alpine` nicht auslösbar. Ursachen daher per Code-Analyse des Tests nachgewiesen statt geraten.
 - Nachgewiesene Defekte (alle im Setup, nicht in den Assertions): (1) **stilles Readiness-Fenster** — 50×100ms-PING-Schleife lief nach dem Versuch einfach weiter (Folge: fremdsymptomatische Assertions statt Klartext); Kaltes `docker pull` lag IM Fenster (historische RACE-Ursache); (2) **Env-Leak** — nur `IP_QUOTA_ENABLED` wurde entfernt, `UPSTASH_*`, `MJ_IP_QUOTA_*`, `IP_QUOTA_*`, `THEIRSTACK_*` blieben im Worker und wirkten auf nachfolgende Dateien derselben Instanz (Isolationsdefekt); (3) **Containername** nur `Date.now()` — Doppelbelegung bei parallelen Läufen möglich.
