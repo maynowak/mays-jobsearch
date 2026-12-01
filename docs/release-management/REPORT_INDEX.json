@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1585,
-    "topLevelReports": 618,
+    "reportFilesTotal": 1586,
+    "topLevelReports": 619,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183976770
+    "bytes": 183984839
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 263,
+      "entries": 264,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-01",
-      "reportRefs": 302,
+      "reportRefs": 303,
       "prs": [
         2,
         4,
@@ -468,7 +468,7 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 635,
+      "tokens": 637,
       "verified": true,
       "numericRunOrDeploymentIds": 23,
       "uuidFragments": 21,
@@ -479,6 +479,10 @@
         {
           "token": "1e6dd34",
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
+        },
+        {
+          "token": "abc1234",
+          "context": "- Simulation (12 Tests, Fixtures): NONE/PATCH/MINOR/MAJOR, Highest-Impact, UNCLASSIFIED blockiert, konkurrierend/stale blockiert, genehmigte Vorbereitung aktual"
         }
       ]
     }
@@ -528,8 +532,10 @@
     }
   },
   "validation": {
-    "status": "pass",
-    "regressions": [],
+    "status": "fail",
+    "regressions": [
+      "unresolved auditlog SHA token not in 01A baseline: abc1234 (- Simulation (12 Tests, Fixtures): NONE/PATCH/MINOR/MAJOR, Highest-Impact, UNCLASSIFIED bl)"
+    ],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
@@ -550,13 +556,14 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md"
     ]
   },
   "linkCheck": {
-    "files": 705,
-    "links": 206,
-    "localLinks": 95,
+    "files": 708,
+    "links": 213,
+    "localLinks": 102,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -7727,6 +7734,26 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-01 · JM-RELEASE-MANAGEMENT-01G"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md",
+      "bytes": 8069,
+      "contentHash": "10ea84ca6b269323",
+      "title": "JM-RELEASE-MANAGEMENT-01H — Execution Log (Final Integration and PR Gates)",
+      "category": "release",
+      "classification": "auto",
+      "status": "`READY FOR RELEASE MANAGEMENT FINAL ACCEPTANCE`** — Härtung, Integration, PR-Gate",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "9567233 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-RELEASE-MANAGEMENT-01H"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
