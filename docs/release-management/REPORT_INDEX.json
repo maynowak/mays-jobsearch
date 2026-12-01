@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183956434
+    "bytes": 183956988
   },
   "reconciliation": {
     "auditlog": {
@@ -7663,15 +7663,15 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md",
-      "bytes": 8190,
-      "contentHash": "e4e764923b3726b5",
+      "bytes": 8744,
+      "contentHash": "5a35475e29aaf842",
       "title": "JM-RELEASE-MANAGEMENT-01F — Execution Log (Changelog Reconciliation & Final Review)",
       "category": "release",
       "classification": "auto",
       "status": "`READY FOR RELEASE MANAGEMENT REVIEW`** — alle Modul-Gates grün, Changelog-Abdeckung",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "df96f65 2026-12-01",
+      "lastCommit": "6beba5e 2026-12-01",
       "prs": [
         85,
         70,
