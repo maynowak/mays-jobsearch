@@ -28,7 +28,7 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
 
-const USAGE = `Usage: node scripts/release-management/check-build-metadata.mjs [--root <dir>] [--version <X.Y.Z>] [--env <label>] [--branch <name>] [--sha <7hex>]
+const USAGE = `Usage: node scripts/release-management/check-build-metadata.mjs [--root <dir>] [--fixture] [--version <X.Y.Z>] [--env <label>] [--branch <name>] [--sha <7hex>]
 
 Read-only build-metadata verifier:
   - package.json version (strict SemVer) is the single version source
@@ -40,6 +40,8 @@ Read-only build-metadata verifier:
 
 Options:
   --root <dir>    Repository root (default: repository containing this script; for fixtures).
+  --fixture       Explicit fixture mode: missing/failed dynamic build metadata is tolerated as a
+                  documented exception. Refused inside a git checkout (repository gates must block).
   --version <v>   Hypothetical release version to verify (no write, no bump).
   --env <label>   Environment label for the hypothetical footer (default: dynamic value).
   --branch <n>    Branch label for the hypothetical footer (default: dynamic value).
@@ -53,10 +55,11 @@ Exit codes:
 `;
 
 function parseArgs(argv) {
-  const opts = { root: DEFAULT_ROOT, version: null, env: null, branch: null, sha: null, help: false };
+  const opts = { root: DEFAULT_ROOT, fixture: false, version: null, env: null, branch: null, sha: null, help: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") opts.help = true;
+    else if (arg === "--fixture") opts.fixture = true;
     else if (arg === "--root") {
       const value = argv[++i];
       if (!value) throw new MalformedError("--root requires a value");
@@ -99,6 +102,13 @@ function main() {
     console.log(USAGE);
     return 0;
   }
+
+  if (opts.fixture && existsSync(join(opts.root, ".git"))) {
+    throw new MalformedError(
+      "--fixture refused: git checkout detected (fixture exceptions are only allowed outside a checkout; repository gates must block on missing dynamic build metadata)"
+    );
+  }
+  if (opts.fixture) console.log("mode: fixture (explicit exception for missing dynamic build metadata)");
 
   const pkg = readJson(opts.root, "package.json");
   const lock = readJson(opts.root, "package-lock.json");
@@ -145,8 +155,10 @@ function main() {
     const staticCheck = inspectBuildInfoSource(buildInfoSource);
     findings.push(...staticCheck.findings);
     info.push(...staticCheck.info);
+  } else if (opts.fixture) {
+    info.push(`explicit fixture exception: ${BUILD_INFO_REL} absent (static/dynamic buildInfo checks skipped)`);
   } else {
-    info.push(`${BUILD_INFO_REL} not present: static/dynamic buildInfo checks skipped (fixture mode)`);
+    findings.push(`${BUILD_INFO_REL} not found — dynamic build-metadata verification is mandatory for repository gates`);
   }
 
   // --- dynamic buildInfo() ---
@@ -168,8 +180,10 @@ function main() {
     } catch (error) {
       findings.push(`${BUILD_INFO_REL}: dynamic defines are not JSON-stringified (${error.message})`);
     }
+  } else if (opts.fixture) {
+    info.push(`explicit fixture exception: ${dynamic.reason}`);
   } else {
-    info.push(`dynamic buildInfo(): skipped — ${dynamic.reason}`);
+    findings.push(`dynamic build-metadata verification failed: ${dynamic.reason}`);
   }
 
   // --- hypothetical release against the real build metadata ---

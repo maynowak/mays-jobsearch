@@ -7,7 +7,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createFixture, defaultPackageLock, footerSource, FIXTURE_VERSION, FIXTURE_NEXT_PATCH } from "./fixture-root.mjs";
+import { createFixture, defaultPackageLock, footerSource, fixtureBuildInfo, FIXTURE_VERSION, FIXTURE_NEXT_PATCH } from "./fixture-root.mjs";
 
 const fixtures = [];
 function fixture(overrides) {
@@ -20,7 +20,8 @@ afterEach(() => {
 });
 
 const read = (created, rel) => readFileSync(join(created.root, rel), "utf8");
-const run = (created, args) => created.run("prepare-release.mjs", ["--root", created.root, ...args]);
+const run = (created, args) => created.run("prepare-release.mjs", ["--root", created.root, "--fixture", ...args]);
+const runRaw = (created, args) => created.run("prepare-release.mjs", ["--root", created.root, ...args]);
 
 function snapshot(created) {
   return {
@@ -176,9 +177,23 @@ describe("prepare-release — explicit write mode (fixtures only)", () => {
   it("refuses to write inside a git checkout", () => {
     const created = fixture();
     mkdirSync(join(created.root, ".git"));
-    const result = run(created, ["--release", "rel-git", "--pr", "10:PATCH", "--write"]);
+    const result = runRaw(created, ["--release", "rel-git", "--pr", "10:PATCH", "--write"]);
     expect(result.status).toBe(2);
     expect(result.stderr).toContain("--write refused: git checkout detected");
+  });
+
+  it("refuses an explicit fixture exception inside a git checkout", () => {
+    const created = fixture();
+    mkdirSync(join(created.root, ".git"));
+    const result = runRaw(created, ["--release", "rel-git2", "--pr", "10:PATCH", "--fixture"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("--fixture refused: git checkout detected");
+  });
+
+  it("blocks when dynamic build metadata is missing and no fixture exception is declared", () => {
+    const result = runRaw(fixture(), ["--release", "rel-dyn", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("dynamic build-metadata verification failed");
   });
 
   it("does not write anything for a NONE candidate", () => {
@@ -244,5 +259,107 @@ describe("prepare-release — malformed input exits 2", () => {
     const result = run(fixture(), ["--help"]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("Exit codes:");
+  });
+});
+
+describe("prepare-release — candidate identity and ledger hardening (01H)", () => {
+  const FIXTURE_BUILD_INFO = fixtureBuildInfo();
+
+  function withBuildInfo(overrides = {}) {
+    return fixture({ ...overrides, files: { "buildInfo.ts": FIXTURE_BUILD_INFO, ...(overrides.files || {}) } });
+  }
+
+  it("binds the candidate to its source commit and renders the hypothetical footer from real build metadata", () => {
+    const created = withBuildInfo();
+    const result = run(created, ["--release", "rel-bind", "--pr", "10:PATCH", "--source-commit", "abc1234", "--write"]);
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+    expect(result.stdout).toContain("source commit: abc1234");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    expect(ledger.releases[0].sourceCommit).toBe("abc1234");
+    expect(ledger.releases[0].prs).toEqual([{ pr: 10, impact: "PATCH", note: null }]);
+    expect(ledger.releases[0].trace.report).toBe("docs/reports/REL-BIND-RELEASE-CANDIDATE.md");
+  });
+
+  it("rejects a repeated candidate whose source commit changed", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-src", "--pr", "10:PATCH", "--source-commit", "abc1234", "--write"]);
+    const repeat = run(created, ["--release", "rel-src", "--pr", "10:PATCH", "--source-commit", "def5678"]);
+    expect(repeat.status).toBe(1);
+    expect(repeat.stdout).toContain("candidate identity mismatch");
+  });
+
+  it("idempotent no-op still validates the stored record", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-valid", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].version = "9.9.9";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const repeat = run(created, ["--release", "rel-valid", "--pr", "10:PATCH"]);
+    expect(repeat.status).toBe(1);
+    expect(repeat.stdout).toContain("does not match");
+  });
+
+  it("idempotent no-op blocks when the recorded impact no longer matches its PRs", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-agg2", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].impact = "MINOR";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const repeat = run(created, ["--release", "rel-agg2", "--pr", "10:PATCH"]);
+    expect(repeat.status).toBe(1);
+    expect(repeat.stdout).toContain("does not equal the aggregation");
+  });
+
+  it("blocks a stale candidate bound to a different source commit on the same base", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-stale-a", "--pr", "10:PATCH", "--source-commit", "abc1234", "--write"]);
+    const pkg = JSON.parse(read(created, "package.json"));
+    pkg.version = FIXTURE_VERSION;
+    writeFileSync(join(created.root, "package.json"), JSON.stringify(pkg, null, 2) + "\n", "utf8");
+    const lock = JSON.parse(read(created, "package-lock.json"));
+    lock.version = FIXTURE_VERSION;
+    lock.packages[""].version = FIXTURE_VERSION;
+    writeFileSync(join(created.root, "package-lock.json"), JSON.stringify(lock, null, 2) + "\n", "utf8");
+
+    const stale = run(created, ["--release", "rel-stale-b", "--pr", "11:MINOR", "--source-commit", "def5678"]);
+    expect(stale.status).toBe(1);
+    expect(stale.stdout).toContain("stale candidate rel-stale-a");
+  });
+
+  it.each([
+    ["schemaVersion", (ledger) => { ledger.schemaVersion = 2; }, "expected 1"],
+    ["duplicate release id", (ledger) => { ledger.releases.push({ ...ledger.releases[0] }); }, "duplicate releaseId"],
+    ["invalid status", (ledger) => { ledger.releases[0].status = "done"; }, "invalid status"],
+    ["missing trace", (ledger) => { delete ledger.releases[0].trace; }, "trace.report and trace.auditlog are required"],
+    ["invalid source commit", (ledger) => { ledger.releases[0].sourceCommit = "xyz"; }, "invalid sourceCommit"],
+  ])("rejects an invalid ledger (%s) with exit 2", (_label, mutate, message) => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-schema", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    mutate(ledger);
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-other", "--pr", "12:MINOR"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain(message);
+  });
+
+  it("rejects a ledger with a PR that belongs to two releases", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-dup-a", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases.push({
+      ...ledger.releases[0],
+      releaseId: "rel-dup-b",
+      version: "1.0.2",
+      trace: { report: "docs/reports/REL-DUP-B-RELEASE-CANDIDATE.md", auditlog: "x" },
+    });
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-dup-c", "--pr", "12:MINOR"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("duplicate protection");
   });
 });

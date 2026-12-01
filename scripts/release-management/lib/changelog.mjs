@@ -22,6 +22,17 @@ export function parseSemver(value) {
   return { major, minor, patch };
 }
 
+// Numeric SemVer comparison for forward-only checks (-1 / 0 / 1, null if invalid).
+export function compareSemver(a, b) {
+  if (!isValidSemver(a) || !isValidSemver(b)) return null;
+  const left = parseSemver(a);
+  const right = parseSemver(b);
+  for (const key of ["major", "minor", "patch"]) {
+    if (left[key] !== right[key]) return left[key] < right[key] ? -1 : 1;
+  }
+  return 0;
+}
+
 // Proposed next version for a release impact. Never writes anything: the
 // proposal is informational and never an approved release.
 export function bumpVersion(current, impact) {

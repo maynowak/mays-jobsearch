@@ -12,13 +12,13 @@
 //     7 characters and keeps the visible "dev" fallback when Git is unavailable
 import { afterEach, describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { inspectFooter } from "../../scripts/release-management/lib/release-consistency.mjs";
-import { createFixture, FIXTURE_VERSION } from "./fixture-root.mjs";
+import { createFixture, fixtureBuildInfo, FIXTURE_VERSION } from "./fixture-root.mjs";
 import { isValidSemver } from "../../scripts/release-management/lib/changelog.mjs";
 
 const ROOT = process.cwd();
@@ -146,27 +146,12 @@ describe("JM-REL-01E: buildInfo() Git identity", () => {
   });
 });
 
-// Minimal buildInfo.ts used by fixture roots for the CLI entry point tests.
-const FIXTURE_BUILD_INFO = `import { readFileSync } from "node:fs";
-export function buildInfo() {
-  const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
-  const appVersion = String(pkg.version);
-  const appEnv = process.env.VERCEL_ENV ?? "development";
-  const vercelSha = process.env.VERCEL_GIT_COMMIT_SHA ?? null;
-  const vercelRef = process.env.VERCEL_GIT_COMMIT_REF ?? null;
-  const commitSha = (vercelSha ?? "dev").slice(0, 7);
-  const branch = vercelRef ?? "dev";
-  return {
-    __APP_VERSION__: JSON.stringify(appVersion),
-    __APP_ENV__: JSON.stringify(appEnv),
-    __APP_COMMIT_SHA__: JSON.stringify(commitSha),
-    __APP_BRANCH__: JSON.stringify(branch),
-  };
-}`;
+const FIXTURE_BUILD_INFO = fixtureBuildInfo();
 
 describe("JM-REL-01G: reusable build-metadata CLI entry point (REL-F15)", () => {
   const CLI = join(ROOT, "scripts", "release-management", "check-build-metadata.mjs");
-  const runCli = (created, args = []) => created.run("check-build-metadata.mjs", ["--root", created.root, ...args]);
+  const runCli = (created, args = []) => created.run("check-build-metadata.mjs", ["--root", created.root, "--fixture", ...args]);
+  const runRaw = (created, args = []) => created.run("check-build-metadata.mjs", ["--root", created.root, ...args]);
 
   it("verifies the real repository including the dynamic buildInfo() run", () => {
     const result = spawnSync(process.execPath, [CLI], { cwd: ROOT, encoding: "utf8" });
@@ -243,12 +228,55 @@ describe("JM-REL-01G: reusable build-metadata CLI entry point (REL-F15)", () => 
     }
   });
 
-  it("fixture: without buildInfo.ts the static/dynamic checks are skipped, not failed", () => {
+  it("fixture: without buildInfo.ts the exception is explicit and allowed only with --fixture", () => {
     const created = createFixture();
     try {
       const result = runCli(created);
       expect(result.status).toBe(0);
-      expect(result.stdout).toContain("static/dynamic buildInfo checks skipped");
+      expect(result.stdout).toContain("explicit fixture exception");
+      expect(result.stdout).toContain("mode: fixture");
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("repository gate: missing buildInfo.ts blocks when no fixture exception is declared", () => {
+    const created = createFixture();
+    try {
+      const result = runRaw(created);
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain("dynamic build-metadata verification is mandatory for repository gates");
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("repository gate: a failing dynamic buildInfo() blocks without a fixture exception", () => {
+    const throwingSource = FIXTURE_BUILD_INFO.replace(
+      "export function buildInfo() {",
+      "export function buildInfo() {\n  throw new Error('boom');"
+    );
+    const created = createFixture({ files: { "buildInfo.ts": throwingSource } });
+    try {
+      const blocked = runRaw(created);
+      expect(blocked.status).toBe(1);
+      expect(blocked.stdout).toContain("dynamic build-metadata verification failed");
+
+      const allowed = runCli(created);
+      expect(allowed.status).toBe(0);
+      expect(allowed.stdout).toContain("explicit fixture exception");
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("refuses --fixture inside a git checkout", () => {
+    const created = createFixture({ files: { "buildInfo.ts": FIXTURE_BUILD_INFO } });
+    try {
+      mkdirSync(join(created.root, ".git"));
+      const result = runCli(created);
+      expect(result.status).toBe(2);
+      expect(result.stderr).toContain("--fixture refused: git checkout detected");
     } finally {
       created.cleanup();
     }

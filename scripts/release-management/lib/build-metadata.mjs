@@ -94,7 +94,11 @@ export function parseIdentityText(text) {
   if (!isValidSemver(version)) problems.push(`version ${JSON.stringify(version)} is not strict SemVer`);
   if (!/^(.{1,64})$/.test(env)) problems.push("environment label is empty or too long");
   if (!/^(.{1,200})$/.test(branch)) problems.push("branch label is empty or too long");
-  if (!/^[0-9a-f]{7}$/.test(commitSha)) problems.push(`commitSha ${JSON.stringify(commitSha)} is not a 7-character hex SHA`);
+  // "dev" is the documented visible fallback when no Git SHA is available
+  // (buildInfo.ts), never a substituted branch/commit.
+  if (!/^([0-9a-f]{7}|dev)$/.test(commitSha)) {
+    problems.push(`commitSha ${JSON.stringify(commitSha)} is neither a 7-character hex SHA nor the visible "dev" fallback`);
+  }
   if (problems.length) return { ok: false, reason: problems.join("; ") };
   return { ok: true, fields: { version, env, branch, commitSha } };
 }

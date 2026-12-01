@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Release preparation module (JM-REL-01G, version automation).
+// Release preparation module (JM-REL-01G, hardened in JM-REL-01H).
 //
 // Read-only by default: computes a deterministic release candidate from an
 // explicit PR impact input and prints the proposed package.json, lockfile,
@@ -8,14 +8,20 @@
 // execution is a separate, human-approved gate — this module never bumps the
 // real repository.
 //
+// Candidates are bound to their exact source commit and classified PR set:
+// the ledger record carries `sourceCommit`, and idempotency/staleness/duplicate
+// protection all compare that identity.
+//
 // Policy: docs/release-management/RELEASES.md
 // Exit codes: 0 = prepared / no-op / no release required, 1 = blocked, 2 = malformed.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MalformedError } from "./lib/index-core.mjs";
 import {
   isValidSemver,
+  compareSemver,
   bumpVersion,
   parseReleaseEntries,
 } from "./lib/changelog.mjs";
@@ -27,10 +33,12 @@ const DEFAULT_ROOT = resolve(HERE, "..", "..");
 
 const LEDGER_REL = join("docs", "release-management", "RELEASES.json");
 const LEDGER_SCHEMA = 1;
+const STATUSES = ["prepared", "applied", "released"];
 
 const IMPACTS = ["NONE", "PATCH", "MINOR", "MAJOR", "UNCLASSIFIED"];
 const RANK = { NONE: 0, PATCH: 1, MINOR: 2, MAJOR: 3 };
 const RELEASE_ID_RE = /^[a-z0-9][a-z0-9-]{2,63}$/;
+const SOURCE_COMMIT_RE = /^([0-9a-f]{7,40}|fixture)$/;
 
 const USAGE = `Usage: node scripts/release-management/prepare-release.mjs --release <id> --pr <N>:<IMPACT> [--pr ...] [options]
 
@@ -38,6 +46,7 @@ Release preparation (read-only dry run by default):
   - explicit PR impact input: NONE | PATCH | MINOR | MAJOR | UNCLASSIFIED
   - highest-impact aggregation (UNCLASSIFIED blocks the candidate)
   - deterministic next version and proposed package.json / package-lock.json / changelog
+  - candidate bound to its exact source commit and classified PR set
   - footer contract plus hypothetical build-identity verification
   - report and auditlog traceability, idempotency and duplicate-release protection
 
@@ -46,19 +55,22 @@ Required:
   --pr <N>:<IMPACT>  Repeatable. Explicit classification per pull request
 
 Options:
-  --note <N>:<text>  Changelog bullet text for one PR (repeatable)
-  --date <date>      Release date YYYY-MM-DD (default: today, UTC); must not be older
-                     than the newest changelog entry (forward-only)
-  --title <text>     Changelog title (default: "Release <next version>")
-  --root <dir>       Repository root (default: repository containing this script)
-  --write            Apply the proposal. Only allowed outside a git checkout (fixtures);
-                     release execution requires a separate human approval.
-  --help             Show this help
+  --note <N>:<text>       Changelog bullet text for one PR (repeatable)
+  --date <date>           Release date YYYY-MM-DD (default: today, UTC); must not be
+                          older than the newest changelog entry (forward-only)
+  --title <text>          Changelog title (default: "Release <next version>")
+  --source-commit <sha>   Source commit the candidate is bound to (default: HEAD in a
+                          git checkout, "fixture" outside)
+  --root <dir>            Repository root (default: repository containing this script)
+  --fixture               Explicit fixture mode: missing dynamic build metadata is a
+                          documented exception. Refused inside a git checkout.
+  --write                 Apply the proposal. Only allowed outside a git checkout.
+  --help                  Show this help
 
 Exit codes:
-  0  prepared / already prepared (idempotent) / no release required (NONE)
-  1  blocked (UNCLASSIFIED, lock drift, duplicate PR, conflicting candidate, date order, footer)
-  2  malformed input (arguments, JSON, version)
+  0  prepared / already prepared (idempotent, validated) / no release required (NONE)
+  1  blocked (UNCLASSIFIED, lock drift, duplicate PR, conflicting/stale candidate, date order, footer, dynamic metadata)
+  2  malformed input (arguments, JSON, ledger schema, version)
 `;
 
 function parseImpact(token, where) {
@@ -77,6 +89,8 @@ function parseArgs(argv) {
     notes: new Map(),
     date: new Date().toISOString().slice(0, 10),
     title: null,
+    sourceCommit: null,
+    fixture: false,
     write: false,
     help: false,
   };
@@ -84,6 +98,7 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") opts.help = true;
     else if (arg === "--write") opts.write = true;
+    else if (arg === "--fixture") opts.fixture = true;
     else if (arg === "--root") {
       const value = argv[++i];
       if (!value) throw new MalformedError("--root requires a value");
@@ -124,6 +139,11 @@ function parseArgs(argv) {
       const value = argv[++i];
       if (!value) throw new MalformedError("--title requires a value");
       opts.title = value.trim();
+    } else if (arg === "--source-commit") {
+      const value = argv[++i];
+      if (!value) throw new MalformedError("--source-commit requires a value");
+      if (!SOURCE_COMMIT_RE.test(value)) throw new MalformedError(`--source-commit ${JSON.stringify(value)} must be a 7-40 hex SHA or "fixture"`);
+      opts.sourceCommit = value;
     } else throw new MalformedError(`unknown argument: ${arg}`);
   }
 
@@ -152,18 +172,20 @@ function readJson(root, relativePath, { optional = false } = {}) {
 function aggregateImpact(prs) {
   let best = "NONE";
   for (const { impact } of prs) {
-    if (impact === "UNCLASSIFIED") return { category: "UNCLASSIFIED", reason: `PR #${prs.find((entry) => entry.impact === "UNCLASSIFIED").pr} is unclassified` };
+    if (impact === "UNCLASSIFIED") {
+      const offender = prs.find((entry) => entry.impact === "UNCLASSIFIED");
+      return { category: "UNCLASSIFIED", reason: `PR #${offender.pr} is unclassified` };
+    }
     if (RANK[impact] > RANK[best]) best = impact;
   }
   return { category: best, reason: `highest classification among ${prs.length} PR(s)` };
 }
 
-// Idempotency compares the declared inputs (date + explicit PR classifications),
-// not the derived version: after a write the base version moved on, so a repeated
-// invocation must still be recognised as the same candidate.
-function candidateSignature({ date, prs }) {
+// Candidate identity: exact source commit + classified PR set + date.
+function candidateSignature({ date, sourceCommit, prs }) {
   return JSON.stringify({
     date,
+    sourceCommit,
     prs: [...prs]
       .map((entry) => ({ pr: entry.pr, impact: entry.impact, note: entry.note ?? null }))
       .sort((a, b) => a.pr - b.pr),
@@ -171,16 +193,76 @@ function candidateSignature({ date, prs }) {
 }
 
 function recordSignature(record) {
-  return candidateSignature({ date: record.date, prs: record.prs });
+  return candidateSignature({ date: record.date, sourceCommit: record.sourceCommit, prs: record.prs });
 }
 
+// Strict ledger schema: structural corruption fails closed (exit 2), because a
+// damaged ledger cannot be used for release decisions.
 function loadLedger(root) {
   const ledger = readJson(root, LEDGER_REL, { optional: true });
   if (ledger === null) return { schemaVersion: LEDGER_SCHEMA, releases: [] };
+
   if (!ledger || typeof ledger !== "object" || !Array.isArray(ledger.releases)) {
     throw new MalformedError(`${LEDGER_REL} must be an object with a "releases" array`);
   }
+  if (ledger.schemaVersion !== LEDGER_SCHEMA) {
+    throw new MalformedError(`${LEDGER_REL} uses schemaVersion ${JSON.stringify(ledger.schemaVersion)}, expected ${LEDGER_SCHEMA}`);
+  }
+
+  const ids = new Set();
+  const coveredPrs = new Map();
+  for (const [index, record] of ledger.releases.entries()) {
+    const where = `${LEDGER_REL} releases[${index}]`;
+    if (!record || typeof record !== "object") throw new MalformedError(`${where} is not an object`);
+    if (!RELEASE_ID_RE.test(String(record.releaseId))) throw new MalformedError(`${where}: invalid releaseId ${JSON.stringify(record.releaseId)}`);
+    if (ids.has(record.releaseId)) throw new MalformedError(`${where}: duplicate releaseId ${record.releaseId}`);
+    ids.add(record.releaseId);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(record.date))) throw new MalformedError(`${where}: invalid date ${JSON.stringify(record.date)}`);
+    for (const field of ["baseVersion", "version"]) {
+      if (!isValidSemver(String(record[field]))) throw new MalformedError(`${where}: ${field} ${JSON.stringify(record[field])} is not strict SemVer`);
+    }
+    if (!IMPACTS.includes(record.impact) || record.impact === "UNCLASSIFIED") {
+      throw new MalformedError(`${where}: invalid recorded impact ${JSON.stringify(record.impact)}`);
+    }
+    if (!STATUSES.includes(record.status)) throw new MalformedError(`${where}: invalid status ${JSON.stringify(record.status)}`);
+    if (!SOURCE_COMMIT_RE.test(String(record.sourceCommit))) throw new MalformedError(`${where}: invalid sourceCommit ${JSON.stringify(record.sourceCommit)}`);
+    if (!Array.isArray(record.prs) || record.prs.length === 0) throw new MalformedError(`${where}: prs must be a non-empty array`);
+    for (const entry of record.prs) {
+      if (!Number.isInteger(entry.pr) || entry.pr <= 0) throw new MalformedError(`${where}: invalid PR number ${JSON.stringify(entry.pr)}`);
+      if (!IMPACTS.includes(entry.impact)) throw new MalformedError(`${where}: invalid PR impact ${JSON.stringify(entry.impact)}`);
+      if (coveredPrs.has(entry.pr)) {
+        throw new MalformedError(`${where}: PR #${entry.pr} already belongs to release ${coveredPrs.get(entry.pr)} (duplicate protection)`);
+      }
+      coveredPrs.set(entry.pr, record.releaseId);
+    }
+    if (!record.trace || typeof record.trace.report !== "string" || record.trace.report === "" || typeof record.trace.auditlog !== "string" || record.trace.auditlog === "") {
+      throw new MalformedError(`${where}: trace.report and trace.auditlog are required`);
+    }
+  }
   return ledger;
+}
+
+// Internal consistency of a stored candidate: impact aggregation and version
+// derivation must still reproduce the recorded values.
+function validateRecord(record) {
+  const problems = [];
+  const aggregation = aggregateImpact(record.prs);
+  if (aggregation.category !== record.impact) {
+    problems.push(`recorded impact ${record.impact} does not equal the aggregation of its PRs (${aggregation.category})`);
+  }
+  const expected = bumpVersion(record.baseVersion, record.impact);
+  if (expected !== record.version) {
+    problems.push(`recorded version ${record.version} does not match ${record.baseVersion} + ${record.impact} (expected ${expected})`);
+  }
+  return problems;
+}
+
+function resolveSourceCommit(root, explicit) {
+  if (explicit) return explicit;
+  if (!existsSync(join(root, ".git"))) return "fixture";
+  const child = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" });
+  if (child.status !== 0) throw new MalformedError("cannot resolve --source-commit (git rev-parse failed)");
+  return child.stdout.trim();
 }
 
 function changelogBlock({ date, title, prs, notes }) {
@@ -210,31 +292,31 @@ function main() {
     return 0;
   }
 
+  const inGitCheckout = existsSync(join(opts.root, ".git"));
+  if (opts.fixture && inGitCheckout) {
+    throw new MalformedError("--fixture refused: git checkout detected (fixture exceptions are only allowed outside a checkout)");
+  }
+  if (opts.write && inGitCheckout) {
+    throw new MalformedError(
+      "--write refused: git checkout detected (release execution needs an explicit human approval; this module prepares fixtures only)"
+    );
+  }
+  if (opts.fixture) console.log("mode: fixture (explicit exception for missing dynamic build metadata)");
+
   const findings = [];
   const info = [];
 
-  // --- idempotency: repeated identical candidate is a no-op ---
+  // --- ledger (schema is validated fail-closed) ---
   const ledger = loadLedger(opts.root);
   const existing = ledger.releases.find((entry) => entry.releaseId === opts.release) || null;
-  if (existing && recordSignature(existing) === candidateSignature({
-    date: opts.date,
-    prs: opts.prs.map((entry) => ({ ...entry, note: opts.notes.get(entry.pr) ?? null })),
-  })) {
-    console.log("release preparation: already prepared (idempotent no-op)");
-    console.log(`  release: ${opts.release}`);
-    console.log(`  version: ${existing.version}`);
-    console.log("  mode: no files modified");
-    return 0;
-  }
 
-  // --- authoritative version source ---
+  // --- authoritative version source + lock ---
   const pkg = readJson(opts.root, "package.json");
   const currentVersion = typeof pkg.version === "string" ? pkg.version : String(pkg.version);
   if (!isValidSemver(currentVersion)) {
     findings.push(`package.json version ${JSON.stringify(pkg.version)} is not strict SemVer`);
   }
 
-  // --- lock synchronization (both fields) ---
   const lock = readJson(opts.root, "package-lock.json");
   const packagesEntry = lock.packages && typeof lock.packages === "object" ? lock.packages[""] : undefined;
   for (const [label, value] of [
@@ -245,11 +327,51 @@ function main() {
     else if (String(value) !== currentVersion) findings.push(`${label} ${JSON.stringify(value)} does not match package.json ${JSON.stringify(currentVersion)}`);
   }
 
-  // --- changelog and forward-only date ---
+  // --- changelog, footer, source commit ---
   const changelogPath = join(opts.root, "docs", "CHANGELOG.md");
   if (!existsSync(changelogPath)) throw new MalformedError("docs/CHANGELOG.md not found");
   const changelog = readFileSync(changelogPath, "utf8");
   const releaseEntries = parseReleaseEntries(changelog);
+
+  const footerPath = join(opts.root, "src", "components", "Footer.tsx");
+  if (!existsSync(footerPath)) throw new MalformedError("src/components/Footer.tsx not found");
+  const footer = inspectFooter(readFileSync(footerPath, "utf8"));
+
+  const sourceCommit = resolveSourceCommit(opts.root, opts.sourceCommit);
+  const declaredPrs = opts.prs.map((entry) => ({ ...entry, note: opts.notes.get(entry.pr) ?? null }));
+  const signature = candidateSignature({ date: opts.date, sourceCommit, prs: declaredPrs });
+
+  // --- idempotent candidate: validate ledger + version consistency before PASS ---
+  if (existing) {
+    if (recordSignature(existing) !== signature) {
+      const sourceChanged = existing.sourceCommit !== sourceCommit;
+      findings.push(
+        sourceChanged
+          ? `release id ${opts.release} is already prepared for source commit ${existing.sourceCommit} (requested ${sourceCommit}) — candidate identity mismatch`
+          : `release id ${opts.release} is already prepared with different content — choose a new id or use the existing plan`
+      );
+    } else {
+      const problems = validateRecord(existing);
+      for (const problem of problems) findings.push(`ledger record ${opts.release}: ${problem}`);
+      if (isValidSemver(currentVersion) && isValidSemver(existing.version) && compareSemver(existing.version, currentVersion) > 0) {
+        findings.push(`ledger record ${opts.release} targets ${existing.version}, which is newer than package.json ${currentVersion}`);
+      }
+      if (findings.length === 0) {
+        console.log("release preparation: already prepared (idempotent no-op, ledger and version consistent)");
+        console.log(`  release: ${opts.release}`);
+        console.log(`  version: ${existing.version}`);
+        console.log(`  source commit: ${existing.sourceCommit}`);
+        console.log("  mode: no files modified");
+        return 0;
+      }
+      console.log(`release preparation: BLOCKED — ${findings.length} finding(s)`);
+      console.log(`  release: ${opts.release}`);
+      for (const line of findings) console.log(`  - ${line}`);
+      return 1;
+    }
+  }
+
+  // --- forward-only date ---
   if (releaseEntries.length > 0 && opts.date < releaseEntries[0].date) {
     findings.push(
       `--date ${opts.date} is older than the newest changelog release entry (${releaseEntries[0].date}) — retrospective releases are not allowed`
@@ -270,10 +392,8 @@ function main() {
     else if (RANK[aggregate.category] > 0 && nextVersion === currentVersion) findings.push("next version equals the current version for a non-NONE impact");
   }
 
-  // --- duplicate / concurrent release protection (existing id resolved above) ---
-  if (existing) {
-    findings.push(`release id ${opts.release} is already prepared with different content — choose a new id or use the existing plan`);
-  } else {
+  // --- duplicate / concurrent / stale candidate protection ---
+  if (!existing) {
     for (const entry of ledger.releases) {
       for (const { pr } of opts.prs) {
         if (entry.prs.some((prior) => prior.pr === pr)) {
@@ -283,16 +403,19 @@ function main() {
       if (nextVersion !== null && entry.version === nextVersion && entry.baseVersion === currentVersion) {
         findings.push(`another prepared candidate (${entry.releaseId}) already targets version ${nextVersion} — merge the candidates or choose a distinct impact`);
       }
+      if (entry.baseVersion === currentVersion && entry.sourceCommit !== sourceCommit) {
+        findings.push(
+          `stale candidate ${entry.releaseId} is bound to source commit ${entry.sourceCommit} while this candidate is bound to ${sourceCommit} — resolve or remove it first`
+        );
+      }
     }
   }
 
-  // --- footer contract + hypothetical build identity ---
-  const footerPath = join(opts.root, "src", "components", "Footer.tsx");
-  if (!existsSync(footerPath)) throw new MalformedError("src/components/Footer.tsx not found");
-  const footer = inspectFooter(readFileSync(footerPath, "utf8"));
+  // --- footer contract ---
   if (!footer.found) findings.push('Footer.tsx: <p className="footer-version"> paragraph not found');
   else if (!footer.orderOk) findings.push(`Footer.tsx: footer field order is "${footer.actualOrder}", expected "version · env · branch · commitSha"`);
 
+  // --- dynamic build metadata (mandatory unless explicit fixture mode) ---
   let hypothetical = null;
   if (nextVersion !== null) {
     const dynamic = runBuildInfo(opts.root);
@@ -307,6 +430,10 @@ function main() {
       const parsed = parseIdentityText(rendered);
       if (!parsed.ok) findings.push(`hypothetical footer rejected: ${parsed.reason}`);
       else hypothetical = rendered;
+    } else if (opts.fixture) {
+      info.push(`explicit fixture exception: ${dynamic.reason}`);
+    } else {
+      findings.push(`dynamic build-metadata verification failed: ${dynamic.reason}`);
     }
   }
 
@@ -315,6 +442,7 @@ function main() {
     console.log(`  release: ${opts.release}`);
     console.log(`  current version: ${currentVersion} (unchanged)`);
     console.log(`  pr impacts: ${opts.prs.map((entry) => `#${entry.pr} ${entry.impact}`).join(", ")}`);
+    console.log(`  source commit: ${sourceCommit}`);
     console.log("  mode: dry-run (no files modified)");
     return 0;
   }
@@ -330,11 +458,12 @@ function main() {
   const title = opts.title || `Release ${nextVersion}`;
   const block = changelogBlock({ date: opts.date, title, prs: opts.prs, notes: opts.notes });
   const reportPath = `docs/reports/${opts.release.toUpperCase()}-RELEASE-CANDIDATE.md`;
-  const auditlogLine = `${opts.date} · ${opts.release} — RELEASE-KANDIDAT: ${currentVersion} → ${nextVersion} (${aggregate.category}; ${opts.prs.map((entry) => `#${entry.pr} ${entry.impact}`).join(", ")}) — Freigabe/Ausführung offen`;
+  const auditlogLine = `${opts.date} · ${opts.release} — RELEASE-KANDIDAT: ${currentVersion} → ${nextVersion} (${aggregate.category}; ${opts.prs.map((entry) => `#${entry.pr} ${entry.impact}`).join(", ")}) — Quelle ${sourceCommit} — Freigabe/Ausführung offen`;
 
   console.log("release preparation: dry-run (read-only)");
   console.log(`  release: ${opts.release}`);
   console.log(`  date: ${opts.date}`);
+  console.log(`  source commit: ${sourceCommit}`);
   console.log(`  current version: ${currentVersion}`);
   console.log(`  pr impacts: ${opts.prs.map((entry) => `#${entry.pr} ${entry.impact}`).join(", ")}`);
   console.log(`  aggregate impact: ${aggregate.category}`);
@@ -342,7 +471,7 @@ function main() {
   console.log(`  package.json: "version": ${JSON.stringify(nextVersion)}`);
   console.log(`  package-lock.json: "version" and packages[""].version -> ${nextVersion}`);
   console.log(`  changelog: insert line "${opts.date} — ${title}" with ${opts.prs.length} bullet(s)`);
-  console.log(`  footer: contract ok${hypothetical ? `; hypothetical "${hypothetical}"` : " (dynamic build metadata unavailable)"}`);
+  console.log(`  footer: contract ok${hypothetical ? `; hypothetical "${hypothetical}"` : " (explicit fixture exception)"}`);
   console.log(`  trace: report=${reportPath}`);
   console.log(`  trace: auditlog=${auditlogLine}`);
   info.push(`impact reason: ${aggregate.reason}`);
@@ -354,12 +483,6 @@ function main() {
   }
 
   // --- explicit write mode (fixtures only) ---
-  if (existsSync(join(opts.root, ".git"))) {
-    throw new MalformedError(
-      "--write refused: git checkout detected (release execution needs an explicit human approval; this module prepares fixtures only)"
-    );
-  }
-
   pkg.version = nextVersion;
   writeJson(opts.root, "package.json", pkg);
   lock.version = nextVersion;
@@ -373,7 +496,8 @@ function main() {
     baseVersion: currentVersion,
     version: nextVersion,
     impact: aggregate.category,
-    prs: opts.prs.map((entry) => ({ pr: entry.pr, impact: entry.impact, note: opts.notes.get(entry.pr) ?? null })),
+    sourceCommit,
+    prs: declaredPrs,
     status: "prepared",
     trace: { report: reportPath, auditlog: auditlogLine },
   });

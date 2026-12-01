@@ -60,6 +60,27 @@ export function footerSource({
 export const FIXTURE_VERSION = "1.0.0";
 export const FIXTURE_NEXT_PATCH = "1.0.1";
 
+// Faithful minimal buildInfo.ts for fixtures: satisfies the static contract and
+// executes dynamically (no git call, deterministic VERCEL_* handling).
+export function fixtureBuildInfo() {
+  return `import { readFileSync } from "node:fs";
+export function buildInfo() {
+  const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+  const appVersion = String(pkg.version);
+  const appEnv = process.env.VERCEL_ENV ?? "development";
+  const vercelSha = process.env.VERCEL_GIT_COMMIT_SHA ?? null;
+  const vercelRef = process.env.VERCEL_GIT_COMMIT_REF ?? null;
+  const commitSha = (vercelSha ?? "dev").slice(0, 7);
+  const branch = vercelRef ?? "dev";
+  return {
+    __APP_VERSION__: JSON.stringify(appVersion),
+    __APP_ENV__: JSON.stringify(appEnv),
+    __APP_COMMIT_SHA__: JSON.stringify(commitSha),
+    __APP_BRANCH__: JSON.stringify(branch),
+  };
+}`;
+}
+
 export function defaultPackageJson(version = FIXTURE_VERSION) {
   return { name: "fixture", private: true, version };
 }
