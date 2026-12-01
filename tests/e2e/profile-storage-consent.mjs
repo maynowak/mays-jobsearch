@@ -87,6 +87,12 @@ async function preparePage(browser, viewport, authenticated) {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   await page.route("**/api/**", (route) => {
+      // G04/JM-MOBILE-RESPONSIVE-01: /api/_lib/* ist ein statischer
+      // App-Modul-Import (htmlText.mjs) — nicht abfangen, sonst
+      // rendert die Seite leer (404 im Modul-Graph).
+      if (new URL(route.request().url()).pathname.startsWith("/api/_lib/")) {
+        return route.continue();
+      }
     const path = new URL(route.request().url()).pathname;
     if (path === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
