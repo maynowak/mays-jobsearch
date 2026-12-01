@@ -148,23 +148,36 @@ Keine Tests deaktiviert, übersprungen oder abgeschwächt.
   Referenz-Preview derselben Umgebung (Branch `feature/jm-responsive-ux-01`)
   liefert `curl -L` **HTTP 200 mit App-HTML und ohne Login-/Auth-Redirect** —
   die Previews sind also grundsätzlich öffentlich ohne Auth-Wall testbar.
-  Für den konsolidierten Branch ist die Preview-Abnahme **bis zum Ende des
-  Rate-Limit-Fensters (≥ 24 h) nicht möglich**; das Rate-Limit ist eine
-  externe Infrastrukturgrenze (**EXTERNAL_DEPENDENCY**), es wurde keine
-  Schutz- oder Authentifizierungsmaßnahme umgangen. Der finale Stand ist
-  stattdessen lokal verifiziert (Abschnitt 4) und über die sechs
+  Für den konsolidierten Branch galt das zunächst (**EXTERNAL_DEPENDENCY**,
+  „retry in 24 hours" für `301cd2e`/`a7d0ede`/`518d74c`) — es wurde keine
+  Schutz- oder Authentifizierungsmaßnahme umgangen; der finale Stand war
+  zusätzlich lokal verifiziert (Abschnitt 4) und über die sechs
   Konsolidierungs-Screenshots
   (`docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/`) belegt.
+- **Aktualisierung auf dem finalen Head `b5e8451`:** nach Durchlaufen des
+  Rate-Limit-Fensters sind **alle erforderlichen Checks grün** — CodeQL
+  `pass` (Run `46647834850`, 4 m 42 s), `Vercel Deployments – Maymilly`
+  `pass` („All required and affected projects deployed"), `Vercel Preview
+  Comments` `pass`, `Vercel – mays-jobsearch` `pass` (Deployment
+  `HhM4jfqYJmTsdrgFkd5YmVnVdNqG` = Commit `b5e8451`); nur das sekundäre
+  Projekt `mays-job-matcher` bleibt rate-limited (nicht im Required-Satz).
+- **Gemeinsames Preview (finale Evidenz):**
+  `https://mays-jobsearch-git-integration-jm-release-conso-efbf2b-maymilly.vercel.app`
+  → `curl -L` **HTTP 200**, 2 597 Bytes App-HTML (`id="root"`, korrekter
+  Seitentitel), **kein Redirect, keine Auth-Wall-Kennzeichen (0 Treffer)**.
+  Die Preview-Abnahme ist damit möglich; die Preview-Authentifizierung ist
+  **kein** Blocker. Deployment-Identität: Vercel-Commit == Branch-HEAD
+  `b5e8451` (Footer-SHA gemäß `docs/DEVELOPMENT_WORKFLOW.md` §3 vor der
+  Abnahme gegenprüfen).
 
 ## 6. Verbleibende Blocker und Übergaben
 
 1. **WebKit/iOS-Geräteabnahme** — ENVIRONMENT_BLOCKER JM-42 (`libavif16`,
    sudo gesperrt): iPhone-Abnahme erst nach Installation der
    Playwright-Systemabhängigkeiten.
-2. **Vercel-Preview für den konsolidierten Branch** — EXTERNAL_DEPENDENCY
-   (Build-Rate-Limit, „retry in 24 hours"); Preview-Abnahme erst nach dem
-   Fenster. Preview-Auth selbst ist kein Hindernis (öffentliche Previews ohne
-   Auth-Wall, Abschnitt 5).
+2. ~~Vercel-Preview~~ — **erledigt**: Preview für `b5e8451` deployt und
+   öffentlich erreichbar (HTTP 200 ohne Auth-Wall, Abschnitt 5). Offen bleibt
+   nur das sekundäre Projekt `mays-job-matcher` (rate-limited, nicht Required).
 3. **G05-B (unabhängige Altlasten):** JM-41-Restbestand (37 Suiten),
    JM-45 Navbar-Erwartung, veraltete `cv-builder-workflow-02a`-Erwartung.
 4. **Externe Abhängigkeiten (zurückgestellt):** JM-08–11 (serverseitiger
