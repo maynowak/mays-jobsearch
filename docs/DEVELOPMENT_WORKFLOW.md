@@ -95,7 +95,7 @@ git push -u origin feature/<name>
 4. `git diff --check`
 5. Secret Audit (keine Keys/Tokens/Secrets im Diff)
 6. Commit erstellen (konventionelles Format)
-7. Push nach `origin/<branch>`
+7. Push **gebündelt pro Arbeitspaket/Phase** (siehe Abschnitt 2b); kein Push pro Einzel-Commit
 8. Erst dann den nächsten Step beginnen
 
 ### 06. Bei BLOCKED / FAILED
@@ -119,6 +119,10 @@ git push -u origin feature/<name>
 ```bash
 vercel deploy          # Preview, NICHT --prod
 ```
+
+> Reine Dokumentations-Branches (`docs/**`, `release-notes/**`) erzeugen gemäß `vercel.json`
+> absichtlich **kein** automatisches Preview. Für Abnahmen mit Preview wird die Arbeit auf einem
+> Feature-Branch geführt (siehe Abschnitt 2b).
 
 - Preview ist eine separate, öffentlich erreichbare Umgebung mit eigener `VERCEL_ENV=preview`.
 
@@ -197,6 +201,47 @@ Environment-Label und kurze Commit-SHA des tatsächlich gebauten Stands.
 (Versionsnummer, Environment-Label, kurze Commit-SHA, Branch-Name).
 
 ---
+
+## 2b. Deployment-Batching und automatische Deployments (P1/P2)
+
+Beide Vercel-Projekte (`mays-jobsearch`, `mays-job-matcher`) sind mit demselben Repository
+verbunden. **Jeder Push erzeugt ein Deployment pro Projekt** (Preview auf Branches, Production auf
+`main`). Hobby erlaubt **100 Deployments/Tag** (account-weit) und **1 Concurrent Build**.
+
+**P1 — Commit pro Step, Push pro Arbeitspaket:**
+
+- Jeder abgeschlossene Step wird weiterhin **einzeln committet** (History bleibt vollständig).
+- Gepusht wird **gebündelt pro Arbeitspaket oder Abnahmephase** — ein Push überträgt alle
+  Commits und erzeugt genau **ein** Deployment pro Projekt für den Head-Commit.
+- Kein Push pro Einzel-Commit. Zwischen-Commit-Previews entfallen bewusst; die Commit-History
+  bleibt erhalten.
+- Ein Re-Push desselben Head-SHA erzeugt kein neues Deployment (SHA-Deduplizierung).
+
+**P2 — Automatische Deployments für reine Dokumentations-Branches deaktiviert:**
+
+```json
+{ "git": { "deploymentEnabled": { "main": true, "docs/**": false, "release-notes/**": false } } }
+```
+
+- `git.deploymentEnabled` verhindert die **Deployment-Erzeugung** (zählt nicht gegen das Tageslimit).
+- Nicht spezifizierte Branches bleiben automatisch aktiv (`true`); bei mehreren passenden Regeln
+  gewinnt `true` (Minimatch-Syntax).
+- **Dokumentations-Branches dürfen keine Produktänderungen enthalten.** Ein Branch, der
+  `docs/**` oder `release-notes/**` matcht, ist ausschließlich für Dokumentation, Berichte und
+  Auditlog bestimmt (kein `src/`, `api/`, `package.json`, Konfiguration). Produktänderungen
+  gehören auf einen Feature-Branch, damit Preview und Abnahme möglich bleiben.
+- Production-Auto-Deployments auf `main` bleiben für **beide** Projekte unverändert aktiv.
+- Previews für Feature-Branches bleiben unverändert; reine Docs-Branches haben absichtlich
+  **kein** Vercel-Preview — Abnahme erfolgt über CI und Review.
+- Der Footer zeigt weiterhin die tatsächliche, eingefrorene Deployment-Identität
+  (`Version · environment · branch · shortCommitSha`). Bei gebatchten Pushes ist das der
+  Head-Commit des Push.
+
+**Bewusst nicht verwendet:** Ignored Build Step — er bricht den Build erst nach der Slot-Vergabe ab
+und zählt weiterhin gegen Deployment-Quota/Concurrency. Kein Ersatz für P1/P2.
+
+Der Filter ist in `tests/maintenance/deployment-config.test.mjs` verifiziert (main, Feature-Branches,
+`docs/**`, `release-notes/**`, Overlap-Regeln).
 
 ## 3. Deployment-Identität vs. Git-HEAD
 
