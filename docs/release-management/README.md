@@ -118,6 +118,22 @@ node scripts/release-management/check-build-metadata.mjs --version 2.2.1 --env p
 `--write` ist ausschließlich für isolierte Fixtures zugelassen und verweigert Git-Checkouts
 (Exit 2). Freigabe und Ausführung bleiben menschliche Gates.
 
+## npm-Einstiegspunkte und einheitliche Verifikation (01H)
+
+```bash
+npm run release:index        # Report-Index (read-only Drift-Check)
+npm run release:check        # Version/Changelog-Konsistenz
+npm run release:references   # Link-/Referenz-Integrität
+npm run release:metadata     # Build-Metadaten (dynamisch verpflichtend; --fixture nur in Fixtures)
+npm run release:readiness    # Release-Readiness
+npm run release:prepare -- --release <id> --pr <N>:<IMPACT>   # Vorbereitung (read-only)
+npm run release:verify       # alle fünf Read-only-Gates in einem Lauf
+```
+
+PR-Klassifikation: [`PR-CLASSIFICATION-TEMPLATE.md`](PR-CLASSIFICATION-TEMPLATE.md) und
+`node scripts/release-management/check-pr-classification.mjs --body-file <path> --pr <N>`.
+Die CI-Integration ist ein **nicht aktivierter Vorschlag**: [`CI-GATE-PROPOSAL.md`](CI-GATE-PROPOSAL.md).
+
 ## Tests
 
 `tests/release-management/` (vitest, läuft mit `npm test`):

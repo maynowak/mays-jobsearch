@@ -32,7 +32,16 @@ node scripts/release-management/check-build-metadata.mjs [--version X.Y.Z]
 
 # Release preparation (read-only dry run; --write is fixture-only)
 node scripts/release-management/prepare-release.mjs --release <id> --pr <N>:<IMPACT> [--pr ...]
+
+# Unified read-only verification (spawns the validators above)
+node scripts/release-management/verify-release.mjs
+
+# PR release-classification gate (read-only)
+node scripts/release-management/check-pr-classification.mjs --body-file <path> [--pr <N>]
 ```
+
+Equivalent npm entry points: `npm run release:index | release:check | release:references |
+release:metadata | release:readiness | release:prepare | release:verify`.
 
 All validators accept `--root <dir>` so fixtures can be validated without touching the
 repository (used by `tests/release-management/`).
@@ -55,7 +64,9 @@ repository (used by `tests/release-management/`).
 | `check-version-consistency.mjs` | Read-only version/changelog consistency validator |
 | `check-release-readiness.mjs` | Read-only readiness gate (PASS only without blocking findings) |
 | `check-build-metadata.mjs` | Read-only build-metadata verifier (version source, lock, footer, buildInfo, hypothetical release) |
-| `prepare-release.mjs` | Release preparation (dry run; deterministic next version, proposals, traceability, idempotency) |
+| `prepare-release.mjs` | Release preparation (dry run; deterministic next version, proposals, source-commit-bound identity, ledger, idempotency, stale/duplicate protection) |
+| `verify-release.mjs` | Unified read-only verification orchestrator (no duplicated logic; spawns the validators) |
+| `check-pr-classification.mjs` | Read-only PR classification gate (impact/task/report/changelog/test evidence/approval) |
 
 ## Consistency rules (01D/01E)
 
@@ -72,8 +83,11 @@ repository (used by `tests/release-management/`).
 - Pending changes without an explicit impact classification are `UNCLASSIFIED` and **block** the
   readiness gate — never silently `NONE`.
 - Release preparation follows the policy in [`docs/release-management/RELEASES.md`](../../docs/release-management/RELEASES.md):
-  explicit PR impacts, highest-impact aggregation, forward-only dates, duplicate/concurrent-candidate
-  protection, and separate approval/execution gates (`--write` is fixture-only and refuses git checkouts).
+  explicit PR impacts, highest-impact aggregation, forward-only dates, source-commit-bound candidate
+  identity, strict ledger schema, duplicate/concurrent/stale-candidate protection, validated idempotent
+  no-ops, and separate approval/execution gates (`--write` is fixture-only and refuses git checkouts).
+- `--fixture` is an explicit exception mode (missing dynamic build metadata tolerated) and is refused
+  inside a git checkout — repository gates block when dynamic build-metadata verification is missing.
 
 Exit codes: `0` pass/in-sync · `1` findings/drift · `2` malformed input (fail-closed).
 

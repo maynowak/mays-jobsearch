@@ -94,30 +94,68 @@ Die Berechnung ist deterministisch: gleiche Eingaben ergeben immer denselben Vor
 verweigert in einem Git-Checkout (Exit 2). „Vorbereitet“ bedeutet nicht „freigegeben“ und nicht
 „veröffentlicht“.
 
-## 9. Idempotenz und Duplikatschutz
+## 9. Idempotenz, Kandidaten-Identität und Duplikatschutz
 
-- Gleiche Release-ID + identische Eingaben → **No-op** (Exit 0), keine Dateiänderung.
-- Gleiche Release-ID + andere Eingaben → **blockiert** (Konflikt).
+Jede Kandidatur ist an ihren **exakten Quell-Commit** und ihre **klassifizierte PR-Menge** gebunden
+(Ledger-Feld `sourceCommit`, `prs`). Die Identität umfasst Datum + Quell-Commit + PR-Klassifikationen.
+
+- Gleiche Release-ID + identische Identität → **No-op** (Exit 0), keine Dateiänderung.
+  Der No-op ist **nicht** blind: Ledger-Schema, gespeicherte Version (Basis + Impact), die
+  Impact-Aggregation der gespeicherten PRs, die Zielversion gegenüber `package.json` sowie beide
+  Lockfile-Felder werden erneut validiert. Jede Abweichung **blockiert**.
+- Gleiche Release-ID + andere Identität (Inhalt oder Quell-Commit) → **blockiert** (Konflikt).
 - Ein PR, der bereits Teil einer vorbereiteten Kandidatur ist, darf nicht erneut verwendet werden.
-- Zwei Kandidaturen mit derselben Zielversion auf derselben Basisversion sind **blockiert** —
-  Kandidaten müssen zusammengeführt werden.
+- Zwei Kandidaturen mit derselben Zielversion auf derselben Basisversion sind **blockiert**.
+- Eine Kandidatur mit derselben Basisversion, aber **fremdem Quell-Commit**, gilt als **stale** und
+  blockiert neue Kandidaturen (parallele Branches müssen zusammengeführt werden).
+
+### Ledger-Schema (`docs/release-management/RELEASES.json`)
+
+```json
+{
+  "schemaVersion": 1,
+  "releases": [
+    {
+      "releaseId": "rel-2026-12-01",
+      "date": "2026-12-01",
+      "baseVersion": "2.2.0",
+      "version": "2.2.1",
+      "impact": "PATCH",
+      "sourceCommit": "<7-40 hex oder fixture>",
+      "prs": [{ "pr": 85, "impact": "PATCH", "note": null }],
+      "status": "prepared",
+      "trace": { "report": "docs/reports/...", "auditlog": "..." }
+    }
+  ]
+}
+```
+
+Strukturell defekte Ledger (falsches `schemaVersion`, ungültige Werte, doppelte Release-IDs, doppelte
+PRs, fehlender Trace) werden **fail-closed** mit Exit 2 abgewiesen.
 
 ## 10. Kommandos
 
 ```bash
 # Vorbereitung (read-only, kein Schreibzugriff)
-node scripts/release-management/prepare-release.mjs \
+npm run release:prepare -- \
   --release rel-2026-12-01 \
   --pr 68:PATCH --pr 70:PATCH --pr 85:PATCH \
   --date 2026-12-01 --title "Stabilitäts-Release"
 
-# Begleitende, unabhängige Gates
-node scripts/release-management/check-version-consistency.mjs
-node scripts/release-management/check-release-readiness.mjs
-node scripts/release-management/check-build-metadata.mjs [--version X.Y.Z]
-node scripts/release-management/check-reference-integrity.mjs
-node scripts/release-management/validate-report-index.mjs
+# Einheitliche Read-only-Verifikation (spawnt die bestehenden Validatoren)
+npm run release:verify
+
+# Einzelne Gates
+npm run release:index        # Report-Index (read-only Drift-Check)
+npm run release:check        # Version/Changelog-Konsistenz
+npm run release:references   # Link-/Referenz-Integrität
+npm run release:metadata     # Build-Metadaten (optional: -- --version X.Y.Z)
+npm run release:readiness    # Release-Readiness
 ```
+
+`--fixture` ist ein **expliziter** Fixture-Modus (fehlende dynamische Build-Metadaten werden als
+dokumentierte Ausnahme toleriert) und wird in einem Git-Checkout verweigert. Repository-Gates
+blockieren ohne dynamische Build-Metadaten.
 
 Exit-Codes von `prepare-release.mjs`: `0` vorbereitet/no-op/kein Release nötig · `1` blockiert ·
 `2` malformed (Argumente, JSON, ungültige Version).
@@ -129,3 +167,17 @@ Exit-Codes von `prepare-release.mjs`: `0` vorbereitet/no-op/kein Release nötig 
   `check-release-readiness.mjs` (nie stillschweigend `NONE`).
 - **REL-F15:** `check-build-metadata.mjs` ist der wiederverwendbare Prüf-Einstiegspunkt für
   Build-Identität und hypothetische Releases (nutzt dieselben Funktionen wie die Tests).
+- **01H-Härtung:** fehlende/fehlschlagende dynamische Build-Metadaten blockieren Repository-Gates
+  (Fixture-Ausnahme nur explizit mit `--fixture`); Kandidaten sind an Quell-Commit und PR-Set
+  gebunden; idempotente No-ops validieren Ledger und Version; Ledger-Schema und Duplikatschutz sind
+  fail-closed.
+
+## 12. PR-Klassifikations-Gate
+
+Jeder PR trägt einen Klassifikationsblock (Impact, Task ID, Report-Referenz, Changelog-Pflicht,
+Test-Evidenz, Freigabestatus). Geprüft wird read-only mit
+`node scripts/release-management/check-pr-classification.mjs --body-file <path> --pr <N>`:
+fehlende, unbekannte oder konfliktäre Klassifikationen sowie fehlende Dokumentation blockieren.
+
+- Vorlage: [`PR-CLASSIFICATION-TEMPLATE.md`](PR-CLASSIFICATION-TEMPLATE.md)
+- CI-Integration: **Vorschlag, nicht aktiv** — [`CI-GATE-PROPOSAL.md`](CI-GATE-PROPOSAL.md)
