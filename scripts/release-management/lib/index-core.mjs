@@ -283,7 +283,13 @@ export function prFacts(root) {
 // Commit hashes reachable from any ref (branches, tags, remote refs).
 function reachableCommitHashes(root) {
   try {
-    return git("rev-list --all", root)
+    // Canonical reachability: refs that exist on the remote (remote-tracking
+    // branches + tags). Local-only branches/stashes are not verifiable by other
+    // checkouts and would make the index non-portable (e.g. CI drift).
+    // Repositories without remotes (fixtures) fall back to all refs.
+    const hasRemotes = git("remote", root).trim() !== "";
+    const range = hasRemotes ? "--remotes --tags" : "--all";
+    return git(`rev-list ${range}`, root)
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean);
