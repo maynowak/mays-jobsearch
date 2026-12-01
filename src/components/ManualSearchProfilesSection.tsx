@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { EmploymentType, Profile, WorkMode } from "../types";
 import { EMPLOYMENT_TYPES, RADIUS_KM_OPTIONS, WORK_MODES } from "../types";
 import { useLang } from "../i18n";
+import ConsentStatusLine from "./ConsentStatusLine";
+import type { ConsentPurposeStatus } from "../lib/consentStatus";
 import { formatSkills, parsePhraseList, parseTargetRoles, formatTargetRoles } from "../lib/skills";
 import {
   formatManualProfileTermList,
@@ -44,6 +46,8 @@ interface Props {
   storageMode?: "session" | "persistent";
   readOnly?: boolean;
   persistenceAvailable?: boolean;
+  /** 403: für dieses Konto nicht freigeschaltet — eigene Statuszeile statt stiller Verschwindung. */
+  storageDenied?: boolean;
   consentState?: SearchProfileConsentState | null;
   consentBusy?: boolean;
   consentError?: string | null;
@@ -111,6 +115,7 @@ export default function ManualSearchProfilesSection({
   storageMode = "session",
   readOnly = false,
   persistenceAvailable = false,
+  storageDenied = false,
   consentState = null,
   consentBusy = false,
   consentError = null,
@@ -121,6 +126,25 @@ export default function ManualSearchProfilesSection({
   const persistent = storageMode === "persistent";
   const consentGranted = consentState?.consent?.status === "GRANTED";
   const grantPossible = consentState?.grantAllowed === true && Boolean(onGrantConsent);
+
+  // JM-CONSENT-MOBILE-UX-01: Statuszeile (Schritt 1) für den Suchprofil-Zweck.
+  const consentStatus: ConsentPurposeStatus = consentGranted
+    ? "granted"
+    : storageDenied
+      ? "not-released"
+      : consentBusy
+        ? "checking"
+        : consentError
+          ? "unknown"
+          : consentState
+            ? "required"
+            : "checking";
+  // consentError enthält stabile i18n-Schlüssel; Fremdtexte weiterhin anzeigen.
+  const consentErrorText = consentError
+    ? consentError.startsWith("consentResult.")
+      ? t(consentError)
+      : consentError
+    : null;
   const formId = useId();
   const [form, setForm] = useState<FormState | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -280,8 +304,13 @@ export default function ManualSearchProfilesSection({
           : t("manualProfiles.sessionNote")}
       </div>
 
+      {storageDenied && !consentGranted && (
+        <ConsentStatusLine status="not-released" role="note" />
+      )}
+
       {persistenceAvailable && (
         <div className="dashboard-v2__manual-consent" role="note">
+          <ConsentStatusLine status={consentStatus} role="note" />
           <div>
             <strong>{t("manualProfiles.storage.title")}</strong>
             <p>
@@ -306,15 +335,18 @@ export default function ManualSearchProfilesSection({
                 ))}
               </details>
             )}
-            {consentError && <p role="alert">{consentError}</p>}
+            {consentErrorText && <p role="alert">{consentErrorText}</p>}
           </div>
           <div className="dashboard-v2__manual-consent-actions">
             {!consentGranted && (
               <Button
                 onClick={() => { void onGrantConsent?.().catch(() => {}); }}
                 disabled={consentBusy || !grantPossible}
+                aria-busy={consentBusy || undefined}
               >
-                {t("manualProfiles.storage.grant")}
+                {consentBusy
+                  ? t("manualProfiles.storage.granting")
+                  : t("manualProfiles.storage.grant")}
               </Button>
             )}
             {consentGranted && onWithdrawConsent && (

@@ -68,6 +68,8 @@ function manualInput(
 
 export interface PersistentSearchProfiles {
   available: boolean;
+  /** 403: die Funktion ist für dieses Konto nicht freigeschaltet. */
+  denied: boolean;
   active: boolean;
   persistentView: boolean;
   loading: boolean;
@@ -88,6 +90,23 @@ export interface PersistentSearchProfiles {
   createAts: (searchProfileId: string, input: CreateATSProfileInputV1) => Promise<ATSSearchProfileV1>;
   updateAts: (searchProfileId: string, id: string, input: UpdateATSProfileInputV1) => Promise<ATSSearchProfileV1>;
   deleteAts: (searchProfileId: string, id: string) => Promise<void>;
+}
+
+/**
+ * JM-CONSENT-MOBILE-UX-01: stabile i18n-Schlüssel statt roher Serverstrings
+ * in der Benutzeransicht. Der ursprüngliche Fehler bleibt für die Diagnose
+ * erhalten (Konsole/Netzwerkprotokoll), landet aber nicht unübersetzt im UI.
+ */
+function searchProfilesErrorKey(error: unknown): string {
+  if (error instanceof SearchProfilesApiError) {
+    if (error.status === 401) return "consentResult.sessionExpired";
+    if (error.status === 409) return "consentResult.notConfirmed";
+    if (error.status !== undefined && error.status >= 500) {
+      return "consentResult.serviceUnavailable";
+    }
+  }
+  if (error instanceof TypeError) return "consentResult.networkError";
+  return "consentResult.notConfirmed";
 }
 
 export function usePersistentSearchProfiles(
@@ -132,7 +151,7 @@ export function usePersistentSearchProfiles(
         setDenied(true);
         setError(null);
       } else {
-        setError(err instanceof Error ? err.message : "search_profile_storage_unavailable");
+        setError(searchProfilesErrorKey(err));
       }
       setManualProfiles([]);
     } finally {
@@ -159,7 +178,7 @@ export function usePersistentSearchProfiles(
         setDenied(true);
         setError(null);
       } else {
-        setError(err instanceof Error ? err.message : "search_profile_consent_failed");
+        setError(searchProfilesErrorKey(err));
       }
       throw err;
     } finally {
@@ -182,7 +201,7 @@ export function usePersistentSearchProfiles(
         setDenied(true);
         setError(null);
       } else {
-        setError(err instanceof Error ? err.message : "search_profile_consent_failed");
+        setError(searchProfilesErrorKey(err));
       }
       throw err;
     } finally {
@@ -281,6 +300,7 @@ export function usePersistentSearchProfiles(
 
   return {
     available,
+    denied,
     active,
     persistentView,
     loading,

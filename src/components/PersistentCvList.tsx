@@ -3,6 +3,8 @@ import { useLang } from "../i18n";
 import { fileSizeLocale, formatFileSize } from "../lib/fileSize";
 import { validateCvFile } from "../lib/cvFileValidation";
 import { MAX_PERSISTENT_CVS, type CvConsentState, type PersistentCv } from "../lib/cvStorageApi";
+import ConsentStatusLine from "./ConsentStatusLine";
+import type { ConsentPurposeStatus } from "../lib/consentStatus";
 
 export interface PersistentCvProfileCounts {
   searchProfiles: number;
@@ -73,6 +75,17 @@ export default function PersistentCvList({
   const visibleDocuments = documents.filter((cv) => !hiddenCvIds.has(cv.cvId));
   const status = consent?.consent?.status ?? "NOT_GRANTED";
   const consentGranted = status === "GRANTED";
+  // JM-CONSENT-MOBILE-UX-01: Statuszeile aus den tatsächlichen Signalen —
+  // ein unbekannter Status wird nie als fehlende Zustimmung gezeigt.
+  const consentStatus: ConsentPurposeStatus = consentGranted
+    ? "granted"
+    : consent
+      ? "required"
+      : consentLoading
+        ? "checking"
+        : error
+          ? "unknown"
+          : "checking";
   const atCapacity = documents.length >= MAX_PERSISTENT_CVS;
   const hideFromView = (cvId: string) => {
     setHiddenCvIds((current) => {
@@ -214,11 +227,21 @@ export default function PersistentCvList({
       <section className="cv-storage-consent" aria-labelledby="cv-storage-consent-title">
         <h4 id="cv-storage-consent-title">{t("cvStorage.consentTitle")}</h4>
         <p className="field-hint">{t("cvStorage.consentHint")}</p>
-        <p role="status">
-          {t("cvStorage.status")}: <strong>{statusLabelFromStatus(status, t)}</strong>
-        </p>
+        {/* JM-CONSENT-MOBILE-UX-01: sofortiger Status in Worten, nicht nur Farbe. */}
+        <ConsentStatusLine status={consentStatus} legacyLabel={statusLabelFromStatus(status, t)} />
         {!consentGranted && (
           <>
+            {/* Erklärung VOR der Checkbox: keine "tote" Checkbox ohne Grund. */}
+            {consent && consent.grantAllowed !== true && (
+              <p className="field-hint" role="note">
+                {t("cvStorage.unavailable")} {consentUnavailableReason(consent, t)}
+              </p>
+            )}
+            {consentLoading && !consentGranted && (
+              <p className="field-hint" role="note" aria-live="polite">
+                {t("cvStorage.checkingConsent")}
+              </p>
+            )}
             <label className="cv-storage-consent__checkbox">
               <input
                 type="checkbox"
@@ -228,16 +251,6 @@ export default function PersistentCvList({
               />
               <span>{t("cvStorage.consentCheckbox")}</span>
             </label>
-            {consent && consent.grantAllowed !== true && (
-              <p className="field-hint" role="note">
-                {t("cvStorage.unavailable")} {consentUnavailableReason(consent, t)}
-              </p>
-            )}
-            {consentLoading && !consentGranted && (
-              <p className="field-hint" role="status" aria-live="polite">
-                {t("cvStorage.checkingConsent")}
-              </p>
-            )}
             <button
               type="button"
               className="btn-ghost"
