@@ -1,3 +1,14 @@
+2026-12-01 · JM-MAINTENANCE-VERCEL-02D — CONTROLLED RECONCILIATION & PUSH
+- Typ: Branch-Integration (Merge, kein Rebase), Auditlog-Konfliktlösung, Gate-Läufe, ein gebündelter Push, Doku
+- Status: **CODE INTEGRATED & PUSHED — DEPLOYMENT VERIFICATION PENDING** — kein Force-Push, kein Main-Merge, keine Production-Aktion, keine Versionsänderung (2.2.0).
+- Preflight: lokal `eebd3af`, Remote `3231f55` (beide wie erwartet), Working Tree clean.
+- Merge: `--no-ff` von `origin/feature/jm-maintenance-01` (JM-44 D–F, PR #96) in den lokalen Stand; Merge-Commit `2f5c427` (2 Parents); Merge-Base `6cf8a37`.
+- Konflikt: ausschließlich `docs/AI_AUDITLOG.md`; additiv gelöst (02B/02C- und JM-44-Abschluss/C3-Nachtrag-Blöcke vollständig erhalten, 10 Task-Einträge). Keine JM-44- oder Maintenance-Änderung verworfen.
+- Gates auf dem Merge-Ergebnis: Filter **10/10**, fokussiert **21/21**, Vollsuite **2206 PASS / 5 SKIP / 1 bekannter Flake** (`CvBuilderEditorPdf.test.tsx`, isoliert 4/4 PASS), Build PASS, `git diff --check` PASS.
+- Push: genau ein gebündelter Push `git push origin feature/jm-maintenance-01`; Remote-/GitHub-/Vercel-Status werden nach dem Push read-only verifiziert.
+- Grenzen: Vercel-Preview kann durch das erschöpfte Tageskontingent fehlen → `DEPLOYMENT VERIFICATION PENDING`; keine Retries, kein manuelles Deployment, keine Settings-/Quota-Änderung.
+- Bericht: `docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md`.
+
 2026-12-01 · JM-MAINTENANCE-VERCEL-02C — CONTROLLED PUSH PREFLIGHT: BLOCKED
 - Typ: Push-Preflight (read-only), Blocker-Dokumentation
 - Status: **BLOCKED** — kein Push, kein Deployment, kein Retry, keine Projekt-Settings-Änderung, keine Production-Aktion.
