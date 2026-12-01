@@ -78,6 +78,7 @@ korrekt auf eine reale Inkonsistenz reagiert.
 | `46639593427` | `1eda726` | synchronize | **PASS** (alle 7 Schritte) | **positive Abnahme** nach beiden Fixes |
 | `46639926554` | `1eda726` | edited (negativ) | **FAIL** in Schritt 6 | **negative Abnahme**: `conflicting values for release impact: "NONE" vs "MAJOR"` |
 | `46640088564` | `1eda726` | edited (wiederhergestellt) | **PASS** (alle 7 Schritte) | valider Body wiederhergestellt |
+| `46640446125` | `1cf94d0` | synchronize | **PASS** (alle 7 Schritte) | Abschluss-Dokumentation (Report, Auditlog, Index) validiert |
 
 ### 03C.3 Behobene Portabilitätsursachen (durch die CI-Abnahme gefunden)
 
