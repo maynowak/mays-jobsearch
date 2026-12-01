@@ -1,3 +1,10 @@
+2026-12-01 · JM-MAINTENANCE-01/G05-B — C4: JM-45 NAVBAR-E2E (PROFILE-NAVBAR-GLASS-01)
+- Reproduziert (rot, frisch): Lauf auf dem unveränderten PR-#95-Stand (`integration/jm-release-consolidation-01` @ `d206ca2`, dort der `_lib`-Bypass enthalten): `Error: applications navbar position sticky, expected relative`. Die Erwartung `position: relative` stammt aus der Nicht-Sticky-Ära; beabsichtigtes Verhalten heute: **Sticky mit Richtungs-Ausblenden** (JM-NAV-SCROLL-UX-02) — in G04 bereits gegen `origin/main`-Navbar derselbe Befund (VERIFIED_BASELINE_DEFECT, JM-45).
+- Korrektur (nur Test, keine Produktänderung zur Erfüllung der Alt-Erwartung): `runApplicationsScroll` prüft jetzt den funktionalen Vertrag: (1) oben sichtbar + `position: sticky`, (2) Abwärtssprung → `scrolled` und `bottom ≤ 0` (nichts verdeckt), (3) Aufwärtssprung → wieder eingeblendet (`top ≥ 0`), dazu unverändert Overflow- und Console-Prüfung. Rückgabe um die Vertragswerte ergänzt.
+- Getrennter Guard: Die Datei bleibt bewusst **ohne** den JM-41-Guard (der ist in PR #95 enthalten — keine doppelte Änderung); GRÜN wird im temporären Kompatibilitäts-Worktree von Maintenance × PR #95 in Phase D verifiziert (dort greifen Guard + neue Assertions zusammen).
+- Tests: `node --check` ok; ROT-Nachweis oben; GRÜN-Nachweis Phase D. Kein Produktcode geändert, keine Assertion abgeschwächt (die neuen Checks sind strenger als die alte reine Positionsannahme).
+- Commit: C4 dieses Branches. Status: **PASS (GRÜN-Nachweis in Phase D)**. Verbleibende Blocker: keine.
+
 2026-12-01 · JM-MAINTENANCE-01/G05-B — C2: JM-42 WEBKIT-TESTUMGEBUNG
 - Untersucht: WebKit-Binaries sind im Cache vorhanden (`~/.cache/ms-playwright/webkit-2359`, `webkit-2388`), der **Launch scheitert** reproduzierbar an fehlenden Systembibliotheken: Playwright-Fehlerbox „Host system is missing dependencies … `sudo npx playwright install-deps` … alternatively `sudo apt-get install libavif16`".
 - Reproduzierbarer Installations-/Ausführungsweg (dokumentiert, nicht ausgeführt — keine Root-Rechte):
