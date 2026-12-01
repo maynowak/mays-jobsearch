@@ -1,3 +1,9 @@
+2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C3 (PR #91 INTEGRIERT)
+- Schritt C3: `git merge origin/pr-91` → HEAD `96e5c8d` (Consent Mobile UX) integriert, Merge-Commit `c3b7428`. **Kein Cherry-Pick** — die Vorgänger-Commits von #90 waren durch C2 bereits enthalten (Merge-Base `5fed573`), nur die Consent-Commits kamen neu dazu; Stapel-Abhängigkeit #90 → #91 damit strukturell erhalten.
+- Konflikt: wieder **nur `docs/AI_AUDITLOG.md`** (Verein aller Einträge: Checkpoint C2 → C1 → #89 → #91 → #90 → main). `package.json`, `src/App.tsx`, `src/i18n.tsx` auto-merge geprüft (consent-/profileStatus-Schlüsselgruppen vollständig).
+- Fokussierte Regression C3: `npx tsc -b` PASS; `vitest run` consentResult/consentStatus/ConsentStatusLine/StorageConsentLive/PrivacyPolicyDialog/PersistentCvList.consentUx/DashboardV2/App **169/169 grün**; E2E `test:e2e:consent-mobile-ux-01` **0 Failures** (7 Szenarien inkl. Status-unknown); `test:e2e:profile-storage-consent` grün.
+- Keine Consent-Versionen, Hashes oder Allowlisten geändert (Nur-Lese-Prüfung der Merge-Diffs).
+
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C2 (PR #90 INTEGRIERT)
 - Schritt C2: `git merge origin/pr-90` → HEAD `5fed573` (Profil-Statusmodell/Ladeinformationen) integriert, Merge-Commit `bc92abf`.
 - Konflikt: **nur `docs/AI_AUDITLOG.md`** (Kopf-Prepends) — fachlich aufgelöst als Verein **aller** Einträge (Reihenfolge: Checkpoint C1 → #89 → #90 → main-Altbestand; 0 Marker restlich, keine Einträge entfernt). `package.json`, `src/App.tsx`, `src/i18n.tsx` auto-merge vereint geprüft (beide Script-Sätze, `profileStatus.*`- und CV-Read-Schlüssel vorhanden).
