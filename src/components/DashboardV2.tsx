@@ -12,6 +12,8 @@ import StorageConsentOverview from './StorageConsentOverview';
 import StorageConsentSection from './StorageConsentSection';
 import ProfileStatusOverview from './ProfileStatusOverview';
 import { deriveProfileStatusRows, type ProfileStatusRowId, type ProfileStatusSignals } from '../lib/profileStatus';
+import AccountSection from './AccountSection';
+import type { StorageConsentLiveState } from './StorageConsentLive';
 
 export interface DashboardUser {
   sub?: string;
@@ -93,6 +95,10 @@ const DashboardV2 = ({
   const { t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
   const [mayOpen, setMayOpen] = useState(initialMayOpen);
+  // JM-ACCOUNT-MANAGEMENT-01 / JM-22: Live-Status der Bewerbungsspeicherung
+  // für die Zusammenfassung in „Mein Konto“ (keine zweite Abfrage).
+  const [applicationConsent, setApplicationConsent] =
+    useState<StorageConsentLiveState | null>(null);
   // JM-DEMO-01: Nur der explizit übergebene Demo-Status zählt. Ein eventuell
   // verbliebener localStorage-Schlüssel darf authentifizierte Profile niemals
   // mit synthetischen Daten überlagern.
@@ -216,13 +222,27 @@ const DashboardV2 = ({
 
         <main className="dashboard-v2__main">
           {activeId === 'cv' && cvSection ? cvSection : activeId === 'applications' && applicationsSection ? applicationsSection : activeId === 'preferences' && preferencesSection ? preferencesSection : activeId === 'settings' ? (
-            <StorageConsentSection
-              identityVerified={storageConsentIdentityVerified}
-              cvStorageEnabled={cvStorageEnabled}
-              cvConsentStatus={cvStorageConsentStatus}
-              searchProfileStorageEnabled={searchProfileStorageEnabled}
-              searchProfileConsentStatus={searchProfileConsentStatus}
-            />
+            // JM-ACCOUNT-MANAGEMENT-01 / JM-16: "Mein Konto" steht oben,
+            // darunter die unveränderte Datenschutz- und Einwilligungsfläche.
+            <>
+              <AccountSection
+                user={user}
+                identityVerified={storageConsentIdentityVerified}
+                cvStorageEnabled={cvStorageEnabled}
+                cvStorageConsentStatus={cvStorageConsentStatus}
+                searchProfileStorageEnabled={searchProfileStorageEnabled}
+                searchProfileConsentStatus={searchProfileConsentStatus}
+                applicationConsent={applicationConsent}
+              />
+              <StorageConsentSection
+                identityVerified={storageConsentIdentityVerified}
+                cvStorageEnabled={cvStorageEnabled}
+                cvConsentStatus={cvStorageConsentStatus}
+                searchProfileStorageEnabled={searchProfileStorageEnabled}
+                searchProfileConsentStatus={searchProfileConsentStatus}
+                onApplicationConsentState={setApplicationConsent}
+              />
+            </>
           ) : (
             <>
           {statusOverview && !effectiveDemo ? (
