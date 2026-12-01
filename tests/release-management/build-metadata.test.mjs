@@ -1,136 +1,145 @@
-/*
-  JM-REL-01E — Build Metadata Verification Tests
-  Read-only: only fs reads + git subprocesses, no network, no FS mutation.
-  Vitest assertions, fail-closed.
-*/
+// JM-REL-01E — Build metadata verification.
+//
+// Read-only: filesystem reads plus a child Node process that executes the real
+// buildInfo.ts (Node type stripping, no extra dependency, no product change).
+// No network, no filesystem mutation beyond a throw-away non-git directory.
+//
+// Verified:
+//   - package.json version is strict SemVer and still 2.2.0 (no bump)
+//   - both package-lock.json version fields match independently
+//   - Footer.tsx renders version · env · branch · commitSha in exactly this order
+//   - buildInfo() provides the four build-time defines, truncates the Git SHA to
+//     7 characters and keeps the visible "dev" fallback when Git is unavailable
+import { afterEach, describe, expect, it } from "vitest";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { inspectFooter } from "../../scripts/release-management/lib/release-consistency.mjs";
+import { isValidSemver } from "../../scripts/release-management/lib/changelog.mjs";
 
-// helpers
-function git(args) {
-  try {
-    const out = execSync(args, { cwd: resolve(process.cwd()), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
-    return out || null;
-  } catch {
-    return null;
+const ROOT = process.cwd();
+const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+const lock = JSON.parse(readFileSync(join(ROOT, "package-lock.json"), "utf8"));
+const footerSource = readFileSync(join(ROOT, "src", "components", "Footer.tsx"), "utf8");
+const BUILD_INFO_URL = pathToFileURL(join(ROOT, "buildInfo.ts")).href;
+
+const ENV_KEYS = ["VERCEL_ENV", "VERCEL_GIT_COMMIT_SHA", "VERCEL_GIT_COMMIT_REF"];
+const tempDirs = [];
+
+afterEach(() => {
+  while (tempDirs.length) rmSync(tempDirs.pop(), { recursive: true, force: true });
+});
+
+function runBuildInfo({ env = {}, cwd = ROOT } = {}) {
+  const childEnv = { ...process.env, ...env };
+  for (const key of ENV_KEYS) {
+    if (!(key in env)) delete childEnv[key];
   }
+  const script = `import(${JSON.stringify(BUILD_INFO_URL)}).then((m) => console.log(JSON.stringify(m.buildInfo())))`;
+  const child = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", "-e", script], {
+    cwd,
+    encoding: "utf8",
+    env: childEnv,
+  });
+  expect(child.status, child.stderr).toBe(0);
+  return JSON.parse(child.stdout.trim());
 }
 
-function pkgJson() {
-  return JSON.parse(readFileSync(resolve(process.cwd(), "package.json"), "utf8"));
+function git(args) {
+  const child = spawnSync("git", args, { cwd: ROOT, encoding: "utf8" });
+  return child.stdout.trim();
 }
 
-// -------- production build metadata --------
-describe("JM-REL-01E: Production build metadata", () => {
-  it("package.json version is valid semver", () => {
-    const pkg = pkgJson();
-    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
+describe("JM-REL-01E: version single source", () => {
+  it("package.json version is strict SemVer", () => {
+    expect(isValidSemver(pkg.version)).toBe(true);
   });
 
-  it("package-lock.json root version matches package.json", () => {
-    const pkg = pkgJson();
-    const lock = JSON.parse(readFileSync(resolve(process.cwd(), "package-lock.json"), "utf8"));
-    const lockRoot = lock.packages && lock.packages[""] ? lock.packages[""].version : lock.version || "";
-    expect(pkg.version).toBe(lockRoot);
-  });
-});
-
-// -------- preview build metadata --------
-describe("JM-REL-01E: Preview build metadata", () => {
-  beforeEach(() => {
-    process.env.VERCEL_ENV = "preview";
-  });
-  afterEach(() => {
-    delete process.env.VERCEL_ENV;
-  });
-
-  it("VERCEL_ENV can be set to preview", () => {
-    expect(process.env.VERCEL_ENV).toBe("preview");
-  });
-});
-
-// -------- local development metadata --------
-describe("JM-REL-01E: Local development metadata", () => {
-  beforeEach(() => {
-    delete process.env.VERCEL_ENV;
-  });
-
-  it("environment falls back to 'development' when VERCEL_ENV absent", () => {
-    const env = process.env.VERCEL_ENV || "development";
-    expect(env).toBe("development");
-  });
-
-  it("git branch is determinable locally", () => {
-    const branch = git("rev-parse --abbrev-ref HEAD");
-    // Accept null if git fails in test env; the important thing is the test runs
-    expect(typeof branch).toBe("string");
-  });
-});
-
-// -------- version consistency --------
-describe("JM-REL-01E: Version consistency", () => {
-  it("package.json version is valid semver", () => {
-    const pkg = pkgJson();
-    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
-  });
-
-  it("package-lock.json root version matches package.json", () => {
-    const pkg = pkgJson();
-    const lock = JSON.parse(readFileSync(resolve(process.cwd(), "package-lock.json"), "utf8"));
-    const lockRoot = lock.packages && lock.packages[""] ? lock.packages[""].version : lock.version || "";
-    expect(pkg.version).toBe(lockRoot);
-  });
-});
-
-// -------- seven-character Git SHA --------
-describe("JM-REL-01E: Seven-character Git SHA", () => {
-  it("git rev-parse --short=7 produces 7-char SHA", () => {
-    const sha = git("rev-parse --short=7 HEAD");
-    // Accept null if git returns nothing; the real repo always produces a SHA
-    expect(sha).not.toBeNull();
-    expect(sha).toMatch(/^[0-9a-f]{7}$/);
-  });
-});
-
-// -------- missing or malformed metadata --------
-describe("JM-REL-01E: Missing or malformed metadata", () => {
-  it("fallback env is 'development' when VERCEL_ENV missing", () => {
-    const env = process.env.VERCEL_ENV || "development";
-    expect(env).toBe("development");
-  });
-
-  it("git branch name format check", () => {
-    const branch = git("rev-parse --abbrev-ref HEAD");
-    // If branch is null (git failed), just skip the pattern check
-    if (branch) {
-      expect(branch).toMatch(/^[a-z0-9._/-]+$/);
-    }
-  });
-});
-
-// -------- build-time metadata immutability --------
-describe("JM-REL-01E: Build-time metadata immutability", () => {
-  it("package.json version is constant", () => {
-    const first = pkgJson().version;
-    const second = pkgJson().version;
-    expect(first).toBe(second);
-  });
-});
-
-// -------- existing fallback behavior --------
-describe("JM-REL-01E: Existing fallback behavior", () => {
-  it("version always from package.json, never git-based fallback", () => {
-    const pkg = pkgJson();
+  it("version stays 2.2.0 (build metadata review, no bump)", () => {
     expect(pkg.version).toBe("2.2.0");
-    expect(pkg.version).not.toMatch(/^[a-f0-9]{7}$/);
   });
 
-  it("env falls back to development when VERCEL_ENV absent", () => {
-    delete process.env.VERCEL_ENV;
-    const env = process.env.VERCEL_ENV || "development";
-    expect(env).toBe("development");
+  it("package-lock.json root version equals package.json", () => {
+    expect(lock.version).toBe(pkg.version);
+  });
+
+  it("package-lock.json packages[\"\"].version equals package.json", () => {
+    expect(lock.packages?.[""]?.version).toBe(pkg.version);
+  });
+});
+
+describe("JM-REL-01E: Footer renders the exact four-part build identity", () => {
+  it("field order is version · env · branch · commitSha", () => {
+    const footer = inspectFooter(footerSource);
+    expect(footer.found).toBe(true);
+    expect(footer.roles).toEqual(["label", "version", "env", "branch", "commitSha"]);
+    expect(footer.orderOk).toBe(true);
+    expect(footer.separatorProblems).toEqual([]);
+  });
+
+  it("the identity paragraph keeps the footer-version class and the footer shell", () => {
+    expect(footerSource).toContain('<footer className="footer">');
+    expect(footerSource).toContain('<p className="footer-version">');
+  });
+
+  it("exactly four identity expressions are rendered (no extra field)", () => {
+    const footer = inspectFooter(footerSource);
+    expect(footer.roles.filter((role) => role !== "label")).toHaveLength(4);
+  });
+
+  it("the i18n label prefix is preserved", () => {
+    expect(footerSource).toContain('{t("footer.version")}');
+  });
+});
+
+describe("JM-REL-01E: buildInfo() environment metadata", () => {
+  it("falls back to the visible 'development' label when VERCEL_ENV is absent", () => {
+    expect(JSON.parse(runBuildInfo().__APP_ENV__)).toBe("development");
+  });
+
+  it("uses VERCEL_ENV=preview / production verbatim", () => {
+    expect(JSON.parse(runBuildInfo({ env: { VERCEL_ENV: "preview" } }).__APP_ENV__)).toBe("preview");
+    expect(JSON.parse(runBuildInfo({ env: { VERCEL_ENV: "production" } }).__APP_ENV__)).toBe("production");
+  });
+
+  it("version define comes from package.json (no second version source)", () => {
+    expect(JSON.parse(runBuildInfo().__APP_VERSION__)).toBe(pkg.version);
+  });
+});
+
+describe("JM-REL-01E: buildInfo() Git identity", () => {
+  it("truncates VERCEL_GIT_COMMIT_SHA to 7 characters", () => {
+    const sha = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
+    expect(JSON.parse(runBuildInfo({ env: { VERCEL_GIT_COMMIT_SHA: sha } }).__APP_COMMIT_SHA__)).toBe("a1b2c3d");
+  });
+
+  it("prefers VERCEL_GIT_COMMIT_REF for the branch", () => {
+    const branch = "feature/jm-release-management-01";
+    expect(JSON.parse(runBuildInfo({ env: { VERCEL_GIT_COMMIT_REF: branch } }).__APP_BRANCH__)).toBe(branch);
+  });
+
+  it("uses the local 7-char Git SHA and branch when Vercel variables are absent", () => {
+    const definitions = runBuildInfo();
+    expect(JSON.parse(definitions.__APP_COMMIT_SHA__)).toMatch(/^[0-9a-f]{7}$/);
+    expect(JSON.parse(definitions.__APP_COMMIT_SHA__)).toBe(git(["rev-parse", "--short=7", "HEAD"]));
+    expect(JSON.parse(definitions.__APP_BRANCH__)).toBe(git(["rev-parse", "--abbrev-ref", "HEAD"]));
+  });
+
+  it("keeps the visible 'dev' fallback when Git is unavailable (never substitutes main)", () => {
+    const nonGitDir = mkdtempSync(join(tmpdir(), "jm-rel-nogit-"));
+    tempDirs.push(nonGitDir);
+    const definitions = runBuildInfo({ cwd: nonGitDir });
+    expect(JSON.parse(definitions.__APP_COMMIT_SHA__)).toBe("dev");
+    expect(JSON.parse(definitions.__APP_BRANCH__)).toBe("dev");
+    expect(JSON.parse(definitions.__APP_BRANCH__)).not.toBe("main");
+  });
+
+  it("emits JSON-stringified define values", () => {
+    for (const value of Object.values(runBuildInfo())) {
+      expect(() => JSON.parse(value)).not.toThrow();
+    }
   });
 });
