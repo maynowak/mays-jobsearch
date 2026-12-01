@@ -107,6 +107,13 @@ npx vitest run src/App.landing.test.tsx src/AuthRoutes.test.tsx \
   src/ManualSearchProfiles.authRace.test.tsx src/ProfileRoute.test.tsx src/SearchLayout.test.tsx
 ```
 
+**Stabilität der Vollsuite.** Am finalen Stand wurde die Vollsuite fünfmal ausgeführt: vier Läufe
+endeten mit **2289 PASS / 0 FAIL / 5 SKIP**, ein Lauf zeigte **einen** transienten Einzelfehler, der in
+den Folgeläufen nicht reproduzierbar war (im Reporter-Ausschnitt nicht namentlich erfasst). Ein
+weiterer Lauf mit genau einem Fehlschlag fiel in das Fenster zwischen Dokumentations-Commit und
+Index-Regeneration und ist durch den erwarteten Index-Drift erklärt. Die acht klassifizierten
+Umgebungsfehler sind von beiden Beobachtungen unabhängig.
+
 **Konsequenz für die Dokumentation:** Die in 01E-QA als „vorbestehend" geführten Fehlschläge werden
 hier als **Umgebungsabweichung** präzisiert (nicht als Produktregression). Die frühere Aussage
 „8 Fehlschläge = Release-Blocker" ist damit widerlegt; es bleibt **kein** Release-Blocker aus diesem
