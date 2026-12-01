@@ -91,7 +91,7 @@ Geprüfte Regeln (eine Implementierung in `lib/release-consistency.mjs`, von bei
 - `Footer.tsx`: gerenderte Reihenfolge exakt `version · env · branch · commitSha`, Trenner `" · "`.
 - Changelog-Release-Einträge (`YYYY-MM-DD — Titel`) newest-first; der historische Anhang
   (`Unreleased`/Versions-Überschriften) ist **keine** geordnete Release-Liste und wird ausgenommen.
-- Jeder Auditlog-Eintrag `PR [#N](...)` (nicht `OPEN`/`DRAFT`) muss im Changelog (`#N`) oder in
+- Jeder Auditlog-Eintrag im Format `PR [#N]` (nicht `OPEN`/`DRAFT`) muss im Changelog (`#N`) oder in
   `lib/changelog-exceptions.mjs` mit Typ, Begründung und Evidenz abgedeckt sein. Unaufgelöste
   Abdeckung ist ein Finding — nie stillschweigend akzeptiert.
 - Release-Impact wird nur aus **ausstehenden** `Unreleased`-Abschnitten **oberhalb** des neuesten

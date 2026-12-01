@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1581 |
-| Top-level reports (classified) | 614 |
+| Report files (docs/reports, recursive) | 1582 |
+| Top-level reports (classified) | 615 |
 | Nested reports | 1 |
 | Assets | 966 |
 | Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 183934101 |
+| Bytes | 183946704 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 228 |
 | feature | 119 |
 | privacy-ris | 53 |
-| release | 28 |
+| release | 29 |
 | security | 8 |
 | unclassified | 0 |
 | ux | 127 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 353 |
-| auto | 3 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 354 |
+| auto | 4 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 0 | |  |  |
 
@@ -51,9 +51,9 @@
 | Orphaned assets | 840 | 840 | unchanged |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
-| Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
+| Unresolved SHA tokens | 1 | 2 | historical exception (listed below) |
 | Auditlog PRs unverified | 0 | 0 | all verified |
-| Top-level reports | 614 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 615 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -63,7 +63,6 @@
 ### Unresolved SHA tokens (historical, 01A)
 
 - `1e6dd34` — `integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an
-- `c3fe23a` — HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)
 
 ### Broken links by class
 
@@ -79,13 +78,15 @@
 
 - Status: **PASS**
 - Regressions (must be empty): 0
-- Historical exceptions acknowledged: 8
-- Resolved since 01A baseline: 0
+- Historical exceptions acknowledged: 7
+- Resolved since 01A baseline: 1
+  - SHA token resolved since 01A: c3fe23a
 - Unclassified reports (need reliable evidence): 0
-- Accounted reports from release-management tasks: 3
+- Accounted reports from release-management tasks: 4
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
+  - docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md
 
 ## Source files
 

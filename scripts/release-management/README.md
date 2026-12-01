@@ -56,7 +56,7 @@ repository (used by `tests/release-management/`).
 - Changelog release entries (`YYYY-MM-DD — Title`) must be newest-first. The append-only
   historical appendix (`Unreleased`/version sections) is not an ordered release list and is
   excluded from the ordering rule.
-- Every auditlog `PR [#N](...)` record (not marked `OPEN`/`DRAFT`) must be covered by the
+- Every auditlog record `PR [#N]` (not marked `OPEN`/`DRAFT`) must be covered by the
   changelog (`#N`) or an explicit exception in `lib/changelog-exceptions.mjs`. Unresolved
   coverage is an actionable finding, never silently accepted.
 - Malformed input (missing/unreadable file, invalid JSON, unknown argument) exits `2`.

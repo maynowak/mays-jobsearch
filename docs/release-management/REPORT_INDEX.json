@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1581,
-    "topLevelReports": 614,
+    "reportFilesTotal": 1582,
+    "topLevelReports": 615,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183934101
+    "bytes": 183946704
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 260,
+      "entries": 261,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-01",
-      "reportRefs": 298,
+      "reportRefs": 299,
       "prs": [
         2,
         4,
@@ -468,21 +468,17 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 630,
+      "tokens": 631,
       "verified": true,
       "numericRunOrDeploymentIds": 23,
       "uuidFragments": 21,
-      "crossRepoRis": 26,
+      "crossRepoRis": 25,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
         {
           "token": "1e6dd34",
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
-        },
-        {
-          "token": "c3fe23a",
-          "context": "HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)"
         }
       ]
     }
@@ -537,23 +533,25 @@
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
-      "unresolved SHA token (01A): c3fe23a — Auditlog line 'HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)' — object not in clone (01A §3).",
       "unresolved SHA token (01A): 1e6dd34 — Auditlog line 'merge commit 1e6dd34' of integration/mays-p3-jobsearch — object not in clone (01A §3).",
       "broken documentation links (01A): 32 across classes wiki-style-unpublished:23, root-relative-written-in-docs:4, missing-target:2, absolute-path-github-valid:2, absolute-path-missing:1",
       "unreferenced reports (01A baseline): 317 pre-auditlog-era reports without Bericht reference",
       "orphaned assets (01A baseline): 840 evidence files referenced by no markdown",
       "report inventory baseline (01A): 611 classified reports; current inventory is computed, never hardcoded"
     ],
-    "resolvedSinceBaseline": [],
+    "resolvedSinceBaseline": [
+      "SHA token resolved since 01A: c3fe23a"
+    ],
     "unclassified": [],
     "accountedReportsPresent": [
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md"
     ]
   },
   "linkCheck": {
-    "files": 700,
+    "files": 701,
     "links": 203,
     "localLinks": 92,
     "broken": [
@@ -7631,6 +7629,32 @@
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md",
+      "bytes": 12603,
+      "contentHash": "33788977a9d2b81c",
+      "title": "JM-REL-01E-QA — Execution Log (Reconcile & Harden: Build Metadata / REL-F01–F06)",
+      "category": "release",
+      "classification": "auto",
+      "status": "`READY FOR BUILD METADATA REVIEW`** — Modul-Gates PASS; die Konsistenz-Gates melden",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "80969b3 2026-12-01",
+      "prs": [
+        85,
+        4,
+        56,
+        67,
+        87
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-REL-01E-QA"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
