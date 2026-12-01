@@ -87,8 +87,9 @@ Konsolidierungsumfang (dieser Branch, **unveränderte Originale**):
 
 | Prüfung | Ergebnis |
 |---|---|
-| Serielle Vollsuite `npx vitest run --maxWorkers=1` | **Lauf 1:** ip-quota-Hook-Timeout (Befund, in C3 behoben) — 2191 grün/11 skip; **Lauf 2 (nach Fix):** 2196 grün / 5 skip / **1 Load-Failer** (`CvBuilderEditorRisStorage` 54,9s Worker- starvation, standalone 2× 23/23 grün, in Lauf 1 grün); **Lauf 3:** *(wird ergänzt)* |
-| Parallele Vollsuite `npm test` | *(wird ergänzt)* |
+| Serielle Vollsuite `npx vitest run --maxWorkers=1` | **Lauf 1:** ip-quota-Hook-Timeout (Befund, in C3 behoben) — 2191 grün/11 skip; **Lauf 2:** 2196 grün / 5 skip / 1 Load-Failer (`CvBuilderEditorRisStorage`, Datei 54,9s; standalone 2× 23/23, in Lauf 1+3 grün → EXTERNAL_DEPENDENCY/Last); **Lauf 3 (final): 2197 grün / 5 skip / 204 Dateien, RC=0** |
+| Parallele Vollsuite `npm test` (JM-43-Flacker-Bedingung) | **Lauf 1:** ip-quota-Hook-Timeout unter Contention (→ 2. Iteration der CLI-Grenzen); **Lauf 2:** grün (204 Dateien, RC=0); **Lauf 3 (nach Fix, final): 204 Dateien grün, RC=0** |
+| ip-quota-parallel (Einzel) | vor Fix 3× seriell 6/6 + 1× Ordner-parallel 34/34; nach Fix mehrfach 6/6 + Ordner-parallel 34/34 |
 | TypeScript `npx tsc -b` | **PASS** |
 | Production-Build `npm run build` | **PASS** (Chunk-Warnungen wie auf main) |
 | `git diff --check` / Secret-Scan | sauber / keine Treffer |
