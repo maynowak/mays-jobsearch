@@ -14,7 +14,7 @@
 | Nested reports | 1 |
 | Assets | 966 |
 | Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 184000575 |
+| Bytes | 184004193 |
 
 ## Classification by category
 
@@ -47,7 +47,7 @@
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 319 | 317 | delta |
+| Unreferenced reports | 318 | 317 | delta |
 | Orphaned assets | 840 | 840 | unchanged |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |

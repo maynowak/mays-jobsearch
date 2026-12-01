@@ -8,14 +8,14 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 184000575
+    "bytes": 184004193
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 265,
+      "entries": 266,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-01",
-      "reportRefs": 304,
+      "reportRefs": 305,
       "prs": [
         2,
         4,
@@ -269,7 +269,6 @@
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PERSISTENT-PROFILES-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01-REPORT.md",
@@ -466,7 +465,7 @@
       "docs/reports/TOP-MENU-02-EXECUTION_LOG.md",
       "docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md"
     ],
-    "unreferencedCount": 319,
+    "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 637,
@@ -561,8 +560,8 @@
   },
   "linkCheck": {
     "files": 710,
-    "links": 213,
-    "localLinks": 102,
+    "links": 214,
+    "localLinks": 103,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -7760,15 +7759,15 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md",
-      "bytes": 11518,
-      "contentHash": "42f276d2154f9b70",
+      "bytes": 11813,
+      "contentHash": "f8f8e251433fee65",
       "title": "JM-RELEASE-MANAGEMENT-02 — Final Acceptance (Review, Remediation & Verification)",
       "category": "release",
       "classification": "auto",
       "status": "`ACCEPTED — READY FOR CONTROLLED CI INTEGRATION REVIEW`**",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "ff934b2 2026-12-01",
+      "lastCommit": "25c96ce 2026-12-01",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -7780,18 +7779,20 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md",
-      "bytes": 4218,
-      "contentHash": "ebfca49c2b0b94af",
+      "bytes": 7541,
+      "contentHash": "022544d18abe5bd8",
       "title": "JM-RELEASE-MANAGEMENT-03A–03C — Execution Log (CI Gate, PR Template, Live CI Acceptance)",
       "category": "release",
       "classification": "auto",
-      "status": "`IN PROGRESS` → Ziel: `READY FOR CONTROLLED MERGE REVIEW`**",
+      "status": "`READY FOR CONTROLLED MERGE REVIEW`**",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "5087fef 2026-12-01",
+      "lastCommit": "25c96ce 2026-12-01",
       "prs": [],
-      "auditlogReferenced": false,
-      "auditlogEntries": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-RELEASE-MANAGEMENT-03A–03C"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
