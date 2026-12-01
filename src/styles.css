@@ -16735,6 +16735,14 @@ html {
   scroll-padding-top: calc(var(--navbar-height, 74px) + 8px);
 }
 
+/* JM-MOBILE-RESPONSIVE-01/JM-30: der Demo-Hinweis pinnt unter dem Header —
+   Sprungziele müssen zusätzlich um seine Höhe tiefer liegen. */
+html:has(.demo-banner) {
+  scroll-padding-top: calc(
+    var(--navbar-height, 74px) + var(--demo-banner-height, 0px) + 8px
+  );
+}
+
 /* JM-MOBILE-RESPONSIVE-01 / JM-24: Das Mini-Menü wandert im ausgeblendeten
    Zustand per Portal nach document.body. position:fixed würde sonst wegen
    backdrop-filter der Navbar-Eltern (enthaltend .nav-inner) am außerhalb
@@ -16759,4 +16767,64 @@ html {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: var(--radius);
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-30: Demo-Hinweis (TOUR-01A).
+   Zuvor: position: fixed; top: 0; z-index: 9999 (Inline) — verdeckte
+   Header-Bedienelemente und fing Klicks ab, weil <main> mit
+   `isolation: isolate` einen eigenen Stacking-Context bildet und die
+   Navbar (z 40) daher darüber lag. Jetzt: im Fluss nach dem Header,
+   sticky darunter gepinnt, Touch-Flächen ≥ 44px.
+   ===================================================================== */
+.demo-banner {
+  position: sticky;
+  top: calc(var(--navbar-height, 68px) + 8px);
+  /* über `.dashboard-v2` (z 2) im selben isolated main-Context */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(34rem, 100%);
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 150, 200, 0.95);
+  color: #ffffff;
+  border-radius: var(--radius, 0.3rem);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(0, 150, 200, 0.1);
+}
+
+.demo-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* JM-30: kompakte Glyph-Buttons — vorher 15px/21px Fläche (Inline-Styles). */
+.demo-banner__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.demo-banner__btn--exit {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.demo-banner__btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }

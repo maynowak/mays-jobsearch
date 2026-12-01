@@ -60,7 +60,14 @@ async function openPage(browser, { width = 390, height = 844, demo = false, auth
   await context.addInitScript(
     ({ userKey, expiresAt, demoFlag, demoEnabled, authedSession }) => {
       localStorage.setItem("mj-lang", "de");
-      if (demoEnabled) localStorage.setItem(demoFlag, "true");
+      // Einmaliges Seeding pro Context: init scripts laufen bei JEDEM
+      // Navigation — ohne Marker würde das Flag den Demo-Exit künstlich
+      // überleben (der App-Exit entfernt es korrekt, danach setzt das
+      // Init-Script es wieder).
+      if (demoEnabled && !sessionStorage.getItem("mj-e2e-demo-seeded")) {
+        localStorage.setItem(demoFlag, "true");
+        sessionStorage.setItem("mj-e2e-demo-seeded", "1");
+      }
       if (authedSession) {
         sessionStorage.setItem(
           userKey,
@@ -191,6 +198,7 @@ async function scenarioHeaderReachability(browser) {
       await page.getByRole("dialog", { name: "Hauptnavigation" }).waitFor({ timeout: 10000 });
       await page.getByRole("button", { name: "Menü schließen" }).click();
       await page.getByRole("dialog", { name: "Hauptnavigation" }).waitFor({ state: "detached" });
+      await capture(page, "after-header-mini-menu.png");
       record("JM-24-mini-menu", true, `Menü im Viewport und bedienbar (top=${burger.top}px)`);
     }
 
@@ -462,6 +470,7 @@ async function scenarioDemoBanner(browser) {
         `Demo-Banner überdeckt Header-Bedienelement(e): ${headerHits.hits.join(" | ")}`
       );
     } else {
+      await capture(page, "after-demo-banner-no-header-overlap.png");
       record("JM-30-banner-header", true, "keine Überdeckung der Header-Bedienelemente");
     }
 
@@ -482,6 +491,7 @@ async function scenarioDemoBanner(browser) {
         `Demo-Buttons unter 44px: ${buttonHeights.join("/")}px`
       );
     } else {
+      await capture(page, "after-demo-banner-touch.png");
       record("JM-30-banner-touch", true, `Buttons ≥44px: ${buttonHeights.join("/")}px`);
     }
 
@@ -548,6 +558,7 @@ async function scenarioAuthedShowsDemoBanner(browser) {
         "Demo-Banner wird für ein angemeldetes Konto angezeigt"
       );
     } else {
+      await capture(page, "after-authed-no-demo-banner.png");
       record("JM-30-banner-authed", true, "kein Demo-Banner für angemeldete Konten");
     }
   } catch (error) {
