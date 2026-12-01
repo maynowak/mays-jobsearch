@@ -1,3 +1,10 @@
+2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C1 (PR #89 INTEGRIERT)
+- Typ: Konsolidierung JM-44, Integrationsworktree `integration/jm-release-consolidation-01` (Basis `origin/main` `9c5b3b8`)
+- Schritt C1: `git merge origin/pr-89` → HEAD `417ca27` (Mobile CV Upload) vollständig integriert, **keine Konflikte** (15 Dateien, +920/−29; Historie erhalten).
+- Fokussierte Regression C1: `npx tsc -b` PASS; `vitest run` cvFileRead/pdf/CvBuilderImportDialog/CvBuilderImportNavigator/App **142/142 grün**; `npm run test:e2e:cv-mobile-upload-02` `failures: []`; `npm run test:e2e:guest-cv` grün (inkl. PR-#89-Ergänzung).
+- Version unverändert (2.2.0), kein Main-Merge, kein Deployment, bestehende Worktrees/PRs unberührt.
+- Bericht: `docs/reports/JM-RELEASE-CONSOLIDATION-01.md` (Matrix Abschnitt 2, Verlauf Abschnitt 3).
+
 2026-11-30 · JM-CV-MOBILE-UPLOAD-02 — ANDROID-CHROME CV-UPLOAD REPARIERT
 - Typ: P0-Android-Fehlerdiagnose, Datei-Lesefehler-Härtung, Einzelparsing, Dokument-Deduplizierung, Mobile-/Desktop-E2E
 - Status: **READY FOR MOBILE DEVICE QA** — Draft-PR [#89](https://github.com/maynowak/mays-jobsearch/pull/89), `mergeStateStatus: CLEAN`; kein Main-Merge, kein Deployment, keine RIS-/AWS-/Terraform-/Cognito-/Consent-Vertragsänderung, keine Allowlisten- oder Gate-Änderung.
