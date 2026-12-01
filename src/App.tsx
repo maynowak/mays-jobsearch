@@ -4756,8 +4756,11 @@ const isSearch = window.location.pathname === "/search";
         <Navbar route={route} glass hideOnScroll onNavigate={navigateInApp} />
         <main className="container legal-main layout-dashboard layout-profile-command">
           <ProfileParticles />
-          {profileDashboard}
+          {/* JM-MOBILE-RESPONSIVE-01/JM-30: Demo-Hinweis NACH dem Header und
+              VOR dem Dashboard-Inhalt — vorher am Ende von <main> mit
+              position:fixed top:0 überdeckte er den Header. */}
           <DemoBanner />
+          {profileDashboard}
         </main>
         {cvProcessingUI}
         {cvBuilderUi}
@@ -4828,6 +4831,9 @@ const isSearch = window.location.pathname === "/search";
       ) : (
         <>
           <Hero />
+          {/* JM-MOBILE-RESPONSIVE-01/JM-30: Demo-Hinweis direkt unter dem
+              Seitenkopf statt am Ende der Seite (fixiert über dem Header). */}
+          {isSearch && <DemoBanner />}
           {/* SEARCH-WORLD-01/-02: durchgehende futuristische „Future Search World"
               vom Hero bis zum Footer. Reines CSS-Layering, KEINE Animation.
               Bestehende Such-/Notification-UI bleibt unverändert und liegt
@@ -4968,9 +4974,6 @@ const isSearch = window.location.pathname === "/search";
             />
           )}
           {cvBuilderUi}
-          {/* TOUR-01A: globaler Demo-Hinweis auch auf /search, ohne die
-              Suchroute durch die Profilansicht zu ersetzen. */}
-          {isSearch && <DemoBanner />}
           <Footer />
           {/* SEARCH-WORLD-09: Halbrundes Podium als letzter visueller Abschluss.
               Das BESTEHENDE Boden-Element wird hier weiterverwendet und nur
