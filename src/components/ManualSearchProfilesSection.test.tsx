@@ -25,7 +25,10 @@ const sampleProfile = (overrides: Partial<Parameters<typeof createManualSearchPr
     ...overrides,
   });
 
-function renderSection(profiles: ManualSearchProfile[] = []) {
+function renderSection(
+  profiles: ManualSearchProfile[] = [],
+  overrides: Partial<React.ComponentProps<typeof ManualSearchProfilesSection>> = {}
+) {
   const onSave = vi.fn();
   const onDelete = vi.fn();
   const onDuplicate = vi.fn();
@@ -38,6 +41,7 @@ function renderSection(profiles: ManualSearchProfile[] = []) {
         onDelete={onDelete}
         onDuplicate={onDuplicate}
         onSearch={onSearch}
+        {...overrides}
       />
     </LangProvider>
   );
@@ -299,5 +303,78 @@ describe("MAYS-SEARCH-PROFILE-MANUAL-01: Job preferences UI", () => {
       }),
       null
     );
+  });
+});
+
+describe("JM-CONSENT-MOBILE-UX-01: Suchprofil-Einwilligungsstatus", () => {
+  // Eigenes Setup: die Sprach-/Cleanup-Regeln des übergeordneten Describes
+  // gelten hier nicht.
+  beforeEach(() => {
+    localStorage.setItem("mj-lang", "de");
+    cleanup();
+  });
+  afterEach(() => {
+    cleanup();
+    localStorage.removeItem("mj-lang");
+  });
+
+  const consentStateFor = (status: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN") =>
+    ({
+      consent: { status },
+      grantAllowed: true,
+      textState: "APPROVED",
+    }) as unknown as NonNullable<
+      React.ComponentProps<typeof ManualSearchProfilesSection>["consentState"]
+    >;
+
+  it("zeigt eine fehlende Zustimmung als klare Handlungsaufforderung", () => {
+    renderSection([], { persistenceAvailable: true, consentState: consentStateFor("NOT_GRANTED") });
+    const line = document.querySelector(".consent-status-line");
+    expect(line?.getAttribute("data-status")).toBe("required");
+    expect(line).toHaveTextContent("Für diese Funktion benötigen wir deine Zustimmung.");
+  });
+
+  it("zeigt bei fehlender Kontoberechtigung eine verständliche statt einer stillen Verschwindung", () => {
+    renderSection([], { storageDenied: true });
+    const line = document.querySelector(".consent-status-line");
+    expect(line?.getAttribute("data-status")).toBe("not-released");
+    expect(line).toHaveTextContent(
+      "Diese Funktion steht deinem Konto derzeit nicht zur Verfügung."
+    );
+    expect(
+      screen.queryByRole("button", { name: "Dauerhafte Speicherung aktivieren" })
+    ).toBeNull();
+  });
+
+  it("zeigt während des Speicherns einen sichtbaren Bearbeitungszustand", () => {
+    renderSection([], {
+      persistenceAvailable: true,
+      consentState: consentStateFor("NOT_GRANTED"),
+      consentBusy: true,
+    });
+    const button = screen.getByRole("button", { name: "Wird gespeichert …" });
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+      "checking"
+    );
+  });
+
+  it("übersetzt stabile Fehlerschlüssel statt roher Serverstrings", () => {
+    renderSection([], {
+      persistenceAvailable: true,
+      consentState: consentStateFor("NOT_GRANTED"),
+      consentError: "consentResult.networkError",
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Die Verbindung konnte nicht hergestellt werden."
+    );
+    expect(screen.queryByText("consentResult.networkError")).toBeNull();
+  });
+
+  it("zeigt nach erteilter Zustimmung eine Bestätigung", () => {
+    renderSection([], { persistenceAvailable: true, consentState: consentStateFor("GRANTED") });
+    const line = document.querySelector(".consent-status-line");
+    expect(line?.getAttribute("data-status")).toBe("granted");
+    expect(line).toHaveTextContent("Deine Zustimmung wurde gespeichert.");
   });
 });

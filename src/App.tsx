@@ -4473,6 +4473,7 @@ const isSearch = window.location.pathname === "/search";
       consentState={persistentSearchProfiles.consent}
       consentBusy={persistentSearchProfiles.loading}
       consentError={persistentSearchProfiles.error}
+      storageDenied={persistentSearchProfiles.denied}
       onGrantConsent={async () => { await persistentSearchProfiles.grantConsent(); }}
       onWithdrawConsent={async () => { await persistentSearchProfiles.withdrawConsent(); }}
     />
