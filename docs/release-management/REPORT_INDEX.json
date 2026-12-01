@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1582,
-    "topLevelReports": 615,
+    "reportFilesTotal": 1583,
+    "topLevelReports": 616,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183946863
+    "bytes": 183956434
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 261,
+      "entries": 262,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-01",
-      "reportRefs": 299,
+      "reportRefs": 300,
       "prs": [
         2,
         4,
@@ -468,7 +468,7 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 631,
+      "tokens": 633,
       "verified": true,
       "numericRunOrDeploymentIds": 23,
       "uuidFragments": 21,
@@ -547,11 +547,12 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md"
     ]
   },
   "linkCheck": {
-    "files": 701,
+    "files": 702,
     "links": 203,
     "localLinks": 92,
     "broken": [
@@ -7635,25 +7636,50 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md",
-      "bytes": 12762,
-      "contentHash": "fd66e5955b39a619",
+      "bytes": 14143,
+      "contentHash": "96f0a54a91875cb1",
       "title": "JM-REL-01E-QA — Execution Log (Reconcile & Harden: Build Metadata / REL-F01–F06)",
       "category": "release",
       "classification": "auto",
       "status": "`READY FOR BUILD METADATA REVIEW`** — Modul-Gates PASS; die Konsistenz-Gates melden",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "217a51b 2026-12-01",
+      "lastCommit": "df96f65 2026-12-01",
       "prs": [
         85,
         4,
         56,
         67,
-        87
+        87,
+        68
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-01 · JM-REL-01E-QA"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md",
+      "bytes": 8190,
+      "contentHash": "e4e764923b3726b5",
+      "title": "JM-RELEASE-MANAGEMENT-01F — Execution Log (Changelog Reconciliation & Final Review)",
+      "category": "release",
+      "classification": "auto",
+      "status": "`READY FOR RELEASE MANAGEMENT REVIEW`** — alle Modul-Gates grün, Changelog-Abdeckung",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "df96f65 2026-12-01",
+      "prs": [
+        85,
+        70,
+        68
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-RELEASE-MANAGEMENT-01F"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

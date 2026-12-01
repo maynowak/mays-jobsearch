@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1582 |
-| Top-level reports (classified) | 615 |
+| Report files (docs/reports, recursive) | 1583 |
+| Top-level reports (classified) | 616 |
 | Nested reports | 1 |
 | Assets | 966 |
 | Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 183946863 |
+| Bytes | 183956434 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 228 |
 | feature | 119 |
 | privacy-ris | 53 |
-| release | 29 |
+| release | 30 |
 | security | 8 |
 | unclassified | 0 |
 | ux | 127 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 354 |
-| auto | 4 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 355 |
+| auto | 5 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 0 | |  |  |
 
@@ -53,7 +53,7 @@
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 1 | 2 | historical exception (listed below) |
 | Auditlog PRs unverified | 0 | 0 | all verified |
-| Top-level reports | 615 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 616 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -82,11 +82,12 @@
 - Resolved since 01A baseline: 1
   - SHA token resolved since 01A: c3fe23a
 - Unclassified reports (need reliable evidence): 0
-- Accounted reports from release-management tasks: 4
+- Accounted reports from release-management tasks: 5
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md
+  - docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md
 
 ## Source files
 
