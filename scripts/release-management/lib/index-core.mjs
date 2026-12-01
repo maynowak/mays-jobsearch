@@ -361,9 +361,16 @@ export function diffIndex(committed, fresh, { limit = 20 } = {}) {
   const lines = [];
   for (const key of Object.keys(fresh)) {
     if (key === "reports") continue;
-    if (stableStringify(committed[key] ?? null) !== stableStringify(fresh[key])) {
-      lines.push(`section differs: ${key}`);
+    if (stableStringify(committed[key] ?? null) === stableStringify(fresh[key])) continue;
+    const left = committed[key];
+    const right = fresh[key];
+    const fields = [];
+    if (left && right && typeof left === "object" && typeof right === "object" && !Array.isArray(left)) {
+      for (const field of new Set([...Object.keys(left), ...Object.keys(right)])) {
+        if (stableStringify(left[field] ?? null) !== stableStringify(right[field] ?? null)) fields.push(field);
+      }
     }
+    lines.push(`section differs: ${key}${fields.length ? ` (fields: ${fields.join(", ")})` : ""}`);
   }
   const freshMap = new Map((fresh.reports || []).map((report) => [report.path, report]));
   const committedPaths = new Set();
