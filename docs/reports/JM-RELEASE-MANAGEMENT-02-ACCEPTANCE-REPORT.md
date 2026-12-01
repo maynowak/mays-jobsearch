@@ -77,8 +77,8 @@ idempotent). **3 Regressionstests**.
 
 ### REL-F20 — Report-Pfade ohne Containment/Traversal-/Symlink-Schutz
 
-**RED:** `Report reference: docs/reports/../CHANGELOG.md` → `PASS`; ein Symlink
-`docs/reports/link.md` auf eine Datei außerhalb → `PASS`. Das Ledger akzeptierte beliebige
+**RED:** `Report reference: docs/reports/../CHANGELOG.md` → `PASS`; ein Symlink im
+Report-Verzeichnis auf eine Datei außerhalb → `PASS`. Das Ledger akzeptierte beliebige
 `trace.report`-Strings.
 
 **GREEN:** Gemeinsamer Resolver `lib/safe-path.mjs` erzwingt für PR-Gate **und** Ledger-Trace:

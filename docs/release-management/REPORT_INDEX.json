@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183996092
+    "bytes": 183996091
   },
   "reconciliation": {
     "auditlog": {
@@ -7759,8 +7759,8 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md",
-      "bytes": 11253,
-      "contentHash": "93c0b5f48247cb08",
+      "bytes": 11252,
+      "contentHash": "404aa23876f9e790",
       "title": "JM-RELEASE-MANAGEMENT-02 — Final Acceptance (Review, Remediation & Verification)",
       "category": "release",
       "classification": "auto",
