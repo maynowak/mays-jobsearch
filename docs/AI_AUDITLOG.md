@@ -1,3 +1,14 @@
+2026-12-01 · JM-RELEASE-MANAGEMENT-03D-SEC — SECURITY REMEDIATION & LEGACY-CODEQL-ANALYSE
+- Typ: CodeQL-Remediation (7 Findings), Regressionstests, Legacy-Konfigurations-Analyse, Doku
+- Status: **SECURITY REMEDIATED — READY FOR FINAL MERGE PREFLIGHT** — kein Main-Merge, keine Dismissals/Risikoakzeptanz, keine Ruleset-/Required-Check-Änderung, keine SARIF-/Analyse-Eingriffe, kein Version-Bump (2.2.0), kein Deployment, keine Parallel-Branch-Änderung.
+- Phase A: HEAD `c2dbb7c` = `origin`, clean; `origin/main` `9c5b3b8` Vorfahre; 03-Execution-Log, Legacy-Remediation, Security-Reports, Auditlog und CodeQL-Workflow gelesen.
+- Phase B (7/7 an der Wurzel behoben, keine Unterdrückung): `js/file-system-race` ×2 (existsSync vor später schreibenden Pfaden entfernt, Lesen in try/catch/ENOENT in build-report-index und prepare-release), `js/overly-large-range` ×2 (Auditlog-ENTRY_RE mit disjunkten Ranges), `js/unused-local-variable` ×3 (ungenutzte Imports entfernt). Kanonische Pfad-Containment-, Symlink-, Read-only- und Fixture-Garantien erhalten. Regressionstests: Auditlog-Parsing (hyphen/underscore/en-/em-dash, Leerzeichen-Ablehnung) und fehlende package.json.
+- Phase C: Die retired Kategorien `/language:javascript` und `/language:typescript` werden erwartet, weil die frühere Remediation am 2026-11-29 leere SARIFs unter diesen Kategorien auf `main` hochgeladen hat (je 10 Analysen, letzte auf `66cf5b3`); am PR-Merge-Ref existiert nur `/language:javascript-typescript`. Beweis: vor der Korrektur `CodeQL`=failure (neue Alerts), nach der Korrektur bei identischer Config-Warnung `CodeQL`=neutral/skipping und `mergeStateStatus=CLEAN`. Empfehlung: retired Kategorien separat stilllegen (No-op-Upload) oder einmalig abschließen — separate Freigabe.
+- Verifikation am korrigierten Commit `7fc9dec`: CodeQL-Runs 46654064442/46654069984 success, **0 offene PR-Alerts** (vorher 7), `CodeQL Analysis (javascript-typescript, none)` success, Vercel-Previews wieder erfolgreich.
+- Gates: fokussiert 205/205; Vollsuite 2408 PASS / 0 FAIL / 5 SKIP (2413); `release:verify` 5/5; `tsc -b`/Build PASS; Index/Referenzen PASS; Secret-Scan clean; `git diff --check` PASS; Version 2.2.0 und Footer-Vertrag unverändert.
+- Grenzen: keine Ruleset-/Alert-/SARIF-Änderung; keine Vercel-Retries/Upgrades; kein Merge/Deploy.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md`.
+
 2026-12-01 · JM-RELEASE-MANAGEMENT-03A–03C — READ-ONLY CI-GATE, PR-TEMPLATE, LIVE-CI-ABNAHME
 - Typ: CI-Integration (read-only Workflow), Default-PR-Template, Draft PR, positive/negative CI-Abnahme, Doku
 - Status: **READY FOR CONTROLLED MERGE REVIEW** — kein Main-Merge, keine Required-Check-/Ruleset-/Branch-Protection-Änderung, kein Version-Bump (2.2.0 bleibt), keine Tags/Releases, kein Deployment, keine Änderungen an Parallel-Branches.

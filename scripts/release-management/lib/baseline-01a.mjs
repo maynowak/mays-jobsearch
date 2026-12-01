@@ -71,4 +71,6 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-REL-01H (final integration and PR gates); registered at creation.",
   "docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md":
     "Added by JM-REL-02 (independent final acceptance); registered at creation.",
+  "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md":
+    "Added by JM-REL-03D-SEC (security remediation and legacy CodeQL investigation); registered at creation.",
 });
