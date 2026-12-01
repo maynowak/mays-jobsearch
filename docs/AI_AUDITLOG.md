@@ -1,3 +1,14 @@
+2026-12-01 · JM-MAINTENANCE-01/G05-B — PHASE B: HISTORISCHE DOCS-PRS #29/#32/#34/#35 BEWERTET UND KONSOLIDIERT (JM-31–JM-34)
+- Typ: Wartungsdokumentation, historische Nachweiskonsolidierung; **keine** Produktcode-, Consent-, RIS-, AWS- oder Versionsänderung; PRs #29/#32/#34/#35 offen und ungemergt gelassen.
+- Gemeinsamer Befund: alle vier Docs-PRs haben **keine Merge-Basis** zu main (alte/unverwandte Historie, Auditlog-Altformat, Kopf 2026-11-07), GitHub `mergeable=CONFLICTING`; ein Merge würde den aktuellen Auditlogbestand massiv kürzen → als beschaffen nicht integrierbar. CI je PR grün (Vercel).
+- **JM-31 / PR #29:** `XREPO-RIS-CONSENT-RECOVERY-01.md` (Status `A — FIX VERIFIED LOCAL / PRODUCTION ACTIVATION PENDING`, Live-E2E nicht ausgeführt, Blocker: keine autorisierte Test-Identität) fehlte auf main → **übernommen**. Empfehlung: **CONSOLIDATE** (Folge nach Freigabe: CLOSE AFTER RELEASE).
+- **JM-32 / PR #32:** `JM-RIS-CONSENT-UX-02.md` (Status `B — PRODUCTION SMOKE VERIFIED / AUTH E2E BLOCKED`, PR #31 → `68aca2a`, Deployment-IDs dokumentiert) fehlte auf main → **übernommen**. Empfehlung: **CONSOLIDATE**.
+- **JM-33 / PR #34:** main trägt nur den Vorab-Status von `JM-RIS-CONSENT-UX-03.md`; der PR enthält die **Release-Fassung** (`RELEASED / PRODUCTION SMOKE VERIFIED / AUTH E2E BLOCKED`, Merge-SHA `92ca1fc`, Produktions-Deployment-Abschnitt) → Release-Fassung **übernommen** (ersetzt main-Stand). Empfehlung: **SUPERSEDED**.
+- **JM-34 / PR #35:** drei fehlende Berichte übernommen — `XREPO-JM-RIS-CONSENT-FINAL-01.md` (`B`), `XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md` (`C — PRODUCT DEFECT CONFIRMED / FIX PREPARED / LIVE DEPLOYMENT NOT AUTHORIZED`), `XREPO-RIS-CONSENT-RECOVERY-03.md` (`D — FIX MERGED / APPLY NOT SAFE FOR COMPLETE CONSENT GATES`) — inkl. dokumentierter Blocker. Empfehlung: **CONSOLIDATE**.
+- Konsolidierung: 6 Berichtsdateien unverändert (1 aktualisiert), **6 Originaleinträge chronologisch 2026-11-17** ins Auditlog mit Herkunftshinweis (siehe Block unter `## 2026-11-17 — JM-RIS-CONSENT-UX-03`); ausdrücklich historische Nachweise, **keine aktuelle Produktionsverifikation**.
+- Tests: rein dokumentarisch — `git diff --check` sauber; keine Testdatei geändert. Bericht: `docs/reports/JM-MAINTENANCE-01.md` (Abschnitt 2, Bewertungsmatrix).
+- Verbleibende Blocker: keine (Phase B vollständig, 4/4).
+
 2026-11-29 · JM-SEC-CODEQL-MAIN-REMEDIATION-01 — 21 OFFENE MAIN-ALERTS AUFGEKLÄRT
 - Typ: CodeQL-Alert-Reconciliation, Kategorie-Migration, Security-/Quality-Nachweis, Doku
 - Status: **VERIFIED & MERGED** — 21/21 Main-Alerts `fixed`, 0 Dismissals, 0 offene Alerts; kontrolliert auf `origin/main`, kein manuelles Deployment
@@ -7436,6 +7447,149 @@ clean. Code commit `c67883a`; no main merge/deploy/RIS/AWS/consent change.
 - No Main merge, deployment, RIS/AWS/Terraform, Cognito, CloudFront or DNS
   change. Report: `docs/reports/JM-RIS-CONSENT-UX-03.md`.
 
+## 2026-12-01 — JM-MAINTENANCE-01/G05-B — HISTORISCHE DOCS-PRS #29/#32/#34/#35 KONSOLIDIERT
+
+- Übernahme der unten (chronologisch, 2026-11-17) folgenden sechs Originaleinträge **unverändert**
+  aus den historischen Docs-PRs auf diesen Maintenance-Branch, ergänzt um die jeweiligen
+  Originalberichte unter `docs/reports/`. Zeitpunkte, Aussagen und Blocker stammen aus den
+  Originalen; **historische Nachweise, KEINE aktuelle Produktionsverifikation**.
+- Die vier PRs bleiben offen und ungemergt (Empfehlungen im Hauptbericht).
+
+## 2026-11-17 — XREPO-RIS-CONSENT-RECOVERY-01 (Jobsearch side)
+
+**Status:** `CONSUMER CONTRACT VERIFIED / NO JOBSEARCH PRODUCT CHANGE`
+
+- Read-only review of `StorageConsentLive` → `risConsentApi` →
+  `/api/ris/consents` → RIS consent API. The BFF/UI correctly fail closed when
+  RIS publishes `application-storage/1.0` as `DRAFT`; no Jobsearch gate was
+  weakened.
+- Local production configuration has the approved v4 text/hash/state and the
+  consent UI enabled. Unauthenticated production `GET /api/ris/consents`
+  returns `401 unauthenticated`, not `503`; `mays-jobsearch.vercel.app` remains
+  a separate disabled environment.
+- Root cause is in the RIS main branch: the existing approved limited-beta
+  notice (`JM-APPLICATION-STORAGE-V4-PILOT-2026-11-08`) and v4 mapping were
+  absent from `origin/main`. RIS fix branch:
+  `feature/xrepo-ris-consent-recovery-01`.
+- Jobsearch focused consent tests: **63 PASS**. No Jobsearch product, RIS,
+  AWS, Terraform, Cognito or consent-text change in this repository. No real
+  user data or tokens logged.
+- Authenticated live E2E was not executed because no valid authorized test
+  identity/token was available; no production status is claimed. Report:
+  `docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md`.
+
+## 2026-11-17 — JM-RIS-CONSENT-UX-02
+
+**Status:** `B — PRODUCTION SMOKE VERIFIED / AUTH E2E BLOCKED`
+
+- PR #31 merged regularly as `68aca2a1e6007974343ff6515675c4122d6f9420`;
+  feature tree equals main tree. No force-push/history rewrite.
+- Automatic Vercel Production deployments READY at `68aca2a`:
+  `dpl_GS5AYuF8iifCq7jJZsGMxSLwVDap` (`mays-job-matcher`) and
+  `dpl_GMUkQDsS9dyWqFJ6edEDTsXk3kzN` (`mays-jobsearch`).
+- Public smoke on both domains: `/`, `/profil`, `/profil?tab=settings`,
+  `/profil?tab=cv`, `/datenschutz`, `/impressum` all 200; bundle contains the
+  new consent/CV messages and build SHA `68aca2a`; Chromium public smoke had
+  no console/page errors; matcher consent API returned 401 (not 5xx).
+- Authenticated ApplicationV1/CV consent E2E remains blocked: no valid
+  authorized limited-beta test identity/token. No real CV data, tokens or
+  consent histories used/logged.
+- Tests: focused 29 PASS; RIS consent API 40 PASS; serial full 1949 PASS /
+  11 skipped; build PASS.
+- No AWS/Terraform/RIS configuration change and no Production success claim
+  for authenticated consent.
+- Report: `docs/reports/JM-RIS-CONSENT-UX-02.md`.
+
+## 2026-11-17 — JM-RIS-CONSENT-UX-03 — RELEASE
+
+**Status:** `RELEASED / PRODUCTION SMOKE VERIFIED / AUTH E2E BLOCKED`
+
+- PR #33 merged regularly as `92ca1fc690adcb1c6db3b392f710b3456c324e04`;
+  feature tree equals main tree. No force-push/history rewrite.
+- Automatic Vercel Production deployments READY at `92ca1fc`:
+  `dpl_F9wqvv56CutqLxQpQcbMFYFLNVze` (`mays-job-matcher`) and
+  `dpl_GARYDrYPdJJP1AFPg7UnG22ujTk6` (`mays-jobsearch`).
+- Public smoke on both domains: `/`, `/profil`, `/profil?tab=settings`,
+  `/profil?tab=cv`, `/datenschutz`, `/impressum` all 200; Chromium public smoke
+  had no console/page errors; live bundle contains the new checking/error/CV
+  messages and build SHA `92ca1fc`; matcher consent API returned 401 (not 5xx).
+- Authenticated ApplicationV1/CV grant E2E remains blocked: no valid authorized
+  limited-beta test identity/token. No real CV data, tokens or consent
+  histories used/logged.
+- Tests from the released tree: focused 32 PASS; RIS consent API 40 PASS;
+  serial full 1952 PASS / 11 skipped; build PASS.
+- No AWS/Terraform/RIS configuration change and no authenticated Production
+  success claim.
+- Report: `docs/reports/JM-RIS-CONSENT-UX-03.md`.
+
+## 2026-11-17 — XREPO-JM-RIS-CONSENT-FINAL-01
+
+**Status:** `B — XREPO CONTRACT VERIFIED / AUTH E2E BLOCKED`
+
+- Cross-repo contract verified from existing evidence and focused tests:
+  Jobsearch BFF 40 PASS; RIS consent focused 27 PASS. No new architecture or
+  production deployment.
+- Jobsearch Main/Production: `92ca1fc690adcb1c6db3b392f710b3456c324e04`
+  (`dpl_F9wqvv56CutqLxQpQcbMFYFLNVze`, `dpl_GARYDrYPdJJP1AFPg7UnG22ujTk6`).
+  RIS code Main `00363977…`; state serial 80; live agent contains
+  `application-storage/1.0 = APPROVED`; post-apply plan clean.
+- ApplicationV1 and CV consent contracts remain separate; `specialCategoriesConsent`,
+  notice/text mapping and fail-closed error handling are verified in code/tests.
+- Authenticated live E2E remains blocked by the exact missing prerequisite: a
+  valid authorized synthetic-session token for the existing server-side
+  `RIS_TEST_USER_ALLOWLIST` identity. No auth bypass, test identity creation,
+  real data change or token logging.
+- No Main merge, new Production deployment, Terraform/AWS/RIS/Cognito/
+  CloudFront/DNS change. Shared report:
+  `docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md`.
+
+## 2026-11-17 — XREPO-JM-RIS-CONSENT-LIVE-E2E-02
+
+**Status:** `C — PRODUCT DEFECT CONFIRMED / FIX PREPARED`
+
+- Die operatorseitig geöffnete, bereits allowlistete Pilot-Session wurde über
+  den normalen Cognito-Refresh-Flow im Browser erneuert; keine Token-/PII-Werte
+  geloggt. Der BFF akzeptierte die Identität (`grantAllowed=true`,
+  `noticeState=APPROVED`, `textState=APPROVED`, Status `GRANTED`).
+- ApplicationV1 live: Withdraw/Regrant über die Produktions-UI erfolgreich,
+  Reload/Status `GRANTED`. Der Art.-9-/Text-Nachweis fehlt jedoch nach Reload
+  (`specialCategoriesConsent=false`, `externalTextVersion=null`); die UI zeigt
+  „Art.-9-Einwilligung: nicht erteilt“. Kein Bewerberdatensatz angelegt;
+  finaler Consent-Status `GRANTED`.
+- CV-/Search-Profile live: `GET /api/ris/cv-consents` und
+  `GET /api/ris/search-profile-consents` liefern `404 UNKNOWN_PURPOSE`.
+  CV-Grant/Upload/Download/404 wurden daher nicht behauptet.
+- Ursache ist RIS-Main `00363977…`: nur `application-storage` im
+  Consent-Vertrag, keine Proof-Felder im Repository/Handler und keine
+  CV-/Search-Consent-Gates. Kein XRepo- oder Jobsearch-BFF-Fehler.
+- Fix vorbereitet: RIS-Branch `fix/xrepo-ris-consent-contract-02`, Commit
+  `fd02722`, Basis `b193b71`; Vertrag/Repository/Handler und Tests
+  wiederhergestellt. RIS fokussiert **232 PASS**; vollständig **2823 PASS /
+  104 skipped / 19 identische Clean-Main-Baseline-Fehler**; Jobsearch
+  BFF/Consent/UI-Libs **53 PASS**.
+- Kein Main-Merge, kein neues Deployment, keine Terraform-/AWS-/Cognito-/
+  CloudFront-/DNS-Änderung. Report:
+  `docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md`.
+
+## 2026-11-17 — XREPO-RIS-CONSENT-RECOVERY-03
+
+**Status:** `D — FIX MERGED / PLAN TECHNICALLY CLEAN / APPLY NOT SAFE FOR COMPLETE CONSENT GATES`
+
+- RIS PR #15 reviewed: 3 product files plus tests, no Terraform/AWS changes.
+  Proof fields and both profile purposes are restored; merged regularly as
+  `e95fe48573cb61151a84f448e9e6376f4a7833d6`.
+- Merged-main verification: focused 77 PASS; full 2823 PASS / 104 skipped /
+  19 identical clean-main baseline failures; Jobsearch BFF/consent/UI 53 PASS.
+- Notices: application v4, CV v1 and search-profile v2 are complete and
+  approved for the limited pilot; no general legal approval invented.
+- Terraform plan `/tmp/opencode/ris-consent-recovery-03.tfplan`, SHA-256
+  `153d121260bf5340a63b4d091abe5541732e853891db2f00f6d8b1694baf312c`,
+  state serial 80, 0 add / 5 change / 0 destroy / 0 replace; no state write.
+- Release blocker: Terraform main/live do not wire
+  `CV_STORAGE_CONSENT_ENFORCED`, `SEARCH_PROFILE_STORAGE_CONSENT_ENFORCED`,
+  `CONSENT_NOTICE_STATE_ENFORCED` or `CONSENT_PILOT_ALLOWLIST`; plan adds no
+  env keys, so gates remain inactive. No apply executed.
+- Shared report: `docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md`.
 ## 2026-11-17 — JM-PROFILE-UX-01 — PROFILE COMMAND CENTER
 
 **Status:** `A — IMPLEMENTED & VERIFIED — READY FOR PREVIEW REVIEW`
