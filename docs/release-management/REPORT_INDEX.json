@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183946704
+    "bytes": 183946863
   },
   "reconciliation": {
     "auditlog": {
@@ -7635,15 +7635,15 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md",
-      "bytes": 12603,
-      "contentHash": "33788977a9d2b81c",
+      "bytes": 12762,
+      "contentHash": "fd66e5955b39a619",
       "title": "JM-REL-01E-QA — Execution Log (Reconcile & Harden: Build Metadata / REL-F01–F06)",
       "category": "release",
       "classification": "auto",
       "status": "`READY FOR BUILD METADATA REVIEW`** — Modul-Gates PASS; die Konsistenz-Gates melden",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "80969b3 2026-12-01",
+      "lastCommit": "217a51b 2026-12-01",
       "prs": [
         85,
         4,
@@ -7657,7 +7657,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-REMOTE-MAIN-MERGE-02.md",
