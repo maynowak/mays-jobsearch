@@ -126,18 +126,45 @@ Keine Tests deaktiviert, übersprungen oder abgeschwächt.
 - **Umfang:** 108 Dateien, +9989/−496 (davon 74 Dateien ohne `docs/`,
   +9074/−496)
 
-## 5. CI- und CodeQL-Evidenz
+## 5. CI- und CodeQL-Evidenz (Phase F)
 
-*(Phase F: PR-Checks, CodeQL-PR-Check gegen Main, Vercel-Preview-URL,
-Deployment-Status, Preview-Authentifizierung — wird nach PR-Erstellung
-nachgetragen.)*
+- **Gemeinsamer Draft PR:** [#95](https://github.com/maynowak/mays-jobsearch/pull/95)
+  gegen `main`, `isDraft: true`, **`mergeable: MERGEABLE`**; referenziert alle
+  fünf Arbeitspakete und enthält den Release-Klassifikations-Block
+  (MINOR, `Release approval status: pending`).
+- **CodeQL (regulärer PR-Check gegen Main): `pass`** — Run
+  `46645870967` (`CodeQL Analysis (javascript-typescript, none)`), 3 m 45 s.
+  Zusätzlich ein `workflow_dispatch`-Lauf der G04-Phase: `46619755788` pass.
+- **Vercel-Preview:** Deployments der letzten sechs Branch-Pushes einzeln
+  geprüft: `c74c3e1`, `27f9d42`, `6941768` **success** (beide Projekte),
+  `b7657dc` **success** für `mays-jobsearch`
+  (https://vercel.com/maymilly/mays-jobsearch/4sgxLiQN6VYpKLdeBEaE62WBeEiY),
+  `a7d0ede`, `301cd2e`, `518d74c` **failure: „Deployment rate limited — retry
+  in 24 hours"** (beide Projekte). Der Branch-Alias
+  `mays-jobsearch-git-integration-jm-release-consolidation-01-maymilly.vercel.app`
+  ist derzeit **NXDOMAIN** (kein aktives Deployment), deployment-spezifische
+  URL antwortet `DEPLOYMENT_NOT_FOUND`.
+- **Preview-Authentifizierung / Testbarkeit:** Für einen funktionierenden
+  Referenz-Preview derselben Umgebung (Branch `feature/jm-responsive-ux-01`)
+  liefert `curl -L` **HTTP 200 mit App-HTML und ohne Login-/Auth-Redirect** —
+  die Previews sind also grundsätzlich öffentlich ohne Auth-Wall testbar.
+  Für den konsolidierten Branch ist die Preview-Abnahme **bis zum Ende des
+  Rate-Limit-Fensters (≥ 24 h) nicht möglich**; das Rate-Limit ist eine
+  externe Infrastrukturgrenze (**EXTERNAL_DEPENDENCY**), es wurde keine
+  Schutz- oder Authentifizierungsmaßnahme umgangen. Der finale Stand ist
+  stattdessen lokal verifiziert (Abschnitt 4) und über die sechs
+  Konsolidierungs-Screenshots
+  (`docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/`) belegt.
 
 ## 6. Verbleibende Blocker und Übergaben
 
 1. **WebKit/iOS-Geräteabnahme** — ENVIRONMENT_BLOCKER JM-42 (`libavif16`,
    sudo gesperrt): iPhone-Abnahme erst nach Installation der
    Playwright-Systemabhängigkeiten.
-2. **Preview-Authentifizierung** — Abschnitt 5 nach PR-Erstellung.
+2. **Vercel-Preview für den konsolidierten Branch** — EXTERNAL_DEPENDENCY
+   (Build-Rate-Limit, „retry in 24 hours"); Preview-Abnahme erst nach dem
+   Fenster. Preview-Auth selbst ist kein Hindernis (öffentliche Previews ohne
+   Auth-Wall, Abschnitt 5).
 3. **G05-B (unabhängige Altlasten):** JM-41-Restbestand (37 Suiten),
    JM-45 Navbar-Erwartung, veraltete `cv-builder-workflow-02a`-Erwartung.
 4. **Externe Abhängigkeiten (zurückgestellt):** JM-08–11 (serverseitiger
