@@ -107,12 +107,16 @@ npx vitest run src/App.landing.test.tsx src/AuthRoutes.test.tsx \
   src/ManualSearchProfiles.authRace.test.tsx src/ProfileRoute.test.tsx src/SearchLayout.test.tsx
 ```
 
-**Stabilität der Vollsuite.** Am finalen Stand wurde die Vollsuite fünfmal ausgeführt: vier Läufe
-endeten mit **2289 PASS / 0 FAIL / 5 SKIP**, ein Lauf zeigte **einen** transienten Einzelfehler, der in
-den Folgeläufen nicht reproduzierbar war (im Reporter-Ausschnitt nicht namentlich erfasst). Ein
-weiterer Lauf mit genau einem Fehlschlag fiel in das Fenster zwischen Dokumentations-Commit und
-Index-Regeneration und ist durch den erwarteten Index-Drift erklärt. Die acht klassifizierten
-Umgebungsfehler sind von beiden Beobachtungen unabhängig.
+**Stabilität der Vollsuite.** Am finalen Stand lief die Vollsuite mehrfach. Die Läufe endeten
+überwiegend mit **2289 PASS / 0 FAIL / 5 SKIP**; zwei Läufe zeigten je **einen** Fehlschlag:
+
+| Beobachtung | Identität | Einordnung |
+| --- | --- | --- |
+| Lauf im Fenster „Doku-Commit vor Index-Regeneration" | `report-index.test.mjs` (Drift) | erwartet, durch die Regeneration geschlossen |
+| Lauf unter Volllast | `src/components/CvBuilderEditorPdf.test.tsx > CV-BUILDER-01C editor export` — `expected "vi.fn()" to be called 1 times, but got 0 times` | **bekannter, vorbestehender Flake** im unbeteiligten PDF-Editor-Export; bereits in `docs/reports/JM-CV-MOBILE-UPLOAD-01.md` (PR #85) als transient dokumentiert („isoliert 4/4 PASS"). Hier isoliert dreimal **4/4 PASS** |
+
+Beide Beobachtungen sind von den acht klassifizierten Umgebungsfehlern unabhängig; kein Bezug zu den
+01F-Änderungen (ausschließlich Dokumentation).
 
 **Konsequenz für die Dokumentation:** Die in 01E-QA als „vorbestehend" geführten Fehlschläge werden
 hier als **Umgebungsabweichung** präzisiert (nicht als Produktregression). Die frühere Aussage

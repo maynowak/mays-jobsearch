@@ -6,6 +6,7 @@
 - Coverage: 10 Auditlog-PRs, 6 covered, 4 excepted, 0 unresolved; Ordering 7 Release-Einträge newest-first.
 - Gates: `check-version-consistency` PASS (Exit 0, 0 Findings); `check-release-readiness` PASS (Exit 0); `validate-report-index` PASS (Drift 0, Regressionen 0, historical 7, unclassified 0); `check-reference-integrity` PASS (0 neue Regressionen); fokussiert **111/111 PASS** (7 Dateien); `tsc -b`/Build PASS; Vollsuite **2289 PASS / 0 FAIL / 5 SKIP** (2294 Tests).
 - Klassifikation der „acht vorbestehenden Testfehler": **Umgebungsartefakt**, kein Produkt-/Baseline-Defekt und kein Release-Blocker. Root Cause: `node_modules` als Symlink außerhalb des Projekt-Roots → Vite verweigert `pdfjs-dist`-Worker-`?url` (`Error: Denied ID …/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url`). Gegenprobe mit echter lokaler Installation: die 8 Dateien 52/52 PASS; Basis `9e90e53` 2226 PASS / 3 FAIL (genau die in 01E-QA behobenen Defekte) / 5 SKIP; aktueller Stand 2289 / 0 / 5.
+- Vollsuite-Stabilität: überwiegend 2289 PASS / 0 FAIL; zwei Einzelfehler identifiziert — 1× erwarteter Index-Drift im Fenster vor der Regeneration, 1× der bereits in `docs/reports/JM-CV-MOBILE-UPLOAD-01.md` dokumentierte Flake in `src/components/CvBuilderEditorPdf.test.tsx` (unter Volllast; isoliert 4/4 PASS, hier dreimal bestätigt). Kein Bezug zu den 01F-Änderungen.
 - Grenzen: keine Live-/Preview-/Production-Prüfung; keine Reparatur unbeteiligter Produktfunktionen; keine Versionszuordnung erfunden.
 - Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md`.
 
