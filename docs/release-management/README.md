@@ -74,6 +74,29 @@ bzw. `changed-since-index` dokumentieren das).
 Die **aktuelle** Inventarzahl wird dagegen **nie** hart kodiert — der Index bildet immer den
 tatsächlichen Repository-Stand ab.
 
+## Konsistenz-Validatoren (01C/01D/01E)
+
+Alle read-only, mit `--root <dir>` für Fixtures, Exit-Codes `0` PASS · `1` Findings · `2` malformed:
+
+```bash
+node scripts/release-management/check-reference-integrity.mjs [--external]
+node scripts/release-management/check-version-consistency.mjs
+node scripts/release-management/check-release-readiness.mjs
+```
+
+Geprüfte Regeln (eine Implementierung in `lib/release-consistency.mjs`, von beiden CLIs genutzt):
+
+- `package.json`-Version strikt `X.Y.Z` (keine führenden Nullen, kein `v`, keine Pre-Release-Suffixe).
+- `package-lock.json`: `version` **und** `packages[""].version` unabhängig gegen `package.json`.
+- `Footer.tsx`: gerenderte Reihenfolge exakt `version · env · branch · commitSha`, Trenner `" · "`.
+- Changelog-Release-Einträge (`YYYY-MM-DD — Titel`) newest-first; der historische Anhang
+  (`Unreleased`/Versions-Überschriften) ist **keine** geordnete Release-Liste und wird ausgenommen.
+- Jeder Auditlog-Eintrag `PR [#N](...)` (nicht `OPEN`/`DRAFT`) muss im Changelog (`#N`) oder in
+  `lib/changelog-exceptions.mjs` mit Typ, Begründung und Evidenz abgedeckt sein. Unaufgelöste
+  Abdeckung ist ein Finding — nie stillschweigend akzeptiert.
+- Release-Impact wird nur aus **ausstehenden** `Unreleased`-Abschnitten **oberhalb** des neuesten
+  Release-Eintrags abgeleitet (Heuristik, informativ); der Vorschlag ist nie eine Freigabe.
+
 ## Tests
 
 `tests/release-management/` (vitest, läuft mit `npm test`):
@@ -81,3 +104,6 @@ tatsächlichen Repository-Stand ab.
 ```bash
 npx vitest run tests/release-management
 ```
+
+Fixtures liegen in `tests/release-management/fixture-root.mjs` (temporäres Repo-Root mit
+`package.json`, `package-lock.json`, `Footer.tsx`, `CHANGELOG.md`, `AI_AUDITLOG.md`, Index).

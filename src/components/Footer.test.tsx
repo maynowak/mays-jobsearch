@@ -84,3 +84,55 @@ describe("LEGAL-IMPRINT-01: Footer mit Legal-Links", () => {
     expect(version.closest('.footer-version')).toHaveTextContent(appInfo.commitSha);
   });
 });
+
+describe("JM-REL-01E: exakte Build-Identität (Reihenfolge, SHA7)", () => {
+  const identity = { version: "2.2.0", env: "production", branch: "main", commitSha: "abc1234" };
+
+  it("rendert version · env · branch · commitSha in exakt dieser Reihenfolge", () => {
+    render(
+      <LangProvider>
+        <Footer info={identity} />
+      </LangProvider>
+    );
+
+    const paragraph = document.querySelector(".footer-version");
+    expect(paragraph?.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      "Version 2.2.0 · production · main · abc1234"
+    );
+  });
+
+  it("zeigt die kurze 7-Zeichen-SHA statt einer langen Build-SHA", () => {
+    render(
+      <LangProvider>
+        <Footer info={{ ...identity, commitSha: "a1b2c3d" }} />
+      </LangProvider>
+    );
+
+    expect(document.querySelector(".footer-version")?.textContent).toMatch(/· a1b2c3d$/);
+  });
+
+  it("EN-Sprache ändert die Identitätsreihenfolge nicht", () => {
+    localStorage.setItem("mj-lang", "en");
+    render(
+      <LangProvider>
+        <Footer info={identity} />
+      </LangProvider>
+    );
+
+    expect(document.querySelector(".footer-version")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      "Version 2.2.0 · production · main · abc1234"
+    );
+  });
+
+  it("behält die footer-version-Klasse (Darstellung unverändert)", () => {
+    render(
+      <LangProvider>
+        <Footer info={identity} />
+      </LangProvider>
+    );
+
+    const paragraph = document.querySelector(".footer-version");
+    expect(paragraph?.tagName).toBe("P");
+    expect(document.querySelector("footer")?.className).toContain("footer");
+  });
+});
