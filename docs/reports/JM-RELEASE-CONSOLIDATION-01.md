@@ -56,7 +56,7 @@ Relevante Regressionen je Schritt: s. Abschnitt „Funktions- und Testmatrix".
 | C2 | PR #90 `5fed573` | `bc92abf` | **nur** `docs/AI_AUDITLOG.md` (Verein aller Einträge) | `tsc` PASS · Unit **162/162** (profileStatus, ProfileStatusOverview, DashboardV2, App, i18n) · E2E `profile-loading-ux-01` grün · `profile-storage-consent` grün | ✅ |
 | C3 | PR #91 `96e5c8d` | `c3b7428` | **nur** `docs/AI_AUDITLOG.md` (Verein) | `tsc` PASS · Unit **169/169** (Consent-Satz + DashboardV2/App) · E2E `consent-mobile-ux-01` 0 Failures · `profile-storage-consent` grün | ✅ |
 | C4 | PR #92 `971830e` | `b9256c4` | **5 Dateien**: Auditlog (Verein), i18n EN+DE (`profileStatus/consent` + `account`), styles.css (2 Blöcke semantisch rekonstruiert), DashboardV2-Imports (Verein), `profile-storage-consent` (Bypass 1×) | `tsc` PASS · Unit **79/79** (Account-Satz + DashboardV2) · E2E `account-management-01` 0 Failures · `account-erasure` PASS | ✅ |
-| C5 | PR #93 `02e5166` | | | | ⏳ |
+| C5 | PR #93 `02e5166` | `cff9e77` | Auditlog (Verein), `styles.css` 1 Block (Consent/Account + G04-Blöcke vereint), `profile-storage-consent` (Doppel-Bypass → 1×) | `tsc` PASS · Unit **117/117** (App, i18n) · E2E `mobile-responsive-01` 15/15 · `nav-scroll` grün · `demo` ALL PASSED | ✅ |
 
 *(wird je Schritt aktualisiert)*
 

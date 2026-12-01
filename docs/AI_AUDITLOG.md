@@ -1,3 +1,9 @@
+2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C5 (PR #93 INTEGRIERT)
+- Schritt C5: `git merge origin/pr-93` → HEAD `02e5166` (Responsive/Demo) integriert, Merge-Commit `cff9e77`. **Damit sind alle fünf PR-HEADs** (`417ca27`, `5fed573`, `96e5c8d`, `971830e`, `02e5166`) in der integrierten Historie enthalten.
+- Konflikte aufgelöst: (1) `docs/AI_AUDITLOG.md` Verein aller Einträge; (2) `src/styles.css` ein Block — OURS (Consent-/Account-Regeln) **und** THEIRS (G04-Blöcke `scroll-padding`/`navbar-mini-menu`/`demo-banner`/`back-to-top`) vollständig vereint, eigener Kommentar-Opener + geschlossener `}`-Tail pro Teil, Brace-Balance 0; (3) `tests/e2e/profile-storage-consent.mjs`: **Doppel-Bypass nach Auto-Merge erkannt und auf genau 1 Instanz reduziert** (identischer Routing-Fix aus #90/#91/#92/#93 → einmalig übernommen).
+- Auto-Merge geprüft: `src/App.tsx` genau 2 `<DemoBanner />`-Instanzen (Profil + Search), `package.json` vereinte Skriptliste.
+- Fokussierte Regression C5: `npx tsc -b` PASS; `vitest run` App+i18n **117/117 grün**; E2E `mobile-responsive-01` **15/15 (0 Fehler)**, `nav-scroll` grün, `demo` **ALL CHECKS PASSED** — jeweils auf dem vollständig integrierten Code.
+
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C4 (PR #92 INTEGRIERT)
 - Schritt C4: `git merge origin/pr-92` → HEAD `971830e` (Kontoverwaltung) integriert, Merge-Commit `b9256c4`.
 - **Fünf fachlich aufgelöste Konflikte** (kein `ours`/`theirs`, keine entfernten Funktionen):
