@@ -57,7 +57,17 @@ Installiert: `.github/PULL_REQUEST_TEMPLATE.md` (**Commit** `e333016`) — Summa
 - Parallel-Branch-Kompatibilität: dokumentiert (keine Überschneidung, Gate greift für andere
   Branches erst nach Merge von `main`; keine Required-Check-Aktivierung).
 
-*(CI-Evidenz wird nach den Läufen ergänzt.)*
+### 03C.1 Akzeptanzbefunde (Setup) und Korrektur
+
+| Run | Commit | Befund | Behandlung |
+| --- | --- | --- | --- |
+| `46637510301` | `8f98207` | Report-Index-Drift: `changed report: …03-EXECUTION-LOG.md` — Index war **vor** dem Content-Commit erzeugt (Post-Commit-`lastCommit`) | echter Gate-Befund; Index nach dem Commit regeneriert |
+| `46637680719` | `f428a04` | Report-Index-Drift ohne `changed report`: **Merge-Checkout** — Merge-Commit ist `lastCommit` aller im PR eingeführten Reports und erscheint als Merge-Commit in `git log --merges` | Workflow korrigiert: Checkout des PR-Head (`ref: refs/pull/N/head`) |
+
+Beide Läufe sind damit **Setup-/Semantik-Befunde**, nicht Gate-Fehler: das Gate hat jeweils
+korrekt auf eine reale Inkonsistenz reagiert.
+
+*(Weitere CI-Evidenz wird nach den Läufen ergänzt.)*
 
 ## 5. Grenzen
 
