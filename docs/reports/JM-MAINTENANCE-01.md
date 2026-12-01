@@ -4,7 +4,7 @@
 - **Branch:** `feature/jm-maintenance-01` · **Basis:** `origin/main` `9c5b3b8`
 - **Umfang:** JM-31, JM-32, JM-33, JM-34, JM-41, JM-42, JM-43, JM-45, JM-46
 - **Modus:** `GROUP_INCREMENTAL_DEVELOPMENT`, Phasen A–F, STOP am Release-Gate
-- **Status (laufend):** Phase B abgeschlossen, Phase C läuft
+- **Status: `G05-B — READY WITH DOCUMENTED EXCEPTIONS`** (Ausnahmen: JM-42 WebKit-Umgebung, Vercel-Build-Rate-Limit) — STOP am Release-Gate
 
 ## 1. Phase A — Preflight
 
@@ -143,8 +143,41 @@ Keine Tests deaktiviert, übersprungen oder abgeschwächt; keine Produktcode-Än
 
 ## 6. Phase E — Konsolidierte Testmatrix / Historische Bewertung
 
-*(Nachtrag)*
+- Hauptbericht (diese Datei) mit je-Teilaufgabe-Tabellen (§3), historischer
+  PR-Bewertungsmatrix (§2), Kompatibilität zu #95 (§5) und D1–D4 (§4);
+  Auditlog-Einträge je Aufgabe in `docs/AI_AUDITLOG.md` (C1–C5 + Nachträge).
+- Visuelle Nachweise: dieses Paket ändert keinen Produktcode — es sind keine
+  neuen Darstellungsprobleme behoben worden; bestehende Screenshots fremder
+  Tasks wurden nach den E2E-Läufen auf den Originalstand zurückgesetzt
+  (`git checkout -- docs/reports/assets/`), keine fremde Evidence verändert.
+- Keine unnötigen Einzelberichte; die vier historischen Berichte wurden als
+  unveränderte Originale konsolidiert (§2).
 
 ## 7. Phase F — Release Gate
 
-*(Nachtrag)*
+- **Gemeinsamer Draft PR:** [#96](https://github.com/maynowak/mays-jobsearch/pull/96)
+  gegen `main`, `isDraft: true`, **`mergeable: MERGEABLE`**; referenziert alle
+  neun Teilaufgaben; Release-Klassifikation nach JM-REL-01H-Block:
+  **`Release impact: PATCH`** (kein Produktcode, keine API-, Consent- oder
+  Versionsänderung — `package.json` unverändert, Version 2.2.0), Approval
+  pending.
+- **CodeQL (PR-Check gegen main): `pass`** — Run `46684275549` (4 m 21 s) auf
+  `78d7126`.
+- **Vercel-Preview:** Build-Rate-Limit der Umgebung (`retry in 24 hours`,
+  beide Projekte; identisches Verhalten wie bei G05-A/PR #95) —
+  **EXTERNAL_DEPENDENCY**, keine Schutz-/Authmaßnahme umgangen; die
+  Preview-Abnahme erfolgt nach dem Fenster (Branch-Alias
+  `feature/jm-maintenance-01`). CodeQL und alle verpflichtenden
+  Prüfungen sind davon unberührt grün; `git diff --check` sauber.
+- **Mergefähigkeit/Integrität:** `origin/main` unverändert (`9c5b3b8`),
+  Diff enthält nur `docs/`+`tests/`; PRs #89–#95, #29/#32/#34/#35 und #1
+  unverändert (HEAD-Abgleich in D4); kein Force-Push, kein Main-Merge, kein
+  Deployment.
+- **Empfehlungen zur späteren Integration:** (1) Reihenfolge #90 → #91
+  unverändert; #95 vor/nach diesem PR frei kombinierbar — einzige
+  textliche Schnittmenge ist `docs/AI_AUDITLOG.md` (Verein) plus
+  verschmelzbares `profile-navbar-glass-01` (Bypass #95 + Vertrags-Assertions
+  hier, Nachweis in §5); (2) historische Docs-PRs #29/#32/#34/#35 nach
+  Release-Freigabe schließen (Inhalt auf diesem Branch konsolidiert);
+  (3) #95 gemäß G05-A-Verfahren separat abnehmen und mergen; (4) WebKit-/iPhone-Abnahme
+  nach Installation der 36 Pakete (JM-42) wiederholen.
