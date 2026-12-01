@@ -1,3 +1,16 @@
+2026-12-01 · JM-RELEASE-MANAGEMENT-03A–03C — READ-ONLY CI-GATE, PR-TEMPLATE, LIVE-CI-ABNAHME
+- Typ: CI-Integration (read-only Workflow), Default-PR-Template, Draft PR, positive/negative CI-Abnahme, Doku
+- Status: **READY FOR CONTROLLED MERGE REVIEW** — kein Main-Merge, keine Required-Check-/Ruleset-/Branch-Protection-Änderung, kein Version-Bump (2.2.0 bleibt), keine Tags/Releases, kein Deployment, keine Änderungen an Parallel-Branches.
+- 03A: `.github/workflows/release-classification.yml` installiert — read-only (`contents: read`, `pull-requests: read`), `pull_request` auf `main` (opened/synchronize/reopened/edited), `fetch-depth: 0` + Fetch aller Branch-/Tag-Refs, PR-Body über `gh pr view` nach `$RUNNER_TEMP`, `check-pr-classification` und `npm run release:verify`.
+- 03B: `.github/PULL_REQUEST_TEMPLATE.md` installiert — Summary/Changes plus verbindlicher Klassifikationsblock (Release impact, Task ID, Report reference, Changelog requirement, Test evidence, Release approval status), Default `UNCLASSIFIED`.
+- 03C: Draft PR gegen `main`; positive CI-Abnahme grün (alle Schritte), negative CI-Abnahme rot in der Klassifikationsstufe (`conflicting values for release impact`), wiederhergestellter Body wieder grün.
+- Durch die Live-Abnahme gefunden und behoben: Post-Commit-`lastCommit` (Index-Fixed-Point), Merge-Checkout (expliziter PR-Head), PR-Body als Root-Markdown (`linkCheck.files`), lokaler nicht gepushter Branch als Token-Quelle (`shaTokenClasses.crossRepoRis`) — Reachability jetzt gegen kanonische Refs (`--remotes --tags`), Fallback `--all` nur ohne Remote.
+- Zusatz: Drift-Diagnose im Index-CLI (Feld-Diff statt nur `jsonEqual=false`).
+- Gates: `release:verify` 5/5; Release-Management-Suiten 202/202; Reference-Integrity PASS; Index PASS (Drift 0).
+- Parallel-Branches: keine Überschneidung mit `.github/`, `docs/release-management/`, `scripts/release-management/`; Gate ist **nicht** als Required-Check aktiviert und greift für andere Branches erst nach Merge von `main`.
+- Grenzen: kein Merge/Deploy; Nachweis gilt für den Branch-Stand; keine Ruleset-/Protection-Änderung.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md`.
+
 2026-12-01 · JM-RELEASE-MANAGEMENT-02 — INDEPENDENT FINAL ACCEPTANCE
 - Typ: Review, Remediation (REL-F16–F20), Akzeptanzprüfung, CI-Kompatibilitätsanalyse, Doku
 - Status: **ACCEPTED — READY FOR CONTROLLED CI INTEGRATION REVIEW** — kein Merge, kein Tag, keine Release-Ausführung, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode, kein Version-Bump (2.2.0 bleibt).

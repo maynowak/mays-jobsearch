@@ -1,6 +1,6 @@
 # JM-RELEASE-MANAGEMENT-03A–03C — Execution Log (CI Gate, PR Template, Live CI Acceptance)
 
-**Status: `IN PROGRESS` → Ziel: `READY FOR CONTROLLED MERGE REVIEW`**
+**Status: `READY FOR CONTROLLED MERGE REVIEW`**
 
 - **Datum:** 2026-12-01
 - **Repository:** `maynowak/mays-jobsearch`
@@ -67,7 +67,51 @@ Installiert: `.github/PULL_REQUEST_TEMPLATE.md` (**Commit** `e333016`) — Summa
 Beide Läufe sind damit **Setup-/Semantik-Befunde**, nicht Gate-Fehler: das Gate hat jeweils
 korrekt auf eine reale Inkonsistenz reagiert.
 
-*(Weitere CI-Evidenz wird nach den Läufen ergänzt.)*
+### 03C.2 CI-Abnahme (Ist-Zustand)
+
+| Run | Commit | Ereignis | Ergebnis | Ursache / Behandlung |
+| --- | --- | --- | --- | --- |
+| `46637510301` | `8f98207` | opened | **FAIL** (report index) | Index vor dem Content-Commit erzeugt (`changed report`) → Regeneration nach Commit |
+| `46637680719` | `f428a04` | synchronize | **FAIL** (report index) | **Merge-Checkout**: Merge-Commit als `lastCommit`, PR als Merge-Commit → Workflow auf PR-Head umgestellt |
+| `46637945482`, `46638037718` | `a24f374`, `5d10b05` | synchronize | **FAIL** (report index) | PR-Head aktiv, aber PR-Body lag im Repo-Root (+1 Markdown) und ein Auditlog-Token lag nur auf einem lokalen Branch |
+| `46638486793`, `46638824230`, `46639159991` | `8b009b7`, `e2c4faa`, `d8ed7ec` | synchronize | **FAIL** (report index, Diagnose) | Feld-Diff isoliert: `linkCheck.files` 711 vs 710, `shaTokenClasses.crossRepoRis` 26 vs 25 |
+| `46639593427` | `1eda726` | synchronize | **PASS** (alle 7 Schritte) | **positive Abnahme** nach beiden Fixes |
+| `46639926554` | `1eda726` | edited (negativ) | **FAIL** in Schritt 6 | **negative Abnahme**: `conflicting values for release impact: "NONE" vs "MAJOR"` |
+| `46640088564` | `1eda726` | edited (wiederhergestellt) | **PASS** (alle 7 Schritte) | valider Body wiederhergestellt |
+
+### 03C.3 Behobene Portabilitätsursachen (durch die CI-Abnahme gefunden)
+
+1. **Post-Commit-`lastCommit`** — Index vor dem Content-Commit erzeugt → `changed report`.
+   Behoben durch Regeneration nach dem Commit (Fixed Point).
+2. **Merge-Checkout** — `actions/checkout` prüft standardmäßig den Merge-Commit; dadurch sind
+   `lastCommit` (Merge-Commit) und die PR-Fakten anders → falscher Drift. Behoben durch
+   `ref: refs/pull/N/head`.
+3. **PR-Body im Repo-Root** — `pr-body.md` wurde als Markdown gescannt (`linkCheck.files` 711).
+   Behoben durch Ablage in `$RUNNER_TEMP`.
+4. **Lokaler, nicht gepushter Branch** — ein Auditlog-Token (`e5716f1`, Branch
+   `feature/jm-ris-vercel-test-env-05-integration`) war nur lokal erreichbar
+   (`crossRepoRis` 25 vs 26). Behoben: Reachability gegen kanonische Refs
+   (`--remotes --tags`), Fallback `--all` nur für Repos ohne Remote (Fixtures).
+
+Zusätzlich wurde die Drift-Diagnose im Index-CLI ergänzt (Feld-Diff statt nur `jsonEqual=false`).
+Lokale Gates nach den Fixes: `release:verify` 5/5, Release-Management-Suiten 202/202,
+Reference-Integrity PASS.
+
+### 03C.4 Parallel-Branch-Kompatibilität
+
+- Offene PRs #89–#93 ändern weder `.github/` noch `docs/release-management/`/`scripts/release-management/`
+  → keine Merge-Konflikte mit dieser Installation.
+- Das Gate läuft bei `pull_request` aus dem Workflow des **PR-Head**; Parallel-Branches ohne diesen
+  Workflow werden bis zum Merge von `main` nicht geprüft. Nach dem Merge gilt es für neue PRs, die
+  auf `main` basieren — **ohne** Required-Check-Aktivierung, also nicht blockierend.
+- Das Default-PR-Template wirkt nur auf **neu erstellte** PRs; bestehende PR-Bodies bleiben unverändert.
+- Keine Änderung an Parallel-Branches, Rulesets oder Branch-Protection.
+
+## 5. Ergebnis und Grenzen
+
+- Draft PR **#94** gegen `main` (Head `1eda726`), positiv/negativ/ wiederhergestellt live geprüft.
+- **Nicht** durchgeführt: Main-Merge, Required-Check-/Ruleset-/Branch-Protection-Änderung,
+  Version-Bump (`2.2.0` unverändert), Tags/Releases, Deployment, Änderungen an Parallel-Branches.
 
 ## 5. Grenzen
 

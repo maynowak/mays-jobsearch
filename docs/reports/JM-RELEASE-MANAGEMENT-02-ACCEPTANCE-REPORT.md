@@ -16,6 +16,10 @@ Produktcode, kein Version-Bump (`2.2.0` bleibt).
 
 ---
 
+> **Nachtrag JM-REL-03:** Der freigegebene read-only CI-Workflow und das Default-PR-Template sind
+> installiert und live positiv/negativ geprüft (Draft PR, kein Merge, keine Required-Checks).
+> Details: [`JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md`](JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md).
+
 ## 1. Preflight und Bestandsprüfung (01A–01H)
 
 Repository-Root, Branch, lokaler/Remote-HEAD und Working Tree geprüft; `origin/main` unverändert.
