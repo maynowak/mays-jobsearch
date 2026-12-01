@@ -283,6 +283,9 @@ async function runApplicationsScroll(browser) {
     //   1) oben sichtbar (Flussposition unter dem Seitenanfang),
     //   2) Abwärtssprung -> Richtungs-Sticky blendet aus, nichts verdeckt,
     //   3) Aufwärtssprung -> Leiste wird wieder eingeblendet.
+    // Relative Sprünge: die Applications-Seite ist kurz (Max-Scroll ~189px
+    // bei 1440×720) — absolute Ziele wie 700/300 würden klemmen und lösen
+    // gar kein Scroll-Event aus (in der GRÜN-Verifikation nachgewiesen).
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
     const atTop = await page.locator(".navbar").evaluate((element) => {
@@ -297,7 +300,7 @@ async function runApplicationsScroll(browser) {
     }
     if (!atTop.visible) throw new Error("navbar must be visible at the top of the applications page");
 
-    await page.evaluate(() => window.scrollTo(0, 700));
+    await page.evaluate(() => window.scrollBy(0, 250));
     await page.waitForTimeout(350);
     const afterDown = await page.locator(".navbar").evaluate((element) => ({
       hidden: element.classList.contains("scrolled"),
@@ -309,7 +312,7 @@ async function runApplicationsScroll(browser) {
       );
     }
 
-    await page.evaluate(() => window.scrollTo(0, 300));
+    await page.evaluate(() => window.scrollBy(0, -250));
     await page.waitForTimeout(350);
     const afterUp = await page.locator(".navbar").evaluate((element) => ({
       hidden: element.classList.contains("scrolled"),
