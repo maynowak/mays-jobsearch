@@ -1,3 +1,13 @@
+2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-24 — MOBILER HEADER (STICKY) OHNE ÜBERDECKUNGEN
+- Typ: G04 Responsive/UX, sticky Header, Sprungmarken, Mini-Navigation, DE/EN unverändert (keine Textänderung)
+- Status: **PASS**
+- Branch: `feature/jm-responsive-ux-01`; Basis `origin/main` `9c5b3b8`; keine RIS-/AWS-/Terraform-/Cognito- oder Consent-Vertragsänderung, kein Merge, kein Deployment.
+- Reproduziert (rot, Beleg-Screenshot `docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-header-mini-menu.png`): (1) Nach dem Scrollen nach unten lag das Mini-Hamburger außerhalb des Viewports (gemessen `top=-52px`); Ursache: das Element hing trotz `position: fixed` am containing block der Navbar-Eltern (`backdrop-filter` auf `.nav-inner`/`.navbar`) — isoliert nachgewiesen mit `top=-71px` bei `position:fixed; top:10px`. (2) Kein globales `scroll-padding-top` (computiert `auto`): nur sechsEinzel-Regeln (76/86/20/24px) decken einige Ziele ab; seitenweite `scrollIntoView`-Ziele ohne eigene Regel (z. B. `ApplicationsSection`, Sprungziele aus PR #92) landen unter dem 74px hohen sticky Header.
+- Korrektur: (a) Burger als **einen** Portal-Knoten nach `document.body` gerendert (Zustandsklasse `--tucked` statt Knotenwechsel — ein Knotentausch während des Klicks hatte den Klick reproduzierbar verschluckt; Zugriff über Playwright-Real-Klick verifiziert: Dialog öffnet sich aus dem Scrollzustand heraus); (b) `--navbar-height` zusätzlich auf `documentElement` + neue globale Regel `html { scroll-padding-top: calc(var(--navbar-height, 74px) + 8px) }`; (c) die drei seitenweiten `scroll-margin-top`-Regeln entfernt (konsolidiert, keine Doppel-Offsets; Dialog-innere Regeln 20/24px bleiben); (d) Header verliert im ausgeblendeten Zustand `will-change`/`backdrop-filter` (kein Layer-Hint nötig, Mini-Menü hat eigenen Blur).
+- Tests: neuer Audit-E2E `npm run test:e2e:mobile-responsive-01` (Port 5270) mit Szenarien `JM-24-mini-menu` (Viewport + echtes Menü öffnen ohne Aufwärtsscrollen), `JM-24-scroll-padding`, `JM-24-anchor` (Regressionsanker), `JM-25-menu-guard` — nach dem Fix alle grün; `npx tsc -b` PASS; `before-header-mini-menu.png` als Vorher-Beleg, Nachher-Beleg im Gruppenreport.
+- Abhängigkeiten: betrifft Sprungziele aus PR #92 (`#privacy-consent`, `#account-erasure`) vorbeugend; G01/G03-PRs unverändert.
+- Bericht: `docs/reports/JM-MOBILE-RESPONSIVE-01.md`.
+
 2026-11-29 · JM-SEC-CODEQL-MAIN-REMEDIATION-01 — 21 OFFENE MAIN-ALERTS AUFGEKLÄRT
 - Typ: CodeQL-Alert-Reconciliation, Kategorie-Migration, Security-/Quality-Nachweis, Doku
 - Status: **VERIFIED & MERGED** — 21/21 Main-Alerts `fixed`, 0 Dismissals, 0 offene Alerts; kontrolliert auf `origin/main`, kein manuelles Deployment

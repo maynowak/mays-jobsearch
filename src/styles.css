@@ -190,48 +190,20 @@ body {
   will-change: top;
 }
 
-/* Small hamburger button that appears when scrolled down */
-.navbar .hamburger-small {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: none;
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-  z-index: 45;
-}
-
-.navbar .hamburger-small::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 2px;
-  background: var(--text);
-}
-
-.navbar .hamburger-small:hover {
-  background: rgba(255, 255, 255, 0.9);
-}
-
 /* JM-NAV-SCROLL-UX-02: hidden state uses the dynamic navbar height so normal
    and glass variants slide fully out without a layout jump. */
 .navbar.scrolled {
   top: calc(0px - var(--navbar-height, 70px));
+  /* JM-MOBILE-RESPONSIVE-01: will-change/backdrop-filter machen den Header
+     zum containing block für position:fixed-Nachfolger — das Mini-Hamburger
+     würde dann mit dem ausgeblendeten Header außerhalb des Viewports liegen.
+     Im ausgeblendeten Zustand braucht der Header weder Blur noch Layer-Hinweis
+     (das Mini-Hamburger hat einen eigenen Blur). */
+  will-change: auto;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-.navbar.scrolled .hamburger-small {
-  display: block;
-}
 
 /* JM-NAV-SCROLL-UX-02: accessible floating back-to-top action. */
 .back-to-top {
@@ -1614,12 +1586,6 @@ body {
   .mobile-lang .lang-toggle button {
     min-height: 44px;
   }
-}
-
-#search-form,
-#matches,
-#alerts {
-  scroll-margin-top: 76px;
 }
 
 .hero {
@@ -12011,7 +11977,6 @@ body {
   gap: 14px;
   margin-bottom: 18px;
   padding: 14px 16px;
-  scroll-margin-top: 86px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
   border-radius: var(--radius-md);
   background:
@@ -12100,10 +12065,6 @@ body {
 .match-btn__icon {
   font-size: 1.05em;
   line-height: 1;
-}
-
-.results {
-  scroll-margin-top: 86px;
 }
 
 #matches-heading:focus-visible {
@@ -16761,4 +16722,41 @@ body {
   .applications-own-letter__head > button {
     width: 100%;
   }
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-24: globale Sprungmarken-Regel.
+   Der sticky Header (sticky top:0, Höhe als --navbar-height) überdeckt sonst
+   jedes Anker-/scrollIntoView-Ziel, das keine eigene scroll-margin-Regel hat.
+   scroll-padding gilt für Ankersprünge, scrollIntoView und Fokus-Scrolls des
+   Root-Scrollers; die dynamische Höhe liefert die Navbar (ResizeObserver).
+   ===================================================================== */
+html {
+  scroll-padding-top: calc(var(--navbar-height, 74px) + 8px);
+}
+
+/* JM-MOBILE-RESPONSIVE-01 / JM-24: Das Mini-Menü wandert im ausgeblendeten
+   Zustand per Portal nach document.body. position:fixed würde sonst wegen
+   backdrop-filter der Navbar-Eltern (enthaltend .nav-inner) am außerhalb
+   liegenden Header hängen — nachweislich top=-71px statt im Viewport. */
+.navbar-mini-menu {
+  position: fixed;
+  top: calc(var(--navbar-height, 74px) / 2);
+  right: max(12px, env(safe-area-inset-right));
+  transform: translateY(-50%);
+  z-index: 41;
+}
+
+/* Header ausgeblendet: Mini-Menü rückt nach oben und bekommt eine eigene,
+   über Inhalt lesbare Fläche. */
+.navbar-mini-menu--tucked {
+  top: max(10px, env(safe-area-inset-top));
+  transform: none;
+}
+
+.navbar-mini-menu--tucked .burger {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius);
 }
