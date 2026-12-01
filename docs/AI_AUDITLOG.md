@@ -1,3 +1,12 @@
+2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-29 + JM-40 — RESPONSIVE-MATRIX UND BENÜTZERFÜHRUNG (PRÜFUNG)
+- Typ: G04 Responsive/UX, Breakpoint-Matrix, i18n-/Touch-Prüfung, DE/EN; **keine Produktcode-Änderung**
+- Status: **PASS** (beide Teilaufgaben; JM-29 ohne reproduzierbaren Fehler, JM-40 ohne reproduzierbaren Fehler — ein Teilerzeugnis in JM-30 behoben)
+- Branch: `feature/jm-responsive-ux-01`; Basis `origin/main` `9c5b3b8`; kein Merge, kein Deployment.
+- JM-29 (Responsive): im Audit-E2E `npm run test:e2e:mobile-responsive-01` prüfen 40 Breakpoint-/Routen-Kombinationen **320/360/390/430/768/1024/1440/1920 px** horizontalen Overflow auf Landing, `/search`, `/profil`, Auth- und Rechtsrouten — **0 Befunde** (`JM-29-responsive`, Detail „40 Kombinationen ohne horizontalen Overflow"). Unabhängige Bestätigung: `npm run test:e2e:mobile-visual` (82 Screenshots, `failures: 0`) und `npm run test:e2e:search-results` PASS. Kein reproduzierter Defekt → kein Fix, Status PASS (Prüfung dokumentiert).
+- JM-40 (Benutzerführung): `JM-40-ux` grün — keine rohen i18n-Schlüssel im Gerenderten, alle sichtbaren Buttons auf Mobil ≥40px, DE- und EN-Pfadbasis geprüft. Einziger reproduzierter Teiler (Demo-Banner-Buttons 15/21px < 44px) war in **JM-30** reproduziert und in Commit `0b216e5` behoben (jetzt 44/44px, Beleg `after-demo-banner-touch.png`). Kein weiterer reproduzierter Defekt → Status PASS.
+- Tests: Audit-E2E 15/15 grün (Chromium und Firefox); `npm run test` 2197 grün; `npm run build` PASS. Simulierte Browserprüfung — keine echte Geräteabnahme; WebKit/iOS in dieser Umgebung nicht startbar (`libavif16`, sudo gesperrt).
+- Bericht: `docs/reports/JM-MOBILE-RESPONSIVE-01.md` (Abschnitte 2 und 4).
+
 2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-25 — „NACH OBEN"-BUTTON (GRÖSSE, DIALOG-/MENÜ-SCHUTZ)
 - Typ: G04 Responsive/UX, Back-to-Top, Touch-Flächen, Dialog-/Overlay-Schutz, DE/EN unverändert
 - Status: **PASS**

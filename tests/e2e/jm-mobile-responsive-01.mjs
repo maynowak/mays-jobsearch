@@ -707,7 +707,13 @@ const vite = startVite();
 let browser;
 try {
   await waitForServer();
-  browser = await playwright.chromium.launch({ headless: true });
+  // Browser-Matrix: PW_BROWSER=chromium|firefox|webkit (Standard chromium).
+  const browserName = (process.env.PW_BROWSER || "chromium").toLowerCase();
+  if (!["chromium", "firefox", "webkit"].includes(browserName)) {
+    throw new Error(`Unbekannter PW_BROWSER: ${browserName}`);
+  }
+  browser = await playwright[browserName].launch({ headless: true });
+  console.log(`[browser] ${browserName}`);
   await scenarioHeaderReachability(browser);
   await scenarioAnchorUnderHeader(browser);
   await scenarioBackToTopOverlap(browser);

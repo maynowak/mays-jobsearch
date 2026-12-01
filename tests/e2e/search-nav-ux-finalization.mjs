@@ -73,10 +73,20 @@ async function preparePage(browser, viewport) {
   });
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.pathname.startsWith("/api/")) apiRequests.push(url.pathname);
+    // G04/JM-MOBILE-RESPONSIVE-01: /api/_lib/* ist ein statischer App-Modul-
+    // Import (htmlText.mjs), kein API-Aufruf — nicht als unerwartet werten.
+    if (url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/_lib/")) {
+      apiRequests.push(url.pathname);
+    }
   });
   await page.route("**/api/**", (route) => {
     const path = new URL(route.request().url()).pathname;
+      // G04/JM-MOBILE-RESPONSIVE-01: App-Import /api/_lib/htmlText.mjs
+      // (src/lib/jobMeta.ts u. a.) nicht von der API-Mock abfangen —
+      // sonst rendert die Seite leer (404 im Modul-Graph).
+      if (new URL(route.request().url()).pathname.startsWith("/api/_lib/")) {
+        return route.continue();
+      }
     if (path === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
     }
