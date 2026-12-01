@@ -129,15 +129,35 @@ beforeAll(async () => {
   // JM-43/JM-MAINTENANCE-01: Kaltes Image-Pull aus dem Readiness-Fenster nehmen
   // (histories Docker-Race: der erste Lauf zog redis:7-alpine, die 5-s-PING-
   // Schleife verstrich still, danach scheiterten Assertions ohne Ursache).
+  // Harte Grenzen auf die externen docker-Aufrufe: unter Volllast der
+  // Vollsuite hing der ungebundenen `image inspect`-Aufruf und ließ den
+  // gesamten 60s-Hook timeouten (reproduziert). Die Vorbereitung ist eine
+  // Optimierung, kein Gate — scheitert sie, entscheidet das Readiness-Fenster
+  // laut mit Diagnose (unten), ohne den Hook zu blockieren.
+  // Zweite Iteration (JM-43, parallel reproduziert): die erste Version band
+  // im Contingion-Fall 15s+30s = 45s des 60s-Hook-Budgets und timeoutete
+  // trotzdem. Jetzt: kurze lokale Prüfung; bei Zeitüberschreitung wird die
+  // Vorbereitung ÜBERSPRUNGEN (ausgelasteter Daemon — ein Pull rettet den
+  // Hook nicht und würde selbst hängen), das Readiness-Fenster entscheidet
+  // laut. Jeder externe docker-CLI-Aufruf hat eine harte Grenze.
+  let imagePresent = false;
   try {
-    await exec("docker", ["image", "inspect", "redis:7-alpine"]);
+    await exec("docker", ["image", "inspect", "redis:7-alpine"], { timeout: 5000 });
+    imagePresent = true;
   } catch {
-    await exec("docker", ["pull", "redis:7-alpine"]);
+    /* fehlt oder Daemon ausgelastet — siehe unten */
+  }
+  if (!imagePresent) {
+    try {
+      await exec("docker", ["pull", "redis:7-alpine"], { timeout: 20000 });
+    } catch {
+      /* Readiness unten liefert die Klardiagnose */
+    }
   }
   await exec("docker", [
     "run", "--rm", "-d", "--name", container, "-p", "127.0.0.1::6379", "redis:7-alpine",
-  ]);
-  const { stdout } = await exec("docker", ["port", container, "6379"]);
+  ], { timeout: 15000 });
+  const { stdout } = await exec("docker", ["port", container, "6379"], { timeout: 10000 });
   const match = /:(\d+)\s*$/.exec(stdout.trim());
   redisPort = Number(match?.[1]);
   let ready = false;
@@ -155,7 +175,7 @@ beforeAll(async () => {
   if (!ready) {
     // Statt still weiterzulaufen (Flackern mit fremder Symptomsignatur):
     // Setup-Fehler mit Diagnose, damit die Ursache eindeutig bleibt.
-    const { stdout: logs } = await exec("docker", ["logs", container]).catch(() => ({ stdout: "" }));
+    const { stdout: logs } = await exec("docker", ["logs", container], { timeout: 5000 }).catch(() => ({ stdout: "" }));
     throw new Error(
       `redis container ${container} nicht innerhalb des Readiness-Fensters bereit ` +
         `(port=${redisPort}): ${String(logs).slice(-400)}`
@@ -212,7 +232,7 @@ afterAll(async () => {
   if (realFetch) globalThis.fetch = realFetch;
   if (server) await new Promise((resolve) => server.close(resolve));
   try {
-    await exec("docker", ["rm", "-f", container]);
+    await exec("docker", ["rm", "-f", container], { timeout: 10000 });
   } catch {
     /* removed */
   }
