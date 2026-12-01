@@ -124,6 +124,11 @@ function verify({ body, pr, root }) {
       findings.push(`conflicting values for ${field.label}: ${entries.map((value) => JSON.stringify(value)).join(" vs ")}`);
       continue;
     }
+    // REL-F16: a present but empty field is not a valid classification.
+    if (entries[0].trim() === "") {
+      findings.push(`empty classification field: ${field.label}`);
+      continue;
+    }
     resolved[field.key] = entries[0].trim();
   }
 

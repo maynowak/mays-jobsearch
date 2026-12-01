@@ -81,6 +81,25 @@ describe("PR classification — valid inputs", () => {
   });
 });
 
+describe("REL-F16 — empty mandatory fields block", () => {
+  it.each([
+    ["release impact", "- Release impact: PATCH"],
+    ["task id", "- Task ID: JM-REL-01H"],
+    ["report reference", "- Report reference: docs/reports/TASK-REPORT.md"],
+    ["changelog requirement", "- Changelog requirement: required"],
+    ["test evidence", "- Test evidence: npx vitest run tests/release-management"],
+    ["release approval status", "- Release approval status: pending"],
+  ])("blocks an empty %s", (label, line) => {
+    const created = withBody({});
+    const emptyValue = body().replace(line, `${line.split(":")[0]}:   `);
+    writeFileSync(join(created.root, "pr-body.md"), emptyValue, "utf8");
+    const result = runPr(created, [...bodyArg(created), "--pr", "42"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain(`empty classification field: ${label}`);
+    expect(result.stdout).not.toContain("PR classification: PASS");
+  });
+});
+
 describe("PR classification — classifications must block", () => {
   it.each([
     [{ "Task ID": null }, "missing classification field: task id"],
