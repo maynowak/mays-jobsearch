@@ -65,4 +65,6 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-REL-01F (changelog reconciliation and final review); registered at creation.",
   "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md":
     "Added by the consolidated 01E-QA/01F closure (end-state verification report); registered at creation.",
+  "docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md":
+    "Added by JM-REL-01G (release policy and version automation); registered at creation.",
 });
