@@ -16828,3 +16828,34 @@ html:has(.demo-banner) {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-25: „Nach oben"-Button.
+   Reproduziert (rot): bei 390px nahm die Label-Pille 116×44px der
+   unteren Ecke ein; bei offenem CV-Workflow-Dialog und scrollY>480
+   stand der Button weiterhin hinter dem Overlay im Weg (Zähler 1).
+   ===================================================================== */
+
+/* Kompakte Icon-Fläche auf Smartphones: 44×44 (min-width/min-height der
+   Basisklasse), Beschriftung bleibt über aria-label für AT erhalten. */
+@media (max-width: 430px) {
+  .back-to-top {
+    gap: 0;
+    padding: 10px;
+  }
+
+  .back-to-top span:not([aria-hidden="true"]) {
+    display: none;
+  }
+}
+
+/* Bei offenen Dialogen/Overlays ausblenden: der Button liegt hinter dem
+   Overlay (z 30 < 70) und würde sonst dort durchscheinen, wo Nutzer:innen
+   gerade mit Dialog-Inhalt interagieren. Menü-/Overlay-Fall ist zusätzlich
+   über den JS-Zustand der Navbar abgesichert. */
+body:has(.cv-workflow-overlay) .back-to-top,
+body:has(.cv-import-modal) .back-to-top,
+body:has(.modal-backdrop) .back-to-top,
+body:has(.mobile-overlay) .back-to-top {
+  display: none;
+}

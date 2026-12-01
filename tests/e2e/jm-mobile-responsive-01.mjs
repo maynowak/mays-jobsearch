@@ -144,6 +144,16 @@ async function capture(page, name, locator) {
   await page.screenshot({ path: resolve(evidenceDir, name), fullPage: false });
 }
 
+async function backToTopVisible(page) {
+  return page.evaluate(() => {
+    const b = document.querySelector(".back-to-top");
+    if (!b) return false;
+    const r = b.getBoundingClientRect();
+    const cs = getComputedStyle(b);
+    return cs.display !== "none" && cs.visibility !== "hidden" && r.width > 0 && r.height > 0;
+  });
+}
+
 async function overflowOf(page) {
   return page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth
@@ -417,6 +427,80 @@ async function scenarioResponsiveMatrix(browser) {
 }
 
 // ---------------------------------------------------------------------------
+// S4b — JM-25: kompakte Fläche ≤430px + Ausblendung bei offenem Dialog
+// ---------------------------------------------------------------------------
+async function scenarioBackToTopGuards(browser) {
+  const { context, page, consoleErrors } = await openPage(browser, { width: 390, height: 844 });
+  try {
+    // (1) Kompakte Fläche auf Smartphones: Ziel ≤48px breit, ≥44px hoch
+    //     (vorher Label-Pille mit ~116px Breite in der unteren Ecke).
+    await page.goto(`${base}/search`, { waitUntil: "networkidle" });
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.waitForTimeout(500);
+    const rect = await page.evaluate(() => {
+      const b = document.querySelector(".back-to-top");
+      if (!b) return null;
+      const r = b.getBoundingClientRect();
+      return { w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 0 && r.height > 0 };
+    });
+    if (!rect || !rect.visible) {
+      record("JM-25-compact", false, "back-to-top bei scrollY=1200 nicht sichtbar");
+    } else if (rect.w > 48 || rect.h < 44) {
+      await capture(page, "before-back-to-top-wide.png");
+      record(
+        "JM-25-compact",
+        false,
+        `Rückkehr-Button ${rect.w}×${rect.h}px (Ziel: ≤48 breit, ≥44 hoch)`
+      );
+    } else {
+      await capture(page, "after-back-to-top-compact.png");
+      record("JM-25-compact", true, `kompakte Fläche ${rect.w}×${rect.h}px`);
+    }
+
+    // (2) Offener Dialog (CV-Workflow über den Guest-Flow): der Button darf
+    //     nicht hinter dem Overlay stehen. Reihenfolge: erst der Scroll zeigt
+    //     ihn, dann öffnet der echte Dialog — ohne CSS-Guard bleibt er aus
+    //     dem State sichtbar und steht dort im Weg.
+    await page.goto(`${base}/search`, { waitUntil: "networkidle" });
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.waitForTimeout(500);
+    const visibleBefore = await backToTopVisible(page);
+    if (!visibleBefore) {
+      record("JM-25-dialog-guard", false, "Vorbedingung: back-to-top bei scrollY=1200 nicht sichtbar");
+    } else {
+      await page.getByRole("tab", { name: "Lebenslauf hochladen" }).click();
+      await page
+        .locator('input[type="file"]')
+        .setInputFiles(resolve(repoRoot, "tests/fixtures/cv/synthetic-cv.pdf"));
+      const overlayOpen = await page
+        .locator(".cv-workflow-overlay")
+        .waitFor({ timeout: 20000 })
+        .then(() => true)
+        .catch(() => false);
+      if (!overlayOpen) {
+        record("JM-25-dialog-guard", false, "CV-Workflow-Overlay öffnete sich nach Dateiauswahl nicht");
+      } else {
+        await page.evaluate(() => window.scrollTo(0, 1200));
+        await page.waitForTimeout(500);
+        const visibleAfter = await backToTopVisible(page);
+        if (visibleAfter) {
+          await capture(page, "before-back-to-top-behind-dialog.png");
+          record("JM-25-dialog-guard", false, "back-to-top sichtbar, während der CV-Dialog offen ist");
+        } else {
+          await capture(page, "after-back-to-top-dialog-guard.png");
+          record("JM-25-dialog-guard", true, "back-to-top bei offenem Dialog ausgeblendet");
+        }
+      }
+    }
+    assertConsole(consoleErrors, "JM-25-guards");
+  } catch (error) {
+    record("JM-25-guards", false, String(error));
+  } finally {
+    await context.close();
+  }
+}
+
+// ---------------------------------------------------------------------------
 // S5 — JM-30: Demo-Modus (Banner, Exit, Reload, Schreibschutz)
 // ---------------------------------------------------------------------------
 async function scenarioDemoBanner(browser) {
@@ -627,6 +711,7 @@ try {
   await scenarioHeaderReachability(browser);
   await scenarioAnchorUnderHeader(browser);
   await scenarioBackToTopOverlap(browser);
+  await scenarioBackToTopGuards(browser);
   await scenarioBackToTopMenuGuard(browser);
   await scenarioDemoBanner(browser);
   await scenarioDemoReloadPersists(browser);
