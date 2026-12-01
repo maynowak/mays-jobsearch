@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1584,
-    "topLevelReports": 617,
+    "reportFilesTotal": 1585,
+    "topLevelReports": 618,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183968104
+    "bytes": 183976770
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 262,
+      "entries": 263,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-01",
-      "reportRefs": 300,
+      "reportRefs": 302,
       "prs": [
         2,
         4,
@@ -269,7 +269,6 @@
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PERSISTENT-PROFILES-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01-REPORT.md",
@@ -466,10 +465,10 @@
       "docs/reports/TOP-MENU-02-EXECUTION_LOG.md",
       "docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md"
     ],
-    "unreferencedCount": 319,
+    "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 634,
+      "tokens": 636,
       "verified": true,
       "numericRunOrDeploymentIds": 23,
       "uuidFragments": 21,
@@ -480,6 +479,10 @@
         {
           "token": "1e6dd34",
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
+        },
+        {
+          "token": "abc1234",
+          "context": "- Footer-Vertrag unverändert; hypothetisch verifiziert: `Version 9.9.9 · preview · feature/x · abc1234`."
         }
       ]
     }
@@ -529,8 +532,10 @@
     }
   },
   "validation": {
-    "status": "pass",
-    "regressions": [],
+    "status": "fail",
+    "regressions": [
+      "unresolved auditlog SHA token not in 01A baseline: abc1234 (- Footer-Vertrag unverändert; hypothetisch verifiziert: `Version 9.9.9 · preview · feature)"
+    ],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
@@ -550,13 +555,14 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md"
     ]
   },
   "linkCheck": {
-    "files": 703,
-    "links": 205,
-    "localLinks": 94,
+    "files": 705,
+    "links": 206,
+    "localLinks": 95,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -7653,8 +7659,10 @@
         70,
         68
       ],
-      "auditlogReferenced": false,
-      "auditlogEntries": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-RELEASE-MANAGEMENT-01G"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
@@ -7705,6 +7713,26 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-01 · JM-RELEASE-MANAGEMENT-01F"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md",
+      "bytes": 8666,
+      "contentHash": "64b178fd40c231cb",
+      "title": "JM-RELEASE-MANAGEMENT-01G — Execution Log (Release Policy & Version Automation)",
+      "category": "release",
+      "classification": "auto",
+      "status": "`READY FOR RELEASE AUTOMATION REVIEW`** — Policy, Version-Automation und Build-Metadata-",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "26c1fd7 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-RELEASE-MANAGEMENT-01G"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

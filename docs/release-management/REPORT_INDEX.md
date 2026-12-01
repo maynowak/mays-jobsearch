@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1584 |
-| Top-level reports (classified) | 617 |
+| Report files (docs/reports, recursive) | 1585 |
+| Top-level reports (classified) | 618 |
 | Nested reports | 1 |
 | Assets | 966 |
 | Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 183968104 |
+| Bytes | 183976770 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 228 |
 | feature | 119 |
 | privacy-ris | 53 |
-| release | 31 |
+| release | 32 |
 | security | 8 |
 | unclassified | 0 |
 | ux | 127 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 356 |
-| auto | 6 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 357 |
+| auto | 7 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 0 | |  |  |
 
@@ -47,13 +47,13 @@
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 319 | 317 | delta |
+| Unreferenced reports | 318 | 317 | delta |
 | Orphaned assets | 840 | 840 | unchanged |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
-| Unresolved SHA tokens | 1 | 2 | historical exception (listed below) |
+| Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
 | Auditlog PRs unverified | 0 | 0 | all verified |
-| Top-level reports | 617 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 618 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -63,6 +63,7 @@
 ### Unresolved SHA tokens (historical, 01A)
 
 - `1e6dd34` — `integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an
+- `abc1234` — - Footer-Vertrag unverändert; hypothetisch verifiziert: `Version 9.9.9 · preview · feature/x · abc1234`.
 
 ### Broken links by class
 
@@ -76,19 +77,21 @@
 
 ## Validation
 
-- Status: **PASS**
-- Regressions (must be empty): 0
+- Status: **FAIL**
+- Regressions (must be empty): 1
+  - unresolved auditlog SHA token not in 01A baseline: abc1234 (- Footer-Vertrag unverändert; hypothetisch verifiziert: `Version 9.9.9 · preview · feature)
 - Historical exceptions acknowledged: 7
 - Resolved since 01A baseline: 1
   - SHA token resolved since 01A: c3fe23a
 - Unclassified reports (need reliable evidence): 0
-- Accounted reports from release-management tasks: 6
+- Accounted reports from release-management tasks: 7
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md
+  - docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md
 
 ## Source files
 
