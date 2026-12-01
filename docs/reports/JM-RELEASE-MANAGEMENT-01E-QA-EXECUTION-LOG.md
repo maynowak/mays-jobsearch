@@ -136,9 +136,9 @@ Erwartungen abgeschwächt, um PASS zu erhalten.
 | Gate | Ergebnis |
 | --- | --- |
 | Fokussierte Suiten (6 Dateien) | **103/103 PASS** |
-| Vollsuite **nach** Änderung | **2239 PASS / 10 FAIL / 5 SKIP** (2254 Tests, 211 Dateien) |
-| Vollsuite **Basis** `9e90e53` (gestasht, gleiche Maschine) | 2177 PASS / 12 FAIL / 5 SKIP (2194 Tests, 209 Dateien) |
-| Verbleibende Fehlschläge | **8 Assertion-Fehler + 6 Suite-Fehler in 8 Komponentendateien** — per JSON-Reporter assertion-genau identisch zur Basis (`App.landing`, `AuthRoutes`, `CvBuilderWorkspacePage`, `CvBuilderAuthIsolation`, `ManualSearchProfiles.authRace` ×2, `ManualSearchProfiles.integration` ×7, `ProfileRoute`, `SearchLayout`); nicht durch diese Task verursacht |
+| Vollsuite **nach** Abschluss der Code-Commits | **2241 PASS / 8 FAIL / 5 SKIP** (2254 Tests, 211 Dateien; JSON: 8 Assertion- + 6 Suite-Fehler) |
+| Vollsuite **Basis** `9e90e53` (eigener Worktree, gleiche `node_modules`) | 2178 PASS / 11 FAIL / 5 SKIP (2194 Tests, 209 Dateien; 11 Assertion- + 6 Suite-Fehler) |
+| Verbleibende Fehlschläge | **8 Assertion-Fehler** in `ManualSearchProfiles.integration.test.tsx` (exakt dieselben Namen wie in der Basis) + **6 Suite-Ladefehler** in `App.landing`, `AuthRoutes`, `CvBuilderAuthIsolation`, `CvBuilderWorkspacePage`, `ProfileRoute`, `SearchLayout` — Datei-Set identisch zur Basis. JSON-Reporter-Diff: entfernt = 2 falsche Git-Tests + 1 Drift-Test, **neu = 0** |
 | TypeScript | `npx tsc -b` **PASS** |
 | Build | `npx vite build` **PASS** (nur vorbestehende Chunk-Size-Warnung) |
 | Index-Validierung | `validate-report-index.mjs` **PASS** (regressions 0, historical 7, unclassified 0) |
@@ -149,8 +149,8 @@ Erwartungen abgeschwächt, um PASS zu erhalten.
 | `git diff --check` | PASS |
 | Secret-Scan (geänderte Dateien) | clean |
 
-Netto: **+60 Tests**, **−2 Fehlschläge** (die zwei falschen Git-Tests) und der Index-Drift behoben;
-die verbleibenden Fehlschläge sind unverändert vorbestehend.
+Netto: **+60 Tests**, **−3 Fehlschläge** (zwei falsche Git-Tests + Index-Drift), **0 neue Fehlschläge**;
+die verbleibenden Fehlschläge sind unverändert vorbestehend (JSON-Reporter-Diff gegen `9e90e53`).
 
 ---
 
