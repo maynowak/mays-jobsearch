@@ -1,3 +1,14 @@
+2026-12-01 · JM-RELEASE-MANAGEMENT-01E-QA/01F — KONSOLIDIERTER ABSCHLUSS (JOBSEARCH)
+- Typ: Konsolidierung der beiden vorangegangenen Tasks, Endstand-Verifikation, Doku
+- Status: **READY FOR RELEASE MANAGEMENT REVIEW** — beide Tasks abgeschlossen und gepusht; kein Produktcode, keine Dependencies, kein Version-Bump, kein Tag/Merge/Deploy.
+- Endstand: `feature/jm-release-management-01` `e48f10e` (= `origin`, clean); Basis `9e90e53`.
+- Ergebnis 01E-QA: echte Validierung F01–F06 (Ordering, strikte SemVer, exakte Footer-Reihenfolge, beide `package-lock`-Felder, Changelog-Coverage mit evidenzbasierter Registry, Exit-2-CLI), eine gemeinsame Routine für beide CLIs, 103 fokussierte Tests.
+- Ergebnis 01F: drei Changelog-Einträge aus Merge-Evidenz (#85 `73c5f3b`, #70 `ee2ce6f`, #68 `b4157e5`); Coverage 10 PRs / 6 covered / 4 excepted / 0 unresolved; 7 Release-Einträge newest-first; keine Ausnahme für Produktänderungen.
+- Gates am Endstand: consistency PASS, readiness PASS, Index PASS (Drift 0, Regressionen 0, historical 7, unclassified 0), Reference-Integrity PASS, fokussiert 103/103, `tsc -b`/Build PASS, Vollsuite **2289 PASS / 0 FAIL / 5 SKIP** (2294).
+- Klassifikation: die früher gemeldeten 8 Testfehler (+6 Suiten-Ladefehler) sind ein Artefakt des Symlink-`node_modules` (Vite verweigert `pdfjs-dist`-Worker-`?url` außerhalb des Projekt-Roots); mit echter lokaler Installation 52/52 PASS, Basis `9e90e53` 2226/3/5, Endstand 2289/0/5 — kein Release-Blocker. Zusätzlich klassifiziert: vorbestehender Flake in `CvBuilderEditorPdf.test.tsx` (bereits in `JM-CV-MOBILE-UPLOAD-01.md` dokumentiert).
+- Offen außerhalb des Scopes: Live-Provider-Check 502 (PR #70), `cv-builder-workflow-02a`-Altlast, keine Live-/Production-Prüfung; die defekten 01E-Auditlog-Blöcke bleiben als Evidenz stehen.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md`.
+
 2026-12-01 · JM-RELEASE-MANAGEMENT-01F — CHANGELOG-RECONCILIATION & FINAL REVIEW
 - Typ: Changelog-Reconciliation, Abschlussprüfung, Doku
 - Status: **READY FOR RELEASE MANAGEMENT REVIEW** — alle Modul-Gates grün; kein Version-Bump, kein Tag, kein Main-Merge, kein Deployment, kein Produktcode, keine neuen Dependencies.
