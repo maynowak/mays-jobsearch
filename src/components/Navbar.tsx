@@ -86,7 +86,12 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
     const header = headerRef.current;
     if (!header) return;
     const updateHeight = () => {
-      header.style.setProperty("--navbar-height", `${header.offsetHeight}px`);
+      const height = `${header.offsetHeight}px`;
+      header.style.setProperty("--navbar-height", height);
+      // JM-MOBILE-RESPONSIVE-01: zusätzlich auf documentElement, damit die
+      // globale Sprungmarken-Regel (html { scroll-padding-top }) denselben
+      // dynamischen Wert nutzt wie der ausgeblendete Header-Zustand.
+      document.documentElement.style.setProperty("--navbar-height", height);
     };
     updateHeight();
     if (typeof ResizeObserver === "undefined") return;
@@ -273,6 +278,25 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
   // TOP-MENU-02: Glass-Look auf Suchmaske, Auth-Seiten und visuellen Hero-Routen
   const isGlass = glass || route === "matcher" || route === "register" || route === "login";
 
+  // JM-MOBILE-RESPONSIVE-01: ein Burger-Element, je nach Zustand entweder
+  // normal in der Navbar (sichtbar) oder per Portal im Viewport (ausgeblendet).
+  const burgerButton = isMobile ? (
+    <button
+      ref={burgerRef}
+      type="button"
+      className={`burger${isOpen ? " burger-open" : ""}`}
+      onClick={toggleMenu}
+      aria-expanded={isOpen}
+      aria-controls="mobile-navigation"
+      aria-haspopup="dialog"
+      aria-label={isOpen ? t("nav.menuClose") : t("nav.menuOpen")}
+    >
+      <span />
+      <span />
+      <span />
+    </button>
+  ) : null;
+
   return (
     <>
     <header
@@ -377,20 +401,21 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
 
         {isMobile && (
           <>
-            <button
-              ref={burgerRef}
-              type="button"
-              className={`burger${isOpen ? " burger-open" : ""} ${isHidden && !isOpen ? "hamburger-small" : ""}`}
-              onClick={toggleMenu}
-              aria-expanded={isOpen}
-              aria-controls="mobile-navigation"
-              aria-haspopup="dialog"
-              aria-label={isOpen ? t("nav.menuClose") : t("nav.menuOpen")}
-            >
-              <span />
-              <span />
-              <span />
-            </button>
+            {/* JM-MOBILE-RESPONSIVE-01 / JM-24: EIN Burger-Knoten, immer als
+                Portal im Viewport. Ein Umschalten zwischen Header- und
+                Portal-Knoten würde den Knoten während des Klicks ersetzen
+                (nachgewiesen: Klick ging verloren); position:fixed hängt
+                außerhalb am backdrop-filter-Elternteil der Navbar. */}
+            {createPortal(
+              <div
+                className={`navbar-mini-menu${
+                  isHidden && !isOpen ? " navbar-mini-menu--tucked" : ""
+                }`}
+              >
+                {burgerButton}
+              </div>,
+              document.body
+            )}
 
             {isOpen &&
               createPortal(
