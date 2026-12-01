@@ -80,6 +80,13 @@ async function preparePage(browser, viewport, authenticated) {
   });
   await page.route("**/api/**", async (route) => {
     const url = new URL(route.request().url());
+      // G04/JM-MOBILE-RESPONSIVE-01: App-Import /api/_lib/htmlText.mjs
+      // (src/lib/jobMeta.ts u. a.) darf nicht von der API-Mock
+      // abgefangen werden — sonst rendert die Seite leer (404 im
+      // Modul-Graph). Gleiches Muster wie jm-cv-mobile-upload-01 u. a.
+      if (new URL(route.request().url()).pathname.startsWith("/api/_lib/")) {
+        return route.continue();
+      }
     if (url.pathname === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
     }
