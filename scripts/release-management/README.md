@@ -26,6 +26,12 @@ node scripts/release-management/check-version-consistency.mjs
 
 # Release readiness dry-run (read-only; proposes, never approves a release)
 node scripts/release-management/check-release-readiness.mjs
+
+# Build-identity verification (read-only; optional hypothetical version)
+node scripts/release-management/check-build-metadata.mjs [--version X.Y.Z]
+
+# Release preparation (read-only dry run; --write is fixture-only)
+node scripts/release-management/prepare-release.mjs --release <id> --pr <N>:<IMPACT> [--pr ...]
 ```
 
 All validators accept `--root <dir>` so fixtures can be validated without touching the
@@ -42,11 +48,14 @@ repository (used by `tests/release-management/`).
 | `lib/changelog.mjs` | Strict SemVer, release-entry ordering, auditlog PR coverage detection, exception hygiene |
 | `lib/changelog-exceptions.mjs` | Explicit, evidence-backed changelog coverage exceptions |
 | `lib/release-consistency.mjs` | Single consistency routine shared by the 01D/01E CLIs + impact classification |
+| `lib/build-metadata.mjs` | Build-identity contract: `buildInfo.ts` static checks, dynamic `buildInfo()` run, identity rendering/parsing |
 | `build-report-index.mjs` | Index generator / drift detector (`--write` to persist) |
 | `validate-report-index.mjs` | Read-only validator with fail-closed exit codes |
 | `check-reference-integrity.mjs` | Read-only link/reference checker (historical store = `REPORT_INDEX.json`) |
 | `check-version-consistency.mjs` | Read-only version/changelog consistency validator |
 | `check-release-readiness.mjs` | Read-only readiness gate (PASS only without blocking findings) |
+| `check-build-metadata.mjs` | Read-only build-metadata verifier (version source, lock, footer, buildInfo, hypothetical release) |
+| `prepare-release.mjs` | Release preparation (dry run; deterministic next version, proposals, traceability, idempotency) |
 
 ## Consistency rules (01D/01E)
 
@@ -60,6 +69,11 @@ repository (used by `tests/release-management/`).
   changelog (`#N`) or an explicit exception in `lib/changelog-exceptions.mjs`. Unresolved
   coverage is an actionable finding, never silently accepted.
 - Malformed input (missing/unreadable file, invalid JSON, unknown argument) exits `2`.
+- Pending changes without an explicit impact classification are `UNCLASSIFIED` and **block** the
+  readiness gate — never silently `NONE`.
+- Release preparation follows the policy in [`docs/release-management/RELEASES.md`](../../docs/release-management/RELEASES.md):
+  explicit PR impacts, highest-impact aggregation, forward-only dates, duplicate/concurrent-candidate
+  protection, and separate approval/execution gates (`--write` is fixture-only and refuses git checkouts).
 
 Exit codes: `0` pass/in-sync · `1` findings/drift · `2` malformed input (fail-closed).
 

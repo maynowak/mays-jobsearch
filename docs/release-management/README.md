@@ -97,6 +97,27 @@ Geprüfte Regeln (eine Implementierung in `lib/release-consistency.mjs`, von bei
 - Release-Impact wird nur aus **ausstehenden** `Unreleased`-Abschnitten **oberhalb** des neuesten
   Release-Eintrags abgeleitet (Heuristik, informativ); der Vorschlag ist nie eine Freigabe.
 
+## Release-Policy und Version-Automation (01G)
+
+Verbindlich: [`RELEASES.md`](RELEASES.md) — Impact-Klassen (`NONE`, `PATCH`, `MINOR`, `MAJOR`,
+`UNCLASSIFIED`), explizite PR-Klassifikation, höchste Wirkung gewinnt, Changelog-/Report-Traceability,
+`package.json` als einzige Versionsquelle, beide Lockfile-Felder synchron, forward-only Tags,
+keine rückwirkenden Versionszuordnungen, getrennte Freigabe-/Ausführungs-Gates.
+
+```bash
+# Vorbereitung (read-only): explizite PR-Impacts, deterministische nächste Version,
+# Vorschläge für package.json/package-lock.json/Changelog, Trace + Duplikatschutz
+node scripts/release-management/prepare-release.mjs \
+  --release rel-2026-12-01 --pr 85:PATCH --pr 70:PATCH --date 2026-12-01
+
+# Build-Identität (inkl. hypothetischem Release)
+node scripts/release-management/check-build-metadata.mjs --version 2.2.1 --env preview \
+  --branch feature/jm-release-management-01 --sha abc1234
+```
+
+`--write` ist ausschließlich für isolierte Fixtures zugelassen und verweigert Git-Checkouts
+(Exit 2). Freigabe und Ausführung bleiben menschliche Gates.
+
 ## Tests
 
 `tests/release-management/` (vitest, läuft mit `npm test`):
