@@ -53,7 +53,7 @@ Relevante Regressionen je Schritt: s. Abschnitt „Funktions- und Testmatrix".
 | Schritt | Quelle | Merge | Konflikte | Fokussierte Tests | Status |
 |---|---|---|---|---|---|
 | C1 | PR #89 `417ca27` | Merge-C1 | keine | `tsc` PASS · Unit 142/142 (cvFileRead, pdf, CvBuilderImportDialog/-Navigator, App) · E2E `cv-mobile-upload-02` (0 Failures) · `guest-cv` grün | ✅ |
-| C2 | PR #90 `5fed573` | laufend | | | ⏳ |
+| C2 | PR #90 `5fed573` | `bc92abf` | **nur** `docs/AI_AUDITLOG.md` (Verein aller Einträge) | `tsc` PASS · Unit **162/162** (profileStatus, ProfileStatusOverview, DashboardV2, App, i18n) · E2E `profile-loading-ux-01` grün · `profile-storage-consent` grün | ✅ |
 | C3 | PR #91 `96e5c8d` | | | | ⏳ |
 | C4 | PR #92 `971830e` | | | | ⏳ |
 | C5 | PR #93 `02e5166` | | | | ⏳ |
