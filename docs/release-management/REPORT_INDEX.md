@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1583 |
-| Top-level reports (classified) | 616 |
+| Report files (docs/reports, recursive) | 1584 |
+| Top-level reports (classified) | 617 |
 | Nested reports | 1 |
 | Assets | 966 |
 | Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 183957368 |
+| Bytes | 183968104 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 228 |
 | feature | 119 |
 | privacy-ris | 53 |
-| release | 30 |
+| release | 31 |
 | security | 8 |
 | unclassified | 0 |
 | ux | 127 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 355 |
-| auto | 5 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 356 |
+| auto | 6 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 0 | |  |  |
 
@@ -47,13 +47,13 @@
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 318 | 317 | delta |
+| Unreferenced reports | 319 | 317 | delta |
 | Orphaned assets | 840 | 840 | unchanged |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 1 | 2 | historical exception (listed below) |
 | Auditlog PRs unverified | 0 | 0 | all verified |
-| Top-level reports | 616 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 617 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -82,10 +82,11 @@
 - Resolved since 01A baseline: 1
   - SHA token resolved since 01A: c3fe23a
 - Unclassified reports (need reliable evidence): 0
-- Accounted reports from release-management tasks: 5
+- Accounted reports from release-management tasks: 6
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
+  - docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md
 

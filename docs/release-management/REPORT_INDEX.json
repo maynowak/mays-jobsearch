@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1583,
-    "topLevelReports": 616,
+    "reportFilesTotal": 1584,
+    "topLevelReports": 617,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183957368
+    "bytes": 183968104
   },
   "reconciliation": {
     "auditlog": {
@@ -269,6 +269,7 @@
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PERSISTENT-PROFILES-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01-REPORT.md",
@@ -465,10 +466,10 @@
       "docs/reports/TOP-MENU-02-EXECUTION_LOG.md",
       "docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md"
     ],
-    "unreferencedCount": 318,
+    "unreferencedCount": 319,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 633,
+      "tokens": 634,
       "verified": true,
       "numericRunOrDeploymentIds": 23,
       "uuidFragments": 21,
@@ -547,14 +548,15 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md"
     ]
   },
   "linkCheck": {
-    "files": 702,
-    "links": 203,
-    "localLinks": 92,
+    "files": 703,
+    "links": 205,
+    "localLinks": 94,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -7629,6 +7631,28 @@
       "era": "auditlog-era",
       "lastCommit": "47d6b39 2026-11-30",
       "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md",
+      "bytes": 10736,
+      "contentHash": "e86a82b65fc44e98",
+      "title": "JM-RELEASE-MANAGEMENT-01E-QA / 01F — Konsolidierter Abschlussbericht",
+      "category": "release",
+      "classification": "auto",
+      "status": "`READY FOR RELEASE MANAGEMENT REVIEW`** — beide jobsearch-Prompts (01E-QA: Reconcile & Harden;",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "179f30d 2026-12-01",
+      "prs": [
+        85,
+        70,
+        68
+      ],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 0,
