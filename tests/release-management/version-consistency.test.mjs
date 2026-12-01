@@ -5,7 +5,14 @@
 // with exit code 1 and a precise message) plus a positive control (valid
 // fixture must pass). Malformed input must fail closed with exit code 2.
 import { afterEach, describe, expect, it } from "vitest";
-import { createFixture, defaultPackageLock, footerSource, DEFAULT_AUDITLOG } from "./fixture-root.mjs";
+import {
+  createFixture,
+  defaultPackageLock,
+  footerSource,
+  DEFAULT_AUDITLOG,
+  FIXTURE_VERSION,
+  FIXTURE_NEXT_PATCH,
+} from "./fixture-root.mjs";
 import {
   parseReleaseEntries,
   checkReleaseOrdering,
@@ -99,7 +106,7 @@ describe("REL-F01 — changelog ordering is validated, not assumed", () => {
 });
 
 describe("REL-F02 — strict SemVer validation", () => {
-  it.each(["2.2", "v2.2.0", "02.2.0", "2.2.0-beta.1", "2.2.0+build", ""])(
+  it.each(["1.0", "v1.0.0", "01.0.0", "1.0.0-beta.1", "1.0.0+build", ""])(
     "negative: package.json version %j is rejected",
     (version) => {
       const result = fixture({
@@ -114,7 +121,7 @@ describe("REL-F02 — strict SemVer validation", () => {
   it("positive: strict X.Y.Z passes", () => {
     const result = fixture().runVersionConsistency();
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("package.json version: 2.2.0 (strict SemVer)");
+    expect(result.stdout).toContain(`package.json version: ${FIXTURE_VERSION} (strict SemVer)`);
   });
 });
 
@@ -159,20 +166,20 @@ describe("REL-F03 — exact Footer field order version · env · branch · commi
 describe("REL-F04 — both package-lock version fields validated independently", () => {
   it("negative: only the root \"version\" drifting is reported", () => {
     const lock = defaultPackageLock();
-    lock.version = "2.2.1";
+    lock.version = FIXTURE_NEXT_PATCH;
     const result = fixture({ packageLock: lock }).runVersionConsistency();
     expect(result.status).toBe(1);
-    expect(result.stdout).toContain('package-lock.json "version" "2.2.1" does not match package.json "2.2.0"');
-    expect(result.stdout).not.toContain('packages[""].version "2.2.1"');
+    expect(result.stdout).toContain(`package-lock.json "version" "${FIXTURE_NEXT_PATCH}" does not match package.json "${FIXTURE_VERSION}"`);
+    expect(result.stdout).not.toContain(`packages[""].version "${FIXTURE_NEXT_PATCH}"`);
   });
 
   it("negative: only packages[\"\"].version drifting is reported", () => {
     const lock = defaultPackageLock();
-    lock.packages[""].version = "2.2.1";
+    lock.packages[""].version = FIXTURE_NEXT_PATCH;
     const result = fixture({ packageLock: lock }).runVersionConsistency();
     expect(result.status).toBe(1);
-    expect(result.stdout).toContain('package-lock.json packages[""].version "2.2.1" does not match package.json "2.2.0"');
-    expect(result.stdout).not.toContain('package-lock.json "version" "2.2.1"');
+    expect(result.stdout).toContain(`package-lock.json packages[""].version "${FIXTURE_NEXT_PATCH}" does not match package.json "${FIXTURE_VERSION}"`);
+    expect(result.stdout).not.toContain(`package-lock.json "version" "${FIXTURE_NEXT_PATCH}"`);
   });
 
   it("negative: a missing root \"version\" is reported", () => {
@@ -194,8 +201,8 @@ describe("REL-F04 — both package-lock version fields validated independently",
   it("positive: both fields equal package.json passes", () => {
     const result = fixture().runVersionConsistency();
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain('package-lock.json "version": 2.2.0');
-    expect(result.stdout).toContain('package-lock.json packages[""].version: 2.2.0');
+    expect(result.stdout).toContain(`package-lock.json "version": ${FIXTURE_VERSION}`);
+    expect(result.stdout).toContain(`package-lock.json packages[""].version: ${FIXTURE_VERSION}`);
   });
 });
 

@@ -86,7 +86,8 @@ describe("LEGAL-IMPRINT-01: Footer mit Legal-Links", () => {
 });
 
 describe("JM-REL-01E: exakte Build-Identität (Reihenfolge, SHA7)", () => {
-  const identity = { version: "2.2.0", env: "production", branch: "main", commitSha: "abc1234" };
+  const identity = { version: "1.2.3", env: "production", branch: "main", commitSha: "abc1234" };
+  const expected = `Version ${identity.version} · ${identity.env} · ${identity.branch} · ${identity.commitSha}`;
 
   it("rendert version · env · branch · commitSha in exakt dieser Reihenfolge", () => {
     render(
@@ -96,9 +97,7 @@ describe("JM-REL-01E: exakte Build-Identität (Reihenfolge, SHA7)", () => {
     );
 
     const paragraph = document.querySelector(".footer-version");
-    expect(paragraph?.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "Version 2.2.0 · production · main · abc1234"
-    );
+    expect(paragraph?.textContent?.replace(/\s+/g, " ").trim()).toBe(expected);
   });
 
   it("zeigt die kurze 7-Zeichen-SHA statt einer langen Build-SHA", () => {
@@ -119,9 +118,7 @@ describe("JM-REL-01E: exakte Build-Identität (Reihenfolge, SHA7)", () => {
       </LangProvider>
     );
 
-    expect(document.querySelector(".footer-version")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "Version 2.2.0 · production · main · abc1234"
-    );
+    expect(document.querySelector(".footer-version")?.textContent?.replace(/\s+/g, " ").trim()).toBe(expected);
   });
 
   it("behält die footer-version-Klasse (Darstellung unverändert)", () => {

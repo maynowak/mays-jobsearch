@@ -4,7 +4,13 @@
 // routine, rejects malformed input with exit code 2 and only classifies release
 // impact from pending "Unreleased" text above the newest release entry.
 import { afterEach, describe, expect, it } from "vitest";
-import { createFixture, defaultPackageLock, footerSource } from "./fixture-root.mjs";
+import {
+  createFixture,
+  defaultPackageLock,
+  footerSource,
+  FIXTURE_VERSION,
+  FIXTURE_NEXT_PATCH,
+} from "./fixture-root.mjs";
 
 const fixtures = [];
 function fixture(overrides) {
@@ -21,7 +27,7 @@ describe("release readiness — PASS requires zero blocking findings", () => {
     const result = fixture().runReleaseReadiness();
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("release readiness: PASS");
-    expect(result.stdout).toContain("current version: 2.2.0");
+    expect(result.stdout).toContain(`current version: ${FIXTURE_VERSION}`);
     expect(result.stdout).toContain("release impact: NONE");
     expect(result.stdout).toContain("proposal only, never an approved release");
   });
@@ -48,10 +54,10 @@ describe("release readiness — PASS requires zero blocking findings", () => {
 
   it("negative: lock drift blocks the gate", () => {
     const lock = defaultPackageLock();
-    lock.packages[""].version = "2.2.1";
+    lock.packages[""].version = FIXTURE_NEXT_PATCH;
     const result = fixture({ packageLock: lock }).runReleaseReadiness();
     expect(result.status).toBe(1);
-    expect(result.stdout).toContain('package-lock.json packages[""].version "2.2.1" does not match');
+    expect(result.stdout).toContain(`package-lock.json packages[""].version "${FIXTURE_NEXT_PATCH}" does not match`);
   });
 
   it("negative: footer field order blocks the gate", () => {
@@ -84,7 +90,7 @@ describe("release readiness — PASS requires zero blocking findings", () => {
 });
 
 describe("release readiness — impact classification is scoped and honest", () => {
-  it("classifies a pending Unreleased fix as PATCH and proposes 2.2.1", () => {
+  it("classifies a pending Unreleased fix as PATCH and proposes the next patch version", () => {
     const result = fixture({
       changelog: `# Changelog
 
@@ -99,7 +105,45 @@ Unreleased — pending
     }).runReleaseReadiness();
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("release impact: PATCH");
-    expect(result.stdout).toContain("proposed next version: 2.2.1");
+    expect(result.stdout).toContain(`proposed next version: ${FIXTURE_NEXT_PATCH}`);
+  });
+
+  it("unknown pending impact is UNCLASSIFIED and blocks (never silently NONE)", () => {
+    const result = fixture({
+      changelog: `# Changelog
+
+Unreleased — pending
+
+- internal refactor without a release-impact keyword
+
+2026-11-25 — Consolidation (PR #66)
+
+- Entry.
+`,
+    }).runReleaseReadiness();
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("release impact: UNCLASSIFIED");
+    expect(result.stdout).toContain("release impact UNCLASSIFIED — pending changes require an explicit PR classification");
+    expect(result.stdout).toContain("proposed next version: none (impact UNCLASSIFIED");
+    expect(result.stdout).not.toContain("release readiness: PASS");
+  });
+
+  it("a pending breaking-change statement classifies as MAJOR", () => {
+    const result = fixture({
+      changelog: `# Changelog
+
+Unreleased — pending
+
+- BREAKING CHANGE: API contract removed
+
+2026-11-25 — Consolidation (PR #66)
+
+- Entry.
+`,
+    }).runReleaseReadiness();
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("release impact: MAJOR");
+    expect(result.stdout).toContain("proposed next version: 2.0.0");
   });
 
   it("ignores historical Unreleased sections below the release block", () => {

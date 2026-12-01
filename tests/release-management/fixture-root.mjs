@@ -55,11 +55,16 @@ export function footerSource({
 `;
 }
 
-export function defaultPackageJson(version = "2.2.0") {
+// Symbolic fixture version: reusable suites must never pin the repository's
+// real version (REL-F13).
+export const FIXTURE_VERSION = "1.0.0";
+export const FIXTURE_NEXT_PATCH = "1.0.1";
+
+export function defaultPackageJson(version = FIXTURE_VERSION) {
   return { name: "fixture", private: true, version };
 }
 
-export function defaultPackageLock(version = "2.2.0") {
+export function defaultPackageLock(version = FIXTURE_VERSION) {
   return {
     name: "fixture",
     version,

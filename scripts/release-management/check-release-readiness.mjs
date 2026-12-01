@@ -31,6 +31,7 @@ Release readiness dry-run (read-only):
   - Footer build identity order (version · env · branch · commitSha)
   - changelog ordering and auditlog PR coverage (with explicit exceptions)
   - report index presence
+  - release impact classification; UNCLASSIFIED blocks (never silently NONE)
 
 Options:
   --root <dir>  Repository root (default: repository containing this script; for tests).
@@ -78,9 +79,14 @@ function main() {
   const lines = [];
   lines.push(`current version: ${pkgVersion}`);
   lines.push(`release impact: ${impact.category} — ${impact.reason}`);
+  const noProposalReason = !parseSemver(pkgVersion)
+    ? "current version is not strict SemVer"
+    : impact.category === "UNCLASSIFIED"
+      ? "impact UNCLASSIFIED — explicit classification required"
+      : "no proposal";
   lines.push(
     proposedNext === null
-      ? "proposed next version: none (current version is not strict SemVer)"
+      ? `proposed next version: none (${noProposalReason})`
       : `proposed next version: ${proposedNext} (proposal only, never an approved release)`
   );
   lines.push(`report index: ${reportIndexExists ? `${REPORT_INDEX_REL} present` : `${REPORT_INDEX_REL} MISSING`}`);
@@ -88,6 +94,12 @@ function main() {
 
   const blocking = [...findings];
   if (!reportIndexExists) blocking.push(`report index missing: ${REPORT_INDEX_REL}`);
+  // REL-F14: an unknown pending impact must block, never degrade to NONE.
+  if (impact.category === "UNCLASSIFIED") {
+    blocking.push(
+      "release impact UNCLASSIFIED — pending changes require an explicit PR classification (see docs/release-management/RELEASES.md)"
+    );
+  }
 
   if (blocking.length === 0) {
     console.log("release readiness: PASS");

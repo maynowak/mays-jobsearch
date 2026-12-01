@@ -8,7 +8,7 @@
 // Read-only: pure functions over text. No filesystem, no git, no network.
 
 // Strict SemVer: X.Y.Z only — no leading zeros, no "v" prefix, no pre-release
-// or build metadata. The project ships plain numeric versions (2.2.0); anything
+// or build metadata. The project ships plain numeric versions (X.Y.Z); anything
 // else is reported as a finding instead of being silently accepted.
 export const STRICT_SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 

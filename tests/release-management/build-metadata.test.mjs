@@ -5,7 +5,7 @@
 // No network, no filesystem mutation beyond a throw-away non-git directory.
 //
 // Verified:
-//   - package.json version is strict SemVer and still 2.2.0 (no bump)
+//   - package.json is the only version source (no pinned version in the tests)
 //   - both package-lock.json version fields match independently
 //   - Footer.tsx renders version · env · branch · commitSha in exactly this order
 //   - buildInfo() provides the four build-time defines, truncates the Git SHA to
@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { inspectFooter } from "../../scripts/release-management/lib/release-consistency.mjs";
+import { createFixture, FIXTURE_VERSION } from "./fixture-root.mjs";
 import { isValidSemver } from "../../scripts/release-management/lib/changelog.mjs";
 
 const ROOT = process.cwd();
@@ -58,8 +59,9 @@ describe("JM-REL-01E: version single source", () => {
     expect(isValidSemver(pkg.version)).toBe(true);
   });
 
-  it("version stays 2.2.0 (build metadata review, no bump)", () => {
-    expect(pkg.version).toBe("2.2.0");
+  it("buildInfo.ts does not duplicate the version (no second source)", () => {
+    const buildInfoSource = readFileSync(join(ROOT, "buildInfo.ts"), "utf8");
+    expect(buildInfoSource).not.toMatch(/\b\d+\.\d+\.\d+\b/);
   });
 
   it("package-lock.json root version equals package.json", () => {
@@ -140,6 +142,126 @@ describe("JM-REL-01E: buildInfo() Git identity", () => {
   it("emits JSON-stringified define values", () => {
     for (const value of Object.values(runBuildInfo())) {
       expect(() => JSON.parse(value)).not.toThrow();
+    }
+  });
+});
+
+// Minimal buildInfo.ts used by fixture roots for the CLI entry point tests.
+const FIXTURE_BUILD_INFO = `import { readFileSync } from "node:fs";
+export function buildInfo() {
+  const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+  const appVersion = String(pkg.version);
+  const appEnv = process.env.VERCEL_ENV ?? "development";
+  const vercelSha = process.env.VERCEL_GIT_COMMIT_SHA ?? null;
+  const vercelRef = process.env.VERCEL_GIT_COMMIT_REF ?? null;
+  const commitSha = (vercelSha ?? "dev").slice(0, 7);
+  const branch = vercelRef ?? "dev";
+  return {
+    __APP_VERSION__: JSON.stringify(appVersion),
+    __APP_ENV__: JSON.stringify(appEnv),
+    __APP_COMMIT_SHA__: JSON.stringify(commitSha),
+    __APP_BRANCH__: JSON.stringify(branch),
+  };
+}`;
+
+describe("JM-REL-01G: reusable build-metadata CLI entry point (REL-F15)", () => {
+  const CLI = join(ROOT, "scripts", "release-management", "check-build-metadata.mjs");
+  const runCli = (created, args = []) => created.run("check-build-metadata.mjs", ["--root", created.root, ...args]);
+
+  it("verifies the real repository including the dynamic buildInfo() run", () => {
+    const result = spawnSync(process.execPath, [CLI], { cwd: ROOT, encoding: "utf8" });
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain("build metadata: PASS");
+    expect(result.stdout).toContain("Footer.tsx: order version · env · branch · commitSha");
+    expect(result.stdout).toContain("dynamic buildInfo()");
+  });
+
+  it("renders a hypothetical release against the actual contract", () => {
+    const result = spawnSync(
+      process.execPath,
+      [CLI, "--version", "9.9.9", "--env", "preview", "--branch", "feature/x", "--sha", "abc1234"],
+      { cwd: ROOT, encoding: "utf8" }
+    );
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain('hypothetical footer: "Version 9.9.9 · preview · feature/x · abc1234"');
+  });
+
+  it("rejects a hypothetical version that is not strict SemVer", () => {
+    const result = spawnSync(process.execPath, [CLI, "--version", "9.9", "--env", "preview", "--branch", "x", "--sha", "abc1234"], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("is not strict SemVer");
+  });
+
+  it("fixture: verifies package, lock, footer and dynamic buildInfo", () => {
+    const created = createFixture({ files: { "buildInfo.ts": FIXTURE_BUILD_INFO } });
+    try {
+      const result = runCli(created);
+      expect(result.status, result.stdout + result.stderr).toBe(0);
+      expect(result.stdout).toContain(`package.json version: ${FIXTURE_VERSION}`);
+      expect(result.stdout).toContain("package-lock.json: both version fields synchronized");
+      expect(result.stdout).toContain(`dynamic buildInfo(): version ${FIXTURE_VERSION}`);
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("fixture: reports lock drift as finding", () => {
+    const created = createFixture({ files: { "package-lock.json": JSON.stringify({ name: "x", version: "9.9.9", packages: { "": { version: FIXTURE_VERSION } } }) } });
+    try {
+      const result = runCli(created);
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('package-lock.json "version" "9.9.9" does not match');
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("fixture: reports a broken footer order as finding", () => {
+    const created = createFixture({ footer: '<p className="footer-version">{t("footer.version")} {version} · {env} · {commitSha} · {branch}</p>' });
+    try {
+      const result = runCli(created);
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('footer field order is "version · env · commitSha · branch"');
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("fixture: detects a hardcoded version literal in buildInfo.ts", () => {
+    const created = createFixture({
+      files: { "buildInfo.ts": FIXTURE_BUILD_INFO.replace('String(pkg.version)', '"1.0.0"') },
+    });
+    try {
+      const result = runCli(created);
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain("hardcoded version literal found");
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("fixture: without buildInfo.ts the static/dynamic checks are skipped, not failed", () => {
+    const created = createFixture();
+    try {
+      const result = runCli(created);
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain("static/dynamic buildInfo checks skipped");
+    } finally {
+      created.cleanup();
+    }
+  });
+
+  it("unknown argument exits 2", () => {
+    const created = createFixture();
+    try {
+      const result = runCli(created, ["--bogus"]);
+      expect(result.status).toBe(2);
+      expect(result.stderr).toContain("unknown argument: --bogus");
+    } finally {
+      created.cleanup();
     }
   });
 });

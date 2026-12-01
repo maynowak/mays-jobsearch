@@ -106,7 +106,7 @@ export function collectConsistencyFindings(root, { exceptions = CHANGELOG_COVERA
   const pkgVersion = typeof pkg.version === "string" ? pkg.version : String(pkg.version);
   if (!isValidSemver(pkgVersion)) {
     findings.push(
-      `package.json version ${JSON.stringify(pkg.version)} is not strict SemVer (expected X.Y.Z, e.g. 2.2.0)`
+      `package.json version ${JSON.stringify(pkg.version)} is not strict SemVer (expected X.Y.Z)`
     );
   } else {
     info.push(`package.json version: ${pkgVersion} (strict SemVer)`);
@@ -197,9 +197,11 @@ export function collectConsistencyFindings(root, { exceptions = CHANGELOG_COVERA
 
 // Release impact is derived only from pending "Unreleased" sections that sit
 // above the newest dated release entry. Historical Unreleased sections in the
-// append-only appendix never influence the proposal. The classification is an
-// explicit heuristic over the pending text — it is informational, never an
-// approval and never a version bump.
+// append-only appendix never influence the proposal.
+//
+// REL-F14: pending changes that cannot be classified are reported as
+// UNCLASSIFIED — never silently as NONE. UNCLASSIFIED blocks the readiness gate
+// and yields no version proposal (policy: docs/release-management/RELEASES.md).
 export function classifyPendingImpact(changelog) {
   const entries = parseReleaseEntries(changelog);
   const firstReleaseLine = entries.length ? entries[0].line : Number.POSITIVE_INFINITY;
@@ -240,5 +242,5 @@ export function classifyPendingImpact(changelog) {
   if (/\bfix\b|hotfix|bugfix|fehlerbehebung/i.test(pending)) {
     return { category: "PATCH", reason: "pending text declares a fix", basisLines };
   }
-  return { category: "NONE", reason: "pending text carries no release-impact keyword", basisLines };
+  return { category: "UNCLASSIFIED", reason: "pending changes present but no explicit release-impact classification", basisLines };
 }
