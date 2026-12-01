@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1587,
-    "topLevelReports": 620,
+    "reportFilesTotal": 1588,
+    "topLevelReports": 621,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183996357
+    "bytes": 183999802
   },
   "reconciliation": {
     "auditlog": {
@@ -269,6 +269,7 @@
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PERSISTENT-PROFILES-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01-REPORT.md",
@@ -465,7 +466,7 @@
       "docs/reports/TOP-MENU-02-EXECUTION_LOG.md",
       "docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md"
     ],
-    "unreferencedCount": 318,
+    "unreferencedCount": 319,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 637,
@@ -559,7 +560,7 @@
     ]
   },
   "linkCheck": {
-    "files": 709,
+    "files": 710,
     "links": 213,
     "localLinks": 102,
     "broken": [
@@ -7773,6 +7774,24 @@
       "auditlogEntries": [
         "2026-12-01 · JM-RELEASE-MANAGEMENT-02"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md",
+      "bytes": 3445,
+      "contentHash": "1bc9b951dbdc89ca",
+      "title": "JM-RELEASE-MANAGEMENT-03A–03C — Execution Log (CI Gate, PR Template, Live CI Acceptance)",
+      "category": "release",
+      "classification": "auto",
+      "status": "`IN PROGRESS` → Ziel: `READY FOR CONTROLLED MERGE REVIEW`**",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "e424bef 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []

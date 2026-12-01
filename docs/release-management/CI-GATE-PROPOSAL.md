@@ -1,7 +1,10 @@
-# CI-Gate-Proposal — PR Release-Classification (NICHT AKTIV)
+# CI-Gate-Proposal — PR Release-Classification
 
-**Status: VORSCHLAG — nicht aktiviert.** Es wurden **keine** Dateien unter `.github/workflows/`
-angelegt oder geändert. Aktivierung erfordert eine separate, ausdrückliche Freigabe.
+**Status: INSTALLIERT als read-only Workflow (JM-REL-03A, 2026-12-01).**
+Datei: `.github/workflows/release-classification.yml` — exakt der unten dokumentierte Entwurf.
+**Nicht** aktiviert: Required-Check, Ruleset, Branch-Protection. Diese bleiben einer separaten
+Freigabe vorbehalten. Die Installation erfolgt auf dem Feature-Branch; für andere Branches greift
+das Gate erst nach einem Merge von `main` (bzw. wenn der Workflow dort vorhanden ist).
 
 ## Zweck
 
@@ -116,7 +119,15 @@ nicht den PR-Head:
 
 ## Was dieses Proposal **nicht** tut
 
-- Keine Workflow-Datei angelegt oder geändert.
 - Keine Rulesets, Required Checks oder Branch-Protection verändert.
 - Keine Secrets, keine Schreibrechte, keine automatischen Labels/Kommentare.
 - Keine Release-Ausführung (Bump/Tag/Deploy) — das bleibt ein menschliches Gate.
+
+## Installationsstand
+
+| Element | Status |
+| --- | --- |
+| Workflow `.github/workflows/release-classification.yml` | installiert (03A), read-only |
+| Default-PR-Template `.github/PULL_REQUEST_TEMPLATE.md` | installiert (03B) |
+| Required-Check / Ruleset / Branch-Protection | **nicht** aktiviert |
+| CI-Abnahme (positiv/negativ) | siehe `docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md` |

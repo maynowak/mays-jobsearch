@@ -39,11 +39,11 @@ Installiert: `.github/workflows/release-classification.yml` (Inhalt = freigegebe
 - `check-pr-classification.mjs --body-file --pr` (fehlende/konfliktäre Klassifikation blockiert)
 - `npm run release:verify` (Version, Metadaten, Readiness, Index, Referenzen)
 
-**Nicht** aktiviert: Required-Check, Ruleset, Branch-Protection.
+**Commit:** `28a0291`. **Nicht** aktiviert: Required-Check, Ruleset, Branch-Protection.
 
 ## 3. 03B — PR-Klassifikations-Template
 
-Installiert: `.github/PULL_REQUEST_TEMPLATE.md` — Summary + verbindlicher Klassifikationsblock
+Installiert: `.github/PULL_REQUEST_TEMPLATE.md` (**Commit** `e333016`) — Summary + verbindlicher Klassifikationsblock
 (`Release impact`, `Task ID`, `Report reference`, `Changelog requirement`, `Test evidence`,
 `Release approval status`), Default `UNCLASSIFIED` (erzwingt bewusste Wahl).
 
