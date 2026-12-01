@@ -51,7 +51,7 @@
 | Orphaned assets | 840 | 840 | unchanged |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
-| Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
+| Unresolved SHA tokens | 1 | 2 | historical exception (listed below) |
 | Auditlog PRs unverified | 0 | 0 | all verified |
 | Top-level reports | 618 | 611 | live count; baseline 611 is historical evidence only |
 
@@ -63,7 +63,6 @@
 ### Unresolved SHA tokens (historical, 01A)
 
 - `1e6dd34` — `integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an
-- `abc1234` — - Footer-Vertrag unverändert; hypothetisch verifiziert: `Version 9.9.9 · preview · feature/x · abc1234`.
 
 ### Broken links by class
 
@@ -77,9 +76,8 @@
 
 ## Validation
 
-- Status: **FAIL**
-- Regressions (must be empty): 1
-  - unresolved auditlog SHA token not in 01A baseline: abc1234 (- Footer-Vertrag unverändert; hypothetisch verifiziert: `Version 9.9.9 · preview · feature)
+- Status: **PASS**
+- Regressions (must be empty): 0
 - Historical exceptions acknowledged: 7
 - Resolved since 01A baseline: 1
   - SHA token resolved since 01A: c3fe23a

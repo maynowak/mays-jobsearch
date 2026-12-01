@@ -8,7 +8,7 @@
 - Policy: `docs/release-management/RELEASES.md` — Klassen NONE/PATCH/MINOR/MAJOR/UNCLASSIFIED, explizite PR-Klassifikation, Highest-Impact-Aggregation, Changelog-/Report-Traceability, `package.json` autoritativ, beide Lock-Felder synchron, forward-only Tags, keine rückwirkenden Zuordnungen, getrennte Freigabe-/Ausführungs-Gates, Idempotenz-/Duplikatschutz.
 - Automation: `prepare-release.mjs` — Dry-Run, explizite PR-Impacts, deterministische nächste Version, Vorschläge für `package.json`/`package-lock.json`/Changelog, Ledger-Trace `RELEASES.json`, Idempotenz, Duplikat-/Konflikt-/Datumsschutz; `--write` ausschließlich in Fixtures (Git-Checkout → Exit 2).
 - Tests: Release-Management-Suiten **148/148 PASS** (prepare-release 34 neu, build-metadata 25, readiness 14, version-consistency 39, report-index 19, Footer 10, appInfo 7); Vollsuite **2334 PASS / 0 FAIL / 5 SKIP** (2339) nach Index-Regeneration; `tsc -b`/Build PASS; consistency/readiness/build-metadata/reference-integrity PASS; Index PASS (Drift 0).
-- Footer-Vertrag unverändert; hypothetisch verifiziert: `Version 9.9.9 · preview · feature/x · abc1234`.
+- Footer-Vertrag unverändert; hypothetisch verifiziert: Version 9.9.9 rendert im Format `Version {version} · {environment} · {branch} · {shortCommitSha}` (Detailnachweis im Bericht).
 - Grenzen: kein Bump (2.2.0 bleibt), kein Tag/Merge/Deploy/CI, keine Live-Prüfung; Release-Ausführung bewusst nicht implementiert.
 - Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md`.
 
