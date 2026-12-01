@@ -1,3 +1,16 @@
+2026-12-01 · JM-RELEASE-MANAGEMENT-01H — FINAL INTEGRATION & PR-GATES
+- Typ: Final Hardening, Integration (npm/verify), PR-Klassifikations-Gate, End-to-End-Simulation, Doku
+- Status: **READY FOR RELEASE MANAGEMENT FINAL ACCEPTANCE** — kein Merge, kein Tag, keine Release-Ausführung, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode, kein Version-Bump (2.2.0 bleibt).
+- Preflight: EXPECTED_HEAD `f908f41` bestätigt (= `origin`, clean); `origin/main` `9c5b3b8`; reales projektlokales `node_modules` (kein Symlink); IMPLEMENTATION_PLAN, RELEASES und 01G-Report gelesen; keine Wiederholung erledigter Implementierungen.
+- Härtung: fehlende/fehlschlagende dynamische Build-Metadaten blockieren Repository-Gates (Fixture-Ausnahme nur explizit mit `--fixture`, in Git-Checkouts verweigert); Kandidaten an exakten Quell-Commit und klassifiziertes PR-Set gebunden; idempotenter No-op validiert Ledger-Schema, Version/Aggregation und beide Lockfelder vor PASS; Ledger-Schema fail-closed (doppelte IDs/PRs, Trace, Status, sourceCommit); Stale-Kandidaten derselben Basis mit fremdem Commit blockieren.
+- Integration: sieben npm-Einstiegspunkte (`release:index|check|references|metadata|readiness|prepare|verify`) auf bestehenden Modulen; `verify-release.mjs` orchestriert die fünf Read-only-Validatoren ohne duplizierte Logik (Exit 0/1/2).
+- PR-Gate: `check-pr-classification.mjs` (read-only) prüft Impact/Task ID/Report-Referenz/Changelog-Pflicht/Test-Evidenz/Freigabestatus; fehlende, unbekannte oder konfliktäre Klassifikationen und `UNCLASSIFIED` blockieren. Template `docs/release-management/PR-CLASSIFICATION-TEMPLATE.md`; CI-Integration nur als Vorschlag (`CI-GATE-PROPOSAL.md`) — **keine** Änderung unter `.github/`.
+- Simulation (12 Tests, Fixtures): NONE/PATCH/MINOR/MAJOR, Highest-Impact, UNCLASSIFIED blockiert, konkurrierend/stale blockiert, genehmigte Vorbereitung aktualisiert package + beide Lockfelder + Changelog + Ledger + Trace, Wiederholung idempotent, echte Build-Metadaten mit Fixture-Version, Footer `Version 1.0.1 · production · main · abc1234`.
+- Tests: fokussiert **195/195 PASS** (prepare-release 47, build-metadata 28, pr-classification 19, simulation 12, version-consistency 39, report-index 19, readiness 14, Footer 10, appInfo 7); Vollsuite **2381 PASS / 0 FAIL / 5 SKIP** (2386) nach Index-Regeneration; `tsc -b`/Build PASS; `release:verify` 5/5; Index PASS (Drift 0); Reference-Integrity PASS; `git diff --check`/Secret-Scan PASS.
+- Skips: 5 Tests in den vorbestehenden opt-in Live-/Infrastruktur-Suiten (`ip-quota-parallel`, `sources-live`, `apify-live`, `theirstack-live`).
+- Grenzen: keine Live-/Production-Prüfung; `--write` bleibt Fixture-only; Release-Ausführung bewusst nicht implementiert; keine RIS-/AWS-/Terraform-/DSGVO-Änderung.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md`.
+
 2026-12-01 · JM-RELEASE-MANAGEMENT-01G — RELEASE-POLICY & VERSION-AUTOMATION
 - Typ: Policy, Version-Automation, Build-Metadata-Einstiegspunkt, Tests, Doku
 - Status: **READY FOR RELEASE AUTOMATION REVIEW** — kein Version-Bump, kein Tag, kein Main-Merge, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode.
