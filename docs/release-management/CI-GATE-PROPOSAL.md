@@ -44,6 +44,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Validate the PR head, not the synthetic merge commit (see "Checkout-Semantik").
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
           # Complete history is required by the index/reference/SHA reconciliation.
           fetch-depth: 0
 
@@ -83,19 +85,25 @@ Zusätzlich (Akzeptanz-Fix JM-REL-02): Commit-Tokens gelten nur dann als aufgel�
 Ref **erreichbar** sind. Dangling-Objekte (nur lokal vorhanden) werden wie fehlende Tokens
 klassifiziert — sonst driftet der Index zwischen Worktree und frischem Checkout zwangsläufig.
 
-## GitHub-Merge-Checkout (PR-Events)
+## Checkout-Semantik (gemessen in 03C)
 
-`actions/checkout` prüft bei `pull_request` standardmäßig den **Merge-Commit** (`refs/pull/N/merge`),
-nicht den PR-Head:
+`actions/checkout` prüft bei `pull_request` standardmäßig den **Merge-Commit**
+(`refs/pull/N/merge`), nicht den PR-Head. Der erste Installationsversuch mit dieser Semantik ist
+**reproduzierbar rot** geworden:
 
-- **Klassifikations-Gate:** unproblematisch — es liest den PR-Body (`gh pr view <N>`) und die
-  PR-Nummer, keine Commit-Bindung.
-- **`release:verify`:** prüft bewusst den gemergten Zustand (Merge-Ergebnis) — genau das, was vor dem
-  Merge relevant ist.
+- Der Report-Index enthält historische Metadaten (`lastCommit` je Report, PR-Fakten aus
+  `git log --merges`). Im Merge-Checkout ist der Merge-Commit der letzte Commit für alle im PR
+  eingeführten Reports, und der PR selbst erscheint als Merge-Commit → `jsonEqual=false`
+  (falscher Drift), obwohl der Branch-Index korrekt ist.
+- **Korrektur:** Checkout des **PR-Head** (`ref: refs/pull/N/head`). Damit ist `HEAD` exakt der
+  geprüfte Branch-Commit, und `release:verify` vergleicht denselben Zustand, den die
+  Branch-Commits abbilden.
+
+Weitere Konsequenzen:
+
+- **Klassifikations-Gate:** unabhängig davon (liest PR-Body + PR-Nummer).
 - **Release-Vorbereitung gehört nicht in dieses Gate:** Sie ist ein menschlicher Schritt auf dem
-  Branch. Würde sie je in CI laufen, müsste der Checkout den PR-Head auschecken
-  (`ref: ${{ github.event.pull_request.head.sha }}`), weil REL-F17 verlangt, dass ein expliziter
-  `--source-commit` exakt dem lokalen `HEAD` entspricht.
+  Branch; REL-F17 verlangt `--source-commit == HEAD`.
 
 ## Begründung der Randbedingungen
 

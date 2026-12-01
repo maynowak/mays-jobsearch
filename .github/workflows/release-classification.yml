@@ -20,6 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Validate the PR head, not the synthetic merge commit: the report
+          # index and the PR reconciliation are computed from this checkout's
+          # history and must match the committed index. A merge checkout adds
+          # merge-only metadata (merge commit as lastCommit, PR merge facts)
+          # and would report false drift (JM-REL-03C finding).
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
           # Complete history is required by the index/reference/SHA reconciliation.
           fetch-depth: 0
 
