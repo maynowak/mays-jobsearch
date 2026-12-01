@@ -88,8 +88,10 @@ async function preparePage(browser, viewport, authenticated) {
   });
   await page.route("**/api/**", (route) => {
     const path = new URL(route.request().url()).pathname;
-    // Vite liefert unter /api/_lib/ echte JS-Module aus (htmlText.mjs seit
-    // SEC-01); ein 404 hier laesst die App gar nicht erst mounten.
+    // Vite liefert unter /api/_lib/ echte JS-Module (htmlText.mjs seit
+    // SEC-01); ein 404 hier lässt die App gar nicht erst mounten. Der
+    // identische Routing-Bypass lag in PR #89/#90/#91/#92/#93 je einzeln
+    // vor — JM-44 übernimmt ihn hier genau einmal.
     if (path.startsWith("/api/_lib/")) return route.continue();
     if (path === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });

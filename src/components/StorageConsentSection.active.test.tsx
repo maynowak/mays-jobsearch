@@ -123,6 +123,27 @@ describe("StorageConsentSection with live application storage", () => {
     ).toBeInTheDocument();
   });
 
+  it("meldet den Live-Status an die übergeordnete Ansicht (JM-22)", async () => {
+    const onApplicationConsentState = vi.fn();
+    render(
+      <LangProvider>
+        <StorageConsentSection
+          identityVerified
+          liveConsentEnabled
+          onApplicationConsentState={onApplicationConsentState}
+        />
+      </LangProvider>
+    );
+
+    await vi.waitFor(() =>
+      expect(onApplicationConsentState).toHaveBeenCalledWith({
+        status: "GRANTED",
+        loaded: true,
+        error: false,
+      })
+    );
+  });
+
   it("shows checking instead of preparation before the server response", () => {
     liveState.current = { status: "NOT_GRANTED", loaded: false, error: false };
 
