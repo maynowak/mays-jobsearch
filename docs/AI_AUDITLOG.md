@@ -1,3 +1,12 @@
+2026-12-01 · JM-MAINTENANCE-VERCEL-02C — CONTROLLED PUSH PREFLIGHT: BLOCKED
+- Typ: Push-Preflight (read-only), Blocker-Dokumentation
+- Status: **BLOCKED** — kein Push, kein Deployment, kein Retry, keine Projekt-Settings-Änderung, keine Production-Aktion.
+- Blocker A (Remote-Divergenz): lokaler HEAD `8d4bb71` (4 Commits) vs. Remote `3231f55` (3 Commits seit Merge-Base `6cf8a37`); lokale Commits nicht auf Remote; Remote-Commits `a8f28f2`/`78d7126`/`3231f55` (JM-44 Phasen D–F, PR #96) durch Parallelarbeit. Push wäre Non-Fast-Forward (Merge/Rebase nicht freigegeben).
+- Blocker B (Kontingent): team-weit **160 Deployments in 24 h** bei Hobby-Limit **100/Tag** (+60); früheste Erholung ~2026-12-02T06:06Z. Indiz: `mays-job-matcher` deployte `a8f28f2` 15:39Z, `mays-jobsearch` blieb bei `6cf8a37` 15:24Z; spätere Remote-Commits ohne Deployment (Rate Limit).
+- Unverändert: `vercel.json`-Filter (docs/** und release-notes/** deaktiviert), Workflow-/Agenten-Batching-Regeln, 10/10 Filtertests, 21/21 fokussiert, Build PASS.
+- Nächste Schritte: Branch-Angleichung (Merge, kein Force), Quota-Erholung abwarten, dann genau ein gebündelter Push + Preview-/Footer-Verifikation.
+- Bericht: `docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md`.
+
 2026-12-01 · JM-MAINTENANCE-VERCEL-02B — DEPLOYMENT-BATCHING UND BRANCH-FILTER (LOKAL)
 - Typ: Deployment-Optimierung (P1/P2), Workflow-/Agent-Doku, Config-Test, Doku
 - Status: **READY FOR CONTROLLED PUSH** — Implementierung lokal committet; **kein Push**, kein Deployment, keine Projekt-Settings-Mutation, keine Löschung, kein Paid-Upgrade, kein Main-Merge, kein Version-Bump, keine Änderung am Release-Management-Branch.
