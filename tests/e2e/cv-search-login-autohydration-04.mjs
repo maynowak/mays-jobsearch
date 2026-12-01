@@ -11,6 +11,7 @@ import { spawn } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -267,6 +268,8 @@ async function preparePage(browser, { width, token, searchConsent, failFirstCvLi
   });
 
   await page.route("**/api/**", async (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname;

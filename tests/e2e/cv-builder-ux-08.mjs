@@ -4,6 +4,7 @@
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const port = 5253;
 const base = `http://localhost:${port}`;
@@ -38,6 +39,8 @@ async function waitForServer() {
 
 async function mockApi(page) {
   await page.route("**/api/**", (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const path = new URL(route.request().url()).pathname;
     if (path === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
@@ -243,7 +246,11 @@ async function run() {
     await down.hover();
     await page.waitForTimeout(700);
     await page.mouse.wheel(0, -100);
-    await page.waitForTimeout(120);
+    // JM-46-Familie/JM-MAINTENANCE-01: erst den eigenen Native-Scroll des
+    // Rads einlaufen lassen, dann die Baseline messen — vorher wurde der
+    // Rad-Versatz (z. B. 40 -> 0) fälschlich als laufender Turbo gewertet
+    // (Messrace; Turbo-Stopp selbst in Probes nachgewiesen korrekt).
+    await page.waitForTimeout(300);
     const beforeManual = await scrollY(page);
     await page.waitForTimeout(500);
     if (Math.abs((await scrollY(page)) - beforeManual) > 3) throw new Error("turbo down did not stop on manual wheel");
