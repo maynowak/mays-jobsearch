@@ -1,3 +1,10 @@
+2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C2 (PR #90 INTEGRIERT)
+- Schritt C2: `git merge origin/pr-90` → HEAD `5fed573` (Profil-Statusmodell/Ladeinformationen) integriert, Merge-Commit `bc92abf`.
+- Konflikt: **nur `docs/AI_AUDITLOG.md`** (Kopf-Prepends) — fachlich aufgelöst als Verein **aller** Einträge (Reihenfolge: Checkpoint C1 → #89 → #90 → main-Altbestand; 0 Marker restlich, keine Einträge entfernt). `package.json`, `src/App.tsx`, `src/i18n.tsx` auto-merge vereint geprüft (beide Script-Sätze, `profileStatus.*`- und CV-Read-Schlüssel vorhanden).
+- Fokussierte Regression C2: `npx tsc -b` PASS; `vitest run` profileStatus/ProfileStatusOverview/DashboardV2/App/i18n **162/162 grün**; E2E `test:e2e:profile-loading-ux-01` grün (desktop-loading/status/retry, mobile-status 0 px Overflow, mobile-unknown als „unbekannt"); `test:e2e:profile-storage-consent` grün (inkl. `_lib`-Bypass von #90).
+- Test-Assets nach Lauf auf den PR-Originalstand zurückgesetzt (Evidence unverändert).
+- Kein Cherry-Pick von #91 nötig: Stapel-Abhängigkeit #90 → #91 bleibt, Merge in C3 erfolgt gegen Merge-Base `5fed573`.
+
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C1 (PR #89 INTEGRIERT)
 - Typ: Konsolidierung JM-44, Integrationsworktree `integration/jm-release-consolidation-01` (Basis `origin/main` `9c5b3b8`)
 - Schritt C1: `git merge origin/pr-89` → HEAD `417ca27` (Mobile CV Upload) vollständig integriert, **keine Konflikte** (15 Dateien, +920/−29; Historie erhalten).
