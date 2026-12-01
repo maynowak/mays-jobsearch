@@ -24,6 +24,7 @@ import {
   compareSemver,
   bumpVersion,
   parseReleaseEntries,
+  changelogMentionsPr,
 } from "./lib/changelog.mjs";
 import { inspectFooter } from "./lib/release-consistency.mjs";
 import { runBuildInfo, renderIdentity, parseIdentityText } from "./lib/build-metadata.mjs";
@@ -288,6 +289,46 @@ function writeJson(root, relativePath, value) {
   writeFileSync(join(root, relativePath), JSON.stringify(value, null, 2) + "\n", "utf8");
 }
 
+// Mandatory metadata gates, shared by the normal and the idempotent path.
+function verifyFooterContract(footer, findings, info) {
+  if (!footer.found) {
+    findings.push('Footer.tsx: <p className="footer-version"> paragraph not found');
+    return;
+  }
+  if (!footer.orderOk) {
+    findings.push(`Footer.tsx: footer field order is "${footer.actualOrder}", expected "version · env · branch · commitSha"`);
+  }
+  findings.push(...footer.separatorProblems);
+  if (footer.orderOk && footer.separatorProblems.length === 0) {
+    info.push("Footer.tsx: order version · env · branch · commitSha");
+  }
+}
+
+function verifyDynamicMetadata(root, opts, findings, info, expectedVersion) {
+  const dynamic = runBuildInfo(root);
+  if (!dynamic.ok) {
+    if (opts.fixture) {
+      info.push(`explicit fixture exception: ${dynamic.reason}`);
+    } else {
+      findings.push(`dynamic build-metadata verification failed: ${dynamic.reason}`);
+    }
+    return { ok: false };
+  }
+  try {
+    const builtVersion = JSON.parse(dynamic.definitions.__APP_VERSION__);
+    if (expectedVersion && builtVersion !== expectedVersion) {
+      findings.push(`dynamic buildInfo() version ${JSON.stringify(builtVersion)} does not match package.json ${JSON.stringify(expectedVersion)}`);
+    }
+    const sha = JSON.parse(dynamic.definitions.__APP_COMMIT_SHA__);
+    if (!/^([0-9a-f]{7}|dev)$/.test(sha)) {
+      findings.push(`dynamic buildInfo() commit SHA ${JSON.stringify(sha)} is neither a 7-character hex SHA nor "dev"`);
+    }
+  } catch (error) {
+    findings.push(`dynamic buildInfo() defines are not JSON-stringified (${error.message})`);
+  }
+  return { ok: true, definitions: dynamic.definitions };
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
@@ -340,6 +381,11 @@ function main() {
   if (!existsSync(footerPath)) throw new MalformedError("src/components/Footer.tsx not found");
   const footer = inspectFooter(readFileSync(footerPath, "utf8"));
 
+  // Footer contract and dynamic build metadata are mandatory for both the new
+  // candidate and the idempotent no-op (REL-F18).
+  verifyFooterContract(footer, findings, info);
+  const dynamicMetadata = verifyDynamicMetadata(opts.root, opts, findings, info, currentVersion);
+
   // REL-F17: an explicit source commit must match the verified repository source.
   const headCommit = gitHead(opts.root);
   let sourceCommit;
@@ -377,17 +423,24 @@ function main() {
       if (isValidSemver(currentVersion) && isValidSemver(existing.version) && compareSemver(existing.version, currentVersion) > 0) {
         findings.push(`ledger record ${opts.release} targets ${existing.version}, which is newer than package.json ${currentVersion}`);
       }
+      for (const { pr } of existing.prs) {
+        if (!changelogMentionsPr(changelog, pr)) {
+          findings.push(`changelog coverage lost: PR #${pr} is no longer referenced in docs/CHANGELOG.md`);
+        }
+      }
       if (findings.length === 0) {
         console.log("release preparation: already prepared (idempotent no-op, ledger and version consistent)");
         console.log(`  release: ${opts.release}`);
         console.log(`  version: ${existing.version}`);
         console.log(`  source commit: ${existing.sourceCommit}`);
+        for (const line of info) console.log(`  + ${line}`);
         console.log("  mode: no files modified");
         return 0;
       }
       console.log(`release preparation: BLOCKED — ${findings.length} finding(s)`);
       console.log(`  release: ${opts.release}`);
       for (const line of findings) console.log(`  - ${line}`);
+      for (const line of info) console.log(`  + ${line}`);
       return 1;
     }
   }
@@ -432,30 +485,19 @@ function main() {
     }
   }
 
-  // --- footer contract ---
-  if (!footer.found) findings.push('Footer.tsx: <p className="footer-version"> paragraph not found');
-  else if (!footer.orderOk) findings.push(`Footer.tsx: footer field order is "${footer.actualOrder}", expected "version · env · branch · commitSha"`);
-
-  // --- dynamic build metadata (mandatory unless explicit fixture mode) ---
+  // --- hypothetical build identity (metadata was already validated above) ---
   let hypothetical = null;
-  if (nextVersion !== null) {
-    const dynamic = runBuildInfo(opts.root);
-    if (dynamic.ok) {
-      const identity = {
-        version: nextVersion,
-        env: JSON.parse(dynamic.definitions.__APP_ENV__),
-        branch: JSON.parse(dynamic.definitions.__APP_BRANCH__),
-        commitSha: JSON.parse(dynamic.definitions.__APP_COMMIT_SHA__),
-      };
-      const rendered = renderIdentity(identity);
-      const parsed = parseIdentityText(rendered);
-      if (!parsed.ok) findings.push(`hypothetical footer rejected: ${parsed.reason}`);
-      else hypothetical = rendered;
-    } else if (opts.fixture) {
-      info.push(`explicit fixture exception: ${dynamic.reason}`);
-    } else {
-      findings.push(`dynamic build-metadata verification failed: ${dynamic.reason}`);
-    }
+  if (nextVersion !== null && dynamicMetadata.ok) {
+    const identity = {
+      version: nextVersion,
+      env: JSON.parse(dynamicMetadata.definitions.__APP_ENV__),
+      branch: JSON.parse(dynamicMetadata.definitions.__APP_BRANCH__),
+      commitSha: JSON.parse(dynamicMetadata.definitions.__APP_COMMIT_SHA__),
+    };
+    const rendered = renderIdentity(identity);
+    const parsed = parseIdentityText(rendered);
+    if (!parsed.ok) findings.push(`hypothetical footer rejected: ${parsed.reason}`);
+    else hypothetical = rendered;
   }
 
   if (aggregate.category === "NONE" && findings.length === 0) {

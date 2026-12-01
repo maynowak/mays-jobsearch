@@ -5,7 +5,7 @@
 // idempotency, duplicate protection, concurrent candidates, forward-only dates,
 // explicit write mode (fixtures only) and malformed input.
 import { afterEach, describe, expect, it } from "vitest";
-import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import { createFixture, defaultPackageLock, footerSource, fixtureBuildInfo, FIXTURE_VERSION, FIXTURE_NEXT_PATCH } from "./fixture-root.mjs";
@@ -21,6 +21,10 @@ afterEach(() => {
 });
 
 const read = (created, rel) => readFileSync(join(created.root, rel), "utf8");
+
+function withBuildInfo(overrides = {}) {
+  return fixture({ ...overrides, files: { "buildInfo.ts": fixtureBuildInfo(), ...(overrides.files || {}) } });
+}
 const run = (created, args) => created.run("prepare-release.mjs", ["--root", created.root, "--fixture", ...args]);
 const runRaw = (created, args) => created.run("prepare-release.mjs", ["--root", created.root, ...args]);
 
@@ -264,11 +268,6 @@ describe("prepare-release — malformed input exits 2", () => {
 });
 
 describe("prepare-release — candidate identity and ledger hardening (01H)", () => {
-  const FIXTURE_BUILD_INFO = fixtureBuildInfo();
-
-  function withBuildInfo(overrides = {}) {
-    return fixture({ ...overrides, files: { "buildInfo.ts": FIXTURE_BUILD_INFO, ...(overrides.files || {}) } });
-  }
 
   it("binds the candidate to its source commit and renders the hypothetical footer from real build metadata", () => {
     const created = withBuildInfo();
@@ -421,5 +420,43 @@ describe("prepare-release — REL-F17 source-commit verification", () => {
     const result = runRaw(created, ["--release", "rel-f17c", "--pr", "10:PATCH", "--source-commit", "abc1234"]);
     expect(result.status).toBe(2);
     expect(result.stderr).toContain("cannot be verified outside a git checkout");
+  });
+});
+
+describe("prepare-release — REL-F18 idempotent no-op does not bypass gates", () => {
+  it("blocks the no-op when the footer contract is broken", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-f18-footer", "--pr", "10:PATCH", "--write"]);
+    writeFileSync(
+      join(created.root, "src", "components", "Footer.tsx"),
+      '<p className="footer-version">{t("footer.version")} {version} · {env} · {commitSha} · {branch}</p>\n',
+      "utf8"
+    );
+    const result = run(created, ["--release", "rel-f18-footer", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain('footer field order is "version · env · commitSha · branch"');
+    expect(result.stdout).not.toContain("idempotent no-op");
+  });
+
+  it("blocks the no-op when dynamic build metadata disappeared and no fixture exception is declared", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-f18-dyn", "--pr", "10:PATCH", "--write"]);
+    rmSync(join(created.root, "buildInfo.ts"));
+    const blocked = runRaw(created, ["--release", "rel-f18-dyn", "--pr", "10:PATCH"]);
+    expect(blocked.status).toBe(1);
+    expect(blocked.stdout).toContain("dynamic build-metadata verification failed");
+
+    const allowed = run(created, ["--release", "rel-f18-dyn", "--pr", "10:PATCH"]);
+    expect(allowed.status, allowed.stdout).toBe(0);
+    expect(allowed.stdout).toContain("explicit fixture exception");
+  });
+
+  it("blocks the no-op when the prepared changelog coverage disappeared", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-f18-cl", "--pr", "42:PATCH", "--write"]);
+    writeFileSync(join(created.root, "docs", "CHANGELOG.md"), "# Changelog\n\n2026-11-25 — Consolidation (PR #66)\n\n- Entry.\n", "utf8");
+    const result = run(created, ["--release", "rel-f18-cl", "--pr", "42:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("changelog coverage lost: PR #42");
   });
 });
