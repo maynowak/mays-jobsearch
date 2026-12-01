@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1588 |
-| Top-level reports (classified) | 621 |
+| Report files (docs/reports, recursive) | 1589 |
+| Top-level reports (classified) | 622 |
 | Nested reports | 1 |
 | Assets | 966 |
 | Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 184004328 |
+| Bytes | 184011341 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 228 |
 | feature | 119 |
 | privacy-ris | 53 |
-| release | 35 |
+| release | 36 |
 | security | 8 |
 | unclassified | 0 |
 | ux | 127 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 360 |
-| auto | 10 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 361 |
+| auto | 11 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 0 | |  |  |
 
@@ -53,7 +53,7 @@
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
 | Auditlog PRs unverified | 0 | 0 | all verified |
-| Top-level reports | 621 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 622 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -82,7 +82,7 @@
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 0
-- Accounted reports from release-management tasks: 9
+- Accounted reports from release-management tasks: 10
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
@@ -92,6 +92,7 @@
   - docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md
+  - docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md
 
 ## Source files
 
