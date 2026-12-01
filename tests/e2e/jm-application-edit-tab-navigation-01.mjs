@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const port = 5264;
 const base = `http://localhost:${port}`;
@@ -111,6 +112,8 @@ async function runEditLayout(browser) {
     });
     page.on("pageerror", (error) => errors.push(String(error)));
     await page.route("**/api/**", async (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
       const request = route.request();
       const path = new URL(request.url()).pathname;
       if (path === "/api/models") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
@@ -212,6 +215,9 @@ async function run(browser) {
     page.on("pageerror", (error) => pageErrors.push(String(error)));
 
     await page.route("**/api/**", async (route) => {
+      // JM-41/JM-MAINTENANCE-01: zweiter Handler dieser Datei (gewinnt die
+      // Match-Reihenfolge) — App-Modul unter /api/_lib/ weiterreichen.
+      if (isAppModuleRequest(route.request().url())) return route.continue();
       const request = route.request();
       const url = new URL(request.url());
       const path = url.pathname;

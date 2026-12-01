@@ -60,7 +60,15 @@ Konsolidierungsumfang (dieser Branch, **unveränderte Originale**):
 
 ## 3. Phase C — Technische Maintenance
 
-*(läuft)*
+| Task | Befund (rot, vor Fix) | Ursache | Korrektur | Tests | Commit | Status |
+|---|---|---|---|---|---|---|
+| **C1 / JM-41** | 37 Restsuiten (identisch G05-A-Liste): 29 grün nach Bypass-Ergänzung im Sweep-Setup, 8 rot; Mechanismus `404 /api/_lib/htmlText.mjs` → leere Seite belegt; 3 repräsentative rote Läufe | `/api/**`-Mocks mit 404-Catch-All fangen statische App-Importe (JM-41) | Gemeinsamer Helper `tests/e2e/_helpers/api-module-mock.mjs` + Guard in allen Handlern; 6 Sekundärdefekte als TEST_DEFECT behoben (Allowlist, 2. Handler, Messrace ux-08, Richtungs-Vertrag applications, 2× Label) | 37/37 grün, `node --check` 37/37 | C1 | **PASS** |
+| **C2 / JM-42** | WebKit-Start scheitert (Binance-Box: `libavif16` fehlt); `install-deps --dry-run` listet 36 Pakete | Fehlende System-Abhängigkeiten, sudo gesperrt, keine Browser-CI im Repo | Reproduzierbarer Weg dokumentiert; kein eigenmächtiger Root-Install | Launch-Versuch belegt, Umgebungsblocker | C2 | **ENVIRONMENT_BLOCKER (dokumentiert)** |
+| **C3 / JM-43** | `ip-quota-parallel` historisch „erster Lauf" flackrig; hier 5 Läufe grün | Stilles Readiness-Fenster (5 s) ohne Pull-Trennung, Env-Leak im Worker, kollisionsfähiger Containername | Image-Vorpull, lauter statt stillem Readiness-Fehler, vollständige Env-Wiederherstellung, Name + PID | 6/6 nach Fix (sowie 34/34 Ordner-parallel) | C3 | **PASS** |
+| **C4 / JM-45** | Veraltete Erwartung `position relative` vs. `sticky` (`applications navbar position sticky, expected relative`) | Test aus der Nicht-Sticky-Ära (in G04 gegen main reproduziert) | Funktionale Assertions statt Implementierungsannahme (Vertrag: sichtbar auf Startseite, Ausblenden abwärts, Einblenden aufwärts, Erreichbarkeit) | Verifikation im temporären #95-Integrationsworktree (Phase D) | C4 | **PASS (Verifikation in D)** |
+| **C5 / JM-46** | `cv-builder-workflow-02a` rot: Buttons/Texte „Lebenslauf speichern", Alt-Success-/PDF-/Dialog-Labels | Produkt-Labels im Laufe geändert (dokumentiert in `docs/DEVELOPMENT_WORKFLOW.md`); **kein Produktfehler** | Nur Testlabels auf heutige Texte (`cvBuilder.save` u. a.); kein Test entfernt, Assertions unverändert | Suite grün (RC=0) | C5 | **PASS** |
+
+*(Phase D–F: Abschnitte 4–6 folgen.)*
 
 ## 4. Phase D — Group QA
 
