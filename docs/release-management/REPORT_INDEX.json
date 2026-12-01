@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183999802
+    "bytes": 184000575
   },
   "reconciliation": {
     "auditlog": {
@@ -7780,15 +7780,15 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md",
-      "bytes": 3445,
-      "contentHash": "1bc9b951dbdc89ca",
+      "bytes": 4218,
+      "contentHash": "ebfca49c2b0b94af",
       "title": "JM-RELEASE-MANAGEMENT-03A–03C — Execution Log (CI Gate, PR Template, Live CI Acceptance)",
       "category": "release",
       "classification": "auto",
       "status": "`IN PROGRESS` → Ziel: `READY FOR CONTROLLED MERGE REVIEW`**",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "8f98207 2026-12-01",
+      "lastCommit": "5087fef 2026-12-01",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
