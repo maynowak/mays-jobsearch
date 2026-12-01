@@ -177,13 +177,16 @@ Der Vorschlag (`docs/release-management/CI-GATE-PROPOSAL.md`) wurde entsprechend
 
 | Commit | Inhalt |
 | --- | --- |
-| `belegt via git log` | REL-F16 (leere Pflichtfelder) |
-| `belegt via git log` | REL-F20 (kanonische Report-Pfade, Traversal/Symlink) |
-| `belegt via git log` | REL-F17 (Quell-Commit-Verifikation) |
-| `belegt via git log` | REL-F18 (No-op-Gates) |
-| `belegt via git log` | REL-F19 (Identität inkl. Titel) |
-| `belegt via git log` | verwandter Bypass (`--title` leer) |
-| `52cd6f0` | ref-basierte SHA-Token-Auflösung + Index + 2 Tests |
-| folgt | CI-Vorschlag/Policy-Update, dieser Bericht, Auditlog, Index |
+| `e179883` | REL-F16 — leere Pflichtfelder blockieren (6 Tests) |
+| `a0b0361` | REL-F20 — kanonische Report-Pfade, Traversal-/Symlink-Schutz (5 Tests) |
+| `bc5c3ea` | REL-F17 — Quell-Commit-Verifikation gegen HEAD (3 Tests) |
+| `a4d7190` | REL-F18 — No-op prüft Footer/Metadaten/Changelog-Abdeckung (3 Tests) |
+| `58a3b05` | REL-F19 — Identität inkl. Titel (3 Tests) |
+| `a54a088` | verwandter Bypass — leerer `--title` (1 Test) |
+| `52cd6f0` | ref-basierte SHA-Token-Auflösung (CI-Determinismus) + 2 Tests |
+| `f3b3c7a` | Akzeptanzbericht, Auditlog, Accounting, CI-Vorschlag/Policy |
+| `8605556`, `e8c6686`, `2b36a93` | Index-Regenerationen (Fixed-Point) |
+
+Alle Commits sind einzeln gepusht; `origin/feature/jm-release-management-01` entspricht dem Endstand.
 
 **STOP — ACCEPTED, READY FOR CONTROLLED CI INTEGRATION REVIEW.**
