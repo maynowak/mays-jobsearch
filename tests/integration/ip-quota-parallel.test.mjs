@@ -14,13 +14,31 @@ try {
   dockerAvailable = false;
 }
 const describeDocker = dockerAvailable ? describe : describe.skip;
-const container = `mj-rest-redis-${Date.now()}`;
+// JM-43/JM-MAINTENANCE-01: Name kollisionsfest bei parallelen Worknern/Runs
+// (vorher nur Date.now() -> Doppelbelegung bei gleichzeitigen Läufen möglich).
+const container = `mj-rest-redis-${Date.now()}-${process.pid}`;
 let server;
 let restUrl;
 let redisPort;
 let realFetch;
 let providerCalls = 0;
 let source;
+
+// JM-43: alles, was diese Datei im Worker-Prozess verändert, zur Wiederherstellung.
+const MANAGED_ENV_KEYS = [
+  "UPSTASH_REDIS_REST_URL",
+  "UPSTASH_REDIS_REST_TOKEN",
+  "IP_QUOTA_ENABLED",
+  "MJ_IP_QUOTA_SECRET",
+  "MJ_IP_QUOTA_VERSION",
+  "IP_QUOTA_WINDOW_SEC",
+  "IP_QUOTA_MAX_PER_WINDOW",
+  "IP_QUOTA_DAILY_MAX",
+  "JOB_SOURCE_THEIRSTACK_ENABLED",
+  "THEIRSTACK_API_KEY",
+  "THEIRSTACK_MONTHLY_MAX_CREDITS",
+];
+const savedEnv = {};
 
 function respEncode(args) {
   return `*${args.length}\r\n${args
@@ -108,21 +126,49 @@ function startRestServer() {
 }
 
 beforeAll(async () => {
+  // JM-43/JM-MAINTENANCE-01: Kaltes Image-Pull aus dem Readiness-Fenster nehmen
+  // (histories Docker-Race: der erste Lauf zog redis:7-alpine, die 5-s-PING-
+  // Schleife verstrich still, danach scheiterten Assertions ohne Ursache).
+  try {
+    await exec("docker", ["image", "inspect", "redis:7-alpine"]);
+  } catch {
+    await exec("docker", ["pull", "redis:7-alpine"]);
+  }
   await exec("docker", [
     "run", "--rm", "-d", "--name", container, "-p", "127.0.0.1::6379", "redis:7-alpine",
   ]);
   const { stdout } = await exec("docker", ["port", container, "6379"]);
   const match = /:(\d+)\s*$/.exec(stdout.trim());
   redisPort = Number(match?.[1]);
+  let ready = false;
   for (let i = 0; i < 50; i += 1) {
     try {
-      if ((await redisCommand(["PING"])) === "PONG") break;
+      if ((await redisCommand(["PING"])) === "PONG") {
+        ready = true;
+        break;
+      }
     } catch {
       /* retry */
     }
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
+  if (!ready) {
+    // Statt still weiterzulaufen (Flackern mit fremder Symptomsignatur):
+    // Setup-Fehler mit Diagnose, damit die Ursache eindeutig bleibt.
+    const { stdout: logs } = await exec("docker", ["logs", container]).catch(() => ({ stdout: "" }));
+    throw new Error(
+      `redis container ${container} nicht innerhalb des Readiness-Fensters bereit ` +
+        `(port=${redisPort}): ${String(logs).slice(-400)}`
+    );
+  }
   server = await startRestServer();
+  // JM-43/JM-MAINTENANCE-01: Isolation — vorherige Werte merken und ALLE
+  // gesetzten Keys in afterAll wiederherstellen (zuvor wurde nur
+  // IP_QUOTA_ENABLED gelöscht; der Rest blieb im Worker und wirkte auf
+  // nachfolgende Dateien desselben Workers).
+  for (const key of MANAGED_ENV_KEYS) {
+    savedEnv[key] = process.env[key];
+  }
   process.env.UPSTASH_REDIS_REST_URL = restUrl;
   process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
   process.env.IP_QUOTA_ENABLED = "true";
@@ -163,14 +209,17 @@ beforeAll(async () => {
 }, 60000);
 
 afterAll(async () => {
-  globalThis.fetch = realFetch;
-  await new Promise((resolve) => server.close(resolve));
+  if (realFetch) globalThis.fetch = realFetch;
+  if (server) await new Promise((resolve) => server.close(resolve));
   try {
     await exec("docker", ["rm", "-f", container]);
   } catch {
     /* removed */
   }
-  delete process.env.IP_QUOTA_ENABLED;
+  for (const key of MANAGED_ENV_KEYS) {
+    if (savedEnv[key] === undefined) delete process.env[key];
+    else process.env[key] = savedEnv[key];
+  }
 });
 
 function identity(scope) {
