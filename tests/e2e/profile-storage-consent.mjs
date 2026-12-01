@@ -88,6 +88,9 @@ async function preparePage(browser, viewport, authenticated) {
   });
   await page.route("**/api/**", (route) => {
     const path = new URL(route.request().url()).pathname;
+    // Vite liefert unter /api/_lib/ echte JS-Module aus (htmlText.mjs seit
+    // SEC-01); ein 404 hier laesst die App gar nicht erst mounten.
+    if (path.startsWith("/api/_lib/")) return route.continue();
     if (path === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
     }

@@ -2,6 +2,29 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LangProvider } from '../i18n';
 import DashboardV2, { DEMO_USER } from './DashboardV2';
+import type { ProfileStatusSignals } from '../lib/profileStatus';
+
+const grantedConsent = { loading: false, error: false, checked: true, status: 'GRANTED' as const };
+
+const loadedStatusSignals: ProfileStatusSignals = {
+  ownerKey: 'iss|sub-1',
+  activeOwnerKey: 'iss|sub-1',
+  auth: { loading: false, error: false, authenticated: true, profileAvailable: true },
+  cvStorage: { available: true, listLoading: false, error: false, consent: grantedConsent },
+  searchProfiles: {
+    available: true,
+    loading: false,
+    error: false,
+    consent: grantedConsent,
+  },
+  applicationStorage: {
+    released: true,
+    capabilityEnabled: true,
+    probing: false,
+    allowed: true,
+    consent: grantedConsent,
+  },
+};
 
 const renderDashboard = () =>
   render(
@@ -44,7 +67,9 @@ describe('MAYS-UI-S2: Aurora dashboard preview', () => {
     expect(screen.getByRole('heading', { name: 'Profil' })).toBeTruthy();
     expect(screen.getByText('dev@example.com')).toBeTruthy();
     expect(screen.getByText('dev-demo-user-123')).toBeTruthy();
-    expect(screen.getByText('Konto-Status')).toBeTruthy();
+    // JM-PROFILE-LOADING-UX-01: Ohne echte Signale (Demo) gibt es keine
+    // Statusübersicht; die alte Ein-Karten-Anzeige "Konto-Status" ist ersetzt.
+    expect(screen.queryByTestId('profile-status-overview')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Mays Job Matcher wird weiterentwickelt' })).toBeTruthy();
     expect(screen.getByText(/Während der Entwicklungsphase können sich einzelne Funktionen/)).toBeTruthy();
     expect(screen.getByText('Zukünftige Funktionen')).toBeTruthy();
@@ -55,6 +80,33 @@ describe('MAYS-UI-S2: Aurora dashboard preview', () => {
     // New demo profile fields are expected in demo mode
     expect(screen.getByText('Java, Python, AWS, Terraform, Docker, React, TypeScript')).toBeTruthy();
     expect(screen.getByText(/Alle personenbezogenen Angaben sind fiktiv/)).toBeTruthy();
+  });
+
+  // JM-PROFILE-LOADING-UX-01: Die Statusübersicht wird aus echten Signalen
+  // gerendert und ersetzt die alte "Konto-Status"-Einzelkarte.
+  it('renders the status overview from real signals at the top of the profile', () => {
+    render(
+      <LangProvider>
+        <DashboardV2
+          user={{ email: 'real@example.invalid', sub: 'real-sub', name: 'Real User' }}
+          isDemo={false}
+          statusOverview={loadedStatusSignals}
+        />
+      </LangProvider>
+    );
+
+    const overview = screen.getByTestId('profile-status-overview');
+    expect(overview).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Statusübersicht' })).toBeTruthy();
+    expect(screen.getByText('Angemeldet')).toBeTruthy();
+    expect(screen.getByText('Deine Anmeldung wurde bestätigt.')).toBeTruthy();
+    expect(screen.getAllByText('Zugelassen')).toHaveLength(2);
+    // Übersicht steht oberhalb der Profilkarte.
+    const profileCard = document.querySelector('.dashboard-v2__profile-card');
+    expect(profileCard).toBeTruthy();
+    expect(
+      Boolean(overview.compareDocumentPosition(profileCard as Node) & Node.DOCUMENT_POSITION_FOLLOWING)
+    ).toBe(true);
   });
 
   it('offers an explicit demo exit without touching authenticated state', () => {
