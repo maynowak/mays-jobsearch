@@ -1,3 +1,14 @@
+2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C4 (PR #92 INTEGRIERT)
+- Schritt C4: `git merge origin/pr-92` → HEAD `971830e` (Kontoverwaltung) integriert, Merge-Commit `b9256c4`.
+- **Fünf fachlich aufgelöste Konflikte** (kein `ours`/`theirs`, keine entfernten Funktionen):
+  1. `docs/AI_AUDITLOG.md` — Verein aller Einträge (Checkpoints + #89/#90/#91/#92 + main).
+  2. `src/i18n.tsx` (2 Blöcke, EN+DE) — Schlüsselgruppen `profileStatus.*`/`consent*` (#90/#91) **und** `account.*` (#92) vereint; keine Duplikate, alle DE/EN-Paare vorhanden.
+  3. `src/styles.css` (2 Blöcke) — git hatte gemeinsame Deklarationszeilen von `.consent-success` (#91) und `.account-form__success` (#92) aligniert; semantisch rekonstruiert: beide Regelblöcke vollständig (eigener Kommentar-Opener für den #92-Block), Brace-Balance 0.
+  4. `src/components/DashboardV2.tsx` — nur Import-Region: `ProfileStatusOverview`+`profileStatus` (#90/#91) **und** `AccountSection`+`StorageConsentLiveState` (#92) vereint; Render-Teil auto-merge, beide Bereiche gerendert.
+  5. `tests/e2e/profile-storage-consent.mjs` — identischer `_lib`-Bypass (vorhanden in #89/#90/#91/#92/#93) auf **genau eine** Instanz reduziert, Kommentar nennt die Herkunft (JM-41-Teil).
+- Fokussierte Regression C4: `npx tsc -b` PASS; `vitest run` AccountSection/PasswordChange/PasswordReset/EmailChange/cognitoAuthApi/passwordPolicy/StorageConsentSection.active/DashboardV2 **79/79 grün**; E2E `test:e2e:account-management-01` **0 Failures** (inkl. mobile-account), `test:e2e:account-erasure` **PASS** (gemocktes Freigabe-Gate, 1 Aufruf; keine echte Kontolöschung).
+- Konto-/Consent-Verträge unverändert (keine Versionen/Hashes/Allowlisten, keine Security-Gates entfernt).
+
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C3 (PR #91 INTEGRIERT)
 - Schritt C3: `git merge origin/pr-91` → HEAD `96e5c8d` (Consent Mobile UX) integriert, Merge-Commit `c3b7428`. **Kein Cherry-Pick** — die Vorgänger-Commits von #90 waren durch C2 bereits enthalten (Merge-Base `5fed573`), nur die Consent-Commits kamen neu dazu; Stapel-Abhängigkeit #90 → #91 damit strukturell erhalten.
 - Konflikt: wieder **nur `docs/AI_AUDITLOG.md`** (Verein aller Einträge: Checkpoint C2 → C1 → #89 → #91 → #90 → main). `package.json`, `src/App.tsx`, `src/i18n.tsx` auto-merge geprüft (consent-/profileStatus-Schlüsselgruppen vollständig).
