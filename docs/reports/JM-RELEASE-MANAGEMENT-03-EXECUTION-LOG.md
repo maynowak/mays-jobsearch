@@ -1,0 +1,65 @@
+# JM-RELEASE-MANAGEMENT-03A–03C — Execution Log (CI Gate, PR Template, Live CI Acceptance)
+
+**Status: `IN PROGRESS` → Ziel: `READY FOR CONTROLLED MERGE REVIEW`**
+
+- **Datum:** 2026-12-01
+- **Repository:** `maynowak/mays-jobsearch`
+- **Branch:** `feature/jm-release-management-01`
+- **Basis-HEAD (Preflight):** `51a74c98b4ae541daeeeebb201b8ab3327b6f5ef` (= `origin`, clean)
+- **`origin/main`:** `9c5b3b8` (Vorfahre des Branch; 55 Commits voraus; kein Merge-Konflikt)
+- **Scope:** JM-REL-03A (read-only CI-Workflow), 03B (PR-Klassifikations-Template), 03C (Draft PR +
+  positive/negative CI-Abnahme, Parallel-Branch-Kompatibilität).
+- **Freigaben:** Workflow-/Template-Installation, Draft PR, CI-Tests, Commits/Pushes, Report/Auditlog.
+- **Nicht freigegeben:** Main-Merge, Branch-Protection/Rulesets, Required-Check-Aktivierung,
+  Version-Bump, Tags/Releases, Production-Deployment, Änderungen an Parallel-Branches.
+
+## 1. Preflight
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Repository/Branch/HEAD | `feature/jm-release-management-01`, `51a74c9` = `origin` |
+| Working Tree | clean |
+| `origin/main` | `9c5b3b8`, **Vorfahre** von `HEAD` (0 Commits Rückstand) |
+| Merge-Konflikt-Vorschau | 0 Konflikte (`git merge-tree`) |
+| `gh`-Authentifizierung | `maynowak`, Scope `repo`, `workflow` |
+| Bestehende Workflows | `codeql.yml`, `xrepo-send.yml`, `xrepo-receive.yml`, `dependabot.yml` |
+| Bestehendes PR-Template | **keines** (`.github/PULL_REQUEST_TEMPLATE.md` fehlt) |
+| Parallel-Branches (offene PRs #89–#93) | keine Überschneidung mit `.github/`, `docs/release-management/`, `scripts/release-management/` |
+| Lokale Gates | `release:verify` 5/5 (siehe 02-Akzeptanz) |
+
+## 2. 03A — Read-only CI-Workflow
+
+Installiert: `.github/workflows/release-classification.yml` (Inhalt = freigegebener Vorschlag aus
+`docs/release-management/CI-GATE-PROPOSAL.md`):
+
+- Trigger: `pull_request` auf `main` (`opened`, `synchronize`, `reopened`, `edited`)
+- Permissions: `contents: read`, `pull-requests: read`
+- `actions/checkout` mit `fetch-depth: 0` + Fetch aller Branch-/Tag-Refs (SHA-Reconciliation)
+- `gh pr view --json body` → `pr-body.md`
+- `check-pr-classification.mjs --body-file --pr` (fehlende/konfliktäre Klassifikation blockiert)
+- `npm run release:verify` (Version, Metadaten, Readiness, Index, Referenzen)
+
+**Nicht** aktiviert: Required-Check, Ruleset, Branch-Protection.
+
+## 3. 03B — PR-Klassifikations-Template
+
+Installiert: `.github/PULL_REQUEST_TEMPLATE.md` — Summary + verbindlicher Klassifikationsblock
+(`Release impact`, `Task ID`, `Report reference`, `Changelog requirement`, `Test evidence`,
+`Release approval status`), Default `UNCLASSIFIED` (erzwingt bewusste Wahl).
+
+## 4. 03C — Draft PR und CI-Abnahme
+
+- Draft PR gegen `main` mit gültigem Klassifikationsblock.
+- Positive Abnahme: Workflow-Run grün.
+- Negative Abnahme: PR-Body mit konfliktärer Klassifikation → Workflow rot
+  (`conflicting values for release impact`).
+- Wiederherstellung: valider Body → Workflow grün.
+- Parallel-Branch-Kompatibilität: dokumentiert (keine Überschneidung, Gate greift für andere
+  Branches erst nach Merge von `main`; keine Required-Check-Aktivierung).
+
+*(CI-Evidenz wird nach den Läufen ergänzt.)*
+
+## 5. Grenzen
+
+- Kein Main-Merge, keine Required-Checks, keine Rulesets, kein Version-Bump, kein Tag/Release,
+  kein Deployment, keine Änderungen an Parallel-Branches.
