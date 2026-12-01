@@ -255,6 +255,12 @@ describe("prepare-release — malformed input exits 2", () => {
     expect(result.stderr).toContain(message);
   });
 
+  it("rejects a missing package.json", () => {
+    const result = run(fixture({ files: { "package.json": null } }), ["--release", "rel-x", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("package.json not found");
+  });
+
   it("rejects invalid package.json", () => {
     const result = run(fixture({ files: { "package.json": "{ broken" } }), ["--release", "rel-x", "--pr", "10:PATCH"]);
     expect(result.status).toBe(2);

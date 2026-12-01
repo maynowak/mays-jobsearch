@@ -73,7 +73,7 @@ function readText(path) {
 
 /* ---------------------------------------------------------------- auditlog */
 
-const ENTRY_RE = /^(\d{4}-\d{2}-\d{2}) · ([A-Z0-9][A-Z0-9\-–—_0-9A-Za-z]*)(?: — (.*))?$/;
+const ENTRY_RE = /^(\d{4}-\d{2}-\d{2}) · ([A-Z0-9][A-Za-z0-9_–—-]*)(?: — (.*))?$/;
 
 export function parseAuditlog(text) {
   const lines = text.split("\n");

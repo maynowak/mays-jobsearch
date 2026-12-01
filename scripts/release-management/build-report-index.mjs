@@ -6,12 +6,12 @@
 // Writing requires the explicit --write flag. Exit codes: 0 = in sync / written
 // without regressions, 1 = drift or regressions detected, 2 = malformed input
 // (fail-closed; nothing is written).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   MalformedError, parseIndexJson, buildIndex, compareIndex, renderMarkdown,
-  stableStringify, validateIndexObject, loadBaselineOverride, INDEX_JSON, INDEX_MD,
+  stableStringify, loadBaselineOverride, INDEX_JSON, INDEX_MD,
   SCHEMA_VERSION, diffIndex,
 } from "./lib/index-core.mjs";
 import { BASELINE_01A, ACCOUNTED_REPORTS } from "./lib/baseline-01a.mjs";
@@ -78,9 +78,13 @@ try {
   let accounted = ACCOUNTED_REPORTS;
   if (opts.baselineFile) ({ baseline, accounted } = loadBaselineOverride(opts.baselineFile));
 
+  // Read without a separate existence check: a check-then-use on a path that is
+  // later written is a TOCTOU race (CodeQL js/file-system-race).
   let parsed = null;
-  if (existsSync(jsonPath)) {
+  try {
     parsed = parseIndexJson(readFileSync(jsonPath, "utf8"), INDEX_JSON);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
   }
   const existing = parsed ? parsed.index : null;
   const index = buildIndex(opts.root, {

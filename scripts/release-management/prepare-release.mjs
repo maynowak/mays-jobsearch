@@ -161,12 +161,17 @@ function parseArgs(argv) {
 
 function readJson(root, relativePath, { optional = false } = {}) {
   const absolute = join(root, relativePath);
-  if (!existsSync(absolute)) {
-    if (optional) return null;
-    throw new MalformedError(`${relativePath} not found under ${root}`);
+  // Read without a separate existence check: these paths are written later in
+  // --write mode, and check-then-use is a TOCTOU race (CodeQL js/file-system-race).
+  let text;
+  try {
+    text = readFileSync(absolute, "utf8");
+  } catch (error) {
+    if (optional && error.code === "ENOENT") return null;
+    throw new MalformedError(`${relativePath} not found under ${root} (${error.code || error.message})`);
   }
   try {
-    return JSON.parse(readFileSync(absolute, "utf8"));
+    return JSON.parse(text);
   } catch (error) {
     throw new MalformedError(`${relativePath} is not valid JSON: ${error.message}`);
   }
@@ -384,8 +389,12 @@ function main() {
 
   // --- changelog, footer, source commit ---
   const changelogPath = join(opts.root, "docs", "CHANGELOG.md");
-  if (!existsSync(changelogPath)) throw new MalformedError("docs/CHANGELOG.md not found");
-  const changelog = readFileSync(changelogPath, "utf8");
+  let changelog;
+  try {
+    changelog = readFileSync(changelogPath, "utf8");
+  } catch (error) {
+    throw new MalformedError(`docs/CHANGELOG.md not found (${error.code || error.message})`);
+  }
   const releaseEntries = parseReleaseEntries(changelog);
 
   const footerPath = join(opts.root, "src", "components", "Footer.tsx");

@@ -7,7 +7,7 @@
 //
 // Read-only: files plus one optional child Node process that executes the real
 // buildInfo.ts. Never writes, never calls git.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";

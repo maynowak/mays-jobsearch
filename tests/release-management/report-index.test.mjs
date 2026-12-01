@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
-  buildIndex, stableStringify, parseIndexJson, validateIndexObject,
+  buildIndex, stableStringify, validateIndexObject, parseAuditlog,
   classifyByRules, INDEX_JSON, INDEX_MD,
 } from "../../scripts/release-management/lib/index-core.mjs";
 
@@ -302,4 +302,22 @@ describe("real repository integration", () => {
     expect(v.stdout).toContain("PASS");
     expect(v.status).toBe(0);
   }, 30000);
+});
+
+describe("auditlog entry parsing (security regression: ENTRY_RE character class)", () => {
+  it("parses task ids with hyphen, underscore, en dash and em dash", () => {
+    const text = [
+      "2026-12-01 · JM-REL-03D-SEC — hyphen",
+      "2026-12-01 · JM_REL_03D — underscore",
+      "2026-12-01 · JM–REL—03D — dashes",
+    ].join("\n");
+    const parsed = parseAuditlog(text);
+    expect(parsed.entryCount).toBe(3);
+    expect(parsed.firstDate).toBe("2026-12-01");
+  });
+
+  it("does not parse a task id containing a space", () => {
+    const parsed = parseAuditlog("2026-12-01 · JM REL 03D — invalid");
+    expect(parsed.entryCount).toBe(0);
+  });
 });
