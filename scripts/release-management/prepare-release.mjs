@@ -27,6 +27,7 @@ import {
 } from "./lib/changelog.mjs";
 import { inspectFooter } from "./lib/release-consistency.mjs";
 import { runBuildInfo, renderIdentity, parseIdentityText } from "./lib/build-metadata.mjs";
+import { checkReportPath } from "./lib/safe-path.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
@@ -237,6 +238,10 @@ function loadLedger(root) {
     }
     if (!record.trace || typeof record.trace.report !== "string" || record.trace.report === "" || typeof record.trace.auditlog !== "string" || record.trace.auditlog === "") {
       throw new MalformedError(`${where}: trace.report and trace.auditlog are required`);
+    }
+    const tracePath = checkReportPath(root, record.trace.report, { requireExists: false });
+    if (!tracePath.ok) {
+      throw new MalformedError(`${where}: trace.report ${JSON.stringify(record.trace.report)} ${tracePath.reason}`);
     }
   }
   return ledger;

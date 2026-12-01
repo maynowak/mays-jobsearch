@@ -5,7 +5,7 @@
 // idempotency, duplicate protection, concurrent candidates, forward-only dates,
 // explicit write mode (fixtures only) and malformed input.
 import { afterEach, describe, expect, it } from "vitest";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createFixture, defaultPackageLock, footerSource, fixtureBuildInfo, FIXTURE_VERSION, FIXTURE_NEXT_PATCH } from "./fixture-root.mjs";
 
@@ -344,6 +344,32 @@ describe("prepare-release — candidate identity and ledger hardening (01H)", ()
     const result = run(created, ["--release", "rel-other", "--pr", "12:MINOR"]);
     expect(result.status).toBe(2);
     expect(result.stderr).toContain(message);
+  });
+
+  it("rejects a traversing trace.report in the ledger", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-trace", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].trace.report = "docs/reports/../package.json.md";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-other", "--pr", "12:MINOR"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("escapes docs/reports");
+  });
+
+  it("rejects a symlinked trace.report in the ledger", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-trace2", "--pr", "10:PATCH", "--write"]);
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    const tracePath = join(created.root, ledger.releases[0].trace.report);
+    mkdirSync(join(created.root, "docs", "reports"), { recursive: true });
+    mkdirSync(join(created.root, "outside"), { recursive: true });
+    writeFileSync(join(created.root, "outside", "real.md"), "# real\n", "utf8");
+    symlinkSync(join(created.root, "outside", "real.md"), tracePath);
+    const result = run(created, ["--release", "rel-other2", "--pr", "12:MINOR"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("is a symlink (not allowed)");
   });
 
   it("rejects a ledger with a PR that belongs to two releases", () => {

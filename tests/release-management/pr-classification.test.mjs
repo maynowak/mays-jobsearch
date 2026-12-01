@@ -4,7 +4,7 @@
 // complete classifications pass, missing/conflicting/unknown classifications and
 // missing documentation block the gate, malformed input exits 2.
 import { afterEach, describe, expect, it } from "vitest";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createFixture } from "./fixture-root.mjs";
 
@@ -108,7 +108,7 @@ describe("PR classification — classifications must block", () => {
     [{ "Release approval status": "lgtm" }, "release approval status must be one of"],
     [{ "Test evidence": "looks good" }, "test evidence must reference a command or a test path"],
     [{ "Report reference": "docs/reports/MISSING.md" }, "does not exist"],
-    [{ "Report reference": "docs/CHANGELOG.md" }, "must be a docs/reports"],
+    [{ "Report reference": "docs/CHANGELOG.md" }, "escapes docs/reports"],
     [{ "Changelog requirement": "maybe" }, 'must be "required" or "not required"'],
     [{ "Changelog requirement": "not required" }, "contradicts release impact PATCH"],
   ])("blocks %j", (fields, message) => {
@@ -143,6 +143,44 @@ describe("PR classification — classifications must block", () => {
     const result = runPr(created, bodyArg(created));
     expect(result.status).toBe(1);
     expect(result.stdout).toContain('cannot be verified without --pr');
+  });
+});
+
+describe("REL-F20 — canonical report-path containment", () => {
+  function withReport(reference) {
+    const created = withBody({ "Report reference": reference });
+    return created;
+  }
+
+  it("blocks a traversing report path", () => {
+    const created = withReport("docs/reports/../CHANGELOG.md");
+    const result = runPr(created, [...bodyArg(created), "--pr", "42"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("escapes docs/reports");
+  });
+
+  it("blocks a non-canonical report path", () => {
+    const created = withReport("docs/reports/./TASK-REPORT.md");
+    const result = runPr(created, [...bodyArg(created), "--pr", "42"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("is not a canonical docs/reports path");
+  });
+
+  it("blocks an absolute report path", () => {
+    const created = withReport("/tmp/report.md");
+    const result = runPr(created, [...bodyArg(created), "--pr", "42"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("absolute paths are not allowed");
+  });
+
+  it("blocks a symlinked report path", () => {
+    const created = withReport("docs/reports/link.md");
+    mkdirSync(join(created.root, "outside"), { recursive: true });
+    writeFileSync(join(created.root, "outside", "real.md"), "# real\n", "utf8");
+    symlinkSync(join(created.root, "outside", "real.md"), join(created.root, "docs", "reports", "link.md"));
+    const result = runPr(created, [...bodyArg(created), "--pr", "42"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("is a symlink (not allowed)");
   });
 });
 

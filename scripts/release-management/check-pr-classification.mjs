@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MalformedError } from "./lib/index-core.mjs";
+import { checkReportPath } from "./lib/safe-path.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
@@ -153,15 +154,14 @@ function verify({ body, pr, root }) {
     }
   }
 
-  // report reference
+  // report reference (canonical containment, no traversal, no symlinks)
   if (resolved.report) {
     const reportPath = extractPath(resolved.report);
-    if (!/^docs\/reports\/.+\.md$/.test(reportPath)) {
-      findings.push(`report reference ${JSON.stringify(reportPath)} must be a docs/reports/*.md path`);
-    } else if (!existsSync(join(root, reportPath))) {
-      findings.push(`report reference ${reportPath} does not exist`);
+    const checked = checkReportPath(root, reportPath, { requireExists: true });
+    if (!checked.ok) {
+      findings.push(`report reference ${JSON.stringify(reportPath)} ${checked.reason}`);
     } else {
-      info.push(`report: ${reportPath}`);
+      info.push(`report: ${checked.path}`);
     }
   }
 
