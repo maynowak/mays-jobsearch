@@ -183,11 +183,13 @@ function aggregateImpact(prs) {
   return { category: best, reason: `highest classification among ${prs.length} PR(s)` };
 }
 
-// Candidate identity: exact source commit + classified PR set + date.
-function candidateSignature({ date, sourceCommit, prs }) {
+// Candidate identity: complete release content — date, exact source commit,
+// title (changelog heading) and the classified PR set with notes (REL-F19).
+function candidateSignature({ date, sourceCommit, title, prs }) {
   return JSON.stringify({
     date,
     sourceCommit,
+    title,
     prs: [...prs]
       .map((entry) => ({ pr: entry.pr, impact: entry.impact, note: entry.note ?? null }))
       .sort((a, b) => a.pr - b.pr),
@@ -195,7 +197,12 @@ function candidateSignature({ date, sourceCommit, prs }) {
 }
 
 function recordSignature(record) {
-  return candidateSignature({ date: record.date, sourceCommit: record.sourceCommit, prs: record.prs });
+  return candidateSignature({
+    date: record.date,
+    sourceCommit: record.sourceCommit,
+    title: record.title,
+    prs: record.prs,
+  });
 }
 
 // Strict ledger schema: structural corruption fails closed (exit 2), because a
@@ -225,6 +232,9 @@ function loadLedger(root) {
     }
     if (!IMPACTS.includes(record.impact) || record.impact === "UNCLASSIFIED") {
       throw new MalformedError(`${where}: invalid recorded impact ${JSON.stringify(record.impact)}`);
+    }
+    if (typeof record.title !== "string" || record.title.trim() === "") {
+      throw new MalformedError(`${where}: title is required (complete candidate identity)`);
     }
     if (!STATUSES.includes(record.status)) throw new MalformedError(`${where}: invalid status ${JSON.stringify(record.status)}`);
     if (!SOURCE_COMMIT_RE.test(String(record.sourceCommit))) throw new MalformedError(`${where}: invalid sourceCommit ${JSON.stringify(record.sourceCommit)}`);
@@ -406,7 +416,16 @@ function main() {
     sourceCommit = headCommit ?? "fixture";
   }
   const declaredPrs = opts.prs.map((entry) => ({ ...entry, note: opts.notes.get(entry.pr) ?? null }));
-  const signature = candidateSignature({ date: opts.date, sourceCommit, prs: declaredPrs });
+  // The default title depends on the version: for an existing candidate the
+  // recorded version, otherwise the (not yet computed) next version.
+  const signature = existing
+    ? candidateSignature({
+        date: opts.date,
+        sourceCommit,
+        title: opts.title || `Release ${existing.version}`,
+        prs: declaredPrs,
+      })
+    : null;
 
   // --- idempotent candidate: validate ledger + version consistency before PASS ---
   if (existing) {
@@ -555,6 +574,7 @@ function main() {
 
   ledger.releases.push({
     releaseId: opts.release,
+    title,
     date: opts.date,
     baseVersion: currentVersion,
     version: nextVersion,

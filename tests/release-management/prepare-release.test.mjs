@@ -295,7 +295,8 @@ describe("prepare-release — candidate identity and ledger hardening (01H)", ()
     const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
     ledger.releases[0].version = "9.9.9";
     writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
-    const repeat = run(created, ["--release", "rel-valid", "--pr", "10:PATCH"]);
+    // explicit title keeps the identity stable so the record validation is reached
+    const repeat = run(created, ["--release", "rel-valid", "--pr", "10:PATCH", "--title", `Release ${FIXTURE_NEXT_PATCH}`]);
     expect(repeat.status).toBe(1);
     expect(repeat.stdout).toContain("does not match");
   });
@@ -458,5 +459,37 @@ describe("prepare-release — REL-F18 idempotent no-op does not bypass gates", (
     const result = run(created, ["--release", "rel-f18-cl", "--pr", "42:PATCH"]);
     expect(result.status).toBe(1);
     expect(result.stdout).toContain("changelog coverage lost: PR #42");
+  });
+});
+
+describe("prepare-release — REL-F19 candidate identity includes the title", () => {
+  it("blocks a repeated candidate whose title differs", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-title", "--pr", "10:PATCH", "--title", "Alpha", "--write"]);
+    const repeat = run(created, ["--release", "rel-title", "--pr", "10:PATCH", "--title", "Beta"]);
+    expect(repeat.status).toBe(1);
+    expect(repeat.stdout).toContain("already prepared with different content");
+  });
+
+  it("reproduces the default title and stays idempotent without an explicit title", () => {
+    const created = withBuildInfo();
+    expect(run(created, ["--release", "rel-title2", "--pr", "10:PATCH", "--write"]).status).toBe(0);
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    expect(ledger.releases[0].title).toBe(`Release ${FIXTURE_NEXT_PATCH}`);
+    const repeat = run(created, ["--release", "rel-title2", "--pr", "10:PATCH"]);
+    expect(repeat.status, repeat.stdout).toBe(0);
+    expect(repeat.stdout).toContain("idempotent no-op");
+  });
+
+  it("rejects a ledger record without a title", () => {
+    const created = withBuildInfo();
+    run(created, ["--release", "rel-title3", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    delete ledger.releases[0].title;
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-title4", "--pr", "12:MINOR"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("title is required");
   });
 });
