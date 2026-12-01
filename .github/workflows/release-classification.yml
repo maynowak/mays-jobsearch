@@ -47,5 +47,12 @@ jobs:
       - name: "Validate classification and documentation"
         run: node scripts/release-management/check-pr-classification.mjs --body-file pr-body.md --pr "${{ github.event.pull_request.number }}"
 
+      - name: "Diagnostics (temporary)"
+        run: |
+          git rev-parse HEAD
+          echo "docs md: $(find docs -name '*.md' | wc -l)"
+          echo "root md: $(ls -1 *.md | wc -l)"
+          node -e "import('./scripts/release-management/lib/index-core.mjs').then(async m=>{const fs=await import('node:fs');const lc=m.checkLinks(process.cwd());const a=m.classifyShaTokens(fs.readFileSync('docs/AI_AUDITLOG.md','utf8'),process.cwd());console.log(JSON.stringify({files:lc.files,links:lc.links,broken:lc.broken.length,tokens:a.tokens,unresolved:a.unresolved.map(x=>x.token),numeric:a.numericRunOrDeploymentIds.length,uuid:a.uuidFragments.length,ris:a.crossRepoRis.length,orders:a.crossRepoMaysOrders.length,content:a.contentHashAbbreviations.length}))})"
+
       - name: "Read-only release verification"
         run: npm run release:verify
