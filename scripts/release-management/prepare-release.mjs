@@ -262,12 +262,10 @@ function validateRecord(record) {
   return problems;
 }
 
-function resolveSourceCommit(root, explicit) {
-  if (explicit) return explicit;
-  if (!existsSync(join(root, ".git"))) return "fixture";
+function gitHead(root) {
+  if (!existsSync(join(root, ".git"))) return null;
   const child = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" });
-  if (child.status !== 0) throw new MalformedError("cannot resolve --source-commit (git rev-parse failed)");
-  return child.stdout.trim();
+  return child.status === 0 ? child.stdout.trim() : null;
 }
 
 function changelogBlock({ date, title, prs, notes }) {
@@ -342,7 +340,25 @@ function main() {
   if (!existsSync(footerPath)) throw new MalformedError("src/components/Footer.tsx not found");
   const footer = inspectFooter(readFileSync(footerPath, "utf8"));
 
-  const sourceCommit = resolveSourceCommit(opts.root, opts.sourceCommit);
+  // REL-F17: an explicit source commit must match the verified repository source.
+  const headCommit = gitHead(opts.root);
+  let sourceCommit;
+  if (opts.sourceCommit) {
+    if (headCommit) {
+      if (!headCommit.startsWith(opts.sourceCommit)) {
+        findings.push(`--source-commit ${opts.sourceCommit} does not match the repository HEAD ${headCommit}`);
+      }
+      sourceCommit = headCommit;
+    } else if (opts.fixture) {
+      sourceCommit = opts.sourceCommit;
+    } else {
+      throw new MalformedError(
+        "--source-commit cannot be verified outside a git checkout (use --fixture explicitly for synthetic candidates)"
+      );
+    }
+  } else {
+    sourceCommit = headCommit ?? "fixture";
+  }
   const declaredPrs = opts.prs.map((entry) => ({ ...entry, note: opts.notes.get(entry.pr) ?? null }));
   const signature = candidateSignature({ date: opts.date, sourceCommit, prs: declaredPrs });
 

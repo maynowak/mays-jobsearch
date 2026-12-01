@@ -6,6 +6,7 @@
 // explicit write mode (fixtures only) and malformed input.
 import { afterEach, describe, expect, it } from "vitest";
 import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { join } from "node:path";
 import { createFixture, defaultPackageLock, footerSource, fixtureBuildInfo, FIXTURE_VERSION, FIXTURE_NEXT_PATCH } from "./fixture-root.mjs";
 
@@ -387,5 +388,38 @@ describe("prepare-release — candidate identity and ledger hardening (01H)", ()
     const result = run(created, ["--release", "rel-dup-c", "--pr", "12:MINOR"]);
     expect(result.status).toBe(2);
     expect(result.stderr).toContain("duplicate protection");
+  });
+});
+
+describe("prepare-release — REL-F17 source-commit verification", () => {
+  function gitFixture() {
+    const created = fixture({ files: { "buildInfo.ts": fixtureBuildInfo() } });
+    execSync(
+      "git init -q && git config user.email test@example.test && git config user.name Test && git add -A && git commit -qm init",
+      { cwd: created.root }
+    );
+    return created;
+  }
+
+  it("blocks an explicit source commit that does not match the repository HEAD", () => {
+    const created = gitFixture();
+    const result = runRaw(created, ["--release", "rel-f17", "--pr", "10:PATCH", "--source-commit", "deadbee"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("does not match the repository HEAD");
+  });
+
+  it("accepts an explicit source commit that is a prefix of HEAD", () => {
+    const created = gitFixture();
+    const head = execSync("git rev-parse HEAD", { cwd: created.root, encoding: "utf8" }).trim();
+    const result = runRaw(created, ["--release", "rel-f17b", "--pr", "10:PATCH", "--source-commit", head.slice(0, 7)]);
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+    expect(result.stdout).toContain(`source commit: ${head}`);
+  });
+
+  it("rejects an explicit source commit outside a git checkout unless --fixture is declared", () => {
+    const created = fixture({ files: { "buildInfo.ts": fixtureBuildInfo() } });
+    const result = runRaw(created, ["--release", "rel-f17c", "--pr", "10:PATCH", "--source-commit", "abc1234"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("cannot be verified outside a git checkout");
   });
 });
