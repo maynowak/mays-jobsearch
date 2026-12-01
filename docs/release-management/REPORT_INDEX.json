@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 183956988
+    "bytes": 183957368
   },
   "reconciliation": {
     "auditlog": {
@@ -5752,6 +5752,7 @@
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-12-01 · JM-RELEASE-MANAGEMENT-01F",
         "2026-11-29 · JM-CV-MOBILE-UPLOAD-01"
       ],
       "assetRefCount": 0,
@@ -7663,15 +7664,15 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md",
-      "bytes": 8744,
-      "contentHash": "5a35475e29aaf842",
+      "bytes": 9124,
+      "contentHash": "f700a4a0e336e916",
       "title": "JM-RELEASE-MANAGEMENT-01F — Execution Log (Changelog Reconciliation & Final Review)",
       "category": "release",
       "classification": "auto",
       "status": "`READY FOR RELEASE MANAGEMENT REVIEW`** — alle Modul-Gates grün, Changelog-Abdeckung",
       "firstDate": "2026-12-01",
       "era": "auditlog-era",
-      "lastCommit": "6beba5e 2026-12-01",
+      "lastCommit": "90bb123 2026-12-01",
       "prs": [
         85,
         70,
