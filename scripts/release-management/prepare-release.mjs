@@ -140,6 +140,7 @@ function parseArgs(argv) {
     } else if (arg === "--title") {
       const value = argv[++i];
       if (!value) throw new MalformedError("--title requires a value");
+      if (value.trim() === "") throw new MalformedError("--title must not be empty (omit it to use the default title)");
       opts.title = value.trim();
     } else if (arg === "--source-commit") {
       const value = argv[++i];

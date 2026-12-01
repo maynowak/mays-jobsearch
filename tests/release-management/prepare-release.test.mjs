@@ -247,6 +247,7 @@ describe("prepare-release — malformed input exits 2", () => {
     [["--release", "rel-x", "--pr", "10:PATCH", "--date", "2026-13-01"], "is not a real date"],
     [["--release", "rel-x", "--pr", "10:PATCH", "--date", "01.12.2026"], "must be YYYY-MM-DD"],
     [["--release", "rel-x", "--pr", "10:PATCH", "--bogus"], "unknown argument"],
+    [["--release", "rel-x", "--pr", "10:PATCH", "--title", "   "], "--title must not be empty"],
     [["--release", "REL_INVALID", "--pr", "10:PATCH"], "not a valid slug"],
   ])("rejects %j", (args, message) => {
     const result = run(fixture(), args);
