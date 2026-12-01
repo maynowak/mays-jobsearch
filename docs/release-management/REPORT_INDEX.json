@@ -479,6 +479,10 @@
         {
           "token": "1e6dd34",
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
+        },
+        {
+          "token": "c3fe23a",
+          "context": "HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)"
         }
       ]
     }
@@ -533,15 +537,14 @@
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
+      "unresolved SHA token (01A): c3fe23a — Auditlog line 'HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)' — object not in clone (01A §3).",
       "unresolved SHA token (01A): 1e6dd34 — Auditlog line 'merge commit 1e6dd34' of integration/mays-p3-jobsearch — object not in clone (01A §3).",
       "broken documentation links (01A): 32 across classes wiki-style-unpublished:23, root-relative-written-in-docs:4, missing-target:2, absolute-path-github-valid:2, absolute-path-missing:1",
       "unreferenced reports (01A baseline): 317 pre-auditlog-era reports without Bericht reference",
       "orphaned assets (01A baseline): 840 evidence files referenced by no markdown",
       "report inventory baseline (01A): 611 classified reports; current inventory is computed, never hardcoded"
     ],
-    "resolvedSinceBaseline": [
-      "SHA token resolved since 01A: c3fe23a"
-    ],
+    "resolvedSinceBaseline": [],
     "unclassified": [],
     "accountedReportsPresent": [
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",

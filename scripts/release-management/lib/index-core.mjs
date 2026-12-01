@@ -280,6 +280,18 @@ export function prFacts(root) {
   }
 }
 
+// Commit hashes reachable from any ref (branches, tags, remote refs).
+function reachableCommitHashes(root) {
+  try {
+    return git("rev-list --all", root)
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+  } catch {
+    return null;
+  }
+}
+
 export function classifyShaTokens(auditText, root) {
   const tokens = [...new Set([...auditText.matchAll(/\b[0-9a-f]{7,40}\b/gi)].map((x) => x[0].toLowerCase()))]
     .filter((s) => !/^(ffffff|0000000)/.test(s))
@@ -302,7 +314,24 @@ export function classifyShaTokens(auditText, root) {
       stdio: ["pipe", "pipe", "pipe"],
     });
     const lines = raw.split("\n");
-    missing = tokens.filter((t, i) => !(lines[i] || "").trim() || lines[i].endsWith(" missing"));
+    const types = new Map();
+    tokens.forEach((t, i) => {
+      const line = (lines[i] || "").trim();
+      types.set(t, !line || line.endsWith(" missing") ? null : line.split(" ")[1]);
+    });
+    // A commit is only "resolved" when it is reachable from a ref. A dangling
+    // object exists in one clone but not in a fresh checkout — treating it as
+    // resolved would make the index non-deterministic across checkouts (and
+    // break the CI gate). Unreachable commits are therefore classified like
+    // missing ones (JM-REL-02 acceptance fix).
+    const reachable = reachableCommitHashes(root);
+    missing = tokens.filter((token) => {
+      const type = types.get(token);
+      if (!type) return true;
+      if (type !== "commit") return false; // blobs/trees/tags: existence is enough
+      if (!reachable) return false; // reachability not verifiable: keep existence semantics
+      return !reachable.some((hash) => hash.startsWith(token));
+    });
     out.verified = true;
   } catch {
     return out; // no git available: nothing verifiable, nothing reported
