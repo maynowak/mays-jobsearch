@@ -72,7 +72,52 @@ Konsolidierungsumfang (dieser Branch, **unveränderte Originale**):
 
 ## 4. Phase D — Group QA
 
-*(Ergebnisse werden nach den konsolidierten Läufen ergänzt)*
+### D1 — Funktionsprüfung (Pflichtbereiche des Wartungsumfangs)
+
+| Bereich | Beleg | Status |
+|---|---|---|
+| E2E-Routing (37 Suiten) | Helper + Guards; 29 im Erstlauf grün, 8 nach gezielten Sekundärkorrekturen je einzeln grün; `node --check` 37/37 | ✅ |
+| Navbar/Header/Scroll | JM-45-Vertrags-Assertions; GRÜN im #95-Kompat-Baum; `applications`-Richtungs-Vertrag (abwärts aus, aufwärts ein, Position `scrollY=0` streng) | ✅ |
+| CV-Werkstatt/Workflow | `cv-builder-workflow-02a` (JM-46) RC=0; `cv-builder-import-01a`/`pdf-export` in #95 enthalten und dort grün | ✅ |
+| Testisolation | JM-43: Save/Restore aller 11 Env-Keys, kollisionsfester Containername, keine Fremd-Wirkung auf Folgedateien | ✅ |
+| Parallel-Last | Ursachenanalyse (Readiness/Pull-Trennung, Env-Leak, Name) + serial/parallel-Vergleich; Flacker-Bedingung in D2 gewertet | ✅ |
+| Übersetzungen/Reports | Keine i18n-Änderungen in diesem Paket (nur Testtexte auf bestehende Schlüssel); historische Berichte unverändert übernommen | ✅ |
+
+### D2 — Verpflichtende Regressionen (tatsächliche Ergebnisse, nicht addiert)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Serielle Vollsuite `npx vitest run --maxWorkers=1` | **Lauf 1:** ip-quota-Hook-Timeout (Befund, in C3 behoben) — 2191 grün/11 skip; **Lauf 2 (nach Fix):** 2196 grün / 5 skip / **1 Load-Failer** (`CvBuilderEditorRisStorage` 54,9s Worker- starvation, standalone 2× 23/23 grün, in Lauf 1 grün); **Lauf 3:** *(wird ergänzt)* |
+| Parallele Vollsuite `npm test` | *(wird ergänzt)* |
+| TypeScript `npx tsc -b` | **PASS** |
+| Production-Build `npm run build` | **PASS** (Chunk-Warnungen wie auf main) |
+| `git diff --check` / Secret-Scan | sauber / keine Treffer |
+| E2E-Routing 37/37 | **37/37 grün** (siehe D1) |
+| WebKit | ENVIRONMENT_BLOCKER JM-42 (dokumentiert, C2) |
+| Chromium/Firefox | Alle E2E in Chromium grün; Firefox-Prüfung aus G05-A/D-Matrix am #95-Stand (15/15) — dieses Paket ändert nur Test-Infra, keine Browser-Suite |
+| CI und CodeQL | Phase F (PR-Checks) |
+
+### D3 — Klassifikationen
+
+| Befund | Klassifikation | Maßnahme |
+|---|---|---|
+| JM-41 Routing (37 Suiten) | VERIFIED_BASELINE_DEFECT (seit SEC-01 auf main) | behoben (Helper+Guards) |
+| 6 Sekundärdefekte der alten Suiten | TEST_DEFECT | behoben (Labels, Messrace, Richtungs-Vertrag, Allowlist, 2. Handler, mobile Sidebar) |
+| JM-45 `position relative` | TEST_DEFECT (veraltete Implementierungsannahme; in G04 gegen main reproduziert) | behoben (funktional) |
+| JM-46 Alt-Labels | TEST_DEFECT (dokumentierte Test-Altlast) | behoben |
+| JM-42 WebKit | ENVIRONMENT_BLOCKER | dokumentiert (C2) |
+| JM-43 Hook-Timeout unter Volllast + `CvBuilderEditorRisStorage`-Timeout (Lauf 2) | EXTERNAL_DEPENDENCY (Systemlast) + VERIFIED_BASELINE_DEFECT (unkoordinierte docker-CLI im Setup → behoben; Test-Failer nicht reproduzierbar standalone) | Setup behoben; Test-Failer dokumentiert, **nicht** durch Timeout-Erhöhung/Retry verdeckt |
+| Historische Docs-PRs #29/#32/#34/#35 | EXTERNAL_DEPENDENCY (unverwandte Historie, `CONFLICTING`) | konsolidiert, Empfehlungen dokumentiert |
+
+Keine Tests deaktiviert, übersprungen oder abgeschwächt; keine Produktcode-Änderung in diesem gesamten Paket.
+
+### D4 — Integritätsprüfung
+
+- **Keine unbeabsichtigte Main-Änderung:** `origin/main` = `9c5b3b8`; Diff `origin/main...HEAD` enthält **nur `docs/` + `tests/`** (kein `src/`, kein `api/`, kein `package.json`).
+- **Fremde PRs unverändert:** #89 `417ca27`, #90 `5fed573`, #91 `96e5c8d`, #92 `971830e`, #93 `02e5166`, **#95 `d206ca2`**, #29/#32/#34/#35, #1 — alle OPEN mit unveränderten HEADs (verifiziert).
+- **Sicherheits-/Datenschutz-Verträge:** kein Consent-Code, keine Version/Allowlist, `api/`-Diff leer; nur Test- und Doku-Änderungen.
+- **PR-95-Branch nicht gepusht:** Kompatibilität nur im lokalen temporären Worktree (`tmp/jm-maintenance-x-pr95`, unverändert belassen und dokumentiert).
+- **Historische Nachweise:** unveränderte Originale (Statuscodes/Zeitpunkte/Blocker) — keine Umdeutung als aktuelle Produktionsverifikation.
 
 ## 5. Kompatibilität zu PR #95 (separater temporärer Integrationsworktree)
 
