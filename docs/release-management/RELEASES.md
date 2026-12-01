@@ -181,3 +181,5 @@ fehlende, unbekannte oder konfliktäre Klassifikationen sowie fehlende Dokumenta
 
 - Vorlage: [`PR-CLASSIFICATION-TEMPLATE.md`](PR-CLASSIFICATION-TEMPLATE.md)
 - CI-Integration: **Vorschlag, nicht aktiv** — [`CI-GATE-PROPOSAL.md`](CI-GATE-PROPOSAL.md)
+  (erforderlich: `fetch-depth: 0` + Fetch aller Branch-/Tag-Refs; PR-Merge-Checkout ist für das Gate
+  zulässig, Release-Vorbereitung gehört nicht hinein)

@@ -1,3 +1,20 @@
+2026-12-01 · JM-RELEASE-MANAGEMENT-02 — INDEPENDENT FINAL ACCEPTANCE
+- Typ: Review, Remediation (REL-F16–F20), Akzeptanzprüfung, CI-Kompatibilitätsanalyse, Doku
+- Status: **ACCEPTED — READY FOR CONTROLLED CI INTEGRATION REVIEW** — kein Merge, kein Tag, keine Release-Ausführung, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode, kein Version-Bump (2.2.0 bleibt).
+- Preflight: EXPECTED_HEAD `8d119ee` bestätigt (= `origin`, clean); `origin/main` `9c5b3b8`; reales projektlokales `node_modules`; 01A–01H gelesen und nicht erneut implementiert.
+- REL-F16: leere Pflichtfelder blockieren. RED: `- Release impact:` bzw. leere Task-ID wurden als vollständig akzeptiert (Exit 0). GREEN: Finding „empty classification field“ + Exit 1; 6 Regressionstests.
+- REL-F17: expliziter Quell-Commit muss dem verifizierten Repository-HEAD entsprechen. RED: fremder Commit in einem Git-Checkout akzeptiert. GREEN: Präfix-Match gegen `git rev-parse HEAD`, Mismatch blockiert; außerhalb eines Checkouts nur mit `--fixture`; 3 Tests.
+- REL-F18: idempotenter No-op umgeht keine Pflicht-Gates. RED: No-op mit gebrochenem Footer bzw. fehlenden dynamischen Metadaten lief durch. GREEN: Footer-Vertrag, dynamische Build-Metadaten und Changelog-Abdeckung werden vor No-op-PASS geprüft; 3 Tests.
+- REL-F19: Kandidaten-Identität enthält den vollständigen Inhalt inklusive Titel (Ledger-Feld + Schema). RED: Titelwechsel galt als identischer Kandidat. GREEN: blockiert; 3 Tests.
+- REL-F20: kanonische Report-Pfade, Traversal- und Symlink-Schutz für PR-Gate und Ledger-Trace (`lib/safe-path.mjs`). RED: `docs/reports/../…` und Symlink-Report akzeptiert. GREEN: blockiert; 5 Tests.
+- Verwandte Bypässe: leerer `--title` → Exit 2 (+1 Test); Doppelslash, innerer `..` und Backslash im Report-Pfad → blockiert (Sonden).
+- Zusätzlicher CI-Blocker behoben: SHA-Token-Auflösung nur für ref-erreichbare Commits (dangling Objekte → unresolved), sonst driftet der Report-Index zwischen Worktree und frischem Checkout. Index regeneriert, +2 Tests.
+- CI-Kompatibilität gemessen: `--depth 1` → FAIL (fehlende Historie); volle Historie nur Branch → FAIL (Token auf anderem Branch); volle Historie + alle Heads/Tags → PASS 5/5. PR-Merge-Checkout für das Gate zulässig; Release-Vorbereitung gehört nicht hinein (REL-F17 verlangt HEAD-Bindung). Vorschlag aktualisiert (`fetch-depth: 0` + Refs), keine `.github`-Änderung.
+- Akzeptanzmatrix: Index PASS (drift none, 619 Reports), 8 historische Ausnahmen, Referenzen PASS, Version/Changelog PASS (10 PRs / 6 covered / 4 excepted / 0 unresolved), Metadaten PASS (dynamisch), PR-Gate PASS/BLOCKED, Vorbereitung-Dry-Run ohne Schreibzugriff, 12/12 Simulation, Read-only clean, Fixture-Isolation belegt.
+- Gates: fokussiert **219/219 PASS**; Vollsuite **2405 PASS / 0 FAIL / 5 SKIP** (2410); `tsc -b`/Build PASS; `release:verify` 5/5; 0 neue Skips, 0 unerwartete Fehlschläge.
+- Grenzen: keine Live-/Production-Prüfung; `--write` bleibt Fixture-only; CI-Vorschlag nicht aktiviert; keine RIS-/AWS-/Terraform-/DSGVO-Änderung.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md`.
+
 2026-12-01 · JM-RELEASE-MANAGEMENT-01H — FINAL INTEGRATION & PR-GATES
 - Typ: Final Hardening, Integration (npm/verify), PR-Klassifikations-Gate, End-to-End-Simulation, Doku
 - Status: **READY FOR RELEASE MANAGEMENT FINAL ACCEPTANCE** — kein Merge, kein Tag, keine Release-Ausführung, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode, kein Version-Bump (2.2.0 bleibt).

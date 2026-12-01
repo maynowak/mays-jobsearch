@@ -40,6 +40,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Complete history is required by the index/reference/SHA reconciliation.
+          fetch-depth: 0
+
+      - name: "Fetch all branch and tag refs"
+        # SHA-token reconciliation verifies commit tokens against all refs; a
+        # single-ref checkout would report legitimate evidence as unresolved.
+        run: |
+          git fetch --prune origin "+refs/heads/*:refs/remotes/origin/*" "+refs/tags/*:refs/tags/*"
 
       - uses: actions/setup-node@v4
         with:
@@ -56,6 +65,34 @@ jobs:
       - name: "Read-only release verification"
         run: npm run release:verify
 ```
+
+## Gemessene Checkout-Kompatibilität
+
+Drei frische Klone des Branch-Stands, jeweils `node scripts/release-management/verify-release.mjs`:
+
+| Checkout | Ergebnis | Ursache |
+| --- | --- | --- |
+| `git clone --depth 1` (entspricht `fetch-depth: 1`) | **FAIL** (report index) | SHA-Token-Reconciliation braucht die Commit-Historie; ohne sie werden ~90 legitime Tokens als unresolved gemeldet |
+| `git clone` (volle Historie, nur der Branch) | **FAIL** (report index, 1 Regression) | Tokens auf anderen Branch-Refs (z. B. ungemergte Security-Branch-Evidenz) sind nicht erreichbar |
+| volle Historie **+ `+refs/heads/*`/`+refs/tags/*`** | **PASS (5/5)** | alle Ref-Objekte vorhanden |
+
+Zusätzlich (Akzeptanz-Fix JM-REL-02): Commit-Tokens gelten nur dann als aufgelöst, wenn sie von einem
+Ref **erreichbar** sind. Dangling-Objekte (nur lokal vorhanden) werden wie fehlende Tokens
+klassifiziert — sonst driftet der Index zwischen Worktree und frischem Checkout zwangsläufig.
+
+## GitHub-Merge-Checkout (PR-Events)
+
+`actions/checkout` prüft bei `pull_request` standardmäßig den **Merge-Commit** (`refs/pull/N/merge`),
+nicht den PR-Head:
+
+- **Klassifikations-Gate:** unproblematisch — es liest den PR-Body (`gh pr view <N>`) und die
+  PR-Nummer, keine Commit-Bindung.
+- **`release:verify`:** prüft bewusst den gemergten Zustand (Merge-Ergebnis) — genau das, was vor dem
+  Merge relevant ist.
+- **Release-Vorbereitung gehört nicht in dieses Gate:** Sie ist ein menschlicher Schritt auf dem
+  Branch. Würde sie je in CI laufen, müsste der Checkout den PR-Head auschecken
+  (`ref: ${{ github.event.pull_request.head.sha }}`), weil REL-F17 verlangt, dass ein expliziter
+  `--source-commit` exakt dem lokalen `HEAD` entspricht.
 
 ## Begründung der Randbedingungen
 
