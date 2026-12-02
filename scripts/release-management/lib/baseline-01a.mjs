@@ -77,4 +77,28 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-47 (G05-D acceptance report); registered at creation.",
   "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md":
     "Added by JM-REL-03D-POST-MERGE (index lifecycle fix execution log); registered at creation.",
+  "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md":
+    "Added by PR #95 / G05-A (#92 account management); registered during JM-PR95 integration.",
+  "docs/reports/JM-CONSENT-MOBILE-UX-01.md":
+    "Added by PR #95 / G05-A (#91 consent mobile UX); registered during JM-PR95 integration.",
+  "docs/reports/JM-CV-MOBILE-UPLOAD-02.md":
+    "Added by PR #95 / G05-A (#89 mobile CV upload); registered during JM-PR95 integration.",
+  "docs/reports/JM-MOBILE-RESPONSIVE-01.md":
+    "Added by PR #95 / G05-A (#93 responsive UX); registered during JM-PR95 integration.",
+  "docs/reports/JM-PROFILE-LOADING-UX-01.md":
+    "Added by PR #95 / G05-A (#90 profile loading UX); registered during JM-PR95 integration.",
+  "docs/reports/JM-RELEASE-CONSOLIDATION-01.md":
+    "Added by PR #95 / G05-A (consolidated integration report); registered during JM-PR95 integration.",
 });
+
+// New evidence assets added by PR #95 / G05-A. They are explicitly accounted
+// for during the integration, analogous to ACCOUNTED_REPORTS; the assets stay
+// unreferenced until their owning reports add inline image links.
+export const ACCOUNTED_ASSET_PREFIXES = Object.freeze([
+  "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/",
+  "docs/reports/assets/JM-CV-MOBILE-UPLOAD-02/",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/",
+  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/",
+  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/",
+]);

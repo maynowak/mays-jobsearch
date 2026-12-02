@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 import { join, relative, dirname, basename, resolve } from "node:path";
-import { BASELINE_01A, ACCOUNTED_REPORTS } from "./baseline-01a.mjs";
+import { BASELINE_01A, ACCOUNTED_REPORTS, ACCOUNTED_ASSET_PREFIXES } from "./baseline-01a.mjs";
 
 // v3 (JM-REL-03D-POST-MERGE): the auditlog reconciliation no longer stores
 // merge-dependent git facts (mergeCommitPrs / prsUnverified). Those values
@@ -688,7 +688,8 @@ function computeValidation(current, existingIndexData, baseline, accounted) {
   if (Array.isArray(prevAssets)) {
     const prevOrphans = new Set(prevAssets.filter((a) => !a.referenced).map((a) => a.path));
     for (const p of currentOrphans) {
-      if (!prevOrphans.has(p)) regressions.push(`orphaned asset added: ${p}`);
+      const accountedAsset = ACCOUNTED_ASSET_PREFIXES.some((prefix) => p.startsWith(prefix));
+      if (!prevOrphans.has(p) && !accountedAsset) regressions.push(`orphaned asset added: ${p}`);
     }
   } else if (currentOrphans.length !== baseline.orphanAssets) {
     regressions.push(`orphaned asset count changed vs 01A baseline: ${baseline.orphanAssets} -> ${currentOrphans.length}`);

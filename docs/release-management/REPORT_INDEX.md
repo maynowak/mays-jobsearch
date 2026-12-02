@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1591 |
-| Top-level reports (classified) | 624 |
+| Report files (docs/reports, recursive) | 1630 |
+| Top-level reports (classified) | 630 |
 | Nested reports | 1 |
-| Assets | 966 |
-| Orphaned assets (referenced by no markdown) | 840 |
-| Bytes | 184033643 |
+| Assets | 999 |
+| Orphaned assets (referenced by no markdown) | 870 |
+| Bytes | 209806908 |
 
 ## Classification by category
 
@@ -27,20 +27,20 @@
 | execution | 229 |
 | feature | 119 |
 | privacy-ris | 53 |
-| release | 37 |
+| release | 38 |
 | security | 8 |
-| unclassified | 0 |
-| ux | 127 |
+| unclassified | 1 |
+| ux | 131 |
 | verification | 10 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 363 |
-| auto | 13 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 369 |
+| auto | 18 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 0 | |  |  |
+| unclassified | 1 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -48,11 +48,11 @@
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
 | Unreferenced reports | 318 | 317 | delta |
-| Orphaned assets | 840 | 840 | unchanged |
+| Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 624 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 630 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,9 +80,16 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 0
-- Accounted reports from release-management tasks: 12
+- Unclassified reports (need reliable evidence): 1
+  - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
+- Accounted reports from release-management tasks: 18
+  - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
+  - docs/reports/JM-CONSENT-MOBILE-UX-01.md
+  - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
+  - docs/reports/JM-MOBILE-RESPONSIVE-01.md
+  - docs/reports/JM-PROFILE-LOADING-UX-01.md
   - docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md
+  - docs/reports/JM-RELEASE-CONSOLIDATION-01.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
