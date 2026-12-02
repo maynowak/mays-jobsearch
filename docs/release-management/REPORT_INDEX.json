@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1590,
-    "topLevelReports": 623,
+    "reportFilesTotal": 1591,
+    "topLevelReports": 624,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 184027903
+    "bytes": 184033588
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 269,
+      "entries": 270,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-02",
-      "reportRefs": 307,
+      "reportRefs": 308,
       "prs": [
         2,
         4,
@@ -396,9 +396,9 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 643,
+      "tokens": 645,
       "verified": true,
-      "numericRunOrDeploymentIds": 25,
+      "numericRunOrDeploymentIds": 26,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -475,6 +475,7 @@
     "resolvedSinceBaseline": [],
     "unclassified": [],
     "accountedReportsPresent": [
+      "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
@@ -489,7 +490,7 @@
     ]
   },
   "linkCheck": {
-    "files": 712,
+    "files": 713,
     "links": 214,
     "localLinks": 103,
     "broken": [
@@ -7439,6 +7440,31 @@
       "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
+      "bytes": 5685,
+      "contentHash": "8b6012a73c6c9ebd",
+      "title": "JM-REL-03D-POST-MERGE — Execution Log (G05-B, FIX_AND_VERIFY)",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "83b42b2 2026-12-02",
+      "prs": [
+        94,
+        7
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-02 · JM-REL-03D-POST-MERGE"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-RELEASE-01-INTEGRATION-REPORT.md",
