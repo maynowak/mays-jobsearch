@@ -87,10 +87,22 @@ async function preparePage(browser, viewport, reducedMotion = "no-preference") {
   });
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.pathname.startsWith("/api/")) apiRequests.push(url.pathname);
+    // G04/JM-MOBILE-RESPONSIVE-01: /api/_lib/* ist ein statischer App-Modul-
+    // Import (htmlText.mjs), kein API-Aufruf — nicht als unerwartete
+    // API-Request werten (sonst rot trotz grünem Ablauf).
+    if (url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/_lib/")) {
+      apiRequests.push(url.pathname);
+    }
   });
   await page.route("**/api/**", (route) => {
     const path = new URL(route.request().url()).pathname;
+      // G04/JM-MOBILE-RESPONSIVE-01: App-Import /api/_lib/htmlText.mjs
+      // (src/lib/jobMeta.ts u. a.) darf nicht von der API-Mock
+      // abgefangen werden — sonst rendert die Seite leer (404 im
+      // Modul-Graph). Gleiches Muster wie jm-cv-mobile-upload-01 u. a.
+      if (new URL(route.request().url()).pathname.startsWith("/api/_lib/")) {
+        return route.continue();
+      }
     if (path === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
     }

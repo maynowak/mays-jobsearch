@@ -127,6 +127,11 @@ async function preparePage(browser, width) {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   await page.route("**/api/**", (route) => {
+      // JM-44/JM-41: /api/_lib/* ist ein statischer App-Modul-Import
+      // (htmlText.mjs) — nicht abfangen, sonst rendert die Seite leer.
+      if (new URL(route.request().url()).pathname.startsWith("/api/_lib/")) {
+        return route.continue();
+      }
     const path = new URL(route.request().url()).pathname;
     apiCalls.push(path);
     if (path === "/api/models") {
@@ -171,7 +176,7 @@ function pdfPages(path) {
 
 async function downloadPdf(page, label, targetPath, minPages = 2) {
   await page.getByRole("button", { name: label }).click();
-  const exportButton = page.getByRole("button", { name: "Als PDF herunterladen" }).first();
+  const exportButton = page.getByRole("button", { name: "PDF herunterladen" }).first();
   await exportButton.waitFor();
   if (!(await exportButton.isEnabled())) throw new Error(`export button disabled for ${label}`);
   await exportButton.scrollIntoViewIfNeeded();
@@ -213,7 +218,7 @@ async function downloadPdf(page, label, targetPath, minPages = 2) {
 async function runWidth(browser, width, pdfBytes) {
   const { context, page, apiCalls, consoleErrors } = await preparePage(browser, width);
   await openImportedEditor(page, pdfBytes);
-  const exportButton = page.getByRole("button", { name: "Als PDF herunterladen" }).first();
+  const exportButton = page.getByRole("button", { name: "PDF herunterladen" }).first();
   if (!(await exportButton.isEnabled())) throw new Error(`export disabled at ${width}px`);
   if (!(await page.getByText(/0 Validierungshinweise/).count())) {
     throw new Error(`unexpected validation errors at ${width}px`);
@@ -223,7 +228,7 @@ async function runWidth(browser, width, pdfBytes) {
 
   const slug = `export-${width}`;
   const result = await downloadPdf(page, "Klassisch", resolve(evidenceDir, `${slug}.pdf`));
-  await page.getByText("PDF wurde erstellt.").waitFor();
+  await page.getByText("PDF wurde heruntergeladen.").waitFor();
   if (apiCalls.some((path) => path !== "/api/models")) {
     throw new Error(`unexpected API call: ${apiCalls.join(", ")}`);
   }

@@ -190,48 +190,20 @@ body {
   will-change: top;
 }
 
-/* Small hamburger button that appears when scrolled down */
-.navbar .hamburger-small {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: none;
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-  z-index: 45;
-}
-
-.navbar .hamburger-small::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 2px;
-  background: var(--text);
-}
-
-.navbar .hamburger-small:hover {
-  background: rgba(255, 255, 255, 0.9);
-}
-
 /* JM-NAV-SCROLL-UX-02: hidden state uses the dynamic navbar height so normal
    and glass variants slide fully out without a layout jump. */
 .navbar.scrolled {
   top: calc(0px - var(--navbar-height, 70px));
+  /* JM-MOBILE-RESPONSIVE-01: will-change/backdrop-filter machen den Header
+     zum containing block für position:fixed-Nachfolger — das Mini-Hamburger
+     würde dann mit dem ausgeblendeten Header außerhalb des Viewports liegen.
+     Im ausgeblendeten Zustand braucht der Header weder Blur noch Layer-Hinweis
+     (das Mini-Hamburger hat einen eigenen Blur). */
+  will-change: auto;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-.navbar.scrolled .hamburger-small {
-  display: block;
-}
 
 /* JM-NAV-SCROLL-UX-02: accessible floating back-to-top action. */
 .back-to-top {
@@ -646,6 +618,172 @@ body {
   background: var(--brand-light);
   color: var(--brand-dark);
   font-weight: 800;
+}
+
+/* JM-PROFILE-LOADING-UX-01: kompakte Statusübersicht im oberen Profilbereich.
+   Statusfarben immer zusammen mit Text-Label; mobile Spalten ohne horizontales
+   Scrollen; Ladeanimation respektiert prefers-reduced-motion. */
+
+.profile-status-overview {
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+}
+
+.profile-status-overview__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-status-overview__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.profile-status-overview__icon {
+  display: inline-grid;
+  flex: 0 0 26px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.profile-status-overview__row[data-state="loaded"] .profile-status-overview__icon,
+.profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green);
+}
+
+.profile-status-overview__row[data-state="consent-required"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--amber);
+}
+
+.profile-status-overview__row[data-state="error"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--red) 16%, transparent);
+  color: var(--red);
+}
+
+.profile-status-overview__row[data-state="loading"] .profile-status-overview__icon {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.profile-status-overview__copy {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.profile-status-overview__area {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.profile-status-overview__label {
+  display: inline-block;
+  margin: 3px 0 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.06);
+  overflow-wrap: anywhere;
+}
+
+.profile-status-overview__row[data-state="loaded"] .profile-status-overview__label,
+.profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.profile-status-overview__row[data-state="consent-required"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  color: var(--amber);
+}
+
+.profile-status-overview__row[data-state="error"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+  color: var(--red);
+}
+
+.profile-status-overview__row[data-state="loading"] .profile-status-overview__label {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text);
+}
+
+.profile-status-overview__text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.profile-status-overview__actions {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.profile-status-overview__action {
+  white-space: normal;
+}
+
+.profile-status-overview__spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-top-color: var(--accent);
+  animation: profile-status-spin 0.9s linear infinite;
+}
+
+@keyframes profile-status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-status-overview__spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-status-overview {
+    padding: var(--space-3);
+  }
+
+  .profile-status-overview__list {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-status-overview__actions {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
 }
 
 .dashboard-v2__features-grid {
@@ -1614,12 +1752,6 @@ body {
   .mobile-lang .lang-toggle button {
     min-height: 44px;
   }
-}
-
-#search-form,
-#matches,
-#alerts {
-  scroll-margin-top: 76px;
 }
 
 .hero {
@@ -12011,7 +12143,6 @@ body {
   gap: 14px;
   margin-bottom: 18px;
   padding: 14px 16px;
-  scroll-margin-top: 86px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
   border-radius: var(--radius-md);
   background:
@@ -12100,10 +12231,6 @@ body {
 .match-btn__icon {
   font-size: 1.05em;
   line-height: 1;
-}
-
-.results {
-  scroll-margin-top: 86px;
 }
 
 #matches-heading:focus-visible {
@@ -16761,4 +16888,572 @@ body {
   .applications-own-letter__head > button {
     width: 100%;
   }
+}
+
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
+   JM-CONSENT-MOBILE-UX-01: Einwilligungsstatus, Datenschutz-Dialog,
+   sichtbare Verarbeitung und große Touch-Flächen.
+   ===================================================================== */
+
+.consent-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  font-size: 0.9rem;
+}
+
+.consent-status-line__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.consent-status-line[data-status="granted"] {
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+  background: color-mix(in srgb, var(--green) 8%, var(--surface));
+}
+
+.consent-status-line[data-status="granted"] .consent-status-line__icon {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green);
+}
+
+.consent-status-line[data-status="required"] {
+  border-color: color-mix(in srgb, var(--amber) 50%, transparent);
+  background: color-mix(in srgb, var(--amber) 8%, var(--surface));
+}
+
+.consent-status-line[data-status="required"] .consent-status-line__icon {
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--amber);
+}
+
+.consent-status-line[data-status="unknown"],
+.consent-status-line[data-status="not-released"] {
+  border-style: dashed;
+}
+
+.consent-status-line__label {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.consent-status-line__legacy {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.consent-status-line__text {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.consent-status-line__spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-status-line__spinner {
+    animation: none;
+  }
+}
+
+.consent-processing,
+.consent-recheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.consent-success {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--green);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* Datenschutzerklärung als Dialog (kein Seitenwechsel). */
+.link-button {
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--brand-dark, #1d4ed8);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.consent-policy-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.62);
+  overflow-y: auto;
+}
+
+.consent-policy-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  max-height: calc(100dvh - 32px);
+  background: var(--surface);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+}
+
+.consent-policy-dialog__head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 16px 16px 0 0;
+}
+
+.consent-policy-dialog__head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.consent-policy-dialog__close {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.consent-policy-dialog__body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+@media (max-width: 560px) {
+  .consent-policy-dialog {
+    padding: 0;
+  }
+
+  .consent-policy-dialog__panel {
+    width: 100%;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .consent-policy-dialog__head {
+    border-radius: 0;
+  }
+}
+
+/* Checkboxen: große, zuverlässig erreichbare Touch-Flächen. */
+.storage-consent__special-categories,
+.cv-storage-consent__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+
+.storage-consent__special-categories input[type="checkbox"],
+.cv-storage-consent__checkbox input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.storage-consent__special-categories span,
+.cv-storage-consent__checkbox span {
+  line-height: 1.4;
+}
+
+/* Aufklappbare Erklärung und technische Details: erreichbar, aber aus der
+   allgemeinen Benutzeransicht. */
+.storage-consent__declaration-full > summary,
+.storage-consent__diagnostics > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.storage-consent__diagnostics {
+  margin-top: 8px;
+}
+
+.storage-consent__actions .consent-action,
+.dashboard-v2__manual-consent-actions button {
+  min-height: 44px;
+  white-space: normal;
+}
+
+/* Suchprofil-Einwilligung: vorhandene, aber bisher ungestylte Fläche. */
+.dashboard-v2__manual-consent {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+
+.dashboard-v2__manual-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* =====================================================================
+   JM-ACCOUNT-MANAGEMENT-01 / JM-16: Bereich "Mein Konto" in den
+   Einstellungen — kompakt, responsiv, große Touch-Flächen.
+   ===================================================================== */
+
+.account-section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.account-section__details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.account-section__details > div {
+  min-width: 0;
+}
+
+.account-section__details dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.account-section__details dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.account-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.account-section__actions > button {
+  min-height: 44px;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .account-section__details {
+    grid-template-columns: 1fr;
+  }
+
+  .account-section__actions > button {
+    width: 100%;
+  }
+}
+
+/* JM-ACCOUNT-MANAGEMENT-01 / JM-17: Formular Passwort ändern (inline). */
+.account-form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 3%, var(--surface));
+}
+
+.account-form h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.account-form .field {
+  display: grid;
+  gap: 4px;
+}
+
+.account-form .field input {
+  min-height: 44px;
+}
+
+.account-form__success {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* JM-ACCOUNT-MANAGEMENT-01 / JM-18: neutraler Hinweis im Reset-Dialog. */
+.account-form__notice {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* JM-ACCOUNT-MANAGEMENT-01 / JM-22: Zusammenfassung der Einwilligungen. */
+.account-section__privacy {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border);
+}
+
+.account-section__privacy-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-section__privacy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.account-section__privacy-label {
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.account-section__privacy-state {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+}
+
+.account-section__privacy-row[data-state="granted"] .account-section__privacy-state {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.account-section__privacy-row[data-state="required"] .account-section__privacy-state {
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  color: var(--amber);
+}
+
+.account-section__privacy-row[data-state="checking"] .account-section__privacy-state {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+}
+
+/* JM-ACCOUNT-MANAGEMENT-01 / JM-19: Kontolöschung vorbereiten. */
+.account-section__erasure {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border);
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-24: globale Sprungmarken-Regel.
+   Der sticky Header (sticky top:0, Höhe als --navbar-height) überdeckt sonst
+   jedes Anker-/scrollIntoView-Ziel, das keine eigene scroll-margin-Regel hat.
+   scroll-padding gilt für Ankersprünge, scrollIntoView und Fokus-Scrolls des
+   Root-Scrollers; die dynamische Höhe liefert die Navbar (ResizeObserver).
+   ===================================================================== */
+html {
+  scroll-padding-top: calc(var(--navbar-height, 74px) + 8px);
+}
+
+/* JM-MOBILE-RESPONSIVE-01/JM-30: der Demo-Hinweis pinnt unter dem Header —
+   Sprungziele müssen zusätzlich um seine Höhe tiefer liegen. */
+html:has(.demo-banner) {
+  scroll-padding-top: calc(
+    var(--navbar-height, 74px) + var(--demo-banner-height, 0px) + 8px
+  );
+}
+
+/* JM-MOBILE-RESPONSIVE-01 / JM-24: Das Mini-Menü wandert im ausgeblendeten
+   Zustand per Portal nach document.body. position:fixed würde sonst wegen
+   backdrop-filter der Navbar-Eltern (enthaltend .nav-inner) am außerhalb
+   liegenden Header hängen — nachweislich top=-71px statt im Viewport. */
+.navbar-mini-menu {
+  position: fixed;
+  top: calc(var(--navbar-height, 74px) / 2);
+  right: max(12px, env(safe-area-inset-right));
+  transform: translateY(-50%);
+  z-index: 41;
+}
+
+/* Header ausgeblendet: Mini-Menü rückt nach oben und bekommt eine eigene,
+   über Inhalt lesbare Fläche. */
+.navbar-mini-menu--tucked {
+  top: max(10px, env(safe-area-inset-top));
+  transform: none;
+}
+
+.navbar-mini-menu--tucked .burger {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius);
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-30: Demo-Hinweis (TOUR-01A).
+   Zuvor: position: fixed; top: 0; z-index: 9999 (Inline) — verdeckte
+   Header-Bedienelemente und fing Klicks ab, weil <main> mit
+   `isolation: isolate` einen eigenen Stacking-Context bildet und die
+   Navbar (z 40) daher darüber lag. Jetzt: im Fluss nach dem Header,
+   sticky darunter gepinnt, Touch-Flächen ≥ 44px.
+   ===================================================================== */
+.demo-banner {
+  position: sticky;
+  top: calc(var(--navbar-height, 68px) + 8px);
+  /* über `.dashboard-v2` (z 2) im selben isolated main-Context */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(34rem, 100%);
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 150, 200, 0.95);
+  color: #ffffff;
+  border-radius: var(--radius, 0.3rem);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(0, 150, 200, 0.1);
+}
+
+.demo-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* JM-30: kompakte Glyph-Buttons — vorher 15px/21px Fläche (Inline-Styles). */
+.demo-banner__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.demo-banner__btn--exit {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.demo-banner__btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   JM-MOBILE-RESPONSIVE-01 / JM-25: „Nach oben"-Button.
+   Reproduziert (rot): bei 390px nahm die Label-Pille 116×44px der
+   unteren Ecke ein; bei offenem CV-Workflow-Dialog und scrollY>480
+   stand der Button weiterhin hinter dem Overlay im Weg (Zähler 1).
+   ===================================================================== */
+
+/* Kompakte Icon-Fläche auf Smartphones: 44×44 (min-width/min-height der
+   Basisklasse), Beschriftung bleibt über aria-label für AT erhalten. */
+@media (max-width: 430px) {
+  .back-to-top {
+    gap: 0;
+    padding: 10px;
+  }
+
+  .back-to-top span:not([aria-hidden="true"]) {
+    display: none;
+  }
+}
+
+/* Bei offenen Dialogen/Overlays ausblenden: der Button liegt hinter dem
+   Overlay (z 30 < 70) und würde sonst dort durchscheinen, wo Nutzer:innen
+   gerade mit Dialog-Inhalt interagieren. Menü-/Overlay-Fall ist zusätzlich
+   über den JS-Zustand der Navbar abgesichert. */
+body:has(.cv-workflow-overlay) .back-to-top,
+body:has(.cv-import-modal) .back-to-top,
+body:has(.modal-backdrop) .back-to-top,
+body:has(.mobile-overlay) .back-to-top {
+  display: none;
 }

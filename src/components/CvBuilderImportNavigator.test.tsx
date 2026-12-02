@@ -4,7 +4,19 @@ import { LangProvider } from "../i18n";
 import CvBuilderImportDialog from "./CvBuilderImportDialog";
 import { extractPdfText } from "../lib/pdf";
 
-vi.mock("../lib/pdf", () => ({ extractPdfText: vi.fn() }));
+// JM-CV-MOBILE-UPLOAD-02: Der Dialog importiert jetzt `extractPdfDocument`
+// (einziger Extraktionsversuch); der Mock leitet daraus dasselbe Textergebnis
+// ab, damit alle bestehenden Szenarien unveraendert greifen.
+vi.mock("../lib/pdf", async () => {
+  const { documentFromText } = await import("../lib/cvBuilder/documentStructure");
+  const extractPdfText = vi.fn();
+  return {
+    extractPdfText,
+    extractPdfDocument: vi.fn(async (file: File) =>
+      documentFromText(await extractPdfText(file))
+    ),
+  };
+});
 
 function file(name = "navigator-test.pdf"): File {
   return new File(["synthetic"], name, { type: "application/pdf" });

@@ -73,6 +73,7 @@ import {
 } from "./lib/cvProfileStore";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { useAvailableModels } from "./hooks/useAvailableModels";
+import { useRisConsentLive } from "./hooks/useRisConsentLive";
 import { sessionApplicationForJob, type SessionApplicationV1 } from "./lib/applications/sessionApplications";
 import { beginNewApplicationSession, createSessionApplicationRepository } from "./lib/applications/sessionRepository";
 import { createRemoteApplicationRepository } from "./lib/applications/remoteSessionRepository";
@@ -117,6 +118,7 @@ import {
 import { isDevOnlyRoute } from "./lib/devRoute";
 import { buildCvSearchProfile } from "./lib/cvSearchConfig";
 import { partitionCvFiles, validateCvFile } from "./lib/cvFileValidation";
+import { isCvFileReadError } from "./lib/cvFileRead";
 import ManualSearchProfilesSection from "./components/ManualSearchProfilesSection";
 import {
   createManualSearchProfileRepository,
@@ -139,6 +141,7 @@ import { buildPersistentProfileSearch, PersistentProfileSearchError } from "./li
 import { defaultProfileStorageChoice, isDurableAtsParentValid, profileStorageUnavailableReason } from "./lib/cvDerivedProfileStorage";
 import { useAuth } from "react-oidc-context";
 import { deriveAuthProfileKey, isVerifiedAuthProfileKey } from "./lib/authIdentity";
+import type { ProfileStatusRowId, ProfileStatusSignals } from "./lib/profileStatus";
 
 
 type Phase = "idle" | "searching" | "scoring" | "matching";
@@ -339,6 +342,9 @@ const isSearch = window.location.pathname === "/search";
   const [cvStorageMode, setCvStorageMode] = useState<"session" | "persistent">("session");
   const cvStorageAutoSelectedRef = useRef(false);
   const [remoteCapability, setRemoteCapability] = useState<RisRemoteCapability | null>(null);
+  // JM-PROFILE-LOADING-UX-01: manueller Retry der serverseitigen
+  // Fähigkeits-Prüfung für den Bewerbungs-Speicher.
+  const [applicationCapabilityRetryToken, setApplicationCapabilityRetryToken] = useState(0);
   const authRef = useRef(auth);
   authRef.current = auth;
   const remoteCapabilityRef = useRef(remoteCapability);
@@ -420,6 +426,29 @@ const isSearch = window.location.pathname === "/search";
     cvStorageAccessToken,
     searchProfileStorageEnabled
   );
+  // JM-PROFILE-LOADING-UX-01: serverseitiger Einwilligungs-Status für den
+  // Bewerbungs-Speicher — läuft parallel zu den bestehenden Abfragen und wird
+  // nie geraten (Fehler = "unbekannt", nie "nicht eingewilligt").
+  const applicationConsentLiveEnabled =
+    import.meta.env.VITE_RIS_CONSENT_UI_ENABLED === "true" && identityVerified && isAuth;
+  const applicationConsentLive = useRisConsentLive(
+    cvStorageAccessToken,
+    applicationConsentLiveEnabled
+  );
+  // Gezieltes erneutes Laden nur der betroffenen Bereiche der Statusübersicht.
+  const handleRetryProfileStatus = (row: ProfileStatusRowId) => {
+    if (row === "cvs" || row === "privacy") {
+      void persistentCvStorage.refresh();
+    }
+    if (row === "privacy") {
+      void persistentSearchProfiles.refresh();
+      applicationConsentLive.reload();
+    }
+    if (row === "applications") {
+      applicationConsentLive.reload();
+      setApplicationCapabilityRetryToken((value) => value + 1);
+    }
+  };
   const effectiveManualProfiles = persistentSearchProfiles.persistentView
     ? persistentSearchProfiles.manualProfiles
     : manualProfiles;
@@ -443,6 +472,11 @@ const isSearch = window.location.pathname === "/search";
   // JM-PROFILE-UI-HARDENING-05: async operations capture this epoch and must not
   // apply late results after a user switch/logout.
   const sessionEpochRef = useRef(0);
+  // JM-PROFILE-LOADING-UX-01: Identität, der die angezeigten Statusdaten
+  // gehören. Solange die Aufräumwirkung nach einem Kontowechsel noch greift,
+  // behandelt die Ableitung veraltete Signale als Ladezustand statt als Daten
+  // des neuen Kontos zu zeigen.
+  const profileStatusOwnerRef = useRef<string | null>(null);
   const createFreshProfileStores = () => {
     const manualStore = createManualSearchProfileRepository();
     manualProfileStoreRef.current = manualStore;
@@ -511,6 +545,8 @@ const isSearch = window.location.pathname === "/search";
       setStatus(null);
     }
     previousAuthProfileKeyRef.current = authProfileKey;
+    // JM-PROFILE-LOADING-UX-01: Statusdaten gehören erst ab hier zum neuen Konto.
+    profileStatusOwnerRef.current = authProfileKey;
   }, [authProfileKey]);
 
   // Opt-in remote preview: the public flag only enables the capability probe.
@@ -529,14 +565,16 @@ const isSearch = window.location.pathname === "/search";
     }
     const key = authProfileKey;
     let active = true;
-    // Never keep a capability that was checked for another identity.
-    setRemoteCapability((current) => (current && current.key === key ? current : null));
+    // JM-PROFILE-LOADING-UX-01: Jeder erneute Lauf startet bei "unbekannt",
+    // damit die Statuszeile einen echten Ladezustand zeigt und nie ein
+    // Ergebnis eines anderen Kontos oder eines älteren Laufs behält.
+    setRemoteCapability(null);
     checkRisRemoteApplicationAccess(token).then((allowed) => {
       if (!active) return;
       setRemoteCapability({ key, allowed });
     });
     return () => { active = false; };
-  }, [isAuth, authProfileKey]);
+  }, [isAuth, authProfileKey, applicationCapabilityRetryToken]);
 
   // Switch to RIS only after the capability was confirmed for this identity.
   // A failed or still-pending probe keeps the existing session repository, so
@@ -979,16 +1017,49 @@ const isSearch = window.location.pathname === "/search";
       ...(options?.risCvId ? { risCvId: options.risCvId } : {}),
     };
     setConsentDismissed(false);
-    setCvState((prev) => ({
-      ...prev,
-      documents: [...prev.documents, doc].slice(0, 10),
-      selectedDocumentIds: [doc.id, ...prev.selectedDocumentIds],
-      // Consent bereits erteilt (Sitzung): direkt zu den Optionen; sonst
-      // zuerst die Einwilligung im Overlay (Consent vor jedem AI-Call).
-      step: prev.consentGiven ? "creating-profile" : "consent-required",
-      error: null,
-      errorBackStep: null,
-    }));
+    // JM-CV-MOBILE-UPLOAD-02: Eine erneute Auswahl derselben Datei (z. B. nach
+    // abgebrochenem Consent oder nach einem fehlgeschlagenen Lesefehler) darf
+    // keinen zweiten Eintrag in der Dokumentenliste anlegen. Ein noch nicht
+    // verarbeiteter Eintrag mit gleichem Namen und gleicher Groesse wird
+    // wiederverwendet: er bekommt die frische Datei-Referenz und die neue ID,
+    // abgeleitete Felder (hash/letterText/processedAt) werden zurueckgesetzt.
+    setCvState((prev) => {
+      const reusable = prev.documents.find(
+        (existing) =>
+          (existing.processedAt ?? null) === null &&
+          existing.name === doc.name &&
+          existing.size === doc.size &&
+          (existing.risCvId ?? null) === (doc.risCvId ?? null)
+      );
+      const documents = reusable
+        ? prev.documents.map((existing) =>
+            existing.id === reusable.id
+              ? {
+                  ...existing,
+                  id: doc.id,
+                  file: doc.file,
+                  hash: null,
+                  letterText: undefined,
+                  processedAt: null,
+                }
+              : existing
+          )
+        : [...prev.documents, doc].slice(0, 10);
+      const selectedDocumentIds = [
+        doc.id,
+        ...prev.selectedDocumentIds.filter((id) => id !== doc.id && id !== reusable?.id),
+      ];
+      return {
+        ...prev,
+        documents,
+        selectedDocumentIds,
+        // Consent bereits erteilt (Sitzung): direkt zu den Optionen; sonst
+        // zuerst die Einwilligung im Overlay (Consent vor jedem AI-Call).
+        step: prev.consentGiven ? "creating-profile" : "consent-required",
+        error: null,
+        errorBackStep: null,
+      };
+    });
     return doc.id;
   };
 
@@ -2011,6 +2082,11 @@ const isSearch = window.location.pathname === "/search";
         error:
           isFreeQuotaExceeded(err)
             ? t("model.quotaExceeded")
+            : // JM-CV-MOBILE-UPLOAD-02: mobile Lesefehler (NotReadableError/
+              // Timeout auf echten Geraeten) bekommen einen konkreten,
+              // handlungsfaehigen Hinweis statt der generischen Meldung.
+              isCvFileReadError(err)
+            ? t("cv.readError")
             : modelError
             ? t("model.unavailable")
             : t("cv.processError"),
@@ -4397,6 +4473,7 @@ const isSearch = window.location.pathname === "/search";
       consentState={persistentSearchProfiles.consent}
       consentBusy={persistentSearchProfiles.loading}
       consentError={persistentSearchProfiles.error}
+      storageDenied={persistentSearchProfiles.denied}
       onGrantConsent={async () => { await persistentSearchProfiles.grantConsent(); }}
       onWithdrawConsent={async () => { await persistentSearchProfiles.withdrawConsent(); }}
     />
@@ -4584,6 +4661,61 @@ const isSearch = window.location.pathname === "/search";
     // Demo-Daten dürfen deren Daten niemals überlagern.
     const demoMode = typeof window !== "undefined" && window.localStorage.getItem("mj-demo-mode-open") === "true";
 
+    // JM-PROFILE-LOADING-UX-01: Statussignale aus den tatsächlichen
+    // technischen Zuständen — kein geratener Consent-Status, keine Daten eines
+    // anderen Kontos (ownerKey gegen activeOwnerKey).
+    const profileStatusSignals: ProfileStatusSignals = {
+      ownerKey: profileStatusOwnerRef.current,
+      activeOwnerKey: authProfileKey,
+      auth: {
+        loading: false,
+        error: false,
+        authenticated: isAuth,
+        profileAvailable: Boolean(auth.user?.profile),
+      },
+      cvStorage: {
+        available: persistentCvStorage.enabled,
+        listLoading: persistentCvStorage.loading,
+        error: persistentCvStorage.error !== null,
+        consent: {
+          loading: persistentCvStorage.consentLoading,
+          error: persistentCvStorage.error !== null && persistentCvStorage.consent === null,
+          checked: persistentCvStorage.consent !== null,
+          status: persistentCvStorage.consent?.consent?.status ?? null,
+        },
+      },
+      searchProfiles: {
+        available: persistentSearchProfiles.available,
+        loading: persistentSearchProfiles.loading,
+        error: persistentSearchProfiles.error !== null,
+        consent: {
+          loading: false,
+          error:
+            persistentSearchProfiles.error !== null && persistentSearchProfiles.consent === null,
+          checked: persistentSearchProfiles.consent !== null,
+          status: persistentSearchProfiles.consent?.consent?.status ?? null,
+        },
+      },
+      applicationStorage: {
+        released: applicationConsentLiveEnabled,
+        capabilityEnabled: isRisRemoteStorageEnabled(),
+        probing:
+          isRisRemoteStorageEnabled() &&
+          isAuth &&
+          (remoteCapability === null || remoteCapability.key !== authProfileKey),
+        allowed:
+          remoteCapability && remoteCapability.key === authProfileKey
+            ? remoteCapability.allowed
+            : null,
+        consent: {
+          loading: applicationConsentLive.loading,
+          error: applicationConsentLive.error,
+          checked: applicationConsentLive.checked,
+          status: applicationConsentLive.status,
+        },
+      },
+    };
+
     const profileDashboard = !isAuth && demoMode ? (
       // Anonymer Benutzer mit aktivem Demo-Modus → synthetisches Demo-Profil
       <DashboardV2
@@ -4610,6 +4742,8 @@ const isSearch = window.location.pathname === "/search";
         cvStorageConsentStatus={persistentCvStorage.consent?.consent?.status ?? null}
         searchProfileStorageEnabled={persistentSearchProfiles.available}
         searchProfileConsentStatus={persistentSearchProfiles.consent?.consent?.status ?? null}
+        statusOverview={profileStatusSignals}
+        onRetryStatus={handleRetryProfileStatus}
       />
     );
 
@@ -4622,8 +4756,11 @@ const isSearch = window.location.pathname === "/search";
         <Navbar route={route} glass hideOnScroll onNavigate={navigateInApp} />
         <main className="container legal-main layout-dashboard layout-profile-command">
           <ProfileParticles />
-          {profileDashboard}
+          {/* JM-MOBILE-RESPONSIVE-01/JM-30: Demo-Hinweis NACH dem Header und
+              VOR dem Dashboard-Inhalt — vorher am Ende von <main> mit
+              position:fixed top:0 überdeckte er den Header. */}
           <DemoBanner />
+          {profileDashboard}
         </main>
         {cvProcessingUI}
         {cvBuilderUi}
@@ -4694,6 +4831,9 @@ const isSearch = window.location.pathname === "/search";
       ) : (
         <>
           <Hero />
+          {/* JM-MOBILE-RESPONSIVE-01/JM-30: Demo-Hinweis direkt unter dem
+              Seitenkopf statt am Ende der Seite (fixiert über dem Header). */}
+          {isSearch && <DemoBanner />}
           {/* SEARCH-WORLD-01/-02: durchgehende futuristische „Future Search World"
               vom Hero bis zum Footer. Reines CSS-Layering, KEINE Animation.
               Bestehende Such-/Notification-UI bleibt unverändert und liegt
@@ -4834,9 +4974,6 @@ const isSearch = window.location.pathname === "/search";
             />
           )}
           {cvBuilderUi}
-          {/* TOUR-01A: globaler Demo-Hinweis auch auf /search, ohne die
-              Suchroute durch die Profilansicht zu ersetzen. */}
-          {isSearch && <DemoBanner />}
           <Footer />
           {/* SEARCH-WORLD-09: Halbrundes Podium als letzter visueller Abschluss.
               Das BESTEHENDE Boden-Element wird hier weiterverwendet und nur

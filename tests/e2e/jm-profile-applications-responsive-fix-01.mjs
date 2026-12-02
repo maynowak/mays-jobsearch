@@ -189,6 +189,12 @@ async function runWidth(browser, width) {
     if (message.type() === "error") errors.push(message.text());
   });
   await page.route("**/api/**", (routeHandler) => {
+      // G04/JM-MOBILE-RESPONSIVE-01: /api/_lib/* ist ein statischer
+      // App-Modul-Import (htmlText.mjs) — nicht abfangen, sonst
+      // rendert die Seite leer (404 im Modul-Graph).
+      if (new URL(routeHandler.request().url()).pathname.startsWith("/api/_lib/")) {
+        return routeHandler.continue();
+      }
     const path = new URL(routeHandler.request().url()).pathname;
     if (path === "/api/models") {
       return routeHandler.fulfill({
