@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Auditlog PRs unverified | 0 | 0 | all verified |
+| Auditlog PRs unverified | 2 | 0 | REGRESSION |
 | Top-level reports | 622 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)

@@ -74,6 +74,15 @@ function readText(path) {
 /* ---------------------------------------------------------------- auditlog */
 
 const ENTRY_RE = /^(\d{4}-\d{2}-\d{2}) · ([A-Z0-9][A-Za-z0-9_–—-]*)(?: — (.*))?$/;
+// JM-47/JM-MAINTENANCE-ACCEPTANCE-01: fallback for date-prefixed headers whose
+// id segment uses characters outside the (security-tested) ENTRY_RE class —
+// the committed corpus contains e.g. `TASK/GROUP`, `TASK (G03)` and free-text
+// legacy titles. ENTRY_RE stays the format gate (entryCount semantics and the
+// space-rejection security regression test are unchanged); loose headers only
+// keep their Bericht references and PR mentions from being silently dropped
+// (previously: 35 of 302 date-headers unparsed on the index basis, live
+// false "report without auditlog reference" regression after merges).
+const LOOSE_RE = /^(\d{4}-\d{2}-\d{2}) · (.+)$/;
 
 export function parseAuditlog(text) {
   const lines = text.split("\n");
@@ -87,7 +96,21 @@ export function parseAuditlog(text) {
     if (m) {
       cur = { date: m[1], id: m[2], refs: new Set(), prs: new Set() };
       entries.push(cur);
-    } else if (cur) {
+      continue;
+    }
+    const loose = line.match(LOOSE_RE);
+    if (loose) {
+      cur = {
+        date: loose[1],
+        id: loose[2].split(" — ")[0],
+        refs: new Set(),
+        prs: new Set(),
+        loose: true,
+      };
+      entries.push(cur);
+      continue;
+    }
+    if (cur) {
       for (const x of line.matchAll(/docs\/reports\/[A-Za-z0-9._\-/]+\.md/g)) cur.refs.add(x[0]);
       for (const x of line.matchAll(/PR ?#(\d+)|pull\/(\d+)/g)) cur.prs.add(Number(x[1] || x[2]));
     }
@@ -107,9 +130,11 @@ export function parseAuditlog(text) {
     }
   }
   const prs = [...new Set(entries.flatMap((e) => [...e.prs]))].sort((a, b) => a - b);
-  const dates = entries.map((e) => e.date).sort();
+  // Dates stay bound to well-formed entries so entryCount and the reported
+  // entry era remain one consistent metric; loose headers contribute refs/PRs.
+  const dates = entries.filter((e) => !e.loose).map((e) => e.date).sort();
   return {
-    entryCount: entries.length,
+    entryCount: entries.filter((e) => !e.loose).length,
     refs,
     linkTargets,
     prs,

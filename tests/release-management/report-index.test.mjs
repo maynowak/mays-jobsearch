@@ -320,4 +320,25 @@ describe("auditlog entry parsing (security regression: ENTRY_RE character class)
     const parsed = parseAuditlog("2026-12-01 · JM REL 03D — invalid");
     expect(parsed.entryCount).toBe(0);
   });
+
+  // JM-47: date-prefixed legacy/freiform headers must keep their references
+  // (auditlog corpus: `TASK/GROUP`, `TASK (G03)`, free-text titles) without
+  // entering entryCount — ENTRY_RE stays the format gate.
+  it("counts refs and PRs from loose date headers but not as entries", () => {
+    const text = [
+      "2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C1 (PR #89 integriert)",
+      "- Integrierter Stand via PR #89.",
+      "- Bericht: `docs/reports/LEGACY-LOOSE-EXAMPLE.md`",
+      "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01 (G03) — BEREICH",
+      "- Bericht: `docs/reports/LEGACY-LOOSE-EXAMPLE-2.md`",
+      "2026-12-01 · JM-REL-03D-SEC — valid",
+      "- Bericht: `docs/reports/WELLFORMED-EXAMPLE.md`",
+    ].join("\n");
+    const parsed = parseAuditlog(text);
+    expect(parsed.entryCount).toBe(1);
+    expect(parsed.refs.has("docs/reports/LEGACY-LOOSE-EXAMPLE.md")).toBe(true);
+    expect(parsed.refs.has("docs/reports/LEGACY-LOOSE-EXAMPLE-2.md")).toBe(true);
+    expect(parsed.refs.has("docs/reports/WELLFORMED-EXAMPLE.md")).toBe(true);
+    expect(parsed.prs).toContain(89);
+  });
 });

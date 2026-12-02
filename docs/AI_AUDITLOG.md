@@ -1,3 +1,12 @@
+2026-12-02 · JM-RELEASE-MANAGEMENT-ACCEPTANCE-01 — C5-KORREKTUR: LOOSE-HEADER-REFERENZEN
+- Typ: JM-47 Acceptance-Korrektur am bestehenden Release-Management (Architektur erhalten, kein Refactoring); Branch `feature/jm-release-management-01`.
+- Nachgewiesener Defekt: `ENTRY_RE` in `lib/index-core.mjs` verwirft datumsgestützte Header außerhalb der (security-getesteten) Zeichenklasse — **35 von 302 Headern auf der eigenen Index-Basis,64 im #94×#95×#96-Triple** (u. a. `TASK/GROUP`, `TASK (G03)`, Freitext-IDs) wurden still nicht als Eintrag erkannt; Bericht-Referenzen und PR-Nennungen dieser Einträge gingen verloren. Live reproduziert: falscher „report without auditlog reference“-Regression für den G05-A-Konsolidierungsbericht (PR #95) im Triple trotz vorhandener Referenz im Auditlog-Checkpoint C1, dazu verzerrte `auditlogEntries`-Felder im Index.
+- Korrektur (nur `parseAuditlog`): **Loose-Header-Fallback** (`LOOSE_RE`, datumsgestützt) sammelt Referenzen/PRs weiter; `entryCount` und das Eintrags-Datumsfenster bleiben an wohlgeformte Einträge gebunden — **`ENTRY_RE` unverändert**, Space-Rejection-Security-Regression-Test unverändert grün; kein Gate abgeschwächt.
+- Tests: neuer Fall `counts refs and PRs from loose date headers but not as entries` (entryCount=1 bei2 Loose+1 Valid, alle Refs gezählt, `PR #89` aus Body-Zeile) — Header-Texte werden konsistent mit dem Bestandsschema nicht gescannt. Danach **Release-Suite 206/206 grün** (8 Dateien).
+- Index: `build-report-index --write` regeneriert (nur belegter Schreibpfad); `validate-report-index` **PASS — index in sync, no regressions**; Drift-Check RC0; `release:verify` **5/5**; `release:check` (Coverage unverändert10/6/4/0) und `release:references` PASS; `npx tsc -b` und `npm run build` PASS.
+- Geänderte Dateien: `scripts/release-management/lib/index-core.mjs`, `tests/release-management/report-index.test.mjs`, `docs/release-management/REPORT_INDEX.json`/`.md` (Regeneration).
+- Keine Versionsänderung (2.2.0), kein Tag, kein Deployment; PR #95/#96/#89–93/#1 unberührt.
+
 2026-12-01 · JM-RELEASE-MANAGEMENT-03D-SEC — SECURITY REMEDIATION & LEGACY-CODEQL-ANALYSE
 - Typ: CodeQL-Remediation (7 Findings), Regressionstests, Legacy-Konfigurations-Analyse, Doku
 - Status: **SECURITY REMEDIATED — READY FOR FINAL MERGE PREFLIGHT** — kein Main-Merge, keine Dismissals/Risikoakzeptanz, keine Ruleset-/Required-Check-Änderung, keine SARIF-/Analyse-Eingriffe, kein Version-Bump (2.2.0), kein Deployment, keine Parallel-Branch-Änderung.

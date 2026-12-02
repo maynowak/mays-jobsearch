@@ -12,9 +12,9 @@
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 267,
+      "entries": 268,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-01",
+      "lastEntry": "2026-12-02",
       "reportRefs": 306,
       "prs": [
         2,
@@ -57,7 +57,9 @@
         82,
         83,
         85,
-        87
+        87,
+        89,
+        95
       ],
       "mergeCommitPrs": [
         2,
@@ -133,7 +135,10 @@
         87,
         88
       ],
-      "prsUnverified": []
+      "prsUnverified": [
+        89,
+        95
+      ]
     },
     "missingReports": [
       {
@@ -1243,7 +1248,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · S0 complete"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1263,7 +1268,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · S1 complete"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1283,7 +1288,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · S2 complete"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1303,7 +1308,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · S3 complete"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1323,7 +1328,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · S4 implementation complete; profile replacement intentionally stopped"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1367,7 +1372,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · Planning complete; no feature implementation"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1459,7 +1464,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · Implementation complete locally; DEV preview only"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
@@ -1479,7 +1484,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · Implementation complete; Chromium verified; Firefox NOT VERIFIED"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1499,7 +1504,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX"
+        "2026-10-29 · Implementation complete; Chromium verified; Firefox NOT VERIFIED"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -1519,7 +1524,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX",
+        "2026-10-29 · Classification and feature-branch preparation complete",
         "2026-10-29 · Released"
       ],
       "assetRefCount": 0,
@@ -7661,7 +7666,7 @@
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-01 · JM-RELEASE-MANAGEMENT-01G"
+        "2026-12-01 · JM-RELEASE-MANAGEMENT-01E-QA/01F"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -10859,7 +10864,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-29 · PROFILE-HIERARCHY-06"
+        "2026-10-29 · MAYS-UI-S5.2-A-R3"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -10879,7 +10884,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-29 · PROFILE-HIERARCHY-06"
+        "2026-10-29 · MAYS-UI-S5.2-A-R3-PROFILE-CV-LINK"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -10899,7 +10904,8 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-10-29 · PROFILE-HIERARCHY-06"
+        "2026-10-29 · MAYS-UI-S5.2-A-R3-ATS-PARENT-FILTER",
+        "2026-10-29 · MAYS-UI-S5.2-A-R3-PROFILE-SELECT-SOURCE-FIX"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
