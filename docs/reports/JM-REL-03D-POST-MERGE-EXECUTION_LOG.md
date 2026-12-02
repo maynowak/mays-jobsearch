@@ -71,7 +71,7 @@ gemäß `fixture-root`-Muster):
 | Drift-Check | **drift: none** |
 | `release:check` / `release:references` | RC0 / PASS |
 | `npx tsc -b` · `npm run build` | PASS · PASS |
-| Vollsuite seriell | *(siehe Commit-Nachweis unten)* |
+| Vollsuite seriell `npx vitest run --maxWorkers=1` | **213 Dateien grün / 3 skip · 2412 Tests grün / 5 skip · RC=0** |
 
 ## 6. Commits (lokal, gebündelt gepusht)
 
@@ -81,8 +81,8 @@ gemäß `fixture-root`-Muster):
 | `3893df2` | Index auf v3 regeneriert |
 | `e4fb881` | Fix: leeres Assets-Array als Vorzustand |
 | `7cddac6` | Lifecycle-Regressionssuite (3 Fälle) |
-| *(Doku-Commit)* | Bericht, Auditlog, `ACCOUNTED_REPORTS` |
-| *(Index-Commit)* | Regeneration nach der Doku (Fixed-Point-Reihenfolge) |
+| `83b42b2` | Bericht, Auditlog, `ACCOUNTED_REPORTS` |
+| `30f9aa5` | Regeneration nach der Doku (Fixed-Point-Reihenfolge) |
 
 ## 7. Auswirkungen auf nachfolgende Releases
 
