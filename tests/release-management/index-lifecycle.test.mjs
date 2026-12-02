@@ -8,7 +8,7 @@
 //  * legacy v2 indexes migrate by dropping the volatile snapshot fields,
 //    while live diagnostics (prFacts) keep reporting the current truth.
 import { execSync, spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { createFixture } from "./fixture-root.mjs";
@@ -36,20 +36,21 @@ afterEach(() => {
 });
 
 function runBuild(root, args = []) {
+  // Ohne existsSync/Write-Paar (TOCTOU, CodeQL js/file-system-race — dasselbe
+  // Muster wie im Fix von JM-REL-03D-SEC): unbedingtes, idempotentes Schreiben
+  // der Fixture-Datei, die ausschließlich dieser Test besitzt.
   const baselineFile = join(root, "_baseline.json");
-  if (!existsSync(baselineFile)) {
-    writeFileSync(
-      baselineFile,
-      JSON.stringify(
-        {
-          baseline: BASELINE_01A,
-          accounted: { [REPORT]: "Fixture report for the JM-REL-03D-POST-MERGE lifecycle test." },
-        },
-        null,
-        2
-      ) + "\n"
-    );
-  }
+  writeFileSync(
+    baselineFile,
+    JSON.stringify(
+      {
+        baseline: BASELINE_01A,
+        accounted: { [REPORT]: "Fixture report for the JM-REL-03D-POST-MERGE lifecycle test." },
+      },
+      null,
+      2
+    ) + "\n"
+  );
   return spawnSync(process.execPath, [BUILD_CLI, "--root", root, "--baseline", baselineFile, ...args], {
     encoding: "utf8",
   });
