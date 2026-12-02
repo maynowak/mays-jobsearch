@@ -6819,7 +6819,7 @@
       "status": "** **READY FOR OWNER REVIEW** — lokal, kein Push, kein Main-Merge, kein Deployment.",
       "firstDate": "2026-12-02",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "2ccf486 2026-12-02",
       "prs": [
         95,
         96,
