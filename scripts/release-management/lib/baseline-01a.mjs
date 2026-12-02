@@ -89,16 +89,45 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by PR #95 / G05-A (#90 profile loading UX); registered during JM-PR95 integration.",
   "docs/reports/JM-RELEASE-CONSOLIDATION-01.md":
     "Added by PR #95 / G05-A (consolidated integration report); registered during JM-PR95 integration.",
+  "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md":
+    "Added by JM-PR95-RECONCILIATION-01 (local integration execution log); registered at creation.",
 });
 
-// New evidence assets added by PR #95 / G05-A. They are explicitly accounted
-// for during the integration, analogous to ACCOUNTED_REPORTS; the assets stay
-// unreferenced until their owning reports add inline image links.
-export const ACCOUNTED_ASSET_PREFIXES = Object.freeze([
-  "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/",
-  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/",
-  "docs/reports/assets/JM-CV-MOBILE-UPLOAD-02/",
-  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/",
-  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/",
-  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/",
+// New evidence assets added by PR #95 / G05-A. Exact paths only: this keeps
+// the orphan regression check hard for every other asset while explicitly
+// accounting for the screenshots introduced by the consolidated integration.
+export const ACCOUNTED_ASSETS = Object.freeze([
+  "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/desktop-account.png",
+  "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/mobile-account.png",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/01-status-loading-mobile.png",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/02-consent-required-mobile.png",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/03-disabled-checkbox-desktop.png",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/04-processing-desktop.png",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/05-success-desktop.png",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/06-technical-error-mobile.png",
+  "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/07-status-unknown-mobile.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-authed-no-demo-banner.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-back-to-top-compact.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-back-to-top-dialog-guard.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-demo-banner-no-header-overlap.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-demo-banner-touch.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-header-mini-menu.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-authed-demo-banner.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-back-to-top-behind-dialog.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-back-to-top-wide.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-demo-banner-header-overlap.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-demo-banner-touch.png",
+  "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-header-mini-menu.png",
+  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-loading.png",
+  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-retry-after.png",
+  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-retry-error.png",
+  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-status.png",
+  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/mobile-status.png",
+  "docs/reports/assets/JM-PROFILE-LOADING-UX-01/mobile-unknown-consent.png",
+  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/desktop-1440-landing.png",
+  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/desktop-1440-register.png",
+  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/desktop-1440-search.png",
+  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-landing.png",
+  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-privacy.png",
+  "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-search.png",
 ]);
