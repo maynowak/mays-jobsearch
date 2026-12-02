@@ -4,7 +4,7 @@
 - **Branch:** `feature/agent-pr95-reconcile-01` (Workspace-Manager-Worktree)
 - **Basis:** `main` `8c0577944959faa64168551ad4d4e8912a9f2978`
 - **PR #95 Head:** `d206ca23066fb3bc32abda7914920e1f85d9f42b`
-- **Commits:** M1 `792c06f` (Merge), R1 `ad54095` (Accounting/Index), A1 (Auditlog/Execution-Log)
+- **Commits:** M1 `792c06f` (Merge), R1 `ad54095` (Accounting/Index), A1 `2ccf486` (Auditlog/Execution-Log/exakte Assets), A2 `5b7c6a3` (Index-Fixed-Point)
 - **Status:** **READY FOR OWNER REVIEW** — lokal, kein Push, kein Main-Merge, kein Deployment.
 
 ## 1. Auftrag
@@ -13,7 +13,7 @@ Kontrollierte lokale Integration des freigegebenen PR #95 (Option A) auf den akt
 
 ## 2. Preflight
 
-- Storage-Gate: **64,19 GiB frei** (Minimum 5 GiB; Ziel 10 GiB).
+- Storage-Gate: **64,19 GiB frei** bei Resume; **65,65 GiB frei** bei QA (`2026-12-02T15:50:03Z`); Minimum 5 GiB, Ziel 10 GiB.
 - Live-Pins: `main` `8c05779`, PR #95 `d206ca23`, PR #97 `MERGED`.
 - Lokal: `main` `aa57500` → nach Fetch/CAS `8c05779`; `aa57500` ancestor; `8c05779` zuvor nicht lokal vorhanden.
 - `main` nicht ausgecheckt; kein lokaler PR-#95-Branch; kein Claim-Konflikt; Governance-Dateien vorhanden.
@@ -28,6 +28,7 @@ Kontrollierte lokale Integration des freigegebenen PR #95 (Option A) auf den akt
   - `docs/CHANGELOG.md`: semantische Union, 8 Einträge; alle Main- und PR95-Header vorhanden.
   - `package.json`: Auto-Merge geprüft; 5 neue E2E-Skripte, Version 2.2.0, keine Dependency-Änderung; Skript-Union 0 fehlend.
 - **Feature-Erhalt:** #89 `417ca27`, #90 `5fed573`, #91 `96e5c8d`, #92 `971830e`, #93 `02e5166` sind Ancestors von HEAD; `DemoBanner` = 2; `DashboardV2` importiert `AccountSection` und `ProfileStatusOverview`; E2E-Bypass `api/_lib` genau wie im PR-Head.
+- Auditlog-Inventar: **329 datumspräfixierte Zeilen**; der Index parst **274 wohlgeformte Einträge** (Schema v3) — die Differenz ist Parser-/Header-bedingt, nicht ein Verlust von Einträgen.
 
 ## 4. Report-Index (R1)
 
@@ -54,7 +55,8 @@ Nach den E2E-Läufen wurden 58 neu geschriebene Screenshot-Assets auf den M1-Sta
 - Managed Controller: blockiert am Governance-Hash, weil M1 `docs/AI_AUDITLOG.md` bewusst ändert (erwartet, kein Produktdefekt).
 - Unabhängiger Reviewer (`opencode-go/claude-haiku-5-5`): **FAIL nur Governance** — H-1 fehlender Auditlog-/Execution-Log-Eintrag; M-1 Präfix-Exemption zu breit.
 - Behebung A1: dieser Auditlog-Eintrag + dieser Execution-Log; M-1 auf exakte 33-Asset-Liste umgestellt.
-- Keine CRITICAL-Findings; technischer Stand nach A1 erneut zu verifizieren.
+- Re-Review nach A1/A2: **PASS** — H-1 und M-1 geschlossen, keine HIGH-/CRITICAL-Findings; verbleibende Punkte nur LOW/Dokumentation.
+- Keine CRITICAL-Findings.
 
 ## 7. Grenzen
 
