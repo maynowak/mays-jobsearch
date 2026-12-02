@@ -1,3 +1,14 @@
+2026-12-02 · JM-PR95-RECONCILIATION-01 — KONTROLLIERTE LOKALE INTEGRATION VON PR #95
+- Typ: Lokale Integration (Option A), Konfliktauflösung, Index-Regeneration, QA; Branch `feature/agent-pr95-reconcile-01`; Basis `main` `8c05779`; PR95-Head `d206ca23`; Commits M1, R1, A1 (SHAs im Execution-Log).
+- Status: **READY FOR OWNER REVIEW** — lokal; kein Push, kein Main-Merge, kein Deployment, keine AWS-/RIS-Operation, keine Extra-Billing-Freigabe; PR #96 und übrige PRs unverändert.
+- Preflight/Storage: 64,19 GiB frei (Gate ≥5 GiB); Live-Pins `8c05779`/`d206ca23`; lokaler `main` per Fetch + CAS-Fast-Forward von `aa57500` auf `8c05779`; separater Workspace-Manager-Worktree.
+- Integration: Merge `d206ca23` ohne Rebase; 115 Dateien +10196/−496; `api/`-Diff leer; #89–#93 Heads als Ancestors; keine Feature-Datei gelöscht.
+- Konflikte: `docs/AI_AUDITLOG.md` Union (329 Einträge, newest-first, 0 Header fehlend); `docs/CHANGELOG.md` Union (8 Einträge, 0 fehlend); `package.json` Auto-Merge (5 E2E-Skripte, Version 2.2.0, keine Dependency-Änderung, 0 Skripte fehlend).
+- Index: sechs PR95-Reports in `ACCOUNTED_REPORTS`; 33 neue Screenshot-Assets exakt in `ACCOUNTED_ASSETS` (keine Präfix-Exemption); `release:verify` 5/5, 0 Regressionen, 870 orphaned (840 Baseline + 30 neue accounted).
+- QA: Build PASS; `node --check api/**` PASS; Vollsuite 2541 passed / 11 skipped; einziger Suite-Fehler `ip-quota-parallel` (Docker-Hook-Timeout 60 s, Datei unverändert vs main, isoliert 6/6 PASS bei 180 s; JM-43-Flake); E2E 8/8 PASS; `release:verify` 5/5; `git diff --check` PASS; Secret-Scan ohne Funde.
+- Review: Managed Controller am Governance-Hash blockiert (erwartet); unabhängiger Reviewer (`opencode-go/claude-haiku-5-5`) FAIL nur Governance (H-1 fehlender Auditlog-/Execution-Log-Eintrag; M-1 Präfix-Exemption). A1 behebt H-1 und stellt M-1 auf exakte Asset-Liste um; keine CRITICAL-Findings.
+- Bericht: `docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md`.
+
 2026-12-02 · JM-REL-03D-POST-MERGE — INDEX-LEBENSZYKLUS NACH MERGES (FIX & VERIFY)
 - Typ: Release-Management-Defektbehebung (Schema v3), Branch `feature/jm-release-index-reconciliation-01`, BASE `22d49ef` (post-#94-Merge); kein Produktcode, keine Versionsänderung, kein Tag/Deployment/Regelwerk.
 - Reproduktion (rot, vor dem Fix): main-CI-Push-CodeQL-Lauf `46867386401` **failure** — ausschließlich `report-index.test` („drift: none" erwartet); Feldnachweis: gespeichert `mergeCommitPrs` ohne 94 / `prsUnverified [89,94,95]`, auf main berechnet **mit 94 / `[89,95]`** → `drift detail: section differs: reconciliation (fields: auditlog)`; `release:verify` auf main **4/5**. Ursache: der Index speicherte git-abgeleitete Merge-Fakten als Snapshots → jeder Merge machte ihn veraltet, obwohl sich kein Inhalt geändert hatte.
