@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 184033588
+    "bytes": 184033643
   },
   "reconciliation": {
     "auditlog": {
@@ -7443,15 +7443,15 @@
     },
     {
       "path": "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
-      "bytes": 5685,
-      "contentHash": "8b6012a73c6c9ebd",
+      "bytes": 5740,
+      "contentHash": "61628c5e344c3e66",
       "title": "JM-REL-03D-POST-MERGE — Execution Log (G05-B, FIX_AND_VERIFY)",
       "category": "execution",
       "classification": "auto",
       "status": null,
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "83b42b2 2026-12-02",
+      "lastCommit": "240106f 2026-12-02",
       "prs": [
         94,
         7
