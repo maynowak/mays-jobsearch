@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1589,
-    "topLevelReports": 622,
+    "reportFilesTotal": 1590,
+    "topLevelReports": 623,
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 184011341
+    "bytes": 184027036
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 268,
+      "entries": 269,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-02",
-      "reportRefs": 306,
+      "reportRefs": 307,
       "prs": [
         2,
         4,
@@ -59,6 +59,7 @@
         85,
         87,
         89,
+        94,
         95
       ],
       "mergeCommitPrs": [
@@ -137,6 +138,7 @@
       ],
       "prsUnverified": [
         89,
+        94,
         95
       ]
     },
@@ -473,7 +475,7 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 641,
+      "tokens": 643,
       "verified": true,
       "numericRunOrDeploymentIds": 25,
       "uuidFragments": 21,
@@ -561,11 +563,12 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
+      "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md"
     ]
   },
   "linkCheck": {
-    "files": 711,
+    "files": 712,
     "links": 214,
     "localLinks": 103,
     "broken": [
@@ -7823,6 +7826,31 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
+      "bytes": 15695,
+      "contentHash": "faf428e12178ef69",
+      "title": "JM-RELEASE-MANAGEMENT-ACCEPTANCE-01 — JM-47 (G05-D)",
+      "category": "release",
+      "classification": "auto",
+      "status": "`G05-D — RELEASE MANAGEMENT VERIFIED — READY FOR OWNER APPROVAL`**",
+      "firstDate": "2026-12-02",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        89,
+        94,
+        95,
+        1
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-02 · JM-RELEASE-MANAGEMENT-ACCEPTANCE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
