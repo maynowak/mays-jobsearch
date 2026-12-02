@@ -44,7 +44,12 @@ export default function AccountErasureAction() {
   };
 
   return (
-    <section className="storage-consent__block" aria-labelledby="account-erasure-title">
+    <section
+      id="account-erasure"
+      tabIndex={-1}
+      className="storage-consent__block"
+      aria-labelledby="account-erasure-title"
+    >
       <h3 id="account-erasure-title">{t("accountErasure.title")}</h3>
       <p role="note">{t("accountErasure.warning")}</p>
       <p className="field-hint">{t("accountErasure.openLimits")}</p>

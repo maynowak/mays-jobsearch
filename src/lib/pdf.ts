@@ -1,5 +1,6 @@
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import { readFileBytes } from "./cvFileRead";
 import {
   buildPdfDocument,
   type PdfDocumentStructure,
@@ -10,10 +11,16 @@ import {
 GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 export async function extractPdfDocument(file: File): Promise<PdfDocumentStructure> {
-  const buffer = await file.arrayBuffer();
+  // JM-CV-MOBILE-UPLOAD-02: mobile Content-Provider lesen nicht immer zuver-
+  // laessig (NotReadableError/haengende Lesevorgaenge auf echten Geraeten).
+  // readFileBytes liefert Timeout + genau einen Wiederholungsversuch und
+  // wirft anschliessend einen klar gekennzeichneten `file_read_failed`-Fehler.
+  const buffer = await readFileBytes(file);
   const task = getDocument({ data: buffer });
-  const pdf = await task.promise;
   try {
+    // task.promise liegt INNERHALB des try/finally: auch ein abgelehntes
+    // Dokument zerstoert den Task/Worker ueber finally.
+    const pdf = await task.promise;
     const pages: PdfSourcePage[] = [];
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
       const page = await pdf.getPage(pageNumber);

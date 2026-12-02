@@ -2,6 +2,13 @@ import { useAuth } from 'react-oidc-context';
 import { useLang } from '../i18n';
 import { signIn, signOut } from '../lib/authFlow';
 import DashboardV2, { type DashboardUser } from './DashboardV2';
+import ProfileStatusOverview from './ProfileStatusOverview';
+import {
+  deriveProfileStatusRows,
+  loadingProfileStatusSignals,
+  type ProfileStatusRowId,
+  type ProfileStatusSignals,
+} from '../lib/profileStatus';
 import type { ReactNode } from 'react';
 import Button from './ui/Button';
 import { deriveStorageConsentOwner } from '../lib/storageConsent';
@@ -14,6 +21,9 @@ interface Props {
   cvStorageConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
   searchProfileStorageEnabled?: boolean;
   searchProfileConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
+  // JM-PROFILE-LOADING-UX-01: Signale + Retry für die Statusübersicht.
+  statusOverview?: ProfileStatusSignals;
+  onRetryStatus?: (row: ProfileStatusRowId) => void;
 }
 
 const DashboardV2AuthenticatedPreview = ({
@@ -24,20 +34,34 @@ const DashboardV2AuthenticatedPreview = ({
   cvStorageConsentStatus = null,
   searchProfileStorageEnabled = false,
   searchProfileConsentStatus = null,
+  statusOverview,
+  onRetryStatus,
 }: Props) => {
   const auth = useAuth();
   const { t } = useLang();
 
   if (auth.isLoading) {
-    return <p className="dashboard-v2-state" role="status">{t('dashboard.loading')}</p>;
+    // JM-PROFILE-LOADING-UX-01: Ladeinformationen sofort sichtbar — die
+    // Statusübersicht erklärt, was geprüft wird, während die Sitzung lädt.
+    return (
+      <>
+        <p className="dashboard-v2-state" role="status">{t('dashboard.loading')}</p>
+        <ProfileStatusOverview rows={deriveProfileStatusRows(loadingProfileStatusSignals(null, null))} />
+      </>
+    );
   }
 
   if (auth.error) {
+    const errorSignals = loadingProfileStatusSignals(null, null);
+    errorSignals.auth = { loading: false, error: true, authenticated: false, profileAvailable: false };
     return (
-      <div className="dashboard-v2-state" role="alert">
-        <p>{t('auth.errorUnknown')}</p>
-        <Button onClick={() => void signIn(auth)}>{t('auth.loginTitle')}</Button>
-      </div>
+      <>
+        <div className="dashboard-v2-state" role="alert">
+          <p>{t('auth.errorUnknown')}</p>
+          <Button onClick={() => void signIn(auth)}>{t('auth.loginTitle')}</Button>
+        </div>
+        <ProfileStatusOverview rows={deriveProfileStatusRows(errorSignals)} />
+      </>
     );
   }
 
@@ -79,6 +103,8 @@ const DashboardV2AuthenticatedPreview = ({
       cvStorageConsentStatus={cvStorageConsentStatus}
       searchProfileStorageEnabled={searchProfileStorageEnabled}
       searchProfileConsentStatus={searchProfileConsentStatus}
+      statusOverview={statusOverview}
+      onRetryStatus={onRetryStatus}
     />
   );
 };

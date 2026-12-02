@@ -250,3 +250,33 @@ describe("PersistentCvList", () => {
     expect(await screen.findByText("Noch keine Such- oder ATS-Profile.")).toBeInTheDocument();
     expect(onLoadProfileCounts).toHaveBeenCalledTimes(2);
   });
+
+describe("JM-CONSENT-MOBILE-UX-01: CV-Einwilligungsstatus", () => {
+  it("zeigt eine fehlende Zustimmung als Statuszeile mit Erklärung", () => {
+    renderList({ consent: consent("NOT_GRANTED") });
+    const line = document.querySelector(".consent-status-line");
+    expect(line).toBeTruthy();
+    expect(line?.getAttribute("data-status")).toBe("required");
+    expect(line).toHaveTextContent("Für diese Funktion benötigen wir deine Zustimmung.");
+    expect(line).toHaveTextContent("Status: Nicht erteilt");
+  });
+
+  it("erklärt eine gesperrte Checkbox, bevor sie erscheint", () => {
+    const blocked = { ...consent("NOT_GRANTED"), grantAllowed: false };
+    renderList({ consent: blocked });
+
+    const explanation = screen.getByText(/CV-Speicherung ist nicht verfügbar/);
+    const checkbox = screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ });
+    expect(
+      explanation.compareDocumentPosition(checkbox) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(checkbox).toBeDisabled();
+  });
+
+  it("zeigt während der Statusabfrage einen Ladezustand", () => {
+    renderList({ consent: null, consentLoading: true });
+    const line = document.querySelector(".consent-status-line");
+    expect(line?.getAttribute("data-status")).toBe("checking");
+    expect(line).toHaveTextContent("Deine Datenschutzeinstellungen werden überprüft.");
+  });
+});

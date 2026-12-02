@@ -17,9 +17,21 @@ vi.mock("./api", async () => {
   };
 });
 
-vi.mock("./lib/pdf", () => ({
-  extractPdfText: vi.fn(async () => "React Developer with five years of experience in Berlin"),
-}));
+// JM-CV-MOBILE-UPLOAD-02: `extractPdfDocument` ist der einzige Extraktionspfad
+// der Werkstatt (kein stiller Zweitversuch). Der Mock leitet daraus dasselbe
+// Textergebnis ab, damit alle bestehenden App-Szenarien unveraendert greifen.
+vi.mock("./lib/pdf", async () => {
+  const { documentFromText } = await import("./lib/cvBuilder/documentStructure");
+  const extractPdfText = vi.fn(
+    async (_file: File) => "React Developer with five years of experience in Berlin"
+  );
+  return {
+    extractPdfText,
+    extractPdfDocument: vi.fn(async (file: File) =>
+      documentFromText(await extractPdfText(file))
+    ),
+  };
+});
 
 import { extractPdfText } from "./lib/pdf";
 

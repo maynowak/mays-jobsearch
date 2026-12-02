@@ -60,7 +60,7 @@ it("verlinkt bei fehlender CV-Freigabe direkt zu den Einwilligungen", () => {
     </LangProvider>
   );
 
-  expect(screen.getByText(/CV-Speicherfreigabe ist von der ApplicationV1-Speicherfreigabe getrennt/)).toBeInTheDocument();
+  expect(screen.getByText(/CV-Speicherfreigabe ist getrennt von der Einwilligung zur dauerhaften Speicherung deiner Bewerbungen/)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Einwilligungen in den Einstellungen öffnen" })).toHaveAttribute(
     "href",
     "/profil?tab=settings"

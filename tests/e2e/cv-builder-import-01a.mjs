@@ -161,6 +161,12 @@ async function preparePage(browser, viewport, authenticated) {
   const risWrites = [];
   const unexpected = [];
   await page.route("**/api/**", async (route) => {
+      // JM-44/JM-41: /api/_lib/* ist ein statischer App-Modul-Import
+      // (htmlText.mjs) — nicht abfangen, sonst rendert die Seite leer
+      // und der CV-Tab erscheint nicht (Timeout auf getByRole tab).
+      if (new URL(route.request().url()).pathname.startsWith("/api/_lib/")) {
+        return route.continue();
+      }
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname;
@@ -271,7 +277,7 @@ async function runLocal(browser, width) {
   await assertNoOverflow(page, "editor");
   await page.screenshot({ path: resolve(evidenceDir, `editor-${width}.png`) });
   const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Als PDF herunterladen" }).click();
+  await page.getByRole("button", { name: "PDF herunterladen" }).click();
   const download = await downloadPromise;
   if (!download.suggestedFilename().toLowerCase().endsWith(".pdf")) {
     throw new Error("imported draft did not export as PDF");

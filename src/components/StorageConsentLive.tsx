@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "react-oidc-context";
+import { useLang } from "../i18n";
 import {
-  RisConsentApiError,
   fetchRisConsent,
   fetchRisConsentHistory,
   grantRisConsent,
@@ -17,6 +17,10 @@ import {
   APPLICATION_STORAGE_CONSENT_TEXT_SHA256,
   APPLICATION_STORAGE_CONSENT_TEXT_VERSION,
 } from "../lib/applicationStorageConsent";
+import { deriveConsentPurposeStatus } from "../lib/consentStatus";
+import { consentResultMessageKey, isAmbiguousConsentError } from "../lib/consentResult";
+import ConsentStatusLine from "./ConsentStatusLine";
+import PrivacyPolicyDialog from "./PrivacyPolicyDialog";
 
 export interface StorageConsentLiveState {
   status: RisConsentStatus;
@@ -33,12 +37,20 @@ interface Props {
 }
 
 /**
- * Live consent controls backed by the RIS consent service through the BFF.
- * Rendered only when VITE_RIS_CONSENT_UI_ENABLED=true and the identity is
- * verified, so the preparation-mode markup stays the default.
+ * JM-CONSENT-MOBILE-UX-01: Einwilligungsdialog für die dauerhafte
+ * Bewerbungsspeicherung (getrennt von der CV-Speicherfreigabe).
+ *
+ * - Schritt 1: sofortiger Datenschutzstatus (Prüfung/Zustimmung fehlt/
+ *   vorhanden/unbekannt/nicht freigegeben), nie geraten.
+ * - Schritt 2: vollständige Datenschutzerklärung als Dialog (kein Seitenwechsel,
+ *   Scrollposition und Zustand bleiben erhalten).
+ * - Schritt 3: sichtbare Verarbeitung, Mehrfachklicks blockiert.
+ * - Schritt 4: Erfolg erst nach bestätigter Speicherung; bei unklares
+ *   Schreibergebnis wird zuerst der tatsächliche Status abgefragt.
  */
 export default function StorageConsentLive({ onStateChange }: Props = {}) {
   const auth = useAuth();
+  const { t } = useLang();
   const token = auth.user?.access_token ?? "";
   const [consent, setConsent] = useState<RisConsent | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -57,7 +69,12 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<Array<Record<string, unknown>> | null>(null);
-  const busy = pendingAction !== null;
+  const [policyOpen, setPolicyOpen] = useState(false);
+  const [rechecking, setRechecking] = useState(false);
+  // SYNCHRONER Mehrfachklick-Schutz: pendingAction wird erst nach dem
+  // Render aktualisiert, der Ref verhindert doppelte Schreibvorgänge sofort.
+  const submittingRef = useRef(false);
+  const busy = pendingAction !== null || rechecking;
 
   const applyConsentState = (state: RisConsentState) => {
     setConsent(state.consent);
@@ -86,19 +103,26 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
     setLoaded(false);
     setError(null);
     setSuccessMessage(null);
+    // JM-CONSENT-MOBILE-UX-01: Kontowechsel oder Neuladen verwirft laufende
+    // Aktionen und Statusmeldungen des vorherigen Kontos.
+    setPendingAction(null);
+    setRechecking(false);
+    setHistory(null);
+    submittingRef.current = false;
     fetchRisConsent(token)
       .then((state) => {
         if (!active) return;
         applyConsentState(state);
         setLoaded(true);
       })
-      .catch((err) => {
+      .catch(() => {
         if (!active) return;
-        setError(messageOf(err));
+        // Statusabfrage, keine Schreiboperation: eigene, eindeutige Meldung.
+        setError(t("consentResult.loadFailed"));
         setLoaded(true);
       });
     return () => { active = false; };
-    // applyConsentState is intentionally local to the current token render.
+    // applyConsentState/t are intentionally local to the current token render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
@@ -124,28 +148,64 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
     if (consent?.status === "WITHDRAWN") setSpecialCategoriesConsent(false);
   }, [consent?.status]);
 
+  /** Fragt den tatsächlichen Status ab (Schritt 4: vor erneutem Absenden). */
+  const recheckStatus = async (): Promise<RisConsentStatus | null> => {
+    if (!token) return null;
+    setRechecking(true);
+    try {
+      const state = await fetchRisConsent(token);
+      applyConsentState(state);
+      setLoaded(true);
+      return state.consent?.status ?? null;
+    } catch {
+      return null;
+    } finally {
+      setRechecking(false);
+    }
+  };
+
   const run = async (
     action: () => Promise<RisConsent>,
     pending: "grant" | "withdraw",
-    success: string
+    successKey: string
   ) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setPendingAction(pending);
     setError(null);
     setSuccessMessage(null);
     try {
       const result = await action();
-      // The POST response is the server-confirmed state. Do not issue a second
-      // read here: a transient GET must not turn a confirmed grant into a
-      // false error, and the next mount/reload performs the normal GET.
+      // Erfolg ausschließlich nach bestätigter Speicherung: ein Response-Objekt
+      // ohne GRANTED ist keine Bestätigung.
+      if (pending === "grant" && result.status !== "GRANTED") {
+        await recheckStatus();
+        setError(t("consentResult.notConfirmed"));
+        return;
+      }
       setConsent(result);
       if (result.status === "GRANTED") {
         setSpecialCategoriesConsent(result.specialCategoriesConsent === true);
       }
-      setSuccessMessage(success);
+      setSuccessMessage(t(successKey));
     } catch (err) {
-      setError(messageOf(err));
+      if (isAmbiguousConsentError(err)) {
+        // Unklares Schreibergebnis (Netzwerk/Timeout/500): erst den
+        // tatsächlichen Status abfragen — keine blinde Wiederholung.
+        const confirmed = await recheckStatus();
+        if (pending === "grant" && confirmed === "GRANTED") {
+          setSuccessMessage(t("consentResult.savedConfirmed"));
+          return;
+        }
+        if (pending === "withdraw" && confirmed !== null && confirmed !== "GRANTED") {
+          setSuccessMessage(t("consentResult.withdrawn"));
+          return;
+        }
+      }
+      setError(t(consentResultMessageKey(err)));
     } finally {
       setPendingAction(null);
+      submittingRef.current = false;
     }
   };
 
@@ -158,22 +218,23 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
   const art9Missing = !specialCategoriesConsent;
   const canGrant = !textBlocked && !art9Missing && status !== "GRANTED";
 
+  // Schritt 1: Statuszeile aus den tatsächlichen Signalen (PR #90-Modell).
+  const consentUiStatus = deriveConsentPurposeStatus({
+    released: true,
+    loading: !loaded,
+    error: error !== null,
+    checked: loaded,
+    status: consent?.status ?? null,
+  });
+
   const validateGrant = (): string | null => {
-    if (!token) {
-      return "Die Einwilligung kann nicht gespeichert werden, weil die Anmeldung fehlt. Bitte melde dich erneut an.";
-    }
-    if (status === "GRANTED") {
-      return "Die Einwilligung ist bereits erteilt. Ein erneuter Grant ist nicht erforderlich.";
-    }
+    if (!token) return t("consent.validate.noToken");
+    if (status === "GRANTED") return t("consent.validate.alreadyGranted");
     if (!grantAllowed) {
-      return `Die Einwilligung kann derzeit nicht gespeichert werden, weil RIS die Freigabe noch nicht erteilt hat. ${reasonOf(noticeReason ?? "notice_not_active")} Bitte später erneut versuchen oder den Betreiber informieren.`;
+      return `${t("consent.validate.noticeBlocked")} ${reasonOf(noticeReason ?? "notice_not_active", t)} ${t("consent.validate.tryLater")}`;
     }
-    if (!textMappingMatches || !textServerApproved) {
-      return "Die Einwilligung kann nicht gespeichert werden, weil die angezeigte Textfassung nicht der serverseitig freigegebenen Fassung entspricht. Bitte lade die Seite neu oder informiere den Betreiber.";
-    }
-    if (art9Missing) {
-      return "Die Einwilligung wurde nicht gespeichert, weil die ausdrückliche Art.-9-Bestätigung fehlt. Bitte setze die Checkbox und versuche es erneut.";
-    }
+    if (!textMappingMatches || !textServerApproved) return t("consent.validate.textMismatch");
+    if (art9Missing) return t("consent.validate.art9Missing");
     return null;
   };
 
@@ -187,7 +248,7 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
     void run(
       () => grantRisConsent(token, specialCategoriesConsent),
       "grant",
-      "Die Einwilligung zur dauerhaften Speicherung wurde gespeichert. Status: erteilt."
+      "consentResult.savedConfirmed"
     );
   };
   const version = consent?.noticeVersion ?? noticeVersion;
@@ -199,135 +260,184 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
 
   return (
     <section className="storage-consent__block" aria-labelledby="storage-consent-live-title">
-      <h3 id="storage-consent-live-title">Speicherung von Bewerbungen</h3>
-      <p role="status">
-        Status: <strong>{label(status)}</strong>
-        {version ? ` (Textversion ${version})` : ""}
-      </p>
+      <h3 id="storage-consent-live-title">{t("consent.applicationStorage.title")}</h3>
+
+      {/* Schritt 1: sofortiger, ehrlicher Datenschutzstatus. */}
+      <ConsentStatusLine
+        status={consentUiStatus}
+        legacyLabel={loaded ? label(status, t) : t("consentStatus.checkingShort")}
+      />
+
       {error && <p role="alert">{error}</p>}
+      {rechecking && (
+        <p className="field-hint consent-recheck" role="note" aria-live="polite">
+          {t("consentResult.statusUpdating")}
+        </p>
+      )}
       {pendingAction === "grant" && (
-        <p className="field-hint" role="status" aria-live="polite">
-          Einwilligung wird geprüft …
+        <p className="field-hint consent-processing" role="note" aria-live="polite">
+          <span className="consent-status-line__spinner" aria-hidden="true" />
+          {t("consentResult.processing")}
+        </p>
+      )}
+      {pendingAction === "withdraw" && (
+        <p className="field-hint consent-processing" role="note" aria-live="polite">
+          <span className="consent-status-line__spinner" aria-hidden="true" />
+          {t("consentResult.withdrawBusy")}
         </p>
       )}
       {successMessage && (
-        <p className="field-hint storage-consent__success" role="note" aria-live="polite">
+        <p
+          className="field-hint storage-consent__success consent-success"
+          role="note"
+          aria-live="polite"
+        >
+          <span aria-hidden="true">✓ </span>
           {successMessage}
         </p>
       )}
-      {status !== "GRANTED" && textBlocked && (
+      {status !== "GRANTED" && loaded && textBlocked && (
         <p className="field-hint" role="note">
-          Die Einwilligungs-Textversion ist noch nicht freigegeben. Die Zustimmung ist gesperrt.
-          {noticeState ? ` RIS-Status: ${stateLabel(noticeState)} (${noticeState}).` : ""}
-          {noticeReason ? ` ${reasonOf(noticeReason)}` : ""}
-          {!textMappingMatches
-            ? " Die angezeigte Textfassung stimmt nicht mit der serverseitigen Zuordnung überein."
-            : ""}
-          {textReason ? ` ${textReasonOf(textReason)}` : ""}
+          {t("consent.blocked.message")}
+          {noticeReason ? ` ${reasonOf(noticeReason, t)}` : ""}
+          {!textMappingMatches ? ` ${t("consent.blocked.mapping")}` : ""}
+          {textReason ? ` ${textReasonOf(textReason, t)}` : ""}
         </p>
       )}
       {status !== "GRANTED" && !textBlocked && art9Missing && (
         <p className="field-hint" role="note">
-          Bitte bestätige die Art.-9-Einwilligung ausdrücklich, um die Speicherung zu aktivieren.
+          {t("consent.blocked.art9")}
         </p>
       )}
-      <p className="field-hint">
-        <a href="/datenschutz">Datenschutzhinweise zur Bewerbungsspeicherung</a>
-        {version ? ` · RIS-Textversion: ${version}` : ""}
-        {` · RIS-Notice: ${APPLICATION_STORAGE_CONSENT_RIS_NOTICE_VERSION}`}
+
+      {/* Schritt 2: Datenschutzerklärung deutlich erreichbar — als Dialog,
+          damit Zustand und Scrollposition der Seite erhalten bleiben. */}
+      <p className="field-hint consent-policy">
+        <button
+          type="button"
+          className="link-button consent-policy__open"
+          onClick={() => setPolicyOpen(true)}
+        >
+          {t("consentPolicy.open")}
+        </button>
       </p>
+      <p className="field-hint consent-policy__hint">{t("consentPolicy.hint")}</p>
+      <PrivacyPolicyDialog open={policyOpen} onClose={() => setPolicyOpen(false)} />
 
       <div
         className="storage-consent__declaration"
         aria-labelledby="storage-consent-declaration-title"
       >
-        <h4 id="storage-consent-declaration-title">
-          Einwilligungserklärung zur dauerhaften Speicherung von Bewerbungen
-        </h4>
-        {APPLICATION_STORAGE_CONSENT_PARAGRAPHS.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
+        <h4 id="storage-consent-declaration-title">{t("consent.declaration.title")}</h4>
+        {/* Vollständiger Text standardmäßig eingeklappt: auf kleinen Displays
+            bleibt die Checkbox ohne langes Scrollen erreichbar. */}
+        <details className="storage-consent__declaration-full">
+          <summary>{t("consent.declarationFull")}</summary>
+          {APPLICATION_STORAGE_CONSENT_PARAGRAPHS.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </details>
+      </div>
+
+      {/* Technische Details bleiben erhalten, aber außerhalb der
+          allgemeinen Benutzeransicht (Schritt „Technische Details"). */}
+      <details className="storage-consent__diagnostics">
+        <summary>{t("consent.diagnostics")}</summary>
         <p className="field-hint storage-consent__text-meta">
           {`Textfassung: ${APPLICATION_STORAGE_CONSENT_TEXT_VERSION}`}
           {` · SHA-256: ${shortHash}`}
-          {textState
-            ? ` · Textstatus: ${stateLabel(textState)} (${textState})`
-            : " · Textstatus: nicht konfiguriert"}
-          {!textApproved
+          {textState ? ` · Textstatus: ${stateLabel(textState)} (${textState})` : " · Textstatus: nicht konfiguriert"}
+          {noticeState ? ` · Hinweis: ${stateLabel(noticeState)} (${noticeState})` : ""}
+          {noticeReason ? ` · Grund: ${noticeReason}` : ""}
+          {textReason ? ` · Textgrund: ${textReason}` : ""}
+          {!textApproved && APPLICATION_STORAGE_CONSENT_STATE === "DRAFT"
             ? ` · ${candidateLabel(APPLICATION_STORAGE_CONSENT_STATE)}`
             : ""}
-          {textMappingMatches ? " · Version/Hash stimmen überein" : " · Version/Hash stimmen nicht überein"}
+          {textMappingMatches
+            ? " · Version/Hash stimmen überein"
+            : " · Version/Hash stimmen nicht überein"}
         </p>
-      </div>
+        <p className="field-hint">
+          {version ? `Hinweis-Version: ${version} · ` : ""}
+          {`Hinweis-Kennung: ${APPLICATION_STORAGE_CONSENT_RIS_NOTICE_VERSION}`}
+        </p>
+      </details>
 
       <label className="storage-consent__special-categories">
         <input
           type="checkbox"
           checked={specialCategoriesConsent}
-          disabled={busy || status === "GRANTED"}
+          disabled={busy || status === "GRANTED" || (loaded && textBlocked)}
           onChange={(event) => setSpecialCategoriesConsent(event.target.checked)}
         />
-        <span>
-          Ich willige ausdrücklich in die Speicherung besonderer Kategorien personenbezogener
-          Daten gemäß Art. 9 Abs. 2 lit. a DSGVO ein.
-        </span>
+        <span>{t("consent.art9.checkbox")}</span>
       </label>
 
       {status === "GRANTED" && (
         <p className="field-hint storage-consent__proof">
-          {`Art.-9-Einwilligung: ${proofConsent ? "erteilt" : "nicht erteilt"}`}
-          {proofVersion ? ` · Nachweis-Textversion: ${proofVersion}` : ""}
+          {`${t("consent.proof.art9")} ${proofConsent ? t("consent.proof.granted") : t("consent.proof.notGranted")}`}
+          {proofVersion ? ` · ${t("consent.proof.textVersion")}: ${proofVersion}` : ""}
           {proofHash
-            ? ` · Nachweis-SHA-256: ${proofHash.slice(0, 12)}…${proofHash.slice(-8)}`
+            ? ` · ${t("consent.proof.hash")}: ${proofHash.slice(0, 12)}…${proofHash.slice(-8)}`
             : ""}
-          {proofCategories.length ? ` · Kategorien: ${proofCategories.join(", ")}` : ""}
+          {proofCategories.length ? ` · ${t("consent.proof.categories")}: ${proofCategories.join(", ")}` : ""}
         </p>
       )}
 
       <div className="storage-consent__actions">
         <button
           type="button"
-          className="btn-ghost"
+          className="btn-ghost consent-action"
           disabled={busy || !canGrant}
           aria-busy={pendingAction === "grant" || undefined}
           onClick={handleGrant}
         >
-          {pendingAction === "grant" ? "Einwilligung wird geprüft …" : "Speicherung zustimmen"}
+          {pendingAction === "grant" ? (
+            <>
+              <span className="consent-status-line__spinner" aria-hidden="true" />
+              {t("consentResult.processing")}
+            </>
+          ) : (
+            t("consent.grant")
+          )}
         </button>
         <button
           type="button"
-          className="btn-ghost"
+          className="btn-ghost consent-action"
           disabled={busy || status !== "GRANTED"}
           aria-busy={pendingAction === "withdraw" || undefined}
           onClick={() =>
-            run(
-              () => withdrawRisConsent(token),
-              "withdraw",
-              "Die Einwilligung wurde widerrufen. Neue Speicherungen sind gesperrt."
-            )
+            run(() => withdrawRisConsent(token), "withdraw", "consentResult.withdrawn")
           }
         >
-          {pendingAction === "withdraw" ? "Wird widerrufen …" : "Einwilligung widerrufen"}
+          {pendingAction === "withdraw" ? t("consentResult.withdrawBusy") : t("consent.withdraw")}
         </button>
         <button
           type="button"
-          className="btn-ghost"
+          className="btn-ghost consent-action"
           disabled={busy || !token}
           aria-busy={pendingAction === "history" || undefined}
           onClick={async () => {
+            if (submittingRef.current) return;
+            submittingRef.current = true;
             setPendingAction("history");
             setError(null);
             setSuccessMessage(null);
-            try { setHistory(await fetchRisConsentHistory(token)); }
-            catch (err) { setError(messageOf(err)); }
-            finally { setPendingAction(null); }
+            try {
+              setHistory(await fetchRisConsentHistory(token));
+            } catch (err) {
+              setError(t(consentResultMessageKey(err)));
+            } finally {
+              setPendingAction(null);
+              submittingRef.current = false;
+            }
           }}
         >
-          {pendingAction === "history" ? "Verlauf wird geladen …" : "Verlauf anzeigen"}
+          {pendingAction === "history" ? t("consent.history.loading") : t("consent.history.show")}
         </button>
       </div>
       {history && (
-        <ul aria-label="Einwilligungsverlauf">
+        <ul aria-label={t("consent.history.label")}>
           {history.map((event, index) => (
             <li key={String(event.eventId ?? index)}>
               {String(event.event ?? "")} · {String(event.occurredAt ?? "")}
@@ -339,10 +449,10 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
   );
 }
 
-function label(status: string): string {
-  if (status === "GRANTED") return "erteilt";
-  if (status === "WITHDRAWN") return "widerrufen";
-  return "nicht erteilt";
+function label(status: string, t: (key: string) => string): string {
+  if (status === "GRANTED") return t("consent.statusWord.granted");
+  if (status === "WITHDRAWN") return t("consent.statusWord.withdrawn");
+  return t("consent.statusWord.notGranted");
 }
 
 function stateLabel(state: string): string {
@@ -363,64 +473,16 @@ function candidateLabel(state: string): string {
   return "bekannte Textfassung";
 }
 
-function reasonOf(reason: string): string {
-  if (reason === "notice_version_not_mapped") return "Für diese App ist noch keine Textversion hinterlegt.";
-  if (reason === "notice_version_unknown") return "Die hinterlegte Textversion ist bei RIS nicht veröffentlicht.";
-  if (reason === "notice_not_active") return "Die RIS-Textversion ist weder freigegeben (APPROVED) noch aktiv (ACTIVE).";
-  if (reason === "notice_not_approved") return "Die RIS-Textversion ist noch nicht rechtlich freigegeben.";
-  if (reason === "notice_not_accepted") return "Die RIS-Textversion ist noch nicht für neue Zustimmungen geöffnet.";
-  return "Der Freigabestatus konnte nicht geprüft werden.";
+type Translate = (key: string) => string;
+
+function reasonOf(reason: string, t: Translate): string {
+  const key = `consent.reason.${reason}`;
+  const translated = t(key);
+  return translated === key ? t("consent.reason.unknown") : translated;
 }
 
-function textReasonOf(reason: string): string {
-  if (reason === "consent_text_not_configured") return "Für diese App ist keine Einwilligungs-Textfassung konfiguriert.";
-  if (reason === "consent_text_mismatch") return "Die konfigurierte Textfassung weicht von der kanonischen Fassung ab.";
-  if (reason === "consent_text_not_approved") return "Die Einwilligungs-Textfassung ist noch nicht freigegeben.";
-  return "Die serverseitige Textzuordnung konnte nicht geprüft werden.";
-}
-
-function messageOf(err: unknown): string {
-  if (err instanceof RisConsentApiError) {
-    if (err.status === 401 || err.code === "unauthenticated" || err.code === "invalid_token") {
-      return "Die Einwilligung wurde nicht gespeichert, weil die Anmeldung abgelaufen ist. Bitte melde dich erneut an und öffne die Einstellungen noch einmal.";
-    }
-    if (err.status === 403 || err.code === "test_user_not_allowed" || err.code === "forbidden") {
-      return "Die Einwilligung wurde nicht gespeichert, weil dieses Konto für die RIS-Speicherung nicht freigegeben ist. Bitte wende dich an den Betreiber.";
-    }
-    if (err.code === "special_categories_consent_required") {
-      return "Die Einwilligung wurde nicht gespeichert, weil die ausdrückliche Art.-9-Bestätigung fehlt. Bitte setze die Checkbox und versuche es erneut.";
-    }
-    if (err.code === "notice_not_active") {
-      return "Die Einwilligung wurde nicht gespeichert, weil RIS die Einwilligungs-Textversion noch nicht für neue Zustimmungen freigegeben hat. Bitte später erneut versuchen oder den Betreiber informieren.";
-    }
-    if (err.code === "notice_not_approved") {
-      return "Die Einwilligung wurde nicht gespeichert, weil die RIS-Textversion noch nicht rechtlich freigegeben ist. Bitte später erneut versuchen.";
-    }
-    if (err.code === "notice_not_accepted") {
-      return "Die Einwilligung wurde nicht gespeichert, weil RIS derzeit keine neuen Zustimmungen für diese Textversion annimmt. Bitte später erneut versuchen.";
-    }
-    if (err.code === "notice_version_unknown" || err.code === "notice_version_not_mapped") {
-      return "Die Einwilligung wurde nicht gespeichert, weil die App-Textversion und die RIS-Konfiguration nicht zusammenpassen. Bitte informiere den Betreiber.";
-    }
-    if (
-      err.code === "consent_text_not_configured" ||
-      err.code === "consent_text_mismatch" ||
-      err.code === "consent_text_not_approved"
-    ) {
-      return "Die Einwilligung wurde nicht gespeichert, weil die angezeigte Textfassung serverseitig nicht freigegeben ist. Bitte lade die Seite neu oder informiere den Betreiber.";
-    }
-    if (err.code === "notice_catalog_unavailable") {
-      return "Die Einwilligung wurde nicht gespeichert, weil der RIS-Freigabestatus nicht geprüft werden konnte. Bitte später erneut versuchen.";
-    }
-    if (err.code === "consent_disabled") {
-      return "Die Einwilligung wurde nicht gespeichert, weil die RIS-Einwilligungsfunktion derzeit deaktiviert ist. Bitte später erneut versuchen.";
-    }
-    if (err.code === "missing_config") {
-      return "Die Einwilligung wurde nicht gespeichert, weil die RIS-Einwilligungsfunktion serverseitig nicht vollständig konfiguriert ist. Bitte informiere den Betreiber.";
-    }
-    if (err.status === 503) {
-      return "Die Einwilligung wurde nicht gespeichert, weil der Einwilligungsdienst derzeit nicht erreichbar ist. Bitte später erneut versuchen.";
-    }
-  }
-  return "Die Einwilligung konnte nicht gespeichert werden. Bitte prüfe die Verbindung und versuche es erneut; bleibt der Fehler bestehen, informiere den Betreiber.";
+function textReasonOf(reason: string, t: Translate): string {
+  const key = `consent.textReason.${reason}`;
+  const translated = t(key);
+  return translated === key ? t("consent.textReason.unknown") : translated;
 }
