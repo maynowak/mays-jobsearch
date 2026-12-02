@@ -147,3 +147,11 @@ mode: dry-run (no files modified)
 5. Historische PRs #29/#32/#34/#35 nach Freigabe kontrolliert schließen (Inhalt in #96 konsolidiert); #89–#93 als in #95 enthalten dokumentieren; #1/#35-RIS unberührt.
 
 **Option B** (ein gemeinsamer Kandidat) wäre nur bei anhaltendem Rate-Limit-/Build-Problem vorzugswürdig, kostet aber einen **neuen Kandidaten-Branch**, ein erneutes PR-Handling (#95/#96/#94 müssten geschlossen/umgeleitet werden) und eine zusätzliche gemeinsame Abnahme-Runde; die Commit-Historie bleibt in beiden Optionen erhalten (rein mergende Historie, kein Rewrite), Rollback ist bei B einstufig, bei A zweistufig (aber #96-Rollback nur kosmetisch). Integrationsrisiko: A niedriger (nur2 Doku-Dateien je Schritt, Auflösungsmuster erprobt), CI-Zyklen: A ~3 Merge-Events, B ~1 + Kandidaten-Preview.
+
+## 12. Nachtrag JM-REL-03D — Controlled Merge (2026-12-02)
+
+- Approval `approved` + PR ready; Revalidation (HEAD/main/CodeQL/Classification/Vercel) grün; **Merge-Commit** `22d49ef` (Eltern `9c5b3b8`+`1aebdeb`, Historie erhalten); PR #94 `MERGED`.
+- Production beider Projekte automatisch **success** (`8MSY6bRSVDwocahy7pXgh4LMvDFU`, `BtyjPsFce7N85vtdfy2XHnFazz4v`); Footer live: **`Version 2.2.0 · production · main · 22d49ef`**.
+- Main-CI: Push-CodeQL `46867386401` **failure** — nur `report-index.test` (Drift `reconciliation.auditlog`; `regressions=0` sonst). Ursache: `prFacts()` (git-merge-abgeleitet) macht den Index nach dem Merge veraltet (`mergeCommitPrs` +94, `prsUnverified` −94). `release:verify` auf main: **4/5**.
+- Empfohlener Follow-up (Owner-Entscheidung): Index-Regeneration auf main via kleinem Docs-/Index-PR (`node scripts/release-management/build-report-index.mjs --write` + Commit) — hier nicht ausgeführt (Freigabe betraf ausschließlich den Merge von #94).
+
