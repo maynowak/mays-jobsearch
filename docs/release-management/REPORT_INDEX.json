@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 184027092
+    "bytes": 184027694
   },
   "reconciliation": {
     "auditlog": {
@@ -7830,8 +7830,8 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
-      "bytes": 15751,
-      "contentHash": "49aab718112b4804",
+      "bytes": 16353,
+      "contentHash": "ba3104d92cd31a34",
       "title": "JM-RELEASE-MANAGEMENT-ACCEPTANCE-01 — JM-47 (G05-D)",
       "category": "release",
       "classification": "auto",

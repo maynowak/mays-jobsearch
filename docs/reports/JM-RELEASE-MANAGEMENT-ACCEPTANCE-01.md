@@ -1,7 +1,7 @@
 # JM-RELEASE-MANAGEMENT-ACCEPTANCE-01 — JM-47 (G05-D)
 
 - **Task:** JM-47 · Modus `EXISTING_FEATURE_ACCEPTANCE` · Branch **`feature/jm-release-management-01`** (PR **#94**)
-- **Quell-HEAD erwartet/bestätigt:** `9bb2b04` → Acceptance-Korrektur **`ed1e2ff`** (ein eigener Fix-Commit, s. §7)
+- **Quell-HEAD erwartet/bestätigt:** `9bb2b04` → Acceptance-Abschluss **`d6a4da9`** (Commits: `ed1e2ff` JM-47-Fix, `3617117` Acceptance-Doku, `d6a4da9` Index-Fixed-Point; s. §7/§9)
 - **Basis:** `origin/main` `9c5b3b8` · Version **2.2.0 unverändert** · kein Tag, kein Main-Merge, kein Deployment
 - **Grundlage:** Release-Preflight JM-CONTROLLED-RELEASE-PREFLIGHT-01 (G05-C); PR #89–#96 nur lesend berücksichtigt
 - **Status: `G05-D — RELEASE MANAGEMENT VERIFIED — READY FOR OWNER APPROVAL`**
@@ -125,6 +125,7 @@ mode: dry-run (no files modified)
 - Branch-Commits: `9bb2b04` (Bestand) → **`ed1e2ff`** (JM-47-Correction, gepusht, upstream gesetzt).
 - Checks @ `ed1e2ff`: CodeQL `46853879091` **pass** · Classification `46853879097` **pass** · Vercel `mays-jobsearch` `7c735kik…` + `mays-job-matcher` `CnbbqXfP…` **pass** · Aggregate **CLEAN**.
 - **Preview #94:** `https://mays-jobsearch-git-feature-jm-release-management-01-maymilly.vercel.app` → **HTTP 200**, App-HTML, öffentlich ohne Auth (read-only verifiziert).
+- **Finaler Head `d6a4da9`:** CodeQL **pass** (3m56s, inkl. `npm test` mit grünem Report-Index-Test) · PR-Release-Classification **pass** (13s) · Vercel **pass** (`mays-jobsearch` `At9khfqcMZZV3fmjFDYVrb3QoZJX`, `mays-job-matcher` `Guc9qfSqJo6x2S8LSAUmiJGW6QyG`) · **`mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`**. Zwischenfall dokumentiert: die Report-Zeilenänderung nach der Regeneration erzeugte einmal Index-Drift (beide Gates rot) — behoben durch den projektkonformen Index-Fixed-Point-Commit; Idempotenz danach Drift=0.
 
 ## 10. Verbleibende Release-Blocker (Owner-Entscheidungen)
 
