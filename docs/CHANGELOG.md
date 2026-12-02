@@ -1,5 +1,56 @@
 # Changelog
 
+2026-11-29 — Mobiler CV-PDF-Upload repariert (PR #85, Merge `73c5f3b`)
+
+- Android Chrome und iOS Safari melden für PDFs teils `application/octet-stream`
+  oder einen leeren MIME-Typ; die Validierung lehnte gültige PDFs deshalb ab.
+  Explizite PDF-MIME-Typen genügen jetzt auch ohne Dateiendung, generische
+  Binärtypen weiterhin nur mit `.pdf`-Endung; alle anderen MIME-Typen bleiben
+  abgelehnt, 0-Byte- und 10-MB-Grenze unverändert.
+- Der signierte Upload sendet unabhängig vom Filepicker-MIME immer
+  `Content-Type: application/pdf` und passt damit zum PDF-Upload-Ticket.
+- Die DE/EN-Fehlermeldung nennt jetzt Dateien-App und 10-MB-Limit.
+- Tests: Validierung 12/12, fokussierte Upload-/Picker-Suiten 124/28/102 PASS,
+  mobiler E2E (390 px) 4/4 PASS; Vollsuite auf dem Feature-Branch
+  2.197 PASS / 5 skipped. Kein Deployment in diesem PR.
+
+2026-11-25 — Übersetzungs-JSON-Wrapper behoben (PR #70, Merge `ee2ce6f`)
+
+- Bei ungültigem Modell-JSON zeigt die Übersetzungsansicht keinen Roh-Wrapper
+  mehr: strikte JSON-Extraktion, tolerantes Entpacken (fenced, double-encoded,
+  abgeschnitten) mit JSON-Escape-Dekodierung; nicht rekonstruierbare Wrapper
+  schlagen bewusst kontrolliert fehl (fail-closed, keine Teil-Übersetzung), der
+  Originaltext bleibt stehen.
+- Client-Guard `unwrapTranslationEnvelope` verhindert die Anzeige von
+  `{"translation":"…"}` auch im Browser; Übersetzungen über 30.000 Zeichen
+  werden nicht stillschweigend gekürzt.
+- Härtung des vorangegangenen Hotfixes (Merge `776112b`) für abgeschnittene und
+  doppelt kodierte Wrapper.
+- Tests: fokussiert 102 PASS (5 Dateien), Vollsuite 2.190 PASS / 5 skipped;
+  Übersetzungs- und Job-Display-E2E PASS.
+- Production: beide Vercel-Deployments READY, Footer
+  `Version 2.2.0 · production · main · ee2ce6f`; Smoke 7 Routen × 1440/390 PASS.
+  Grenze: der Live-Provider-Check blieb bei 502 `model_unavailable`.
+
+2026-11-25 — Security: sichere Stellenanzeigen-Darstellung (PR #68, Merge `b4157e5`)
+
+- Beschreibungen aus externen Quellen werden vor der Anzeige durchgängig
+  bereinigt: Script-, Style-, noscript-, SVG- und MathML-Inhalte entfernt,
+  Event-Handler und `javascript:`-Links entfernt, HTML-Entities korrekt
+  dekodiert (`&le;`, `&Omega;` und weitere), URLs und Query-Parameter bleiben
+  intakt, Block-/Listen-/Tabellenstruktur bleibt als Text erhalten.
+- CodeQL: 86 offene Alerts auf der Basis `df1fe01` → 0 am Release-HEAD; keine
+  Regeln deaktiviert, keine Dateien ausgeschlossen, keine Dismissals.
+- 16 identische Fixtures im Vorher-/Nachher-Vergleich gegen `main` `aa57500`:
+  kein unerwarteter Textverlust, Struktur/Entities/URLs korrekt, 0 unsichere
+  Muster (`<script`, `onerror`, `javascript:`) in den Ausgaben.
+- Neue deterministische Job-Display-E2E (1440/390): 0 Scripts, 0
+  Event-Handler, 0 XSS-Ausführung, 0 Overflow; Vollsuite 2.158 PASS / 5 skipped.
+- Production: beide Vercel-Deployments READY, Footer
+  `Version 2.2.0 · production · main · b4157e5`.
+- Zu diesem Zeitpunkt sichtbar und vorbestehend: Roh-Wrapper in der
+  Übersetzungsansicht — mit PR #70 behoben.
+
 2026-11-25 — PR #66 Consolidated UX Release (Production `df1fe01`)
 
 - Integrierte drei production-verifizierte UX-Pakete:

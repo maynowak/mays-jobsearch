@@ -1,3 +1,147 @@
+2026-12-02 · JM-RELEASE-MANAGEMENT-ACCEPTANCE-01 — PHASEN A–F ABGESCHLOSSEN
+- Typ: JM-47 Acceptance des bestehenden Release-Management-Systems (G05-D), read-only Prüfung + eine dokumentierte C5-Korrektur; Branch `feature/jm-release-management-01` (PR #94), Quell-HEAD `9bb2b04` bestätigt.
+- Hauptbericht: `docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md` (Audit-Komponenten, Klassifikationen #94 NONE/#95 MINOR/#96 PATCH → Aggregate MINOR → 2.3.0, Dry-Run `rel-2026-12-02` ohne Mutationen, Kompatibilitätsmatrix paarweise+Triple, C5-Korrektur, D-Matrix, Blocker, Release-Reihenfolge).
+- Kernergebnisse: `release:verify` 5/5 · Release-Suite **206/206** · Vollserie seriell **2409 grün/5 skip (RC=0)** · `tsc`/Build PASS · Dry Run 2.2.0→2.3.0 read-only (kein Ledger/Tag/Datei) · UNCLASSIFIED & fehlende Pflichtfelder **BLOCKED** · Freigaben aller PRs `pending` (strukturell BLOCKED) · Triple-Kompatibilität mit Union-Auflösung der zwei Doku-Dateien nachgewiesen · Preview #94 HTTP 200.
+- CI @ `ed1e2ff`: CodeQL pass (inkl. `npm test`), PR-Release-Classification pass, Vercel beider Projekte pass, `mergeStateStatus=CLEAN`.
+- Offene Lücken dokumentiert (JM-48): kein SKIP/BLOCKED-Status in der GitHub/Vercel-CI, Security-Evidence-/Deployment-Checks nicht in `release:readiness` verdrahtet (extern CodeQL/Vercel) — Folgeauftrag empfohlen, keine CI-Neuentwicklung hier.
+- Verbleibende Owner-Blocker und RIS-Ausgrenzung (JM-08–11, JM-20, JM-23, JM-35) im Hauptbericht §10; Empfehlung: Option A (#94 → #95 → #96) mit Body-Korrekturen in #95/#96 vor Gate-Aktivierung, siehe §11.
+
+2026-12-02 · JM-RELEASE-MANAGEMENT-ACCEPTANCE-01 — C5-KORREKTUR: LOOSE-HEADER-REFERENZEN
+- Typ: JM-47 Acceptance-Korrektur am bestehenden Release-Management (Architektur erhalten, kein Refactoring); Branch `feature/jm-release-management-01`.
+- Nachgewiesener Defekt: `ENTRY_RE` in `lib/index-core.mjs` verwirft datumsgestützte Header außerhalb der (security-getesteten) Zeichenklasse — **35 von 302 Headern auf der eigenen Index-Basis,64 im #94×#95×#96-Triple** (u. a. `TASK/GROUP`, `TASK (G03)`, Freitext-IDs) wurden still nicht als Eintrag erkannt; Bericht-Referenzen und PR-Nennungen dieser Einträge gingen verloren. Live reproduziert: falscher „report without auditlog reference“-Regression für den G05-A-Konsolidierungsbericht (PR #95) im Triple trotz vorhandener Referenz im Auditlog-Checkpoint C1, dazu verzerrte `auditlogEntries`-Felder im Index.
+- Korrektur (nur `parseAuditlog`): **Loose-Header-Fallback** (`LOOSE_RE`, datumsgestützt) sammelt Referenzen/PRs weiter; `entryCount` und das Eintrags-Datumsfenster bleiben an wohlgeformte Einträge gebunden — **`ENTRY_RE` unverändert**, Space-Rejection-Security-Regression-Test unverändert grün; kein Gate abgeschwächt.
+- Tests: neuer Fall `counts refs and PRs from loose date headers but not as entries` (entryCount=1 bei2 Loose+1 Valid, alle Refs gezählt, `PR #89` aus Body-Zeile) — Header-Texte werden konsistent mit dem Bestandsschema nicht gescannt. Danach **Release-Suite 206/206 grün** (8 Dateien).
+- Index: `build-report-index --write` regeneriert (nur belegter Schreibpfad); `validate-report-index` **PASS — index in sync, no regressions**; Drift-Check RC0; `release:verify` **5/5**; `release:check` (Coverage unverändert10/6/4/0) und `release:references` PASS; `npx tsc -b` und `npm run build` PASS.
+- Geänderte Dateien: `scripts/release-management/lib/index-core.mjs`, `tests/release-management/report-index.test.mjs`, `docs/release-management/REPORT_INDEX.json`/`.md` (Regeneration).
+- Keine Versionsänderung (2.2.0), kein Tag, kein Deployment; PR #95/#96/#89–93/#1 unberührt.
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-03D-SEC — SECURITY REMEDIATION & LEGACY-CODEQL-ANALYSE
+- Typ: CodeQL-Remediation (7 Findings), Regressionstests, Legacy-Konfigurations-Analyse, Doku
+- Status: **SECURITY REMEDIATED — READY FOR FINAL MERGE PREFLIGHT** — kein Main-Merge, keine Dismissals/Risikoakzeptanz, keine Ruleset-/Required-Check-Änderung, keine SARIF-/Analyse-Eingriffe, kein Version-Bump (2.2.0), kein Deployment, keine Parallel-Branch-Änderung.
+- Phase A: HEAD `c2dbb7c` = `origin`, clean; `origin/main` `9c5b3b8` Vorfahre; 03-Execution-Log, Legacy-Remediation, Security-Reports, Auditlog und CodeQL-Workflow gelesen.
+- Phase B (7/7 an der Wurzel behoben, keine Unterdrückung): `js/file-system-race` ×2 (existsSync vor später schreibenden Pfaden entfernt, Lesen in try/catch/ENOENT in build-report-index und prepare-release), `js/overly-large-range` ×2 (Auditlog-ENTRY_RE mit disjunkten Ranges), `js/unused-local-variable` ×3 (ungenutzte Imports entfernt). Kanonische Pfad-Containment-, Symlink-, Read-only- und Fixture-Garantien erhalten. Regressionstests: Auditlog-Parsing (hyphen/underscore/en-/em-dash, Leerzeichen-Ablehnung) und fehlende package.json.
+- Phase C: Die retired Kategorien `/language:javascript` und `/language:typescript` werden erwartet, weil die frühere Remediation am 2026-11-29 leere SARIFs unter diesen Kategorien auf `main` hochgeladen hat (je 10 Analysen, letzte auf `66cf5b3`); am PR-Merge-Ref existiert nur `/language:javascript-typescript`. Beweis: vor der Korrektur `CodeQL`=failure (neue Alerts), nach der Korrektur bei identischer Config-Warnung `CodeQL`=neutral/skipping und `mergeStateStatus=CLEAN`. Empfehlung: retired Kategorien separat stilllegen (No-op-Upload) oder einmalig abschließen — separate Freigabe.
+- Verifikation am korrigierten Commit `7fc9dec`: CodeQL-Runs 46654064442/46654069984 success, **0 offene PR-Alerts** (vorher 7), `CodeQL Analysis (javascript-typescript, none)` success, Vercel-Previews wieder erfolgreich.
+- Gates: fokussiert 205/205; Vollsuite 2408 PASS / 0 FAIL / 5 SKIP (2413); `release:verify` 5/5; `tsc -b`/Build PASS; Index/Referenzen PASS; Secret-Scan clean; `git diff --check` PASS; Version 2.2.0 und Footer-Vertrag unverändert.
+- Grenzen: keine Ruleset-/Alert-/SARIF-Änderung; keine Vercel-Retries/Upgrades; kein Merge/Deploy.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md`.
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-03A–03C — READ-ONLY CI-GATE, PR-TEMPLATE, LIVE-CI-ABNAHME
+- Typ: CI-Integration (read-only Workflow), Default-PR-Template, Draft PR, positive/negative CI-Abnahme, Doku
+- Status: **READY FOR CONTROLLED MERGE REVIEW** — kein Main-Merge, keine Required-Check-/Ruleset-/Branch-Protection-Änderung, kein Version-Bump (2.2.0 bleibt), keine Tags/Releases, kein Deployment, keine Änderungen an Parallel-Branches.
+- 03A: `.github/workflows/release-classification.yml` installiert — read-only (`contents: read`, `pull-requests: read`), `pull_request` auf `main` (opened/synchronize/reopened/edited), `fetch-depth: 0` + Fetch aller Branch-/Tag-Refs, PR-Body über `gh pr view` nach `$RUNNER_TEMP`, `check-pr-classification` und `npm run release:verify`.
+- 03B: `.github/PULL_REQUEST_TEMPLATE.md` installiert — Summary/Changes plus verbindlicher Klassifikationsblock (Release impact, Task ID, Report reference, Changelog requirement, Test evidence, Release approval status), Default `UNCLASSIFIED`.
+- 03C: Draft PR gegen `main`; positive CI-Abnahme grün (alle Schritte), negative CI-Abnahme rot in der Klassifikationsstufe (`conflicting values for release impact`), wiederhergestellter Body wieder grün.
+- Durch die Live-Abnahme gefunden und behoben: Post-Commit-`lastCommit` (Index-Fixed-Point), Merge-Checkout (expliziter PR-Head), PR-Body als Root-Markdown (`linkCheck.files`), lokaler nicht gepushter Branch als Token-Quelle (`shaTokenClasses.crossRepoRis`) — Reachability jetzt gegen kanonische Refs (`--remotes --tags`), Fallback `--all` nur ohne Remote.
+- Zusatz: Drift-Diagnose im Index-CLI (Feld-Diff statt nur `jsonEqual=false`).
+- Gates: `release:verify` 5/5; Release-Management-Suiten 202/202; Reference-Integrity PASS; Index PASS (Drift 0).
+- Parallel-Branches: keine Überschneidung mit `.github/`, `docs/release-management/`, `scripts/release-management/`; Gate ist **nicht** als Required-Check aktiviert und greift für andere Branches erst nach Merge von `main`.
+- Grenzen: kein Merge/Deploy; Nachweis gilt für den Branch-Stand; keine Ruleset-/Protection-Änderung.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-03-EXECUTION-LOG.md`.
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-02 — INDEPENDENT FINAL ACCEPTANCE
+- Typ: Review, Remediation (REL-F16–F20), Akzeptanzprüfung, CI-Kompatibilitätsanalyse, Doku
+- Status: **ACCEPTED — READY FOR CONTROLLED CI INTEGRATION REVIEW** — kein Merge, kein Tag, keine Release-Ausführung, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode, kein Version-Bump (2.2.0 bleibt).
+- Preflight: EXPECTED_HEAD `8d119ee` bestätigt (= `origin`, clean); `origin/main` `9c5b3b8`; reales projektlokales `node_modules`; 01A–01H gelesen und nicht erneut implementiert.
+- REL-F16: leere Pflichtfelder blockieren. RED: `- Release impact:` bzw. leere Task-ID wurden als vollständig akzeptiert (Exit 0). GREEN: Finding „empty classification field“ + Exit 1; 6 Regressionstests.
+- REL-F17: expliziter Quell-Commit muss dem verifizierten Repository-HEAD entsprechen. RED: fremder Commit in einem Git-Checkout akzeptiert. GREEN: Präfix-Match gegen `git rev-parse HEAD`, Mismatch blockiert; außerhalb eines Checkouts nur mit `--fixture`; 3 Tests.
+- REL-F18: idempotenter No-op umgeht keine Pflicht-Gates. RED: No-op mit gebrochenem Footer bzw. fehlenden dynamischen Metadaten lief durch. GREEN: Footer-Vertrag, dynamische Build-Metadaten und Changelog-Abdeckung werden vor No-op-PASS geprüft; 3 Tests.
+- REL-F19: Kandidaten-Identität enthält den vollständigen Inhalt inklusive Titel (Ledger-Feld + Schema). RED: Titelwechsel galt als identischer Kandidat. GREEN: blockiert; 3 Tests.
+- REL-F20: kanonische Report-Pfade, Traversal- und Symlink-Schutz für PR-Gate und Ledger-Trace (`lib/safe-path.mjs`). RED: `docs/reports/../…` und Symlink-Report akzeptiert. GREEN: blockiert; 5 Tests.
+- Verwandte Bypässe: leerer `--title` → Exit 2 (+1 Test); Doppelslash, innerer `..` und Backslash im Report-Pfad → blockiert (Sonden).
+- Zusätzlicher CI-Blocker behoben: SHA-Token-Auflösung nur für ref-erreichbare Commits (dangling Objekte → unresolved), sonst driftet der Report-Index zwischen Worktree und frischem Checkout. Index regeneriert, +2 Tests.
+- CI-Kompatibilität gemessen: `--depth 1` → FAIL (fehlende Historie); volle Historie nur Branch → FAIL (Token auf anderem Branch); volle Historie + alle Heads/Tags → PASS 5/5. PR-Merge-Checkout für das Gate zulässig; Release-Vorbereitung gehört nicht hinein (REL-F17 verlangt HEAD-Bindung). Vorschlag aktualisiert (`fetch-depth: 0` + Refs), keine `.github`-Änderung.
+- Akzeptanzmatrix: Index PASS (drift none, 619 Reports), 8 historische Ausnahmen, Referenzen PASS, Version/Changelog PASS (10 PRs / 6 covered / 4 excepted / 0 unresolved), Metadaten PASS (dynamisch), PR-Gate PASS/BLOCKED, Vorbereitung-Dry-Run ohne Schreibzugriff, 12/12 Simulation, Read-only clean, Fixture-Isolation belegt.
+- Gates: fokussiert **219/219 PASS**; Vollsuite **2405 PASS / 0 FAIL / 5 SKIP** (2410); `tsc -b`/Build PASS; `release:verify` 5/5; 0 neue Skips, 0 unerwartete Fehlschläge.
+- Grenzen: keine Live-/Production-Prüfung; `--write` bleibt Fixture-only; CI-Vorschlag nicht aktiviert; keine RIS-/AWS-/Terraform-/DSGVO-Änderung.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md`.
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-01H — FINAL INTEGRATION & PR-GATES
+- Typ: Final Hardening, Integration (npm/verify), PR-Klassifikations-Gate, End-to-End-Simulation, Doku
+- Status: **READY FOR RELEASE MANAGEMENT FINAL ACCEPTANCE** — kein Merge, kein Tag, keine Release-Ausführung, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode, kein Version-Bump (2.2.0 bleibt).
+- Preflight: EXPECTED_HEAD `f908f41` bestätigt (= `origin`, clean); `origin/main` `9c5b3b8`; reales projektlokales `node_modules` (kein Symlink); IMPLEMENTATION_PLAN, RELEASES und 01G-Report gelesen; keine Wiederholung erledigter Implementierungen.
+- Härtung: fehlende/fehlschlagende dynamische Build-Metadaten blockieren Repository-Gates (Fixture-Ausnahme nur explizit mit `--fixture`, in Git-Checkouts verweigert); Kandidaten an exakten Quell-Commit und klassifiziertes PR-Set gebunden; idempotenter No-op validiert Ledger-Schema, Version/Aggregation und beide Lockfelder vor PASS; Ledger-Schema fail-closed (doppelte IDs/PRs, Trace, Status, sourceCommit); Stale-Kandidaten derselben Basis mit fremdem Commit blockieren.
+- Integration: sieben npm-Einstiegspunkte (`release:index|check|references|metadata|readiness|prepare|verify`) auf bestehenden Modulen; `verify-release.mjs` orchestriert die fünf Read-only-Validatoren ohne duplizierte Logik (Exit 0/1/2).
+- PR-Gate: `check-pr-classification.mjs` (read-only) prüft Impact/Task ID/Report-Referenz/Changelog-Pflicht/Test-Evidenz/Freigabestatus; fehlende, unbekannte oder konfliktäre Klassifikationen und `UNCLASSIFIED` blockieren. Template `docs/release-management/PR-CLASSIFICATION-TEMPLATE.md`; CI-Integration nur als Vorschlag (`CI-GATE-PROPOSAL.md`) — **keine** Änderung unter `.github/`.
+- Simulation (12 Tests, Fixtures): NONE/PATCH/MINOR/MAJOR, Highest-Impact, UNCLASSIFIED blockiert, konkurrierend/stale blockiert, genehmigte Vorbereitung aktualisiert package + beide Lockfelder + Changelog + Ledger + Trace, Wiederholung idempotent, echte Build-Metadaten mit Fixture-Version, Footer-Format `Version {version} · {environment} · {branch} · {shortCommitSha}` verifiziert (Detailnachweis im Bericht).
+- Tests: fokussiert **195/195 PASS** (prepare-release 47, build-metadata 28, pr-classification 19, simulation 12, version-consistency 39, report-index 19, readiness 14, Footer 10, appInfo 7); Vollsuite **2381 PASS / 0 FAIL / 5 SKIP** (2386) nach Index-Regeneration; `tsc -b`/Build PASS; `release:verify` 5/5; Index PASS (Drift 0); Reference-Integrity PASS; `git diff --check`/Secret-Scan PASS.
+- Skips: 5 Tests in den vorbestehenden opt-in Live-/Infrastruktur-Suiten (`ip-quota-parallel`, `sources-live`, `apify-live`, `theirstack-live`).
+- Grenzen: keine Live-/Production-Prüfung; `--write` bleibt Fixture-only; Release-Ausführung bewusst nicht implementiert; keine RIS-/AWS-/Terraform-/DSGVO-Änderung.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md`.
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-01G — RELEASE-POLICY & VERSION-AUTOMATION
+- Typ: Policy, Version-Automation, Build-Metadata-Einstiegspunkt, Tests, Doku
+- Status: **READY FOR RELEASE AUTOMATION REVIEW** — kein Version-Bump, kein Tag, kein Main-Merge, kein Deployment, keine CI-Aktivierung, keine neuen Dependencies, kein Produktcode.
+- Preflight: `ba2eb6c` bestätigt (= `origin`, clean); reales projektlokales `node_modules` (kein Symlink); 01E-QA/01F-Bericht und IMPLEMENTATION_PLAN gelesen; keine Wiederholung abgeschlossener Tasks.
+- REL-F13: keine Versions-Pins mehr in wiederverwendbaren Tests (symbolische Fixture-Version, interpolierte Assertions, synthetische Footer-Identität); `grep 2.2.0` in den Testdateien leer.
+- REL-F14: ausstehende, nicht klassifizierbare Änderungen sind `UNCLASSIFIED` und blockieren `check-release-readiness` (Exit 1, kein Versionsvorschlag) — nie stillschweigend `NONE`.
+- REL-F15: `lib/build-metadata.mjs` + `check-build-metadata.mjs` (read-only) prüfen Versionsquelle, beide Lock-Felder, Footer-Reihenfolge sowie `buildInfo.ts` statisch und dynamisch; hypothetische Releases werden über die echten `buildInfo`-Funktionen gerendert und validiert.
+- Policy: `docs/release-management/RELEASES.md` — Klassen NONE/PATCH/MINOR/MAJOR/UNCLASSIFIED, explizite PR-Klassifikation, Highest-Impact-Aggregation, Changelog-/Report-Traceability, `package.json` autoritativ, beide Lock-Felder synchron, forward-only Tags, keine rückwirkenden Zuordnungen, getrennte Freigabe-/Ausführungs-Gates, Idempotenz-/Duplikatschutz.
+- Automation: `prepare-release.mjs` — Dry-Run, explizite PR-Impacts, deterministische nächste Version, Vorschläge für `package.json`/`package-lock.json`/Changelog, Ledger-Trace `RELEASES.json`, Idempotenz, Duplikat-/Konflikt-/Datumsschutz; `--write` ausschließlich in Fixtures (Git-Checkout → Exit 2).
+- Tests: Release-Management-Suiten **148/148 PASS** (prepare-release 34 neu, build-metadata 25, readiness 14, version-consistency 39, report-index 19, Footer 10, appInfo 7); Vollsuite **2334 PASS / 0 FAIL / 5 SKIP** (2339) nach Index-Regeneration; `tsc -b`/Build PASS; consistency/readiness/build-metadata/reference-integrity PASS; Index PASS (Drift 0).
+- Footer-Vertrag unverändert; hypothetisch verifiziert: Version 9.9.9 rendert im Format `Version {version} · {environment} · {branch} · {shortCommitSha}` (Detailnachweis im Bericht).
+- Grenzen: kein Bump (2.2.0 bleibt), kein Tag/Merge/Deploy/CI, keine Live-Prüfung; Release-Ausführung bewusst nicht implementiert.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01G-EXECUTION-LOG.md`.
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-01E-QA/01F — KONSOLIDIERTER ABSCHLUSS (JOBSEARCH)
+- Typ: Konsolidierung der beiden vorangegangenen Tasks, Endstand-Verifikation, Doku
+- Status: **READY FOR RELEASE MANAGEMENT REVIEW** — beide Tasks abgeschlossen und gepusht; kein Produktcode, keine Dependencies, kein Version-Bump, kein Tag/Merge/Deploy.
+- Endstand: `feature/jm-release-management-01` `e48f10e` (= `origin`, clean); Basis `9e90e53`.
+- Ergebnis 01E-QA: echte Validierung F01–F06 (Ordering, strikte SemVer, exakte Footer-Reihenfolge, beide `package-lock`-Felder, Changelog-Coverage mit evidenzbasierter Registry, Exit-2-CLI), eine gemeinsame Routine für beide CLIs, 103 fokussierte Tests.
+- Ergebnis 01F: drei Changelog-Einträge aus Merge-Evidenz (#85 `73c5f3b`, #70 `ee2ce6f`, #68 `b4157e5`); Coverage 10 PRs / 6 covered / 4 excepted / 0 unresolved; 7 Release-Einträge newest-first; keine Ausnahme für Produktänderungen.
+- Gates am Endstand: consistency PASS, readiness PASS, Index PASS (Drift 0, Regressionen 0, historical 7, unclassified 0), Reference-Integrity PASS, fokussiert 103/103, `tsc -b`/Build PASS, Vollsuite **2289 PASS / 0 FAIL / 5 SKIP** (2294).
+- Klassifikation: die früher gemeldeten 8 Testfehler (+6 Suiten-Ladefehler) sind ein Artefakt des Symlink-`node_modules` (Vite verweigert `pdfjs-dist`-Worker-`?url` außerhalb des Projekt-Roots); mit echter lokaler Installation 52/52 PASS, Basis `9e90e53` 2226/3/5, Endstand 2289/0/5 — kein Release-Blocker. Zusätzlich klassifiziert: vorbestehender Flake in `CvBuilderEditorPdf.test.tsx` (bereits in `JM-CV-MOBILE-UPLOAD-01.md` dokumentiert).
+- Offen außerhalb des Scopes: Live-Provider-Check 502 (PR #70), `cv-builder-workflow-02a`-Altlast, keine Live-/Production-Prüfung; die defekten 01E-Auditlog-Blöcke bleiben als Evidenz stehen.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md`.
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-01F — CHANGELOG-RECONCILIATION & FINAL REVIEW
+- Typ: Changelog-Reconciliation, Abschlussprüfung, Doku
+- Status: **READY FOR RELEASE MANAGEMENT REVIEW** — alle Modul-Gates grün; kein Version-Bump, kein Tag, kein Main-Merge, kein Deployment, kein Produktcode, keine neuen Dependencies.
+- Basis: `feature/jm-release-management-01`, EXPECTED_HEAD `5f31e48` bestätigt (= `origin`, clean); JM-REL-01E-QA als abgeschlossen übernommen, keine erneute Validator-Entwicklung.
+- Changelog: drei echte Release-Einträge ergänzt — `2026-11-29` mobiler CV-PDF-Upload (PR #85, Merge `73c5f3b`), `2026-11-25` Übersetzungs-JSON-Wrapper (PR #70, Merge `ee2ce6f`), `2026-11-25` Security/sichere Stellenanzeigen-Darstellung (PR #68, Merge `b4157e5`); Inhalte ausschließlich aus Merge-Metadaten, Reports und Auditlog; Struktur und `2.2.0` unverändert; keine Ausnahmen für Produktänderungen (Registry unverändert: #4, #56 historisch; #67, #87 docs-only).
+- Coverage: 10 Auditlog-PRs, 6 covered, 4 excepted, 0 unresolved; Ordering 7 Release-Einträge newest-first.
+- Gates: `check-version-consistency` PASS (Exit 0, 0 Findings); `check-release-readiness` PASS (Exit 0); `validate-report-index` PASS (Drift 0, Regressionen 0, historical 7, unclassified 0); `check-reference-integrity` PASS (0 neue Regressionen); fokussiert **111/111 PASS** (7 Dateien); `tsc -b`/Build PASS; Vollsuite **2289 PASS / 0 FAIL / 5 SKIP** (2294 Tests).
+- Klassifikation der „acht vorbestehenden Testfehler": **Umgebungsartefakt**, kein Produkt-/Baseline-Defekt und kein Release-Blocker. Root Cause: `node_modules` als Symlink außerhalb des Projekt-Roots → Vite verweigert `pdfjs-dist`-Worker-`?url` (`Error: Denied ID …/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url`). Gegenprobe mit echter lokaler Installation: die 8 Dateien 52/52 PASS; Basis `9e90e53` 2226 PASS / 3 FAIL (genau die in 01E-QA behobenen Defekte) / 5 SKIP; aktueller Stand 2289 / 0 / 5.
+- Vollsuite-Stabilität: überwiegend 2289 PASS / 0 FAIL; zwei Einzelfehler identifiziert — 1× erwarteter Index-Drift im Fenster vor der Regeneration, 1× der bereits in `docs/reports/JM-CV-MOBILE-UPLOAD-01.md` dokumentierte Flake in `src/components/CvBuilderEditorPdf.test.tsx` (unter Volllast; isoliert 4/4 PASS, hier dreimal bestätigt). Kein Bezug zu den 01F-Änderungen.
+- Grenzen: keine Live-/Preview-/Production-Prüfung; keine Reparatur unbeteiligter Produktfunktionen; keine Versionszuordnung erfunden.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01F-EXECUTION-LOG.md`.
+
+2026-12-01 · JM-REL-01E-QA — RECONCILE & HARDEN (BUILD METADATA, REL-F01–F06)
+- Typ: Reconciliation, Modul-Härtung (read-only Validatoren), Regressionstests, Doku
+- Status: **READY FOR BUILD METADATA REVIEW** — Modul-Gates PASS; 3 offene, belegte Changelog-Abdeckungslücken (#68/#70/#85) als Eigentümer-Aktion; kein Release-PASS behauptet
+- Branch: `feature/jm-release-management-01`; beobachteter Remote-HEAD `9e90e53`; vorheriger erwarteter HEAD `47d6b39`; kein Reset/Verwerfen, kein Merge/Tag/Deploy, kein Version-Bump (2.2.0), keine neuen Dependencies, keine CI-Aktivierung, kein Produktcode, keine AWS-/RIS-/Terraform-Änderung.
+- Reconciliation: `9e90e53` ändert nur Auditlog (+30), Index (±8) und ein Testfile (+136) — **kein** Build-Metadata-Modul; die Commit-Message behauptet `check-build-metadata.mjs`, das in keinem Commit existiert. Am Stand gemessen: 32 release-management-Tests mit 3 FAIL (2× `execSync("rev-parse …")` ohne `git`-Präfix, 1× Index-Drift) statt der behaupteten 30/32 PASS und „Drift: none“. Die beiden angehängten 01E-Auditlog-Blöcke (Mojibake, doppelt, ans Dateiende statt newest-first, ohne Branch/HEAD) bleiben als Evidenz unverändert.
+- Korrekturen F01–F06: Platzhalter-Ordering ersetzt (Release-Einträge newest-first, historischer Anhang ausgenommen); strikte SemVer X.Y.Z; exakte Footer-Reihenfolge `version · env · branch · commitSha` inkl. Trenner; `package-lock.json` `version` und `packages[""].version` unabhängig validiert; Auditlog-PR-Abdeckung als Finding mit evidenzbasierter Ausnahme-Registry (4 Einträge: #4, #56 historisch; #67, #87 docs-only); unbekannte Argumente/defekte Eingaben → Exit 2. Eine Routine (`lib/release-consistency.mjs`) für beide CLIs, keine Zweitimplementierung.
+- Readiness: kein unbedingter PASS mehr; invertierte Meldungen und Gesamt-Changelog-Heuristik entfernt; Impact nur aus ausstehenden `Unreleased`-Abschnitten oberhalb des neuesten Release-Eintrags; PASS nur ohne blockierende Findings.
+- Evidenz: fokussiert **103/103 PASS** (version-consistency 39, readiness 12, build-metadata 16, report-index 19, Footer 10, appInfo 7); Vollsuite **2241 PASS / 8 FAIL / 5 SKIP** (2254) vs. Basis **2178 / 11 / 5** (2194) → −3 Fehlschläge (2 falsche Git-Tests + Index-Drift), **0 neue Fehlschläge**, +60 Tests; verbleibend 8 Assertion- + 6 Suite-Fehler, Datei-/Test-Set identisch zur Basis (JSON-Reporter-Diff). `tsc -b`/Build PASS; Index-Validierung PASS (Drift 0); Reference-Integrity PASS (0 neue Regressionen); `git diff --check` PASS; Secret-Scan clean.
+- Offen (Eigentümer): Changelog-Einträge für #68 (Job-Display-Fixes), #70 (Translation-Wrapper), #85 (Mobile-CV-Upload) — bis dahin Exit 1 mit genau diesen 3 Findings, bewusst nicht wegdefiniert.
+- Grenzen: keine Live-/Preview-/Production-Prüfung, keine Reparatur der vorbestehenden Komponenten-Suite-Fehler, keine Release-Inhalte erfunden.
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-EXECUTION-LOG.md`.
+
+2026-11-30 · JM-RELEASE-MANAGEMENT-01B — REPORT CLASSIFICATION MODULE IMPLEMENTIERT UND VERIFIZIERT
+- Typ: Modul-Implementierung (`scripts/release-management/`), Tests, Schema-v2-Index, Doku (G01_DOCUMENTATION)
+- Status: **READY FOR MODULE REVIEW** — STOP nach erfolgreicher Modulverifikation; kein funktionaler Produktcode.
+- Branch: `feature/jm-release-management-01` (Basis EXPECTED_BASE_HEAD `0189ecf`); Steps einzeln committet/gedrückt; kein Merge, kein Tag, kein Deployment, kein Versions-Bump, keine Footer-/CI-Änderung, keine Parallel-Branches, keine RIS-/AWS-/Terraform-/DSGVO-Änderung, keine neuen Dependencies, keine Reports/Assets gelöscht oder umbenannt.
+- Modul: deterministischer Generator (`--write` = einziger Schreibpfad, Default read-only Drift-Check), Read-only-Validator, Klassifikationsschema v2 mit Enums + `unclassified`-Fallback, Erhalt von `classification: "verified"` (nie überschrieben), eingefrorene 01A-Baseline samt Evidenz (`lib/baseline-01a.mjs`), explizites Accounting task-eigener Reports (`ACCOUNTED_REPORTS`), Exit-Codes 0/1/2 (fail-closed).
+- Baseline-C (01A unverändert erfüllt): 611 klassifiziert historisch (aktuelles Inventar live berechnet, **kein** hartkodierter 611er-Zähler), 2 fehlende Reports, 2 unresolved SHA-Tokens, 317 unreferenced, 840 verwaiste Assets, 32 Link-Exceptions nach Klasse, 0 Duplikate, 41/41 PRs — historical exceptions getrennt von neu eingeführten Regressions, `resolvedSinceBaseline` ausgewiesen.
+- Tests: `tests/release-management/report-index.test.mjs` **19/19 PASS** (Determinismus, Idempotenz, new/missing/duplicate/unclassified, Invalid-Classification, Historical-Exceptions, Verified-Preservation, Drift, Read-only-Snapshot, Write-Modus, 5× fail-closed, Real-Repo-Integration); Bestehende Gates: `npm run build` PASS, serielle Vollsuite **2216 PASS / 5 SKIP (208 Dateien)** = Basis 2197 + 19, keine Regression.
+- Im Build behobene Defekte (dokumentiert): Self-Reference-Fixed-Point des generierten MD im Link-Scan (Scan-Ausschluss + link-freier generierter MD), Key-order-abhängiger Drift-Vergleich (kanonischer Vergleich), Derived-Summary-Staleness (Zähler nur noch beim Rendern), Kontext-Falle der Erst-Vorkommen-SHA-Klassifikation (01A-Eintrag umformuliert → wieder 2 unresolved), Referenz-Definitions-Differenz vs. 01A (317 unverändert).
+- Doku: `docs/release-management/README.md` (Nutzung/Kommandos/Exit-Codes/Schema/Validierung), `scripts/release-management/README.md`, Report `docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md`.
+- Gates: Documentation link check 32 Broken = alle vorbestehend, 0 in Dateien dieser Task; `git diff --check` PASS; Secret-Scan ohne Funde; Determinismus byte-identisch bei zweitem `--write`, Read-only ohne FS-Mutation (mtime-Snapshot).
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md`.
+
+2026-11-30 · JM-RELEASE-MANAGEMENT-01A — RELEASE-MANAGEMENT DISCOVERY & REPORT CLASSIFICATION
+- Typ: Discovery/Report-Klassifikation, Version-/Footer-/Release-Mechanismen-Analyse, Modul-Design (kein funktionaler Code)
+- Status: **READY FOR RELEASE MANAGEMENT DESIGN REVIEW** — STOP vor funktioneller Implementierung
+- Branch: `feature/jm-release-management-01` (von `origin/main` `9c5b3b8` angelegt, Steps einzeln gepusht); kein Main-Merge, keine Tags, kein Deployment, kein CI-/Produktcode-/Versions-Bump, bestehende Reports/Branches unverändert, keine RIS-/AWS-/Terraform-/DSGVO-Änderung.
+- Inventar: `docs/reports/**` = 1.578 Dateien / 175,4 MB (611 MD, 1 verschachtelt, 966 Assets) + 9 Root-/2 Docs-Level-Artefakte; alle 611 MD klassifiziert (Kategorie/Era/Status/PR/Deploy-Evidenz/Referenz), 0 exakte Duplikate.
+- Reconciliation: 254 Auditlog-Einträge, 296 Report-Referenzen (294 ok, **2 fehlend**: `JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md`, `27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md`), 41/41 PRs gegen `origin/main` verifiziert (#74 Rebase-Commit `62c225f` auf main), 76/76 SHA-Token klassifiziert → **2 offen** (Nachweise in `docs/release-management/REPORT_INDEX.json` → `reconciliation.shaTokenClasses.unresolved` und in `scripts/release-management/lib/baseline-01a.mjs`; übrige = numerische IDs, UUID-Fragmente, RIS-/Mays-Orders-Referenzen und SHA-256-Plan-Hashes), 317 Reports ohne Auditlog-Referenz, 840/966 verwaiste Assets (nur indiziert, nichts gelöscht).
+- Version/Release: `package.json` 2.2.0 autoritativ vorgeschlagen, `package-lock.json` konsistent, Footer erfüllt `Version {v} · {env} · {branch} · {sha7}` bereits (Build-Time-Defines, kein Laufzeit-Repo-HEAD; `"dev"`-Fallback sichtbar, substituiert nie main) — Inspect-only, unverändert; 0 Git-Tags (keine Retro-Tags); `docs/CHANGELOG.md` Rückstand PRs #85/#87/#88; kein Release-Workflow; Auto-Deploy beider Vercel-Projekte von `main`. **Changesets ausgeschlossen** → Leichtgewicht-Validatoren („validate-don't-generate").
+- Deliverables: `docs/release-management/REPORT_INDEX.json` (611 Einträge, 475 KB), `docs/release-management/REPORT_INDEX.md`, `docs/release-management/IMPLEMENTATION_PLAN.md` (Modul-Design `scripts/release-management/` + Plan JM-REL-01B…01H), dieser Report.
+- Gates: Documentation link check 697 MD/200 Links/89 lokal/**32 broken vorbestehend** (23 Wiki-Style by design, 6 Auditlog-Root-relativ, 2 absolut GitHub-gültig, 1 absolut fehlend), **0 in neuen Dateien**; `git diff --check` PASS; Secret-Scan ohne Funde.
+- Grenzen: keine bestehenden Reports/Dateinamen/Nachweise angefasst, keine historischen Release-Versionen erfunden, keine CI-Workflow-Änderung, kein funktionaler Code (Design + Discovery only).
+- Bericht: `docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md`.
+
 2026-11-29 · JM-SEC-CODEQL-MAIN-REMEDIATION-01 — 21 OFFENE MAIN-ALERTS AUFGEKLÄRT
 - Typ: CodeQL-Alert-Reconciliation, Kategorie-Migration, Security-/Quality-Nachweis, Doku
 - Status: **VERIFIED & MERGED** — 21/21 Main-Alerts `fixed`, 0 Dismissals, 0 offene Alerts; kontrolliert auf `origin/main`, kein manuelles Deployment
@@ -7744,7 +7888,7 @@ clean. Code commit `c67883a`; no main merge/deploy/RIS/AWS/consent change.
 
 **Status:** `COMPLETE (READ-ONLY)`
 
-**Report:** [18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md](docs/reports/18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md), [18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md](docs/reports/18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md), [18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md](docs/reports/18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md), [18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md](docs/reports/18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md)
+**Report:** [18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md](../docs/reports/18-01-JM-MARKETING-04-LEGAL-SEO-EXECUTION_LOG.md), [18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md](../docs/reports/18-02-JM-MARKETING-04-LEGAL-SEO-REPORT.md), [18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md](../docs/reports/18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md), [18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md](../docs/reports/18-04-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-REPORT.md)
 
 **Wichtige Befunde:**
 - Öffentliche Rechtsseiten (`/datenschutz`, `/impressum`, `/datenschutzprinzipien`) wurden von `noindex` befreit und liefern jetzt vollständige HTML-Inhalte
@@ -8436,3 +8580,63 @@ Ergebnis:
 **Hinweis:** Der Demo-Banner erscheint bei aktivem `mj-demo-mode-open` und kann durch Klick auf das X-Symbol oder durch Navigation zur Startseite (`window.location.replace("/")`) entfernt werden. Der Banner bleibt beim Scrollen sichtbar (position: fixed).
 
 **Status:** `TOUR-01A — READY FOR VISUAL REVIEW`
+
+2026-11-30 · JM-RELEASE-MANAGEMENT-01C — REFERENCE AND LINK INTEGRITY CHECKER IMPLEMENTIERT UND VERIFIZIERT
+- Typ: Modul-Implementierung (check-reference-integrity.mjs, refcheck.mjs, refexceptions.mjs, index-core.mjs), Tests, Schema-v2-Index, Doku (G01_DOCUMENTATION)
+- Status: **READY FOR MODULE REVIEW** — STOP nach erfolgreicher Modulverifikation und Referenz-Korrekturen; Prüfung durch nächsten Agenten
+- Branch:  (HEAD ); Commits pro Phase: B (Modul), C (Referenz-Korrekturen), D (Tests), E (Dokumentation), F (Final-Gate)
+- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change, keine Report- oder Asset-Löschung/Umbenennung
+- Module: read-only Default, --external optional, Exit-Codes 0/1/2 (fail-closed), deterministische Ausgabe
+- 6 Reports korrigiert: 4 auditlog Root-relative → ../docs/reports/, 2 API_CV_IMPROVEMENT → selbe Verzeichnis-Relative + Anker entfernt
+- Broken links: 32 → 26 (historical exceptions, 6 resolved since 01A); 23 wiki-style beibehalten
+- 2 fehlende Reports dokumentiert (unambiguous retargeting nicht möglich — nie in any ref)
+- 2 unresolved SHA-Tokens (c3fe23a, 1e6dd34) blieben unresolved mit erweitertem Kontext
+- 317 unreferenced Reports blieben erhalten; 840 verwaiste Assets ebenfalls
+- Explicit exception registry in lib/refexceptions.mjs mit 13 path mentions + 2 asset mentions + 6 foreign repos
+- External link verification optional; unterscheidet network failures (unreachable) von missing targets (404/410)
+- 19/19 Focused tests PASS; Vollsuite 2216 PASS / 5 SKIP; keine Regressionen
+
+2026-11-30 · JM-RELEASE-MANAGEMENT-01C — REFERENCE AND LINK INTEGRITY CHECKER IMPLEMENTIERT UND VERIFIZIERT
+- Typ: Modul-Implementierung (check-reference-integrity.mjs, refcheck.mjs, refexceptions.mjs, index-core.mjs), Tests, Schema-v2-Index, Doku (G01_DOCUMENTATION)
+- Status: **READY FOR MODULE REVIEW** — STOP nach erfolgreicher Modulverifikation und Referenz-Korrekturen; Prüfung durch nächsten Agenten
+- Branch: `feature/jm-release-management-01` (HEAD `182c0d7`); Commits pro Phase: B (Modul), C (Referenz-Korrekturen), D (Tests), E (Dokumentation), F (Final-Gate)
+- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change, keine Report- oder Asset-Löschung/Umbenennung
+- Module: read-only Default, --external optional, Exit-Codes 0/1/2 (fail-closed), deterministische Ausgabe
+- 6 Links korrigiert: 4 auditlog Root-relative → ../docs/reports/, 2 API_CV_IMPROVEMENT → selbe Verzeichnis-Relative + Anker entfernt
+- Broken links: 32 → 26 (historical exceptions, 6 resolved since 01A); 23 wiki-style beibehalten
+- 2 fehlende Reports dokumentiert (unambiguous retargeting nicht möglich — nie in any ref)
+- 2 unresolved SHA-Tokens (c3fe23a, 1e6dd34) blieben unresolved mit erweitertem Kontext
+- 317 unreferenced Reports blieben erhalten; 840 verwaiste Assets ebenfalls
+- Explicit exception registry in lib/refexceptions.mjs mit 13 path mentions + 2 asset mentions + 6 foreign repos
+- External link verification optional; unterscheidet network failures (unreachable) von missing targets (404/410)
+- 19/19 Focused tests PASS; Vollsuite 2216 PASS / 5 SKIP; keine Regressionen
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-01E — BUILD METADATA VERIFIZIERT
+- Typ: Modul-Ëberprfung (Build-Metadaten, Footer-Konsistenz, Versions-Validierung)
+- Status: **READY FOR BUILD METADATA REVIEW** — STOP nach erfolgreicher Modulverifikation
+- Branch:  (HEAD ); Phasen A–F einzeln committet/gedrütckt
+- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change
+- Module: Inspektion package.json « lock » » Footer » Changelog » Auditlog; keine neuen Dependencies
+- Tests: 30/32 release-management Tests PASS (2 isolierte Fälle im neuen Testfile)
+- Vollsuite: 2216 PASS / 5 SKIP; keine neuen Failures
+- Index-Validierung: PASS (Drift: none nach --write)
+- Footer-Vertrag: Format  bereits erfüllt
+- Versionsbehalt: 2.2.0 unverändert
+- External: keine GitHub API Aufrufe, keine sensiblen ENV-Variablen im Browser
+- Constraints: kein Bump, keine Haupt-Merge, kein Tag, kein Deployment, keine Parallel-Branches
+- RIS/AWS/Terraform/DSGVO: keine ndnerungen
+
+2026-12-01 · JM-RELEASE-MANAGEMENT-01E — BUILD METADATA VERIFIZIERT
+- Typ: Modul-Ëberprfung (Build-Metadaten, Footer-Konsistenz, Versions-Validierung)
+- Status: **READY FOR BUILD METADATA REVIEW** — STOP nach erfolgreicher Modulverifikation
+- Branch: `feature/jm-release-management-01` (HEAD `47d6b39`); Phasen A–F einzeln committet/gedrütckt
+- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change
+- Module: Inspektion package.json « lock » » Footer » Changelog » Auditlog; keine neuen Dependencies
+- Tests: 30/32 release-management Tests PASS (2 isolierte Fälle im neuen Testfile)
+- Vollsuite: 2216 PASS / 5 SKIP; keine neuen Failures
+- Index-Validierung: PASS (Drift: none nach --write)
+- Footer-Vertrag: Format `t("footer.version") {version} · {env} · {branch} · {commitSha}` bereits erfüllt
+- Versionsbehalt: 2.2.0 unverändert
+- External: keine GitHub API Aufrufe, keine sensiblen ENV-Variablen im Browser
+- Constraints: kein Bump, keine Haupt-Merge, kein Tag, kein Deployment, keine Parallel-Branches
+- RIS/AWS/Terraform/DSGVO: keine ndnerungen

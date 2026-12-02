@@ -35,4 +35,14 @@ describe("appInfo (Build-Identität)", () => {
     const second = { ...appInfo };
     expect(second).toEqual(first);
   });
+
+  it("JM-REL-01E: env ist eines der drei dokumentierten Build-Labels", () => {
+    expect(["development", "preview", "production"]).toContain(appInfo.env);
+  });
+
+  it("JM-REL-01E: commitSha ist exakt 7 Zeichen und nie eine Branch-Substitution", () => {
+    expect(appInfo.commitSha).toHaveLength(7);
+    expect(appInfo.commitSha).not.toBe(appInfo.branch);
+    expect(appInfo.commitSha).not.toBe("main");
+  });
 });

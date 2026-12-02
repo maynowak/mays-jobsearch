@@ -1,0 +1,53 @@
+# Read-only release-classification gate (approved installation, JM-REL-03A).
+# Source of truth for the design: docs/release-management/CI-GATE-PROPOSAL.md
+# No write permissions, no secrets beyond the job token, no required-check activation.
+name: "Release classification"
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  classification:
+    name: "PR release classification"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Validate the PR head, not the synthetic merge commit: the report
+          # index and the PR reconciliation are computed from this checkout's
+          # history and must match the committed index. A merge checkout adds
+          # merge-only metadata (merge commit as lastCommit, PR merge facts)
+          # and would report false drift (JM-REL-03C finding).
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          # Complete history is required by the index/reference/SHA reconciliation.
+          fetch-depth: 0
+
+      - name: "Fetch all branch and tag refs"
+        # SHA-token reconciliation verifies commit tokens against all refs; a
+        # single-ref checkout would report legitimate evidence as unresolved.
+        run: |
+          git fetch --prune origin "+refs/heads/*:refs/remotes/origin/*" "+refs/tags/*:refs/tags/*"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "Extract PR body"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Keep the body outside the repository: a markdown file in the root would
+        # be scanned by the report-index link check and create false drift.
+        run: gh pr view "${{ github.event.pull_request.number }}" --json body --jq .body > "$RUNNER_TEMP/pr-body.md"
+
+      - name: "Validate classification and documentation"
+        run: node scripts/release-management/check-pr-classification.mjs --body-file "$RUNNER_TEMP/pr-body.md" --pr "${{ github.event.pull_request.number }}"
+
+      - name: "Read-only release verification"
+        run: npm run release:verify
