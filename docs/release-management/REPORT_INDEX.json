@@ -8,11 +8,11 @@
     "nestedReports": 1,
     "assets": 966,
     "orphanedAssets": 840,
-    "bytes": 184027903
+    "bytes": 184028900
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 269,
+      "entries": 270,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-02",
       "reportRefs": 307,
@@ -475,9 +475,9 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 643,
+      "tokens": 651,
       "verified": true,
-      "numericRunOrDeploymentIds": 25,
+      "numericRunOrDeploymentIds": 28,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -7830,15 +7830,15 @@
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
-      "bytes": 16562,
-      "contentHash": "566dc5adf77b72ef",
+      "bytes": 17559,
+      "contentHash": "137754838d873442",
       "title": "JM-RELEASE-MANAGEMENT-ACCEPTANCE-01 — JM-47 (G05-D)",
       "category": "release",
       "classification": "auto",
       "status": "`G05-D — RELEASE MANAGEMENT VERIFIED — READY FOR OWNER APPROVAL`**",
       "firstDate": "2026-12-02",
       "era": "auditlog-era",
-      "lastCommit": "b3bec42 2026-12-02",
+      "lastCommit": "776f61d 2026-12-02",
       "prs": [
         89,
         94,
