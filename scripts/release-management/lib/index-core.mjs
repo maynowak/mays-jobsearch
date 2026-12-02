@@ -682,7 +682,10 @@ function computeValidation(current, existingIndexData, baseline, accounted) {
   // Orphaned assets: precise set-diff against a v2 index, count-check against baseline otherwise.
   const prevAssets = existingIndexData?.assets;
   const currentOrphans = current.assets.filter((a) => !a.referenced).map((a) => a.path);
-  if (Array.isArray(prevAssets) && prevAssets.length) {
+  // A present-but-empty asset list IS a prior state (same rule as prevUnref):
+  // set-diff against it flags every new orphan precisely, instead of falling
+  // back to the 01A baseline count (which is meaningless for asset-less roots).
+  if (Array.isArray(prevAssets)) {
     const prevOrphans = new Set(prevAssets.filter((a) => !a.referenced).map((a) => a.path));
     for (const p of currentOrphans) {
       if (!prevOrphans.has(p)) regressions.push(`orphaned asset added: ${p}`);
