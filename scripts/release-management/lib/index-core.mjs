@@ -7,7 +7,12 @@ import { execSync } from "node:child_process";
 import { join, relative, dirname, basename, resolve } from "node:path";
 import { BASELINE_01A, ACCOUNTED_REPORTS } from "./baseline-01a.mjs";
 
-export const SCHEMA_VERSION = 2;
+// v3 (JM-REL-03D-POST-MERGE): the auditlog reconciliation no longer stores
+// merge-dependent git facts (mergeCommitPrs / prsUnverified). Those values
+// change with every merge commit, which made the committed index go stale at
+// merge time and turned the "index in sync" gate red even though no content
+// changed. They stay available as live diagnostics (computed from prFacts).
+export const SCHEMA_VERSION = 3;
 export const GENERATOR = "scripts/release-management/build-report-index.mjs";
 
 export const CATEGORIES = [
@@ -389,6 +394,8 @@ export function classifyShaTokens(auditText, root) {
 // metadata without dumping the whole JSON.
 export function diffIndex(committed, fresh, { limit = 20 } = {}) {
   if (!committed) return ["index missing"];
+  committed = stripMergeDependent(committed);
+  fresh = stripMergeDependent(fresh);
   const lines = [];
   for (const key of Object.keys(fresh)) {
     if (key === "reports") continue;
@@ -424,6 +431,24 @@ export function diffIndex(committed, fresh, { limit = 20 } = {}) {
   return lines.slice(0, limit);
 }
 
+// JM-REL-03D-POST-MERGE: removes the merge-dependent auditlog snapshot fields
+// (git-HEAD-derived: they change with every merge commit) so that both the
+// serialized artifact and the drift comparison are merge-invariant. Content
+// regressions (inventory, hashes, auditlog text, sha tokens, baseline rules)
+// are unaffected and stay strictly checked.
+export function stripMergeDependent(index) {
+  if (!index || typeof index !== "object") return index;
+  const auditlog = index.reconciliation && index.reconciliation.auditlog;
+  if (!auditlog || typeof auditlog !== "object") return index;
+  const { mergeCommitPrs, prsUnverified, ...rest } = auditlog;
+  void mergeCommitPrs;
+  void prsUnverified;
+  return {
+    ...index,
+    reconciliation: { ...index.reconciliation, auditlog: rest },
+  };
+}
+
 export function parseIndexJson(raw, sourceLabel) {
   let obj;
   try {
@@ -437,12 +462,23 @@ export function parseIndexJson(raw, sourceLabel) {
   return normalizeExisting(obj, sourceLabel);
 }
 
-// Accepts a schemaVersion 2 index or the 01A v1 ad-hoc index. Anything else is malformed.
+// Accepts a schemaVersion 3 index, migrates a schemaVersion 2 index (drops the
+// merge-dependent auditlog snapshot fields) or the 01A v1 ad-hoc index.
+// Anything else is malformed.
 export function normalizeExisting(obj, sourceLabel) {
   if (Array.isArray(obj.reports) && obj.schemaVersion === SCHEMA_VERSION) {
     const errors = validateIndexObject(obj);
     if (errors.length) throw new MalformedError(`${sourceLabel} fails schema validation: ${errors[0]}`);
     return { version: SCHEMA_VERSION, index: obj };
+  }
+  if (Array.isArray(obj.reports) && obj.schemaVersion === 2) {
+    // v2 -> v3: drop the merge-dependent auditlog snapshot fields; the live
+    // values remain available via prFacts()/buildIndex() diagnostics.
+    const migrated = stripMergeDependent(obj);
+    migrated.schemaVersion = SCHEMA_VERSION;
+    const errors = validateIndexObject(migrated);
+    if (errors.length) throw new MalformedError(`${sourceLabel} fails schema validation after v2->v3 migration: ${errors[0]}`);
+    return { version: SCHEMA_VERSION, index: migrated };
   }
   if (Array.isArray(obj.reports) && obj.meta && obj.reports.every((r) => r.path && (r.hash || r.contentHash))) {
     // v1 (01A ad-hoc): migrate metadata, preserve accepted classifications.
@@ -646,7 +682,10 @@ function computeValidation(current, existingIndexData, baseline, accounted) {
   // Orphaned assets: precise set-diff against a v2 index, count-check against baseline otherwise.
   const prevAssets = existingIndexData?.assets;
   const currentOrphans = current.assets.filter((a) => !a.referenced).map((a) => a.path);
-  if (Array.isArray(prevAssets) && prevAssets.length) {
+  // A present-but-empty asset list IS a prior state (same rule as prevUnref):
+  // set-diff against it flags every new orphan precisely, instead of falling
+  // back to the 01A baseline count (which is meaningless for asset-less roots).
+  if (Array.isArray(prevAssets)) {
     const prevOrphans = new Set(prevAssets.filter((a) => !a.referenced).map((a) => a.path));
     for (const p of currentOrphans) {
       if (!prevOrphans.has(p)) regressions.push(`orphaned asset added: ${p}`);
@@ -889,8 +928,13 @@ export function compareIndex(existingIndex, currentIndex) {
     const fields = ["contentHash", "category", "classification", "status", "era", "lastCommit", "auditlogReferenced", "bytes"];
     if (fields.some((k) => JSON.stringify(prev[k]) !== JSON.stringify(cur[k]))) changed.push(path);
   }
+  // Merge-invariant (JM-REL-03D-POST-MERGE): volatile git-derived auditlog
+  // fields are excluded from the equality check on BOTH sides (stored v3
+  // already lacks them; stripping keeps legacy inputs and fresh in-memory
+  // builds comparable) while content fields keep driving drift detection.
   const jsonEqual =
-    JSON.stringify(canonicalize(existingIndex)) === JSON.stringify(canonicalize(currentIndex));
+    JSON.stringify(canonicalize(stripMergeDependent(existingIndex))) ===
+    JSON.stringify(canonicalize(stripMergeDependent(currentIndex)));
   return { drift: !jsonEqual || added.length > 0 || removed.length > 0, jsonEqual, added, removed, changed };
 }
 
@@ -959,7 +1003,6 @@ export function renderMarkdown(index) {
     ["Duplicate report content", r.duplicates.length, b.duplicates, r.duplicates.length === b.duplicates ? "unchanged" : "REGRESSION"],
     ["Broken documentation links", index.linkCheck.broken.length, Object.values(b.brokenLinks).reduce((x, y) => x + y, 0), "historical exceptions (by class below)"],
     ["Unresolved SHA tokens", r.shaTokenClasses.unresolved.length, b.unresolvedShaTokens.length, "historical exception (listed below)"],
-    ["Auditlog PRs unverified", r.auditlog.prsUnverified.length, 0, r.auditlog.prsUnverified.length === 0 ? "all verified" : "REGRESSION"],
     ["Top-level reports", c.topLevelReports, b.classifiedReports, `live count; baseline ${b.classifiedReports} is historical evidence only`],
   ];
   for (const row of rows2) L.push(`| ${row[0]} | ${row[1]} | ${row[2]} | ${row[3]} |`);

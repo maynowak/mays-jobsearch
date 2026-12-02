@@ -75,4 +75,6 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-REL-03D-SEC (security remediation and legacy CodeQL investigation); registered at creation.",
   "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md":
     "Added by JM-47 (G05-D acceptance report); registered at creation.",
+  "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md":
+    "Added by JM-REL-03D-POST-MERGE (index lifecycle fix execution log); registered at creation.",
 });
