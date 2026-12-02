@@ -97,7 +97,10 @@ try {
   console.log(`index: ${index.counts.topLevelReports} reports, schema v${index.schemaVersion}`);
   console.log(`auditlog: ${r.auditlog.entries} entries (${r.auditlog.firstEntry} .. ${r.auditlog.lastEntry}), ${r.auditlog.reportRefs} report refs, missing refs: ${r.missingReports.length} (baseline: ${baseline.missingReports.length})`);
   console.log(`references: ${index.counts.topLevelReports - r.unreferencedCount} referenced, ${r.unreferencedCount} unreferenced (baseline ${baseline.unreferencedReports}), assets ${index.counts.orphanedAssets}/${index.counts.assets} orphaned (baseline ${baseline.orphanAssets})`);
-  console.log(`prs: ${r.auditlog.prs.length} in auditlog, unverified: ${r.auditlog.prsUnverified.length}`);
+  // JM-REL-03D-POST-MERGE: the stored index no longer snapshots merge-dependent
+  // PR facts; print the live values (recomputed from git + auditlog text).
+  const liveUnverified = current.reconciliation.auditlog.prsUnverified;
+  console.log(`prs: ${r.auditlog.prs.length} in auditlog, unverified: ${liveUnverified.length} (live)`);
   console.log(`sha tokens: ${r.shaTokenClasses.tokens} (verified=${r.shaTokenClasses.verified}), unresolved: ${r.shaTokenClasses.unresolved.length} (baseline ${baseline.unresolvedShaTokens.length})`);
   console.log(`historical exceptions acknowledged: ${current.validation.historicalExceptions.length}, resolved since 01A: ${current.validation.resolvedSinceBaseline.length}`);
   for (const x of current.validation.historicalExceptions) console.log(`  historical: ${x}`);

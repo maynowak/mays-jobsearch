@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import {
   MalformedError, parseIndexJson, buildIndex, compareIndex, renderMarkdown,
   stableStringify, loadBaselineOverride, INDEX_JSON, INDEX_MD,
-  SCHEMA_VERSION, diffIndex,
+  SCHEMA_VERSION, diffIndex, stripMergeDependent,
 } from "./lib/index-core.mjs";
 import { BASELINE_01A, ACCOUNTED_REPORTS } from "./lib/baseline-01a.mjs";
 
@@ -98,7 +98,9 @@ try {
 
   if (opts.write) {
     mkdirSync(dirname(jsonPath), { recursive: true });
-    writeFileSync(jsonPath, stableStringify(index));
+    // JM-REL-03D-POST-MERGE: serialize without merge-dependent git facts so a
+    // later merge cannot stale the committed artifact (drift stays content-only).
+    writeFileSync(jsonPath, stableStringify(stripMergeDependent(index)));
     writeFileSync(mdPath, renderMarkdown(index));
     console.log(`written: ${INDEX_JSON}`);
     console.log(`written: ${INDEX_MD}`);

@@ -12,6 +12,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   MalformedError, parseIndexJson, INDEX_JSON, collectMarkdownFiles,
+  SCHEMA_VERSION,
 } from "./lib/index-core.mjs";
 import {
   buildReferenceReport, uniqueExternalUrls, verifyExternal,
@@ -74,14 +75,14 @@ async function main() {
     throw new MalformedError(`${INDEX_JSON} not found — run build-report-index.mjs --write first (historical store)`);
   }
   const parsed = parseIndexJson(readFileSync(indexPath, "utf8"), INDEX_JSON);
-  if (parsed.version !== 2) {
-    console.error(`findings: index uses schema v${parsed.version}, current schema is v2 — run build-report-index.mjs --write`);
+  if (parsed.version !== SCHEMA_VERSION) {
+    console.error(`findings: index uses schema v${parsed.version}, current schema is v${SCHEMA_VERSION} — run build-report-index.mjs --write`);
     return 1;
   }
 
   const report = buildReferenceReport(opts.root, { index: parsed.index });
   const s = report.stats;
-  console.log(`reference integrity (read-only, historical store: ${INDEX_JSON} schema v2)`);
+  console.log(`reference integrity (read-only, historical store: ${INDEX_JSON} schema v${SCHEMA_VERSION})`);
   console.log(`links: ${s.links} total, ${s.localLinks} local, ${s.externalLinks} external, broken ${s.broken} (historical: ${report.historical.filter((h) => h.startsWith("broken documentation links")).length ? "see list" : "0"}, new: ${report.findings.filter((f) => f.startsWith("new broken")).length})`);
   console.log(`auditlog references: ${s.auditRefs}, missing: ${s.auditMissing}`);
   console.log(`path mentions: ${s.pathMentions} checked, missing: ${s.pathMentionsMissing}`);
