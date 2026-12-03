@@ -1,3 +1,10 @@
+2026-12-03 · JM-MAINTENANCE-INTEGRATION-01 — PR #96 LOKAL AUF AKTUELLEM MAIN INTEGRIERT
+- Typ: Lokale Branch-Integration (Merge, kein Rebase), Union-Konfliktauflösung Auditlog/CHANGELOG, Index-/Reporting-Abgleich; Branch `feature/jm-maintenance-integration-01`; Basis `main` `2c05a28`; PR #96-Head `abcc0c8`.
+- Status: **LOCALLY INTEGRATED — QA IN PROGRESS** — kein Push, kein Main-Merge, kein Deployment, keine Versionsänderung (2.2.0).
+- Konflikte: ausschließlich `docs/AI_AUDITLOG.md` und `docs/CHANGELOG.md`; vollständige Eltern-Dokumente wiederhergestellt, PR-#96-Dec-1-Einträge chronologisch ergänzt.
+- Berichte: `docs/reports/JM-MAINTENANCE-01.md`, `JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md`, `JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md`, `JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md`, `JM-RIS-CONSENT-UX-02.md`, `XREPO-JM-RIS-CONSENT-FINAL-01.md`, `XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md`, `XREPO-RIS-CONSENT-RECOVERY-01.md`, `XREPO-RIS-CONSENT-RECOVERY-03.md`.
+- AI-/Privacy-/Data-Flow: keine neuen Datenflüsse; Test-/Doku-Integration; PR #96 enthält keinen Produktcode.
+
 2026-12-03 · JM-GIT-COMMIT-SIGNING-02 — SSH-SIGNIERTER HISTORY-REBUILD VON PR #95
 - Typ: Signing-Discovery, repo-lokale SSH-Signatur, signierter History-Rebuild, Evidenz-Reconciliation; Branch `feature/jm-pr95-signed-01`; Basis `main` `8c05779`; alter PR95-Head `d206ca23`; 55 Original-Commits + T1/E1–E3 signiert (59/59 `G`).
 - Status: **SIGNED SUCCESSOR PREPARED** — PR #95 bleibt offen; Push/Nachfolge-PR nach QA/Review; kein Main-Merge, kein Deployment, keine Ruleset-Änderung, kein Bypass, kein Force-Push, keine globale Git-Config.
