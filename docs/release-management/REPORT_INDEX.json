@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1676,
-    "topLevelReports": 642,
+    "reportFilesTotal": 1677,
+    "topLevelReports": 643,
     "nestedReports": 1,
     "assets": 1033,
     "orphanedAssets": 870,
-    "bytes": 213417657
+    "bytes": 213420747
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 281,
+      "entries": 282,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-03",
-      "reportRefs": 321,
+      "reportRefs": 322,
       "prs": [
         1,
         2,
@@ -411,7 +411,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 724,
+      "tokens": 732,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -424,8 +424,32 @@
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
         },
         {
+          "token": "292f4d2",
+          "context": "- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `"
+        },
+        {
+          "token": "7bfc233",
+          "context": "- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `"
+        },
+        {
+          "token": "8dca5a5",
+          "context": "- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `"
+        },
+        {
+          "token": "a713a08",
+          "context": "- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `"
+        },
+        {
+          "token": "b2faf6f",
+          "context": "- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `"
+        },
+        {
           "token": "c3fe23a",
           "context": "HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)"
+        },
+        {
+          "token": "cbd8a7a",
+          "context": "- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `"
         }
       ]
     }
@@ -473,11 +497,19 @@
       "contentHashAbbreviations": 3,
       "unresolved": 2
     },
-    "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md": "Added by JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 (redirect/indexing re-audit and public legal-page canonical); registered at creation."
+    "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md": "Added by JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 (redirect/indexing re-audit and public legal-page canonical); registered at creation.",
+    "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03 (2.3.0 release candidate); registered at creation."
   },
   "validation": {
-    "status": "pass",
-    "regressions": [],
+    "status": "fail",
+    "regressions": [
+      "unresolved auditlog SHA token not in 01A baseline: 292f4d2 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)",
+      "unresolved auditlog SHA token not in 01A baseline: 7bfc233 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)",
+      "unresolved auditlog SHA token not in 01A baseline: 8dca5a5 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)",
+      "unresolved auditlog SHA token not in 01A baseline: a713a08 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)",
+      "unresolved auditlog SHA token not in 01A baseline: b2faf6f (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)",
+      "unresolved auditlog SHA token not in 01A baseline: cbd8a7a (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)"
+    ],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
@@ -530,7 +562,7 @@
     ]
   },
   "linkCheck": {
-    "files": 731,
+    "files": 732,
     "links": 266,
     "localLinks": 137,
     "broken": [
@@ -11937,6 +11969,29 @@
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md",
+      "bytes": 3090,
+      "contentHash": "520b302b6197d2e8",
+      "title": "REL-2026-12-03 — Release Candidate 2.3.0",
+      "category": "release",
+      "classification": "auto",
+      "status": "** RELEASE CANDIDATE READY FOR OWNER REVIEW",
+      "firstDate": "2026-12-03",
+      "era": "auditlog-era",
+      "lastCommit": "1e073b8 2026-12-03",
+      "prs": [
+        99,
+        96
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-03 · REL-2026-12-03"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
