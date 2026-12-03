@@ -348,7 +348,87 @@ export default function CvBuilderImportDialog({
     : 0;
 
   const navigatorTargets = useMemo<NavigatorTarget[]>(() => {
-    if (!fullpage || step !== "preview" || !result) return [];
+    if (!fullpage) return [];
+    if (step === "source") {
+      return [
+        {
+          id: "cv-import-source-overview",
+          title: t("cvBuilder.import.navigator.sourceOverview"),
+          kind: "section",
+          getElement: () => document.getElementById("cv-import-source"),
+          activate: () => document.getElementById("cv-import-title")?.focus({ preventScroll: true }),
+        },
+        {
+          id: "cv-import-source-empty",
+          title: t("cvBuilder.import.emptyTitle"),
+          kind: "section",
+          getElement: () => document.getElementById("cv-import-source-empty"),
+          activate: () => document.getElementById("cv-import-source-empty-title")?.focus({ preventScroll: true }),
+        },
+        {
+          id: "cv-import-source-device",
+          title: t("cvBuilder.import.deviceTitle"),
+          kind: "section",
+          getElement: () => document.getElementById("cv-import-source-device"),
+          activate: () => document.getElementById("cv-import-source-device-title")?.focus({ preventScroll: true }),
+        },
+        {
+          id: "cv-import-source-ris",
+          title: t("cvBuilder.import.risTitle"),
+          kind: "section",
+          status: risAvailable ? "normal" : "warning",
+          statusLabel: risAvailable
+            ? t("cvBuilder.import.navigator.status.detected")
+            : t("cvBuilder.import.navigator.status.unavailable"),
+          getElement: () => document.getElementById("cv-import-source-ris"),
+          activate: () => document.getElementById("cv-import-source-ris-title")?.focus({ preventScroll: true }),
+        },
+      ];
+    }
+    if (step === "summary" && summaryDraft) {
+      const summaryPending = Object.values(manualDecisions).filter((decision) => decision.status === "pending").length;
+      return [
+        {
+          id: "cv-import-summary-overview",
+          title: t("cvBuilder.import.navigator.summaryOverview"),
+          kind: "section",
+          getElement: () => document.getElementById("cv-import-summary"),
+          activate: () => document.getElementById("cv-import-summary-title")?.focus({ preventScroll: true }),
+        },
+        {
+          id: "cv-import-summary-sections",
+          title: t("cvBuilder.import.summarySections"),
+          kind: "section",
+          getElement: () => document.getElementById("cv-import-summary-grid"),
+          activate: () => document.getElementById("cv-import-summary-grid")?.focus({ preventScroll: true }),
+        },
+        ...(summaryPending > 0
+          ? [{
+              id: "cv-import-summary-acknowledge",
+              title: t("cvBuilder.import.summaryPending"),
+              kind: "review" as const,
+              status: pendingAcknowledged ? "completed" as const : "warning" as const,
+              statusLabel: pendingAcknowledged
+                ? t("cvBuilder.import.navigator.status.completed")
+                : t("cvBuilder.import.navigator.status.review"),
+              getElement: () => document.getElementById("cv-import-summary-acknowledge"),
+              activate: () => document.getElementById("cv-import-summary-acknowledge")?.querySelector<HTMLElement>("input")?.focus({ preventScroll: true }),
+            }]
+          : []),
+        {
+          id: "cv-import-summary-actions",
+          title: t("cvBuilder.import.navigator.summaryActions"),
+          kind: "action",
+          status: summaryPending > 0 && !pendingAcknowledged ? "warning" : "completed",
+          statusLabel: summaryPending > 0 && !pendingAcknowledged
+            ? t("cvBuilder.import.navigator.status.review")
+            : t("cvBuilder.import.navigator.status.completed"),
+          getElement: () => document.getElementById("cv-import-summary-actions"),
+          activate: () => document.getElementById("cv-import-summary-actions")?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true }),
+        },
+      ];
+    }
+    if (step !== "preview" || !result) return [];
     const targets: NavigatorTarget[] = [{
       id: "cv-import-overview",
       title: t("cvBuilder.import.navigator.overviewTarget"),
@@ -424,7 +504,7 @@ export default function CvBuilderImportDialog({
       activate: () => document.getElementById("cv-import-decision-panel")?.focus({ preventScroll: true }),
     });
     return targets;
-  }, [fullpage, step, result, pendingReviewCount, uncertainReviewCount, manualDecisions, t]);
+  }, [fullpage, step, result, pendingReviewCount, uncertainReviewCount, manualDecisions, summaryDraft, pendingAcknowledged, risAvailable, t]);
 
   const navigatorLabels: RadarNavigatorLabels = {
     aria: t("cvBuilder.import.navigator.aria"),
@@ -486,11 +566,11 @@ export default function CvBuilderImportDialog({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      {fullpage && step === "preview" && !screenshotMode && (
+      {fullpage && (step === "source" || step === "preview" || step === "summary") && !screenshotMode && (
         <RadarNavigator
           targets={navigatorTargets}
           labels={navigatorLabels}
-          navigationKey={`cv-import-${sourceName}`}
+          navigationKey={`cv-import-${step}-${sourceName}`}
           regionSelector="#cv-import-workspace"
           offset={() => 24}
           classNamePrefix="match-radar"
@@ -572,10 +652,10 @@ export default function CvBuilderImportDialog({
           {error && <p className="alert alert-error" role="alert">{error}</p>}
 
           {step === "source" && (
-            <div className="cv-import-source">
-              <section className="cv-import-option">
+            <div className="cv-import-source" id="cv-import-source">
+              <section className="cv-import-option" id="cv-import-source-empty">
                 <div>
-                  <h4>{t("cvBuilder.import.emptyTitle")}</h4>
+                  <h4 id="cv-import-source-empty-title" tabIndex={-1}>{t("cvBuilder.import.emptyTitle")}</h4>
                   <p>{t("cvBuilder.import.emptyText")}</p>
                 </div>
                 <button type="button" className="btn-ghost" onClick={onCreateEmpty}>
@@ -583,9 +663,9 @@ export default function CvBuilderImportDialog({
                 </button>
               </section>
 
-              <section className="cv-import-option">
+              <section className="cv-import-option" id="cv-import-source-device">
                 <div>
-                  <h4>{t("cvBuilder.import.deviceTitle")}</h4>
+                  <h4 id="cv-import-source-device-title" tabIndex={-1}>{t("cvBuilder.import.deviceTitle")}</h4>
                   <p>{t("cvBuilder.import.deviceText")}</p>
                 </div>
                 <input
@@ -609,9 +689,9 @@ export default function CvBuilderImportDialog({
                 </button>
               </section>
 
-              <section className="cv-import-option">
+              <section className="cv-import-option" id="cv-import-source-ris">
                 <div>
-                  <h4>{t("cvBuilder.import.risTitle")}</h4>
+                  <h4 id="cv-import-source-ris-title" tabIndex={-1}>{t("cvBuilder.import.risTitle")}</h4>
                   <p>{t("cvBuilder.import.risText")}</p>
                   {!risAvailable && <p className="field-hint">{t("cvBuilder.import.risUnavailable")}</p>}
                   {risAvailable && risLoading && <p className="field-hint">{t("cvBuilder.import.reading")}</p>}

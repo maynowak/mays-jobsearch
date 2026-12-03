@@ -647,10 +647,10 @@ export function CvBuilderImportSummary({
   const accepted = decisionValues.filter((decision) => decision.status === "accepted").length;
   const ignored = decisionValues.filter((decision) => decision.status === "ignored").length;
   return (
-    <section className="cv-import-summary" aria-labelledby="cv-import-summary-title">
+    <section className="cv-import-summary" id="cv-import-summary" aria-labelledby="cv-import-summary-title">
       <h4 id="cv-import-summary-title" tabIndex={-1}>{t("cvBuilder.import.summaryTitle")}</h4>
       <p>{t("cvBuilder.import.summaryHint")}</p>
-      <div className="cv-import-summary__grid">
+      <div className="cv-import-summary__grid" id="cv-import-summary-grid">
         <div><strong>{draft.experience.length}</strong><span>{t("cvBuilder.import.section.experience")}</span></div>
         <div><strong>{draft.projects.length}</strong><span>{t("cvBuilder.import.section.projects")}</span></div>
         <div><strong>{draft.education.length}</strong><span>{t("cvBuilder.import.section.education")}</span></div>
@@ -663,7 +663,7 @@ export function CvBuilderImportSummary({
         {t("cvBuilder.import.summarySections")}: {[...selected].map((section) => t(`cvBuilder.import.section.${section}`)).join(" · ") || t("cvBuilder.import.summaryNone")}
       </p>
       {pending > 0 && (
-        <label className="cv-import-summary__acknowledge">
+        <label className="cv-import-summary__acknowledge" id="cv-import-summary-acknowledge">
           <input
             type="checkbox"
             checked={pendingAcknowledged}
@@ -672,7 +672,7 @@ export function CvBuilderImportSummary({
           <span>{t("cvBuilder.import.summaryAcknowledge", { count: pending })}</span>
         </label>
       )}
-      <div className="cv-import-summary__actions">
+      <div className="cv-import-summary__actions" id="cv-import-summary-actions">
         <button type="button" className="btn-ghost" onClick={onBack}>{t("cvBuilder.import.summaryBack")}</button>
         <button
           type="button"
