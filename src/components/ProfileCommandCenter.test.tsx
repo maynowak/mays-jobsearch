@@ -40,7 +40,9 @@ describe('JM-PROFILE-UX-01: Profile Command Center shell', () => {
     expect(css).toContain('jm-profile-waves.webp');
     expect(dashboard).toContain('jm-profile-globe.webp');
     expect(css).toContain('object-fit: contain');
-    expect(css).toContain('background-size: cover');
+    expect(css).toContain('background-size: contain');
+    expect(css).toContain('position: fixed');
+    expect(css).toContain('height: 100dvh');
     expect(css).toContain('min-height: 190px');
     expect(css).toContain('dashboard-v2__header-globe');
     expect(css).toContain('dashboard-v2__header-waves');

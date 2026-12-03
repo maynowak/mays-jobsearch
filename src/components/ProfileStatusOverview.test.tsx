@@ -198,6 +198,9 @@ describe("ProfileStatusOverview", () => {
   it("enthält responsive und barrierearme Regeln im Stylesheet", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
     expect(css).toContain(".profile-status-overview__list");
+    expect(css).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
+    expect(css).toContain("grid-template-columns: repeat(3, minmax(0, 1fr));");
+    expect(css).toContain("grid-template-columns: repeat(2, minmax(0, 1fr));");
     expect(css).toContain("grid-template-columns: 1fr;");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain(".profile-status-overview__spinner");

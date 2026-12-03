@@ -287,7 +287,10 @@ export function lastCommitMap(root) {
   const map = new Map();
   try {
     let cur = null;
-    for (const line of git(`log --format="COMMIT %h %cs" --name-only -- ${REPORTS_DIR}`, root).split("\n")) {
+    // Fixed abbreviation length: `%h` otherwise depends on the object count of
+    // the checkout and makes the committed index drift between local worktrees
+    // and CI even when the history is identical.
+    for (const line of git(`-c core.abbrev=7 log --format="COMMIT %h %cs" --name-only -- ${REPORTS_DIR}`, root).split("\n")) {
       if (line.startsWith("COMMIT ")) {
         cur = line.slice(7).trim();
       } else if (line.trim() && cur && !map.has(line.trim())) {

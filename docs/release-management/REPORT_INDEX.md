@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1631 |
-| Top-level reports (classified) | 631 |
+| Report files (docs/reports, recursive) | 1677 |
+| Top-level reports (classified) | 643 |
 | Nested reports | 1 |
-| Assets | 999 |
+| Assets | 1033 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 209813099 |
+| Bytes | 213421066 |
 
 ## Classification by category
 
@@ -26,33 +26,33 @@
 | docs | 15 |
 | execution | 230 |
 | feature | 119 |
-| privacy-ris | 53 |
-| release | 38 |
+| privacy-ris | 56 |
+| release | 39 |
 | security | 8 |
-| unclassified | 1 |
-| ux | 131 |
+| unclassified | 6 |
+| ux | 134 |
 | verification | 10 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 370 |
-| auto | 19 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 382 |
+| auto | 26 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 1 | |  |  |
+| unclassified | 6 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 318 | 317 | delta |
+| Unreferenced reports | 323 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 631 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 643 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,14 +80,24 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 1
+- Unclassified reports (need reliable evidence): 6
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
-- Accounted reports from release-management tasks: 19
+  - docs/reports/JM-MAINTENANCE-01.md
+  - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
+  - docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md
+  - docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md
+  - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
+- Accounted reports from release-management tasks: 29
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
+  - docs/reports/JM-MAINTENANCE-01.md
+  - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
+  - docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md
+  - docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md
   - docs/reports/JM-MOBILE-RESPONSIVE-01.md
   - docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md
+  - docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md
   - docs/reports/JM-PROFILE-LOADING-UX-01.md
   - docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-CONSOLIDATION-01.md
@@ -102,6 +112,11 @@
   - docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md
   - docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md
+  - docs/reports/JM-RIS-CONSENT-UX-02.md
+  - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
+  - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md
+  - docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md
+  - docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md
 
 ## Source files
 

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "releases": [
+    {
+      "releaseId": "rel-2026-12-03",
+      "title": "May’s Job Matcher 2.3.0",
+      "date": "2026-12-03",
+      "baseVersion": "2.2.0",
+      "version": "2.3.0",
+      "impact": "MINOR",
+      "sourceCommit": "769e6037cf52fe29ca3dd4e455859660961badc1",
+      "prs": [
+        {
+          "pr": 98,
+          "impact": "MINOR",
+          "note": "Already merged production base; signed successor integration."
+        },
+        {
+          "pr": 100,
+          "impact": "MINOR",
+          "note": "Consolidated G01/G02/G03 2.3.0 release."
+        }
+      ],
+      "status": "released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-03 · REL-2026-12-03 — RELEASE CANDIDATE 2.3.0 (G01/G02/G03)"
+      }
+    }
+  ]
+}

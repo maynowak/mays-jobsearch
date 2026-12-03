@@ -282,16 +282,60 @@ async function runApplicationsScroll(browser) {
     await page.goto(`${base}/profil?tab=applications`, { waitUntil: "networkidle" });
     await page.locator(".dashboard-v2--applications").waitFor();
     await page.screenshot({ path: resolve(outDir, "applications-1440.png") });
-    await page.evaluate(() => window.scrollTo(0, 700));
-    await page.waitForTimeout(200);
-    const position = await page.locator(".navbar").evaluate((element) => getComputedStyle(element).position);
+    // JM-45/JM-MAINTENANCE-01: die alte Erwartung `position: relative`
+    // stammte aus der Nicht-Sticky-Ära der Navbar und schlug bereits auf
+    // sauberer main-Basis fehl (in G04 gegen origin/main reproduziert).
+    // Funktional geprüft wird das beabsichtigte Navigationsverhalten:
+    //   1) oben sichtbar (Flussposition unter dem Seitenanfang),
+    //   2) Abwärtssprung -> Richtungs-Sticky blendet aus, nichts verdeckt,
+    //   3) Aufwärtssprung -> Leiste wird wieder eingeblendet.
+    // Relative Sprünge: die Applications-Seite ist kurz (Max-Scroll ~189px
+    // bei 1440×720) — absolute Ziele wie 700/300 würden klemmen und lösen
+    // gar kein Scroll-Event aus (in der GRÜN-Verifikation nachgewiesen).
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    const atTop = await page.locator(".navbar").evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return {
+        position: getComputedStyle(element).position,
+        visible: rect.top >= 0 && rect.bottom > 0 && !element.classList.contains("scrolled"),
+      };
+    });
+    if (atTop.position !== "sticky") {
+      throw new Error(`applications navbar position ${atTop.position}, expected sticky`);
+    }
+    if (!atTop.visible) throw new Error("navbar must be visible at the top of the applications page");
+
+    await page.evaluate(() => window.scrollBy(0, 250));
+    await page.waitForTimeout(350);
+    const afterDown = await page.locator(".navbar").evaluate((element) => ({
+      hidden: element.classList.contains("scrolled"),
+      bottom: Math.round(element.getBoundingClientRect().bottom),
+    }));
+    if (!afterDown.hidden || afterDown.bottom > 0) {
+      throw new Error(
+        `navbar must hide on downward scroll (hidden=${afterDown.hidden}, bottom=${afterDown.bottom})`
+      );
+    }
+
+    await page.evaluate(() => window.scrollBy(0, -250));
+    await page.waitForTimeout(350);
+    const afterUp = await page.locator(".navbar").evaluate((element) => ({
+      hidden: element.classList.contains("scrolled"),
+      top: Math.round(element.getBoundingClientRect().top),
+    }));
+    if (afterUp.hidden || afterUp.top < 0) {
+      throw new Error(
+        `navbar must reveal on upward scroll (hidden=${afterUp.hidden}, top=${afterUp.top})`
+      );
+    }
+
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth
     );
-    if (position !== "relative") throw new Error(`applications navbar position ${position}, expected relative`);
     if (overflow > 0) throw new Error(`applications overflow ${overflow}px`);
     if (errors.length) throw new Error(`applications console errors: ${errors.join(" | ")}`);
-    return { position, overflow };
+    return { position: atTop.position, hiddenAfterDown: afterDown.hidden, revealedAfterUp: !afterUp.hidden, overflow };
   } finally {
     await context.close();
   }

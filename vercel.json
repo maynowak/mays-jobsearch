@@ -1,7 +1,9 @@
 {
   "git": {
     "deploymentEnabled": {
-      "main": true
+      "main": true,
+      "docs/**": false,
+      "release-notes/**": false
     }
   },
   "functions": {

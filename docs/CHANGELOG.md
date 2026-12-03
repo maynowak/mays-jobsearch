@@ -1,5 +1,30 @@
 # Changelog
 
+2026-12-03 — Version 2.3.0 (Release Candidate, PR #100)
+
+- **Produktions-UX (G01/#99):** Bewerbungen unterscheiden initiales Laden,
+  Refresh, bestätigten Empty State und Fehler; Statusübersicht nutzt die volle
+  Breite mit responsiven 5/3/2/1-Karten; May-Hilfe bleibt unter der Navigation;
+  der Profil-Hintergrund ist viewport-orientiert und erhält beide Gesichter.
+- **SEO (G02):** öffentliche Rechtsseiten sind indexierbar mit Self-Canonical;
+  Sitemap/robots/private Noindex-Bereiche geprüft; keine fehlerhaften Redirects
+  gefunden, die beabsichtigte www-Kanonisierung bleibt erhalten.
+- **Maintenance (G03/#96):** E2E-Routing-Guard, stabile Docker-/ip-quota-
+  Vorbereitung, funktionale Navbar-/CV-E2E-Verträge und konsolidierte
+  historische Consent-Dokumentation; signierte Rekonstruktion der Historie.
+- Version 2.3.0; keine Main-Merge-/Deployment-Freigabe in diesem Schritt.
+
+2026-12-03 — Production UX Acceptance (PR #99, Draft, Branch `feature/jm-production-ux-01`)
+
+- Bewerbungen: initiales Laden mit Skeleton, Refresh mit sichtbaren Daten,
+  bestätigter Empty State und Fehler mit Retry; Owner-/Repository-Wechsel ohne
+  Altdaten.
+- Profil: Statusübersicht nutzt die volle Dashboard-Breite (5/3/2/1 Karten);
+  May-Hilfe bleibt bei sichtbarer Navigation überlagerungsfrei.
+- Profil-Hintergrund: unveränderte Gesichts-Derivate in einer festen
+  `100dvh`-Ebene mit `contain`; Inhalt scrollt unabhängig, beide Motive bleiben
+  erhalten. Version 2.2.0 unverändert; kein Merge/Deployment in diesem PR.
+
 2026-12-03 — Signed successor PR #98 (Re-Signierung der G05-A-Integration, keine funktionalen Änderungen)
 
 - Re-signiert die 55 Commits der konsolidierten G05-A-Integration aus PR #95; Tree unverändert, Version 2.2.0 unverändert.
@@ -24,6 +49,28 @@
   TypeScript + Production-Build, E2E-Batterie Chromium + Firefox grün.
 - **Status: Draft — Release approval pending (siehe PR #95, Report
   `docs/reports/JM-RELEASE-CONSOLIDATION-01.md`).**
+
+2026-12-01 — PR #96 G05-B Maintenance Increment (Draft, Branch `feature/jm-maintenance-01`)
+
+- Wartungspaket **ohne Produktcodeänderung** (nur `tests/` + `docs/`,
+  Version unverändert 2.2.0):
+  - **JM-41 E2E-Routing**: gemeinsamer Test-Helper + Guards für die 37
+    verbleibenden Suiten (App-Modul `/api/_lib/` wird vom API-Mock nicht mehr
+    abgefangen); 6 Sekundärdefekte als Testdefekte behoben.
+  - **JM-43 Teststabilität**: ip-quota-parallel-Setup (Image-Vorbereitung,
+    lautes Readiness, Env-Isolation, kollisionsfester Containername, alle
+    docker-CLI-Aufrufe hart begrenzt) — serielle und parallele Vollsuite grün.
+  - **JM-45 Navbar-E2E**: veraltete `relative`-Erwartung durch funktionale
+    Vertrags-Assertions ersetzt (GRÜN im #95-Kompat-Baum).
+  - **JM-46 CV-Workflow**: veraltete Testlabels aktualisiert (kein
+    Produktfehler).
+  - **JM-42**: WebKit-Umgebungsblocker mit reproduzierbarem Installationsweg
+    dokumentiert (ENVIRONMENT_BLOCKER).
+  - **JM-31–34**: historische Consent-Dokumentations-PRs #29/#32/#34/#35
+    bewertet (CONSOLIDATE/SUPERSEDED) und als unveränderte Originale
+    konsolidiert.
+- **Status: Draft — Release approval pending (siehe PR #96, Report
+  `docs/reports/JM-MAINTENANCE-01.md`).**
 
 2026-11-29 — Mobiler CV-PDF-Upload repariert (PR #85, Merge `73c5f3b`)
 
