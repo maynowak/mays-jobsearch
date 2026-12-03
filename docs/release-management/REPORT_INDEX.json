@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1631,
-    "topLevelReports": 631,
+    "reportFilesTotal": 1640,
+    "topLevelReports": 640,
     "nestedReports": 1,
     "assets": 999,
     "orphanedAssets": 870,
-    "bytes": 209813099
+    "bytes": 209873475
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 275,
+      "entries": 279,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-03",
-      "reportRefs": 315,
+      "reportRefs": 319,
       "prs": [
         1,
         2,
@@ -34,6 +34,11 @@
         22,
         25,
         28,
+        29,
+        31,
+        32,
+        34,
+        35,
         37,
         38,
         40,
@@ -202,6 +207,7 @@
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
+      "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PERSISTENT-PROFILES-01-REPORT.md",
       "docs/reports/JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01-REPORT.md",
@@ -396,14 +402,18 @@
       "docs/reports/TOKEN-CLEANUP-02-EXECUTION-LOG.md",
       "docs/reports/TOP-MENU-01-EXECUTION_LOG.md",
       "docs/reports/TOP-MENU-02-EXECUTION_LOG.md",
-      "docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md"
+      "docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md",
+      "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
+      "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
+      "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
+      "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 318,
+    "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 706,
+      "tokens": 724,
       "verified": true,
-      "numericRunOrDeploymentIds": 36,
+      "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -479,12 +489,20 @@
     ],
     "resolvedSinceBaseline": [],
     "unclassified": [
-      "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md"
+      "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
+      "docs/reports/JM-MAINTENANCE-01.md",
+      "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
+      "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
+      "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md"
     ],
     "accountedReportsPresent": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
+      "docs/reports/JM-MAINTENANCE-01.md",
+      "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
+      "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
+      "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
       "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
       "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
       "docs/reports/JM-PROFILE-LOADING-UX-01.md",
@@ -500,12 +518,17 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
+      "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
+      "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
+      "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
+      "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ]
   },
   "linkCheck": {
-    "files": 720,
-    "links": 231,
+    "files": 729,
+    "links": 232,
     "localLinks": 103,
     "broken": [
       {
@@ -6593,6 +6616,100 @@
       ]
     },
     {
+      "path": "docs/reports/JM-MAINTENANCE-01.md",
+      "bytes": 15250,
+      "contentHash": "3a2339a026ab464a",
+      "title": "JM-MAINTENANCE-01 — Gruppe G05-B (Wartungsincrement)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "`G05-B — READY WITH DOCUMENTED EXCEPTIONS`** (Ausnahmen: JM-42 WebKit-Umgebung, Vercel-Build-Rate-Limit) — STOP am Relea",
+      "firstDate": "2026-11-17",
+      "era": "auditlog-era",
+      "lastCommit": "3231f55 2026-12-01",
+      "prs": [
+        95,
+        31,
+        1,
+        96
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-03 · JM-MAINTENANCE-INTEGRATION-01",
+        "2026-12-01 · JM-MAINTENANCE-01/G05-B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
+      "bytes": 3992,
+      "contentHash": "a4f8dbaf38b2e35b",
+      "title": "JM-MAINTENANCE-VERCEL-02B — Execution Log (Deployment Batching & Branch Filter)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "`READY FOR CONTROLLED PUSH`** — Implementierung und lokale Verifikation abgeschlossen;",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "8d4bb71 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-MAINTENANCE-VERCEL-02B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
+      "bytes": 2601,
+      "contentHash": "f45e6d31adeb2520",
+      "title": "JM-MAINTENANCE-VERCEL-02C — Controlled Push Preflight: `BLOCKED` (kein Push)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "eebd3af 2026-12-01",
+      "prs": [
+        96
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-MAINTENANCE-VERCEL-02C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "bytes": 2296,
+      "contentHash": "75bd0a92e2e7670f",
+      "title": "JM-MAINTENANCE-VERCEL-02D — Execution Log (Controlled Reconciliation & Push)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "`CODE INTEGRATED & PUSHED — DEPLOYMENT VERIFICATION PENDING`**",
+      "firstDate": "2026-12-01",
+      "era": "auditlog-era",
+      "lastCommit": "abcc0c8 2026-12-01",
+      "prs": [
+        96
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-MAINTENANCE-VERCEL-02D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-MANUAL-APPLICATION-DRAFT-01.md",
       "bytes": 6480,
       "contentHash": "6e58a33f8ae79c98",
@@ -8117,23 +8234,41 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "bytes": 3435,
+      "contentHash": "e6fcf5d74b784df3",
+      "title": "JM-RIS-CONSENT-UX-02",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** `B — PRODUCTION SMOKE VERIFIED / AUTH E2E BLOCKED`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "d7a4e06 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-RIS-CONSENT-UX-03.md",
-      "bytes": 3699,
-      "contentHash": "c33f13b258b426c9",
+      "bytes": 4853,
+      "contentHash": "711c506feb26304d",
       "title": "JM-RIS-CONSENT-UX-03",
       "category": "ux",
       "classification": "baseline",
-      "status": "** `IMPLEMENTED / VERIFIED LOCAL / AUTHENTICATED LIVE E2E BLOCKED`",
+      "status": "** `RELEASED / PRODUCTION SMOKE VERIFIED / AUTH E2E BLOCKED`",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "7664e0b 2026-11-17",
+      "lastCommit": "d7a4e06 2026-12-01",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
@@ -13582,6 +13717,42 @@
       ]
     },
     {
+      "path": "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
+      "bytes": 6922,
+      "contentHash": "12e42d882434d29c",
+      "title": "XREPO-JM-RIS-CONSENT-FINAL-01",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "** `B — XREPO CONTRACT VERIFIED / AUTH E2E BLOCKED`",
+      "firstDate": "2026-11-08",
+      "era": "auditlog-era",
+      "lastCommit": "d7a4e06 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
+      "bytes": 7956,
+      "contentHash": "e8525f1233998275",
+      "title": "XREPO-JM-RIS-CONSENT-LIVE-E2E-02",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** `C — PRODUCT DEFECT CONFIRMED / FIX PREPARED / LIVE DEPLOYMENT NOT AUTHORIZED`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "d7a4e06 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/XREPO-PARALLEL-ORCHESTRATION-01-REPORT.md",
       "bytes": 14392,
       "contentHash": "eed107b953d089e7",
@@ -13605,6 +13776,24 @@
       ]
     },
     {
+      "path": "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
+      "bytes": 6270,
+      "contentHash": "a37eb68a76ec75b2",
+      "title": "XREPO-RIS-CONSENT-RECOVERY-01",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "** `A — FIX VERIFIED LOCAL / PRODUCTION ACTIVATION PENDING`",
+      "firstDate": "2026-11-07",
+      "era": "auditlog-era",
+      "lastCommit": "d7a4e06 2026-12-01",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/XREPO-RIS-CONSENT-RECOVERY-02.md",
       "bytes": 8722,
       "contentHash": "821b3f8da429aaef",
@@ -13623,6 +13812,26 @@
       "auditlogEntries": [
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md",
+      "bytes": 10500,
+      "contentHash": "fc4e8b456f96a2cc",
+      "title": "XREPO-RIS-CONSENT-RECOVERY-03",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "** `D — FIX MERGED / DEPLOYMENT PLAN TECHNICALLY CLEAN / APPLY NOT SAFE FOR COMPLETE CONSENT GATES`",
+      "firstDate": "2026-11-07",
+      "era": "auditlog-era",
+      "lastCommit": "d7a4e06 2026-12-01",
+      "prs": [
+        15
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
