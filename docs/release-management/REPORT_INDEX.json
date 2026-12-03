@@ -411,7 +411,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 726,
+      "tokens": 725,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -422,10 +422,6 @@
         {
           "token": "1e6dd34",
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
-        },
-        {
-          "token": "8a06072",
-          "context": "- Integration: G01, G02 und der signierte G03-Successor (Original-Tree `bd6d0090fa406d4c437b91678b832b5d732fdf62` identisch; 23/23 G); Merge-/Versions-/Remediat"
         },
         {
           "token": "c3fe23a",
@@ -481,10 +477,8 @@
     "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03 (2.3.0 release candidate); registered at creation."
   },
   "validation": {
-    "status": "fail",
-    "regressions": [
-      "unresolved auditlog SHA token not in 01A baseline: 8a06072 (- Integration: G01, G02 und der signierte G03-Successor (Original-Tree `bd6d0090fa406d4c43)"
-    ],
+    "status": "pass",
+    "regressions": [],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
