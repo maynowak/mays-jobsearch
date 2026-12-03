@@ -10,7 +10,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { APP_ROUTES, HOME_URL } from "./lib/seoHead";
+import { APP_ROUTES, HOME_URL, LEGAL_ROUTES } from "./lib/seoHead";
 
 interface Rewrite {
   source: string;
@@ -115,6 +115,21 @@ describe.each([...APP_ROUTES])("served private route %s", (route) => {
     expect(doc.querySelector('link[rel="canonical"]')).toBeNull();
     expect(doc.querySelector('meta[property="og:url"]')).toBeNull();
     expect(robotsContent(body)).toContain("noindex");
+  });
+});
+
+describe.each([...LEGAL_ROUTES])("served public legal route %s", (route) => {
+  it("is directly reachable and indexable with a self-canonical", async () => {
+    const response = await get(route);
+    const body = await response.text();
+    const doc = parseHtml(body);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-robots-tag")).toBeNull();
+    expect(robotsContent(body)).toBe("index,follow");
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      `https://www.mays-job-matcher.app${route}`
+    );
   });
 });
 
