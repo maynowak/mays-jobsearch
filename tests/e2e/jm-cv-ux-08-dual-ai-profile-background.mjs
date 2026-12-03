@@ -81,7 +81,6 @@ async function run() {
         const after = getComputedStyle(el, "::after");
         return {
           width: innerWidth,
-          height: document.documentElement.scrollHeight,
           leftImage: before.backgroundImage,
           rightImage: after.backgroundImage,
           size: before.backgroundSize,
