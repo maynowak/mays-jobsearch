@@ -1,5 +1,3 @@
-# Changelog
-
 2026-12-03 — Signed successor PR #98 (Re-Signierung der G05-A-Integration, keine funktionalen Änderungen)
 
 - Re-signiert die 55 Commits der konsolidierten G05-A-Integration aus PR #95; Tree unverändert, Version 2.2.0 unverändert.
@@ -24,6 +22,28 @@
   TypeScript + Production-Build, E2E-Batterie Chromium + Firefox grün.
 - **Status: Draft — Release approval pending (siehe PR #95, Report
   `docs/reports/JM-RELEASE-CONSOLIDATION-01.md`).**
+
+2026-12-01 — PR #96 G05-B Maintenance Increment (Draft, Branch `feature/jm-maintenance-01`)
+
+- Wartungspaket **ohne Produktcodeänderung** (nur `tests/` + `docs/`,
+  Version unverändert 2.2.0):
+  - **JM-41 E2E-Routing**: gemeinsamer Test-Helper + Guards für die 37
+    verbleibenden Suiten (App-Modul `/api/_lib/` wird vom API-Mock nicht mehr
+    abgefangen); 6 Sekundärdefekte als Testdefekte behoben.
+  - **JM-43 Teststabilität**: ip-quota-parallel-Setup (Image-Vorbereitung,
+    lautes Readiness, Env-Isolation, kollisionsfester Containername, alle
+    docker-CLI-Aufrufe hart begrenzt) — serielle und parallele Vollsuite grün.
+  - **JM-45 Navbar-E2E**: veraltete `relative`-Erwartung durch funktionale
+    Vertrags-Assertions ersetzt (GRÜN im #95-Kompat-Baum).
+  - **JM-46 CV-Workflow**: veraltete Testlabels aktualisiert (kein
+    Produktfehler).
+  - **JM-42**: WebKit-Umgebungsblocker mit reproduzierbarem Installationsweg
+    dokumentiert (ENVIRONMENT_BLOCKER).
+  - **JM-31–34**: historische Consent-Dokumentations-PRs #29/#32/#34/#35
+    bewertet (CONSOLIDATE/SUPERSEDED) und als unveränderte Originale
+    konsolidiert.
+- **Status: Draft — Release approval pending (siehe PR #96, Report
+  `docs/reports/JM-MAINTENANCE-01.md`).**
 
 2026-11-29 — Mobiler CV-PDF-Upload repariert (PR #85, Merge `73c5f3b`)
 
@@ -75,284 +95,3 @@
   `Version 2.2.0 · production · main · b4157e5`.
 - Zu diesem Zeitpunkt sichtbar und vorbestehend: Roh-Wrapper in der
   Übersetzungsansicht — mit PR #70 behoben.
-
-2026-11-25 — PR #66 Consolidated UX Release (Production `df1fe01`)
-
-- Integrierte drei production-verifizierte UX-Pakete:
-  - **Profile Layout Consistency**: gemeinsame Profil-Shell für Header,
-    Sidebar und Navigation; Applications-Arbeitsfläche erweitert nach rechts,
-    ohne Header/Sidebar zu verschieben; einheitliche Sticky-/Mobile-Breakpoints.
-  - **CV Import Expanded View**: „Alle Abschnitte aufklappen/einklappen“ mit
-    sichtbarem Radar; Screenshot-Modus unabhängig und mit
-    Zustandswiederherstellung.
-  - **CV Editor Expanded View**: acht Editorabschnitte gemeinsam auf-/zuklappen;
-    Radar und Turbo-Hände bleiben sichtbar; Validierungsfokus und Live-Vorschau
-    unverändert.
-- Merge `df1fe01`; automatische Vercel-Production-Deployments
-  `dpl_GXVGsTs1u98y2952bCqGUVuCtBgE` (`mays-jobsearch`) und
-  `dpl_BrrdddUMvZ21YyUTWn8z6RidGVPr` (`mays-job-matcher`) READY; beide
-  Domains Footer `df1fe01`.
-- Gates: 2.113 Vitest PASS / 5 skipped (202 Dateien); TypeScript/Build PASS;
-  CodeQL PASS; 42 Production-Smoke-Checks PASS; authentifizierte Read-only-
-  Production-E2E PASS (0 Writes, 0 Console-/Page-Errors).
-- Bekannte Altlast: `cv-builder-workflow-02a` erwartet den alten Buttontext
-  „Lebenslauf speichern“ statt „Entwurf übernehmen“ und schlägt bereits auf
-  `e92d78b` fehl; keine Produktregression.
-
-2026-11-25 — Application Edit + eigenes Anschreiben (PR #65, Merge `e92d78b`)
-
-- Tab-/Bewerbungswechsel bei unverändertem Formular ohne Warnung; bei echten
-  Wertänderungen Dialog **Speichern und wechseln / Änderungen verwerfen /
-  Weiter bearbeiten**.
-- Speicherfehler erhalten Dialog und alle Eingaben; Navigation erst nach
-  bestätigtem Speichern oder Verwerfen.
-- Eigenes Anschreiben im Tab **Dokumente**: explizit speichern, ohne KI, ohne
-  neue Version; Session- und RIS-Modus; bestehende Versionen bleiben
-  unverändert.
-- Tests: fokussiert 69 PASS; Vollsuite 2.105 PASS / 5 skipped; Browser-E2E für
-  Tabwechsel, 409-Retry, Reload, Version und Session-Modus PASS.
-
-2026-11-23 — Application Save UX (PR #58, Merge `3579ade`)
-
-- Speichermodusabhängige Erfolgsmeldung für manuelle Bewerbungsentwürfe:
-  Session- vs. Konto-Meldung erst nach bestätigtem Create/List.
-- Fehler und Duplikate zeigen keine falsche Erfolgsmeldung; Idempotency-Retry
-  bleibt erhalten.
-- Tests: 59 fokussiert PASS; Remote-Recovery-E2E und Session-DE/EN PASS;
-  Vollsuite 2.091 PASS / 5 skipped.
-
-2026-11-22 — CV timeout hotfix (PR #10, Merge `7c27ec7`)
-
-- BFF-Timeout für RIS-CV-Listen von 10 s auf 25 s erhöht; bessere
-  Fehlermeldungen bei kaltem RIS-Start.
-- Production-Deployment `dpl_CEmPaMv3CaySfShvac9kRJ2Mhsx7` READY; Live-Routen
-  und unauthentifizierte API-Antworten geprüft.
-
-Unreleased — 2026-11-19
-
-- Improved the shared CV and job parsers used by the versioned analysis APIs
-  and the existing Jobsearch UI paths. CV contact labels and skill
-  deduplication were hardened; the API parser confidence is now expressed as
-  `confirmed|partial|uncertain` per section. Job parsing now exposes employer,
-  location, work mode, responsibilities, required/preferred skill groups and a
-  context-derived `priority` while preserving existing ATS requirement IDs and
-  scoring fields. OpenAPI v1 documents the compatible additions. No RIS,
-  deployment or production activation change.
-
-Unreleased — 2026-11-06
-
-- Fixed the Vercel production deployment failure
-  `exceeded_serverless_functions_per_deployment` by removing the deprecated
-  `GET /api/model` endpoint, keeping the project within the Hobby limit of 12
-  serverless functions. The client now reads the resolved default from
-  `GET /api/models` (`recommendedModel`/`defaultModel`). No other API or
-  frontend behavior changed.
-
-Unreleased — 2026-10-29
-
-- Fixed CV anonymization so the selected anonymized text is always used for the
-  `POST /api/profile` model call. Explicit multi-word roles such as `Machine
-  Learning Engineer`, `Human Resources Specialist`, and `Customer Success
-  Manager` are preserved, while ambiguous names such as `Data Müller` and
-  `Cloud Schmidt` are anonymized. Added an upload/extraction/model-boundary
-  regression test. (`/profil` remains the separate authenticated UI route.)
-
-2.2.0 — 2026-10-29
-
-- Aurora Dashboard V2 technical preview and shared CSS component basis.
-- Authenticated DEV preview with existing AuthProvider and logout flow.
-- Dashboard status, responsive sidebar, footer spacing and build identity
-  refinements.
-
-S5 planning — 2026-10-29
-
-- Added contract-first Dashboard-V2 work packages for profile, CV, applications,
-  job preferences and settings.
-- Documented existing implementation evidence, data flows, storage boundaries,
-  open decisions, acceptance criteria, tests, estimates and follow-up prompts.
-- No feature logic, persistence, package, API, `/profil`, infrastructure or
-  deployment changes.
-
-S5.2-A — 2026-10-29
-
-- Integrated existing CV documents, parser skills and hash-scoped search/ATS
-  profile selectors into the DEV Dashboard-V2 previews.
-- Reused existing upload, processing, consent, profile-list and removal flows;
-  no new API or durable storage.
-- Added DE/EN CV dashboard labels and two-CV isolation tests.
-
-S5.2-A-R1 — 2026-10-29
-
-- Fixed repeated “Weitere CVs hochladen” by keeping one stable file input
-  mounted across empty and populated states.
-- Removed invalid nested input/button markup; preserved append, validation,
-  cancellation and input-reset behavior.
-- Added regression coverage for first/second upload and same-input reuse.
-
-S5.2-A-R2 — 2026-10-29
-
-- Fixed Dashboard-V2 CV processing so the existing consent/workflow portal is
-  rendered in the early dashboard routes.
-- Preserved existing focus handling, consent gates, internal dialog scrolling
-  and scroll-lock cleanup; added Dashboard workflow regression coverage.
-
-Release 2.2.0 preparation — 2026-10-29
-
-- Promoted the authenticated Dashboard-V2 view to `/profil`; demo routes remain
-  DEV-only and no demo data is used on the profile route.
-- Added a test-only contact fixture for reproducible clean-checkout tests.
-- Classified local files; sensitive Cognito/AWS and personal-data files remain
-  uncommitted and unpublished.
-
-Release 2.2.0 — released 2026-10-29
-
-- Fast-forward integrated to `main` and published through the existing Vercel
-  Git deployment path.
-- Production footer verified as `Version 2.2.0 · production · main · dc9fb6f`.
-- `/dev/dashboard-v2` remains unavailable in production; real Cognito E2E is
-  still explicitly not verified.
-
-1.0
-
-Initial Project — core job matching.
-
-1.1
-
-Model info display under the search button.
-
-1.2
-
-Multi-city search, AI cover-letter generator, daily email alerts.
-
-1.3
-
-Modal visibility fix (`[hidden]` display handling).
-
-2.0
-
-Frontend rebuilt: React + TypeScript + Vite (replaces vanilla HTML/CSS/JS).
-
-## Unreleased — 2026-08-13
-
-Frontend migrated to React + TypeScript + Vite.
-
-- New `src/` structure: typed components, `api.ts` client, `types.ts`.
-- `App.tsx` holds state (phase, status, matches, profile, modal).
-- Components: `Hero`, `SearchForm`, `ModelInfo`, `AlertCard`, `Status`, `Results`, `MatchCard`, `ScoreBadge`, `LetterModal`.
-- Serverless functions (`api/**`) unchanged and reused as-is.
-- Build: `tsc -b && vite build` with strict TypeScript.
-- Git branch `feature/react-rebuild` created from the vanilla baseline.
-
-## Unreleased — 2026-08-13
-
-Sprint 1.2 completed and verified.
-
-- Multi-city search: comma-separated cities (e.g. `Berlin, München, Hamburg`) with remote jobs still included.
-- AI cover-letter generator: `POST /api/cover-letter` writes a personalized German cover letter with a suggested answer to the interview question; modal UI with copy + download `.txt`.
-- Daily job alerts: subscription form, `/api/alerts` with Upstash Redis storage, Vercel Cron `/api/cron/digest` sending via Resend.
-- Shared OpenRouter client extracted to `api/_lib/ai.mjs` with consistent friendly errors (401/402/429/network/malformed).
-- Model resolution centralized in `api/_lib/model.mjs`.
-- Project documentation added under `docs/`.
-
-## Unreleased — 2026-08-13
-
-Sprint 1.3 completed.
-
-- Fixed the cover-letter modal opening on page load: added `[hidden] { display: none !important }` so CSS `display` rules no longer override the `hidden` attribute.
-
-## Release notes
-
-- The application is deployed to production and all endpoints verified live.
-- Remaining work: Upstash + Resend keys for real digest delivery, final accessibility audit, candidate profile persistence (roadmap).
-
-## Unreleased — 2026-08-15
-
-Modular Job Source Architecture + Apify Actor Registry
-
-- New `api/_lib/sources/` layer: pluggable Job Source Registry (`index.mjs`) with Arbeitnow (`arbeitnow.mjs`) and Apify (`apify/`) sources.
-- Apify Actor Registry (`apify/actors.mjs`) — add new job sources by adding a config object (actorId, normalize, buildInput). Currently: `arbeitsagentur` → `blackfalcondata~arbeitsagentur-jobs-feed`.
-- Generic Apify infrastructure (`apify/index.mjs` + `apify/client.mjs`) preserves all existing behavior: L1/L2 cache, time-of-day refresh, 404/410-only policy, cost guard, async run + polling.
-- Cache keys now collision-free across Actors: `job-source:<sourceId>:<query>|<location>` (L1) and `job-source:<sourceId>:dataset:<query>|<location>` (L2).
-- Each source independently enableable/disableable via `JOB_SOURCE_ARBEITNOW_ENABLED` / `JOB_SOURCE_ARBEITSAGENTUR_ENABLED` (default `true`). Disabled = no request, no cost, no jobs; other sources unaffected.
-- `/api/jobs` meta extended: `sourceCounts` (post-dedup), `disabledSources`, `sourceDetails` (id, displayName, provider, enabled, actorId?). Legacy `sources` (pre-dedup) and `apify` kept for backward compat.
-- Per-source usage counters in `/api/usage` (`jobSources` object): `requests` for all sources; `runs`, `datasetReuses`, `cacheHits`, `cacheMisses` for Apify-based sources.
-- Source ids canonicalized: `arbeitnow` (was `existing`), `arbeitsagentur` (was `apify-arbeitsagentur`). Frontend `JobSources` and `SourceBadge` data-driven with fallback to raw id for future sources.
-- `api/_lib/filter.mjs` slimmed to generic utilities only (`tokenize`, `stripHtml`, `locationMatches`, `keywordHits`, `HttpError`). Arbeitnow logic moved to `sources/arbeitnow.mjs`. `api/_lib/apify.mjs` removed (logic moved to `sources/apify/`).
-- `api/_lib/jobs.mjs` now a thin facade re-exporting `fetchAllJobs` from the registry.
-- Tests: 12 new tests covering A–N (enable/disable, combined pool, dedup, cache keys, dataset reuse, refresh policy, cost guard, registrability).
-
----
-
-Model selection, CV upload and second job source.
-
-- Dynamic OpenRouter free-model selection: `/api/models` exposes the current free-model catalogue (determined from OpenRouter pricing/metadata, not hardcoded) plus `defaultModel`, `fallbackModel` and `recommendedModel`; `/api/model` returns the resolved default.
-- Accessible model selector: custom listbox with ARIA semantics, keyboard navigation, recommended-model section, popover that flips upward when space is tight.
-- CV upload + profile extraction: browser-side PDF.js text extraction, normalized text → SHA-256 hash → profile cache lookup → `/api/profile` (AI) on miss → editable structured profile → matching. The PDF file is never uploaded and raw CV text is never stored.
-- CV profile caching: server-side Upstash Redis only, keyed by a server-derived CV-text hash, TTL 30 days; repeated identical CVs hit the cache instead of re-running the AI. This supersedes the earlier browser-localStorage layer.
-- Apify Arbeitsagentur source: job pool now combines Arbeitnow and the Apify Actor `blackfalcondata~arbeitsagentur-jobs-feed`; source metadata is preserved per job and cross-source dedup is active.
-- Redis Apify cache: L1 job-record cache (`apify-jobs:<query>|<location>`, 600 s) + L2 Apify dataset reuse (`apify-dataset:<query>|<location>`, 24 h freshness) to avoid unnecessary paid Actor runs.
-- Apify async run/polling: the Actor's `run-sync` returned an empty body, so runs are started asynchronously and polled to completion before reading the dataset.
-- Apify dataset reuse fix: dataset age was compared in seconds against a millisecond timestamp, shrinking the 24 h reuse window to ~86 s; introduced `APIFY_DATASET_MAX_AGE_MS` — 24 h reuse now works.
-- Matching candidate preselection: the combined pool is narrowed to max 10 candidates via `keywordHits` before AI evaluation, keeping requests within the Vercel function timeout.
-- Top-5 / Top-10 result presentation: the UI shows the top 5 initially and expands locally to all evaluated matches without a second request.
-- Found/evaluated/displayed metadata: `/api/match` returns `totalFound`, `evaluated` and `displayedInitially`; the status line reports them honestly (e.g. "52 Jobs gefunden · 10 passende Kandidaten mit KI bewertet").
-- CV matching loading state: the confirm button shows a loading state while the profile is being matched.
-- Automatic model fallback: when the selected/recommended free model is temporarily unavailable (`model_unavailable`), the client retries the same operation with up to two other eligible free models from the `/api/models` catalogue (max 3 attempts), shows a subtle notice when a fallback was used, and never permanently changes the user's model selection. Applies to `/api/profile`, `/api/match` and `/api/cover-letter`.
-
-## Unreleased — 2026-08-15
-
-Cost control & usage guard.
-
-- Central server-side configuration (`api/_lib/config.mjs`): env vars with safe defaults — `OPENROUTER_MONTHLY_SOFT_LIMIT_USD=0.80`, `APIFY_MONTHLY_SOFT_LIMIT_USD=4.00`, `MODEL_FALLBACK_MAX_ATTEMPTS=3`, `APIFY_DATASET_REFRESH_PEAK_HOURS=6`, `APIFY_DATASET_REFRESH_OFFPEAK_HOURS=12`, plus counter backstops `OPENROUTER_MONTHLY_MAX_REQUESTS=1000` and `APIFY_MONTHLY_MAX_RUNS=30`.
-- Monthly usage counters in Upstash Redis (`api/_lib/usage.mjs`, month-scoped keys): OpenRouter requests/failures/fallback attempts/per-model and Apify Actor runs/dataset reuses/cache hits/misses.
-- Read-only diagnostics endpoint `GET /api/usage` — counters + configured limits, no secrets.
-- OpenRouter guard: at the monthly request backstop, AI endpoints fail fast with `503 limit_reached` (no provider call); fallback stays bounded by `MODEL_FALLBACK_MAX_ATTEMPTS`.
-- Apify guard: at the monthly run backstop no new paid Actor runs are started (graceful empty result); cached and dataset-reused searches keep working.
-- Time-of-day Apify dataset refresh: peak hours (08:00–18:00 server local time) reuse the dataset up to 6 h, off-peak up to 12 h (configurable) — fewer paid runs.
-- The soft limits are explicitly NOT billing: the app cannot compute exact provider spend from its own counters, so the provider dashboards remain authoritative and the USD limits only surface in `/api/usage`.
-- `MODEL_FALLBACK_MAX_ATTEMPTS` is exposed to the client via `/api/models` (`fallbackMaxAttempts`) so the attempt cap is configurable without editing source; the client forwards the fallback attempt index via the `x-mj-attempt` header for counting.
-
-## Unreleased — 2026-08-15
-
-UX / Datenquellen-Runde.
-
-- **Jobquellen module:** new `JobSources` component directly below the search button shows real, dynamically computed per-source counts (Arbeitnow / Arbeitsagentur) from the delivered jobs; sources with zero jobs are omitted and a total line is shown. Clearly separated from the AI model selector. Pure frontend computation over `foundJobs` — no extra request.
-- **Found jobs stay visible:** `Results` shows all delivered (found) jobs — evaluated matches as `MatchCard`s and the rest as `RemainingCard`s (`computeRemainingJobs`) — even when the AI evaluated only a subset (or none). Expanding the found list is local and never triggers a second `/api/jobs` or `/api/match` request.
-- **Model selector lock:** `ModelSelector` accepts a `disabled` prop; the trigger is disabled (locked) while a search/scoring runs and re-enables after completion. UI-only — fallback logic unchanged.
-- **OpenRouter 429 free-models-per-day UX:** `api/_lib/ai.mjs` detects the provider's daily free-quota message and returns a distinct `429 free_quota_exceeded` error. The client maps it to a specific friendly message ("Die kostenlosen KI-Anfragen für heute sind aufgebraucht…") and treats it as **not** `model_unavailable`, so the fallback stops immediately instead of futilely retrying other free models (account-wide daily limit). `isFreeQuotaExceeded` helper added to `src/api.ts`; handling in `App.tsx`, `CvUpload.tsx` and `LetterModal.tsx`.
-- Tests: Results found/evaluated/displayed counts (A/B), JobSources counts + zero-source omission (C/D), selector lock during searching/scoring/after (E/F/G), quota message (K), existing `model_unavailable` fallback intact (L), no extra requests when expanding found jobs (M), plus `free_quota_exceeded` fallback-stop in `api.test.ts` and a server-side 429 detection test (`tests/api/quota-429.test.mjs`).
-
-## Unreleased — 2026-08-15
-
-Multi-Provider AI-Architektur + EdenAI-Integration.
-
-- **Provider-Router:** neue `api/_lib/providers/`-Schicht — `index.mjs` (Router: `chat()`, Katalog-Aggregation, Provider-Fallback), `openrouter.mjs` (bestehende Logik aus `ai.mjs`/`models.mjs` extrahiert, Funktionsverhalten identisch), `edenai.mjs` (neuer Provider), `errors.mjs` (`AiError` mit `category` + normalisierte Codes).
-- **Fassaden erhalten:** `api/_lib/ai.mjs` und `api/_lib/models.mjs` re-exportieren jetzt vom Router — Endpunkte und bestehende Test-Mocks (`{ chat: vi.fn() }`, `isFreeDailyQuotaError`) bleiben unverändert.
-- **EdenAI-Provider:** OpenAI-kompatible V3-API (`/v3/chat/completions`, Katalog `/v3/models` öffentlich). Free-Eligibility über **0-Kosten-Pricing-Metadaten** (kein Namens-Heuristik), strukturierte Ausgabe über `capabilities.supports_response_schema`. Fehler-Mapping: 401/403 → `key_invalid`, 402 → `insufficient_credits`, 429 → `quota_exhausted`/`rate_limited`, 400/422 → `model_invalid`/`bad_request`, 5xx/Timeout/Netz → `model_unavailable`.
-- **Dev/Prod-Key-Trennung:** `EDENAI_API_KEY` (Production) vs. `EDENAI_DEV_API_KEY` (Sandbox, simulierte Antworten, keine Kosten, gleicher Endpoint). Auswahl via `EDENAI_ENV`-Override oder `VERCEL_ENV=production`; fehlender Key deaktiviert nur diesen Provider.
-- **Provider-Fallback (Server):** bei Provider-Exhaustion (`free_quota_exceeded`, `quota_exhausted`, `insufficient_credits`, `limit_reached`) versucht der Router sequenziell den nächsten enabled Provider mit dessen eigenem eligible Model — begrenzt durch Anzahl der Provider und `MODEL_FALLBACK_MAX_ATTEMPTS`, keine parallelen Requests, keine Endlosschleife. Model-Level-Fehler (z. B. `model_unavailable`) werden weiterhin an den Client-Fallback durchgereicht.
-- **Katalog-Aggregation:** `/api/models` liefert jetzt `models[]` mit `provider: { id, name }` (dedupliziert nach Modell-ID, OpenRouter zuerst) plus `providers[]`; `/api/usage` enthält zusätzlich die EdenAI-Counter (`mj-usage:ai:edenai:*`) und Limits.
-- **Usage-Counter generisch:** `countAiRequest/Failure/Attempt(provider)` und `aiLimitReached(provider)` in `usage.mjs`; OpenRouter mappt auf die bisherigen Keys (`mj-usage:openrouter:*`, Semantik unverändert).
-- **Frontend:** `ModelOption.provider` + `providers[]` in `types.ts`, „Provider · Modellname“-Anzeige im `ModelSelector` (`modelDisplayName`), `quota_exhausted`/`authentication_failed` als NON_TRANSIENT, `isFreeQuotaExceeded` erkennt auch `quota_exhausted`.
-- **Config:** `OPENROUTER_ENABLED`/`EDENAI_ENABLED`, `EDENAI_API_KEY`/`EDENAI_DEV_API_KEY`, `EDENAI_ENV`, `EDENAI_MODEL`, `EDENAI_MONTHLY_MAX_REQUESTS=200`, `EDENAI_MONTHLY_SOFT_LIMIT_USD=1.00` (Platzhalter in `.env.example`).
-- **Tests:** `tests/api/providers.test.mjs` (Router: Katalog-Aggregation/Dedup, Provider-Zuordnung, Provider-Fallback bei Quota, Durchreichen von `model_unavailable`, `limit_reached`, `missing_key`) und `tests/api/edenai-provider.test.mjs` (Key-Auswahl, Pricing-basierte Free-Eligibility, Fallback-Präferenz, Chat-Request, `response_format` nur bei strukturierten Modellen, 401/402/429/5xx-Mapping, Regression: Erfolgs-Response-Body wird nur einmal gelesen). Alle bestehenden Tests bleiben grün (70 gesamt).
-- **Fixes (Live-Verifikation):** Erfolgs-Response wurde doppelt gelesen (`response.json()` zuerst für die Fehlermeldung, dann für den Body) — jeder erfolgreiche EdenAI-Call wurde fälschlich als `model_unavailable` geparst; Fehler-Body wird jetzt nur in den Fehlerzweigen gelesen. EdenAI-Provider-Timeout von 40 s auf 55 s erhöht (langsame Reasoning-Modelle bei Cold Calls). Standard-Modell `cloudflare/@cf/google/gemma-7b-it-lora` statt des Reasoning-Modells `google/gemma-4-26b-a4b-it` (dessen `reasoning_content` schluckt das gesamte Token-Budget und liefert `content: null`); Fallback-Ranking bevorzugt Nicht-Reasoning-Modelle.
-- **Docs:** neue `docs/AI_PROVIDERS.md`; ARCHITECTURE, COMPONENT_GUIDE, DEPLOYMENT, README und CHANGELOG aktualisiert.
-
-## Unreleased — 2026-08-20
-
-Precise Model Fallback Feedback + Suchparameter-Erweiterung.
-
-- **Precise fallback feedback:** bei `model_unavailable` wird präzise gemeldet, welches Modell nicht verfügbar war und welches als nächstes versucht wird; die bereits gefundenen Jobs bleiben erhalten. Nach endgültigem Fehlschlag kann ein anderes Modell gewählt werden, ohne die Jobs erneut zu laden (kein `/api/jobs`, kein Apify).
-- **Manueller Modell-Retry (UX-Korrektur):** eine Modellwahl startet kein Matching automatisch; die Suche/ das Matching wird über den kontextabhängigen Button („Mit diesem Modell erneut bewerten") manuell gestartet. Suchparameter-Änderung invalidiert das Dataset (keine automatische Suche), Modellwechsel nicht.
-- **Suchparameter (neu, in Production):** `Umkreis` (10/25/50/100 km), `Arbeitsmodell` (Remote/Hybrid/Vor Ort, Mehrfachauswahl), `Arbeitszeit` (Vollzeit default, Teilzeit zusätzlich; mind. eine aktiv). Alle gehören zum Suchprofil und landen über `/api/jobs` beim Server. Dataset-Invalidierung je Parameter; neue Suche manuell; UI-Locking während Suche/Matching.
-- **Server-Filter (best-effort):** `employmentType` (DE/EN-Aliases; Stellen ohne Beschäftigungs-Info werden nicht ausgeschlossen), `workMode` (nur bei ausschließlich „remote" filterbar via `job.remote`). Offene Punkte dokumentiert: `radiusKm` ohne Geocoding, `hybrid`/`onsite` nicht aus den Jobdaten ableitbar.
-- **Merge:** Feature-Branch Fast-forward nach `main` (Commit `0305d52`), Production-Deployment `dpl_DJRUFY1BtYjnY7ZPr81hhwGsswL7`, Deployment-Identität verifiziert, Live-Tests (Suchfilter + `/api/match`).
-- **Tests:** 159/159 grün (Stand damals, inkl. 15 neue Suchparameter-Tests; heute 657 passed / 5 skipped — siehe README). Env-Variablen-Matrix in `docs/reports/FEATURE_PRECISE_MODEL_FALLBACK_FEEDBACK.md`.
-
-## Unreleased — 2026-09-29
-
-Apify run backstop scale-up (cost estimate included).
-
-- `APIFY_MONTHLY_MAX_RUNS` default raised 30 → 100: 30 runs (≈1/day) proved too tight in practice (`limit_reached` before month end); 100 (≈3/day) fits the $5.00 Apify budget (see estimate below). Override per env var unchanged; counter resets monthly automatically.
-- Cost estimate (actor `blackfalcondata~arbeitsagentur-jobs-feed`, `maxResults: 40`): `$0.79 / 1,000 results` is the author's per-result unit price ("from", not an average) plus small compute per run (~10 s runs). Observed September: ~$0.26 at ≥30 runs (≈$0.01/run). Projected: ~$0.55 at 60 runs, ~$0.90 at 100 runs (typical partial results); worst case 100 × 40 results ≈ $3.30 — all within budget. Cache (10 min), dataset reuse (6 h peak / 12 h off-peak) and daily quotas further limit real runs. Apify console remains authoritative for billing.

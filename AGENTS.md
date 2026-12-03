@@ -64,8 +64,11 @@ All keys server-side only. Key vars:
 - Never delete local or remote branches — including already merged ones — without explicit user approval.
 - Remove a worktree only after verifying it is clean and fully merged; when in doubt, keep it. A worktree is a second checkout, not a separate copy of the work.
 - Keep commits small and clear.
-- Production deploy is `vercel --prod` from `main` only.
-- Deployment identity must match: Vercel deployment commit == footer Build SHA. Do not assume Git HEAD equals deployed artifact.
+- **Commit each completed step; push once per work package or acceptance phase.** Every push creates one deployment per Vercel project (2 total) and Hobby allows 100 deployments/day — do not push per single commit. History stays complete; intermediate previews are intentionally skipped.
+- **Documentation-only branches (`docs/**`, `release-notes/**`) have automatic Vercel deployments disabled** (`vercel.json` → `git.deploymentEnabled`). They must never contain product changes (`src/`, `api/`, config, package files); product work belongs on a feature branch so previews stay available.
+- Production deploy is `vercel --prod` from `main` only. Automatic Production deployments on `main` remain enabled for both projects.
+- Deployment identity must match: Vercel deployment commit == footer Build SHA. Do not assume Git HEAD equals deployed artifact (batched pushes deploy the pushed head commit).
+- Do not add an Ignored Build Step as a quota workaround: it still counts toward deployment limits.
 
 ## Error handling & UX specifics
 - Job source down → friendly message, no crash.

@@ -8,6 +8,7 @@ import { mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -106,6 +107,8 @@ async function preparePage(browser) {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   await page.route("**/api/**", async (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname;
@@ -214,8 +217,8 @@ async function main() {
     await page.locator("summary").filter({ hasText: "Persönliche Angaben" }).click();
     await page.locator(".cv-builder-modal").getByLabel("Vollständiger Name").fill("Alex Beispiel");
     await page.screenshot({ path: resolve(evidenceDir, "01-builder-ready.png") });
-    await page.getByRole("button", { name: "In RIS speichern" }).click();
-    await page.getByText("PDF wurde in RIS gespeichert.").waitFor();
+    await page.getByRole("button", { name: "PDF dauerhaft speichern" }).click();
+    await page.getByText("PDF wurde dauerhaft gespeichert.").waitFor();
     await page.screenshot({ path: resolve(evidenceDir, "02-pdf-saved.png") });
     if (writes.filter((entry) => entry === "POST /api/ris/cvs").length !== 1) {
       throw new Error(`unexpected create count: ${JSON.stringify(writes)}`);

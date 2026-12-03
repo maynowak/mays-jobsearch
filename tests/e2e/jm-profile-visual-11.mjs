@@ -6,6 +6,7 @@ import { mkdir, stat, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import playwright from 'playwright';
 import sharp from 'sharp';
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const port = 5244;
 const base = `http://localhost:${port}`;
@@ -42,6 +43,8 @@ async function waitForServer() {
 
 async function mockApi(page) {
   await page.route("**/api/**", (routeHandler) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(routeHandler.request().url())) return routeHandler.continue();
     const path = new URL(routeHandler.request().url()).pathname;
     if (path === "/api/models") {
       return routeHandler.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });

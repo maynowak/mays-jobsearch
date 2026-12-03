@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -116,6 +117,8 @@ async function preparePage(browser, viewport) {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   await page.route("**/api/**", async (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const url = new URL(route.request().url());
     if (url.pathname === "/api/models") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
     if (url.pathname === "/api/jobs") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(jobs) });
@@ -139,6 +142,14 @@ async function assertNoNavOverlap(page) {
     if (!nav) return [];
     const navRect = nav.getBoundingClientRect();
     if (navRect.bottom <= 0 || navRect.top >= window.innerHeight) return [];
+    // JM-41-Nachlauf/JM-MAINTENANCE-01: positionsbewusste Prüfung.
+    // Auf der Startseite (scrollY=0) gilt das Fluss-Invariant: Inhalt beginnt
+    // unter der Navbar — jede Überlagerung ist ein echter Layoutfehler.
+    // Oberhalb der Startseite ist die Navbar ein Richtungs-Sticky: nach einem
+    // Aufwärtsscrollen darf sie sichtbar über Inhalt liegen; die Erreichbarkeit
+    // der Controls ist über den Richtungs-Vertrag geprüft (nach Abwärtsscrollen
+    // ist die Nav weg und nichts überlagert — s. WhileScrolling unten).
+    if (window.scrollY > 0) return [];
     return Array.from(
       document.querySelectorAll(
         ".applications-section input, .applications-section select, .applications-section textarea, .applications-section button, .applications-section a"
@@ -156,16 +167,81 @@ async function assertNoNavOverlap(page) {
   if (overlaps.length) throw new Error(`Navigation overlaps application controls: ${overlaps.join(" | ")}`);
 }
 
+async function waitForNavRectState(page, hidden) {
+  // Warte bis die Hide/Reveal-Transition (top 0.22s) durchgelaufen ist —
+  // feste Warten unter 220ms erfassten die Nav mitten in der Bewegung und
+  // erzeugten falsche Überlagerungs-Fundstellen.
+  await page
+    .waitForFunction(
+      (wantHidden) => {
+        const nav = document.querySelector(".navbar");
+        if (!nav) return true;
+        const rect = nav.getBoundingClientRect();
+        return wantHidden ? rect.bottom <= 0 : rect.top >= 0 && rect.bottom > 0;
+      },
+      hidden,
+      { timeout: 1000 }
+    )
+    .catch(() => undefined);
+}
+
 async function assertNoNavOverlapWhileScrolling(page) {
+  // JM-41-Nachlauf/JM-MAINTENANCE-01: die alte Form „keine Überlagerung bei
+  // willkürlichen Fest-Sprüngen" setzte die vormals relative Navbar voraus.
+  // Seit dem Richtungs-aware-Sticky-Scroll (JM-NAV-SCROLL-UX-02) erscheint
+  // die Leiste beim Aufwärtsscrollen über dem Inhalt — das ist Verhalten,
+  // kein Defekt. Funktional geprüft wird jetzt der echte Vertrag:
+  //   1) abwärts scrollen  -> Nav ist ausgeblendet, Controls unverdeckt,
+  //   2) aufwärts scrollen -> Nav wird wieder eingeblendet (Reveal),
+  //   3) erneut abwärts    -> Nav verschwindet, Controls wieder erreichbar.
+  const navHidden = () =>
+    page.evaluate(() => document.querySelector(".navbar")?.classList.contains("scrolled") ?? false);
   const originalY = await page.evaluate(() => window.scrollY);
   const height = await page.evaluate(() => document.body.scrollHeight);
-  for (const y of [0, 300, 700, 1200, Math.max(0, height - 900)]) {
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(80);
+  const steps = [300, 700, 1200, Math.max(0, height - 900)]
+    .filter((y, index, all) => y > 0 && all.indexOf(y) === index)
+    .sort((a, b) => a - b);
+  let previous = 0;
+  for (const y of steps) {
+    if (y <= previous) continue;
     await page.evaluate((nextY) => window.scrollTo(0, nextY), y);
+    previous = y;
     await page.waitForTimeout(60);
-    await assertNoNavOverlap(page);
+    await waitForNavRectState(page, true);
+    if (await navHidden()) {
+      await assertNoNavOverlap(page); // Nav außerhalb des Viewports -> Early-Return, kein Fehlschlag
+    } else {
+      throw new Error(`navbar must hide while scrolling down (scrollY=${y})`);
+    }
   }
-  await page.evaluate((nextY) => window.scrollTo(0, nextY), originalY);
+
+  // Reveal bei Aufwärtssprung — Nav sichtbar, Inhalt darunter ist erlaubt.
+  // Taktung: dem rAF-coalesceden Scroll-Update Zeit geben, JEDE Position zu
+  // verarbeiten — sonst liest der Netto-Delta zweier Sprünge in ein Frame die
+  // falsche Richtung (Reproduce: 700 -> 1156 -> 756 ergab +56 und blieb im
+  // Hide-Zweig). Kein Maskieren: die Assertions danach bleiben unverändert.
+  await page.evaluate(() => window.scrollBy(0, -400));
   await page.waitForTimeout(60);
+  await waitForNavRectState(page, false);
+  if (!(await page.evaluate(() => {
+    const nav = document.querySelector(".navbar");
+    return Boolean(nav) && !nav.classList.contains("scrolled");
+  }))) {
+    throw new Error("navbar must reveal on upward scroll");
+  }
+
+  // Nach dem Reveal wieder abwärts: Nav weg, Controls unverdeckt erreichbar.
+  await page.evaluate(() => window.scrollBy(0, 400));
+  await page.waitForTimeout(60);
+  await waitForNavRectState(page, true);
+  if (!(await navHidden())) throw new Error("navbar must hide again after scrolling down");
+  await assertNoNavOverlap(page);
+
+  await page.evaluate((nextY) => window.scrollTo(0, nextY), originalY);
+  await page.waitForTimeout(80);
 }
 
 async function checkImprovementResponsive(page, originalViewport) {
@@ -475,7 +551,10 @@ async function runViewport(browser, name, viewport) {
     document.activeElement?.classList.contains("applications-list__item")
   );
   await page.getByRole("button", { name: "Entwurf öffnen" }).click();
-  await page.waitForFunction(() => document.activeElement?.tagName === "SUMMARY");
+  // JM-41-Nachlauf/JM-MAINTENANCE-01: der Entwurfs-Editor fokussiert den
+  // Textbereich (#applications-own-letter-text), kein <summary> mehr — die
+  // alte Erwartung stammt aus der details/summary-Ära des Editors.
+  await page.waitForFunction(() => document.activeElement?.id === "applications-own-letter-text");
   await page.getByRole("button", { name: "Zur Bewerbungsübersicht" }).click();
   await page.getByRole("tab", { name: "Übersicht" }).waitFor();
   if ((await page.getByRole("tab", { name: "Übersicht" }).getAttribute("aria-selected")) !== "true") {
@@ -493,7 +572,14 @@ async function runViewport(browser, name, viewport) {
   // Session-only MVP: React state is intentionally not persisted. A reload
   // must show a fresh empty applications view, not a stale prior session.
   await page.reload({ waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Bewerbungen" }).click();
+  // JM-41-Nachlauf/JM-MAINTENANCE-01: die Sektion folgt bereits dem Query-
+  // Parameter (?tab=applications). Die Sidebar-Navigation ist ab 390px
+  // (aurora-card display:none) nicht mehr im DOM sichtbar — der Klick ist
+  // daher nur dann nötig, wenn der Leerzustand noch nicht lädt. Funktional
+  // geprüft wird der Zustand selbst (Sitzungs-MVP: nach Reload leer).
+  if ((await page.getByText("Noch keine Bewerbungen").count()) === 0) {
+    await page.getByRole("button", { name: "Bewerbungen" }).click();
+  }
   await page.getByText("Noch keine Bewerbungen").waitFor();
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
