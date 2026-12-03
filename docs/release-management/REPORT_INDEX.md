@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1631 |
-| Top-level reports (classified) | 631 |
+| Report files (docs/reports, recursive) | 1666 |
+| Top-level reports (classified) | 632 |
 | Nested reports | 1 |
-| Assets | 999 |
+| Assets | 1033 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 209813099 |
+| Bytes | 213328285 |
 
 ## Classification by category
 
@@ -30,15 +30,15 @@
 | release | 38 |
 | security | 8 |
 | unclassified | 1 |
-| ux | 131 |
+| ux | 132 |
 | verification | 10 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 370 |
-| auto | 19 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 371 |
+| auto | 20 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 1 | |  |  |
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 631 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 632 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -82,12 +82,13 @@
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 1
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
-- Accounted reports from release-management tasks: 19
+- Accounted reports from release-management tasks: 20
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
   - docs/reports/JM-MOBILE-RESPONSIVE-01.md
   - docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md
+  - docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md
   - docs/reports/JM-PROFILE-LOADING-UX-01.md
   - docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-CONSOLIDATION-01.md
