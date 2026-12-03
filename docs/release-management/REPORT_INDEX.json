@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1033,
     "orphanedAssets": 870,
-    "bytes": 213344981
+    "bytes": 213347793
   },
   "reconciliation": {
     "auditlog": {
@@ -6866,7 +6866,7 @@
       "status": "** READY FOR OWNER VISUAL REVIEW",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "24b6c22 2026-12-03",
+      "lastCommit": "a5e2d67 2026-12-03",
       "prs": [
         96
       ],
@@ -16749,17 +16749,17 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-may-help-1440.webp",
-      "bytes": 168170,
+      "bytes": 170638,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-may-help-390.webp",
-      "bytes": 53670,
+      "bytes": 51528,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-may-help-nav-overlap-1440.webp",
-      "bytes": 128988,
+      "bytes": 131474,
       "referenced": true
     },
     {
