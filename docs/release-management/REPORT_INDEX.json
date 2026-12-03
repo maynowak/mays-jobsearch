@@ -8,13 +8,13 @@
     "nestedReports": 1,
     "assets": 999,
     "orphanedAssets": 870,
-    "bytes": 209812980
+    "bytes": 209813089
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 274,
+      "entries": 275,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-02",
+      "lastEntry": "2026-12-03",
       "reportRefs": 315,
       "prs": [
         1,
@@ -401,9 +401,9 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 705,
+      "tokens": 706,
       "verified": true,
-      "numericRunOrDeploymentIds": 35,
+      "numericRunOrDeploymentIds": 36,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -6811,15 +6811,15 @@
     },
     {
       "path": "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
-      "bytes": 6072,
-      "contentHash": "3fdb0bd2bd701a38",
+      "bytes": 6181,
+      "contentHash": "9bd441f9fcbe0288",
       "title": "JM-PR95-RECONCILIATION-01 — Execution Log (lokale Integration)",
       "category": "execution",
       "classification": "auto",
       "status": "** **SIGNED SUCCESSOR PREPARED** — 55 Original-Commits + T1 signiert; Tree identisch; PR #95 offen; Push/Nachfolge-PR na",
       "firstDate": "2026-12-02",
       "era": "auditlog-era",
-      "lastCommit": "9dc9edc 2026-12-03",
+      "lastCommit": "842c1e3 2026-12-03",
       "prs": [
         95,
         96,
@@ -6827,11 +6827,14 @@
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-12-03 · JM-GIT-COMMIT-SIGNING-02",
         "2026-12-02 · JM-PR95-RECONCILIATION-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-PRIVACY-CV-REDIS-PURGE-02.md",
