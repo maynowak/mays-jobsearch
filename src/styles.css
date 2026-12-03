@@ -12,8 +12,11 @@
   --radius: 14px;
   --shadow: 0 10px 30px rgba(92, 76, 50, 0.1);
   --green: #16a34a;
+  --green-strong: #14532d;
   --amber: #d97706;
+  --amber-strong: #78350f;
   --red: #dc2626;
+  --red-strong: #7f1d1d;
   --border-primary: #5afff0;
   --border-radius-primary: 30px;
   --main-gradient: linear-gradient(180deg, #fff 0%, #dbf5fd 55%, #dbf5fd 100%);
@@ -671,17 +674,17 @@ body {
 .profile-status-overview__row[data-state="loaded"] .profile-status-overview__icon,
 .profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__icon {
   background: color-mix(in srgb, var(--green) 18%, transparent);
-  color: var(--green);
+  color: var(--green-strong);
 }
 
 .profile-status-overview__row[data-state="consent-required"] .profile-status-overview__icon {
   background: color-mix(in srgb, var(--amber) 20%, transparent);
-  color: var(--amber);
+  color: var(--amber-strong);
 }
 
 .profile-status-overview__row[data-state="error"] .profile-status-overview__icon {
   background: color-mix(in srgb, var(--red) 16%, transparent);
-  color: var(--red);
+  color: var(--red-strong);
 }
 
 .profile-status-overview__row[data-state="loading"] .profile-status-overview__icon {
@@ -718,17 +721,17 @@ body {
 .profile-status-overview__row[data-state="loaded"] .profile-status-overview__label,
 .profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__label {
   background: color-mix(in srgb, var(--green) 16%, transparent);
-  color: var(--green);
+  color: var(--green-strong);
 }
 
 .profile-status-overview__row[data-state="consent-required"] .profile-status-overview__label {
   background: color-mix(in srgb, var(--amber) 18%, transparent);
-  color: var(--amber);
+  color: var(--amber-strong);
 }
 
 .profile-status-overview__row[data-state="error"] .profile-status-overview__label {
   background: color-mix(in srgb, var(--red) 14%, transparent);
-  color: var(--red);
+  color: var(--red-strong);
 }
 
 .profile-status-overview__row[data-state="loading"] .profile-status-overview__label {
@@ -13006,10 +13009,17 @@ body {
   margin-top: var(--space-3);
   outline: none;
   scroll-margin-top: calc(var(--navbar-height, 70px) + var(--space-3));
-  /* JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: minimaler Ausgleich, wenn
-     die sichtbare sticky Hauptnavigation den geöffneten Hilfebereich
-     überlappen würde. Der Wert wird in DashboardV2 gemessen. */
-  transform: translateY(var(--may-help-nav-offset, 0px));
+}
+
+/* JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Während die May-Hilfe offen
+   ist, scrollt die Hauptnavigation mit dem Dokument statt als sticky Ebene
+   darüber zu liegen. Das verhindert Überlagerungen ohne Layoutsprung. */
+body.may-help-open .navbar {
+  position: relative;
+}
+
+body.may-help-open .navbar-mini-menu {
+  display: none;
 }
 
 .may-help-panel:focus-visible {

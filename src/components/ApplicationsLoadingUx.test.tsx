@@ -131,6 +131,79 @@ describe("JM-UX-01 applications loading states", () => {
     await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
   });
 
+  it("keeps data visible and explains a failed refresh", async () => {
+    const list = vi
+      .fn<ApplicationRepository["list"]>()
+      .mockResolvedValueOnce({ items: [application()], nextCursor: null })
+      .mockRejectedValueOnce(new ApplicationRepositoryError("offline", "unavailable"));
+    const repository = repositoryWithList(list);
+
+    function Harness() {
+      const [refreshToken, setRefreshToken] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setRefreshToken((token) => token + 1)}>
+            Aktualisieren
+          </button>
+          <ApplicationsSection repository={repository} refreshToken={refreshToken} />
+        </>
+      );
+    }
+
+    render(
+      <LangProvider>
+        <Harness />
+      </LangProvider>
+    );
+
+    await screen.findByText("Loading UX Testrolle");
+    fireEvent.click(screen.getByRole("button", { name: "Aktualisieren" }));
+
+    expect(
+      await screen.findByText(
+        "Die Aktualisierung ist fehlgeschlagen. Bereits geladene Bewerbungen bleiben sichtbar."
+      )
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("Loading UX Testrolle").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Noch keine Bewerbungen")).not.toBeInTheDocument();
+  });
+
+  it("uses the refresh wording, not the initial error, when a confirmed empty list refresh fails", async () => {
+    const list = vi
+      .fn<ApplicationRepository["list"]>()
+      .mockResolvedValueOnce({ items: [], nextCursor: null })
+      .mockRejectedValueOnce(new ApplicationRepositoryError("offline", "unavailable"));
+    const repository = repositoryWithList(list);
+
+    function Harness() {
+      const [refreshToken, setRefreshToken] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setRefreshToken((token) => token + 1)}>
+            Aktualisieren
+          </button>
+          <ApplicationsSection repository={repository} refreshToken={refreshToken} />
+        </>
+      );
+    }
+
+    render(
+      <LangProvider>
+        <Harness />
+      </LangProvider>
+    );
+
+    await screen.findByText("Noch keine Bewerbungen");
+    fireEvent.click(screen.getByRole("button", { name: "Aktualisieren" }));
+
+    expect(
+      await screen.findByText(
+        "Die Aktualisierung ist fehlgeschlagen. Bereits geladene Bewerbungen bleiben sichtbar."
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Bewerbungen konnten nicht geladen werden")).not.toBeInTheDocument();
+  });
+
   it("does not show data from the previous owner during a repository switch", async () => {
     let resolveNext!: (page: { items: SessionApplicationV1[]; nextCursor: null }) => void;
     const previous = repositoryWithList(

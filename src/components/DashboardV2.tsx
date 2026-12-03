@@ -120,60 +120,27 @@ const DashboardV2 = ({
         // Scrollen setzen und den Bereich anschließend unterhalb der sticky
         // Hauptnavigation positionieren.
         panel.focus({ preventScroll: true });
-        panel.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+        const reducedMotion =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        panel.scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
       }, 0);
       return () => window.clearTimeout(timeout);
     }
     return undefined;
   }, [mayOpen]);
 
-  // JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Die sticky Hauptnavigation
-  // darf einen geöffneten May-Hilfe-Bereich nicht überdecken. Solange die
-  // Navigation sichtbar ist, wird nur der tatsächliche Überlappungsbetrag
-  // gemessen und der Hilfebereich minimal nach unten ausgeglichen. Die
-  // Messung nutzt den unverschobenen Ausgangspunkt, damit sie nicht gegen
-  // ihren eigenen Offset schwingt.
+  // JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Solange die May-Hilfe offen
+  // ist, nimmt die Hauptnavigation am normalen Dokumentfluss teil. Dadurch
+  // kann sie den Hilfebereich weder beim Scrollen noch beim Wiederanzeigen
+  // überdecken; nach dem Schließen gilt wieder das sticky Verhalten.
   useEffect(() => {
-    if (!mayOpen) return undefined;
-    const panel = mayPanelRef.current;
-    if (!panel) return undefined;
-    let timer = 0;
-
-    const updateOffset = () => {
-      timer = 0;
-      const navbar = document.querySelector<HTMLElement>(".navbar");
-      if (!navbar || navbar.classList.contains("scrolled")) {
-        panel.style.removeProperty("--may-help-nav-offset");
-        return;
-      }
-      const currentOffset =
-        Number.parseFloat(
-          window.getComputedStyle(panel).getPropertyValue("--may-help-nav-offset")
-        ) || 0;
-      const untransformedTop = panel.getBoundingClientRect().top - currentOffset;
-      // Während der Einblend-Transition ist getBoundingClientRect().bottom noch
-      // 0; die sichtbare Zielhöhe ist offsetHeight.
-      const navbarBottom = navbar.offsetHeight;
-      const overlap = Math.max(0, Math.ceil(navbarBottom - untransformedTop + 8));
-      panel.style.setProperty("--may-help-nav-offset", `${overlap}px`);
-    };
-
-    const schedule = () => {
-      if (timer) return;
-      // Kurz warten, bis die Navbar ihren Scroll-Zustand (sichtbar/ausgeblendet)
-      // committet hat; sonst würde der Offset mit dem alten Zustand berechnet.
-      timer = window.setTimeout(updateOffset, 50);
-    };
-
-    updateOffset();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      if (timer) window.clearTimeout(timer);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      panel.style.removeProperty("--may-help-nav-offset");
-    };
+    document.body.classList.toggle("may-help-open", mayOpen);
+    return () => document.body.classList.remove("may-help-open");
   }, [mayOpen]);
 
   const closeMay = () => {

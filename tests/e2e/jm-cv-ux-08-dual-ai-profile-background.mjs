@@ -4,6 +4,7 @@
 import { spawn } from "node:child_process";
 import { mkdir, stat } from "node:fs/promises";
 import playwright from "playwright";
+import sharp from "sharp";
 
 const port = 5238;
 const base = `http://localhost:${port}`;
@@ -105,8 +106,63 @@ async function run() {
       if (state.height !== `${viewportHeight}px`) {
         throw new Error(`${width}px: background is not viewport-oriented: ${state.height}`);
       }
+      const edgeClip =
+        width >= 1920 ? { x: 60, width: 100 } : width >= 1440 ? { x: 40, width: 80 } : null;
+      let edgeBefore = null;
+      let pixelStyle = null;
+      if (edgeClip) {
+        // Animationen/Partikel sind für den reinen Hintergrund-Pixeltest
+        // ausgeblendet; die Gesichter selbst bleiben unverändert.
+        pixelStyle = await page.addStyleTag({
+          content: "*,*::before,*::after{animation:none!important;transition:none!important}.profile-particles{display:none!important}.layout-profile-command::before,.layout-profile-command::after{opacity:1!important}",
+        });
+        const clips = {
+          left: { x: edgeClip.x, y: 100, width: edgeClip.width, height: Math.min(400, viewportHeight - 150) },
+          right: {
+            x: width - edgeClip.x - edgeClip.width,
+            y: 100,
+            width: edgeClip.width,
+            height: Math.min(400, viewportHeight - 150),
+          },
+        };
+        edgeBefore = {
+          left: await page.screenshot({ clip: clips.left }),
+          right: await page.screenshot({ clip: clips.right }),
+        };
+        edgeBefore.clips = clips;
+      }
       await page.evaluate(() => window.scrollTo(0, 400));
       await page.waitForTimeout(150);
+      let pixelStability = "skipped (narrow viewport)";
+      if (edgeBefore) {
+        const edgeAfter = {
+          left: await page.screenshot({ clip: edgeBefore.clips.left }),
+          right: await page.screenshot({ clip: edgeBefore.clips.right }),
+        };
+        const diff = async (a, b) => {
+          const ar = await sharp(a).raw().toBuffer();
+          const br = await sharp(b).raw().toBuffer();
+          let sum = 0;
+          let max = 0;
+          for (let index = 0; index < ar.length; index += 1) {
+            const delta = Math.abs(ar[index] - br[index]);
+            sum += delta;
+            if (delta > max) max = delta;
+          }
+          return { average: sum / ar.length, max };
+        };
+        const leftDiff = await diff(edgeBefore.left, edgeAfter.left);
+        const rightDiff = await diff(edgeBefore.right, edgeAfter.right);
+        // Toleranz deckt den 4-%-Gradientanteil hinter der 0.96-Opazität ab;
+        // eine echte Neuanbindung an das Dokument würde die Gesichter um
+        // hunderte Pixel verschieben und deutlich größere Abweichungen zeigen.
+        if (leftDiff.average > 2.5 || rightDiff.average > 2.5
+          || leftDiff.max > 25 || rightDiff.max > 25) {
+          throw new Error(`${width}px: face edges are not stable across scroll: ${JSON.stringify({ leftDiff, rightDiff })}`);
+        }
+        pixelStability = "PASS";
+        await pixelStyle.evaluate((element) => element.remove());
+      }
       const afterScroll = await page.evaluate(() => {
         const el = document.querySelector(".container.layout-dashboard.layout-profile-command");
         const before = el ? getComputedStyle(el, "::before") : null;
@@ -125,7 +181,7 @@ async function run() {
       await page.screenshot({ path, fullPage: true });
       const info = await stat(path);
       if (info.size <= 0) throw new Error(`${width}px: screenshot missing`);
-      results.push({ ...state, afterScroll, screenshot: path, bytes: info.size });
+      results.push({ ...state, afterScroll, pixelStability, screenshot: path, bytes: info.size });
     }
     if (pageErrors.length) throw new Error(`page errors: ${pageErrors.join(" | ")}`);
     if (consoleErrors.length) throw new Error(`console errors: ${consoleErrors.join(" | ")}`);

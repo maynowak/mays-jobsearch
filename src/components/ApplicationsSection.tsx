@@ -379,9 +379,8 @@ export default function ApplicationsSection({
   const showEmpty =
     repositoryReady && hasLoaded && !loading && !loadError && applications.length === 0;
   const showInitialLoadError =
-    repositoryReady && !loading && Boolean(loadError) && applications.length === 0;
-  const showLoadErrorBanner =
-    repositoryReady && !loading && Boolean(loadError) && applications.length > 0;
+    repositoryReady && !hasLoaded && !loading && Boolean(loadError) && applications.length === 0;
+  const showRefreshError = repositoryReady && hasLoaded && !loading && Boolean(loadError);
 
   const replace = (updated: SessionApplicationV1) => {
     const next = applicationsRef.current.map((application) =>
@@ -1164,8 +1163,8 @@ export default function ApplicationsSection({
         </div>
       )}
 
-      {showLoadErrorBanner && (
-        <div className="applications-load-error applications-load-error--banner" role="alert">
+      {showRefreshError && (
+        <div className="applications-load-error" role="alert">
           <div>
             <p>{t("applications.loading.refreshError")}</p>
             <p>{loadError}</p>
