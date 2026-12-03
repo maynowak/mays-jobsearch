@@ -1,3 +1,11 @@
+2026-12-03 · REL-2026-12-03-2.4.0 — RELEASE CANDIDATE 2.4.0 (MINOR)
+- Typ: Release-Vorbereitung auf `feature/jm-mega-ux-final-01`; Basis `main` `430f0da`; Quell-Branch-HEAD; Version 2.4.0 (MINOR); keine erneute Feature-Implementierung.
+- Inhalt: Career Intelligence Command Center (G01–G04, G08–G09), JM-UX-21 Demo-Isolation, Account/Privacy-Container-Queries, Search Results Command Center.
+- QA: Quell-Evidenz 2578/5, Build/API PASS, Background-E2E PASS, mobile-responsive 8/8; Release-Gates werden nach Version/Changelog/Index erneut geprüft.
+- Background Design Freeze: PASS; keine Bilddateien/Profil-Hintergrundregeln geändert.
+- Bericht: `docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md`; Animation `docs/reports/assets/JM-MEGA-UX-FINAL-01/intelligence-core-animation.webm`.
+- Kein Push/Merge/Tag/Deployment in der Vorbereitung; keine zusätzliche Abrechnung, keine RIS/AWS/Cognito-Mutation.
+
 2026-12-03 · JM-MEGA-UX-FINAL-01/02 — CAREER INTELLIGENCE COMMAND CENTER + DEMO LAYOUT ISOLATION
 - Typ: Orchestriertes UX-Paket G01–G04/G08–G09 plus JM-UX-21; Branch `feature/jm-mega-ux-final-01`; Basis `main` `430f0da`; Version 2.3.0 unverändert, MINOR-Release-Kandidat; kein Push/Merge/Tag/Deployment.
 - G01: bestehender linker CV-Editor-Scrollnavigator unverändert; rechter Import-/Statusnavigator um Quell- und Zusammenfassungsphase ergänzt; Viewport-Overflow begrenzt; Source-/Summary-Ziele dynamisch; keine Neuimplementierung/Entfernung.
