@@ -157,6 +157,9 @@ export default function ApplicationsSection({
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
   const [migrationOpen, setMigrationOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
   const [letterDirty, setLetterDirty] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -195,6 +198,7 @@ export default function ApplicationsSection({
   const mountedRef = useRef(true);
   const applicationsRef = useRef<SessionApplicationV1[]>([]);
   const repositoryRef = useRef(repository);
+  const loadedRepositoryRef = useRef<ApplicationRepository | null>(null);
   const onChangedRef = useRef(onChanged);
   const operationsRef = useRef<Set<AbortController>>(new Set());
   const runningRef = useRef(false);
@@ -231,18 +235,32 @@ export default function ApplicationsSection({
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
+    const repositoryChanged = loadedRepositoryRef.current !== repository;
+    if (repositoryChanged) {
+      // Owner-/Session-Wechsel: niemals die Bewerbungen des vorherigen
+      // Repositories weiteranzeigen, während das neue list() läuft.
+      loadedRepositoryRef.current = repository;
+      applicationsRef.current = [];
+      setApplications([]);
+      setSelectedId(null);
+      setHasLoaded(false);
+    }
     setLoading(true);
+    setLoadError("");
     repository
       .list({ signal: controller.signal })
       .then((page) => {
         if (!active) return;
         applicationsRef.current = page.items;
         setApplications(page.items);
+        setHasLoaded(true);
         onChangedRef.current?.(page.items);
       })
       .catch((err) => {
         if (!active || (err instanceof ApplicationRepositoryError && err.code === "aborted")) return;
-        setError(errorLabel(t, err));
+        // Erst nach bestätigtem vollständigem Abruf darf ein Empty State
+        // erscheinen; ein Ladefehler bleibt ein eigener, sichtbarer Zustand.
+        setLoadError(errorLabel(t, err));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -251,7 +269,7 @@ export default function ApplicationsSection({
       active = false;
       controller.abort();
     };
-  }, [repository, t, refreshToken]);
+  }, [repository, t, refreshToken, loadAttempt]);
 
   useEffect(() => {
     setEditing(false);
@@ -354,6 +372,16 @@ export default function ApplicationsSection({
   }, [applications, filter, sort]);
 
   const selected = applications.find((application) => application.localId === selectedId) ?? null;
+  const repositoryReady = loadedRepositoryRef.current === repository;
+  const isInitialLoading = !repositoryReady || (loading && !hasLoaded);
+  const isRefreshing = repositoryReady && loading && hasLoaded;
+  const showData = repositoryReady && hasLoaded && applications.length > 0;
+  const showEmpty =
+    repositoryReady && hasLoaded && !loading && !loadError && applications.length === 0;
+  const showInitialLoadError =
+    repositoryReady && !loading && Boolean(loadError) && applications.length === 0;
+  const showLoadErrorBanner =
+    repositoryReady && !loading && Boolean(loadError) && applications.length > 0;
 
   const replace = (updated: SessionApplicationV1) => {
     const next = applicationsRef.current.map((application) =>
@@ -1099,9 +1127,60 @@ export default function ApplicationsSection({
         <p className="applications-new__ok" role="status">{newApplicationNotice}</p>
       )}
 
-      {loading && <p role="status">{t("applications.loading")}</p>}
+      {isInitialLoading && (
+        <div className="applications-loading" role="status" aria-live="polite">
+          <p className="applications-loading__text">{t("applications.loading")}</p>
+          <div className="applications-skeleton" aria-hidden="true">
+            {[0, 1, 2].map((index) => (
+              <div className="applications-skeleton__card" key={index}>
+                <span className="applications-skeleton__line applications-skeleton__line--title" />
+                <span className="applications-skeleton__line" />
+                <span className="applications-skeleton__line applications-skeleton__line--short" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
-      {!loading && applications.length > 0 && (
+      {isRefreshing && (
+        <p className="applications-refreshing" role="status">
+          {t("applications.loading.refreshing")}
+        </p>
+      )}
+
+      {showInitialLoadError && (
+        <div className="applications-load-error" role="alert">
+          <div>
+            <h3>{t("applications.loading.errorTitle")}</h3>
+            <p>{loadError}</p>
+          </div>
+          <button
+            type="button"
+            className="letter-btn applications-load-error__retry"
+            onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+          >
+            {t("applications.loading.retry")}
+          </button>
+        </div>
+      )}
+
+      {showLoadErrorBanner && (
+        <div className="applications-load-error applications-load-error--banner" role="alert">
+          <div>
+            <p>{t("applications.loading.refreshError")}</p>
+            <p>{loadError}</p>
+          </div>
+          <button
+            type="button"
+            className="letter-btn applications-load-error__retry"
+            onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+          >
+            {t("applications.loading.retry")}
+          </button>
+        </div>
+      )}
+
+      {showData && (
         <div className="applications-cockpit">
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
             <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
@@ -1161,7 +1240,7 @@ export default function ApplicationsSection({
         </div>
       )}
 
-      {!loading && applications.length > 0 && (
+      {showData && (
         <div className="applications-quick-filters" role="group" aria-label={t("applications.cockpit.quickFilters")}>
           {QUICK_FILTERS.map(({ id, labelKey }) => (
             <button
@@ -1177,34 +1256,38 @@ export default function ApplicationsSection({
         </div>
       )}
 
-      <div className="applications-controls">
-        <label className="letter-field">
-          <span>{t("applications.filter")}</span>
-          <select value={filter} onChange={(event) => setFilter(event.target.value as ApplicationFilter)}>
-            <option value="all">{t("applications.filterAll")}</option>
-            {STATUS_ORDER.map((status) => (
-              <option key={status} value={status}>{statusLabel(t, status)}</option>
-            ))}
-            <option value="followUpOpen">{t("applications.cockpit.openFollowUps")}</option>
-            <option value="followUpOverdue">{t("applications.cockpit.overdue")}</option>
-          </select>
-        </label>
-        <label className="letter-field">
-          <span>{t("applications.sort")}</span>
-          <select value={sort} onChange={(event) => setSort(event.target.value as ApplicationSort)}>
-            <option value="newest">{t("applications.sortNewest")}</option>
-            <option value="oldest">{t("applications.sortOldest")}</option>
-            <option value="followUp">{t("applications.cockpit.sortFollowUp")}</option>
-          </select>
-        </label>
-      </div>
+      {showData && (
+        <div className="applications-controls">
+          <label className="letter-field">
+            <span>{t("applications.filter")}</span>
+            <select value={filter} onChange={(event) => setFilter(event.target.value as ApplicationFilter)}>
+              <option value="all">{t("applications.filterAll")}</option>
+              {STATUS_ORDER.map((status) => (
+                <option key={status} value={status}>{statusLabel(t, status)}</option>
+              ))}
+              <option value="followUpOpen">{t("applications.cockpit.openFollowUps")}</option>
+              <option value="followUpOverdue">{t("applications.cockpit.overdue")}</option>
+            </select>
+          </label>
+          <label className="letter-field">
+            <span>{t("applications.sort")}</span>
+            <select value={sort} onChange={(event) => setSort(event.target.value as ApplicationSort)}>
+              <option value="newest">{t("applications.sortNewest")}</option>
+              <option value="oldest">{t("applications.sortOldest")}</option>
+              <option value="followUp">{t("applications.cockpit.sortFollowUp")}</option>
+            </select>
+          </label>
+        </div>
+      )}
 
-      {!loading && applications.length === 0 ? (
+      {showEmpty && (
         <div className="applications-empty">
           <h3>{t("applications.emptyTitle")}</h3>
           <p>{t("applications.emptyText")}</p>
         </div>
-      ) : (
+      )}
+
+      {showData && (
         <div className="applications-layout">
           <ul ref={applicationsListRef} className="applications-list" aria-label={t("applications.listAria")}>
             {visible.length === 0 ? <li className="applications-empty">{t("applications.noFilterResults")}</li> : visible.map((application) => (
