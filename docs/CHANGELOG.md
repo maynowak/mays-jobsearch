@@ -1,5 +1,19 @@
 # Changelog
 
+2026-12-03 — Version 2.3.0 (Release Candidate, lokal)
+
+- **Produktions-UX (G01/#99):** Bewerbungen unterscheiden initiales Laden,
+  Refresh, bestätigten Empty State und Fehler; Statusübersicht nutzt die volle
+  Breite mit responsiven 5/3/2/1-Karten; May-Hilfe bleibt unter der Navigation;
+  der Profil-Hintergrund ist viewport-orientiert und erhält beide Gesichter.
+- **SEO (G02):** öffentliche Rechtsseiten sind indexierbar mit Self-Canonical;
+  Sitemap/robots/private Noindex-Bereiche konsolidiert; keine fehlerhaften
+  Redirects gefunden, die beabsichtigte www-Kanonisierung bleibt erhalten.
+- **Maintenance (G03/#96):** E2E-Routing-Guard, stabile Docker-/ip-quota-
+  Vorbereitung, funktionale Navbar-/CV-E2E-Verträge und konsolidierte
+  historische Consent-Dokumentation; signierte Rekonstruktion der Historie.
+- Version 2.3.0; keine Main-Merge-/Deployment-Freigabe in diesem Schritt.
+
 2026-12-03 — Production UX Acceptance (PR #99, Draft, Branch `feature/jm-production-ux-01`)
 
 - Bewerbungen: initiales Laden mit Skeleton, Refresh mit sichtbaren Daten,
