@@ -10,7 +10,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { APP_ROUTES, HOME_URL } from "./lib/seoHead";
+import { APP_ROUTES, HOME_URL, LEGAL_ROUTES } from "./lib/seoHead";
 
 interface Rewrite {
   source: string;
@@ -118,6 +118,21 @@ describe.each([...APP_ROUTES])("served private route %s", (route) => {
   });
 });
 
+describe.each([...LEGAL_ROUTES])("served public legal route %s", (route) => {
+  it("is directly reachable and indexable with a self-canonical", async () => {
+    const response = await get(route);
+    const body = await response.text();
+    const doc = parseHtml(body);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-robots-tag")).toBeNull();
+    expect(robotsContent(body)).toBe("index,follow");
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      `https://www.mays-job-matcher.app${route}`
+    );
+  });
+});
+
 describe("technical SEO files", () => {
   it("serves robots.txt with a sitemap reference and no API crawling", async () => {
     const response = await get("/robots.txt");
@@ -129,13 +144,16 @@ describe("technical SEO files", () => {
     expect(body).toContain("Disallow: /api/");
   });
 
-  it("serves a sitemap limited to the landing page", async () => {
+  it("serves a sitemap with landing and public legal pages, without private routes", async () => {
     const response = await get("/sitemap.xml");
     const body = await response.text();
 
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("xml");
     expect(body).toContain(`<loc>${HOME_URL}</loc>`);
+    for (const route of LEGAL_ROUTES) {
+      expect(body).toContain(`<loc>https://www.mays-job-matcher.app${route}</loc>`);
+    }
     for (const route of APP_ROUTES) {
       expect(body).not.toContain(`<loc>https://www.mays-job-matcher.app${route}</loc>`);
     }

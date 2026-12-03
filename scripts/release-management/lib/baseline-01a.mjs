@@ -48,7 +48,9 @@ export const BASELINE_01A = Object.freeze({
     contentHashAbbreviations: 3,
     unresolved: 2,
   }),
-});
+  "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md":
+    "Added by JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 (redirect/indexing re-audit and public legal-page canonical); registered at creation.",
+ });
 
 // Reports added by the release-management tasks themselves (explicit accounting,
 // Phase C/E). Paths absent from the repository are ignored by validation.

@@ -1,3 +1,13 @@
+2026-12-03 · JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 — REDIRECT-/INDEXING-RE-AUDIT
+- Typ: Read-only Production-Redirect-/Indexing-Audit, URL-Matrix, eine kanonische Indexierungsauszeichnung; Branch `feature/jm-seo-search-console-redirect-01`; Basis `main` `2c05a28`; separater Managed Worktree.
+- Status: **READY FOR OWNER REVIEW** — keine tatsächlich fehlerhafte Weiterleitung gefunden; keine Redirect-/DNS-/Domain-Konfiguration geändert; kein Merge/Deployment; PR #96/#99 unverändert.
+- Befund: `http→https` und non-www→www sind beabsichtigt; `http://non-www` hat eine Vercel-Plattformkette (HTTPS-Upgrade vor Domain-Redirect), keine Schleife, final 200. Alle Sitemap-URLs (www, HTTPS, Non-Slash) sind direkt 200; private Routen sind `noindex,nofollow` und nicht in der Sitemap; unbekannte Pfade 404.
+- Korrektur: `public/datenschutz/index.html` erhielt `meta robots=index,follow` + Self-Canonical (die anderen Rechtsseiten hatten dies bereits); keine Redirect-Regel geändert.
+- Search-Console-Evidenz: Property/URL-Beispiele und GSC-Zugang fehlen; dokumentiert. Empfehlung: Domain- oder www-Property, Sitemap erneut einreichen; Non-www-Property kann beabsichtigte www-Redirects nicht als indexierbare Ziele validieren.
+- Tests: fokussiert 71/71 PASS; Build PASS; `release:verify` 5/5; Vollsuite 2552 passed / 5 skipped, einzelner bekannter `CvBuilderEditorPdf`-Flake isoliert 4/4 PASS; keine Production-/Preview-Verifikation ohne Deployment.
+- AI-/Privacy-/Data-Flow: keine neuen Datenflüsse, APIs, Credentials oder Speicherorte; rein statische SEO-Metadaten.
+- Bericht: `docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md`.
+
 2026-12-03 · JM-PRODUCTION-UX-ACCEPTANCE-01 — JM-UX-01…04 (APPLICATIONS LOADING, STATUSÜBERSICHT, MAY-HILFE, PROFILE BACKGROUND)
 - Typ: Production-UX-Korrekturen, responsive visuelle QA, Regressionstests; Branch `feature/jm-production-ux-01`; Basis `main` `2c05a28`; separater Managed Worktree; PR #96 enthält keinen Produktcode und bleibt unverändert.
 - Status: **READY FOR OWNER VISUAL REVIEW** — kein Main-Merge, kein Deployment, keine AWS-/RIS-/Cognito-Mutation, keine zusätzliche Abrechnung, Version 2.2.0 unverändert.
