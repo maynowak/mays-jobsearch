@@ -15,7 +15,7 @@
 | G02 SEO | `feature/jm-seo-search-console-redirect-01` @ `cbd8a7a` | Merge `7bfc233`; redirect/index audit retained |
 | G03 Maintenance | signed `feature/jm-maintenance-integration-signed-01` @ `292f4d2` | Merge `b2faf6f`; original `a713a08` tree `bd6d009…` identical |
 
-- G03 reconstruction: 23/23 new commits signed (`G`), same trees, authors, messages and merge topology; final tree identical to original.
+- G03 reconstruction: 23/23 new commits signed (`G`), same trees, authors, messages and merge topology; final tree identical to original (`bd6d0090fa406d4c437b91678b832b5d732fdf62`).
 - Background-E2E overlap resolved: G01 `fixed`/`contain`/pixel-stability assertions plus G03 `isAppModuleRequest` route guard coexist in `tests/e2e/jm-cv-ux-08-dual-ai-profile-background.mjs`.
 - G01/G02/G03 heads are ancestors of the candidate (`merge-base --is-ancestor` verified).
 
@@ -41,7 +41,7 @@
 
 ## Klassifikation / Release Notes
 
-- Aggregate impact **MINOR** (G01 UX + G02 SEO + G03 maintenance; PR #99 PATCH, PR #96 PATCH, prior #98 MINOR).
+- Aggregate impact **MINOR** (G01 UX + G02 SEO + G03 maintenance; #99 PATCH, #96 PATCH, #98 MINOR). MINOR is inherited from the already merged #98 release line; the three candidate streams alone aggregate to PATCH.
 - Release notes: profile loading/status/May-help/background, maintenance stability, SEO canonical hardening.
 - No intended breaking changes; no RIS/AWS/Cognito mutation.
 
@@ -50,5 +50,9 @@
 - Independent RC review found one HIGH before this report: mandatory candidate report/auditlog entry missing. This report and the matching auditlog entry close H-1.
 - Lower findings addressed: duplicate changelog H1 removed; SEO wording corrected; release notes retain candidate trace.
 - Remaining owner gates: PR #99 visual acceptance; G02 push/report decision; PR96/#96 replacement; PR closings/issues; final release execution/tag/deploy only after explicit approval.
+
+## Candidate Commit Range
+
+- `2c05a28..8a06072` (G01/G02/G03 merges, version preparation, RC report/remediation/index). Full commit list: `git log --reverse 2c05a28..HEAD`.
 
 **STOP — 2.3.0 RELEASE CANDIDATE READY FOR OWNER REVIEW.**

@@ -1,7 +1,7 @@
 2026-12-03 · REL-2026-12-03 — RELEASE CANDIDATE 2.3.0 (G01/G02/G03)
 - Typ: Konsolidierter Release Candidate, signierte Integration, Version-/Changelog-/Release-Notes-/Index-Vorbereitung; Branch `feature/jm-release-candidate-2.3.0`; Basis `main` `2c05a28`.
 - Status: **RELEASE CANDIDATE READY FOR OWNER REVIEW** — kein Push, kein Main-Merge, kein Tag, kein Production-Deployment, keine Release-Ausführung.
-- Integration: G01, G02 und der signierte G03-Successor (Original-Tree `bd6d009…` identisch; 23/23 G); Merge- und Versionscommits sind im RC-Report dokumentiert.
+- Integration: G01, G02 und der signierte G03-Successor (Original-Tree `bd6d0090fa406d4c437b91678b832b5d732fdf62` identisch; 23/23 G); Merge-/Versions-/Remediation-Commits und Range `2c05a28..8a06072` sind im RC-Report dokumentiert.
 - Version: 2.3.0 MINOR in `package.json`/beiden Lockfeldern; CHANGELOG-Eintrag und `release-notes/2.3.0.md`; `RELEASES.json` bleibt bis zur separaten Release-Ausführung absent.
 - QA: Build PASS; API `node --check` PASS; Vollsuite **2571/5**; Background-E2E (fixed/contain/Pixel) PASS; Applications-Responsive-E2E PASS; Profile-Loading-E2E PASS; `release:verify` **5/5**; 47/47 Candidate-Commits `G`.
 - Konflikte: Auditlog/CHANGELOG/REPORT_INDEX/Baseline unioniert; Background-E2E mit G03-Routing-Guard zusammengeführt; keine Feature-/Inhaltslöschung.
