@@ -103,6 +103,7 @@ describe("application shell (app.html)", () => {
 describe("public legal static pages", () => {
   it.each([...LEGAL_ROUTES])("makes %s indexable with a self-canonical", (route) => {
     const doc = parse(readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8"));
+    expect(content(doc, 'meta[name="description"]')).toBeTruthy();
     expect(content(doc, 'meta[name="robots"]')).toBe("index,follow");
     expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
       `https://www.mays-job-matcher.app${route}`

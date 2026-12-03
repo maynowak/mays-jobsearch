@@ -6,7 +6,7 @@
 - **Production:** `https://www.mays-job-matcher.app`
 - **Kein Merge/Deployment; PR #96 und UX-PR #99 unverändert.**
 
-> **Historische Abgrenzung:** Die Reports `18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md` und `18-04-…-REPORT.md` (Stand `c63911f`, 27.11.2026) sind **historisch und durch diesen Report superseded**. Ihre Aussagen zu `/datenschutz/` = 404, `trailingSlash:false`, pauschaler `noindex`-Blockade der Rechtsseiten und der Route `datenschutzprinziepien` treffen auf den aktuellen Stand nicht mehr zu.
+> **Historische Abgrenzung:** Die Reports `18-03-JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01-EXECUTION_LOG.md` und `18-04-…-REPORT.md` (Stand `c63911f`, 27.11.2026) sind **historisch und für den aktuellen Stand nicht mehr maßgeblich**. Ihre Aussagen zu `/datenschutz/` = 404, `trailingSlash:false`, pauschaler `noindex`-Blockade der Rechtsseiten und der Route `datenschutzprinziepien` treffen auf den aktuellen Stand nicht mehr zu.
 
 ## 1. Search-Console-Evidenz
 
@@ -58,7 +58,7 @@ Interne Links verwenden ausschließlich die kanonischen Non-Slash-Pfade; es wurd
 
 **DE/EN:** Die Sprachumschaltung ist rein clientseitig (`mj-lang`, React-i18n); es existieren keine separaten EN-URLs, keine `/en/`-Pfade und keine hreflang-Ziele. Die vier öffentlichen URLs sind sprachneutral kanonisch.
 
-**Legacy-/Roh-Mirrors:** `https://www.mays-job-matcher.app/legal/datenschutz.html` und `/legal/datenschutz.md` liefern 200 ohne Canonical/`noindex`; sie sind nicht in der Sitemap. Sie sind als Roh-/Legacy-Assets dokumentiert, nicht als kanonische öffentliche Ziele. Eine `noindex`-Auszeichnung wäre eine separate Aufräum-Entscheidung; in diesem Auftrag nicht geändert.
+**Legacy-/Roh-Mirrors:** `https://www.mays-job-matcher.app/legal/datenschutz.html`, `/legal/datenschutz.md`, `/legal/prinzipien.md` und `/legal/impressum/` liefern 200 ohne Canonical/`noindex`; sie sind nicht in der Sitemap. Sie sind als Roh-/Legacy-Assets dokumentiert, nicht als kanonische öffentliche Ziele. Eine `noindex`-Auszeichnung wäre eine separate Aufräum-Entscheidung; in diesem Auftrag nicht geändert.
 
 ## 4. Geschützte Bereiche
 
@@ -93,7 +93,7 @@ Unbekannte Pfade (`/foobar`, `/xxx`, `/searchxyz`, `/.well-known`) liefern echte
 
 ## 7. Identity / Status
 
-- Production-Main: `2c05a28`; die aktuelle öffentliche Startseite wurde am 2026-12-03 mit Footer-/Build-Bezug geprüft. Eine erneute Deployment-Identitätsmessung ist nicht Teil dieses Branch-Audits.
+- Production-Main: `2c05a28`; Footer beider Production-Domains am 2026-12-03: `Version 2.2.0 · production · main · 2c05a28` (HTTP 200).
 - Branch-Report-Index wird nach dem finalen Commit regeneriert und mit `release:verify` geprüft.
 
 ## 8. Search-Console-Empfehlung
