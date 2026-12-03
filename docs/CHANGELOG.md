@@ -7,8 +7,8 @@
   Breite mit responsiven 5/3/2/1-Karten; May-Hilfe bleibt unter der Navigation;
   der Profil-Hintergrund ist viewport-orientiert und erhält beide Gesichter.
 - **SEO (G02):** öffentliche Rechtsseiten sind indexierbar mit Self-Canonical;
-  Sitemap/robots/private Noindex-Bereiche konsolidiert; keine fehlerhaften
-  Redirects gefunden, die beabsichtigte www-Kanonisierung bleibt erhalten.
+  Sitemap/robots/private Noindex-Bereiche geprüft; keine fehlerhaften Redirects
+  gefunden, die beabsichtigte www-Kanonisierung bleibt erhalten.
 - **Maintenance (G03/#96):** E2E-Routing-Guard, stabile Docker-/ip-quota-
   Vorbereitung, funktionale Navbar-/CV-E2E-Verträge und konsolidierte
   historische Consent-Dokumentation; signierte Rekonstruktion der Historie.
@@ -49,8 +49,6 @@
   TypeScript + Production-Build, E2E-Batterie Chromium + Firefox grün.
 - **Status: Draft — Release approval pending (siehe PR #95, Report
   `docs/reports/JM-RELEASE-CONSOLIDATION-01.md`).**
-
-# Changelog
 
 2026-12-01 — PR #96 G05-B Maintenance Increment (Draft, Branch `feature/jm-maintenance-01`)
 

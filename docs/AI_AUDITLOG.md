@@ -1,3 +1,14 @@
+2026-12-03 · REL-2026-12-03 — RELEASE CANDIDATE 2.3.0 (G01/G02/G03)
+- Typ: Konsolidierter Release Candidate, signierte Integration, Version-/Changelog-/Release-Notes-/Index-Vorbereitung; Branch `feature/jm-release-candidate-2.3.0`; Basis `main` `2c05a28`.
+- Status: **RELEASE CANDIDATE READY FOR OWNER REVIEW** — kein Push, kein Main-Merge, kein Tag, kein Production-Deployment, keine Release-Ausführung.
+- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `b2faf6f`.
+- Version: 2.3.0 MINOR in `package.json`/beiden Lockfeldern; CHANGELOG-Eintrag und `release-notes/2.3.0.md`; `RELEASES.json` bleibt bis zur separaten Release-Ausführung absent.
+- QA: Build PASS; API `node --check` PASS; Vollsuite **2571/5**; Background-E2E (fixed/contain/Pixel) PASS; Applications-Responsive-E2E PASS; Profile-Loading-E2E PASS; `release:verify` **5/5**; 47/47 Candidate-Commits `G`.
+- Konflikte: Auditlog/CHANGELOG/REPORT_INDEX/Baseline unioniert; Background-E2E mit G03-Routing-Guard zusammengeführt; keine Feature-/Inhaltslöschung.
+- AI-/Privacy-/Data-Flow: keine neuen Datenflüsse/APIs/Credentials; RIS/AWS/Cognito unverändert.
+- Review: unabhängiges RC-Review; H-1 (fehlender Release-Candidate-Report/Auditlog) mit diesem Eintrag geschlossen; keine verbleibenden HIGH/CRITICAL nach Remediation.
+- Bericht: `docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md`.
+
 2026-12-03 · JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 — REDIRECT-/INDEXING-RE-AUDIT
 - Typ: Read-only Production-Redirect-/Indexing-Audit, URL-Matrix, eine kanonische Indexierungsauszeichnung; Branch `feature/jm-seo-search-console-redirect-01`; Basis `main` `2c05a28`; separater Managed Worktree.
 - Status: **READY FOR OWNER REVIEW** — keine tatsächlich fehlerhafte Weiterleitung gefunden; keine Redirect-/DNS-/Domain-Konfiguration geändert; kein Merge/Deployment; PR #96/#99 unverändert.

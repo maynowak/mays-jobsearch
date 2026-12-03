@@ -50,6 +50,8 @@ export const BASELINE_01A = Object.freeze({
   }),
   "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md":
     "Added by JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 (redirect/indexing re-audit and public legal-page canonical); registered at creation.",
+   "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md":
+    "Added by REL-2026-12-03 (2.3.0 release candidate); registered at creation.",
  });
 
 // Reports added by the release-management tasks themselves (explicit accounting,
