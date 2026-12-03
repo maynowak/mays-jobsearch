@@ -1,11 +1,31 @@
 # JM-PR95-RECONCILIATION-01 — Execution Log (lokale Integration)
 
 - **Datum:** 2026-12-02
-- **Branch:** `feature/agent-pr95-reconcile-01` (Workspace-Manager-Worktree)
+- **Branch:** `feature/jm-pr95-signed-01` (signierter Nachfolger)
 - **Basis:** `main` `8c0577944959faa64168551ad4d4e8912a9f2978`
 - **PR #95 Head:** `d206ca23066fb3bc32abda7914920e1f85d9f42b`
-- **Commits:** M1 `792c06f` (Merge), R1 `ad54095` (Accounting/Index), A1 `2ccf486` (Auditlog/Execution-Log/exakte Assets), A2 `5b7c6a3` (Index-Fixed-Point)
-- **Status:** **READY FOR OWNER REVIEW** — lokal, kein Push, kein Main-Merge, kein Deployment.
+- **Commits:** Original M1 `792c06f`, R1 `ad54095`, A1 `2ccf486`, A2 `5b7c6a3`; signiert M1 `b548407`, R1 `252ee8f`, A1 `69087d5`, A2 `233b599`, A3 `747e28c`, A4 `b7229df`, A5 `1019312`, T1 `4115151`.
+- **Status:** **SIGNED SUCCESSOR PREPARED** — 55 Original-Commits + T1 signiert; Tree identisch; PR #95 offen; Push/Nachfolge-PR nach QA/Review.
+
+## 0. Signed History Rebuild (JM-GIT-COMMIT-SIGNING-02)
+
+- **55 Original-Commits + T1**, alle mit `%G? = G`; keine inhaltliche Änderung außer der T1-Tree-Korrektur (duplizierter E2E-Bypass entfernt).
+- **Tree-Gleichheit:** `git diff --stat 3123e2a HEAD` = leer.
+- **Autoren/Nachrichten:** erhalten; Mapping nach Autor+Subject 55/55.
+- **Mapping der Integrations-Commits:**
+
+| Alt | Neu |
+|---|---|
+| `792c06f` (M1) | `b548407` |
+| `ad54095` (R1) | `252ee8f` |
+| `2ccf486` (A1) | `69087d5` |
+| `5b7c6a3` (A2) | `233b599` |
+| `e0b5d57` (A3) | `747e28c` |
+| `3022a16` (A4) | `b7229df` |
+| `3123e2a` (A5) | `1019312` |
+| — | `4115151` (T1) |
+
+Vollständiges OLD→NEW-Mapping: `state/evidence/JM-GIT-COMMIT-SIGNING-02/old-new-sha-map.tsv`. Die alten SHAs bleiben als historische Evidenz erhalten.
 
 ## 1. Auftrag
 
