@@ -133,6 +133,7 @@ export default function AccountSection({
       </div>
       <p className="field-hint">{t("account.intro")}</p>
 
+      <div className="account-section__overview">
       <dl className="account-section__details">
         <div>
           <dt>{t("account.info.email")}</dt>
@@ -147,6 +148,36 @@ export default function AccountSection({
           <dd>{user.sub || "-"}</dd>
         </div>
       </dl>
+      <div className="account-section__actions account-section__actions--overview">
+        <Button
+          variant="ghost"
+          className="account-section__action"
+          aria-expanded={showPasswordChange}
+          aria-controls="account-password-change"
+          onClick={() => exclusiveToggle(showPasswordChange, setShowPasswordChange)}
+        >
+          {t("account.action.passwordChange")}
+        </Button>
+        <Button
+          variant="ghost"
+          className="account-section__action"
+          aria-expanded={showPasswordReset}
+          aria-controls="account-password-reset"
+          onClick={() => exclusiveToggle(showPasswordReset, setShowPasswordReset)}
+        >
+          {t("account.action.passwordReset")}
+        </Button>
+        <Button
+          variant="ghost"
+          className="account-section__action"
+          aria-expanded={showEmailChange}
+          aria-controls="account-email-change"
+          onClick={() => exclusiveToggle(showEmailChange, setShowEmailChange)}
+        >
+          {t("account.action.emailChange")}
+        </Button>
+      </div>
+      </div>
 
       {/* JM-22: Datenschutz- und Einwilligungsverwaltung — Zusammenfassung
           aus den vorhandenen Statuswerten, Verwaltung erfolgt im Bereich
@@ -186,35 +217,6 @@ export default function AccountSection({
         </div>
       </section>
 
-      <div className="account-section__actions">
-        <Button
-          variant="ghost"
-          className="account-section__action"
-          aria-expanded={showPasswordChange}
-          aria-controls="account-password-change"
-          onClick={() => exclusiveToggle(showPasswordChange, setShowPasswordChange)}
-        >
-          {t("account.action.passwordChange")}
-        </Button>
-        <Button
-          variant="ghost"
-          className="account-section__action"
-          aria-expanded={showPasswordReset}
-          aria-controls="account-password-reset"
-          onClick={() => exclusiveToggle(showPasswordReset, setShowPasswordReset)}
-        >
-          {t("account.action.passwordReset")}
-        </Button>
-        <Button
-          variant="ghost"
-          className="account-section__action"
-          aria-expanded={showEmailChange}
-          aria-controls="account-email-change"
-          onClick={() => exclusiveToggle(showEmailChange, setShowEmailChange)}
-        >
-          {t("account.action.emailChange")}
-        </Button>
-      </div>
 
       {showPasswordChange && (
         <div id="account-password-change">
