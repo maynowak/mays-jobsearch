@@ -1,5 +1,21 @@
 # Changelog
 
+2026-12-03 — Version 2.4.0 (Career Intelligence Command Center, Release Candidate)
+
+- **Search Command Center:** Results grid/list toggle, compact count/sort toolbar,
+  sticky filter column, controlled result display and retained MatchRadar/job actions.
+- **Career Intelligence:** State-driven core and data flow for profile → analysis →
+  AI → matching → jobs, with truthful idle/searching/matching/jobs-found/complete/error
+  states, no extra API calls, reduced-motion and offscreen animation pause.
+- **CV command center:** Wider editor/preview workspace, sticky preview and footer;
+  left editor navigator preserved; import/status navigator covers source, preview and
+  summary/adoption phases.
+- **Account & Privacy:** Card-width responsive account overview and consent cards;
+  consent semantics, export and erasure gates unchanged.
+- **Demo isolation:** Fixed floating demo control no longer acts as a flex item;
+  profile dashboard remains centered and demo controls retain minimize/exit/isolation.
+- Version 2.4.0 (MINOR); no Main merge, tag or deployment in this step.
+
 2026-12-03 — Version 2.3.0 (Release Candidate, PR #100)
 
 - **Produktions-UX (G01/#99):** Bewerbungen unterscheiden initiales Laden,
