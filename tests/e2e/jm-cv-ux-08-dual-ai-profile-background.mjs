@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { mkdir, stat } from "node:fs/promises";
 import playwright from "playwright";
 import sharp from "sharp";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const port = 5238;
 const base = `http://localhost:${port}`;
@@ -58,8 +59,8 @@ async function run() {
     });
     await page.route("**/api/**", (route) => {
       const path = new URL(route.request().url()).pathname;
-      // `/api/_lib/*` is a static app-module import; intercepting it blanks the page.
-      if (path.startsWith("/api/_lib/")) return route.continue();
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
       if (path === "/api/models") {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
       }

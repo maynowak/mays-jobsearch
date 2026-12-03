@@ -93,8 +93,29 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by PR #95 / G05-A (consolidated integration report); registered during JM-PR95 integration.",
   "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md":
     "Added by JM-PR95-RECONCILIATION-01 (local integration execution log); registered at creation.",
+<<<<<<< HEAD
   "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md":
     "Added by JM-PRODUCTION-UX-ACCEPTANCE-01 (JM-UX-01…04 production UX corrections); registered at creation.",
+=======
+  "docs/reports/JM-MAINTENANCE-01.md":
+    "Added by PR #96 (G05-B maintenance increment); registered during G03 integration.",
+  "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md":
+    "Added by PR #96 (deployment batching); registered during G03 integration.",
+  "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md":
+    "Added by PR #96 (push preflight); registered during G03 integration.",
+  "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md":
+    "Added by PR #96 (controlled reconciliation); registered during G03 integration.",
+  "docs/reports/JM-RIS-CONSENT-UX-02.md":
+    "Added by PR #96 (historical consent documentation); registered during G03 integration.",
+  "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md":
+    "Added by PR #96 (cross-repo consent final evidence); registered during G03 integration.",
+  "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md":
+    "Added by PR #96 (cross-repo live E2E evidence); registered during G03 integration.",
+  "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md":
+    "Added by PR #96 (consent recovery evidence); registered during G03 integration.",
+  "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md":
+    "Added by PR #96 (consent recovery evidence); registered during G03 integration.",
+>>>>>>> 292f4d21cafabbe6b4e8e32ab41f98237f650ef5
 });
 
 // New evidence assets added by PR #95 / G05-A. Exact paths only: this keeps

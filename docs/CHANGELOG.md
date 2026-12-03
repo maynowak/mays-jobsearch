@@ -36,6 +36,30 @@
 - **Status: Draft — Release approval pending (siehe PR #95, Report
   `docs/reports/JM-RELEASE-CONSOLIDATION-01.md`).**
 
+# Changelog
+
+2026-12-01 — PR #96 G05-B Maintenance Increment (Draft, Branch `feature/jm-maintenance-01`)
+
+- Wartungspaket **ohne Produktcodeänderung** (nur `tests/` + `docs/`,
+  Version unverändert 2.2.0):
+  - **JM-41 E2E-Routing**: gemeinsamer Test-Helper + Guards für die 37
+    verbleibenden Suiten (App-Modul `/api/_lib/` wird vom API-Mock nicht mehr
+    abgefangen); 6 Sekundärdefekte als Testdefekte behoben.
+  - **JM-43 Teststabilität**: ip-quota-parallel-Setup (Image-Vorbereitung,
+    lautes Readiness, Env-Isolation, kollisionsfester Containername, alle
+    docker-CLI-Aufrufe hart begrenzt) — serielle und parallele Vollsuite grün.
+  - **JM-45 Navbar-E2E**: veraltete `relative`-Erwartung durch funktionale
+    Vertrags-Assertions ersetzt (GRÜN im #95-Kompat-Baum).
+  - **JM-46 CV-Workflow**: veraltete Testlabels aktualisiert (kein
+    Produktfehler).
+  - **JM-42**: WebKit-Umgebungsblocker mit reproduzierbarem Installationsweg
+    dokumentiert (ENVIRONMENT_BLOCKER).
+  - **JM-31–34**: historische Consent-Dokumentations-PRs #29/#32/#34/#35
+    bewertet (CONSOLIDATE/SUPERSEDED) und als unveränderte Originale
+    konsolidiert.
+- **Status: Draft — Release approval pending (siehe PR #96, Report
+  `docs/reports/JM-MAINTENANCE-01.md`).**
+
 2026-11-29 — Mobiler CV-PDF-Upload repariert (PR #85, Merge `73c5f3b`)
 
 - Android Chrome und iOS Safari melden für PDFs teils `application/octet-stream`

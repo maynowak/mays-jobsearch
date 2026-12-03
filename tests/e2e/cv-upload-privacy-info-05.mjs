@@ -9,6 +9,7 @@ import { mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -52,6 +53,8 @@ async function runWidth(browser, width) {
     if (message.type() === "error") errors.push(message.text());
   });
   await page.route("**/api/**", (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const path = new URL(route.request().url()).pathname;
     if (path === "/api/models") {
       return route.fulfill({

@@ -6,6 +6,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -83,6 +84,8 @@ async function preparePage(browser, viewport, authenticated) {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   await page.route("**/api/**", (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const path = new URL(route.request().url()).pathname;
     apiCalls.push(path);
     if (path === "/api/models") {
@@ -107,8 +110,8 @@ async function runBuilder(browser, width) {
   await page.getByRole("heading", { name: "Strukturierter Lebenslauf-Editor" }).waitFor();
   await page.locator("summary").filter({ hasText: "Persönliche Angaben" }).click();
   await page.locator(".cv-builder-modal").getByLabel("Vollständiger Name").fill("E2E Workflow");
-  await page.getByRole("button", { name: "Lebenslauf speichern" }).click();
-  await page.getByText("Dein Lebenslauf wurde in dieser Sitzung gespeichert.").first().waitFor();
+  await page.getByRole("button", { name: "Entwurf übernehmen" }).click();
+  await page.getByText("Dein Entwurf wurde für diese Sitzung übernommen.").first().waitFor();
   await assertNoOverflow(page, `builder-${width}`);
   await page.locator(".cv-builder-save-success").scrollIntoViewIfNeeded();
   await page.screenshot({ path: resolve(evidenceDir, `builder-saved-${width}.png`) });
@@ -118,7 +121,7 @@ async function runBuilder(browser, width) {
   if (!(await page.getByRole("button", { name: "Weiter bearbeiten" }).isVisible())) {
     throw new Error("continue action missing");
   }
-  if (!(await page.getByRole("button", { name: "Als PDF herunterladen" }).first().isVisible())) {
+  if (!(await page.getByRole("button", { name: "PDF herunterladen" }).first().isVisible())) {
     throw new Error("PDF completion action missing");
   }
   await page.getByRole("button", { name: "Zur Lebenslaufübersicht" }).click();
@@ -143,7 +146,7 @@ async function runUnsaved(browser) {
   await page.getByRole("button", { name: "Schließen", exact: true }).click();
   await page.getByRole("heading", { name: "Ungespeicherte Änderungen" }).waitFor();
   await page.screenshot({ path: resolve(evidenceDir, "builder-unsaved-390.png") });
-  for (const name of ["Speichern und schließen", "Verwerfen und schließen", "Weiter bearbeiten"]) {
+  for (const name of ["Übernehmen und schließen", "Verwerfen und schließen", "Weiter bearbeiten"]) {
     if (!(await page.getByRole("button", { name }).isVisible())) throw new Error(`missing ${name}`);
   }
   await page.getByRole("button", { name: "Weiter bearbeiten" }).click();
