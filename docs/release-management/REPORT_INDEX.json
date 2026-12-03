@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 999,
     "orphanedAssets": 870,
-    "bytes": 209812098
+    "bytes": 209812980
   },
   "reconciliation": {
     "auditlog": {
@@ -401,7 +401,7 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 704,
+      "tokens": 705,
       "verified": true,
       "numericRunOrDeploymentIds": 35,
       "uuidFragments": 21,
@@ -3656,7 +3656,7 @@
       "status": "`G03 — READY FOR REVIEW WITH DOCUMENTED DEPENDENCIES`**",
       "firstDate": "2026-11-30",
       "era": "auditlog-era",
-      "lastCommit": "971830e 2026-11-30",
+      "lastCommit": "3464cfd 2026-12-03",
       "prs": [
         92,
         1,
@@ -4695,7 +4695,7 @@
       "status": "`JM-CONSENT-MOBILE-UX-01 — READY FOR VISUAL REVIEW`**",
       "firstDate": "2026-11-30",
       "era": "auditlog-era",
-      "lastCommit": "96e5c8d 2026-11-30",
+      "lastCommit": "33ab67a 2026-12-03",
       "prs": [
         90,
         91,
@@ -5774,7 +5774,7 @@
       "status": "`JM-CV-MOBILE-UPLOAD-02 — READY FOR MOBILE DEVICE QA`**",
       "firstDate": "2026-11-30",
       "era": "auditlog-era",
-      "lastCommit": "417ca27 2026-11-30",
+      "lastCommit": "f370cac 2026-12-03",
       "prs": [
         89,
         85
@@ -6768,7 +6768,7 @@
       "status": "`G04 — READY FOR VISUAL AND DEVICE REVIEW`**",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "1a80250 2026-12-01",
+      "lastCommit": "063ba6d 2026-12-03",
       "prs": [
         1,
         71,
@@ -6811,15 +6811,15 @@
     },
     {
       "path": "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
-      "bytes": 5190,
-      "contentHash": "4a270bc76503b968",
+      "bytes": 6072,
+      "contentHash": "3fdb0bd2bd701a38",
       "title": "JM-PR95-RECONCILIATION-01 — Execution Log (lokale Integration)",
       "category": "execution",
       "classification": "auto",
-      "status": "** **READY FOR OWNER REVIEW** — lokal, kein Push, kein Main-Merge, kein Deployment.",
+      "status": "** **SIGNED SUCCESSOR PREPARED** — 55 Original-Commits + T1 signiert; Tree identisch; PR #95 offen; Push/Nachfolge-PR na",
       "firstDate": "2026-12-02",
       "era": "auditlog-era",
-      "lastCommit": "e0b5d57 2026-12-02",
+      "lastCommit": "9dc9edc 2026-12-03",
       "prs": [
         95,
         96,
@@ -6831,7 +6831,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-PRIVACY-CV-REDIS-PURGE-02.md",
@@ -7283,7 +7285,7 @@
       "status": "`JM-PROFILE-LOADING-UX-01 — READY FOR VISUAL REVIEW`**",
       "firstDate": "2026-11-30",
       "era": "auditlog-era",
-      "lastCommit": "5fed573 2026-11-30",
+      "lastCommit": "64242dc 2026-12-03",
       "prs": [
         90,
         1,
@@ -7687,7 +7689,7 @@
       "status": "** `G05-A — READY FOR CONSOLIDATED VISUAL AND DEVICE ACCEPTANCE`",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "d206ca2 2026-12-01",
+      "lastCommit": "4a2b509 2026-12-03",
       "prs": [
         88,
         95,
