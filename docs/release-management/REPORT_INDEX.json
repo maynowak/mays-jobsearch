@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1677,
-    "topLevelReports": 643,
+    "reportFilesTotal": 1690,
+    "topLevelReports": 644,
     "nestedReports": 1,
-    "assets": 1033,
+    "assets": 1045,
     "orphanedAssets": 870,
-    "bytes": 213421066
+    "bytes": 214779422
   },
   "reconciliation": {
     "auditlog": {
       "entries": 282,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-03",
-      "reportRefs": 322,
+      "reportRefs": 323,
       "prs": [
         1,
         2,
@@ -411,7 +411,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 725,
+      "tokens": 726,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -474,7 +474,8 @@
       "unresolved": 2
     },
     "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md": "Added by JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 (redirect/indexing re-audit and public legal-page canonical); registered at creation.",
-    "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03 (2.3.0 release candidate); registered at creation."
+    "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03 (2.3.0 release candidate); registered at creation.",
+    "docs/reports/JM-MEGA-UX-FINAL-01.md": "Added by JM-MEGA-UX-FINAL-01/02 (Career Intelligence Command Center and demo layout isolation); registered at creation."
   },
   "validation": {
     "status": "pass",
@@ -531,9 +532,9 @@
     ]
   },
   "linkCheck": {
-    "files": 732,
-    "links": 266,
-    "localLinks": 137,
+    "files": 733,
+    "links": 278,
+    "localLinks": 149,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -6857,6 +6858,26 @@
       ],
       "assetRefCount": 3,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MEGA-UX-FINAL-01.md",
+      "bytes": 5800,
+      "contentHash": "eab4feaaa7e91b0d",
+      "title": "JM-MEGA-ORCHESTRA-UX-FINAL-01/02 — UX Command Center",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** READY FOR OWNER REVIEW",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "5186207 2026-12-03",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-03 · JM-MEGA-UX-FINAL-01/02"
+      ],
+      "assetRefCount": 13,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
@@ -16787,6 +16808,66 @@
     {
       "path": "docs/reports/assets/JM-MARKETING-02B/de-390-final-cta.png",
       "bytes": 92216,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/account-1280.webp",
+      "bytes": 134588,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/account-390.webp",
+      "bytes": 48024,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/cv-editor-1280.webp",
+      "bytes": 72446,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/cv-editor-390.webp",
+      "bytes": 27372,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/cv-import-panel-1280.webp",
+      "bytes": 63466,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/demo-banner-1440.webp",
+      "bytes": 190766,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/demo-banner-390.webp",
+      "bytes": 46056,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/demo-banner-before-1440.webp",
+      "bytes": 190442,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/search-idle-1440.webp",
+      "bytes": 132168,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/search-idle-390.webp",
+      "bytes": 73758,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/search-results-1440.webp",
+      "bytes": 223378,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/search-results-390.webp",
+      "bytes": 150092,
       "referenced": true
     },
     {
