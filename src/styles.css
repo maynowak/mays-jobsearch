@@ -17700,8 +17700,7 @@ body:has(.mobile-overlay) .back-to-top {
 
 /* G01: the right import/status navigator must stay within the viewport for
    long section/candidate lists. The left CV editor navigator is not changed. */
-.cv-import-radar .match-radar__panel,
-.cv-editor-radar .match-radar__panel {
+.cv-import-radar .match-radar__panel {
   max-height: min(70dvh, 560px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -17775,11 +17774,6 @@ body:has(.mobile-overlay) .back-to-top {
     position: sticky;
     top: calc(var(--navbar-height, 74px) + 16px);
     align-self: start;
-    max-height: calc(100dvh - var(--navbar-height, 74px) - 32px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding-right: 4px;
   }
 }
 
@@ -17859,7 +17853,7 @@ body:has(.mobile-overlay) .back-to-top {
 
 .intelligence-core__ring {
   fill: none;
-  stroke: url(#intelCoreRing);
+  stroke: #22d3ee;
   stroke-width: 1.1;
   opacity: 0.7;
   transform-origin: 120px 120px;
@@ -18060,5 +18054,103 @@ body:has(.mobile-overlay) .back-to-top {
   .intelligence-core__ring,
   .intelligence-flow__node {
     animation: none !important;
+  }
+}
+
+/* Sticky requires a non-scrolling ancestor; overflow:clip preserves the visual
+   clipping of the search world without creating a scroll container. */
+.search-world { overflow: clip; }
+.cv-workspace-page .cv-builder-fullpage__box { overflow: clip; }
+
+@media (max-width: 1100px) {
+  .intelligence-flow ol {
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .intelligence-flow li {
+    flex: 0 0 auto;
+    min-width: 88px;
+    white-space: normal;
+  }
+
+  .intelligence-flow li + li::before {
+    flex: 0 0 12px;
+    min-width: 12px;
+    margin-inline: 3px;
+  }
+}
+
+/* JM-UX-21 — Demo layout isolation.
+   The profile main is a flex container; a flow-level demo banner was a flex
+   item and pushed the centered profile dashboard to the right. The banner is
+   now a fixed, compact floating control and cannot affect document layout. */
+.demo-banner {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  right: auto;
+  top: auto;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: fit-content;
+  max-width: min(34rem, calc(100vw - 24px));
+  margin: 0;
+  z-index: 60;
+}
+
+.demo-banner__text {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .demo-banner {
+    width: calc(100vw - 24px);
+    max-width: 34rem;
+  }
+}
+
+/* JM-UX-21 / G03: settings cards use the full main column; the account layout
+   responds to its own card width instead of the viewport, so narrow dashboard
+   columns never squeeze the details/actions into unreadable cells. */
+.layout-profile-command .dashboard-v2__main > .account-section,
+.layout-profile-command .dashboard-v2__main > .storage-consent {
+  grid-column: 1 / -1;
+}
+
+.account-section {
+  container-type: inline-size;
+}
+
+.account-section__overview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.account-section__actions--overview > button {
+  min-width: 0;
+}
+
+.account-section__privacy-list {
+  grid-template-columns: 1fr;
+}
+
+@container (min-width: 700px) {
+  .account-section__overview {
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  }
+
+  .account-section__privacy-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .account-section__privacy-row {
+    display: grid;
+    align-content: space-between;
+    gap: 10px;
+    min-height: 86px;
+  }
+}
+
+@media (max-width: 700px) {
+  .account-section__overview {
+    grid-template-columns: 1fr;
   }
 }

@@ -179,6 +179,28 @@ export default function AccountSection({
       </div>
       </div>
 
+      {showPasswordChange && (
+        <div id="account-password-change">
+          <PasswordChangeForm onCancel={() => setShowPasswordChange(false)} />
+        </div>
+      )}
+
+      {showPasswordReset && (
+        <PasswordResetForm
+          onCancel={() => {
+            setShowPasswordReset(false);
+          }}
+        />
+      )}
+
+      {showEmailChange && (
+        <EmailChangeForm
+          onCancel={() => {
+            setShowEmailChange(false);
+          }}
+        />
+      )}
+
       {/* JM-22: Datenschutz- und Einwilligungsverwaltung — Zusammenfassung
           aus den vorhandenen Statuswerten, Verwaltung erfolgt im Bereich
           direkt unterhalb (keine zweite Abfrage, keine Duplikate). */}
@@ -217,28 +239,6 @@ export default function AccountSection({
         </div>
       </section>
 
-
-      {showPasswordChange && (
-        <div id="account-password-change">
-          <PasswordChangeForm onCancel={() => setShowPasswordChange(false)} />
-        </div>
-      )}
-
-      {showPasswordReset && (
-        <PasswordResetForm
-          onCancel={() => {
-            setShowPasswordReset(false);
-          }}
-        />
-      )}
-
-      {showEmailChange && (
-        <EmailChangeForm
-          onCancel={() => {
-            setShowEmailChange(false);
-          }}
-        />
-      )}
 
       {/* JM-19: Kontolöschung vorbereiten — der eigene, bestätigte Prozess
           bleibt die einzige Löschfläche (kein zweites Löscheingang, kein
