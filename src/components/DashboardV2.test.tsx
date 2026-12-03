@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { LangProvider } from '../i18n';
 import DashboardV2, { DEMO_USER } from './DashboardV2';
 import type { ProfileStatusSignals } from '../lib/profileStatus';
@@ -327,6 +327,30 @@ describe('JM-RIS-CV-PROFILE-VISIBILITY-AND-MAY-HELP-01', () => {
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(localStorage.getItem('mj-may-help-open')).toBe('false');
     view.unmount();
+  });
+
+  it('scrolls the opened May help panel below the sticky navigation', async () => {
+    const scrollIntoView = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+
+    try {
+      render(
+        <LangProvider>
+          <DashboardV2 user={DEMO_USER} isDemo />
+        </LangProvider>
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Hilfe' }));
+
+      await waitFor(() =>
+        expect(scrollIntoView).toHaveBeenCalledWith(
+          expect.objectContaining({ block: 'nearest', inline: 'nearest' })
+        )
+      );
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
   });
 
   it('restores an open May preference after reload', () => {

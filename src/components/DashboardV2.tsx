@@ -113,8 +113,67 @@ const DashboardV2 = ({
       /* UI preference only; storage can be unavailable */
     }
     if (mayOpen) {
-      window.setTimeout(() => mayPanelRef.current?.focus(), 0);
+      const timeout = window.setTimeout(() => {
+        const panel = mayPanelRef.current;
+        if (!panel) return;
+        // JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Fokus ohne verstecktes
+        // Scrollen setzen und den Bereich anschließend unterhalb der sticky
+        // Hauptnavigation positionieren.
+        panel.focus({ preventScroll: true });
+        panel.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      }, 0);
+      return () => window.clearTimeout(timeout);
     }
+    return undefined;
+  }, [mayOpen]);
+
+  // JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Die sticky Hauptnavigation
+  // darf einen geöffneten May-Hilfe-Bereich nicht überdecken. Solange die
+  // Navigation sichtbar ist, wird nur der tatsächliche Überlappungsbetrag
+  // gemessen und der Hilfebereich minimal nach unten ausgeglichen. Die
+  // Messung nutzt den unverschobenen Ausgangspunkt, damit sie nicht gegen
+  // ihren eigenen Offset schwingt.
+  useEffect(() => {
+    if (!mayOpen) return undefined;
+    const panel = mayPanelRef.current;
+    if (!panel) return undefined;
+    let timer = 0;
+
+    const updateOffset = () => {
+      timer = 0;
+      const navbar = document.querySelector<HTMLElement>(".navbar");
+      if (!navbar || navbar.classList.contains("scrolled")) {
+        panel.style.removeProperty("--may-help-nav-offset");
+        return;
+      }
+      const currentOffset =
+        Number.parseFloat(
+          window.getComputedStyle(panel).getPropertyValue("--may-help-nav-offset")
+        ) || 0;
+      const untransformedTop = panel.getBoundingClientRect().top - currentOffset;
+      // Während der Einblend-Transition ist getBoundingClientRect().bottom noch
+      // 0; die sichtbare Zielhöhe ist offsetHeight.
+      const navbarBottom = navbar.offsetHeight;
+      const overlap = Math.max(0, Math.ceil(navbarBottom - untransformedTop + 8));
+      panel.style.setProperty("--may-help-nav-offset", `${overlap}px`);
+    };
+
+    const schedule = () => {
+      if (timer) return;
+      // Kurz warten, bis die Navbar ihren Scroll-Zustand (sichtbar/ausgeblendet)
+      // committet hat; sonst würde der Offset mit dem alten Zustand berechnet.
+      timer = window.setTimeout(updateOffset, 50);
+    };
+
+    updateOffset();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      panel.style.removeProperty("--may-help-nav-offset");
+    };
   }, [mayOpen]);
 
   const closeMay = () => {
@@ -209,6 +268,16 @@ const DashboardV2 = ({
         />
       </div>
 
+      {(activeId === 'overview' || activeId === 'profile') &&
+      statusOverview &&
+      !effectiveDemo ? (
+        <ProfileStatusOverview
+          rows={deriveProfileStatusRows(statusOverview)}
+          onRetry={onRetryStatus}
+          onOpenSettings={() => setActiveId('settings')}
+        />
+      ) : null}
+
       <div className="dashboard-v2__layout">
         <Card className="dashboard-v2__navigation-card">
           <h2>{t('dashboard.sidebarTitle')}</h2>
@@ -245,13 +314,6 @@ const DashboardV2 = ({
             </>
           ) : (
             <>
-          {statusOverview && !effectiveDemo ? (
-            <ProfileStatusOverview
-              rows={deriveProfileStatusRows(statusOverview)}
-              onRetry={onRetryStatus}
-              onOpenSettings={() => setActiveId('settings')}
-            />
-          ) : null}
           <Card variant="primary" className="dashboard-v2__profile-card">
             <div className="dashboard-v2__card-heading">
               <h2>{t('dashboard.personalData')}</h2>
