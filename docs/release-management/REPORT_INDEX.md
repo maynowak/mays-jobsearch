@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1690 |
-| Top-level reports (classified) | 644 |
+| Report files (docs/reports, recursive) | 1693 |
+| Top-level reports (classified) | 645 |
 | Nested reports | 1 |
-| Assets | 1045 |
+| Assets | 1047 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 214779422 |
+| Bytes | 215614435 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 230 |
 | feature | 119 |
 | privacy-ris | 56 |
-| release | 39 |
+| release | 40 |
 | security | 8 |
 | unclassified | 6 |
 | ux | 135 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 383 |
-| auto | 27 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 384 |
+| auto | 28 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 6 | |  |  |
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 644 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 645 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 

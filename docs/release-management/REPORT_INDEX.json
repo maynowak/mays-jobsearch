@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1690,
-    "topLevelReports": 644,
+    "reportFilesTotal": 1693,
+    "topLevelReports": 645,
     "nestedReports": 1,
-    "assets": 1045,
+    "assets": 1047,
     "orphanedAssets": 870,
-    "bytes": 214779422
+    "bytes": 215614435
   },
   "reconciliation": {
     "auditlog": {
       "entries": 282,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-03",
-      "reportRefs": 323,
+      "reportRefs": 324,
       "prs": [
         1,
         2,
@@ -475,7 +475,8 @@
     },
     "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md": "Added by JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 (redirect/indexing re-audit and public legal-page canonical); registered at creation.",
     "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03 (2.3.0 release candidate); registered at creation.",
-    "docs/reports/JM-MEGA-UX-FINAL-01.md": "Added by JM-MEGA-UX-FINAL-01/02 (Career Intelligence Command Center and demo layout isolation); registered at creation."
+    "docs/reports/JM-MEGA-UX-FINAL-01.md": "Added by JM-MEGA-UX-FINAL-01/02 (Career Intelligence Command Center and demo layout isolation); registered at creation.",
+    "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03-2.4.0 (Career Intelligence Command Center release candidate); registered at creation."
   },
   "validation": {
     "status": "pass",
@@ -532,9 +533,9 @@
     ]
   },
   "linkCheck": {
-    "files": 733,
-    "links": 278,
-    "localLinks": 149,
+    "files": 734,
+    "links": 292,
+    "localLinks": 163,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -11964,6 +11965,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md",
+      "bytes": 3153,
+      "contentHash": "51293c2765664668",
+      "title": "REL-2026-12-03-2.4.0 — Release Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": "** RELEASE PR CANDIDATE — OWNER REVIEW",
+      "firstDate": "2026-12-03",
+      "era": "auditlog-era",
+      "lastCommit": "4511353 2026-12-03",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-03 · REL-2026-12-03-2.4.0"
+      ],
+      "assetRefCount": 14,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md",
       "bytes": 3409,
       "contentHash": "347af477592746ac",
@@ -16848,6 +16869,16 @@
     {
       "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/demo-banner-before-1440.webp",
       "bytes": 190442,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/intelligence-core-1280.webp",
+      "bytes": 64522,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/intelligence-core-animation.webm",
+      "bytes": 767338,
       "referenced": true
     },
     {
