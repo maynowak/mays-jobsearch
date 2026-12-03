@@ -14,7 +14,7 @@
 | Nested reports | 1 |
 | Assets | 1033 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 213420747 |
+| Bytes | 213421069 |
 
 ## Classification by category
 
@@ -51,7 +51,7 @@
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
-| Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
+| Unresolved SHA tokens | 3 | 2 | historical exception (listed below) |
 | Top-level reports | 643 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
@@ -62,6 +62,7 @@
 ### Unresolved SHA tokens (historical, 01A)
 
 - `1e6dd34` — `integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an
+- `8a06072` — - Integration: G01, G02 und der signierte G03-Successor (Original-Tree `bd6d0090fa406d4c437b91678b832b5d732fdf62` identisch; 23/23 G); Merge-/Versions-/Remediat
 - `c3fe23a` — HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)
 
 ### Broken links by class
@@ -76,8 +77,9 @@
 
 ## Validation
 
-- Status: **PASS**
-- Regressions (must be empty): 0
+- Status: **FAIL**
+- Regressions (must be empty): 1
+  - unresolved auditlog SHA token not in 01A baseline: 8a06072 (- Integration: G01, G02 und der signierte G03-Successor (Original-Tree `bd6d0090fa406d4c43)
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 6
