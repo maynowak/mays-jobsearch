@@ -57,6 +57,8 @@ async function run() {
     });
     await page.route("**/api/**", (route) => {
       const path = new URL(route.request().url()).pathname;
+      // `/api/_lib/*` is a static app-module import; intercepting it blanks the page.
+      if (path.startsWith("/api/_lib/")) return route.continue();
       if (path === "/api/models") {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(models) });
       }
@@ -82,6 +84,8 @@ async function run() {
           leftImage: before.backgroundImage,
           rightImage: after.backgroundImage,
           size: before.backgroundSize,
+          position: before.position,
+          height: before.height,
           transform: before.transform,
           center: getComputedStyle(el).backgroundImage,
         };
@@ -91,17 +95,37 @@ async function run() {
         || !state.rightImage.includes("jm-profile-dual-right.webp")) {
         throw new Error(`${width}px: dual face motifs missing: ${JSON.stringify(state)}`);
       }
-      if (state.size !== "cover" || state.transform !== "none") {
+      if (state.size !== "contain" || state.position !== "fixed" || state.transform !== "none") {
         throw new Error(`${width}px: unexpected face scaling: ${JSON.stringify(state)}`);
       }
       if (!state.center.includes("linear-gradient") || !state.center.includes("radial-gradient")) {
         throw new Error(`${width}px: soft center/color gradient missing: ${JSON.stringify(state)}`);
       }
+      const viewportHeight = width <= 390 ? 844 : 1000;
+      if (state.height !== `${viewportHeight}px`) {
+        throw new Error(`${width}px: background is not viewport-oriented: ${state.height}`);
+      }
+      await page.evaluate(() => window.scrollTo(0, 400));
+      await page.waitForTimeout(150);
+      const afterScroll = await page.evaluate(() => {
+        const el = document.querySelector(".container.layout-dashboard.layout-profile-command");
+        const before = el ? getComputedStyle(el, "::before") : null;
+        return {
+          position: before?.position ?? null,
+          height: before?.height ?? null,
+          size: before?.backgroundSize ?? null,
+          overflow: document.documentElement.scrollWidth - innerWidth,
+        };
+      });
+      if (afterScroll.position !== "fixed" || afterScroll.height !== `${viewportHeight}px`
+        || afterScroll.size !== "contain" || afterScroll.overflow > 0) {
+        throw new Error(`${width}px: background changed while scrolling: ${JSON.stringify(afterScroll)}`);
+      }
       const path = `${evidenceDir}/profile-${width}.png`;
       await page.screenshot({ path, fullPage: true });
       const info = await stat(path);
       if (info.size <= 0) throw new Error(`${width}px: screenshot missing`);
-      results.push({ ...state, screenshot: path, bytes: info.size });
+      results.push({ ...state, afterScroll, screenshot: path, bytes: info.size });
     }
     if (pageErrors.length) throw new Error(`page errors: ${pageErrors.join(" | ")}`);
     if (consoleErrors.length) throw new Error(`console errors: ${consoleErrors.join(" | ")}`);
