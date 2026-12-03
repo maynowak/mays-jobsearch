@@ -45,13 +45,14 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
   if (matches.length === 0 && remainingJobs.length === 0) return null;
 
   const hasMore = matches.length > INITIAL_MATCHES;
+  const isScoreSort = sort === "score";
   const sortedMatches = [...matches].sort((a, b) => {
     if (sort === "title") {
       return (a.job?.title ?? "").localeCompare(b.job?.title ?? "", "de");
     }
     return (b.score ?? 0) - (a.score ?? 0);
   });
-  const visible = hasMore && !expanded ? sortedMatches.slice(0, INITIAL_MATCHES) : sortedMatches;
+  const visible = hasMore && !expanded && isScoreSort ? sortedMatches.slice(0, INITIAL_MATCHES) : sortedMatches;
   const radarKey = [
     sortedMatches.map((match) => match.job?.slug ?? "").join("|"),
     remainingJobs.map((job) => job.slug).join("|"),
@@ -61,15 +62,17 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
 
   const heading =
     matches.length > 0
-      ? hasMore
-        ? t("results.yourBest")
-        : matches.length === 1
-          ? t("results.yourTop")
-          : t("results.yourTopN", { count: matches.length })
+      ? !isScoreSort
+        ? t("results.titleSorted", { count: matches.length })
+        : hasMore
+          ? t("results.yourBest")
+          : matches.length === 1
+            ? t("results.yourTop")
+            : t("results.yourTopN", { count: matches.length })
       : null;
 
   const subline =
-    matches.length > 0 && hasMore
+    matches.length > 0 && hasMore && isScoreSort
       ? expanded
         ? t("results.allEvaluated", { count: matches.length })
         : t("results.topOf", { shown: INITIAL_MATCHES, total: matches.length })
@@ -113,7 +116,7 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
               </div>
             </div>
           </div>
-          {hasMore && (
+          {hasMore && isScoreSort && (
             <button
               type="button"
               className="results-toggle"
@@ -141,6 +144,7 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
                 key={matchJobSlug ?? index}
                 match={match}
                 index={index}
+                rank={isScoreSort ? index + 1 : null}
                 onGenerateLetter={onGenerateLetter}
                 onAtsEvaluate={onAtsEvaluate}
                 analyzing={isAnalyzing}
