@@ -21,7 +21,7 @@
 - Statusübersicht nutzt als eigenständige Zeile die gesamte Dashboard-Breite statt einer Hälfte der Zwei-Spalten-Hauptfläche.
 - Desktop: fünf kompakte Statuskarten nebeneinander; <1280px drei, <900px zwei, <620px eine Spalte.
 - Karten sind horizontale Icon-/Text-Karten; Labels und Detailtexte bleiben erhalten; Statusfarben bleiben immer mit Text kombiniert.
-- Status-Labels und Icons verwenden dunklere State-Farben (`--green-strong`, `--amber-strong`, `--red-strong`) auf den hellen Tinten; die Labels erreichen damit rechnerisch deutlich mehr als 4,5:1 Kontrast (WCAG AA).
+- Status-Labels und Icons verwenden dunklere State-Farben (`--green-strong`, `--amber-strong`, `--red-strong`) auf den hellen Tinten; die Labels erreichen damit rechnerisch ≥4,65:1 Kontrast (WCAG AA) über dem dunklen Profil-Hintergrund.
 
 ### JM-UX-03 — Navigation und May-Hilfe
 
