@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 999,
     "orphanedAssets": 870,
-    "bytes": 209813089
+    "bytes": 209813099
   },
   "reconciliation": {
     "auditlog": {
@@ -6811,15 +6811,15 @@
     },
     {
       "path": "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
-      "bytes": 6181,
-      "contentHash": "9bd441f9fcbe0288",
+      "bytes": 6191,
+      "contentHash": "db643548abc61f03",
       "title": "JM-PR95-RECONCILIATION-01 — Execution Log (lokale Integration)",
       "category": "execution",
       "classification": "auto",
       "status": "** **SIGNED SUCCESSOR PREPARED** — 55 Original-Commits + T1 signiert; Tree identisch; PR #95 offen; Push/Nachfolge-PR na",
       "firstDate": "2026-12-02",
       "era": "auditlog-era",
-      "lastCommit": "842c1e3 2026-12-03",
+      "lastCommit": "57b6388 2026-12-03",
       "prs": [
         95,
         96,
@@ -6832,7 +6832,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-PRIVACY-CV-REDIS-PURGE-02.md",
