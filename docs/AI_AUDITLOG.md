@@ -2,7 +2,7 @@
 - Typ: Signing-Discovery, repo-lokale SSH-Signatur, signierter History-Rebuild, Evidenz-Reconciliation; Branch `feature/jm-pr95-signed-01`; Basis `main` `8c05779`; alter PR95-Head `d206ca23`; 55 Original-Commits + T1/E1–E3 signiert (59/59 `G`).
 - Status: **SIGNED SUCCESSOR PREPARED** — PR #95 bleibt offen; Push/Nachfolge-PR nach QA/Review; kein Main-Merge, kein Deployment, keine Ruleset-Änderung, kein Bypass, kein Force-Push, keine globale Git-Config.
 - Signing: GitHub-SSH-Signing-Key (ID `1389612`), Fingerprint `SHA256:Hu2…`; repo-lokale Config, `allowed_signers` außerhalb des Repos.
-- History: 55/55 Original-Commits (Autor/Subject/Author-Date) erhalten; OLD→NEW-Mapping im Execution-Log; Tree bei T1 identisch; HEAD-Diff ausschließlich Auditlog/Execution-Log/REPORT_INDEX.
+- History: 55/55 Original-Commits (Autor/Subject/Author-Date) erhalten; OLD→NEW-Mapping im Execution-Log; Tree bei T1 identisch; HEAD-Diff ausschließlich Auditlog/Execution-Log/REPORT_INDEX/CHANGELOG.
 - QA: Build PASS; API PASS; Vollsuite 2547/5; E2E 8/8; `release:verify` 5/5; Version 2.2.0 unverändert.
 - Review: unabhängiger DeepSeek-Review PASS, keine HIGH/CRITICAL; F1–F3 dokumentarisch adressiert.
 - Bericht: `docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md`; externer Signing-Report.
@@ -12,7 +12,7 @@
 - Status: **SIGNED SUCCESSOR PREPARED** — 55 Original-Commits + T1 signiert; PR #95 bleibt offen; Push/Nachfolge-PR nach QA/Review; kein Main-Merge, kein Deployment, keine AWS-/RIS-Operation, keine Extra-Billing-Freigabe; PR #96 und übrige PRs unverändert.
 - Preflight/Storage: 64,19 GiB frei (Gate ≥5 GiB); Live-Pins `8c05779`/`d206ca23`; lokaler `main` per Fetch + CAS-Fast-Forward von `aa57500` auf `8c05779`; separater Workspace-Manager-Worktree.
 - Integration: Merge `d206ca23` ohne Rebase; 115 Dateien +10196/−496; `api/`-Diff leer; #89–#93 Heads als Ancestors; keine Feature-Datei gelöscht.
-- Signierter Rebuild: 55 Commits + T1, alle `G`; Tree bei T1 identisch zu `3123e2a`; HEAD-Diff ausschließlich Auditlog/Execution-Log/REPORT_INDEX; OLD→NEW-Mapping im Execution-Log; alte SHAs als historische Evidenz erhalten.
+- Signierter Rebuild: 55 Commits + T1, alle `G`; Tree bei T1 identisch zu `3123e2a`; HEAD-Diff ausschließlich Auditlog/Execution-Log/REPORT_INDEX/CHANGELOG; OLD→NEW-Mapping im Execution-Log; alte SHAs als historische Evidenz erhalten.
 - Konflikte: `docs/AI_AUDITLOG.md` Union (329 Einträge, newest-first, 0 Header fehlend); `docs/CHANGELOG.md` Union (8 Einträge, 0 fehlend); `package.json` Auto-Merge (5 E2E-Skripte, Version 2.2.0, keine Dependency-Änderung, 0 Skripte fehlend).
 - Index: sechs PR95-Reports in `ACCOUNTED_REPORTS`; 33 neue Screenshot-Assets exakt in `ACCOUNTED_ASSETS` (keine Präfix-Exemption); `release:verify` 5/5, 0 Regressionen, 870 orphaned (840 Baseline + 30 neue accounted).
 - QA (Original-Stand `3123e2a`, signierter Tree identisch): Build PASS; `node --check api/**` PASS; Vollsuite 2541 passed / 11 skipped (Original-Lauf); einziger Suite-Fehler `ip-quota-parallel` (Docker-Hook-Timeout 60 s, Datei unverändert vs main, isoliert 6/6 PASS bei 180 s; JM-43-Flake); E2E 8/8 PASS; `release:verify` 5/5; `git diff --check` PASS; Secret-Scan ohne Funde.

@@ -10,7 +10,7 @@
 ## 0. Signed History Rebuild (JM-GIT-COMMIT-SIGNING-02)
 
 - **55 Original-Commits + T1**, alle mit `%G? = G`; keine inhaltliche Änderung außer der T1-Tree-Korrektur (duplizierter E2E-Bypass entfernt).
-- **Tree-Integrität:** Tree bei T1 `4115151` identisch zu `3123e2a`; HEAD-Diff ausschließlich Auditlog/Execution-Log/REPORT_INDEX (autorisierte Evidenz-Reconciliation).
+- **Tree-Integrität:** Tree bei T1 `4115151` identisch zu `3123e2a`; HEAD-Diff ausschließlich Auditlog/Execution-Log/REPORT_INDEX/CHANGELOG (autorisierte Evidenz-Reconciliation).
 - **Autoren/Nachrichten:** erhalten; Mapping nach Autor+Subject 55/55.
 - **Mapping der Integrations-Commits:**
 

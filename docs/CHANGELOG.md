@@ -1,5 +1,9 @@
 # Changelog
 
+2026-12-03 — Signed successor PR #98 (Re-Signierung der G05-A-Integration, keine funktionalen Änderungen)
+
+- Re-signiert die 55 Commits der konsolidierten G05-A-Integration aus PR #95; Tree unverändert, Version 2.2.0 unverändert.
+
 2026-12-01 — PR #95 G05-A Consolidated Integration (Draft, Branch `integration/jm-release-consolidation-01`)
 
 - Konsolidierte fünf offene Arbeitspakete auf einem Integrationsbranch
