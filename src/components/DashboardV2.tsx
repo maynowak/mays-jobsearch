@@ -10,6 +10,10 @@ import DashboardNavigation, { DashboardSectionSwitcher, type DashboardNavigation
 import MayHelp, { type MayContext } from './MayHelp';
 import StorageConsentOverview from './StorageConsentOverview';
 import StorageConsentSection from './StorageConsentSection';
+import ProfileStatusOverview from './ProfileStatusOverview';
+import { deriveProfileStatusRows, type ProfileStatusRowId, type ProfileStatusSignals } from '../lib/profileStatus';
+import AccountSection from './AccountSection';
+import type { StorageConsentLiveState } from './StorageConsentLive';
 
 export interface DashboardUser {
   sub?: string;
@@ -32,6 +36,10 @@ export interface DashboardV2Props {
   cvStorageConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
   searchProfileStorageEnabled?: boolean;
   searchProfileConsentStatus?: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" | null;
+  // JM-PROFILE-LOADING-UX-01: technische Signale der Statusübersicht; ohne
+  // Signale (z. B. Demo) wird keine Statusübersicht gerendert.
+  statusOverview?: ProfileStatusSignals;
+  onRetryStatus?: (row: ProfileStatusRowId) => void;
 }
 
 export const DEMO_USER: DashboardUser = {
@@ -81,10 +89,16 @@ const DashboardV2 = ({
   cvStorageConsentStatus = null,
   searchProfileStorageEnabled = false,
   searchProfileConsentStatus = null,
+  statusOverview,
+  onRetryStatus,
 }: DashboardV2Props) => {
   const { t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
   const [mayOpen, setMayOpen] = useState(initialMayOpen);
+  // JM-ACCOUNT-MANAGEMENT-01 / JM-22: Live-Status der Bewerbungsspeicherung
+  // für die Zusammenfassung in „Mein Konto“ (keine zweite Abfrage).
+  const [applicationConsent, setApplicationConsent] =
+    useState<StorageConsentLiveState | null>(null);
   // JM-DEMO-01: Nur der explizit übergebene Demo-Status zählt. Ein eventuell
   // verbliebener localStorage-Schlüssel darf authentifizierte Profile niemals
   // mit synthetischen Daten überlagern.
@@ -208,15 +222,36 @@ const DashboardV2 = ({
 
         <main className="dashboard-v2__main">
           {activeId === 'cv' && cvSection ? cvSection : activeId === 'applications' && applicationsSection ? applicationsSection : activeId === 'preferences' && preferencesSection ? preferencesSection : activeId === 'settings' ? (
-            <StorageConsentSection
-              identityVerified={storageConsentIdentityVerified}
-              cvStorageEnabled={cvStorageEnabled}
-              cvConsentStatus={cvStorageConsentStatus}
-              searchProfileStorageEnabled={searchProfileStorageEnabled}
-              searchProfileConsentStatus={searchProfileConsentStatus}
-            />
+            // JM-ACCOUNT-MANAGEMENT-01 / JM-16: "Mein Konto" steht oben,
+            // darunter die unveränderte Datenschutz- und Einwilligungsfläche.
+            <>
+              <AccountSection
+                user={user}
+                identityVerified={storageConsentIdentityVerified}
+                cvStorageEnabled={cvStorageEnabled}
+                cvStorageConsentStatus={cvStorageConsentStatus}
+                searchProfileStorageEnabled={searchProfileStorageEnabled}
+                searchProfileConsentStatus={searchProfileConsentStatus}
+                applicationConsent={applicationConsent}
+              />
+              <StorageConsentSection
+                identityVerified={storageConsentIdentityVerified}
+                cvStorageEnabled={cvStorageEnabled}
+                cvConsentStatus={cvStorageConsentStatus}
+                searchProfileStorageEnabled={searchProfileStorageEnabled}
+                searchProfileConsentStatus={searchProfileConsentStatus}
+                onApplicationConsentState={setApplicationConsent}
+              />
+            </>
           ) : (
             <>
+          {statusOverview && !effectiveDemo ? (
+            <ProfileStatusOverview
+              rows={deriveProfileStatusRows(statusOverview)}
+              onRetry={onRetryStatus}
+              onOpenSettings={() => setActiveId('settings')}
+            />
+          ) : null}
           <Card variant="primary" className="dashboard-v2__profile-card">
             <div className="dashboard-v2__card-heading">
               <h2>{t('dashboard.personalData')}</h2>
@@ -296,22 +331,6 @@ const DashboardV2 = ({
             searchProfileStorageEnabled={searchProfileStorageEnabled}
             searchProfileConsentStatus={searchProfileConsentStatus}
           />
-
-          <Card className="dashboard-v2__status-card">
-            <div className="dashboard-v2__card-heading">
-              <h2>{t('dashboard.accountStatus')}</h2>
-              <Badge tone={isDemo ? 'neutral' : 'active'}>{isDemo ? t('dashboard.demo') : t('dashboard.authStatus')}</Badge>
-            </div>
-            <div className="dashboard-v2__status-grid">
-              <div>
-                <span className="dashboard-v2__status-icon" aria-hidden="true">✓</span>
-                <div>
-                  <p>{effectiveDemo ? t('dashboard.demo') : t('dashboard.authStatus')}</p>
-                  <strong>{isDemo ? t('dashboard.demoMode') : t('dashboard.active')}</strong>
-                </div>
-              </div>
-            </div>
-          </Card>
 
           <Card variant="features" className="dashboard-v2__features-card">
             <div className="dashboard-v2__card-heading">

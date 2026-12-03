@@ -75,6 +75,9 @@ async function preparePage(browser) {
   });
   await page.route("**/api/**", (route) => {
     const path = new URL(route.request().url()).pathname;
+    // Vite liefert unter /api/_lib/ echte JS-Module (SEC-01); ein 404 lässt
+    // die App nicht mounten — derselbe Fix wie in guest-cv/profile-storage.
+    if (path.startsWith("/api/_lib/")) return route.continue();
     if (path === "/api/models") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
         models: [{ id: "mock-model", name: "Mock Model" }], defaultModel: "mock-model",

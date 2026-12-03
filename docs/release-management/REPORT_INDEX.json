@@ -3,20 +3,21 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1591,
-    "topLevelReports": 624,
+    "reportFilesTotal": 1631,
+    "topLevelReports": 631,
     "nestedReports": 1,
-    "assets": 966,
-    "orphanedAssets": 840,
-    "bytes": 184033643
+    "assets": 999,
+    "orphanedAssets": 870,
+    "bytes": 209813099
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 270,
+      "entries": 275,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-02",
-      "reportRefs": 308,
+      "lastEntry": "2026-12-03",
+      "reportRefs": 315,
       "prs": [
+        1,
         2,
         4,
         6,
@@ -59,8 +60,12 @@
         85,
         87,
         89,
+        90,
+        91,
+        92,
         94,
-        95
+        95,
+        96
       ]
     },
     "missingReports": [
@@ -396,9 +401,9 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 645,
+      "tokens": 706,
       "verified": true,
-      "numericRunOrDeploymentIds": 26,
+      "numericRunOrDeploymentIds": 36,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -473,9 +478,18 @@
       "report inventory baseline (01A): 611 classified reports; current inventory is computed, never hardcoded"
     ],
     "resolvedSinceBaseline": [],
-    "unclassified": [],
+    "unclassified": [
+      "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md"
+    ],
     "accountedReportsPresent": [
+      "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
+      "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
+      "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
+      "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
+      "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
+      "docs/reports/JM-PROFILE-LOADING-UX-01.md",
       "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
+      "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
@@ -490,8 +504,8 @@
     ]
   },
   "linkCheck": {
-    "files": 713,
-    "links": 214,
+    "files": 720,
+    "links": 231,
     "localLinks": 103,
     "broken": [
       {
@@ -3633,6 +3647,34 @@
       ]
     },
     {
+      "path": "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
+      "bytes": 7650,
+      "contentHash": "d21517e5fdbf3fcf",
+      "title": "JM-ACCOUNT-MANAGEMENT-01 — Bereich „Mein Konto“ in den Einstellungen (G03)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "`G03 — READY FOR REVIEW WITH DOCUMENTED DEPENDENCIES`**",
+      "firstDate": "2026-11-30",
+      "era": "auditlog-era",
+      "lastCommit": "3464cfd 2026-12-03",
+      "prs": [
+        92,
+        1,
+        89
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01 (G03)",
+        "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-23",
+        "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-20",
+        "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-19",
+        "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-22"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-API-PARSER-STANDARDIZATION-01.md",
       "bytes": 5140,
       "contentHash": "54ee126ca1774f9f",
@@ -4642,6 +4684,31 @@
       "flags": [
         "no-status-marker"
       ]
+    },
+    {
+      "path": "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
+      "bytes": 10327,
+      "contentHash": "0784ae47428f10cb",
+      "title": "JM-CONSENT-MOBILE-UX-01 — Transparenter Einwilligungsdialog für Mobil und Desktop",
+      "category": "ux",
+      "classification": "auto",
+      "status": "`JM-CONSENT-MOBILE-UX-01 — READY FOR VISUAL REVIEW`**",
+      "firstDate": "2026-11-30",
+      "era": "auditlog-era",
+      "lastCommit": "33ab67a 2026-12-03",
+      "prs": [
+        90,
+        91,
+        1,
+        89
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-11-30 · JM-CONSENT-MOBILE-UX-01"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-COOKIELESS-GUEST-MODEL-A-CUTOVER-01-EXECUTION_LOG.md",
@@ -5698,6 +5765,29 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
+      "bytes": 11929,
+      "contentHash": "39d873033de9aacb",
+      "title": "JM-CV-MOBILE-UPLOAD-02 — Android-Chrome CV-Upload: Reparatur nach fehlgeschlagener Geräte-Abnahme",
+      "category": "ux",
+      "classification": "auto",
+      "status": "`JM-CV-MOBILE-UPLOAD-02 — READY FOR MOBILE DEVICE QA`**",
+      "firstDate": "2026-11-30",
+      "era": "auditlog-era",
+      "lastCommit": "f370cac 2026-12-03",
+      "prs": [
+        89,
+        85
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-11-30 · JM-CV-MOBILE-UPLOAD-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-CV-MODEL-UNAVAILABLE-DIAGNOSIS-01.md",
       "bytes": 4916,
       "contentHash": "983603aceddf4dda",
@@ -6669,6 +6759,37 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
+      "bytes": 10646,
+      "contentHash": "2f5c1eddce456998",
+      "title": "JM-MOBILE-RESPONSIVE-01 — Smartphone-/Desktop-Abnahme G04 (Responsive/UX)",
+      "category": "ux",
+      "classification": "auto",
+      "status": "`G04 — READY FOR VISUAL AND DEVICE REVIEW`**",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "063ba6d 2026-12-03",
+      "prs": [
+        1,
+        71,
+        89,
+        90,
+        91,
+        92
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-MOBILE-RESPONSIVE-01/G04",
+        "2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-29 + JM-40",
+        "2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-25",
+        "2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-30",
+        "2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-24"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-NAV-SCROLL-UX-02.md",
       "bytes": 6836,
       "contentHash": "36c5c7e0c91090d6",
@@ -6685,6 +6806,31 @@
         "2026-11-03 · JM-NAV-SCROLL-UX-02"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
+      "bytes": 6191,
+      "contentHash": "db643548abc61f03",
+      "title": "JM-PR95-RECONCILIATION-01 — Execution Log (lokale Integration)",
+      "category": "execution",
+      "classification": "auto",
+      "status": "** **SIGNED SUCCESSOR PREPARED** — 55 Original-Commits + T1 signiert; Tree identisch; PR #95 offen; Push/Nachfolge-PR na",
+      "firstDate": "2026-12-02",
+      "era": "auditlog-era",
+      "lastCommit": "57b6388 2026-12-03",
+      "prs": [
+        95,
+        96,
+        97
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-03 · JM-GIT-COMMIT-SIGNING-02",
+        "2026-12-02 · JM-PR95-RECONCILIATION-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -7129,6 +7275,30 @@
       ]
     },
     {
+      "path": "docs/reports/JM-PROFILE-LOADING-UX-01.md",
+      "bytes": 9276,
+      "contentHash": "1b928be140b55b54",
+      "title": "JM-PROFILE-LOADING-UX-01 — Transparente Lade- und Consent-Statusübersicht im Profil",
+      "category": "ux",
+      "classification": "auto",
+      "status": "`JM-PROFILE-LOADING-UX-01 — READY FOR VISUAL REVIEW`**",
+      "firstDate": "2026-11-30",
+      "era": "auditlog-era",
+      "lastCommit": "64242dc 2026-12-03",
+      "prs": [
+        90,
+        1,
+        89
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-11-30 · JM-PROFILE-LOADING-UX-01"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-PROFILE-NAVBAR-GLASS-01.md",
       "bytes": 2990,
       "contentHash": "d5106288387ee2f4",
@@ -7505,6 +7675,30 @@
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
+      "bytes": 18572,
+      "contentHash": "c2cae96a572c0d4e",
+      "title": "JM-RELEASE-CONSOLIDATION-01 — Konsolidierung G05-A (JM-44)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `G05-A — READY FOR CONSOLIDATED VISUAL AND DEVICE ACCEPTANCE`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "4a2b509 2026-12-03",
+      "prs": [
+        88,
+        95,
+        1
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A"
+      ],
+      "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -11722,6 +11916,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-20",
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
       ],
       "assetRefCount": 0,
@@ -13400,6 +13595,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-11-30 · JM-ACCOUNT-MANAGEMENT-01/JM-23",
         "2026-11-25 · XREPO-PARALLEL-ORCHESTRATION-01"
       ],
       "assetRefCount": 0,
@@ -14264,6 +14460,16 @@
       "referenced": false
     },
     {
+      "path": "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/desktop-account.png",
+      "bytes": 5762753,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/mobile-account.png",
+      "bytes": 1681410,
+      "referenced": false
+    },
+    {
       "path": "docs/reports/assets/JM-APPLICATION-EDIT-TAB-NAVIGATION-01/edit-unsaved-dialog-1440.png",
       "bytes": 707700,
       "referenced": true
@@ -14656,6 +14862,41 @@
     {
       "path": "docs/reports/assets/JM-APPLICATION-MANAGEMENT-UX-05C/mobile-390-letter-dialog.png",
       "bytes": 75635,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/01-status-loading-mobile.png",
+      "bytes": 184481,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/02-consent-required-mobile.png",
+      "bytes": 181294,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/03-disabled-checkbox-desktop.png",
+      "bytes": 1093536,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/04-processing-desktop.png",
+      "bytes": 1110987,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/05-success-desktop.png",
+      "bytes": 1100498,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/06-technical-error-mobile.png",
+      "bytes": 207252,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/07-status-unknown-mobile.png",
+      "bytes": 197574,
       "referenced": false
     },
     {
@@ -16289,6 +16530,66 @@
       "referenced": false
     },
     {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-authed-no-demo-banner.png",
+      "bytes": 367426,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-back-to-top-compact.png",
+      "bytes": 98687,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-back-to-top-dialog-guard.png",
+      "bytes": 63645,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-demo-banner-no-header-overlap.png",
+      "bytes": 360214,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-demo-banner-touch.png",
+      "bytes": 360132,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/after-header-mini-menu.png",
+      "bytes": 122133,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-authed-demo-banner.png",
+      "bytes": 372222,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-back-to-top-behind-dialog.png",
+      "bytes": 63822,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-back-to-top-wide.png",
+      "bytes": 100376,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-demo-banner-header-overlap.png",
+      "bytes": 386274,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-demo-banner-touch.png",
+      "bytes": 386407,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-header-mini-menu.png",
+      "bytes": 126613,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-NAV-SCROLL-UX-02/desktop-1024-nav-hidden.png",
       "bytes": 186348,
       "referenced": false
@@ -16789,6 +17090,36 @@
       "referenced": false
     },
     {
+      "path": "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-loading.png",
+      "bytes": 1612652,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-retry-after.png",
+      "bytes": 1604694,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-retry-error.png",
+      "bytes": 1590730,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PROFILE-LOADING-UX-01/desktop-status.png",
+      "bytes": 1606148,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PROFILE-LOADING-UX-01/mobile-status.png",
+      "bytes": 331204,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PROFILE-LOADING-UX-01/mobile-unknown-consent.png",
+      "bytes": 332085,
+      "referenced": false
+    },
+    {
       "path": "docs/reports/assets/JM-PROFILE-STORAGE-CONSENT-01/desktop-1440-privacy-storage.png",
       "bytes": 155448,
       "referenced": false
@@ -16947,6 +17278,36 @@
       "path": "docs/reports/assets/JM-RELEASE-01/workspace-start-390.png",
       "bytes": 100290,
       "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/desktop-1440-landing.png",
+      "bytes": 1117241,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/desktop-1440-register.png",
+      "bytes": 1321470,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/desktop-1440-search.png",
+      "bytes": 1115843,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-landing.png",
+      "bytes": 344194,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-privacy.png",
+      "bytes": 111183,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-search.png",
+      "bytes": 289685,
+      "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-INTEGRATION/storage-1024-persistent.png",

@@ -1,5 +1,30 @@
 # Changelog
 
+2026-12-03 — Signed successor PR #98 (Re-Signierung der G05-A-Integration, keine funktionalen Änderungen)
+
+- Re-signiert die 55 Commits der konsolidierten G05-A-Integration aus PR #95; Tree unverändert, Version 2.2.0 unverändert.
+
+2026-12-01 — PR #95 G05-A Consolidated Integration (Draft, Branch `integration/jm-release-consolidation-01`)
+
+- Konsolidierte fünf offene Arbeitspakete auf einem Integrationsbranch
+  (Ausgangs-Main `9c5b3b8`, Version unverändert 2.2.0):
+  - **#89 Mobile CV Upload**: Android-PDF-Lesefehler, Einzelparsing,
+    Dokument-Deduplizierung.
+  - **#90 Profil Loading UX**: Profil-Statusmodell, Ladeinformationen,
+    gezieltes Nachladen.
+  - **#91 Consent Mobile UX**: Einwilligungsdialog für Mobil und Desktop,
+    sichtbare Verarbeitung, Status „unbekannt ≠ fehlend".
+  - **#92 Account Management**: Mein Konto, Passwort, Reset, E-Mail,
+    Kontolöschungs-Freigabe-Gate (UX).
+  - **#93 Responsive UX + Demo**: Mini-Menü im Viewport, globale Sprungmarken,
+    kompakter „Nach oben"-Button, Demo-Hinweis unter dem Header.
+- Integrität: alle fünf PR-HEADs als Ancestore, `api/`-Diff leer, keine
+  Consent-Versionen/Hashes/Allowlisten, kein Main-Merge, kein Deployment.
+- Konsolidiertes Testergebnis: serielle Vollsuite 2332 bestanden/5 skip,
+  TypeScript + Production-Build, E2E-Batterie Chromium + Firefox grün.
+- **Status: Draft — Release approval pending (siehe PR #95, Report
+  `docs/reports/JM-RELEASE-CONSOLIDATION-01.md`).**
+
 2026-11-29 — Mobiler CV-PDF-Upload repariert (PR #85, Merge `73c5f3b`)
 
 - Android Chrome und iOS Safari melden für PDFs teils `application/octet-stream`
