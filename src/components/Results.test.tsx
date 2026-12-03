@@ -79,6 +79,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     fireEvent.change(screen.getByLabelText("Sortieren"), { target: { value: "title" } });
     const cards = Array.from(document.querySelectorAll(".match-card h3")).map((node) => node.textContent);
     expect(cards).toEqual(["Alpha", "Beta", "Zeta"]);
+    expect(document.querySelectorAll(".rank")).toHaveLength(0);
   });
 
   it("gibt die Anschreiben-Aktion an RemainingCards weiter", () => {

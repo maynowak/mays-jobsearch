@@ -16,7 +16,7 @@ function activeStep(phase: SearchIntelligencePhase): number {
   switch (phase) {
     case "searching": return 1;
     case "matching": return 3;
-    case "jobs": return 1;
+    case "jobs": return 4;
     case "complete": return 4;
     default: return -1;
   }
@@ -56,7 +56,13 @@ export default function SearchIntelligence({ phase, compact = false, variant = "
           {STEP_IDS.map((id, index) => (
             <li
               key={id}
-              className={index === step ? "is-active" : index < step ? "is-complete" : ""}
+              className={
+                index === step
+                  ? "is-active"
+                  : index < step && !(phase === "jobs" && index >= 3)
+                    ? "is-complete"
+                    : ""
+              }
               data-step={id}
             >
               <span className="intelligence-flow__node" aria-hidden="true" />

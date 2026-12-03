@@ -2839,10 +2839,10 @@ const isSearch = window.location.pathname === "/search";
   const hasFoundJobs = !!dataset && foundJobs.length > 0;
 
   const hasResults = matches.length > 0 || foundJobs.length > 0;
-  const intelligencePhase = phase === "matching" || phase === "scoring"
-    ? "matching"
-    : status?.type === "error"
-      ? "error"
+  const intelligencePhase = status?.type === "error"
+    ? "error"
+    : phase === "matching" || phase === "scoring"
+      ? "matching"
       : isSearching
         ? "searching"
         : matches.length > 0

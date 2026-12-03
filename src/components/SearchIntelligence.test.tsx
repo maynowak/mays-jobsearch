@@ -26,7 +26,13 @@ describe("SearchIntelligence", () => {
     const { container } = render(<LangProvider><SearchIntelligence phase="jobs" variant="flow" /></LangProvider>);
     expect(screen.getAllByText(/Stellen gefunden/).length).toBeGreaterThan(0);
     expect(container.querySelector('[data-step="matching"]')).not.toHaveClass("is-complete");
+    expect(container.querySelector('[data-step="jobs"]')).toHaveClass("is-active");
     expect(container.querySelector('[data-step="jobs"]')).not.toHaveClass("is-complete");
+  });
+
+  it("suppresses duplicate live announcements when requested", () => {
+    render(<LangProvider><SearchIntelligence phase="matching" variant="flow" announce={false} /></LangProvider>);
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
   it("stops animation semantics for errors", () => {

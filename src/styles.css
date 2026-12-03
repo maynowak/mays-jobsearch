@@ -18094,7 +18094,7 @@ body:has(.mobile-overlay) .back-to-top {
   width: fit-content;
   max-width: min(34rem, calc(100vw - 24px));
   margin: 0;
-  z-index: 60;
+  z-index: 25;
 }
 
 .demo-banner__text {
@@ -18153,4 +18153,15 @@ body:has(.mobile-overlay) .back-to-top {
   .account-section__overview {
     grid-template-columns: 1fr;
   }
+}
+
+/* JM-UX-21: keep fixed demo controls clear of other mobile controls. */
+body:has(.demo-banner) .back-to-top { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px); }
+body:has(.mobile-overlay) .demo-banner { display: none; }
+
+/* Fixed bottom banner no longer consumes top anchor space. */
+html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8px); }
+
+@media (min-width: 900px) and (max-height: 820px) {
+  .search-sidebar { position: static; }
 }
