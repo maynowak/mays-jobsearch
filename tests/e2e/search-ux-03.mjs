@@ -9,6 +9,7 @@ import { mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -62,6 +63,8 @@ async function preparePage(browser, viewport) {
     if (url.pathname.startsWith("/api/")) apiRequests.push(url.pathname);
   });
   await page.route("**/api/**", (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const path = new URL(route.request().url()).pathname;
     if (path === "/api/models") {
       return route.fulfill({
@@ -168,8 +171,13 @@ async function runDesktop(browser) {
   await hideNavEn.evaluate((style) => style.remove());
 
   if (consoleErrors.length) throw new Error(`console errors: ${consoleErrors.join(" | ")}`);
-  if (apiRequests.some((path) => path !== "/api/models")) {
-    throw new Error(`unexpected API requests: ${apiRequests.join(", ")}`);
+  // JM-41/JM-MAINTENANCE-01: /api/_lib/* ist ein statischer App-Modul-Import
+  // (htmlText.mjs), kein API-Aufruf — nicht als unerwartete Request werten.
+  const unexpectedApi = apiRequests.filter(
+    (path) => path !== "/api/models" && !path.startsWith("/api/_lib/")
+  );
+  if (unexpectedApi.length) {
+    throw new Error(`unexpected API requests: ${unexpectedApi.join(", ")}`);
   }
   await context.close();
   return { metrics: m, consoleErrors, apiRequests };

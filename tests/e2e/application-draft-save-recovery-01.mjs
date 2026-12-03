@@ -8,6 +8,7 @@
 
 import { spawn } from "node:child_process";
 import playwright from "playwright";
+import { isAppModuleRequest } from "./_helpers/api-module-mock.mjs";
 
 const port = 5257;
 const base = `http://localhost:${port}`;
@@ -111,6 +112,8 @@ async function preparePage(browser) {
   let applications = [];
   let createAttempt = 0;
   await page.route("**/api/**", async (route) => {
+      // JM-41/JM-MAINTENANCE-01: App-Modul unter /api/_lib/ nicht abfangen
+      if (isAppModuleRequest(route.request().url())) return route.continue();
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname;
