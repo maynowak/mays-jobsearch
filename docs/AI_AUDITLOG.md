@@ -3,7 +3,7 @@
 - Status: **RELEASE CANDIDATE READY FOR OWNER REVIEW** — kein Push, kein Main-Merge, kein Tag, kein Production-Deployment, keine Release-Ausführung.
 - Integration: G01, G02 und der signierte G03-Successor (Original-Tree `bd6d0090fa406d4c437b91678b832b5d732fdf62` identisch; 23/23 G); Merge-/Versions-/Remediation-Commits und Commit-Range sind im RC-Report dokumentiert.
 - Version: 2.3.0 MINOR in `package.json`/beiden Lockfeldern; CHANGELOG-Eintrag und `release-notes/2.3.0.md`; `RELEASES.json` bleibt bis zur separaten Release-Ausführung absent.
-- QA: Build PASS; API `node --check` PASS; Vollsuite **2571/5**; Background-E2E (fixed/contain/Pixel) PASS; Applications-Responsive-E2E PASS; Profile-Loading-E2E PASS; `release:verify` **5/5**; 47/47 Candidate-Commits `G`.
+- QA: Build PASS; API `node --check` PASS; Vollsuite **2571/5**; Background-E2E (fixed/contain/Pixel) PASS; Applications-Responsive-E2E PASS; Profile-Loading-E2E PASS; `release:verify` **5/5**; alle Candidate-Commits `G` (55/55 zum QA-Zeitpunkt; Doku-/Index-Folgecommits signiert).
 - Konflikte: Auditlog/CHANGELOG/REPORT_INDEX/Baseline unioniert; Background-E2E mit G03-Routing-Guard zusammengeführt; keine Feature-/Inhaltslöschung.
 - AI-/Privacy-/Data-Flow: keine neuen Datenflüsse/APIs/Credentials; RIS/AWS/Cognito unverändert.
 - Review: unabhängiges RC-Review; H-1 (fehlender Release-Candidate-Report/Auditlog) mit diesem Eintrag geschlossen; keine verbleibenden HIGH/CRITICAL nach Remediation.

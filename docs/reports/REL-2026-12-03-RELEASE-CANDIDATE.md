@@ -36,7 +36,7 @@
 - E2E profile applications responsive → PASS (keyboard/aria/reduced motion).
 - E2E profile loading/status → PASS.
 - `npm run release:verify` → **5/5 PASS**.
-- Signature check: 47/47 candidate commits `G` at QA time; subsequent docs/index commits are signed as well.
+- Signature check: 55/55 candidate commits `G` at QA time; subsequent docs/index commits are signed as well.
 - Worktrees clean; no push/deployment.
 
 ## Klassifikation / Release Notes
@@ -53,6 +53,6 @@
 
 ## Candidate Commit Range
 
-- `2c05a28..8a06072` (G01/G02/G03 merges, version preparation, RC report/remediation/index). Full commit list: `git log --reverse 2c05a28..HEAD`.
+- `2c05a28..HEAD` (G01/G02/G03 merges, version preparation, RC report/remediation/index). Full commit list: `git log --reverse 2c05a28..HEAD`.
 
 **STOP — 2.3.0 RELEASE CANDIDATE READY FOR OWNER REVIEW.**
