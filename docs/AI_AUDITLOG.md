@@ -1,3 +1,17 @@
+2026-12-03 · JM-MEGA-UX-FINAL-01/02 — CAREER INTELLIGENCE COMMAND CENTER + DEMO LAYOUT ISOLATION
+- Typ: Orchestriertes UX-Paket G01–G04/G08–G09 plus JM-UX-21; Branch `feature/jm-mega-ux-final-01`; Basis `main` `430f0da`; Version 2.3.0 unverändert, MINOR-Release-Kandidat; kein Push/Merge/Tag/Deployment.
+- G01: bestehender linker CV-Editor-Scrollnavigator unverändert; rechter Import-/Statusnavigator um Quell- und Zusammenfassungsphase ergänzt; Viewport-Overflow begrenzt; Source-/Summary-Ziele dynamisch; keine Neuimplementierung/Entfernung.
+- G02/JM-UX-21: Hauptursache der Demo-Verschiebung war `main.legal-main { display:flex }`; DemoBanner war Flex-Kind (457px). Jetzt fixes schwebendes Bedienelement unten links; Dashboard wieder zentriert, keine Layoutsprünge beim Minimieren/Öffnen; Kennzeichnung/Exit/Isolation erhalten. Zusätzlich breitere CV-/Import-Flächen und sticky Suchfilter.
+- G03: Account-Details/Funktionen nutzen die volle Hauptspalte; Consent-Karten responsive per Container Query; keine Consent-Semantik-/Export-/Löschänderung.
+- G04: Editor-/Preview-Breite, sticky Preview und sticky Desktop-Footer; Dirty State/Persistenz/Daten unverändert.
+- G08: Raster-/Listenansicht, Sortierung, Trefferanzahl, sticky Filter, zweispaltiges Grid ab 1200px; MatchRadar und Job-Aktionen erhalten.
+- G09: separate SVG/CSS-Intelligence-Ebene (Core + Data Flow), Zustand ausschließlich aus realen Suchphasen; keine API-/Fake-Progress; IntersectionObserver-Pause und Reduced Motion.
+- G05: Background Design Freeze PASS — keine Bilddateien/Profil-Hintergrundregeln geändert; Pixel-/Fixed/Contain-E2E PASS.
+- QA: Build PASS; API `node --check` PASS; Vollsuite **2578/5**; Chromium 1920/1440/1280/768/390 ohne Overflow; `jm-mobile-responsive-01` 8/8 PASS; Background-E2E PASS. WebKit hostbedingt nicht lauffähig; Firefox nicht vollständig visuell wiederholt.
+- Review: initial FAIL (H1 falscher Complete-State, M1 linker Radar, M2/M3 sticky, M6 Account, M7 Flow); Remediation umgesetzt und erneut geprüft; keine verbleibenden HIGH/CRITICAL bekannt.
+- AI-/Privacy-/Data-Flow: keine neuen Datenflüsse/APIs/Credentials; keine RIS-/AWS-/Cognito-Mutation, keine Extra-Abrechnung.
+- Bericht: `docs/reports/JM-MEGA-UX-FINAL-01.md`.
+
 2026-12-03 · REL-2026-12-03 — RELEASE CANDIDATE 2.3.0 (G01/G02/G03)
 - Typ: Konsolidierter Release Candidate, signierte Integration, Version-/Changelog-/Release-Notes-/Index-Vorbereitung; Branch `feature/jm-release-candidate-2.3.0`; Basis `main` `2c05a28`.
 - Status: **RELEASE CANDIDATE READY FOR OWNER REVIEW** — kein Push, kein Main-Merge, kein Tag, kein Production-Deployment, keine Release-Ausführung.
