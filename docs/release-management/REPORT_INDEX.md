@@ -51,7 +51,7 @@
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
-| Unresolved SHA tokens | 8 | 2 | historical exception (listed below) |
+| Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
 | Top-level reports | 643 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
@@ -62,13 +62,7 @@
 ### Unresolved SHA tokens (historical, 01A)
 
 - `1e6dd34` — `integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an
-- `292f4d2` — - Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `
-- `7bfc233` — - Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `
-- `8dca5a5` — - Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `
-- `a713a08` — - Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `
-- `b2faf6f` — - Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `
 - `c3fe23a` — HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)
-- `cbd8a7a` — - Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree `bd6d009…` identisch; 23/23 G); Merge-Commits `8dca5a5`, `7bfc233`, `
 
 ### Broken links by class
 
@@ -82,14 +76,8 @@
 
 ## Validation
 
-- Status: **FAIL**
-- Regressions (must be empty): 6
-  - unresolved auditlog SHA token not in 01A baseline: 292f4d2 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)
-  - unresolved auditlog SHA token not in 01A baseline: 7bfc233 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)
-  - unresolved auditlog SHA token not in 01A baseline: 8dca5a5 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)
-  - unresolved auditlog SHA token not in 01A baseline: a713a08 (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)
-  - unresolved auditlog SHA token not in 01A baseline: b2faf6f (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)
-  - unresolved auditlog SHA token not in 01A baseline: cbd8a7a (- Integration: G01 `3d89e94`, G02 `cbd8a7a`, G03 signed `292f4d2` (Original `a713a08` Tree)
+- Status: **PASS**
+- Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 6
