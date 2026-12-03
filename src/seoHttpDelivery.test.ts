@@ -144,13 +144,16 @@ describe("technical SEO files", () => {
     expect(body).toContain("Disallow: /api/");
   });
 
-  it("serves a sitemap limited to the landing page", async () => {
+  it("serves a sitemap with landing and public legal pages, without private routes", async () => {
     const response = await get("/sitemap.xml");
     const body = await response.text();
 
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("xml");
     expect(body).toContain(`<loc>${HOME_URL}</loc>`);
+    for (const route of LEGAL_ROUTES) {
+      expect(body).toContain(`<loc>https://www.mays-job-matcher.app${route}</loc>`);
+    }
     for (const route of APP_ROUTES) {
       expect(body).not.toContain(`<loc>https://www.mays-job-matcher.app${route}</loc>`);
     }
