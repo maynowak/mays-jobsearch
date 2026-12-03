@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1631,
-    "topLevelReports": 631,
+    "reportFilesTotal": 1666,
+    "topLevelReports": 632,
     "nestedReports": 1,
-    "assets": 999,
+    "assets": 1033,
     "orphanedAssets": 870,
-    "bytes": 209813099
+    "bytes": 213347793
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 275,
+      "entries": 276,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-03",
-      "reportRefs": 315,
+      "reportRefs": 316,
       "prs": [
         1,
         2,
@@ -401,7 +401,7 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 706,
+      "tokens": 707,
       "verified": true,
       "numericRunOrDeploymentIds": 36,
       "uuidFragments": 21,
@@ -487,6 +487,7 @@
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
       "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
       "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
+      "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
       "docs/reports/JM-PROFILE-LOADING-UX-01.md",
       "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
@@ -504,9 +505,9 @@
     ]
   },
   "linkCheck": {
-    "files": 720,
-    "links": 231,
-    "localLinks": 103,
+    "files": 721,
+    "links": 265,
+    "localLinks": 137,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -6852,6 +6853,28 @@
         "2026-11-01 · JM-PRIVACY-CV-REDIS-PURGE-02"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
+      "bytes": 11376,
+      "contentHash": "eb72fcaa3e33ee62",
+      "title": "JM-PRODUCTION-UX-ACCEPTANCE-01 — JM-UX-01…04",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** READY FOR OWNER VISUAL REVIEW",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "a5e2d67 2026-12-03",
+      "prs": [
+        96
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-03 · JM-PRODUCTION-UX-ACCEPTANCE-01"
+      ],
+      "assetRefCount": 35,
       "hasDeployEvidence": true,
       "flags": []
     },
@@ -16663,6 +16686,176 @@
       "path": "docs/reports/assets/JM-NAV-SCROLL-UX-02/tablet-768-nav-visible.png",
       "bytes": 519913,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loaded-1440.webp",
+      "bytes": 169074,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loaded-390.webp",
+      "bytes": 50106,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loading-1440.webp",
+      "bytes": 163060,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loading-390.webp",
+      "bytes": 46592,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-1280-scrolled.webp",
+      "bytes": 74948,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-1280-top.webp",
+      "bytes": 132446,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-1440-scrolled.webp",
+      "bytes": 132278,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-1440-top.webp",
+      "bytes": 192870,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-390-scrolled.webp",
+      "bytes": 35834,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-390-top.webp",
+      "bytes": 45676,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-768-scrolled.webp",
+      "bytes": 60454,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-background-768-top.webp",
+      "bytes": 99312,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-may-help-1440.webp",
+      "bytes": 170638,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-may-help-390.webp",
+      "bytes": 51528,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-may-help-nav-overlap-1440.webp",
+      "bytes": 131474,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-status-1440.webp",
+      "bytes": 181118,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-status-390.webp",
+      "bytes": 45504,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-applications-loaded-1440.webp",
+      "bytes": 168762,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-applications-loaded-390.webp",
+      "bytes": 48358,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-applications-loading-1440.webp",
+      "bytes": 162850,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-applications-loading-390.webp",
+      "bytes": 48360,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-1280-scrolled.webp",
+      "bytes": 71242,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-1280-top.webp",
+      "bytes": 135138,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-1440-scrolled.webp",
+      "bytes": 104208,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-1440-top.webp",
+      "bytes": 184874,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-390-scrolled.webp",
+      "bytes": 37620,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-390-top.webp",
+      "bytes": 45280,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-768-scrolled.webp",
+      "bytes": 67676,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-background-768-top.webp",
+      "bytes": 105204,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-may-help-1440.webp",
+      "bytes": 167078,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-may-help-390.webp",
+      "bytes": 53372,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-may-help-nav-overlap-1440.webp",
+      "bytes": 127248,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-status-1440.webp",
+      "bytes": 168966,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/before/before-status-390.webp",
+      "bytes": 44170,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-PROFILE-APPLICATIONS-RESPONSIVE-FIX-01/applications-1024-bottom.webp",

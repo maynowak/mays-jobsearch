@@ -1,5 +1,16 @@
 # Changelog
 
+2026-12-03 — Production UX Acceptance (PR #99, Draft, Branch `feature/jm-production-ux-01`)
+
+- Bewerbungen: initiales Laden mit Skeleton, Refresh mit sichtbaren Daten,
+  bestätigter Empty State und Fehler mit Retry; Owner-/Repository-Wechsel ohne
+  Altdaten.
+- Profil: Statusübersicht nutzt die volle Dashboard-Breite (5/3/2/1 Karten);
+  May-Hilfe bleibt bei sichtbarer Navigation überlagerungsfrei.
+- Profil-Hintergrund: unveränderte Gesichts-Derivate in einer festen
+  `100dvh`-Ebene mit `contain`; Inhalt scrollt unabhängig, beide Motive bleiben
+  erhalten. Version 2.2.0 unverändert; kein Merge/Deployment in diesem PR.
+
 2026-12-03 — Signed successor PR #98 (Re-Signierung der G05-A-Integration, keine funktionalen Änderungen)
 
 - Re-signiert die 55 Commits der konsolidierten G05-A-Integration aus PR #95; Tree unverändert, Version 2.2.0 unverändert.

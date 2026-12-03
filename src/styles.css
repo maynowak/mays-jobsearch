@@ -12,8 +12,11 @@
   --radius: 14px;
   --shadow: 0 10px 30px rgba(92, 76, 50, 0.1);
   --green: #16a34a;
+  --green-strong: #14532d;
   --amber: #d97706;
+  --amber-strong: #78350f;
   --red: #dc2626;
+  --red-strong: #7f1d1d;
   --border-primary: #5afff0;
   --border-radius-primary: 30px;
   --main-gradient: linear-gradient(180deg, #fff 0%, #dbf5fd 55%, #dbf5fd 100%);
@@ -625,13 +628,15 @@ body {
    Scrollen; Ladeanimation respektiert prefers-reduced-motion. */
 
 .profile-status-overview {
+  grid-column: 1 / -1;
+  width: 100%;
   min-width: 0;
   padding: var(--space-4) var(--space-5);
 }
 
 .profile-status-overview__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-3);
   margin: var(--space-2) 0 0;
   padding: 0;
@@ -639,11 +644,12 @@ body {
 }
 
 .profile-status-overview__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 10px;
   min-width: 0;
+  height: 100%;
   padding: 10px 12px;
   border: 1px solid rgba(125, 211, 252, 0.35);
   border-radius: var(--radius-md);
@@ -653,7 +659,7 @@ body {
 
 .profile-status-overview__icon {
   display: inline-grid;
-  flex: 0 0 26px;
+  grid-row: 1 / span 2;
   place-items: center;
   width: 26px;
   height: 26px;
@@ -668,17 +674,17 @@ body {
 .profile-status-overview__row[data-state="loaded"] .profile-status-overview__icon,
 .profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__icon {
   background: color-mix(in srgb, var(--green) 18%, transparent);
-  color: var(--green);
+  color: var(--green-strong);
 }
 
 .profile-status-overview__row[data-state="consent-required"] .profile-status-overview__icon {
   background: color-mix(in srgb, var(--amber) 20%, transparent);
-  color: var(--amber);
+  color: var(--amber-strong);
 }
 
 .profile-status-overview__row[data-state="error"] .profile-status-overview__icon {
   background: color-mix(in srgb, var(--red) 16%, transparent);
-  color: var(--red);
+  color: var(--red-strong);
 }
 
 .profile-status-overview__row[data-state="loading"] .profile-status-overview__icon {
@@ -686,7 +692,7 @@ body {
 }
 
 .profile-status-overview__copy {
-  flex: 1 1 140px;
+  grid-column: 2;
   min-width: 0;
 }
 
@@ -715,17 +721,17 @@ body {
 .profile-status-overview__row[data-state="loaded"] .profile-status-overview__label,
 .profile-status-overview__row[data-state="consent-granted"] .profile-status-overview__label {
   background: color-mix(in srgb, var(--green) 16%, transparent);
-  color: var(--green);
+  color: var(--green-strong);
 }
 
 .profile-status-overview__row[data-state="consent-required"] .profile-status-overview__label {
   background: color-mix(in srgb, var(--amber) 18%, transparent);
-  color: var(--amber);
+  color: var(--amber-strong);
 }
 
 .profile-status-overview__row[data-state="error"] .profile-status-overview__label {
   background: color-mix(in srgb, var(--red) 14%, transparent);
-  color: var(--red);
+  color: var(--red-strong);
 }
 
 .profile-status-overview__row[data-state="loading"] .profile-status-overview__label {
@@ -742,8 +748,11 @@ body {
 }
 
 .profile-status-overview__actions {
-  flex: 0 0 auto;
-  margin-left: auto;
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 0;
 }
 
 .profile-status-overview__action {
@@ -771,6 +780,24 @@ body {
   }
 }
 
+@media (max-width: 1279px) {
+  .profile-status-overview__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .profile-status-overview__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .profile-status-overview__list {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 560px) {
   .profile-status-overview {
     padding: var(--space-3);
@@ -778,11 +805,6 @@ body {
 
   .profile-status-overview__list {
     grid-template-columns: 1fr;
-  }
-
-  .profile-status-overview__actions {
-    flex-basis: 100%;
-    margin-left: 0;
   }
 }
 
@@ -966,6 +988,126 @@ body {
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+/* JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-01: initiales Laden, Refresh,
+   bestätigter Empty State und Fehler bleiben klar unterscheidbar. */
+.applications-loading {
+  display: grid;
+  gap: 12px;
+}
+
+.applications-loading__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.applications-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.applications-skeleton__card {
+  display: grid;
+  gap: 10px;
+  min-height: 108px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface) 86%, var(--accent));
+  overflow: hidden;
+}
+
+.applications-skeleton__line {
+  display: block;
+  width: 82%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.12);
+  animation: applications-skeleton-pulse 1.25s ease-in-out infinite;
+}
+
+.applications-skeleton__line--title {
+  width: 58%;
+  height: 14px;
+  background: rgba(15, 23, 42, 0.18);
+}
+
+.applications-skeleton__line--short {
+  width: 46%;
+}
+
+.applications-refreshing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.applications-refreshing::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: profile-status-spin 0.9s linear infinite;
+}
+
+.applications-load-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--red) 36%, var(--border));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--red) 7%, var(--surface));
+}
+
+.applications-load-error h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-lg);
+}
+
+.applications-load-error p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.applications-load-error p + p {
+  margin-top: 2px;
+}
+
+.applications-load-error__retry {
+  flex: 0 0 auto;
+}
+
+@keyframes applications-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .applications-skeleton__line,
+  .applications-refreshing::before {
+    animation: none;
+  }
 }
 
 .applications-section__head {
@@ -12835,6 +12977,7 @@ body {
 /* JM-RIS-CV-PROFILE-VISIBILITY-AND-MAY-HELP-01: collapsed by default */
 .may-help-control {
   margin: 0 0 var(--space-5);
+  scroll-margin-top: calc(var(--navbar-height, 70px) + var(--space-3));
 }
 
 .may-help-toggle {
@@ -12865,6 +13008,18 @@ body {
 .may-help-panel {
   margin-top: var(--space-3);
   outline: none;
+  scroll-margin-top: calc(var(--navbar-height, 70px) + var(--space-3));
+}
+
+/* JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Während die May-Hilfe offen
+   ist, scrollt die Hauptnavigation mit dem Dokument statt als sticky Ebene
+   darüber zu liegen. Das verhindert Überlagerungen ohne Layoutsprung. */
+body.may-help-open .navbar {
+  position: relative;
+}
+
+body.may-help-open .navbar-mini-menu {
+  display: none;
 }
 
 .may-help-panel:focus-visible {
@@ -15256,12 +15411,19 @@ body {
 .container.layout-dashboard.layout-profile-command::before,
 .container.layout-dashboard.layout-profile-command::after {
   content: "";
-  position: absolute;
-  inset-block: 0;
+  /* JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-04: Die Bildkomposition hängt
+     nicht mehr an der Dokumenthöhe. Die beiden unveränderten Gesichter liegen
+     in einer viewport-orientierten, fixierten Ebene hinter dem scrollenden
+     Profilinhalt; contain erhält das natürliche Seitenverhältnis. */
+  position: fixed;
+  top: 0;
+  bottom: auto;
+  height: 100vh;
+  height: 100dvh;
   z-index: 0;
-  width: clamp(190px, 30vw, 620px);
+  width: clamp(180px, 32vw, 620px);
   pointer-events: none;
-  background-size: cover;
+  background-size: contain;
   background-repeat: no-repeat;
   opacity: 0.96;
 }
@@ -16053,8 +16215,10 @@ body {
 
   .container.layout-dashboard.layout-profile-command::before,
   .container.layout-dashboard.layout-profile-command::after {
-    width: 28vw;
-    opacity: 0.62;
+    /* JM-UX-04: auf kleinen Viewports bleiben beide Gesichter sichtbar,
+       ohne die Lesbarkeit der darüberliegenden Karten zu beeinträchtigen. */
+    width: clamp(150px, 42vw, 260px);
+    opacity: 0.72;
   }
 
   .layout-profile-command .dashboard-v2 {

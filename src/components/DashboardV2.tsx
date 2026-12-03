@@ -113,8 +113,34 @@ const DashboardV2 = ({
       /* UI preference only; storage can be unavailable */
     }
     if (mayOpen) {
-      window.setTimeout(() => mayPanelRef.current?.focus(), 0);
+      const timeout = window.setTimeout(() => {
+        const panel = mayPanelRef.current;
+        if (!panel) return;
+        // JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Fokus ohne verstecktes
+        // Scrollen setzen und den Bereich anschließend unterhalb der sticky
+        // Hauptnavigation positionieren.
+        panel.focus({ preventScroll: true });
+        const reducedMotion =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        panel.scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
+      }, 0);
+      return () => window.clearTimeout(timeout);
     }
+    return undefined;
+  }, [mayOpen]);
+
+  // JM-PRODUCTION-UX-ACCEPTANCE-01 / JM-UX-03: Solange die May-Hilfe offen
+  // ist, nimmt die Hauptnavigation am normalen Dokumentfluss teil. Dadurch
+  // kann sie den Hilfebereich weder beim Scrollen noch beim Wiederanzeigen
+  // überdecken; nach dem Schließen gilt wieder das sticky Verhalten.
+  useEffect(() => {
+    document.body.classList.toggle("may-help-open", mayOpen);
+    return () => document.body.classList.remove("may-help-open");
   }, [mayOpen]);
 
   const closeMay = () => {
@@ -209,6 +235,16 @@ const DashboardV2 = ({
         />
       </div>
 
+      {(activeId === 'overview' || activeId === 'profile') &&
+      statusOverview &&
+      !effectiveDemo ? (
+        <ProfileStatusOverview
+          rows={deriveProfileStatusRows(statusOverview)}
+          onRetry={onRetryStatus}
+          onOpenSettings={() => setActiveId('settings')}
+        />
+      ) : null}
+
       <div className="dashboard-v2__layout">
         <Card className="dashboard-v2__navigation-card">
           <h2>{t('dashboard.sidebarTitle')}</h2>
@@ -245,13 +281,6 @@ const DashboardV2 = ({
             </>
           ) : (
             <>
-          {statusOverview && !effectiveDemo ? (
-            <ProfileStatusOverview
-              rows={deriveProfileStatusRows(statusOverview)}
-              onRetry={onRetryStatus}
-              onOpenSettings={() => setActiveId('settings')}
-            />
-          ) : null}
           <Card variant="primary" className="dashboard-v2__profile-card">
             <div className="dashboard-v2__card-heading">
               <h2>{t('dashboard.personalData')}</h2>
