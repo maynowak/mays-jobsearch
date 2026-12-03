@@ -2839,15 +2839,17 @@ const isSearch = window.location.pathname === "/search";
   const hasFoundJobs = !!dataset && foundJobs.length > 0;
 
   const hasResults = matches.length > 0 || foundJobs.length > 0;
-  const intelligencePhase = isMatching
+  const intelligencePhase = phase === "matching" || phase === "scoring"
     ? "matching"
-    : isSearching
-      ? "searching"
-      : hasResults
-        ? "complete"
-        : status?.type === "error"
-          ? "error"
-          : "idle";
+    : status?.type === "error"
+      ? "error"
+      : isSearching
+        ? "searching"
+        : matches.length > 0
+          ? "complete"
+          : hasFoundJobs
+            ? "jobs"
+            : "idle";
 
   useEffect(() => {
     if (!hasFoundJobs || isSearching) {
@@ -4858,14 +4860,14 @@ const isSearch = window.location.pathname === "/search";
                 <aside className="search-sidebar">
                   {searchCard}
                   {hasResults && (
-                    <SearchIntelligence phase={intelligencePhase} compact />
+                    <SearchIntelligence phase={intelligencePhase} compact announce={false} />
                   )}
                   {cvProcessingUI}
                 </aside>
 
                 {hasResults ? (
                   <section className="results-workspace">
-                    <SearchIntelligence phase={intelligencePhase} variant="flow" compact />
+                    <SearchIntelligence phase={intelligencePhase} variant="flow" compact announce={false} />
                     {hasFoundJobs && !isSearching && (
                       <SearchResultsSummary
                         count={foundJobs.length}
@@ -4892,6 +4894,7 @@ const isSearch = window.location.pathname === "/search";
                       phase={intelligencePhase}
                       variant={isSearching || isMatching ? "core" : "hero"}
                       compact={isSearching || isMatching}
+                      announce
                     />
                     <AlertCard profile={profile} />
                   </section>

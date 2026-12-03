@@ -22,6 +22,13 @@ describe("SearchIntelligence", () => {
     expect(container.querySelector('[data-step="jobs"]')).not.toHaveClass("is-complete");
   });
 
+  it("does not claim matching completion when only jobs were found", () => {
+    const { container } = render(<LangProvider><SearchIntelligence phase="jobs" variant="flow" /></LangProvider>);
+    expect(screen.getAllByText(/Stellen gefunden/).length).toBeGreaterThan(0);
+    expect(container.querySelector('[data-step="matching"]')).not.toHaveClass("is-complete");
+    expect(container.querySelector('[data-step="jobs"]')).not.toHaveClass("is-complete");
+  });
+
   it("stops animation semantics for errors", () => {
     const { container } = render(<LangProvider><SearchIntelligence phase="error" variant="flow" /></LangProvider>);
     expect(screen.getAllByText(/konnte nicht abgeschlossen werden/).length).toBeGreaterThan(0);
