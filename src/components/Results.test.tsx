@@ -6,10 +6,12 @@ import Results from "./Results";
 
 beforeEach(() => {
   localStorage.setItem("mj-lang", "de");
+  localStorage.removeItem("mj-results-view");
 });
 
 afterEach(() => {
   cleanup();
+  localStorage.removeItem("mj-results-view");
 });
 
 function makeJobs(n: number): Job[] {
@@ -59,6 +61,24 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     expect(document.querySelectorAll(".remaining-card").length).toBe(66);
     expect(screen.getByRole("heading", { name: "Gefundene Stellen" })).toBeInTheDocument();
     expect(screen.getByText(/konnten aber gerade nicht per KI bewertet werden/)).toBeTruthy();
+  });
+
+  it("bietet Raster-/Listenansicht und eine Sortierung ohne Datenverlust", () => {
+    const jobs = makeJobs(3);
+    const matches = jobs.map((job, index) => ({
+      score: 90 - index,
+      why: "a.",
+      prepare: "",
+      job: { ...job, title: index === 0 ? "Zeta" : index === 1 ? "Alpha" : "Beta" },
+    }));
+    renderResults(matches, jobs);
+    const list = document.querySelector(".match-list");
+    expect(list).toHaveClass("match-list--grid");
+    fireEvent.click(screen.getByRole("button", { name: "Liste" }));
+    expect(document.querySelector(".match-list")).not.toHaveClass("match-list--grid");
+    fireEvent.change(screen.getByLabelText("Sortieren"), { target: { value: "title" } });
+    const cards = Array.from(document.querySelectorAll(".match-card h3")).map((node) => node.textContent);
+    expect(cards).toEqual(["Alpha", "Beta", "Zeta"]);
   });
 
   it("gibt die Anschreiben-Aktion an RemainingCards weiter", () => {
