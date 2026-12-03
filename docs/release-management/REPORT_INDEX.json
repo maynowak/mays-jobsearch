@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1033,
     "orphanedAssets": 870,
-    "bytes": 213421069
+    "bytes": 213421066
   },
   "reconciliation": {
     "auditlog": {
@@ -11944,15 +11944,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md",
-      "bytes": 3412,
-      "contentHash": "a61ea5b599361008",
+      "bytes": 3409,
+      "contentHash": "347af477592746ac",
       "title": "REL-2026-12-03 — Release Candidate 2.3.0",
       "category": "release",
       "classification": "auto",
       "status": "** RELEASE CANDIDATE READY FOR OWNER REVIEW",
       "firstDate": "2026-12-03",
       "era": "auditlog-era",
-      "lastCommit": "ea32a4a 2026-12-03",
+      "lastCommit": "5be6ae2 2026-12-03",
       "prs": [
         99
       ],
