@@ -91,6 +91,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by PR #95 / G05-A (consolidated integration report); registered during JM-PR95 integration.",
   "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md":
     "Added by JM-PR95-RECONCILIATION-01 (local integration execution log); registered at creation.",
+  "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md":
+    "Added by JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 (redirect/indexing re-audit and public legal-page canonical); registered at creation.",
 });
 
 // New evidence assets added by PR #95 / G05-A. Exact paths only: this keeps

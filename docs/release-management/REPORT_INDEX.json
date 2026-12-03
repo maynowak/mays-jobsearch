@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1631,
-    "topLevelReports": 631,
+    "reportFilesTotal": 1632,
+    "topLevelReports": 632,
     "nestedReports": 1,
     "assets": 999,
     "orphanedAssets": 870,
-    "bytes": 209813099
+    "bytes": 209819840
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 275,
+      "entries": 276,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-03",
-      "reportRefs": 315,
+      "reportRefs": 316,
       "prs": [
         1,
         2,
@@ -401,7 +401,7 @@
     "unreferencedCount": 318,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 706,
+      "tokens": 707,
       "verified": true,
       "numericRunOrDeploymentIds": 36,
       "uuidFragments": 21,
@@ -479,7 +479,8 @@
     ],
     "resolvedSinceBaseline": [],
     "unclassified": [
-      "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md"
+      "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
+      "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
@@ -500,11 +501,12 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-01H-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
-      "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md"
+      "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
+      "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ]
   },
   "linkCheck": {
-    "files": 720,
+    "files": 721,
     "links": 231,
     "localLinks": 103,
     "broken": [
@@ -9021,6 +9023,29 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-11-25 · JM-SECURITY-CODEQL-REMEDIATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md",
+      "bytes": 6741,
+      "contentHash": "47ebaa527e121870",
+      "title": "JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 — Redirect & Indexing Audit",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** READY FOR OWNER REVIEW (keine fehlerhaften Redirects gefunden; eine Indexierungsauszeichnung ergänzt)",
+      "firstDate": "2026-12-03",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        96,
+        99
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-03 · JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

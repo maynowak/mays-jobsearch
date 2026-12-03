@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1631 |
-| Top-level reports (classified) | 631 |
+| Report files (docs/reports, recursive) | 1632 |
+| Top-level reports (classified) | 632 |
 | Nested reports | 1 |
 | Assets | 999 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 209813099 |
+| Bytes | 209819840 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 53 |
 | release | 38 |
 | security | 8 |
-| unclassified | 1 |
+| unclassified | 2 |
 | ux | 131 |
 | verification | 10 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 370 |
+| baseline | 611 | | auditlog-era | 371 |
 | auto | 19 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 1 | |  |  |
+| unclassified | 2 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 631 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 632 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,9 +80,10 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 1
+- Unclassified reports (need reliable evidence): 2
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
-- Accounted reports from release-management tasks: 19
+  - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
+- Accounted reports from release-management tasks: 20
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
@@ -102,6 +103,7 @@
   - docs/reports/JM-RELEASE-MANAGEMENT-02-ACCEPTANCE-REPORT.md
   - docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md
+  - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
 
 ## Source files
 
