@@ -6832,9 +6832,7 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-PRIVACY-CV-REDIS-PURGE-02.md",
