@@ -1,6 +1,6 @@
 # Changelog
 
-2026-12-03 — Version 2.4.0 (Career Intelligence Command Center, Release Candidate)
+2026-12-03 — Version 2.4.0 (Career Intelligence Command Center, PR #101)
 
 - **Search Command Center:** Results grid/list toggle, compact count/sort toolbar,
   sticky filter column, controlled result display and retained MatchRadar/job actions.
