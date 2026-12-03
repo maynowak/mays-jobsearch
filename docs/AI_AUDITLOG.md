@@ -5,8 +5,11 @@
 - JM-UX-02: Statusübersicht nutzt die volle Dashboard-Breite und als eigenständige Zeile 5/3/2/1 Karten (Desktop/Tablet/Mobile); kompakte horizontale Karten, Labels/Details erhalten.
 - JM-UX-03: May-Hilfe erhält `scroll-margin-top`, Fokus-Scroll unter die Navigation und einen gemessenen, minimalen Ausgleich bei sichtbarer sticky Navigation; Overlap-Szenario vorher/nachher belegt.
 - JM-UX-04: Beide unveränderten Gesichts-Derivate in viewport-orientierter `position: fixed`-Ebene (`100dvh`/`100vh`-Fallback), `background-size: contain` statt dokumenthöhenabhängigem `cover`; Inhalt scrollt unabhängig; 1440/1280/768/390 visuell geprüft; Firefox cross-browser PASS, WebKit wegen fehlender Host-Bibliothek `libavif16` nicht ausführbar (dokumentiert).
-- Evidenz: `docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md`, 34 WebP-Vorher-/Nachher-Assets; `npm run build` und fokussierte Suiten PASS; `jm-cv-ux-08` auf `fixed`/`contain` aktualisiert.
-- Grenzen: keine Bildgenerierung, keine neuen Dependencies, PR #96/übrige PRs unverändert; authentifizierte Production-Abnahme bleibt separat erforderlich.
+- Evidenz: `docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md`, 34 WebP-Vorher-/Nachher-Assets; `npm run build` PASS; Vollsuite **2555/5**; `release:verify` **5/5**; `jm-cv-ux-08` auf `fixed`/`contain` + Pixel-Stabilität aktualisiert; Profil-Loading- und Applications-Responsive-E2E PASS.
+- AI-/Privacy-/Data-Flow: keine neuen Datenflüsse, APIs, Credentials oder Speicherorte; rein clientseitige Darstellung/Status-/Scrolllogik; keine RIS-/AWS-/Cognito-Mutation, keine zusätzliche Abrechnung.
+- Review: unabhängiger Reviewer **PASS** (keine HIGH/BLOCKER); M-1…M-4/L-1/L-2/L-4 adressiert, L-3/L-5 dokumentiert.
+- Grenzen: keine Bildgenerierung, keine neuen Dependencies, PR #96/übrige PRs unverändert; authentifizierte Production-Abnahme und echter iOS-Safari-Lauf (WebKit-Hostbibliothek fehlt) bleiben separat erforderlich.
+- Bericht: `docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md`.
 
 2026-12-03 · JM-GIT-COMMIT-SIGNING-02 — SSH-SIGNIERTER HISTORY-REBUILD VON PR #95
 - Typ: Signing-Discovery, repo-lokale SSH-Signatur, signierter History-Rebuild, Evidenz-Reconciliation; Branch `feature/jm-pr95-signed-01`; Basis `main` `8c05779`; alter PR95-Head `d206ca23`; 55 Original-Commits + T1/E1–E3 signiert (59/59 `G`).

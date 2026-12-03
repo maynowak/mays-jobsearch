@@ -11,22 +11,23 @@
 ### JM-UX-01 — Bewerbungen Loading UX
 
 - Zustände getrennt: initiales Laden (Skeleton + Status), Refreshing (Daten bleiben sichtbar), Success, bestätigter Empty State, Fehler mit Retry.
-- Empty State erst nach erfolgreichem vollständigem `list()`; bei Ladefehler erscheint kein irreführender Empty State.
+- Empty State erst nach erfolgreichem vollständigem `list()`; bei Ladefehler erscheint kein irreführender Empty State. Ein fehlgeschlagener Refresh einer zuvor bestätigten leeren Liste nutzt die Refresh-Meldung, nicht die Initialfehlermeldung.
 - Bei Repository-/Owner-Wechsel werden alte Bewerbungen nicht weiter angezeigt; verspätete Antworten werden über den bestehenden Abort-/Active-Guard ignoriert. Ein Refresh behält die bereits geladenen Daten.
 - DE/EN-Statusmeldungen ergänzt; keine künstlichen Verzögerungen.
-- Regressionstests: `src/components/ApplicationsLoadingUx.test.tsx` (4 Fälle).
+- Regressionstests: `src/components/ApplicationsLoadingUx.test.tsx` (6 Fälle, inkl. Refresh-Fehler mit Daten und mit bestätigter leerer Liste).
 
 ### JM-UX-02 — Responsive Statusübersicht
 
 - Statusübersicht nutzt als eigenständige Zeile die gesamte Dashboard-Breite statt einer Hälfte der Zwei-Spalten-Hauptfläche.
 - Desktop: fünf kompakte Statuskarten nebeneinander; <1280px drei, <900px zwei, <620px eine Spalte.
 - Karten sind horizontale Icon-/Text-Karten; Labels und Detailtexte bleiben erhalten; Statusfarben bleiben immer mit Text kombiniert.
+- Status-Labels und Icons verwenden dunklere State-Farben (`--green-strong`, `--amber-strong`, `--red-strong`) auf den hellen Tinten; die Labels erreichen damit rechnerisch deutlich mehr als 4,5:1 Kontrast (WCAG AA).
 
 ### JM-UX-03 — Navigation und May-Hilfe
 
-- Fokus/Öffnen scrollt den Hilfebereich mit `scroll-margin-top` unter die sticky Navigation.
-- Zusätzlich wird bei sichtbarer Navigation nur der tatsächliche Überlappungsbetrag gemessen und der Hilfebereich minimal nach unten ausgeglichen; beim Ausblenden der Navigation entfällt der Offset.
-- Reproduktion: Scrollen nach unten und Wiederanzeigen der Navigation überlappte den Hilfebereich (Before-Screenshot). Nachher bleibt der Bereich unterhalb der Navigation.
+- Fokus/Öffnen scrollt den Hilfebereich mit `scroll-margin-top` unter die Navigation; `prefers-reduced-motion` wird berücksichtigt.
+- Solange die May-Hilfe geöffnet ist, nimmt die Hauptnavigation am normalen Dokumentfluss statt an der sticky Ebene teil (`body.may-help-open`). Dadurch kann sie den Hilfebereich weder beim Scrollen noch beim Wiederanzeigen überdecken; beim Schließen gilt wieder das sticky Verhalten. Das mobile Mini-Menü wird in diesem Zustand ausgeblendet.
+- Reproduktion: Scrollen nach unten und Wiederanzeigen der Navigation überlappte den Hilfebereich (Before-Screenshot). Nachher ist die Navigation in diesem Zustand nicht mehr als Overlay über dem Hilfebereich.
 
 ### JM-UX-04 — Profile Background Optimization
 
@@ -68,6 +69,31 @@ Assets unter `docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/` (WebP, 34 Dat
 - Cross-Browser: Firefox 1280 PASS (`fixed`, `contain`, kein Overflow). WebKit konnte auf dem Host nicht gestartet werden (fehlende Systembibliothek `libavif16`); iOS-Safari-Verhalten daher nicht automatisiert bestätigt, aber `100dvh` mit `100vh`-Fallback, `-webkit-mask-image` und kein `background-attachment: fixed` sind berücksichtigt.
 - `jm-cv-ux-08-dual-ai-profile-background.mjs` auf viewport-orientierte Erwartung aktualisiert.
 - Authentifizierte Production-/Owner-Abnahme bleibt separat erforderlich.
+
+## Unabhängiges Review
+
+- **Verdict: PASS** (keine HIGH/BLOCKER). Findings: M-1 (Navbar-Wiederanzeige ohne Scroll-Event), M-2 (visueller Offset/Überdeckung), M-3 (Label-Kontrast), M-4 (Pixel-Stabilität), L-1…L-5.
+- Remediation: M-1/M-2 durch Fluss-Navigation bei offener May-Hilfe ersetzt; M-3 durch dunklere State-Farben; M-4 durch Pixel-Stabilitätsvergleich der Gesichterkanten; L-1/L-2 durch Refresh-Fehlerlogik + Tests; L-4 durch CSS-Breakpoint-Test; L-5 hier dokumentiert.
+- Verbleibend (LOW, dokumentiert): Statusübersicht liegt als eigenständige Region außerhalb des `<main>`-Landmarks; iOS-Safari-WebKit konnte auf dem Host nicht gestartet werden.
+
+## Execution Log
+
+- Branch `feature/jm-production-ux-01`, Basis `2c05a28`; Worktree `.../worktrees/mays-jobsearch/production-ux-01`.
+- Commits: `75e0d32` (UX-01), `48a5772` (UX-02/03), `8e0f317` (UX-04/Styles), `c0ed91e` (Evidence/Index), `f049eda` (Review-Remediation); alle `G`.
+- `npm run build` → PASS.
+- `npm ci` im Worktree (kein Symlink-`node_modules`) → 139 Pakete.
+- `npm test` → **2555 passed / 5 skipped** nach Remediation; der einzige Zwischenfehler war der erwartete Report-Index-Drift vor der finalen Regeneration, danach separat grün.
+- `npm run release:verify` → **5/5 PASS**.
+- `node tests/e2e/jm-cv-ux-08-dual-ai-profile-background.mjs` → PASS für 1920/1440/768/390; `fixed`, `contain`, kein Overflow, Pixel-Stabilität für 1920/1440.
+- `npm run test:e2e:profile-loading-ux-01` → PASS (5 Szenarien).
+- `npm run test:e2e:profile-applications-responsive-fix-01` → PASS (Navigation/Accessibility).
+- Chromium responsive QA 1440/1280/768/390; Firefox 1280 PASS; WebKit Start blockiert durch fehlende Host-Bibliothek `libavif16`.
+
+## AI-/Privacy-/Data-Flow
+
+- Keine neuen Datenflüsse, APIs, Credentials, Speicherorte oder externen Systeme.
+- Keine AWS-/RIS-/Cognito-Mutation; keine neue Abrechnung; keine Bildgenerierung; Bilddateien unverändert.
+- Die Änderungen sind rein clientseitige Darstellung/Status- und Scrolllogik.
 
 ## Grenzen
 
