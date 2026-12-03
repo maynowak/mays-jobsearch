@@ -1,6 +1,6 @@
 # Changelog
 
-2026-12-03 — Version 2.3.0 (Release Candidate, lokal)
+2026-12-03 — Version 2.3.0 (Release Candidate, PR #100)
 
 - **Produktions-UX (G01/#99):** Bewerbungen unterscheiden initiales Laden,
   Refresh, bestätigten Empty State und Fehler; Statusübersicht nutzt die volle
