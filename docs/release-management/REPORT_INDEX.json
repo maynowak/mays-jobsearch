@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 999,
     "orphanedAssets": 870,
-    "bytes": 209819840
+    "bytes": 209822587
   },
   "reconciliation": {
     "auditlog": {
@@ -9030,15 +9030,15 @@
     },
     {
       "path": "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md",
-      "bytes": 6741,
-      "contentHash": "47ebaa527e121870",
+      "bytes": 9488,
+      "contentHash": "16ea69883dab15fa",
       "title": "JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01 — Redirect & Indexing Audit",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** READY FOR OWNER REVIEW (keine fehlerhaften Redirects gefunden; eine Indexierungsauszeichnung ergänzt)",
+      "status": "** READY FOR OWNER REVIEW (keine fehlerhaften Redirects gefunden; Canonical-Härtung für die öffentliche Datenschutzseite",
       "firstDate": "2026-12-03",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "31b2fd1 2026-12-03",
       "prs": [
         96,
         99
@@ -9049,7 +9049,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-THIRD-PARTY-LICENSE-INVENTORY-01.md",
