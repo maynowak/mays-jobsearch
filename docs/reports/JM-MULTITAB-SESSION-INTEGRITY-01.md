@@ -34,7 +34,7 @@
 
 ### Auth/session
 
-- `src/lib/tabSession.ts`: tab-local OIDC `UserStore`, BroadcastChannel handshake, control events, no persistent user storage. Only `user:`/legacy `oidc.user:` keys are accepted on the channel; other sessionStorage keys are ignored.
+- `src/lib/tabSession.ts`: tab-local OIDC `UserStore`, BroadcastChannel handshake, control events, no persistent user storage. Only `user:`/legacy `oidc.user:` keys are accepted on the channel; other sessionStorage keys are ignored. A non-personal `mj-tab-session-ended-at` tombstone blocks stale reads/responses after logout.
 - `src/main.tsx`: custom `userStore`, callback URL cleanup, `TabSessionSync`.
 - `src/components/TabSessionSync.tsx`: remote user/logout adoption, `clearStaleState`, focus/visibility expiry revalidation, local retry for transient renew failure (no destructive cross-tab logout).
 - `src/lib/authFlow.ts`: logout fallback to `removeUser`, logout guard, sign-in reset.

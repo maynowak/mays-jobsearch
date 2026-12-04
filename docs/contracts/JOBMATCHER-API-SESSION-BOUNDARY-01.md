@@ -31,6 +31,7 @@ unversioned. New persistence contracts are therefore **PROPOSED** under
 | OIDC auth user | tab-local `sessionStorage` `user:<authority>:<client_id>`; shared via same-origin BroadcastChannel handshake | survives tab reload; new tab asks an existing tab; lost on all-tab close | logout/erasure broadcast removes every tab | tab session; **never localStorage/IndexedDB** |
 | Demo mode | tab-local `sessionStorage` `mj-demo-mode-open`; legacy localStorage value migrated once | survives tab reload | exit clears current tab; legacy key removed | tab workspace |
 | Cross-tab control | `BroadcastChannel` `mj-tab-session-integrity-v1` | same-origin tabs | process lifetime | no CV/profile/application/token payload; only auth handshake and control events |
+| Session-ended marker | tab-local `sessionStorage` `mj-tab-session-ended-at` | per tab | until tab close or explicit re-login | timestamp only; blocks stale user reads/responses after logout |
 
 This table reconciles the current code with `PERSISTENCE-BOUNDARY-01`. The
 browser profile lists are not durable persistence, but the server-side
