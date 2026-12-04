@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1716,
-    "topLevelReports": 648,
+    "reportFilesTotal": 1729,
+    "topLevelReports": 649,
     "nestedReports": 1,
-    "assets": 1067,
+    "assets": 1079,
     "orphanedAssets": 870,
-    "bytes": 231102143
+    "bytes": 240079406
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 285,
+      "entries": 286,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-04",
-      "reportRefs": 327,
+      "reportRefs": 328,
       "prs": [
         1,
         2,
@@ -412,9 +412,9 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 733,
+      "tokens": 737,
       "verified": true,
-      "numericRunOrDeploymentIds": 37,
+      "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -500,6 +500,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
+      "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
@@ -539,9 +540,9 @@
     ]
   },
   "linkCheck": {
-    "files": 737,
-    "links": 292,
-    "localLinks": 163,
+    "files": 738,
+    "links": 304,
+    "localLinks": 175,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -6884,6 +6885,26 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-04 · JM-MEGA-NESTED-ORCHESTRA-01"
+      ],
+      "assetRefCount": 12,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
+      "bytes": 8106,
+      "contentHash": "b27da220f94f4bed",
+      "title": "JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — Unified Results & Compact Job Cards",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** MANAGED WORK IN PROGRESS — READY FOR CONTROLLED PIPELINES",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01"
       ],
       "assetRefCount": 12,
       "hasDeployEvidence": false,
@@ -17005,6 +17026,66 @@
     {
       "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-toolbar-chips-kubernetes-1440.png",
       "bytes": 892414,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-filter-chips-1440.png",
+      "bytes": 814124,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-found-only-1440.png",
+      "bytes": 801435,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-list-1440.png",
+      "bytes": 779418,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-page2-1440.png",
+      "bytes": 795572,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1280.png",
+      "bytes": 697982,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1440.png",
+      "bytes": 845833,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1920.png",
+      "bytes": 1282733,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-390.png",
+      "bytes": 89246,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-768.png",
+      "bytes": 168523,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-grid-1440.png",
+      "bytes": 845833,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/before-found-only-1440.png",
+      "bytes": 1020280,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/before-scored-1440.png",
+      "bytes": 828178,
       "referenced": true
     },
     {

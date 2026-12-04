@@ -1,3 +1,15 @@
+2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — UNIFIED RESULTS / COMPACT JOB CARDS
+- Typ: Frontend-UX- und Ergebnisführungs-Mission; Branch `feature/jm-unified-results-01`; Basis `fa745be` (2.5.0); Version 2.5.0 unverändert; kein Push/Merge/Tag/Deployment.
+- Root Cause: Toolbar/Filter/Sortierung lagen hinter `matches.length > 0`; found-only/Zero-Score-/AI-Fehler-Zustände hatten keine Bedienleiste, Rest-Jobs liefen unbegrenzt in einer Spalte.
+- Umsetzung: einheitliche `ResultEntry`-Liste für bewertete/unbewertete Jobs; Toolbar in allen KI-Zuständen; Keyword-/Chip-Filter; Scored-/Unscored-Filter; Sortierung; 10/20/50/100/250/All-Pagination (Default 20); konsistente Filter-Counts; Detail-/ATS-/Anschreiben-Aktionen; Compact-Cards mit horizontalem Score-/Rang-Kopf, voller Kartenbreite, eingeklappter Vorbereitung und einheitlicher Aktionszone; Radar-Gutter, Label-Clearance und kompakter Back-to-Top.
+- Managed Stabilization: `workflow run` Task `jm-unified-managed-01`, Workflow `jm-ur-stabilize-01`; Controller-Status **BLOCKED** wegen Modell-404/Free-Quota und unvollständigem Test-Runner-Report; erzeugte reale Änderungen und Reviewer-Finding (Hook-Order) wurden übernommen. Kein PASS deklariert.
+- Preliminary Reviews: `run-jm-ur-visual-01-1796403358599` (Visual FAIL, Radar/Back-to-Top), `run-jm-ur-review-01-1796403358590` (Product FAIL, Seiten/Counter/Sort/rAF), `run-jm-ur-security-01-1796403358617` (PASS_WITH_FINDINGS). Findings wurden in Remediation übernommen; Controller-PASS nicht als fachliche Abnahme gewertet.
+- QA/Evidenz: `Results.test.tsx` 25/25 PASS; Vorher-/Nachher-Screenshots 1920/1440/1280/768/390 unter `docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/`; Metriken Karten-Textbreite 301→433 px, Kartenhöhe 488→385 px, Suchfeld 455→958 px.
+- AI-/Privacy-/Data-Flow: keine neuen APIs/Credentials/Speicherorte; Highlighting nur React-Text; `safeExternalUrl` nur http(s); CV-Profil-Debug-Log entfernt; keine AWS-/RIS-/Cognito-Mutation, keine Extra-Abrechnung.
+- Grenzen: Endgültige Phase-3-Pipelines, Mission-Loop, Vollsuite/Build/API/Release-Verify und finales Review sind noch nicht abgeschlossen.
+- Bericht: `docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md`.
+- Status: **MANAGED WORK IN PROGRESS — READY FOR CONTROLLED PIPELINES**.
+
 2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01 — 2.5.0 MULTI-TAB RELEASE INTEGRATION
 - Typ: Kontrollierte Fast-Forward-Integration der 11 signierten Multi-Tab-Commits in den bestehenden 2.5.0-Release-Branch von PR #102; neue signierte Release-/Test-/Doku-Commits; keine Main-/Tag-/Deploy-Aktion.
 - Integration: PR-#102-Basis `a3b8f6e` → Multi-Tab-Head `8ea71d2` → Release-Integration; Produkt-Code-Head `fa8f042`; Pre-Integration-Head als Rollback-Referenz erhalten. Alle 16 Commits GitHub-verified; Version 2.5.0 unverändert.

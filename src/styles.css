@@ -18500,3 +18500,360 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — unified result toolbar/list/pagination. */
+.results-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.results-pagination--bottom {
+  margin-top: 22px;
+  padding-top: 14px;
+}
+
+.results-pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results-pagination__size select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results-pagination__range {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results-pagination__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.results-pagination__button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.results-pagination__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.results-pagination__status {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.results-pagination__button:focus-visible,
+.results-pagination__size select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.match-list--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.match-list--grid > li {
+  height: 100%;
+}
+
+@media (max-width: 700px) {
+  .results-pagination {
+    align-items: flex-start;
+  }
+
+  .results-pagination__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .results-pagination__button {
+    min-height: 44px;
+  }
+}
+
+/* JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — compact evaluated card layout. */
+.match-card {
+  display: block;
+  padding: 18px 20px;
+}
+
+.match-card .match-body {
+  width: 100%;
+  flex: none;
+}
+
+.match-card__scorebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.match-card__scorebar .rank {
+  min-width: 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.match-card__scorebar .score {
+  min-width: 48px;
+  padding: 4px 10px;
+}
+
+.match-card__scorebar .badge-evaluated {
+  margin: 0;
+}
+
+.match-card .match-head {
+  display: block;
+}
+
+.match-card .match-head h3 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+}
+
+.match-card .company {
+  display: block;
+  margin-top: 2px;
+}
+
+.match-card .prepare {
+  padding: 8px 12px;
+}
+
+.match-card .prepare summary {
+  cursor: pointer;
+  color: var(--prepare-text);
+  font-weight: 800;
+  font-size: var(--text-sm);
+}
+
+.match-card .prepare summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.match-card .prepare__body {
+  margin-top: 8px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.match-card .job-actions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 700px) {
+  .match-card {
+    padding: 14px;
+  }
+
+  .match-card .job-actions > * {
+    flex: 1 1 calc(50% - 10px);
+    justify-content: center;
+  }
+}
+
+/* JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — full-width result toolbar. */
+.results-header__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+}
+
+.results-status-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results-status-summary span + span::before {
+  content: "·";
+  margin-right: 10px;
+  color: var(--border-focus);
+}
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.results-toolbar .results-keyword {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+.results-keyword input {
+  width: 100%;
+}
+
+.results-score-filter {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.results-score-filter button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.results-score-filter button.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.results-score-filter button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.results-score-filter button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .results-toolbar {
+    align-items: stretch;
+  }
+
+  .results-score-filter button {
+    min-height: 44px;
+  }
+}
+
+/* JM-UX-40: desktop radar labels are suppressed where they would overlap
+   result cards. Markers keep aria-label/title and the mobile panel keeps the
+   contextual list; this removes the previous content overlap. */
+@media (min-width: 901px) {
+  .match-radar__labels {
+    display: none;
+  }
+}
+
+.match-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.match-card .match-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.match-card .job-actions,
+.remaining-card .job-actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.remaining-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep cards compact instead of stretching every row to the tallest card. */
+.match-list--grid {
+  align-items: start;
+}
+
+.match-list--grid > li,
+.match-list--grid .match-card {
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .match-radar {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    height: auto;
+    margin: 2px 0 8px;
+    transform: none;
+  }
+
+  .match-radar__panel {
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 84px));
+  }
+}
+
+/* JM-UX-40: reserve a right gutter for the fixed radar rail and keep the
+   floating back-to-top control compact so neither covers result content. */
+@media (min-width: 901px) {
+  .results-workspace {
+    padding-right: 52px;
+  }
+}
+
+body:has(.results) .back-to-top {
+  gap: 0;
+  padding: 10px;
+}
+
+body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
+  display: none;
+}

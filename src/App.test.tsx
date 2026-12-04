@@ -1869,7 +1869,7 @@ describe("No landing-page flash during a search", () => {
     expect((screen.getByLabelText("Skills") as HTMLInputElement).value).toBe("aws");
   });
 
-  it("0 AI-Evaluation: kein Landing-Rücksprung, Zero-Evaluation-UX wird gezeigt", async () => {
+  it("0 AI-Evaluation: kein Landing-Rücksprung, unbewertete Ergebnisse bleiben bedienbar", async () => {
     vi.mocked(fetchJobs).mockResolvedValue({ jobs: [job], meta: { totalFiltered: 1 } });
     vi.mocked(fetchMatches).mockResolvedValue({
       matches: [],
@@ -1880,7 +1880,11 @@ describe("No landing-page flash during a search", () => {
     fireEvent.change(screen.getByLabelText("Skills"), { target: { value: "aws" } });
     fireEvent.click(screen.getByText("Meine Treffer finden"));
 
-    await screen.findByText(/konnten aber gerade nicht per KI bewertet werden/);
+    await screen.findByText("1 gefunden");
+    expect(screen.getByText("0 bewertet")).toBeTruthy();
+    expect(screen.getByText("1 unbewertet")).toBeTruthy();
+    expect(document.querySelector(".results-toolbar")).toBeTruthy();
+    expect(screen.queryByText(/konnten aber gerade nicht per KI bewertet werden/)).toBeNull();
 
     expect(document.querySelector(".landing")).toBeNull();
     expect(document.querySelector(".landing-hero")).toBeNull();
@@ -1995,7 +1999,11 @@ describe("Old results / Search Clearing A-G (neue Semantik: sofortiges Leeren be
     await screen.findByText("Java Engineer");
 
     await waitFor(() => expect(screen.queryByText("AWS Engineer")).toBeNull());
-    expect(screen.getByText(/konnten aber gerade nicht per KI bewertet werden/)).toBeTruthy();
+    expect(screen.getByText("1 gefunden")).toBeTruthy();
+    expect(screen.getByText("0 bewertet")).toBeTruthy();
+    expect(screen.getByText("1 unbewertet")).toBeTruthy();
+    expect(document.querySelector(".results-toolbar")).toBeTruthy();
+    expect(screen.queryByText(/konnten aber gerade nicht per KI bewertet werden/)).toBeNull();
     expect(document.querySelector(".results-workspace")).toBeTruthy();
   });
 
@@ -2250,10 +2258,8 @@ describe("UX-/Datenquellen-Runde: Tests E, F, G, K, L, M", () => {
     const jobsCalls = vi.mocked(fetchJobs).mock.calls.length;
     const matchCalls = vi.mocked(fetchMatches).mock.calls.length;
 
-    // Button für "Weitere gefundene Jobs ansehen" finden (via querySelector auf Klasse)
-    const expandBtn = document.querySelector(".results-remaining-toggle") as HTMLButtonElement;
-    expect(expandBtn).toBeTruthy();
-    expandBtn.click();
+    // Unified result filters expose the unscored found job without re-fetching.
+    fireEvent.click(screen.getByRole("button", { name: "Unbewertet" }));
     await waitFor(() => expect(screen.getByText("Java Engineer")).toBeTruthy());
 
     expect(vi.mocked(fetchJobs).mock.calls.length).toBe(jobsCalls);

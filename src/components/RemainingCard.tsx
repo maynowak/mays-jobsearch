@@ -15,18 +15,11 @@ import {
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
+import HighlightedText from "./HighlightedText";
+import { safeExternalUrl } from "../lib/safeExternalUrl";
 
 const DESCRIPTION_PREVIEW_LENGTH = 260;
 
-function safeExternalUrl(value: string | undefined): string | null {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:" ? url.toString() : null;
-  } catch {
-    return null;
-  }
-}
 
 function renderHtmlContent(html: string, lang?: string) {
   return renderSanitizedHtml(html, lang);
@@ -42,10 +35,12 @@ interface Props {
   job: Job;
   onGenerateLetter?: (job: Job, prepare: string) => void;
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
+  onOpenDetail?: (job: Job) => void;
+  highlightTerms?: string[];
   analyzing?: boolean;
 }
 
-export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, analyzing }: Props) {
+export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
   const { t, lang } = useLang();
   const [expanded, setExpanded] = useState(false);
   const [detailJob, setDetailJob] = useState<Job | null>(null);
@@ -208,6 +203,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, an
   // detail request here. Preserve the original job's stable fields.
   const letterJob: Job = detailJob ? displayJob : job;
   const originalUrl = safeExternalUrl(job.url);
+  const postingUrl = safeExternalUrl(displayJob.url) ?? originalUrl;
 
   return (
     <li
@@ -215,11 +211,11 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, an
       data-radar-job-id={job.slug}
       data-radar-job-title={displayJob.title || t("match.unknownRole")}
     >
-      <h4>{displayJob.title || t("match.unknownRole")}</h4>
-      {displayJob.company_name && <p className="remaining-company">{displayJob.company_name}</p>}
+      <h4><HighlightedText text={displayJob.title || t("match.unknownRole")} terms={highlightTerms} /></h4>
+      {displayJob.company_name && <p className="remaining-company"><HighlightedText text={displayJob.company_name} terms={highlightTerms} /></p>}
 
       <div className="remaining-meta">
-        <span>{location}</span>
+        <span><HighlightedText text={location} terms={highlightTerms} /></span>
         {displayJob.remote && <span className="badge badge-remote">{t("match.remote")}</span>}
         {jobTypes.map((label) => (
           <span key={label} className="badge badge-jobtype">
@@ -242,7 +238,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, an
         <div className="tags">
           {(displayJob.tags ?? []).slice(0, 8).map((tag) => (
             <span key={tag} className="tag">
-              {tag}
+              <HighlightedText text={tag} terms={highlightTerms} />
             </span>
           ))}
         </div>
@@ -366,15 +362,26 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, an
       )}
 
       <div className="job-actions">
-        {displayJob.url && (
+        {postingUrl && (
           <a
             className="remaining-link"
-            href={displayJob.url}
+            href={postingUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
             {t("match.viewPosting")}
           </a>
+        )}
+
+        {onOpenDetail && (
+          <button
+            type="button"
+            className="btn-ghost"
+            aria-haspopup="dialog"
+            onClick={() => onOpenDetail(displayJob)}
+          >
+            {t("jobDetail.open")}
+          </button>
         )}
 
         {onGenerateLetter && (

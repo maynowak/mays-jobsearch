@@ -1,27 +1,84 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Job, Match } from "../types";
-import { computeRemainingJobs } from "../lib/jobPool";
 import MatchCard from "./MatchCard";
 import JobDetailDialog from "./JobDetailDialog";
 import RemainingCard from "./RemainingCard";
 import MatchRadar from "./MatchRadar";
+import ResultsPagination, { type ResultsPageSize } from "./ResultsPagination";
 import { useLang } from "../i18n";
-
-const INITIAL_MATCHES = 5;
 
 interface Props {
   matches: Match[];
   foundJobs: Job[];
   onGenerateLetter: (job: Job, prepare: string) => void;
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
-  analyzingJobSlug?: string | null; // Job currently being analyzed in ATS overlay
+  analyzingJobSlug?: string | null;
   expandAllSignal?: number;
 }
 
-export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEvaluate, analyzingJobSlug, expandAllSignal = 0 }: Props) {
+type SortMode = "score" | "title";
+
+interface ResultEntry {
+  key: string;
+  job: Job;
+  match?: Match;
+  score: number | null;
+  order: number;
+}
+
+function searchable(job: Job): string {
+  const plainDescription = job.descriptionPlain?.trim()
+    || (job.description ?? "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+  return [
+    job.title,
+    job.company_name,
+    ...(job.location ?? []),
+    plainDescription,
+    ...(job.tags ?? []),
+    ...(job.jobTypes ?? []),
+    job.contractType,
+    job.salary,
+  ].filter(Boolean).join(" ").toLowerCase();
+}
+
+function buildEntries(foundJobs: Job[], matches: Match[]): ResultEntry[] {
+  const bySlug = new Map<string, Match>();
+  for (const match of matches) {
+    const slug = match.job?.slug;
+    if (slug && !bySlug.has(slug)) bySlug.set(slug, match);
+  }
+  const seen = new Set<string>();
+  const entries: ResultEntry[] = [];
+  const add = (job: Job, match?: Match) => {
+    const key = job.slug;
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    const score = typeof match?.score === "number" && Number.isFinite(match.score)
+      ? match.score
+      : null;
+    entries.push({ key, job, match, score, order: entries.length });
+  };
+  for (const job of foundJobs) {
+    const match = bySlug.get(job.slug);
+    add(match?.job ?? job, match);
+  }
+  // Defensive: a stale match whose job no longer exists in the search result set
+  // must not disappear from the visible result count.
+  for (const match of matches) {
+    if (match.job?.slug && !seen.has(match.job.slug)) add(match.job, match);
+  }
+  return entries;
+}
+
+export default function Results({
+  matches,
+  foundJobs,
+  onGenerateLetter,
+  onAtsEvaluate,
+  analyzingJobSlug,
+  expandAllSignal = 0,
+}: Props) {
   const { t } = useLang();
-  const [expanded, setExpanded] = useState(false);
-  const [moreOpen, setMoreOpen] = useState<boolean>(() => matches.length === 0);
   const [view, setView] = useState<"list" | "grid">(() => {
     try {
       return localStorage.getItem("mj-results-view") === "list" ? "list" : "grid";
@@ -29,273 +86,370 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
       return "grid";
     }
   });
-  const [sort, setSort] = useState<"score" | "title">("score");
+  const [sort, setSort] = useState<SortMode | "auto">("auto");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<ResultsPageSize>(20);
+  const [scoreFilter, setScoreFilter] = useState<"all" | "scored" | "unscored">("all");
   const [detail, setDetail] = useState<{ job: Job; match?: Match } | null>(null);
   const keywordInputRef = useRef<HTMLInputElement>(null);
-  const hasFilter = query.trim().length > 0;
+  const scrollFrameRef = useRef<number | null>(null);
+  const focusFrameRef = useRef<number | null>(null);
+
+  const entries = useMemo(() => buildEntries(foundJobs, matches), [foundJobs, matches]);
+  const hasScores = entries.some((entry) => entry.score !== null);
+  const effectiveSort: SortMode = sort === "auto"
+    ? hasScores ? "score" : "title"
+    : sort === "score" && !hasScores ? "title" : sort;
+  const total = entries.length;
+  const scoredCount = entries.filter((entry) => entry.score !== null).length;
+  const unscoredCount = total - scoredCount;
 
   const terms = useMemo(
     () => [...new Set(query.trim().toLowerCase().split(/\s+/).filter(Boolean))],
     [query]
   );
-  const remainingJobs = computeRemainingJobs(foundJobs, matches);
+  const searchIndex = useMemo(
+    () => new Map(entries.map((entry) => [entry.key, searchable(entry.job)])),
+    [entries]
+  );
+
+  const filteredEntries = useMemo(() => {
+    const scoped = scoreFilter === "scored"
+      ? entries.filter((entry) => entry.score !== null)
+      : scoreFilter === "unscored"
+        ? entries.filter((entry) => entry.score === null)
+        : entries;
+    const filtered = terms.length
+      ? scoped.filter((entry) => {
+          const haystack = searchIndex.get(entry.key) ?? "";
+          return terms.every((term) => haystack.includes(term));
+        })
+      : scoped;
+    const sorted = [...filtered];
+    if (effectiveSort === "title") {
+      sorted.sort((a, b) => (a.job.title || "").localeCompare(b.job.title || "", "de"));
+    } else {
+      sorted.sort((a, b) => {
+        if (a.score === null && b.score === null) return a.order - b.order;
+        if (a.score === null) return 1;
+        if (b.score === null) return -1;
+        return b.score - a.score || a.order - b.order;
+      });
+    }
+    return sorted;
+  }, [entries, effectiveSort, scoreFilter, searchIndex, terms]);
+
+  const scoredOrder = useMemo(() => {
+    const ordered = entries
+      .filter((entry) => entry.score !== null)
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.order - b.order);
+    return new Map(ordered.map((entry, index) => [entry.key, index + 1]));
+  }, [entries]);
+
+  const pageCount = pageSize === "all"
+    ? 1
+    : Math.max(1, Math.ceil(filteredEntries.length / pageSize));
+  const safePage = Math.min(Math.max(1, page), pageCount);
+  const pageStart = pageSize === "all" ? 0 : (safePage - 1) * pageSize;
+  const pageEntries = pageSize === "all"
+    ? filteredEntries
+    : filteredEntries.slice(pageStart, pageStart + pageSize);
+  const rangeFrom = filteredEntries.length ? pageStart + 1 : 0;
+  const rangeTo = filteredEntries.length ? pageStart + pageEntries.length : 0;
 
   useEffect(() => {
-    setMoreOpen(matches.length === 0);
-  }, [matches.length]);
+    if (page !== safePage) setPage(safePage);
+  }, [page, safePage]);
 
   useEffect(() => {
     if (!expandAllSignal) return;
-    setExpanded(true);
-    setMoreOpen(true);
+    // Legacy "jump to results" command: keep the default page size and reset
+    // to page 1 instead of rendering an unbounded list.
+    setPage(1);
   }, [expandAllSignal]);
 
-  if (matches.length === 0 && remainingJobs.length === 0) return null;
+  useEffect(() => {
+    if (!detail || detail.match) return;
+    const nextMatch = matches.find((match) => match.job?.slug === detail.job.slug);
+    if (nextMatch) setDetail({ job: detail.job, match: nextMatch });
+  }, [detail, matches]);
 
-  const isScoreSort = sort === "score";
-  const sortedMatches = [...matches].sort((a, b) => {
-    if (sort === "title") {
-      return (a.job?.title ?? "").localeCompare(b.job?.title ?? "", "de");
+  const cancelPendingFrames = () => {
+    if (scrollFrameRef.current !== null) {
+      window.cancelAnimationFrame(scrollFrameRef.current);
+      scrollFrameRef.current = null;
     }
-    return (b.score ?? 0) - (a.score ?? 0);
-  });
-  const searchable = (job: Job | null | undefined) => {
-    const plainDescription = job?.descriptionPlain?.trim()
-      || (job?.description ?? "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
-    return [
-      job?.title,
-      job?.company_name,
-      ...(job?.location ?? []),
-      plainDescription,
-      ...(job?.tags ?? []),
-      ...(job?.jobTypes ?? []),
-      job?.contractType,
-      job?.salary,
-    ].filter(Boolean).join(" ").toLowerCase();
+    if (focusFrameRef.current !== null) {
+      window.cancelAnimationFrame(focusFrameRef.current);
+      focusFrameRef.current = null;
+    }
   };
-  const filteredMatches = terms.length
-    ? sortedMatches.filter((match) => {
-        const haystack = searchable(match.job);
-        return terms.every((term) => haystack.includes(term));
-      })
-    : sortedMatches;
-  const filteredRemaining = terms.length
-    ? remainingJobs.filter((job) => {
-        const haystack = searchable(job);
-        return terms.every((term) => haystack.includes(term));
-      })
-    : remainingJobs;
-  const remainingCount = terms.length ? filteredRemaining.length : remainingJobs.length;
-  const hasMore = filteredMatches.length > INITIAL_MATCHES;
-  const visible = hasMore && !expanded && isScoreSort ? filteredMatches.slice(0, INITIAL_MATCHES) : filteredMatches;
-  const radarKey = [
-    filteredMatches.map((match) => match.job?.slug ?? "").join("|"),
-    filteredRemaining.map((job) => job.slug).join("|"),
-    terms.join(" "),
-    expanded ? "expanded" : "collapsed",
-    moreOpen ? "more-open" : "more-closed",
-  ].join("::");
 
-  const heading =
-    matches.length > 0
-      ? !isScoreSort
-        ? t("results.titleSorted", { count: matches.length })
-        : hasMore
-          ? t("results.yourBest")
-          : matches.length === 1
-            ? t("results.yourTop")
-            : t("results.yourTopN", { count: matches.length })
-      : null;
+  // Hooks must run unconditionally, including the 0-result transition.
+  useEffect(() => cancelPendingFrames, []);
 
-  const subline =
-    !hasFilter && matches.length > 0 && hasMore && isScoreSort
-      ? expanded
-        ? t("results.allEvaluated", { count: matches.length })
-        : t("results.topOf", { shown: INITIAL_MATCHES, total: matches.length })
-      : null;
+  useEffect(() => {
+    if (scoreFilter === "scored" && scoredCount === 0) setScoreFilter("all");
+    if (scoreFilter === "unscored" && unscoredCount === 0) setScoreFilter("all");
+  }, [scoreFilter, scoredCount, unscoredCount]);
+
+  if (entries.length === 0) return null;
+
+  const heading = hasScores
+    ? effectiveSort === "score"
+      ? t("results.yourBest")
+      : t("results.titleSorted", { count: total })
+    : t("results.foundJobs");
+  const subline = hasScores && effectiveSort === "score"
+    ? t("results.scoredSummary", { evaluated: scoredCount, total })
+    : null;
+
+  const resetPage = () => setPage(1);
+
+  const handlePageChange = (next: number) => {
+    setPage(Math.min(Math.max(1, next), pageCount));
+    const reducedMotion = typeof window !== "undefined"
+      && typeof window.matchMedia === "function"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Cancelable: a pending scroll frame from a previous page change must not
+    // fire after the component unmounts or after another page change.
+    if (scrollFrameRef.current !== null) window.cancelAnimationFrame(scrollFrameRef.current);
+    scrollFrameRef.current = window.requestAnimationFrame(() => {
+      scrollFrameRef.current = null;
+      document.getElementById("matches")?.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+  };
+  const handlePageSizeChange = (size: ResultsPageSize) => {
+    setPageSize(size);
+    resetPage();
+  };
 
   return (
     <section id="matches" className="results" aria-label={t("results.aria")}>
-      {matches.length > 0 && (
-        <div className="results-header">
-          <div className="results-header__main">
-            <div>
-              <h2 id="matches-heading" tabIndex={-1}>{heading}</h2>
-              {subline && <p className="results-sub">{subline}</p>}
-            </div>
-            <div className="results-toolbar">
-              <div className="results-keyword">
-                <label>
-                  <span className="visually-hidden">{t("results.keywordLabel")}</span>
-                  <input
-                    ref={keywordInputRef}
-                    type="search"
-                    value={query}
-                    maxLength={120}
-                    onChange={(event) => { setQuery(event.target.value); setExpanded(false); }}
-                    placeholder={t("results.keywordPlaceholder")}
-                    aria-label={t("results.keywordLabel")}
-                    aria-describedby="results-keyword-hint"
-                  />
-                </label>
-                {terms.length > 0 && (
-                  <div className="results-keyword__chips" role="group" aria-label={t("results.activeKeywords")}>
-                    {terms.map((term) => (
-                      <button
-                        key={term}
-                        type="button"
-                        className="results-keyword__chip"
-                        onClick={() => {
-                          setQuery(terms.filter((item) => item !== term).join(" "));
-                          requestAnimationFrame(() => keywordInputRef.current?.focus());
-                        }}
-                        aria-label={t("results.removeKeyword", { term })}
-                      >
-                        {term} ×
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <p id="results-keyword-hint" className="results-keyword__hint">{t("results.keywordHint")}</p>
-              </div>
-              <span className="results-count" role="status" aria-live="polite">
-                {terms.length
-                  ? t("results.filteredCount", { shown: filteredMatches.length, total: matches.length })
-                  : t("results.count", { count: matches.length })}
-              </span>
-              <label className="results-sort">
-                <span>{t("results.sortLabel")}</span>
-                <select value={sort} onChange={(event) => setSort(event.target.value as "score" | "title")}>
-                  <option value="score">{t("results.sortScore")}</option>
-                  <option value="title">{t("results.sortTitle")}</option>
-                </select>
+      <div className="results-header">
+        <div className="results-header__main">
+          <div>
+            <h2 id="matches-heading" tabIndex={-1}>{heading}</h2>
+            {subline && <p className="results-sub">{subline}</p>}
+          </div>
+          <div className="results-status-summary" aria-label={t("results.scoreFilter")}>
+            <span>{t("results.foundCount", { count: total })}</span>
+            <span>{t("results.scoredCount", { count: scoredCount })}</span>
+            <span>{t("results.unscoredCount", { count: unscoredCount })}</span>
+          </div>
+          <div className="results-toolbar">
+            <div className="results-keyword">
+              <label>
+                <span className="visually-hidden">{t("results.keywordLabel")}</span>
+                <input
+                  ref={keywordInputRef}
+                  type="search"
+                  value={query}
+                  maxLength={120}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    resetPage();
+                  }}
+                  placeholder={t("results.keywordPlaceholder")}
+                  aria-label={t("results.keywordLabel")}
+                  aria-describedby="results-keyword-hint"
+                />
               </label>
-              <div className="results-view-toggle" role="group" aria-label={t("results.viewAria")}>
-                <button
-                  type="button"
-                  className={view === "list" ? "is-active" : ""}
-                  aria-pressed={view === "list"}
-                  onClick={() => { setView("list"); try { localStorage.setItem("mj-results-view", "list"); } catch { /* preference only */ } }}
-                >
-                  {t("results.viewList")}
-                </button>
-                <button
-                  type="button"
-                  className={view === "grid" ? "is-active" : ""}
-                  aria-pressed={view === "grid"}
-                  onClick={() => { setView("grid"); try { localStorage.setItem("mj-results-view", "grid"); } catch { /* preference only */ } }}
-                >
-                  {t("results.viewGrid")}
-                </button>
-              </div>
+              {terms.length > 0 && (
+                <div className="results-keyword__chips" role="group" aria-label={t("results.activeKeywords")}>
+                  {terms.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      className="results-keyword__chip"
+                      onClick={() => {
+                        setQuery(terms.filter((item) => item !== term).join(" "));
+                        resetPage();
+                        if (focusFrameRef.current !== null) window.cancelAnimationFrame(focusFrameRef.current);
+                        focusFrameRef.current = window.requestAnimationFrame(() => {
+                          focusFrameRef.current = null;
+                          keywordInputRef.current?.focus();
+                        });
+                      }}
+                      aria-label={t("results.removeKeyword", { term })}
+                    >
+                      {term} ×
+                    </button>
+                  ))}
+                </div>
+              )}
+              <p id="results-keyword-hint" className="results-keyword__hint">{t("results.keywordHint")}</p>
+            </div>
+            <span className="results-count" role="status" aria-live="polite">
+              {terms.length || scoreFilter !== "all"
+                ? t("results.filteredCount", { shown: filteredEntries.length, total })
+                : t("results.count", { count: total })}
+            </span>
+            <div className="results-score-filter" role="group" aria-label={t("results.scoreFilter")}>
+              <button
+                type="button"
+                className={scoreFilter === "all" ? "is-active" : ""}
+                aria-pressed={scoreFilter === "all"}
+                onClick={() => { setScoreFilter("all"); resetPage(); }}
+              >
+                {t("results.scoreFilterAll")}
+              </button>
+              <button
+                type="button"
+                className={scoreFilter === "scored" ? "is-active" : ""}
+                aria-pressed={scoreFilter === "scored"}
+                disabled={scoredCount === 0}
+                onClick={() => { setScoreFilter("scored"); resetPage(); }}
+              >
+                {t("results.scoreFilterScored")}
+              </button>
+              <button
+                type="button"
+                className={scoreFilter === "unscored" ? "is-active" : ""}
+                aria-pressed={scoreFilter === "unscored"}
+                disabled={unscoredCount === 0}
+                onClick={() => { setScoreFilter("unscored"); resetPage(); }}
+              >
+                {t("results.scoreFilterUnscored")}
+              </button>
+            </div>
+            <label className="results-sort">
+              <span>{t("results.sortLabel")}</span>
+              <select
+                value={effectiveSort}
+                onChange={(event) => {
+                  setSort(event.target.value as SortMode);
+                  resetPage();
+                }}
+              >
+                {hasScores && <option value="score">{t("results.sortScore")}</option>}
+                <option value="title">{t("results.sortTitle")}</option>
+              </select>
+            </label>
+            <div className="results-view-toggle" role="group" aria-label={t("results.viewAria")}>
+              <button
+                type="button"
+                className={view === "list" ? "is-active" : ""}
+                aria-pressed={view === "list"}
+                onClick={() => {
+                  setView("list");
+                  try { localStorage.setItem("mj-results-view", "list"); } catch { /* preference only */ }
+                }}
+              >
+                {t("results.viewList")}
+              </button>
+              <button
+                type="button"
+                className={view === "grid" ? "is-active" : ""}
+                aria-pressed={view === "grid"}
+                onClick={() => {
+                  setView("grid");
+                  try { localStorage.setItem("mj-results-view", "grid"); } catch { /* preference only */ }
+                }}
+              >
+                {t("results.viewGrid")}
+              </button>
             </div>
           </div>
-          {hasMore && isScoreSort && (
-            <button
-              type="button"
-              className="results-toggle"
-              onClick={() => setExpanded((value) => !value)}
-            >
-              {expanded ? t("results.collapse") : t("results.expandAll", { count: filteredMatches.length })}
-            </button>
-          )}
         </div>
-      )}
+        {filteredEntries.length > 0 && (
+          <ResultsPagination
+            page={safePage}
+            pageSize={pageSize}
+            pageCount={pageCount}
+            total={filteredEntries.length}
+            from={rangeFrom}
+            to={rangeTo}
+            placement="top"
+            onPageChange={handlePageChange}
+            onPageSizeChange={handlePageSizeChange}
+          />
+        )}
+      </div>
 
-      {matches.length === 0 && remainingJobs.length > 0 && (
-        <div className="results-header">
-          <h2 id="matches-heading" tabIndex={-1}>{t("results.foundJobs")}</h2>
-        </div>
-      )}
-
-      {matches.length > 0 && visible.length > 0 && (
-        <ol className={`match-list${view === "grid" ? " match-list--grid" : ""}`}>
-          {visible.map((match, index) => {
-            const matchJobSlug = match.job?.slug;
-            const isAnalyzing = matchJobSlug === analyzingJobSlug;
-            return (
-              <MatchCard
-                key={matchJobSlug ?? index}
-                match={match}
-                index={index}
-                rank={isScoreSort ? index + 1 : null}
-                onGenerateLetter={onGenerateLetter}
-                onAtsEvaluate={onAtsEvaluate}
-                onOpenDetail={(job, selectedMatch) => setDetail({ job, match: selectedMatch })}
-                highlightTerms={terms}
-                analyzing={isAnalyzing}
-              />
-            );
-          })}
-        </ol>
-      )}
-
-      {(matches.length > 0 || remainingJobs.length > 0) && (
+      {entries.length > 0 && (
         <MatchRadar
-          radarKey={radarKey}
-          onActivate={() => {
-            setExpanded(true);
-            setMoreOpen(true);
-          }}
+          radarKey={[
+            pageEntries.map((entry) => entry.key).join("|"),
+            terms.join(" "),
+            effectiveSort,
+            String(safePage),
+            String(pageSize),
+            view,
+          ].join("::")}
+          onActivate={() => undefined}
         />
       )}
 
-      {terms.length > 0 && filteredMatches.length === 0 && filteredRemaining.length > 0 && (
-        <p className="results-filter-note" role="status">{t("results.filterMatchEmpty")}</p>
-      )}
-
-      {terms.length > 0 && filteredMatches.length === 0 && filteredRemaining.length === 0 && (
-        <div className="results-filter-empty" role="status">
-          <h3>{t("results.filterEmptyTitle")}</h3>
-          <p>{t("results.filterEmptyText")}</p>
-          <button type="button" className="btn-ghost" onClick={() => setQuery("")}>{t("results.resetFilter")}</button>
-        </div>
-      )}
-
-      {remainingJobs.length > 0 && (!terms.length || filteredRemaining.length > 0) && (
-        <div className="results-remaining">
-          {matches.length === 0 && (
-            <p className="results-remaining-note">{t("results.evaluatedUnavailable")}</p>
-          )}
-          <div className="results-remaining-head">
-            <button
-              type="button"
-              className="results-remaining-toggle"
-              aria-expanded={moreOpen}
-              aria-controls="remaining-jobs"
-              onClick={() => setMoreOpen((value) => !value)}
-            >
-              {moreOpen
-                ? matches.length === 0
-                  ? t("results.hideFound")
-                  : t("results.hideMore")
-                : matches.length === 0
-                  ? t("results.viewFound", { count: remainingCount })
-                  : t("results.moreFound")}
-            </button>
-            {matches.length > 0 && (
-              <span className="results-remaining-count">
-                {t("results.remaining", { count: remainingCount })}
-              </span>
-            )}
-          </div>
-
-          {moreOpen && (
-            <ol id="remaining-jobs" className={`remaining-list${view === "grid" ? " remaining-list--grid" : ""}`}>
-              {filteredRemaining.map((job) => (
+      {filteredEntries.length > 0 && (
+        <>
+          <ol className={`match-list${view === "grid" ? " match-list--grid" : ""}`}>
+            {pageEntries.map((entry) => {
+              const isAnalyzing = entry.job.slug === analyzingJobSlug;
+              if (entry.match) {
+                return (
+                  <MatchCard
+                    key={entry.key}
+                    match={entry.match}
+                    index={entry.order}
+                    rank={effectiveSort === "score" ? scoredOrder.get(entry.key) ?? null : null}
+                    onGenerateLetter={onGenerateLetter}
+                    onAtsEvaluate={onAtsEvaluate}
+                    onOpenDetail={(job, selectedMatch) => setDetail({ job, match: selectedMatch })}
+                    highlightTerms={terms}
+                    analyzing={isAnalyzing}
+                  />
+                );
+              }
+              return (
                 <RemainingCard
-                  key={job.slug}
-                  job={job}
+                  key={entry.key}
+                  job={entry.job}
                   onGenerateLetter={onGenerateLetter}
                   onAtsEvaluate={onAtsEvaluate}
-                  analyzing={job.slug === analyzingJobSlug}
+                  onOpenDetail={(job) => setDetail({ job })}
+                  highlightTerms={terms}
+                  analyzing={isAnalyzing}
                 />
-              ))}
-            </ol>
-          )}
+              );
+            })}
+          </ol>
+          <ResultsPagination
+            page={safePage}
+            pageSize={pageSize}
+            pageCount={pageCount}
+            total={filteredEntries.length}
+            from={rangeFrom}
+            to={rangeTo}
+            placement="bottom"
+            onPageChange={handlePageChange}
+            onPageSizeChange={handlePageSizeChange}
+          />
+        </>
+      )}
+
+      {filteredEntries.length === 0 && (
+        <div className="results-filter-empty" role="status">
+          <h3>{scoreFilter !== "all" && !terms.length ? t("results.scoreFilterEmptyTitle") : t("results.filterEmptyTitle")}</h3>
+          <p>{scoreFilter !== "all" && !terms.length ? t("results.scoreFilterEmptyText") : t("results.filterEmptyText")}</p>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => {
+              setQuery("");
+              setScoreFilter("all");
+              resetPage();
+            }}
+          >
+            {t("results.resetFilter")}
+          </button>
         </div>
       )}
+
       {detail && (
         <JobDetailDialog
           job={detail.job}
