@@ -371,8 +371,7 @@ export default function Results({
         )}
       </div>
 
-      {(
-        <MatchRadar
+      <MatchRadar
           radarKey={[
             pageEntries.map((entry) => entry.key).join("|"),
             terms.join(" "),
@@ -382,8 +381,7 @@ export default function Results({
             view,
           ].join("::")}
           onActivate={() => undefined}
-        />
-      )}
+      />
 
       {filteredEntries.length > 0 && (
         <>

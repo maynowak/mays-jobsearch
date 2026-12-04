@@ -18442,7 +18442,7 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
   font-size: 0.78rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 901px) {
   .results-header {
     position: sticky;
     top: calc(var(--navbar-height, 74px) + 8px);
@@ -18871,4 +18871,10 @@ body:has(.results) .back-to-top {
 
 body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   display: none;
+}
+
+@media (max-width: 900px) {
+  body:has(.results) .back-to-top {
+    display: none;
+  }
 }

@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1079,
     "orphanedAssets": 870,
-    "bytes": 240630311
+    "bytes": 240625221
   },
   "reconciliation": {
     "auditlog": {
@@ -17030,7 +17030,7 @@
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-filter-chips-1440.png",
-      "bytes": 887514,
+      "bytes": 887511,
       "referenced": true
     },
     {
@@ -17065,12 +17065,12 @@
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-390.png",
-      "bytes": 89238,
+      "bytes": 86858,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-768.png",
-      "bytes": 166868,
+      "bytes": 164161,
       "referenced": true
     },
     {
