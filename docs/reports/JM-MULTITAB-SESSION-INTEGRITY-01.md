@@ -50,7 +50,7 @@
 
 ### Tests
 
-- `tests/e2e/jm-multitab-session-integrity-01.mjs` (18 checks): anonymous/auth. independent searches, new-tab handshake, logout propagation, no localStorage token, concurrent AI association, reload/guest, demo isolation, source failure, late-response-after-logout, expired identity.
+- `tests/e2e/jm-multitab-session-integrity-01.mjs` (21 checks): anonymous/auth. independent searches, new-tab handshake, logout propagation, no localStorage token, concurrent AI association, reload/guest, demo isolation, source failure, late-response-after-logout, expired identity.
 - `src/lib/demoMode.test.ts`: legacy migration and per-tab storage.
 - `src/lib/authFlow.test.ts`: logout fallback to local removal.
 
@@ -79,7 +79,7 @@
 - Build: PASS.
 - API syntax (`node --check`): PASS.
 - `npm run release:verify`: **5/5 PASS**.
-- Multi-tab E2E: **PASS (18 checks)**; four tests are state/behavior assertions after explicit waits.
+- Multi-tab E2E: **PASS (21 checks)**; four tests are state/behavior assertions after explicit waits.
 - No `api/**` changes; no new dependencies; no RIS/AWS/Cognito mutation.
 - Background/Intelligence Core/scroll navigator files unchanged.
 
@@ -120,7 +120,7 @@ Completing conflict enforcement for those paths requires a BFF/RIS contract chan
 - `npm test -- --run` — **2595 passed / 5 skipped**.
 - `npm run build` — PASS.
 - `find api -name '*.mjs' -print0 | xargs -0 -n1 node --check` — PASS.
-- `node tests/e2e/jm-multitab-session-integrity-01.mjs` — PASS (18 checks).
+- `node tests/e2e/jm-multitab-session-integrity-01.mjs` — PASS (21 checks).
 - `npx vitest run src/lib/tabSession.test.ts` — 3/3 PASS (payload, non-user key, logout tombstone).
 - `npm run release:verify` — 5/5 PASS.
 - Signed commits: `7235da7` (code), `2e9f187` (contract/report/auditlog), `1fdacb7` (index); follow-up remediation commits recorded in the final auditlog entry.
