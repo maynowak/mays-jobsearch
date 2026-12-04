@@ -18663,7 +18663,7 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
 
 .match-card .prepare summary {
   cursor: pointer;
-  color: var(--prepare-text);
+  color: #6b4f24;
   font-weight: 800;
   font-size: var(--text-sm);
 }
@@ -18845,7 +18845,22 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
    floating back-to-top control compact so neither covers result content. */
 @media (min-width: 901px) {
   .results-workspace {
-    padding-right: 52px;
+    padding-right: 72px;
+  }
+
+  /* The full toolbar/pagination header is intentionally in normal flow; a
+     sticky 250–300px header would cover result cards while scrolling. */
+  .results-header {
+    position: static;
+    top: auto;
+    margin-inline: -8px;
+    padding: 10px 12px;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    border-radius: var(--radius-md);
+    background: rgba(248, 253, 255, 0.94);
+    box-shadow: 0 12px 28px rgba(2, 20, 35, 0.12);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 }
 

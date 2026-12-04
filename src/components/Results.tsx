@@ -284,7 +284,7 @@ export default function Results({
               )}
               <p id="results-keyword-hint" className="results-keyword__hint">{t("results.keywordHint")}</p>
             </div>
-            <span className="results-count" role="status" aria-live="polite">
+            <span className="results-count">
               {terms.length || scoreFilter !== "all"
                 ? t("results.filteredCount", { shown: filteredEntries.length, total })
                 : t("results.count", { count: total })}
@@ -371,7 +371,7 @@ export default function Results({
         )}
       </div>
 
-      {entries.length > 0 && (
+      {(
         <MatchRadar
           radarKey={[
             pageEntries.map((entry) => entry.key).join("|"),

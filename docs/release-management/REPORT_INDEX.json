@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1079,
     "orphanedAssets": 870,
-    "bytes": 240079406
+    "bytes": 240630311
   },
   "reconciliation": {
     "auditlog": {
@@ -6900,7 +6900,7 @@
       "status": "** MANAGED WORK IN PROGRESS — READY FOR CONTROLLED PIPELINES",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "4b7ce04 2026-12-04",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -17030,52 +17030,52 @@
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-filter-chips-1440.png",
-      "bytes": 814124,
+      "bytes": 887514,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-found-only-1440.png",
-      "bytes": 801435,
+      "bytes": 877638,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-list-1440.png",
-      "bytes": 779418,
+      "bytes": 850416,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-page2-1440.png",
-      "bytes": 795572,
+      "bytes": 869341,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1280.png",
-      "bytes": 697982,
+      "bytes": 757040,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1440.png",
-      "bytes": 845833,
+      "bytes": 918869,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1920.png",
-      "bytes": 1282733,
+      "bytes": 1335811,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-390.png",
-      "bytes": 89246,
+      "bytes": 89238,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-768.png",
-      "bytes": 168523,
+      "bytes": 166868,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-grid-1440.png",
-      "bytes": 845833,
+      "bytes": 918869,
       "referenced": true
     },
     {
