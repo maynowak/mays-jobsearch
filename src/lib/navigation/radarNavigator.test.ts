@@ -3,6 +3,7 @@ import {
   activateAndScrollNavigatorTarget,
   activeNavigatorTargetId,
   measureNavigatorTargets,
+  navigatorOffset,
   scrollNavigatorTarget,
   waitForNavigatorElement,
   type NavigatorTarget,
@@ -141,6 +142,20 @@ describe("shared navigator core scrolling and dynamic adapters", () => {
     vi.restoreAllMocks();
     document.body.innerHTML = "";
     delete (window as unknown as { matchMedia?: unknown }).matchMedia;
+  });
+
+  it("includes a sticky results header in the navigator offset", () => {
+    document.body.innerHTML = '<nav class="navbar"></nav><div class="results-header"></div>';
+    const nav = document.querySelector<HTMLElement>(".navbar")!;
+    const header = document.querySelector<HTMLElement>(".results-header")!;
+    Object.defineProperty(nav, "offsetHeight", { configurable: true, value: 70 });
+    header.style.position = "sticky";
+    setRect(header, 0, 80);
+    expect(navigatorOffset()).toBe(174);
+    nav.classList.add("scrolled");
+    expect(navigatorOffset()).toBe(104);
+    header.style.position = "static";
+    expect(navigatorOffset()).toBe(16);
   });
 
   it("scrolls the browser window to the correct target offset", () => {
