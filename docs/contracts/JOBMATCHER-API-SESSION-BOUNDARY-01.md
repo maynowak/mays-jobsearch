@@ -1,7 +1,7 @@
 # Job Matcher API and Session Boundary
 
-**Status:** VERIFIED for Job Matcher code; RIS side NOT VERIFIED
-**Date:** 2026-10-31
+**Status:** VERIFIED for Job Matcher code; multi-tab session contract updated 2026-12-04; RIS side NOT VERIFIED
+**Date:** 2026-12-04
 
 ## 1. API inventory
 
@@ -27,7 +27,10 @@ unversioned. New persistence contracts are therefore **PROPOSED** under
 | Manual profiles | App `useRef` repository / `Map` | lost | cleared on auth identity transition | no |
 | Profile extraction result | Upstash Redis `cv-profile:<sha256>` from `api/profile.mjs` | survives | not removed by client “CV data remove” | yes, 30-day TTL |
 | Jobs/source caches | Upstash Redis source caches | client lost | unrelated to account profile | temporary |
-| Anonymous quota identity | HttpOnly `mj_session` + Redis counters | cookie may survive | no product delete path | durable session metadata, no CV content |
+| Anonymous quota identity | legacy `mj_session` is cleared, not newly issued; Redis/IP quota remains | no new cookie | no product delete path | session metadata only |
+| OIDC auth user | tab-local `sessionStorage` `user:<authority>:<client_id>`; shared via same-origin BroadcastChannel handshake | survives tab reload; new tab asks an existing tab; lost on all-tab close | logout/erasure broadcast removes every tab | tab session; **never localStorage/IndexedDB** |
+| Demo mode | tab-local `sessionStorage` `mj-demo-mode-open`; legacy localStorage value migrated once | survives tab reload | exit clears current tab; legacy key removed | tab workspace |
+| Cross-tab control | `BroadcastChannel` `mj-tab-session-integrity-v1` | same-origin tabs | process lifetime | no CV/profile/application/token payload; only auth handshake and control events |
 
 This table reconciles the current code with `PERSISTENCE-BOUNDARY-01`. The
 browser profile lists are not durable persistence, but the server-side
@@ -119,7 +122,23 @@ platform retention policy and an auditable asynchronous result.
 - CV list target 10 is represented in frontend state; target search-profile
   limit 2 is not enforced by current store.
 - Manual profile count remains open; no artificial limit is proposed here.
-- `cv-profile:<hash>` has no client deletion route.
+- `cv-profile:<hash>` is retired; the old 30-day cache claim is historical only.
+- Multi-tab identity is shared only through the tab-local OIDC store + BroadcastChannel; no persistent token migration.
+- `expectedVersion` is enforced for applications and CV-builder saves, but CV delete and search-profile update/delete remain a separate BFF/RIS contract gap.
 - RIS route reachability, its gateway, its repository and its erase handlers
   are **NOT VERIFIED** in this pass because RIS is outside the permitted
   repository scope.
+
+
+## 7. Multi-tab session contract (2026-12-04)
+
+**Principles:** shared identity, isolated workspaces, explicit persistence.
+
+- **Auth identity:** the OIDC user remains tab-local in `sessionStorage`. A new tab requests the user from an existing same-origin tab over `BroadcastChannel`; the response is written only to the receiving tab's `sessionStorage`. No token is written to `localStorage`, IndexedDB, URLs, logs or non-auth control events.
+- **Login/refresh:** a tab that receives a user announcement adopts it through `auth.events.load`; the workspace identity epoch then resets only when `iss + sub` changes.
+- **Logout/erasure:** removal is broadcast; every tab clears its user copy and unloads the auth context. A failed sign-out redirect falls back to local `removeUser`.
+- **Demo:** per-tab `sessionStorage`; legacy `localStorage` values are migrated into the current tab and removed.
+- **Workspace:** search results, filters, detail dialogs, ATS/letter drafts, CV drafts and application drafts stay in the tab's React/module memory. They are never synchronized as personal payloads.
+- **Durable data:** server remains authoritative. Tabs refresh durable lists and consent on focus/visibility and on non-personal `consent-changed`/`data-changed` control events.
+- **Authorization:** tab/request IDs are never authorization evidence. The server derives user/tenant identity from the verified OIDC token.
+- **Conflict boundary:** `expectedVersion`/409 handling is preserved where already implemented. CV delete and search-profile update/delete require a separate BFF/RIS contract change and are explicitly out of this frontend scope.

@@ -13,6 +13,10 @@
   Ergebnis-Toolbar, abgestimmte Navbar-/Radar-Offsets inklusive sticky Results-Header und überlappungsfreie 390-px-Kompaktkarte.
 - **Designschutz:** Hintergrundbilder, Kugel/Orbits, fixed/contain-Verhalten, reduced motion und
   bestehende Scrollnavigatoren unverändert.
+- **Multi-Tab-Session:** tab-lokale OIDC-Identität wird über einen gezielten BroadcastChannel-
+  Handshake geteilt; Logout/Erasure propagieren, Demo-Modus bleibt tab-isoliert, durable Listen und
+  Consent werden bei Fokus/Control-Events aktualisiert. Keine Tokens/CV-/Profildaten in
+  localStorage oder unnötigen Broadcasts.
 - Version 2.5.0 (MINOR); Draft-PR #102. Kein Main-Merge, Tag oder Production-Deployment in diesem Schritt.
 
 2026-12-04 — Version 2.4.0 (Career Intelligence Command Center, PR #101)
