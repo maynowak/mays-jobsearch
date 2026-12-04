@@ -20,7 +20,7 @@
 
 **SHARED IDENTITY — ISOLATED WORKSPACES — EXPLICIT PERSISTENCE.**
 
-- The OIDC user remains in tab-local `sessionStorage`; it is never moved to `localStorage`, IndexedDB or a durable cookie.
+- The OIDC **user** remains in tab-local `sessionStorage`; it is never moved to `localStorage`, IndexedDB or a durable cookie. The transient OIDC `stateStore` remains the library default (`localStorage` for PKCE state/nonce, no tokens); this is a pre-existing, non-token artifact.
 - A same-origin `BroadcastChannel` (`mj-tab-session-integrity-v1`) performs:
   - one-time new-tab user handshake (request/response),
   - login/refresh announcement so already-open tabs adopt the same identity,
@@ -34,9 +34,9 @@
 
 ### Auth/session
 
-- `src/lib/tabSession.ts`: tab-local OIDC `StateStore`, BroadcastChannel handshake, control events, no persistent user storage.
+- `src/lib/tabSession.ts`: tab-local OIDC `UserStore`, BroadcastChannel handshake, control events, no persistent user storage. Only `user:`/legacy `oidc.user:` keys are accepted on the channel; other sessionStorage keys are ignored.
 - `src/main.tsx`: custom `userStore`, callback URL cleanup, `TabSessionSync`.
-- `src/components/TabSessionSync.tsx`: remote user/logout adoption, `clearStaleState`, focus/visibility expiry revalidation, renew-failure logout.
+- `src/components/TabSessionSync.tsx`: remote user/logout adoption, `clearStaleState`, focus/visibility expiry revalidation, local retry for transient renew failure (no destructive cross-tab logout).
 - `src/lib/authFlow.ts`: logout fallback to `removeUser`, logout guard, sign-in reset.
 - `src/App.tsx`: logout-aware `beforeunload`; identity reset clears ATS/dataset/matches/foundJobs/phase; jobs/match/runSearch epoch guards; removed CV-profile console log.
 - `src/lib/demoMode.ts` and call sites: per-tab demo mode.
@@ -44,7 +44,7 @@
 ### Durable data / consent
 
 - `src/lib/useCrossTabRefresh.ts`, `usePersistentCvStorage`, `usePersistentSearchProfiles`, `StorageConsentLive`: focus/visibility and control-event refresh.
-- `AccountErasureAction`: completed erasure ends the identity for all tabs.
+- `AccountErasureAction`: completed erasure ends the identity in the originating tab and all peers (local + broadcast session-ended).
 - `ApplicationsSection`/App: remote application list refresh on focus/data control event.
 - No personal payload, CV content or tokens are placed in `localStorage` or non-auth control messages.
 
@@ -67,28 +67,35 @@
 | 7 | Consent withdrawal in another tab | control-event implementation + focus refresh; feature-flag UI not exercised end-to-end | PASS (control-level) |
 | 8 | Logout/user switch with running requests | E2E late response after logout | PASS |
 | 9 | Reload, tab duplication, closing | E2E new tab/reload/guest; sessionStorage persistence | PASS |
-| 10 | Session expiry / token refresh | E2E expired identity; visibility/renew-failure handling in code | PASS (expiry; live IdP renew not exercised) |
+| 10 | Session expiry / token refresh | E2E expired identity; visibility retry avoids global logout; live IdP renew not exercised | PASS (expiry/retry; live IdP renewal not exercised) |
 | 11 | Demo parallel to authenticated app | E2E per-tab demo + auth separation | PASS |
 | 12 | Network errors / delayed responses | E2E source failure + delayed match + late logout response | PASS |
 
 ## 5. QA gates
 
-- Full Vitest: **2591 passed / 5 skipped** (2596 tests).
+- Full Vitest: **2592 passed / 5 skipped** (2597 tests).
 - Build: PASS.
 - API syntax (`node --check`): PASS.
 - `npm run release:verify`: **5/5 PASS**.
-- Multi-tab E2E: PASS (15 checks).
+- Multi-tab E2E: **PASS (18 checks)**.
 - No `api/**` changes; no new dependencies; no RIS/AWS/Cognito mutation.
 - Background/Intelligence Core/scroll navigator files unchanged.
 
-## 6. Remaining frontend LOW items
+## 6. Residual risk and deliberate trust boundary
+
+- The BroadcastChannel is same-origin scoped. A same-origin script context is treated as part of the application trust boundary, consistent with the browser same-origin model; it can request the OIDC user just as the app can use it. No cross-origin exposure exists, and tokens are never persisted in localStorage/IndexedDB. Only `user:`/legacy `oidc.user:` keys are accepted; payloads require matching `iss`, `sub`, `access_token`, `token_type` and `expires_at`.
+- The channel accepts only `user:`/legacy `oidc.user:` keys, validates `iss`, `sub`, `access_token`, `token_type` and `expires_at` before loading a user, and ignores all non-user keys. A same-origin compromise remains an accepted residual risk of cross-tab identity sharing; it requires owner acceptance and would otherwise require a backend/IdP token-exchange design.
+- Remote logout records a short tombstone so an in-flight renewal cannot immediately resurrect a logged-out identity; best-effort behavior after frozen tabs/bfcache remains documented.
+- A transient renew/metadata failure is retried locally and does not broadcast a logout or erase other tabs' unsaved drafts. A genuine session end remains server-authoritative (401) and can be initiated explicitly; this mission does not silently destroy all tabs on a network error.
+
+## 7. Remaining frontend LOW items
 
 - Search-profile/CV-delete optimistic concurrency still needs BFF/RIS version support; last-write-wins remains for those exact mutation paths.
 - Cross-tab control refresh is focus/visibility-driven; it is not a live collaborative editor.
 - No real IdP silent-renew/third-party-cookie acceptance was performed.
 - Existing low UX findings (rank label under filter, Unicode folding, remaining-list highlight, chip size) remain unchanged.
 
-## 7. Backend scope STOP (Orchestra D)
+## 8. Backend scope STOP (Orchestra D)
 
 `expectedVersion` is already enforced for applications and CV-builder saves, and preserved. The following paths do not yet send/forward a version:
 
@@ -97,7 +104,7 @@
 
 Completing conflict enforcement for those paths requires a BFF/RIS contract change and separate approval. **STOP for this sub-scope**; no backend/RIS change was made. A later mandate must align the BFF request shape and RIS contract before claiming cross-tab conflict prevention for those mutations.
 
-## 8. Boundaries
+## 9. Boundaries
 
 - PR #102 was not updated, merged, tagged or deployed in this mission.
 - No push, Main merge, tag, production deployment, force-push or ruleset bypass.
@@ -105,7 +112,18 @@ Completing conflict enforcement for those paths requires a BFF/RIS contract chan
 - No real personal test data, no productive AI requests, no additional billing.
 - Background Design Freeze, Intelligence Core Design Freeze and scroll navigators preserved.
 
-## 9. Audit
+## 10. Execution log
+
+- `npx tsc -b` — PASS.
+- `npm test -- --run` — **2592 passed / 5 skipped**.
+- `npm run build` — PASS.
+- `find api -name '*.mjs' -print0 | xargs -0 -n1 node --check` — PASS.
+- `node tests/e2e/jm-multitab-session-integrity-01.mjs` — PASS (18 checks).
+- `npm run release:verify` — 5/5 PASS.
+- Signed commits: `7235da7` (code), `2e9f187` (contract/report/auditlog), `1fdacb7` (index); follow-up remediation commits recorded in the final auditlog entry.
+- Working tree clean before final review; no push.
+
+## 11. Audit
 
 - Contract update: `docs/contracts/JOBMATCHER-API-SESSION-BOUNDARY-01.md` (multi-tab taxonomy).
 - Auditlog: `docs/AI_AUDITLOG.md`.

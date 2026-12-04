@@ -134,9 +134,9 @@ platform retention policy and an auditable asynchronous result.
 
 **Principles:** shared identity, isolated workspaces, explicit persistence.
 
-- **Auth identity:** the OIDC user remains tab-local in `sessionStorage`. A new tab requests the user from an existing same-origin tab over `BroadcastChannel`; the response is written only to the receiving tab's `sessionStorage`. No token is written to `localStorage`, IndexedDB, URLs, logs or non-auth control events.
+- **Auth identity:** the OIDC user remains tab-local in `sessionStorage`. A new tab requests the user from an existing same-origin tab over `BroadcastChannel`; the response is written only to the receiving tab's `sessionStorage`. No token is written to `localStorage`, IndexedDB, URLs, logs or non-auth control events. The transient PKCE `stateStore` remains the library default (localStorage, no tokens); that is a pre-existing non-token artifact.
 - **Login/refresh:** a tab that receives a user announcement adopts it through `auth.events.load`; the workspace identity epoch then resets only when `iss + sub` changes.
-- **Logout/erasure:** removal is broadcast; every tab clears its user copy and unloads the auth context. A failed sign-out redirect falls back to local `removeUser`.
+- **Logout/erasure:** removal is broadcast; every tab clears its user copy and unloads the auth context. A failed sign-out redirect falls back to local `removeUser`. The originating erasure tab also ends its own identity. A transient token-renew failure retries locally and does not broadcast logout.
 - **Demo:** per-tab `sessionStorage`; legacy `localStorage` values are migrated into the current tab and removed.
 - **Workspace:** search results, filters, detail dialogs, ATS/letter drafts, CV drafts and application drafts stay in the tab's React/module memory. They are never synchronized as personal payloads.
 - **Durable data:** server remains authoritative. Tabs refresh durable lists and consent on focus/visibility and on non-personal `consent-changed`/`data-changed` control events.
