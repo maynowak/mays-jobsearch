@@ -47,6 +47,27 @@
         "report": "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-03 \u00b7 REL-2026-12-03-2.4.0 \u2014 RELEASE CANDIDATE 2.4.0 (MINOR)"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-04-2.5.0",
+      "title": "May\u2019s Job Matcher 2.5.0",
+      "date": "2026-12-04",
+      "baseVersion": "2.4.0",
+      "version": "2.5.0",
+      "impact": "MINOR",
+      "sourceCommit": "fa8f0426dea6e2a1569281cd0bef444b78bdd845",
+      "prs": [
+        {
+          "pr": 102,
+          "impact": "MINOR",
+          "note": "Nested Orchestra plus Multi-Tab Session Integrity."
+        }
+      ],
+      "status": "released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-04 \u00b7 REL-2026-12-04-2.5.0 \u2014 RELEASE CANDIDATE 2.5.0 (MINOR)"
+      }
     }
   ]
 }

@@ -7,6 +7,7 @@ import {
   requestAccountErasure,
   type AccountErasureResult,
 } from "../lib/accountErasureApi";
+import { broadcastSessionEnded } from "../lib/tabSession";
 
 /**
  * Explicit, opt-in UI for the existing RIS account-erasure lifecycle.
@@ -33,7 +34,13 @@ export default function AccountErasureAction() {
     setError(null);
     setResult(null);
     try {
-      setResult(await requestAccountErasure(token));
+      const next = await requestAccountErasure(token);
+      setResult(next);
+      if (next.complete) {
+        // Account erasure ends the identity for this tab and every other tab;
+        // no workspace may continue with the previous account.
+        broadcastSessionEnded();
+      }
     } catch (err) {
       setError(err instanceof AccountErasureApiError
         ? `${err.message}${err.code ? ` (${err.code})` : ""}`

@@ -21,6 +21,8 @@ import { deriveConsentPurposeStatus } from "../lib/consentStatus";
 import { consentResultMessageKey, isAmbiguousConsentError } from "../lib/consentResult";
 import ConsentStatusLine from "./ConsentStatusLine";
 import PrivacyPolicyDialog from "./PrivacyPolicyDialog";
+import { useCrossTabRefresh } from "../lib/useCrossTabRefresh";
+import { broadcastConsentChanged } from "../lib/tabSession";
 
 export interface StorageConsentLiveState {
   status: RisConsentStatus;
@@ -164,6 +166,8 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
     }
   };
 
+  useCrossTabRefresh(() => { void recheckStatus(); }, Boolean(token), true);
+
   const run = async (
     action: () => Promise<RisConsent>,
     pending: "grant" | "withdraw",
@@ -188,6 +192,7 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
         setSpecialCategoriesConsent(result.specialCategoriesConsent === true);
       }
       setSuccessMessage(t(successKey));
+      broadcastConsentChanged();
     } catch (err) {
       if (isAmbiguousConsentError(err)) {
         // Unklares Schreibergebnis (Netzwerk/Timeout/500): erst den
@@ -195,10 +200,12 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
         const confirmed = await recheckStatus();
         if (pending === "grant" && confirmed === "GRANTED") {
           setSuccessMessage(t("consentResult.savedConfirmed"));
+          broadcastConsentChanged();
           return;
         }
         if (pending === "withdraw" && confirmed !== null && confirmed !== "GRANTED") {
           setSuccessMessage(t("consentResult.withdrawn"));
+          broadcastConsentChanged();
           return;
         }
       }

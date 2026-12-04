@@ -83,7 +83,17 @@ export function isReducedMotion(): boolean {
 export function navigatorOffset(): number {
   if (typeof document === "undefined") return DEFAULT_OFFSET;
   const nav = document.querySelector<HTMLElement>(".navbar");
-  return (nav?.offsetHeight ?? 64) + 16;
+  const navVisible = Boolean(nav) && !nav?.classList.contains("scrolled");
+  const navHeight = nav ? (navVisible ? nav.offsetHeight : 0) : 64;
+  // The results toolbar can be sticky above job cards. Radar targets must
+  // stop below it, not below the navbar only; otherwise the card heading is
+  // hidden behind the toolbar after a radar jump.
+  const header = document.querySelector<HTMLElement>(".results-header");
+  const headerHeight = header && typeof getComputedStyle === "function" &&
+    getComputedStyle(header).position === "sticky"
+    ? header.getBoundingClientRect().height + 8
+    : 0;
+  return navHeight + 16 + headerHeight;
 }
 
 function elementOf(target: NavigatorTarget): HTMLElement | null {

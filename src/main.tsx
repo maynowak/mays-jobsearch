@@ -6,6 +6,8 @@ import { LangProvider } from "./i18n";
 import { rootComponentFor } from "./rootRoute";
 import { AuthProvider } from "react-oidc-context";
 import { oidcConfig } from "./lib/oidcConfig";
+import { tabSessionStore } from "./lib/tabSession";
+import TabSessionSync from "./components/TabSessionSync";
 import { applyRouteSeoHead } from "./lib/seoHead";
 
 // LANDINGPAGE-SWAP: "/" rendert LandingPage2 (PRODUKTIONS-Landingpage,
@@ -23,7 +25,18 @@ if (typeof window !== "undefined") {
 
 createRoot(document.getElementById("root")!).render(
   <LangProvider>
-    <AuthProvider {...oidcConfig}>
+    <AuthProvider
+      {...oidcConfig}
+      userStore={tabSessionStore}
+      onSigninCallback={() => {
+        // Keep the authorization code/state out of the address bar after the
+        // callback has been consumed. No history entry is added.
+        if (typeof window !== "undefined") {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      }}
+    >
+      <TabSessionSync />
       {rootComponent === "landing2" ? (
         <LandingPage2 />
       ) : rootComponent === "cvBuilderWorkspace" ? (

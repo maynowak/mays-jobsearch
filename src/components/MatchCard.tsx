@@ -13,6 +13,8 @@ interface Props {
   rank?: number | null;
   onGenerateLetter: (job: Job, prepare: string) => void;
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
+  onOpenDetail?: (job: Job, match: Match) => void;
+  highlightTerms?: string[];
   analyzing?: boolean;
 }
 
@@ -20,7 +22,22 @@ function renderHtmlContent(html: string) {
   return renderSanitizedHtml(html);
 }
 
-export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, analyzing }: Props) {
+function Highlighted({ text, terms }: { text: string; terms: string[] }) {
+  if (terms.length === 0) return <>{text}</>;
+  const escaped = terms
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (escaped.length === 0) return <>{text}</>;
+  const parts = text.split(new RegExp(`(${escaped.join("|")})`, "gi"));
+  return <>{parts.map((part, index) =>
+    terms.some((term) => part.toLowerCase() === term.toLowerCase())
+      ? <mark key={`${part}-${index}`} className="search-highlight">{part}</mark>
+      : <span key={`${part}-${index}`}>{part}</span>
+  )}</>;
+}
+
+export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
   const { t } = useLang();
   const [atsLoading, setAtsLoading] = useState(false);
   const atsLoadingRef = useRef(false);
@@ -62,12 +79,12 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
 
       <div className="match-body">
         <div className="match-head">
-          <h3>{m.title ?? t("match.unknownRole")}</h3>
-          {m.company_name && <span className="company">{m.company_name}</span>}
+          <h3><Highlighted text={m.title ?? t("match.unknownRole")} terms={highlightTerms} /></h3>
+          {m.company_name && <span className="company"><Highlighted text={m.company_name} terms={highlightTerms} /></span>}
         </div>
 
         <div className="meta">
-          <span>{location}</span>
+          <span><Highlighted text={location} terms={highlightTerms} /></span>
           {m.remote && <span className="badge badge-remote">{t("match.remote")}</span>}
           <span className="badge badge-evaluated">{t("results.evaluatedBadge")}</span>
           <SourceBadge sources={m.source} />
@@ -77,7 +94,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
           <div className="tags">
             {(m.tags ?? []).slice(0, 8).map((tag) => (
               <span key={tag} className="tag">
-                {tag}
+                <Highlighted text={tag} terms={highlightTerms} />
               </span>
             ))}
           </div>
@@ -102,6 +119,17 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
             >
               {t("match.viewPosting")}
             </a>
+          )}
+
+          {onOpenDetail && (
+            <button
+              type="button"
+              className="btn-ghost"
+              aria-haspopup="dialog"
+              onClick={() => onOpenDetail(m as Job, match)}
+            >
+              {t("jobDetail.open")}
+            </button>
           )}
 
           <button

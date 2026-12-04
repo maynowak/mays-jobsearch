@@ -1,3 +1,51 @@
+2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01 — 2.5.0 MULTI-TAB RELEASE INTEGRATION
+- Typ: Kontrollierte Fast-Forward-Integration der 11 signierten Multi-Tab-Commits in den bestehenden 2.5.0-Release-Branch von PR #102; neue signierte Release-/Test-/Doku-Commits; keine Main-/Tag-/Deploy-Aktion.
+- Integration: PR-#102-Basis `a3b8f6e` → Multi-Tab-Head `8ea71d2` → Release-Integration; Produkt-Code-Head `fa8f042`; Pre-Integration-Head als Rollback-Referenz erhalten. Alle 16 Commits GitHub-verified; Version 2.5.0 unverändert.
+- QA: Multi-Tab-E2E 21 Checks PASS (u. a. Tab-Schließung, stale Auth-Nachricht, paralleler Login/User-Switch, Reload, Erasure, Source-Fehler, späte Antwort); Vollsuite 2595/5; Build/API PASS; `release:verify` 5/5.
+- CI/Preview: Required Checks, CodeQL und PR-Release-Classification PASS; beide Vercel-Previews PASS; Footer exakt `Version 2.5.0 · preview · feature/jm-nested-orchestra-01 · 1b80950`; Routen `/`, `/search`, `/datenschutz` HTTP 200.
+- Rollback: vorheriger PR-Head `a3b8f6e`; Production unverändert 2.4.0 auf `main` `847db1c`; kein v2.5.0-Tag/Deployment.
+- Security: finales unabhängiges Security-/Privacy-Gate PASS, 0 CRITICAL/HIGH; same-origin trust boundary als Owner-Akzeptanz-Restrisiko dokumentiert; Backend-`expectedVersion`-STOP unverändert.
+- Backlog: `JM-RIS-XREPO-OPTIMISTIC-CONCURRENCY-01` für CV-Delete/Search-Profile-Update/Delete separat; keine Implementierung in dieser Mission.
+- Grenzen: kein Main-Merge, kein Tag, kein Production-Deployment, keine AWS-/RIS-/Cognito-Mutation, keine Extra-Abrechnung, Agentensystem V1.0.0 und Design Freezes unverändert.
+- Bericht: `docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md`, `docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md`; Matrix extern.
+- Status: **VERSION 2.5.0 MULTITAB RELEASE INTEGRATION VERIFIED — READY FOR OWNER RELEASE DECISION**.
+
+2026-12-04 · JM-MULTITAB-SESSION-INTEGRITY-01 — MULTI-TAB SESSION INTEGRITY
+- Typ: Frontend-Session-/Persistence-Härtung plus Multi-Tab-E2E; Branch `fix/jm-multitab-session-integrity-01`; Basis Release-Candidate-HEAD `a3b8f6e` (2.5.0); keine Versionsänderung.
+- Root Cause: OIDC-User lag standardmäßig tab-lokal in `sessionStorage`; kein Cross-Tab-Handshake, keine Logout-Propagation, Demo-Flag im gemeinsamen localStorage, keine Fokus-/Consent-/Daten-Invalidierung, teils fehlende Identity-Epoch-Guards.
+- Architektur: SHARED IDENTITY — ISOLATED WORKSPACES — EXPLICIT PERSISTENCE. Tab-lokaler OIDC-UserStore + same-origin BroadcastChannel für User-Handshake, Login-/Logout-/Session-Ende-Controls; Workspaces bleiben React-/Modul-lokal; durable Daten bleiben serverautoritativ.
+- Änderungen: `tabSession.ts`, `TabSessionSync`, `authFlow`, `demoMode`, `App`-Identity-/Epoch-Guards, `useCrossTabRefresh`, CV-/Suchprofil-/Consent-Refresh, Erasure-Session-Ende. Keine Tokens/CV-/Bewerbungs-/Profildaten in localStorage, IndexedDB oder unnötigen Broadcasts; Demo nutzt sessionStorage.
+- Tests: Multi-Tab-E2E 21 Checks PASS; tabSession-Unit-Tests 3/3 (anonyme/auth. getrennte Suchen, neuer Tab, Logout-Propagation, kein localStorage-Token, parallele KI-Zuordnung, Reload/Guest, Demo-Isolation, Source-Fehler, späte Antwort nach Logout, Expiry); Demo-/Auth-Flow-Unit-Tests; Vollsuite 2595/5; Build/API PASS; `release:verify` 5/5.
+- Grenze/STOP: `expectedVersion` ist für Applications und CV-Builder-Saves erhalten; CV-Delete sowie Search-Profile-Update/Delete benötigen eine separate BFF/RIS-Vertragsänderung. Dafür **STOP für diesen Backend-Subscope**, keine RIS-/AWS-/Cognito-Mutation.
+- Security-Remediation: Broadcast-Kanal akzeptiert nur User-Keys und validiert `iss`/`sub`/`access_token`/`token_type`/`expires_at`; Erasure beendet auch den auslösenden Tab; transienter Renew-Fehler löscht nicht global; Remote-Logout-Tombstone. Same-Origin-Vertrauensgrenze dokumentiert.
+- Design Freeze: Hintergrundbilder, Intelligence Core, Scrollnavigatoren unverändert. Kein Push, Main-Merge, Tag oder Deployment; PR #102 unverändert.
+- Bericht: `docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md`; Vertrag: `docs/contracts/JOBMATCHER-API-SESSION-BOUNDARY-01.md`.
+- Status: **MULTITAB SESSION INTEGRITY VERIFIED — READY FOR RELEASE INTEGRATION**; same-origin trust boundary documented, no CRITICAL/HIGH after remediation.
+
+2026-12-04 · REL-2026-12-04-2.5.0 — RELEASE CANDIDATE 2.5.0 (MINOR)
+- Typ: Release-Vorbereitung auf `feature/jm-nested-orchestra-01`; Basis `main` `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0); Zielversion 2.5.0 (MINOR); PR #102 (Draft); zehn signierte Integration-Commits bleiben erhalten.
+- Inhalt: Job-Detail-Dialog mit vollständiger verfügbarer Beschreibung, Metadaten, Original-/Anschreiben-/ATS-Aktionen, Fokusfalle/Escape/Scroll-Lock und transparenter Kennzeichnung; lokale Stichwortsuche über bereits geladene Jobs mit Chips, Counts, Empty State und sicherem React-Highlighting; Visual-Intelligence-Refinements an Karte, sticky Toolbar und 390-px-Layout.
+- Designschutz: Hintergrundbilder, Kugel/Orbits, fixed/contain-Verhalten, reduced motion und bestehende Scrollnavigatoren unverändert; untere AI/MATCH/ATS-Deko bewusst als bestehende Search-World-Dekoration belassen.
+- Release-Management: `package.json` und beide Lockfile-Felder 2.5.0; `docs/CHANGELOG.md`, `release-notes/2.5.0.md`, Release-Report, Ledger `rel-2026-12-04-2.5.0` status `prepared`, Auditlog und REPORT_INDEX konsolidiert.
+- QA (Source-Commit): Build PASS; API `node --check` PASS; Vollsuite 2588/5; `release:verify` 5/5; Chromium-Visual-QA 1920/1440/1280/768/390 inkl. aktiver Suche, Toolbar/Chips, Detailansicht, Compact-Core und Full-Page; Firefox-Smoke PASS; WebKit hostbedingt nicht startbar (`libavif16`).
+- Review: A/B/C auf dem Feature-Commit PASS; D-Review PASS. F1 (sticky Results-Header/Radar-Offset) im Radar-Fix-Commit behoben und durch Regressionstest gedeckt; keine CRITICAL/HIGH, verbleibende Findings LOW-only. Authentifizierte Desktop-/Mobil-Abnahme bleibt offen.
+- Push/Preview: PR #102 (Draft) mit `mergeStateStatus=CLEAN`; CodeQL, PR-Release-Classification und Vercel Deployments PASS; beide Previews zeigen `Version 2.5.0 · preview · feature/jm-nested-orchestra-01 · ec88029`; Produktions-Rollback bleibt 2.4.0 auf `main` `847db1c`.
+- Grenzen: kein Main-Merge, kein Tag, kein Production-Deployment, kein Force-Push/Ruleset-Bypass, keine AWS-/RIS-/Cognito-Mutation, keine Extra-Abrechnung, Agentensystem V1.0.0 unverändert; PR #1 und Issues #3/#17 unverändert offen.
+- Bericht: `docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md`; Release Notes `release-notes/2.5.0.md`.
+- Status: **VERSION 2.5.0 RELEASE PR VERIFIED — DRAFT PR #102 — READY FOR OWNER ACCEPTANCE**.
+
+2026-12-04 · JM-MEGA-NESTED-ORCHESTRA-01 — JOB DETAIL, LOADED-RESULT SEARCH, VISUAL INTELLIGENCE
+- Typ: Verschachtelte Multi-Agent-Mission A/B/C plus Commander-Integration D; Branch `feature/jm-nested-orchestra-01`; Basis `origin/main` `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0); keine Versionsänderung, kein Push/Merge/Tag/Deployment.
+- A01/JM-UX-22: Datenkette Quelle → Normalisierung (`description`/`descriptionPlain`) → `/api/match`-/`/api/job-details`-Anreicherung → Frontend geprüft. Keine KI-Erfindung fehlender Stelleninformationen; AA-Anreicherung nutzt den bestehenden BFF/Quota-Pfad.
+- A02/JM-UX-23: Neuer portalierter Job-Detail-Dialog mit vollständiger verfügbarer Beschreibung, Metadaten, Original-/Anschreiben-/ATS-Aktionen, Fokusfalle, Escape, Scroll-Lock, transparenter Kennzeichnung fehlender/gekürzter Texte; Aktionen schließen den Dialog zuerst.
+- B/JM-UX-27…29: Lokale Stichwortsuche über bereits geladene Jobs (Titel, Firma, Ort, Plain-Beschreibung, Skills, Metadaten), AND-Semantik, Chips, Counts, Empty State/Reset, React-Text-Highlighting; keine zusätzliche Job-/KI-Anfrage, Scores unverändert.
+- C/JM-UX-24…26: Intelligence-Karte transparenter, aber kontraststabil; Sticky-Toolbar hell/lesbar, Radar-/Navbar-Offset abgestimmt; 390-px-Compact-Orbit auf 88 px begrenzt; Kugel/Orbits, Hintergrundbilder und reduced motion unverändert. Alte untere AI/MATCH/ATS-Deko untersucht und als bestehende Search-World-Deko belassen; funktionaler horizontaler Flow bleibt die reale Phasenanzeige.
+- Review: A 2×HIGH (Portal/Stacking, offene Aktionen) und C 4×HIGH (Kontrast, 390-Overlap, Stacking) sowie B-MEDIUMs; Remediation umgesetzt. Re-Review A/B/C auf dem Feature-Commit: **PASS**, keine CRITICAL/HIGH. A-Restmedien R1/R2 (Fokus außerhalb, ATS-Race) im Folge-Commit gehärtet.
+- QA: Build PASS; API `node --check` PASS; Vollsuite 2587/5 im finalen sauberen Lauf (zwischenzeitlicher Repeat mit bekannten, unabhängigen `ip-quota-parallel`-/`CvBuilderEditorPdf`-Flakes; CV isoliert 4/4); `release:verify` 5/5; Chromium-Visual-QA 1920/1440/1280/768/390 mit Mock-API, 0 Console-Errors, 0 horizontaler Overflow, Compact-Orbit 88 px/Copy 133 px; Firefox-Smoke PASS; WebKit hostbedingt nicht startbar (`libavif16`).
+- AI-/Privacy-/Data-Flow: keine neuen Datenflüsse, APIs, Credentials, Speicherorte oder KI-Aufrufe; keine RIS-/AWS-/Cognito-Mutation, keine Extra-Abrechnung.
+- Bericht: `docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md`; Evidenz: `docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/`.
+- Status: **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**; 2.5.0 MINOR-Kandidat nur zur Owner-Entscheidung, nicht angewendet.
+
 2026-12-03 · REL-2026-12-03-2.4.0 — RELEASE CANDIDATE 2.4.0 (MINOR)
 - Typ: Release-Vorbereitung auf `feature/jm-mega-ux-final-01`; Basis `main` `430f0da`; Quell-Branch-HEAD; Version 2.4.0 (MINOR); keine erneute Feature-Implementierung.
 - Inhalt: Career Intelligence Command Center (G01–G04, G08–G09), JM-UX-21 Demo-Isolation, Account/Privacy-Container-Queries, Search Results Command Center.

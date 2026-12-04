@@ -61,6 +61,12 @@ export const BASELINE_01A = Object.freeze({
 // Reports added by the release-management tasks themselves (explicit accounting,
 // Phase C/E). Paths absent from the repository are ignored by validation.
 export const ACCOUNTED_REPORTS = Object.freeze({
+  "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md":
+    "Added by JM-MULTITAB-SESSION-INTEGRITY-01 (multi-tab session integrity); registered at creation.",
+  "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
+    "Added by REL-2026-12-04-2.5.0 (Nested Orchestra release candidate); registered at creation.",
+  "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md":
+    "Added by JM-MEGA-NESTED-ORCHESTRA-01 (job detail, loaded-result search, visual intelligence); registered at creation.",
   "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md":
     "Added by JM-RELEASE-MANAGEMENT-01A (discovery report); registered in JM-REL-01B Phase C.",
   "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md":
@@ -121,10 +127,30 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by PR #96 (consent recovery evidence); registered during G03 integration.",
 });
 
-// New evidence assets added by PR #95 / G05-A. Exact paths only: this keeps
+// New evidence assets added by release integrations. Exact paths only: this keeps
 // the orphan regression check hard for every other asset while explicitly
 // accounting for the screenshots introduced by the consolidated integration.
 export const ACCOUNTED_ASSETS = Object.freeze([
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-390-facts.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-active-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-filtered-kubernetes-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-fullpage-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-fullpage-390.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-idle-release-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-toolbar-chips-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-toolbar-chips-kubernetes-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/intelligence-compact-390.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-390.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-1280.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-1920.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-390-matched.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-390.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-768.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-filtered-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-idle-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-matched-1440.png",
+  "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-results-1440.png",
   "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/desktop-account.png",
   "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/mobile-account.png",
   "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/01-status-loading-mobile.png",

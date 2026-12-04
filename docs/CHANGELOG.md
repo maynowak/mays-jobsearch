@@ -1,5 +1,24 @@
 # Changelog
 
+2026-12-04 — Version 2.5.0 (Nested Orchestra: Job Detail, Loaded-Result Search, Visual Intelligence, PR #102)
+
+- **Job Detail Intelligence:** portalierter, responsiver Detaildialog mit vollständiger
+  verfügbarer Beschreibung, strukturierten Metadaten, Original-/Anschreiben-/ATS-Aktionen,
+  Fokusfalle, Escape, Scroll-Lock und transparenter Kennzeichnung fehlender oder gekürzter Texte;
+  Aktionen schließen den Dialog zuerst, späte ATS-Anreicherung ist abgesichert.
+- **Loaded-Result Search:** lokale Stichwortsuche oberhalb der Ergebnisliste mit AND-Semantik,
+  entfernbaren Chips, gefilterten/originalen Zählern, Reset/Empty State und sicherem
+  React-Text-Highlighting; keine zusätzliche Job- oder KI-Anfrage, Scores unverändert.
+- **Visual Intelligence:** kontraststabile, transparentere Intelligence-Karte, helle sticky
+  Ergebnis-Toolbar, abgestimmte Navbar-/Radar-Offsets inklusive sticky Results-Header und überlappungsfreie 390-px-Kompaktkarte.
+- **Designschutz:** Hintergrundbilder, Kugel/Orbits, fixed/contain-Verhalten, reduced motion und
+  bestehende Scrollnavigatoren unverändert.
+- **Multi-Tab-Session:** tab-lokale OIDC-Identität wird über einen gezielten BroadcastChannel-
+  Handshake geteilt; Logout/Erasure propagieren, Demo-Modus bleibt tab-isoliert, durable Listen und
+  Consent werden bei Fokus/Control-Events aktualisiert. Keine Tokens/CV-/Profildaten in
+  localStorage oder unnötigen Broadcasts.
+- Version 2.5.0 (MINOR); Draft-PR #102. Kein Main-Merge, Tag oder Production-Deployment in diesem Schritt.
+
 2026-12-04 — Version 2.4.0 (Career Intelligence Command Center, PR #101)
 
 - **Search Command Center:** Results grid/list toggle, compact count/sort toolbar,

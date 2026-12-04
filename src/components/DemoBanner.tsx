@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "react-oidc-context";
 import { useLang } from "../i18n";
+import { clearDemoMode, isDemoMode } from "../lib/demoMode";
 
 /**
  * Globaler Demo-Hinweis für TOUR-01A.
@@ -30,7 +31,7 @@ export function DemoBanner() {
   const isAuthenticated = auth?.isAuthenticated ?? false;
 
   // Demo-Modus aus lokaler Speicherung lesen (vor alle Returns)
-  const demoMode = typeof window !== "undefined" && window.localStorage.getItem("mj-demo-mode-open") === "true";
+  const demoMode = isDemoMode();
 
   // Bestimme die Route: Demo erscheint auf /profil ODER /search, NICHT auf /
   const isProfileRoute = typeof window !== "undefined" && window.location.pathname === "/profil";
@@ -89,7 +90,7 @@ export function DemoBanner() {
 
   // Demo-Ausstieg
   const handleExit = () => {
-    window.localStorage.removeItem("mj-demo-mode-open");
+    clearDemoMode();
     window.location.replace("/");
   };
 

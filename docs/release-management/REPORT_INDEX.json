@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1693,
-    "topLevelReports": 645,
+    "reportFilesTotal": 1716,
+    "topLevelReports": 648,
     "nestedReports": 1,
-    "assets": 1047,
+    "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 215614487
+    "bytes": 231102143
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 282,
+      "entries": 285,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-03",
-      "reportRefs": 324,
+      "lastEntry": "2026-12-04",
+      "reportRefs": 327,
       "prs": [
         1,
         2,
@@ -70,7 +70,8 @@
         92,
         94,
         95,
-        96
+        96,
+        102
       ]
     },
     "missingReports": [
@@ -411,7 +412,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 726,
+      "tokens": 733,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -498,6 +499,8 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
+      "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
@@ -508,7 +511,9 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
+      "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
       "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
       "docs/reports/JM-PROFILE-LOADING-UX-01.md",
@@ -526,6 +531,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -533,7 +539,7 @@
     ]
   },
   "linkCheck": {
-    "files": 734,
+    "files": 737,
     "links": 292,
     "localLinks": 163,
     "broken": [
@@ -6862,6 +6868,28 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
+      "bytes": 11828,
+      "contentHash": "01a3ac187c569cbf",
+      "title": "JM-MEGA-NESTED-ORCHESTRA-01 — Job Detail, Loaded-Result Search, Visual Intelligence",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": "f0684d5 2026-12-04",
+      "prs": [
+        1
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · JM-MEGA-NESTED-ORCHESTRA-01"
+      ],
+      "assetRefCount": 12,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-MEGA-UX-FINAL-01.md",
       "bytes": 5800,
       "contentHash": "eab4feaaa7e91b0d",
@@ -6929,6 +6957,29 @@
         "2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-24"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
+      "bytes": 10366,
+      "contentHash": "dd8c09575c5975d2",
+      "title": "JM-MULTITAB-SESSION-INTEGRITY-01 — Multi-Tab Session Integrity",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** **MULTITAB SESSION INTEGRITY VERIFIED — READY FOR RELEASE INTEGRATION**",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": "aa9f420 2026-12-04",
+      "prs": [
+        102
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01",
+        "2026-12-04 · JM-MULTITAB-SESSION-INTEGRITY-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -12009,6 +12060,29 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
+      "bytes": 7938,
+      "contentHash": "8e5c9888817e106f",
+      "title": "REL-2026-12-04-2.5.0 — Release 2.5.0",
+      "category": "release",
+      "classification": "auto",
+      "status": "** RELEASED 2026-12-04 — PR #102; merge commit and production identity are recorded after the controlled merge/deploy ga",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": "5dae34f 2026-12-04",
+      "prs": [
+        102
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01",
+        "2026-12-04 · REL-2026-12-04-2.5.0"
+      ],
+      "assetRefCount": 12,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "bytes": 5990,
       "contentHash": "9f8bb7dd10ce934f",
@@ -16831,6 +16905,106 @@
     {
       "path": "docs/reports/assets/JM-MARKETING-02B/de-390-final-cta.png",
       "bytes": 92216,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/intelligence-compact-390.png",
+      "bytes": 182128,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-1440.png",
+      "bytes": 356171,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-390-facts.png",
+      "bytes": 55694,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-390.png",
+      "bytes": 73242,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-1280.png",
+      "bytes": 1024847,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-1920.png",
+      "bytes": 1646984,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-390-matched.png",
+      "bytes": 289558,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-390.png",
+      "bytes": 125272,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-768.png",
+      "bytes": 171026,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-active-1440.png",
+      "bytes": 1261201,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-filtered-1440.png",
+      "bytes": 824585,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-filtered-kubernetes-1440.png",
+      "bytes": 892414,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-fullpage-1440.png",
+      "bytes": 1798730,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-fullpage-390.png",
+      "bytes": 722887,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-idle-1440.png",
+      "bytes": 1211450,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-idle-release-1440.png",
+      "bytes": 1211450,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-matched-1440.png",
+      "bytes": 828178,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-results-1440.png",
+      "bytes": 1020280,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-toolbar-chips-1440.png",
+      "bytes": 869013,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-toolbar-chips-kubernetes-1440.png",
+      "bytes": 892414,
       "referenced": true
     },
     {
