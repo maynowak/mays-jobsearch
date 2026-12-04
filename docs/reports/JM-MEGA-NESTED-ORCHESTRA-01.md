@@ -5,7 +5,7 @@
 **Base:** `origin/main` = `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0)
 **Branch:** `feature/jm-nested-orchestra-01`
 **Status:** **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**
-**Integration commits:** `0c04bf1`, `3613b4b`, `68caec7`, `43f0e11` (all signed; not pushed)
+**Integration commits:** `0c04bf1`, `3613b4b`, `68caec7`, `43f0e11`, `ad64253`, `802963c` (all signed; not pushed)
 **Release:** version unchanged (2.4.0). A 2.5.0 MINOR classification is proposed for the owner decision, not applied. No push, merge, tag, deployment, AWS/RIS/Cognito mutation, or extra billing.
 
 ## 1. Mission and workgroups
@@ -100,7 +100,7 @@ Findings from source/API/frontend inspection:
 - `npm run build` — PASS.
 - `node --check` for all `api/**/*.mjs` — PASS.
 - `git diff --check origin/main...HEAD` — PASS; no `api/` changes.
-- Full Vitest suite — **2586 passed / 5 skipped** (2591 tests; 230 files passed / 3 skipped) in the clean run. A later repeat hit two known, unrelated infrastructure flakes: `ip-quota-parallel` Docker hook timeout and `CvBuilderEditorPdf` (isolated retest **4/4 PASS**); neither file was changed by this mission.
+- Full Vitest suite — **2587 passed / 5 skipped** (2592 tests; 230 files passed / 3 skipped) in the final clean run. An earlier repeat hit two known, unrelated infrastructure flakes: `ip-quota-parallel` Docker hook timeout and `CvBuilderEditorPdf` (isolated retest **4/4 PASS**); neither file was changed by this mission.
 - `npm run release:verify` — **5/5 PASS**.
 - Chromium visual QA (local Vite, fully mocked `/api/jobs`, `/api/match`, `/api/models`; no production calls):
   - 1920, 1440, 1280, 768, 390 widths.
