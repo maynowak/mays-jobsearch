@@ -84,7 +84,7 @@ Radar clearance was measured with visible labels at three widths: 1280 px (label
   1. Integration review — run `JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01-FINAL-2-integration-review-primary` — DeepSeek V4.1 Flash — **PASS_WITH_FINDINGS**, LOW/INFO only.
   2. Security review — run `JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01-FINAL-2-security-review-primary` — GPT-6 Luna fail → Claude Haiku 5.5 — **PASS**, no Critical/High.
   3. Acceptance review — run `JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01-FINAL-2-acceptance-review-primary` — DeepSeek V4.1 Flash — **PASS**.
-- Mission report: `reports/missions/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01-FINAL-2/mission-report.md`.
+- Mission report: stored under the external Agent Root mission registry (mission ID `JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01-FINAL-2`); it is not a project report artifact.
 - The earlier mission `…-FINAL` was not accepted because its security verdict found the still-present CV profile debug log; that log was removed and the mission was re-run as `…-FINAL-2`.
 
 ### Visible sessions (manual tabs)
