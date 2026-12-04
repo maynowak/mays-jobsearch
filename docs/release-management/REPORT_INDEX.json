@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231100268
+    "bytes": 231100362
   },
   "reconciliation": {
     "auditlog": {
@@ -6962,15 +6962,15 @@
     },
     {
       "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
-      "bytes": 10272,
-      "contentHash": "2f70e82a2b399562",
+      "bytes": 10366,
+      "contentHash": "4387d9134899d4a4",
       "title": "JM-MULTITAB-SESSION-INTEGRITY-01 — Multi-Tab Session Integrity",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** **MULTITAB SESSION INTEGRITY VERIFIED — READY FOR RELEASE INTEGRATION**",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "e9933d2 2026-12-04",
+      "lastCommit": "9dfb310 2026-12-04",
       "prs": [
         102
       ],
