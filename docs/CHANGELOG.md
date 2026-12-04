@@ -10,7 +10,7 @@
   entfernbaren Chips, gefilterten/originalen Zählern, Reset/Empty State und sicherem
   React-Text-Highlighting; keine zusätzliche Job- oder KI-Anfrage, Scores unverändert.
 - **Visual Intelligence:** kontraststabile, transparentere Intelligence-Karte, helle sticky
-  Ergebnis-Toolbar, abgestimmte Navbar-/Radar-Offsets und überlappungsfreie 390-px-Kompaktkarte.
+  Ergebnis-Toolbar, abgestimmte Navbar-/Radar-Offsets inklusive sticky Results-Header und überlappungsfreie 390-px-Kompaktkarte.
 - **Designschutz:** Hintergrundbilder, Kugel/Orbits, fixed/contain-Verhalten, reduced motion und
   bestehende Scrollnavigatoren unverändert.
 - Version 2.5.0 (MINOR); Draft-PR #102. Kein Main-Merge, Tag oder Production-Deployment in diesem Schritt.
