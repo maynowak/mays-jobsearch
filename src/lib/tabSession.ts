@@ -1,4 +1,5 @@
 import type { StateStore } from "oidc-client-ts";
+import { oidcConfig } from "./oidcConfig";
 
 /**
  * JM-MULTITAB-SESSION-INTEGRITY-01
@@ -17,6 +18,7 @@ const CHANNEL_NAME = "mj-tab-session-integrity-v1";
 const USER_KEY_PREFIX = "user:";
 const LEGACY_USER_KEY_PREFIX = "oidc.user:";
 const REQUEST_TIMEOUT_MS = 300;
+const ENDED_MARKER = "mj-tab-session-ended-at";
 
 export const CROSS_TAB_CONTROL_EVENT = "mj:cross-tab-control";
 export const CROSS_TAB_DATA_EVENT = "mj:data-changed";
@@ -66,6 +68,32 @@ function safeSessionRemove(key: string): void {
 
 function isUserKey(key: string): boolean {
   return key.startsWith(USER_KEY_PREFIX) || key.startsWith(LEGACY_USER_KEY_PREFIX);
+}
+
+export function isValidTabUserRaw(raw: string): boolean {
+  try {
+    const parsed = JSON.parse(raw) as {
+      access_token?: unknown;
+      token_type?: unknown;
+      profile?: { iss?: unknown; sub?: unknown };
+      expires_at?: unknown;
+    };
+    return typeof parsed.access_token === "string"
+      && typeof parsed.token_type === "string"
+      && parsed.profile?.iss === oidcConfig.authority
+      && typeof parsed.profile?.sub === "string"
+      && typeof parsed.expires_at === "number";
+  } catch {
+    return false;
+  }
+}
+
+function isEnded(): boolean {
+  return safeSessionGet(ENDED_MARKER) !== null;
+}
+
+function markEnded(): void {
+  safeSessionSet(ENDED_MARKER, String(Date.now()));
 }
 
 function legacyUserKey(key: string): string | null {
@@ -130,6 +158,7 @@ class TabSessionStore implements StateStore {
   }
 
   async get(key: string): Promise<string | null> {
+    if (isEnded()) return null;
     const legacy = legacyUserKey(key);
     const stored = safeSessionGet(key) ?? (legacy ? safeSessionGet(legacy) : null);
     if (stored) {
@@ -144,6 +173,8 @@ class TabSessionStore implements StateStore {
   }
 
   async set(key: string, value: string): Promise<void> {
+    if (!isUserKey(key) || !isValidTabUserRaw(value)) return;
+    safeSessionRemove(ENDED_MARKER);
     safeSessionSet(key, value);
     const legacy = legacyUserKey(key);
     if (legacy) safeSessionRemove(legacy);
@@ -152,6 +183,7 @@ class TabSessionStore implements StateStore {
   }
 
   async remove(key: string): Promise<string | null> {
+    markEnded();
     const legacy = legacyUserKey(key);
     const previous = safeSessionGet(key) ?? (legacy ? safeSessionGet(legacy) : null);
     safeSessionRemove(key);
@@ -164,21 +196,15 @@ class TabSessionStore implements StateStore {
 
   async getAllKeys(): Promise<string[]> {
     try {
-      return Object.keys(sessionStorage);
+      return Object.keys(sessionStorage).filter(isUserKey);
     } catch {
       return [];
     }
   }
 
-  /** Remove a remote user without echoing a second remove event. */
-  applyRemoteRemoval(key: string): void {
-    this.beginRemoteApply();
-    safeSessionRemove(key);
-    this.endRemoteApply();
-  }
-
   /** Drop every OIDC user copy after a remote logout/erasure. */
   applyRemoteLogout(): void {
+    markEnded();
     this.beginRemoteApply();
     try {
       for (const key of Object.keys(sessionStorage)) {
@@ -218,7 +244,7 @@ class TabSessionStore implements StateStore {
   private onMessage(value: unknown): void {
     if (!isWireMessage(value)) return;
     if (value.kind === "request") {
-      if (!isUserKey(value.key)) return;
+      if (!isUserKey(value.key) || isEnded()) return;
       const raw = safeSessionGet(value.key);
       if (raw) {
         this.post({
@@ -233,6 +259,16 @@ class TabSessionStore implements StateStore {
     }
     if (value.kind === "response") {
       if (!isUserKey(value.key)) return;
+      if (!value.raw || !isValidTabUserRaw(value.raw)) {
+        const pending = this.pending.get(value.requestId);
+        if (pending) {
+          clearTimeout(pending.timer);
+          this.pending.delete(value.requestId);
+          pending.resolve(null);
+        }
+        return;
+      }
+      safeSessionRemove(ENDED_MARKER);
       const pending = this.pending.get(value.requestId);
       if (!pending) return;
       clearTimeout(pending.timer);
@@ -242,13 +278,15 @@ class TabSessionStore implements StateStore {
       return;
     }
     if (value.kind === "set") {
-      if (!isUserKey(value.key)) return;
+      if (!isUserKey(value.key) || !isValidTabUserRaw(value.raw)) return;
+      safeSessionRemove(ENDED_MARKER);
       safeSessionSet(value.key, value.raw);
       this.emit({ type: "user", raw: value.raw });
       return;
     }
     if (value.kind === "remove") {
       if (!isUserKey(value.key)) return;
+      markEnded();
       safeSessionRemove(value.key);
       this.emit({ type: "logout" });
       return;
@@ -290,4 +328,3 @@ export function broadcastSessionEnded(): void {
   window.dispatchEvent(new CustomEvent(CROSS_TAB_SESSION_EVENT));
   tabSessionStore.broadcastControl("session-ended");
 }
-
