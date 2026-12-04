@@ -270,7 +270,6 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
             <button
               type="button"
               className="remaining-more"
-              aria-expanded={false}
               onClick={loadDetails}
             >
               {t("results.showMore")}
@@ -378,6 +377,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
             type="button"
             className="btn-ghost"
             aria-haspopup="dialog"
+            aria-label={`${t("jobDetail.open")}: ${displayJob.title || t("match.unknownRole")}`}
             onClick={() => onOpenDetail(displayJob)}
           >
             {t("jobDetail.open")}

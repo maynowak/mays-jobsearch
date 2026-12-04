@@ -2333,7 +2333,6 @@ const isSearch = window.location.pathname === "/search";
     searchProfile: Profile,
     t: (key: string, vars?: Record<string, string | number>) => string
   ) => {
-    console.debug("[runAiSearchWithProfile] searchProfile:", JSON.stringify(searchProfile, null, 2));
     if (!searchProfile || !searchProfile.skills) {
       setCvState((prev) => ({
         ...prev,

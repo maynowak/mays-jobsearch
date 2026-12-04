@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1729,
+    "reportFilesTotal": 1736,
     "topLevelReports": 649,
     "nestedReports": 1,
-    "assets": 1079,
+    "assets": 1086,
     "orphanedAssets": 870,
-    "bytes": 240625221
+    "bytes": 245083440
   },
   "reconciliation": {
     "auditlog": {
@@ -541,8 +541,8 @@
   },
   "linkCheck": {
     "files": 738,
-    "links": 304,
-    "localLinks": 175,
+    "links": 311,
+    "localLinks": 182,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -6892,12 +6892,12 @@
     },
     {
       "path": "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
-      "bytes": 8106,
-      "contentHash": "b27da220f94f4bed",
+      "bytes": 12752,
+      "contentHash": "934e3621b2f3a620",
       "title": "JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — Unified Results & Compact Job Cards",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** MANAGED WORK IN PROGRESS — READY FOR CONTROLLED PIPELINES",
+      "status": "** FINAL — READY FOR OWNER REVIEW",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": "4b7ce04 2026-12-04",
@@ -6906,7 +6906,7 @@
       "auditlogEntries": [
         "2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01"
       ],
-      "assetRefCount": 12,
+      "assetRefCount": 19,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -17030,52 +17030,82 @@
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-filter-chips-1440.png",
-      "bytes": 887511,
+      "bytes": 965159,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-found-only-1440.png",
-      "bytes": 877638,
+      "bytes": 928625,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-list-1440.png",
-      "bytes": 850416,
+      "bytes": 896868,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-page2-1440.png",
-      "bytes": 869341,
+      "bytes": 949947,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-labels-1280.png",
+      "bytes": 752716,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-labels-1440.png",
+      "bytes": 990782,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-labels-1920.png",
+      "bytes": 1372103,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-panel-390.png",
+      "bytes": 84877,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1000.png",
+      "bytes": 681709,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1280.png",
-      "bytes": 757040,
+      "bytes": 789699,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1440.png",
-      "bytes": 918869,
+      "bytes": 990256,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1920.png",
-      "bytes": 1335811,
+      "bytes": 1390028,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-390-actions.png",
+      "bytes": 97168,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-390.png",
-      "bytes": 86858,
+      "bytes": 87940,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-768.png",
-      "bytes": 164161,
+      "bytes": 151234,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-grid-1440.png",
-      "bytes": 918869,
+      "bytes": 990256,
       "referenced": true
     },
     {
@@ -17086,6 +17116,11 @@
     {
       "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/before-scored-1440.png",
       "bytes": 828178,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/qa-summary.json",
+      "bytes": 720,
       "referenced": true
     },
     {

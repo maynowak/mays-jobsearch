@@ -93,7 +93,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
         {match.why && renderHtmlContent(match.why)}
 
         {match.prepare && (
-          <details className="prepare">
+          <details className="prepare" open>
             <summary>{t("match.prepare")}</summary>
             <div className="prepare__body">{renderHtmlContent(match.prepare)}</div>
           </details>
@@ -116,6 +116,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
               type="button"
               className="btn-ghost"
               aria-haspopup="dialog"
+              aria-label={`${t("jobDetail.open")}: ${m.title ?? t("match.unknownRole")}`}
               onClick={() => onOpenDetail(m as Job, match)}
             >
               {t("jobDetail.open")}

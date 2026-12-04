@@ -211,7 +211,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const jobs = makeJobs(1);
     const matches = [{ score: 90, why: "Gute Passung.", prepare: "Vorbereitung.", job: { ...jobs[0], description: "Vollständige Beschreibung" } }];
     renderResults(matches, jobs);
-    const details = screen.getByRole("button", { name: "Details" });
+    const details = screen.getByRole("button", { name: /Details:/ });
     details.focus();
     fireEvent.click(details);
     const dialog = screen.getByRole("dialog", { name: "Job 0" });
@@ -230,7 +230,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const jobs = makeJobs(1);
     const matches = [{ score: 90, why: "a.", prepare: "", job: jobs[0] }];
     renderResults(matches, jobs);
-    const details = screen.getByRole("button", { name: "Details" });
+    const details = screen.getByRole("button", { name: /Details:/ });
     details.focus();
     fireEvent.click(details);
     fireEvent.keyDown(document, { key: "Escape" });
@@ -242,7 +242,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const jobs = makeJobs(1);
     const matches = [{ score: 90, why: "a.", prepare: "", job: jobs[0] }];
     renderResults(matches, jobs);
-    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
     const dialog = screen.getByRole("dialog", { name: "Job 0" });
     document.body.tabIndex = -1;
     document.body.focus();
@@ -256,13 +256,13 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const onGenerateLetter = vi.fn();
     const onAtsEvaluate = vi.fn();
     renderResults(matches, jobs, onGenerateLetter, onAtsEvaluate);
-    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
     let dialog = screen.getByRole("dialog", { name: "Job 0" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Anschreiben erstellen" }));
     expect(onGenerateLetter).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("dialog")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
     dialog = screen.getByRole("dialog", { name: "Job 0" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Mit ATS bewerten" }));
     await waitFor(() => expect(onAtsEvaluate).toHaveBeenCalledTimes(1));
@@ -276,10 +276,10 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
       { score: 80, why: "b.", prepare: "", job: { ...jobs[1], description: "Kurz." } },
     ];
     renderResults(matches, jobs);
-    fireEvent.click(screen.getAllByRole("button", { name: "Details" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Details:/ })[0]);
     expect(screen.getByText(/keine vollständige Beschreibung/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Stellendetails schließen" }));
-    fireEvent.click(screen.getAllByRole("button", { name: "Details" })[1]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Details:/ })[1]);
     expect(screen.getByText(/nur eine gekürzte Beschreibung/)).toBeInTheDocument();
   });
 
@@ -315,7 +315,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
   it("opens the detail dialog from an unscored card", () => {
     const jobs = makeJobs(1);
     renderResults([], jobs);
-    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
     expect(screen.getByRole("dialog", { name: "Job 0" })).toBeInTheDocument();
   });
 

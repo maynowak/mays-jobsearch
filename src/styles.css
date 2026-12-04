@@ -73,7 +73,7 @@
   --prepare-bg: #f6eddb;
   --prepare-border: #c9a86b;
   --prepare-radius: 10px;
-  --prepare-text: #8a6f43;
+  --prepare-text: #6b4f24;
 
   /* HTML content rendering */
   --content-blockquote-bg: #faf6ec;
@@ -18782,12 +18782,24 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
   }
 }
 
-/* JM-UX-40: desktop radar labels are suppressed where they would overlap
-   result cards. Markers keep aria-label/title and the mobile panel keeps the
-   contextual list; this removes the previous content overlap. */
+/* JM-UX-40: desktop radar labels stay compact and visible inside the reserved
+   gutter. Narrow desktops suppress only the label pills; markers keep
+   aria-label/title and the mobile panel keeps the contextual list. */
 @media (min-width: 901px) {
   .match-radar__labels {
-    display: none;
+    display: block;
+    width: 86px;
+    right: 39px;
+  }
+
+  .match-radar__label {
+    max-width: 86px;
+    min-height: 24px;
+    padding: 3px 7px;
+    font-size: 0.65rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -18834,10 +18846,17 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
     transform: none;
   }
 
+  .match-radar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .match-radar__panel {
-    position: fixed;
-    right: max(12px, env(safe-area-inset-right, 0px));
-    bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 84px));
+    position: static;
+    width: 100%;
+    max-height: 40vh;
+    overflow: auto;
+    margin-top: 8px;
   }
 }
 
@@ -18845,7 +18864,7 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
    floating back-to-top control compact so neither covers result content. */
 @media (min-width: 901px) {
   .results-workspace {
-    padding-right: 72px;
+    padding-right: 144px;
   }
 
   /* The full toolbar/pagination header is intentionally in normal flow; a
@@ -18876,5 +18895,60 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 @media (max-width: 900px) {
   body:has(.results) .back-to-top {
     display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .match-card .job-actions > *,
+  .remaining-card .job-actions > * {
+    flex: 1 1 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .match-radar__labels {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .results-sort select,
+  .results-view-toggle button,
+  .results-keyword__chip {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 801px) {
+  .match-card .job-actions,
+  .remaining-card .job-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .match-card .job-actions > *,
+  .remaining-card .job-actions > * {
+    justify-content: center;
+  }
+}
+
+/* Unified action grid: the external posting link uses the same control
+   geometry as the Details/letter/ATS actions. */
+@media (min-width: 801px) {
+  .match-card .job-actions .apply-link,
+  .remaining-card .job-actions .remaining-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
   }
 }
