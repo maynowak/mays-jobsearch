@@ -12044,7 +12044,7 @@
       "status": "** PREPARED — DRAFT PR #102; no Main merge, tag or production deployment.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "a004e4b 2026-12-04",
       "prs": [
         102
       ],
@@ -12054,9 +12054,7 @@
       ],
       "assetRefCount": 12,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
