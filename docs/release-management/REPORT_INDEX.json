@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1706,
-    "topLevelReports": 646,
+    "reportFilesTotal": 1715,
+    "topLevelReports": 647,
     "nestedReports": 1,
-    "assets": 1059,
+    "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 223380036
+    "bytes": 231089673
   },
   "reconciliation": {
     "auditlog": {
       "entries": 283,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-04",
-      "reportRefs": 325,
+      "reportRefs": 326,
       "prs": [
         1,
         2,
@@ -70,7 +70,8 @@
         92,
         94,
         95,
-        96
+        96,
+        102
       ]
     },
     "missingReports": [
@@ -528,6 +529,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -535,7 +537,7 @@
     ]
   },
   "linkCheck": {
-    "files": 735,
+    "files": 736,
     "links": 292,
     "localLinks": 163,
     "broken": [
@@ -12033,6 +12035,30 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
+      "bytes": 5834,
+      "contentHash": "69d84bdfcac657db",
+      "title": "REL-2026-12-04-2.5.0 — Release 2.5.0",
+      "category": "release",
+      "classification": "auto",
+      "status": "** PREPARED — DRAFT PR #102; no Main merge, tag or production deployment.",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        102
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · REL-2026-12-04-2.5.0"
+      ],
+      "assetRefCount": 12,
+      "hasDeployEvidence": false,
+      "flags": [
+        "changed-since-index"
+      ]
+    },
+    {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "bytes": 5990,
       "contentHash": "9f8bb7dd10ce934f",
@@ -16868,6 +16894,11 @@
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-390-facts.png",
+      "bytes": 55694,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-390.png",
       "bytes": 73242,
       "referenced": true
@@ -16898,12 +16929,37 @@
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-active-1440.png",
+      "bytes": 1261201,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-filtered-1440.png",
       "bytes": 824585,
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-filtered-kubernetes-1440.png",
+      "bytes": 892414,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-fullpage-1440.png",
+      "bytes": 1798730,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-fullpage-390.png",
+      "bytes": 722887,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-idle-1440.png",
+      "bytes": 1211450,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-idle-release-1440.png",
       "bytes": 1211450,
       "referenced": true
     },
@@ -16915,6 +16971,16 @@
     {
       "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-results-1440.png",
       "bytes": 1020280,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-toolbar-chips-1440.png",
+      "bytes": 869013,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-toolbar-chips-kubernetes-1440.png",
+      "bytes": 892414,
       "referenced": true
     },
     {

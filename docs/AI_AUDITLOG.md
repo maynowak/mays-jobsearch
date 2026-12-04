@@ -1,3 +1,14 @@
+2026-12-04 · REL-2026-12-04-2.5.0 — RELEASE CANDIDATE 2.5.0 (MINOR)
+- Typ: Release-Vorbereitung auf `feature/jm-nested-orchestra-01`; Basis `main` `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0); Zielversion 2.5.0 (MINOR); PR #102 (Draft); neun signierte Feature-Commits bleiben erhalten.
+- Inhalt: Job-Detail-Dialog mit vollständiger verfügbarer Beschreibung, Metadaten, Original-/Anschreiben-/ATS-Aktionen, Fokusfalle/Escape/Scroll-Lock und transparenter Kennzeichnung; lokale Stichwortsuche über bereits geladene Jobs mit Chips, Counts, Empty State und sicherem React-Highlighting; Visual-Intelligence-Refinements an Karte, sticky Toolbar und 390-px-Layout.
+- Designschutz: Hintergrundbilder, Kugel/Orbits, fixed/contain-Verhalten, reduced motion und bestehende Scrollnavigatoren unverändert; untere AI/MATCH/ATS-Deko bewusst als bestehende Search-World-Dekoration belassen.
+- Release-Management: `package.json` und beide Lockfile-Felder 2.5.0; `docs/CHANGELOG.md`, `release-notes/2.5.0.md`, Release-Report, Ledger `rel-2026-12-04-2.5.0` status `prepared`, Auditlog und REPORT_INDEX konsolidiert.
+- QA (Source-Commit): Build PASS; API `node --check` PASS; Vollsuite 2587/5; `release:verify` 5/5; Chromium-Visual-QA 1920/1440/1280/768/390 inkl. aktiver Suche, Toolbar/Chips, Detailansicht, Compact-Core und Full-Page; Firefox-Smoke PASS; WebKit hostbedingt nicht startbar (`libavif16`).
+- Review: A/B/C auf dem Feature-Commit PASS, keine CRITICAL/HIGH; verbleibende Findings LOW-only. Authentifizierte Desktop-/Mobil-Abnahme und Required-Checks beider Vercel-Previews bleiben separat offen.
+- Grenzen: kein Main-Merge, kein Tag, kein Production-Deployment, kein Force-Push/Ruleset-Bypass, keine AWS-/RIS-/Cognito-Mutation, keine Extra-Abrechnung, Agentensystem V1.0.0 unverändert; PR #1 und Issues #3/#17 unverändert offen.
+- Bericht: `docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md`; Release Notes `release-notes/2.5.0.md`.
+- Status: **VERSION 2.5.0 RELEASE PR PREPARED — DRAFT PR #102 — READY FOR OWNER ACCEPTANCE**; Push und Preview-Verifikation folgen im separaten kontrollierten Gate.
+
 2026-12-04 · JM-MEGA-NESTED-ORCHESTRA-01 — JOB DETAIL, LOADED-RESULT SEARCH, VISUAL INTELLIGENCE
 - Typ: Verschachtelte Multi-Agent-Mission A/B/C plus Commander-Integration D; Branch `feature/jm-nested-orchestra-01`; Basis `origin/main` `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0); keine Versionsänderung, kein Push/Merge/Tag/Deployment.
 - A01/JM-UX-22: Datenkette Quelle → Normalisierung (`description`/`descriptionPlain`) → `/api/match`-/`/api/job-details`-Anreicherung → Frontend geprüft. Keine KI-Erfindung fehlender Stelleninformationen; AA-Anreicherung nutzt den bestehenden BFF/Quota-Pfad.
