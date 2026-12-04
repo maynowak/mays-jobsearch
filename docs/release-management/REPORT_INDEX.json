@@ -8,11 +8,11 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231101220
+    "bytes": 231101589
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 284,
+      "entries": 285,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-04",
       "reportRefs": 327,
@@ -412,7 +412,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 730,
+      "tokens": 732,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -6976,6 +6976,7 @@
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01",
         "2026-12-04 · JM-MULTITAB-SESSION-INTEGRITY-01"
       ],
       "assetRefCount": 0,
@@ -12060,20 +12061,21 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-      "bytes": 7015,
-      "contentHash": "67422c5a3bf9f1f8",
+      "bytes": 7384,
+      "contentHash": "d0851da3c1127450",
       "title": "REL-2026-12-04-2.5.0 — Release 2.5.0",
       "category": "release",
       "classification": "auto",
-      "status": "** PREPARED — DRAFT PR #102 with green checks and verified previews; no Main merge, tag or production deployment.",
+      "status": "** MULTITAB RELEASE INTEGRATION VERIFIED — DRAFT PR #102 with green checks and verified previews; no Main merge, tag or ",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "dd15dee 2026-12-04",
+      "lastCommit": "e440772 2026-12-04",
       "prs": [
         102
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01",
         "2026-12-04 · REL-2026-12-04-2.5.0"
       ],
       "assetRefCount": 12,
