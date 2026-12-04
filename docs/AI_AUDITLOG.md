@@ -1,8 +1,8 @@
 2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01 — 2.5.0 MULTI-TAB RELEASE INTEGRATION
 - Typ: Kontrollierte Fast-Forward-Integration der 11 signierten Multi-Tab-Commits in den bestehenden 2.5.0-Release-Branch von PR #102; neue signierte Release-/Test-/Doku-Commits; keine Main-/Tag-/Deploy-Aktion.
-- Integration: PR-#102-Basis `a3b8f6e` → Multi-Tab-Head `8ea71d2` → Release-Integration `f5471f8`; Pre-Integration-Head als Rollback-Referenz erhalten. Alle 16 Commits GitHub-verified; Version 2.5.0 unverändert.
+- Integration: PR-#102-Basis `a3b8f6e` → Multi-Tab-Head `8ea71d2` → Release-Integration; Produkt-Code-Head `fa8f042`; Pre-Integration-Head als Rollback-Referenz erhalten. Alle 16 Commits GitHub-verified; Version 2.5.0 unverändert.
 - QA: Multi-Tab-E2E 21 Checks PASS (u. a. Tab-Schließung, stale Auth-Nachricht, paralleler Login/User-Switch, Reload, Erasure, Source-Fehler, späte Antwort); Vollsuite 2595/5; Build/API PASS; `release:verify` 5/5.
-- CI/Preview: Required Checks, CodeQL und PR-Release-Classification PASS; beide Vercel-Previews PASS; Footer exakt `Version 2.5.0 · preview · feature/jm-nested-orchestra-01 · f5471f8`; Routen `/`, `/search`, `/datenschutz` HTTP 200.
+- CI/Preview: Required Checks, CodeQL und PR-Release-Classification PASS; beide Vercel-Previews PASS; Footer exakt `Version 2.5.0 · preview · feature/jm-nested-orchestra-01 · 1b80950`; Routen `/`, `/search`, `/datenschutz` HTTP 200.
 - Rollback: vorheriger PR-Head `a3b8f6e`; Production unverändert 2.4.0 auf `main` `847db1c`; kein v2.5.0-Tag/Deployment.
 - Security: finales unabhängiges Security-/Privacy-Gate PASS, 0 CRITICAL/HIGH; same-origin trust boundary als Owner-Akzeptanz-Restrisiko dokumentiert; Backend-`expectedVersion`-STOP unverändert.
 - Backlog: `JM-RIS-XREPO-OPTIMISTIC-CONCURRENCY-01` für CV-Delete/Search-Profile-Update/Delete separat; keine Implementierung in dieser Mission.
