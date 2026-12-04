@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "react-oidc-context";
 import { User } from "oidc-client-ts";
+import { oidcConfig } from "../lib/oidcConfig";
 import {
   CROSS_TAB_SESSION_EVENT,
   tabSessionStore,
@@ -16,6 +17,8 @@ import {
 export default function TabSessionSync() {
   const auth = useAuth();
   const authRef = useRef(auth);
+  const renewAttemptRef = useRef(false);
+  const remoteLogoutUntilRef = useRef(0);
   authRef.current = auth;
 
   useEffect(() => {
@@ -23,8 +26,22 @@ export default function TabSessionSync() {
 
     const unsubscribe = tabSessionStore.subscribe((event) => {
       if (event.type === "user") {
+        if (Date.now() < remoteLogoutUntilRef.current) return;
         try {
-          const user = new User(JSON.parse(event.raw));
+          const parsed = JSON.parse(event.raw) as {
+            access_token?: unknown;
+            token_type?: unknown;
+            profile?: { iss?: unknown; sub?: unknown };
+            expires_at?: unknown;
+          };
+          if (
+            typeof parsed.access_token !== "string" ||
+            typeof parsed.token_type !== "string" ||
+            parsed.profile?.iss !== oidcConfig.authority ||
+            typeof parsed.profile?.sub !== "string" ||
+            typeof parsed.expires_at !== "number"
+          ) return;
+          const user = new User(parsed as ConstructorParameters<typeof User>[0]);
           tabSessionStore.beginRemoteApply();
           void authRef.current.events.load(user, true).finally(() => {
             tabSessionStore.endRemoteApply();
@@ -35,28 +52,31 @@ export default function TabSessionSync() {
         return;
       }
       if (event.type === "logout") {
+        remoteLogoutUntilRef.current = Date.now() + 2000;
         tabSessionStore.beginRemoteApply();
         void authRef.current.events.unload().finally(() => {
           tabSessionStore.endRemoteApply();
         });
-        window.dispatchEvent(new CustomEvent(CROSS_TAB_SESSION_EVENT));
       }
     });
 
     const endRemoteSession = () => {
+      remoteLogoutUntilRef.current = Date.now() + 2000;
       tabSessionStore.applyRemoteLogout();
       tabSessionStore.beginRemoteApply();
       void authRef.current.events.unload().finally(() => {
         tabSessionStore.endRemoteApply();
       });
-      window.dispatchEvent(new CustomEvent(CROSS_TAB_SESSION_EVENT));
     };
 
     const onVisibility = () => {
       if (document.visibilityState !== "visible") return;
       const current = authRef.current;
-      if (current.user?.expired) {
-        void current.signinSilent().catch(() => current.removeUser());
+      if (current.user?.expired && !renewAttemptRef.current) {
+        renewAttemptRef.current = true;
+        void current.signinSilent()
+          .then(() => { renewAttemptRef.current = false; })
+          .catch(() => { renewAttemptRef.current = false; });
       }
     };
     const onPageShow = () => onVisibility();
@@ -64,11 +84,13 @@ export default function TabSessionSync() {
       const detail = (event as CustomEvent<{ control?: string }>).detail;
       if (detail?.control === "session-ended") endRemoteSession();
     };
+    const onLocalSessionEnded = () => endRemoteSession();
 
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pageshow", onPageShow);
     window.addEventListener("focus", onVisibility);
     window.addEventListener("mj:cross-tab-control", onControl);
+    window.addEventListener(CROSS_TAB_SESSION_EVENT, onLocalSessionEnded);
 
     return () => {
       unsubscribe();
@@ -76,14 +98,18 @@ export default function TabSessionSync() {
       window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener("focus", onVisibility);
       window.removeEventListener("mj:cross-tab-control", onControl);
+      window.removeEventListener(CROSS_TAB_SESSION_EVENT, onLocalSessionEnded);
     };
   }, []);
 
   useEffect(() => {
-    if (auth.error?.source === "renewSilent") {
-      void auth.removeUser();
+    if (Date.now() < remoteLogoutUntilRef.current && auth.isAuthenticated) {
+      tabSessionStore.beginRemoteApply();
+      void auth.removeUser().finally(() => tabSessionStore.endRemoteApply());
     }
-  }, [auth, auth.error]);
+    // A transient renew/metadata failure must not revoke the identity in every
+    // tab or wipe unsaved drafts. The server remains authoritative for 401s.
+  }, [auth]);
 
   return null;
 }

@@ -262,6 +262,14 @@ describe("StorageConsentLive", () => {
     );
   });
 
+  it("reloads the server consent status after a cross-tab consent control event", async () => {
+    mockState(consentState());
+    renderLive();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    window.dispatchEvent(new CustomEvent("mj:consent-changed"));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+  });
+
   it("sendet nur die Art.-9-Entscheidung an den BFF, nicht Version, Hash oder Kategorien", async () => {
     const granted = {
       ...consent("GRANTED"),

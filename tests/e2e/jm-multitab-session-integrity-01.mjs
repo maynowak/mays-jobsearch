@@ -194,6 +194,9 @@ async function main() {
       await second.goto(`${base}/search`, { waitUntil: "networkidle" });
       await second.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
       assert(true, "new tab received shared identity without persistent token storage");
+      await second.reload({ waitUntil: "networkidle" });
+      await second.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
+      assert(true, "reload preserves the tab-local identity");
       assert(
         (await first.evaluate((key) => localStorage.getItem(key))) === null,
         "OIDC user is not written to localStorage"
@@ -303,7 +306,36 @@ async function main() {
       await context.close();
     }
 
-    // 9. Expired identity is not treated as authenticated.
+    // 9. Local session-ended (erasure) also logs out the originating tab.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const page = await context.newPage();
+      await preparePage(page);
+      await page.goto(`${base}/search`, { waitUntil: "networkidle" });
+      await page.getByRole("button", { name: "Logout" }).first().waitFor();
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent("mj:session-ended")));
+      await page.getByText("Anmelden", { exact: true }).first().waitFor({ timeout: 10000 });
+      assert((await page.evaluate(() => Object.keys(sessionStorage).some((key) => key.startsWith("user:")))) === false, "local erasure/session-ended clears the originating tab identity");
+      await context.close();
+    }
+
+    // 10. Non-user sessionStorage keys are not exposed through the auth channel.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const page = await context.newPage();
+      await preparePage(page, { auth: false });
+      await page.goto(`${base}/search`, { waitUntil: "networkidle" });
+      await page.evaluate(() => {
+        const channel = new BroadcastChannel("mj-tab-session-integrity-v1");
+        channel.postMessage({ kind: "set", key: "not-an-oidc-key", raw: "secret", source: "e2e" });
+        channel.close();
+      });
+      await page.waitForTimeout(100);
+      assert((await page.evaluate(() => sessionStorage.getItem("not-an-oidc-key"))) === null, "non-user keys are ignored by the tab session channel");
+      await context.close();
+    }
+
+    // 11. Expired identity is not treated as authenticated.
     {
       const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       const page = await context.newPage();

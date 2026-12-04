@@ -36,5 +36,6 @@ export const signOut = async (auth: SignoutRedirectOnly): Promise<void> => {
     // A metadata/JWKS/network failure must not leave a tab appearing logged
     // in. Drop the local user; the cross-tab store broadcasts the removal.
     await auth.removeUser?.();
+    logoutInProgress = false;
   }
 };

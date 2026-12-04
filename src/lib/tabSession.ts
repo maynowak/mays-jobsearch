@@ -218,6 +218,7 @@ class TabSessionStore implements StateStore {
   private onMessage(value: unknown): void {
     if (!isWireMessage(value)) return;
     if (value.kind === "request") {
+      if (!isUserKey(value.key)) return;
       const raw = safeSessionGet(value.key);
       if (raw) {
         this.post({
@@ -231,6 +232,7 @@ class TabSessionStore implements StateStore {
       return;
     }
     if (value.kind === "response") {
+      if (!isUserKey(value.key)) return;
       const pending = this.pending.get(value.requestId);
       if (!pending) return;
       clearTimeout(pending.timer);
@@ -240,11 +242,13 @@ class TabSessionStore implements StateStore {
       return;
     }
     if (value.kind === "set") {
+      if (!isUserKey(value.key)) return;
       safeSessionSet(value.key, value.raw);
       this.emit({ type: "user", raw: value.raw });
       return;
     }
     if (value.kind === "remove") {
+      if (!isUserKey(value.key)) return;
       safeSessionRemove(value.key);
       this.emit({ type: "logout" });
       return;
