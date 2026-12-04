@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231100362
+    "bytes": 231101220
   },
   "reconciliation": {
     "auditlog": {
@@ -6963,7 +6963,7 @@
     {
       "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "bytes": 10366,
-      "contentHash": "4387d9134899d4a4",
+      "contentHash": "dd8c09575c5975d2",
       "title": "JM-MULTITAB-SESSION-INTEGRITY-01 — Multi-Tab Session Integrity",
       "category": "unclassified",
       "classification": "unclassified",
@@ -12060,15 +12060,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-      "bytes": 6157,
-      "contentHash": "dacd4135f3db9389",
+      "bytes": 7015,
+      "contentHash": "67422c5a3bf9f1f8",
       "title": "REL-2026-12-04-2.5.0 — Release 2.5.0",
       "category": "release",
       "classification": "auto",
       "status": "** PREPARED — DRAFT PR #102 with green checks and verified previews; no Main merge, tag or production deployment.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "6b16697 2026-12-04",
+      "lastCommit": "dd15dee 2026-12-04",
       "prs": [
         102
       ],
