@@ -50,7 +50,7 @@
 
 ### Tests
 
-- `tests/e2e/jm-multitab-session-integrity-01.mjs` (15 checks): anonymous/auth. independent searches, new-tab handshake, logout propagation, no localStorage token, concurrent AI association, reload/guest, demo isolation, source failure, late-response-after-logout, expired identity.
+- `tests/e2e/jm-multitab-session-integrity-01.mjs` (18 checks): anonymous/auth. independent searches, new-tab handshake, logout propagation, no localStorage token, concurrent AI association, reload/guest, demo isolation, source failure, late-response-after-logout, expired identity.
 - `src/lib/demoMode.test.ts`: legacy migration and per-tab storage.
 - `src/lib/authFlow.test.ts`: logout fallback to local removal.
 
@@ -60,24 +60,26 @@
 |---|---|---|---|
 | 1 | Two anonymous tabs, different searches | E2E | PASS |
 | 2 | Two authenticated tabs, different searches | E2E | PASS |
-| 3 | Login + opening further tabs | E2E handshake | PASS |
-| 4 | Different CV/application drafts | tab-local repositories + existing session repository tests; no cross-tab payload | PASS (store-level; no full visual E2E) |
+| 3 | Login + opening further tabs | E2E handshake, no interactive Cognito login | PARTIAL |
+| 4 | Different CV/application drafts | tab-local repositories + existing session repository tests; no cross-tab payload | PARTIAL (store-level; no visual E2E) |
 | 5 | Concurrent AI requests | E2E delayed independent match responses | PASS |
 | 6 | Same saved document in two tabs | Applications expectedVersion + CV-builder save conflict tests; CV-delete/search-profile gap §7 | PARTIAL — backend scope |
 | 7 | Consent withdrawal in another tab | control-event implementation + focus refresh; feature-flag UI not exercised end-to-end | PASS (control-level) |
-| 8 | Logout/user switch with running requests | E2E late response after logout | PASS |
-| 9 | Reload, tab duplication, closing | E2E new tab/reload/guest; sessionStorage persistence | PASS |
-| 10 | Session expiry / token refresh | E2E expired identity; visibility retry avoids global logout; live IdP renew not exercised | PASS (expiry/retry; live IdP renewal not exercised) |
-| 11 | Demo parallel to authenticated app | E2E per-tab demo + auth separation | PASS |
+| 8 | Logout/user switch with running requests | E2E late response after logout; A→B switch not E2E | PARTIAL |
+| 9 | Reload, tab duplication, closing | E2E new tab/reload/guest; duplication/close not automated | PARTIAL |
+| 10 | Session expiry / token refresh | E2E expired identity; visibility retry avoids global logout; live IdP renew not exercised | PARTIAL |
+| 11 | Demo parallel to authenticated app | E2E per-tab demo; authenticated demo guard code | PARTIAL |
 | 12 | Network errors / delayed responses | E2E source failure + delayed match + late logout response | PASS |
+
+`PARTIAL` means the frontend contract is covered by E2E/store tests, but the full interactive Cognito/IdP or visual workflow is not exercised in this environment.
 
 ## 5. QA gates
 
-- Full Vitest: **2592 passed / 5 skipped** (2597 tests).
+- Full Vitest: **2595 passed / 5 skipped** (2600 tests).
 - Build: PASS.
 - API syntax (`node --check`): PASS.
 - `npm run release:verify`: **5/5 PASS**.
-- Multi-tab E2E: **PASS (18 checks)**.
+- Multi-tab E2E: **PASS (18 checks)**; four tests are state/behavior assertions after explicit waits.
 - No `api/**` changes; no new dependencies; no RIS/AWS/Cognito mutation.
 - Background/Intelligence Core/scroll navigator files unchanged.
 
@@ -115,10 +117,11 @@ Completing conflict enforcement for those paths requires a BFF/RIS contract chan
 ## 10. Execution log
 
 - `npx tsc -b` — PASS.
-- `npm test -- --run` — **2592 passed / 5 skipped**.
+- `npm test -- --run` — **2595 passed / 5 skipped**.
 - `npm run build` — PASS.
 - `find api -name '*.mjs' -print0 | xargs -0 -n1 node --check` — PASS.
 - `node tests/e2e/jm-multitab-session-integrity-01.mjs` — PASS (18 checks).
+- `npx vitest run src/lib/tabSession.test.ts` — 3/3 PASS (payload, non-user key, logout tombstone).
 - `npm run release:verify` — 5/5 PASS.
 - Signed commits: `7235da7` (code), `2e9f187` (contract/report/auditlog), `1fdacb7` (index); follow-up remediation commits recorded in the final auditlog entry.
 - Working tree clean before final review; no push.
