@@ -30,7 +30,7 @@
     {
       "releaseId": "rel-2026-12-03-2.4.0",
       "title": "May\u2019s Job Matcher 2.4.0",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "baseVersion": "2.3.0",
       "version": "2.4.0",
       "impact": "MINOR",
@@ -42,7 +42,7 @@
           "note": "Career Intelligence Command Center release."
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-03 \u00b7 REL-2026-12-03-2.4.0 \u2014 RELEASE CANDIDATE 2.4.0 (MINOR)"
