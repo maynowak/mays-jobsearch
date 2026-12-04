@@ -1,3 +1,15 @@
+2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01 — 2.5.0 MULTI-TAB RELEASE INTEGRATION
+- Typ: Kontrollierte Fast-Forward-Integration der 11 signierten Multi-Tab-Commits in den bestehenden 2.5.0-Release-Branch von PR #102; neue signierte Release-/Test-/Doku-Commits; keine Main-/Tag-/Deploy-Aktion.
+- Integration: PR-#102-Basis `a3b8f6e` → Multi-Tab-Head `8ea71d2` → Release-Integration `f5471f8`; Pre-Integration-Head als Rollback-Referenz erhalten. Alle 16 Commits GitHub-verified; Version 2.5.0 unverändert.
+- QA: Multi-Tab-E2E 21 Checks PASS (u. a. Tab-Schließung, stale Auth-Nachricht, paralleler Login/User-Switch, Reload, Erasure, Source-Fehler, späte Antwort); Vollsuite 2595/5; Build/API PASS; `release:verify` 5/5.
+- CI/Preview: Required Checks, CodeQL und PR-Release-Classification PASS; beide Vercel-Previews PASS; Footer exakt `Version 2.5.0 · preview · feature/jm-nested-orchestra-01 · f5471f8`; Routen `/`, `/search`, `/datenschutz` HTTP 200.
+- Rollback: vorheriger PR-Head `a3b8f6e`; Production unverändert 2.4.0 auf `main` `847db1c`; kein v2.5.0-Tag/Deployment.
+- Security: finales unabhängiges Security-/Privacy-Gate PASS, 0 CRITICAL/HIGH; same-origin trust boundary als Owner-Akzeptanz-Restrisiko dokumentiert; Backend-`expectedVersion`-STOP unverändert.
+- Backlog: `JM-RIS-XREPO-OPTIMISTIC-CONCURRENCY-01` für CV-Delete/Search-Profile-Update/Delete separat; keine Implementierung in dieser Mission.
+- Grenzen: kein Main-Merge, kein Tag, kein Production-Deployment, keine AWS-/RIS-/Cognito-Mutation, keine Extra-Abrechnung, Agentensystem V1.0.0 und Design Freezes unverändert.
+- Bericht: `docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md`, `docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md`; Matrix extern.
+- Status: **VERSION 2.5.0 MULTITAB RELEASE INTEGRATION VERIFIED — READY FOR OWNER RELEASE DECISION**.
+
 2026-12-04 · JM-MULTITAB-SESSION-INTEGRITY-01 — MULTI-TAB SESSION INTEGRITY
 - Typ: Frontend-Session-/Persistence-Härtung plus Multi-Tab-E2E; Branch `fix/jm-multitab-session-integrity-01`; Basis Release-Candidate-HEAD `a3b8f6e` (2.5.0); keine Versionsänderung.
 - Root Cause: OIDC-User lag standardmäßig tab-lokal in `sessionStorage`; kein Cross-Tab-Handshake, keine Logout-Propagation, Demo-Flag im gemeinsamen localStorage, keine Fokus-/Consent-/Daten-Invalidierung, teils fehlende Identity-Epoch-Guards.
