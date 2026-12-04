@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231101589
+    "bytes": 231101762
   },
   "reconciliation": {
     "auditlog": {
@@ -412,7 +412,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 732,
+      "tokens": 733,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -12061,15 +12061,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-      "bytes": 7384,
-      "contentHash": "d0851da3c1127450",
+      "bytes": 7557,
+      "contentHash": "25decb57210a917f",
       "title": "REL-2026-12-04-2.5.0 — Release 2.5.0",
       "category": "release",
       "classification": "auto",
       "status": "** MULTITAB RELEASE INTEGRATION VERIFIED — DRAFT PR #102 with green checks and verified previews; no Main merge, tag or ",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "e440772 2026-12-04",
+      "lastCommit": "2e8c86e 2026-12-04",
       "prs": [
         102
       ],
