@@ -1,21 +1,13 @@
 import { useState, useEffect } from "react";
 import { useLang } from "../i18n";
+import { isDemoMode, setDemoMode } from "../lib/demoMode";
 
 // Alte Landingpage — sichtbar auf "/landingspage2" (App-Route "landing").
 // Die PRODUKTIONS-Landingpage auf "/" ist LandingPage2.tsx (siehe dort die
 // Historie; TOP-MENU-01).
 
 // JM-DEMO-01: Der Demo-Status ist bewusst vom May-Hilfe-Status getrennt.
-const DEMO_STORAGE_KEY = "mj-demo-mode-open";
-
-function initialDemoOpen(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return window.localStorage.getItem(DEMO_STORAGE_KEY) === "true";
-  } catch {
-    return false;
-  }
-}
+// JM-MULTITAB: Demo ist ein Tab-Workspace, kein browserweiter Identitätszustand.
 
 function navigateInApp(href: string) {
   if (window.location.pathname + window.location.search === href) return;
@@ -24,10 +16,10 @@ function navigateInApp(href: string) {
 
 export default function LandingHero() {
   const { t } = useLang();
-  const [isDemo, setIsDemo] = useState(initialDemoOpen);
+  const [isDemo, setIsDemo] = useState(isDemoMode);
 
   useEffect(() => {
-    setIsDemo(initialDemoOpen());
+    setIsDemo(isDemoMode());
   }, []);
 
   return (
@@ -51,7 +43,7 @@ export default function LandingHero() {
         <button
           className="landing-cta-demo"
           onClick={() => {
-            window.localStorage.setItem(DEMO_STORAGE_KEY, "true");
+            setDemoMode(true);
             setIsDemo(true);
             navigateInApp("/profil");
           }}

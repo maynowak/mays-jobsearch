@@ -141,6 +141,9 @@ import { profileToSearchConfiguration } from "./lib/profiles/profileMappers";
 import { buildPersistentProfileSearch, PersistentProfileSearchError } from "./lib/persistentProfileSearch";
 import { defaultProfileStorageChoice, isDurableAtsParentValid, profileStorageUnavailableReason } from "./lib/cvDerivedProfileStorage";
 import { useAuth } from "react-oidc-context";
+import { isLogoutInProgress } from "./lib/authFlow";
+import { clearDemoMode, isDemoMode } from "./lib/demoMode";
+import { CROSS_TAB_DATA_EVENT } from "./lib/tabSession";
 import { deriveAuthProfileKey, isVerifiedAuthProfileKey } from "./lib/authIdentity";
 import type { ProfileStatusRowId, ProfileStatusSignals } from "./lib/profileStatus";
 
@@ -284,6 +287,7 @@ const isSearch = window.location.pathname === "/search";
   useEffect(() => {
     if (sessionApplications.length === 0 && !cvBuilderHasContent && cvProfiles.length === 0) return;
     const warnBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (isLogoutInProgress()) return;
       event.preventDefault();
       event.returnValue = "";
     };
@@ -340,6 +344,31 @@ const isSearch = window.location.pathname === "/search";
   const authProfileKeyRef = useRef(authProfileKey);
   authProfileKeyRef.current = authProfileKey;
   const [applicationStorageMode, setApplicationStorageMode] = useState<"session" | "remote">("session");
+  // Remote application lists are server-authoritative. Re-read them when a
+  // background tab becomes visible or another tab announces a change; never
+  // use a cross-tab snapshot as an authorization source.
+  useEffect(() => {
+    if (applicationStorageMode !== "remote" || !isAuth) return;
+    let frame: number | null = null;
+    const refresh = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        setApplicationRefreshToken((value) => value + 1);
+      });
+    };
+    const onVisibility = () => { if (document.visibilityState === "visible") refresh(); };
+    window.addEventListener(CROSS_TAB_DATA_EVENT, refresh);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      window.removeEventListener(CROSS_TAB_DATA_EVENT, refresh);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [applicationStorageMode, isAuth]);
+
   const [cvStorageMode, setCvStorageMode] = useState<"session" | "persistent">("session");
   const cvStorageAutoSelectedRef = useRef(false);
   const [remoteCapability, setRemoteCapability] = useState<RisRemoteCapability | null>(null);
@@ -544,6 +573,12 @@ const isSearch = window.location.pathname === "/search";
       setCvBuilderSaving(false);
       setCvBuilderSaveError("");
       setStatus(null);
+      setAtsJob(null);
+      setAtsDescriptionOrigin("original");
+      setDataset(null);
+      setMatches([]);
+      setFoundJobs([]);
+      setPhase("idle");
     }
     previousAuthProfileKeyRef.current = authProfileKey;
     // JM-PROFILE-LOADING-UX-01: Statusdaten gehören erst ab hier zum neuen Konto.
@@ -793,6 +828,7 @@ const isSearch = window.location.pathname === "/search";
         : (err as Error).message || t("status.genericError");
 
   const performMatch = async (nextDataset: JobDataset, model: string | null, isExplicitMatch = false) => {
+    const requestEpoch = sessionEpochRef.current;
     setStatus(null);
     if (!isExplicitMatch) {
       setPhase("scoring");
@@ -807,6 +843,8 @@ const isSearch = window.location.pathname === "/search";
         request: (m, attempt) =>
           fetchMatches(nextDataset.profile, nextDataset.jobs, m, attempt),
       });
+
+      if (sessionEpochRef.current !== requestEpoch) return;
 
       // The old displayed results stay visible until the new search is complete.
       // Only now do we replace them (even for the zero-evaluation case).
@@ -833,6 +871,7 @@ const isSearch = window.location.pathname === "/search";
         });
       }
     } catch (err) {
+      if (sessionEpochRef.current !== requestEpoch) return;
       if (isModelUnavailable(err)) {
         setModelExhausted(true);
         setStatus({ type: "error", message: t("model.fallbackExhausted") });
@@ -841,12 +880,13 @@ const isSearch = window.location.pathname === "/search";
         setStatus({ type: "error", message: describeError(err) });
       }
     } finally {
-      setPhase("idle");
+      if (sessionEpochRef.current === requestEpoch) setPhase("idle");
     }
   };
 
   const runSearch = async (submitted: Profile) => {
     if (busyRef.current) return;
+    const requestEpoch = sessionEpochRef.current;
     busyRef.current = true;
     setProfile(submitted);
     setStatus(null);
@@ -865,6 +905,7 @@ const isSearch = window.location.pathname === "/search";
     setPhase("searching");
     try {
       const board = await fetchJobs(submitted);
+      if (sessionEpochRef.current !== requestEpoch) return;
 
       if (!board.jobs.length) {
         const query = submitted.skills || (Array.isArray(submitted.targetRoles) ? submitted.targetRoles.join(", ") : submitted.targetRoles || "");
@@ -881,20 +922,22 @@ const isSearch = window.location.pathname === "/search";
       setDataset(nextDataset);
       setFoundJobs(board.jobs);
     } catch (err) {
-      setStatus({ type: "error", message: describeError(err) });
+      if (sessionEpochRef.current === requestEpoch) {
+        setStatus({ type: "error", message: describeError(err) });
+      }
     } finally {
       busyRef.current = false;
-      setPhase("idle");
+      if (sessionEpochRef.current === requestEpoch) setPhase("idle");
     }
   };
 
   const runCvSearch = async (submittedOverride?: Profile) => {
     if (busyRef.current) return;
+    const requestEpoch = sessionEpochRef.current;
     busyRef.current = true;
     // cvProfile aus dem State — oder direkt uebergeben (Listener-Aufrufe duerfen
     // nicht auf einen veralteten State-Closure zeigen)
     const submitted = submittedOverride ?? cvState.cvProfile;
-    console.debug("[runCvSearch] submitted profile:", JSON.stringify(submitted, null, 2));
     const hasTargetRoles = Array.isArray(submitted?.targetRoles) && submitted.targetRoles.length > 0;
     if (!submitted || (!submitted.skills && !hasTargetRoles)) {
       setStatus({ type: "error", message: t("status.noSkills") });
@@ -911,6 +954,7 @@ const isSearch = window.location.pathname === "/search";
     setPhase("searching");
     try {
       const board = await fetchJobs(submitted);
+      if (sessionEpochRef.current !== requestEpoch) return;
 
       if (!board.jobs.length) {
         const query = submitted.skills || (Array.isArray(submitted.targetRoles) ? submitted.targetRoles.join(", ") : submitted.targetRoles || "");
@@ -927,11 +971,13 @@ const isSearch = window.location.pathname === "/search";
       setDataset(nextDataset);
       setFoundJobs(board.jobs);
     } catch (err) {
-      console.error("[runCvSearch] error:", err);
-      setStatus({ type: "error", message: describeError(err) });
+      if (sessionEpochRef.current === requestEpoch) {
+        console.error("[runCvSearch] error:", err);
+        setStatus({ type: "error", message: describeError(err) });
+      }
     } finally {
       busyRef.current = false;
-      setPhase("idle");
+      if (sessionEpochRef.current === requestEpoch) setPhase("idle");
     }
   };
 
@@ -4671,7 +4717,7 @@ const isSearch = window.location.pathname === "/search";
     // STEP 1: Demo-Modus für anonyme Benutzer priorisieren.
     // Authentifizierte Nutzer sehen immer ihr eigenes Profil; synthetische
     // Demo-Daten dürfen deren Daten niemals überlagern.
-    const demoMode = typeof window !== "undefined" && window.localStorage.getItem("mj-demo-mode-open") === "true";
+    const demoMode = isDemoMode();
 
     // JM-PROFILE-LOADING-UX-01: Statussignale aus den tatsächlichen
     // technischen Zuständen — kein geratener Consent-Status, keine Daten eines
@@ -4737,7 +4783,7 @@ const isSearch = window.location.pathname === "/search";
           // Demo-Status entfernen und zur Startseite navigieren.
           // window.location.replace verhindert einen neuen History-Eintrag,
           // was bei manchen Navigationen einen weißen Bildschirm verhindern kann.
-          window.localStorage.removeItem("mj-demo-mode-open");
+          clearDemoMode();
           window.location.replace("/");
         }}
         cvSection={dashboardCvSection}

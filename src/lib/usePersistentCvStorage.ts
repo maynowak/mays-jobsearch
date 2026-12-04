@@ -15,6 +15,8 @@ import {
   type CvConsentState,
   type PersistentCv,
 } from "./cvStorageApi";
+import { useCrossTabRefresh } from "./useCrossTabRefresh";
+import { broadcastConsentChanged, broadcastDataChanged } from "./tabSession";
 
 export interface PersistentCvStorageState {
   enabled: boolean;
@@ -136,6 +138,8 @@ export function usePersistentCvStorage(
     }
   }, [enabled, token]);
 
+  useCrossTabRefresh(refresh, enabled && Boolean(token), true);
+
   useEffect(() => {
     if (!enabled || !token) {
       setDocuments([]);
@@ -177,6 +181,7 @@ export function usePersistentCvStorage(
       await completeCvUpload(token, created.cvId, ticket.documentId);
       setNotice(`„${file.name}“ wurde dauerhaft gespeichert.`);
       await refresh();
+      broadcastDataChanged("cv");
       return true;
     } catch (err) {
       const message = messageOf(err);
@@ -217,6 +222,7 @@ export function usePersistentCvStorage(
       // the authoritative RIS synchronization and never re-adds it on success.
       setDocuments((current) => current.filter((cv) => cv.cvId !== cvId));
       await refresh();
+      broadcastDataChanged("cv");
       setNotice("Der gespeicherte Lebenslauf wurde gelöscht.");
       return true;
     } catch (err) {
@@ -241,6 +247,8 @@ export function usePersistentCvStorage(
     try {
       await grantCvConsentApi(token);
       await refresh();
+      broadcastConsentChanged();
+      broadcastDataChanged("cv-consent");
       setNotice("Die CV-Speicherfreigabe wurde erteilt.");
       return true;
     } catch (err) {
@@ -258,6 +266,8 @@ export function usePersistentCvStorage(
     try {
       await withdrawCvConsentApi(token);
       await refresh();
+      broadcastConsentChanged();
+      broadcastDataChanged("cv-consent");
       setNotice("Die CV-Speicherfreigabe wurde widerrufen. Neue Uploads sind gesperrt.");
       return true;
     } catch (err) {

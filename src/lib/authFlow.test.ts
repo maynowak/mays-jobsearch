@@ -26,6 +26,15 @@ describe("authFlow: Login- und Logout-Parameter strikt getrennt", () => {
     expect(Object.keys(args.extraQueryParams).sort()).toEqual(["client_id", "logout_uri"]);
   });
 
+  it("falls back to local removeUser when signout redirect fails", async () => {
+    const signoutRedirect = vi.fn().mockRejectedValue(new Error("network"));
+    const removeUser = vi.fn().mockResolvedValue(undefined);
+
+    await signOut({ signoutRedirect, removeUser });
+
+    expect(removeUser).toHaveBeenCalledTimes(1);
+  });
+
   it("Logout enthält kein post_logout_redirect_uri und keinen doppelten client_id", async () => {
     const signoutRedirect = vi.fn().mockResolvedValue(undefined);
 

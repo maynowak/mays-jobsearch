@@ -31,6 +31,8 @@ import {
   type SearchProfileConsentState,
 } from "./searchProfilesApi";
 import type { ManualSearchProfile, ManualSearchProfileDraft } from "./manualSearchProfiles";
+import { useCrossTabRefresh } from "./useCrossTabRefresh";
+import { broadcastConsentChanged, broadcastDataChanged } from "./tabSession";
 
 function mapManual(profile: ManualSearchProfileV1): ManualSearchProfile {
   return {
@@ -159,6 +161,8 @@ export function usePersistentSearchProfiles(
     }
   }, [baseAvailable]);
 
+  useCrossTabRefresh(refresh, baseAvailable, true);
+
   useEffect(() => {
     setDenied(false);
     void refresh();
@@ -172,6 +176,8 @@ export function usePersistentSearchProfiles(
     try {
       const granted = await grantSearchProfileConsent(current);
       await refresh();
+      broadcastConsentChanged();
+      broadcastDataChanged("search-profile-consent");
       return granted;
     } catch (err) {
       if (err instanceof SearchProfilesApiError && err.status === 403) {
@@ -195,6 +201,8 @@ export function usePersistentSearchProfiles(
       const withdrawn = await withdrawSearchProfileConsent(current);
       setManualProfiles([]);
       await refresh();
+      broadcastConsentChanged();
+      broadcastDataChanged("search-profile-consent");
       return withdrawn;
     } catch (err) {
       if (err instanceof SearchProfilesApiError && err.status === 403) {
@@ -221,6 +229,7 @@ export function usePersistentSearchProfiles(
       await createManualSearchProfile(current, manualInput(draft));
     }
     await refresh();
+    broadcastDataChanged("search-profiles");
   }, [refresh]);
 
   const deleteManual = useCallback(async (id: string) => {
@@ -228,6 +237,7 @@ export function usePersistentSearchProfiles(
     if (!current) throw new Error("search_profile_storage_unavailable");
     await deleteManualSearchProfile(current, id);
     await refresh();
+    broadcastDataChanged("search-profiles");
   }, [refresh]);
 
   const duplicateManual = useCallback(async (id: string) => {
@@ -242,6 +252,7 @@ export function usePersistentSearchProfiles(
       matchingPreferences: source.matchingPreferences,
     });
     await refresh();
+    broadcastDataChanged("search-profiles");
   }, [manualProfiles, refresh]);
 
   const listCv = useCallback(async (cvId: string) => {

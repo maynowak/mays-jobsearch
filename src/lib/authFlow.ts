@@ -11,14 +11,30 @@ export const LOGOUT_QUERY_PARAMS = {
 } as const;
 
 type SigninRedirectOnly = Pick<AuthContextProps, "signinRedirect">;
-type SignoutRedirectOnly = Pick<AuthContextProps, "signoutRedirect">;
+type SignoutRedirectOnly = Pick<AuthContextProps, "signoutRedirect"> & {
+  removeUser?: AuthContextProps["removeUser"];
+};
+
+let logoutInProgress = false;
+
+export function isLogoutInProgress(): boolean {
+  return logoutInProgress;
+}
 
 /** Login: keine extra Query-Parameter, PKCE kommt von oidc-client-ts. */
 export const signIn = async (auth: SigninRedirectOnly): Promise<void> => {
+  logoutInProgress = false;
   await auth.signinRedirect();
 };
 
 /** Logout: ausschließlich client_id + logout_uri für Cognito. */
 export const signOut = async (auth: SignoutRedirectOnly): Promise<void> => {
-  await auth.signoutRedirect({ extraQueryParams: { ...LOGOUT_QUERY_PARAMS } });
+  logoutInProgress = true;
+  try {
+    await auth.signoutRedirect({ extraQueryParams: { ...LOGOUT_QUERY_PARAMS } });
+  } catch {
+    // A metadata/JWKS/network failure must not leave a tab appearing logged
+    // in. Drop the local user; the cross-tab store broadcasts the removal.
+    await auth.removeUser?.();
+  }
 };

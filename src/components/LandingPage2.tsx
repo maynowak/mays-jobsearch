@@ -5,6 +5,7 @@ import MatchPulse from "./MatchPulse";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import { useLang } from "../i18n";
+import { setDemoMode } from "../lib/demoMode";
 
 // ---------------------------------------------------------------------------
 // PRODUKTIONS-LANDINGPAGE — diese Komponente rendert "/" (Root-Domain).
@@ -271,7 +272,7 @@ export default function LandingPage2(): React.ReactElement {
               {t.learnMore}
             </a>
             <button className="lp2-cta-demo" aria-label={t.demoButtonLabel} onClick={() => {
-              window.localStorage.setItem('mj-demo-mode-open', 'true');
+              setDemoMode(true);
               window.location.href = '/profil';
             }}>
               ▶{t.demoButtonLabel}
