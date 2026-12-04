@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { isValidTabUserRaw, tabSessionStore } from "./tabSession";
+import { isValidTabUserRaw, markLoginIntent, tabSessionStore } from "./tabSession";
 
 const AUTHORITY = "https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O";
 const KEY = `user:${AUTHORITY}:5hb3f6dj5ialg77jf4blur9g6g`;
@@ -34,5 +34,14 @@ describe("tab session store guards", () => {
     await tabSessionStore.remove(KEY);
     expect(await tabSessionStore.get(KEY)).toBeNull();
     expect(await tabSessionStore.getAllKeys()).not.toContain(KEY);
+
+    // A stale refresh must not resurrect a revoked session.
+    await tabSessionStore.set(KEY, raw);
+    expect(await tabSessionStore.get(KEY)).toBeNull();
+
+    // An explicit new login may start a new tab session.
+    markLoginIntent();
+    await tabSessionStore.set(KEY, raw);
+    expect(await tabSessionStore.get(KEY)).toBe(raw);
   });
 });

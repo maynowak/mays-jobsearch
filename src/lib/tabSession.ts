@@ -19,6 +19,7 @@ const USER_KEY_PREFIX = "user:";
 const LEGACY_USER_KEY_PREFIX = "oidc.user:";
 const REQUEST_TIMEOUT_MS = 300;
 const ENDED_MARKER = "mj-tab-session-ended-at";
+const LOGIN_INTENT_MARKER = "mj-tab-login-intent-at";
 
 export const CROSS_TAB_CONTROL_EVENT = "mj:cross-tab-control";
 export const CROSS_TAB_DATA_EVENT = "mj:data-changed";
@@ -26,14 +27,14 @@ export const CROSS_TAB_CONSENT_EVENT = "mj:consent-changed";
 export const CROSS_TAB_SESSION_EVENT = "mj:session-ended";
 
 export type TabSessionEvent =
-  | { type: "user"; raw: string }
+  | { type: "user"; raw: string; loginIntent?: boolean }
   | { type: "logout" }
   | { type: "control"; control: string; detail?: string };
 
 type WireMessage =
   | { kind: "request"; key: string; requestId: string; source: string }
   | { kind: "response"; key: string; requestId: string; raw: string | null; source: string }
-  | { kind: "set"; key: string; raw: string; source: string }
+  | { kind: "set"; key: string; raw: string; loginIntent?: boolean; source: string }
   | { kind: "remove"; key: string; source: string }
   | { kind: "control"; control: string; detail?: string; source: string };
 
@@ -96,6 +97,10 @@ function markEnded(): void {
   safeSessionSet(ENDED_MARKER, String(Date.now()));
 }
 
+export function markLoginIntent(): void {
+  safeSessionSet(LOGIN_INTENT_MARKER, String(Date.now()));
+}
+
 function legacyUserKey(key: string): string | null {
   return key.startsWith(USER_KEY_PREFIX)
     ? `${LEGACY_USER_KEY_PREFIX}${key.slice(USER_KEY_PREFIX.length)}`
@@ -113,7 +118,8 @@ function isWireMessage(value: unknown): value is WireMessage {
       return typeof message.key === "string" && typeof message.requestId === "string"
         && (message.raw === null || typeof message.raw === "string");
     case "set":
-      return typeof message.key === "string" && typeof message.raw === "string";
+      return typeof message.key === "string" && typeof message.raw === "string"
+        && (message.loginIntent === undefined || typeof message.loginIntent === "boolean");
     case "remove":
       return typeof message.key === "string";
     case "control":
@@ -174,12 +180,15 @@ class TabSessionStore implements StateStore {
 
   async set(key: string, value: string): Promise<void> {
     if (!isUserKey(key) || !isValidTabUserRaw(value)) return;
+    const loginIntent = safeSessionGet(LOGIN_INTENT_MARKER) !== null;
+    if (isEnded() && !loginIntent) return;
     safeSessionRemove(ENDED_MARKER);
+    safeSessionRemove(LOGIN_INTENT_MARKER);
     safeSessionSet(key, value);
     const legacy = legacyUserKey(key);
     if (legacy) safeSessionRemove(legacy);
     if (!isUserKey(key) || this.remoteApplyDepth > 0) return;
-    this.post({ kind: "set", key, raw: value, source: tabId });
+    this.post({ kind: "set", key, raw: value, loginIntent, source: tabId });
   }
 
   async remove(key: string): Promise<string | null> {
@@ -279,9 +288,10 @@ class TabSessionStore implements StateStore {
     }
     if (value.kind === "set") {
       if (!isUserKey(value.key) || !isValidTabUserRaw(value.raw)) return;
+      if (isEnded() && !value.loginIntent) return;
       safeSessionRemove(ENDED_MARKER);
       safeSessionSet(value.key, value.raw);
-      this.emit({ type: "user", raw: value.raw });
+      this.emit({ type: "user", raw: value.raw, loginIntent: value.loginIntent === true });
       return;
     }
     if (value.kind === "remove") {

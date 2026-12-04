@@ -208,6 +208,26 @@ async function main() {
       }, { key: USER_KEY });
       await second.getByRole("button", { name: "Logout" }).first().waitFor({ state: "detached", timeout: 10000 });
       assert(true, "logout in one tab removes identity from the other tab");
+
+      // A stale refresh/removal announcement must not resurrect the revoked identity.
+      await first.evaluate(({ key, raw }) => {
+        const channel = new BroadcastChannel("mj-tab-session-integrity-v1");
+        channel.postMessage({ kind: "set", key, raw, source: "e2e-stale" });
+        channel.close();
+      }, { key: USER_KEY, raw: JSON.stringify(userA) });
+      await first.waitForTimeout(300);
+      assert((await first.getByText("Anmelden", { exact: true }).first().count()) === 1, "stale auth message cannot resurrect a logged-out tab");
+
+      // Closing the originating tab must not affect the peer's tab-local identity.
+      await first.evaluate(({ key, raw }) => {
+        const channel = new BroadcastChannel("mj-tab-session-integrity-v1");
+        channel.postMessage({ kind: "set", key, raw, loginIntent: true, source: "e2e-close-login" });
+        channel.close();
+      }, { key: USER_KEY, raw: JSON.stringify(userA) });
+      await first.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
+      await first.close();
+      await second.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
+      assert(true, "closing one tab leaves the peer session intact");
       await context.close();
     }
 
@@ -249,6 +269,30 @@ async function main() {
       await guest.goto(`${base}/search`, { waitUntil: "networkidle" });
       await guest.getByText("Anmelden", { exact: true }).first().waitFor({ timeout: 15000 });
       assert(true, "reload after logout remains guest");
+      await context.close();
+    }
+
+    // 5b. Explicit new login after logout may start a fresh identity.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const page = await context.newPage();
+      await preparePage(page);
+      await page.goto(`${base}/search`, { waitUntil: "networkidle" });
+      await page.getByRole("button", { name: "Logout" }).first().waitFor();
+      await page.evaluate(({ key }) => {
+        const channel = new BroadcastChannel("mj-tab-session-integrity-v1");
+        channel.postMessage({ kind: "remove", key, source: "e2e-switch-logout" });
+        channel.close();
+      }, { key: USER_KEY });
+      await page.getByText("Anmelden", { exact: true }).first().waitFor({ timeout: 10000 });
+      await page.evaluate(({ key, raw }) => {
+        const channel = new BroadcastChannel("mj-tab-session-integrity-v1");
+        channel.postMessage({ kind: "set", key, raw, loginIntent: true, source: "e2e-switch-login" });
+        channel.close();
+      }, { key: USER_KEY, raw: JSON.stringify({ ...userA, profile: { ...userA.profile, sub: "e2e-tab-b", name: "Tab B" }, access_token: "synthetic-access-b" }) });
+      await page.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
+      const switched = await page.evaluate(({ key }) => JSON.parse(sessionStorage.getItem(key) ?? "{}").profile?.sub, { key: USER_KEY });
+      assert(switched === "e2e-tab-b", "explicit parallel login/user switch adopts the new identity");
       await context.close();
     }
 

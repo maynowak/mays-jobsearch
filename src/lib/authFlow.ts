@@ -1,5 +1,6 @@
 import type { AuthContextProps } from "react-oidc-context";
 import { CLIENT_ID, POST_LOGOUT_REDIRECT_URI } from "./oidcConfig";
+import { markLoginIntent } from "./tabSession";
 
 // JOBMATCHER-OIDC-LOGIN-PARAMETER-FIX-01:
 // Login und Logout strikt trennen. Cognito /logout erwartet client_id +
@@ -24,6 +25,7 @@ export function isLogoutInProgress(): boolean {
 /** Login: keine extra Query-Parameter, PKCE kommt von oidc-client-ts. */
 export const signIn = async (auth: SigninRedirectOnly): Promise<void> => {
   logoutInProgress = false;
+  markLoginIntent();
   await auth.signinRedirect();
 };
 

@@ -26,6 +26,7 @@ export default function TabSessionSync() {
 
     const unsubscribe = tabSessionStore.subscribe((event) => {
       if (event.type === "user") {
+        if (event.loginIntent) remoteLogoutUntilRef.current = 0;
         if (Date.now() < remoteLogoutUntilRef.current) return;
         try {
           const parsed = JSON.parse(event.raw) as {
