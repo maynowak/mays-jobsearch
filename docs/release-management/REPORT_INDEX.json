@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231089956
+    "bytes": 231089996
   },
   "reconciliation": {
     "auditlog": {
@@ -412,7 +412,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 727,
+      "tokens": 729,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -12036,15 +12036,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-      "bytes": 6117,
-      "contentHash": "c9571de64f07ca15",
+      "bytes": 6157,
+      "contentHash": "dacd4135f3db9389",
       "title": "REL-2026-12-04-2.5.0 — Release 2.5.0",
       "category": "release",
       "classification": "auto",
-      "status": "** PREPARED — DRAFT PR #102; no Main merge, tag or production deployment.",
+      "status": "** PREPARED — DRAFT PR #102 with green checks and verified previews; no Main merge, tag or production deployment.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "615701d 2026-12-04",
+      "lastCommit": "6b16697 2026-12-04",
       "prs": [
         102
       ],
@@ -12054,7 +12054,9 @@
       ],
       "assetRefCount": 12,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
