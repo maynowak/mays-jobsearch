@@ -55,12 +55,12 @@
       "baseVersion": "2.4.0",
       "version": "2.5.0",
       "impact": "MINOR",
-      "sourceCommit": "3bfe893114a7305511c8f0df81cd5cf3f75ead5b",
+      "sourceCommit": "fa8f0426dea6e2a1569281cd0bef444b78bdd845",
       "prs": [
         {
           "pr": 102,
           "impact": "MINOR",
-          "note": "Nested Orchestra: Job Detail, Loaded-Result Search, Visual Intelligence."
+          "note": "Nested Orchestra plus Multi-Tab Session Integrity."
         }
       ],
       "status": "prepared",
