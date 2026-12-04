@@ -35,6 +35,8 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   const dialogRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const onCloseRef = useRef(onClose);
+  const atsRequestRef = useRef(0);
+  const atsLoadingRef = useRef(false);
   const [atsLoading, setAtsLoading] = useState(false);
   const description = job.description || job.descriptionPlain || "";
   const location = formatGermanLocation(job.location ?? []);
@@ -71,6 +73,11 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
+      if (!panel.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+        return;
+      }
       if (event.shiftKey && (document.activeElement === first || document.activeElement === headingRef.current)) {
         event.preventDefault();
         last.focus();
@@ -82,6 +89,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
 
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      atsRequestRef.current += 1;
       document.removeEventListener("keydown", onKeyDown);
       releaseBodyScrollLock();
       if (previous?.isConnected) previous.focus({ preventScroll: true });
@@ -89,13 +97,18 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   }, []);
 
   const handleAts = async () => {
-    if (!onAtsEvaluate || atsLoading) return;
+    if (!onAtsEvaluate || atsLoadingRef.current) return;
     if (hasSufficientJobDescription(job)) {
       onAtsEvaluate(job, "original");
       return;
     }
+    const request = atsRequestRef.current + 1;
+    atsRequestRef.current = request;
+    atsLoadingRef.current = true;
     setAtsLoading(true);
     const loaded = await loadJobDescriptionForAts(job);
+    atsLoadingRef.current = false;
+    if (request !== atsRequestRef.current) return;
     setAtsLoading(false);
     onAtsEvaluate(loaded ?? job, loaded ? "reloaded" : "original");
   };
@@ -162,7 +175,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
             <dl className="job-detail__facts">
               <div><dt>{t("jobDetail.company")}</dt><dd>{job.company_name || "-"}</dd></div>
               <div><dt>{t("jobDetail.location")}</dt><dd>{location || "-"}</dd></div>
-              <div><dt>{t("jobDetail.source")}</dt><dd>{sourceLabels(job.source, t).join(" · ")}</dd></div>
+              <div><dt>{t("jobDetail.source")}</dt><dd>{job.source?.length ? sourceLabels(job.source, t).join(" · ") : "-"}</dd></div>
               <div><dt>{t("jobDetail.jobTypes")}</dt><dd>{jobTypes}</dd></div>
               <div><dt>{t("jobDetail.contract")}</dt><dd>{contractLabel}</dd></div>
               <div><dt>{t("jobDetail.salary")}</dt><dd>{job.salary || "-"}</dd></div>

@@ -156,7 +156,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     fireEvent.click(details);
     const dialog = screen.getByRole("dialog", { name: "Job 0" });
     expect(dialog).toBeInTheDocument();
-    expect(dialog.closest("body")).toBe(document.body);
+    expect(dialog.closest(".job-detail-overlay")?.parentElement).toBe(document.body);
     expect(screen.getByText("Vollständige Beschreibung")).toBeInTheDocument();
     expect(document.body.style.overflow).toBe("hidden");
     fireEvent.click(screen.getByRole("button", { name: "Stellendetails schließen" }));
@@ -176,6 +176,18 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(details).toHaveFocus();
+  });
+
+  it("keeps Tab focus inside the dialog when focus escaped to the page", () => {
+    const jobs = makeJobs(1);
+    const matches = [{ score: 90, why: "a.", prepare: "", job: jobs[0] }];
+    renderResults(matches, jobs);
+    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    const dialog = screen.getByRole("dialog", { name: "Job 0" });
+    document.body.tabIndex = -1;
+    document.body.focus();
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(within(dialog).getByRole("button", { name: "Stellendetails schließen" })).toHaveFocus();
   });
 
   it("closes the detail dialog before starting the letter and ATS actions", async () => {
