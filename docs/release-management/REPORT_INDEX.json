@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1059,
     "orphanedAssets": 870,
-    "bytes": 223380005
+    "bytes": 223380036
   },
   "reconciliation": {
     "auditlog": {
@@ -6865,15 +6865,15 @@
     },
     {
       "path": "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
-      "bytes": 11797,
-      "contentHash": "c8d80dd9722bff9d",
+      "bytes": 11828,
+      "contentHash": "01a3ac187c569cbf",
       "title": "JM-MEGA-NESTED-ORCHESTRA-01 — Job Detail, Loaded-Result Search, Visual Intelligence",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "ad64253 2026-12-04",
+      "lastCommit": "f0684d5 2026-12-04",
       "prs": [
         1
       ],
