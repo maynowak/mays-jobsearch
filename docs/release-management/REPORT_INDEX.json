@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231101762
+    "bytes": 231102143
   },
   "reconciliation": {
     "auditlog": {
@@ -12061,15 +12061,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-      "bytes": 7557,
-      "contentHash": "25decb57210a917f",
+      "bytes": 7938,
+      "contentHash": "8e5c9888817e106f",
       "title": "REL-2026-12-04-2.5.0 — Release 2.5.0",
       "category": "release",
       "classification": "auto",
-      "status": "** MULTITAB RELEASE INTEGRATION VERIFIED — DRAFT PR #102 with green checks and verified previews; no Main merge, tag or ",
+      "status": "** RELEASED 2026-12-04 — PR #102; merge commit and production identity are recorded after the controlled merge/deploy ga",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "2e8c86e 2026-12-04",
+      "lastCommit": "5dae34f 2026-12-04",
       "prs": [
         102
       ],
