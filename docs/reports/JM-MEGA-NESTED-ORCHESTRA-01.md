@@ -5,7 +5,7 @@
 **Base:** `origin/main` = `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0)
 **Branch:** `feature/jm-nested-orchestra-01`
 **Status:** **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**
-**Integration commit:** `0c04bf1` (signed; not pushed)
+**Integration commits:** `0c04bf1`, `3613b4b`, `68caec7`, `43f0e11` (all signed; not pushed)
 **Release:** version unchanged (2.4.0). A 2.5.0 MINOR classification is proposed for the owner decision, not applied. No push, merge, tag, deployment, AWS/RIS/Cognito mutation, or extra billing.
 
 ## 1. Mission and workgroups
@@ -14,9 +14,9 @@ The mission used three independent native child sessions (read-only reviews) and
 
 | Orchestra | Agent | Actual model | Session ID | Task | Status |
 |---|---|---|---|---|---|
-| A — Job Detail Intelligence | reviewer | `opencode-go/deepseek-v4.1-flash` | `ses_dbfaa4c44ffeOF14lnfCSgUyRc` | JM-UX-22/23 review | findings remediated; re-review requested |
-| B — Holographic Search | security | `opencode-go/deepseek-v4.1-flash` | `ses_dbfa913a0ffeofYPutFdftscmh` | JM-UX-27/28/29 security/filter review | no CRITICAL/HIGH; mediums remediated |
-| C — Visual Intelligence | reviewer | `opencode-go/deepseek-v4.1-flash` | `ses_dbfa8f148ffeg81CKl8XuxjCBp` | JM-UX-24/25/26 visual review | findings remediated; re-review requested |
+| A — Job Detail Intelligence | reviewer | `opencode-go/deepseek-v4.1-flash` | `ses_dbfaa4c44ffeOF14lnfCSgUyRc` | JM-UX-22/23 review | **PASS** on frozen commit; H1/H2 fixed, R1/R2 subsequently hardened |
+| B — Holographic Search | security | `opencode-go/deepseek-v4.1-flash` | `ses_dbfa913a0ffeofYPutFdftscmh` | JM-UX-27/28/29 security/filter review | **PASS** on frozen commit; no CRITICAL/HIGH |
+| C — Visual Intelligence | reviewer | `opencode-go/deepseek-v4.1-flash` | `ses_dbfa8f148ffeg81CKl8XuxjCBp` | JM-UX-24/25/26 visual review | **PASS** on frozen commit; H1–H4 fixed |
 | D — Consolidated Integration | Commander | `opencode-go/deepseek-v4.1-flash` | current session | implementation, integration, QA | verified locally |
 
 No agent was simulated. The Commander did not claim parallel execution beyond the three native child sessions and this integration session.
@@ -72,6 +72,7 @@ Findings from source/API/frontend inspection:
 - **H1 portal/stacking** — fixed by `createPortal(document.body)` plus `.job-detail-overlay` in the back-to-top hide rule.
 - **H2 actions left the dialog open / double Escape** — fixed by closing the detail before invoking letter/ATS actions.
 - Mediums: focus trap, body scroll lock, stable `onClose` ref, ATS enrichment, shortened-description note, focusable scroll body, tests. Fixed.
+- Re-review MEDIUM follow-up: focus trap now also catches focus outside the panel; ATS request is invalidated on unmount so a late enrichment cannot open ATS for a closed/other job. Source fallback and `aria-busy` hardened. Covered by `Results.test.tsx`.
 
 ### Orchestra B (no CRITICAL/HIGH)
 
@@ -99,7 +100,7 @@ Findings from source/API/frontend inspection:
 - `npm run build` — PASS.
 - `node --check` for all `api/**/*.mjs` — PASS.
 - `git diff --check origin/main...HEAD` — PASS; no `api/` changes.
-- Full Vitest suite — **2586 passed / 5 skipped** (2591 tests; 230 files passed / 3 skipped).
+- Full Vitest suite — **2586 passed / 5 skipped** (2591 tests; 230 files passed / 3 skipped) in the clean run. A later repeat hit two known, unrelated infrastructure flakes: `ip-quota-parallel` Docker hook timeout and `CvBuilderEditorPdf` (isolated retest **4/4 PASS**); neither file was changed by this mission.
 - `npm run release:verify` — **5/5 PASS**.
 - Chromium visual QA (local Vite, fully mocked `/api/jobs`, `/api/match`, `/api/models`; no production calls):
   - 1920, 1440, 1280, 768, 390 widths.
@@ -149,3 +150,8 @@ Proposed classification: **MINOR** (new job-detail experience, local result sear
 ## 9. Final gate
 
 **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW.**
+
+- Orchestra A re-review: **PASS** (no HIGH/CRITICAL; R1/R2 hardened afterwards).
+- Orchestra B re-review: **PASS** (no CRITICAL/HIGH; all five MEDIUMs and LOW-2 fixed).
+- Orchestra C re-review: **PASS** (H1–H4, M1/M4/M6 fixed; M5 verified as pre-existing in `origin/main`).
+- Open items are LOW-only: ranking label under filter, Unicode folding, remaining-list highlight, duplicate ATS handoff helper, chip touch size. They are tracked, not release-blocking.
