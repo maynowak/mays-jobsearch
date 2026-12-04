@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1715,
-    "topLevelReports": 647,
+    "reportFilesTotal": 1716,
+    "topLevelReports": 648,
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231089996
+    "bytes": 231097603
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 283,
+      "entries": 284,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-04",
-      "reportRefs": 326,
+      "reportRefs": 327,
       "prs": [
         1,
         2,
@@ -412,7 +412,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 729,
+      "tokens": 730,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -500,6 +500,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
+      "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
@@ -512,6 +513,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
+      "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
       "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
       "docs/reports/JM-PROFILE-LOADING-UX-01.md",
@@ -537,7 +539,7 @@
     ]
   },
   "linkCheck": {
-    "files": 736,
+    "files": 737,
     "links": 292,
     "localLinks": 163,
     "broken": [
@@ -6955,6 +6957,28 @@
         "2026-12-01 · JM-MOBILE-RESPONSIVE-01/JM-24"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
+      "bytes": 7607,
+      "contentHash": "de0022be16212802",
+      "title": "JM-MULTITAB-SESSION-INTEGRITY-01 — Multi-Tab Session Integrity",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** **MULTITAB SESSION INTEGRITY VERIFIED — READY FOR RELEASE INTEGRATION**",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": "2e9f187 2026-12-04",
+      "prs": [
+        102
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · JM-MULTITAB-SESSION-INTEGRITY-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },
