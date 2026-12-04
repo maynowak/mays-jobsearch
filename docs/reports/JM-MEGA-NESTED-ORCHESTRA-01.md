@@ -5,6 +5,7 @@
 **Base:** `origin/main` = `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0)
 **Branch:** `feature/jm-nested-orchestra-01`
 **Status:** **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**
+**Integration commit:** `0c04bf1` (signed; not pushed)
 **Release:** version unchanged (2.4.0). A 2.5.0 MINOR classification is proposed for the owner decision, not applied. No push, merge, tag, deployment, AWS/RIS/Cognito mutation, or extra billing.
 
 ## 1. Mission and workgroups
@@ -97,8 +98,9 @@ Findings from source/API/frontend inspection:
 
 - `npm run build` — PASS.
 - `node --check` for all `api/**/*.mjs` — PASS.
-- Full Vitest suite — run after index/accounting update; see final gate result.
-- `npm run release:verify` — see final gate result.
+- `git diff --check origin/main...HEAD` — PASS; no `api/` changes.
+- Full Vitest suite — **2586 passed / 5 skipped** (2591 tests; 230 files passed / 3 skipped).
+- `npm run release:verify` — **5/5 PASS**.
 - Chromium visual QA (local Vite, fully mocked `/api/jobs`, `/api/match`, `/api/models`; no production calls):
   - 1920, 1440, 1280, 768, 390 widths.
   - Search idle, found jobs, matched jobs, local keyword filter, detail dialog, mobile detail.
