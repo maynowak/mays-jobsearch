@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1693,
-    "topLevelReports": 645,
+    "reportFilesTotal": 1706,
+    "topLevelReports": 646,
     "nestedReports": 1,
-    "assets": 1047,
+    "assets": 1059,
     "orphanedAssets": 870,
-    "bytes": 215614487
+    "bytes": 223378868
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 282,
+      "entries": 283,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-03",
-      "reportRefs": 324,
+      "lastEntry": "2026-12-04",
+      "reportRefs": 325,
       "prs": [
         1,
         2,
@@ -411,7 +411,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 726,
+      "tokens": 727,
       "verified": true,
       "numericRunOrDeploymentIds": 37,
       "uuidFragments": 21,
@@ -498,6 +498,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
@@ -508,6 +509,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
       "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
       "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
@@ -533,7 +535,7 @@
     ]
   },
   "linkCheck": {
-    "files": 734,
+    "files": 735,
     "links": 292,
     "localLinks": 163,
     "broken": [
@@ -6859,6 +6861,28 @@
       ],
       "assetRefCount": 3,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
+      "bytes": 10660,
+      "contentHash": "0d433bae9cbd75b6",
+      "title": "JM-MEGA-NESTED-ORCHESTRA-01 — Job Detail, Loaded-Result Search, Visual Intelligence",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        1
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · JM-MEGA-NESTED-ORCHESTRA-01"
+      ],
+      "assetRefCount": 12,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
@@ -16831,6 +16855,66 @@
     {
       "path": "docs/reports/assets/JM-MARKETING-02B/de-390-final-cta.png",
       "bytes": 92216,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/intelligence-compact-390.png",
+      "bytes": 182128,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-1440.png",
+      "bytes": 356171,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/job-detail-390.png",
+      "bytes": 73242,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-1280.png",
+      "bytes": 1024847,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-1920.png",
+      "bytes": 1646984,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-390-matched.png",
+      "bytes": 289558,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-390.png",
+      "bytes": 125272,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-768.png",
+      "bytes": 171026,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-filtered-1440.png",
+      "bytes": 824585,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-idle-1440.png",
+      "bytes": 1211450,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-matched-1440.png",
+      "bytes": 828178,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/search-results-1440.png",
+      "bytes": 1020280,
       "referenced": true
     },
     {

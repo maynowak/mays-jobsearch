@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Job, Match } from "../types";
 import { computeRemainingJobs } from "../lib/jobPool";
 import MatchCard from "./MatchCard";
+import JobDetailDialog from "./JobDetailDialog";
 import RemainingCard from "./RemainingCard";
 import MatchRadar from "./MatchRadar";
 import { useLang } from "../i18n";
@@ -29,7 +30,15 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
     }
   });
   const [sort, setSort] = useState<"score" | "title">("score");
+  const [query, setQuery] = useState("");
+  const [detail, setDetail] = useState<{ job: Job; match?: Match } | null>(null);
+  const keywordInputRef = useRef<HTMLInputElement>(null);
+  const hasFilter = query.trim().length > 0;
 
+  const terms = useMemo(
+    () => [...new Set(query.trim().toLowerCase().split(/\s+/).filter(Boolean))],
+    [query]
+  );
   const remainingJobs = computeRemainingJobs(foundJobs, matches);
 
   useEffect(() => {
@@ -44,7 +53,6 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
 
   if (matches.length === 0 && remainingJobs.length === 0) return null;
 
-  const hasMore = matches.length > INITIAL_MATCHES;
   const isScoreSort = sort === "score";
   const sortedMatches = [...matches].sort((a, b) => {
     if (sort === "title") {
@@ -52,10 +60,39 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
     }
     return (b.score ?? 0) - (a.score ?? 0);
   });
-  const visible = hasMore && !expanded && isScoreSort ? sortedMatches.slice(0, INITIAL_MATCHES) : sortedMatches;
+  const searchable = (job: Job | null | undefined) => {
+    const plainDescription = job?.descriptionPlain?.trim()
+      || (job?.description ?? "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+    return [
+      job?.title,
+      job?.company_name,
+      ...(job?.location ?? []),
+      plainDescription,
+      ...(job?.tags ?? []),
+      ...(job?.jobTypes ?? []),
+      job?.contractType,
+      job?.salary,
+    ].filter(Boolean).join(" ").toLowerCase();
+  };
+  const filteredMatches = terms.length
+    ? sortedMatches.filter((match) => {
+        const haystack = searchable(match.job);
+        return terms.every((term) => haystack.includes(term));
+      })
+    : sortedMatches;
+  const filteredRemaining = terms.length
+    ? remainingJobs.filter((job) => {
+        const haystack = searchable(job);
+        return terms.every((term) => haystack.includes(term));
+      })
+    : remainingJobs;
+  const remainingCount = terms.length ? filteredRemaining.length : remainingJobs.length;
+  const hasMore = filteredMatches.length > INITIAL_MATCHES;
+  const visible = hasMore && !expanded && isScoreSort ? filteredMatches.slice(0, INITIAL_MATCHES) : filteredMatches;
   const radarKey = [
-    sortedMatches.map((match) => match.job?.slug ?? "").join("|"),
-    remainingJobs.map((job) => job.slug).join("|"),
+    filteredMatches.map((match) => match.job?.slug ?? "").join("|"),
+    filteredRemaining.map((job) => job.slug).join("|"),
+    terms.join(" "),
     expanded ? "expanded" : "collapsed",
     moreOpen ? "more-open" : "more-closed",
   ].join("::");
@@ -72,7 +109,7 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
       : null;
 
   const subline =
-    matches.length > 0 && hasMore && isScoreSort
+    !hasFilter && matches.length > 0 && hasMore && isScoreSort
       ? expanded
         ? t("results.allEvaluated", { count: matches.length })
         : t("results.topOf", { shown: INITIAL_MATCHES, total: matches.length })
@@ -88,7 +125,45 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
               {subline && <p className="results-sub">{subline}</p>}
             </div>
             <div className="results-toolbar">
-              <span className="results-count">{t("results.count", { count: matches.length })}</span>
+              <div className="results-keyword">
+                <label>
+                  <span className="visually-hidden">{t("results.keywordLabel")}</span>
+                  <input
+                    ref={keywordInputRef}
+                    type="search"
+                    value={query}
+                    maxLength={120}
+                    onChange={(event) => { setQuery(event.target.value); setExpanded(false); }}
+                    placeholder={t("results.keywordPlaceholder")}
+                    aria-label={t("results.keywordLabel")}
+                    aria-describedby="results-keyword-hint"
+                  />
+                </label>
+                {terms.length > 0 && (
+                  <div className="results-keyword__chips" role="group" aria-label={t("results.activeKeywords")}>
+                    {terms.map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        className="results-keyword__chip"
+                        onClick={() => {
+                          setQuery(terms.filter((item) => item !== term).join(" "));
+                          requestAnimationFrame(() => keywordInputRef.current?.focus());
+                        }}
+                        aria-label={t("results.removeKeyword", { term })}
+                      >
+                        {term} ×
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <p id="results-keyword-hint" className="results-keyword__hint">{t("results.keywordHint")}</p>
+              </div>
+              <span className="results-count" role="status" aria-live="polite">
+                {terms.length
+                  ? t("results.filteredCount", { shown: filteredMatches.length, total: matches.length })
+                  : t("results.count", { count: matches.length })}
+              </span>
               <label className="results-sort">
                 <span>{t("results.sortLabel")}</span>
                 <select value={sort} onChange={(event) => setSort(event.target.value as "score" | "title")}>
@@ -122,7 +197,7 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
               className="results-toggle"
               onClick={() => setExpanded((value) => !value)}
             >
-              {expanded ? t("results.collapse") : t("results.expandAll", { count: matches.length })}
+              {expanded ? t("results.collapse") : t("results.expandAll", { count: filteredMatches.length })}
             </button>
           )}
         </div>
@@ -134,7 +209,7 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
         </div>
       )}
 
-      {matches.length > 0 && (
+      {matches.length > 0 && visible.length > 0 && (
         <ol className={`match-list${view === "grid" ? " match-list--grid" : ""}`}>
           {visible.map((match, index) => {
             const matchJobSlug = match.job?.slug;
@@ -147,6 +222,8 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
                 rank={isScoreSort ? index + 1 : null}
                 onGenerateLetter={onGenerateLetter}
                 onAtsEvaluate={onAtsEvaluate}
+                onOpenDetail={(job, selectedMatch) => setDetail({ job, match: selectedMatch })}
+                highlightTerms={terms}
                 analyzing={isAnalyzing}
               />
             );
@@ -164,7 +241,19 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
         />
       )}
 
-      {remainingJobs.length > 0 && (
+      {terms.length > 0 && filteredMatches.length === 0 && filteredRemaining.length > 0 && (
+        <p className="results-filter-note" role="status">{t("results.filterMatchEmpty")}</p>
+      )}
+
+      {terms.length > 0 && filteredMatches.length === 0 && filteredRemaining.length === 0 && (
+        <div className="results-filter-empty" role="status">
+          <h3>{t("results.filterEmptyTitle")}</h3>
+          <p>{t("results.filterEmptyText")}</p>
+          <button type="button" className="btn-ghost" onClick={() => setQuery("")}>{t("results.resetFilter")}</button>
+        </div>
+      )}
+
+      {remainingJobs.length > 0 && (!terms.length || filteredRemaining.length > 0) && (
         <div className="results-remaining">
           {matches.length === 0 && (
             <p className="results-remaining-note">{t("results.evaluatedUnavailable")}</p>
@@ -182,19 +271,19 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
                   ? t("results.hideFound")
                   : t("results.hideMore")
                 : matches.length === 0
-                  ? t("results.viewFound", { count: remainingJobs.length })
+                  ? t("results.viewFound", { count: remainingCount })
                   : t("results.moreFound")}
             </button>
             {matches.length > 0 && (
               <span className="results-remaining-count">
-                {t("results.remaining", { count: remainingJobs.length })}
+                {t("results.remaining", { count: remainingCount })}
               </span>
             )}
           </div>
 
           {moreOpen && (
             <ol id="remaining-jobs" className={`remaining-list${view === "grid" ? " remaining-list--grid" : ""}`}>
-              {remainingJobs.map((job) => (
+              {filteredRemaining.map((job) => (
                 <RemainingCard
                   key={job.slug}
                   job={job}
@@ -206,6 +295,21 @@ export default function Results({ matches, foundJobs, onGenerateLetter, onAtsEva
             </ol>
           )}
         </div>
+      )}
+      {detail && (
+        <JobDetailDialog
+          job={detail.job}
+          match={detail.match}
+          onClose={() => setDetail(null)}
+          onGenerateLetter={(job, prepare) => {
+            setDetail(null);
+            onGenerateLetter(job, prepare);
+          }}
+          onAtsEvaluate={(job, origin) => {
+            setDetail(null);
+            onAtsEvaluate?.(job, origin);
+          }}
+        />
       )}
     </section>
   );

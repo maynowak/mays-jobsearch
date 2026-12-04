@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1693 |
-| Top-level reports (classified) | 645 |
+| Report files (docs/reports, recursive) | 1706 |
+| Top-level reports (classified) | 646 |
 | Nested reports | 1 |
-| Assets | 1047 |
+| Assets | 1059 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 215614487 |
+| Bytes | 223378868 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 56 |
 | release | 40 |
 | security | 8 |
-| unclassified | 6 |
+| unclassified | 7 |
 | ux | 135 |
 | verification | 10 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 384 |
+| baseline | 611 | | auditlog-era | 385 |
 | auto | 28 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 6 | |  |  |
+| unclassified | 7 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 645 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 646 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,14 +80,15 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 6
+- Unclassified reports (need reliable evidence): 7
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-MAINTENANCE-01.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md
+  - docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 29
+- Accounted reports from release-management tasks: 30
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
@@ -95,6 +96,7 @@
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md
+  - docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md
   - docs/reports/JM-MOBILE-RESPONSIVE-01.md
   - docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md
   - docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md

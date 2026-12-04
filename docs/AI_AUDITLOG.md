@@ -1,3 +1,15 @@
+2026-12-04 · JM-MEGA-NESTED-ORCHESTRA-01 — JOB DETAIL, LOADED-RESULT SEARCH, VISUAL INTELLIGENCE
+- Typ: Verschachtelte Multi-Agent-Mission A/B/C plus Commander-Integration D; Branch `feature/jm-nested-orchestra-01`; Basis `origin/main` `847db1cc5ba7a7bdecd5a3c3007338ce1435f48e` (2.4.0); keine Versionsänderung, kein Push/Merge/Tag/Deployment.
+- A01/JM-UX-22: Datenkette Quelle → Normalisierung (`description`/`descriptionPlain`) → `/api/match`-/`/api/job-details`-Anreicherung → Frontend geprüft. Keine KI-Erfindung fehlender Stelleninformationen; AA-Anreicherung nutzt den bestehenden BFF/Quota-Pfad.
+- A02/JM-UX-23: Neuer portalierter Job-Detail-Dialog mit vollständiger verfügbarer Beschreibung, Metadaten, Original-/Anschreiben-/ATS-Aktionen, Fokusfalle, Escape, Scroll-Lock, transparenter Kennzeichnung fehlender/gekürzter Texte; Aktionen schließen den Dialog zuerst.
+- B/JM-UX-27…29: Lokale Stichwortsuche über bereits geladene Jobs (Titel, Firma, Ort, Plain-Beschreibung, Skills, Metadaten), AND-Semantik, Chips, Counts, Empty State/Reset, React-Text-Highlighting; keine zusätzliche Job-/KI-Anfrage, Scores unverändert.
+- C/JM-UX-24…26: Intelligence-Karte transparenter, aber kontraststabil; Sticky-Toolbar hell/lesbar, Radar-/Navbar-Offset abgestimmt; 390-px-Compact-Orbit auf 88 px begrenzt; Kugel/Orbits, Hintergrundbilder und reduced motion unverändert. Alte untere AI/MATCH/ATS-Deko untersucht und als bestehende Search-World-Deko belassen; funktionaler horizontaler Flow bleibt die reale Phasenanzeige.
+- Review: A 2×HIGH (Portal/Stacking, offene Aktionen) und C 4×HIGH (Kontrast, 390-Overlap, Stacking) sowie B-MEDIUMs; Remediation umgesetzt. Keine verbleibenden bekannten CRITICAL/HIGH nach Fix; Re-Review dokumentiert.
+- QA: Build PASS; API `node --check` PASS; Vollsuite und `release:verify` im finalen Gate; Chromium-Visual-QA 1920/1440/1280/768/390 mit Mock-API, 0 Console-Errors, 0 horizontaler Overflow, Compact-Orbit 88 px/Copy 133 px; Firefox-Smoke PASS; WebKit hostbedingt nicht startbar (`libavif16`).
+- AI-/Privacy-/Data-Flow: keine neuen Datenflüsse, APIs, Credentials, Speicherorte oder KI-Aufrufe; keine RIS-/AWS-/Cognito-Mutation, keine Extra-Abrechnung.
+- Bericht: `docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md`; Evidenz: `docs/reports/assets/JM-MEGA-NESTED-ORCHESTRA-01/`.
+- Status: **NESTED ORCHESTRA VERIFIED — READY FOR CONSOLIDATED OWNER REVIEW**; 2.5.0 MINOR-Kandidat nur zur Owner-Entscheidung, nicht angewendet.
+
 2026-12-03 · REL-2026-12-03-2.4.0 — RELEASE CANDIDATE 2.4.0 (MINOR)
 - Typ: Release-Vorbereitung auf `feature/jm-mega-ux-final-01`; Basis `main` `430f0da`; Quell-Branch-HEAD; Version 2.4.0 (MINOR); keine erneute Feature-Implementierung.
 - Inhalt: Career Intelligence Command Center (G01–G04, G08–G09), JM-UX-21 Demo-Isolation, Account/Privacy-Container-Queries, Search Results Command Center.
