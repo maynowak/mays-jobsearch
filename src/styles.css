@@ -17621,3 +17621,547 @@ body:has(.modal-backdrop) .back-to-top,
 body:has(.mobile-overlay) .back-to-top {
   display: none;
 }
+
+/* JM-MEGA-UX-FINAL-01 — G02/G03/G04: horizontal-first layout refinements.
+   The existing left CV scroll navigator and all background layers are untouched. */
+.cv-workspace-main {
+  width: min(100%, 1560px);
+}
+
+.cv-import-workspace__box {
+  width: min(100%, 1500px);
+}
+
+@media (min-width: 1201px) {
+  .cv-builder-fullpage .cv-builder-workspace {
+    grid-template-columns: minmax(0, 1.2fr) minmax(420px, 0.8fr);
+  }
+}
+
+@media (min-width: 1500px) {
+  .cv-builder-fullpage .cv-builder-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) {
+  .cv-builder-fullpage .cv-builder-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+  }
+}
+
+@media (max-width: 1200px) {
+  .cv-workspace-main {
+    width: 100%;
+  }
+}
+
+/* G03: account details + actions side by side; consent states as cards. */
+.account-section__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.account-section__overview .account-section__details {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.account-section__actions--overview {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.account-section__actions--overview > button {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .account-section__privacy-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .account-section__privacy-row {
+    display: grid;
+    align-content: space-between;
+    gap: 10px;
+    min-height: 86px;
+  }
+}
+
+@media (max-width: 700px) {
+  .account-section__overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* G01: the right import/status navigator must stay within the viewport for
+   long section/candidate lists. The left CV editor navigator is not changed. */
+.cv-import-radar .match-radar__panel {
+  max-height: min(70dvh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+/* JM-MEGA-UX-FINAL-02 — G08 search command center: view/sort toolbar,
+   controlled card grid and sticky filter column. Existing MatchRadar remains. */
+.results-header__main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.results-count {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results-sort select,
+.results-view-toggle button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.results-view-toggle {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.results-view-toggle button.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.results-sort select:focus-visible,
+.results-view-toggle button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .search-sidebar {
+    position: sticky;
+    top: calc(var(--navbar-height, 74px) + 16px);
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .match-list--grid,
+  .remaining-list--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .match-list--grid .match-card {
+    height: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .results-header__main {
+    display: block;
+  }
+
+  .results-toolbar {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+}
+
+/* JM-MEGA-UX-FINAL-02 — G09 Career Intelligence layer.
+   Decorative only; state comes from the real search phase. */
+.intelligence-core {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 18px 20px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 16% 18%, rgba(34, 211, 238, 0.14), transparent 42%),
+    linear-gradient(145deg, rgba(4, 30, 46, 0.94), rgba(3, 17, 31, 0.84));
+  color: #e8fdff;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(2, 8, 23, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.intelligence-core.is-hero {
+  min-height: 340px;
+  padding: clamp(24px, 4vw, 44px);
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+}
+
+.intelligence-core.is-compact {
+  grid-template-columns: 108px minmax(0, 1fr);
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.intelligence-core__orbit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+.intelligence-core__orbit svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.intelligence-core__halo {
+  animation: intelligence-core-pulse 4s ease-in-out infinite;
+}
+
+.intelligence-core__ring {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 1.1;
+  opacity: 0.7;
+  transform-origin: 120px 120px;
+}
+
+.intelligence-core__ring--a { animation: intelligence-orbit 20s linear infinite; }
+.intelligence-core__ring--b { animation: intelligence-orbit-reverse 26s linear infinite; }
+.intelligence-core__ring--c { opacity: 0.28; animation: intelligence-orbit 34s linear infinite; }
+
+.intelligence-core__center {
+  fill: rgba(34, 211, 238, 0.18);
+  stroke: #a5f3fc;
+  stroke-width: 1.5;
+}
+
+.intelligence-core__nodes circle {
+  fill: #fbbf24;
+  filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.72));
+}
+
+.intelligence-core__label {
+  position: absolute;
+  padding: 2px 6px;
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  border-radius: 999px;
+  background: rgba(4, 35, 48, 0.82);
+  color: #dffbff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.intelligence-core__label--profile { top: 2%; left: 50%; transform: translateX(-50%); }
+.intelligence-core__label--skills { top: 48%; right: -2%; }
+.intelligence-core__label--ats { bottom: 2%; left: 50%; transform: translateX(-50%); }
+.intelligence-core__label--jobs { top: 48%; left: -2%; }
+
+.intelligence-core__copy {
+  min-width: 0;
+}
+
+.intelligence-core__eyebrow {
+  margin: 0;
+  color: #67e8f9;
+  font-size: var(--text-xs);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.intelligence-core h2 {
+  margin: 4px 0 6px;
+  color: #f0fdff;
+  font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.intelligence-core__copy > p:last-child {
+  margin: 0;
+  max-width: 62ch;
+  color: #c7f5ff;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.intelligence-core[data-visible="false"] .intelligence-core__halo,
+.intelligence-core[data-visible="false"] .intelligence-core__ring {
+  animation-play-state: paused;
+}
+
+.intelligence-core--error {
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.intelligence-core--error .intelligence-core__ring {
+  animation-play-state: paused;
+  opacity: 0.35;
+}
+
+.intelligence-flow {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(4, 30, 46, 0.88);
+  color: #dffbff;
+}
+
+.intelligence-flow ol {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intelligence-flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 0;
+  color: #9fdbe8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.intelligence-flow li + li::before {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  margin: 0 6px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.28), rgba(34, 211, 238, 0.7));
+}
+
+.intelligence-flow__node {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border: 1px solid #67e8f9;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.2);
+}
+
+.intelligence-flow li.is-active {
+  color: #f0fdff;
+}
+
+.intelligence-flow li.is-active .intelligence-flow__node {
+  background: #fbbf24;
+  border-color: #fde68a;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
+  animation: intelligence-flow-pulse 1.8s ease-in-out infinite;
+}
+
+.intelligence-flow li.is-complete .intelligence-flow__node {
+  background: #5eead4;
+  border-color: #99f6e4;
+}
+
+.intelligence-flow--error .intelligence-flow__node {
+  border-color: #fca5a5;
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.intelligence-flow[data-visible="false"] .intelligence-flow__node {
+  animation-play-state: paused;
+}
+
+@keyframes intelligence-orbit { to { transform: rotate(360deg); } }
+@keyframes intelligence-orbit-reverse { to { transform: rotate(-360deg); } }
+@keyframes intelligence-core-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+@keyframes intelligence-flow-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .intelligence-core,
+  .intelligence-core.is-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .intelligence-core__orbit {
+    width: min(190px, 70vw);
+    margin: 0 auto;
+  }
+
+  .intelligence-core.is-compact {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .intelligence-core.is-compact .intelligence-core__label {
+    display: none;
+  }
+
+  .intelligence-flow {
+    overflow-x: auto;
+  }
+
+  .intelligence-flow li {
+    flex: 0 0 auto;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intelligence-core__halo,
+  .intelligence-core__ring,
+  .intelligence-flow__node {
+    animation: none !important;
+  }
+}
+
+/* Sticky requires a non-scrolling ancestor; overflow:clip preserves the visual
+   clipping of the search world without creating a scroll container. */
+.search-world { overflow: clip; }
+.cv-workspace-page .cv-builder-fullpage__box { overflow: clip; }
+
+@media (max-width: 1100px) {
+  .intelligence-flow ol {
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .intelligence-flow li {
+    flex: 0 0 auto;
+    min-width: 88px;
+    white-space: normal;
+  }
+
+  .intelligence-flow li + li::before {
+    flex: 0 0 12px;
+    min-width: 12px;
+    margin-inline: 3px;
+  }
+}
+
+/* JM-UX-21 — Demo layout isolation.
+   The profile main is a flex container; a flow-level demo banner was a flex
+   item and pushed the centered profile dashboard to the right. The banner is
+   now a fixed, compact floating control and cannot affect document layout. */
+.demo-banner {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  right: auto;
+  top: auto;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: fit-content;
+  max-width: min(34rem, calc(100vw - 24px));
+  margin: 0;
+  z-index: 25;
+}
+
+.demo-banner__text {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .demo-banner {
+    width: calc(100vw - 24px);
+    max-width: 34rem;
+  }
+}
+
+/* JM-UX-21 / G03: settings cards use the full main column; the account layout
+   responds to its own card width instead of the viewport, so narrow dashboard
+   columns never squeeze the details/actions into unreadable cells. */
+.layout-profile-command .dashboard-v2__main > .account-section,
+.layout-profile-command .dashboard-v2__main > .storage-consent {
+  grid-column: 1 / -1;
+}
+
+.account-section {
+  container-type: inline-size;
+}
+
+.account-section__overview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.account-section__actions--overview > button {
+  min-width: 0;
+}
+
+.account-section__privacy-list {
+  grid-template-columns: 1fr;
+}
+
+@container (min-width: 700px) {
+  .account-section__overview {
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  }
+
+  .account-section__privacy-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .account-section__privacy-row {
+    display: grid;
+    align-content: space-between;
+    gap: 10px;
+    min-height: 86px;
+  }
+}
+
+@media (max-width: 700px) {
+  .account-section__overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* JM-UX-21: keep fixed demo controls clear of other mobile controls. */
+body:has(.demo-banner) .back-to-top { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px); }
+body:has(.mobile-overlay) .demo-banner { display: none; }
+
+/* Fixed bottom banner no longer consumes top anchor space. */
+html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8px); }
+
+@media (min-width: 900px) and (max-height: 820px) {
+  .search-sidebar { position: static; }
+}

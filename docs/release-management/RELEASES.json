@@ -3,7 +3,7 @@
   "releases": [
     {
       "releaseId": "rel-2026-12-03",
-      "title": "May’s Job Matcher 2.3.0",
+      "title": "May\u2019s Job Matcher 2.3.0",
       "date": "2026-12-03",
       "baseVersion": "2.2.0",
       "version": "2.3.0",
@@ -24,7 +24,28 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-03 · REL-2026-12-03 — RELEASE CANDIDATE 2.3.0 (G01/G02/G03)"
+        "auditlog": "2026-12-03 \u00b7 REL-2026-12-03 \u2014 RELEASE CANDIDATE 2.3.0 (G01/G02/G03)"
+      }
+    },
+    {
+      "releaseId": "rel-2026-12-03-2.4.0",
+      "title": "May\u2019s Job Matcher 2.4.0",
+      "date": "2026-12-04",
+      "baseVersion": "2.3.0",
+      "version": "2.4.0",
+      "impact": "MINOR",
+      "sourceCommit": "9270b8cf8409dbbad128abd13de8bb4a4d3d59c2",
+      "prs": [
+        {
+          "pr": 101,
+          "impact": "MINOR",
+          "note": "Career Intelligence Command Center release."
+        }
+      ],
+      "status": "released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-03 \u00b7 REL-2026-12-03-2.4.0 \u2014 RELEASE CANDIDATE 2.4.0 (MINOR)"
       }
     }
   ]

@@ -10,6 +10,7 @@ import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/at
 interface Props {
   match: Match;
   index: number;
+  rank?: number | null;
   onGenerateLetter: (job: Job, prepare: string) => void;
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
   analyzing?: boolean;
@@ -19,7 +20,7 @@ function renderHtmlContent(html: string) {
   return renderSanitizedHtml(html);
 }
 
-export default function MatchCard({ match, index, onGenerateLetter, onAtsEvaluate, analyzing }: Props) {
+export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, analyzing }: Props) {
   const { t } = useLang();
   const [atsLoading, setAtsLoading] = useState(false);
   const atsLoadingRef = useRef(false);
@@ -55,7 +56,7 @@ export default function MatchCard({ match, index, onGenerateLetter, onAtsEvaluat
       data-radar-job-id={radarId}
       data-radar-job-title={radarTitle}
     >
-      <span className="rank">#{index + 1}</span>
+      {rank !== null && <span className="rank">#{rank ?? index + 1}</span>}
       {analyzing && <span className="match-analyzing-badge" title={t("match.analyzing")}>🔍</span>}
       <ScoreBadge score={match.score} />
 

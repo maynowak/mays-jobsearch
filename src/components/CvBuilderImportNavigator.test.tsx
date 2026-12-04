@@ -76,6 +76,16 @@ afterEach(() => {
 });
 
 describe("JM-CV-IMPORT-NAVIGATOR-02", () => {
+  it("offers the source phase through the right-side navigator", async () => {
+    const { container } = renderFullpage();
+    expect(container.querySelector(".cv-import-radar")).not.toBeNull();
+    const panel = await openOverview();
+    expect(within(panel).getByRole("button", { name: "Importquelle" })).toBeInTheDocument();
+    expect(within(panel).getByRole("button", { name: /Leeren Lebenslauf erstellen/ })).toBeInTheDocument();
+    expect(within(panel).getByRole("button", { name: /PDF vom Gerät importieren/ })).toBeInTheDocument();
+    expect(within(panel).getByRole("button", { name: /Gespeicherten Lebenslauf verwenden/ })).toBeInTheDocument();
+  });
+
   it.each([5, 10, 35])("exposes all %i review candidates in the mobile overview", async (count) => {
     vi.mocked(extractPdfText).mockResolvedValue(importText(count));
     const { container } = renderFullpage();
