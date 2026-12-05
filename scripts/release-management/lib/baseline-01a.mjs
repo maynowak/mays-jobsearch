@@ -65,6 +65,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-MULTITAB-SESSION-INTEGRITY-01 (multi-tab session integrity); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-04-2.5.0 (Nested Orchestra release candidate); registered at creation.",
+  "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md":
+    "Added by REL-2026-12-04-2.6.0 (Unified Results MINOR release candidate); registered at creation.",
   "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md":
     "Added by JM-MEGA-NESTED-ORCHESTRA-01 (job detail, loaded-result search, visual intelligence); registered at creation.",
   "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md":

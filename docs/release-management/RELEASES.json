@@ -68,6 +68,27 @@
         "report": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-04 \u00b7 REL-2026-12-04-2.5.0 \u2014 RELEASE CANDIDATE 2.5.0 (MINOR)"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-04-2.6.0",
+      "title": "May\u2019s Job Matcher 2.6.0",
+      "date": "2026-12-04",
+      "baseVersion": "2.5.0",
+      "version": "2.6.0",
+      "impact": "MINOR",
+      "sourceCommit": "9620cc5c6c8cffcfc78cdd47b367b5418348be3c",
+      "prs": [
+        {
+          "pr": 103,
+          "impact": "MINOR",
+          "note": "Unified Results and Compact Job Cards; draft PR, release approval pending."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-04 \u00b7 REL-2026-12-04-2.6.0 \u2014 RELEASE CANDIDATE 2.6.0 (MINOR)"
+      }
     }
   ]
 }

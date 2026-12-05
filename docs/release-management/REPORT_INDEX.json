@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1736,
-    "topLevelReports": 649,
+    "reportFilesTotal": 1737,
+    "topLevelReports": 650,
     "nestedReports": 1,
     "assets": 1086,
     "orphanedAssets": 870,
-    "bytes": 245083509
+    "bytes": 245088961
   },
   "reconciliation": {
     "auditlog": {
       "entries": 286,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-04",
-      "reportRefs": 328,
+      "reportRefs": 329,
       "prs": [
         1,
         2,
@@ -71,7 +71,8 @@
         94,
         95,
         96,
-        102
+        102,
+        103
       ]
     },
     "missingReports": [
@@ -533,6 +534,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -540,7 +542,7 @@
     ]
   },
   "linkCheck": {
-    "files": 738,
+    "files": 739,
     "links": 311,
     "localLinks": 182,
     "broken": [
@@ -6904,6 +6906,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-12-04 · REL-2026-12-04-2.6.0",
         "2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01"
       ],
       "assetRefCount": 19,
@@ -12100,6 +12103,28 @@
         "2026-12-04 · REL-2026-12-04-2.5.0"
       ],
       "assetRefCount": 12,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
+      "bytes": 5452,
+      "contentHash": "0ad4ffe4f85a8f89",
+      "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
+      "category": "release",
+      "classification": "auto",
+      "status": "** RELEASE CANDIDATE 2026-12-04 — Draft PR #103; release approval pending. Not released, not merged, not tagged, not dep",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        103
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · REL-2026-12-04-2.6.0"
+      ],
+      "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
     },
