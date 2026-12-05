@@ -139,7 +139,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const subs = await listSubscriptions();
+    const subs = (await listSubscriptions()).filter((sub) => sub.verified === true);
     const summary = { checked: subs.length, sent: 0, skipped: 0, errors: 0 };
 
     for (const sub of subs) {

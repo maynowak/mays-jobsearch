@@ -31,7 +31,7 @@ function req(method = "GET", headers = {}) {
   return { method, headers };
 }
 
-const subscription = { email: "person@example.test", city: "Berlin", targetRole: "Engineer", skills: "Java" };
+const subscription = { email: "person@example.test", city: "Berlin", targetRole: "Engineer", skills: "Java", verified: true };
 const job = {
   title: "Engineer",
   company_name: "Example",

@@ -17,7 +17,6 @@ import { oidcConfig } from "./oidcConfig";
 const CHANNEL_NAME = "mj-tab-session-integrity-v1";
 const USER_KEY_PREFIX = "user:";
 const LEGACY_USER_KEY_PREFIX = "oidc.user:";
-const REQUEST_TIMEOUT_MS = 300;
 const ENDED_MARKER = "mj-tab-session-ended-at";
 const LOGIN_INTENT_MARKER = "mj-tab-login-intent-at";
 
@@ -27,14 +26,12 @@ export const CROSS_TAB_CONSENT_EVENT = "mj:consent-changed";
 export const CROSS_TAB_SESSION_EVENT = "mj:session-ended";
 
 export type TabSessionEvent =
-  | { type: "user"; raw: string; loginIntent?: boolean }
+  | { type: "session"; iss: string; sub: string; expiresAt: number; loginIntent?: boolean }
   | { type: "logout" }
   | { type: "control"; control: string; detail?: string };
 
 type WireMessage =
-  | { kind: "request"; key: string; requestId: string; source: string }
-  | { kind: "response"; key: string; requestId: string; raw: string | null; source: string }
-  | { kind: "set"; key: string; raw: string; loginIntent?: boolean; source: string }
+  | { kind: "session"; iss: string; sub: string; expiresAt: number; loginIntent?: boolean; source: string }
   | { kind: "remove"; key: string; source: string }
   | { kind: "control"; control: string; detail?: string; source: string };
 
@@ -112,13 +109,9 @@ function isWireMessage(value: unknown): value is WireMessage {
   const message = value as Record<string, unknown>;
   if (message.source === tabId) return false;
   switch (message.kind) {
-    case "request":
-      return typeof message.key === "string" && typeof message.requestId === "string";
-    case "response":
-      return typeof message.key === "string" && typeof message.requestId === "string"
-        && (message.raw === null || typeof message.raw === "string");
-    case "set":
-      return typeof message.key === "string" && typeof message.raw === "string"
+    case "session":
+      return typeof message.iss === "string" && typeof message.sub === "string"
+        && typeof message.expiresAt === "number"
         && (message.loginIntent === undefined || typeof message.loginIntent === "boolean");
     case "remove":
       return typeof message.key === "string";
@@ -133,10 +126,6 @@ function isWireMessage(value: unknown): value is WireMessage {
 class TabSessionStore implements StateStore {
   private channel: BroadcastChannel | null = null;
   private listeners = new Set<(event: TabSessionEvent) => void>();
-  private pending = new Map<string, {
-    resolve: (raw: string | null) => void;
-    timer: ReturnType<typeof setTimeout>;
-  }>();
   private remoteApplyDepth = 0;
 
   constructor() {
@@ -174,8 +163,8 @@ class TabSessionStore implements StateStore {
       }
       return stored;
     }
-    if (!isUserKey(key) || !this.channel) return null;
-    return this.requestFromPeer(key);
+    // Identity restoration is local-only. Cross-tab signals never carry tokens.
+    return null;
   }
 
   async set(key: string, value: string): Promise<void> {
@@ -188,7 +177,21 @@ class TabSessionStore implements StateStore {
     const legacy = legacyUserKey(key);
     if (legacy) safeSessionRemove(legacy);
     if (!isUserKey(key) || this.remoteApplyDepth > 0) return;
-    this.post({ kind: "set", key, raw: value, loginIntent, source: tabId });
+    try {
+      const parsed = JSON.parse(value) as { profile?: { iss?: unknown; sub?: unknown }; expires_at?: unknown };
+      if (typeof parsed.profile?.iss === "string" && typeof parsed.profile?.sub === "string" && typeof parsed.expires_at === "number") {
+        this.post({
+          kind: "session",
+          iss: parsed.profile.iss,
+          sub: parsed.profile.sub,
+          expiresAt: parsed.expires_at,
+          loginIntent,
+          source: tabId,
+        });
+      }
+    } catch {
+      /* local validation already happened */
+    }
   }
 
   async remove(key: string): Promise<string | null> {
@@ -237,61 +240,18 @@ class TabSessionStore implements StateStore {
     }
   }
 
-  private requestFromPeer(key: string): Promise<string | null> {
-    if (!this.channel) return Promise.resolve(null);
-    const requestId = `${tabId}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    return new Promise((resolve) => {
-      const timer = setTimeout(() => {
-        this.pending.delete(requestId);
-        resolve(null);
-      }, REQUEST_TIMEOUT_MS);
-      this.pending.set(requestId, { resolve, timer });
-      this.post({ kind: "request", key, requestId, source: tabId });
-    });
-  }
-
   private onMessage(value: unknown): void {
     if (!isWireMessage(value)) return;
-    if (value.kind === "request") {
-      if (!isUserKey(value.key) || isEnded()) return;
-      const raw = safeSessionGet(value.key);
-      if (raw) {
-        this.post({
-          kind: "response",
-          key: value.key,
-          requestId: value.requestId,
-          raw,
-          source: tabId,
-        });
-      }
-      return;
-    }
-    if (value.kind === "response") {
-      if (!isUserKey(value.key)) return;
-      if (!value.raw || !isValidTabUserRaw(value.raw)) {
-        const pending = this.pending.get(value.requestId);
-        if (pending) {
-          clearTimeout(pending.timer);
-          this.pending.delete(value.requestId);
-          pending.resolve(null);
-        }
-        return;
-      }
-      safeSessionRemove(ENDED_MARKER);
-      const pending = this.pending.get(value.requestId);
-      if (!pending) return;
-      clearTimeout(pending.timer);
-      this.pending.delete(value.requestId);
-      if (value.raw) safeSessionSet(value.key, value.raw);
-      pending.resolve(value.raw ?? null);
-      return;
-    }
-    if (value.kind === "set") {
-      if (!isUserKey(value.key) || !isValidTabUserRaw(value.raw)) return;
+    if (value.kind === "session") {
+      if (value.iss !== oidcConfig.authority || !value.sub || !Number.isFinite(value.expiresAt)) return;
       if (isEnded() && !value.loginIntent) return;
-      safeSessionRemove(ENDED_MARKER);
-      safeSessionSet(value.key, value.raw);
-      this.emit({ type: "user", raw: value.raw, loginIntent: value.loginIntent === true });
+      this.emit({
+        type: "session",
+        iss: value.iss,
+        sub: value.sub,
+        expiresAt: value.expiresAt,
+        loginIntent: value.loginIntent === true,
+      });
       return;
     }
     if (value.kind === "remove") {
