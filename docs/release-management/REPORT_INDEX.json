@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1104,
     "orphanedAssets": 870,
-    "bytes": 262422183
+    "bytes": 262422690
   },
   "reconciliation": {
     "auditlog": {
@@ -9418,15 +9418,15 @@
     },
     {
       "path": "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
-      "bytes": 3714,
-      "contentHash": "75f127e98a0dfc4d",
+      "bytes": 4043,
+      "contentHash": "0094c57774b73840",
       "title": "JM-UX-54A — Search Activity Indicator Runtime Correction",
       "category": "ux",
       "classification": "auto",
       "status": "** FIXED — runtime E2E verified; 2.6.0 candidate; not merged, tagged or deployed.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "f70fc45 2026-12-05",
+      "lastCommit": "c2b32d9 2026-12-05",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -9434,7 +9434,9 @@
       ],
       "assetRefCount": 10,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-UX-CONSOLIDATED-RELEASE-01-PRODUCTION.md",
@@ -12128,15 +12130,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 10265,
-      "contentHash": "a1bf13dca5a8ba09",
+      "bytes": 10443,
+      "contentHash": "b1ec81e724dd13b8",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
       "status": "** FINE-TUNED RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "f70fc45 2026-12-05",
+      "lastCommit": "c2b32d9 2026-12-05",
       "prs": [
         103,
         102
@@ -12148,7 +12150,8 @@
       "assetRefCount": 10,
       "hasDeployEvidence": false,
       "flags": [
-        "self-declared-superseded-or-historical"
+        "self-declared-superseded-or-historical",
+        "changed-since-index"
       ]
     },
     {
