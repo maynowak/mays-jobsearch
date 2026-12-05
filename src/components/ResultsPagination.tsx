@@ -57,6 +57,7 @@ export default function ResultsPagination({
         {t("results.pageRange", { from, to, total })}
       </span>
 
+      {pageCount > 1 && (
       <div className="results-pagination__controls">
         <button
           type="button"
@@ -80,6 +81,7 @@ export default function ResultsPagination({
           →
         </button>
       </div>
+      )}
     </nav>
   );
 }

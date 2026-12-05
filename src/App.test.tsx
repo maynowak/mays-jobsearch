@@ -299,7 +299,7 @@ describe("Explizites AI-Matching nach Jobsuche (Step 22)", () => {
       expect(vi.mocked(fetchMatches)).toHaveBeenCalledTimes(1);
     });
 
-    it("während des Matchings ist der Button deaktiviert und zeigt 'Bewerte mit KI…'", async () => {
+    it("während des Matchings ist der Button deaktiviert und zeigt 'Stellen werden bewertet …'", async () => {
       const matches = deferred<MatchResponse>();
       vi.mocked(fetchJobs).mockResolvedValue({ jobs: [job], meta: { totalFiltered: 1 } });
       vi.mocked(fetchMatches).mockReturnValue(matches.promise);
@@ -311,7 +311,7 @@ describe("Explizites AI-Matching nach Jobsuche (Step 22)", () => {
       await screen.findByText("AWS Engineer");
       fireEvent.click(screen.getByText("Mit KI bewerten"));
 
-      const matchButtons = screen.getAllByRole("button", { name: "Bewerte mit KI…" });
+      const matchButtons = screen.getAllByRole("button", { name: "Stellen werden bewertet …" });
       expect(matchButtons.length).toBeGreaterThan(0);
       matchButtons.forEach((btn) => expect((btn as HTMLButtonElement).disabled).toBe(true));
 
@@ -1579,7 +1579,7 @@ describe("CV-PROFILE-LISTS-01: Benannte Profil-Listen pro CV", () => {
     // (DOM-Node bleibt über Re-Renders stabil, daher einmalig referenzieren)
     await waitFor(() => expect(startBtn.disabled).toBe(true));
     expect(startBtn.querySelector(".spinner")).toBeTruthy();
-    expect(startBtn.textContent).toContain("Suche");
+    expect(startBtn.textContent).toContain("gesucht");
 
     gate.resolve({ jobs: [job], meta: { totalFiltered: 1 } });
     await screen.findByText("AWS Engineer");
@@ -1806,7 +1806,7 @@ describe("No landing-page flash during a search", () => {
     fireEvent.change(screen.getByLabelText("Skills"), { target: { value: "aws" } });
     fireEvent.click(screen.getByText("Meine Treffer finden"));
 
-    expect(screen.getByText("Suche auf der Jobbörse…")).toBeTruthy();
+    expect(screen.getByText("Stellen werden gesucht …")).toBeTruthy();
     expect(document.querySelector(".landing")).toBeNull();
     expect(document.querySelector(".landing-hero")).toBeNull();
     expect(document.querySelector(".search-sidebar")).toBeTruthy();
@@ -1941,7 +1941,7 @@ describe("Old results / Search Clearing A-G (neue Semantik: sofortiges Leeren be
     fireEvent.change(screen.getByLabelText("Skills"), { target: { value: "java" } });
     fireEvent.click(screen.getByText("Meine Treffer finden"));
 
-    expect(screen.getByText("Suche auf der Jobbörse…")).toBeTruthy();
+    expect(screen.getByText("Stellen werden gesucht …")).toBeTruthy();
     await waitFor(() => expect(screen.queryByText("AWS Engineer")).toBeNull());
     await waitFor(() => expect(screen.queryByText("Java Engineer")).toBeNull());
   });
@@ -2168,7 +2168,7 @@ describe("UX-/Datenquellen-Runde: Tests E, F, G, K, L, M", () => {
     fireEvent.change(screen.getByLabelText("Skills"), { target: { value: "aws" } });
     fireEvent.click(screen.getByText("Meine Treffer finden"));
 
-    expect(screen.getByText("Suche auf der Jobbörse…")).toBeTruthy();
+    expect(screen.getByText("Stellen werden gesucht …")).toBeTruthy();
     expect(modelTrigger().disabled).toBe(true);
 
     jobs.resolve({ jobs: [job], meta: { totalFiltered: 1 } });
@@ -2410,7 +2410,7 @@ it("19/20/21: Modellwechsel invalidiert Dataset NICHT und löst kein /api/jobs/A
     fillSkills();
     fireEvent.click(screen.getByText("Meine Treffer finden"));
 
-    expect(screen.getByText("Suche auf der Jobbörse…")).toBeTruthy();
+    expect(screen.getByText("Stellen werden gesucht …")).toBeTruthy();
     expect((screen.getByLabelText("Umkreis") as HTMLSelectElement).disabled).toBe(true);
     expect((screen.getByLabelText("Remote") as HTMLInputElement).disabled).toBe(true);
     expect((screen.getByLabelText("Hybrid") as HTMLInputElement).disabled).toBe(true);

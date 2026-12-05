@@ -4916,6 +4916,8 @@ const isSearch = window.location.pathname === "/search";
                     {hasFoundJobs && !isSearching && (
                       <SearchResultsSummary
                         count={foundJobs.length}
+                        scoredCount={matches.length}
+                        unscoredCount={Math.max(0, foundJobs.length - matches.length)}
                         matching={isMatching}
                         onJump={jumpToSearchResults}
                         onMatch={() => void handleMatchWithAI()}

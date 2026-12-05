@@ -105,7 +105,12 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     renderResults([], jobs);
     expect(document.querySelectorAll(".match-card, .remaining-card").length).toBe(Math.min(20, count));
     expect(screen.getByTestId("results-range-top")).toHaveTextContent(`1–${Math.min(20, count)} von ${count}`);
-    expect(within(screen.getByTestId("results-pagination-top")).getByText(`Seite 1 von ${Math.ceil(count / 20)}`)).toBeInTheDocument();
+    const pages = Math.ceil(count / 20);
+    if (pages === 1) {
+      expect(within(screen.getByTestId("results-pagination-top")).queryByText("Seite 1 von 1")).toBeNull();
+    } else {
+      expect(within(screen.getByTestId("results-pagination-top")).getByText(`Seite 1 von ${pages}`)).toBeInTheDocument();
+    }
   });
 
   it("offers 10/20/50/100/250/all page sizes", () => {
@@ -182,7 +187,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     expect(screen.getByText("1 von 2 Stellen")).toBeInTheDocument();
     expect(document.querySelector(".search-highlight")).toHaveTextContent("C++");
     fireEvent.change(screen.getByLabelText("Geladene Treffer durchsuchen"), { target: { value: "   " } });
-    expect(screen.getByText("2 Stellen")).toBeInTheDocument();
+    expect(screen.getByText("2 gefunden")).toBeInTheDocument();
     expect(document.querySelector(".results-keyword__chips")).toBeNull();
   });
 
@@ -291,7 +296,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     fireEvent.click(within(screen.getByTestId("results-pagination-top")).getByRole("button", { name: "Nächste Seite" }));
     expect(screen.getByTestId("results-range-top")).toHaveTextContent("11–20 von 25");
     fireEvent.change(screen.getByLabelText("Geladene Treffer durchsuchen"), { target: { value: "Job 12" } });
-    expect(within(screen.getByTestId("results-pagination-top")).getByText("Seite 1 von 1")).toBeInTheDocument();
+    expect(within(screen.getByTestId("results-pagination-top")).queryByText("Seite 1 von 1")).toBeNull();
     expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–1 von 1");
   });
 

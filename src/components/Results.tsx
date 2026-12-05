@@ -284,11 +284,11 @@ export default function Results({
               )}
               <p id="results-keyword-hint" className="results-keyword__hint">{t("results.keywordHint")}</p>
             </div>
-            <span className="results-count">
-              {terms.length || scoreFilter !== "all"
-                ? t("results.filteredCount", { shown: filteredEntries.length, total })
-                : t("results.count", { count: total })}
-            </span>
+            {(terms.length > 0 || scoreFilter !== "all") && (
+              <span className="results-count">
+                {t("results.filteredCount", { shown: filteredEntries.length, total })}
+              </span>
+            )}
             <div className="results-score-filter" role="group" aria-label={t("results.scoreFilter")}>
               <button
                 type="button"
@@ -416,6 +416,7 @@ export default function Results({
               );
             })}
           </ol>
+          {pageCount > 1 && (
           <ResultsPagination
             page={safePage}
             pageSize={pageSize}
@@ -427,6 +428,7 @@ export default function Results({
             onPageChange={handlePageChange}
             onPageSizeChange={handlePageSizeChange}
           />
+          )}
         </>
       )}
 

@@ -12,6 +12,14 @@ import type { ManualSearchProfile } from "../lib/manualSearchProfiles";
 
 type Phase = "idle" | "searching" | "scoring" | "matching";
 
+function ActivityDots() {
+  return (
+    <span className="activity-dots" aria-hidden="true">
+      <i /><i /><i />
+    </span>
+  );
+}
+
 interface Props {
   phase: Phase;
   value: Profile;
@@ -125,13 +133,15 @@ export default function SearchForm({
   const busy = phase !== "idle" || matching;
   const isMatching = matching;
   const label =
-    phase === "searching"
-      ? t("search.searching")
-      : phase === "scoring"
-        ? t("search.scoring")
-        : rematch
-          ? t("search.buttonRematch")
-          : t("search.button");
+    matching
+      ? t("search.matching")
+      : phase === "searching"
+        ? t("search.searching")
+        : phase === "scoring"
+          ? t("search.scoring")
+          : rematch
+            ? t("search.buttonRematch")
+            : t("search.button");
 
   const toggleIn = (list: WorkMode[], mode: WorkMode): WorkMode[] =>
     list.includes(mode) ? list.filter((m) => m !== mode) : [...list, mode];
@@ -490,6 +500,7 @@ export default function SearchForm({
 
         <button id="find-btn" type="submit" disabled={busy}>
           <span className="btn-label">{label}</span>
+          {(phase === "searching" || phase === "scoring") && <ActivityDots />}
           {busy && <span className="spinner" />}
         </button>
         {hasJobs && !isMatching && onMatch && (
@@ -501,6 +512,7 @@ export default function SearchForm({
             disabled={busy}
           >
             <span className="btn-label">{t("search.matchButton")}</span>
+            {matching && <ActivityDots />}
             {matching && <span className="spinner" />}
           </button>
         )}
@@ -513,6 +525,7 @@ export default function SearchForm({
             disabled
           >
             <span className="btn-label">{t("search.matching")}</span>
+            <ActivityDots />
             <span className="spinner" />
           </button>
         )}

@@ -18952,3 +18952,88 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
     text-decoration: none;
   }
 }
+
+.activity-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: 1.55em;
+  height: 1em;
+  vertical-align: middle;
+}
+.activity-dots i {
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 999px;
+  background: #22d3ee;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.75);
+  opacity: 0.32;
+  animation: activity-dot-pulse 1.15s ease-in-out infinite;
+}
+.activity-dots i:nth-child(2) { animation-delay: 0.16s; }
+.activity-dots i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes activity-dot-pulse {
+  0%, 100% { opacity: 0.28; transform: scale(0.9); }
+  40% { opacity: 1; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-dots i { animation: none; opacity: 0.75; transform: none; }
+}
+
+/* JM-UX-49: the detail body is the only scroll region; the action footer is fixed. */
+.job-detail {
+  max-height: min(90dvh, 940px);
+}
+.job-detail__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 28px;
+  scrollbar-gutter: stable;
+}
+.job-detail__actions {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.job-detail__actions > * {
+  flex: 1 1 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+}
+@media (max-width: 520px) {
+  .job-detail__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* JM-UX-41/42: scroll targets and floating controls retain clearance below
+   the sticky navbar without changing existing navigatorOffset behavior. */
+#matches,
+#search-results-summary,
+.search-card,
+.results-header {
+  scroll-margin-top: calc(var(--navbar-height, 74px) + 16px);
+}
+@media (max-width: 900px) {
+  body:has(.results) .demo-banner {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* JM-UX-53: the original-posting action matches the other detail buttons. */
+.job-detail__actions .apply-link {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.job-detail__body {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 55%, var(--border)) transparent;
+}
