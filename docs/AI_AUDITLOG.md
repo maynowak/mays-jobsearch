@@ -4,6 +4,7 @@
 - Umsetzung: genau ein ActivityDots-Indikator direkt am sichtbaren Suchstatus; Dots aus Summary/alten Buttonpfaden entfernt; Spinner erhalten; `busy` deckt searching/scoring/matching; Abschluss/Fehler/Reduced Motion ohne Animation; Intelligence Core/Kugel/Orbits unverändert.
 - Runtime-QA (synthetisch, verzögerte APIs): erste Suche, Re-Search, aktive KI-Bewertung, Abschluss, Fehler/Abbruch, Reduced Motion (`animationName=none`), zwei Tabs (`a=1/b=1` → `a=1/b=0`). Evidenz unter `docs/reports/assets/JM-UX-54A/`, Video `search-and-matching-activity.webm`.
 - Managed: Workflow `jm-ux-54a-activity` (`ses_dba508ed3ffec20vMQBcpn4O5B`, Claude Haiku 5.5) controller-seitig BLOCKED, aber reale Änderungen; Commander-Runtime-Korrektur und E2E separat. Keine zusätzlichen Pipelines.
+- Final Review: Workflow `jm-ux-54a-review` **PASS** (`ses_dba2a241dffeTuVip7Mq0FQgG9`, DeepSeek V4.1 Flash); nur LOW/INFO, keine HIGH/CRITICAL. Review bestätigt genau einen Renderort in `#find-btn`, Spinner-Erhalt, entfernte Summary/Core-Dots und CSS-/Reduced-Motion-Vertrag.
 - AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Anfragen; keine AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung.
 - QA: Vollsuite 2624/5 PASS; Build/API PASS; `release:verify` 5/5 PASS. Video 13,84 s und acht Screenshots unter `docs/reports/assets/JM-UX-54A/`.
 - Bericht: `docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md`.
