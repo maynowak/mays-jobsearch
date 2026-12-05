@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1086,
     "orphanedAssets": 870,
-    "bytes": 245090513
+    "bytes": 245090669
   },
   "reconciliation": {
     "auditlog": {
@@ -12107,15 +12107,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 7004,
-      "contentHash": "fc7a6d08909a5118",
+      "bytes": 7160,
+      "contentHash": "b43f654ae8fa9202",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
       "status": "** RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "6f7c84c 2026-12-05",
+      "lastCommit": "b10415a 2026-12-05",
       "prs": [
         103,
         102
