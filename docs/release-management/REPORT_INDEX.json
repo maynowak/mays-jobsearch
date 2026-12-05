@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231104986
+    "bytes": 231105107
   },
   "reconciliation": {
     "auditlog": {
@@ -12086,15 +12086,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
-      "bytes": 2843,
-      "contentHash": "1415265d89eea1c6",
+      "bytes": 2964,
+      "contentHash": "bb66bcad47e4302c",
       "title": "REL-2026-12-05-2.5.1 — Security PATCH Candidate",
       "category": "security",
       "classification": "auto",
       "status": "** PREPARED — SECURITY GATE BLOCKED; Draft PR #104; no merge/tag/deploy.",
       "firstDate": "2026-12-05",
       "era": "auditlog-era",
-      "lastCommit": "f2ac98c 2026-12-05",
+      "lastCommit": "f3ff5db 2026-12-05",
       "prs": [
         104
       ],
