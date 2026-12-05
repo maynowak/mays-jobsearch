@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1086,
     "orphanedAssets": 870,
-    "bytes": 245088961
+    "bytes": 245089702
   },
   "reconciliation": {
     "auditlog": {
@@ -6906,7 +6906,6 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-04 · REL-2026-12-04-2.6.0",
         "2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01"
       ],
       "assetRefCount": 19,
@@ -12108,17 +12107,18 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 5452,
-      "contentHash": "0ad4ffe4f85a8f89",
+      "bytes": 6193,
+      "contentHash": "4d16eb712edcaffc",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
       "status": "** RELEASE CANDIDATE 2026-12-04 — Draft PR #103; release approval pending. Not released, not merged, not tagged, not dep",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "51fb9b0 2026-12-05",
       "prs": [
-        103
+        103,
+        102
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [

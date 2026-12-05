@@ -2,9 +2,9 @@
 - Typ: Release-Vorbereitung auf `feature/jm-unified-results-01`; Basis 2.5.0 (`fa745be`); Zielversion 2.6.0 (MINOR); Draft-PR #103; Quell-Commit vor Release-Vorbereitung über den signierten Branch-HEAD verifiziert.
 - Inhalt: Unified Results (eine Liste für bewertete/unbewertete Jobs), Pagination 10/20/50/100/250/All, konsistente Counts, Compact Job Cards, responsive Toolbar und Radar-Clearance (144-px-Gutter, Pill-Unterdrückung 901–1100 px).
 - Release-Management: `package.json` und beide Lockfile-Felder 2.6.0; `docs/CHANGELOG.md` 2.6.0 (PR #103) vorhanden; `release-notes/2.6.0.md`; Release-Report `docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md`; Ledger `rel-2026-12-04-2.6.0` status `prepared` (manuell, da `prepare-release.mjs` gepunktete IDs ablehnt).
-- REPORT_INDEX: bewusst NICHT neu geschrieben (`build-report-index --write` würde git-abhängige `lastCommit`-Werte ohne verfügbare Git-Metadaten schreiben); bestehende Index-Drift bleibt offen.
+- REPORT_INDEX: final mit Git-Metadaten neu geschrieben; RC-Report in `ACCOUNTED_REPORTS` registriert; Index und Referenzprüfung sind grün.
 - Gate-Stand nach Vorbereitung: `release:verify` **5/5 PASS**; RC-Report in `ACCOUNTED_REPORTS` registriert, Report-Index mit Git-Metadaten neu geschrieben und konsistent.
-- QA (übernommen aus `docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md`, nicht in diesem Schritt neu ausgeführt): Vollsuite 2608/5; Results.test.tsx 25/25; Build/API PASS; Multi-Tab-E2E 21/21; `release:verify` 5/5 zum Missionszeitpunkt; Managed-Test-Runner BLOCKED (EROFS, kein Produktfehler).
+- QA in diesem Release-Schritt: `npm test -- --run --maxWorkers=2` → 2608/5 PASS; Build PASS; API-Syntax PASS; Multi-Tab-E2E 21/21 (Missionsnachweis); `release:verify` 5/5 PASS. Managed-Test-Runner bleibt BLOCKED (EROFS, kein Produktfehler).
 - AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Aufrufe in diesem Schritt; keine AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung.
 - Grenzen: kein Push, Merge, Tag oder Deployment; PR #103 bleibt Draft bis Owner-Freigabe; WebKit-Abdeckung UNKNOWN.
 - Bericht: `docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md`; Release Notes `release-notes/2.6.0.md`.
