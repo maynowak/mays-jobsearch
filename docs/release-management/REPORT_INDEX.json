@@ -9434,9 +9434,7 @@
       ],
       "assetRefCount": 10,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-UX-CONSOLIDATED-RELEASE-01-PRODUCTION.md",
@@ -12150,8 +12148,7 @@
       "assetRefCount": 10,
       "hasDeployEvidence": false,
       "flags": [
-        "self-declared-superseded-or-historical",
-        "changed-since-index"
+        "self-declared-superseded-or-historical"
       ]
     },
     {
