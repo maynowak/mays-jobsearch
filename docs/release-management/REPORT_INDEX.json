@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1086,
     "orphanedAssets": 870,
-    "bytes": 245089702
+    "bytes": 245090513
   },
   "reconciliation": {
     "auditlog": {
@@ -413,7 +413,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 737,
+      "tokens": 738,
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
@@ -543,7 +543,7 @@
   },
   "linkCheck": {
     "files": 739,
-    "links": 311,
+    "links": 312,
     "localLinks": 182,
     "broken": [
       {
@@ -12107,15 +12107,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 6193,
-      "contentHash": "4d16eb712edcaffc",
+      "bytes": 7004,
+      "contentHash": "fc7a6d08909a5118",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
-      "status": "** RELEASE CANDIDATE 2026-12-04 — Draft PR #103; release approval pending. Not released, not merged, not tagged, not dep",
+      "status": "** RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "71c47d3 2026-12-05",
+      "lastCommit": "6f7c84c 2026-12-05",
       "prs": [
         103,
         102
