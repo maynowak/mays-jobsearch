@@ -18980,8 +18980,12 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   .activity-dots i { animation: none; opacity: 0.75; transform: none; }
 }
 /* JM-UX-54A: single status indicator, placed next to the SearchIntelligence state text. */
-#search-form #find-btn .activity-dots {
-  margin-inline-start: 0.45em;
+.intelligence-core__state .activity-dots {
+  margin-left: 0.5em;
+  flex: 0 0 auto;
+}
+.intelligence-flow li .activity-dots {
+  margin-inline-start: 4px;
   flex: 0 0 auto;
 }
 

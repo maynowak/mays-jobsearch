@@ -52,9 +52,23 @@ describe("SearchIntelligence", () => {
     expect(container.querySelector(".intelligence-flow--error")).not.toBeNull();
   });
 
-  it.each(["searching", "matching", "idle", "jobs", "complete", "error"] as const)("does not duplicate the single search-form indicator for %s", (phase) => {
+  it.each(["searching", "matching"] as const)("shows three dots immediately after the upper core status during %s", (phase) => {
+    const { container } = render(<LangProvider><SearchIntelligence phase={phase} variant="core" /></LangProvider>);
+    const state = container.querySelector(".intelligence-core__state");
+    expect(state).not.toBeNull();
+    expect(state?.querySelectorAll(".activity-dots i").length).toBe(3);
+    expect(state?.querySelector(".activity-dots")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelectorAll(".activity-dots").length).toBe(1);
+  });
+
+  it.each(["idle", "jobs", "complete", "error"] as const)("hides dots for inactive core phase %s", (phase) => {
     const { container } = render(<LangProvider><SearchIntelligence phase={phase} variant="core" /></LangProvider>);
     expect(container.querySelector(".intelligence-core__state")).not.toBeNull();
+    expect(container.querySelector(".activity-dots")).toBeNull();
+  });
+
+  it("suppresses dots when the visible context is another status renderer", () => {
+    const { container } = render(<LangProvider><SearchIntelligence phase="searching" variant="core" showActivity={false} /></LangProvider>);
     expect(container.querySelector(".activity-dots")).toBeNull();
   });
 
@@ -65,10 +79,13 @@ describe("SearchIntelligence", () => {
     expect(container.querySelector(".intelligence-core__halo")).not.toBeNull();
   });
 
-  it("keeps the flow status static so the search-form indicator remains the single one", () => {
+  it("anchors the dots to the visible active flow step when results are present", () => {
     const { container } = render(<LangProvider><SearchIntelligence phase="matching" variant="flow" /></LangProvider>);
-    expect(container.querySelector('[data-step="matching"]')).toHaveClass("is-active");
-    expect(container.querySelector(".activity-dots")).toBeNull();
+    const active = container.querySelector('[data-step="matching"]');
+    expect(active).toHaveClass("is-active");
+    expect(active).toHaveTextContent("Stellen werden bewertet …");
+    expect(active?.querySelectorAll(".activity-dots i").length).toBe(3);
+    expect(container.querySelectorAll(".activity-dots").length).toBe(1);
   });
 
   it("styles the dots inline-flex with a fixed em box so the layout does not jump", () => {
@@ -91,15 +108,14 @@ describe("SearchIntelligence", () => {
   });
 
   it("disables dot animation under prefers-reduced-motion", () => {
-    const mediaStart = CSS.indexOf("@media (prefers-reduced-motion: reduce)");
-    expect(mediaStart).toBeGreaterThan(-1);
-    const mediaBlock = CSS.slice(mediaStart, CSS.indexOf("}", CSS.indexOf(".activity-dots i", mediaStart)) + 1);
-    expect(mediaBlock).toContain(".activity-dots i");
-    expect(mediaBlock).toContain("animation: none");
+    const rule = CSS.match(/@media \(prefers-reduced-motion: reduce\) \{\s*\.activity-dots i \{[^}]*\}\s*\}/);
+    expect(rule?.[0]).toContain(".activity-dots i");
+    expect(rule?.[0]).toContain("animation: none");
   });
 
-  it("anchors the dots next to the visible search status only", () => {
-    expect(cssBlock("#search-form #find-btn .activity-dots")).toContain("margin-inline-start");
+  it("anchors the dots next to the visible upper status contexts only", () => {
+    expect(cssBlock(".intelligence-core__state .activity-dots")).toContain("margin-left");
+    expect(cssBlock(".intelligence-flow li .activity-dots")).toContain("margin-inline-start");
     expect(CSS).not.toMatch(/\.search-results-summary[^{]*\.activity-dots/);
     expect(CSS).not.toMatch(/\.search-form[^{]*\.activity-dots/);
   });

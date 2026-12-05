@@ -12,14 +12,6 @@ import type { ManualSearchProfile } from "../lib/manualSearchProfiles";
 
 type Phase = "idle" | "searching" | "scoring" | "matching";
 
-function ActivityDots() {
-  return (
-    <span className="activity-dots" aria-hidden="true">
-      <i /><i /><i />
-    </span>
-  );
-}
-
 interface Props {
   phase: Phase;
   value: Profile;
@@ -500,7 +492,6 @@ export default function SearchForm({
 
         <button id="find-btn" type="submit" disabled={busy}>
           <span className="btn-label">{label}</span>
-          {busy && <ActivityDots />}
           {busy && <span className="spinner" />}
         </button>
         {hasJobs && !isMatching && onMatch && (

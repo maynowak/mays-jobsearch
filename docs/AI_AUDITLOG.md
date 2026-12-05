@@ -1,3 +1,13 @@
+2026-12-05 · JM-UX-54B — UPPER STATUS ACTIVITY INDICATOR ORCHESTRA
+- Typ: Bounded UX-Korrektur im unveröffentlichten 2.6.0-MINOR-Kandidaten; keine Versionsänderung; PR #103 bleibt Draft; kein Merge/Tag/Deploy.
+- Zielposition: ActivityDots unmittelbar hinter dem oberen sichtbaren Status; Core-Status bei erster Suche/Re-Search, Flow-Step bei KI-Bewertung. `#find-btn` enthält nur den ursprünglichen Spinner; Summary/Core duplizieren keine Dots.
+- Runtime-QA: erste Suche, Re-Search, Matching, Completion (`dots=0`), Fehler/Abbruch (`dots=0`), Reduced Motion (`animationName=none`), unabhängige Tabs (`a=1/b=0`); Desktop 1440 und Mobile 390; Video `upper-status-search-matching.webm`.
+- Managed: A Architecture PASS; B Implementation controller BLOCKED (reale Änderungen, keine PASS-Behauptung); C Visual-QA-Findings remediert, C-3/C-4 danach ohne Modellkandidaten (`models: []`) infrastrukturell FAIL; D Independent Review PASS. Kein C-PASS behauptet.
+- AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Anfragen; keine AWS-/RIS-/Cognito-Mutation; Kugel/Orbits/Background unverändert.
+- QA: Vollsuite 2625/5 PASS; Build/API PASS; `release:verify` 5/5 PASS; C-3/C-4 vor Modellaufruf infrastrukturell blockiert (`models: []`), kein C-PASS.
+- Bericht: `docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md`; Evidenz `docs/reports/assets/JM-UX-54B/`.
+- Status: **JM-UX-54B UPPER STATUS ACTIVITY INDICATOR VERIFIED — RELEASE 2.6.0 READY FOR OWNER REVIEW**.
+
 2026-12-05 · JM-UX-54A — SEARCH ACTIVITY INDICATOR RUNTIME CORRECTION
 - Typ: Bounded Bugfix im unveröffentlichten 2.6.0-MINOR-Kandidaten; keine Versionsänderung; PR #103 bleibt Draft; kein Merge/Tag/Deploy.
 - Root Cause: `SearchResultsSummary`-Dots waren während der ersten Suche nicht gemountet; `SearchIntelligence`-Dots lagen im ersten Suchlauf außerhalb des sichtbaren Viewports. Die tatsächlich sichtbare Statusbeschreibung ist der Suchbutton in `SearchForm`.
