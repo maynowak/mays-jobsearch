@@ -505,7 +505,7 @@ export default function SearchForm({
         </button>
         {hasJobs && !isMatching && onMatch && (
           <button
-            id="match-btn"
+            id="search-form-match-btn"
             type="button"
             className="match-btn"
             onClick={onMatch}
@@ -518,7 +518,7 @@ export default function SearchForm({
         )}
         {hasJobs && isMatching && onMatch && (
           <button
-            id="match-btn"
+            id="search-form-match-btn"
             type="button"
             className="match-btn"
             onClick={onMatch}

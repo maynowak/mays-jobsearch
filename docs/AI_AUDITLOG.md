@@ -10,8 +10,9 @@
 - AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Aufrufe in diesem Schritt; keine AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung.
 - Grenzen: kein Push, Merge, Tag oder Deployment; PR #103 bleibt Draft bis Owner-Freigabe; WebKit-Abdeckung UNKNOWN.
 - Bericht: `docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md`; Release Notes `release-notes/2.6.0.md`.
-- PR #103: Draft, `mergeStateStatus=CLEAN`; Head `eac04aa`; 12/12 Commits GitHub-verified `valid`; CodeQL, PR classification, Vercel Deployments und beide Previews PASS; Footer beider Previews `Version 2.6.0 · preview · feature/jm-unified-results-01 · eac04aa`; `/`, `/search`, `/datenschutz` HTTP 200.
-- Status: **VERSION 2.6.0 RELEASE PR VERIFIED — DRAFT PR #103 — READY FOR OWNER ACCEPTANCE**.
+- Fine-Tuning-Reviews: A Navigation, B Results/Status/Pagination und C Detail/Buttons als getrennte Managed Workflows; Visual Acceptance PASS; Security PASS (keine HIGH/CRITICAL). Integration-Reviewer nach Step-Limit INSUFFICIENT, aber ohne bestätigten HIGH/CRITICAL-Befund; MEDIUM-Duplicate-`match-btn` behoben. Limitation dokumentiert.
+- PR #103: Draft; Fine-Tuning-Code-Checkpoint `28f7ca3`; finaler Doku-Commit folgt; ältere `bbc521a`/`eac04aa`-Evidenz historisch. Required Checks und Signaturen werden auf dem finalen Head verifiziert.
+- Status: **VERSION 2.6.0 FINE-TUNED RELEASE PR VERIFIED — READY FOR OWNER RELEASE DECISION**.
 
 2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — UNIFIED RESULTS / COMPACT JOB CARDS
 - Typ: Frontend-UX- und Ergebnisführungs-Mission; Branch `feature/jm-unified-results-01`; Basis `fa745be` (2.5.0); Version 2.5.0 unverändert; kein Push/Merge/Tag/Deployment.
