@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231105271
+    "bytes": 231105609
   },
   "reconciliation": {
     "auditlog": {
@@ -12086,15 +12086,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
-      "bytes": 3128,
-      "contentHash": "65470274f81c48d1",
+      "bytes": 3466,
+      "contentHash": "ea809fc93f5e9379",
       "title": "REL-2026-12-05-2.5.1 — Security PATCH Candidate",
       "category": "security",
       "classification": "auto",
-      "status": "** PREPARED — SECURITY GATE BLOCKED; Draft PR #104; no merge/tag/deploy.",
+      "status": "** PREPARED — OWNER/PRODUCTION DECISION REQUIRED; Draft PR #104; no merge/tag/deploy.",
       "firstDate": "2026-12-05",
       "era": "auditlog-era",
-      "lastCommit": "a556da1 2026-12-05",
+      "lastCommit": "f8396dd 2026-12-05",
       "prs": [
         104
       ],
@@ -12104,7 +12104,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
