@@ -4,6 +4,7 @@
 - **Data minimization:** unauthorized requests perform no data work or mail sends; subscriber emails/provider details are removed from responses and logs; generic provider errors.
 - **Output safety:** digest HTML is escaped; external URLs are restricted to HTTP(S).
 - **Single-flight:** existing Upstash lock prevents overlapping digest runs; a busy run performs no subscriber reads or mail sends.
+- **Per-recipient idempotency:** daily SHA-256(email) claim with 30h TTL before send; duplicate claims skip without mail. At-most-once per recipient/day, not exactly-once.
 - **Verification:** focused security tests 12/12; full suite/build/API rerun at the final gate.
 - Security gate remains **BLOCKED** by the independent HIGH in `/api/alerts` (unauthenticated subscribe/unsubscribe); no merge, tag or production deployment.
 
