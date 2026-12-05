@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1756 |
-| Top-level reports (classified) | 651 |
+| Report files (docs/reports, recursive) | 1769 |
+| Top-level reports (classified) | 652 |
 | Nested reports | 1 |
-| Assets | 1104 |
+| Assets | 1116 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 262422690 |
+| Bytes | 273866106 |
 
 ## Classification by category
 
@@ -30,15 +30,15 @@
 | release | 42 |
 | security | 8 |
 | unclassified | 9 |
-| ux | 136 |
+| ux | 137 |
 | verification | 10 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 390 |
-| auto | 31 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 391 |
+| auto | 32 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 9 | |  |  |
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 651 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 652 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -90,7 +90,7 @@
   - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 34
+- Accounted reports from release-management tasks: 35
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
@@ -119,6 +119,7 @@
   - docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md
   - docs/reports/JM-RIS-CONSENT-UX-02.md
   - docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md
+  - docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md
   - docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md

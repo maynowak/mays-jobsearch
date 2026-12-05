@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1756,
-    "topLevelReports": 651,
+    "reportFilesTotal": 1769,
+    "topLevelReports": 652,
     "nestedReports": 1,
-    "assets": 1104,
+    "assets": 1116,
     "orphanedAssets": 870,
-    "bytes": 262422690
+    "bytes": 273866106
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 287,
+      "entries": 288,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-05",
-      "reportRefs": 330,
+      "reportRefs": 331,
       "prs": [
         1,
         2,
@@ -534,6 +534,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
+      "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
@@ -543,7 +544,7 @@
     ]
   },
   "linkCheck": {
-    "files": 740,
+    "files": 741,
     "links": 320,
     "localLinks": 190,
     "broken": [
@@ -9437,6 +9438,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
+      "bytes": 4073,
+      "contentHash": "295345045ca6bac3",
+      "title": "JM-UX-54B — Upper Status Activity Indicator Orchestra",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** UPPER STATUS ACTIVITY INDICATOR VERIFIED — 2.6.0 candidate; not merged/tagged/deployed.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "fb050f4 2026-12-05",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-05 · JM-UX-54B"
+      ],
+      "assetRefCount": 12,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-UX-CONSOLIDATED-RELEASE-01-PRODUCTION.md",
       "bytes": 6636,
       "contentHash": "3596eedd6c2de6e0",
@@ -12128,15 +12149,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 10443,
-      "contentHash": "b1ec81e724dd13b8",
+      "bytes": 10936,
+      "contentHash": "f7874a6a391bdce1",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
       "status": "** FINE-TUNED RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "c2b32d9 2026-12-05",
+      "lastCommit": "fb050f4 2026-12-05",
       "prs": [
         103,
         102
@@ -18574,6 +18595,66 @@
     {
       "path": "docs/reports/assets/JM-UX-54A/tab-b-matching-1440.png",
       "bytes": 1137140,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/active-matching-upper-status-1440.png",
+      "bytes": 991697,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/first-search-upper-status-1440.png",
+      "bytes": 1219357,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/first-search-upper-status-390.png",
+      "bytes": 168976,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/re-search-upper-status-1440.png",
+      "bytes": 1219069,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/runtime-qa.json",
+      "bytes": 2208,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/search-button-spinner-1440.png",
+      "bytes": 437017,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/tab-a-upper-status-1440.png",
+      "bytes": 1219400,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/tab-b-matching-upper-status-1440.png",
+      "bytes": 1138658,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-complete-1440.png",
+      "bytes": 1015561,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-error-1440.png",
+      "bytes": 1018829,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-reduced-motion-1440.png",
+      "bytes": 1260830,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-search-matching.webm",
+      "bytes": 1747248,
       "referenced": true
     },
     {
