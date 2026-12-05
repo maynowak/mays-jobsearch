@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1094,
     "orphanedAssets": 870,
-    "bytes": 251072581
+    "bytes": 251584583
   },
   "reconciliation": {
     "auditlog": {
@@ -12115,7 +12115,7 @@
       "status": "** RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "b10415a 2026-12-05",
+      "lastCommit": "18a64ca 2026-12-05",
       "prs": [
         103,
         102
@@ -18160,42 +18160,42 @@
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/active-matching-dots-1440.png",
-      "bytes": 979701,
+      "bytes": 992821,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/active-search-dots-1440.png",
-      "bytes": 1074884,
+      "bytes": 1074863,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/complete-rematch-1440.png",
-      "bytes": 1006005,
+      "bytes": 1017846,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/detail-mobile-390.png",
-      "bytes": 97078,
+      "bytes": 98332,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/detail-scroll-footer-1440.png",
-      "bytes": 427312,
+      "bytes": 432864,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/found-one-page-1440.png",
-      "bytes": 956302,
+      "bytes": 969708,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/partial-status-actions-1440.png",
-      "bytes": 1011311,
+      "bytes": 1022561,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/results-actions-1440.png",
-      "bytes": 427446,
+      "bytes": 883046,
       "referenced": true
     },
     {
