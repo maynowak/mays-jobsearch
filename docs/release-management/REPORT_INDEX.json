@@ -12094,7 +12094,7 @@
       "status": "** PREPARED — OWNER/PRODUCTION DECISION REQUIRED; Draft PR #104; no merge/tag/deploy.",
       "firstDate": "2026-12-05",
       "era": "auditlog-era",
-      "lastCommit": "f8396dd 2026-12-05",
+      "lastCommit": "0681967 2026-12-05",
       "prs": [
         104
       ],
@@ -12104,9 +12104,7 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
