@@ -3,7 +3,8 @@
 - **Cron security:** `/api/cron/digest` fails closed without `CRON_SECRET`; Bearer-only authentication with hashed constant-time comparison; removes `x-vercel-cron` trust; supports Vercel Cron GET and authenticated POST.
 - **Data minimization:** unauthorized requests perform no data work or mail sends; subscriber emails/provider details are removed from responses and logs; generic provider errors.
 - **Output safety:** digest HTML is escaped; external URLs are restricted to HTTP(S).
-- **Verification:** focused security tests 10/10; full suite 2605/5; build/API PASS.
+- **Single-flight:** existing Upstash lock prevents overlapping digest runs; a busy run performs no subscriber reads or mail sends.
+- **Verification:** focused security tests 12/12; full suite/build/API rerun at the final gate.
 - Security gate remains **BLOCKED** by the independent HIGH in `/api/alerts` (unauthenticated subscribe/unsubscribe); no merge, tag or production deployment.
 
 # Changelog
