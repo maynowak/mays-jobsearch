@@ -417,7 +417,7 @@
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
-      "crossRepoRis": 27,
+      "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -12115,7 +12115,7 @@
       "status": "** FINE-TUNED RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "18a64ca 2026-12-05",
+      "lastCommit": "07faa09 2026-12-05",
       "prs": [
         103,
         102
