@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1716,
-    "topLevelReports": 648,
+    "reportFilesTotal": 1717,
+    "topLevelReports": 649,
     "nestedReports": 1,
     "assets": 1067,
     "orphanedAssets": 870,
-    "bytes": 231102143
+    "bytes": 231105609
   },
   "reconciliation": {
     "auditlog": {
       "entries": 285,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-04",
-      "reportRefs": 327,
+      "reportRefs": 328,
       "prs": [
         1,
         2,
@@ -71,7 +71,8 @@
         94,
         95,
         96,
-        102
+        102,
+        104
       ]
     },
     "missingReports": [
@@ -532,6 +533,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -539,7 +541,7 @@
     ]
   },
   "linkCheck": {
-    "files": 737,
+    "files": 738,
     "links": 292,
     "localLinks": 163,
     "broken": [
@@ -12080,6 +12082,28 @@
       ],
       "assetRefCount": 12,
       "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
+      "bytes": 3466,
+      "contentHash": "5f50351b212e98aa",
+      "title": "REL-2026-12-05-2.5.1 — Security PATCH Candidate",
+      "category": "security",
+      "classification": "auto",
+      "status": "** PREPARED — OWNER/PRODUCTION DECISION REQUIRED; Draft PR #104; no merge/tag/deploy.",
+      "firstDate": "2026-12-05",
+      "era": "auditlog-era",
+      "lastCommit": "0681967 2026-12-05",
+      "prs": [
+        104
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-05 · REL-2026-12-05-2.5.1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {

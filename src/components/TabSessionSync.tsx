@@ -1,7 +1,5 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "react-oidc-context";
-import { User } from "oidc-client-ts";
-import { oidcConfig } from "../lib/oidcConfig";
 import {
   CROSS_TAB_SESSION_EVENT,
   tabSessionStore,
@@ -25,31 +23,18 @@ export default function TabSessionSync() {
     void authRef.current.clearStaleState?.().catch(() => undefined);
 
     const unsubscribe = tabSessionStore.subscribe((event) => {
-      if (event.type === "user") {
+      if (event.type === "session") {
         if (event.loginIntent) remoteLogoutUntilRef.current = 0;
         if (Date.now() < remoteLogoutUntilRef.current) return;
-        try {
-          const parsed = JSON.parse(event.raw) as {
-            access_token?: unknown;
-            token_type?: unknown;
-            profile?: { iss?: unknown; sub?: unknown };
-            expires_at?: unknown;
-          };
-          if (
-            typeof parsed.access_token !== "string" ||
-            typeof parsed.token_type !== "string" ||
-            parsed.profile?.iss !== oidcConfig.authority ||
-            typeof parsed.profile?.sub !== "string" ||
-            typeof parsed.expires_at !== "number"
-          ) return;
-          const user = new User(parsed as ConstructorParameters<typeof User>[0]);
-          tabSessionStore.beginRemoteApply();
-          void authRef.current.events.load(user, true).finally(() => {
-            tabSessionStore.endRemoteApply();
-          });
-        } catch {
-          // Ignore malformed/untrusted channel payloads.
-        }
+        const current = authRef.current;
+        if (current.user && !current.user.expired) return;
+        // No tokens cross the channel. Restore only through the existing
+        // Cognito silent flow in this tab; otherwise require reauthentication.
+        if (renewAttemptRef.current) return;
+        renewAttemptRef.current = true;
+        void current.signinSilent()
+          .catch(() => undefined)
+          .finally(() => { renewAttemptRef.current = false; });
         return;
       }
       if (event.type === "logout") {

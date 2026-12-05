@@ -1,3 +1,15 @@
+2026-12-05 — Version 2.5.1 (Security PATCH: fail-closed cron digest, PR #104)
+
+- **Cron security:** `/api/cron/digest` fails closed without `CRON_SECRET`; Bearer-only authentication with hashed constant-time comparison; removes `x-vercel-cron` trust; supports Vercel Cron GET and authenticated POST.
+- **Data minimization:** unauthorized requests perform no data work or mail sends; subscriber emails/provider details are removed from responses and logs; generic provider errors.
+- **Output safety:** digest HTML is escaped; external URLs are restricted to HTTP(S).
+- **Single-flight:** existing Upstash lock prevents overlapping digest runs; a busy run performs no subscriber reads or mail sends.
+- **Per-recipient idempotency:** daily SHA-256(email) claim with 30h TTL before send; duplicate claims skip without mail. At-most-once per recipient/day, not exactly-once.
+- **Alerts containment:** public subscribe/unsubscribe/stat endpoints fail closed until verified ownership/double opt-in exists; digest only sends `verified === true` subscriptions.
+- **Token-free multi-tab security:** no OIDC access/ID/refresh token crosses BroadcastChannel; tabs use local silent auth or require reauthentication.
+- **Verification:** focused security tests 12/12; full suite/build/API rerun at the final gate.
+- Security gate remains **BLOCKED** by the independent HIGH in `/api/alerts` (unauthenticated subscribe/unsubscribe); no merge, tag or production deployment.
+
 # Changelog
 
 2026-12-04 — Version 2.5.0 (Nested Orchestra: Job Detail, Loaded-Result Search, Visual Intelligence, PR #102)
