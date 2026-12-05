@@ -18160,7 +18160,7 @@ body:has(.mobile-overlay) .back-to-top {
 body:has(.demo-banner) .back-to-top { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px); }
 body:has(.mobile-overlay) .demo-banner { display: none; }
 
-/* Fixed bottom banner no longer consumes top anchor space. */
+/* Fixed bottom banner does not consume top anchor space. */
 html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8px); }
 
 @media (min-width: 900px) and (max-height: 820px) {
@@ -18997,6 +18997,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 }
 .job-detail__actions > * {
   flex: 1 1 0;
+  margin: 0;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -19026,6 +19027,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 
 /* JM-UX-53: the original-posting action matches the other detail buttons. */
 .job-detail__actions .apply-link {
+  margin: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -19036,4 +19038,16 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .job-detail__body {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--accent) 55%, var(--border)) transparent;
+}
+
+@media (max-width: 700px) {
+  .job-detail__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .job-detail {
+    max-height: calc(100dvh - 16px);
+  }
 }

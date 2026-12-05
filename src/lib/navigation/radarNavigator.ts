@@ -93,7 +93,14 @@ export function navigatorOffset(): number {
     getComputedStyle(header).position === "sticky"
     ? header.getBoundingClientRect().height + 8
     : 0;
-  return navHeight + 16 + headerHeight;
+  // JM-UX-41: the demo notice is fixed and can sit below the navbar.
+  // The demo control is bottom-fixed; only a top-pinned variant affects jumps.
+  const demo = document.querySelector<HTMLElement>(".demo-banner");
+  const demoHeight = demo && typeof getComputedStyle === "function" &&
+    getComputedStyle(demo).position === "sticky" && getComputedStyle(demo).display !== "none"
+    ? demo.getBoundingClientRect().height
+    : 0;
+  return navHeight + demoHeight + 16 + headerHeight;
 }
 
 function elementOf(target: NavigatorTarget): HTMLElement | null {

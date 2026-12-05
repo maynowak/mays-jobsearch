@@ -5,7 +5,7 @@
     "command": "npm test -- --run",
     "exitCode": 0,
     "testFiles": "232 passed / 3 skipped",
-    "tests": "2608 passed / 5 skipped"
+    "tests": "2611 passed / 5 skipped"
   },
   "build": { "command": "npm run build", "exitCode": 0 },
   "apiSyntax": { "command": "node --check api/**/*.mjs", "exitCode": 0 },

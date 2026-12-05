@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1737,
+    "reportFilesTotal": 1745,
     "topLevelReports": 650,
     "nestedReports": 1,
-    "assets": 1086,
+    "assets": 1094,
     "orphanedAssets": 870,
-    "bytes": 245090669
+    "bytes": 251072581
   },
   "reconciliation": {
     "auditlog": {
@@ -543,8 +543,8 @@
   },
   "linkCheck": {
     "files": 739,
-    "links": 312,
-    "localLinks": 182,
+    "links": 320,
+    "localLinks": 190,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -12107,8 +12107,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 7160,
-      "contentHash": "b43f654ae8fa9202",
+      "bytes": 9033,
+      "contentHash": "cb0f0f93a625c46d",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
@@ -12124,7 +12124,7 @@
       "auditlogEntries": [
         "2026-12-04 · REL-2026-12-04-2.6.0"
       ],
-      "assetRefCount": 1,
+      "assetRefCount": 10,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -18156,6 +18156,46 @@
     {
       "path": "docs/reports/assets/JM-RELEASE-01/workspace-start-390.png",
       "bytes": 100290,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/active-matching-dots-1440.png",
+      "bytes": 979701,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/active-search-dots-1440.png",
+      "bytes": 1074884,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/complete-rematch-1440.png",
+      "bytes": 1006005,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/detail-mobile-390.png",
+      "bytes": 97078,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/detail-scroll-footer-1440.png",
+      "bytes": 427312,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/found-one-page-1440.png",
+      "bytes": 956302,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/partial-status-actions-1440.png",
+      "bytes": 1011311,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/results-actions-1440.png",
+      "bytes": 427446,
       "referenced": true
     },
     {

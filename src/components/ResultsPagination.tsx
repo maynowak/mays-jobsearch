@@ -68,7 +68,7 @@ export default function ResultsPagination({
         >
           ←
         </button>
-        <span className="results-pagination__status" {...(placement === "top" ? { role: "status", "aria-live": "polite" } : {})}>
+        <span className="results-pagination__status">
           {t("results.pageStatus", { page, pages: pageCount })}
         </span>
         <button

@@ -19,6 +19,7 @@
   901–1100 px, kein Back-to-Top auf Results-Screens unter 901 px.
 - **Designschutz:** Hintergrundbilder, Intelligence Core, Scrollnavigatoren und Design
   Freezes unverändert; keine neue API, kein neuer Credential- oder Datenfluss.
+- **Fine-Tuning (JM-UX-41–45, 49, 53–54):** abgestimmte Scroll-/Sticky-Ziele, Radar-/Floating-Control-Abstand, konsolidierte Statuszahlen, Smart Pagination bei einer Seite, zustandsabhängige Such-/KI-Aktionslabels, animierte Aktivitätsdots während Suche/Bewertung, klar getrennter Detail-Scrollbereich mit festem Aktionsfooter und einheitliche Detail-Buttonhöhen.
 - Version 2.6.0 (MINOR); Draft-PR #103. Kein Main-Merge, Tag oder Production-Deployment in diesem Schritt.
 
 2026-12-04 — Version 2.5.0 (Nested Orchestra: Job Detail, Loaded-Result Search, Visual Intelligence, PR #102)
