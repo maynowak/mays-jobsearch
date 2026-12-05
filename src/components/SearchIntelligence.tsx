@@ -122,7 +122,9 @@ export default function SearchIntelligence({ phase, compact = false, variant = "
       <div className="intelligence-core__copy">
         <p className="intelligence-core__eyebrow">{t("search.intelligence.eyebrow")}</p>
         <h2>{t("search.intelligence.title")}</h2>
-        <p>{t(`search.intelligence.state.${phase}`)}</p>
+        <p className="intelligence-core__state">
+          <span>{t(`search.intelligence.state.${phase}`)}</span>
+        </p>
       </div>
     </section>
   );

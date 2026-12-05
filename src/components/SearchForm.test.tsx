@@ -505,9 +505,11 @@ describe("JM-SEARCH-UX-03: 5 km default and radius intent", () => {
     );
     expect(screen.getByLabelText("Skills")).toBeDisabled();
   });
-  it("shows activity dots during active search", () => {
+  it("shows the single activity indicator next to the visible search status and keeps the spinner", () => {
     renderForm(baseProfile({ skills: "aws" }), vi.fn(), vi.fn(), vi.fn(), false, false, "searching");
-    expect(document.querySelectorAll(".activity-dots i").length).toBeGreaterThan(0);
+    expect(document.querySelector("#find-btn .spinner")).not.toBeNull();
+    expect(document.querySelectorAll("#find-btn .activity-dots i").length).toBe(3);
+    expect(document.querySelectorAll(".activity-dots").length).toBe(1);
   });
 
 });

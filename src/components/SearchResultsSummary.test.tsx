@@ -68,10 +68,10 @@ describe("SEARCH-RESULTS-MOBILE-UX-04 summary", () => {
     expect(screen.getByRole("button", { name: "Erneut mit KI bewerten" })).toBeInTheDocument();
   });
 
-  it("shows animated activity dots during matching without another live status", () => {
+  it("keeps the button spinner without duplicate activity dots during matching", () => {
     renderSummary(4, { matching: true });
-    expect(document.querySelectorAll(".activity-dots i").length).toBe(3);
-    expect(document.querySelector(".activity-dots")?.getAttribute("aria-hidden")).toBe("true");
+    expect(document.querySelector("#match-btn .spinner")).not.toBeNull();
+    expect(document.querySelectorAll(".activity-dots").length).toBe(0);
   });
 
 });

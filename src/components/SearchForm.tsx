@@ -500,7 +500,7 @@ export default function SearchForm({
 
         <button id="find-btn" type="submit" disabled={busy}>
           <span className="btn-label">{label}</span>
-          {(phase === "searching" || phase === "scoring") && <ActivityDots />}
+          {busy && <ActivityDots />}
           {busy && <span className="spinner" />}
         </button>
         {hasJobs && !isMatching && onMatch && (
@@ -512,7 +512,6 @@ export default function SearchForm({
             disabled={busy}
           >
             <span className="btn-label">{t("search.matchButton")}</span>
-            {matching && <ActivityDots />}
             {matching && <span className="spinner" />}
           </button>
         )}
@@ -525,7 +524,6 @@ export default function SearchForm({
             disabled
           >
             <span className="btn-label">{t("search.matching")}</span>
-            <ActivityDots />
             <span className="spinner" />
           </button>
         )}

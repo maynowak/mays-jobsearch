@@ -18956,28 +18956,33 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .activity-dots {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  width: 1.55em;
+  gap: 4px;
+  width: 1.9em;
   height: 1em;
   vertical-align: middle;
 }
 .activity-dots i {
-  width: 0.36em;
-  height: 0.36em;
+  width: 0.42em;
+  height: 0.42em;
   border-radius: 999px;
   background: #22d3ee;
-  box-shadow: 0 0 8px rgba(34, 211, 238, 0.75);
-  opacity: 0.32;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+  opacity: 0.55;
   animation: activity-dot-pulse 1.15s ease-in-out infinite;
 }
 .activity-dots i:nth-child(2) { animation-delay: 0.16s; }
 .activity-dots i:nth-child(3) { animation-delay: 0.32s; }
 @keyframes activity-dot-pulse {
-  0%, 100% { opacity: 0.28; transform: scale(0.9); }
+  0%, 100% { opacity: 0.38; transform: scale(0.92); }
   40% { opacity: 1; transform: scale(1.15); }
 }
 @media (prefers-reduced-motion: reduce) {
   .activity-dots i { animation: none; opacity: 0.75; transform: none; }
+}
+/* JM-UX-54A: single status indicator, placed next to the SearchIntelligence state text. */
+#search-form #find-btn .activity-dots {
+  margin-inline-start: 0.45em;
+  flex: 0 0 auto;
 }
 
 /* JM-UX-49: the detail body is the only scroll region; the action footer is fixed. */
@@ -19050,4 +19055,15 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   .job-detail {
     max-height: calc(100dvh - 16px);
   }
+}
+/* JM-UX-54A: keep the visible search status, dots and spinner on one line. */
+#search-form #find-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  flex-wrap: nowrap;
+}
+#search-form #find-btn .btn-label {
+  white-space: nowrap;
 }

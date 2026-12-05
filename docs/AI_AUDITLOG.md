@@ -1,3 +1,14 @@
+2026-12-05 · JM-UX-54A — SEARCH ACTIVITY INDICATOR RUNTIME CORRECTION
+- Typ: Bounded Bugfix im unveröffentlichten 2.6.0-MINOR-Kandidaten; keine Versionsänderung; PR #103 bleibt Draft; kein Merge/Tag/Deploy.
+- Root Cause: `SearchResultsSummary`-Dots waren während der ersten Suche nicht gemountet; `SearchIntelligence`-Dots lagen im ersten Suchlauf außerhalb des sichtbaren Viewports. Die tatsächlich sichtbare Statusbeschreibung ist der Suchbutton in `SearchForm`.
+- Umsetzung: genau ein ActivityDots-Indikator direkt am sichtbaren Suchstatus; Dots aus Summary/alten Buttonpfaden entfernt; Spinner erhalten; `busy` deckt searching/scoring/matching; Abschluss/Fehler/Reduced Motion ohne Animation; Intelligence Core/Kugel/Orbits unverändert.
+- Runtime-QA (synthetisch, verzögerte APIs): erste Suche, Re-Search, aktive KI-Bewertung, Abschluss, Fehler/Abbruch, Reduced Motion (`animationName=none`), zwei Tabs (`a=1/b=1` → `a=1/b=0`). Evidenz unter `docs/reports/assets/JM-UX-54A/`, Video `search-and-matching-activity.webm`.
+- Managed: Workflow `jm-ux-54a-activity` (`ses_dba508ed3ffec20vMQBcpn4O5B`, Claude Haiku 5.5) controller-seitig BLOCKED, aber reale Änderungen; Commander-Runtime-Korrektur und E2E separat. Keine zusätzlichen Pipelines.
+- AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Anfragen; keine AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung.
+- QA: Vollsuite 2624/5 PASS; Build/API PASS; `release:verify` 5/5 PASS. Video 13,84 s und acht Screenshots unter `docs/reports/assets/JM-UX-54A/`.
+- Bericht: `docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md`.
+- Status: **JM-UX-54A ACTIVITY INDICATOR RUNTIME VERIFIED — RELEASE 2.6.0 READY FOR OWNER REVIEW**.
+
 2026-12-04 · REL-2026-12-04-2.6.0 — RELEASE CANDIDATE 2.6.0 (MINOR)
 - Typ: Release-Vorbereitung auf `feature/jm-unified-results-01`; Basis 2.5.0 (`fa745be`); Zielversion 2.6.0 (MINOR); Draft-PR #103; Quell-Commit vor Release-Vorbereitung über den signierten Branch-HEAD verifiziert.
 - Inhalt: Unified Results (eine Liste für bewertete/unbewertete Jobs), Pagination 10/20/50/100/250/All, konsistente Counts, Compact Job Cards, responsive Toolbar und Radar-Clearance (144-px-Gutter, Pill-Unterdrückung 901–1100 px).

@@ -10,14 +10,6 @@ interface Props {
   onMatch: () => void;
 }
 
-function ActivityDots() {
-  return (
-    <span className="activity-dots" aria-hidden="true">
-      <i /><i /><i />
-    </span>
-  );
-}
-
 export default function SearchResultsSummary({ count, scoredCount = 0, unscoredCount = count, matching, searching = false, onJump, onMatch }: Props) {
   const { t } = useLang();
   const countLabel =
@@ -41,7 +33,6 @@ export default function SearchResultsSummary({ count, scoredCount = 0, unscoredC
       <div className="search-results-summary__copy">
         <p id="search-results-summary-title" className="search-results-summary__count" role="status">
           <span>{countLabel}</span>
-          {(matching || searching) && <ActivityDots />}
         </p>
         <p className="search-results-summary__hint">{t("searchResults.hint")}</p>
       </div>

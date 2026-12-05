@@ -1,7 +1,18 @@
 import { cleanup, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { LangProvider } from "../i18n";
 import SearchIntelligence from "./SearchIntelligence";
+
+/** JM-UX-54A: deterministic CSS contract for the single status indicator. */
+const CSS = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
+function cssBlock(selector: string): string {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = CSS.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`));
+  if (!match) throw new Error(`CSS block for "${selector}" not found`);
+  return match[1];
+}
 
 beforeEach(() => localStorage.setItem("mj-lang", "de"));
 afterEach(() => cleanup());
@@ -39,5 +50,57 @@ describe("SearchIntelligence", () => {
     const { container } = render(<LangProvider><SearchIntelligence phase="error" variant="flow" /></LangProvider>);
     expect(screen.getAllByText(/konnte nicht abgeschlossen werden/).length).toBeGreaterThan(0);
     expect(container.querySelector(".intelligence-flow--error")).not.toBeNull();
+  });
+
+  it.each(["searching", "matching", "idle", "jobs", "complete", "error"] as const)("does not duplicate the single search-form indicator for %s", (phase) => {
+    const { container } = render(<LangProvider><SearchIntelligence phase={phase} variant="core" /></LangProvider>);
+    expect(container.querySelector(".intelligence-core__state")).not.toBeNull();
+    expect(container.querySelector(".activity-dots")).toBeNull();
+  });
+
+  it("keeps the orbit decoration unchanged while dots are shown", () => {
+    const { container } = render(<LangProvider><SearchIntelligence phase="searching" variant="core" /></LangProvider>);
+    expect(container.querySelector(".intelligence-core__orbit svg")).not.toBeNull();
+    expect(container.querySelectorAll(".intelligence-core__ring").length).toBe(3);
+    expect(container.querySelector(".intelligence-core__halo")).not.toBeNull();
+  });
+
+  it("keeps the flow status static so the search-form indicator remains the single one", () => {
+    const { container } = render(<LangProvider><SearchIntelligence phase="matching" variant="flow" /></LangProvider>);
+    expect(container.querySelector('[data-step="matching"]')).toHaveClass("is-active");
+    expect(container.querySelector(".activity-dots")).toBeNull();
+  });
+
+  it("styles the dots inline-flex with a fixed em box so the layout does not jump", () => {
+    const block = cssBlock(".activity-dots");
+    expect(block).toContain("display: inline-flex");
+    expect(block).toContain("width: 1.9em");
+    expect(block).toContain("height: 1em");
+  });
+
+  it("colors the dots turquoise (#22d3ee) with a glowing pulse", () => {
+    const block = cssBlock(".activity-dots i");
+    expect(block).toContain("background: #22d3ee");
+    expect(block).toContain("animation: activity-dot-pulse");
+    expect(CSS).toContain("@keyframes activity-dot-pulse");
+  });
+
+  it("pulses the three dots sequentially via staggered animation delays", () => {
+    expect(cssBlock(".activity-dots i:nth-child(2)")).toContain("animation-delay: 0.16s");
+    expect(cssBlock(".activity-dots i:nth-child(3)")).toContain("animation-delay: 0.32s");
+  });
+
+  it("disables dot animation under prefers-reduced-motion", () => {
+    const mediaStart = CSS.indexOf("@media (prefers-reduced-motion: reduce)");
+    expect(mediaStart).toBeGreaterThan(-1);
+    const mediaBlock = CSS.slice(mediaStart, CSS.indexOf("}", CSS.indexOf(".activity-dots i", mediaStart)) + 1);
+    expect(mediaBlock).toContain(".activity-dots i");
+    expect(mediaBlock).toContain("animation: none");
+  });
+
+  it("anchors the dots next to the visible search status only", () => {
+    expect(cssBlock("#search-form #find-btn .activity-dots")).toContain("margin-inline-start");
+    expect(CSS).not.toMatch(/\.search-results-summary[^{]*\.activity-dots/);
+    expect(CSS).not.toMatch(/\.search-form[^{]*\.activity-dots/);
   });
 });
