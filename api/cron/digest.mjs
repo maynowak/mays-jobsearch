@@ -3,11 +3,13 @@ import { HttpError } from "../_lib/filter.mjs";
 import { fetchFilteredJobs } from "../_lib/sources/arbeitnow.mjs";
 import { listSubscriptions } from "../_lib/alerts.mjs";
 import { acquireSingleFlight, releaseSingleFlight, singleFlightKey } from "../_lib/lock.mjs";
+import { cacheSetNx } from "../_lib/cache.mjs";
 
 const MAX_PER_DIGEST = 6;
 const ALLOWED_METHODS = new Set(["GET", "POST"]);
 const LOCK_KEY = singleFlightKey("cron-digest", { scope: "daily" });
 const LOCK_TTL_MS = 90_000;
+const RECIPIENT_TTL_MS = 30 * 60 * 60 * 1000;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -30,6 +32,12 @@ function safeHttpUrl(raw) {
 
 function safeSubjectPart(value) {
   return String(value ?? "").replace(/[\r\n]+/g, " ").trim();
+}
+
+function recipientDayKey(email) {
+  const day = new Date().toISOString().slice(0, 10);
+  const digest = createHash("sha256").update(String(email).toLowerCase()).digest("hex");
+  return `mj-cron-digest:sent:${day}:${digest}`;
 }
 
 function digestSecret() {
@@ -138,6 +146,13 @@ export default async function handler(req, res) {
       try {
         const { jobs } = await fetchFilteredJobs(sub);
         if (!jobs.length) {
+          summary.skipped += 1;
+          continue;
+        }
+        // Claim before the provider call. A failed send keeps the claim: this
+        // is at-most-once per recipient/day, not an exactly-once guarantee.
+        const claimed = await cacheSetNx(recipientDayKey(sub.email), "1", RECIPIENT_TTL_MS);
+        if (claimed !== "OK") {
           summary.skipped += 1;
           continue;
         }

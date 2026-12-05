@@ -4,9 +4,11 @@ import { listSubscriptions } from "../../api/_lib/alerts.mjs";
 import { fetchFilteredJobs } from "../../api/_lib/sources/arbeitnow.mjs";
 import handler from "../../api/cron/digest.mjs";
 import { acquireSingleFlight, releaseSingleFlight } from "../../api/_lib/lock.mjs";
+import { cacheSetNx } from "../../api/_lib/cache.mjs";
 
 vi.mock("../../api/_lib/alerts.mjs", () => ({ listSubscriptions: vi.fn() }));
 vi.mock("../../api/_lib/sources/arbeitnow.mjs", () => ({ fetchFilteredJobs: vi.fn() }));
+vi.mock("../../api/_lib/cache.mjs", () => ({ cacheSetNx: vi.fn() }));
 vi.mock("../../api/_lib/lock.mjs", () => ({
   singleFlightKey: () => "test-digest-lock",
   acquireSingleFlight: vi.fn(),
@@ -45,6 +47,7 @@ beforeEach(() => {
   vi.stubEnv("DIGEST_FROM", "digest@example.test");
   acquireSingleFlight.mockResolvedValue({ status: "acquired", token: "test-token" });
   releaseSingleFlight.mockResolvedValue(true);
+  cacheSetNx.mockResolvedValue("OK");
   listSubscriptions.mockResolvedValue([subscription]);
   fetchFilteredJobs.mockResolvedValue({ jobs: [job] });
   global.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ id: "email-1" }) });
@@ -143,6 +146,18 @@ describe("JM-SEC-CRON-DIGEST-01 data minimization and output safety", () => {
     expect(res.body).toMatchObject({ ok: true, checked: 1, sent: 0, errors: 1 });
     expect(JSON.stringify(res.body)).not.toContain("provider-person@example.test");
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it("does not resend to a recipient already claimed today and keeps the email out of the key", async () => {
+    cacheSetNx.mockResolvedValue(null);
+    const res = response();
+    await handler(req("GET", { authorization: "Bearer test-cron-secret" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toMatchObject({ checked: 1, sent: 0, skipped: 1, errors: 0 });
+    expect(global.fetch).not.toHaveBeenCalled();
+    const key = cacheSetNx.mock.calls[0][0];
+    expect(key).not.toContain(subscription.email);
+    expect(key).toMatch(/^mj-cron-digest:sent:/);
   });
 
   it("keeps failed job/subscriber processing out of HTTP responses", async () => {
