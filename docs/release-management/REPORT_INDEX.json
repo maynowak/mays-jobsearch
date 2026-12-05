@@ -12115,7 +12115,7 @@
       "status": "** RELEASE CANDIDATE 2026-12-04 — Draft PR #103; release approval pending. Not released, not merged, not tagged, not dep",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "51fb9b0 2026-12-05",
+      "lastCommit": "71c47d3 2026-12-05",
       "prs": [
         103,
         102
