@@ -42,7 +42,7 @@ describe("SEARCH-RESULTS-MOBILE-UX-04 summary", () => {
 
   it("disables the AI action while matching and exposes loading state", () => {
     const { onMatch } = renderSummary(4, { matching: true });
-    const button = screen.getByRole("button", { name: "Bewerte mit KI…" });
+    const button = screen.getByRole("button", { name: "Stellen werden bewertet …" });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
     expect(document.querySelector(".spinner")).not.toBeNull();
@@ -57,4 +57,21 @@ describe("SEARCH-RESULTS-MOBILE-UX-04 summary", () => {
     expect(screen.getByRole("button", { name: "View all 2 jobs" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Evaluate with AI" })).toBeInTheDocument();
   });
+  it("uses state-aware labels for partial and complete evaluation", () => {
+    const { view } = renderSummary(4, { scoredCount: 2, unscoredCount: 2 });
+    expect(screen.getByRole("button", { name: "Weitere Stellen bewerten" })).toBeInTheDocument();
+    view.rerender(
+      <LangProvider>
+        <SearchResultsSummary count={4} scoredCount={4} unscoredCount={0} matching={false} onJump={() => {}} onMatch={() => {}} />
+      </LangProvider>
+    );
+    expect(screen.getByRole("button", { name: "Erneut mit KI bewerten" })).toBeInTheDocument();
+  });
+
+  it("keeps the button spinner without duplicate activity dots during matching", () => {
+    renderSummary(4, { matching: true });
+    expect(document.querySelector("#match-btn .spinner")).not.toBeNull();
+    expect(document.querySelectorAll(".activity-dots").length).toBe(0);
+  });
+
 });

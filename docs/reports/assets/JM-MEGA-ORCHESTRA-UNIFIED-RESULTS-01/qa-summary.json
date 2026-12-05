@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-04T20:46:00Z",
+  "branch": "feature/jm-unified-results-01",
+  "fullSuite": {
+    "command": "npm test -- --run",
+    "exitCode": 0,
+    "testFiles": "232 passed / 3 skipped",
+    "tests": "2611 passed / 5 skipped"
+  },
+  "build": { "command": "npm run build", "exitCode": 0 },
+  "apiSyntax": { "command": "node --check api/**/*.mjs", "exitCode": 0 },
+  "releaseVerify": { "command": "npm run release:verify", "result": "5/5 PASS" },
+  "multiTabE2E": { "command": "npm run test:e2e:multitab", "result": "21/21 PASS" },
+  "managedTestRunner": {
+    "status": "BLOCKED_TECHNICAL",
+    "reason": "Controller read-only cwd mount prevents Vitest from writing node_modules/.vite-temp (EROFS)"
+  }
+}

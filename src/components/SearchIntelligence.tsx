@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLang } from "../i18n";
+import ActivityDots from "./ActivityDots";
 
 export type SearchIntelligencePhase = "idle" | "searching" | "matching" | "jobs" | "complete" | "error";
 
@@ -8,9 +9,17 @@ interface Props {
   compact?: boolean;
   variant?: "core" | "hero" | "flow";
   announce?: boolean;
+  /** JM-UX-54B: render dots only next to the context that is actually visible. */
+  showActivity?: boolean;
+  /** First-search core can sit just above the viewport; bring its status into view. */
+  scrollOnActive?: boolean;
 }
 
 const STEP_IDS = ["profile", "analysis", "ai", "matching", "jobs"] as const;
+
+function isActivePhase(phase: SearchIntelligencePhase): boolean {
+  return phase === "searching" || phase === "matching";
+}
 
 function activeStep(phase: SearchIntelligencePhase): number {
   switch (phase) {
@@ -26,7 +35,7 @@ function activeStep(phase: SearchIntelligencePhase): number {
  * Decorative, non-AI Career Intelligence layer. It only visualizes the real
  * search phase; it never starts work, fabricates progress or calls an API.
  */
-export default function SearchIntelligence({ phase, compact = false, variant = "core", announce = true }: Props) {
+export default function SearchIntelligence({ phase, compact = false, variant = "core", announce = true, showActivity = true, scrollOnActive = false }: Props) {
   const { t } = useLang();
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
@@ -42,6 +51,15 @@ export default function SearchIntelligence({ phase, compact = false, variant = "
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!scrollOnActive || !isActivePhase(phase)) return;
+    const node = ref.current;
+    if (!node || typeof node.scrollIntoView !== "function") return;
+    const reducedMotion = typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  }, [phase, scrollOnActive]);
 
   if (variant === "flow") {
     return (
@@ -66,7 +84,12 @@ export default function SearchIntelligence({ phase, compact = false, variant = "
               data-step={id}
             >
               <span className="intelligence-flow__node" aria-hidden="true" />
-              <span>{t(`search.intelligence.step.${id}`)}</span>
+              <span>
+                {showActivity && index === step && isActivePhase(phase)
+                  ? t(phase === "searching" ? "search.searching" : "search.matching")
+                  : t(`search.intelligence.step.${id}`)}
+              </span>
+              {showActivity && index === step && isActivePhase(phase) && <ActivityDots />}
             </li>
           ))}
         </ol>
@@ -122,7 +145,10 @@ export default function SearchIntelligence({ phase, compact = false, variant = "
       <div className="intelligence-core__copy">
         <p className="intelligence-core__eyebrow">{t("search.intelligence.eyebrow")}</p>
         <h2>{t("search.intelligence.title")}</h2>
-        <p>{t(`search.intelligence.state.${phase}`)}</p>
+        <p className="intelligence-core__state">
+          <span>{t(`search.intelligence.state.${phase}`)}</span>
+          {showActivity && isActivePhase(phase) && <ActivityDots />}
+        </p>
       </div>
     </section>
   );

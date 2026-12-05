@@ -46,7 +46,7 @@ function renderResults(
 }
 
 describe("Results: gefunden / bewertet / angezeigt", () => {
-  it("Test A: 66 gefunden / 3 bewertet → 3 MatchCards + 63 RemainingCards", () => {
+  it("Test A: 66 found / 3 scored → unified first page with pagination", () => {
     const jobs = makeJobs(66);
     const matches = jobs.slice(0, 3).map((job) => ({
       score: 90,
@@ -57,20 +57,85 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     renderResults(matches, jobs);
 
     expect(document.querySelectorAll(".match-card").length).toBe(3);
-    expect(screen.getByText("63 weitere Stellen aus deiner Suche")).toBeTruthy();
+    expect(document.querySelectorAll(".remaining-card").length).toBe(17);
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–20 von 66");
+    expect(within(screen.getByTestId("results-pagination-top")).getByText("Seite 1 von 4")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("Weitere gefundene Jobs ansehen →"));
-    expect(document.querySelectorAll(".remaining-card").length).toBe(63);
+    fireEvent.change(within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite"), { target: { value: "50" } });
+    expect(document.querySelectorAll(".match-card, .remaining-card").length).toBe(50);
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–50 von 66");
+
+    fireEvent.change(within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite"), { target: { value: "all" } });
+    expect(document.querySelectorAll(".match-card, .remaining-card").length).toBe(66);
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–66 von 66");
   });
 
-  it("Test B: 66 gefunden / 0 bewertet → alle 66 gefundenen Jobs sichtbar", () => {
+  it("Test B: 66 found / 0 scored → toolbar and paginated grid remain available", () => {
     const jobs = makeJobs(66);
     renderResults([], jobs);
 
     expect(document.querySelectorAll(".match-card").length).toBe(0);
-    expect(document.querySelectorAll(".remaining-card").length).toBe(66);
+    expect(document.querySelectorAll(".remaining-card").length).toBe(20);
     expect(screen.getByRole("heading", { name: "Gefundene Stellen" })).toBeInTheDocument();
-    expect(screen.getByText(/konnten aber gerade nicht per KI bewertet werden/)).toBeTruthy();
+    expect(screen.getByLabelText("Geladene Treffer durchsuchen")).toBeInTheDocument();
+    expect(screen.getByLabelText("Sortieren")).toBeInTheDocument();
+    expect(within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite")).toBeInTheDocument();
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–20 von 66");
+    expect(screen.queryByText(/konnten aber gerade nicht per KI bewertet werden/)).toBeNull();
+  });
+
+  it("shows found/scored/unscored counts and score filters in the unified toolbar", () => {
+    const jobs = makeJobs(5);
+    const matches = jobs.slice(0, 2).map((job, index) => ({ score: 90 - index, why: "a.", prepare: "", job }));
+    renderResults(matches, jobs);
+    expect(screen.getByText("5 gefunden")).toBeInTheDocument();
+    expect(screen.getByText("2 bewertet")).toBeInTheDocument();
+    expect(screen.getByText("3 unbewertet")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Bewertet" }));
+    expect(screen.getByText("2 von 5 Stellen")).toBeInTheDocument();
+    expect(document.querySelectorAll(".match-card").length).toBe(2);
+    expect(document.querySelectorAll(".remaining-card").length).toBe(0);
+    fireEvent.click(screen.getByRole("button", { name: "Unbewertet" }));
+    expect(document.querySelectorAll(".match-card").length).toBe(0);
+    expect(document.querySelectorAll(".remaining-card").length).toBe(3);
+  });
+
+  it.each([5, 20, 50, 100, 250])("pages a synthetic result set of %i jobs", (count) => {
+    const jobs = makeJobs(count);
+    renderResults([], jobs);
+    expect(document.querySelectorAll(".match-card, .remaining-card").length).toBe(Math.min(20, count));
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent(`1–${Math.min(20, count)} von ${count}`);
+    const pages = Math.ceil(count / 20);
+    if (pages === 1) {
+      expect(within(screen.getByTestId("results-pagination-top")).queryByText("Seite 1 von 1")).toBeNull();
+    } else {
+      expect(within(screen.getByTestId("results-pagination-top")).getByText(`Seite 1 von ${pages}`)).toBeInTheDocument();
+    }
+  });
+
+  it("offers 10/20/50/100/250/all page sizes", () => {
+    const jobs = makeJobs(250);
+    renderResults([], jobs);
+    const size = within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite");
+    for (const option of ["10", "20", "50", "100", "250", "all"]) {
+      expect(within(size).getByRole("option", { name: option === "all" ? "Alle" : `${option} pro Seite` })).toBeInTheDocument();
+    }
+    fireEvent.change(size, { target: { value: "100" } });
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–100 von 250");
+    fireEvent.change(size, { target: { value: "250" } });
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–250 von 250");
+  });
+
+  it("renders the compact horizontal score header and card body on scored entries", () => {
+    const jobs = makeJobs(1);
+    const matches = [{ score: 88, why: "a.", prepare: "Vorbereitung", job: jobs[0] }];
+    renderResults(matches, jobs);
+    const card = document.querySelector(".match-card");
+    expect(card?.querySelector(".match-card__scorebar")).not.toBeNull();
+    expect(card?.querySelector(".match-card__scorebar .score")).not.toBeNull();
+    expect(card?.querySelector(".match-body")).not.toBeNull();
+    expect(card?.querySelector(".prepare")).not.toBeNull();
+    expect(card?.querySelector(".job-actions")).not.toBeNull();
   });
 
   it("bietet Raster-/Listenansicht und eine Sortierung ohne Datenverlust", () => {
@@ -122,19 +187,19 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     expect(screen.getByText("1 von 2 Stellen")).toBeInTheDocument();
     expect(document.querySelector(".search-highlight")).toHaveTextContent("C++");
     fireEvent.change(screen.getByLabelText("Geladene Treffer durchsuchen"), { target: { value: "   " } });
-    expect(screen.getByText("2 Stellen")).toBeInTheDocument();
+    expect(screen.getByText("2 gefunden")).toBeInTheDocument();
     expect(document.querySelector(".results-keyword__chips")).toBeNull();
   });
 
-  it("keeps remaining-job counts and labels aligned with the active filter", () => {
+  it("filters both scored and unscored entries with consistent counts", () => {
     const jobs = makeJobs(4);
     const matches = [{ score: 90, why: "a.", prepare: "", job: jobs[0] }];
     renderResults(matches, jobs);
     fireEvent.change(screen.getByLabelText("Geladene Treffer durchsuchen"), { target: { value: "job 1" } });
-    expect(screen.getByText("1 weitere Stellen aus deiner Suche")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Weitere gefundene Jobs ansehen/ }));
-    expect(screen.getByText("Job 1")).toBeInTheDocument();
-    expect(screen.queryByText("Job 2")).not.toBeInTheDocument();
+    expect(screen.getByText("1 von 4 Stellen")).toBeInTheDocument();
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–1 von 1");
+    expect(document.querySelector('[data-radar-job-id="job-1"]')).not.toBeNull();
+    expect(document.querySelector('[data-radar-job-id="job-2"]')).toBeNull();
   });
 
   it("shows a local-filter empty state and resets the original result set", () => {
@@ -151,7 +216,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const jobs = makeJobs(1);
     const matches = [{ score: 90, why: "Gute Passung.", prepare: "Vorbereitung.", job: { ...jobs[0], description: "Vollständige Beschreibung" } }];
     renderResults(matches, jobs);
-    const details = screen.getByRole("button", { name: "Details" });
+    const details = screen.getByRole("button", { name: /Details:/ });
     details.focus();
     fireEvent.click(details);
     const dialog = screen.getByRole("dialog", { name: "Job 0" });
@@ -170,7 +235,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const jobs = makeJobs(1);
     const matches = [{ score: 90, why: "a.", prepare: "", job: jobs[0] }];
     renderResults(matches, jobs);
-    const details = screen.getByRole("button", { name: "Details" });
+    const details = screen.getByRole("button", { name: /Details:/ });
     details.focus();
     fireEvent.click(details);
     fireEvent.keyDown(document, { key: "Escape" });
@@ -182,7 +247,7 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const jobs = makeJobs(1);
     const matches = [{ score: 90, why: "a.", prepare: "", job: jobs[0] }];
     renderResults(matches, jobs);
-    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
     const dialog = screen.getByRole("dialog", { name: "Job 0" });
     document.body.tabIndex = -1;
     document.body.focus();
@@ -196,13 +261,13 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const onGenerateLetter = vi.fn();
     const onAtsEvaluate = vi.fn();
     renderResults(matches, jobs, onGenerateLetter, onAtsEvaluate);
-    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
     let dialog = screen.getByRole("dialog", { name: "Job 0" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Anschreiben erstellen" }));
     expect(onGenerateLetter).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("dialog")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "Details" }));
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
     dialog = screen.getByRole("dialog", { name: "Job 0" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Mit ATS bewerten" }));
     await waitFor(() => expect(onAtsEvaluate).toHaveBeenCalledTimes(1));
@@ -216,11 +281,69 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
       { score: 80, why: "b.", prepare: "", job: { ...jobs[1], description: "Kurz." } },
     ];
     renderResults(matches, jobs);
-    fireEvent.click(screen.getAllByRole("button", { name: "Details" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Details:/ })[0]);
     expect(screen.getByText(/keine vollständige Beschreibung/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Stellendetails schließen" }));
-    fireEvent.click(screen.getAllByRole("button", { name: "Details" })[1]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Details:/ })[1]);
     expect(screen.getByText(/nur eine gekürzte Beschreibung/)).toBeInTheDocument();
+  });
+
+  it("exposes pagination 10/20/50/all and clamps the page after filtering", () => {
+    const jobs = makeJobs(25);
+    renderResults([], jobs);
+    fireEvent.change(within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite"), { target: { value: "10" } });
+    expect(within(screen.getByTestId("results-pagination-top")).getByText("Seite 1 von 3")).toBeInTheDocument();
+    fireEvent.click(within(screen.getByTestId("results-pagination-top")).getByRole("button", { name: "Nächste Seite" }));
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("11–20 von 25");
+    fireEvent.change(screen.getByLabelText("Geladene Treffer durchsuchen"), { target: { value: "Job 12" } });
+    expect(within(screen.getByTestId("results-pagination-top")).queryByText("Seite 1 von 1")).toBeNull();
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("1–1 von 1");
+  });
+
+  it("hides the score sort when no scores exist and shows it after enrichment", () => {
+    const jobs = makeJobs(3);
+    const { rerender } = renderResults([], jobs);
+    expect(screen.queryByRole("option", { name: "Beste Übereinstimmung" })).toBeNull();
+    expect(screen.getByRole("option", { name: "Titel A-Z" })).toBeInTheDocument();
+    rerender(
+      <LangProvider>
+        <Results
+          matches={jobs.map((job, index) => ({ score: 90 - index, why: "a.", prepare: "", job }))}
+          foundJobs={jobs}
+          onGenerateLetter={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(screen.getByRole("option", { name: "Beste Übereinstimmung" })).toBeInTheDocument();
+  });
+
+  it("opens the detail dialog from an unscored card", () => {
+    const jobs = makeJobs(1);
+    renderResults([], jobs);
+    fireEvent.click(screen.getByRole("button", { name: /Details:/ }));
+    expect(screen.getByRole("dialog", { name: "Job 0" })).toBeInTheDocument();
+  });
+
+  it("preserves query, view and page while scoring enriches the same result set", () => {
+    const jobs = makeJobs(25);
+    const { rerender } = renderResults([], jobs);
+    fireEvent.change(screen.getByLabelText("Geladene Treffer durchsuchen"), { target: { value: "job" } });
+    fireEvent.change(within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite"), { target: { value: "10" } });
+    fireEvent.click(within(screen.getByTestId("results-pagination-top")).getByRole("button", { name: "Nächste Seite" }));
+    fireEvent.click(screen.getByRole("button", { name: "Liste" }));
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("11–20 von 25");
+    rerender(
+      <LangProvider>
+        <Results
+          matches={jobs.slice(0, 3).map((job, index) => ({ score: 90 - index, why: "a.", prepare: "", job }))}
+          foundJobs={jobs}
+          onGenerateLetter={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(screen.getByLabelText("Geladene Treffer durchsuchen")).toHaveValue("job");
+    expect(screen.getByRole("button", { name: "Liste" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("11–20 von 25");
   });
 
   it("gibt die Anschreiben-Aktion an RemainingCards weiter", () => {

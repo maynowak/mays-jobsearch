@@ -20,12 +20,13 @@ function renderForm(
   onSubmit: (p: Profile) => void,
   onMatch?: () => void,
   matching = false,
-  hasJobs = false
+  hasJobs = false,
+  phase: "idle" | "searching" | "scoring" | "matching" = "idle"
 ) {
   return render(
     <LangProvider>
       <SearchForm
-        phase="idle"
+        phase={phase}
         value={value}
         onChange={onChange}
         onSubmit={onSubmit}
@@ -239,11 +240,11 @@ describe("Explizites AI-Matching UI (Step 22)", () => {
     expect(screen.queryByText("Mit KI bewerten")).toBeNull();
   });
 
-  it("zeigt 'Bewerte mit KI…' und deaktiviert Button während matching=true", () => {
+  it("zeigt 'Stellen werden bewertet …' und deaktiviert Button während matching=true", () => {
     const onMatch = vi.fn();
     renderForm(baseProfile({ skills: "aws" }), vi.fn(), vi.fn(), onMatch, true, true);
 
-    const matchButtons = screen.getAllByRole("button", { name: "Bewerte mit KI…" });
+    const matchButtons = screen.getAllByRole("button", { name: "Stellen werden bewertet …" });
     expect(matchButtons.length).toBeGreaterThan(0);
     matchButtons.forEach((btn) => expect((btn as HTMLButtonElement).disabled).toBe(true));
   });
@@ -261,7 +262,7 @@ describe("Explizites AI-Matching UI (Step 22)", () => {
     const onMatch = vi.fn();
     renderForm(baseProfile({ skills: "aws" }), vi.fn(), vi.fn(), onMatch, true, true);
 
-    const matchButtons = screen.getAllByRole("button", { name: "Bewerte mit KI…" });
+    const matchButtons = screen.getAllByRole("button", { name: "Stellen werden bewertet …" });
     matchButtons.forEach((btn) => fireEvent.click(btn));
     expect(onMatch).not.toHaveBeenCalled();
   });
@@ -504,4 +505,10 @@ describe("JM-SEARCH-UX-03: 5 km default and radius intent", () => {
     );
     expect(screen.getByLabelText("Skills")).toBeDisabled();
   });
+  it("keeps the original search-button spinner and does not duplicate the upper status dots", () => {
+    renderForm(baseProfile({ skills: "aws" }), vi.fn(), vi.fn(), vi.fn(), false, false, "searching");
+    expect(document.querySelector("#find-btn .spinner")).not.toBeNull();
+    expect(document.querySelectorAll(".activity-dots").length).toBe(0);
+  });
+
 });

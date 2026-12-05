@@ -5,6 +5,8 @@ import SourceBadge from "./SourceBadge";
 import { useLang } from "../i18n";
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
+import HighlightedText from "./HighlightedText";
+import { safeExternalUrl } from "../lib/safeExternalUrl";
 import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
 
 interface Props {
@@ -22,20 +24,6 @@ function renderHtmlContent(html: string) {
   return renderSanitizedHtml(html);
 }
 
-function Highlighted({ text, terms }: { text: string; terms: string[] }) {
-  if (terms.length === 0) return <>{text}</>;
-  const escaped = terms
-    .filter(Boolean)
-    .sort((a, b) => b.length - a.length)
-    .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  if (escaped.length === 0) return <>{text}</>;
-  const parts = text.split(new RegExp(`(${escaped.join("|")})`, "gi"));
-  return <>{parts.map((part, index) =>
-    terms.some((term) => part.toLowerCase() === term.toLowerCase())
-      ? <mark key={`${part}-${index}`} className="search-highlight">{part}</mark>
-      : <span key={`${part}-${index}`}>{part}</span>
-  )}</>;
-}
 
 export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
   const { t } = useLang();
@@ -66,6 +54,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
     formatGermanLocation(m.location ?? []) || (m.remote ? t("match.remote") : t("match.locationNotStated"));
   const radarId = m.slug ?? `match-${index}`;
   const radarTitle = m.title ?? t("match.unknownRole");
+  const originalUrl = safeExternalUrl(m.url);
 
   return (
     <li
@@ -73,20 +62,21 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
       data-radar-job-id={radarId}
       data-radar-job-title={radarTitle}
     >
-      {rank !== null && <span className="rank">#{rank ?? index + 1}</span>}
-      {analyzing && <span className="match-analyzing-badge" title={t("match.analyzing")}>🔍</span>}
-      <ScoreBadge score={match.score} />
-
       <div className="match-body">
+        <div className="match-card__scorebar">
+          {rank !== null && <span className="rank">#{rank ?? index + 1}</span>}
+          <ScoreBadge score={match.score} />
+          <span className="badge badge-evaluated">{t("results.evaluatedBadge")}</span>
+          {analyzing && <span className="match-analyzing-badge" title={t("match.analyzing")}>🔍</span>}
+        </div>
         <div className="match-head">
-          <h3><Highlighted text={m.title ?? t("match.unknownRole")} terms={highlightTerms} /></h3>
-          {m.company_name && <span className="company"><Highlighted text={m.company_name} terms={highlightTerms} /></span>}
+          <h3><HighlightedText text={m.title ?? t("match.unknownRole")} terms={highlightTerms} /></h3>
+          {m.company_name && <span className="company"><HighlightedText text={m.company_name} terms={highlightTerms} /></span>}
         </div>
 
         <div className="meta">
-          <span><Highlighted text={location} terms={highlightTerms} /></span>
+          <span><HighlightedText text={location} terms={highlightTerms} /></span>
           {m.remote && <span className="badge badge-remote">{t("match.remote")}</span>}
-          <span className="badge badge-evaluated">{t("results.evaluatedBadge")}</span>
           <SourceBadge sources={m.source} />
         </div>
 
@@ -94,7 +84,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
           <div className="tags">
             {(m.tags ?? []).slice(0, 8).map((tag) => (
               <span key={tag} className="tag">
-                <Highlighted text={tag} terms={highlightTerms} />
+                <HighlightedText text={tag} terms={highlightTerms} />
               </span>
             ))}
           </div>
@@ -103,17 +93,17 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
         {match.why && renderHtmlContent(match.why)}
 
         {match.prepare && (
-          <div className="prepare">
-            <strong>{t("match.prepare")} </strong>
-            {renderHtmlContent(match.prepare)}
-          </div>
+          <details className="prepare" open>
+            <summary>{t("match.prepare")}</summary>
+            <div className="prepare__body">{renderHtmlContent(match.prepare)}</div>
+          </details>
         )}
 
         <div className="job-actions">
-          {m.url && (
+          {originalUrl && (
             <a
               className="apply-link"
-              href={m.url}
+              href={originalUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -126,6 +116,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
               type="button"
               className="btn-ghost"
               aria-haspopup="dialog"
+              aria-label={`${t("jobDetail.open")}: ${m.title ?? t("match.unknownRole")}`}
               onClick={() => onOpenDetail(m as Job, match)}
             >
               {t("jobDetail.open")}

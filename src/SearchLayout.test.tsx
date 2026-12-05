@@ -178,6 +178,15 @@ describe("SEARCH-WORLD-01: Search-World trägt Search-Bereich, kein Streifen am 
     expect(podium).not.toMatch(/bottom:/);
   });
 
+  it("JM-UX-40: reserves radar clearance and keeps floating controls clear of results", async () => {
+    const css = await readFile(resolve(process.cwd(), "src/styles.css"), "utf8");
+    expect(css).toMatch(/\.results-workspace\s*\{[^}]*padding-right:\s*144px/);
+    expect(css).toMatch(/\.match-radar__labels\s*\{[^}]*display:\s*block/);
+    expect(css).toMatch(/\.match-radar__labels\s*\{[^}]*width:\s*86px/);
+    expect(css).toMatch(/body:has\(\.results\) \.back-to-top\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/\.results-header\s*\{[^}]*position:\s*static/);
+  });
+
   it("SEARCH-WORLD-07: Results bekommen den groesseren Breitenanteil, Sidebar bleibt kompakt", async () => {
     // Regression: `max-width: 1220px` auf dem Workspace-Container liess auf einem
     // 1440px-Viewport nur 788px fuer die Results (55% der Breite) zu -> die

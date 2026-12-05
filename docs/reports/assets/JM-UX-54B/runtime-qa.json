@@ -1,0 +1,129 @@
+{
+  "first": {
+    "count": 1,
+    "box": {
+      "x": 857.640625,
+      "y": 167.03125,
+      "width": 23.703125,
+      "height": 12.46875
+    }
+  },
+  "firstText": "Die Jobsuche läuft mit deinen aktuellen Kriterien.",
+  "firstBox": {
+    "x": 565,
+    "y": 163.609375,
+    "width": 442.1875,
+    "height": 18.71875
+  },
+  "spinner": {
+    "count": 1,
+    "box": {
+      "x": 323.9204406738281,
+      "y": 748.26416015625,
+      "width": 22.50286865234375,
+      "height": 22.5029296875
+    },
+    "button": {
+      "x": 65,
+      "y": 734.015625,
+      "width": 310,
+      "height": 51
+    }
+  },
+  "firstSamples": [
+    [
+      "0.843515",
+      "0.983449",
+      "0.962044"
+    ],
+    [
+      "0.57249",
+      "0.812115",
+      "0.972051"
+    ],
+    [
+      "0.397974",
+      "0.540783",
+      "0.778733"
+    ],
+    [
+      "0.462484",
+      "0.384749",
+      "0.49204"
+    ]
+  ],
+  "afterFirst": {
+    "dots": 0,
+    "state": "Stellen gefunden. Das KI-Matching wurde noch nicht gestartet."
+  },
+  "rerun": {
+    "count": 1,
+    "box": {
+      "x": 857.640625,
+      "y": 167.03125,
+      "width": 23.703125,
+      "height": 12.46875
+    }
+  },
+  "rerunText": "Die Jobsuche läuft mit deinen aktuellen Kriterien.",
+  "matching": {
+    "count": 1,
+    "box": {
+      "x": 1111.46875,
+      "y": 131.09375,
+      "width": 20.671875,
+      "height": 10.875
+    }
+  },
+  "matchText": "Stellen werden bewertet …",
+  "matchSamples": [
+    [
+      "0.989207",
+      "0.751592",
+      "0.436132"
+    ],
+    [
+      "0.934231",
+      "0.99994",
+      "0.837124"
+    ],
+    [
+      "0.697666",
+      "0.912573",
+      "0.998998"
+    ],
+    [
+      "0.440064",
+      "0.636066",
+      "0.868531"
+    ]
+  ],
+  "complete": {
+    "dots": 0,
+    "state": "Auswertung abgeschlossen. Die Stellen sind bereit zur Prüfung.",
+    "action": "✨\nErneut mit KI bewerten"
+  },
+  "errDots": 0,
+  "errHasError": true,
+  "rm": {
+    "count": 1,
+    "box": {
+      "x": 857.640625,
+      "y": 167.03125,
+      "width": 23.703125,
+      "height": 12.46875
+    }
+  },
+  "rmAnim": "none",
+  "tab1": {
+    "a": 1,
+    "b": 1,
+    "aVisible": true,
+    "bVisible": true
+  },
+  "tab2": {
+    "a": 1,
+    "b": 0
+  },
+  "errors": []
+}

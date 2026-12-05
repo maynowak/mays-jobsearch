@@ -2333,7 +2333,6 @@ const isSearch = window.location.pathname === "/search";
     searchProfile: Profile,
     t: (key: string, vars?: Record<string, string | number>) => string
   ) => {
-    console.debug("[runAiSearchWithProfile] searchProfile:", JSON.stringify(searchProfile, null, 2));
     if (!searchProfile || !searchProfile.skills) {
       setCvState((prev) => ({
         ...prev,
@@ -4906,17 +4905,19 @@ const isSearch = window.location.pathname === "/search";
                 <aside className="search-sidebar">
                   {searchCard}
                   {hasResults && (
-                    <SearchIntelligence phase={intelligencePhase} compact announce={false} />
+                    <SearchIntelligence phase={intelligencePhase} compact announce={false} showActivity={!hasResults} />
                   )}
                   {cvProcessingUI}
                 </aside>
 
                 {hasResults ? (
                   <section className="results-workspace">
-                    <SearchIntelligence phase={intelligencePhase} variant="flow" compact announce={false} />
+                    <SearchIntelligence phase={intelligencePhase} variant="flow" compact announce={false} showActivity />
                     {hasFoundJobs && !isSearching && (
                       <SearchResultsSummary
                         count={foundJobs.length}
+                        scoredCount={matches.length}
+                        unscoredCount={Math.max(0, foundJobs.length - matches.length)}
                         matching={isMatching}
                         onJump={jumpToSearchResults}
                         onMatch={() => void handleMatchWithAI()}
@@ -4941,6 +4942,8 @@ const isSearch = window.location.pathname === "/search";
                       variant={isSearching || isMatching ? "core" : "hero"}
                       compact={isSearching || isMatching}
                       announce
+                      showActivity={isSearching || isMatching}
+                      scrollOnActive={isSearching || isMatching}
                     />
                     <AlertCard profile={profile} />
                   </section>
