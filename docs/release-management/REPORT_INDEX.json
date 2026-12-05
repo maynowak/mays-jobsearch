@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1745,
-    "topLevelReports": 650,
+    "reportFilesTotal": 1756,
+    "topLevelReports": 651,
     "nestedReports": 1,
-    "assets": 1094,
+    "assets": 1104,
     "orphanedAssets": 870,
-    "bytes": 251585423
+    "bytes": 262422183
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 286,
+      "entries": 287,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-04",
-      "reportRefs": 329,
+      "lastEntry": "2026-12-05",
+      "reportRefs": 330,
       "prs": [
         1,
         2,
@@ -533,6 +533,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
@@ -542,7 +543,7 @@
     ]
   },
   "linkCheck": {
-    "files": 739,
+    "files": 740,
     "links": 320,
     "localLinks": 190,
     "broken": [
@@ -9416,6 +9417,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
+      "bytes": 3714,
+      "contentHash": "75f127e98a0dfc4d",
+      "title": "JM-UX-54A — Search Activity Indicator Runtime Correction",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** FIXED — runtime E2E verified; 2.6.0 candidate; not merged, tagged or deployed.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "f70fc45 2026-12-05",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-05 · JM-UX-54A"
+      ],
+      "assetRefCount": 10,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-UX-CONSOLIDATED-RELEASE-01-PRODUCTION.md",
       "bytes": 6636,
       "contentHash": "3596eedd6c2de6e0",
@@ -12107,15 +12128,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 9873,
-      "contentHash": "e9de0d6b0f461352",
+      "bytes": 10265,
+      "contentHash": "a1bf13dca5a8ba09",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
       "status": "** FINE-TUNED RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "07faa09 2026-12-05",
+      "lastCommit": "f70fc45 2026-12-05",
       "prs": [
         103,
         102
@@ -18504,6 +18525,56 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/active-matching-dots-1440.png",
+      "bytes": 990896,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/error-abort-no-dots-1440.png",
+      "bytes": 838633,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/first-search-complete-1440.png",
+      "bytes": 969441,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/first-search-dots-1440.png",
+      "bytes": 1063529,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/matching-complete-1440.png",
+      "bytes": 1016047,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/re-search-with-results-dots-1440.png",
+      "bytes": 1296099,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/reduced-motion-dots-1440.png",
+      "bytes": 1020591,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/search-and-matching-activity.webm",
+      "bytes": 1436700,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/tab-a-searching-1440.png",
+      "bytes": 1063578,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/tab-b-matching-1440.png",
+      "bytes": 1137140,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-CONSOLIDATED-RELEASE-01-PRODUCTION/cv-editor-expanded-1440.webp",
