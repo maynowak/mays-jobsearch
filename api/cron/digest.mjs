@@ -2,9 +2,12 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { HttpError } from "../_lib/filter.mjs";
 import { fetchFilteredJobs } from "../_lib/sources/arbeitnow.mjs";
 import { listSubscriptions } from "../_lib/alerts.mjs";
+import { acquireSingleFlight, releaseSingleFlight, singleFlightKey } from "../_lib/lock.mjs";
 
 const MAX_PER_DIGEST = 6;
 const ALLOWED_METHODS = new Set(["GET", "POST"]);
+const LOCK_KEY = singleFlightKey("cron-digest", { scope: "daily" });
+const LOCK_TTL_MS = 90_000;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -119,6 +122,14 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: "Unauthorized.", code: "unauthorized" });
   }
 
+  const lock = await acquireSingleFlight(LOCK_KEY, LOCK_TTL_MS);
+  if (lock.status === "busy") {
+    return res.status(409).json({ error: "Digest is already running.", code: "busy" });
+  }
+  if (lock.status === "unavailable") {
+    return res.status(503).json({ error: "Digest lock is unavailable.", code: "unavailable" });
+  }
+
   try {
     const subs = await listSubscriptions();
     const summary = { checked: subs.length, sent: 0, skipped: 0, errors: 0 };
@@ -146,5 +157,7 @@ export default async function handler(req, res) {
   } catch {
     // Keep the endpoint response generic and data-sparse.
     return res.status(500).json({ error: "Digest processing failed.", code: "internal" });
+  } finally {
+    await releaseSingleFlight(LOCK_KEY, lock.token);
   }
 }

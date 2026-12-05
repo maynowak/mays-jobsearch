@@ -3,9 +3,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { listSubscriptions } from "../../api/_lib/alerts.mjs";
 import { fetchFilteredJobs } from "../../api/_lib/sources/arbeitnow.mjs";
 import handler from "../../api/cron/digest.mjs";
+import { acquireSingleFlight, releaseSingleFlight } from "../../api/_lib/lock.mjs";
 
 vi.mock("../../api/_lib/alerts.mjs", () => ({ listSubscriptions: vi.fn() }));
 vi.mock("../../api/_lib/sources/arbeitnow.mjs", () => ({ fetchFilteredJobs: vi.fn() }));
+vi.mock("../../api/_lib/lock.mjs", () => ({
+  singleFlightKey: () => "test-digest-lock",
+  acquireSingleFlight: vi.fn(),
+  releaseSingleFlight: vi.fn(),
+}));
 
 function response() {
   return {
@@ -37,6 +43,8 @@ beforeEach(() => {
   vi.stubEnv("CRON_SECRET", "test-cron-secret");
   vi.stubEnv("RESEND_API_KEY", "test-resend-key");
   vi.stubEnv("DIGEST_FROM", "digest@example.test");
+  acquireSingleFlight.mockResolvedValue({ status: "acquired", token: "test-token" });
+  releaseSingleFlight.mockResolvedValue(true);
   listSubscriptions.mockResolvedValue([subscription]);
   fetchFilteredJobs.mockResolvedValue({ jobs: [job] });
   global.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ id: "email-1" }) });
@@ -90,6 +98,23 @@ describe("JM-SEC-CRON-DIGEST-01 fail-closed authentication", () => {
     const res = response();
     await handler(req("PUT", { authorization: "Bearer test-cron-secret" }), res);
     expect(res.statusCode).toBe(405);
+    expect(listSubscriptions).not.toHaveBeenCalled();
+  });
+
+  it("returns busy without data work when another digest owns the lock", async () => {
+    acquireSingleFlight.mockResolvedValue({ status: "busy" });
+    const res = response();
+    await handler(req("GET", { authorization: "Bearer test-cron-secret" }), res);
+    expect(res.statusCode).toBe(409);
+    expect(listSubscriptions).not.toHaveBeenCalled();
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the digest lock store is unavailable", async () => {
+    acquireSingleFlight.mockResolvedValue({ status: "unavailable" });
+    const res = response();
+    await handler(req("GET", { authorization: "Bearer test-cron-secret" }), res);
+    expect(res.statusCode).toBe(503);
     expect(listSubscriptions).not.toHaveBeenCalled();
   });
 });
