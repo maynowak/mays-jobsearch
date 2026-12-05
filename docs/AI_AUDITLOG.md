@@ -8,7 +8,8 @@
 - AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Aufrufe in diesem Schritt; keine AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung.
 - Grenzen: kein Push, Merge, Tag oder Deployment; PR #103 bleibt Draft bis Owner-Freigabe; WebKit-Abdeckung UNKNOWN.
 - Bericht: `docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md`; Release Notes `release-notes/2.6.0.md`.
-- Status: **VERSION 2.6.0 RELEASE CANDIDATE PREPARED — DRAFT PR #103 — READY FOR OWNER RELEASE DECISION**.
+- PR #103: Draft, `mergeStateStatus=CLEAN`; Head `547233c`; 10/10 Commits GitHub-verified `valid`; CodeQL, PR classification, Vercel Deployments und beide Previews PASS; Footer beider Previews `Version 2.6.0 · preview · feature/jm-unified-results-01 · 547233c`; `/`, `/search`, `/datenschutz` HTTP 200.
+- Status: **VERSION 2.6.0 RELEASE PR VERIFIED — DRAFT PR #103 — READY FOR OWNER ACCEPTANCE**.
 
 2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — UNIFIED RESULTS / COMPACT JOB CARDS
 - Typ: Frontend-UX- und Ergebnisführungs-Mission; Branch `feature/jm-unified-results-01`; Basis `fa745be` (2.5.0); Version 2.5.0 unverändert; kein Push/Merge/Tag/Deployment.
