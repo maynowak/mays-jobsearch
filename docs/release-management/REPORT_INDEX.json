@@ -12223,20 +12223,22 @@
     {
       "path": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "bytes": 2736,
-      "contentHash": "683f201545b20ce2",
+      "contentHash": "bcf6c86a6ad90f70",
       "title": "REL-2026-12-06-2.7.1 — JM-UX-57B Tall Sticky Sidebar PATCH",
       "category": "release",
       "classification": "auto",
       "status": "** PATCH CANDIDATE — Tall Sticky Sidebar corrected; visual owner acceptance pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "b311619 2026-12-06",
+      "lastCommit": "f4d4c19 2026-12-06",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 8,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
