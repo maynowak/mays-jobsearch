@@ -43,6 +43,7 @@ const job = {
 
 beforeEach(() => {
   vi.stubEnv("CRON_SECRET", "test-cron-secret");
+  vi.stubEnv("ALERTS_DIGEST_ENABLED", "true");
   vi.stubEnv("RESEND_API_KEY", "test-resend-key");
   vi.stubEnv("DIGEST_FROM", "digest@example.test");
   acquireSingleFlight.mockResolvedValue({ status: "acquired", token: "test-token" });
@@ -102,6 +103,17 @@ describe("JM-SEC-CRON-DIGEST-01 fail-closed authentication", () => {
     await handler(req("PUT", { authorization: "Bearer test-cron-secret" }), res);
     expect(res.statusCode).toBe(405);
     expect(listSubscriptions).not.toHaveBeenCalled();
+  });
+
+  it("pauses without data work unless the secure digest flag is explicitly enabled", async () => {
+    delete process.env.ALERTS_DIGEST_ENABLED;
+    const res = response();
+    await handler(req("GET", { authorization: "Bearer test-cron-secret" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toMatchObject({ ok: true, paused: true, checked: 0, sent: 0 });
+    expect(cacheSetNx).not.toHaveBeenCalled();
+    expect(listSubscriptions).not.toHaveBeenCalled();
+    expect(global.fetch).not.toHaveBeenCalled();
   });
 
   it("returns busy without data work when another digest owns the lock", async () => {
