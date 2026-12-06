@@ -19139,9 +19139,18 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   font-weight: 600;
 }
 
-/* JM-UX-57: the filter sidebar is its own scroll container on desktop/tablet. */
+/* JM-UX-57: initial search renders the sidebar in natural flow. Only when a
+   result workspace exists does it become a viewport-bound sticky scroller. */
 @media (min-width: 900px) {
   .search-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .search-sidebar--scrollable {
+    position: sticky;
+    top: calc(var(--navbar-height, 74px) + 16px);
+    align-self: start;
     max-height: calc(100dvh - var(--navbar-height, 74px) - 24px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -19150,7 +19159,9 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   }
 }
 @media (max-width: 899px) {
-  .search-sidebar {
+  .search-sidebar,
+  .search-sidebar--scrollable {
+    position: static;
     max-height: none;
     overflow: visible;
   }

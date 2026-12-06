@@ -4902,7 +4902,7 @@ const isSearch = window.location.pathname === "/search";
             <div className="search-world__top-light" aria-hidden="true" />
             <div className="search-world__content">
               <main className="container layout-search">
-                <aside className="search-sidebar">
+                <aside className={`search-sidebar${hasResults ? " search-sidebar--scrollable" : ""}`}>
                   {searchCard}
                   {hasResults && (
                     <SearchIntelligence phase={intelligencePhase} compact announce={false} showActivity={!hasResults} />
