@@ -12215,9 +12215,7 @@
       "auditlogEntries": [],
       "assetRefCount": 7,
       "hasDeployEvidence": true,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
