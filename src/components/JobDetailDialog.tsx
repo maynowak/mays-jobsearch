@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import type { Job, Match } from "../types";
 import { useLang } from "../i18n";
 import { renderSanitizedHtml } from "../lib/safeHtml";
+import { translationErrorKey } from "../lib/translationError";
 import { formatGermanLocation } from "../lib/location";
 import { formatJobDate, jobTypeLabelKey, contractTypeLabelKey, isContractTypeNoData, prettifyCode } from "../lib/jobMeta";
 import { sourceLabels } from "./SourceBadge";
@@ -25,7 +26,7 @@ interface Props {
 type TranslationState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "ready"; text: string }
+  | { status: "ready"; text: string; fallbackUsed?: boolean }
   | { status: "error"; code?: string };
 
 const FOCUSABLE =
@@ -101,7 +102,11 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
       if (request !== translationRequestRef.current) return;
       const text = normalizeTranslationForDisplay(result.translation);
       if (!text) throw new Error("unusable translation");
-      setTranslation({ status: "ready", text });
+      setTranslation({
+        status: "ready",
+        text,
+        fallbackUsed: result.diagnostics?.fallbackSucceeded === true,
+      });
       setShowTranslation(true);
     } catch (err) {
       if (request !== translationRequestRef.current) return;
@@ -231,11 +236,12 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
             )}
             {translation.status === "error" && (
               <p className="job-detail__missing" role="status">
-                {translation.code === "model_unavailable" || translation.code === "model_not_free" || translation.code === "model_invalid"
-                  ? t("results.translation.modelUnavailable")
-                  : translation.code === "free_quota_exceeded"
-                    ? t("results.translation.freeQuotaExceeded")
-                    : t("results.translation.error")}
+                {t(translationErrorKey(translation.code))}
+              </p>
+            )}
+            {showTranslation && translation.status === "ready" && translation.fallbackUsed && (
+              <p className="job-detail__missing" role="status">
+                {t("results.translation.fallbackNotice")}
               </p>
             )}
             {visibleDescription.trim() ? (

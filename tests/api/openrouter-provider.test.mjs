@@ -147,7 +147,7 @@ describe("OpenRouter chat", () => {
     expect(body.reasoning).toEqual({ enabled: false });
   });
 
-  it("mappt leeren Reasoning-Inhalt auf model_unavailable und loggt finish_reason", async () => {
+  it("mappt leeren Reasoning-Inhalt auf bad_ai_response und loggt finish_reason", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
     vi.mocked(fetch)
       .mockResolvedValueOnce(jsonResponse(OPENROUTER_MODELS))
@@ -166,7 +166,7 @@ describe("OpenRouter chat", () => {
         maxTokens: 900,
         model: "nvidia/nemotron-3.5-super-vl:free",
       })
-    ).rejects.toMatchObject({ code: "model_unavailable", status: 502 });
+    ).rejects.toMatchObject({ code: "bad_ai_response", status: 502 });
 
     expect(errorSpy).toHaveBeenCalledWith(
       expect.stringContaining("stage=empty-content")
@@ -190,6 +190,47 @@ describe("OpenRouter chat", () => {
     const [, opts] = vi.mocked(fetch).mock.calls[0];
     const body = JSON.parse(opts.body);
     expect(body.reasoning).toBeUndefined();
+  });
+
+  it("mappt einen 5xx-Fehler auf provider_unavailable statt model_unavailable", async () => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse({ error: { message: "upstream down" } }, 503));
+    await expect(chat({ system: "s", prompt: "p", model: "m" })).rejects.toMatchObject({
+      code: "provider_unavailable",
+      status: 502,
+    });
+  });
+
+  it("mappt einen 404-Modellfehler auf model_unavailable", async () => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse({ error: { message: "not found" } }, 404));
+    await expect(chat({ system: "s", prompt: "p", model: "m" })).rejects.toMatchObject({
+      code: "model_unavailable",
+      status: 502,
+    });
+  });
+
+  it("mappt einen Nicht-Tages-429 auf rate_limited", async () => {
+    vi.mocked(fetch).mockResolvedValue(jsonResponse({ error: { message: "rate limited" } }, 429));
+    await expect(chat({ system: "s", prompt: "p", model: "m" })).rejects.toMatchObject({
+      code: "rate_limited",
+      status: 429,
+    });
+  });
+
+  it("liefert das vom Provider bestätigte Modell an den Response-Callback", async () => {
+    const onProviderResponse = vi.fn();
+    vi.mocked(fetch).mockResolvedValue(
+      jsonResponse({ model: "provider/confirmed:free", choices: [{ message: { content: "Hallo" } }] })
+    );
+    await chat({
+      system: "s",
+      prompt: "p",
+      model: "requested/free",
+      onProviderResponse,
+    });
+    expect(onProviderResponse).toHaveBeenCalledWith({
+      provider: "openrouter",
+      model: "provider/confirmed:free",
+    });
   });
 
   it("mappt einen Timeout (AbortSignal) auf timeout statt model_unavailable", async () => {

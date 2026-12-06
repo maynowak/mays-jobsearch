@@ -74,6 +74,7 @@ export default function MatchRadar({ radarKey, onActivate }: Props) {
       onActivate={onActivate}
       regionSelector="#matches"
       classNamePrefix="match-radar"
+      labelGap={48}
       panelId="match-radar-panel"
     />
   );

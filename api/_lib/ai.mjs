@@ -1,4 +1,4 @@
-import { chat, isFreeDailyQuotaError, getFreeModels } from "./providers/index.mjs";
+import { assertFreeModel, chat, isFreeDailyQuotaError, getFreeModels } from "./providers/index.mjs";
 import { setSafetyObserver as setEdenaiSafetyObserver } from "./providers/edenai.mjs";
 import { setSafetyObserver as setOpenRouterSafetyObserver } from "./providers/openrouter.mjs";
 
@@ -21,4 +21,4 @@ export function getSafetyEvents() {
   return [...safetyEvents];
 }
 
-export { chat, isFreeDailyQuotaError, getFreeModels };
+export { assertFreeModel, chat, isFreeDailyQuotaError, getFreeModels };

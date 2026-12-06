@@ -15,6 +15,7 @@ import {
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
+import { translationErrorKey } from "../lib/translationError";
 import HighlightedText from "./HighlightedText";
 import { safeExternalUrl } from "../lib/safeExternalUrl";
 
@@ -28,7 +29,7 @@ function renderHtmlContent(html: string, lang?: string) {
 type TranslationState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "ready"; text: string; model: string | null }
+  | { status: "ready"; text: string; model: string | null; fallbackUsed?: boolean }
   | { status: "error"; code?: string };
 
 interface Props {
@@ -166,7 +167,12 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
       );
       const translationText = normalizeTranslationForDisplay(result.translation);
       if (!translationText) throw new Error("unusable translation");
-      setTranslation({ status: "ready", text: translationText, model: translationModel });
+      setTranslation({
+        status: "ready",
+        text: translationText,
+        model: translationModel,
+        fallbackUsed: result.diagnostics?.fallbackSucceeded === true,
+      });
       setShowTranslation(true);
     } catch (err) {
       const code =
@@ -318,11 +324,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
           {translation.status === "error" && (
             <>
               <p className="job-translation__error" role="alert">
-                {translation.code === "model_unavailable" ||
-                translation.code === "model_not_free" ||
-                translation.code === "model_invalid"
-                  ? t("results.translation.modelUnavailable")
-                  : t("results.translation.error")}
+                {t(translationErrorKey(translation.code))}
               </p>
               <TranslationModelPicker
                 value={translationModel}
@@ -331,7 +333,14 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
             </>
           )}
           {showTranslation && translatedReady && (
-            <p className="job-translation__notice">{t("results.translation.notice")}</p>
+            <>
+              <p className="job-translation__notice">{t("results.translation.notice")}</p>
+              {translation.status === "ready" && translation.fallbackUsed && (
+                <p className="job-translation__notice" role="status">
+                  {t("results.translation.fallbackNotice")}
+                </p>
+              )}
+            </>
           )}
         </div>
       )}

@@ -227,11 +227,11 @@ describe("EdenAI chat", () => {
     });
   });
 
-  it("mappt 5xx auf model_unavailable", async () => {
+  it("mappt 5xx auf provider_unavailable", async () => {
     vi.stubEnv("EDENAI_API_KEY", "prod-key");
     vi.mocked(fetch).mockResolvedValue(jsonResponse({ error: "boom" }, 500));
     await expect(chat({ system: "s", prompt: "p", model: "m" })).rejects.toMatchObject({
-      code: "model_unavailable",
+      code: "provider_unavailable",
     });
   });
 

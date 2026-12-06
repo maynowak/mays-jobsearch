@@ -52,6 +52,36 @@ describe("JM-UX-48/50 job detail", () => {
     expect(screen.getByText("Original English description.")).toBeInTheDocument();
   });
 
+  it("shows a free fallback notice and keeps the original available", async () => {
+    vi.mocked(translateJobDescription).mockResolvedValue({
+      translation: "Fallback auf Deutsch.",
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+      diagnostics: {
+        requestId: "req-test",
+        requestedModel: "google/gemma-4-26b-a4b-it:free",
+        selectedModel: "google/gemma-4-26b-a4b-it:free",
+        fallbackModel: "google/gemma-4-31b-it:free",
+        attemptedModels: ["google/gemma-4-26b-a4b-it:free", "google/gemma-4-31b-it:free"],
+        usedModel: "google/gemma-4-31b-it:free",
+        modelConfirmed: true,
+        provider: "openrouter",
+        providerAttempts: 2,
+        fallbackAttempted: true,
+        fallbackSucceeded: true,
+        errorCode: null,
+        quotaStatus: "allowed",
+      },
+    });
+    render(<LangProvider><JobDetailDialog job={job as never} match={match as never} onClose={() => {}} /></LangProvider>);
+    fireEvent.click(screen.getByRole("button", { name: /Deutsch lesen/i }));
+    expect(await screen.findByText("Fallback auf Deutsch.")).toBeInTheDocument();
+    expect(await screen.findByText(/kostenlosen Ersatzmodell/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Original anzeigen/i }));
+    expect(screen.getByText("Original English description.")).toBeInTheDocument();
+  });
+
   it("handles missing metadata and translation errors without losing original text", async () => {
     vi.mocked(translateJobDescription).mockRejectedValue(new Error("offline"));
     render(<LangProvider><JobDetailDialog job={{ ...job, company_name: "", location: [], created_at: "" } as never} match={null} onClose={() => {}} /></LangProvider>);

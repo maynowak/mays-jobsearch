@@ -1,4 +1,18 @@
-2026-12-06 — Version 2.7.2 (Translation Repair PATCH, PR #107)
+2026-12-06 — Version 2.7.3 (Translation Resilience PATCH, PR #108)
+
+- 2.7.2 reconciled: production deployed at `8b63bd4`, acceptance failed, no tag, no GitHub Release.
+- One full injection-guarded prompt for primary and fallback; explicit free validation per attempt.
+- One provider attempt per model, maximum two model attempts; no implicit provider fallback for translations.
+- Precise model/provider/quota/auth/network error separation; no fallback outside model-unavailable.
+- Data-sparse diagnostics and free-fallback UI notice; original text and explicit-action-only translation preserved.
+- JM-UX-57C: sticky sidebar follows the existing navbar visible/hidden state with a small top gap, synchronized transitions and dynamic wheel bounds; reduced motion and mobile natural flow preserved.
+- JM-UX-58: result-radar labels use 12–13px, dynamic widths, multiline titles, full hover/focus titles, a reserved header gutter and collision-free layout at 1920/1440/1280/1024/mobile; no API/AI requests added.
+
+2026-12-06 — Version 2.7.2 (Translation Repair PATCH, PR #107) — RECONCILED
+
+- Production deployed at `8b63bd4`; acceptance failed; **no tag and no GitHub Release**.
+- Gemma 26B free returned HTTP 502/model_unavailable; direct Gemma 31B free returned HTTP 200/translated.
+- 2.7.3 is the bounded correction candidate; no retroactive release verification is claimed.
 
 - Gemma 26B free production failure (`502 model_unavailable`) reproduced; free Gemma 31B fallback verified.
 - One explicit free fallback on model-unavailable only; no paid fallback.

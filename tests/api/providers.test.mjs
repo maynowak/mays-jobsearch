@@ -142,6 +142,32 @@ describe("router chat(): provider fallback", () => {
     expect(edenai.chat).toHaveBeenCalledTimes(1);
   });
 
+  it("macht mit allowProviderFallback=false genau einen Provider-Versuch", async () => {
+    vi.mocked(openrouter.ownsModel).mockImplementation(async (id) => id === "openrouter/free-a");
+    vi.mocked(openrouter.chat).mockRejectedValue(
+      new HttpError(429, "quota", "free_quota_exceeded")
+    );
+    await expect(
+      chat({ system: "s", prompt: "p", model: "openrouter/free-a", allowProviderFallback: false })
+    ).rejects.toMatchObject({ code: "free_quota_exceeded" });
+    expect(openrouter.chat).toHaveBeenCalledTimes(1);
+    expect(edenai.chat).not.toHaveBeenCalled();
+  });
+
+  it("meldet jeden tatsächlichen Provider-Versuch an den Callback", async () => {
+    vi.mocked(openrouter.ownsModel).mockImplementation(async (id) => id === "openrouter/free-a");
+    vi.mocked(openrouter.chat).mockResolvedValue("ok");
+    const attempts = [];
+    await chat({
+      system: "s",
+      prompt: "p",
+      model: "openrouter/free-a",
+      allowProviderFallback: false,
+      onProviderAttempt: (entry) => attempts.push(entry),
+    });
+    expect(attempts).toEqual([{ provider: "openrouter", model: "openrouter/free-a" }]);
+  });
+
   it("bricht beim limit_reached des Providers ab und wirft limit_reached", async () => {
     vi.mocked(openrouter.limitReached).mockResolvedValue(true);
     vi.mocked(edenai.limitReached).mockResolvedValue(true);

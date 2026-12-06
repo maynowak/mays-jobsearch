@@ -17,6 +17,8 @@ export const ERROR_CODES = {
   missingKey: "missing_key",
   modelsUnavailable: "models_unavailable",
   modelNotFree: "model_not_free",
+  providerUnavailable: "provider_unavailable",
+  providerRejected: "provider_rejected",
 };
 
 const CATEGORIES = {
@@ -42,6 +44,8 @@ const CODE_CATEGORY = {
   key_invalid: CATEGORIES.provider,
   missing_key: CATEGORIES.provider,
   models_unavailable: CATEGORIES.provider,
+  provider_unavailable: CATEGORIES.provider,
+  provider_rejected: CATEGORIES.provider,
 };
 
 const PROVIDER_EXHAUSTED_CODES = new Set([

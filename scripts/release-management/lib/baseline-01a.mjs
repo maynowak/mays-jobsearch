@@ -71,6 +71,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by REL-2026-12-06-2.7.1 (JM-UX-57 sidebar PATCH); registered at creation.",
   "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-06-2.7.2 (Translation repair PATCH); registered at creation.",
+  "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md":
+    "Added by REL-2026-12-06-2.7.3 (Translation resilience PATCH); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-04-2.5.0 (Nested Orchestra release candidate); registered at creation.",
   "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md":

@@ -161,18 +161,46 @@
       "baseVersion": "2.7.1",
       "version": "2.7.2",
       "impact": "PATCH",
-      "sourceCommit": "97b7bef095948f8bf3e0c679adc10c3701e2b818",
+      "sourceCommit": "8b63bd4e798332e5379550f56e856b9f9e97ee0a",
       "prs": [
         {
           "pr": 107,
           "impact": "PATCH",
-          "note": "Translation production repair; free fallback only; owner acceptance pending."
+          "note": "2.7.2 merged and deployed; live translation acceptance failed; no tag/release."
+        }
+      ],
+      "status": "deployed-unaccepted",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH — RECONCILED"
+      },
+      "productionDeployments": [
+        "dpl_3cJ1BAinMGtvZo91ACsw7XXrLZct",
+        "dpl_HKyrJ5eH4rVJoGsNdghR2wRUsv42"
+      ],
+      "tag": null,
+      "githubRelease": null,
+      "acceptance": "failed"
+    },
+    {
+      "releaseId": "rel-2026-12-06-2.7.3",
+      "title": "May’s Job Matcher 2.7.3 Translation Resilience",
+      "date": "2026-12-06",
+      "baseVersion": "2.7.2",
+      "version": "2.7.3",
+      "impact": "PATCH",
+      "sourceCommit": "8dc60ff5a776c0993e67d60f590985a751495353",
+      "prs": [
+        {
+          "pr": 108,
+          "impact": "PATCH",
+          "note": "Translation resilience, release recovery, JM-UX-57C navbar/sidebar synchronization and JM-UX-58 radar labels; owner acceptance and live gate pending."
         }
       ],
       "status": "prepared",
       "trace": {
-        "report": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH"
+        "report": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.3 — TRANSLATION RESILIENCE PATCH"
       }
     }
   ]

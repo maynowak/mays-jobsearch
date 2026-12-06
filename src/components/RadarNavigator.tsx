@@ -41,6 +41,8 @@ export interface RadarNavigatorProps {
   classNamePrefix?: string;
   className?: string;
   maxLabels?: number;
+  /** Minimum vertical distance between dynamic, potentially multi-line labels. */
+  labelGap?: number;
   panelId?: string;
   enabled?: boolean;
   restoreFocusAfterPanelNavigation?: boolean;
@@ -58,6 +60,7 @@ export default function RadarNavigator({
   classNamePrefix = "radar-navigator",
   className,
   maxLabels = MAX_LABELS,
+  labelGap = 30,
   panelId,
   enabled = true,
   restoreFocusAfterPanelNavigation = true,
@@ -270,7 +273,7 @@ export default function RadarNavigator({
     ? 0
     : Math.max(0, Math.min(baseIndex - Math.floor(maxLabels / 2), items.length - maxLabels));
   const labelItems = items.slice(labelStart, labelStart + maxLabels);
-  const labelTops = layoutRadarLabels(labelItems.map((item) => item.top), railHeight);
+  const labelTops = layoutRadarLabels(labelItems.map((item) => item.top), railHeight, labelGap);
   const labelsVisible = pointerInside && labelItems.length > 0 && !panelOpen;
   const statusTextFor = (target: NavigatorTarget): string =>
     target.statusLabel ?? (target.status ? labels.status?.(target.status) ?? "" : "");
@@ -339,6 +342,7 @@ export default function RadarNavigator({
               key={item.id}
               className={`${classNamePrefix}__label${activeId === item.id ? " is-active" : ""}`}
               style={{ top: `${labelTops[index]}px` }}
+              title={[item.title, statusTextFor(item)].filter(Boolean).join(" · ")}
               onClick={() => void navigateTo(item)}
             >
               <span className={`${classNamePrefix}__label-dot`} />

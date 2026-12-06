@@ -264,11 +264,28 @@ export async function fetchJobDetails(
   );
 }
 
+export interface TranslationDiagnostics {
+  requestId: string;
+  requestedModel: string | null;
+  selectedModel: string;
+  fallbackModel: string | null;
+  attemptedModels: string[];
+  usedModel: string | null;
+  modelConfirmed: boolean;
+  provider: string | null;
+  providerAttempts: number;
+  fallbackAttempted: boolean;
+  fallbackSucceeded: boolean;
+  errorCode: string | null;
+  quotaStatus: string;
+}
+
 export interface JobTranslationResponse {
   translation: string;
   sourceLanguage: "de" | "en";
   targetLanguage: "de" | "en";
   translated: boolean;
+  diagnostics?: TranslationDiagnostics;
 }
 
 export async function translateJobDescription(

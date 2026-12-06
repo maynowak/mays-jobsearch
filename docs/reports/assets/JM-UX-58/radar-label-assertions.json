@@ -1,0 +1,1162 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "metrics": {
+        "labels": [
+          {
+            "title": "Data Engineer",
+            "text": "Data Engineer",
+            "fontSize": "13px",
+            "width": 125.2,
+            "height": 32,
+            "top": 385,
+            "left": 1739.8,
+            "right": 1865,
+            "bottom": 417,
+            "lines": 1
+          },
+          {
+            "title": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "text": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "fontSize": "13px",
+            "width": 340,
+            "height": 44.5,
+            "top": 426.7,
+            "left": 1525,
+            "right": 1865,
+            "bottom": 471.2,
+            "lines": 2
+          },
+          {
+            "title": "Product Manager",
+            "text": "Product Manager",
+            "fontSize": "13px",
+            "width": 145.7,
+            "height": 32,
+            "top": 506,
+            "left": 1719.3,
+            "right": 1865,
+            "bottom": 538,
+            "lines": 1
+          },
+          {
+            "title": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "text": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "fontSize": "13px",
+            "width": 340,
+            "height": 44.5,
+            "top": 547.7,
+            "left": 1525,
+            "right": 1865,
+            "bottom": 592.2,
+            "lines": 2
+          },
+          {
+            "title": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "text": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "fontSize": "13px",
+            "width": 340,
+            "height": 44.5,
+            "top": 629.1,
+            "left": 1525,
+            "right": 1865,
+            "bottom": 673.6,
+            "lines": 2
+          }
+        ],
+        "cards": [
+          {
+            "left": 672,
+            "right": 1075,
+            "top": 586.6875,
+            "bottom": 872.875
+          },
+          {
+            "left": 1093,
+            "right": 1496,
+            "top": 586.6875,
+            "bottom": 895.546875
+          },
+          {
+            "left": 672,
+            "right": 1075,
+            "top": 913.546875,
+            "bottom": 1199.734375
+          },
+          {
+            "left": 1093,
+            "right": 1496,
+            "top": 913.546875,
+            "bottom": 1245.078125
+          },
+          {
+            "left": 672,
+            "right": 1075,
+            "top": 1263.078125,
+            "bottom": 1594.609375
+          }
+        ],
+        "actions": [
+          {
+            "left": 677,
+            "right": 1491,
+            "top": 354.578125,
+            "bottom": 396.578125
+          },
+          {
+            "left": 677,
+            "right": 918,
+            "top": 448.6875,
+            "bottom": 488.6875
+          },
+          {
+            "left": 926,
+            "right": 974.484375,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 978.484375,
+            "right": 1064.9375,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 1068.9375,
+            "right": 1174.625,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 1253.53125,
+            "right": 1352.53125,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 1360.53125,
+            "right": 1416.03125,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 1420.03125,
+            "right": 1487.40625,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 744.796875,
+            "right": 876.796875,
+            "top": 511.6875,
+            "bottom": 551.6875
+          },
+          {
+            "left": 693,
+            "right": 868.5,
+            "top": 733.875,
+            "bottom": 793.875
+          },
+          {
+            "left": 878.5,
+            "right": 1054,
+            "top": 741.875,
+            "bottom": 785.875
+          },
+          {
+            "left": 693,
+            "right": 868.5,
+            "top": 803.875,
+            "bottom": 853.875
+          },
+          {
+            "left": 878.5,
+            "right": 1054,
+            "top": 808.875,
+            "bottom": 848.875
+          },
+          {
+            "left": 1114,
+            "right": 1289.5,
+            "top": 756.546875,
+            "bottom": 816.546875
+          },
+          {
+            "left": 1299.5,
+            "right": 1475,
+            "top": 764.546875,
+            "bottom": 808.546875
+          },
+          {
+            "left": 1114,
+            "right": 1289.5,
+            "top": 826.546875,
+            "bottom": 876.546875
+          },
+          {
+            "left": 1299.5,
+            "right": 1475,
+            "top": 831.546875,
+            "bottom": 871.546875
+          },
+          {
+            "left": 693,
+            "right": 868.5,
+            "top": 1060.734375,
+            "bottom": 1120.734375
+          },
+          {
+            "left": 878.5,
+            "right": 1054,
+            "top": 1068.734375,
+            "bottom": 1112.734375
+          },
+          {
+            "left": 693,
+            "right": 868.5,
+            "top": 1130.734375,
+            "bottom": 1180.734375
+          },
+          {
+            "left": 878.5,
+            "right": 1054,
+            "top": 1135.734375,
+            "bottom": 1175.734375
+          },
+          {
+            "left": 1114,
+            "right": 1289.5,
+            "top": 1106.078125,
+            "bottom": 1166.078125
+          },
+          {
+            "left": 1299.5,
+            "right": 1475,
+            "top": 1114.078125,
+            "bottom": 1158.078125
+          },
+          {
+            "left": 1114,
+            "right": 1289.5,
+            "top": 1176.078125,
+            "bottom": 1226.078125
+          },
+          {
+            "left": 1299.5,
+            "right": 1475,
+            "top": 1181.078125,
+            "bottom": 1221.078125
+          },
+          {
+            "left": 693,
+            "right": 868.5,
+            "top": 1455.609375,
+            "bottom": 1515.609375
+          },
+          {
+            "left": 878.5,
+            "right": 1054,
+            "top": 1463.609375,
+            "bottom": 1507.609375
+          },
+          {
+            "left": 693,
+            "right": 868.5,
+            "top": 1525.609375,
+            "bottom": 1575.609375
+          },
+          {
+            "left": 878.5,
+            "right": 1054,
+            "top": 1530.609375,
+            "bottom": 1570.609375
+          }
+        ]
+      },
+      "focused": {
+        "markerTag": "BUTTON",
+        "ariaLabel": "Zu Data Engineer springen",
+        "markerTitle": "Zu Data Engineer springen",
+        "labelTitle": "Data Engineer"
+      },
+      "labelOverlaps": [],
+      "cardOverlaps": [],
+      "actionOverlaps": [],
+      "fontSizes": [
+        "13px"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "metrics": {
+        "labels": [
+          {
+            "title": "Data Engineer",
+            "text": "Data Engineer",
+            "fontSize": "13px",
+            "width": 125.2,
+            "height": 32,
+            "top": 308,
+            "left": 1259.8,
+            "right": 1385,
+            "bottom": 340,
+            "lines": 1
+          },
+          {
+            "title": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "text": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "fontSize": "13px",
+            "width": 340,
+            "height": 44.5,
+            "top": 349.8,
+            "left": 1045,
+            "right": 1385,
+            "bottom": 394.3,
+            "lines": 2
+          },
+          {
+            "title": "Product Manager",
+            "text": "Product Manager",
+            "fontSize": "13px",
+            "width": 145.7,
+            "height": 32,
+            "top": 424.8,
+            "left": 1239.3,
+            "right": 1385,
+            "bottom": 456.8,
+            "lines": 1
+          },
+          {
+            "title": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "text": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "fontSize": "13px",
+            "width": 340,
+            "height": 44.5,
+            "top": 466.5,
+            "left": 1045,
+            "right": 1385,
+            "bottom": 511,
+            "lines": 2
+          },
+          {
+            "title": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "text": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "fontSize": "13px",
+            "width": 340,
+            "height": 44.5,
+            "top": 543.3,
+            "left": 1045,
+            "right": 1385,
+            "bottom": 587.8,
+            "lines": 2
+          }
+        ],
+        "cards": [
+          {
+            "left": 432,
+            "right": 835,
+            "top": 634.6875,
+            "bottom": 920.875
+          },
+          {
+            "left": 853,
+            "right": 1256,
+            "top": 634.6875,
+            "bottom": 943.546875
+          },
+          {
+            "left": 432,
+            "right": 835,
+            "top": 961.546875,
+            "bottom": 1247.734375
+          },
+          {
+            "left": 853,
+            "right": 1256,
+            "top": 961.546875,
+            "bottom": 1293.078125
+          },
+          {
+            "left": 432,
+            "right": 835,
+            "top": 1311.078125,
+            "bottom": 1642.609375
+          }
+        ],
+        "actions": [
+          {
+            "left": 437,
+            "right": 943,
+            "top": 354.578125,
+            "bottom": 396.578125
+          },
+          {
+            "left": 437,
+            "right": 678,
+            "top": 448.6875,
+            "bottom": 488.6875
+          },
+          {
+            "left": 686,
+            "right": 734.484375,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 738.484375,
+            "right": 824.9375,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 828.9375,
+            "right": 934.625,
+            "top": 436.6875,
+            "bottom": 476.6875
+          },
+          {
+            "left": 507.90625,
+            "right": 606.90625,
+            "top": 496.6875,
+            "bottom": 536.6875
+          },
+          {
+            "left": 614.90625,
+            "right": 670.40625,
+            "top": 496.6875,
+            "bottom": 536.6875
+          },
+          {
+            "left": 674.40625,
+            "right": 741.78125,
+            "top": 496.6875,
+            "bottom": 536.6875
+          },
+          {
+            "left": 504.796875,
+            "right": 636.796875,
+            "top": 559.6875,
+            "bottom": 599.6875
+          },
+          {
+            "left": 453,
+            "right": 628.5,
+            "top": 781.875,
+            "bottom": 841.875
+          },
+          {
+            "left": 638.5,
+            "right": 814,
+            "top": 789.875,
+            "bottom": 833.875
+          },
+          {
+            "left": 453,
+            "right": 628.5,
+            "top": 851.875,
+            "bottom": 901.875
+          },
+          {
+            "left": 638.5,
+            "right": 814,
+            "top": 856.875,
+            "bottom": 896.875
+          },
+          {
+            "left": 874,
+            "right": 1049.5,
+            "top": 804.546875,
+            "bottom": 864.546875
+          },
+          {
+            "left": 1059.5,
+            "right": 1235,
+            "top": 812.546875,
+            "bottom": 856.546875
+          },
+          {
+            "left": 874,
+            "right": 1049.5,
+            "top": 874.546875,
+            "bottom": 924.546875
+          },
+          {
+            "left": 1059.5,
+            "right": 1235,
+            "top": 879.546875,
+            "bottom": 919.546875
+          },
+          {
+            "left": 453,
+            "right": 628.5,
+            "top": 1108.734375,
+            "bottom": 1168.734375
+          },
+          {
+            "left": 638.5,
+            "right": 814,
+            "top": 1116.734375,
+            "bottom": 1160.734375
+          },
+          {
+            "left": 453,
+            "right": 628.5,
+            "top": 1178.734375,
+            "bottom": 1228.734375
+          },
+          {
+            "left": 638.5,
+            "right": 814,
+            "top": 1183.734375,
+            "bottom": 1223.734375
+          },
+          {
+            "left": 874,
+            "right": 1049.5,
+            "top": 1154.078125,
+            "bottom": 1214.078125
+          },
+          {
+            "left": 1059.5,
+            "right": 1235,
+            "top": 1162.078125,
+            "bottom": 1206.078125
+          },
+          {
+            "left": 874,
+            "right": 1049.5,
+            "top": 1224.078125,
+            "bottom": 1274.078125
+          },
+          {
+            "left": 1059.5,
+            "right": 1235,
+            "top": 1229.078125,
+            "bottom": 1269.078125
+          },
+          {
+            "left": 453,
+            "right": 628.5,
+            "top": 1503.609375,
+            "bottom": 1563.609375
+          },
+          {
+            "left": 638.5,
+            "right": 814,
+            "top": 1511.609375,
+            "bottom": 1555.609375
+          },
+          {
+            "left": 453,
+            "right": 628.5,
+            "top": 1573.609375,
+            "bottom": 1623.609375
+          },
+          {
+            "left": 638.5,
+            "right": 814,
+            "top": 1578.609375,
+            "bottom": 1618.609375
+          }
+        ]
+      },
+      "focused": {
+        "markerTag": "BUTTON",
+        "ariaLabel": "Zu Data Engineer springen",
+        "markerTitle": "Zu Data Engineer springen",
+        "labelTitle": "Data Engineer"
+      },
+      "labelOverlaps": [],
+      "cardOverlaps": [],
+      "actionOverlaps": [],
+      "fontSizes": [
+        "13px"
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "metrics": {
+        "labels": [
+          {
+            "title": "Data Engineer",
+            "text": "Data Engineer",
+            "fontSize": "13px",
+            "width": 125.2,
+            "height": 32,
+            "top": 321.6,
+            "left": 1099.8,
+            "right": 1225,
+            "bottom": 353.6,
+            "lines": 1
+          },
+          {
+            "title": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "text": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "fontSize": "13px",
+            "width": 307.2,
+            "height": 44.5,
+            "top": 363.3,
+            "left": 917.8,
+            "right": 1225,
+            "bottom": 407.8,
+            "lines": 2
+          },
+          {
+            "title": "Product Manager",
+            "text": "Product Manager",
+            "fontSize": "13px",
+            "width": 145.7,
+            "height": 32,
+            "top": 439,
+            "left": 1079.3,
+            "right": 1225,
+            "bottom": 471,
+            "lines": 1
+          },
+          {
+            "title": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "text": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "fontSize": "13px",
+            "width": 307.2,
+            "height": 44.5,
+            "top": 480.8,
+            "left": 917.8,
+            "right": 1225,
+            "bottom": 525.3,
+            "lines": 2
+          },
+          {
+            "title": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "text": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "fontSize": "13px",
+            "width": 307.2,
+            "height": 44.5,
+            "top": 550.3,
+            "left": 917.8,
+            "right": 1225,
+            "bottom": 594.8,
+            "lines": 2
+          }
+        ],
+        "cards": [
+          {
+            "left": 412,
+            "right": 755,
+            "top": 743.90625,
+            "bottom": 1030.09375
+          },
+          {
+            "left": 773,
+            "right": 1116,
+            "top": 743.90625,
+            "bottom": 1075.4375
+          },
+          {
+            "left": 412,
+            "right": 755,
+            "top": 1093.4375,
+            "bottom": 1379.625
+          },
+          {
+            "left": 773,
+            "right": 1116,
+            "top": 1093.4375,
+            "bottom": 1424.96875
+          },
+          {
+            "left": 412,
+            "right": 755,
+            "top": 1442.96875,
+            "bottom": 1774.5
+          }
+        ],
+        "actions": [
+          {
+            "left": 417,
+            "right": 803,
+            "top": 400.6875,
+            "bottom": 442.6875
+          },
+          {
+            "left": 417,
+            "right": 658,
+            "top": 509.90625,
+            "bottom": 549.90625
+          },
+          {
+            "left": 417,
+            "right": 465.484375,
+            "top": 557.90625,
+            "bottom": 597.90625
+          },
+          {
+            "left": 469.484375,
+            "right": 555.9375,
+            "top": 557.90625,
+            "bottom": 597.90625
+          },
+          {
+            "left": 559.9375,
+            "right": 665.625,
+            "top": 557.90625,
+            "bottom": 597.90625
+          },
+          {
+            "left": 487.90625,
+            "right": 586.90625,
+            "top": 605.90625,
+            "bottom": 645.90625
+          },
+          {
+            "left": 594.90625,
+            "right": 650.40625,
+            "top": 605.90625,
+            "bottom": 645.90625
+          },
+          {
+            "left": 654.40625,
+            "right": 721.78125,
+            "top": 605.90625,
+            "bottom": 645.90625
+          },
+          {
+            "left": 484.796875,
+            "right": 616.796875,
+            "top": 668.90625,
+            "bottom": 708.90625
+          },
+          {
+            "left": 433,
+            "right": 578.5,
+            "top": 891.09375,
+            "bottom": 951.09375
+          },
+          {
+            "left": 588.5,
+            "right": 734,
+            "top": 899.09375,
+            "bottom": 943.09375
+          },
+          {
+            "left": 433,
+            "right": 578.5,
+            "top": 961.09375,
+            "bottom": 1011.09375
+          },
+          {
+            "left": 588.5,
+            "right": 734,
+            "top": 961.09375,
+            "bottom": 1011.09375
+          },
+          {
+            "left": 794,
+            "right": 939.5,
+            "top": 936.4375,
+            "bottom": 996.4375
+          },
+          {
+            "left": 949.5,
+            "right": 1095,
+            "top": 944.4375,
+            "bottom": 988.4375
+          },
+          {
+            "left": 794,
+            "right": 939.5,
+            "top": 1006.4375,
+            "bottom": 1056.4375
+          },
+          {
+            "left": 949.5,
+            "right": 1095,
+            "top": 1006.4375,
+            "bottom": 1056.4375
+          },
+          {
+            "left": 433,
+            "right": 578.5,
+            "top": 1240.625,
+            "bottom": 1300.625
+          },
+          {
+            "left": 588.5,
+            "right": 734,
+            "top": 1248.625,
+            "bottom": 1292.625
+          },
+          {
+            "left": 433,
+            "right": 578.5,
+            "top": 1310.625,
+            "bottom": 1360.625
+          },
+          {
+            "left": 588.5,
+            "right": 734,
+            "top": 1310.625,
+            "bottom": 1360.625
+          },
+          {
+            "left": 794,
+            "right": 939.5,
+            "top": 1285.96875,
+            "bottom": 1345.96875
+          },
+          {
+            "left": 949.5,
+            "right": 1095,
+            "top": 1293.96875,
+            "bottom": 1337.96875
+          },
+          {
+            "left": 794,
+            "right": 939.5,
+            "top": 1355.96875,
+            "bottom": 1405.96875
+          },
+          {
+            "left": 949.5,
+            "right": 1095,
+            "top": 1355.96875,
+            "bottom": 1405.96875
+          },
+          {
+            "left": 433,
+            "right": 578.5,
+            "top": 1635.5,
+            "bottom": 1695.5
+          },
+          {
+            "left": 588.5,
+            "right": 734,
+            "top": 1643.5,
+            "bottom": 1687.5
+          },
+          {
+            "left": 433,
+            "right": 578.5,
+            "top": 1705.5,
+            "bottom": 1755.5
+          },
+          {
+            "left": 588.5,
+            "right": 734,
+            "top": 1705.5,
+            "bottom": 1755.5
+          }
+        ]
+      },
+      "focused": {
+        "markerTag": "BUTTON",
+        "ariaLabel": "Zu Data Engineer springen",
+        "markerTitle": "Zu Data Engineer springen",
+        "labelTitle": "Data Engineer"
+      },
+      "labelOverlaps": [],
+      "cardOverlaps": [],
+      "actionOverlaps": [],
+      "fontSizes": [
+        "13px"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "metrics": {
+        "labels": [
+          {
+            "title": "Data Engineer",
+            "text": "Data Engineer",
+            "fontSize": "12px",
+            "width": 118.1,
+            "height": 32,
+            "top": 299.6,
+            "left": 850.9,
+            "right": 969,
+            "bottom": 331.6,
+            "lines": 1
+          },
+          {
+            "title": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "text": "Principal Security Engineer for Identity, Privacy and Cloud Platform Operations",
+            "fontSize": "12px",
+            "width": 245,
+            "height": 42,
+            "top": 365.9,
+            "left": 724,
+            "right": 969,
+            "bottom": 407.9,
+            "lines": 2
+          },
+          {
+            "title": "Product Manager",
+            "text": "Product Manager",
+            "fontSize": "12px",
+            "width": 137,
+            "height": 32,
+            "top": 447.6,
+            "left": 832,
+            "right": 969,
+            "bottom": 479.6,
+            "lines": 1
+          },
+          {
+            "title": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "text": "Senior Platform Reliability Engineer for Cloud Infrastructure and Developer Experience",
+            "fontSize": "12px",
+            "width": 245,
+            "height": 42,
+            "top": 513.9,
+            "left": 724,
+            "right": 969,
+            "bottom": 555.9,
+            "lines": 2
+          },
+          {
+            "title": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "text": "Staff Frontend Engineer for Design Systems, Accessibility and Internationalization",
+            "fontSize": "12px",
+            "width": 245,
+            "height": 42,
+            "top": 590.6,
+            "left": 724,
+            "right": 969,
+            "bottom": 632.6,
+            "lines": 2
+          }
+        ],
+        "cards": [
+          {
+            "left": 412,
+            "right": 860,
+            "top": 818.90625,
+            "bottom": 1095.09375
+          },
+          {
+            "left": 412,
+            "right": 860,
+            "top": 1113.09375,
+            "bottom": 1411.953125
+          },
+          {
+            "left": 412,
+            "right": 860,
+            "top": 1429.953125,
+            "bottom": 1706.140625
+          },
+          {
+            "left": 412,
+            "right": 860,
+            "top": 1724.140625,
+            "bottom": 2023
+          },
+          {
+            "left": 412,
+            "right": 860,
+            "top": 2041,
+            "bottom": 2339.859375
+          }
+        ],
+        "actions": [
+          {
+            "left": 417,
+            "right": 707,
+            "top": 427.6875,
+            "bottom": 469.6875
+          },
+          {
+            "left": 417,
+            "right": 658,
+            "top": 536.90625,
+            "bottom": 576.90625
+          },
+          {
+            "left": 417,
+            "right": 465.484375,
+            "top": 584.90625,
+            "bottom": 624.90625
+          },
+          {
+            "left": 469.484375,
+            "right": 555.9375,
+            "top": 584.90625,
+            "bottom": 624.90625
+          },
+          {
+            "left": 559.9375,
+            "right": 665.625,
+            "top": 584.90625,
+            "bottom": 624.90625
+          },
+          {
+            "left": 487.90625,
+            "right": 586.90625,
+            "top": 632.90625,
+            "bottom": 672.90625
+          },
+          {
+            "left": 417,
+            "right": 472.5,
+            "top": 680.90625,
+            "bottom": 720.90625
+          },
+          {
+            "left": 476.5,
+            "right": 543.875,
+            "top": 680.90625,
+            "bottom": 720.90625
+          },
+          {
+            "left": 484.796875,
+            "right": 616.796875,
+            "top": 743.90625,
+            "bottom": 783.90625
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 966.09375,
+            "bottom": 1026.09375
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 974.09375,
+            "bottom": 1018.09375
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 1036.09375,
+            "bottom": 1076.09375
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 1036.09375,
+            "bottom": 1076.09375
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 1282.953125,
+            "bottom": 1342.953125
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 1290.953125,
+            "bottom": 1334.953125
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 1352.953125,
+            "bottom": 1392.953125
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 1352.953125,
+            "bottom": 1392.953125
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 1577.140625,
+            "bottom": 1637.140625
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 1585.140625,
+            "bottom": 1629.140625
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 1647.140625,
+            "bottom": 1687.140625
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 1647.140625,
+            "bottom": 1687.140625
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 1894,
+            "bottom": 1954
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 1902,
+            "bottom": 1946
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 1964,
+            "bottom": 2004
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 1964,
+            "bottom": 2004
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 2210.859375,
+            "bottom": 2270.859375
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 2218.859375,
+            "bottom": 2262.859375
+          },
+          {
+            "left": 433,
+            "right": 631,
+            "top": 2280.859375,
+            "bottom": 2320.859375
+          },
+          {
+            "left": 641,
+            "right": 839,
+            "top": 2280.859375,
+            "bottom": 2320.859375
+          }
+        ]
+      },
+      "focused": {
+        "markerTag": "BUTTON",
+        "ariaLabel": "Zu Data Engineer springen",
+        "markerTitle": "Zu Data Engineer springen",
+        "labelTitle": "Data Engineer"
+      },
+      "labelOverlaps": [],
+      "cardOverlaps": [],
+      "actionOverlaps": [],
+      "fontSizes": [
+        "12px"
+      ]
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "overflow": false,
+    "labelsVisible": 0
+  }
+}
