@@ -1,0 +1,26 @@
+{
+  "release": "2.7.2",
+  "deployedCommit": "8b63bd4e798332e5379550f56e856b9f9e97ee0a",
+  "deployment": "dpl_3cJ1BAinMGtvZo91ACsw7XXrLZct",
+  "requests": [
+    {
+      "requestId": "j27lf-1796574686631-840008c301b6",
+      "requestedModel": "google/gemma-4-26b-a4b-it:free",
+      "httpStatus": 502,
+      "code": "model_unavailable",
+      "fallbackSucceeded": false,
+      "paidFallbackUsed": false
+    },
+    {
+      "requestId": "8cgdt-1796574689577-0bc3583d6d6b",
+      "requestedModel": "google/gemma-4-31b-it:free",
+      "httpStatus": 200,
+      "translated": true,
+      "paidFallbackUsed": false
+    }
+  ],
+  "runtimeLogsAvailable": false,
+  "descriptionStored": false,
+  "ipStored": false,
+  "secretsStored": false
+}

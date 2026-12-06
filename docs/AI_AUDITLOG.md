@@ -1,7 +1,16 @@
-2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH
-- Typ: PATCH-Kandidat auf 2.7.1; PR #107; keine Production-Veröffentlichung.
-- Befund: Gemma 26B free → HTTP 502/model_unavailable; Gemma 31B free → HTTP 200/DE-Übersetzung. Kein kostenpflichtiger Fallback.
-- Fix: ausgewähltes Modell an Detail-Translation übergeben; einmaliger freier Fallback nur bei model_unavailable; konkrete Modell-/Quota-Fehler; Request-ID-Race-Schutz; Originaltext bleibt.
+2026-12-06 · REL-2026-12-06-2.7.3 — TRANSLATION RESILIENCE PATCH
+- Typ: PATCH-Kandidat auf 2.7.2 `8b63bd4`; PR #108; keine Production-Veröffentlichung in der Vorbereitung.
+- 2.7.2 reconciled: deployed, Acceptance fehlgeschlagen, kein Tag, kein GitHub Release. Gemma 26B free HTTP 502/model_unavailable; Gemma 31B free HTTP 200. Runtime-Logs ohne Datensätze; exakter Upstream-Status nicht behauptet.
+- Root Cause/Architektur: Fallback-Prompt nicht identisch; generischer Provider-Router konnte implizit weitere Provider versuchen; Free-Validierung nicht explizit pro Handler-Versuch; OpenRouter klassifizierte 5xx/unlesbare Antworten als model_unavailable.
+- Fix: vollständiger identischer Injection-Schutz-Prompt; `allowProviderFallback:false`; genau ein Provider-Versuch pro Modell, max. zwei Modellversuche; explizite Free-Validierung je Versuch; Fallback nur bei model_unavailable; Provider-/Quota-/Auth-/Netzwerkfehler ohne Fallback; Budgetzählung je Versuch.
+- Observability: Request-ID, angefragtes/bestätigtes Modell, Provider-Versuche, Fallback-Status, normalisierter Fehlercode, Quota-Status; keine Beschreibung, PII, IP oder Secrets.
+- UI: kostenloses Ersatzmodell sichtbar; Originaltext und explizite Aktion bleiben. Alerts 503, Digest-Pause, Sidebar/Design Freeze und tokenfreie Auth-Signale unverändert.
+- JM-UX-57C: vorhandener `.navbar.scrolled`-State wird wiederverwendet; Sidebar `top` folgt sichtbar/ausgeblendet (90px/16px bei 74px Navbar), Wheel-Grenzen werden nach dem Übergang neu berechnet und geklemmt; echter Chromium-Wheel-Test inkl. Richtungswechsel, Reduced Motion (0s) und Mobile (static, kein Overflow) PASS. Evidenz `docs/reports/assets/JM-UX-57C/57c-navbar-sidebar-sync.json`.
+- QA: Fokus-/HTTP-Integration und Vollsuite 2687/5 PASS; Build/API PASS; unabhängige Review-/Preview-/Production-Gates ausstehend.
+2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH — RECONCILED
+- Typ: PATCH auf 2.7.1; PR #107 gemergt und in Production deployed (`8b63bd4`); **kein Tag, kein GitHub Release**.
+- Befund: Gemma 26B free → HTTP 502/model_unavailable; Gemma 31B free → HTTP 200/DE-Übersetzung. Kein kostenpflichtiger Fallback. Production-Acceptance fehlgeschlagen; keine rückwirkende Erfolgsbehauptung.
+- Fix/Ergebnis: ausgewähltes Modell an Detail-Translation übergeben; freier Fallback-Versuch; konkrete Modell-/Quota-Fehler; Request-ID-Race-Schutz; Originaltext bleibt. Der Live-Fallback führte nicht zu einer erfolgreichen Übersetzung; 2.7.3 korrigiert die Architektur.
 - Sicherheit: Quota, Alerts 503, Digest-Pause, tokenfreie Multi-Tab-Signale und Design Freeze unverändert.
 - QA: Vollsuite 2664/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21; `release:verify` 5/5.
 

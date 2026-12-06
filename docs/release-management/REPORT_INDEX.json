@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1789,
-    "topLevelReports": 656,
+    "reportFilesTotal": 1794,
+    "topLevelReports": 657,
     "nestedReports": 1,
-    "assets": 1132,
+    "assets": 1136,
     "orphanedAssets": 870,
-    "bytes": 285157474
+    "bytes": 285944207
   },
   "reconciliation": {
     "auditlog": {
@@ -76,7 +76,8 @@
         104,
         105,
         106,
-        107
+        107,
+        108
       ]
     },
     "missingReports": [
@@ -321,6 +322,7 @@
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md",
@@ -417,10 +419,10 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 326,
+    "unreferencedCount": 327,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 742,
+      "tokens": 743,
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
@@ -548,6 +550,7 @@
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -555,9 +558,9 @@
     ]
   },
   "linkCheck": {
-    "files": 745,
-    "links": 320,
-    "localLinks": 190,
+    "files": 746,
+    "links": 323,
+    "localLinks": 193,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -12243,19 +12246,37 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
-      "bytes": 1960,
-      "contentHash": "3f550df811689a72",
+      "bytes": 3051,
+      "contentHash": "00a426f6d5211f03",
       "title": "REL-2026-12-06-2.7.2 — Translation Production Repair PATCH",
       "category": "release",
       "classification": "auto",
-      "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance pending.",
+      "status": "** PRODUCTION DEPLOYED — ACCEPTANCE FAILED — NOT TAGGED — NOT RELEASED.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
       "lastCommit": "7931559 2026-12-06",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
-      "assetRefCount": 1,
+      "assetRefCount": 2,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
+      "bytes": 5226,
+      "contentHash": "d02e1b681e526285",
+      "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
+      "category": "release",
+      "classification": "auto",
+      "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance and live translation gate pending.",
+      "firstDate": "2026-12-06",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 3,
       "hasDeployEvidence": true,
       "flags": []
     },
@@ -18675,6 +18696,11 @@
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-UX-50B/production-2.7.2-failure.json",
+      "bytes": 728,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-UX-54A/active-matching-dots-1440.png",
       "bytes": 990896,
       "referenced": true
@@ -18822,6 +18848,21 @@
     {
       "path": "docs/reports/assets/JM-UX-57/57b-sidebar-wheel.mp4",
       "bytes": 843173,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57C/57c-navbar-hidden-1440.png",
+      "bytes": 253942,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57C/57c-navbar-sidebar-sync.json",
+      "bytes": 2790,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57C/57c-navbar-visible-1440.png",
+      "bytes": 522956,
       "referenced": true
     },
     {
