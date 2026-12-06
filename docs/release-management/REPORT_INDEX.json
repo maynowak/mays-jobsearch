@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1142,
     "orphanedAssets": 870,
-    "bytes": 290806579
+    "bytes": 290806618
   },
   "reconciliation": {
     "auditlog": {
@@ -422,7 +422,7 @@
     "unreferencedCount": 327,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 744,
+      "tokens": 745,
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
@@ -12264,8 +12264,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-      "bytes": 6731,
-      "contentHash": "747986e03be033a5",
+      "bytes": 6770,
+      "contentHash": "6c025b2bb37fcee1",
       "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
       "category": "release",
       "classification": "auto",
