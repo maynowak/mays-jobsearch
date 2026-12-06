@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../../api/_lib/ai.mjs", () => ({
   chat: vi.fn(),
+  getFreeModels: vi.fn(),
 }));
 vi.mock("../../api/_lib/ipQuota.mjs", () => ({
   translationQuotaConfig: vi.fn(),
@@ -15,7 +16,7 @@ vi.mock("../../api/_lib/ip.mjs", () => ({
 }));
 
 import handler, { parseTranslation } from "../../api/job-details.mjs";
-import { chat } from "../../api/_lib/ai.mjs";
+import { chat, getFreeModels } from "../../api/_lib/ai.mjs";
 import { translationQuotaConfig, reserveIpQuota, releaseIpQuota } from "../../api/_lib/ipQuota.mjs";
 import { deriveIpScope } from "../../api/_lib/ip.mjs";
 import { HttpError } from "../../api/_lib/filter.mjs";
@@ -59,6 +60,7 @@ const englishJob = {
 describe("JM-JOB-TRANSLATION-01: job translation API", () => {
   beforeEach(() => {
     vi.mocked(chat).mockReset();
+    vi.mocked(getFreeModels).mockResolvedValue([{ id: "google/gemma-4-31b-it:free", name: "Gemma 31B" }]);
     vi.mocked(translationQuotaConfig).mockReturnValue({ enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 });
     vi.mocked(reserveIpQuota).mockResolvedValue({ status: "allowed", receipt: "b".repeat(32) });
     vi.mocked(releaseIpQuota).mockResolvedValue({ status: "allowed" });
@@ -259,6 +261,7 @@ describe("JM-JOB-TRANSLATION-01: job translation API", () => {
 describe("JM-JOB-DETAILS-TRANSLATION-HOTFIX-01: bounded translation parsing", () => {
   beforeEach(() => {
     vi.mocked(chat).mockReset();
+    vi.mocked(getFreeModels).mockResolvedValue([{ id: "google/gemma-4-31b-it:free", name: "Gemma 31B" }]);
     vi.mocked(translationQuotaConfig).mockReturnValue({ enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 });
     vi.mocked(reserveIpQuota).mockResolvedValue({ status: "allowed", receipt: "b".repeat(32) });
     vi.mocked(releaseIpQuota).mockResolvedValue({ status: "allowed" });
@@ -336,6 +339,26 @@ describe("JM-JOB-DETAILS-TRANSLATION-HOTFIX-01: bounded translation parsing", ()
     expect(res.statusCode).toBe(503);
     expect(res.data.code).toBe("quota_unavailable");
     expect(chat).not.toHaveBeenCalled();
+  });
+
+  it("retries once with a different free model when the selected free model is unavailable", async () => {
+    vi.mocked(chat)
+      .mockRejectedValueOnce(new HttpError(502, "model unavailable", "model_unavailable"))
+      .mockResolvedValueOnce(JSON.stringify({ translation: "Freie Fallback-Übersetzung." }));
+    const res = await call({ ...englishJob, model: "google/gemma-4-26b-a4b-it:free" });
+    expect(res.statusCode).toBe(200);
+    expect(res.data.translation).toBe("Freie Fallback-Übersetzung.");
+    expect(chat).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(chat).mock.calls[1][0].model).toBe("google/gemma-4-31b-it:free");
+  });
+
+  it("does not fallback to a paid model when no free alternative exists", async () => {
+    vi.mocked(chat).mockRejectedValueOnce(new HttpError(502, "model unavailable", "model_unavailable"));
+    vi.mocked(getFreeModels).mockResolvedValue([]);
+    const res = await call({ ...englishJob, model: "google/gemma-4-26b-a4b-it:free" });
+    expect(res.statusCode).toBe(502);
+    expect(res.data.code).toBe("model_unavailable");
+    expect(chat).toHaveBeenCalledTimes(1);
   });
 
 });

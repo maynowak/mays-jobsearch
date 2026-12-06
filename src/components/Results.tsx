@@ -15,6 +15,7 @@ interface Props {
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
   analyzingJobSlug?: string | null;
   expandAllSignal?: number;
+  translationModel?: string | null;
 }
 
 type SortMode = "score" | "title" | "title-desc";
@@ -79,6 +80,7 @@ export default function Results({
   onAtsEvaluate,
   analyzingJobSlug,
   expandAllSignal = 0,
+  translationModel = null,
 }: Props) {
   const { t } = useLang();
   const [view, setView] = useState<"list" | "grid">(() => {
@@ -437,6 +439,7 @@ export default function Results({
                 <RemainingCard
                   key={entry.key}
                   job={entry.job}
+                  translationModel={translationModel}
                   onGenerateLetter={onGenerateLetter}
                   onAtsEvaluate={onAtsEvaluate}
                   onOpenDetail={(job) => setDetail({ job })}
@@ -494,6 +497,7 @@ export default function Results({
           job={detail.job}
           match={detail.match}
           rank={detail.rank}
+          translationModel={translationModel}
           onClose={() => setDetail(null)}
           onGenerateLetter={(job, prepare) => {
             setDetail(null);

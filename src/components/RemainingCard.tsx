@@ -38,9 +38,10 @@ interface Props {
   onOpenDetail?: (job: Job) => void;
   highlightTerms?: string[];
   analyzing?: boolean;
+  translationModel?: string | null;
 }
 
-export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
+export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, translationModel: initialTranslationModel = null }: Props) {
   const { t, lang } = useLang();
   const [expanded, setExpanded] = useState(false);
   const [detailJob, setDetailJob] = useState<Job | null>(null);
@@ -49,7 +50,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   const detailPromiseRef = useRef<Promise<Job | null> | null>(null);
   const [translation, setTranslation] = useState<TranslationState>({ status: "idle" });
   const [showTranslation, setShowTranslation] = useState(false);
-  const [translationModel, setTranslationModel] = useState<string | null>(null);
+  const [translationModel, setTranslationModel] = useState<string | null>(initialTranslationModel);
 
   const isAA = (job.source ?? []).includes("arbeitsagentur");
 
