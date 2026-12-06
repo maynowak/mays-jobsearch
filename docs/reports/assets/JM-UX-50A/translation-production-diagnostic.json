@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-06",
+  "project": "mays-job-matcher",
+  "deployment": "dpl_EVpUbap4cWcFM3GVihxrjJCHVYFB",
+  "request": "POST /api/job-details action=translate en->de",
+  "gemma26": {"model":"google/gemma-4-26b-a4b-it:free","httpStatus":502,"code":"model_unavailable","chatCalled":true},
+  "gemma31": {"model":"google/gemma-4-31b-it:free","httpStatus":200,"translated":true,"sourceLanguage":"en","targetLanguage":"de"},
+  "quota": {"enabled":true,"windowSec":600,"windowMax":10,"dailyMax":60,"secretConfigured":true},
+  "credentialsDisclosed": false,
+  "paidFallbackUsed": false
+}

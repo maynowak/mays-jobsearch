@@ -19,13 +19,14 @@ interface Props {
   onGenerateLetter?: (job: Job, prepare: string) => void;
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
   rank?: number | null;
+  translationModel?: string | null;
 }
 
 type TranslationState =
   | { status: "idle" }
   | { status: "loading" }
   | { status: "ready"; text: string }
-  | { status: "error" };
+  | { status: "error"; code?: string };
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -40,7 +41,7 @@ function safeUrl(value: string | undefined): string | null {
   }
 }
 
-export default function JobDetailDialog({ job, match, onClose, onGenerateLetter, onAtsEvaluate, rank }: Props) {
+export default function JobDetailDialog({ job, match, onClose, onGenerateLetter, onAtsEvaluate, rank, translationModel }: Props) {
   const { t, lang } = useLang();
   const dialogRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -96,15 +97,18 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
     translationRequestRef.current = request;
     setTranslation({ status: "loading" });
     try {
-      const result = await translateJobDescription(originalDescription, job.language || "auto", null, lang);
+      const result = await translateJobDescription(originalDescription, job.language || "auto", translationModel, lang);
       if (request !== translationRequestRef.current) return;
       const text = normalizeTranslationForDisplay(result.translation);
       if (!text) throw new Error("unusable translation");
       setTranslation({ status: "ready", text });
       setShowTranslation(true);
-    } catch {
+    } catch (err) {
       if (request !== translationRequestRef.current) return;
-      setTranslation({ status: "error" });
+      const code = err && typeof err === "object" && "code" in err
+        ? String((err as { code?: unknown }).code ?? "")
+        : "";
+      setTranslation({ status: "error", code: code || undefined });
       setShowTranslation(false);
     }
   };
@@ -226,7 +230,13 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
               </div>
             )}
             {translation.status === "error" && (
-              <p className="job-detail__missing" role="status">{t("results.translation.error")}</p>
+              <p className="job-detail__missing" role="status">
+                {translation.code === "model_unavailable" || translation.code === "model_not_free" || translation.code === "model_invalid"
+                  ? t("results.translation.modelUnavailable")
+                  : translation.code === "free_quota_exceeded"
+                    ? t("results.translation.freeQuotaExceeded")
+                    : t("results.translation.error")}
+              </p>
             )}
             {visibleDescription.trim() ? (
               <div className="job-detail__description">

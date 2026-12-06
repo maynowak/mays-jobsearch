@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1787,
-    "topLevelReports": 655,
+    "reportFilesTotal": 1789,
+    "topLevelReports": 656,
     "nestedReports": 1,
-    "assets": 1131,
+    "assets": 1132,
     "orphanedAssets": 870,
-    "bytes": 285154929
+    "bytes": 285157474
   },
   "reconciliation": {
     "auditlog": {
@@ -75,7 +75,8 @@
         103,
         104,
         105,
-        106
+        106,
+        107
       ]
     },
     "missingReports": [
@@ -319,6 +320,7 @@
       "docs/reports/REGISTRATION-UI-01-EXECUTION_LOG.md",
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md",
@@ -415,7 +417,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 325,
+    "unreferencedCount": 326,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 742,
@@ -545,6 +547,7 @@
       "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -552,7 +555,7 @@
     ]
   },
   "linkCheck": {
-    "files": 744,
+    "files": 745,
     "links": 320,
     "localLinks": 190,
     "broken": [
@@ -12239,6 +12242,24 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
+      "bytes": 1960,
+      "contentHash": "3f550df811689a72",
+      "title": "REL-2026-12-06-2.7.2 — Translation Production Repair PATCH",
+      "category": "release",
+      "classification": "auto",
+      "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance pending.",
+      "firstDate": "2026-12-06",
+      "era": "auditlog-era",
+      "lastCommit": "7931559 2026-12-06",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 1,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "bytes": 5990,
       "contentHash": "9f8bb7dd10ce934f",
@@ -18647,6 +18668,11 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-50A/translation-production-diagnostic.json",
+      "bytes": 585,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-54A/active-matching-dots-1440.png",

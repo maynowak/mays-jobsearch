@@ -1,3 +1,10 @@
+2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH
+- Typ: PATCH-Kandidat auf 2.7.1; PR #107; keine Production-Veröffentlichung.
+- Befund: Gemma 26B free → HTTP 502/model_unavailable; Gemma 31B free → HTTP 200/DE-Übersetzung. Kein kostenpflichtiger Fallback.
+- Fix: ausgewähltes Modell an Detail-Translation übergeben; einmaliger freier Fallback nur bei model_unavailable; konkrete Modell-/Quota-Fehler; Request-ID-Race-Schutz; Originaltext bleibt.
+- Sicherheit: Quota, Alerts 503, Digest-Pause, tokenfreie Multi-Tab-Signale und Design Freeze unverändert.
+- QA: Vollsuite 2664/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21; `release:verify` 5/5.
+
 2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH
 - Typ: PATCH-Kandidat auf 2.7.0; PR #106; keine Production-Veröffentlichung.
 - JM-UX-57B: initial volle natürliche Höhe ohne max-height/overflow; bei Ergebnislisten Tall Sticky Sidebar, Wheel über Sidebar transformiert das gesamte Menü, Wheel über Results scrollt die Hauptseite; Richtungswechsel, oberes/unteres Ende und Mobile natural flow verifiziert.
