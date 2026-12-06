@@ -1,6 +1,6 @@
 2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH
 - Typ: PATCH-Kandidat auf 2.7.0; PR #106; keine Production-Veröffentlichung.
-- Korrektur: initiale Sidebar natürlich ohne max-height; bei Ergebnislisten sticky und viewportgebunden scrollbar; Wheel über Sidebar scrollt Sidebar, Wheel über Results scrollt Hauptseite; Mobile natural flow.
+- JM-UX-57B: initial volle natürliche Höhe ohne max-height/overflow; bei Ergebnislisten Tall Sticky Sidebar, Wheel über Sidebar transformiert das gesamte Menü, Wheel über Results scrollt die Hauptseite; Richtungswechsel, oberes/unteres Ende und Mobile natural flow verifiziert.
 - Evidenz: echte Playwright-Wheel-Assertions 1440×700, drei Screenshots, Mobile 390. Visuelle Owner-Abnahme PENDING.
 - Security: Alerts 503, Digest pausiert, tokenfreie Multi-Tab-Signale unverändert; keine API-/Auth-/Design-Änderung.
 - Status: PATCH CANDIDATE — OWNER VISUAL ACCEPTANCE REQUIRED.
