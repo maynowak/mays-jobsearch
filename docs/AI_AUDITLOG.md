@@ -1,3 +1,10 @@
+2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH
+- Typ: PATCH-Kandidat auf 2.7.0; PR #106; keine Production-Veröffentlichung.
+- Korrektur: initiale Sidebar natürlich ohne max-height; bei Ergebnislisten sticky und viewportgebunden scrollbar; Wheel über Sidebar scrollt Sidebar, Wheel über Results scrollt Hauptseite; Mobile natural flow.
+- Evidenz: echte Playwright-Wheel-Assertions 1440×700, drei Screenshots, Mobile 390. Visuelle Owner-Abnahme PENDING.
+- Security: Alerts 503, Digest pausiert, tokenfreie Multi-Tab-Signale unverändert; keine API-/Auth-/Design-Änderung.
+- Status: PATCH CANDIDATE — OWNER VISUAL ACCEPTANCE REQUIRED.
+
 2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0
 - Typ: MINOR-Kandidat auf Basis 2.6.0 `3c468e4`; Draft PR #105; keine Production-Veröffentlichung.
 - Tickets JM-UX-46/47/48/50/51/52/55/56/57: Kartenkontrast/-metadaten, Detailkopf, explizite DE↔EN-Übersetzung mit Race-Schutz, kompakte Interviewvorbereitung, Matching-/Interview-Sprachausgabe (ATS offen), Alpha-Sortierung/-Filter und Sidebar-Scroll.
