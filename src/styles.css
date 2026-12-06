@@ -258,7 +258,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .navbar,
-  .back-to-top {
+  .back-to-top,
+  .search-sidebar--scrollable {
     transition: none;
   }
 }
@@ -19156,7 +19157,12 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
     max-height: none;
     overflow: visible;
     will-change: transform;
-    transition: transform 80ms linear;
+    transition: top 220ms ease, transform 80ms linear;
+  }
+  /* JM-UX-57C: reuse the existing navbar.scrolled state. The menu follows the
+     navbar into the freed viewport area while retaining a small design gap. */
+  .search-sidebar--scrollable[data-navbar-hidden="true"] {
+    top: 16px;
   }
 }
 @media (max-width: 899px) {
@@ -19167,6 +19173,12 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
     overflow: visible;
     transform: none !important;
     transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* JM-UX-57C: this rule must follow the desktop sidebar transition. */
+  .search-sidebar--scrollable {
+    transition: none !important;
   }
 }
 

@@ -2889,20 +2889,42 @@ const isSearch = window.location.pathname === "/search";
     if (!hasResults) return;
     const element = document.querySelector<HTMLElement>(".search-sidebar--scrollable");
     if (!element) return;
+    const navbar = document.querySelector<HTMLElement>("header.navbar");
     let offset = 0;
 
     const apply = () => {
       element.style.transform = offset ? `translateY(${-offset}px)` : "";
     };
 
-    const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || window.matchMedia("(max-width: 899px)").matches) return;
+    const maxOffset = () => {
       const rect = element.getBoundingClientRect();
       // rect.top moves with our transform; reconstruct the untransformed base
       // position so the limit remains correct at both menu ends.
       const baseTop = rect.top + offset;
       const available = window.innerHeight - baseTop - 16;
-      const max = Math.max(0, rect.height - available);
+      return Math.max(0, rect.height - available);
+    };
+
+    const clampOffset = () => {
+      const max = maxOffset();
+      if (offset > max) {
+        offset = max;
+        apply();
+      }
+    };
+
+    const syncNavbarState = () => {
+      const hidden = Boolean(navbar?.classList.contains("scrolled"));
+      element.dataset.navbarHidden = hidden ? "true" : "false";
+      // The CSS top transition changes the available viewport space. Recompute
+      // after the browser has applied the class/top change, then clamp without
+      // creating a second independent scroll container.
+      window.requestAnimationFrame(() => window.requestAnimationFrame(clampOffset));
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || window.matchMedia("(max-width: 899px)").matches) return;
+      const max = maxOffset();
       if (max <= 0) return;
       const next = Math.max(0, Math.min(max, offset + event.deltaY));
       if (next === offset) return; // let natural page scrolling take over at a boundary
@@ -2911,9 +2933,27 @@ const isSearch = window.location.pathname === "/search";
       apply();
     };
 
+    const onResize = () => {
+      clampOffset();
+    };
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (event.propertyName === "top") clampOffset();
+    };
+
+    const observer = typeof MutationObserver === "undefined"
+      ? null
+      : new MutationObserver(syncNavbarState);
+    syncNavbarState();
     element.addEventListener("wheel", onWheel, { passive: false });
+    element.addEventListener("transitionend", onTransitionEnd);
+    window.addEventListener("resize", onResize, { passive: true });
+    observer?.observe(navbar ?? element, { attributes: true, attributeFilter: ["class"] });
     return () => {
       element.removeEventListener("wheel", onWheel);
+      element.removeEventListener("transitionend", onTransitionEnd);
+      window.removeEventListener("resize", onResize);
+      observer?.disconnect();
+      delete element.dataset.navbarHidden;
       element.style.transform = "";
     };
   }, [hasResults]);
