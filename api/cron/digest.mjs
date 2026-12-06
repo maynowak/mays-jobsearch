@@ -1,18 +1,71 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { HttpError } from "../_lib/filter.mjs";
 import { fetchFilteredJobs } from "../_lib/sources/arbeitnow.mjs";
 import { listSubscriptions } from "../_lib/alerts.mjs";
+import { acquireSingleFlight, releaseSingleFlight, singleFlightKey } from "../_lib/lock.mjs";
+import { cacheSetNx } from "../_lib/cache.mjs";
 
 const MAX_PER_DIGEST = 6;
+const ALLOWED_METHODS = new Set(["GET", "POST"]);
+const LOCK_KEY = singleFlightKey("cron-digest", { scope: "daily" });
+const LOCK_TTL_MS = 90_000;
+const RECIPIENT_TTL_MS = 30 * 60 * 60 * 1000;
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function safeHttpUrl(raw) {
+  try {
+    const url = new URL(String(raw ?? ""));
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return escapeHtml(url.href);
+  } catch {
+    return "";
+  }
+}
+
+function safeSubjectPart(value) {
+  return String(value ?? "").replace(/[\r\n]+/g, " ").trim();
+}
+
+function recipientDayKey(email) {
+  const day = new Date().toISOString().slice(0, 10);
+  const digest = createHash("sha256").update(String(email).toLowerCase()).digest("hex");
+  return `mj-cron-digest:sent:${day}:${digest}`;
+}
+
+function digestSecret() {
+  return process.env.CRON_SECRET || "";
+}
+
+function bearerToken(req) {
+  const header = String((req.headers && req.headers.authorization) || "");
+  return header.startsWith("Bearer ") ? header.slice(7) : "";
+}
+
+function safeEqual(a, b) {
+  // Hash first so the comparison is constant-time and does not branch on length.
+  const left = createHash("sha256").update(a).digest();
+  const right = createHash("sha256").update(b).digest();
+  return timingSafeEqual(left, right);
+}
+
+function isAuthorized(req, secret) {
+  // x-vercel-cron is not a trust boundary: it can be supplied by callers.
+  return safeEqual(bearerToken(req), secret);
+}
 
 function sendEmail({ to, subject, html }) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.DIGEST_FROM;
   if (!apiKey || !from) {
-    throw new HttpError(
-      500,
-      "Email isn't configured yet. Add RESEND_API_KEY and DIGEST_FROM on Vercel to send digests.",
-      "missing_config"
-    );
+    throw new HttpError(503, "Email is not configured.", "missing_config");
   }
 
   return fetch("https://api.resend.com/emails", {
@@ -23,63 +76,77 @@ function sendEmail({ to, subject, html }) {
     },
     body: JSON.stringify({ from, to, subject, html }),
   }).then(async (res) => {
-    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new HttpError(502, `Email provider error: ${data.message || `HTTP ${res.status}`}.`, "upstream");
+      // Never surface provider payloads: they can contain recipient data.
+      throw new HttpError(502, "Email provider is unavailable.", "upstream");
     }
-    return data;
+    return res.json().catch(() => ({}));
   });
 }
 
 function buildDigestHtml(sub, jobs) {
   const rows = jobs
     .slice(0, MAX_PER_DIGEST)
-    .map(
-      (job) => `
+    .map((job) => {
+      const title = escapeHtml(job.title);
+      const url = safeHttpUrl(job.url);
+      const titleMarkup = url
+        ? `<a href="${url}" style="font-size:16px;font-weight:700;color:#4f46e5;text-decoration:none;">${title}</a>`
+        : `<strong style="font-size:16px;">${title}</strong>`;
+      return `
         <li style="margin-bottom:18px;list-style:none;border-bottom:1px solid #e2e8f0;padding-bottom:14px;">
-          <a href="${job.url}" style="font-size:16px;font-weight:700;color:#4f46e5;text-decoration:none;">${job.title}</a>
-          <div style="color:#64748b;font-size:14px;margin:2px 0 6px;">${job.company_name} &middot; ${(job.location || []).join(", ") || (job.remote ? "Remote" : "Not stated")}</div>
-          <div style="color:#334155;font-size:13px;">${(job.tags || []).slice(0, 8).join(", ")}</div>
-        </li>`
-    )
+          ${titleMarkup}
+          <div style="color:#64748b;font-size:14px;margin:2px 0 6px;">${escapeHtml(job.company_name)} &middot; ${escapeHtml((job.location || []).join(", ") || (job.remote ? "Remote" : "Not stated"))}</div>
+          <div style="color:#334155;font-size:13px;">${escapeHtml((job.tags || []).slice(0, 8).join(", "))}</div>
+        </li>`;
+    })
     .join("");
 
-  const city = sub.city ? ` in ${sub.city}` : "";
-  const search = [sub.targetRole, sub.skills].filter(Boolean).join(" · ");
+  const city = sub.city ? ` in ${escapeHtml(sub.city)}` : "";
+  const search = escapeHtml([sub.targetRole, sub.skills].filter(Boolean).join(" · "));
 
   return `
     <div style="font-family:system-ui,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;">
       <h2 style="margin:0 0 4px;">Your daily job matches 📌</h2>
-      <p style="color:#64748b;margin:0 0 20px;">Search: <strong>${search}</strong>${city} — ${jobs.length} new-ish matches today.</p>
+      <p style="color:#64748b;margin:0 0 20px;">Search: <strong>${search || "—"}</strong>${city} — ${jobs.length} new-ish matches today.</p>
       <ul style="margin:0;padding:0;">${rows}</ul>
       <p style="color:#64748b;font-size:12px;margin-top:24px;">Generated by My Job Matcher · Jobs from <a href="https://www.arbeitnow.com" style="color:#4f46e5;">Arbeitnow</a>. To stop alerts, reply or manage in the app.</p>
     </div>`;
 }
 
-function isAuthorized(req) {
-  const cronSecret = process.env.CRON_SECRET;
-  if (req.headers["x-vercel-cron"]) return true;
-  if (cronSecret) {
-    const auth = req.headers.authorization || "";
-    return auth === `Bearer ${cronSecret}`;
-  }
-  return true;
-}
-
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "This endpoint accepts POST requests only.", code: "method" });
+  if (!ALLOWED_METHODS.has(req.method)) {
+    return res.status(405).json({ error: "Method not allowed.", code: "method" });
   }
 
-  if (!isAuthorized(req)) {
+  const secret = digestSecret();
+  if (!secret) {
+    // Fail closed: a missing secret must never authorize a digest run.
+    return res.status(503).json({ error: "Cron is not configured.", code: "missing_config" });
+  }
+  if (!isAuthorized(req, secret)) {
     return res.status(401).json({ error: "Unauthorized.", code: "unauthorized" });
   }
 
+  // JM-SEC-ALERTS-CONTAINMENT-01: do not resume digest delivery while alerts
+  // containment is active. A later verified architecture must set the flag.
+  if (process.env.ALERTS_DIGEST_ENABLED !== "true") {
+    return res.status(200).json({ ok: true, paused: true, checked: 0, sent: 0, skipped: 0, errors: 0 });
+  }
+
+  const lock = await acquireSingleFlight(LOCK_KEY, LOCK_TTL_MS);
+  if (lock.status === "busy") {
+    return res.status(409).json({ error: "Digest is already running.", code: "busy" });
+  }
+  if (lock.status === "unavailable") {
+    return res.status(503).json({ error: "Digest lock is unavailable.", code: "unavailable" });
+  }
+
   try {
-    const subs = await listSubscriptions();
-    const summary = { checked: subs.length, sent: 0, skipped: 0, errors: [] };
+    const subs = (await listSubscriptions()).filter((sub) => sub.verified === true);
+    const summary = { checked: subs.length, sent: 0, skipped: 0, errors: 0 };
 
     for (const sub of subs) {
       try {
@@ -88,26 +155,30 @@ export default async function handler(req, res) {
           summary.skipped += 1;
           continue;
         }
+        // Claim before the provider call. A failed send keeps the claim: this
+        // is at-most-once per recipient/day, not an exactly-once guarantee.
+        const claimed = await cacheSetNx(recipientDayKey(sub.email), "1", RECIPIENT_TTL_MS);
+        if (claimed !== "OK") {
+          summary.skipped += 1;
+          continue;
+        }
         await sendEmail({
           to: sub.email,
-          subject: `My Job Matcher: ${jobs.length} neue Matches${sub.city ? ` in ${sub.city}` : ""}`,
+          subject: safeSubjectPart(`My Job Matcher: ${jobs.length} neue Matches${sub.city ? ` in ${sub.city}` : ""}`),
           html: buildDigestHtml(sub, jobs),
         });
         summary.sent += 1;
-      } catch (err) {
-        summary.errors.push({ email: sub.email, message: err.message });
+      } catch {
+        // Do not log subscriber data or provider details.
+        summary.errors += 1;
       }
     }
 
     return res.status(200).json({ ok: true, ...summary });
-  } catch (err) {
-    if (err instanceof HttpError) {
-      return res.status(err.status).json({ error: err.message, code: err.code });
-    }
-    console.error("[/api/cron/digest] unexpected:", err);
-    return res.status(500).json({
-      error: "Something went wrong on our end. Please try again in a moment.",
-      code: "internal",
-    });
+  } catch {
+    // Keep the endpoint response generic and data-sparse.
+    return res.status(500).json({ error: "Digest processing failed.", code: "internal" });
+  } finally {
+    await releaseSingleFlight(LOCK_KEY, lock.token);
   }
 }

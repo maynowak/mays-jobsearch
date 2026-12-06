@@ -18,10 +18,22 @@ function readBody(req) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function containmentResponse(res) {
+  return res.status(503).json({
+    error: "Job alerts are temporarily unavailable. Please try again later.",
+    code: "alerts_unavailable",
+  });
+}
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
+
+  // JM-SEC-ALERTS-CONTAINMENT-01: enforce containment unconditionally. No
+  // environment flag can re-enable the legacy unauthenticated mutation API;
+  // a later reviewed secure implementation must replace this handler.
+  return containmentResponse(res);
 
   try {
     if (req.method === "POST") {

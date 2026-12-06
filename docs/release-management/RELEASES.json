@@ -3,7 +3,7 @@
   "releases": [
     {
       "releaseId": "rel-2026-12-03",
-      "title": "May\u2019s Job Matcher 2.3.0",
+      "title": "May’s Job Matcher 2.3.0",
       "date": "2026-12-03",
       "baseVersion": "2.2.0",
       "version": "2.3.0",
@@ -24,12 +24,12 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-03 \u00b7 REL-2026-12-03 \u2014 RELEASE CANDIDATE 2.3.0 (G01/G02/G03)"
+        "auditlog": "2026-12-03 · REL-2026-12-03 — RELEASE CANDIDATE 2.3.0 (G01/G02/G03)"
       }
     },
     {
       "releaseId": "rel-2026-12-03-2.4.0",
-      "title": "May\u2019s Job Matcher 2.4.0",
+      "title": "May’s Job Matcher 2.4.0",
       "date": "2026-12-04",
       "baseVersion": "2.3.0",
       "version": "2.4.0",
@@ -45,12 +45,12 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-03 \u00b7 REL-2026-12-03-2.4.0 \u2014 RELEASE CANDIDATE 2.4.0 (MINOR)"
+        "auditlog": "2026-12-03 · REL-2026-12-03-2.4.0 — RELEASE CANDIDATE 2.4.0 (MINOR)"
       }
     },
     {
       "releaseId": "rel-2026-12-04-2.5.0",
-      "title": "May\u2019s Job Matcher 2.5.0",
+      "title": "May’s Job Matcher 2.5.0",
       "date": "2026-12-04",
       "baseVersion": "2.4.0",
       "version": "2.5.0",
@@ -66,8 +66,30 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-04 \u00b7 REL-2026-12-04-2.5.0 \u2014 RELEASE CANDIDATE 2.5.0 (MINOR)"
+        "auditlog": "2026-12-04 · REL-2026-12-04-2.5.0 — RELEASE CANDIDATE 2.5.0 (MINOR)"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-05-2.5.1",
+      "title": "May’s Job Matcher 2.5.1 Security PATCH",
+      "date": "2026-12-05",
+      "baseVersion": "2.5.0",
+      "version": "2.5.1",
+      "impact": "PATCH",
+      "sourceCommit": "a444b07c6e3b68c8098205a131ae3fc1545a9019",
+      "prs": [
+        {
+          "pr": 104,
+          "impact": "PATCH",
+          "note": "Cron digest security harden; security gate blocked by adjacent /api/alerts HIGH."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
+        "auditlog": "2026-12-05 · REL-2026-12-05-2.5.1 — SECURITY PATCH CANDIDATE 2.5.1"
+      },
+      "note": "Owner-approved one-time security-containment PATCH exception; alerts API 503; digest paused; no 2.5.0 rollback."
     }
   ]
 }
