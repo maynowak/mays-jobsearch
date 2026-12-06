@@ -159,3 +159,21 @@ Historical model identifiers were not inferred from roles. Where a model could n
 - No description, personal data, IP address or secret is included in this report.
 - Live Cognito acceptance remains **PENDING**.
 - The 2.7.3 translation acceptance remains **PENDING_PROVIDER_AVAILABILITY**; no success is claimed.
+
+## 8. QSI 2.8.0 reconciliation update
+
+This section updates the backlog after the QSI implementation branch; it does not remove historical entries.
+
+| ID | QSI status | Evidence / remaining |
+|---|---|---|
+| SEC-LEGACY-API | PARTIAL | ATS/match/detail bounds, injection containment, provider timeout/free-price checks fixed; per-IP AI quota and count-on-failure remain P1/P2 |
+| UX-52-ATS | DONE (local) / PENDING live AI | DE/EN ATS formulation, no regeneration, explicit consent UI; live model PENDING_PROVIDER_AVAILABILITY |
+| ACC-COGNITO | PENDING | Chromium multi-tab 21/21; Firefox PASS; live authenticated acceptance still requires an authorized identity |
+| REL-273 | OPEN/PENDING_PROVIDER_AVAILABILITY | 2.7.3 remains deployed at `a3e9609`, untagged/unreleased; 2.8.0 candidate is separate |
+| REL-272 | PARTIAL | deployed-unaccepted, no tag/release; historical failure retained |
+| SEC-ALERTS | BLOCKED | alerts 503/digest paused; no re-enable in QSI |
+| PRIV-ERASURE-EXPORT | BLOCKED external | RIS erasure/export remains outside jobsearch mandate |
+| AI-QUALITY | DONE (contract/dataset) / live PENDING | synthetic 10/12 dataset, target/description evidence, clamp/dedupe; no live model claim |
+| QSI-RELEASE | CANDIDATE | 2.8.0 MINOR Draft PR #109; no merge/tag/deploy |
+
+2.8.0 scope is additive/backward-compatible; 2.7.2 and 2.7.3 release states are unchanged.
