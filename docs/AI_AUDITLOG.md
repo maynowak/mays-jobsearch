@@ -1,3 +1,10 @@
+2026-12-06 · JM-RELEASE-2.6.0-MASTER-COMPLETION-01 — SECURITY RECONCILIATION
+- Typ: Kontrollierter Merge des veröffentlichten 2.5.1 (824e03f, Tag v2.5.1) in PR #103; 2.6.0 bleibt MINOR; keine Force-Pushes.
+- Integriert: fail-closed Cron-Auth/GET-POST, Single-Flight, täglicher Empfänger-Claim, unbedingte Alerts-Containment, Digest-Pause und tokenfreie Multi-Tab-Epoch. 2.6.0-UX/Design-Freeze unverändert.
+- Release-Metadaten: 2.6-Ledger baseVersion 2.5.1; Security-Containment-Ausnahme historisch in 2.5.1 dokumentiert; Report-Index regeneriert.
+- Offen: Live-Cognito/Multi-Tab-Acceptance PENDING; Full-Alerts-Architektur separat.
+- Finale QA: Vollsuite 2644/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 PASS; `release:verify` 5/5. Alerts-API 503 und Digest-Pause bleiben aktiv.
+
 2026-12-05 · JM-UX-54B — UPPER STATUS ACTIVITY INDICATOR ORCHESTRA
 - Typ: Bounded UX-Korrektur im unveröffentlichten 2.6.0-MINOR-Kandidaten; keine Versionsänderung; PR #103 bleibt Draft; kein Merge/Tag/Deploy.
 - Zielposition: ActivityDots unmittelbar hinter dem oberen sichtbaren Status; Core-Status bei erster Suche/Re-Search, Flow-Step bei KI-Bewertung. `#find-btn` enthält nur den ursprünglichen Spinner; Summary/Core duplizieren keine Dots.
