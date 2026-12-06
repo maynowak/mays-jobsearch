@@ -3,33 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-<<<<<<< HEAD
-    "reportFilesTotal": 1769,
-    "topLevelReports": 652,
-=======
-    "reportFilesTotal": 1717,
-    "topLevelReports": 649,
->>>>>>> origin/main
+    "reportFilesTotal": 1770,
+    "topLevelReports": 653,
     "nestedReports": 1,
     "assets": 1116,
     "orphanedAssets": 870,
-<<<<<<< HEAD
-    "bytes": 273866106
-=======
-    "bytes": 231106306
->>>>>>> origin/main
+    "bytes": 273870299
   },
   "reconciliation": {
     "auditlog": {
       "entries": 288,
       "firstEntry": "2026-10-23",
-<<<<<<< HEAD
       "lastEntry": "2026-12-05",
-      "reportRefs": 331,
-=======
-      "lastEntry": "2026-12-04",
-      "reportRefs": 328,
->>>>>>> origin/main
+      "reportRefs": 332,
       "prs": [
         1,
         2,
@@ -86,11 +72,8 @@
         95,
         96,
         102,
-<<<<<<< HEAD
-        103
-=======
+        103,
         104
->>>>>>> origin/main
       ]
     },
     "missingReports": [
@@ -431,7 +414,7 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 740,
+      "tokens": 741,
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
@@ -554,11 +537,8 @@
       "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
       "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-<<<<<<< HEAD
       "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-=======
       "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
->>>>>>> origin/main
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -566,15 +546,9 @@
     ]
   },
   "linkCheck": {
-<<<<<<< HEAD
-    "files": 741,
+    "files": 742,
     "links": 320,
     "localLinks": 190,
-=======
-    "files": 738,
-    "links": 292,
-    "localLinks": 163,
->>>>>>> origin/main
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -12176,20 +12150,19 @@
       "flags": []
     },
     {
-<<<<<<< HEAD
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 10936,
-      "contentHash": "f7874a6a391bdce1",
+      "bytes": 10966,
+      "contentHash": "2dfcd1ab3e782015",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
-      "status": "** FINE-TUNED RELEASE PR VERIFIED — Draft PR #103; owner acceptance pending. Not merged, not tagged, not deployed.",
+      "status": "** VERSION 2.6.0 FINAL RELEASE CANDIDATE — PR #103; one owner release decision pending. Not merged/tagged/deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "fb050f4 2026-12-05",
+      "lastCommit": "0cdbdf1 2026-12-06",
       "prs": [
         103,
-        102
+        104
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -12197,10 +12170,9 @@
       ],
       "assetRefCount": 10,
       "hasDeployEvidence": false,
-      "flags": [
-        "self-declared-superseded-or-historical"
-      ]
-=======
+      "flags": []
+    },
+    {
       "path": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
       "bytes": 4163,
       "contentHash": "33cbad1c155ea157",
@@ -12221,7 +12193,6 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
->>>>>>> origin/main
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
