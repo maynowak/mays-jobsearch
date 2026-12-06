@@ -542,7 +542,8 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
     expect(translateJobDescription).toHaveBeenLastCalledWith(
       expect.any(String),
       "en",
-      "model-two"
+      "model-two",
+      "de"
     );
   });
 

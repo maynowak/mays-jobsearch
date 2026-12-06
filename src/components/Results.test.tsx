@@ -356,4 +356,24 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     expect(onGenerateLetter).toHaveBeenCalledTimes(1);
     expect(onGenerateLetter).toHaveBeenCalledWith(jobs[0], "");
   });
+  it("JM-UX-55/56: alphabetical range and A-Z/Z-A use a decoration-insensitive key", () => {
+    const jobs = makeJobs(0);
+    const titles = ["(Zebra) Engineer", "Alpha Engineer", "• Beta Engineer", ".NET Developer"];
+    const custom = titles.map((title, index) => ({ ...jobs[0], slug: `alpha-${index}`, title }));
+    renderResults([], custom);
+    const range = screen.getByLabelText("Alphabetischer Bereich");
+    fireEvent.change(range, { target: { value: "A" } });
+    expect(document.querySelectorAll(".remaining-card").length).toBe(1);
+    expect(screen.getByText("Alpha Engineer")).toBeInTheDocument();
+    fireEvent.change(range, { target: { value: "F–Z" } });
+    expect(document.querySelectorAll(".remaining-card").length).toBe(2);
+    fireEvent.change(range, { target: { value: "abc" } });
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    fireEvent.change(range, { target: { value: "" } });
+    fireEvent.change(screen.getByLabelText("Sortieren"), { target: { value: "title-desc" } });
+    const cardTitles = Array.from(document.querySelectorAll(".remaining-card h4")).map((node) => node.textContent);
+    expect(cardTitles[0]).toContain("Zebra");
+    expect(cardTitles.at(-1)).toContain("Alpha");
+  });
+
 });

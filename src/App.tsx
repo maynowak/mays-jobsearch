@@ -841,7 +841,7 @@ const isSearch = window.location.pathname === "/search";
         availableModels: models.map((m) => m.id),
         recommendedModel,
         request: (m, attempt) =>
-          fetchMatches(nextDataset.profile, nextDataset.jobs, m, attempt),
+          fetchMatches(nextDataset.profile, nextDataset.jobs, m, attempt, lang),
       });
 
       if (sessionEpochRef.current !== requestEpoch) return;

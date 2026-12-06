@@ -239,14 +239,15 @@ export async function fetchMatches(
   profile: Profile,
   jobs: Job[],
   model?: string | null,
-  attempt?: number
+  attempt?: number,
+  language?: string
 ): Promise<MatchResponse> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (attempt && attempt > 1) headers["x-mj-attempt"] = String(attempt);
   return apiFetch<MatchResponse>("/api/match", {
     method: "POST",
     headers,
-    body: JSON.stringify({ ...profile, jobs, ...(model ? { model } : {}) }),
+    body: JSON.stringify({ ...profile, jobs, ...(model ? { model } : {}), ...(language ? { language } : {}) }),
   });
 }
 
@@ -266,14 +267,15 @@ export async function fetchJobDetails(
 export interface JobTranslationResponse {
   translation: string;
   sourceLanguage: "de" | "en";
-  targetLanguage: "de";
+  targetLanguage: "de" | "en";
   translated: boolean;
 }
 
 export async function translateJobDescription(
   description: string,
   sourceLanguage?: string,
-  model?: string | null
+  model?: string | null,
+  targetLanguage: "de" | "en" = "de"
 ): Promise<JobTranslationResponse> {
   return apiFetch<JobTranslationResponse>("/api/job-details", {
     method: "POST",
@@ -282,7 +284,7 @@ export async function translateJobDescription(
       action: "translate",
       description,
       sourceLanguage: sourceLanguage || "auto",
-      targetLanguage: "de",
+      targetLanguage,
       consent: true,
       ...(model ? { model } : {}),
     }),
