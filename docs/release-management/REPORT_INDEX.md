@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1783 |
+| Report files (docs/reports, recursive) | 1787 |
 | Top-level reports (classified) | 655 |
 | Nested reports | 1 |
-| Assets | 1127 |
+| Assets | 1131 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 280974869 |
+| Bytes | 285154929 |
 
 ## Classification by category
 

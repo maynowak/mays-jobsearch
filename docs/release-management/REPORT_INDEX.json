@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1783,
+    "reportFilesTotal": 1787,
     "topLevelReports": 655,
     "nestedReports": 1,
-    "assets": 1127,
+    "assets": 1131,
     "orphanedAssets": 870,
-    "bytes": 280974869
+    "bytes": 285154929
   },
   "reconciliation": {
     "auditlog": {
@@ -12222,19 +12222,19 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
-      "bytes": 2286,
-      "contentHash": "6162e931fb633076",
-      "title": "REL-2026-12-06-2.7.1 — JM-UX-57 Sidebar PATCH",
+      "bytes": 2736,
+      "contentHash": "683f201545b20ce2",
+      "title": "REL-2026-12-06-2.7.1 — JM-UX-57B Tall Sticky Sidebar PATCH",
       "category": "release",
       "classification": "auto",
-      "status": "** PATCH CANDIDATE — Browser interaction corrected; visual owner acceptance pending.",
+      "status": "** PATCH CANDIDATE — Tall Sticky Sidebar corrected; visual owner acceptance pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "f61f5f6 2026-12-06",
+      "lastCommit": "b311619 2026-12-06",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
-      "assetRefCount": 4,
+      "assetRefCount": 8,
       "hasDeployEvidence": true,
       "flags": []
     },
@@ -18759,23 +18759,43 @@
       "referenced": true
     },
     {
-      "path": "docs/reports/assets/JM-UX-57/initial-natural-sidebar-1440x700.png",
-      "bytes": 906648,
+      "path": "docs/reports/assets/JM-UX-57/57b-initial-full-menu-1440.png",
+      "bytes": 1516818,
       "referenced": true
     },
     {
-      "path": "docs/reports/assets/JM-UX-57/mobile-natural-sidebar-390.png",
+      "path": "docs/reports/assets/JM-UX-57/57b-mobile-natural-390.png",
       "bytes": 287301,
       "referenced": true
     },
     {
-      "path": "docs/reports/assets/JM-UX-57/results-sticky-scroll-1440x700.png",
-      "bytes": 670524,
+      "path": "docs/reports/assets/JM-UX-57/57b-results-direction-reverse-1440.png",
+      "bytes": 858656,
       "referenced": true
     },
     {
-      "path": "docs/reports/assets/JM-UX-57/sidebar-wheel-assertions.json",
-      "bytes": 799,
+      "path": "docs/reports/assets/JM-UX-57/57b-results-lower-end-1440.png",
+      "bytes": 893704,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-results-main-scroll-independent-1440.png",
+      "bytes": 785262,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-results-upper-end-1440.png",
+      "bytes": 858901,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-sidebar-wheel-assertions.json",
+      "bytes": 1067,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-sidebar-wheel.mp4",
+      "bytes": 843173,
       "referenced": true
     },
     {
