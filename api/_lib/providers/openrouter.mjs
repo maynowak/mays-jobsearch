@@ -252,7 +252,7 @@ export function countAttempt() {
   return countAiAttempt(PROVIDER_ID);
 }
 
-export async function chat({ system, prompt, json, temperature, maxTokens, model, attempt }) {
+export async function chat({ system, prompt, json, temperature, maxTokens, model, attempt, onProviderResponse }) {
   const apiKey = requireApiKey();
   let supportsStructured = false;
   let reasoningOptional = false;
@@ -361,7 +361,11 @@ export async function chat({ system, prompt, json, temperature, maxTokens, model
         ERROR_CODES.freeQuotaExceeded
       );
     }
-    throw aiError(502, "This AI model is temporarily unavailable. Please choose another model.", ERROR_CODES.modelUnavailable);
+    throw aiError(
+      429,
+      "The free AI model is rate-limited right now. Please try again shortly.",
+      ERROR_CODES.rateLimited
+    );
   }
   if (!response.ok) {
     let providerError = "";
@@ -372,7 +376,39 @@ export async function chat({ system, prompt, json, temperature, maxTokens, model
       /* body not readable */
     }
     logModelError("http-error", { model, attempt, status: response.status, providerError });
-    throw aiError(502, "This AI model is temporarily unavailable. Please choose another model.", ERROR_CODES.modelUnavailable);
+    if (response.status >= 500) {
+      throw aiError(
+        502,
+        "The AI provider is temporarily unavailable. Please try again shortly.",
+        ERROR_CODES.providerUnavailable
+      );
+    }
+    if (response.status === 403) {
+      throw aiError(
+        502,
+        "The AI provider rejected access to this model. Please check the provider configuration.",
+        ERROR_CODES.authenticationFailed
+      );
+    }
+    if (response.status === 404) {
+      throw aiError(
+        502,
+        "This AI model is temporarily unavailable. Please choose another model.",
+        ERROR_CODES.modelUnavailable
+      );
+    }
+    if (response.status === 400 || response.status === 422) {
+      throw aiError(
+        502,
+        "The AI provider rejected the request for this model. Please choose another model.",
+        ERROR_CODES.providerRejected
+      );
+    }
+    throw aiError(
+      502,
+      "This AI model is temporarily unavailable. Please choose another model.",
+      ERROR_CODES.modelUnavailable
+    );
   }
 
   let jsonBody;
@@ -380,7 +416,11 @@ export async function chat({ system, prompt, json, temperature, maxTokens, model
     jsonBody = await response.json();
   } catch {
     logModelError("json-parse", { model, attempt, status: response.status });
-    throw aiError(502, "This AI model is temporarily unavailable. Please choose another model.", ERROR_CODES.modelUnavailable);
+    throw aiError(
+      502,
+      "The AI provider returned an unreadable response. Please try again shortly.",
+      ERROR_CODES.badAiResponse
+    );
   }
 
   const choice = jsonBody?.choices?.[0];
@@ -395,7 +435,17 @@ export async function chat({ system, prompt, json, temperature, maxTokens, model
       completionTokens: usage?.completion_tokens,
       reasoningTokens: usage?.completion_tokens_details?.reasoning_tokens,
     });
-    throw aiError(502, "This AI model is temporarily unavailable. Please choose another model.", ERROR_CODES.modelUnavailable);
+    throw aiError(
+      502,
+      "The AI provider returned an empty response. The original text remains available.",
+      ERROR_CODES.badAiResponse
+    );
+  }
+  if (typeof onProviderResponse === "function") {
+    await onProviderResponse({
+      provider: PROVIDER_ID,
+      model: typeof jsonBody?.model === "string" && jsonBody.model ? jsonBody.model : model,
+    });
   }
   return content;
 }

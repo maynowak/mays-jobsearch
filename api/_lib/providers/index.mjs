@@ -46,6 +46,9 @@ export async function chat({
   model,
   attempt = 0,
   fallbackOnModelError = false,
+  allowProviderFallback = true,
+  onProviderAttempt,
+  onProviderResponse,
 }) {
   const providers = enabledProviders();
   if (providers.length === 0) {
@@ -65,8 +68,12 @@ export async function chat({
     throw aiError(400, "The selected model isn't currently available as a free compatible model.", ERROR_CODES.modelNotFree);
   }
 
-  const order = [primary, ...providers.filter((p) => p !== primary)];
-  const maxAttempts = Math.min(order.length, getConfig().modelFallbackMaxAttempts);
+  const order = allowProviderFallback
+    ? [primary, ...providers.filter((p) => p !== primary)]
+    : [primary];
+  const maxAttempts = allowProviderFallback
+    ? Math.min(order.length, getConfig().modelFallbackMaxAttempts)
+    : 1;
 
   let lastError = null;
   for (let i = 0; i < maxAttempts; i++) {
@@ -85,7 +92,19 @@ export async function chat({
     }
 
     try {
-      return await provider.chat({ system, prompt, json, temperature, maxTokens, model: resolvedModel, attempt });
+      if (typeof onProviderAttempt === "function") {
+        await onProviderAttempt({ provider: provider.PROVIDER_ID, model: resolvedModel });
+      }
+      return await provider.chat({
+        system,
+        prompt,
+        json,
+        temperature,
+        maxTokens,
+        model: resolvedModel,
+        attempt,
+        onProviderResponse,
+      });
     } catch (err) {
       await provider.countFailure();
       const retryableModelError = fallbackOnModelError && isRetryableModelError(err);

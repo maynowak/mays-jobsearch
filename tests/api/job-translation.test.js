@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../../api/_lib/ai.mjs", () => ({
+  assertFreeModel: vi.fn(),
   chat: vi.fn(),
   getFreeModels: vi.fn(),
 }));
@@ -16,7 +17,7 @@ vi.mock("../../api/_lib/ip.mjs", () => ({
 }));
 
 import handler, { parseTranslation } from "../../api/job-details.mjs";
-import { chat, getFreeModels } from "../../api/_lib/ai.mjs";
+import { assertFreeModel, chat, getFreeModels } from "../../api/_lib/ai.mjs";
 import { translationQuotaConfig, reserveIpQuota, releaseIpQuota } from "../../api/_lib/ipQuota.mjs";
 import { deriveIpScope } from "../../api/_lib/ip.mjs";
 import { HttpError } from "../../api/_lib/filter.mjs";
@@ -60,6 +61,8 @@ const englishJob = {
 describe("JM-JOB-TRANSLATION-01: job translation API", () => {
   beforeEach(() => {
     vi.mocked(chat).mockReset();
+    vi.mocked(assertFreeModel).mockReset();
+    vi.mocked(assertFreeModel).mockResolvedValue(undefined);
     vi.mocked(getFreeModels).mockResolvedValue([{ id: "google/gemma-4-31b-it:free", name: "Gemma 31B" }]);
     vi.mocked(translationQuotaConfig).mockReturnValue({ enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 });
     vi.mocked(reserveIpQuota).mockResolvedValue({ status: "allowed", receipt: "b".repeat(32) });
@@ -91,6 +94,10 @@ describe("JM-JOB-TRANSLATION-01: job translation API", () => {
   });
 
   it("forwards an explicitly selected supported model", async () => {
+    vi.mocked(getFreeModels).mockResolvedValue([
+      { id: "vendor/translation-model:free", name: "Vendor" },
+      { id: "google/gemma-4-31b-it:free", name: "Gemma 31B" },
+    ]);
     const res = await call({
       ...englishJob,
       model: "vendor/translation-model:free",
@@ -261,6 +268,8 @@ describe("JM-JOB-TRANSLATION-01: job translation API", () => {
 describe("JM-JOB-DETAILS-TRANSLATION-HOTFIX-01: bounded translation parsing", () => {
   beforeEach(() => {
     vi.mocked(chat).mockReset();
+    vi.mocked(assertFreeModel).mockReset();
+    vi.mocked(assertFreeModel).mockResolvedValue(undefined);
     vi.mocked(getFreeModels).mockResolvedValue([{ id: "google/gemma-4-31b-it:free", name: "Gemma 31B" }]);
     vi.mocked(translationQuotaConfig).mockReturnValue({ enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 });
     vi.mocked(reserveIpQuota).mockResolvedValue({ status: "allowed", receipt: "b".repeat(32) });
@@ -341,7 +350,11 @@ describe("JM-JOB-DETAILS-TRANSLATION-HOTFIX-01: bounded translation parsing", ()
     expect(chat).not.toHaveBeenCalled();
   });
 
-  it("retries once with a different free model when the selected free model is unavailable", async () => {
+  it("retries once with a different free model, identical prompts and full injection guard", async () => {
+    vi.mocked(getFreeModels).mockResolvedValue([
+      { id: "google/gemma-4-26b-a4b-it:free", name: "Gemma 26B" },
+      { id: "google/gemma-4-31b-it:free", name: "Gemma 31B" },
+    ]);
     vi.mocked(chat)
       .mockRejectedValueOnce(new HttpError(502, "model unavailable", "model_unavailable"))
       .mockResolvedValueOnce(JSON.stringify({ translation: "Freie Fallback-Übersetzung." }));
@@ -350,11 +363,22 @@ describe("JM-JOB-DETAILS-TRANSLATION-HOTFIX-01: bounded translation parsing", ()
     expect(res.data.translation).toBe("Freie Fallback-Übersetzung.");
     expect(chat).toHaveBeenCalledTimes(2);
     expect(vi.mocked(chat).mock.calls[1][0].model).toBe("google/gemma-4-31b-it:free");
+    expect(vi.mocked(chat).mock.calls[1][0].system).toBe(vi.mocked(chat).mock.calls[0][0].system);
+    expect(vi.mocked(chat).mock.calls[1][0].prompt).toBe(vi.mocked(chat).mock.calls[0][0].prompt);
+    expect(vi.mocked(chat).mock.calls[1][0].system).toContain("untrusted data");
+    expect(vi.mocked(chat).mock.calls[1][0].allowProviderFallback).toBe(false);
+    expect(res.data.diagnostics).toMatchObject({
+      requestedModel: "google/gemma-4-26b-a4b-it:free",
+      fallbackAttempted: true,
+      fallbackSucceeded: true,
+    });
   });
 
   it("does not fallback to a paid model when no free alternative exists", async () => {
     vi.mocked(chat).mockRejectedValueOnce(new HttpError(502, "model unavailable", "model_unavailable"));
-    vi.mocked(getFreeModels).mockResolvedValue([]);
+    vi.mocked(getFreeModels).mockResolvedValue([
+      { id: "google/gemma-4-26b-a4b-it:free", name: "Gemma 26B" },
+    ]);
     const res = await call({ ...englishJob, model: "google/gemma-4-26b-a4b-it:free" });
     expect(res.statusCode).toBe(502);
     expect(res.data.code).toBe("model_unavailable");

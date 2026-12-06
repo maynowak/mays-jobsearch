@@ -417,6 +417,42 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
     expect(translateJobDescription).toHaveBeenCalledTimes(1);
   });
 
+  it("shows a free fallback notice on an evaluated/unrated card", async () => {
+    const job = createTestJob({
+      language: "en",
+      description: "<p>English job description with AWS and TypeScript.</p>",
+      descriptionPlain: "English job description with AWS and TypeScript. ".repeat(12),
+    });
+    vi.mocked(translateJobDescription).mockReset();
+    vi.mocked(translateJobDescription).mockResolvedValue({
+      translation: "Deutsche Fallback-Fassung.",
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+      diagnostics: {
+        requestId: "req-card",
+        requestedModel: "google/gemma-4-26b-a4b-it:free",
+        selectedModel: "google/gemma-4-26b-a4b-it:free",
+        fallbackModel: "google/gemma-4-31b-it:free",
+        attemptedModels: ["google/gemma-4-26b-a4b-it:free", "google/gemma-4-31b-it:free"],
+        usedModel: "google/gemma-4-31b-it:free",
+        modelConfirmed: true,
+        provider: "openrouter",
+        providerAttempts: 2,
+        fallbackAttempted: true,
+        fallbackSucceeded: true,
+        errorCode: null,
+        quotaStatus: "allowed",
+      },
+    });
+
+    renderWithProvider(job);
+    fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
+
+    expect(await screen.findByText("Deutsche Fallback-Fassung.")).toBeInTheDocument();
+    expect(await screen.findByText(/kostenlosen Ersatzmodell/i)).toBeInTheDocument();
+  });
+
   it("does not offer translation for German descriptions", () => {
     vi.mocked(translateJobDescription).mockReset();
     renderWithProvider(createTestJob({ language: "de" }));
