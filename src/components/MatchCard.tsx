@@ -4,6 +4,7 @@ import ScoreBadge from "./ScoreBadge";
 import SourceBadge from "./SourceBadge";
 import { useLang } from "../i18n";
 import { formatGermanLocation } from "../lib/location";
+import { formatJobDate } from "../lib/jobMeta";
 import { renderSanitizedHtml } from "../lib/safeHtml";
 import HighlightedText from "./HighlightedText";
 import { safeExternalUrl } from "../lib/safeExternalUrl";
@@ -26,7 +27,7 @@ function renderHtmlContent(html: string) {
 
 
 export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [atsLoading, setAtsLoading] = useState(false);
   const atsLoadingRef = useRef(false);
   const job = match.job ?? ({} as Partial<Job>);
@@ -55,6 +56,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   const radarId = m.slug ?? `match-${index}`;
   const radarTitle = m.title ?? t("match.unknownRole");
   const originalUrl = safeExternalUrl(m.url);
+  const published = formatJobDate(m.created_at, lang === "de" ? "de-DE" : "en-GB");
 
   return (
     <li
@@ -78,6 +80,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
           <span><HighlightedText text={location} terms={highlightTerms} /></span>
           {m.remote && <span className="badge badge-remote">{t("match.remote")}</span>}
           <SourceBadge sources={m.source} />
+          {published && <span className="match-date">{published}</span>}
         </div>
 
         {(m.tags ?? []).length > 0 && (
@@ -93,7 +96,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
         {match.why && renderHtmlContent(match.why)}
 
         {match.prepare && (
-          <details className="prepare" open>
+          <details className="prepare prepare--compact">
             <summary>{t("match.prepare")}</summary>
             <div className="prepare__body">{renderHtmlContent(match.prepare)}</div>
           </details>

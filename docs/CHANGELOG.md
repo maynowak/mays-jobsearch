@@ -1,3 +1,14 @@
+2026-12-06 — Version 2.7.0 (Advanced UX, PR #105)
+
+- **JM-UX-46/47:** transluzente, kontraststabile Jobkarten; konsistente Arbeitgeber-, Standort-, Remote-, Quellen- und Veröffentlichungsmetadaten.
+- **JM-UX-48:** Detailkopf mit Score, Rang, Quelle, Datum und responsiver Aktionsstruktur; Scroll-/Footer-Vertrag erhalten.
+- **JM-UX-50:** expliziter Original-/Übersetzungswechsel im Detaildialog für Deutsch/Englisch, inklusive Lade-, Fehler- und Retry-Zuständen; keine automatische Übersetzung.
+- **JM-UX-51:** kompakte, aufklappbare Interviewvorbereitung in Karten; vollständige Vorbereitung im Detaildialog.
+- **JM-UX-52:** optionale Anwendungssprache für neue Matching-/Interviewtexte; ATS-Sprachunterstützung bleibt offene Teilaufgabe; keine Neugenerierung gespeicherter Ergebnisse.
+- **JM-UX-55/56:** deterministische A-Z/Z-A-Sortierung und intelligenter Buchstaben-/Bereichsfilter.
+- **JM-UX-57:** unabhängig scrollbare Filter-Sidebar mit sicherem Mobile-Fallback.
+- Sicherheits-Containment aus 2.5.1 bleibt aktiv; Alerts/Digest bleiben deaktiviert.
+
 2026-12-05 — Version 2.5.1 (Security PATCH: fail-closed cron digest, PR #104)
 
 - **Cron security:** `/api/cron/digest` fails closed without `CRON_SECRET`; Bearer-only authentication with hashed constant-time comparison; removes `x-vercel-cron` trust; supports Vercel Cron GET and authenticated POST.

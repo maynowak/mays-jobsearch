@@ -6,6 +6,7 @@ import RemainingCard from "./RemainingCard";
 import MatchRadar from "./MatchRadar";
 import ResultsPagination, { type ResultsPageSize } from "./ResultsPagination";
 import { useLang } from "../i18n";
+import { compareAlphaTitles, parseAlphaRange, alphaSortKey } from "../lib/alphabeticalSort";
 
 interface Props {
   matches: Match[];
@@ -16,7 +17,8 @@ interface Props {
   expandAllSignal?: number;
 }
 
-type SortMode = "score" | "title";
+type SortMode = "score" | "title" | "title-desc";
+
 
 interface ResultEntry {
   key: string;
@@ -88,10 +90,11 @@ export default function Results({
   });
   const [sort, setSort] = useState<SortMode | "auto">("auto");
   const [query, setQuery] = useState("");
+  const [alphaInput, setAlphaInput] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<ResultsPageSize>(20);
   const [scoreFilter, setScoreFilter] = useState<"all" | "scored" | "unscored">("all");
-  const [detail, setDetail] = useState<{ job: Job; match?: Match } | null>(null);
+  const [detail, setDetail] = useState<{ job: Job; match?: Match; rank?: number | null } | null>(null);
   const keywordInputRef = useRef<HTMLInputElement>(null);
   const scrollFrameRef = useRef<number | null>(null);
   const focusFrameRef = useRef<number | null>(null);
@@ -101,6 +104,8 @@ export default function Results({
   const effectiveSort: SortMode = sort === "auto"
     ? hasScores ? "score" : "title"
     : sort === "score" && !hasScores ? "title" : sort;
+  const alphaParsed = useMemo(() => parseAlphaRange(alphaInput), [alphaInput]);
+  const alphaRange = alphaParsed.range;
   const total = entries.length;
   const scoredCount = entries.filter((entry) => entry.score !== null).length;
   const unscoredCount = total - scoredCount;
@@ -120,15 +125,23 @@ export default function Results({
       : scoreFilter === "unscored"
         ? entries.filter((entry) => entry.score === null)
         : entries;
-    const filtered = terms.length
+    const keywordFiltered = terms.length
       ? scoped.filter((entry) => {
           const haystack = searchIndex.get(entry.key) ?? "";
           return terms.every((term) => haystack.includes(term));
         })
       : scoped;
+    const filtered = alphaRange
+      ? keywordFiltered.filter((entry) => {
+          const first = alphaSortKey(entry.job.title || "").charAt(0);
+          return first >= alphaRange.from && first <= alphaRange.to;
+        })
+      : keywordFiltered;
     const sorted = [...filtered];
     if (effectiveSort === "title") {
-      sorted.sort((a, b) => (a.job.title || "").localeCompare(b.job.title || "", "de"));
+      sorted.sort((a, b) => compareAlphaTitles(a.job.title || "", b.job.title || ""));
+    } else if (effectiveSort === "title-desc") {
+      sorted.sort((a, b) => compareAlphaTitles(b.job.title || "", a.job.title || ""));
     } else {
       sorted.sort((a, b) => {
         if (a.score === null && b.score === null) return a.order - b.order;
@@ -138,7 +151,7 @@ export default function Results({
       });
     }
     return sorted;
-  }, [entries, effectiveSort, scoreFilter, searchIndex, terms]);
+  }, [alphaRange, entries, effectiveSort, scoreFilter, searchIndex, terms]);
 
   const scoredOrder = useMemo(() => {
     const ordered = entries
@@ -284,7 +297,22 @@ export default function Results({
               )}
               <p id="results-keyword-hint" className="results-keyword__hint">{t("results.keywordHint")}</p>
             </div>
-            {(terms.length > 0 || scoreFilter !== "all") && (
+            <label className="results-alpha">
+              <span>{t("results.alphaLabel")}</span>
+              <input
+                type="search"
+                value={alphaInput}
+                maxLength={5}
+                onChange={(event) => { setAlphaInput(event.target.value); resetPage(); }}
+                placeholder={t("results.alphaPlaceholder")}
+                aria-label={t("results.alphaLabel")}
+                aria-invalid={alphaParsed.invalid}
+                aria-describedby="results-alpha-hint"
+              />
+              <span id="results-alpha-hint" className="visually-hidden">{t("results.alphaHint")}</span>
+              {alphaParsed.invalid && <span className="results-alpha__error" role="alert">{t("results.alphaInvalid")}</span>}
+            </label>
+            {(terms.length > 0 || scoreFilter !== "all" || alphaRange) && (
               <span className="results-count">
                 {t("results.filteredCount", { shown: filteredEntries.length, total })}
               </span>
@@ -327,7 +355,8 @@ export default function Results({
                 }}
               >
                 {hasScores && <option value="score">{t("results.sortScore")}</option>}
-                <option value="title">{t("results.sortTitle")}</option>
+                <option value="title">{t("results.sortTitleAsc")}</option>
+                <option value="title-desc">{t("results.sortTitleDesc")}</option>
               </select>
             </label>
             <div className="results-view-toggle" role="group" aria-label={t("results.viewAria")}>
@@ -375,6 +404,7 @@ export default function Results({
           radarKey={[
             pageEntries.map((entry) => entry.key).join("|"),
             terms.join(" "),
+            alphaInput,
             effectiveSort,
             String(safePage),
             String(pageSize),
@@ -397,7 +427,7 @@ export default function Results({
                     rank={effectiveSort === "score" ? scoredOrder.get(entry.key) ?? null : null}
                     onGenerateLetter={onGenerateLetter}
                     onAtsEvaluate={onAtsEvaluate}
-                    onOpenDetail={(job, selectedMatch) => setDetail({ job, match: selectedMatch })}
+                    onOpenDetail={(job, selectedMatch) => setDetail({ job, match: selectedMatch, rank: scoredOrder.get(selectedMatch.job?.slug ?? job.slug) ?? null })}
                     highlightTerms={terms}
                     analyzing={isAnalyzing}
                   />
@@ -434,14 +464,23 @@ export default function Results({
 
       {filteredEntries.length === 0 && (
         <div className="results-filter-empty" role="status">
-          <h3>{scoreFilter !== "all" && !terms.length ? t("results.scoreFilterEmptyTitle") : t("results.filterEmptyTitle")}</h3>
-          <p>{scoreFilter !== "all" && !terms.length ? t("results.scoreFilterEmptyText") : t("results.filterEmptyText")}</p>
+          <h3>{alphaRange && !terms.length && scoreFilter === "all"
+            ? t("results.alphaEmptyTitle")
+            : scoreFilter !== "all" && !terms.length
+              ? t("results.scoreFilterEmptyTitle")
+              : t("results.filterEmptyTitle")}</h3>
+          <p>{alphaRange && !terms.length && scoreFilter === "all"
+            ? t("results.alphaEmptyText")
+            : scoreFilter !== "all" && !terms.length
+              ? t("results.scoreFilterEmptyText")
+              : t("results.filterEmptyText")}</p>
           <button
             type="button"
             className="btn-ghost"
             onClick={() => {
               setQuery("");
               setScoreFilter("all");
+              setAlphaInput("");
               resetPage();
             }}
           >
@@ -454,6 +493,7 @@ export default function Results({
         <JobDetailDialog
           job={detail.job}
           match={detail.match}
+          rank={detail.rank}
           onClose={() => setDetail(null)}
           onGenerateLetter={(job, prepare) => {
             setDetail(null);

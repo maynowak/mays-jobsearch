@@ -129,7 +129,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
     showTranslation && translatedReady ? translation.text : description;
   const visibleDescriptionPlain =
     showTranslation && translatedReady ? translation.text : descriptionPlain;
-  const visibleDescriptionLang = showTranslation ? "de" : descriptionLang;
+  const visibleDescriptionLang = showTranslation ? lang : descriptionLang;
   const hasDescription = visibleDescription.trim().length > 0;
   const showDescriptionToggle =
     visibleDescriptionPlain.replace(/\s+/g, " ").trim().length > DESCRIPTION_PREVIEW_LENGTH;
@@ -141,13 +141,13 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
 
   const canTranslate =
     (!isAA || Boolean(detailJob)) &&
-    descriptionLang === "en" &&
+    Boolean(descriptionLang) && descriptionLang !== lang &&
     (descriptionPlain.trim() || description.trim()).length > 0;
 
   useEffect(() => {
     setTranslation({ status: "idle" });
     setShowTranslation(false);
-  }, [displayJob.slug, descriptionLang, descriptionPlain, description]);
+  }, [displayJob.slug, descriptionLang, descriptionPlain, description, lang]);
 
   const requestTranslation = async () => {
     if (translation.status === "loading") return;
@@ -160,7 +160,8 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
       const result = await translateJobDescription(
         descriptionPlain || description,
         descriptionLang || "auto",
-        translationModel
+        translationModel,
+        lang
       );
       const translationText = normalizeTranslationForDisplay(result.translation);
       if (!translationText) throw new Error("unusable translation");
@@ -304,7 +305,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
             >
               {translation.status === "error"
                 ? t("results.translation.retry")
-                : t("results.translation.readGerman")}
+                : t(lang === "de" ? "results.translation.readGerman" : "results.translation.readEnglish")}
             </button>
           </div>
           <p className="job-translation__consent">{t("results.translation.consent")}</p>

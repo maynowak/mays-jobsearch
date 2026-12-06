@@ -43,6 +43,15 @@ if dailyUsed > 0 then redis.call('DECR', dailyKey) end
 return 1
 `;
 
+export function translationQuotaConfig(env = process.env) {
+  return {
+    enabled: String(env.TRANSLATION_IP_QUOTA_ENABLED ?? "").trim().toLowerCase() === "true",
+    windowSec: positiveInt(env.IP_QUOTA_WINDOW_SEC, 600),
+    windowMax: positiveInt(env.IP_QUOTA_MAX_PER_WINDOW, 10),
+    dailyMax: positiveInt(env.IP_QUOTA_DAILY_MAX, 60),
+  };
+}
+
 export function ipQuotaConfig(env = process.env) {
   const enabled = String(env.IP_QUOTA_ENABLED ?? "").trim().toLowerCase() === "true";
   const windowSec = positiveInt(env.IP_QUOTA_WINDOW_SEC, 600);
@@ -92,9 +101,9 @@ function validReceipt(receipt) {
  * Atomically reserve one request against the IP window and daily counters.
  * Returns { status, receipt? }.
  */
-export async function reserveIpQuota(provider, scope, nowSec = Math.floor(Date.now() / 1000), env = process.env) {
+export async function reserveIpQuota(provider, scope, nowSec = Math.floor(Date.now() / 1000), env = process.env, configOverride = null) {
   if (!validProvider(provider) || !validScope(scope)) return { status: "invalid_scope" };
-  const config = ipQuotaConfig(env);
+  const config = configOverride ?? ipQuotaConfig(env);
   if (!config.enabled) return { status: "allowed", disabled: true };
   const version = ipQuotaVersion(env);
   const keys = keysFor(provider, scope, nowSec, config, version);
@@ -118,12 +127,13 @@ export async function releaseIpQuota(
   scope,
   receipt,
   nowSec = Math.floor(Date.now() / 1000),
-  env = process.env
+  env = process.env,
+  configOverride = null
 ) {
   if (!validProvider(provider) || !validScope(scope) || !validReceipt(receipt)) {
     return { status: "invalid_scope" };
   }
-  const config = ipQuotaConfig(env);
+  const config = configOverride ?? ipQuotaConfig(env);
   if (!config.enabled) return { status: "allowed", disabled: true };
   const version = ipQuotaVersion(env);
   const current = keysFor(provider, scope, nowSec, config, version);

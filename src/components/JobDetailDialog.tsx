@@ -6,6 +6,9 @@ import { renderSanitizedHtml } from "../lib/safeHtml";
 import { formatGermanLocation } from "../lib/location";
 import { formatJobDate, jobTypeLabelKey, contractTypeLabelKey, isContractTypeNoData, prettifyCode } from "../lib/jobMeta";
 import { sourceLabels } from "./SourceBadge";
+import ScoreBadge from "./ScoreBadge";
+import { translateJobDescription } from "../api";
+import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 
@@ -15,7 +18,14 @@ interface Props {
   onClose: () => void;
   onGenerateLetter?: (job: Job, prepare: string) => void;
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
+  rank?: number | null;
 }
+
+type TranslationState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "ready"; text: string }
+  | { status: "error" };
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -30,7 +40,7 @@ function safeUrl(value: string | undefined): string | null {
   }
 }
 
-export default function JobDetailDialog({ job, match, onClose, onGenerateLetter, onAtsEvaluate }: Props) {
+export default function JobDetailDialog({ job, match, onClose, onGenerateLetter, onAtsEvaluate, rank }: Props) {
   const { t, lang } = useLang();
   const dialogRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -38,7 +48,10 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   const atsRequestRef = useRef(0);
   const atsLoadingRef = useRef(false);
   const [atsLoading, setAtsLoading] = useState(false);
-  const description = job.description || job.descriptionPlain || "";
+  const [translation, setTranslation] = useState<TranslationState>({ status: "idle" });
+  const translationRequestRef = useRef(0);
+  const [showTranslation, setShowTranslation] = useState(false);
+  const originalDescription = job.description || job.descriptionPlain || "";
   const location = formatGermanLocation(job.location ?? []);
   const date = formatJobDate(job.created_at, lang === "de" ? "de-DE" : "en-GB");
   const jobTypes = (job.jobTypes ?? []).map((code) => {
@@ -49,7 +62,52 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
     ? (contractTypeLabelKey(job.contractType) ? t(contractTypeLabelKey(job.contractType) as string) : prettifyCode(job.contractType))
     : "-";
   const originalUrl = safeUrl(job.url);
-  const descriptionIsIncomplete = description.trim().length > 0 && !hasSufficientJobDescription(job);
+  const descriptionIsIncomplete = originalDescription.trim().length > 0 && !hasSufficientJobDescription(job);
+  const canTranslate = Boolean(job.language) && job.language !== lang && originalDescription.trim().length > 0;
+  const visibleDescription = showTranslation && translation.status === "ready"
+    ? translation.text
+    : originalDescription;
+
+  useEffect(() => {
+    translationRequestRef.current += 1;
+    setTranslation({ status: "idle" });
+    setShowTranslation(false);
+  }, [job.slug, job.language, lang, originalDescription]);
+
+  useEffect(() => () => {
+    translationRequestRef.current += 1;
+  }, []);
+
+  const handleTranslationAction = () => {
+    if (translation.status === "ready") {
+      setShowTranslation((value) => !value);
+      return;
+    }
+    void requestTranslation();
+  };
+
+  const requestTranslation = async () => {
+    if (translation.status === "loading") return;
+    if (translation.status === "ready") {
+      setShowTranslation(true);
+      return;
+    }
+    const request = translationRequestRef.current + 1;
+    translationRequestRef.current = request;
+    setTranslation({ status: "loading" });
+    try {
+      const result = await translateJobDescription(originalDescription, job.language || "auto", null, lang);
+      if (request !== translationRequestRef.current) return;
+      const text = normalizeTranslationForDisplay(result.translation);
+      if (!text) throw new Error("unusable translation");
+      setTranslation({ status: "ready", text });
+      setShowTranslation(true);
+    } catch {
+      if (request !== translationRequestRef.current) return;
+      setTranslation({ status: "error" });
+      setShowTranslation(false);
+    }
+  };
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -129,7 +187,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
         aria-labelledby="job-detail-title"
       >
         <header className="job-detail__head">
-          <div>
+          <div className="job-detail__head-main">
             <p className="job-detail__eyebrow">{t("jobDetail.eyebrow")}</p>
             <h2 id="job-detail-title" ref={headingRef} tabIndex={-1}>{job.title || t("match.unknownRole")}</h2>
             <p className="job-detail__company">{job.company_name || "-"}</p>
@@ -137,6 +195,12 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
               {location || "-"}
               {job.remote ? ` · ${t("match.remote")}` : ""}
             </p>
+            <div className="job-detail__badges">
+              {typeof match?.score === "number" && <ScoreBadge score={match.score} />}
+              {typeof rank === "number" && <span className="rank">#{rank}</span>}
+              {job.source?.length ? <span className="badge">{sourceLabels(job.source, t).join(" · ")}</span> : null}
+              {date && <span className="job-detail__date">{t("results.published", { date })}</span>}
+            </div>
           </div>
           <button type="button" className="job-detail__close" onClick={onClose} aria-label={t("jobDetail.close")}>×</button>
         </header>
@@ -144,9 +208,29 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
         <div className="job-detail__body" tabIndex={0}>
           <section className="job-detail__section" aria-labelledby="job-detail-description-title">
             <h3 id="job-detail-description-title">{t("jobDetail.description")}</h3>
-            {description.trim() ? (
+            {canTranslate && (
+              <div className="job-detail__translation" role="group" aria-label={t("results.translation.label")}>
+                <button type="button" className="btn-ghost" onClick={handleTranslationAction} disabled={translation.status === "loading"}>
+                  {translation.status === "loading"
+                    ? t("results.translation.loading")
+                    : showTranslation
+                      ? t("results.translation.showOriginal")
+                      : t(lang === "de" ? "results.translation.readGerman" : "results.translation.readEnglish")}
+                </button>
+                {showTranslation && <span className="badge">{t(lang === "de" ? "results.translation.readGerman" : "results.translation.readEnglish")}</span>}
+                {translation.status === "error" && (
+                  <button type="button" className="btn-ghost" onClick={() => void requestTranslation()}>
+                    {t("results.translation.retry")}
+                  </button>
+                )}
+              </div>
+            )}
+            {translation.status === "error" && (
+              <p className="job-detail__missing" role="status">{t("results.translation.error")}</p>
+            )}
+            {visibleDescription.trim() ? (
               <div className="job-detail__description">
-                {renderSanitizedHtml(description, job.language)}
+                {renderSanitizedHtml(visibleDescription, showTranslation ? lang : job.language)}
               </div>
             ) : (
               <p className="job-detail__missing" role="note">{t("jobDetail.noDescription")}</p>

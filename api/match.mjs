@@ -76,7 +76,7 @@ export default async function handler(req, res) {
     }
     const jobs = body.jobs;
 
-    const result = await matchJobs(profile, jobs, { model: body.model, attempt });
+    const result = await matchJobs(profile, jobs, { model: body.model, attempt, language: body.language });
 
     // Model A exception: Arbeitsagentur detail enrichment remains available,
     // cookie-free. TheirStack/JobsPipe stay blocked in the source policy.

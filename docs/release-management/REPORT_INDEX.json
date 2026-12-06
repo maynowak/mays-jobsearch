@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1770,
-    "topLevelReports": 653,
+    "reportFilesTotal": 1778,
+    "topLevelReports": 654,
     "nestedReports": 1,
-    "assets": 1116,
+    "assets": 1123,
     "orphanedAssets": 870,
-    "bytes": 273870299
+    "bytes": 279107311
   },
   "reconciliation": {
     "auditlog": {
@@ -73,7 +73,8 @@
         96,
         102,
         103,
-        104
+        104,
+        105
       ]
     },
     "missingReports": [
@@ -315,6 +316,7 @@
       "docs/reports/PUBLIC-ATS-SOURCES-03-EXECUTION_LOG.md",
       "docs/reports/QUOTED-SKILLS-01-EXECUTION_LOG.md",
       "docs/reports/REGISTRATION-UI-01-EXECUTION_LOG.md",
+      "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md",
@@ -411,10 +413,10 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 323,
+    "unreferencedCount": 324,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 741,
+      "tokens": 742,
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
@@ -539,6 +541,7 @@
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
+      "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -546,7 +549,7 @@
     ]
   },
   "linkCheck": {
-    "files": 742,
+    "files": 743,
     "links": 320,
     "localLinks": 190,
     "broken": [
@@ -12195,6 +12198,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
+      "bytes": 4554,
+      "contentHash": "406d00121833b49a",
+      "title": "REL-2026-12-06-2.7.0 — Advanced UX Release Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": "** FINAL RELEASE CANDIDATE — Translation quota protection configured; Draft PR #105; owner production release authorized",
+      "firstDate": "2026-12-06",
+      "era": "auditlog-era",
+      "lastCommit": "3709195 2026-12-06",
+      "prs": [
+        105
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 7,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "bytes": 5990,
       "contentHash": "9f8bb7dd10ce934f",
@@ -14978,6 +15001,41 @@
       "path": "docs/reports/assets/JM-ACCOUNT-MANAGEMENT-01/mobile-account.png",
       "bytes": 1681410,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-ADVANCED-UX-2.7.0/alpha-filter-a-1440.png",
+      "bytes": 1021855,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-ADVANCED-UX-2.7.0/alpha-sort-z-a-1440.png",
+      "bytes": 1072503,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-ADVANCED-UX-2.7.0/cards-and-employer-metadata-1440.png",
+      "bytes": 1040560,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-ADVANCED-UX-2.7.0/detail-header-metadata-1440.png",
+      "bytes": 432762,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-ADVANCED-UX-2.7.0/detail-translation-1440.png",
+      "bytes": 381558,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-ADVANCED-UX-2.7.0/mobile-results-390.png",
+      "bytes": 222707,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-ADVANCED-UX-2.7.0/sidebar-scroll-1440.png",
+      "bytes": 1060513,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-APPLICATION-EDIT-TAB-NAVIGATION-01/edit-unsaved-dialog-1440.png",

@@ -4,7 +4,7 @@ import { tokenize, keywordHits } from "./filter.mjs";
 
 const MATCH_EVAL_LIMIT = 10;
 
-function buildPrompt(profile, jobs, limit, detailCount) {
+export function buildPrompt(profile, jobs, limit, detailCount, language) {
   const compactJobs = jobs.map((job, i) => ({
     id: i + 1,
     slug: job.slug,
@@ -27,6 +27,7 @@ JOBS (JSON):
 ${JSON.stringify(compactJobs)}
 
 The "source" field only tells you which job board a listing came from. It is NOT a quality signal: evaluate every job purely on how well it fits the candidate, regardless of its source.
+Write all "why" and "prepare" text in the requested output language: ${language === "de" ? "German" : "English"}. Preserve the job title, company, technologies and requirements as given in the listing; do not translate or invent them.
 
 Evaluate how well EACH job fits the candidate. Score every job from 0 to 100, where 100 is a perfect match. Consider the overlap between the candidate's skills and the job's tags, how well the target role matches the job title, and location/remote preference.
 
@@ -77,7 +78,7 @@ function parseMatches(content) {
     .sort((a, b) => b.score - a.score);
 }
 
-export async function computeMatch({ profile, jobs, model, attempt = 0 }) {
+export async function computeMatch({ profile, jobs, model, attempt = 0, language = "en" }) {
   if (!Array.isArray(jobs) || jobs.length === 0) {
     throw new HttpError(400, "Job list is required", "bad_request");
   }
@@ -95,7 +96,7 @@ export async function computeMatch({ profile, jobs, model, attempt = 0 }) {
       .map((entry) => entry.job);
   }
 
-  const prompt = buildPrompt(profile, evalJobs, limit, detailCount);
+  const prompt = buildPrompt(profile, evalJobs, limit, detailCount, language);
   const content = await chat({
     system: "You are a precise career-matching assistant. You always reply with valid JSON only.",
     prompt,

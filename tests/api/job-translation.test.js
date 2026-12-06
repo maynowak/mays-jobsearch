@@ -4,9 +4,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("../../api/_lib/ai.mjs", () => ({
   chat: vi.fn(),
 }));
+vi.mock("../../api/_lib/ipQuota.mjs", () => ({
+  translationQuotaConfig: vi.fn(),
+  reserveIpQuota: vi.fn(),
+  releaseIpQuota: vi.fn(),
+}));
+vi.mock("../../api/_lib/ip.mjs", () => ({
+  resolveTrustedClientIp: vi.fn(() => ({ status: "trusted-ip", group: "203.0.113.10" })),
+  deriveIpScope: vi.fn(() => "a".repeat(32)),
+}));
 
 import handler, { parseTranslation } from "../../api/job-details.mjs";
 import { chat } from "../../api/_lib/ai.mjs";
+import { translationQuotaConfig, reserveIpQuota, releaseIpQuota } from "../../api/_lib/ipQuota.mjs";
+import { deriveIpScope } from "../../api/_lib/ip.mjs";
 import { HttpError } from "../../api/_lib/filter.mjs";
 
 function makeReq(body) {
@@ -48,6 +59,9 @@ const englishJob = {
 describe("JM-JOB-TRANSLATION-01: job translation API", () => {
   beforeEach(() => {
     vi.mocked(chat).mockReset();
+    vi.mocked(translationQuotaConfig).mockReturnValue({ enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 });
+    vi.mocked(reserveIpQuota).mockResolvedValue({ status: "allowed", receipt: "b".repeat(32) });
+    vi.mocked(releaseIpQuota).mockResolvedValue({ status: "allowed" });
     vi.mocked(chat).mockResolvedValue(JSON.stringify({
       translation: "Wir suchen einen Software Engineer. Du baust zuverlässige Systeme mit AWS und TypeScript.",
     }));
@@ -83,6 +97,28 @@ describe("JM-JOB-TRANSLATION-01: job translation API", () => {
     expect(res.statusCode).toBe(200);
     expect(chat).toHaveBeenCalledTimes(1);
     expect(vi.mocked(chat).mock.calls[0][0].model).toBe("vendor/translation-model:free");
+  });
+
+  it("translates a German description to English on explicit request", async () => {
+    vi.mocked(chat).mockResolvedValueOnce(JSON.stringify({ translation: "We are looking for a Software Engineer." }));
+    const res = await call({
+      action: "translate",
+      description: "Wir suchen einen Software Engineer.",
+      sourceLanguage: "de",
+      targetLanguage: "en",
+      consent: true,
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.data).toMatchObject({ sourceLanguage: "de", targetLanguage: "en", translated: true });
+    expect(chat).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(chat).mock.calls[0][0].prompt).toContain("into English");
+  });
+
+  it("does not call the provider when source and target language match", async () => {
+    const res = await call({ ...englishJob, targetLanguage: "en" });
+    expect(res.statusCode).toBe(200);
+    expect(res.data).toMatchObject({ sourceLanguage: "en", targetLanguage: "en", translated: false });
+    expect(chat).not.toHaveBeenCalled();
   });
 
   it("does not call the provider for a German description", async () => {
@@ -221,6 +257,13 @@ describe("JM-JOB-TRANSLATION-01: job translation API", () => {
 
 
 describe("JM-JOB-DETAILS-TRANSLATION-HOTFIX-01: bounded translation parsing", () => {
+  beforeEach(() => {
+    vi.mocked(chat).mockReset();
+    vi.mocked(translationQuotaConfig).mockReturnValue({ enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 });
+    vi.mocked(reserveIpQuota).mockResolvedValue({ status: "allowed", receipt: "b".repeat(32) });
+    vi.mocked(releaseIpQuota).mockResolvedValue({ status: "allowed" });
+    vi.mocked(deriveIpScope).mockReturnValue("a".repeat(32));
+  });
   it.each([
     ["valid JSON", '{"translation":"Wir suchen eine Fachkraft."}', "Wir suchen eine Fachkraft."],
     ["escaped quotes", '{"translation":"Er sagte: \\"Hallo\\"."}', 'Er sagte: "Hallo".'],
@@ -262,4 +305,37 @@ describe("JM-JOB-DETAILS-TRANSLATION-HOTFIX-01: bounded translation parsing", ()
     expect(res.statusCode).toBe(502);
     expect(res.data.translation).toBeUndefined();
   });
+  it("fails closed before the provider when translation quota is not configured", async () => {
+    vi.mocked(translationQuotaConfig).mockReturnValue({ enabled: false, windowSec: 600, windowMax: 10, dailyMax: 60 });
+    const res = await call(englishJob);
+    expect(res.statusCode).toBe(503);
+    expect(res.data.code).toBe("quota_unavailable");
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it("fails closed without a trusted IP scope", async () => {
+    const { deriveIpScope } = await import("../../api/_lib/ip.mjs");
+    vi.mocked(deriveIpScope).mockReturnValueOnce(null);
+    const res = await call(englishJob);
+    expect(res.statusCode).toBe(503);
+    expect(res.data.code).toBe("quota_unavailable");
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it("does not call the provider when the per-IP quota is exhausted", async () => {
+    vi.mocked(reserveIpQuota).mockResolvedValueOnce({ status: "limit_reached" });
+    const res = await call(englishJob);
+    expect(res.statusCode).toBe(429);
+    expect(res.data.code).toBe("quota_exceeded");
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the quota store is unavailable", async () => {
+    vi.mocked(reserveIpQuota).mockResolvedValueOnce({ status: "quota_unavailable" });
+    const res = await call(englishJob);
+    expect(res.statusCode).toBe(503);
+    expect(res.data.code).toBe("quota_unavailable");
+    expect(chat).not.toHaveBeenCalled();
+  });
+
 });
