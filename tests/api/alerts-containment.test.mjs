@@ -45,6 +45,15 @@ describe("JM-SEC-ALERTS-CONTAINMENT-01", () => {
     expect(listSubscriptions).not.toHaveBeenCalled();
   });
 
+  it("stays fail-closed even when ALERTS_MUTATIONS_ENABLED=true", async () => {
+    process.env.ALERTS_MUTATIONS_ENABLED = "true";
+    const r = res();
+    await handler(req("POST", { email: "person@example.test", skills: "Java" }), r);
+    expect(r.statusCode).toBe(503);
+    expect(saveSubscription).not.toHaveBeenCalled();
+    expect(deleteSubscription).not.toHaveBeenCalled();
+  });
+
   it("permits no destructive action even with an unverified/invalid email", async () => {
     const r = res();
     await handler(req("DELETE", { email: "victim@example.test" }), r);

@@ -130,6 +130,12 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: "Unauthorized.", code: "unauthorized" });
   }
 
+  // JM-SEC-ALERTS-CONTAINMENT-01: do not resume digest delivery while alerts
+  // containment is active. A later verified architecture must set the flag.
+  if (process.env.ALERTS_DIGEST_ENABLED !== "true") {
+    return res.status(200).json({ ok: true, paused: true, checked: 0, sent: 0, skipped: 0, errors: 0 });
+  }
+
   const lock = await acquireSingleFlight(LOCK_KEY, LOCK_TTL_MS);
   if (lock.status === "busy") {
     return res.status(409).json({ error: "Digest is already running.", code: "busy" });
