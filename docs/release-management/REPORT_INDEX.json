@@ -3,19 +3,33 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
+<<<<<<< HEAD
     "reportFilesTotal": 1769,
     "topLevelReports": 652,
+=======
+    "reportFilesTotal": 1717,
+    "topLevelReports": 649,
+>>>>>>> origin/main
     "nestedReports": 1,
     "assets": 1116,
     "orphanedAssets": 870,
+<<<<<<< HEAD
     "bytes": 273866106
+=======
+    "bytes": 231106306
+>>>>>>> origin/main
   },
   "reconciliation": {
     "auditlog": {
       "entries": 288,
       "firstEntry": "2026-10-23",
+<<<<<<< HEAD
       "lastEntry": "2026-12-05",
       "reportRefs": 331,
+=======
+      "lastEntry": "2026-12-04",
+      "reportRefs": 328,
+>>>>>>> origin/main
       "prs": [
         1,
         2,
@@ -72,7 +86,11 @@
         95,
         96,
         102,
+<<<<<<< HEAD
         103
+=======
+        104
+>>>>>>> origin/main
       ]
     },
     "missingReports": [
@@ -536,7 +554,11 @@
       "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
       "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
+<<<<<<< HEAD
       "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
+=======
+      "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
+>>>>>>> origin/main
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -544,9 +566,15 @@
     ]
   },
   "linkCheck": {
+<<<<<<< HEAD
     "files": 741,
     "links": 320,
     "localLinks": 190,
+=======
+    "files": 738,
+    "links": 292,
+    "localLinks": 163,
+>>>>>>> origin/main
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -12148,6 +12176,7 @@
       "flags": []
     },
     {
+<<<<<<< HEAD
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "bytes": 10936,
       "contentHash": "f7874a6a391bdce1",
@@ -12171,6 +12200,28 @@
       "flags": [
         "self-declared-superseded-or-historical"
       ]
+=======
+      "path": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
+      "bytes": 4163,
+      "contentHash": "33cbad1c155ea157",
+      "title": "REL-2026-12-05-2.5.1 — Security PATCH Candidate",
+      "category": "security",
+      "classification": "auto",
+      "status": "** OWNER-APPROVED 2.5.1 SECURITY-CONTAINMENT PATCH; production release in progress; no tag.",
+      "firstDate": "2026-12-05",
+      "era": "auditlog-era",
+      "lastCommit": "3cef981 2026-12-06",
+      "prs": [
+        104
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-05 · REL-2026-12-05-2.5.1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+>>>>>>> origin/main
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",

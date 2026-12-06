@@ -63,6 +63,8 @@ export const BASELINE_01A = Object.freeze({
 export const ACCOUNTED_REPORTS = Object.freeze({
   "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md":
     "Added by JM-MULTITAB-SESSION-INTEGRITY-01 (multi-tab session integrity); registered at creation.",
+  "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md":
+    "Added by REL-2026-12-05-2.5.1 (Security PATCH candidate); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-04-2.5.0 (Nested Orchestra release candidate); registered at creation.",
   "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md":

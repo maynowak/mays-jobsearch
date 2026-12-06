@@ -52,6 +52,17 @@
 - Sichtbare Sessions: Commander `ses_dc911797bffeYki28Cdt4hGP4a`; P01 `ses_dbd7bd164ffeXQ0kyR0tBhNgEa`; P02 `ses_dbd79fd6dffefTWLS3XjwZLIgw`; P03 `ses_dbdced270ffesqddz3dVqGgtxN`; FINAL Integration `ses_dbd643ce3ffej2yLHSsLaCz9lP`; FINAL Security `ses_dbd62c099ffe5yebM5h6731KSC`; FINAL Acceptance `ses_dbd61c954ffeCrCyXiG5a30Ldt`. Native Tabs werden manuell per `/session <id>` geöffnet.
 - Status: **FINAL — READY FOR OWNER REVIEW**.
 
+2026-12-05 · REL-2026-12-05-2.5.1 — SECURITY PATCH CANDIDATE 2.5.1
+- Typ: Security-PATCH auf Basis 2.5.0; Hotfix-Branch `fix/jm-cron-digest-security-01`; Draft PR #104; keine Version 2.6.0-Änderung, kein Merge/Tag/Deploy.
+- Befund: Cron-Digest trustete `x-vercel-cron`, war ohne `CRON_SECRET` offen, akzeptierte nur POST statt Vercel-GET, gab Subscriber-E-Mails/Providerdetails zurück und interpolierte HTML/URLs ungeprüft.
+- Fix: fail-closed Secret, Bearer-only mit gehashtem Timing-safe-Vergleich, GET + authentifiziertes POST, keine Daten-/Mailaktion vor Auth, PII-freie Responses/Logs, generische Providerfehler, HTML-/URL-Sanitization.
+- QA: fokussiert 13/13 (Single-Flight + tägliche Empfänger-Idempotenz); Vollsuite/Build/API am finalen Gate. Unabhängiges D-Security-Review **FAIL** wegen HIGH in `/api/alerts` (unauth Subscribe/Unsubscribe); keine Risikoübernahme. C-Auth-Review CONDITIONAL mit HIGH Token-Broadcast; 2.6.0 bleibt blockiert.
+- Exposure: Production-CRON_SECRET-Existenz UNKNOWN; keine Secret-Werte gelesen/ausgegeben; kein Live-Cron, keine Mail, keine Datenexfiltration bestätigt.
+- Bericht: `docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md`; Release Notes `release-notes/2.5.1.md`.
+- JM-SEC-ALERTS-CONTAINMENT-01: öffentliche Alerts-Mutationen unbedingt fail-closed (kein Flag reaktiviert Legacy), Digest standardmäßig pausiert (`ALERTS_DIGEST_ENABLED`), keine fremden Löschungen; Legacy-Daten unverändert. JM-AUTH-MULTITAB-REMEDIATION-01: tokenfreie Epoch, keine Token-Broadcasts, lokale Silent-Auth/Reauth-Fallback. Fokussierte Tests 19/19. JM-AUTH-MULTITAB-REMEDIATION-01: tokenfreie Epoch, keine Token-Broadcasts, lokale Silent-Auth/Reauth-Fallback. Fokussierte Tests 20/20.
+- Owner-Entscheidung 2026-12-06: einmalige, ausdrücklich dokumentierte Security-Containment-Ausnahme für 2.5.1 PATCH; temporäre Alerts-API-503 beabsichtigt; keine allgemeine Policy-Aufweichung; kein Rollback auf 2.5.0; Tag/Release separat.
+- Status: **SECURITY PATCH 2.5.1 PREPARED — RELEASE 2.6.0 BLOCKED — READY FOR OWNER SECURITY DECISION**.
+
 2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01 — 2.5.0 MULTI-TAB RELEASE INTEGRATION
 - Typ: Kontrollierte Fast-Forward-Integration der 11 signierten Multi-Tab-Commits in den bestehenden 2.5.0-Release-Branch von PR #102; neue signierte Release-/Test-/Doku-Commits; keine Main-/Tag-/Deploy-Aktion.
 - Integration: PR-#102-Basis `a3b8f6e` → Multi-Tab-Head `8ea71d2` → Release-Integration; Produkt-Code-Head `fa8f042`; Pre-Integration-Head als Rollback-Referenz erhalten. Alle 16 Commits GitHub-verified; Version 2.5.0 unverändert.
