@@ -1,3 +1,9 @@
+2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0
+- Typ: MINOR-Kandidat auf Basis 2.6.0 `3c468e4`; Draft PR #105; keine Production-Veröffentlichung.
+- Tickets JM-UX-46/47/48/50/51/52/55/56/57: Kartenkontrast/-metadaten, Detailkopf, explizite Übersetzung, kompakte Interviewvorbereitung, KI-Ausgabesprache, Alpha-Sortierung/-Filter und Sidebar-Scroll.
+- Security: 2.5.1-Containment bleibt aktiv; Alerts-API 503, Digest pausiert, Cron fail-closed, tokenfreie Multi-Tab-Signale. Keine neuen Provider/automatischen KI-Anfragen.
+- QA: Vollsuite 2653/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 (synthetisch); `release:verify` 5/5 PASS. Offen: Live-Cognito-Acceptance PENDING; vollständige Alerts-Architektur separat.
+
 2026-12-06 · JM-RELEASE-2.6.0-MASTER-COMPLETION-01 — SECURITY RECONCILIATION
 - Typ: Kontrollierter Merge des veröffentlichten 2.5.1 (824e03f, Tag v2.5.1) in PR #103; 2.6.0 bleibt MINOR; keine Force-Pushes.
 - Integriert: fail-closed Cron-Auth/GET-POST, Single-Flight, täglicher Empfänger-Claim, unbedingte Alerts-Containment, Digest-Pause und tokenfreie Multi-Tab-Epoch. 2.6.0-UX/Design-Freeze unverändert.

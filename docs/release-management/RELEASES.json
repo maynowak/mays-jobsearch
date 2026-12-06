@@ -111,6 +111,27 @@
         "report": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-04 · REL-2026-12-04-2.6.0 — RELEASE CANDIDATE 2.6.0 (MINOR)"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-06-2.7.0",
+      "title": "May’s Job Matcher 2.7.0 Advanced UX",
+      "date": "2026-12-06",
+      "baseVersion": "2.6.0",
+      "version": "2.7.0",
+      "impact": "MINOR",
+      "sourceCommit": "bd1c83937bededaa50893d68a93aedb5880c24ac",
+      "prs": [
+        {
+          "pr": 105,
+          "impact": "MINOR",
+          "note": "Advanced UX 2.7.0; owner release decision pending."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0"
+      }
     }
   ]
 }
