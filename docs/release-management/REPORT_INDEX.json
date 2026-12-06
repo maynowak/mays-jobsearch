@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1778,
-    "topLevelReports": 654,
+    "reportFilesTotal": 1783,
+    "topLevelReports": 655,
     "nestedReports": 1,
-    "assets": 1123,
+    "assets": 1127,
     "orphanedAssets": 870,
-    "bytes": 279107311
+    "bytes": 280974869
   },
   "reconciliation": {
     "auditlog": {
@@ -74,7 +74,8 @@
         102,
         103,
         104,
-        105
+        105,
+        106
       ]
     },
     "missingReports": [
@@ -317,6 +318,7 @@
       "docs/reports/QUOTED-SKILLS-01-EXECUTION_LOG.md",
       "docs/reports/REGISTRATION-UI-01-EXECUTION_LOG.md",
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md",
@@ -413,7 +415,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 324,
+    "unreferencedCount": 325,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 742,
@@ -542,6 +544,7 @@
       "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -549,7 +552,7 @@
     ]
   },
   "linkCheck": {
-    "files": 743,
+    "files": 744,
     "links": 320,
     "localLinks": 190,
     "broken": [
@@ -12218,6 +12221,24 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
+      "bytes": 2286,
+      "contentHash": "6162e931fb633076",
+      "title": "REL-2026-12-06-2.7.1 — JM-UX-57 Sidebar PATCH",
+      "category": "release",
+      "classification": "auto",
+      "status": "** PATCH CANDIDATE — Browser interaction corrected; visual owner acceptance pending.",
+      "firstDate": "2026-12-06",
+      "era": "auditlog-era",
+      "lastCommit": "f61f5f6 2026-12-06",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 4,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "bytes": 5990,
       "contentHash": "9f8bb7dd10ce934f",
@@ -18735,6 +18756,26 @@
     {
       "path": "docs/reports/assets/JM-UX-54B/upper-status-search-matching.webm",
       "bytes": 1747248,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/initial-natural-sidebar-1440x700.png",
+      "bytes": 906648,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/mobile-natural-sidebar-390.png",
+      "bytes": 287301,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/results-sticky-scroll-1440x700.png",
+      "bytes": 670524,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/sidebar-wheel-assertions.json",
+      "bytes": 799,
       "referenced": true
     },
     {
