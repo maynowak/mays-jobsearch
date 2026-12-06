@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1794,
+    "reportFilesTotal": 1800,
     "topLevelReports": 657,
     "nestedReports": 1,
-    "assets": 1136,
+    "assets": 1142,
     "orphanedAssets": 870,
-    "bytes": 285944447
+    "bytes": 290806579
   },
   "reconciliation": {
     "auditlog": {
@@ -559,8 +559,8 @@
   },
   "linkCheck": {
     "files": 746,
-    "links": 323,
-    "localLinks": 193,
+    "links": 329,
+    "localLinks": 199,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -12264,8 +12264,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-      "bytes": 5466,
-      "contentHash": "6a99c9b739bc8c76",
+      "bytes": 6731,
+      "contentHash": "747986e03be033a5",
       "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
       "category": "release",
       "classification": "auto",
@@ -12276,7 +12276,7 @@
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
-      "assetRefCount": 3,
+      "assetRefCount": 9,
       "hasDeployEvidence": true,
       "flags": []
     },
@@ -18863,6 +18863,36 @@
     {
       "path": "docs/reports/assets/JM-UX-57C/57c-navbar-visible-1440.png",
       "bytes": 522956,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-58/radar-label-assertions.json",
+      "bytes": 29411,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-58/radar-labels-1024.png",
+      "bytes": 793799,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-58/radar-labels-1280.png",
+      "bytes": 1012391,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-58/radar-labels-1440.png",
+      "bytes": 1106417,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-58/radar-labels-1920.png",
+      "bytes": 1789287,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-58/radar-labels-mobile-390.png",
+      "bytes": 129562,
       "referenced": true
     },
     {

@@ -189,12 +189,12 @@
       "baseVersion": "2.7.2",
       "version": "2.7.3",
       "impact": "PATCH",
-      "sourceCommit": "150ef5559bd55b5402870cd777ea8e7cdb2cb5d0",
+      "sourceCommit": "3dd6a55123c32d4f3bf95d1c051c6c895d030776",
       "prs": [
         {
           "pr": 108,
           "impact": "PATCH",
-          "note": "Translation resilience, release recovery and JM-UX-57C navbar/sidebar synchronization; owner acceptance and live gate pending."
+          "note": "Translation resilience, release recovery, JM-UX-57C navbar/sidebar synchronization and JM-UX-58 radar labels; owner acceptance and live gate pending."
         }
       ],
       "status": "prepared",

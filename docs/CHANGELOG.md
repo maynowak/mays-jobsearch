@@ -6,6 +6,7 @@
 - Precise model/provider/quota/auth/network error separation; no fallback outside model-unavailable.
 - Data-sparse diagnostics and free-fallback UI notice; original text and explicit-action-only translation preserved.
 - JM-UX-57C: sticky sidebar follows the existing navbar visible/hidden state with a small top gap, synchronized transitions and dynamic wheel bounds; reduced motion and mobile natural flow preserved.
+- JM-UX-58: result-radar labels use 12–13px, dynamic widths, multiline titles, full hover/focus titles, a reserved header gutter and collision-free layout at 1920/1440/1280/1024/mobile; no API/AI requests added.
 
 2026-12-06 — Version 2.7.2 (Translation Repair PATCH, PR #107) — RECONCILED
 
