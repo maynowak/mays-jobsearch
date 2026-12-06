@@ -4,7 +4,7 @@ import { chat } from "./_lib/ai.mjs";
 import { enrichArbeitsagenturDetails } from "./_lib/detailEnrich.mjs";
 import { SESSION_COOKIE, clearSessionCookieHeader, readCookie } from "./_lib/identity.mjs";
 import { deriveIpScope, resolveTrustedClientIp } from "./_lib/ip.mjs";
-import { ipQuotaConfig, releaseIpQuota, reserveIpQuota } from "./_lib/ipQuota.mjs";
+import { releaseIpQuota, reserveIpQuota, translationQuotaConfig } from "./_lib/ipQuota.mjs";
 
 const MAX_TRANSLATION_INPUT = 20000;
 const MAX_TRANSLATION_OUTPUT = 30000;
@@ -197,11 +197,16 @@ async function handleTranslation(req, res, body) {
     });
   }
 
+  const quotaConfig = translationQuotaConfig();
   const trustedIp = resolveTrustedClientIp(req);
   const ipScope = trustedIp.status === "trusted-ip" ? deriveIpScope(trustedIp.group) : null;
-  const quota = ipQuotaConfig().enabled
-    ? await reserveIpQuota("translation", ipScope)
-    : { status: "allowed", disabled: true };
+  if (!quotaConfig.enabled || !ipScope) {
+    return res.status(503).json({
+      error: "The translation service is temporarily unavailable.",
+      code: "quota_unavailable",
+    });
+  }
+  const quota = await reserveIpQuota("translation", ipScope, undefined, process.env, quotaConfig);
   if (quota.status === "limit_reached") {
     return res.status(429).json({
       error: "The translation limit for today has been reached. Please try again later.",
@@ -247,7 +252,7 @@ ${description}`,
     });
   } catch (err) {
     if (quota.receipt) {
-      await releaseIpQuota("translation", ipScope, quota.receipt);
+      await releaseIpQuota("translation", ipScope, quota.receipt, undefined, process.env, quotaConfig);
     }
     throw err;
   }
