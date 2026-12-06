@@ -12207,7 +12207,7 @@
       "status": "** BLOCKED — Translation quota protection not confirmed in Production; Draft PR #105; no merge/deploy.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "466a0fd 2026-12-06",
+      "lastCommit": "0e12a48 2026-12-06",
       "prs": [
         105
       ],
@@ -12215,9 +12215,7 @@
       "auditlogEntries": [],
       "assetRefCount": 7,
       "hasDeployEvidence": true,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
