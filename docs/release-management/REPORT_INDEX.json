@@ -4552,7 +4552,7 @@
       "status": "** COMPLETE for the documentation audit on isolated branch `docs/jm-auditlog-reconciliation-01`.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         104,
         103,
@@ -12201,7 +12201,7 @@
       "status": "** VERSION 2.6.0 FINAL RELEASE CANDIDATE — PR #103; one owner release decision pending. Not merged/tagged/deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "0cdbdf1 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         103,
         104
@@ -12224,7 +12224,7 @@
       "status": "** OWNER-APPROVED 2.5.1 SECURITY-CONTAINMENT PATCH; production release in progress; no tag.",
       "firstDate": "2026-12-05",
       "era": "auditlog-era",
-      "lastCommit": "3cef981 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         104
       ],
@@ -12246,7 +12246,7 @@
       "status": "** FINAL RELEASE CANDIDATE — Translation quota protection configured; Draft PR #105; owner production release authorized",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "3709195 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         105
       ],
@@ -12266,7 +12266,7 @@
       "status": "** PATCH CANDIDATE — Tall Sticky Sidebar corrected; visual owner acceptance pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "f4d4c19 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         106
       ],
@@ -12304,7 +12304,7 @@
       "status": "** PRODUCTION DEPLOYED — LIVE TRANSLATION **PENDING_PROVIDER_AVAILABILITY** — NOT TAGGED — NOT RELEASED.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "e281c5e 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         108
       ],
