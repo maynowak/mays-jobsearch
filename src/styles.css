@@ -18950,6 +18950,11 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
     margin-right: 300px;
   }
 }
+@media (min-width: 1601px) and (max-width: 1900px) {
+  .results-header {
+    margin-right: 320px;
+  }
+}
 
 @media (max-width: 700px) {
   .results-sort select,
