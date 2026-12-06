@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1136,
     "orphanedAssets": 870,
-    "bytes": 285944207
+    "bytes": 285944447
   },
   "reconciliation": {
     "auditlog": {
@@ -422,7 +422,7 @@
     "unreferencedCount": 327,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 743,
+      "tokens": 744,
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
@@ -12254,7 +12254,7 @@
       "status": "** PRODUCTION DEPLOYED — ACCEPTANCE FAILED — NOT TAGGED — NOT RELEASED.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "7931559 2026-12-06",
+      "lastCommit": "6462c7a 2026-12-06",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
@@ -12264,21 +12264,23 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-      "bytes": 5226,
-      "contentHash": "d02e1b681e526285",
+      "bytes": 5466,
+      "contentHash": "6a99c9b739bc8c76",
       "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
       "category": "release",
       "classification": "auto",
       "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance and live translation gate pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "6462c7a 2026-12-06",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 3,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
