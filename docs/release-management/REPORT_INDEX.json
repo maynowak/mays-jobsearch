@@ -12272,15 +12272,13 @@
       "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance and live translation gate pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "6462c7a 2026-12-06",
+      "lastCommit": "c6e280a 2026-12-06",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 3,
       "hasDeployEvidence": true,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
