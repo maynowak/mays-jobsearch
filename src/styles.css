@@ -16524,8 +16524,14 @@ body.may-help-open .navbar-mini-menu {
   top: 0;
   right: 41px;
   bottom: 0;
-  width: min(238px, 28vw);
+  /* JM-UX-58: the label rail grows with the available viewport gutter and
+     the label itself shrinks to its title. Long titles wrap below instead of
+     being cut off by a fixed one-line width. */
+  width: clamp(190px, 24vw, 340px);
   pointer-events: none;
+  /* JM-UX-58: a 10px optical lift keeps the lowest label clear of the first
+     card border at 1440 while preserving the marker-rail connection. */
+  transform: translateY(-10px);
 }
 
 .match-radar__label {
@@ -16534,20 +16540,21 @@ body.may-help-open .navbar-mini-menu {
   display: flex;
   align-items: center;
   gap: 6px;
+  width: fit-content;
   max-width: 100%;
-  min-height: 28px;
-  padding: 4px 9px;
-  border: 1px solid rgba(103, 232, 249, 0.44);
-  border-radius: 9px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid rgba(103, 232, 249, 0.58);
+  border-radius: 10px;
   background:
-    linear-gradient(135deg, rgba(225, 249, 255, 0.20), rgba(2, 20, 32, 0.78)),
-    rgba(2, 20, 32, 0.76);
-  color: #dffbff;
+    linear-gradient(135deg, rgba(225, 249, 255, 0.22), rgba(2, 20, 32, 0.86)),
+    rgba(2, 20, 32, 0.86);
+  color: #f0fdff;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  line-height: 1.2;
-  text-align: right;
+  line-height: 1.25;
+  text-align: left;
   cursor: pointer;
   pointer-events: auto;
   transform: translateY(-50%);
@@ -16585,14 +16592,27 @@ body.may-help-open .navbar-mini-menu {
 
 .match-radar__label-text {
   min-width: 0;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .match-radar__mobile-toggle,
 .match-radar__panel {
   display: none;
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .match-radar__labels {
+    width: clamp(180px, 25vw, 245px);
+  }
+  .match-radar__label {
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -18783,24 +18803,24 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
   }
 }
 
-/* JM-UX-40: desktop radar labels stay compact and visible inside the reserved
-   gutter. Narrow desktops suppress only the label pills; markers keep
-   aria-label/title and the mobile panel keeps the contextual list. */
+/* JM-UX-40 / JM-UX-58: desktop radar labels use the available gutter and
+   wrap long titles. Markers keep aria-label/title; the mobile panel keeps the
+   contextual list. */
 @media (min-width: 901px) {
   .match-radar__labels {
     display: block;
-    width: 86px;
+    width: clamp(190px, 24vw, 340px);
     right: 39px;
   }
 
   .match-radar__label {
-    max-width: 86px;
-    min-height: 24px;
-    padding: 3px 7px;
-    font-size: 0.65rem;
-    white-space: nowrap;
+    max-width: 100%;
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 0.8125rem;
+    white-space: normal;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: clip;
   }
 }
 
@@ -18910,7 +18930,24 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 
 @media (min-width: 901px) and (max-width: 1100px) {
   .match-radar__labels {
-    display: none;
+    display: block;
+    width: clamp(180px, 25vw, 245px);
+  }
+  .match-radar__label {
+    font-size: 12px;
+  }
+}
+
+/* JM-UX-58: reserve the label gutter on the right of the results header so
+   labels never cover toolbar controls. Cards and their actions stay unchanged. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .results-header {
+    margin-right: 140px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .results-header {
+    margin-right: 300px;
   }
 }
 
