@@ -4586,7 +4586,7 @@
       "status": "** COMPLETE for the documentation audit on isolated branch `docs/jm-auditlog-reconciliation-01`.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "6805059 2026-12-06",
+      "lastCommit": "31d9951 2026-12-06",
       "prs": [
         104,
         103,
@@ -4603,8 +4603,7 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": [
-        "self-declared-superseded-or-historical",
-        "changed-since-index"
+        "self-declared-superseded-or-historical"
       ]
     },
     {
