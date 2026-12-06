@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1132,
     "orphanedAssets": 870,
-    "bytes": 285157414
+    "bytes": 285157474
   },
   "reconciliation": {
     "auditlog": {
@@ -12243,15 +12243,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
-      "bytes": 1900,
-      "contentHash": "7a6000745f8f3edd",
+      "bytes": 1960,
+      "contentHash": "3f550df811689a72",
       "title": "REL-2026-12-06-2.7.2 — Translation Production Repair PATCH",
       "category": "release",
       "classification": "auto",
       "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "4e7992d 2026-12-06",
+      "lastCommit": "7931559 2026-12-06",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
