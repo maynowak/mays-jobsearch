@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1717,
-    "topLevelReports": 649,
+    "reportFilesTotal": 1770,
+    "topLevelReports": 653,
     "nestedReports": 1,
-    "assets": 1067,
+    "assets": 1116,
     "orphanedAssets": 870,
-    "bytes": 231106306
+    "bytes": 273870299
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 285,
+      "entries": 288,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-04",
-      "reportRefs": 328,
+      "lastEntry": "2026-12-05",
+      "reportRefs": 332,
       "prs": [
         1,
         2,
@@ -72,6 +72,7 @@
         95,
         96,
         102,
+        103,
         104
       ]
     },
@@ -413,9 +414,9 @@
     "unreferencedCount": 323,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 733,
+      "tokens": 741,
       "verified": true,
-      "numericRunOrDeploymentIds": 37,
+      "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -501,6 +502,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
+      "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
@@ -532,7 +534,10 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
+      "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
@@ -541,9 +546,9 @@
     ]
   },
   "linkCheck": {
-    "files": 738,
-    "links": 292,
-    "localLinks": 163,
+    "files": 742,
+    "links": 320,
+    "localLinks": 190,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -6892,6 +6897,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
+      "bytes": 12821,
+      "contentHash": "9f29df202ee89167",
+      "title": "JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — Unified Results & Compact Job Cards",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** FINAL — READY FOR OWNER REVIEW",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "57d7bfb 2026-12-04",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01"
+      ],
+      "assetRefCount": 19,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-MEGA-UX-FINAL-01.md",
       "bytes": 5800,
       "contentHash": "eab4feaaa7e91b0d",
@@ -9391,6 +9416,46 @@
         "2026-11-24 · JM-UI-CONSOLIDATED-MAIN-RELEASE-01"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
+      "bytes": 4043,
+      "contentHash": "0094c57774b73840",
+      "title": "JM-UX-54A — Search Activity Indicator Runtime Correction",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** FIXED — runtime E2E verified; 2.6.0 candidate; not merged, tagged or deployed.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "c2b32d9 2026-12-05",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-05 · JM-UX-54A"
+      ],
+      "assetRefCount": 10,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
+      "bytes": 4073,
+      "contentHash": "295345045ca6bac3",
+      "title": "JM-UX-54B — Upper Status Activity Indicator Orchestra",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** UPPER STATUS ACTIVITY INDICATOR VERIFIED — 2.6.0 candidate; not merged/tagged/deployed.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "fb050f4 2026-12-05",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-05 · JM-UX-54B"
+      ],
+      "assetRefCount": 12,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -12081,6 +12146,29 @@
         "2026-12-04 · REL-2026-12-04-2.5.0"
       ],
       "assetRefCount": 12,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
+      "bytes": 10966,
+      "contentHash": "2dfcd1ab3e782015",
+      "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
+      "category": "release",
+      "classification": "auto",
+      "status": "** VERSION 2.6.0 FINAL RELEASE CANDIDATE — PR #103; one owner release decision pending. Not merged/tagged/deployed.",
+      "firstDate": "2026-12-04",
+      "era": "auditlog-era",
+      "lastCommit": "0cdbdf1 2026-12-06",
+      "prs": [
+        103,
+        104
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-04 · REL-2026-12-04-2.6.0"
+      ],
+      "assetRefCount": 10,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -17032,6 +17120,101 @@
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-filter-chips-1440.png",
+      "bytes": 965159,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-found-only-1440.png",
+      "bytes": 928625,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-list-1440.png",
+      "bytes": 896868,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-page2-1440.png",
+      "bytes": 949947,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-labels-1280.png",
+      "bytes": 752716,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-labels-1440.png",
+      "bytes": 990782,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-labels-1920.png",
+      "bytes": 1372103,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-radar-panel-390.png",
+      "bytes": 84877,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1000.png",
+      "bytes": 681709,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1280.png",
+      "bytes": 789699,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1440.png",
+      "bytes": 990256,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-1920.png",
+      "bytes": 1390028,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-390-actions.png",
+      "bytes": 97168,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-390.png",
+      "bytes": 87940,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-768.png",
+      "bytes": 151234,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/after-scored-grid-1440.png",
+      "bytes": 990256,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/before-found-only-1440.png",
+      "bytes": 1020280,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/before-scored-1440.png",
+      "bytes": 828178,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/qa-summary.json",
+      "bytes": 720,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-MEGA-UX-FINAL-01/account-1280.webp",
       "bytes": 134588,
       "referenced": true
@@ -18042,6 +18225,46 @@
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/active-matching-dots-1440.png",
+      "bytes": 992821,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/active-search-dots-1440.png",
+      "bytes": 1074863,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/complete-rematch-1440.png",
+      "bytes": 1017846,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/detail-mobile-390.png",
+      "bytes": 98332,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/detail-scroll-footer-1440.png",
+      "bytes": 432864,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/found-one-page-1440.png",
+      "bytes": 969708,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/partial-status-actions-1440.png",
+      "bytes": 1022561,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-RELEASE-2.6.0-FINETUNING/results-actions-1440.png",
+      "bytes": 883046,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/desktop-1440-landing.png",
       "bytes": 1117241,
       "referenced": false
@@ -18345,6 +18568,116 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/active-matching-dots-1440.png",
+      "bytes": 990896,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/error-abort-no-dots-1440.png",
+      "bytes": 838633,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/first-search-complete-1440.png",
+      "bytes": 969441,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/first-search-dots-1440.png",
+      "bytes": 1063529,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/matching-complete-1440.png",
+      "bytes": 1016047,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/re-search-with-results-dots-1440.png",
+      "bytes": 1296099,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/reduced-motion-dots-1440.png",
+      "bytes": 1020591,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/search-and-matching-activity.webm",
+      "bytes": 1436700,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/tab-a-searching-1440.png",
+      "bytes": 1063578,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54A/tab-b-matching-1440.png",
+      "bytes": 1137140,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/active-matching-upper-status-1440.png",
+      "bytes": 991697,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/first-search-upper-status-1440.png",
+      "bytes": 1219357,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/first-search-upper-status-390.png",
+      "bytes": 168976,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/re-search-upper-status-1440.png",
+      "bytes": 1219069,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/runtime-qa.json",
+      "bytes": 2208,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/search-button-spinner-1440.png",
+      "bytes": 437017,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/tab-a-upper-status-1440.png",
+      "bytes": 1219400,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/tab-b-matching-upper-status-1440.png",
+      "bytes": 1138658,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-complete-1440.png",
+      "bytes": 1015561,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-error-1440.png",
+      "bytes": 1018829,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-reduced-motion-1440.png",
+      "bytes": 1260830,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-54B/upper-status-search-matching.webm",
+      "bytes": 1747248,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-CONSOLIDATED-RELEASE-01-PRODUCTION/cv-editor-expanded-1440.webp",

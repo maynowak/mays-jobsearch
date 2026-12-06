@@ -7,10 +7,35 @@
 - **Per-recipient idempotency:** daily SHA-256(email) claim with 30h TTL before send; duplicate claims skip without mail. At-most-once per recipient/day, not exactly-once.
 - **Alerts containment:** public subscribe/unsubscribe/stat endpoints fail closed unconditionally; no flag re-enables legacy mutations. Digest delivery is paused by default; only a later verified, owned subscription may be eligible after explicit secure activation.
 - **Token-free multi-tab security:** no OIDC access/ID/refresh token crosses BroadcastChannel; tabs use local silent auth or require reauthentication.
-- **Verification:** focused security tests 12/12; full suite/build/API rerun at the final gate.
-- Security gate remains **BLOCKED** by the independent HIGH in `/api/alerts` (unauthenticated subscribe/unsubscribe); no merge, tag or production deployment.
+- **Verification:** focused security tests 19/19; full suite/build/API and release verification passed.
+- Released as 2.5.1 under the owner-approved one-time containment PATCH exception; alerts API and digest remain disabled. No rollback to 2.5.0.
 
 # Changelog
+
+2026-12-04 — Version 2.6.0 (Unified Results & Compact Job Cards, PR #103)
+
+- **Unified Results (JM-UX-30/31):** eine einheitliche Ergebnisliste für bewertete und
+  unbewertete Jobs; Toolbar, Keyword-Filter, Chips, Counts, Sortierung, List-/Grid-Ansicht,
+  Detail-, ATS- und Anschreiben-Aktionen sind in allen KI-Zuständen verfügbar.
+- **Pagination (JM-UX-32/33):** Seitengrößen 10, 20, 50, 100, 250 und Alle, Default 20;
+  Filter und Sortierung vor der Pagination, Seiten-Klamming bei Filterwechsel.
+- **Konsistente Counts (JM-UX-34):** Trefferanzahl berücksichtigt Keyword- und
+  Scored-/Unscored-Filter.
+- **Compact Job Cards (JM-UX-35–38):** horizontaler Score-/Rang-Kopf, volle Kartenbreite für
+  Titel, Firma, Metadaten, Tags, Match-Reason, Vorbereitung und Aktionen; Vorbereitung bleibt
+  standardmäßig sichtbar, einklappbar und im Detaildialog vollständig verfügbar; einheitliche
+  Aktionszone ohne Strecken auf die höchste Karte.
+- **Toolbar & Radar-Clearance (JM-UX-39/40):** volle Breite der holografischen Keyword-Suche,
+  responsive Toolbar mit Counts, Scored-/Unscored-Filter, Sortierung, Ansicht und Pagination;
+  Radar-Labels als kompakte Pills im reservierten 144-px-Gutter, Pill-Unterdrückung bei
+  901–1100 px, kein Back-to-Top auf Results-Screens unter 901 px.
+- **Security-Reconciliation:** 2.5.1 fail-closed Cron-Authentifizierung, Single-Flight, Empfänger-Daily-Claim, Alerts-Containment, Digest-Pause und tokenfreie Multi-Tab-Epoch sind integriert; keine Reaktivierung des unsicheren Alerts-Flows.
+- **Designschutz:** Hintergrundbilder, Intelligence Core, Scrollnavigatoren und Design
+  Freezes unverändert; keine neue API, kein neuer Credential- oder Datenfluss.
+- **Fine-Tuning (JM-UX-41–45, 49, 53–54):** abgestimmte Scroll-/Sticky-Ziele, Radar-/Floating-Control-Abstand, konsolidierte Statuszahlen, Smart Pagination bei einer Seite, zustandsabhängige Such-/KI-Aktionslabels, animierte Aktivitätsdots während Suche/Bewertung, klar getrennter Detail-Scrollbereich mit festem Aktionsfooter und einheitliche Detail-Buttonhöhen.
+- **JM-UX-54A:** Aktivitätsdots an die tatsächlich sichtbare Suchstatusbeschreibung verschoben; erste Suche, Re-Search und KI-Bewertung sichtbar, Abschluss/Fehler/Reduced Motion/ Mehr-Tab-Verhalten geprüft; keine doppelte Statusanzeige.
+- **JM-UX-54B:** Aktivitätsdots unmittelbar hinter dem oberen sichtbaren Status (Core bei erster Suche/Re-Search, Flow bei KI-Bewertung); Suchbutton behält ausschließlich den ursprünglichen Spinner; Desktop/Mobile, Abschluss/Fehler/Reduced Motion und unabhängige Tabs verifiziert.
+- Version 2.6.0 (MINOR); Draft-PR #103. Kein Main-Merge, Tag oder Production-Deployment in diesem Schritt.
 
 2026-12-04 — Version 2.5.0 (Nested Orchestra: Job Detail, Loaded-Result Search, Visual Intelligence, PR #102)
 

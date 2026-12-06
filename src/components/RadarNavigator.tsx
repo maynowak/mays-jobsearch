@@ -313,6 +313,7 @@ export default function RadarNavigator({
               data-navigator-kind={item.kind}
               data-navigator-status={item.status}
               aria-label={[labels.goTo(item.title), statusText].filter(Boolean).join(", ")}
+              title={[labels.goTo(item.title), statusText].filter(Boolean).join(", ")}
               aria-current={activeId === item.id ? "true" : undefined}
               onClick={() => {
                 activate();

@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1717 |
-| Top-level reports (classified) | 649 |
+| Report files (docs/reports, recursive) | 1770 |
+| Top-level reports (classified) | 653 |
 | Nested reports | 1 |
-| Assets | 1067 |
+| Assets | 1116 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 231106306 |
+| Bytes | 273870299 |
 
 ## Classification by category
 
@@ -27,20 +27,20 @@
 | execution | 230 |
 | feature | 119 |
 | privacy-ris | 56 |
-| release | 41 |
+| release | 42 |
 | security | 9 |
-| unclassified | 8 |
-| ux | 135 |
+| unclassified | 9 |
+| ux | 137 |
 | verification | 10 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 388 |
-| auto | 30 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 392 |
+| auto | 33 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 8 | |  |  |
+| unclassified | 9 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 649 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 653 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,16 +80,17 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 8
+- Unclassified reports (need reliable evidence): 9
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-MAINTENANCE-01.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md
   - docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md
+  - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 33
+- Accounted reports from release-management tasks: 36
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
@@ -117,7 +118,10 @@
   - docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md
   - docs/reports/JM-RIS-CONSENT-UX-02.md
+  - docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md
+  - docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md
   - docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md
+  - docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
   - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md

@@ -125,13 +125,15 @@ export default function SearchForm({
   const busy = phase !== "idle" || matching;
   const isMatching = matching;
   const label =
-    phase === "searching"
-      ? t("search.searching")
-      : phase === "scoring"
-        ? t("search.scoring")
-        : rematch
-          ? t("search.buttonRematch")
-          : t("search.button");
+    matching
+      ? t("search.matching")
+      : phase === "searching"
+        ? t("search.searching")
+        : phase === "scoring"
+          ? t("search.scoring")
+          : rematch
+            ? t("search.buttonRematch")
+            : t("search.button");
 
   const toggleIn = (list: WorkMode[], mode: WorkMode): WorkMode[] =>
     list.includes(mode) ? list.filter((m) => m !== mode) : [...list, mode];
@@ -494,7 +496,7 @@ export default function SearchForm({
         </button>
         {hasJobs && !isMatching && onMatch && (
           <button
-            id="match-btn"
+            id="search-form-match-btn"
             type="button"
             className="match-btn"
             onClick={onMatch}
@@ -506,7 +508,7 @@ export default function SearchForm({
         )}
         {hasJobs && isMatching && onMatch && (
           <button
-            id="match-btn"
+            id="search-form-match-btn"
             type="button"
             className="match-btn"
             onClick={onMatch}

@@ -2,12 +2,15 @@ import { useLang } from "../i18n";
 
 interface Props {
   count: number;
+  scoredCount?: number;
+  unscoredCount?: number;
   matching: boolean;
+  searching?: boolean;
   onJump: () => void;
   onMatch: () => void;
 }
 
-export default function SearchResultsSummary({ count, matching, onJump, onMatch }: Props) {
+export default function SearchResultsSummary({ count, scoredCount = 0, unscoredCount = count, matching, searching = false, onJump, onMatch }: Props) {
   const { t } = useLang();
   const countLabel =
     count === 1
@@ -17,12 +20,19 @@ export default function SearchResultsSummary({ count, matching, onJump, onMatch 
     count === 1
       ? t("searchResults.jumpOne")
       : t("searchResults.jumpMany", { count });
+  const actionLabel = matching || searching
+    ? t("search.matching")
+    : scoredCount === 0
+      ? t("search.matchButton")
+      : unscoredCount > 0
+        ? t("search.moreMatches")
+        : t("search.buttonRematch");
 
   return (
     <section id="search-results-summary" className="search-results-summary" aria-labelledby="search-results-summary-title">
       <div className="search-results-summary__copy">
         <p id="search-results-summary-title" className="search-results-summary__count" role="status">
-          {countLabel}
+          <span>{countLabel}</span>
         </p>
         <p className="search-results-summary__hint">{t("searchResults.hint")}</p>
       </div>
@@ -35,14 +45,14 @@ export default function SearchResultsSummary({ count, matching, onJump, onMatch 
           type="button"
           className="match-btn"
           onClick={onMatch}
-          disabled={matching}
-          aria-busy={matching}
+          disabled={matching || searching}
+          aria-busy={matching || searching}
         >
           <span className="match-btn__icon" aria-hidden="true">✨</span>
           <span className="btn-label">
-            {matching ? t("search.matching") : t("search.matchButton")}
+            {actionLabel}
           </span>
-          {matching && <span className="spinner" />}
+          {(matching || searching) && <span className="spinner" />}
         </button>
       </div>
     </section>

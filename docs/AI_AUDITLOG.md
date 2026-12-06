@@ -1,3 +1,64 @@
+2026-12-06 · JM-RELEASE-2.6.0-MASTER-COMPLETION-01 — SECURITY RECONCILIATION
+- Typ: Kontrollierter Merge des veröffentlichten 2.5.1 (824e03f, Tag v2.5.1) in PR #103; 2.6.0 bleibt MINOR; keine Force-Pushes.
+- Integriert: fail-closed Cron-Auth/GET-POST, Single-Flight, täglicher Empfänger-Claim, unbedingte Alerts-Containment, Digest-Pause und tokenfreie Multi-Tab-Epoch. 2.6.0-UX/Design-Freeze unverändert.
+- Release-Metadaten: 2.6-Ledger baseVersion 2.5.1; Security-Containment-Ausnahme historisch in 2.5.1 dokumentiert; Report-Index regeneriert.
+- Offen: Live-Cognito/Multi-Tab-Acceptance PENDING; Full-Alerts-Architektur separat.
+- Finale QA: Vollsuite 2644/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 PASS; `release:verify` 5/5. Alerts-API 503 und Digest-Pause bleiben aktiv.
+
+2026-12-05 · JM-UX-54B — UPPER STATUS ACTIVITY INDICATOR ORCHESTRA
+- Typ: Bounded UX-Korrektur im unveröffentlichten 2.6.0-MINOR-Kandidaten; keine Versionsänderung; PR #103 bleibt Draft; kein Merge/Tag/Deploy.
+- Zielposition: ActivityDots unmittelbar hinter dem oberen sichtbaren Status; Core-Status bei erster Suche/Re-Search, Flow-Step bei KI-Bewertung. `#find-btn` enthält nur den ursprünglichen Spinner; Summary/Core duplizieren keine Dots.
+- Runtime-QA: erste Suche, Re-Search, Matching, Completion (`dots=0`), Fehler/Abbruch (`dots=0`), Reduced Motion (`animationName=none`), unabhängige Tabs (`a=1/b=0`); Desktop 1440 und Mobile 390; Video `upper-status-search-matching.webm`.
+- Managed: A Architecture PASS; B Implementation controller BLOCKED (reale Änderungen, keine PASS-Behauptung); C Visual-QA-Findings remediert, C-3/C-4 danach ohne Modellkandidaten (`models: []`) infrastrukturell FAIL; D Independent Review PASS. Kein C-PASS behauptet.
+- AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Anfragen; keine AWS-/RIS-/Cognito-Mutation; Kugel/Orbits/Background unverändert.
+- QA: Vollsuite 2625/5 PASS; Build/API PASS; `release:verify` 5/5 PASS; C-3/C-4 vor Modellaufruf infrastrukturell blockiert (`models: []`), kein C-PASS.
+- Bericht: `docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md`; Evidenz `docs/reports/assets/JM-UX-54B/`.
+- Status: **JM-UX-54B UPPER STATUS ACTIVITY INDICATOR VERIFIED — RELEASE 2.6.0 READY FOR OWNER REVIEW**.
+
+2026-12-05 · JM-UX-54A — SEARCH ACTIVITY INDICATOR RUNTIME CORRECTION
+- Typ: Bounded Bugfix im unveröffentlichten 2.6.0-MINOR-Kandidaten; keine Versionsänderung; PR #103 bleibt Draft; kein Merge/Tag/Deploy.
+- Root Cause: `SearchResultsSummary`-Dots waren während der ersten Suche nicht gemountet; `SearchIntelligence`-Dots lagen im ersten Suchlauf außerhalb des sichtbaren Viewports. Die tatsächlich sichtbare Statusbeschreibung ist der Suchbutton in `SearchForm`.
+- Umsetzung: genau ein ActivityDots-Indikator direkt am sichtbaren Suchstatus; Dots aus Summary/alten Buttonpfaden entfernt; Spinner erhalten; `busy` deckt searching/scoring/matching; Abschluss/Fehler/Reduced Motion ohne Animation; Intelligence Core/Kugel/Orbits unverändert.
+- Runtime-QA (synthetisch, verzögerte APIs): erste Suche, Re-Search, aktive KI-Bewertung, Abschluss, Fehler/Abbruch, Reduced Motion (`animationName=none`), zwei Tabs (`a=1/b=1` → `a=1/b=0`). Evidenz unter `docs/reports/assets/JM-UX-54A/`, Video `search-and-matching-activity.webm`.
+- Managed: Workflow `jm-ux-54a-activity` (`ses_dba508ed3ffec20vMQBcpn4O5B`, Claude Haiku 5.5) controller-seitig BLOCKED, aber reale Änderungen; Commander-Runtime-Korrektur und E2E separat. Keine zusätzlichen Pipelines.
+- Final Review: Workflow `jm-ux-54a-review` **PASS** (`ses_dba2a241dffeTuVip7Mq0FQgG9`, DeepSeek V4.1 Flash); nur LOW/INFO, keine HIGH/CRITICAL. Review bestätigt genau einen Renderort in `#find-btn`, Spinner-Erhalt, entfernte Summary/Core-Dots und CSS-/Reduced-Motion-Vertrag.
+- AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Anfragen; keine AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung.
+- QA: Vollsuite 2624/5 PASS; Build/API PASS; `release:verify` 5/5 PASS. Video 13,84 s und acht Screenshots unter `docs/reports/assets/JM-UX-54A/`.
+- Bericht: `docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md`.
+- Status: **JM-UX-54A ACTIVITY INDICATOR RUNTIME VERIFIED — RELEASE 2.6.0 READY FOR OWNER REVIEW**.
+
+2026-12-04 · REL-2026-12-04-2.6.0 — RELEASE CANDIDATE 2.6.0 (MINOR)
+- Typ: Release-Vorbereitung auf `feature/jm-unified-results-01`; Basis 2.5.0 (`fa745be`); Zielversion 2.6.0 (MINOR); Draft-PR #103; Quell-Commit vor Release-Vorbereitung über den signierten Branch-HEAD verifiziert.
+- Inhalt: Unified Results (eine Liste für bewertete/unbewertete Jobs), Pagination 10/20/50/100/250/All, konsistente Counts, Compact Job Cards, responsive Toolbar und Radar-Clearance (144-px-Gutter, Pill-Unterdrückung 901–1100 px).
+- JM-UX-49/53 Execution Gate: Detail-Dialog-Body ist der einzige Scrollbereich mit `scrollbar-gutter` und unterem Padding; Aktionsfooter bleibt außerhalb des Scrollbereichs; Original-/Anschreiben-/ATS-Aktionen nutzen dieselbe 44-px-Geometrie, Mobile 1-spaltig; Fokusfalle, Escape, Scroll-Lock und Fokus-Restore bleiben unverändert.
+- Fine-Tuning JM-UX-41–45/49/53–54: Sticky-/Scroll-Ziele, Floating-Control-Clearance, konsolidierte Statusinformationen, Smart Pagination, zustandsabhängige Aktionslabels, animierte Aktivitätsdots (Reduced Motion, aria-hidden), Detail-Scroll/Footer-Trennung und einheitliche Detail-Buttons. Keine neue KI-Semantik, keine Änderung an Background/Intelligence Core/Multi-Tab/Privacy.
+- Release-Management: `package.json` und beide Lockfile-Felder 2.6.0; `docs/CHANGELOG.md` 2.6.0 (PR #103) vorhanden; `release-notes/2.6.0.md`; Release-Report `docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md`; Ledger `rel-2026-12-04-2.6.0` status `prepared` (manuell, da `prepare-release.mjs` gepunktete IDs ablehnt).
+- REPORT_INDEX: final mit Git-Metadaten neu geschrieben; RC-Report in `ACCOUNTED_REPORTS` registriert; Index und Referenzprüfung sind grün.
+- Gate-Stand nach Vorbereitung: `release:verify` **5/5 PASS**; RC-Report in `ACCOUNTED_REPORTS` registriert, Report-Index mit Git-Metadaten neu geschrieben und konsistent.
+- QA in diesem Release-Schritt: `npm test -- --run --maxWorkers=2` → 2611/5 PASS; Build PASS; API-Syntax PASS; Multi-Tab-E2E 21/21 (Missionsnachweis); `release:verify` 5/5 PASS. Managed-Test-Runner bleibt BLOCKED (EROFS, kein Produktfehler).
+- AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Credentials, Speicherorte oder KI-Aufrufe in diesem Schritt; keine AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung.
+- Grenzen: kein Push, Merge, Tag oder Deployment; PR #103 bleibt Draft bis Owner-Freigabe; WebKit-Abdeckung UNKNOWN.
+- Bericht: `docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md`; Release Notes `release-notes/2.6.0.md`.
+- Fine-Tuning-Reviews: A Navigation, B Results/Status/Pagination und C Detail/Buttons als getrennte Managed Workflows; Visual Acceptance PASS; Security PASS (keine HIGH/CRITICAL). Integration-Reviewer nach Step-Limit INSUFFICIENT, aber ohne bestätigten HIGH/CRITICAL-Befund; MEDIUM-Duplicate-`match-btn` behoben. Limitation dokumentiert.
+- PR #103: Draft; Fine-Tuning-Code-Checkpoint `28f7ca3`; finaler Doku-Commit folgt; ältere `bbc521a`/`eac04aa`-Evidenz historisch. Required Checks und Signaturen werden auf dem finalen Head verifiziert.
+- Status: **VERSION 2.6.0 FINE-TUNED RELEASE PR VERIFIED — READY FOR OWNER RELEASE DECISION**.
+
+2026-12-04 · JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01 — UNIFIED RESULTS / COMPACT JOB CARDS
+- Typ: Frontend-UX- und Ergebnisführungs-Mission; Branch `feature/jm-unified-results-01`; Basis `fa745be` (2.5.0); Version 2.5.0 unverändert; kein Push/Merge/Tag/Deployment.
+- Root Cause: Toolbar/Filter/Sortierung lagen hinter `matches.length > 0`; found-only/Zero-Score-/AI-Fehler-Zustände hatten keine Bedienleiste, Rest-Jobs liefen unbegrenzt in einer Spalte.
+- Umsetzung: einheitliche `ResultEntry`-Liste für bewertete/unbewertete Jobs; Toolbar in allen KI-Zuständen; Keyword-/Chip-Filter; Scored-/Unscored-Filter; Sortierung; 10/20/50/100/250/All-Pagination (Default 20); konsistente Filter-Counts; Detail-/ATS-/Anschreiben-Aktionen; Compact-Cards mit horizontalem Score-/Rang-Kopf, voller Kartenbreite, standardmäßig sichtbarer/aufklappbarer Vorbereitung und einheitlicher Aktionszone; 144-px-Radar-Gutter mit kompakten Labels; mobiler Back-to-Top zugunsten überlappungsfreier Karten ausgeblendet.
+- Managed Stabilization: `workflow run` Task `jm-unified-managed-01`, Workflow `jm-ur-stabilize-01`; Controller-Status **BLOCKED** wegen Modell-404/Free-Quota und unvollständigem Test-Runner-Report; erzeugte reale Änderungen und Reviewer-Finding (Hook-Order) wurden übernommen. Kein PASS deklariert.
+- Preliminary Reviews: `run-jm-ur-visual-01-1796403358599` (Visual FAIL, Radar/Back-to-Top), `run-jm-ur-review-01-1796403358590` (Product FAIL, Seiten/Counter/Sort/rAF), `run-jm-ur-security-01-1796403358617` (PASS_WITH_FINDINGS). Findings wurden in Remediation übernommen; Controller-PASS nicht als fachliche Abnahme gewertet.
+- QA/Evidenz: `Results.test.tsx` 25/25 PASS; Vorher-/Nachher-Screenshots 1920/1440/1280/768/390 plus mobile Aktions- und Radar-Label-Evidenz unter `docs/reports/assets/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01/`; Karten-Textbreite ca. 301→324 px, Kartenhöhe 488 px→ca. 550 px mit sichtbarer Vorbereitung (bzw. ca. 385 px eingeklappt), Suchfeld 455→ca. 813 px; Radar-Clearance 1280/1440/1920: Label left 1158/1318/1798, Karten right 1116/1256/1496.
+- Managed Pipelines: A13 `jm-ur-pipeline-a-13` PASS (Visual-Verdict PASS, Claude Haiku 5.5); B13 `jm-ur-pipeline-b-13` PASS (Verdict PASS, Claude Haiku 5.5; nur LOW/Info; Unabhängigkeit wegen gleichem verfügbaren Modell nicht etabliert); Pipeline C-Main Test-Runner **BLOCKED** durch read-only Sandbox-Mount (`EROFS` beim Vite-Config-Bundle), kein Produkttestfehler; Commander-Vollsuite separat.
+- AI-/Privacy-/Data-Flow: keine neuen APIs/Credentials/Speicherorte; Highlighting nur React-Text; `safeExternalUrl` nur http(s); CV-Profil-Debug-Log entfernt; keine AWS-/RIS-/Cognito-Mutation, keine Extra-Abrechnung.
+- Finale QA: Vollsuite 2611/5 PASS, Build/API PASS, Multi-Tab-E2E 21/21 PASS, `release:verify` 5/5 PASS. Managed Test-Runner bleibt wegen read-only Sandbox (`EROFS`) technisch BLOCKED; Commander-Testlauf ist autoritativ. Der CV-Suchprofil-Debug-Log wurde im finalen Workstate entfernt und der Mission-Loop nach dem Security-Fix erneut ausgeführt.
+- Grenzen: Mission-Loop und letztes Review werden nach diesem Fix final bewertet; kein Push/Merge/Tag/Deploy.
+- Bericht: `docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md`.
+- Mission-Loop: `JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01-FINAL-2` (3 sequenzielle Iterationen): Integration PASS_WITH_FINDINGS (LOW/INFO), Security PASS (kein Critical/High), Acceptance PASS. Der vorherige FINAL-Loop wurde wegen des noch vorhandenen CV-Debug-Logs nicht akzeptiert; nach Entfernung erneut ausgeführt.
+- Sichtbare Sessions: Commander `ses_dc911797bffeYki28Cdt4hGP4a`; P01 `ses_dbd7bd164ffeXQ0kyR0tBhNgEa`; P02 `ses_dbd79fd6dffefTWLS3XjwZLIgw`; P03 `ses_dbdced270ffesqddz3dVqGgtxN`; FINAL Integration `ses_dbd643ce3ffej2yLHSsLaCz9lP`; FINAL Security `ses_dbd62c099ffe5yebM5h6731KSC`; FINAL Acceptance `ses_dbd61c954ffeCrCyXiG5a30Ldt`. Native Tabs werden manuell per `/session <id>` geöffnet.
+- Status: **FINAL — READY FOR OWNER REVIEW**.
+
 2026-12-05 · REL-2026-12-05-2.5.1 — SECURITY PATCH CANDIDATE 2.5.1
 - Typ: Security-PATCH auf Basis 2.5.0; Hotfix-Branch `fix/jm-cron-digest-security-01`; Draft PR #104; keine Version 2.6.0-Änderung, kein Merge/Tag/Deploy.
 - Befund: Cron-Digest trustete `x-vercel-cron`, war ohne `CRON_SECRET` offen, akzeptierte nur POST statt Vercel-GET, gab Subscriber-E-Mails/Providerdetails zurück und interpolierte HTML/URLs ungeprüft.

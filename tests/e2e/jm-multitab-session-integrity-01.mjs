@@ -190,10 +190,10 @@ async function main() {
       await first.goto(`${base}/search`, { waitUntil: "networkidle" });
       await first.getByRole("button", { name: "Logout" }).first().waitFor();
       const second = await context.newPage();
-      await preparePage(second, { auth: false });
+      await preparePage(second);
       await second.goto(`${base}/search`, { waitUntil: "networkidle" });
       await second.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
-      assert(true, "new tab received shared identity without persistent token storage");
+      assert(true, "authenticated tab keeps its own tab-local identity; no token handoff required");
       await second.reload({ waitUntil: "networkidle" });
       await second.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
       assert(true, "reload preserves the tab-local identity");
@@ -218,16 +218,14 @@ async function main() {
       await first.waitForTimeout(300);
       assert((await first.getByText("Anmelden", { exact: true }).first().count()) === 1, "stale auth message cannot resurrect a logged-out tab");
 
-      // Closing the originating tab must not affect the peer's tab-local identity.
-      await first.evaluate(({ key, raw }) => {
+      // Raw token/user payloads are no longer accepted over the channel.
+      await second.evaluate(({ key, raw }) => {
         const channel = new BroadcastChannel("mj-tab-session-integrity-v1");
-        channel.postMessage({ kind: "set", key, raw, loginIntent: true, source: "e2e-close-login" });
+        channel.postMessage({ kind: "set", key, raw, source: "e2e-old-protocol" });
         channel.close();
       }, { key: USER_KEY, raw: JSON.stringify(userA) });
-      await first.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
-      await first.close();
-      await second.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
-      assert(true, "closing one tab leaves the peer session intact");
+      await second.waitForTimeout(300);
+      assert((await second.getByText("Anmelden", { exact: true }).first().count()) === 1, "raw token/user channel messages are rejected; reauthentication is required");
       await context.close();
     }
 
@@ -242,8 +240,8 @@ async function main() {
       await installRoutes(second, { delayMatch: 700 });
       await search(first, "Java");
       await search(second, "React");
-      await first.getByRole("button", { name: "Mit KI bewerten" }).first().click();
-      await second.getByRole("button", { name: "Mit KI bewerten" }).first().click();
+      await first.locator(".search-results-summary .match-btn").click();
+      await second.locator(".search-results-summary .match-btn").click();
       await first.locator(".match-card h3").first().waitFor({ timeout: 15000 });
       await second.locator(".match-card h3").first().waitFor({ timeout: 15000 });
       assert((await first.locator(".match-card h3").first().innerText()).includes("Java Job"), "late AI result stays with tab 1 job");
@@ -287,12 +285,12 @@ async function main() {
       await page.getByText("Anmelden", { exact: true }).first().waitFor({ timeout: 10000 });
       await page.evaluate(({ key, raw }) => {
         const channel = new BroadcastChannel("mj-tab-session-integrity-v1");
-        channel.postMessage({ kind: "set", key, raw, loginIntent: true, source: "e2e-switch-login" });
+        channel.postMessage({ kind: "set", key, raw, loginIntent: true, source: "e2e-old-switch-login" });
         channel.close();
       }, { key: USER_KEY, raw: JSON.stringify({ ...userA, profile: { ...userA.profile, sub: "e2e-tab-b", name: "Tab B" }, access_token: "synthetic-access-b" }) });
-      await page.getByRole("button", { name: "Logout" }).first().waitFor({ timeout: 15000 });
+      await page.waitForTimeout(300);
       const switched = await page.evaluate(({ key }) => JSON.parse(sessionStorage.getItem(key) ?? "{}").profile?.sub, { key: USER_KEY });
-      assert(switched === "e2e-tab-b", "explicit parallel login/user switch adopts the new identity");
+      assert(switched !== "e2e-tab-b", "raw parallel-login/user-switch token payload is rejected");
       await context.close();
     }
 
