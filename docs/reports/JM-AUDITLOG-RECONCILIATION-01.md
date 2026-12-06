@@ -141,7 +141,17 @@ These items are outside this repository's direct mandate. They are recorded for 
 4. **P2 product:** ATS language support (JM-UX-52 remainder); missing `expectedVersion` contract work; legacy Redis purge decision.
 5. **P3 hygiene:** test/CI status, E2E guard completion, CodeQL category cleanup, historical report/index hygiene.
 
-## 7. Verification and limits
+## 7. Orchestration evidence
+
+| Workgroup | Session | Actual model | Verdict / scope |
+|---|---|---|---|
+| Auditlog extraction | `ses_db342341effek2VapwRjWtAwyj` (explore, read-only) | **Model unverified** (not independently verifiable) | Extracted open findings and release inconsistencies from all 9,213 auditlog lines |
+| Independent review | `ses_db3bc0b1affegTDNoMrRO0KAOf` (reviewer, read-only) | **Model unverified** | PASS for 2.7.3 translation/57C at `6462c7a`; PASS for JM-UX-58 at `189170c` |
+| Documentation reconciliation | this branch | Commander session | Docs-only; no product code, no main merge, no tag, no deployment |
+
+Historical model identifiers were not inferred from roles. Where a model could not be independently verified, `Model unverified` is stated explicitly.
+
+## 8. Verification and limits
 
 - Tags/releases checked against `git ls-remote` and `gh release list`.
 - Current 2.7.3 production deployments checked as READY; footer/build SHA checked.

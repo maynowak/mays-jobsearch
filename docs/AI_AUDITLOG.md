@@ -6,6 +6,7 @@
 - Backlog: `docs/reports/JM-AUDITLOG-RECONCILIATION-01.md` mit deduplizierten P0–P3-Punkten. P0: Live-Translation-/Tag-Gate 2.7.3. P1: Live-Cognito/Multi-Tab, sichere Alerts/Digest-Architektur, Legacy-API-Auth/CORS, RIS-Erasure/Export-Grenzen. ATS-Sprachunterstützung (JM-UX-52) bleibt P2/open; keine Reaktivierung von Alerts/Digest.
 - Release-Ledger: 2.5.1/2.6.0/2.7.0/2.7.1 von `prepared` auf `released` mit Tag/Release-Commit ergänzt; 2.7.2 `deployed-unaccepted`; 2.7.3 `deployed-pending-provider-acceptance`. Keine historischen Tags/Releases verändert.
 - Evidenz: `docs/reports/assets/JM-UX-50B/production-2.7.3-rate-limit.json`; Live-Cognito-Acceptance bleibt ausdrücklich PENDING.
+- Orchestrierung: Explorer `ses_db342341effek2VapwRjWtAwyj` (Model unverified) für Auditlog-Extraktion; Reviewer `ses_db3bc0b1affegTDNoMrRO0KAOf` (Model unverified) mit PASS für 2.7.3/57C und JM-UX-58. Keine Modellnamen aus Rollen abgeleitet.
 - Keine AI-/Provider-/AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung; Design Freeze und Security-Containment unverändert.
 
 2026-12-06 · REL-2026-12-06-2.7.3 — TRANSLATION RESILIENCE PATCH
