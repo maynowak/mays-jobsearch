@@ -76,7 +76,7 @@
       "baseVersion": "2.5.0",
       "version": "2.5.1",
       "impact": "PATCH",
-      "sourceCommit": "7cff9ef717d9abf9ad6b50391a981d0ddfaa512b",
+      "sourceCommit": "a444b07c6e3b68c8098205a131ae3fc1545a9019",
       "prs": [
         {
           "pr": 104,
