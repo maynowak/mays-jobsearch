@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1143,
     "orphanedAssets": 870,
-    "bytes": 290839528
+    "bytes": 290839762
   },
   "reconciliation": {
     "auditlog": {
@@ -429,9 +429,9 @@
     "unreferencedCount": 333,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 747,
+      "tokens": 748,
       "verified": true,
-      "numericRunOrDeploymentIds": 40,
+      "numericRunOrDeploymentIds": 41,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -12444,8 +12444,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
-      "bytes": 2368,
-      "contentHash": "51800789e58978fa",
+      "bytes": 2602,
+      "contentHash": "c15fcad4de02d920",
       "title": "REL-2026-12-06-2.8.0 — Quality & Security Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",

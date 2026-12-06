@@ -9,6 +9,7 @@
 - Tests: fokussierte Suites 97+ PASS, danach Vollsuite 2703/5 PASS (vor Report-Index-Sync); Build/TS/API folgen. Independent Review pending.
 - Evidence: `docs/reports/JM-QSI-SECURITY-API-01.md`, `JM-UX-52A-ATS-LANGUAGE.md`, `JM-AI-QUALITY-01.md`, `JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md`, `JM-QSI-MULTI-TAB-BROWSER.md`, `JM-QSI-ARCHITECTURE-GATE.md`.
 - Model-/Session-Evidenz: Security `ses_db3281f10ffe1VXD4in6GIPALj`, Quality `ses_db3281f0fffeCwSYAlKaJRhMbN`, Auth `ses_db3281f0cffeWby4f1dTqM7tzq` (read-only native workgroups; Model unverified). Keine Managed-Workflow-Behauptung ohne Run-ID.
+- Managed Workflow: `wf-qsi-final-managed-review-01-1796589427570` (Task `qsi-final-managed-review-01`) — Controller **FAIL/no attempts**, keine Live-Modellbehauptung. Unabhängige Reviewer-Session `ses_db2fe2a04fferc6yYs21itFd1B` (Model unverified) PASS; Review-Findings remediert.
 - Release: 2.7.2 deployed-unaccepted; 2.7.3 deployed/PENDING_PROVIDER_AVAILABILITY; 2.8.0 candidate only. Keine rückwirkende Erfolgsbehauptung.
 
 2026-12-06 · JM-AUDITLOG-RECONCILIATION-01 — AUDITLOG, RELEASE AND BACKLOG RECONCILIATION
