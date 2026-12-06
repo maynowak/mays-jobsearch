@@ -6,7 +6,7 @@ vi.mock("../../api/_lib/cache.mjs", () => ({
 }));
 
 const { cacheEval } = await import("../../api/_lib/cache.mjs");
-const { ipQuotaConfig, releaseIpQuota, reserveIpQuota } = await import(
+const { ipQuotaConfig, translationQuotaConfig, releaseIpQuota, reserveIpQuota } = await import(
   "../../api/_lib/ipQuota.mjs"
 );
 
@@ -95,4 +95,27 @@ describe("JM-COOKIELESS-QUOTA-02B-01: IP quota", () => {
       releaseIpQuota("theirstack", scope, "not-a-receipt", 1_700_000_000, env)
     ).resolves.toEqual({ status: "invalid_scope" });
   });
+  it("maps translation-specific quota env and safe defaults", () => {
+    expect(translationQuotaConfig({}).enabled).toBe(false);
+    expect(translationQuotaConfig({})).toMatchObject({
+      windowSec: 600,
+      windowMax: 10,
+      dailyMax: 60,
+    });
+    expect(translationQuotaConfig({
+      TRANSLATION_IP_QUOTA_ENABLED: "true",
+      IP_QUOTA_WINDOW_SEC: "600",
+      IP_QUOTA_MAX_PER_WINDOW: "10",
+      IP_QUOTA_DAILY_MAX: "60",
+    })).toMatchObject({ enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 });
+  });
+
+  it("reserves translation quota only when an explicit config override is enabled", async () => {
+    const config = { enabled: true, windowSec: 600, windowMax: 10, dailyMax: 60 };
+    await expect(reserveIpQuota("translation", scope, 1_700_000_000, {}, config)).resolves.toMatchObject({ status: "allowed" });
+    const [, , args] = vi.mocked(cacheEval).mock.calls[0];
+    expect(args[0]).toBe(10);
+    expect(args[1]).toBe(60);
+  });
+
 });
