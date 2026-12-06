@@ -60,4 +60,19 @@ describe("JM-UX-48/50 job detail", () => {
     expect(await screen.findByText(/Übersetzung ist derzeit nicht verfügbar/i)).toBeInTheDocument();
     expect(screen.getByText("Original English description.")).toBeInTheDocument();
   });
+  it("ignores a late translation response after the job changes", async () => {
+    type TranslationResult = { translation: string; sourceLanguage: "en"; targetLanguage: "de"; translated: boolean };
+    const deferred: { resolve?: (value: TranslationResult) => void } = {};
+    vi.mocked(translateJobDescription).mockImplementation(() => new Promise((resolve) => {
+      deferred.resolve = resolve as (value: TranslationResult) => void;
+    }));
+    const view = render(<LangProvider><JobDetailDialog job={job as never} match={match as never} onClose={() => {}} /></LangProvider>);
+    fireEvent.click(screen.getByRole("button", { name: /Deutsch lesen/i }));
+    const nextJob = { ...job, slug: "detail-2", title: "Next Role", description: "<p>Next original description.</p>", descriptionPlain: "Next original description." };
+    view.rerender(<LangProvider><JobDetailDialog job={nextJob as never} match={null} onClose={() => {}} /></LangProvider>);
+    deferred.resolve?.({ translation: "Late stale translation.", sourceLanguage: "en", targetLanguage: "de", translated: true });
+    await waitFor(() => expect(screen.getByText("Next original description.")).toBeInTheDocument());
+    expect(screen.queryByText("Late stale translation.")).toBeNull();
+  });
+
 });

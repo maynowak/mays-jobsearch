@@ -85,6 +85,28 @@ describe("JM-JOB-TRANSLATION-01: job translation API", () => {
     expect(vi.mocked(chat).mock.calls[0][0].model).toBe("vendor/translation-model:free");
   });
 
+  it("translates a German description to English on explicit request", async () => {
+    vi.mocked(chat).mockResolvedValueOnce(JSON.stringify({ translation: "We are looking for a Software Engineer." }));
+    const res = await call({
+      action: "translate",
+      description: "Wir suchen einen Software Engineer.",
+      sourceLanguage: "de",
+      targetLanguage: "en",
+      consent: true,
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.data).toMatchObject({ sourceLanguage: "de", targetLanguage: "en", translated: true });
+    expect(chat).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(chat).mock.calls[0][0].prompt).toContain("into English");
+  });
+
+  it("does not call the provider when source and target language match", async () => {
+    const res = await call({ ...englishJob, targetLanguage: "en" });
+    expect(res.statusCode).toBe(200);
+    expect(res.data).toMatchObject({ sourceLanguage: "en", targetLanguage: "en", translated: false });
+    expect(chat).not.toHaveBeenCalled();
+  });
+
   it("does not call the provider for a German description", async () => {
     const res = await call({
       ...englishJob,

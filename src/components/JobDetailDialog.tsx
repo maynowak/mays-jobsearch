@@ -49,6 +49,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   const atsLoadingRef = useRef(false);
   const [atsLoading, setAtsLoading] = useState(false);
   const [translation, setTranslation] = useState<TranslationState>({ status: "idle" });
+  const translationRequestRef = useRef(0);
   const [showTranslation, setShowTranslation] = useState(false);
   const originalDescription = job.description || job.descriptionPlain || "";
   const location = formatGermanLocation(job.location ?? []);
@@ -68,9 +69,14 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
     : originalDescription;
 
   useEffect(() => {
+    translationRequestRef.current += 1;
     setTranslation({ status: "idle" });
     setShowTranslation(false);
   }, [job.slug, job.language, lang, originalDescription]);
+
+  useEffect(() => () => {
+    translationRequestRef.current += 1;
+  }, []);
 
   const handleTranslationAction = () => {
     if (translation.status === "ready") {
@@ -86,14 +92,18 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
       setShowTranslation(true);
       return;
     }
+    const request = translationRequestRef.current + 1;
+    translationRequestRef.current = request;
     setTranslation({ status: "loading" });
     try {
       const result = await translateJobDescription(originalDescription, job.language || "auto", null, lang);
+      if (request !== translationRequestRef.current) return;
       const text = normalizeTranslationForDisplay(result.translation);
       if (!text) throw new Error("unusable translation");
       setTranslation({ status: "ready", text });
       setShowTranslation(true);
     } catch {
+      if (request !== translationRequestRef.current) return;
       setTranslation({ status: "error" });
       setShowTranslation(false);
     }

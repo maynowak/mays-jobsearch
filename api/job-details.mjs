@@ -190,7 +190,7 @@ async function handleTranslation(req, res, body) {
       translated: false,
     });
   }
-  if (detected !== "en") {
+  if (detected !== "en" && detected !== "de") {
     return res.status(422).json({
       error: "The source language could not be determined. The original text remains available.",
       code: "unsupported_language",
