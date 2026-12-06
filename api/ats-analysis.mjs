@@ -9,11 +9,20 @@ import atsRequirementsHandler from "./_lib/analysis/handlers/atsRequirements.mjs
 import atsAnalyzeHandler from "./_lib/analysis/handlers/atsAnalyze.mjs";
 import analysisMatchHandler from "./_lib/analysis/handlers/match.mjs";
 import { getConfig } from "./_lib/config.mjs";
+import { getOpenRouterModel, getEdenaiModel } from "./_lib/model.mjs";
+
+const MAX_ATS_BODY_BYTES = 64 * 1024;
+const MAX_AI_FORMULATIONS = 5;
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let data = "";
-    req.on("data", (chunk) => (data += chunk));
+    req.on("data", (chunk) => {
+      data += chunk;
+      if (Buffer.byteLength(data, "utf8") > MAX_ATS_BODY_BYTES) {
+        reject(new HttpError(413, "The request body is too large.", "payload_too_large"));
+      }
+    });
     req.on("end", () => {
       try {
         resolve(data ? JSON.parse(data) : {});
@@ -80,8 +89,6 @@ function getProviderInfo() {
 }
 
 function getModelInfo(provider) {
-  const { getOpenRouterModel, getEdenaiModel } = require("./_lib/model.mjs");
-  
   if (provider === "OpenRouter") {
     return { model: getOpenRouterModel() };
   }
@@ -120,6 +127,10 @@ async function legacyAtsHandler(req, res) {
     const requestedModel =
       typeof aiOptions.model === "string" && aiOptions.model.trim()
         ? aiOptions.model.trim()
+        : undefined;
+    const outputLanguage =
+      aiOptions.language === "de" || aiOptions.language === "en"
+        ? aiOptions.language
         : undefined;
 
     // Parse skills properly
@@ -191,6 +202,7 @@ async function legacyAtsHandler(req, res) {
         model: requestedModel ?? modelInfo.model,
         externalProcessing: providerInfo.provider !== "unavailable",
         dataMinimized: true,
+        language: outputLanguage ?? null,
         privacyStatus: providerInfo.privacyStatus,
         dataCategories: providerInfo.provider !== "unavailable" 
           ? ["job requirement", "matched keyword", "change type"] 
@@ -201,7 +213,7 @@ async function legacyAtsHandler(req, res) {
       
       // Validate safety and get formulations
       const formulations = await Promise.allSettled(
-        recommendations.map(async (rec) => {
+        recommendations.slice(0, MAX_AI_FORMULATIONS).map(async (rec) => {
           // Check safety first
           const safety = validateRecommendationSafety(rec, cvSkills);
           
@@ -215,7 +227,10 @@ async function legacyAtsHandler(req, res) {
           }
           
           // Generate formulation (BUG-22: ausgewähltes Modell durchreichen)
-          return await formulateCVText(rec, cvSkills, requestedModel ? { model: requestedModel } : {});
+          return await formulateCVText(rec, cvSkills, {
+            ...(requestedModel ? { model: requestedModel } : {}),
+            ...(outputLanguage ? { language: outputLanguage } : {}),
+          });
         })
       );
       
@@ -244,6 +259,7 @@ async function legacyAtsHandler(req, res) {
         model: providerInfo.provider !== "unavailable" ? "default" : null,
         externalProcessing: providerInfo.provider !== "unavailable",
         dataMinimized: true,
+        language: outputLanguage ?? null,
         privacyStatus: providerInfo.privacyStatus,
         dataCategories: providerInfo.provider !== "unavailable" 
           ? ["job requirement", "matched keyword", "change type"] 

@@ -75,6 +75,20 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by REL-2026-12-06-2.7.3 (Translation resilience PATCH); registered at creation.",
   "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md":
     "Added by JM-AUDITLOG-RECONCILIATION-01 (docs-only audit backlog); registered at creation.",
+  "docs/reports/JM-QSI-ARCHITECTURE-GATE.md":
+    "Added by JM-QSI-01 (architecture gate); registered at creation.",
+  "docs/reports/JM-QSI-SECURITY-API-01.md":
+    "Added by JM-QSI-01 (API security/cost report); registered at creation.",
+  "docs/reports/JM-UX-52A-ATS-LANGUAGE.md":
+    "Added by JM-UX-52A (ATS language report); registered at creation.",
+  "docs/reports/JM-AI-QUALITY-01.md":
+    "Added by JM-AI-QUALITY-01 (matching quality report); registered at creation.",
+  "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md":
+    "Added by JM-QSI-01 (auth/consent/RIS acceptance); registered at creation.",
+  "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md":
+    "Added by JM-QSI-01 (multi-tab/browser evidence); registered at creation.",
+  "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md":
+    "Added by REL-2026-12-06-2.8.0 (Quality & Security Intelligence MINOR candidate); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-04-2.5.0 (Nested Orchestra release candidate); registered at creation.",
   "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md":

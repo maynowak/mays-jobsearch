@@ -234,6 +234,27 @@ describe("ATS-UI-IMPROVEMENT-01: AtsOverlay user-facing presentation", () => {
     expect(screen.getByText("Fehlende Nachweise für als nicht eindeutig belegte Anforderungen ergänzen.")).toBeInTheDocument();
   });
 
+  it("offers an explicit AI action and sends the current application language", async () => {
+    vi.mocked(analyzeATS).mockClear();
+    vi.mocked(analyzeATS).mockResolvedValue(createMockAnalysis());
+    render(
+      <LangProvider>
+        <AtsOverlay job={baseJob} profile={baseProfile} onClose={vi.fn()} />
+      </LangProvider>
+    );
+    await screen.findByText("ATS-Bewertung");
+    fireEvent.click(screen.getByRole("button", { name: "Mit KI bewerten" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /I consent to AI processing/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+
+    await waitFor(() => expect(analyzeATS).toHaveBeenCalledTimes(2));
+    expect(vi.mocked(analyzeATS).mock.calls.at(-1)?.[2]).toMatchObject({
+      enabled: true,
+      consent: true,
+      language: "de",
+    });
+  });
+
   it("unterscheidet Deterministische ATS-Bewertung von KI-formulierter Erläuterung", async () => {
     const analysis = createMockAnalysis({
       ai: {

@@ -235,7 +235,7 @@ TARGET-Request:
 {
   "job": { "title": "…", "tags": ["…"], "slug": "…" },
   "profile": { "skills": "…" },
-  "ai": { "enabled": false, "consent": false, "model": "optional-string" }
+  "ai": { "enabled": false, "consent": false, "model": "optional-string", "language": "de | en (optional)" }
 }
 ```
 
@@ -243,6 +243,8 @@ Semantik (verbindlich, deckt sich mit der Implementierung seit BROWSER-BUG-22):
 - `ai.model` **fehlt** → Server-Default-Modell (Provider-Konfiguration).
 - `ai.model` **vorhanden** → dieses Modell wird bis `chat({ model })`
   durchgereicht; die Response spiegelt es in `ai.model`.
+- `ai.language` (optional, `de|en`) steuert nur die KI-Formulierungssprache; fehlt es, bleibt Englisch. Technische Begriffe, Requirements, IDs und Scores bleiben unverändert. Die deterministische Analyse wird durch einen Sprachwechsel nicht neu angefragt.
+- Legacy-Body-Limit: 64 KB; höchstens 5 KI-Formulierungen pro Request.
 - KI-Formulierung läuft **nur** bei `ai.enabled === true && ai.consent === true`.
 - Modell-Verfügbarkeitsfehler → HTTP 429/503 via `isModelUnavailable`-Pfad;
   Frontend-Recovery: ATS-spezifischer Step `ats-model-recovery` (Modellwechsel

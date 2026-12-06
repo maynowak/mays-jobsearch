@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "profiles": [
+    {"id":"p-junior","skills":"Java, Spring Boot, Git","targetRoles":["Junior Software Developer"],"city":"Berlin"},
+    {"id":"p-senior-java","skills":"Java, Spring Boot, Kubernetes, AWS","targetRoles":["Senior Java Engineer"],"city":"Berlin"},
+    {"id":"p-cloud","skills":"AWS, Terraform, Kubernetes, Linux","targetRoles":["Cloud Engineer"],"city":"Hamburg"},
+    {"id":"p-architect","skills":"AWS, Azure, Architecture, Kubernetes, Terraform","targetRoles":["Cloud Architect"],"city":"München"},
+    {"id":"p-devops","skills":"Docker, Kubernetes, CI/CD, Linux, AWS","targetRoles":["DevOps Engineer"],"city":"Berlin"},
+    {"id":"p-sysadmin","skills":"Windows Server, Active Directory, Networking, Linux","targetRoles":["IT-Systemadministrator"],"city":"Darmstadt"},
+    {"id":"p-security","skills":"IAM, SIEM, Incident Response, AWS","targetRoles":["IT-Security Engineer"],"city":"Berlin"},
+    {"id":"p-data","skills":"Python, SQL, Spark, AWS","targetRoles":["Data Engineer"],"city":"Hamburg"},
+    {"id":"p-frontend","skills":"React, TypeScript, Accessibility","targetRoles":["Frontend Engineer"],"city":"Berlin"},
+    {"id":"p-mismatch","skills":"Graphic Design, Photoshop, Illustration","targetRoles":["Visual Designer"],"city":"Köln"}
+  ],
+  "jobs": [
+    {"id":"j-junior","slug":"j-junior","title":"Junior Software Developer","company_name":"Synthetic Junior GmbH","location":["Berlin"],"remote":false,"tags":["Java","Spring Boot"],"descriptionPlain":"Synthetic junior role: implement Java services and learn Spring Boot.","language":"en"},
+    {"id":"j-senior-java","slug":"j-senior-java","title":"Senior Java Engineer","company_name":"Synthetic Java GmbH","location":["Berlin"],"remote":true,"tags":["Java","Spring Boot","Kubernetes"],"descriptionPlain":"Synthetic senior role: own Java platform services, mentor engineers and operate Kubernetes workloads.","language":"en"},
+    {"id":"j-cloud","slug":"j-cloud","title":"Cloud Engineer","company_name":"Synthetic Cloud GmbH","location":["Hamburg"],"remote":false,"tags":["AWS","Terraform","Kubernetes"],"descriptionPlain":"Synthetic cloud role: build AWS infrastructure with Terraform and Kubernetes.","language":"en"},
+    {"id":"j-architect","slug":"j-architect","title":"Cloud Architect","company_name":"Synthetic Architecture GmbH","location":["München"],"remote":true,"tags":["AWS","Azure","Architecture","Kubernetes"],"descriptionPlain":"Synthetic architecture role: design multi-cloud landing zones and governance.","language":"en"},
+    {"id":"j-devops","slug":"j-devops","title":"DevOps Engineer","company_name":"Synthetic DevOps GmbH","location":["Berlin"],"remote":false,"tags":["Docker","Kubernetes","CI/CD","Linux"],"descriptionPlain":"Synthetic DevOps role: operate container platforms and delivery pipelines.","language":"en"},
+    {"id":"j-sysadmin","slug":"j-sysadmin","title":"IT-Systemadministrator","company_name":"Synthetic Admin GmbH","location":["Darmstadt"],"remote":false,"tags":["Windows Server","Active Directory","Networking"],"descriptionPlain":"Synthetische Systemadministration: Windows-Server, Active Directory und Netzwerkbetrieb.","language":"de"},
+    {"id":"j-security","slug":"j-security","title":"IT-Security Engineer","company_name":"Synthetic Security GmbH","location":["Berlin"],"remote":true,"tags":["IAM","SIEM","Incident Response","AWS"],"descriptionPlain":"Synthetic security role: operate IAM controls, SIEM detections and incident response.","language":"en"},
+    {"id":"j-data","slug":"j-data","title":"Data Engineer","company_name":"Synthetic Data GmbH","location":["Hamburg"],"remote":false,"tags":["Python","SQL","Spark","AWS"],"descriptionPlain":"Synthetic data role: build batch and streaming data pipelines.","language":"en"},
+    {"id":"j-frontend","slug":"j-frontend","title":"Frontend Engineer","company_name":"Synthetic Frontend GmbH","location":["Berlin"],"remote":true,"tags":["React","TypeScript","Accessibility"],"descriptionPlain":"Synthetic frontend role: build accessible React and TypeScript interfaces.","language":"en"},
+    {"id":"j-mismatch","slug":"j-mismatch","title":"Senior Java Platform Engineer","company_name":"Synthetic Mismatch GmbH","location":["Berlin"],"remote":false,"tags":["Java","Spring Boot","Kubernetes","AWS"],"descriptionPlain":"Synthetic senior Java role with no visual-design requirements.","language":"en"},
+    {"id":"j-incomplete","slug":"j-incomplete","title":"Cloud Engineer","company_name":"Synthetic Incomplete GmbH","location":[],"remote":null,"tags":[],"descriptionPlain":"","language":"en"},
+    {"id":"j-ambiguous","slug":"j-ambiguous","title":"Platform Engineer","company_name":"Synthetic Ambiguous GmbH","location":["Berlin"],"remote":true,"tags":["Cloud","Automation"],"descriptionPlain":"Synthetic ambiguous role: cloud automation and platform engineering without a fixed stack.","language":"en"}
+  ]
+}

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { RisConsentApiError } from "../risConsentApi";
 import {
   checkRisRemoteApplicationAccess,
+  checkRisRemoteApplicationAccessState,
   isRemoteCapabilityForProfile,
 } from "./remoteCapability";
 
@@ -41,6 +42,26 @@ describe("RIS remote application capability", () => {
 
     await expect(checkRisRemoteApplicationAccess("token-1", network)).resolves.toBe(false);
     await expect(checkRisRemoteApplicationAccess("token-1", unexpected)).resolves.toBe(false);
+  });
+
+  it("separates verified identity from consent-gated write capability", async () => {
+    const unconsented = vi.fn(async () => ({ consent: null, grantAllowed: false }));
+    await expect(checkRisRemoteApplicationAccessState("token-1", unconsented)).resolves.toEqual({
+      allowed: true,
+      writeAllowed: false,
+    });
+
+    const granted = vi.fn(async () => ({ consent: { status: "GRANTED" }, grantAllowed: true }));
+    await expect(checkRisRemoteApplicationAccessState("token-1", granted)).resolves.toEqual({
+      allowed: true,
+      writeAllowed: true,
+    });
+
+    const withdrawn = vi.fn(async () => ({ consent: { status: "WITHDRAWN" }, grantAllowed: false }));
+    await expect(checkRisRemoteApplicationAccessState("token-1", withdrawn)).resolves.toEqual({
+      allowed: true,
+      writeAllowed: false,
+    });
   });
 
   it("trims the token before probing", async () => {

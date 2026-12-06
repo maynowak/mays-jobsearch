@@ -107,6 +107,25 @@ describe("RIS remote application repository", () => {
     expect(JSON.parse(init?.body as string).job.jobId).toBe("job-1");
   });
 
+  it("blocks writes without GRANTED consent but keeps reads available", async () => {
+    const fetchImpl = makeFetch(jsonResponse(200, { items: [fixture()], nextCursor: null }));
+    const repo = makeRepo(fetchImpl, { writeAllowed: false });
+
+    await expect(repo.create({
+      job: {
+        jobId: "job-1",
+        title: "Test Software Engineer",
+        companyName: "Synthetic Test Company",
+        location: ["Darmstadt"],
+        source: ["synthetic"],
+      },
+    })).rejects.toMatchObject({ code: "storage_consent_required" });
+    expect(fetchImpl).not.toHaveBeenCalled();
+
+    await expect(repo.list()).resolves.toMatchObject({ items: [expect.objectContaining({ applicationId: "app-1" })] });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it("lädt Liste inklusive Cursor und nächster Seite", async () => {
     const fetchImpl = makeFetch(
       jsonResponse(200, { items: [fixture()], nextCursor: "cursor-2" })

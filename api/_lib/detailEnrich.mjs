@@ -22,6 +22,7 @@ import {
 import { actorById, SOURCE_ID } from "./sources/apify/actors.mjs";
 
 const DETAIL_CACHE_PREFIX = "mj-detail:arbeitsagentur";
+const MAX_DETAIL_SLUGS = 10;
 const DETAIL_TTL_SEC = 7 * 24 * 60 * 60;
 const DETAIL_SYNC_TIMEOUT_SEC = 50;
 const QUOTA_TTL_SEC = 24 * 60 * 60;
@@ -76,6 +77,10 @@ async function refundQuota(sessionKey, ipKey, amount) {
 export async function enrichArbeitsagenturDetails(slugs, { clientIp, sessionId, ipScope } = {}) {
   const actor = actorById(SOURCE_ID);
   if (!actor) return { error: "source_not_found" };
+
+  if (Array.isArray(slugs) && slugs.length > MAX_DETAIL_SLUGS) {
+    return { error: "too_many_jobs" };
+  }
 
   const requests = [];
   const seen = new Set();

@@ -90,7 +90,12 @@ function expectedVersionOf(body, req) {
 function mapUpstream(status, data) {
   const upstreamCode = typeof data?.code === "string" ? data.code : "";
   if (status === 401) return [401, "upstream_unauthenticated", "RIS rejected the user authorization"];
-  if (status === 403) return [403, "forbidden", "RIS denied access"];
+  if (status === 403) {
+    if (upstreamCode === "CONSENT_REQUIRED" || upstreamCode === "STORAGE_CONSENT_REQUIRED" || upstreamCode === "storage_consent_required") {
+      return [403, "storage_consent_required", "Application storage consent is required"];
+    }
+    return [403, "forbidden", "RIS denied access"];
+  }
   if (status === 404) return [404, "not_found", "Application not found"];
   if (status === 409) {
     if (upstreamCode === "VERSION_CONFLICT") return [409, "version_conflict", "Application was changed"];

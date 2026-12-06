@@ -69,6 +69,19 @@ beforeEach(() => {
   for (const spy of allCacheSpies()) vi.mocked(spy).mockClear();
 });
 
+describe("/api/match bounded input", () => {
+  it("rejects an oversized job list before provider work", async () => {
+    const res = makeRes();
+    await handler(makeReq({
+      skills: "React",
+      jobs: Array.from({ length: 51 }, (_, index) => ({ ...jobA, slug: `j-${index}` })),
+    }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.code).toBe("too_many_jobs");
+    expect(chat).not.toHaveBeenCalled();
+  });
+});
+
 describe("/api/match result caching", () => {
   it("liefert frische Ergebnisse direkt von der AI – es gibt keinen Ergebnis-Cache", async () => {
     vi.mocked(chat).mockResolvedValue(

@@ -4,10 +4,18 @@ import { enrichArbeitsagenturDetails } from "./_lib/detailEnrich.mjs";
 import { SESSION_COOKIE, clearSessionCookieHeader, readCookie } from "./_lib/identity.mjs";
 import { deriveIpScope, resolveTrustedClientIp } from "./_lib/ip.mjs";
 
+const MAX_MATCH_BODY_BYTES = 256 * 1024;
+const MAX_MATCH_JOBS = 50;
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let data = "";
-    req.on("data", (chunk) => (data += chunk));
+    req.on("data", (chunk) => {
+      data += chunk;
+      if (Buffer.byteLength(data, "utf8") > MAX_MATCH_BODY_BYTES) {
+        reject(new HttpError(413, "The request body is too large.", "payload_too_large"));
+      }
+    });
     req.on("end", () => {
       try {
         resolve(data ? JSON.parse(data) : {});
@@ -62,9 +70,12 @@ export default async function handler(req, res) {
   try {
     const attempt = Number.parseInt(req.headers["x-mj-attempt"] ?? "", 10) || 0;
     const body = req.body || (await readBody(req));
+    const targetRoles = Array.isArray(body.targetRoles)
+      ? body.targetRoles.map((role) => String(role ?? "").trim()).filter(Boolean)
+      : [];
     const profile = {
       skills: String(body.skills || "").trim(),
-      targetRole: String(body.targetRole || "").trim(),
+      targetRole: String(body.targetRole || targetRoles[0] || "").trim(),
       city: String(body.city || "").trim(),
     };
 
@@ -72,6 +83,12 @@ export default async function handler(req, res) {
       return res.status(400).json({
         error: "This endpoint requires the job list. Run a search first to get jobs.",
         code: "bad_request",
+      });
+    }
+    if (body.jobs.length > MAX_MATCH_JOBS) {
+      return res.status(400).json({
+        error: "Too many jobs were sent for one matching request.",
+        code: "too_many_jobs",
       });
     }
     const jobs = body.jobs;

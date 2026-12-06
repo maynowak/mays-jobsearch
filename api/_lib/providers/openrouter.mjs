@@ -79,8 +79,11 @@ function logModelError(stage, {
 
 function pricingIsFree(m) {
   const p = (m && m.pricing) || {};
-  const requiredFree = ["prompt", "completion", "request"];
-  return requiredFree.every((key) => String(p[key] ?? "0") === "0");
+  if (!Object.prototype.hasOwnProperty.call(p, "prompt") || !Object.prototype.hasOwnProperty.call(p, "completion")) {
+    return false;
+  }
+  if (String(p.prompt) !== "0" || String(p.completion) !== "0") return false;
+  return !Object.prototype.hasOwnProperty.call(p, "request") || String(p.request) === "0";
 }
 
 function supportsTextInput(m) {
@@ -147,9 +150,19 @@ function isEligible(m) {
 }
 
 async function fetchEligibleModels() {
-  const res = await fetch(MODELS_URL, {
-    headers: { Accept: "application/json" },
-  });
+  let res;
+  try {
+    res = await fetch(MODELS_URL, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw aiError(
+      502,
+      `${provider} couldn't provide the model list right now. Please try again shortly.`,
+      ERROR_CODES.modelsUnavailable
+    );
+  }
   if (!res.ok) {
     throw aiError(
       502,

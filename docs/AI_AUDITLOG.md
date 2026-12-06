@@ -1,3 +1,16 @@
+2026-12-06 · JM-MEGA-ORCHESTRA-QUALITY-SECURITY-INTELLIGENCE-01 — QSI CANDIDATE
+- Typ: MINOR-Kandidat 2.8.0 auf Basis Main `a3e9609` + Auditlog `53a0975`; Branch `feature/jm-quality-security-intelligence-01`; Draft PR #109; kein Main-Merge, kein Tag, kein Production-Deployment.
+- Scope: API Security/Cost, Consent-Write-Capability, AI-Matching-Qualität, ATS-Sprache/Qualität, Multi-Tab/Browser und Release-Dokumentation. Keine neue RIS-/AWS-/Cognito-/Provider-Infrastruktur; Alerts/Digest bleiben deaktiviert.
+- Security: ATS ESM-Fehler behoben; ATS-Body-/Fan-out-Grenzen (64 KB, max. 5 Formulierungen); job-details max. 10 Slugs/128 KB; match max. 50 Jobs/256 KB; Matching-Injection-Härtung; Provider-Katalog-Timeout; Free-Pricing nur bei explizit vorhandenen Nullpreisen; EdenAI-Produktionskey ohne Sandbox-Fallback. Offen: per-IP-AI-Quota und Count-on-failure (P1/P2).
+- Consent/RIS: Remote-Bewerbungs-Writes benötigen jetzt GRANTED; Lesen/Export/Löschen bleiben bei WITHDRAWN möglich; BFF/Repository mappen `storage_consent_required`. Keine RIS-Implementierungsänderung. Live-Cognito/C3 bleibt PENDING ohne autorisierte Identität.
+- AI Quality: synthetisches Dataset `tests/fixtures/matching/synthetic-pairs.json` (10 Profile/12 Jobs); Zielrolle, Beschreibungsauszug, JSON-Skill-Normalisierung, Score-Clamp und Slug-Dedupe ergänzt; keine statistische Live-Überlegenheit behauptet.
+- ATS: `ai.language` de/en additiv; identische Prompt-Sicherheitsregeln; ATS-Sprachwechsel regeneriert nicht; explizite KI-Aktion mit Consent; bestehende Scores/Requirements unverändert.
+- Multi-Tab/Browser: Chromium 21/21 PASS; Firefox responsive matrix PASS; WebKit host-blockiert (`libavif16`), kein PASS behauptet.
+- Tests: fokussierte Suites 97+ PASS, danach Vollsuite 2703/5 PASS (vor Report-Index-Sync); Build/TS/API folgen. Independent Review pending.
+- Evidence: `docs/reports/JM-QSI-SECURITY-API-01.md`, `JM-UX-52A-ATS-LANGUAGE.md`, `JM-AI-QUALITY-01.md`, `JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md`, `JM-QSI-MULTI-TAB-BROWSER.md`, `JM-QSI-ARCHITECTURE-GATE.md`.
+- Model-/Session-Evidenz: Security `ses_db3281f10ffe1VXD4in6GIPALj`, Quality `ses_db3281f0fffeCwSYAlKaJRhMbN`, Auth `ses_db3281f0cffeWby4f1dTqM7tzq` (read-only native workgroups; Model unverified). Keine Managed-Workflow-Behauptung ohne Run-ID.
+- Release: 2.7.2 deployed-unaccepted; 2.7.3 deployed/PENDING_PROVIDER_AVAILABILITY; 2.8.0 candidate only. Keine rückwirkende Erfolgsbehauptung.
+
 2026-12-06 · JM-AUDITLOG-RECONCILIATION-01 — AUDITLOG, RELEASE AND BACKLOG RECONCILIATION
 - Typ: Dokumentations-Aufarbeitung auf isoliertem Branch `docs/jm-auditlog-reconciliation-01`; Basis/Main `a3e9609`; **kein Produktcode, kein Main-Merge, kein Tag, kein Production-Deployment**.
 - Umfang: vollständige `docs/AI_AUDITLOG.md` (9.213 Zeilen) gegen aktuelle Reports, Changelog, Release-Ledger, Git-Tags und GitHub-Releases abgeglichen; historische Nachweise erhalten, spätere Zustände append-only ergänzt.

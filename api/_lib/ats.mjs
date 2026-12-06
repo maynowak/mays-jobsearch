@@ -1046,6 +1046,7 @@ RULES:
 7. Keep technical terminology ATS-readable.
 8. Do not optimize by keyword stuffing.
 9. Return structured output only.
+10. Write the proposed text and rationale in {language}; preserve the job title, company, requirements, technical terms and identifiers exactly.
 
 INPUT:
 - current text: {original}
@@ -1140,13 +1141,15 @@ export async function formulateCVText(recommendation, cvSkills = [], aiOptions =
   try {
     const { chat } = await import("./providers/index.mjs");
 
+    const language = aiOptions.language === "de" ? "German" : "English";
     const prompt = FORMULATION_PROMPT
       .replace("{original}", recommendation.relatedCVEvidence || "N/A")
       .replace("{requirement}", recommendation.requirementId || "N/A")
-      .replace("{change_type}", recommendation.changeType || "N/A");
+      .replace("{change_type}", recommendation.changeType || "N/A")
+      .replace("{language}", language);
 
     const response = await chat({
-      system: "You are a safety-focused ATS CV optimizer.",
+      system: `You are a safety-focused ATS CV optimizer. Write proposed CV text and rationale in ${language}; preserve technical terms and identifiers exactly.`,
       prompt: prompt,
       json: true,
       maxTokens: 200,
