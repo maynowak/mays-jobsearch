@@ -2884,6 +2884,40 @@ const isSearch = window.location.pathname === "/search";
   const hasFoundJobs = !!dataset && foundJobs.length > 0;
 
   const hasResults = matches.length > 0 || foundJobs.length > 0;
+
+  useEffect(() => {
+    if (!hasResults) return;
+    const element = document.querySelector<HTMLElement>(".search-sidebar--scrollable");
+    if (!element) return;
+    let offset = 0;
+
+    const apply = () => {
+      element.style.transform = offset ? `translateY(${-offset}px)` : "";
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || window.matchMedia("(max-width: 899px)").matches) return;
+      const rect = element.getBoundingClientRect();
+      // rect.top moves with our transform; reconstruct the untransformed base
+      // position so the limit remains correct at both menu ends.
+      const baseTop = rect.top + offset;
+      const available = window.innerHeight - baseTop - 16;
+      const max = Math.max(0, rect.height - available);
+      if (max <= 0) return;
+      const next = Math.max(0, Math.min(max, offset + event.deltaY));
+      if (next === offset) return; // let natural page scrolling take over at a boundary
+      event.preventDefault();
+      offset = next;
+      apply();
+    };
+
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      element.removeEventListener("wheel", onWheel);
+      element.style.transform = "";
+    };
+  }, [hasResults]);
+
   const intelligencePhase = status?.type === "error"
     ? "error"
     : phase === "matching" || phase === "scoring"
@@ -4902,7 +4936,7 @@ const isSearch = window.location.pathname === "/search";
             <div className="search-world__top-light" aria-hidden="true" />
             <div className="search-world__content">
               <main className="container layout-search">
-                <aside className="search-sidebar">
+                <aside className={`search-sidebar${hasResults ? " search-sidebar--scrollable" : ""}`}>
                   {searchCard}
                   {hasResults && (
                     <SearchIntelligence phase={intelligencePhase} compact announce={false} showActivity={!hasResults} />

@@ -132,6 +132,27 @@
         "report": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-06-2.7.1",
+      "title": "May’s Job Matcher 2.7.1 Sidebar Scroll",
+      "date": "2026-12-06",
+      "baseVersion": "2.7.0",
+      "version": "2.7.1",
+      "impact": "PATCH",
+      "sourceCommit": "2d25d8968853c2b5e22c16c1977cb5305433ae28",
+      "prs": [
+        {
+          "pr": 106,
+          "impact": "PATCH",
+          "note": "JM-UX-57 sidebar natural/sticky scroll correction; visual owner acceptance pending."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH"
+      }
     }
   ]
 }

@@ -67,6 +67,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by REL-2026-12-05-2.5.1 (Security PATCH candidate); registered at creation.",
   "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-06-2.7.0 (Advanced UX MINOR candidate); registered at creation.",
+  "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md":
+    "Added by REL-2026-12-06-2.7.1 (JM-UX-57 sidebar PATCH); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-04-2.5.0 (Nested Orchestra release candidate); registered at creation.",
   "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md":

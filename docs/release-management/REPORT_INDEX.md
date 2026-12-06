@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1778 |
-| Top-level reports (classified) | 654 |
+| Report files (docs/reports, recursive) | 1787 |
+| Top-level reports (classified) | 655 |
 | Nested reports | 1 |
-| Assets | 1123 |
+| Assets | 1131 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 279107311 |
+| Bytes | 285154929 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 230 |
 | feature | 119 |
 | privacy-ris | 56 |
-| release | 43 |
+| release | 44 |
 | security | 9 |
 | unclassified | 9 |
 | ux | 137 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 393 |
-| auto | 34 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 394 |
+| auto | 35 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 9 | |  |  |
 
@@ -47,12 +47,12 @@
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 324 | 317 | delta |
+| Unreferenced reports | 325 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 654 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 655 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -90,7 +90,7 @@
   - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 37
+- Accounted reports from release-management tasks: 38
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
@@ -124,6 +124,7 @@
   - docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md
   - docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md
+  - docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
   - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md
   - docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md

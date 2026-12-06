@@ -19139,20 +19139,34 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   font-weight: 600;
 }
 
-/* JM-UX-57: the filter sidebar is its own scroll container on desktop/tablet. */
+/* JM-UX-57B: tall sticky sidebar. The whole menu keeps its natural height;
+   wheel movement translates the entire element. There is no internal scroll
+   container, no max-height and no clipped menu surface. */
 @media (min-width: 900px) {
   .search-sidebar {
-    max-height: calc(100dvh - var(--navbar-height, 74px) - 24px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding-right: 4px;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    transform: none;
+  }
+  .search-sidebar--scrollable {
+    position: sticky;
+    top: calc(var(--navbar-height, 74px) + 16px);
+    align-self: start;
+    max-height: none;
+    overflow: visible;
+    will-change: transform;
+    transition: transform 80ms linear;
   }
 }
 @media (max-width: 899px) {
-  .search-sidebar {
+  .search-sidebar,
+  .search-sidebar--scrollable {
+    position: static;
     max-height: none;
     overflow: visible;
+    transform: none !important;
+    transition: none;
   }
 }
 

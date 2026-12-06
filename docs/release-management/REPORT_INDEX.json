@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1778,
-    "topLevelReports": 654,
+    "reportFilesTotal": 1787,
+    "topLevelReports": 655,
     "nestedReports": 1,
-    "assets": 1123,
+    "assets": 1131,
     "orphanedAssets": 870,
-    "bytes": 279107311
+    "bytes": 285154929
   },
   "reconciliation": {
     "auditlog": {
@@ -74,7 +74,8 @@
         102,
         103,
         104,
-        105
+        105,
+        106
       ]
     },
     "missingReports": [
@@ -317,6 +318,7 @@
       "docs/reports/QUOTED-SKILLS-01-EXECUTION_LOG.md",
       "docs/reports/REGISTRATION-UI-01-EXECUTION_LOG.md",
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md",
@@ -413,7 +415,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 324,
+    "unreferencedCount": 325,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 742,
@@ -542,6 +544,7 @@
       "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
       "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -549,7 +552,7 @@
     ]
   },
   "linkCheck": {
-    "files": 743,
+    "files": 744,
     "links": 320,
     "localLinks": 190,
     "broken": [
@@ -12218,6 +12221,24 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
+      "bytes": 2736,
+      "contentHash": "bcf6c86a6ad90f70",
+      "title": "REL-2026-12-06-2.7.1 — JM-UX-57B Tall Sticky Sidebar PATCH",
+      "category": "release",
+      "classification": "auto",
+      "status": "** PATCH CANDIDATE — Tall Sticky Sidebar corrected; visual owner acceptance pending.",
+      "firstDate": "2026-12-06",
+      "era": "auditlog-era",
+      "lastCommit": "f4d4c19 2026-12-06",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 8,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "bytes": 5990,
       "contentHash": "9f8bb7dd10ce934f",
@@ -18735,6 +18756,46 @@
     {
       "path": "docs/reports/assets/JM-UX-54B/upper-status-search-matching.webm",
       "bytes": 1747248,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-initial-full-menu-1440.png",
+      "bytes": 1516818,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-mobile-natural-390.png",
+      "bytes": 287301,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-results-direction-reverse-1440.png",
+      "bytes": 858656,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-results-lower-end-1440.png",
+      "bytes": 893704,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-results-main-scroll-independent-1440.png",
+      "bytes": 785262,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-results-upper-end-1440.png",
+      "bytes": 858901,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-sidebar-wheel-assertions.json",
+      "bytes": 1067,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-57/57b-sidebar-wheel.mp4",
+      "bytes": 843173,
       "referenced": true
     },
     {

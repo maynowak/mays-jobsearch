@@ -1,0 +1,20 @@
+{
+  "viewport": "1440x700",
+  "initial": {"position":"static","maxHeight":"none","overflowY":"visible","height":880.453125,"top":428.375,"pageScroll":0},
+  "resultsUpper": {"position":"sticky","maxHeight":"none","overflowY":"visible","height":1157.046875,"top":428.375,"bottom":1585.421875,"transform":"none","pageScroll":0},
+  "wheelDown": {"transform":"matrix(1, 0, 0, 1, 0, -900)","top":-471.625,"bottom":685.421875,"bottomVisible":true,"mainScrollY":0},
+  "wheelUpReverse": {"transform":"none","top":428.375,"topVisible":true,"mainScrollY":0},
+  "wheelOverResults": {"mainScrollY":350,"sidebarTransform":"none"},
+  "mobile390": {"position":"static","maxHeight":"none","overflowY":"visible","transform":"none"},
+  "assertions": {
+    "initialNaturalFullHeight": true,
+    "noInternalSidebarScrollContainer": true,
+    "resultsTallSticky": true,
+    "wheelDownMovesWholeMenu": true,
+    "lowerEndVisible": true,
+    "mainPageStableWhileSidebarMoves": true,
+    "wheelUpRestoresUpperEnd": true,
+    "mainPageScrollIndependent": true,
+    "mobileNatural": true
+  }
+}

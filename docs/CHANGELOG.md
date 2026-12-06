@@ -1,3 +1,10 @@
+2026-12-06 — Version 2.7.1 (JM-UX-57 Sidebar Scroll PATCH, PR #106)
+
+- Initial search sidebar uses natural flow without any artificial max-height or internal scroll.
+- Result-list sidebar is full-height tall-sticky; wheel over the menu translates the whole sidebar, while wheel over results scrolls the main page.
+- Mobile fallback and design freezes preserved.
+- Visual owner acceptance remains pending; no production release.
+
 2026-12-06 — Version 2.7.0 (Advanced UX, PR #105)
 
 - **JM-UX-46/47:** transluzente, kontraststabile Jobkarten; konsistente Arbeitgeber-, Standort-, Remote-, Quellen- und Veröffentlichungsmetadaten.
