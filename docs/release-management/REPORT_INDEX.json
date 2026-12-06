@@ -12200,14 +12200,14 @@
     {
       "path": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
       "bytes": 3894,
-      "contentHash": "19d0469488a178ef",
+      "contentHash": "d56ee1e5dbf28d3b",
       "title": "REL-2026-12-06-2.7.0 — Advanced UX Release Candidate",
       "category": "release",
       "classification": "auto",
       "status": "** FINAL RELEASE CANDIDATE — Draft PR #105; one owner release decision pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "a54ddcf 2026-12-06",
+      "lastCommit": "466a0fd 2026-12-06",
       "prs": [
         105
       ],
@@ -12215,7 +12215,9 @@
       "auditlogEntries": [],
       "assetRefCount": 7,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
