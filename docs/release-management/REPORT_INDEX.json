@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1800,
-    "topLevelReports": 657,
+    "reportFilesTotal": 1802,
+    "topLevelReports": 658,
     "nestedReports": 1,
-    "assets": 1142,
+    "assets": 1143,
     "orphanedAssets": 870,
-    "bytes": 290806618
+    "bytes": 290822668
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 288,
+      "entries": 289,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-05",
-      "reportRefs": 332,
+      "lastEntry": "2026-12-06",
+      "reportRefs": 333,
       "prs": [
         1,
         2,
@@ -422,7 +422,7 @@
     "unreferencedCount": 327,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 745,
+      "tokens": 746,
       "verified": true,
       "numericRunOrDeploymentIds": 40,
       "uuidFragments": 21,
@@ -516,6 +516,7 @@
     ],
     "accountedReportsPresent": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
+      "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -558,9 +559,9 @@
     ]
   },
   "linkCheck": {
-    "files": 746,
-    "links": 329,
-    "localLinks": 199,
+    "files": 747,
+    "links": 330,
+    "localLinks": 200,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -4539,6 +4540,35 @@
       "flags": [
         "no-status-marker",
         "category-preserved-from-index"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
+      "bytes": 12402,
+      "contentHash": "6cec1cd98f1db3be",
+      "title": "JM-AUDITLOG-RECONCILIATION-01 — Auditlog, Release and Backlog Reconciliation",
+      "category": "diagnosis",
+      "classification": "auto",
+      "status": "** COMPLETE for the documentation audit on isolated branch `docs/jm-auditlog-reconciliation-01`.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        104,
+        103,
+        105,
+        106,
+        107,
+        108
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-06 · JM-AUDITLOG-RECONCILIATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "self-declared-superseded-or-historical"
       ]
     },
     {
@@ -12163,8 +12193,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 10966,
-      "contentHash": "2dfcd1ab3e782015",
+      "bytes": 11312,
+      "contentHash": "e078b0dae52f422f",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
@@ -12186,8 +12216,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
-      "bytes": 4163,
-      "contentHash": "33cbad1c155ea157",
+      "bytes": 4547,
+      "contentHash": "66e83f65154b2723",
       "title": "REL-2026-12-05-2.5.1 — Security PATCH Candidate",
       "category": "security",
       "classification": "auto",
@@ -12208,8 +12238,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
-      "bytes": 4554,
-      "contentHash": "406d00121833b49a",
+      "bytes": 4900,
+      "contentHash": "754955925ac85e65",
       "title": "REL-2026-12-06-2.7.0 — Advanced UX Release Candidate",
       "category": "release",
       "classification": "auto",
@@ -12228,8 +12258,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
-      "bytes": 2736,
-      "contentHash": "bcf6c86a6ad90f70",
+      "bytes": 3126,
+      "contentHash": "a19566897b28688e",
       "title": "REL-2026-12-06-2.7.1 — JM-UX-57B Tall Sticky Sidebar PATCH",
       "category": "release",
       "classification": "auto",
@@ -12237,7 +12267,9 @@
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
       "lastCommit": "f4d4c19 2026-12-06",
-      "prs": [],
+      "prs": [
+        106
+      ],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 8,
@@ -12264,19 +12296,21 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-      "bytes": 6770,
-      "contentHash": "b0e2b710a028cbba",
+      "bytes": 7473,
+      "contentHash": "393cbd4d593bc931",
       "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
       "category": "release",
       "classification": "auto",
-      "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance and live translation gate pending.",
+      "status": "** PRODUCTION DEPLOYED — LIVE TRANSLATION **PENDING_PROVIDER_AVAILABILITY** — NOT TAGGED — NOT RELEASED.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
       "lastCommit": "e281c5e 2026-12-06",
-      "prs": [],
+      "prs": [
+        108
+      ],
       "auditlogReferenced": false,
       "auditlogEntries": [],
-      "assetRefCount": 9,
+      "assetRefCount": 10,
       "hasDeployEvidence": true,
       "flags": []
     },
@@ -18698,6 +18732,11 @@
     {
       "path": "docs/reports/assets/JM-UX-50B/production-2.7.2-failure.json",
       "bytes": 728,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-50B/production-2.7.3-rate-limit.json",
+      "bytes": 1479,
       "referenced": true
     },
     {

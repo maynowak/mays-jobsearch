@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1800 |
-| Top-level reports (classified) | 657 |
+| Report files (docs/reports, recursive) | 1802 |
+| Top-level reports (classified) | 658 |
 | Nested reports | 1 |
-| Assets | 1142 |
+| Assets | 1143 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 290806618 |
+| Bytes | 290822668 |
 
 ## Classification by category
 
@@ -22,7 +22,7 @@
 | --- | ---: |
 | bugfix | 8 |
 | design | 8 |
-| diagnosis | 10 |
+| diagnosis | 11 |
 | docs | 15 |
 | execution | 230 |
 | feature | 119 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 396 |
-| auto | 37 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 397 |
+| auto | 38 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 9 | |  |  |
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 657 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 658 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -90,8 +90,9 @@
   - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 40
+- Accounted reports from release-management tasks: 41
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
+  - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
   - docs/reports/JM-MAINTENANCE-01.md

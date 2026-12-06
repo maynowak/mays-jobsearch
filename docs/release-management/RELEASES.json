@@ -84,12 +84,16 @@
           "note": "Cron digest security harden; security gate blocked by adjacent /api/alerts HIGH."
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
         "auditlog": "2026-12-05 · REL-2026-12-05-2.5.1 — SECURITY PATCH CANDIDATE 2.5.1"
       },
-      "note": "Owner-approved one-time security-containment PATCH exception; alerts API 503; digest paused; no 2.5.0 rollback."
+      "note": "Owner-approved one-time security-containment PATCH exception; alerts API 503; digest paused; no 2.5.0 rollback.",
+      "releaseCommit": "824e03f78e4b225466044cfbba3c196f77880383",
+      "tag": "v2.5.1",
+      "githubRelease": "v2.5.1",
+      "releasedAt": "2026-12-06T08:42:20Z"
     },
     {
       "releaseId": "rel-2026-12-04-2.6.0",
@@ -106,11 +110,15 @@
           "note": "Unified Results, Compact Cards, fine-tuning and security reconciliation; owner release decision pending."
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-04 · REL-2026-12-04-2.6.0 — RELEASE CANDIDATE 2.6.0 (MINOR)"
-      }
+      },
+      "releaseCommit": "3c468e4312d832c0a3b12dc44ae142f1f34a1d1d",
+      "tag": "v2.6.0",
+      "githubRelease": "v2.6.0",
+      "releasedAt": "2026-12-06T09:20:35Z"
     },
     {
       "releaseId": "rel-2026-12-06-2.7.0",
@@ -127,11 +135,15 @@
           "note": "Advanced UX 2.7.0; owner release decision pending."
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0"
-      }
+      },
+      "releaseCommit": "37952cef3d2cd9c40352f648543dc8fc7292f7f7",
+      "tag": "v2.7.0",
+      "githubRelease": "v2.7.0",
+      "releasedAt": "2026-12-06T11:33:39Z"
     },
     {
       "releaseId": "rel-2026-12-06-2.7.1",
@@ -148,11 +160,15 @@
           "note": "JM-UX-57 sidebar natural/sticky scroll correction; visual owner acceptance pending."
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH"
-      }
+      },
+      "releaseCommit": "8300b14590c9d9c020aa58bfa6567e1d44ba414b",
+      "tag": "v2.7.1",
+      "githubRelease": "v2.7.1",
+      "releasedAt": "2026-12-06T14:55:56Z"
     },
     {
       "releaseId": "rel-2026-12-06-2.7.2",
@@ -189,19 +205,27 @@
       "baseVersion": "2.7.2",
       "version": "2.7.3",
       "impact": "PATCH",
-      "sourceCommit": "8dc60ff5a776c0993e67d60f590985a751495353",
+      "sourceCommit": "a3e96097dd41bd35ba65f4091f9b7d7bf84826be",
       "prs": [
         {
           "pr": 108,
           "impact": "PATCH",
-          "note": "Translation resilience, release recovery, JM-UX-57C navbar/sidebar synchronization and JM-UX-58 radar labels; owner acceptance and live gate pending."
+          "note": "2.7.3 merged and deployed at a3e9609; live translation pending external 429 availability; no tag/release."
         }
       ],
-      "status": "prepared",
+      "status": "deployed-pending-provider-acceptance",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · REL-2026-12-06-2.7.3 — TRANSLATION RESILIENCE PATCH"
-      }
+      },
+      "codeCheckpoint": "8dc60ff5a776c0993e67d60f590985a751495353",
+      "productionDeployments": [
+        "dpl_7SRuSXvUV1GPaUn1ePGVm9WkN69R",
+        "dpl_A1LMtvNrxrHZx9p8Eu9V4ocjXhTt"
+      ],
+      "tag": null,
+      "githubRelease": null,
+      "acceptance": "pending_provider_availability"
     }
   ]
 }

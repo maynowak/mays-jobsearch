@@ -1,3 +1,13 @@
+2026-12-06 · JM-AUDITLOG-RECONCILIATION-01 — AUDITLOG, RELEASE AND BACKLOG RECONCILIATION
+- Typ: Dokumentations-Aufarbeitung auf isoliertem Branch `docs/jm-auditlog-reconciliation-01`; Basis/Main `a3e9609`; **kein Produktcode, kein Main-Merge, kein Tag, kein Production-Deployment**.
+- Umfang: vollständige `docs/AI_AUDITLOG.md` (9.213 Zeilen) gegen aktuelle Reports, Changelog, Release-Ledger, Git-Tags und GitHub-Releases abgeglichen; historische Nachweise erhalten, spätere Zustände append-only ergänzt.
+- Release-Wahrheit: 2.5.1/2.6.0/2.7.0/2.7.1 sind released (Tags/GitHub Releases verifiziert); 2.7.2 deployed-unaccepted ohne Tag/Release; 2.7.3 deployed at `a3e9609`, ohne Tag/Release, Live-Translation `PENDING_PROVIDER_AVAILABILITY` nach 3× HTTP 429 `rate_limited` (je 1 Provider-Versuch, kein Fallback, Quota allowed). Kein Erfolg behauptet; 429 allein begründet kein 2.7.4.
+- 2.7.3-Scope: JM-UX-50B Translation Resilience, JM-UX-57C Navbar/Sidebar-Sync und JM-UX-58 Radar-Labels sind implementiert/getestet; lokale Vollsuite 2687/5, Build/API/TS und unabhängige Review PASS.
+- Backlog: `docs/reports/JM-AUDITLOG-RECONCILIATION-01.md` mit deduplizierten P0–P3-Punkten. P0: Live-Translation-/Tag-Gate 2.7.3. P1: Live-Cognito/Multi-Tab, sichere Alerts/Digest-Architektur, Legacy-API-Auth/CORS, RIS-Erasure/Export-Grenzen. ATS-Sprachunterstützung (JM-UX-52) bleibt P2/open; keine Reaktivierung von Alerts/Digest.
+- Release-Ledger: 2.5.1/2.6.0/2.7.0/2.7.1 von `prepared` auf `released` mit Tag/Release-Commit ergänzt; 2.7.2 `deployed-unaccepted`; 2.7.3 `deployed-pending-provider-acceptance`. Keine historischen Tags/Releases verändert.
+- Evidenz: `docs/reports/assets/JM-UX-50B/production-2.7.3-rate-limit.json`; Live-Cognito-Acceptance bleibt ausdrücklich PENDING.
+- Keine AI-/Provider-/AWS-/RIS-/Cognito-Mutation; keine Extra-Abrechnung; Design Freeze und Security-Containment unverändert.
+
 2026-12-06 · REL-2026-12-06-2.7.3 — TRANSLATION RESILIENCE PATCH
 - Typ: PATCH-Kandidat auf 2.7.2 `8b63bd4`; PR #108; keine Production-Veröffentlichung in der Vorbereitung.
 - 2.7.2 reconciled: deployed, Acceptance fehlgeschlagen, kein Tag, kein GitHub Release. Gemma 26B free HTTP 502/model_unavailable; Gemma 31B free HTTP 200. Runtime-Logs ohne Datensätze; exakter Upstream-Status nicht behauptet.

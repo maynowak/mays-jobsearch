@@ -1,10 +1,12 @@
-2026-12-06 — Version 2.7.3 (Translation Resilience PATCH, PR #108)
+2026-12-06 — Version 2.7.3 (Translation Resilience PATCH, PR #108) — DEPLOYED / PENDING PROVIDER ACCEPTANCE
 
 - 2.7.2 reconciled: production deployed at `8b63bd4`, acceptance failed, no tag, no GitHub Release.
 - One full injection-guarded prompt for primary and fallback; explicit free validation per attempt.
 - One provider attempt per model, maximum two model attempts; no implicit provider fallback for translations.
 - Precise model/provider/quota/auth/network error separation; no fallback outside model-unavailable.
 - Data-sparse diagnostics and free-fallback UI notice; original text and explicit-action-only translation preserved.
+- **Release status:** deployed at `a3e9609`; three live translation checks returned external HTTP 429 `rate_limited`; no tag, no GitHub Release; acceptance `PENDING_PROVIDER_AVAILABILITY`. No 2.7.4 is created from the provider rate limit alone.
+- **Auditlog reconciliation:** 2.5.1/2.6.0/2.7.0/2.7.1 ledger states reconciled with verified tags/releases; 2.7.2 remains deployed-unaccepted; 2.7.3 remains deployed with PENDING_PROVIDER_AVAILABILITY. No product or release-state change.
 - JM-UX-57C: sticky sidebar follows the existing navbar visible/hidden state with a small top gap, synchronized transitions and dynamic wheel bounds; reduced motion and mobile natural flow preserved.
 - JM-UX-58: result-radar labels use 12–13px, dynamic widths, multiline titles, full hover/focus titles, a reserved header gutter and collision-free layout at 1920/1440/1280/1024/mobile; no API/AI requests added.
 
