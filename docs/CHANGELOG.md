@@ -1,3 +1,10 @@
+2026-12-06 — Version 2.7.2 (Translation Repair PATCH, PR #107)
+
+- Gemma 26B free production failure (`502 model_unavailable`) reproduced; free Gemma 31B fallback verified.
+- One explicit free fallback on model-unavailable only; no paid fallback.
+- Selected model propagated to detail translation; concrete model/quota errors; stale-response guard.
+- Original description and security containment preserved.
+
 2026-12-06 — Version 2.7.1 (JM-UX-57 Sidebar Scroll PATCH, PR #106)
 
 - Initial search sidebar uses natural flow without any artificial max-height or internal scroll.

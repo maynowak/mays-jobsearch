@@ -153,6 +153,27 @@
         "report": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-06-2.7.2",
+      "title": "May’s Job Matcher 2.7.2 Translation Repair",
+      "date": "2026-12-06",
+      "baseVersion": "2.7.1",
+      "version": "2.7.2",
+      "impact": "PATCH",
+      "sourceCommit": "97b7bef095948f8bf3e0c679adc10c3701e2b818",
+      "prs": [
+        {
+          "pr": 107,
+          "impact": "PATCH",
+          "note": "Translation production repair; free fallback only; owner acceptance pending."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH"
+      }
     }
   ]
 }
