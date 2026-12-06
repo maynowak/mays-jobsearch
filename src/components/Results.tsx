@@ -464,8 +464,16 @@ export default function Results({
 
       {filteredEntries.length === 0 && (
         <div className="results-filter-empty" role="status">
-          <h3>{scoreFilter !== "all" && !terms.length ? t("results.scoreFilterEmptyTitle") : t("results.filterEmptyTitle")}</h3>
-          <p>{scoreFilter !== "all" && !terms.length ? t("results.scoreFilterEmptyText") : t("results.filterEmptyText")}</p>
+          <h3>{alphaRange && !terms.length && scoreFilter === "all"
+            ? t("results.alphaEmptyTitle")
+            : scoreFilter !== "all" && !terms.length
+              ? t("results.scoreFilterEmptyTitle")
+              : t("results.filterEmptyTitle")}</h3>
+          <p>{alphaRange && !terms.length && scoreFilter === "all"
+            ? t("results.alphaEmptyText")
+            : scoreFilter !== "all" && !terms.length
+              ? t("results.scoreFilterEmptyText")
+              : t("results.filterEmptyText")}</p>
           <button
             type="button"
             className="btn-ghost"

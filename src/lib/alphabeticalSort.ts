@@ -22,12 +22,12 @@ export function parseAlphaRange(value: string): { range: AlphaRange | null; inva
   };
 }
 
-/** Strip only leading decoration; preserve .NET, C++, 3D and technical parts. */
+/** Strip decorative punctuation throughout; preserve .NET, C++, C#, 3D and technical parts. */
 export function alphaSortKey(title: string): string {
   const trimmed = String(title ?? "").trim();
   return normalizeAlphaValue(
     trimmed
-      .replace(/[\s"'“”‘’()[\]{}<>•·–—*#]/gu, "")
+      .replace(/[\s"'“”‘’()[\]{}<>•·–—*]/gu, "")
       .replace(/^\.(?=[A-Za-z])/u, ""),
   ) || trimmed;
 }

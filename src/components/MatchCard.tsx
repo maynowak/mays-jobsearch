@@ -27,7 +27,7 @@ function renderHtmlContent(html: string) {
 
 
 export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [atsLoading, setAtsLoading] = useState(false);
   const atsLoadingRef = useRef(false);
   const job = match.job ?? ({} as Partial<Job>);
@@ -56,7 +56,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   const radarId = m.slug ?? `match-${index}`;
   const radarTitle = m.title ?? t("match.unknownRole");
   const originalUrl = safeExternalUrl(m.url);
-  const published = formatJobDate(m.created_at, "de-DE");
+  const published = formatJobDate(m.created_at, lang === "de" ? "de-DE" : "en-GB");
 
   return (
     <li

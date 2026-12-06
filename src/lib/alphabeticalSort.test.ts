@@ -7,6 +7,7 @@ describe("JM-UX-55/56 alphabetical intelligence", () => {
     expect(alphaSortKey("• AWS Cloud Architect")).toMatch(/^AWSCLOUD/);
     expect(alphaSortKey(".NET Developer")).toMatch(/^NETDEVELOPER/);
     expect(alphaSortKey("C++ Developer")).toMatch(/^C\+\+DEVELOPER/);
+    expect(alphaSortKey("C# Developer")).toMatch(/^C#DEVELOPER/);
     expect(alphaSortKey("3D Software Engineer")).toMatch(/^3DSOFTWARE/);
   });
 
