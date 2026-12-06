@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1123,
     "orphanedAssets": 870,
-    "bytes": 279106651
+    "bytes": 279107111
   },
   "reconciliation": {
     "auditlog": {
@@ -12199,12 +12199,12 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
-      "bytes": 3894,
-      "contentHash": "d56ee1e5dbf28d3b",
+      "bytes": 4354,
+      "contentHash": "e4ce11cbe62909b8",
       "title": "REL-2026-12-06-2.7.0 — Advanced UX Release Candidate",
       "category": "release",
       "classification": "auto",
-      "status": "** FINAL RELEASE CANDIDATE — Draft PR #105; one owner release decision pending.",
+      "status": "** BLOCKED — Translation quota protection not confirmed in Production; Draft PR #105; no merge/deploy.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
       "lastCommit": "466a0fd 2026-12-06",
@@ -12215,7 +12215,9 @@
       "auditlogEntries": [],
       "assetRefCount": 7,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",

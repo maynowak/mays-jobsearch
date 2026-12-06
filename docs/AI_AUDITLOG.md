@@ -1,6 +1,7 @@
 2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0
 - Typ: MINOR-Kandidat auf Basis 2.6.0 `3c468e4`; Draft PR #105; keine Production-Veröffentlichung.
-- Tickets JM-UX-46/47/48/50/51/52/55/56/57: Kartenkontrast/-metadaten, Detailkopf, explizite Übersetzung, kompakte Interviewvorbereitung, KI-Ausgabesprache, Alpha-Sortierung/-Filter und Sidebar-Scroll.
+- Tickets JM-UX-46/47/48/50/51/52/55/56/57: Kartenkontrast/-metadaten, Detailkopf, explizite DE↔EN-Übersetzung mit Race-Schutz, kompakte Interviewvorbereitung, Matching-/Interview-Sprachausgabe (ATS offen), Alpha-Sortierung/-Filter und Sidebar-Scroll.
+- QA: 2656/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21; `release:verify` 5/5. **Production-Blocker:** kein `IP_QUOTA_*` in beiden Vercel-Projekten sichtbar; Translation-Endpoint ohne wirksamen Quota-Schutz nicht veröffentlichen.
 - Security: 2.5.1-Containment bleibt aktiv; Alerts-API 503, Digest pausiert, Cron fail-closed, tokenfreie Multi-Tab-Signale. Keine neuen Provider/automatischen KI-Anfragen.
 - QA: Vollsuite 2653/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 (synthetisch); `release:verify` 5/5 PASS. Offen: Live-Cognito-Acceptance PENDING; vollständige Alerts-Architektur separat.
 

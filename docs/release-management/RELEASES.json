@@ -119,7 +119,7 @@
       "baseVersion": "2.6.0",
       "version": "2.7.0",
       "impact": "MINOR",
-      "sourceCommit": "e190806a64cd066458b2106bbf9791a2b5a8b867",
+      "sourceCommit": "5f4cf74c9e40810bb85c4e562f0d15136fe2dbe6",
       "prs": [
         {
           "pr": 105,

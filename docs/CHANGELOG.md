@@ -4,7 +4,7 @@
 - **JM-UX-48:** Detailkopf mit Score, Rang, Quelle, Datum und responsiver Aktionsstruktur; Scroll-/Footer-Vertrag erhalten.
 - **JM-UX-50:** expliziter Original-/Übersetzungswechsel im Detaildialog für Deutsch/Englisch, inklusive Lade-, Fehler- und Retry-Zuständen; keine automatische Übersetzung.
 - **JM-UX-51:** kompakte, aufklappbare Interviewvorbereitung in Karten; vollständige Vorbereitung im Detaildialog.
-- **JM-UX-52:** optionale Anwendungssprache für neue KI-Matchtexte; keine Neugenerierung gespeicherter Ergebnisse.
+- **JM-UX-52:** optionale Anwendungssprache für neue Matching-/Interviewtexte; ATS-Sprachunterstützung bleibt offene Teilaufgabe; keine Neugenerierung gespeicherter Ergebnisse.
 - **JM-UX-55/56:** deterministische A-Z/Z-A-Sortierung und intelligenter Buchstaben-/Bereichsfilter.
 - **JM-UX-57:** unabhängig scrollbare Filter-Sidebar mit sicherem Mobile-Fallback.
 - Sicherheits-Containment aus 2.5.1 bleibt aktiv; Alerts/Digest bleiben deaktiviert.
