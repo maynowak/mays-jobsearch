@@ -189,7 +189,7 @@
       "baseVersion": "2.7.2",
       "version": "2.7.3",
       "impact": "PATCH",
-      "sourceCommit": "3dd6a55123c32d4f3bf95d1c051c6c895d030776",
+      "sourceCommit": "8dc60ff5a776c0993e67d60f590985a751495353",
       "prs": [
         {
           "pr": 108,
