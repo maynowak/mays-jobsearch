@@ -101,9 +101,8 @@ describe("JM-UX-52A: ATS application language", () => {
       body: { ...baseBody, job: { ...baseBody.job, descriptionPlain: "x".repeat(70 * 1024) } },
     }, res);
 
-    expect(res.statusCode).toBe(200);
-    // The handler's body limit applies to streamed bodies; the object form is
-    // still bounded by the analysis path. This asserts no provider fan-out.
-    expect(chat.mock.calls.length).toBeLessThanOrEqual(5);
+    expect(res.statusCode).toBe(413);
+    expect(res.data.code).toBe("payload_too_large");
+    expect(chat).not.toHaveBeenCalled();
   });
 });

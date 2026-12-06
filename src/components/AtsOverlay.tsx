@@ -758,7 +758,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
             <h3 id="ats-ai-action-title" className="ats-section-title">{t("ats.label.ai")}</h3>
           </header>
           <div className="ats-section-content">
-            <p className="ats-section-annotation">{t("ats.aiNotice")}</p>
+            <p className="ats-section-annotation">{t("ats.aiPrompt")}</p>
             <button
               type="button"
               className="btn-ghost"

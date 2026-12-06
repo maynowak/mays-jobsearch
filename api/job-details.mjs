@@ -389,6 +389,9 @@ export default async function handler(req, res) {
   }
   try {
     const body = req.body || (await readBody(req));
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_JOB_DETAIL_BODY_BYTES) {
+      return res.status(413).json({ error: "The request body is too large.", code: "payload_too_large" });
+    }
     if (body.action === "translate") {
       return await handleTranslation(req, res, body);
     }

@@ -70,6 +70,9 @@ export default async function handler(req, res) {
   try {
     const attempt = Number.parseInt(req.headers["x-mj-attempt"] ?? "", 10) || 0;
     const body = req.body || (await readBody(req));
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_MATCH_BODY_BYTES) {
+      return res.status(413).json({ error: "The request body is too large.", code: "payload_too_large" });
+    }
     const targetRoles = Array.isArray(body.targetRoles)
       ? body.targetRoles.map((role) => String(role ?? "").trim()).filter(Boolean)
       : [];

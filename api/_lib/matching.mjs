@@ -99,8 +99,8 @@ function parseMatches(content) {
     }))
     .filter((m) => m.slug && Number.isFinite(m.score))
     .map((m) => ({ ...m, score: Math.max(0, Math.min(100, m.score)) }))
-    .filter((m, index, list) => list.findIndex((entry) => entry.slug === m.slug) === index)
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) => b.score - a.score)
+    .filter((m, index, list) => list.findIndex((entry) => entry.slug === m.slug) === index);
 }
 
 export async function computeMatch({ profile, jobs, model, attempt = 0, language = "en" }) {

@@ -35,7 +35,7 @@ export async function checkRisRemoteApplicationAccessState(
     // current GRANTED application-storage consent; WITHDRAWN remains readable.
     return {
       allowed: true,
-      writeAllowed: state?.consent?.status === "GRANTED",
+      writeAllowed: String(state?.consent?.status ?? "").toUpperCase() === "GRANTED",
     };
   } catch {
     // 401/403/503, upstream failure, network error and malformed responses all

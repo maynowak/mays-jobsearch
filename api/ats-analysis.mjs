@@ -111,6 +111,9 @@ async function legacyAtsHandler(req, res) {
 
   try {
     const body = req.body || (await readBody(req));
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_ATS_BODY_BYTES) {
+      return res.status(413).json({ error: "The request body is too large.", code: "payload_too_large" });
+    }
     
     // Validate request
     const validation = validateRequest(body);
