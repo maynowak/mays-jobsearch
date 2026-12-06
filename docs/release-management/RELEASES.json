@@ -88,7 +88,8 @@
       "trace": {
         "report": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
         "auditlog": "2026-12-05 · REL-2026-12-05-2.5.1 — SECURITY PATCH CANDIDATE 2.5.1"
-      }
+      },
+      "note": "Owner-approved one-time security-containment PATCH exception; alerts API 503; digest paused; no 2.5.0 rollback."
     }
   ]
 }

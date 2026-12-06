@@ -6,6 +6,7 @@
 - Exposure: Production-CRON_SECRET-Existenz UNKNOWN; keine Secret-Werte gelesen/ausgegeben; kein Live-Cron, keine Mail, keine Datenexfiltration bestätigt.
 - Bericht: `docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md`; Release Notes `release-notes/2.5.1.md`.
 - JM-SEC-ALERTS-CONTAINMENT-01: öffentliche Alerts-Mutationen unbedingt fail-closed (kein Flag reaktiviert Legacy), Digest standardmäßig pausiert (`ALERTS_DIGEST_ENABLED`), keine fremden Löschungen; Legacy-Daten unverändert. JM-AUTH-MULTITAB-REMEDIATION-01: tokenfreie Epoch, keine Token-Broadcasts, lokale Silent-Auth/Reauth-Fallback. Fokussierte Tests 19/19. JM-AUTH-MULTITAB-REMEDIATION-01: tokenfreie Epoch, keine Token-Broadcasts, lokale Silent-Auth/Reauth-Fallback. Fokussierte Tests 20/20.
+- Owner-Entscheidung 2026-12-06: einmalige, ausdrücklich dokumentierte Security-Containment-Ausnahme für 2.5.1 PATCH; temporäre Alerts-API-503 beabsichtigt; keine allgemeine Policy-Aufweichung; kein Rollback auf 2.5.0; Tag/Release separat.
 - Status: **SECURITY PATCH 2.5.1 PREPARED — RELEASE 2.6.0 BLOCKED — READY FOR OWNER SECURITY DECISION**.
 
 2026-12-04 · JM-MULTITAB-SESSION-RELEASE-INTEGRATION-01 — 2.5.0 MULTI-TAB RELEASE INTEGRATION
