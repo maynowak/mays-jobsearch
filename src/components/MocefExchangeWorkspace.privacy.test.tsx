@@ -52,7 +52,7 @@ describe("MOCEF optional export checkboxes", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
     fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
-    expect(screen.getByText(/In 2.9.0 sind alle MOCEF-Remote-Schreiboperationen blockiert/)).toBeInTheDocument();
+    expect(screen.getByText(/Der atomare MOCEF-Remote-Massenimport bleibt blockiert/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Export" }));
     const boxes = labels.map((label) => screen.getByLabelText(label) as HTMLInputElement);
     boxes.forEach((box) => { expect(box.checked).toBe(false); fireEvent.click(box); expect(box.checked).toBe(true); });
