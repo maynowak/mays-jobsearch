@@ -8,7 +8,7 @@
     "nestedReports": 2,
     "assets": 1147,
     "orphanedAssets": 870,
-    "bytes": 293937353
+    "bytes": 293937267
   },
   "reconciliation": {
     "auditlog": {
@@ -7093,15 +7093,15 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
-      "bytes": 6226,
-      "contentHash": "a3170234262c62f3",
+      "bytes": 6140,
+      "contentHash": "3ff282c52c19e53a",
       "title": "JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — Implementation & Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "d93bba8 2026-12-07",
+      "lastCommit": "9fda67d 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
