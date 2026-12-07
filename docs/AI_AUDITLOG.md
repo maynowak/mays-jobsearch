@@ -9245,3 +9245,19 @@ Ergebnis:
 - External: keine GitHub API Aufrufe, keine sensiblen ENV-Variablen im Browser
 - Constraints: kein Bump, keine Haupt-Merge, kein Tag, kein Deployment, keine Parallel-Branches
 - RIS/AWS/Terraform/DSGVO: keine ndnerungen
+
+2026-12-07 · XREPO-JM-RIS-CONSENT-RESTORE-01 — IMPLEMENTATION READY
+- Typ: Cross-Repo-Consent-Restoration (Jobsearch-Seite), read-only Analyse
+- Status: **IMPLEMENTATION READY / LIVE ACCEPTANCE PENDING** — keine Produktcodeänderung
+- Task: `MAYS-XR-CONSENT-RESTORE-001`; Jobsearch #110, RIS #22
+- Befund: BFF/Client unverändert; Produktions-BFF aktiv (`401`), Text v4/APPROVED;
+  `mays-jobsearch.vercel.app` ist Stub ohne RIS-Env (`503 consent_disabled`)
+- RIS-Gegenstelle: Live-Bundle `50274f5f…` = Build aus `70a9fb9`; drei genehmigte
+  Zwecke, Art.-9-Nachweis, Consent-/Erasure-Routen; 0 HTTP-4xx, 4 HTTP-5xx = Throttles
+  bei Account-Concurrency-Quota 10
+- Tests: fokussiert 73 PASS; volle Serie 2716 PASS / 5 skipped; Build PASS
+- XRepo: REQUESTED → ACCEPTED → IMPLEMENTING → IMPLEMENTATION_READY, sequenziell angewandt
+- Constraints: kein Main-Merge, kein Deployment, keine RIS/AWS/Terraform/Cognito/
+  CloudFront-Änderung, keine neuen Consent-Texte/-Gates, keine echten Daten
+- Offen: autorisierte Testidentität, Kapazitätsentscheidung, Stub-Domain
+- Report: `docs/reports/XREPO-JM-RIS-CONSENT-RESTORE-01.md`
