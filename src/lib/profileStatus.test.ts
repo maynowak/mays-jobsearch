@@ -92,9 +92,9 @@ describe("deriveProfileStatusRows", () => {
     expect(rowOf(ok, "profile").state).toBe("loaded");
   });
 
-  it("leitet im Grundzustand geladen/zugelassen ab", () => {
+  it("leitet im Grundzustand alle erteilten Einwilligungen als erteilt ab", () => {
     const rows = rowsWith(() => undefined);
-    expect(rowOf(rows, "privacy").state).toBe("loaded");
+    expect(rowOf(rows, "privacy").state).toBe("consent-granted");
     expect(rowOf(rows, "cvs").state).toBe("consent-granted");
     expect(rowOf(rows, "applications").state).toBe("consent-granted");
   });
@@ -122,6 +122,32 @@ describe("deriveProfileStatusRows", () => {
       };
     });
     expect(rowOf(withdrawn, "cvs").state).toBe("consent-required");
+  });
+
+  it("verlinkt fehlende Einwilligungen auf den passenden Datenschutzbereich", () => {
+    const cvMissing = rowsWith((signals) => {
+      signals.cvStorage.consent = {
+        loading: false,
+        error: false,
+        checked: true,
+        status: "NOT_GRANTED",
+      };
+    });
+    expect(rowOf(cvMissing, "privacy").privacySection).toBe("privacy-cv");
+    expect(rowOf(cvMissing, "cvs").privacySection).toBe("privacy-cv");
+
+    const appMissing = rowsWith((signals) => {
+      signals.applicationStorage.consent = {
+        loading: false,
+        error: false,
+        checked: true,
+        status: "WITHDRAWN",
+      };
+    });
+    expect(rowOf(appMissing, "privacy").privacySection).toBe("privacy-application");
+    expect(rowOf(appMissing, "applications").privacySection).toBe(
+      "privacy-application"
+    );
   });
 
   it("deutet einen unbekannten Consent-Status NIE als fehlende Einwilligung", () => {
@@ -241,13 +267,13 @@ describe("deriveProfileStatusRows", () => {
     expect(privacy.state).not.toBe("consent-required");
   });
 
-  it("hält die Datenschutz-Zeile 'geprüft', wenn nur nachgelagerte Listen fehlschlagen", () => {
+  it("hält die Datenschutz-Zeile erteilt, wenn nur nachgelagerte Listen fehlschlagen", () => {
     const rows = rowsWith((signals) => {
       signals.cvStorage.error = true; // Liste fehlgeschlagen, Consent beantwortet
       signals.searchProfiles.available = false; // 403 = für dieses Konto gesperrt, keine Prüfung nötig
       signals.searchProfiles.consent = { loading: false, error: false, checked: false, status: null };
     });
-    expect(rowOf(rows, "privacy").state).toBe("loaded");
+    expect(rowOf(rows, "privacy").state).toBe("consent-granted");
     // Die betroffene Zeile zeigt den Fehler trotz beantwortetem Consent.
     const cvs = rowOf(rows, "cvs");
     expect(cvs.state).toBe("error");
@@ -310,7 +336,7 @@ describe("i18n-Schlüssel", () => {
     const account = rowOf(deriveProfileStatusRows(baseSignals()), "account");
     expect(profileStatusStateLabelKey(account)).toBe("profileStatus.account.signedIn");
     const privacy = rowOf(deriveProfileStatusRows(baseSignals()), "privacy");
-    expect(profileStatusStateLabelKey(privacy)).toBe("profileStatus.state.loaded");
+    expect(profileStatusStateLabelKey(privacy)).toBe("profileStatus.state.consentGranted");
   });
 
   it("bildet jeden Zustand auf einen eindeutigen Textschlüssel ab", () => {

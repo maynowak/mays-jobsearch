@@ -77,7 +77,7 @@ The “Hey, guck mal!” infographic is documented as an **AI-generated product 
 ## 8. Open items / limits
 
 - RIS remote writes are explicitly blocked in 2.9.0 as a temporary release boundary; this is not a permanent RIS capability claim. Authorized RIS export remains available.
-- The owner-approved sequential Application Workflow is separated into 2.10.0 (`MOCEF-APPLICATION-WORKFLOW-V1.md`) and will orchestrate existing forms/domain/BFF single-item services; it is not atomic and adds no RIS batch API.
+- The owner-approved sequential Application Workflow is separated into 2.11.0 (`MOCEF-APPLICATION-WORKFLOW-V1.md`) and will orchestrate existing forms/domain/BFF single-item services; it is not atomic and adds no RIS batch API.
 - MOCEF schemas remain `draft-for-review` until this implementation acceptance and owner review.
 - Career Context is contract/parser/template only; no knowledge management UI or persistent career database.
 - Dashboard and career context are not implemented in 2.9.0; workflow, dashboard and context remain roadmap.

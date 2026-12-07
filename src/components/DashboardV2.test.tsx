@@ -104,7 +104,7 @@ describe('MAYS-UI-S2: Aurora dashboard preview', () => {
     expect(screen.getByRole('region', { name: 'Statusübersicht' })).toBeTruthy();
     expect(screen.getByText('Angemeldet')).toBeTruthy();
     expect(screen.getByText('Deine Anmeldung wurde bestätigt.')).toBeTruthy();
-    expect(screen.getAllByText('Zugelassen')).toHaveLength(2);
+    expect(screen.getAllByText('Erteilt')).toHaveLength(3);
     // Übersicht steht oberhalb der Profilkarte.
     const profileCard = document.querySelector('.dashboard-v2__profile-card');
     expect(profileCard).toBeTruthy();

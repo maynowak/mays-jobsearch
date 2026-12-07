@@ -1,5 +1,15 @@
-2026-12-07 — Version 2.9.1 (MOCEF Checkbox Runtime Hotfix PATCH, PR #113)
+2026-12-07 — Version 2.10.0 (Privacy Consent Center MINOR, PR #112) — OWNER-APPROVED
 
+- Neue Funktion: zentraler Datenschutzbereich unter Profil → Einstellungen mit getrennten Bereichen für Bewerbungs-, Lebenslauf-, Such-/ATS-Profil- und KI-Verarbeitungsinformationen.
+- Einheitliche Statusquelle: Übersicht und Einstellungen teilen den serverseitigen Consent-Status; nach Grant/Withdraw wird die Übersicht ohne Seiten-Reload aktualisiert.
+- Direkte Navigation: Deep Links `/profil?tab=settings#privacy-…` sowie kontextuelle Links aus Übersicht, CV-Liste, Suchprofilen und Storage-Auswahl.
+- CV-Grant erst nach expliziter Art.-9-Checkbox; keine neuen Zwecke, Texte oder Gates; KI bleibt pro Aktion und ohne dauerhafte Einwilligung.
+- Tests: 2757 PASS / 5 skipped; Build PASS; E2E 320/390/768/1440 + Grant-Flow PASS. Kein RIS-/AWS-/Terraform-/Cognito-Eingriff, kein Production-Deployment.
+- PR #115 (PATCH): MOCEF-Roadmap-Texte nach dem 2.10.0-Release auf 2.11.0/2.12.0/2.13.0 ausgerichtet; keine MOCEF-Logikänderung.
+
+2026-12-07 — Version 2.9.1 (MOCEF Checkbox Runtime Hotfix PATCH, PR #113) — SUPERSEDED, NEVER RELEASED
+
+- Superseded by 2.10.0 before merge; the same checkbox fix continues in the 2.10.1 release candidate.
 - Fix optional MOCEF export checkbox crash by capturing `event.currentTarget.checked` before the deferred `setSelection` update.
 - Preserve all initial privacy defaults; no automatic scope expansion or data transfer.
 - Add regression coverage for rapid toggles, selection preservation, repository rerender, empty state and synthetic remote mode.
@@ -14,7 +24,7 @@
 - MOCEF workspace with file/drop/paste import, before/after preview, explicit confirmation and responsive help.
 - Review hardening: payload-scoped create idempotency, domain-validated previews, sequential same-target operations, invalidierungs-sicherer Batch-Rollback and follow-up-note privacy.
 - Final hardening A1–A4: locked private-batch isolation, in-transaction fingerprint recheck, preview invalidation/late-result guards, exact domain diffs, serialized-size/export-group checks, parser/schema alignment and help focus trap.
-- Owner roadmap: 2.9.0 session-only; sequential Application Workflow is 2.10.0 with existing RIS single-item services and no batch API.
+- Owner roadmap: 2.9.0 session-only; sequential Application Workflow is 2.11.0 with existing RIS single-item services and no batch API.
 - “Hey, guck mal!” AI-generated infographic added as original PNG and optimized WebP; dashboard/career context are marked roadmap.
 
 2026-12-06 — Version 2.8.0 (Quality & Security Intelligence MINOR, PR #109) — OWNER-APPROVED

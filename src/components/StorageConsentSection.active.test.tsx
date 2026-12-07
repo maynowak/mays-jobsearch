@@ -39,7 +39,9 @@ describe("StorageConsentSection with live application storage", () => {
       </LangProvider>
     );
 
-    expect(screen.getByText("Aktiv", { selector: ".ui-badge" })).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Aktiv", { selector: ".ui-badge" }).length
+    ).toBeGreaterThanOrEqual(1);
     expect(
       screen.getByText(/Die dauerhafte Speicherung deiner Bewerbungen ist über RIS/)
     ).toBeInTheDocument();
@@ -111,8 +113,8 @@ describe("StorageConsentSection with live application storage", () => {
     );
 
     expect(
-      screen.getByText("Zustimmung erforderlich", { selector: ".ui-badge" })
-    ).toBeInTheDocument();
+      screen.getAllByText("Zustimmung erforderlich", { selector: ".ui-badge" }).length
+    ).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("Widerrufen")).toBeInTheDocument();
     expect(screen.getAllByText("Nicht freigegeben")).toHaveLength(2);
     expect(
@@ -125,12 +127,14 @@ describe("StorageConsentSection with live application storage", () => {
 
   it("meldet den Live-Status an die übergeordnete Ansicht (JM-22)", async () => {
     const onApplicationConsentState = vi.fn();
+    const onApplicationConsentChanged = vi.fn();
     render(
       <LangProvider>
         <StorageConsentSection
           identityVerified
           liveConsentEnabled
           onApplicationConsentState={onApplicationConsentState}
+          onApplicationConsentChanged={onApplicationConsentChanged}
         />
       </LangProvider>
     );
@@ -142,6 +146,9 @@ describe("StorageConsentSection with live application storage", () => {
         error: false,
       })
     );
+    // The shared App-level hook is refreshed so the overview cannot stay on a
+    // stale NOT_GRANTED state after a settings grant/withdraw.
+    await vi.waitFor(() => expect(onApplicationConsentChanged).toHaveBeenCalled());
   });
 
   it("shows checking instead of preparation before the server response", () => {
@@ -154,8 +161,8 @@ describe("StorageConsentSection with live application storage", () => {
     );
 
     expect(
-      screen.getByText("Status wird geprüft", { selector: ".ui-badge" })
-    ).toBeInTheDocument();
+      screen.getAllByText("Status wird geprüft", { selector: ".ui-badge" }).length
+    ).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("Wird geprüft")).toBeInTheDocument();
     expect(screen.queryByText("Vorbereitung")).toBeNull();
   });

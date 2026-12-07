@@ -8,6 +8,7 @@ import type {
   WorkMode,
 } from "../lib/profiles/contractTypes";
 import type { PersistentSearchProfiles } from "../lib/usePersistentSearchProfiles";
+import { openPrivacySection } from "../lib/privacyNavigation";
 import Badge from "./ui/Badge";
 import Button from "./ui/Button";
 import SkillChips from "./SkillChips";
@@ -290,6 +291,17 @@ export default function PersistentCvProfilesOverlay({
                 {grantBusy ? t("searchProfiles.granting") : t("searchProfiles.grantDurable")}
               </Button>
             )}
+            <p className="field-hint">
+              <a
+                href="/profil?tab=settings#privacy-search-profiles"
+                onClick={(event) => {
+                  event.preventDefault();
+                  openPrivacySection("privacy-search-profiles");
+                }}
+              >
+                {t("privacyCenter.openSearchProfiles")}
+              </a>
+            </p>
             {grantError && <p className="field-error" role="alert">{grantError}</p>}
           </div>
         ) : (

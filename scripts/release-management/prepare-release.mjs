@@ -39,6 +39,7 @@ const STATUSES = ["prepared", "applied", "released"];
 // Historical ledger records retain their original, read-only lifecycle labels.
 const LEGACY_LEDGER_STATUSES = new Set([
   "superseded-acceptance-failed",
+  "superseded-never-released",
   "superseded-by-2.8.0-pending-provider-acceptance",
   "owner-approved",
 ]);

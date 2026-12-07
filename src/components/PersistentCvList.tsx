@@ -5,6 +5,7 @@ import { validateCvFile } from "../lib/cvFileValidation";
 import { MAX_PERSISTENT_CVS, type CvConsentState, type PersistentCv } from "../lib/cvStorageApi";
 import ConsentStatusLine from "./ConsentStatusLine";
 import type { ConsentPurposeStatus } from "../lib/consentStatus";
+import { openPrivacySection } from "../lib/privacyNavigation";
 
 export interface PersistentCvProfileCounts {
   searchProfiles: number;
@@ -262,7 +263,15 @@ export default function PersistentCvList({
             </button>
             <p className="field-hint">
               {t("cvStorage.separateConsent")}{" "}
-              <a href="/profil?tab=settings">{t("cvStorage.openSettings")}</a>
+              <a
+                href="/profil?tab=settings#privacy-cv"
+                onClick={(event) => {
+                  event.preventDefault();
+                  openPrivacySection("privacy-cv");
+                }}
+              >
+                {t("cvStorage.openSettings")}
+              </a>
             </p>
           </>
         )}

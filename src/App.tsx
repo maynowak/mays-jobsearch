@@ -75,6 +75,7 @@ import {
 import ErrorBoundary from "./components/ErrorBoundary";
 import { useAvailableModels } from "./hooks/useAvailableModels";
 import { useRisConsentLive } from "./hooks/useRisConsentLive";
+import { privacySectionFromHash } from "./lib/privacyNavigation";
 import { sessionApplicationForJob, type SessionApplicationV1 } from "./lib/applications/sessionApplications";
 import { beginNewApplicationSession, createSessionApplicationRepository } from "./lib/applications/sessionRepository";
 import { createRemoteApplicationRepository } from "./lib/applications/remoteSessionRepository";
@@ -787,7 +788,9 @@ const isSearch = window.location.pathname === "/search";
       : selectedModel;
 
   useEffect(() => {
-    if (window.location.hash) {
+    // JM-PRIVACY-CONSENT-CENTER-01: deep links into the consent center must
+    // survive the auth transition; only unrelated hashes are cleared.
+    if (window.location.hash && !privacySectionFromHash()) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
     history.scrollRestoration = "manual";
@@ -4876,6 +4879,27 @@ const isSearch = window.location.pathname === "/search";
         searchProfileConsentStatus={persistentSearchProfiles.consent?.consent?.status ?? null}
         statusOverview={profileStatusSignals}
         onRetryStatus={handleRetryProfileStatus}
+        privacyConsent={{
+          token: cvStorageAccessToken,
+          applicationConsent: {
+            status: applicationConsentLive.status ?? "NOT_GRANTED",
+            loaded: applicationConsentLive.checked && !applicationConsentLive.loading,
+            error: applicationConsentLive.error,
+          },
+          onApplicationConsentChanged: applicationConsentLive.reload,
+          cvConsent: persistentCvStorage.consent,
+          cvLoading: persistentCvStorage.consentLoading,
+          cvError: persistentCvStorage.error,
+          onCvGrant: persistentCvStorage.grantConsent,
+          onCvWithdraw: persistentCvStorage.withdrawConsent,
+          onCvReload: persistentCvStorage.refresh,
+          searchConsent: persistentSearchProfiles.consent,
+          searchLoading: persistentSearchProfiles.loading,
+          searchError: persistentSearchProfiles.error,
+          onSearchGrant: persistentSearchProfiles.grantConsent,
+          onSearchWithdraw: persistentSearchProfiles.withdrawConsent,
+          onSearchReload: persistentSearchProfiles.refresh,
+        }}
       />
     );
 

@@ -3,7 +3,7 @@
   "releases": [
     {
       "releaseId": "rel-2026-12-03",
-      "title": "May’s Job Matcher 2.3.0",
+      "title": "May\u2019s Job Matcher 2.3.0",
       "date": "2026-12-03",
       "baseVersion": "2.2.0",
       "version": "2.3.0",
@@ -24,12 +24,12 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-03-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-03 · REL-2026-12-03 — RELEASE CANDIDATE 2.3.0 (G01/G02/G03)"
+        "auditlog": "2026-12-03 \u00b7 REL-2026-12-03 \u2014 RELEASE CANDIDATE 2.3.0 (G01/G02/G03)"
       }
     },
     {
       "releaseId": "rel-2026-12-03-2.4.0",
-      "title": "May’s Job Matcher 2.4.0",
+      "title": "May\u2019s Job Matcher 2.4.0",
       "date": "2026-12-04",
       "baseVersion": "2.3.0",
       "version": "2.4.0",
@@ -45,12 +45,12 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-03 · REL-2026-12-03-2.4.0 — RELEASE CANDIDATE 2.4.0 (MINOR)"
+        "auditlog": "2026-12-03 \u00b7 REL-2026-12-03-2.4.0 \u2014 RELEASE CANDIDATE 2.4.0 (MINOR)"
       }
     },
     {
       "releaseId": "rel-2026-12-04-2.5.0",
-      "title": "May’s Job Matcher 2.5.0",
+      "title": "May\u2019s Job Matcher 2.5.0",
       "date": "2026-12-04",
       "baseVersion": "2.4.0",
       "version": "2.5.0",
@@ -66,12 +66,12 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-04 · REL-2026-12-04-2.5.0 — RELEASE CANDIDATE 2.5.0 (MINOR)"
+        "auditlog": "2026-12-04 \u00b7 REL-2026-12-04-2.5.0 \u2014 RELEASE CANDIDATE 2.5.0 (MINOR)"
       }
     },
     {
       "releaseId": "rel-2026-12-05-2.5.1",
-      "title": "May’s Job Matcher 2.5.1 Security PATCH",
+      "title": "May\u2019s Job Matcher 2.5.1 Security PATCH",
       "date": "2026-12-05",
       "baseVersion": "2.5.0",
       "version": "2.5.1",
@@ -87,7 +87,7 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
-        "auditlog": "2026-12-05 · REL-2026-12-05-2.5.1 — SECURITY PATCH CANDIDATE 2.5.1"
+        "auditlog": "2026-12-05 \u00b7 REL-2026-12-05-2.5.1 \u2014 SECURITY PATCH CANDIDATE 2.5.1"
       },
       "note": "Owner-approved one-time security-containment PATCH exception; alerts API 503; digest paused; no 2.5.0 rollback.",
       "releaseCommit": "824e03f78e4b225466044cfbba3c196f77880383",
@@ -97,7 +97,7 @@
     },
     {
       "releaseId": "rel-2026-12-04-2.6.0",
-      "title": "May’s Job Matcher 2.6.0",
+      "title": "May\u2019s Job Matcher 2.6.0",
       "date": "2026-12-04",
       "baseVersion": "2.5.1",
       "version": "2.6.0",
@@ -113,7 +113,7 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-04 · REL-2026-12-04-2.6.0 — RELEASE CANDIDATE 2.6.0 (MINOR)"
+        "auditlog": "2026-12-04 \u00b7 REL-2026-12-04-2.6.0 \u2014 RELEASE CANDIDATE 2.6.0 (MINOR)"
       },
       "releaseCommit": "3c468e4312d832c0a3b12dc44ae142f1f34a1d1d",
       "tag": "v2.6.0",
@@ -122,7 +122,7 @@
     },
     {
       "releaseId": "rel-2026-12-06-2.7.0",
-      "title": "May’s Job Matcher 2.7.0 Advanced UX",
+      "title": "May\u2019s Job Matcher 2.7.0 Advanced UX",
       "date": "2026-12-06",
       "baseVersion": "2.6.0",
       "version": "2.7.0",
@@ -138,7 +138,7 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0"
+        "auditlog": "2026-12-06 \u00b7 REL-2026-12-06-2.7.0 \u2014 ADVANCED UX CANDIDATE 2.7.0"
       },
       "releaseCommit": "37952cef3d2cd9c40352f648543dc8fc7292f7f7",
       "tag": "v2.7.0",
@@ -147,7 +147,7 @@
     },
     {
       "releaseId": "rel-2026-12-06-2.7.1",
-      "title": "May’s Job Matcher 2.7.1 Sidebar Scroll",
+      "title": "May\u2019s Job Matcher 2.7.1 Sidebar Scroll",
       "date": "2026-12-06",
       "baseVersion": "2.7.0",
       "version": "2.7.1",
@@ -163,7 +163,7 @@
       "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH"
+        "auditlog": "2026-12-06 \u00b7 REL-2026-12-06-2.7.1 \u2014 JM-UX-57 SIDEBAR PATCH"
       },
       "releaseCommit": "8300b14590c9d9c020aa58bfa6567e1d44ba414b",
       "tag": "v2.7.1",
@@ -172,7 +172,7 @@
     },
     {
       "releaseId": "rel-2026-12-06-2.7.2",
-      "title": "May’s Job Matcher 2.7.2 Translation Repair",
+      "title": "May\u2019s Job Matcher 2.7.2 Translation Repair",
       "date": "2026-12-06",
       "baseVersion": "2.7.1",
       "version": "2.7.2",
@@ -188,7 +188,7 @@
       "status": "superseded-acceptance-failed",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH — RECONCILED"
+        "auditlog": "2026-12-06 \u00b7 REL-2026-12-06-2.7.2 \u2014 TRANSLATION REPAIR PATCH \u2014 RECONCILED"
       },
       "productionDeployments": [
         "dpl_3cJ1BAinMGtvZo91ACsw7XXrLZct",
@@ -197,12 +197,12 @@
       "tag": null,
       "githubRelease": null,
       "acceptance": "failed",
-      "disposition": "SUPERSEDED — ACCEPTANCE FAILED",
+      "disposition": "SUPERSEDED \u2014 ACCEPTANCE FAILED",
       "supersededBy": "2.8.0"
     },
     {
       "releaseId": "rel-2026-12-06-2.7.3",
-      "title": "May’s Job Matcher 2.7.3 Translation Resilience",
+      "title": "May\u2019s Job Matcher 2.7.3 Translation Resilience",
       "date": "2026-12-06",
       "baseVersion": "2.7.2",
       "version": "2.7.3",
@@ -218,7 +218,7 @@
       "status": "superseded-by-2.8.0-pending-provider-acceptance",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-06 · REL-2026-12-06-2.7.3 — TRANSLATION RESILIENCE PATCH"
+        "auditlog": "2026-12-06 \u00b7 REL-2026-12-06-2.7.3 \u2014 TRANSLATION RESILIENCE PATCH"
       },
       "codeCheckpoint": "8dc60ff5a776c0993e67d60f590985a751495353",
       "productionDeployments": [
@@ -228,12 +228,12 @@
       "tag": null,
       "githubRelease": null,
       "acceptance": "pending_provider_availability",
-      "disposition": "SUPERSEDED BY 2.8.0 — LIVE TRANSLATION PROVIDER ACCEPTANCE PENDING",
+      "disposition": "SUPERSEDED BY 2.8.0 \u2014 LIVE TRANSLATION PROVIDER ACCEPTANCE PENDING",
       "supersededBy": "2.8.0"
     },
     {
       "releaseId": "rel-2026-12-06-2.8.0",
-      "title": "May’s Job Matcher 2.8.0 Quality & Security Intelligence",
+      "title": "May\u2019s Job Matcher 2.8.0 Quality & Security Intelligence",
       "date": "2026-12-06",
       "baseVersion": "2.7.3",
       "version": "2.8.0",
@@ -249,7 +249,7 @@
       "status": "owner-approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-06 · JM-MEGA-ORCHESTRA-QUALITY-SECURITY-INTELLIGENCE-01 — QSI CANDIDATE"
+        "auditlog": "2026-12-06 \u00b7 JM-MEGA-ORCHESTRA-QUALITY-SECURITY-INTELLIGENCE-01 \u2014 QSI CANDIDATE"
       },
       "ownerDecision": "approved 2026-12-07",
       "ownerException": "Forward release approved despite pending external live-translation acceptance; no policy-wide relaxation.",
@@ -257,7 +257,7 @@
     },
     {
       "releaseId": "rel-2026-12-07-2.9.0",
-      "title": "May’s Job Matcher 2.9.0 MOCEF Exchange Intelligence",
+      "title": "May\u2019s Job Matcher 2.9.0 MOCEF Exchange Intelligence",
       "date": "2026-12-07",
       "baseVersion": "2.8.0",
       "version": "2.9.0",
@@ -273,7 +273,7 @@
       "status": "prepared",
       "trace": {
         "report": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-07 · JM-MOCEF-2.9.0 — FINAL HARDENING & APPLICATION WORKFLOW ROADMAP"
+        "auditlog": "2026-12-07 \u00b7 JM-MOCEF-2.9.0 \u2014 FINAL HARDENING & APPLICATION WORKFLOW ROADMAP"
       }
     },
     {
@@ -288,14 +288,46 @@
         {
           "pr": 113,
           "impact": "PATCH",
-          "note": null
+          "note": "Superseded by 2.10.0 before merge; hotfix continues in 2.10.1."
+        }
+      ],
+      "status": "superseded-never-released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 \u00b7 JM-MOCEF-UX-HOTFIX-01 \u2014 MOCEF CHECKBOX RUNTIME PATCH CANDIDATE"
+      },
+      "tag": null,
+      "githubRelease": null,
+      "disposition": "SUPERSEDED BY 2.10.0 \u2014 NEVER RELEASED",
+      "supersededBy": "2.10.0"
+    },
+    {
+      "releaseId": "rel-2026-12-07-2.10.0",
+      "title": "May\u2019s Job Matcher 2.10.0 Privacy Consent Center",
+      "date": "2026-12-07",
+      "baseVersion": "2.9.0",
+      "version": "2.10.0",
+      "impact": "MINOR",
+      "sourceCommit": "2089ed9181ecdd39fde977d823f961cfaaa12e25",
+      "prs": [
+        {
+          "pr": 112,
+          "impact": "MINOR",
+          "note": "Privacy Consent Center MINOR; owner-approved controlled release."
+        },
+        {
+          "pr": 115,
+          "impact": "PATCH",
+          "note": "MOCEF roadmap text alignment; no MOCEF logic change."
         }
       ],
       "status": "prepared",
       "trace": {
-        "report": "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-07 · JM-MOCEF-UX-HOTFIX-01 — MOCEF CHECKBOX RUNTIME PATCH CANDIDATE"
-      }
+        "report": "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 \u00b7 JM-PRIVACY-CONSENT-CENTER-05 \u2014 CONTROLLED RELEASE 2.10.0"
+      },
+      "ownerDecision": "approved 2026-12-07",
+      "releaseApproval": "approved"
     }
   ]
 }

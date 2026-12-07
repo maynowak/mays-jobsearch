@@ -14,6 +14,14 @@ import ProfileStatusOverview from './ProfileStatusOverview';
 import { deriveProfileStatusRows, type ProfileStatusRowId, type ProfileStatusSignals } from '../lib/profileStatus';
 import AccountSection from './AccountSection';
 import type { StorageConsentLiveState } from './StorageConsentLive';
+import type { PrivacyConsentWiring } from '../lib/privacyConsentWiring';
+import {
+  PRIVACY_SECTION_EVENT,
+  isPrivacySectionId,
+  privacySectionFromHash,
+  privacySectionHref,
+  type PrivacySectionId,
+} from '../lib/privacyNavigation';
 
 export interface DashboardUser {
   sub?: string;
@@ -40,6 +48,8 @@ export interface DashboardV2Props {
   // Signale (z. B. Demo) wird keine Statusübersicht gerendert.
   statusOverview?: ProfileStatusSignals;
   onRetryStatus?: (row: ProfileStatusRowId) => void;
+  // JM-PRIVACY-CONSENT-CENTER-01: shared consent wiring for the central area.
+  privacyConsent?: PrivacyConsentWiring;
 }
 
 export const DEMO_USER: DashboardUser = {
@@ -70,6 +80,7 @@ const DASHBOARD_TABS = [
 
 function initialDashboardTab(): string {
   if (typeof window === 'undefined') return 'overview';
+  if (privacySectionFromHash()) return 'settings';
   const requested = new URLSearchParams(window.location.search).get('tab');
   return requested && DASHBOARD_TABS.includes(requested as (typeof DASHBOARD_TABS)[number])
     ? requested
@@ -91,10 +102,13 @@ const DashboardV2 = ({
   searchProfileConsentStatus = null,
   statusOverview,
   onRetryStatus,
+  privacyConsent,
 }: DashboardV2Props) => {
   const { t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
   const [mayOpen, setMayOpen] = useState(initialMayOpen);
+  const [pendingPrivacySection, setPendingPrivacySection] =
+    useState<PrivacySectionId | null>(() => privacySectionFromHash());
   // JM-ACCOUNT-MANAGEMENT-01 / JM-22: Live-Status der Bewerbungsspeicherung
   // für die Zusammenfassung in „Mein Konto“ (keine zweite Abfrage).
   const [applicationConsent, setApplicationConsent] =
@@ -105,6 +119,57 @@ const DashboardV2 = ({
   const effectiveDemo = isDemo;
   const mayButtonRef = useRef<HTMLButtonElement>(null);
   const mayPanelRef = useRef<HTMLDivElement>(null);
+
+  const openPrivacy = (section: PrivacySectionId) => {
+    setActiveId('settings');
+    setPendingPrivacySection(section);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', privacySectionHref(section));
+    }
+  };
+
+  // Scroll/focus only after React rendered the settings area.
+  useEffect(() => {
+    if (activeId !== 'settings' || !pendingPrivacySection) return;
+    const timeout = window.setTimeout(() => {
+      const element = document.getElementById(pendingPrivacySection);
+      if (!element) return;
+      const reducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element.scrollIntoView({
+        block: 'start',
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+      element.focus({ preventScroll: true });
+      setPendingPrivacySection(null);
+    }, 0);
+    return () => window.clearTimeout(timeout);
+  }, [activeId, pendingPrivacySection]);
+
+  // Deep links and cross-component hints.
+  useEffect(() => {
+    const open = (section: PrivacySectionId) => {
+      setActiveId('settings');
+      setPendingPrivacySection(section);
+    };
+    const onHash = () => {
+      const section = privacySectionFromHash();
+      if (section) open(section);
+    };
+    const onEvent = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      if (isPrivacySectionId(detail)) open(detail);
+    };
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener(PRIVACY_SECTION_EVENT, onEvent);
+    const initial = privacySectionFromHash();
+    if (initial) open(initial);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener(PRIVACY_SECTION_EVENT, onEvent);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -241,7 +306,9 @@ const DashboardV2 = ({
         <ProfileStatusOverview
           rows={deriveProfileStatusRows(statusOverview)}
           onRetry={onRetryStatus}
-          onOpenSettings={() => setActiveId('settings')}
+          onOpenSettings={(section) =>
+            section ? openPrivacy(section) : setActiveId('settings')
+          }
         />
       ) : null}
 
@@ -268,14 +335,29 @@ const DashboardV2 = ({
                 cvStorageConsentStatus={cvStorageConsentStatus}
                 searchProfileStorageEnabled={searchProfileStorageEnabled}
                 searchProfileConsentStatus={searchProfileConsentStatus}
-                applicationConsent={applicationConsent}
+                applicationConsent={privacyConsent?.applicationConsent ?? applicationConsent}
               />
               <StorageConsentSection
                 identityVerified={storageConsentIdentityVerified}
                 cvStorageEnabled={cvStorageEnabled}
                 cvConsentStatus={cvStorageConsentStatus}
+                cvConsent={privacyConsent?.cvConsent ?? null}
+                cvConsentLoading={privacyConsent?.cvLoading ?? false}
+                cvConsentError={privacyConsent?.cvError ?? null}
+                onCvGrant={privacyConsent?.onCvGrant}
+                onCvWithdraw={privacyConsent?.onCvWithdraw}
+                onCvReload={privacyConsent?.onCvReload}
                 searchProfileStorageEnabled={searchProfileStorageEnabled}
                 searchProfileConsentStatus={searchProfileConsentStatus}
+                searchProfileConsent={privacyConsent?.searchConsent ?? null}
+                searchProfileConsentLoading={privacyConsent?.searchLoading ?? false}
+                searchProfileConsentError={privacyConsent?.searchError ?? null}
+                onSearchGrant={privacyConsent?.onSearchGrant}
+                onSearchWithdraw={privacyConsent?.onSearchWithdraw}
+                onSearchReload={privacyConsent?.onSearchReload}
+                consentToken={privacyConsent?.token ?? ''}
+                applicationConsent={privacyConsent?.applicationConsent}
+                onApplicationConsentChanged={privacyConsent?.onApplicationConsentChanged}
                 onApplicationConsentState={setApplicationConsent}
               />
             </>
@@ -354,7 +436,7 @@ const DashboardV2 = ({
 
           <StorageConsentOverview
             identityVerified={storageConsentIdentityVerified}
-            onOpenSettings={() => setActiveId('settings')}
+            onOpenSettings={() => openPrivacy('privacy-application')}
             cvStorageEnabled={cvStorageEnabled}
             cvConsentStatus={cvStorageConsentStatus}
             searchProfileStorageEnabled={searchProfileStorageEnabled}

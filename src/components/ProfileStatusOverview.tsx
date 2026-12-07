@@ -1,4 +1,5 @@
 import { useLang } from "../i18n";
+import type { PrivacySectionId } from "../lib/privacyNavigation";
 import {
   profileStatusStateLabelKey,
   profileStatusTextKey,
@@ -18,8 +19,8 @@ interface Props {
   rows: ProfileStatusRow[];
   /** Gezieltes erneutes Laden betroffener Abfragen. */
   onRetry?: (row: ProfileStatusRowId) => void;
-  /** Direkte Navigation zu den Datenschutz-Einstellungen. */
-  onOpenSettings?: () => void;
+  /** Direkte Navigation zum passenden Datenschutz-Abschnitt. */
+  onOpenSettings?: (section?: PrivacySectionId) => void;
   className?: string;
 }
 
@@ -106,7 +107,7 @@ export default function ProfileStatusOverview({ rows, onRetry, onOpenSettings, c
                 <Button
                   variant="ghost"
                   className="profile-status-overview__action"
-                  onClick={onOpenSettings}
+                  onClick={() => onOpenSettings(row.privacySection)}
                 >
                   {t("profileStatus.openSettings")}
                 </Button>

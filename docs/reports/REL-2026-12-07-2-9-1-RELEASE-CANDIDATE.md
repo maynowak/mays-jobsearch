@@ -1,6 +1,6 @@
 # REL-2026-12-07-2-9-1 — MOCEF Checkbox Runtime PATCH Candidate
 
-- **Status:** PATCH release candidate; local gates green; owner release gate pending.
+- **Status:** SUPERSEDED — never released; hotfix continues in 2.10.1. Local gates were green at the checkpoint.
 - **Base main:** `fd3436213d9bacf7d6de9e932ed00ba5ec35a387`
 - **Target version:** 2.9.1
 - **Impact:** PATCH

@@ -5,6 +5,7 @@ import { useLang } from "../i18n";
 import ConsentStatusLine from "./ConsentStatusLine";
 import type { ConsentPurposeStatus } from "../lib/consentStatus";
 import { formatSkills, parsePhraseList, parseTargetRoles, formatTargetRoles } from "../lib/skills";
+import { openPrivacySection } from "../lib/privacyNavigation";
 import {
   formatManualProfileTermList,
   parseManualProfileTermList,
@@ -335,6 +336,17 @@ export default function ManualSearchProfilesSection({
                 ))}
               </details>
             )}
+            <p className="field-hint">
+              <a
+                href="/profil?tab=settings#privacy-search-profiles"
+                onClick={(event) => {
+                  event.preventDefault();
+                  openPrivacySection("privacy-search-profiles");
+                }}
+              >
+                {t("privacyCenter.openSearchProfiles")}
+              </a>
+            </p>
             {consentErrorText && <p role="alert">{consentErrorText}</p>}
           </div>
           <div className="dashboard-v2__manual-consent-actions">
