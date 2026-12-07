@@ -75,8 +75,8 @@ Unter Profil → Einstellungen → Datenschutz & Datenspeicherung:
    plus Zweck, Speicherort, betroffene Daten, Status und Badge.
 2. **Lebenslaufspeicherung** (`#privacy-cv`) — bestehende `/api/ris/cv-consents`
    API; Status, Zweck, Speicherort, Daten, Grant/Withdraw, Verlauf,
-   technische Nachweise. Der Grant ist erst nach einer **expliziten
-   Art.-9-Checkbox** aktiv; der bestehende Hook sendet erst dann
+   technische Nachweise. Der Grant-Button bleibt bis zur **expliziten
+   Art.-9-Checkbox** deaktiviert; der bestehende Grant-Aufruf enthält
    `specialCategoriesConsent: true`.
 3. **Such- und ATS-Profilspeicherung** (`#privacy-search-profiles`) — bestehende
    `/api/ris/search-profile-consents` API; gleiche Struktur.
@@ -93,7 +93,10 @@ Zwecke, Texte oder Gates eingeführt.
 - `privacyNavigation` liefert kanonische Links
   (`/profil?tab=settings#privacy-…`), Hash-/Event-Auswertung und
   Scroll-/Fokus-Logik.
-- Deep Links überleben den Auth-Übergang; die App entfernt nur fremde Hashes.
+- Deep Links funktionieren innerhalb einer **authentifizierten Sitzung**; die
+  App entfernt nur fremde Hashes. Ein frischer Login-Redirect führt derzeit
+  auf `/` (Return-To ist ein separater Auth-Schritt, nicht Teil dieses
+  Auftrags).
 - Die Statusübersicht navigiert bei fehlender Einwilligung direkt in den
   passenden Bereich (`privacy-cv`, `privacy-application`, …).
 - Die Übersichtskarte, CV-Liste, Suchprofil-Overlays und
@@ -107,7 +110,7 @@ Zwecke, Texte oder Gates eingeführt.
 | Prüfung | Ergebnis |
 |---|---|
 | Fokussiert Status/Übersicht/Settings | **74 PASS** |
-| Neue Navigation + PrivacyConsentArea | **8 PASS** |
+| Neue Navigation + PrivacyConsentArea | **9 PASS** |
 | Zentraler Bereich (4 Sektionen, Status, Loading, AI) | **5 PASS** |
 | Bestehende CV-/Suchprofil-/Storage-Tests | **47 PASS** |
 | Volle Vitest-Serie | **2731 PASS / 5 skipped** |
@@ -118,13 +121,15 @@ E2E prüft: Deep-Link-Fokus, alle vier Sektionen, identischer Grant-Status in
 Übersicht und Einstellungen, keine „Zustimmung erforderlich“-Aufforderung bei
 gültiger Einwilligung, direkte Navigation aus der Übersicht, 0 Overflow.
 Zusätzlich: Ausgangszustand `NOT_GRANTED` → explizite Art.-9-Checkbox →
-Grant → die Übersicht zeigt **ohne manuellen Reload** `consent-granted`.
+Grant → In-App-Wechsel auf „Übersicht“ (kein Seiten-Reload) → die Übersicht
+zeigt `consent-granted`.
 Screenshots: `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/`.
 
 - `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-320.png`
 - `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-390.png`
 - `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-768.png`
 - `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-1440.png`
+- `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-ai-1440.png`
 - `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-320.png`
 - `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-390.png`
 - `docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-768.png`
