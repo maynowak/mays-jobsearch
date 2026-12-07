@@ -12415,7 +12415,7 @@
       "status": "** PRODUCTION DEPLOYED — ACCEPTANCE FAILED — NOT TAGGED — NOT RELEASED — **SUPERSEDED BY 2.8.0**.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "6462c7a 2026-12-06",
+      "lastCommit": "e7a126f 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
@@ -12435,7 +12435,7 @@
       "status": "** PRODUCTION DEPLOYED — LIVE TRANSLATION **PENDING_PROVIDER_AVAILABILITY** — NOT TAGGED — NOT RELEASED — **SUPERSEDED B",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "f39aaf0 2026-12-07",
+      "lastCommit": "e7a126f 2026-12-07",
       "prs": [
         108
       ],
@@ -12457,7 +12457,7 @@
       "status": "** OWNER-APPROVED MINOR RELEASE — execution in progress.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "3504f30 2026-12-07",
+      "lastCommit": "e7a126f 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
