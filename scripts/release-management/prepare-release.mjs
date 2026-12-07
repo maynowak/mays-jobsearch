@@ -36,10 +36,21 @@ const DEFAULT_ROOT = resolve(HERE, "..", "..");
 const LEDGER_REL = join("docs", "release-management", "RELEASES.json");
 const LEDGER_SCHEMA = 1;
 const STATUSES = ["prepared", "applied", "released"];
+// Historical ledger records retain their original, read-only lifecycle labels.
+const LEGACY_LEDGER_STATUSES = new Set([
+  "superseded-acceptance-failed",
+  "superseded-by-2.8.0-pending-provider-acceptance",
+  "owner-approved",
+]);
 
 const IMPACTS = ["NONE", "PATCH", "MINOR", "MAJOR", "UNCLASSIFIED"];
 const RANK = { NONE: 0, PATCH: 1, MINOR: 2, MAJOR: 3 };
 const RELEASE_ID_RE = /^[a-z0-9][a-z0-9-]{2,63}$/;
+// Historical ledger records predate the strict slug rule and use a numeric
+// x.y.z suffix. Read compatibility is intentionally limited to that shape;
+// new --release IDs still use RELEASE_ID_RE only.
+const LEGACY_RELEASE_ID_RE = /^[a-z0-9][a-z0-9-]{2,50}(?:\.[0-9]+){2}$/;
+const isLedgerReleaseId = (value) => value.length <= 64 && (RELEASE_ID_RE.test(value) || LEGACY_RELEASE_ID_RE.test(value));
 const SOURCE_COMMIT_RE = /^([0-9a-f]{7,40}|fixture)$/;
 
 const USAGE = `Usage: node scripts/release-management/prepare-release.mjs --release <id> --pr <N>:<IMPACT> [--pr ...] [options]
@@ -229,7 +240,7 @@ function loadLedger(root) {
   for (const [index, record] of ledger.releases.entries()) {
     const where = `${LEDGER_REL} releases[${index}]`;
     if (!record || typeof record !== "object") throw new MalformedError(`${where} is not an object`);
-    if (!RELEASE_ID_RE.test(String(record.releaseId))) throw new MalformedError(`${where}: invalid releaseId ${JSON.stringify(record.releaseId)}`);
+    if (!isLedgerReleaseId(String(record.releaseId))) throw new MalformedError(`${where}: invalid releaseId ${JSON.stringify(record.releaseId)}`);
     if (ids.has(record.releaseId)) throw new MalformedError(`${where}: duplicate releaseId ${record.releaseId}`);
     ids.add(record.releaseId);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(record.date))) throw new MalformedError(`${where}: invalid date ${JSON.stringify(record.date)}`);
@@ -242,7 +253,9 @@ function loadLedger(root) {
     if (typeof record.title !== "string" || record.title.trim() === "") {
       throw new MalformedError(`${where}: title is required (complete candidate identity)`);
     }
-    if (!STATUSES.includes(record.status)) throw new MalformedError(`${where}: invalid status ${JSON.stringify(record.status)}`);
+    if (!STATUSES.includes(record.status) && !LEGACY_LEDGER_STATUSES.has(record.status)) {
+      throw new MalformedError(`${where}: invalid status ${JSON.stringify(record.status)}`);
+    }
     if (!SOURCE_COMMIT_RE.test(String(record.sourceCommit))) throw new MalformedError(`${where}: invalid sourceCommit ${JSON.stringify(record.sourceCommit)}`);
     if (!Array.isArray(record.prs) || record.prs.length === 0) throw new MalformedError(`${where}: prs must be a non-empty array`);
     for (const entry of record.prs) {
