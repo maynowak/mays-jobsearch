@@ -3,6 +3,8 @@
 **Status:** `PRIVACY CONSENT CENTER — READY FOR OWNER ACCEPTANCE`
 **Branch:** `feature/jm-privacy-consent-center-01`
 **Code-HEAD (verifiziert):** `a9f7897e962e9459e3640ba544435dedafc0155e`
+**Docs-only Acceptance-Head:** Branch-Spitze nach diesem Dokument/Index
+(UI unverändert)
 **Datum:** 2026-12-07
 
 Dieses Dokument ist ein **Docs-only-Nachtrag** zur visuellen Abnahme. Es ändert
@@ -88,7 +90,8 @@ visuellen Abnahme und wird nicht als PASS behauptet.
 authentifizierten Preview-Callback. Die Preview ist daher **kein** vollständiger
 authentifizierter Abnahmeort; die neun Screenshots sind die Abnahmegrundlage.
 Der 503 ist eine Preview-Konfigurationsgrenze, kein Produktfehler und kein
-Beleg für einen RIS-Fehler.
+Beleg für einen RIS-Fehler. Ein weiterer Preview-Build für den Docs-only-Head
+war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
 
 ## 6. PR / CI / Mergefähigkeit
 
@@ -114,8 +117,8 @@ Beleg für einen RIS-Fehler.
 - Fokussiert (geänderte Bereiche): **21 PASS**.
 - Build: **PASS**.
 - E2E: **5/5** (320/390/768/1440 + Grant-Flow ohne Seiten-Reload).
-- Branch-HEAD `a9f7897e`; dieses Dokument und der Report-Index werden als
-  Docs-only-Nachtrag gepusht.
+- Branch-Code-HEAD `a9f7897e`; dieses Dokument und der Report-Index werden als
+  Docs-only-Nachtrag gepusht (UI unverändert).
 - Kein Main-Merge, kein Production-Deployment, keine RIS-/AWS-/Terraform-/
   Cognito-Änderung.
 
