@@ -9250,7 +9250,8 @@ Ergebnis:
 - Typ: Cross-Repo-Consent-Restoration (Jobsearch-Seite), read-only Analyse
 - Status: **IMPLEMENTATION READY / LIVE ACCEPTANCE PENDING** — keine Produktcodeänderung
 - Task: `MAYS-XR-CONSENT-RESTORE-001`; Jobsearch #110, RIS #22
-- Befund: BFF/Client unverändert; Produktions-BFF aktiv (`401`), Text v4/APPROVED;
+- Befund: Consent-Handler unverändert seit 2026-11-08; Produktions-BFF aktiv
+  (`401`), Text v4/APPROVED; kein Jobsearch-Produktcode geändert;
   `mays-jobsearch.vercel.app` ist Stub ohne RIS-Env (`503 consent_disabled`)
 - RIS-Gegenstelle: Live-Bundle `50274f5f…` = Build aus `70a9fb9`; drei genehmigte
   Zwecke, Art.-9-Nachweis, Consent-/Erasure-Routen; 0 HTTP-4xx, 4 HTTP-5xx = Throttles

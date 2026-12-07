@@ -13,14 +13,16 @@ Bewerberdaten.
 ## 1. Ergebnis
 
 Das Fehlerbild „Datenschutz & Datenspeicherung — Status nicht verfügbar“ ist
-**kein Beleg für eine überschriebene Consent-Funktion**. Der Jobsearch-BFF und
-der Client sind gegenüber dem letzten bekannt guten Stand unverändert; die
-live betriebene RIS-Version enthält den vollständigen, freigegebenen
-Consent-Vertrag.
+**kein Beleg für eine überschriebene Consent-Funktion**. Der Jobsearch-Consent-
+Handler ist seit 2026-11-08 unverändert; die Consent-UI wurde zuletzt
+2026-12-04 geändert, ohne den Statusabruf-Vertrag zu ändern. In diesem Task
+wurde kein Jobsearch-Produktcode geändert. Die live betriebene RIS-Version
+enthält den vollständigen, freigegebenen Consent-Vertrag.
 
 Der Zustand „nicht verfügbar“ ist der generische Fehlerzustand des Clients für
-**jede** fehlgeschlagene Anfrage (`401`, `403`, `5xx`, Timeout). Im
-Beobachtungsfenster zeigte RIS ausschließlich 4 fehlgeschlagene Requests, alle
+eine fehlgeschlagene Statusabfrage (`401`, `403`, `5xx`, Timeout); ein
+serverseitig bereits `GRANTED` gespeicherter Status bleibt davon unberührt.
+Im Beobachtungsfenster zeigte RIS ausschließlich 4 fehlgeschlagene Requests, alle
 als Lambda-Throttles bei ausgeschöpfter Account-Concurrency (Quota 10).
 
 Zusätzlich: `https://mays-jobsearch.vercel.app` ist ein Stub-Deployment ohne
@@ -37,7 +39,7 @@ Live-Consent-Status verfügbar.
 | `RIS_CONSENT_TEXT_STATE` | `APPROVED` |
 | `VITE_RIS_CONSENT_UI_ENABLED` | `true` |
 | `GET /api/ris/consents` auf `mays-jobsearch.vercel.app` | `503 consent_disabled` (Stub ohne RIS-Env) |
-| `api/_lib/ris/consentsHandler.mjs` | unverändert gegenüber letztem bekannt guten Stand |
+| `api/_lib/ris/consentsHandler.mjs` | unverändert seit 2026-11-08 |
 | Fokussierte Consent-Tests | **73 PASS** |
 | Volle Serie | **2716 PASS / 5 skipped** |
 | Build | **PASS** |
