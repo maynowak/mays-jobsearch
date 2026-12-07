@@ -326,3 +326,52 @@ describe("APP-03 session application repository", () => {
     await expect(repo.list({ signal: controller.signal })).rejects.toMatchObject({ code: "aborted" });
   });
 });
+
+describe("APP-03 batch isolation and concurrency", () => {
+  it("does not expose partial batch state to ordinary reads", async () => {
+    const repo = createSessionApplicationRepository({ now: () => NOW });
+    const app = await repo.create({ job, coverLetter: "A" });
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    const batch = repo.runBatch?.(async (active) => {
+      await active.update(app.localId, { expectedVersion: 1, changes: { notes: "batch write" } });
+      await gate;
+    });
+    let readResolved = false;
+    const read = repo.get(app.localId).then((value) => { readResolved = true; return value; });
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(readResolved).toBe(false);
+    release();
+    await batch;
+    expect((await read)?.notes).toBe("batch write");
+  });
+
+  it("rolls back a failed batch without overwriting an independent successful write", async () => {
+    const repo = createSessionApplicationRepository({ now: () => NOW });
+    const first = await repo.create({ job, coverLetter: "A" });
+    const second = await repo.create({ job: { ...job, jobId: "job-2" }, coverLetter: "B" });
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    const batch = repo.runBatch?.(async (active) => {
+      await active.update(first.localId, { expectedVersion: 1, changes: { notes: "must roll back" } });
+      await gate;
+      throw new Error("batch failed");
+    });
+    const ordinary = repo.update(second.localId, { expectedVersion: 1, changes: { notes: "independent" } });
+    release();
+    await expect(batch).rejects.toThrow("batch failed");
+    await ordinary;
+    expect((await repo.get(first.localId))?.notes).toBeUndefined();
+    expect((await repo.get(second.localId))?.notes).toBe("independent");
+  });
+
+  it("does not commit a successful callback after session invalidation", async () => {
+    const repo = createSessionApplicationRepository({ now: () => NOW });
+    const app = await repo.create({ job, coverLetter: "A" });
+    await expect(repo.runBatch?.(async (active) => {
+      await active.update(app.localId, { expectedVersion: 1, changes: { notes: "unsafe" } });
+      repo.invalidate();
+    })).rejects.toMatchObject({ code: "session_ended" });
+    await expect(repo.list()).rejects.toMatchObject({ code: "session_ended" });
+  });
+});

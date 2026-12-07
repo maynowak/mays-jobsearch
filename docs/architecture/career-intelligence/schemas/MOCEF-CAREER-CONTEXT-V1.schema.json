@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mays.app/schemas/mocef/career-context/v1",
+  "title": "MOCEF Career Context v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "documentId",
+    "format",
+    "schemaVersion",
+    "kind",
+    "language",
+    "asOf",
+    "sources",
+    "facts",
+    "derivedMetrics",
+    "researchReferences",
+    "researchFindings",
+    "recommendations",
+    "openQuestions",
+    "reviewStatus"
+  ],
+  "properties": {
+    "format": {
+      "const": "mays.career-context"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "enum": [
+        "context-draft",
+        "context"
+      ]
+    },
+    "documentId": {
+      "$ref": "#/$defs/opaqueId"
+    },
+    "language": {
+      "enum": [
+        "de",
+        "en"
+      ]
+    },
+    "asOf": {
+      "$ref": "#/$defs/calendarDate"
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/fact"
+      }
+    },
+    "derivedMetrics": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/metric"
+      }
+    },
+    "researchReferences": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "researchFindings": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/recommendation"
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "reviewStatus": {
+      "enum": [
+        "pending_user_review",
+        "accepted",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    }
+  },
+  "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:@+-]+$"
+    },
+    "calendarDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "type": {
+          "enum": [
+            "cv",
+            "application_snapshot",
+            "user_statement",
+            "job_posting",
+            "research",
+            "external_document"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "locator": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "coverage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "synthetic": {
+          "type": "boolean",
+          "default": false
+        },
+        "sensitivity": {
+          "enum": [
+            "public",
+            "personal",
+            "sensitive",
+            "unknown"
+          ],
+          "default": "unknown"
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "statement",
+        "sourceIds",
+        "evidenceStatus"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "category": {
+          "enum": [
+            "skill",
+            "experience",
+            "education",
+            "goal",
+            "preference",
+            "achievement",
+            "constraint",
+            "other"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/opaqueId"
+          }
+        },
+        "evidenceStatus": {
+          "enum": [
+            "source_supported",
+            "self_reported",
+            "derived",
+            "research_supported",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/calendarDate"
+        },
+        "sensitivity": {
+          "enum": [
+            "public",
+            "personal",
+            "sensitive",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "value",
+        "sourceIds",
+        "method",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/opaqueId"
+          }
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "asOf": {
+          "$ref": "#/$defs/calendarDate"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "citation",
+        "sourceType",
+        "synthetic"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "authors": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2200
+        },
+        "doi": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "sourceType": {
+          "enum": [
+            "peer_reviewed",
+            "preprint",
+            "government",
+            "professional",
+            "book",
+            "other"
+          ]
+        },
+        "retrievedAt": {
+          "$ref": "#/$defs/calendarDate"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "access": {
+          "enum": [
+            "public",
+            "restricted",
+            "unknown"
+          ],
+          "default": "unknown"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "referenceIds",
+        "strength"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "referenceIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/opaqueId"
+          }
+        },
+        "strength": {
+          "enum": [
+            "strong",
+            "moderate",
+            "limited",
+            "unknown"
+          ]
+        },
+        "limitations": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "sourceIds",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/opaqueId"
+          }
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9]+(?:[.-][a-z0-9]+)+(?::[A-Za-z0-9._-]+)?$": true
+      }
+    }
+  }
+}
