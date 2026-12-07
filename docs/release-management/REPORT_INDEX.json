@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1143,
     "orphanedAssets": 870,
-    "bytes": 290841486
+    "bytes": 290841533
   },
   "reconciliation": {
     "auditlog": {
@@ -7989,12 +7989,12 @@
     },
     {
       "path": "docs/reports/JM-QSI-SECURITY-API-01.md",
-      "bytes": 2916,
-      "contentHash": "66dd0bd727ca6dcd",
+      "bytes": 2963,
+      "contentHash": "b4230d2946fdd6b1",
       "title": "JM-QSI-SECURITY-API-01 — API Security & Cost Bounds",
       "category": "security",
       "classification": "auto",
-      "status": "** Bounded fixes implemented; independent review pending.",
+      "status": "** Bounded fixes implemented; independent review PASS (final delta; Model unverified in review session).",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": "f39aaf0 2026-12-07",
@@ -12446,7 +12446,7 @@
     {
       "path": "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
       "bytes": 2680,
-      "contentHash": "b4778a129fdb8302",
+      "contentHash": "1dd44202a403c5dc",
       "title": "REL-2026-12-06-2.8.0 — Quality & Security Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",

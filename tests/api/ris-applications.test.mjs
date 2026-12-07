@@ -749,6 +749,37 @@ describe("/api/ris/applications", () => {
     expect(risCalls()).toHaveLength(0);
   });
 
+  it("ignores a body-level consent spoof when RIS reports WITHDRAWN", async () => {
+    consentState = "WITHDRAWN";
+    const res = makeRes();
+    await handler({
+      method: "POST",
+      headers: { authorization: `Bearer ${token()}` },
+      body: {
+        consentGranted: true,
+        job: { jobId: "job-1", title: "Test", company: "Synthetic", location: ["Darmstadt"], source: ["synthetic"] },
+      },
+    }, res);
+    expect(res.statusCode).toBe(403);
+    expect(res.body.code).toBe("storage_consent_required");
+    expect(risCalls()).toHaveLength(0);
+  });
+
+  it("keeps DELETE available after WITHDRAWN without a consent preflight", async () => {
+    consentState = "WITHDRAWN";
+    risResponse = response(200, { deleted: true });
+    const res = makeRes();
+    await handler({
+      method: "DELETE",
+      headers: { authorization: `Bearer ${token()}` },
+      query: { id: "app-1" },
+      body: { expectedVersion: 1 },
+    }, res);
+    expect(res.statusCode).toBe(200);
+    expect(consentCalls()).toHaveLength(0);
+    expect(risCalls()).toHaveLength(1);
+  });
+
   it("keeps GET/export/delete available after WITHDRAWN consent", async () => {
     consentState = "WITHDRAWN";
     const res = makeRes();

@@ -21,6 +21,8 @@ Die reale Vercel-Strategie unterscheidet drei Umgebungen:
 **Development ≠ Preview ≠ Production.** Jede Umgebung hat eine eigene `VERCEL_ENV`-Bezeichnung
 und eigene Deployment-Artefakte.
 
+**QSI Consent dependency (2026-12-07):** `RIS_APPLICATION_STORAGE_ENABLED=true` alone is no longer sufficient for application POST/PATCH. The BFF also requires `RIS_CONSENT_SERVICE_ENABLED=true` and a current `GRANTED` `application-storage` consent; missing consent service returns 503 `consent_unavailable`, non-GRANTED returns 403 `storage_consent_required`. GET/export/DELETE remain available after WITHDRAWN.
+
 ## Deployment vs. Git-HEAD
 
 **Ein Deployment entspricht NICHT automatisch dem aktuellen Git-HEAD.**

@@ -6,7 +6,7 @@
 - AI Quality: synthetisches Dataset `tests/fixtures/matching/synthetic-pairs.json` (10 Profile/12 Jobs); Zielrolle, Beschreibungsauszug, JSON-Skill-Normalisierung, Score-Clamp und Slug-Dedupe ergänzt; keine statistische Live-Überlegenheit behauptet.
 - ATS: `ai.language` de/en additiv; identische Prompt-Sicherheitsregeln; ATS-Sprachwechsel regeneriert nicht; explizite KI-Aktion mit Consent; bestehende Scores/Requirements unverändert.
 - Multi-Tab/Browser: Chromium 21/21 PASS; Firefox responsive matrix PASS; WebKit host-blockiert (`libavif16`), kein PASS behauptet.
-- Tests: fokussierte Suites PASS, finale Vollsuite 2714/5 PASS; Build/TS/API PASS; Independent Review PASS. Managed Workflow FAIL/no attempts (siehe unten).
+- Tests: fokussierte Suites PASS, finale Vollsuite 2716/5 PASS; Build/TS/API PASS; Independent Review PASS. Managed Workflow FAIL/no attempts (siehe unten).
 - Evidence: `docs/reports/JM-QSI-SECURITY-API-01.md`, `JM-UX-52A-ATS-LANGUAGE.md`, `JM-AI-QUALITY-01.md`, `JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md`, `JM-QSI-MULTI-TAB-BROWSER.md`, `JM-QSI-ARCHITECTURE-GATE.md`.
 - Model-/Session-Evidenz: Security `ses_db3281f10ffe1VXD4in6GIPALj`, Quality `ses_db3281f0fffeCwSYAlKaJRhMbN`, Auth `ses_db3281f0cffeWby4f1dTqM7tzq` (read-only native workgroups; Model unverified). Keine Managed-Workflow-Behauptung ohne Run-ID.
 - Managed Workflow: `wf-qsi-final-managed-review-01-1796589427570` (Task `qsi-final-managed-review-01`) — Controller **FAIL/no attempts**, keine Live-Modellbehauptung. Unabhängige Reviewer-Session `ses_db2fe2a04fferc6yYs21itFd1B` (Model unverified) PASS; Review-Findings remediert.
