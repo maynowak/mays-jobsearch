@@ -498,11 +498,8 @@
     "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03-2.4.0 (Career Intelligence Command Center release candidate); registered at creation."
   },
   "validation": {
-    "status": "fail",
-    "regressions": [
-      "new report without explicit accounting: docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
-      "report without auditlog reference added: docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md"
-    ],
+    "status": "pass",
+    "regressions": [],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",

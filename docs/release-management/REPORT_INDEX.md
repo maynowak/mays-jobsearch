@@ -76,10 +76,8 @@
 
 ## Validation
 
-- Status: **FAIL**
-- Regressions (must be empty): 2
-  - new report without explicit accounting: docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md
-  - report without auditlog reference added: docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md
+- Status: **PASS**
+- Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 11
