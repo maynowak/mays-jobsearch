@@ -7959,7 +7959,7 @@
       "status": "** Jobsearch-side C1/C5 local evidence PASS; C2/C4 write guard implemented; live authenticated acceptance PENDING.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "789e4bc 2026-12-06",
+      "lastCommit": "f39aaf0 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
@@ -7997,7 +7997,7 @@
       "status": "** Bounded fixes implemented; independent review pending.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "789e4bc 2026-12-06",
+      "lastCommit": "f39aaf0 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -12433,7 +12433,7 @@
       "status": "** PRODUCTION DEPLOYED — LIVE TRANSLATION **PENDING_PROVIDER_AVAILABILITY** — NOT TAGGED — NOT RELEASED.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "13226bb 2026-12-06",
+      "lastCommit": "f39aaf0 2026-12-07",
       "prs": [
         108
       ],
@@ -12453,7 +12453,7 @@
       "status": "** MINOR RELEASE CANDIDATE — Draft PR; no main merge, tag or deployment.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "b43bedf 2026-12-06",
+      "lastCommit": "f39aaf0 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
