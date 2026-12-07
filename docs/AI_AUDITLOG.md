@@ -9308,3 +9308,23 @@ Ergebnis:
 - Kein Main-Merge, kein Deployment, keine RIS-/AWS-/Terraform-/Cognito-/
   Allowlist-Änderung
 - Nächster Schritt: PR-Checks (CodeQL, Release-Classifikation) verifizieren
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-03 — MAIN MERGE + CI VERIFIED
+- Parallel-PR #111 (MOCEF 2.9.0) als `fd343621` gemergt; Feature-Branch mit
+  `main` aktualisiert; Konflikte nur Changelog-Kopf (Unreleased über 2.9.0),
+  generierter Report-Index und additives CSS; CSS-Schließung task-bezogen
+  korrigiert
+- Volle Serie nach Merge: 2757 PASS / 5 skipped (251 Dateien); Build PASS;
+  E2E 5/5
+- PR #112 (Draft), Head `9bd38df1`; Changelog #112; MINOR; Readiness PASS
+  (aktuell 2.9.0, Vorschlag 2.10.0 nur Vorschlag); keine Versionierung/Tag
+- CI: CodeQL PASS (47804493482), Release-Classifikation PASS (47804493541),
+  Vercel matcher/jobsearch/deployments PASS; mergeable MERGEABLE,
+  mergeStateStatus BLOCKED (Draft/Owner-Freigabe)
+- release:verify 4/5; Reference Integrity nur mit dem auf sauberem
+  origin/main fd343621 reproduzierbaren Bestandsbefund docs/USER_GUIDE.md;
+  neue Befunde 0
+- Preview: Branch-Alias, Build `9bd38df1`, / und /profil 200,
+  /api/ris/consents 503 consent_disabled (Preview ohne RIS-Env)
+- Kein Feature→main-Merge, kein Production-Deployment, keine RIS/AWS/
+  Terraform/Cognito/Allowlist-Änderung

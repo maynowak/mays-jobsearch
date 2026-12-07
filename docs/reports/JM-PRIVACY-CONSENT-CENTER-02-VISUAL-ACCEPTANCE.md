@@ -96,41 +96,43 @@ war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
 ## 6. PR / CI / Mergefähigkeit
 
 - **PR:** [#112](https://github.com/maynowak/mays-jobsearch/pull/112) — **Draft**,
-  Basis `main`, Head `1f847142` (Stand der CI-Verifikation).
+  Basis `main`, Head `9bd38df1` (Stand der CI-Verifikation).
+- **Main-Update:** Parallel-PR #111 (MOCEF 2.9.0) wurde als `fd343621` gemergt.
+  Unser Branch wurde mit `main` aktualisiert; Konflikte nur in Changelog-Kopf
+  (Unreleased über 2.9.0), generiertem Report-Index und additivem CSS; die
+  CSS-Schließung wurde task-bezogen korrigiert.
 - **Release impact:** **MINOR**; Changelog-Eintrag `#112` vorhanden;
   PR-Klassifikation **PASS**; Release approval **pending**.
-- **Readiness:** lokaler Dry-Run **PASS**; Vorschlag 2.9.0 ist nur ein Vorschlag,
-  keine Versionierung/Tag.
-- **Checks (alle bestanden):**
-  - CodeQL Analysis: **pass** (Run 47801073971)
-  - PR release classification: **pass** (Run 47801073925)
+- **Readiness:** lokaler Dry-Run **PASS**; aktuell 2.9.0, Vorschlag **2.10.0**
+  ist nur ein Vorschlag, keine Versionierung/Tag.
+- **Checks (alle bestanden, Head `9bd38df1`):**
+  - CodeQL Analysis: **pass** (Run 47804493482)
+  - PR release classification: **pass** (Run 47804493541)
   - Vercel – mays-job-matcher: **pass**
   - Vercel – mays-jobsearch: **pass**
   - Vercel Deployments / Preview Comments: **pass**
-- **Mergefährigkeit:** `mergeable = MERGEABLE`;
+- **Mergefähigkeit:** `mergeable = MERGEABLE`;
   `mergeStateStatus = BLOCKED` wegen Draft/ausstehender Owner-Freigabe — **kein**
   Konflikt und **kein** Merge.
+- **`release:verify`:** 4/5 grün (Version, Build-Metadaten, Readiness,
+  Report-Index). Reference Integrity meldet **nur** den bereits auf sauberem
+  `origin/main` (`fd343621`) reproduzierbaren Bestandsbefund
+  `docs/USER_GUIDE.md`; **neue** Befunde: 0. Keine aufgabenfremde Korrektur.
 - **Preview (verifiziert):**
   `https://mays-job-matcher-git-feature-jm-privacy-consent-7e64fe-maymilly.vercel.app`
-  — Build `1f847142`, `/` 200, `/profil` 200, Code enthalten;
+  — Build `9bd38df1`, `/` 200, `/profil` 200, Code enthalten;
   `GET /api/ris/consents` **503 `consent_disabled`** (Preview ohne RIS-Env).
-- **Parallel-PR #111 (MOCEF 2.9.0):** Merge mit unserem Branch kollidiert
-  voraussichtlich nur in generiertem Report-Index, additivem CSS und dem
-  Changelog-Kopf. Keine Eingriffe in #111; Auflösung bleibt dem Owner/Integrator
-  vorbehalten.
-- Die Release-Classifikation benötigt die PR-Nummer für den Changelog-Eintrag;
-  sie ist jetzt mit #112 dokumentiert.
 
 ## 7. Tests / GIT
 
-- Volle Vitest-Serie: **2731 PASS / 5 skipped** (244 Dateien).
+- Volle Vitest-Serie nach Main-Merge: **2757 PASS / 5 skipped** (251 Dateien).
 - Fokussiert (geänderte Bereiche): **21 PASS**.
-- Build: **PASS**.
+- Build: **PASS** (CSS-Mergefehler behoben).
 - E2E: **5/5** (320/390/768/1440 + Grant-Flow ohne Seiten-Reload).
-- Branch-Code-HEAD `a9f7897e`; PR #112 (Draft), Changelog `#112`,
+- Code-HEAD `9bd38df1`; PR #112 (Draft), Changelog `#112`,
   Release impact MINOR; Docs-only-Nachträge auf demselben Branch.
-- Kein Main-Merge, kein Production-Deployment, keine RIS-/AWS-/Terraform-/
-  Cognito-Änderung, keine Versionierung/Tag.
+- Kein Merge des Feature-Branches nach `main`, kein Production-Deployment,
+  keine RIS-/AWS-/Terraform-/Cognito-/Allowlist-Änderung, keine Versionierung/Tag.
 
 ## 8. NEXT
 
