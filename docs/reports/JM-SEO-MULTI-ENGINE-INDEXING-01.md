@@ -115,6 +115,8 @@ Auto-Generated-Content-Seiten aus privaten Daten.
 
 - Fokussiert: 27 PASS (Bing-Injection, IndexNow-Policy/Workflow,
   SEO-HTTP-Delivery).
+- Volle Vitest-Serie: **2770 PASS / 5 skipped** (254 Dateien); Build PASS;
+  `release:verify` 5/5.
 - Build: PASS (mit und ohne Bing-Token; Token nur in `index.html`).
 - Dry-Run: 2 öffentliche URLs aus `index.html` + `public/datenschutz/**`;
   technische/private Änderungen erzeugen keine URL.
