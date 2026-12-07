@@ -9245,3 +9245,23 @@ Ergebnis:
 - External: keine GitHub API Aufrufe, keine sensiblen ENV-Variablen im Browser
 - Constraints: kein Bump, keine Haupt-Merge, kein Tag, kein Deployment, keine Parallel-Branches
 - RIS/AWS/Terraform/DSGVO: keine ndnerungen
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-01 — READY FOR VISUAL REVIEW
+- Typ: Targeted UX + Status-Konsistenz; keine neuen Consent-Zwecke/Texte/Gates
+- Root Cause: App-Level-Bewerbungsstatus wurde nach Grant/Withdraw in den
+  Einstellungen nicht neu geladen; Übersicht behielt NOT_GRANTED
+- Fix: gemeinsames `PrivacyConsentWiring`, Reload nach bestätigter Änderung,
+  Übersicht unterscheidet granted/required/loading; Label „Erteilt“
+- Zentraler Bereich: `#privacy-application`, `#privacy-cv`,
+  `#privacy-search-profiles`, `#privacy-ai` mit Status, Zweck, Speicherort,
+  Daten, Grant/Withdraw (nur vorhandene APIs), Verlauf, technischen Nachweisen
+- KI: nur informativ (Einwilligung pro Aktion, keine dauerhafte KI-Einwilligung)
+- Direkte Navigation: Deep Links `/profil?tab=settings#privacy-…`, Hash/Event,
+  Scroll/Fokus; Übersicht, CV-Liste, Suchprofile und Storage-Choice verlinkt
+- Tests: fokussiert 74 PASS, neue Navigation/Area 8 PASS, zentraler Bereich 5 PASS,
+  bestehende Storage/CV/Suchprofil 47 PASS; volle Serie 2731 PASS / 5 skipped;
+  E2E 320/390/768/1440 + Grant-Flow PASS; Build PASS
+- Kein Main-Merge, kein Deployment, keine RIS/AWS/Terraform/Cognito-Änderung
+- XRepo-Vorgänger MAYS-XR-CONSENT-RESTORE-001: Seq 6 VERIFIED / Seq 7 COMPLETED;
+  Grant+Reload+Persistenz belegt, Withdraw/Regrant nicht ausgeführt/ nicht PASS
+- Report: `docs/reports/JM-PRIVACY-CONSENT-CENTER-01.md`

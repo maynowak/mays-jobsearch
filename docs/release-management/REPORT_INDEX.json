@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1809,
-    "topLevelReports": 665,
+    "reportFilesTotal": 1818,
+    "topLevelReports": 666,
     "nestedReports": 1,
-    "assets": 1143,
+    "assets": 1151,
     "orphanedAssets": 870,
-    "bytes": 290841753
+    "bytes": 294662248
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 290,
+      "entries": 291,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-06",
-      "reportRefs": 334,
+      "lastEntry": "2026-12-07",
+      "reportRefs": 335,
       "prs": [
         1,
         2,
@@ -575,7 +575,7 @@
     ]
   },
   "linkCheck": {
-    "files": 754,
+    "files": 755,
     "links": 330,
     "localLinks": 200,
     "broken": [
@@ -7129,6 +7129,26 @@
         "2026-12-02 · JM-PR95-RECONCILIATION-01"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PRIVACY-CONSENT-CENTER-01.md",
+      "bytes": 6748,
+      "contentHash": "efc4966d67b154b0",
+      "title": "JM-PRIVACY-CONSENT-CENTER-01",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "** `PRIVACY CONSENT CENTER — READY FOR VISUAL REVIEW`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-PRIVACY-CONSENT-CENTER-01"
+      ],
+      "assetRefCount": 9,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -17746,6 +17766,46 @@
       "path": "docs/reports/assets/JM-NAV-SCROLL-UX-02/tablet-768-nav-visible.png",
       "bytes": 519913,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-1440.png",
+      "bytes": 1161208,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-320.png",
+      "bytes": 132510,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-390.png",
+      "bytes": 170607,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-768.png",
+      "bytes": 530156,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-1440.png",
+      "bytes": 1065701,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-320.png",
+      "bytes": 129730,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-390.png",
+      "bytes": 148454,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-768.png",
+      "bytes": 475381,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loaded-1440.webp",
