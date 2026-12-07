@@ -4,7 +4,7 @@
 - A2: Preview-Fingerprint wird innerhalb der Transaktion neu geprüft; Markdown-/Repository-/Storage-/Session-/Applications-Wechsel und verspätete Async-Ergebnisse invalidieren Preview und Bestätigung; Vorher/Nachher nutzt echte Domain-Transformationen für Dokumente, Follow-up, Status, History und Coverletter-Versionen.
 - A3: Parser/Schema-Limits angeglichen; mehrere Maschinendaten-Abschnitte abgelehnt; alle Templates/Beispiele geparst; serialisierte Markdown-Größe und Exportgruppe/Storage-Kontext geprüft; Summary-Test; Career-Context bleibt ausdrücklich envelope-/array-begrenzt.
 - A4: Help-Fokus-Trap und Fokus-Rückgabe; Originalasset unverändert; Roadmap und Help kommunizieren 2.9.0-Remote-Blockade und 2.10.0-Workflow korrekt.
-- Evidence: fokussierte Parser-/Export-/Preview-/Apply-/Concurrency-/UI-Tests, danach finale Vollsuite/Build/TS/API/release:verify/Review; keine neuen Provider-/Produkt-KI-Aufrufe, keine Extra-Abrechnung.
+- Evidence: fokussierte Parser-/Export-/Preview-/Apply-/Concurrency-/UI-Tests PASS; finale Vollsuite 2742 passed / 5 skipped; Build/TS/API/release:verify 5/5 PASS. A1–A4 Review: PASS für A1/A3/A4; A2-Busy-Lock-Regression gefunden und mit Preview-Run-Zähler + In-Flight-Test behoben; finale Re-Review und Preview-/Release-Gates folgen. Keine neuen Provider-/Produkt-KI-Aufrufe, keine Extra-Abrechnung.
 
 2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE
 - Typ: MINOR-Kandidat 2.9.0 auf Basis 2.8.0 `994e588` + MOCEF-Architektur `8892a26`; Branch `feature/jm-mocef-exchange-intelligence-01`; Draft PR #111; kein Main-Merge/Tag/Deployment.
@@ -13,7 +13,7 @@
 - MOCEF-Schemas bleiben draft-for-review; Career Context nur Schema/Parser/Template; Dashboard/Career-Context nicht implementiert.
 - Referenzoriginale unverändert; Templates/Examples synchron; KI-generierte Infografik als Original-PNG und WebP (286 KB) hinterlegt, mit KI-Herkunft und Roadmap-Kennzeichnung.
 - Review-Hardening: unabhängiger Read-only-Review fand P1 Create-Idempotenz; Fix bindet `documentId + operationId + SHA-256(canonical payload)`, ergänzt Preview-Domainvalidierung, Mehrfachoperations-Zustand, Invalidierungs-sicheren Rollback und Follow-up-Notiz-Privacy. Regressionstests PASS.
-- Tests: MOCEF-Parser/Export/Preview/Apply/UI fokussiert PASS; Vollsuite 2740 passed / 5 skipped; Build/API/TS/release:verify 5/5 PASS; beide Vercel-Previews READY und gegen den finalen Deploy-Build (HEAD enthält nur Docs/Index) geprüft; Help-Asset 200 mit 1672×941, Alt-Text, Vollbild und Roadmap-Hinweis.
+- Tests: MOCEF-Parser/Export/Preview/Apply/UI fokussiert PASS; Vollsuite 2742 passed / 5 skipped; Build/API/TS/release:verify 5/5 PASS; beide Vercel-Previews READY und gegen den finalen Deploy-Build (HEAD enthält nur Docs/Index) geprüft; Help-Asset 200 mit 1672×941, Alt-Text, Vollbild und Roadmap-Hinweis.
 - Evidenz: `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md`, `docs/reports/assets/JM-MOCEF-EXCHANGE-01/`, `docs/architecture/career-intelligence/`.
 
 2026-12-07 · JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 — MOCEF ARCHITECTURE & CONTRACT

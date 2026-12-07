@@ -2,7 +2,7 @@
 
 - **Status:** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.
 - **Base:** `994e5881a8eaf722ede41e223346f95bcfcfde44` (2.8.0 production) + adopted architecture `8892a26873779d84c557aecf229268c6b0716ef5`.
-- **Implementation checkpoint:** `e770471ec0e56a3dd8dcb15dfd305f6bb513b134`
+- **Implementation checkpoint:** `2aea1c623e065d8734b14814f564082273179d8d`
 - **Target version:** 2.9.0 (MINOR).
 - **Branch:** `feature/jm-mocef-exchange-intelligence-01`.
 
@@ -10,9 +10,9 @@
 
 The verified MOCEF architecture was adopted onto this branch. Four implementation decisions are fixed in the contract:
 
-1. **Atomicity:** only the existing in-memory session repository provides a rollback-capable batch boundary (`runBatch`). It restores the prior applications and idempotency map on failure. RIS has no claimed mass-import transaction.
+1. **Atomicity:** only the existing in-memory session repository provides a rollback-capable batch boundary (`runBatch`). It runs the callback against a private clone under an exclusive queue; a failure discards the clone and never restores or overwrites independent state. RIS has no claimed mass-import transaction.
 2. **Snapshot identity:** snapshots use `applicationId`/version for remote and `localId`/version for session; target storage must match the active repository. `ownerId` is never accepted.
-3. **Idempotency:** create keys bind `documentId + operationId + SHA-256(canonical payload)`. Reused operation IDs with a different payload therefore cannot return or overwrite another application. Repeated same-payload create is repository-idempotent; no durable guarantee is claimed for ephemeral session data.
+3. **Idempotency:** create keys bind `documentId + operationId + SHA-256(canonical payload)`. Reused operation IDs with a different payload therefore cannot return or overwrite another application. Repeated same-payload create is repository-idempotent within the same batch; cross-batch repeats are blocked earlier as duplicate jobs. No durable guarantee is claimed for ephemeral session data.
 4. **Planning:** `applicationDeadline` is a namespaced planning extension, visibly non-persisted; `followUp.dueOn` remains the Wiedervorlage and interview `scheduledAt` remains an appointment.
 
 ## 2. Implemented modules
@@ -49,7 +49,7 @@ The verified MOCEF architecture was adopted onto this branch. Four implementatio
 
 - Focused MOCEF parser/export/preview/apply tests: PASS (including payload-scoped idempotency, multi-operation preview/apply, atomic rollback/invalidation and privacy defaults).
 - UI help/workspace test: PASS.
-- Full suite after review hardening: 2740 passed, 5 skipped.
+- Full suite after A1–A4 hardening: 2742 passed, 5 skipped.
 - Browser screenshots:
   - `docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-workspace.png`
   - `docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-help.png`
@@ -59,7 +59,7 @@ The verified MOCEF architecture was adopted onto this branch. Four implementatio
 
 ## 5. Review hardening
 
-An independent read-only review found a P1 create-idempotency defect: a reused operationId could return an existing application and overwrite it with another document’s fields. The fix binds the idempotency key to document, operation and canonical payload hash, with a regression test. The same review pass also added preview domain validation, sequential same-target preview state, session-invalidation-safe rollback, follow-up-note privacy gating and parser limits. No blocker remains open after the fix; residual limits are listed below.
+An independent read-only review found a P1 create-idempotency defect: a reused operationId could return an existing application and overwrite it with another document’s fields. The fix binds the idempotency key to document, operation and canonical payload hash, with a regression test. The same review pass also added preview domain validation, sequential same-target preview state, session-invalidation-safe rollback, follow-up-note privacy gating and parser limits. The prior P1 was closed. The subsequent A1–A4 review found one major UI regression: an invalidated in-flight preview could leave the busy lock set; this was fixed with a preview-run counter and an in-flight regression test. Final re-review is the last gate before merge; residual minor limits are listed below.
 
 ## 6. Final hardening (A1–A4)
 

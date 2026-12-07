@@ -262,7 +262,7 @@
       "baseVersion": "2.8.0",
       "version": "2.9.0",
       "impact": "MINOR",
-      "sourceCommit": "e770471ec0e56a3dd8dcb15dfd305f6bb513b134",
+      "sourceCommit": "2aea1c623e065d8734b14814f564082273179d8d",
       "prs": [
         {
           "pr": 111,
@@ -273,7 +273,7 @@
       "status": "prepared",
       "trace": {
         "report": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE"
+        "auditlog": "2026-12-07 · JM-MOCEF-2.9.0 — FINAL HARDENING & APPLICATION WORKFLOW ROADMAP"
       }
     }
   ]
