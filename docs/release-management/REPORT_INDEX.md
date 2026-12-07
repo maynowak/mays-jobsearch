@@ -14,7 +14,7 @@
 | Nested reports | 1 |
 | Assets | 1152 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 295776561 |
+| Bytes | 295776797 |
 
 ## Classification by category
 
