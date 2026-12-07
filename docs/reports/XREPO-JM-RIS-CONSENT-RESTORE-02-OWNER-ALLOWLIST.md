@@ -1,7 +1,7 @@
 # XREPO-JM-RIS-CONSENT-RESTORE-02 — OWNER ALLOWLIST
 
-**Status:** `REPAIR PREPARED — APPLY + PRODUCTION REDEPLOY APPROVAL PENDING`
-**Task:** `MAYS-XR-CONSENT-RESTORE-001` (Seq 5 `INTEGRATING`)
+**Status:** `APPLIED / LIVE VERIFIED (UI + 3 grants)`
+**Task:** `MAYS-XR-CONSENT-RESTORE-001` (Seq 7 `COMPLETED`)
 **Datum:** 2026-12-07
 
 Keine RIS-Codeänderung, kein RIS-Pull, kein Terraform-Apply, keine
@@ -74,18 +74,39 @@ random-user              expected=false got=false PASS
 wrong-issuer             expected=false got=false PASS
 ```
 
-## 5. Anwendung
+## 5. Anwendung (ausgeführt)
 
-1. `RIS_TEST_USER_ALLOWLIST` (Production) durch den vorbereiteten Wert
-   ersetzen — **one-way**, weil sensitive Altwerte nicht lesbar sind.
-2. Neuen Production-Deploy auslösen; bestehende Deployments lesen die
-   geänderte Env nicht.
-3. Danach erneut: `GET` (200), Grant, Reload, ggf. Withdraw/Regrant.
+1. `RIS_TEST_USER_ALLOWLIST` (Production) wurde am 2026-12-07 mit dem
+   geprüften 3-Einträge-Wert ersetzt (`updatedAt` aktualisiert; Typ
+   `sensitive`, Target `production`).
+2. Production-Redeploy `dpl_Hc6fbcWV2N7SLNH5xJKNgdaKwgWV` → **READY**,
+   aliasiert auf `www.mays-job-matcher.app`; ausgelieferter Build
+   `994e5881` (`main`).
+3. Unauthenticated BFF-Smoke weiterhin `401`; kein 5xx.
 
-Beides ist **nicht** erfolgt; es fehlt die ausdrückliche Freigabe für die
-Produktionsänderung.
+## 6. Live-Verifikation (Owner-Test)
 
-## 6. Abgrenzung „normale Benutzer“
+| Prüfung | Ergebnis |
+|---|---|
+| Datenschutz & Datenspeicherung | **Aktiv** |
+| Bewerbungsspeicherung | **Erteilt** |
+| CV-Speicherung | **Erteilt** |
+| Suchprofil-Speicherung | **Erteilt** |
+| Art.-9-Einwilligungsnachweis | **vorhanden** |
+
+Backend-Korrelation:
+
+- 3 neue `GRANTED`-Ereignisse für `23b4b8d2-…`: `application-storage`
+  08:48:16Z, `cv-storage` 08:49:03Z, `search-profile-storage` 08:49:52Z;
+  Textversionen v4 / cv v1 / search v2 mit den freigegebenen Hashes.
+- `application-storage`: `specialCategoriesConsent=true`.
+- 45 GET + 3 POST Consent-Requests; API `0 × 4xx`, `0 × 5xx`;
+  Lambda `0 Errors`, `0 Throttles`.
+
+**Nicht ausgeführt und nicht als PASS ausgewiesen:** Withdraw und Regrant.
+Dafür fehlt weiterhin ein separater, ausdrücklich autorisierter Testlauf.
+
+## 7. Abgrenzung „normale Benutzer“
 
 `RIS_TEST_USER_ALLOWLIST` ist ein **Limited-Beta-Testgate**, keine allgemeine
 Benutzerfreigabe. Nicht gelistete Konten erhalten bewusst 403 und können keine
@@ -95,14 +116,16 @@ Konfigurationsverlust. Eine Öffnung für alle Benutzer wäre eine separate
 Produkt-/Rechtsfreigabe (Consent-Rollout) und ist von diesem Auftrag
 ausdrücklich nicht umfasst.
 
-## 7. Tests / XRepo / GIT
+## 8. Tests / XRepo / GIT
 
-- Lokale Allowlist-Validierung: **5/5 PASS** (siehe §4).
-- Keine Produktionsänderung, kein Deploy, kein RIS-Aufruf.
-- XRepo bleibt auf Seq 5 `INTEGRATING`; **kein** `VERIFIED`/`COMPLETED`.
-- Branch `feature/xrepo-jm-consent-restore-01`; dieser Bericht wird gepusht.
+- Lokale Allowlist-Validierung: **5/5 PASS**.
+- XRepo: Seq 5 `INTEGRATING` → Seq 6 `VERIFIED` → Seq 7 `COMPLETED`.
+  Runs: 47778784921/47778841661, 47784759827/47784821463,
+  47784898646/47784951284.
+- Branch `feature/xrepo-jm-consent-restore-01`; Report und Auditlog gepusht.
 
-## 8. NEXT
+## 9. NEXT
 
-Ausdrückliche Freigabe für (a) Ersetzen der Production-Env und (b) neuen
-Production-Deploy. Danach Live-Verifikation und ggf. Seq 6 `VERIFIED`.
+- Kein offener Schritt für diese XRepo-Reparatur.
+- Optionaler, separat autorisierter Withdraw/Regrant-Live-Test.
+- Allgemeiner Consent-Rollout bleibt eine separate Produkt-/Rechtsentscheidung.

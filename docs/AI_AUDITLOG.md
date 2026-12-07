@@ -9280,3 +9280,18 @@ Ergebnis:
 - XRepo bleibt Seq 5 `INTEGRATING`; kein VERIFIED/COMPLETED
 - Offen: ausdrückliche Freigabe für Env-Ersetzung + Production-Redeploy
 - Report: `docs/reports/XREPO-JM-RIS-CONSENT-RESTORE-02-OWNER-ALLOWLIST.md`
+
+2026-12-07 · XREPO-JM-RIS-CONSENT-RESTORE-02 — APPLIED / LIVE VERIFIED
+- Typ: Controlled Live Acceptance (Owner), Production-Env-Korrektur
+- Vercel `RIS_TEST_USER_ALLOWLIST` (Production) auf 3 geprüfte Einträge
+  ersetzt; Redeploy `dpl_Hc6fbcWV2N7SLNH5xJKNgdaKwgWV` READY, aliasiert,
+  Build `994e5881`
+- Owner-UI: Datenschutz Aktiv; Bewerbung/CV/Search Erteilt; Art.-9-Nachweis
+- Backend: 3 GRANTED-Events (08:48:16Z/08:49:03Z/08:49:52Z), korrekte
+  Textversionen/Hashes, App-Art.-9=true; 45 GET + 3 POST; 0 4xx/0 5xx;
+  0 Lambda-Errors/Throttles
+- XRepo: Seq 6 VERIFIED, Seq 7 COMPLETED (Runs 47784759827/47784821463,
+  47784898646/47784951284)
+- Withdraw/Regrant nicht ausgeführt, nicht als PASS behauptet
+- Keine RIS/AWS/Terraform/Cognito-Änderung, kein allgemeiner Rollout
+- Report: `docs/reports/XREPO-JM-RIS-CONSENT-RESTORE-02-OWNER-ALLOWLIST.md`
