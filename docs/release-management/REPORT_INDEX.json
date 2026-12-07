@@ -7129,7 +7129,7 @@
       "status": "** PATCH candidate; all local gates green; owner merge/deployment/tag gate pending.",
       "firstDate": "2026-12-03",
       "era": "auditlog-era",
-      "lastCommit": "b10ef67 2026-12-07",
+      "lastCommit": "1605b2d 2026-12-07",
       "prs": [
         113,
         112
@@ -12599,7 +12599,7 @@
       "status": "** `RELEASE CANDIDATE — OWNER APPROVAL PENDING`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "1605b2d 2026-12-07",
       "prs": [
         113
       ],
@@ -12623,7 +12623,7 @@
       "status": "** SUPERSEDED — never released; hotfix continues in 2.10.1. Local gates were green at the checkpoint.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "b10ef67 2026-12-07",
+      "lastCommit": "1605b2d 2026-12-07",
       "prs": [
         113,
         112
