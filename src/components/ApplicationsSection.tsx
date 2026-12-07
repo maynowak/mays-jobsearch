@@ -26,6 +26,7 @@ import ApplicationMigrationDialog from "./ApplicationMigrationDialog";
 import ApplicationLetterComparison from "./ApplicationLetterComparison";
 import NewApplicationForm from "./NewApplicationForm";
 import ManualJobDescriptionPrompt from "./ManualJobDescriptionPrompt";
+import MocefExchangeWorkspace from "./MocefExchangeWorkspace";
 import { getManualJobSession } from "../lib/applications/manualJobSession";
 import { sourceLabels } from "./SourceBadge";
 import {
@@ -1107,6 +1108,13 @@ export default function ApplicationsSection({
           + {t("applications.new.open")}
         </button>
       </div>
+
+      <MocefExchangeWorkspace
+        repository={repository}
+        applications={applications}
+        storageMode={storageMode}
+        onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
+      />
 
       {newApplicationOpen && (
         <div id="applications-new-form">

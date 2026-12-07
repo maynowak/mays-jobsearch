@@ -177,3 +177,21 @@ This section updates the backlog after the QSI implementation branch; it does no
 | QSI-RELEASE | CANDIDATE | 2.8.0 MINOR Draft PR #109; no merge/tag/deploy |
 
 2.8.0 scope is additive/backward-compatible; 2.7.2 and 2.7.3 release states are unchanged.
+
+## 9. MOCEF architecture backlog (2026-12-07)
+
+`JM-CAREER-INTELLIGENCE-ARCHITECTURE-01` adds a design-only backlog; none of these are implemented.
+
+| ID | Status | Priority | Scope / dependency |
+|---|---|---|---|
+| MOCEF-ENGINE | OPEN | P2 | Parser, single-block rule, schema registry, preview; depends on architecture approval |
+| MOCEF-EXPORT | OPEN | P2 | Authorized projection/selective redaction; depends on ApplicationV1 |
+| MOCEF-PREVIEW | OPEN | P2 | Dry-run/conflict/idempotency preview; depends on engine/export |
+| MOCEF-APPLY | OPEN | P2 | Create/update/status/history/follow-up/cover-letter via ApplicationV1; session first |
+| MOCEF-DASHBOARD | OPEN | P3 | Scoped metrics; depends on export |
+| MOCEF-CONTEXT | OPEN | P3 | Facts/provenance/recommendations; separate consent/purpose |
+| MOCEF-RESEARCH | OPEN | P3 | Citation/provenance model; no automatic fetching |
+| MOCEF-RIS-COORD | BLOCKED | P2 | ApplicationDeadline/richer history/builder CV require RIS/XRepo coordination |
+| MOCEF-SCHEMA-PUBLISH | OPEN | P3 | Publish immutable registry only after review |
+
+MOCEF does not change 2.7.2/2.7.3/2.8.0 release state or existing production gates.

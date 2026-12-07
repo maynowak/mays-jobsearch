@@ -279,6 +279,12 @@ export interface ApplicationRepository {
   ): Promise<SessionApplicationV1>;
   export(localId: string, signal?: AbortSignal): Promise<SessionApplicationExportV1>;
   delete(localId: string, input: SessionDeleteInput): Promise<ApplicationDeletionResult>;
+  /**
+   * Optional session-only transaction boundary. A failed callback restores the
+   * previous in-memory state; remote repositories intentionally do not expose
+   * this capability.
+   */
+  runBatch?<T>(callback: (repository: ApplicationRepository) => Promise<T>): Promise<T>;
   /** Permanently disable this in-memory instance after a session/auth change. */
   invalidate(): void;
 }
