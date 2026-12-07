@@ -9262,3 +9262,21 @@ Ergebnis:
   CloudFront-Änderung, keine neuen Consent-Texte/-Gates, keine echten Daten
 - Offen: autorisierte Testidentität, Kapazitätsentscheidung, Stub-Domain
 - Report: `docs/reports/XREPO-JM-RIS-CONSENT-RESTORE-01.md`
+
+2026-12-07 · XREPO-JM-RIS-CONSENT-RESTORE-02 — OWNER ALLOWLIST PREPARED
+- Typ: Controlled Live Acceptance / Root-Cause-Eingrenzung, keine Produktänderung
+- Status: **REPAIR PREPARED — APPLY + PRODUCTION REDEPLOY APPROVAL PENDING**
+- Owner-Test: GET consents/cv-consents/search-profile-consents = 403
+  `test_user_not_allowed`, Ablehnung im BFF vor RIS; RIS-Lambda ohne Consent-Fehler
+- Verifiziert: aktueller Login `may-nowak@web.de` = sub `23b4b8d2-…` (Pool
+  ZURSMpD2O, CONFIRMED, 2026-11-30); historische Owner-Freigabe = sub
+  `2344d8d2-…` (2026-10-23), dokumentiert und mit Consent-Zeile 2026-11-08
+- Vercel `RIS_TEST_USER_ALLOWLIST` (Production, sensitive, write-only),
+  letzte Aktualisierung 2026-11-08T07:39Z; Alt-Wert nicht lesbar/backupbar
+- Vorbereiteter Wert: 3 spezifische Einträge (historischer Owner, RIS-Pilot,
+  aktueller Owner); lokale BFF-Parser-Validierung 5/5 PASS, random/wrong-issuer
+  weiterhin 403; keine pauschale Freigabe
+- Keine Env-Änderung, kein Deploy, keine RIS/AWS/Terraform/Cognito-Änderung
+- XRepo bleibt Seq 5 `INTEGRATING`; kein VERIFIED/COMPLETED
+- Offen: ausdrückliche Freigabe für Env-Ersetzung + Production-Redeploy
+- Report: `docs/reports/XREPO-JM-RIS-CONSENT-RESTORE-02-OWNER-ALLOWLIST.md`
