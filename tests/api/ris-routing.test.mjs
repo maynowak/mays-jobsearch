@@ -106,6 +106,7 @@ function applicationFixture(overrides = {}) {
 }
 
 let risResponse;
+let consentState = "GRANTED";
 let fetchMock;
 
 function risCalls() {
@@ -128,9 +129,13 @@ beforeEach(() => {
   process.env.RIS_CONSENT_TEXT_SHA256 = CONSENT_TEXT_SHA256;
   process.env.RIS_CONSENT_TEXT_STATE = "APPROVED";
 
+  consentState = "GRANTED";
   risResponse = response(200, { items: [applicationFixture()], nextCursor: null });
   fetchMock = vi.fn(async (url) => {
     if (String(url).includes("/.well-known/jwks.json")) return response(200, { keys: [jwk] });
+    if (String(url).includes("/consents")) {
+      return response(200, { items: [{ purpose: "application-storage", status: consentState }] });
+    }
     return risResponse;
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -191,9 +196,7 @@ describe("RIS single-entry routing", () => {
   });
 
   it("leitet /api/ris/consents an den Consent-Handler und erhält Query-Parameter", async () => {
-    risResponse = response(200, {
-      items: [{ purpose: "application-storage", status: "NOT_GRANTED", noticeVersion: null, version: 0 }],
-    });
+    consentState = "NOT_GRANTED";
     const res = makeRes();
     await router(
       makeReq("/api/ris/consents?purpose=application-storage", {
@@ -230,7 +233,7 @@ describe("RIS single-entry routing", () => {
     );
 
     expect(res.statusCode).toBe(201);
-    const [, options] = risCalls()[0];
+    const [, options] = fetchMock.mock.calls.find(([url]) => String(url).endsWith("/v1/partner/me/applications"));
     expect(options.method).toBe("POST");
     expect(options.headers.Authorization).toMatch(/^Bearer /);
     const payload = JSON.parse(options.body);

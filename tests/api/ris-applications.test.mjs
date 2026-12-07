@@ -63,10 +63,18 @@ function makeRes() {
 }
 
 let risResponse;
+let consentState = "GRANTED";
 let fetchMock;
 
 function risCalls() {
-  return fetchMock.mock.calls.filter(([url]) => !String(url).includes("/.well-known/jwks.json"));
+  return fetchMock.mock.calls.filter(([url]) =>
+    !String(url).includes("/.well-known/jwks.json") &&
+    !String(url).includes("/consents")
+  );
+}
+
+function consentCalls() {
+  return fetchMock.mock.calls.filter(([url]) => String(url).includes("/consents"));
 }
 
 function risApplication(overrides = {}) {
@@ -92,7 +100,8 @@ function risApplication(overrides = {}) {
 beforeEach(() => {
   __resetJwksCache();
   process.env.RIS_APPLICATION_STORAGE_ENABLED = "true";
-  process.env.RIS_CONSENT_SERVICE_ENABLED = "false";
+  process.env.RIS_CONSENT_SERVICE_ENABLED = "true";
+  consentState = "GRANTED";
   process.env.RIS_API_BASE_URL = "https://ris.example.invalid";
   process.env.RIS_PARTNER_CREDENTIAL = CREDENTIAL;
   process.env.RIS_COGNITO_ISSUER = ISSUER;
@@ -106,6 +115,9 @@ beforeEach(() => {
   risResponse = response(200, { application: risApplication() });
   fetchMock = vi.fn(async (url) => {
     if (String(url).includes("/.well-known/jwks.json")) return response(200, { keys: [jwk] });
+    if (String(url).includes("/consents")) {
+      return response(200, { items: [{ purpose: "application-storage", status: consentState }] });
+    }
     return risResponse;
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -135,6 +147,7 @@ describe("/api/ris/applications", () => {
   it("lehnt bei deaktiviertem Feature ab", async () => {
     process.env.RIS_APPLICATION_STORAGE_ENABLED = "false";
     process.env.RIS_CONSENT_SERVICE_ENABLED = "true";
+  consentState = "GRANTED";
     const res = makeRes();
     await handler({ method: "GET", headers: { authorization: `Bearer ${token()}` }, query: {} }, res);
     expect(res.statusCode).toBe(503);
@@ -708,4 +721,86 @@ describe("/api/ris/applications", () => {
     expect(serialized).not.toContain(bearer);
     expect(serialized).not.toContain(CREDENTIAL);
   });
+  it("blocks writes without GRANTED server-side consent and makes no application write", async () => {
+    consentState = "WITHDRAWN";
+    const res = makeRes();
+    await handler({
+      method: "POST",
+      headers: { authorization: `Bearer ${token()}`, "Idempotency-Key": "k-1" },
+      body: { job: { jobId: "job-1", title: "Test", company: "Synthetic", location: ["Darmstadt"], source: ["synthetic"] } },
+    }, res);
+    expect(res.statusCode).toBe(403);
+    expect(res.body.code).toBe("storage_consent_required");
+    expect(consentCalls()).toHaveLength(1);
+    expect(risCalls()).toHaveLength(0);
+  });
+
+  it.each(["NOT_GRANTED", "WITHDRAWN", "REFUSED"])("blocks writes for %s consent", async (state) => {
+    consentState = state;
+    const res = makeRes();
+    await handler({
+      method: "PATCH",
+      headers: { authorization: `Bearer ${token()}` },
+      query: { id: "app-1" },
+      body: { expectedVersion: 1 },
+    }, res);
+    expect(res.statusCode).toBe(403);
+    expect(res.body.code).toBe("storage_consent_required");
+    expect(risCalls()).toHaveLength(0);
+  });
+
+  it("ignores a body-level consent spoof when RIS reports WITHDRAWN", async () => {
+    consentState = "WITHDRAWN";
+    const res = makeRes();
+    await handler({
+      method: "POST",
+      headers: { authorization: `Bearer ${token()}` },
+      body: {
+        consentGranted: true,
+        job: { jobId: "job-1", title: "Test", company: "Synthetic", location: ["Darmstadt"], source: ["synthetic"] },
+      },
+    }, res);
+    expect(res.statusCode).toBe(403);
+    expect(res.body.code).toBe("storage_consent_required");
+    expect(risCalls()).toHaveLength(0);
+  });
+
+  it("keeps DELETE available after WITHDRAWN without a consent preflight", async () => {
+    consentState = "WITHDRAWN";
+    risResponse = response(200, { deleted: true });
+    const res = makeRes();
+    await handler({
+      method: "DELETE",
+      headers: { authorization: `Bearer ${token()}` },
+      query: { id: "app-1" },
+      body: { expectedVersion: 1 },
+    }, res);
+    expect(res.statusCode).toBe(200);
+    expect(consentCalls()).toHaveLength(0);
+    expect(risCalls()).toHaveLength(1);
+  });
+
+  it("keeps GET/export/delete available after WITHDRAWN consent", async () => {
+    consentState = "WITHDRAWN";
+    const res = makeRes();
+    await handler({ method: "GET", headers: { authorization: `Bearer ${token()}` }, query: {} }, res);
+    expect(res.statusCode).toBe(200);
+    expect(consentCalls()).toHaveLength(0);
+    expect(risCalls()).toHaveLength(1);
+  });
+
+  it("fails closed when the consent service is unavailable", async () => {
+    process.env.RIS_CONSENT_SERVICE_ENABLED = "false";
+    const res = makeRes();
+    await handler({
+      method: "PATCH",
+      headers: { authorization: `Bearer ${token()}` },
+      query: { id: "app-1" },
+      body: { expectedVersion: 1 },
+    }, res);
+    expect(res.statusCode).toBe(503);
+    expect(res.body.code).toBe("consent_unavailable");
+    expect(risCalls()).toHaveLength(0);
+  });
+
 });

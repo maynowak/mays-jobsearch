@@ -595,6 +595,7 @@ const en: Dict = {
   "ats.label.deterministic": "Deterministic ATS Evaluation",
   "ats.label.ai": "AI-Formulated Explanation",
   "ats.aiNotice": "This explanation was formulated by AI based on the ATS analysis.",
+  "ats.aiPrompt": "AI can help formulate ATS-oriented explanations after your explicit consent.",
   // ATS-RECONCILIATION-UI-POLISH-01: skill reconciliation in the ATS overlay
   "ats.skill.confirmPresent": "Add to ATS profile",
   "ats.skill.added": "Skill added",
@@ -2821,6 +2822,7 @@ const de: Dict = {
   "ats.label.deterministic": "Deterministische ATS-Bewertung",
   "ats.label.ai": "KI-formulierte Erläuterung",
   "ats.aiNotice": "Diese Erläuterung wurde anhand der ATS-Analyse formuliert.",
+  "ats.aiPrompt": "KI kann nach deiner ausdrücklichen Zustimmung ATS-orientierte Erläuterungen formulieren.",
   // ATS-RECONCILIATION-UI-POLISH-01: Skill-Reconciliation im ATS-Overlay
   "ats.skill.confirmPresent": "Zum ATS-Profil hinzufügen",
   "ats.skill.added": "Skill hinzugefügt",

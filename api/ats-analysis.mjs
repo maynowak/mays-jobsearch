@@ -9,19 +9,41 @@ import atsRequirementsHandler from "./_lib/analysis/handlers/atsRequirements.mjs
 import atsAnalyzeHandler from "./_lib/analysis/handlers/atsAnalyze.mjs";
 import analysisMatchHandler from "./_lib/analysis/handlers/match.mjs";
 import { getConfig } from "./_lib/config.mjs";
+import { getOpenRouterModel, getEdenaiModel } from "./_lib/model.mjs";
+
+const MAX_ATS_BODY_BYTES = 64 * 1024;
+const MAX_AI_FORMULATIONS = 5;
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let data = "";
-    req.on("data", (chunk) => (data += chunk));
+    let settled = false;
+    const fail = (error) => {
+      if (settled) return;
+      settled = true;
+      data = "";
+      reject(error);
+      // Stop consuming/parsing the rest of an oversized request. The caller
+      // already has the 413 response; no provider or JSON work follows.
+      req.pause?.();
+    };
+    req.on("data", (chunk) => {
+      if (settled) return;
+      data += chunk;
+      if (Buffer.byteLength(data, "utf8") > MAX_ATS_BODY_BYTES) {
+        fail(new HttpError(413, "The request body is too large.", "payload_too_large"));
+      }
+    });
     req.on("end", () => {
+      if (settled) return;
+      settled = true;
       try {
         resolve(data ? JSON.parse(data) : {});
       } catch {
         reject(new HttpError(400, "The request body wasn't valid JSON.", "bad_request"));
       }
     });
-    req.on("error", () => reject(new HttpError(400, "Couldn't read the request.", "bad_request")));
+    req.on("error", () => fail(new HttpError(400, "Couldn't read the request.", "bad_request")));
   });
 }
 
@@ -80,8 +102,6 @@ function getProviderInfo() {
 }
 
 function getModelInfo(provider) {
-  const { getOpenRouterModel, getEdenaiModel } = require("./_lib/model.mjs");
-  
   if (provider === "OpenRouter") {
     return { model: getOpenRouterModel() };
   }
@@ -104,6 +124,9 @@ async function legacyAtsHandler(req, res) {
 
   try {
     const body = req.body || (await readBody(req));
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_ATS_BODY_BYTES) {
+      return res.status(413).json({ error: "The request body is too large.", code: "payload_too_large" });
+    }
     
     // Validate request
     const validation = validateRequest(body);
@@ -120,6 +143,10 @@ async function legacyAtsHandler(req, res) {
     const requestedModel =
       typeof aiOptions.model === "string" && aiOptions.model.trim()
         ? aiOptions.model.trim()
+        : undefined;
+    const outputLanguage =
+      aiOptions.language === "de" || aiOptions.language === "en"
+        ? aiOptions.language
         : undefined;
 
     // Parse skills properly
@@ -191,6 +218,7 @@ async function legacyAtsHandler(req, res) {
         model: requestedModel ?? modelInfo.model,
         externalProcessing: providerInfo.provider !== "unavailable",
         dataMinimized: true,
+        language: outputLanguage ?? null,
         privacyStatus: providerInfo.privacyStatus,
         dataCategories: providerInfo.provider !== "unavailable" 
           ? ["job requirement", "matched keyword", "change type"] 
@@ -201,7 +229,7 @@ async function legacyAtsHandler(req, res) {
       
       // Validate safety and get formulations
       const formulations = await Promise.allSettled(
-        recommendations.map(async (rec) => {
+        recommendations.slice(0, MAX_AI_FORMULATIONS).map(async (rec) => {
           // Check safety first
           const safety = validateRecommendationSafety(rec, cvSkills);
           
@@ -215,7 +243,10 @@ async function legacyAtsHandler(req, res) {
           }
           
           // Generate formulation (BUG-22: ausgewähltes Modell durchreichen)
-          return await formulateCVText(rec, cvSkills, requestedModel ? { model: requestedModel } : {});
+          return await formulateCVText(rec, cvSkills, {
+            ...(requestedModel ? { model: requestedModel } : {}),
+            ...(outputLanguage ? { language: outputLanguage } : {}),
+          });
         })
       );
       
@@ -244,6 +275,7 @@ async function legacyAtsHandler(req, res) {
         model: providerInfo.provider !== "unavailable" ? "default" : null,
         externalProcessing: providerInfo.provider !== "unavailable",
         dataMinimized: true,
+        language: outputLanguage ?? null,
         privacyStatus: providerInfo.privacyStatus,
         dataCategories: providerInfo.provider !== "unavailable" 
           ? ["job requirement", "matched keyword", "change type"] 

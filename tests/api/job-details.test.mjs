@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { EventEmitter } from "node:events";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../../api/_lib/detailEnrich.mjs", () => ({
@@ -70,6 +71,31 @@ describe("/api/job-details route", () => {
     expect(res.statusCode).toBe(200);
     expect(res.headers["set-cookie"]).toContain("mj_session=;");
     expect(res.headers["set-cookie"]).toContain("Max-Age=0");
+  });
+
+  it("returns 413 for an actual oversized streamed body without Apify work", async () => {
+    const req = new EventEmitter();
+    req.method = "POST";
+    req.headers = {};
+    req.body = undefined;
+    const res = makeRes();
+    const pending = handler.default(req, res);
+    setImmediate(() => {
+      req.emit("data", "x".repeat(200 * 1024));
+      req.emit("end");
+    });
+    await pending;
+    expect(res.statusCode).toBe(413);
+    expect(res.body.code).toBe("payload_too_large");
+    expect(enrichArbeitsagenturDetails).not.toHaveBeenCalled();
+  });
+
+  it("rejects more than the bounded detail batch before Apify work", async () => {
+    const res = makeRes();
+    await handler.default(makeReq({ jobs: Array.from({ length: 11 }, (_, index) => `aa-${index + 1}`) }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.code).toBe("too_many_jobs");
+    expect(enrichArbeitsagenturDetails).not.toHaveBeenCalled();
   });
 
   it("maps quota_exceeded to HTTP 429", async () => {

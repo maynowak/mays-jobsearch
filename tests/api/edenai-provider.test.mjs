@@ -68,6 +68,12 @@ const EDENAI_MODELS = {
     },
 ,
     {
+      id: "missing/pricing-model",
+      model_name: "Missing Pricing",
+      owned_by: "unknown",
+      capabilities: { input_modalities: ["text"], output_modalities: ["text"], supports_response_schema: false },
+    },
+    {
       id: "anthropic/claude-3-haiku",
       model_name: "Claude 3 Haiku",
       owned_by: "anthropic",
@@ -119,6 +125,13 @@ describe("EdenAI key selection", () => {
     expect(apiKey()).toBe("dev-key");
   });
 
+  it("verwendet in Produktion keinen Sandbox-Key als stillen Fallback", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    delete process.env.EDENAI_API_KEY;
+    vi.stubEnv("EDENAI_DEV_API_KEY", "dev-key");
+    expect(apiKey()).toBe("");
+  });
+
   it("EDENAI_ENV=production überschreibt VERCEL_ENV", () => {
     vi.stubEnv("EDENAI_ENV", "production");
     vi.stubEnv("VERCEL_ENV", "development");
@@ -137,6 +150,7 @@ describe("EdenAI model catalog", () => {
     expect(ids).toContain("google/gemma-4-26b-a4b-it");
     expect(ids).not.toContain("openai/gpt-4o");
     expect(ids).not.toContain("google/lyria-3-clip-preview");
+    expect(ids).not.toContain("missing/pricing-model");
   });
 
   it("liest die Strukturiertheits-Fähigkeit aus supports_response_schema", async () => {

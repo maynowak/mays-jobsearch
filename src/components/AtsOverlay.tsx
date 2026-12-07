@@ -56,7 +56,7 @@ function getUserFacingStatus(status: string): string {
 }
 
 export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, criteria, descriptionOrigin = "original", onSkillAdded }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [analysis, setAnalysis] = useState<AtsAnalysisResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -147,7 +147,9 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     return () => {
       cancelled = true;
     };
-  }, [jobForAnalysis, profile?.targetRoles, criteria, t, onAtsAnalyzed]);
+  // Language is an output/UI choice, not an analysis input. Switching the UI
+  // language must not re-run the deterministic request or reset reconciliation.
+  }, [jobForAnalysis, profile?.targetRoles, criteria, onAtsAnalyzed]);
 
   useEffect(() => {
     const loadModels = async () => {
@@ -180,7 +182,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
       const refreshed = await analyzeATS(
         atsJobPayload(jobForAnalysis),
         profileForAts,
-        { enabled: true, consent: true, ...(selectedModel ? { model: selectedModel } : {}) }
+        { enabled: true, consent: true, ...(selectedModel ? { model: selectedModel } : {}), language: lang }
       );
       if (refreshed.analysis) {
         setAnalysis(refreshed);
@@ -749,7 +751,25 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
   };
 
   const renderAI = () => {
-    if (!ai?.requested) return null;
+    if (!ai?.requested) {
+      return (
+        <section className="ats-section" aria-labelledby="ats-ai-action-title">
+          <header className="ats-section-header">
+            <h3 id="ats-ai-action-title" className="ats-section-title">{t("ats.label.ai")}</h3>
+          </header>
+          <div className="ats-section-content">
+            <p className="ats-section-annotation">{t("ats.aiPrompt")}</p>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => setShowAI(true)}
+            >
+              {t("ats.aiAction")}
+            </button>
+          </div>
+        </section>
+      );
+    }
 
     return (
       <section className="ats-section" aria-labelledby="ats-ai-title">
@@ -767,6 +787,11 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
               provider={ai?.provider}
               privacyStatus={ai?.privacyStatus}
             />
+          )}
+          {!consentGiven && !showAI && (
+            <button type="button" className="btn-ghost" onClick={() => setShowAI(true)}>
+              {t("ats.aiAction")}
+            </button>
           )}
 
           {!consentGiven && (showAI || (!ai?.consentRequired && ai?.requested)) && (

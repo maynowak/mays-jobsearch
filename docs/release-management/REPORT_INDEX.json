@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1800,
-    "topLevelReports": 657,
+    "reportFilesTotal": 1809,
+    "topLevelReports": 665,
     "nestedReports": 1,
-    "assets": 1142,
+    "assets": 1143,
     "orphanedAssets": 870,
-    "bytes": 290806618
+    "bytes": 290841753
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 288,
+      "entries": 290,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-05",
-      "reportRefs": 332,
+      "lastEntry": "2026-12-06",
+      "reportRefs": 334,
       "prs": [
         1,
         2,
@@ -77,7 +77,8 @@
         105,
         106,
         107,
-        108
+        108,
+        109
       ]
     },
     "missingReports": [
@@ -211,8 +212,12 @@
       "docs/reports/HTTP500-CV-WORKFLOW-SEARCH-01-EXECUTION_LOG.md",
       "docs/reports/HTTP500-SKILLS-PARSING-01-EXECUTION_LOG.md",
       "docs/reports/JAVA-ONLY-SOURCES-01-EXECUTION_LOG.md",
+      "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
+      "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
+      "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
+      "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
@@ -221,6 +226,7 @@
       "docs/reports/JM-RIS-CV-PROFILE-VISIBILITY-AND-MAY-HELP-01-REPORT.md",
       "docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01-CROSS-REPO-REPORT.md",
       "docs/reports/JM-SEARCH-RESULTS-MOBILE-UX-04.md",
+      "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
       "docs/reports/JM-UX-NAV-HELP-01-INTEGRATION-REVIEW.md",
       "docs/reports/JM-UX-NAV-HELP-01-REPORT.md",
       "docs/reports/JOB-SOURCES-01-EXECUTION_LOG.md",
@@ -323,6 +329,7 @@
       "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md",
@@ -419,12 +426,12 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 327,
+    "unreferencedCount": 333,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 745,
+      "tokens": 749,
       "verified": true,
-      "numericRunOrDeploymentIds": 40,
+      "numericRunOrDeploymentIds": 41,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -505,6 +512,7 @@
     "resolvedSinceBaseline": [],
     "unclassified": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
+      "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
@@ -512,10 +520,13 @@
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
+      "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
+      "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -528,6 +539,10 @@
       "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
       "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
       "docs/reports/JM-PROFILE-LOADING-UX-01.md",
+      "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
+      "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
+      "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-QSI-SECURITY-API-01.md",
       "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
@@ -542,6 +557,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
       "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
       "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
       "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md",
@@ -551,6 +567,7 @@
       "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -558,9 +575,9 @@
     ]
   },
   "linkCheck": {
-    "files": 746,
-    "links": 329,
-    "localLinks": 199,
+    "files": 754,
+    "links": 330,
+    "localLinks": 200,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -3729,6 +3746,24 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-AI-QUALITY-01.md",
+      "bytes": 1510,
+      "contentHash": "e4ada0b46d8a7f65",
+      "title": "JM-AI-QUALITY-01 — Matching Quality Intelligence",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** Dataset, prompt-contract and safe compatibility fixes implemented; no paid/live model-quality claim.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "789e4bc 2026-12-06",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-API-PARSER-STANDARDIZATION-01.md",
       "bytes": 5140,
       "contentHash": "54ee126ca1774f9f",
@@ -4539,6 +4574,36 @@
       "flags": [
         "no-status-marker",
         "category-preserved-from-index"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
+      "bytes": 14570,
+      "contentHash": "fc70ad458e1cd7e8",
+      "title": "JM-AUDITLOG-RECONCILIATION-01 — Auditlog, Release and Backlog Reconciliation",
+      "category": "diagnosis",
+      "classification": "auto",
+      "status": "** COMPLETE for the documentation audit on isolated branch `docs/jm-auditlog-reconciliation-01`.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "31d9951 2026-12-06",
+      "prs": [
+        104,
+        103,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-06 · JM-AUDITLOG-RECONCILIATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "self-declared-superseded-or-historical"
       ]
     },
     {
@@ -7867,6 +7932,82 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
+      "bytes": 5770,
+      "contentHash": "f6534899305ae940",
+      "title": "JM-MEGA-ORCHESTRA-QUALITY-SECURITY-INTELLIGENCE-01 — Architecture Gate",
+      "category": "verification",
+      "classification": "auto",
+      "status": "** Phase 0 complete; workgroups running.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "6491d60 2026-12-06",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
+      "bytes": 1352,
+      "contentHash": "6ca86d28b99b22f1",
+      "title": "JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "** Jobsearch-side C1/C5 local evidence PASS; C2/C4 write guard implemented; live authenticated acceptance PENDING.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "f39aaf0 2026-12-07",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "bytes": 697,
+      "contentHash": "3766bbf668b41182",
+      "title": "JM-QSI-MULTI-TAB-BROWSER",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "789e4bc 2026-12-06",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-QSI-SECURITY-API-01.md",
+      "bytes": 2963,
+      "contentHash": "b4230d2946fdd6b1",
+      "title": "JM-QSI-SECURITY-API-01 — API Security & Cost Bounds",
+      "category": "security",
+      "classification": "auto",
+      "status": "** Bounded fixes implemented; independent review PASS (final delta; Model unverified in review session).",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "3504f30 2026-12-07",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-06 · JM-MEGA-ORCHESTRA-QUALITY-SECURITY-INTELLIGENCE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
       "bytes": 5740,
       "contentHash": "61628c5e344c3e66",
@@ -9427,6 +9568,24 @@
       "auditlogEntries": [
         "2026-11-24 · JM-UI-CONSOLIDATED-MAIN-RELEASE-01"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
+      "bytes": 1492,
+      "contentHash": "b09fd41c6f909fcb",
+      "title": "JM-UX-52A — ATS Application Language",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** Implemented on the 2.8.0 candidate; local tests PASS; live AI acceptance pending provider availability.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "789e4bc 2026-12-06",
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
@@ -12163,15 +12322,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md",
-      "bytes": 10966,
-      "contentHash": "2dfcd1ab3e782015",
+      "bytes": 11312,
+      "contentHash": "e078b0dae52f422f",
       "title": "REL-2026-12-04-2.6.0 — Release 2.6.0",
       "category": "release",
       "classification": "auto",
       "status": "** VERSION 2.6.0 FINAL RELEASE CANDIDATE — PR #103; one owner release decision pending. Not merged/tagged/deployed.",
       "firstDate": "2026-12-04",
       "era": "auditlog-era",
-      "lastCommit": "0cdbdf1 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         103,
         104
@@ -12186,15 +12345,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md",
-      "bytes": 4163,
-      "contentHash": "33cbad1c155ea157",
+      "bytes": 4547,
+      "contentHash": "66e83f65154b2723",
       "title": "REL-2026-12-05-2.5.1 — Security PATCH Candidate",
       "category": "security",
       "classification": "auto",
       "status": "** OWNER-APPROVED 2.5.1 SECURITY-CONTAINMENT PATCH; production release in progress; no tag.",
       "firstDate": "2026-12-05",
       "era": "auditlog-era",
-      "lastCommit": "3cef981 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         104
       ],
@@ -12208,15 +12367,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md",
-      "bytes": 4554,
-      "contentHash": "406d00121833b49a",
+      "bytes": 4900,
+      "contentHash": "754955925ac85e65",
       "title": "REL-2026-12-06-2.7.0 — Advanced UX Release Candidate",
       "category": "release",
       "classification": "auto",
       "status": "** FINAL RELEASE CANDIDATE — Translation quota protection configured; Draft PR #105; owner production release authorized",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "3709195 2026-12-06",
+      "lastCommit": "13226bb 2026-12-06",
       "prs": [
         105
       ],
@@ -12228,16 +12387,18 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md",
-      "bytes": 2736,
-      "contentHash": "bcf6c86a6ad90f70",
+      "bytes": 3126,
+      "contentHash": "a19566897b28688e",
       "title": "REL-2026-12-06-2.7.1 — JM-UX-57B Tall Sticky Sidebar PATCH",
       "category": "release",
       "classification": "auto",
       "status": "** PATCH CANDIDATE — Tall Sticky Sidebar corrected; visual owner acceptance pending.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "f4d4c19 2026-12-06",
-      "prs": [],
+      "lastCommit": "13226bb 2026-12-06",
+      "prs": [
+        106
+      ],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 8,
@@ -12246,39 +12407,65 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
-      "bytes": 3051,
-      "contentHash": "00a426f6d5211f03",
+      "bytes": 3079,
+      "contentHash": "65cdf8c76c9ea444",
       "title": "REL-2026-12-06-2.7.2 — Translation Production Repair PATCH",
       "category": "release",
       "classification": "auto",
-      "status": "** PRODUCTION DEPLOYED — ACCEPTANCE FAILED — NOT TAGGED — NOT RELEASED.",
+      "status": "** PRODUCTION DEPLOYED — ACCEPTANCE FAILED — NOT TAGGED — NOT RELEASED — **SUPERSEDED BY 2.8.0**.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "6462c7a 2026-12-06",
+      "lastCommit": "e7a126f 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 2,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-      "bytes": 6770,
-      "contentHash": "b0e2b710a028cbba",
+      "bytes": 7734,
+      "contentHash": "26e1aecc87f2ffb4",
       "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
       "category": "release",
       "classification": "auto",
-      "status": "** PATCH CANDIDATE — Preview prepared; owner acceptance and live translation gate pending.",
+      "status": "** PRODUCTION DEPLOYED — LIVE TRANSLATION **PENDING_PROVIDER_AVAILABILITY** — NOT TAGGED — NOT RELEASED — **SUPERSEDED B",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "e281c5e 2026-12-06",
+      "lastCommit": "e7a126f 2026-12-07",
+      "prs": [
+        108
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 10,
+      "hasDeployEvidence": true,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "bytes": 2844,
+      "contentHash": "26d21026c862847b",
+      "title": "REL-2026-12-06-2.8.0 — Quality & Security Intelligence MINOR Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": "** OWNER-APPROVED MINOR RELEASE — execution in progress.",
+      "firstDate": "2026-12-06",
+      "era": "auditlog-era",
+      "lastCommit": "e7a126f 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
-      "assetRefCount": 9,
-      "hasDeployEvidence": true,
-      "flags": []
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
@@ -18698,6 +18885,11 @@
     {
       "path": "docs/reports/assets/JM-UX-50B/production-2.7.2-failure.json",
       "bytes": 728,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-50B/production-2.7.3-rate-limit.json",
+      "bytes": 1479,
       "referenced": true
     },
     {

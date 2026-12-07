@@ -65,6 +65,12 @@ const OPENROUTER_MODELS = {
       supported_parameters: ["response_format"],
     },
     {
+      id: "missing/pricing-model",
+      name: "Missing Pricing",
+      architecture: { input_modalities: ["text"], output_modalities: ["text"] },
+      supported_parameters: [],
+    },
+    {
       id: "anthropic/claude-3-haiku",
       name: "Claude Haiku",
       pricing: { prompt: "0.000005", completion: "0.000015", request: "0" },
@@ -270,6 +276,7 @@ describe("OpenRouter model catalog", () => {
     expect(ids).toContain("dots-studio/dots-3-note-preview:free");
     expect(ids).toContain("cohere/north-mini-code:free");
     expect(ids).not.toContain("anthropic/claude-3-haiku");
+    expect(ids).not.toContain("missing/pricing-model");
     expect(ids).not.toContain("liquid/mandatory-reasoning:free");
     expect(ids).not.toContain("openrouter/free");
     expect(ids).not.toContain("google/lyria-music-preview");

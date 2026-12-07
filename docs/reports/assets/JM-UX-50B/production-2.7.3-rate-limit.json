@@ -1,0 +1,49 @@
+{
+  "release": "2.7.3",
+  "deployedCommit": "a3e96097dd41bd35ba65f4091f9b7d7bf84826be",
+  "deployment": "dpl_7SRuSXvUV1GPaUn1ePGVm9WkN69R",
+  "status": "PENDING_PROVIDER_AVAILABILITY",
+  "requests": [
+    {
+      "requestId": "4nvtf-1796580775249-279480a252e5",
+      "requestedModel": "google/gemma-4-26b-a4b-it:free",
+      "selectedModel": "google/gemma-4-26b-a4b-it:free",
+      "httpStatus": 429,
+      "code": "rate_limited",
+      "providerAttempts": 1,
+      "fallbackAttempted": false,
+      "fallbackSucceeded": false,
+      "usedModel": null,
+      "quotaStatus": "allowed"
+    },
+    {
+      "requestId": "mhgl7-1796580777719-5702dfcdee4b",
+      "requestedModel": "google/gemma-4-31b-it:free",
+      "selectedModel": "google/gemma-4-31b-it:free",
+      "httpStatus": 429,
+      "code": "rate_limited",
+      "providerAttempts": 1,
+      "fallbackAttempted": false,
+      "fallbackSucceeded": false,
+      "usedModel": null,
+      "quotaStatus": "allowed"
+    },
+    {
+      "requestId": "gthb6-1796580778862-047c75242ff9",
+      "requestedModel": null,
+      "selectedModel": "google/gemma-4-31b-it:free",
+      "httpStatus": 429,
+      "code": "rate_limited",
+      "providerAttempts": 1,
+      "fallbackAttempted": false,
+      "fallbackSucceeded": false,
+      "usedModel": null,
+      "quotaStatus": "allowed"
+    }
+  ],
+  "successfulTranslation": false,
+  "paidFallbackUsed": false,
+  "descriptionStored": false,
+  "ipStored": false,
+  "secretsStored": false
+}

@@ -424,6 +424,7 @@ export interface AtsAnalysisResponse {
     consentGiven: boolean;
     provider?: string;
     model?: string;
+    language?: "de" | "en" | null;
     externalProcessing: boolean;
     dataMinimized: boolean;
     privacyStatus?: string;
@@ -465,7 +466,7 @@ export async function analyzeATS(
     };
     [key: string]: unknown;
   },
-  ai?: { enabled?: boolean; consent?: boolean; model?: string }
+  ai?: { enabled?: boolean; consent?: boolean; model?: string; language?: "de" | "en" }
 ): Promise<AtsAnalysisResponse> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   return apiFetch<AtsAnalysisResponse>("/api/ats-analysis", {

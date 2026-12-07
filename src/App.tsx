@@ -90,7 +90,7 @@ import { usePersistentSearchProfiles } from "./lib/usePersistentSearchProfiles";
 import { useCvProfileHydration } from "./lib/useCvProfileHydration";
 import { isPersistentProfileEntry, mergeCvProfileLists } from "./lib/cvProfileHydration";
 import {
-  checkRisRemoteApplicationAccess,
+  checkRisRemoteApplicationAccessState,
   isRemoteCapabilityForProfile,
   type RisRemoteCapability,
 } from "./lib/applications/remoteCapability";
@@ -399,6 +399,7 @@ const isSearch = window.location.pathname === "/search";
           enabled: true,
           getAccessToken: async () => authRef.current?.user?.access_token ?? null,
           getOwnerId: () => authRef.current?.user?.profile?.sub ?? null,
+          writeAllowed: remoteCapabilityRef.current?.writeAllowed === true,
         })
       );
     }
@@ -605,12 +606,12 @@ const isSearch = window.location.pathname === "/search";
     // damit die Statuszeile einen echten Ladezustand zeigt und nie ein
     // Ergebnis eines anderen Kontos oder eines älteren Laufs behält.
     setRemoteCapability(null);
-    checkRisRemoteApplicationAccess(token).then((allowed) => {
+    checkRisRemoteApplicationAccessState(token).then((access) => {
       if (!active) return;
-      setRemoteCapability({ key, allowed });
+      setRemoteCapability({ key, allowed: access.allowed, writeAllowed: access.writeAllowed });
     });
     return () => { active = false; };
-  }, [isAuth, authProfileKey, applicationCapabilityRetryToken]);
+  }, [isAuth, authProfileKey, applicationCapabilityRetryToken, applicationConsentLive.status]);
 
   // Switch to RIS only after the capability was confirmed for this identity.
   // A failed or still-pending probe keeps the existing session repository, so

@@ -29,7 +29,7 @@ export function apiKey() {
   const isProd = env ? env === "production" : process.env.VERCEL_ENV === "production";
   const prodKey = process.env.EDENAI_API_KEY || "";
   const devKey = process.env.EDENAI_DEV_API_KEY || "";
-  return isProd ? prodKey || devKey : devKey || prodKey;
+  return isProd ? prodKey : devKey || prodKey;
 }
 
 export function keyMode() {
@@ -57,9 +57,9 @@ function logModelError(stage, { model, attempt, status, providerError }) {
 
 function pricingIsFree(m) {
   const p = (m && m.pricing) || {};
-  const input = String(p.input_cost_per_token ?? "0") === "0";
-  const output = String(p.output_cost_per_token ?? "0") === "0";
-  return input && output;
+  if (!Object.prototype.hasOwnProperty.call(p, "input_cost_per_token") ||
+      !Object.prototype.hasOwnProperty.call(p, "output_cost_per_token")) return false;
+  return String(p.input_cost_per_token) === "0" && String(p.output_cost_per_token) === "0";
 }
 
 function supportsTextIn(m) {
@@ -98,9 +98,19 @@ function isEligible(m) {
 }
 
 async function fetchEligibleModels() {
-  const res = await fetch(MODELS_URL, {
-    headers: { Accept: "application/json" },
-  });
+  let res;
+  try {
+    res = await fetch(MODELS_URL, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    throw aiError(
+      502,
+      `${provider} couldn't provide the model list right now. Please try again shortly.`,
+      ERROR_CODES.modelsUnavailable
+    );
+  }
   if (!res.ok) {
     throw aiError(
       502,

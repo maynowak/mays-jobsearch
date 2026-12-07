@@ -12,24 +12,43 @@ export type RisRemoteCapability = {
   /** Verified `iss + sub` profile key this capability was checked for. */
   key: string;
   allowed: boolean;
+  /** Consent-gated writes; reads/export/delete remain available after withdrawal. */
+  writeAllowed?: boolean;
+};
+
+export type RisRemoteApplicationAccess = {
+  allowed: boolean;
+  writeAllowed: boolean;
 };
 
 export type ConsentProbe = (token: string) => Promise<unknown>;
+
+export async function checkRisRemoteApplicationAccessState(
+  token: string | null | undefined,
+  fetchConsent: ConsentProbe = fetchRisConsent
+): Promise<RisRemoteApplicationAccess> {
+  const value = typeof token === "string" ? token.trim() : "";
+  if (!value) return { allowed: false, writeAllowed: false };
+  try {
+    const state = await fetchConsent(value) as { consent?: { status?: unknown } | null } | null;
+    // The probe proves a verified RIS identity. Writes additionally require a
+    // current GRANTED application-storage consent; WITHDRAWN remains readable.
+    return {
+      allowed: true,
+      writeAllowed: String(state?.consent?.status ?? "").toUpperCase() === "GRANTED",
+    };
+  } catch {
+    // 401/403/503, upstream failure, network error and malformed responses all
+    // fail closed to session mode.
+    return { allowed: false, writeAllowed: false };
+  }
+}
 
 export async function checkRisRemoteApplicationAccess(
   token: string | null | undefined,
   fetchConsent: ConsentProbe = fetchRisConsent
 ): Promise<boolean> {
-  const value = typeof token === "string" ? token.trim() : "";
-  if (!value) return false;
-  try {
-    await fetchConsent(value);
-    return true;
-  } catch {
-    // 401/403/503, upstream failure, network error and malformed responses all
-    // fail closed to session mode.
-    return false;
-  }
+  return (await checkRisRemoteApplicationAccessState(token, fetchConsent)).allowed;
 }
 
 /**

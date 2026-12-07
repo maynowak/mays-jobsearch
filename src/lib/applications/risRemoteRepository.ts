@@ -30,6 +30,8 @@ export interface RisRemoteRepositoryOptions {
   baseUrl?: string;
   now?: () => string;
   sessionGeneration?: number;
+  /** When false, read/export/delete stay available but writes need a GRANTED consent. */
+  writeAllowed?: boolean;
 }
 
 export interface RisRemoteApplicationRepository extends ApplicationPersistencePort {
@@ -109,7 +111,12 @@ function mapHttpError(status: number, payload: unknown): ApplicationRepositoryEr
   const message = typeof body.error === "string" ? body.error : "RIS request failed";
 
   if (status === 401) return new ApplicationRepositoryError(message, "unauthorized");
-  if (status === 403) return new ApplicationRepositoryError(message, "forbidden");
+  if (status === 403) {
+    if (code === "CONSENT_REQUIRED" || code === "STORAGE_CONSENT_REQUIRED" || code === "storage_consent_required") {
+      return new ApplicationRepositoryError(message, "storage_consent_required");
+    }
+    return new ApplicationRepositoryError(message, "forbidden");
+  }
   if (status === 404) return new ApplicationRepositoryError(message, "not_found");
   if (status === 409) {
     if (code === "version_conflict") return new ApplicationRepositoryError(message, "version_conflict");
@@ -156,6 +163,15 @@ export function createRisApplicationRepository(
     controllers.clear();
   };
 
+  const assertWriteAllowed = (method: string): void => {
+    if (options.writeAllowed === false && (method === "POST" || method === "PATCH")) {
+      throw new ApplicationRepositoryError(
+        "Application storage consent is required for this write",
+        "storage_consent_required"
+      );
+    }
+  };
+
   async function request(
     path: string,
     init: { method: string; body?: unknown; headers?: Record<string, string> },
@@ -163,6 +179,7 @@ export function createRisApplicationRepository(
   ): Promise<unknown> {
     assertEnabled();
     assertActive();
+    assertWriteAllowed(init.method);
 
     const token = await options.getAccessToken();
     if (!token) throw new ApplicationRepositoryError("Authentication is required", "unauthorized");

@@ -75,6 +75,18 @@ beforeEach(() => {
   process.env.APIFY_API_TOKEN = "test-token";
 });
 
+describe("detailEnrich - bounded batch", () => {
+  it("rejects more than ten detail slugs before any cache or Apify work", async () => {
+    const result = await enrichArbeitsagenturDetails(
+      Array.from({ length: 11 }, (_, index) => `aa-${index + 1}`),
+      ID
+    );
+    expect(result).toEqual({ error: "too_many_jobs" });
+    expect(cacheGet).not.toHaveBeenCalled();
+    expect(startApifyRun).not.toHaveBeenCalled();
+  });
+});
+
 describe("detailEnrich - config default", () => {
   it("defaults detail quota to 30 per user per day", () => {
     expect(getConfig().apifyDetailMaxPerUserPerDay).toBe(30);
