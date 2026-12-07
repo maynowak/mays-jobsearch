@@ -5,7 +5,7 @@
 - Per-SHA-Cache und Concurrency gegen Doppel-Übermittlung; Key-Datei- und Sitemap-Prüfung; HTTP 200/202 getrennt vom Indexing-Status.
 - Bing-Webmaster-Verifikation über `VITE_BING_SITE_VERIFICATION` vorbereitet; `INDEXNOW_ENABLED` bleibt deaktiviert.
 - Robots/noindex nach Google-Empfehlung: nur `/api/` disallowed, private Routen crawlbar mit `X-Robots-Tag: noindex` und Authentifizierung.
-- Tests: 2782 PASS / 5 skipped; 39 fokussiert PASS; Build PASS; release:verify 5/5; keine Live-Übermittlung.
+- Tests: 2793 PASS / 5 skipped; 39 fokussiert PASS; Build PASS; release:verify 5/5; keine Live-Übermittlung.
 
 2026-12-07 — Version 2.10.1 (MOCEF Checkbox Hotfix PATCH, PR #113) — RELEASE CANDIDATE
 
