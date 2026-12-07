@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1809,
-    "topLevelReports": 665,
+    "reportFilesTotal": 1810,
+    "topLevelReports": 666,
     "nestedReports": 1,
     "assets": 1143,
     "orphanedAssets": 870,
-    "bytes": 290841753
+    "bytes": 290849624
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 290,
+      "entries": 291,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-06",
-      "reportRefs": 334,
+      "lastEntry": "2026-12-07",
+      "reportRefs": 335,
       "prs": [
         1,
         2,
@@ -513,6 +513,7 @@
     "unclassified": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
@@ -527,6 +528,7 @@
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -575,7 +577,7 @@
     ]
   },
   "linkCheck": {
-    "files": 754,
+    "files": 783,
     "links": 330,
     "localLinks": 200,
     "broken": [
@@ -4578,13 +4580,13 @@
     },
     {
       "path": "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
-      "bytes": 14570,
-      "contentHash": "fc70ad458e1cd7e8",
+      "bytes": 15735,
+      "contentHash": "2567af8ae8613c0c",
       "title": "JM-AUDITLOG-RECONCILIATION-01 — Auditlog, Release and Backlog Reconciliation",
       "category": "diagnosis",
       "classification": "auto",
       "status": "** COMPLETE for the documentation audit on isolated branch `docs/jm-auditlog-reconciliation-01`.",
-      "firstDate": null,
+      "firstDate": "2026-12-07",
       "era": "auditlog-era",
       "lastCommit": "31d9951 2026-12-06",
       "prs": [
@@ -4779,6 +4781,26 @@
       "flags": [
         "category-preserved-from-index"
       ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
+      "bytes": 6706,
+      "contentHash": "2f38cc9cba5fa8b5",
+      "title": "JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 — MOCEF Architecture & Contract",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** Architecture and contract design complete; independent architecture review **PASS** (initial FAIL blockers corrected ",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-CAREER-INTELLIGENCE-ARCHITECTURE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CODEQL-FINDINGS-INVENTORY-01.md",

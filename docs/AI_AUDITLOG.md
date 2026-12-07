@@ -1,3 +1,15 @@
+2026-12-07 · JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 — MOCEF ARCHITECTURE & CONTRACT
+- Typ: Architektur-/Vertragsentwurf auf isoliertem Branch `docs/jm-career-intelligence-architecture-01`; keine Produktimplementierung, keine Versionserhöhung, kein Main-Merge, kein Deployment.
+- Quellen: drei gelieferte Referenzdateien vollständig analysiert, byte-genau unter `docs/architecture/career-intelligence/reference/original/` erhalten; ApplicationV1, Repository-, CV-, RIS-, Auth-/Consent- und API-Verträge abgeglichen.
+- Entscheidung: MOCEF/1 als providerunabhängiges Markdown-Austauschformat mit genau einem deterministischen JSON-Block; Snapshots read-only; separate `changes`-Dokumente; keine Delete-/Send-/automatischen Statusoperationen; keine automatische AI-Ausführung.
+- Zentrale Referenzabweichung: `bewerbungsbestand-v1` kombinierte `kind:portfolio` mit einer Update-Operation. MOCEF/1 trennt Bestand und inkrementelle Änderungen; die weiterentwickelten Templates/Beispiele sind entsprechend konsistent.
+- Zeitkonzepte: externe Bewerbungsfrist (namespaced planning extension), interne Wiedervorlage (`followUp.dueOn`) und Interviewtermin (`history.scheduledAt`) bleiben strikt getrennt. `applicationDeadline` ist nicht ApplicationV1/RIS-nativ.
+- Geliefert: Architekturmodule A–E, Format-/Engine-/Registry-Spezifikation, JSON-Schemas, AI-Collaboration-Guide, Feld-/Capability-Matrix, Import-/Konflikt-/Idempotenzstrategie, Provenienz, Dashboard-Metriken, Career-Context-Modell, Privacy-/Threat-Model, API-/XRepo-Kontrakt, Teststrategie, Abhängigkeitsgraph, Roadmap, Templates und 9 synthetische Beispiele.
+- AI-/Privacy-/Data-Flow: keine neuen Endpunkte, Provider, Credentials oder Speicherorte; keine personenbezogenen Daten in Fixtures; importierte Anweisungen werden nie ausgeführt; bestehende Auth-/Consent-/RIS-Grenzen bleiben.
+- Evidenz/Limits: `docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md`; 12/12 Schemas/Beispiele schema-valid; Original-Hashes wurden lokal verglichen, nicht in dieser Review-Session unabhängig neu berechnet. Independent Architecture Review: initial FAIL mit vier Blockern (Auditlog-Referenz, job-Update, transition-at, Source-URL); nach Korrektur **PASS** (Session `ses_db09664e6ffeCH0VEVgKqfVDDf`, Model unverified). Restpunkte nur dokumentarisch/optional.
+- Validierung: 12/12 Templates/Examples schema-valid (Draft 2020-12, lokales jsonschema); keine personenbezogenen Daten in Fixtures; Original-Hashes erhalten.
+- Keine neuen RIS-/AWS-/Cognito-/Provider-/Infrastrukturänderungen; Design Freeze unverändert. Offene Architekturentscheidungen und die RIS-Koordination stehen im Architecture Report.
+
 2026-12-07 · JM-QSI-2.8.0 — OWNER PRODUCTION RELEASE DECISION
 - Owner gave explicit joint approval for PR #109 merge, both automatic Vercel Production deployments, signed annotated tag v2.8.0 and GitHub Release 2.8.0.
 - Release disposition: 2.7.2 SUPERSEDED — ACCEPTANCE FAILED; 2.7.3 SUPERSEDED BY 2.8.0 — LIVE TRANSLATION PROVIDER ACCEPTANCE PENDING. Neither receives a retroactive tag or GitHub Release.

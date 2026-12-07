@@ -1,0 +1,28 @@
+{
+  "registryVersion": 1,
+  "published": false,
+  "entries": [
+    {
+      "schemaId": "https://mays.app/schemas/mocef/application-exchange/v1",
+      "path": "schemas/MOCEF-APPLICATION-EXCHANGE-V1.schema.json",
+      "format": "mays.application-exchange",
+      "schemaVersion": 1,
+      "status": "draft-for-review",
+      "maxBytes": 1048576,
+      "maxOperations": 100,
+      "maxSnapshotEntries": 250,
+      "compatibleReaders": ["mocef-engine/1"],
+      "canonicalExamples": ["examples/02-single-application.md", "examples/04-full-portfolio-export.md"]
+    },
+    {
+      "schemaId": "https://mays.app/schemas/mocef/career-context/v1",
+      "path": "schemas/MOCEF-CAREER-CONTEXT-V1.schema.json",
+      "format": "mays.career-context",
+      "schemaVersion": 1,
+      "status": "draft-for-review",
+      "maxBytes": 1048576,
+      "compatibleReaders": ["mocef-engine/1"],
+      "canonicalExamples": ["examples/08-personal-career-context.md", "examples/09-research-sources.md"]
+    }
+  ]
+}
