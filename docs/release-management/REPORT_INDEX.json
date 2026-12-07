@@ -585,7 +585,7 @@
   "linkCheck": {
     "files": 790,
     "links": 340,
-    "localLinks": 209,
+    "localLinks": 213,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
