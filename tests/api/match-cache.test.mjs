@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { EventEmitter } from "node:events";
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -74,11 +75,45 @@ describe("/api/match bounded input", () => {
     const res = makeRes();
     await handler(makeReq({
       skills: "React",
-      jobs: Array.from({ length: 51 }, (_, index) => ({ ...jobA, slug: `j-${index}` })),
+      jobs: Array.from({ length: 251 }, (_, index) => ({ ...jobA, slug: `j-${index}` })),
     }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.code).toBe("too_many_jobs");
     expect(chat).not.toHaveBeenCalled();
+  });
+});
+
+describe("/api/match streamed body limit", () => {
+  it("returns 413 and never calls the provider for an oversized stream", async () => {
+    const req = new EventEmitter();
+    req.method = "POST";
+    req.headers = {};
+    req.body = undefined;
+    const res = makeRes();
+    const pending = handler(req, res);
+    setImmediate(() => {
+      req.emit("data", "x".repeat(1024 * 1024 + 1));
+      req.emit("end");
+    });
+    await pending;
+    expect(res.statusCode).toBe(413);
+    expect(res.body.code).toBe("payload_too_large");
+    expect(chat).not.toHaveBeenCalled();
+  });
+});
+
+describe("/api/match batch compatibility", () => {
+  it.each([50, 100, 250])("accepts %i jobs without an extra provider request", async (count) => {
+    vi.mocked(chat).mockResolvedValue(JSON.stringify({
+      matches: [{ slug: "j-0", score: 90, why: "Fit. Good.", prepare: "Question?" }],
+    }));
+    const res = makeRes();
+    await handler(makeReq({
+      skills: "React",
+      jobs: Array.from({ length: count }, (_, index) => ({ ...jobA, slug: `j-${index}` })),
+    }), res);
+    expect(res.statusCode).toBe(200);
+    expect(chat).toHaveBeenCalledTimes(1);
   });
 });
 

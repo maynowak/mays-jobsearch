@@ -24,20 +24,33 @@ function translationRequestId(req) {
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let data = "";
+    let settled = false;
+    const fail = (error) => {
+      if (settled) return;
+      settled = true;
+      data = "";
+      reject(error);
+      // Stop consuming/parsing the rest of an oversized request. The caller
+      // already has the 413 response; no provider or JSON work follows.
+      req.pause?.();
+    };
     req.on("data", (chunk) => {
+      if (settled) return;
       data += chunk;
       if (Buffer.byteLength(data, "utf8") > MAX_JOB_DETAIL_BODY_BYTES) {
-        reject(new HttpError(413, "The request body is too large.", "payload_too_large"));
+        fail(new HttpError(413, "The request body is too large.", "payload_too_large"));
       }
     });
     req.on("end", () => {
+      if (settled) return;
+      settled = true;
       try {
         resolve(data ? JSON.parse(data) : {});
       } catch {
         reject(new HttpError(400, "The request body wasn't valid JSON.", "bad_request"));
       }
     });
-    req.on("error", () => reject(new HttpError(400, "Couldn't read the request.", "bad_request")));
+    req.on("error", () => fail(new HttpError(400, "Couldn't read the request.", "bad_request")));
   });
 }
 

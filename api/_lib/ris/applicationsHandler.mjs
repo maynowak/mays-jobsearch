@@ -1,4 +1,4 @@
-import { isAllowedTestUser, risConfig } from "./config.mjs";
+import { isAllowedTestUser, risConfig, risConsentConfig } from "./config.mjs";
 import { RisAuthError, verifyAccessToken } from "./auth.mjs";
 import { RisClientError, applicationPath, risRequest } from "./client.mjs";
 import {
@@ -110,6 +110,30 @@ function mapUpstream(status, data) {
   return [502, "upstream_error", "RIS returned an unexpected response"];
 }
 
+async function requireGrantedApplicationConsent(token) {
+  const consentCfg = risConsentConfig();
+  if (!consentCfg.enabled || consentCfg.error) {
+    throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
+  }
+  const result = await risRequest(
+    consentCfg,
+    token,
+    "GET",
+    `${consentCfg.path}?purpose=${encodeURIComponent("application-storage")}`
+  );
+  if (result.status >= 500) {
+    throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
+  }
+  if (result.status >= 400) {
+    throw new RisClientError("storage_consent_required", 403, "Application storage consent is required");
+  }
+  const items = Array.isArray(result.data?.items) ? result.data.items : [];
+  const consent = items.find((item) => item?.purpose === "application-storage");
+  if (String(consent?.status ?? "").toUpperCase() !== "GRANTED") {
+    throw new RisClientError("storage_consent_required", 403, "Application storage consent is required");
+  }
+}
+
 async function callRis(cfg, token, method, path, body) {
   const result = await risRequest(cfg, token, method, path, body);
   if (result.status >= 400) {
@@ -194,18 +218,21 @@ export default async function handler(req, res) {
       if (action === "status") {
         if (!id) return fail(res, 422, "invalid_request", "id is required");
         const payload = toRisStatus(body?.status, expectedVersionOf(body, req), body?.note);
+        await requireGrantedApplicationConsent(token);
         const data = await callRis(cfg, token, "POST", applicationPath(cfg, id, "/status"), payload);
         return send(res, 200, { application: fromRisApplication(data.application, identity.sub) });
       }
       if (action === "history") {
         if (!id) return fail(res, 422, "invalid_request", "id is required");
         const payload = toRisHistory(body?.event, expectedVersionOf(body, req));
+        await requireGrantedApplicationConsent(token);
         const data = await callRis(cfg, token, "POST", applicationPath(cfg, id, "/history"), payload);
         return send(res, 201, { history: data?.history ?? null });
       }
       if (action === "cover-letter") {
         if (!id) return fail(res, 422, "invalid_request", "id is required");
         const payload = toRisCoverLetter(body?.version, expectedVersionOf(body, req));
+        await requireGrantedApplicationConsent(token);
         const data = await callRis(cfg, token, "POST", applicationPath(cfg, id, "/cover-letter-versions"), payload);
         return send(res, 201, { version: data?.version ?? null });
       }
@@ -217,6 +244,7 @@ export default async function handler(req, res) {
         req.headers?.["Idempotency-Key"] ??
         body?.idempotencyKey;
       const payload = toRisCreate(body, idempotencyKey);
+      await requireGrantedApplicationConsent(token);
       const data = await callRis(cfg, token, "POST", applicationPath(cfg), payload);
       return send(res, 201, { application: fromRisApplication(data.application, identity.sub) });
     }
@@ -225,6 +253,7 @@ export default async function handler(req, res) {
       if (!id) return fail(res, 422, "invalid_request", "id is required");
       const body = await bodyOf(req);
       const payload = toRisPatch(body, expectedVersionOf(body, req));
+      await requireGrantedApplicationConsent(token);
       const data = await callRis(cfg, token, "PATCH", applicationPath(cfg, id), payload);
       return send(res, 200, { application: fromRisApplication(data.application, identity.sub) });
     }
