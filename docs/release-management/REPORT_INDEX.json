@@ -7137,8 +7137,7 @@
       "assetRefCount": 8,
       "hasDeployEvidence": false,
       "flags": [
-        "self-declared-superseded-or-historical",
-        "changed-since-index"
+        "self-declared-superseded-or-historical"
       ]
     },
     {
@@ -12563,9 +12562,7 @@
       "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
