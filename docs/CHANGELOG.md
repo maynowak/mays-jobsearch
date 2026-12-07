@@ -4,6 +4,7 @@
 - Template, selected, summary, changes-template and complete authorized exports with privacy defaults and segmented part files.
 - Import preview/conflict categories and safe session-only atomic apply; RIS mass import blocked without new BFF contracts.
 - MOCEF workspace with file/drop/paste import, before/after preview, explicit confirmation and responsive help.
+- Review hardening: payload-scoped create idempotency, domain-validated previews, sequential same-target operations, invalidierungs-sicherer Batch-Rollback and follow-up-note privacy.
 - “Hey, guck mal!” AI-generated infographic added as original PNG and optimized WebP; dashboard/career context are marked roadmap.
 
 2026-12-06 — Version 2.8.0 (Quality & Security Intelligence MINOR, PR #109) — OWNER-APPROVED
