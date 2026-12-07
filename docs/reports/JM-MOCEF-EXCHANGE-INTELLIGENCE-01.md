@@ -2,7 +2,7 @@
 
 - **Status:** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.
 - **Base:** `994e5881a8eaf722ede41e223346f95bcfcfde44` (2.8.0 production) + adopted architecture `8892a26873779d84c557aecf229268c6b0716ef5`.
-- **Implementation checkpoint:** `12e89f94a4c93df1abf01dc6189ec4f8f282a32d`
+- **Implementation checkpoint:** `e770471ec0e56a3dd8dcb15dfd305f6bb513b134`
 - **Target version:** 2.9.0 (MINOR).
 - **Branch:** `feature/jm-mocef-exchange-intelligence-01`.
 
@@ -49,7 +49,7 @@ The verified MOCEF architecture was adopted onto this branch. Four implementatio
 
 - Focused MOCEF parser/export/preview/apply tests: PASS (including payload-scoped idempotency, multi-operation preview/apply, atomic rollback/invalidation and privacy defaults).
 - UI help/workspace test: PASS.
-- Full suite after review hardening: 2734 passed, 5 skipped.
+- Full suite after review hardening: 2740 passed, 5 skipped.
 - Browser screenshots:
   - `docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-workspace.png`
   - `docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-help.png`

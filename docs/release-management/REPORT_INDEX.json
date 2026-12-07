@@ -8,7 +8,7 @@
     "nestedReports": 2,
     "assets": 1147,
     "orphanedAssets": 870,
-    "bytes": 293937267
+    "bytes": 293939158
   },
   "reconciliation": {
     "auditlog": {
@@ -581,7 +581,7 @@
     ]
   },
   "linkCheck": {
-    "files": 787,
+    "files": 788,
     "links": 330,
     "localLinks": 200,
     "broken": [
@@ -7093,15 +7093,15 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
-      "bytes": 6140,
-      "contentHash": "3ff282c52c19e53a",
+      "bytes": 7810,
+      "contentHash": "7258bb959e5ff9c1",
       "title": "JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — Implementation & Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "9fda67d 2026-12-07",
+      "lastCommit": "e770471 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -7109,7 +7109,9 @@
       ],
       "assetRefCount": 4,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
@@ -12516,8 +12518,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
-      "bytes": 2057,
-      "contentHash": "5ff24b332d3f6868",
+      "bytes": 2278,
+      "contentHash": "800b707841602954",
       "title": "REL-2026-12-07-2.9.0 — MOCEF Exchange Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",
@@ -12532,7 +12534,9 @@
       "auditlogEntries": [],
       "assetRefCount": 1,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",

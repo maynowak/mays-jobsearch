@@ -84,6 +84,7 @@ MOCEF v1 keeps them in separate fields and operations. A dashboard must label th
 - `MOCEF-API-XREPO-CONTRACT-V1.md`
 - `MOCEF-TEST-STRATEGY-V1.md`
 - `MOCEF-DEPENDENCY-AND-ROADMAP-V1.md`
+- `MOCEF-APPLICATION-WORKFLOW-V1.md`
 - `schemas/MOCEF-APPLICATION-EXCHANGE-V1.schema.json`
 - `schemas/MOCEF-CAREER-CONTEXT-V1.schema.json`
 - `templates/` (evolved drafts)
