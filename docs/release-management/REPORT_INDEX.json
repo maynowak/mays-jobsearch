@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1810,
-    "topLevelReports": 666,
-    "nestedReports": 1,
-    "assets": 1143,
+    "reportFilesTotal": 1817,
+    "topLevelReports": 668,
+    "nestedReports": 2,
+    "assets": 1147,
     "orphanedAssets": 870,
-    "bytes": 290849624
+    "bytes": 293936236
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 291,
+      "entries": 292,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
-      "reportRefs": 335,
+      "reportRefs": 336,
       "prs": [
         1,
         2,
@@ -78,7 +78,8 @@
         106,
         107,
         108,
-        109
+        109,
+        110
       ]
     },
     "missingReports": [
@@ -330,6 +331,7 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md",
@@ -426,10 +428,10 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 333,
+    "unreferencedCount": 334,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 749,
+      "tokens": 751,
       "verified": true,
       "numericRunOrDeploymentIds": 41,
       "uuidFragments": 21,
@@ -520,6 +522,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
+      "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
@@ -570,6 +573,7 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -577,7 +581,7 @@
     ]
   },
   "linkCheck": {
-    "files": 783,
+    "files": 787,
     "links": 330,
     "localLinks": 200,
     "broken": [
@@ -714,7 +718,8 @@
     ]
   },
   "nestedReports": [
-    "docs/reports/agent-evidence/JM-RIS-STORAGE-ACTIVATION-01-jobsearch-requirements.md"
+    "docs/reports/agent-evidence/JM-RIS-STORAGE-ACTIVATION-01-jobsearch-requirements.md",
+    "docs/reports/assets/JM-MOCEF-EXCHANGE-01/README.md"
   ],
   "outsideScopeArtifacts": {
     "root": [
@@ -7087,6 +7092,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
+      "bytes": 5346,
+      "contentHash": "590f04817fa65cea",
+      "title": "JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — Implementation & Acceptance",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01"
+      ],
+      "assetRefCount": 4,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "bytes": 10366,
       "contentHash": "dd8c09575c5975d2",
@@ -12490,6 +12515,24 @@
       ]
     },
     {
+      "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
+      "bytes": 1820,
+      "contentHash": "7b3e51496c12ad79",
+      "title": "REL-2026-12-07-2.9.0 — MOCEF Exchange Intelligence MINOR Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "bytes": 5990,
       "contentHash": "9f8bb7dd10ce934f",
@@ -17692,6 +17735,26 @@
     {
       "path": "docs/reports/assets/JM-MOBILE-RESPONSIVE-01/before-header-mini-menu.png",
       "bytes": 126613,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-help.png",
+      "bytes": 1370316,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-workspace.png",
+      "bytes": 1339752,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-EXCHANGE-01/mobile-390-help.png",
+      "bytes": 214041,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-EXCHANGE-01/mobile-390-workspace.png",
+      "bytes": 154626,
       "referenced": true
     },
     {

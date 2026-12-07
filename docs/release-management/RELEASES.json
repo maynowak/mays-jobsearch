@@ -254,6 +254,27 @@
       "ownerDecision": "approved 2026-12-07",
       "ownerException": "Forward release approved despite pending external live-translation acceptance; no policy-wide relaxation.",
       "releaseApproval": "approved"
+    },
+    {
+      "releaseId": "rel-2026-12-07-2.9.0",
+      "title": "May’s Job Matcher 2.9.0 MOCEF Exchange Intelligence",
+      "date": "2026-12-07",
+      "baseVersion": "2.8.0",
+      "version": "2.9.0",
+      "impact": "MINOR",
+      "sourceCommit": "418e2d6bbb5d119ad8f9a20ae46ae90db42abac5",
+      "prs": [
+        {
+          "pr": 110,
+          "impact": "MINOR",
+          "note": "MOCEF exchange implementation; owner release decision pending."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE"
+      }
     }
   ]
 }

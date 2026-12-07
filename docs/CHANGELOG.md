@@ -1,3 +1,11 @@
+2026-12-07 — Version 2.9.0 (MOCEF Exchange Intelligence MINOR, PR #110)
+
+- MOCEF Markdown engine with strict parser, duplicate-key/size/depth/operation limits and schema/domain validation.
+- Template, selected, summary, changes-template and complete authorized exports with privacy defaults and segmented part files.
+- Import preview/conflict categories and safe session-only atomic apply; RIS mass import blocked without new BFF contracts.
+- MOCEF workspace with file/drop/paste import, before/after preview, explicit confirmation and responsive help.
+- “Hey, guck mal!” AI-generated infographic added as original PNG and optimized WebP; dashboard/career context are marked roadmap.
+
 2026-12-06 — Version 2.8.0 (Quality & Security Intelligence MINOR, PR #109) — OWNER-APPROVED
 
 - ATS language/action and ESM fix; 64 KB body and max. 5 AI formulations.

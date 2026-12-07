@@ -1,3 +1,12 @@
+2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE
+- Typ: MINOR-Kandidat 2.9.0 auf Basis 2.8.0 `994e588` + MOCEF-Architektur `8892a26`; Branch `feature/jm-mocef-exchange-intelligence-01`; Draft PR #110; kein Main-Merge/Tag/Deployment.
+- Umfang: MOCEF/1 Parser/Engine, strikte Duplicate-Key-/BOM-/CRLF-/Größen-/Tiefen-/Operationslimits, Domain-Validierung, Template-/Einzel-/Auswahl-/Gesamt-/Summary-Export, Import-Preview/Konflikte, Session-only atomarer Apply, MOCEF-UI und Hilfe.
+- Sicherheit/Privacy: keine KI-/Provider-Aufrufe beim Parsen/Preview; Import-Anweisungen werden nie ausgeführt; Kontakt/Notizen/Anschreiben/CV/History standardmäßig ausgeschlossen; RIS-Massenimport blockiert; keine neue Persistenz/Serverless-Function; bestehende Auth/Consent/RIS-Grenzen unverändert.
+- MOCEF-Schemas bleiben draft-for-review; Career Context nur Schema/Parser/Template; Dashboard/Career-Context nicht implementiert.
+- Referenzoriginale unverändert; Templates/Examples synchron; KI-generierte Infografik als Original-PNG und WebP (286 KB) hinterlegt, mit KI-Herkunft und Roadmap-Kennzeichnung.
+- Tests: MOCEF-Parser/Export/Preview/Apply/UI fokussiert PASS; Vollsuite/Build/API/TS/Preview/Unabhängige Review folgen.
+- Evidenz: `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md`, `docs/reports/assets/JM-MOCEF-EXCHANGE-01/`, `docs/architecture/career-intelligence/`.
+
 2026-12-07 · JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 — MOCEF ARCHITECTURE & CONTRACT
 - Typ: Architektur-/Vertragsentwurf auf isoliertem Branch `docs/jm-career-intelligence-architecture-01`; keine Produktimplementierung, keine Versionserhöhung, kein Main-Merge, kein Deployment.
 - Quellen: drei gelieferte Referenzdateien vollständig analysiert, byte-genau unter `docs/architecture/career-intelligence/reference/original/` erhalten; ApplicationV1, Repository-, CV-, RIS-, Auth-/Consent- und API-Verträge abgeglichen.
