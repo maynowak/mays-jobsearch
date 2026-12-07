@@ -48,7 +48,7 @@ den 403 ohne Annahme einer RIS-Regression.
 - RIS-Gegenstelle: `CONSENT_PILOT_ALLOWLIST` enthält die historische
   Owner-Identität und `23749802…`; die RIS-Seite ist konsistent.
 
-## 4. Vorbereitete Korrektur (nicht angewendet)
+## 4. Korrekturwert (angewendet)
 
 Neuer Wert für `RIS_TEST_USER_ALLOWLIST` (Production), **3 spezifische
 Einträge**, keine pauschale Freigabe:
