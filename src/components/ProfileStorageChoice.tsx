@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useLang } from '../i18n';
+import { openPrivacySection } from '../lib/privacyNavigation';
 
 export type ProfileStorageChoiceValue = 'session' | 'persistent';
 
@@ -94,6 +95,19 @@ export default function ProfileStorageChoice({
         </button>
       )}
       {enableError && <p className="field-error" role="alert">{enableError}</p>}
+      {!persistentAvailable && (
+        <p className="field-hint">
+          <a
+            href="/profil?tab=settings#privacy-search-profiles"
+            onClick={(event) => {
+              event.preventDefault();
+              openPrivacySection('privacy-search-profiles');
+            }}
+          >
+            {t('privacyCenter.openSearchProfiles')}
+          </a>
+        </p>
+      )}
       <p className="profile-storage-choice__may">{t('profileStorage.mayHint')}</p>
     </fieldset>
   );

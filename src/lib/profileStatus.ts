@@ -22,6 +22,8 @@ export type ProfileStatusState =
   | "unavailable"
   | "error";
 
+import type { PrivacySectionId } from "./privacyNavigation";
+
 export type ProfileStatusRowId =
   | "account"
   | "profile"
@@ -89,6 +91,8 @@ export interface ProfileStatusRow {
   retryable: boolean;
   /** Direkte Navigation zu den Einstellungen anbieten. */
   actionable: boolean;
+  /** Zielabschnitt der zentralen Datenschutzfläche, wenn actionable. */
+  privacySection?: PrivacySectionId;
 }
 
 export const PROFILE_STATUS_ROW_IDS: readonly ProfileStatusRowId[] = [
@@ -145,13 +149,18 @@ function consentStatusMissing(status: ProfileConsentStatus): boolean {
 function row(
   id: ProfileStatusRowId,
   state: ProfileStatusState,
-  options?: { retryable?: boolean; actionable?: boolean }
+  options?: {
+    retryable?: boolean;
+    actionable?: boolean;
+    privacySection?: PrivacySectionId;
+  }
 ): ProfileStatusRow {
   return {
     id,
     state,
     retryable: options?.retryable ?? false,
     actionable: options?.actionable ?? state === "consent-required",
+    ...(options?.privacySection ? { privacySection: options.privacySection } : {}),
   };
 }
 
@@ -203,6 +212,37 @@ function derivePrivacyRow(signals: ProfileStatusSignals): ProfileStatusRow {
   }
 
   if (!cvCheckMissing && !searchCheckMissing && !appCheckMissing) {
+    // Available scopes decide the summary: granted only when every active
+    // consent is GRANTED; a missing consent is actionable with a direct link.
+    const scopes: Array<{
+      status: ProfileConsentStatus;
+      section: PrivacySectionId;
+    }> = [];
+    if (cv.available) {
+      scopes.push({ status: cv.consent.status, section: "privacy-cv" });
+    }
+    if (search.available) {
+      scopes.push({
+        status: search.consent.status,
+        section: "privacy-search-profiles",
+      });
+    }
+    if (app.released && app.capabilityEnabled && app.allowed === true) {
+      scopes.push({
+        status: app.consent.status,
+        section: "privacy-application",
+      });
+    }
+    const missing = scopes.find((scope) => consentStatusMissing(scope.status));
+    if (missing) {
+      return row("privacy", "consent-required", {
+        actionable: true,
+        privacySection: missing.section,
+      });
+    }
+    if (scopes.length > 0 && scopes.every((scope) => consentStatusGranted(scope.status))) {
+      return row("privacy", "consent-granted");
+    }
     return row("privacy", "loaded");
   }
   // Noch keine Abfrage gestartet (z. B. erster Render vor dem Effekt).
@@ -222,7 +262,10 @@ function deriveCvsRow(signals: ProfileStatusSignals): ProfileStatusRow {
   if (cv.error) return row("cvs", "error", { retryable: true });
   if (consentStatusGranted(cv.consent.status)) return row("cvs", "consent-granted");
   if (consentStatusMissing(cv.consent.status)) {
-    return row("cvs", "consent-required", { actionable: true });
+    return row("cvs", "consent-required", {
+      actionable: true,
+      privacySection: "privacy-cv",
+    });
   }
   // Antwort ohne auswertbaren Status: NICHT als fehlende Einwilligung zeigen.
   if (cv.consent.checked) return row("cvs", "unavailable", { retryable: true });
@@ -252,7 +295,10 @@ function deriveApplicationsRow(signals: ProfileStatusSignals): ProfileStatusRow 
     return row("applications", "consent-granted");
   }
   if (consentStatusMissing(app.consent.status)) {
-    return row("applications", "consent-required", { actionable: true });
+    return row("applications", "consent-required", {
+      actionable: true,
+      privacySection: "privacy-application",
+    });
   }
   if (app.consent.error) return row("applications", "error", { retryable: true });
   if (app.consent.checked) {

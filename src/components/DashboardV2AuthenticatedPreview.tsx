@@ -12,6 +12,7 @@ import {
 import type { ReactNode } from 'react';
 import Button from './ui/Button';
 import { deriveStorageConsentOwner } from '../lib/storageConsent';
+import type { PrivacyConsentWiring } from '../lib/privacyConsentWiring';
 
 interface Props {
   cvSection?: ReactNode;
@@ -24,6 +25,7 @@ interface Props {
   // JM-PROFILE-LOADING-UX-01: Signale + Retry für die Statusübersicht.
   statusOverview?: ProfileStatusSignals;
   onRetryStatus?: (row: ProfileStatusRowId) => void;
+  privacyConsent?: PrivacyConsentWiring;
 }
 
 const DashboardV2AuthenticatedPreview = ({
@@ -36,6 +38,7 @@ const DashboardV2AuthenticatedPreview = ({
   searchProfileConsentStatus = null,
   statusOverview,
   onRetryStatus,
+  privacyConsent,
 }: Props) => {
   const auth = useAuth();
   const { t } = useLang();
@@ -105,6 +108,7 @@ const DashboardV2AuthenticatedPreview = ({
       searchProfileConsentStatus={searchProfileConsentStatus}
       statusOverview={statusOverview}
       onRetryStatus={onRetryStatus}
+      privacyConsent={privacyConsent}
     />
   );
 };
