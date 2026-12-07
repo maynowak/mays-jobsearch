@@ -43,6 +43,11 @@ export interface MocefPreviewItem {
   reasons: string[];
 }
 
+export interface MocefPreviewOptions {
+  /** Workflow mode may preview individual RIS operations; session apply remains blocked. */
+  allowRemoteWrite?: boolean;
+}
+
 export interface MocefPreview {
   document: MocefApplicationDocument;
   storageMode: "session" | "remote";
@@ -145,6 +150,7 @@ export async function previewMocefImport(
   document: MocefApplicationDocument,
   repository: ApplicationRepository,
   storageMode: "session" | "remote",
+  options: MocefPreviewOptions = {},
 ): Promise<MocefPreview> {
   if (document.kind !== "changes") {
     throw new MocefError("mocef_operation_unsupported", "Only changes documents can be imported");
@@ -160,7 +166,7 @@ export async function previewMocefImport(
       items.push(item(operation, "storage_conflict", ["Target storage does not match the active repository"]));
       continue;
     }
-    if (storageMode === "remote") {
+    if (storageMode === "remote" && options.allowRemoteWrite !== true) {
       items.push(item(operation, "blocked", ["RIS mass import is blocked; use an individual compatible Write through the existing BFF"]));
       continue;
     }

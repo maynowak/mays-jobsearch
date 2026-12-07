@@ -20,6 +20,7 @@ import {
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
 import { serializeApplicationDocument, nowIso } from "../lib/mocef/serializer";
 import MocefHelpDialog from "./MocefHelpDialog";
+import MocefWorkflowPanel from "./MocefWorkflowPanel";
 
 interface Props {
   repository: ApplicationRepository;
@@ -108,6 +109,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const [previewBusy, setPreviewBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [workflowOpen, setWorkflowOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const importTextRef = useRef("");
   const previewEpochRef = useRef(0);
@@ -132,9 +134,10 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
 
   useEffect(() => {
     // A repository, storage-mode or session/applications change invalidates any
-    // preview and confirmation that belongs to the previous state.
-    invalidatePreview();
-  }, [repository, storageMode, applications]);
+    // preview and confirmation that belongs to the previous state. An open
+    // workflow owns its queue state and must survive its own successful writes.
+    if (!workflowOpen) invalidatePreview();
+  }, [repository, storageMode, applications, workflowOpen]);
 
   useEffect(() => {
     importTextRef.current = importText;
@@ -208,7 +211,9 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
         setImportError(t("mocef.import.onlyChanges"));
         return;
       }
-      const result = await previewMocefImport(parsed.document as MocefApplicationDocument, repository, storageMode);
+      const result = await previewMocefImport(parsed.document as MocefApplicationDocument, repository, storageMode, {
+        allowRemoteWrite: true,
+      });
       if (epoch !== previewEpochRef.current || markdown !== importTextRef.current) return;
       setPreview(result);
     } catch (error) {
@@ -386,7 +391,19 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                     {t("mocef.import.confirm")}
                   </label>
                   <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
+                  <button type="button" className="btn-ghost" disabled={busy || previewBusy || preview.items.some((item) => item.status === "blocked")} onClick={() => setWorkflowOpen(true)}>
+                    {lang === "de" ? "Kontrollierten Workflow öffnen" : "Open controlled workflow"}
+                  </button>
                 </div>
+              )}
+              {preview && workflowOpen && (
+                <MocefWorkflowPanel
+                  preview={preview}
+                  repository={repository}
+                  storageMode={storageMode}
+                  onChanged={() => onChanged?.()}
+                  onClose={() => { setWorkflowOpen(false); setPreview(null); setConfirmed(false); }}
+                />
               )}
             </div>
           )}

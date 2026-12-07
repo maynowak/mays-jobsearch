@@ -19495,3 +19495,19 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 @media (prefers-reduced-motion: reduce) {
   .mocef-workspace *, .mocef-help-dialog * { transition: none !important; animation: none !important; }
 }
+
+.mocef-workflow { display: grid; gap: 12px; margin-top: 14px; padding: 14px; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface-form); }
+.mocef-workflow__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.mocef-workflow__head h4 { margin: 0 0 4px; }
+.mocef-workflow__head p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.mocef-workflow__modes { display: flex; flex-wrap: wrap; gap: 12px; }
+.mocef-workflow__modes label { display: flex; align-items: center; gap: 6px; }
+.mocef-workflow__progress { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+.mocef-workflow__current { display: grid; gap: 8px; }
+.mocef-workflow__ops { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mocef-workflow__ops li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.mocef-workflow__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .mocef-workflow { padding: 10px; }
+  .mocef-workflow__head { flex-direction: column; }
+}
