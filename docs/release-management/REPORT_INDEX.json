@@ -12706,14 +12706,14 @@
     {
       "path": "docs/reports/REL-2026-12-07-2.11.0-RELEASE-CANDIDATE.md",
       "bytes": 3576,
-      "contentHash": "03275635fa305210",
+      "contentHash": "6901f2ca75610e07",
       "title": "REL-2026-12-07-2.11.0 — Multi-Engine SEO (MINOR)",
       "category": "release",
       "classification": "auto",
       "status": "** `OWNER APPROVAL PENDING — RELEASE CANDIDATE`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "466f97f 2026-12-07",
+      "lastCommit": "a973b63 2026-12-07",
       "prs": [
         113,
         116
