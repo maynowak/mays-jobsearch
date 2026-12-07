@@ -275,6 +275,29 @@
         "report": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-07 · JM-MOCEF-2.9.0 — FINAL HARDENING & APPLICATION WORKFLOW ROADMAP"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-07-2.10.0",
+      "title": "May’s Job Matcher 2.10.0 Privacy Consent Center",
+      "date": "2026-12-07",
+      "baseVersion": "2.9.0",
+      "version": "2.10.0",
+      "impact": "MINOR",
+      "sourceCommit": "2089ed9181ecdd39fde977d823f961cfaaa12e25",
+      "prs": [
+        {
+          "pr": 112,
+          "impact": "MINOR",
+          "note": "Privacy Consent Center MINOR; owner-approved controlled release."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05 — CONTROLLED RELEASE 2.10.0"
+      },
+      "ownerDecision": "approved 2026-12-07",
+      "releaseApproval": "approved"
     }
   ]
 }

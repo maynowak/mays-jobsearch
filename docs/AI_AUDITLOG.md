@@ -9340,3 +9340,17 @@ Ergebnis:
   2.10.0 nur Vorschlag); PR-Test-Evidenz auf 2757 PASS aktualisiert
 - Kein Feature→main-Merge, kein Deployment, keine RIS/AWS/Terraform/Cognito/
   Allowlist-Änderung, keine Versionierung/Tag
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05 — CONTROLLED RELEASE 2.10.0
+- Owner genehmigt kontrollierten Merge und Release des Privacy Consent Centers
+  als 2.10.0 (MINOR, Basis 2.9.0, PR #112)
+- Version 2.10.0 in package.json und beiden package-lock-Versionsfeldern;
+  datierter Changelog-Eintrag; Release Notes 2.10.0; Release-Candidate-Report;
+  RELEASES.json-Datensatz rel-2026-12-07-2.10.0 (prepared, releaseApproval
+  approved)
+- MOCEF-Roadmap „sequenzieller Application Workflow“ von 2.10.0 auf 2.11.0
+  verschoben (keine MOCEF-Codeänderung)
+- Gates: 2757 PASS / 5 skipped, Build PASS, E2E 5/5, release:verify 5/5,
+  Required PR Checks PASS
+- Kein RIS/AWS/Terraform/Cognito/Allowlist-Eingriff, keine automatische
+  Consent-Änderung, kein Direct-Main-Push, kein Force-Push

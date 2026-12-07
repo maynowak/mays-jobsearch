@@ -3,16 +3,16 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1828,
-    "topLevelReports": 670,
+    "reportFilesTotal": 1829,
+    "topLevelReports": 671,
     "nestedReports": 2,
     "assets": 1156,
     "orphanedAssets": 870,
-    "bytes": 298875765
+    "bytes": 298880431
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 296,
+      "entries": 297,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
       "reportRefs": 337,
@@ -333,6 +333,7 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
@@ -430,7 +431,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 335,
+    "unreferencedCount": 336,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 757,
@@ -583,7 +584,7 @@
     ]
   },
   "linkCheck": {
-    "files": 790,
+    "files": 791,
     "links": 340,
     "localLinks": 213,
     "broken": [
@@ -7096,7 +7097,7 @@
     {
       "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "bytes": 8217,
-      "contentHash": "5ad65fc1fbcb8e89",
+      "contentHash": "87ef2c3417d37ea1",
       "title": "JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — Implementation & Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
@@ -7203,8 +7204,8 @@
     },
     {
       "path": "docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
-      "bytes": 6547,
-      "contentHash": "dc34a48662faaaaa",
+      "bytes": 6558,
+      "contentHash": "4e8e3898a724a18c",
       "title": "JM-PRIVACY-CONSENT-CENTER-02 — VISUAL ACCEPTANCE",
       "category": "ux",
       "classification": "auto",
@@ -12558,9 +12559,29 @@
       ]
     },
     {
+      "path": "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
+      "bytes": 4655,
+      "contentHash": "cf0ab2df7aecb22c",
+      "title": "REL-2026-12-07-2.10.0 — Privacy Consent Center (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER-APPROVED — CONTROLLED MERGE AND RELEASE`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        112
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "bytes": 2376,
-      "contentHash": "f854eedf89a5618b",
+      "contentHash": "7ec73732f78ca5a5",
       "title": "REL-2026-12-07-2.9.0 — MOCEF Exchange Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",

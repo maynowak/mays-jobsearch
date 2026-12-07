@@ -103,8 +103,8 @@ war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
   CSS-Schließung wurde task-bezogen korrigiert.
 - **Release impact:** **MINOR**; Changelog-Eintrag `#112` vorhanden;
   PR-Klassifikation **PASS**; Release approval **pending**.
-- **Readiness:** lokaler Dry-Run **PASS**; aktuell 2.9.0, Vorschlag **2.10.0**
-  ist nur ein Vorschlag, keine Versionierung/Tag.
+- **Readiness:** lokaler Dry-Run **PASS**; Version **2.10.0** vorbereitet
+  (Basis 2.9.0); Tag/Release erst nach Merge und Production-Gate.
 - **Checks (alle bestanden, Head `9bd38df1`):**
   - CodeQL Analysis: **pass** (Run 47804493482)
   - PR release classification: **pass** (Run 47804493541)
