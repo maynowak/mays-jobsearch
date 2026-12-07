@@ -45,6 +45,13 @@ const LEGACY_LEDGER_STATUSES = new Set([
 ]);
 
 const IMPACTS = ["NONE", "PATCH", "MINOR", "MAJOR", "UNCLASSIFIED"];
+// A candidate may be reused by a later release only when it is provably
+// unreleased: superseded status, no tag, no GitHub release and no production deploy.
+const isProvablyUnreleasedSuperseded = (record) =>
+  record?.status === "superseded-never-released" &&
+  record.tag == null &&
+  record.githubRelease == null &&
+  (!Array.isArray(record.productionDeployments) || record.productionDeployments.length === 0);
 const RANK = { NONE: 0, PATCH: 1, MINOR: 2, MAJOR: 3 };
 const RELEASE_ID_RE = /^[a-z0-9][a-z0-9-]{2,63}$/;
 // Historical ledger records predate the strict slug rule and use a numeric
@@ -262,6 +269,7 @@ function loadLedger(root) {
     for (const entry of record.prs) {
       if (!Number.isInteger(entry.pr) || entry.pr <= 0) throw new MalformedError(`${where}: invalid PR number ${JSON.stringify(entry.pr)}`);
       if (!IMPACTS.includes(entry.impact)) throw new MalformedError(`${where}: invalid PR impact ${JSON.stringify(entry.impact)}`);
+      if (isProvablyUnreleasedSuperseded(record)) continue;
       if (coveredPrs.has(entry.pr)) {
         throw new MalformedError(`${where}: PR #${entry.pr} already belongs to release ${coveredPrs.get(entry.pr)} (duplicate protection)`);
       }
@@ -512,6 +520,7 @@ function main() {
   // --- duplicate / concurrent / stale candidate protection ---
   if (!existing) {
     for (const entry of ledger.releases) {
+      if (isProvablyUnreleasedSuperseded(entry)) continue;
       for (const { pr } of opts.prs) {
         if (entry.prs.some((prior) => prior.pr === pr)) {
           findings.push(`PR #${pr} is already part of release ${entry.releaseId} — duplicate release protection`);
