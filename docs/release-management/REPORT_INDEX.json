@@ -8,11 +8,11 @@
     "nestedReports": 1,
     "assets": 1152,
     "orphanedAssets": 870,
-    "bytes": 295776797
+    "bytes": 295776892
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 291,
+      "entries": 292,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
       "reportRefs": 335,
@@ -78,7 +78,9 @@
         106,
         107,
         108,
-        109
+        109,
+        111,
+        112
       ]
     },
     "missingReports": [
@@ -430,7 +432,7 @@
     "unreferencedCount": 334,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 749,
+      "tokens": 751,
       "verified": true,
       "numericRunOrDeploymentIds": 41,
       "uuidFragments": 21,
@@ -577,7 +579,7 @@
   },
   "linkCheck": {
     "files": 756,
-    "links": 339,
+    "links": 340,
     "localLinks": 209,
     "broken": [
       {
@@ -7155,16 +7157,19 @@
     },
     {
       "path": "docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
-      "bytes": 5489,
-      "contentHash": "22943d65d022d271",
+      "bytes": 5584,
+      "contentHash": "9284715267aab27c",
       "title": "JM-PRIVACY-CONSENT-CENTER-02 — VISUAL ACCEPTANCE",
       "category": "ux",
       "classification": "auto",
       "status": "** `PRIVACY CONSENT CENTER — READY FOR OWNER ACCEPTANCE`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "5e4a1eb 2026-12-07",
-      "prs": [],
+      "lastCommit": "d30dd45 2026-12-07",
+      "prs": [
+        112,
+        111
+      ],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 9,
