@@ -5,7 +5,7 @@
 - MOCEF-Schemas bleiben draft-for-review; Career Context nur Schema/Parser/Template; Dashboard/Career-Context nicht implementiert.
 - Referenzoriginale unverändert; Templates/Examples synchron; KI-generierte Infografik als Original-PNG und WebP (286 KB) hinterlegt, mit KI-Herkunft und Roadmap-Kennzeichnung.
 - Review-Hardening: unabhängiger Read-only-Review fand P1 Create-Idempotenz; Fix bindet `documentId + operationId + SHA-256(canonical payload)`, ergänzt Preview-Domainvalidierung, Mehrfachoperations-Zustand, Invalidierungs-sicheren Rollback und Follow-up-Notiz-Privacy. Regressionstests PASS.
-- Tests: MOCEF-Parser/Export/Preview/Apply/UI fokussiert PASS; Vollsuite 2734 passed / 5 skipped; Build/API/TS/release:verify 5/5 PASS; beide Vercel-Previews READY und gegen den finalen Branch-Head geprüft; Help-Asset 200 mit 1672×941, Alt-Text, Vollbild und Roadmap-Hinweis.
+- Tests: MOCEF-Parser/Export/Preview/Apply/UI fokussiert PASS; Vollsuite 2734 passed / 5 skipped; Build/API/TS/release:verify 5/5 PASS; beide Vercel-Previews READY und gegen den finalen Deploy-Build (HEAD enthält nur Docs/Index) geprüft; Help-Asset 200 mit 1672×941, Alt-Text, Vollbild und Roadmap-Hinweis.
 - Evidenz: `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md`, `docs/reports/assets/JM-MOCEF-EXCHANGE-01/`, `docs/architecture/career-intelligence/`.
 
 2026-12-07 · JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 — MOCEF ARCHITECTURE & CONTRACT

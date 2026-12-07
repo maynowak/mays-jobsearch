@@ -50,7 +50,6 @@ The verified MOCEF architecture was adopted onto this branch. Four implementatio
 - Focused MOCEF parser/export/preview/apply tests: PASS (including payload-scoped idempotency, multi-operation preview/apply, atomic rollback/invalidation and privacy defaults).
 - UI help/workspace test: PASS.
 - Full suite after review hardening: 2734 passed, 5 skipped.
-- Full suite: final gate after review hardening; docs-only changes do not alter code.
 - Browser screenshots:
   - `docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-workspace.png`
   - `docs/reports/assets/JM-MOCEF-EXCHANGE-01/desktop-1440-help.png`
