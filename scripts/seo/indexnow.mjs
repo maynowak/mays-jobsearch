@@ -27,6 +27,26 @@ export function canonicalUrl(route) {
   return `${SITE_ORIGIN}${route}`;
 }
 
+/** Exact canonical production host, not a prefix/subdomain match. */
+export function isCanonicalProductionHost(value) {
+  let url;
+  try {
+    url = new URL(String(value));
+  } catch {
+    return false;
+  }
+  return (
+    url.protocol === "https:" &&
+    url.hostname === SITE_HOST &&
+    (url.port === "" || url.port === "443") &&
+    (url.pathname === "/" || url.pathname === "") &&
+    !url.search &&
+    !url.hash &&
+    !url.username &&
+    !url.password
+  );
+}
+
 export function isPublicIndexableUrl(value) {
   let url;
   try {
@@ -116,6 +136,7 @@ export function buildPayload(keyInfo, urls) {
 export async function runIndexNow({
   changedFiles = [],
   urls = [],
+  allPublic = false,
   submit = false,
   fetchImpl = globalThis.fetch,
   root = process.cwd(),
@@ -127,7 +148,8 @@ export async function runIndexNow({
     }
     return value;
   });
-  const all = [...new Set([...explicit, ...mapChangedFilesToUrls(changedFiles)])].sort();
+  const initial = allPublic ? PUBLIC_INDEXABLE_ROUTES.map(canonicalUrl) : [];
+  const all = [...new Set([...explicit, ...initial, ...mapChangedFilesToUrls(changedFiles)])].sort();
 
   if (all.length === 0) {
     log("IndexNow: no changed public indexable URLs; nothing to submit.");
@@ -151,7 +173,13 @@ export async function runIndexNow({
     body: JSON.stringify(payload),
   });
   const accepted = response.status === 200 || response.status === 202;
-  log(`IndexNow submission: HTTP ${response.status} (${accepted ? "accepted" : "failed"})`);
+  const statusLabel =
+    response.status === 200
+      ? "HTTP 200: accepted"
+      : response.status === 202
+        ? "HTTP 202: accepted for processing"
+        : `HTTP ${response.status}: failed`;
+  log(`IndexNow submission: ${statusLabel}`);
   for (const url of all) log(`- ${url}`);
   log("Indexing status: not verified; check Bing Webmaster / Search Console separately.");
   return { urls: all, submitted: true, status: response.status, accepted, payload };
@@ -163,6 +191,7 @@ export function parseArgs(argv) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") opts.help = true;
     else if (arg === "--submit") opts.submit = true;
+    else if (arg === "--all-public") opts.allPublic = true;
     else if (arg === "--json") opts.json = true;
     else if (arg === "--changed-file") {
       const file = argv[++i];
@@ -188,7 +217,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
     console.log(
-      "Usage: node scripts/seo/indexnow.mjs [--changed-file <path>] [--url <canonical-url>] [--submit] [--json]"
+      "Usage: node scripts/seo/indexnow.mjs [--changed-file <path>] [--url <canonical-url>] [--all-public] [--submit] [--json]"
     );
     return 0;
   }
@@ -196,6 +225,7 @@ async function main() {
     const result = await runIndexNow({
       changedFiles: opts.changedFiles,
       urls: opts.urls,
+      allPublic: opts.allPublic,
       submit: opts.submit,
     });
     if (opts.json) console.log(JSON.stringify(result, null, 2));

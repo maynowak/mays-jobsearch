@@ -1,0 +1,60 @@
+// @vitest-environment node
+import { describe, expect, it, vi } from "vitest";
+import { findPreviousProductionSha } from "../../scripts/seo/previous-production-sha.mjs";
+
+const apiBase = "https://api.github.com";
+const repository = "maynowak/mays-jobsearch";
+
+function mockFetch(deployments, statusesById) {
+  return vi.fn(async (url) => {
+    const value = String(url);
+    if (value === `${apiBase}/repos/${repository}/deployments?per_page=50`) {
+      return { status: 200, json: async () => deployments };
+    }
+    const match = value.match(/deployments\/(\d+)\/statuses/);
+    if (match) {
+      return { status: 200, json: async () => statusesById[match[1]] ?? [] };
+    }
+    return { status: 404, json: async () => ({}) };
+  });
+}
+
+describe("findPreviousProductionSha", () => {
+  it("returns the previous successful matcher production deployment, skipping previews and the current SHA", async () => {
+    const fetchImpl = mockFetch(
+      [
+        { id: 1, sha: "current", environment: "Production – mays-job-matcher" },
+        { id: 2, sha: "previous", environment: "Production – mays-job-matcher" },
+        { id: 3, sha: "preview", environment: "Preview – mays-job-matcher" },
+      ],
+      { 1: [{ state: "success" }], 2: [{ state: "success" }], 3: [{ state: "success" }] }
+    );
+    const sha = await findPreviousProductionSha({
+      token: "t",
+      repository,
+      currentSha: "current",
+      fetchImpl,
+    });
+    expect(sha).toBe("previous");
+  });
+
+  it("returns null when there is no earlier successful production deployment", async () => {
+    const fetchImpl = mockFetch(
+      [{ id: 1, sha: "current", environment: "Production – mays-job-matcher" }],
+      { 1: [{ state: "success" }] }
+    );
+    const sha = await findPreviousProductionSha({
+      token: "t",
+      repository,
+      currentSha: "current",
+      fetchImpl,
+    });
+    expect(sha).toBeNull();
+  });
+
+  it("fails closed when required inputs are missing", async () => {
+    await expect(
+      findPreviousProductionSha({ token: "", repository, currentSha: "x" })
+    ).rejects.toThrow(/required/);
+  });
+});

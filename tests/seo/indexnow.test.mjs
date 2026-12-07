@@ -6,6 +6,7 @@ import {
   SITE_ORIGIN,
   buildPayload,
   canonicalUrl,
+  isCanonicalProductionHost,
   isPublicIndexableUrl,
   loadIndexNowKey,
   mapChangedFilesToUrls,
@@ -13,6 +14,17 @@ import {
 } from "../../scripts/seo/indexnow.mjs";
 
 describe("IndexNow URL policy", () => {
+  it("validates the exact canonical production host", () => {
+    expect(isCanonicalProductionHost("https://www.mays-job-matcher.app/")).toBe(true);
+    expect(isCanonicalProductionHost("https://www.mays-job-matcher.app")).toBe(true);
+    expect(isCanonicalProductionHost("https://www.mays-job-matcher.app/datenschutz")).toBe(false);
+    expect(isCanonicalProductionHost("https://mays-job-matcher.vercel.app/")).toBe(false);
+    expect(isCanonicalProductionHost("https://preview-abc.vercel.app/")).toBe(false);
+    expect(isCanonicalProductionHost("http://www.mays-job-matcher.app/")).toBe(false);
+    expect(isCanonicalProductionHost("https://www.mays-job-matcher.app:8443/")).toBe(false);
+    expect(isCanonicalProductionHost("https://www.mays-job-matcher.app/?x=1")).toBe(false);
+  });
+
   it("accepts only canonical public indexable URLs", () => {
     for (const route of PUBLIC_INDEXABLE_ROUTES) {
       expect(isPublicIndexableUrl(canonicalUrl(route))).toBe(true);
@@ -92,7 +104,7 @@ describe("runIndexNow", () => {
     expect(result.urls).toEqual([canonicalUrl("/")]);
   });
 
-  it("submits only after --submit and reports acceptance separately from indexing", async () => {
+  it("submits only after --submit and reports 202 separately from indexing", async () => {
     const fetchImpl = vi.fn(async () => ({ status: 202 }));
     const log = vi.fn();
     const result = await runIndexNow({
@@ -108,7 +120,22 @@ describe("runIndexNow", () => {
     );
     expect(result.submitted).toBe(true);
     expect(result.accepted).toBe(true);
+    expect(log.mock.calls.join(" ")).toContain("HTTP 202: accepted for processing");
     expect(log.mock.calls.join(" ")).toContain("Indexing status: not verified");
+  });
+
+  it("reports HTTP 200 separately and supports the initial four public URLs", async () => {
+    const fetchImpl = vi.fn(async () => ({ status: 200 }));
+    const log = vi.fn();
+    const result = await runIndexNow({
+      allPublic: true,
+      submit: true,
+      fetchImpl,
+      log,
+      root: process.cwd(),
+    });
+    expect(result.urls).toEqual(PUBLIC_INDEXABLE_ROUTES.map(canonicalUrl).sort());
+    expect(log.mock.calls.join(" ")).toContain("HTTP 200: accepted");
   });
 
   it("rejects alternative hosts before any network call", async () => {

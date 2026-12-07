@@ -142,6 +142,8 @@ describe("technical SEO files", () => {
     expect(response.headers.get("content-type")).toContain("text/plain");
     expect(body).toContain(`Sitemap: ${HOME_URL}sitemap.xml`);
     expect(body).toContain("Disallow: /api/");
+    // Google guidance: noindex pages must remain crawlable so the directive
+    // can be seen. Private routes are protected by X-Robots-Tag, not robots.txt.
     for (const route of [
       "/profil",
       "/search",
@@ -154,7 +156,7 @@ describe("technical SEO files", () => {
       "/app.html",
       "/dev/",
     ]) {
-      expect(body).toContain(`Disallow: ${route}`);
+      expect(body).not.toContain(`Disallow: ${route}`);
     }
   });
 

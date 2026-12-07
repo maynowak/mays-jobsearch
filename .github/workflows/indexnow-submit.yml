@@ -1,9 +1,10 @@
 name: IndexNow submit
 
-# JM-SEO-MULTI-ENGINE-INDEXING-01 — prepared, gated integration.
-# Automatic submission only after a successful production deployment on the
-# canonical host and only when the repository variable INDEXNOW_ENABLED=true.
-# Previews and alternative Vercel hosts are excluded by the host gate.
+# JM-SEO-MULTI-ENGINE-INDEXING-02 — prepared, gated integration.
+# Automatic submission only after a successful production deployment of the
+# matcher project and only when INDEXNOW_ENABLED=true. The canonical host and
+# the deployed build SHA are validated against the live site; preview and
+# alternative Vercel hosts are never submitted.
 on:
   deployment_status:
   workflow_dispatch:
@@ -20,9 +21,10 @@ on:
 
 permissions:
   contents: read
+  deployments: read
 
 concurrency:
-  group: indexnow-${{ github.ref }}
+  group: indexnow-${{ github.event.deployment.sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -31,52 +33,93 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (vars.INDEXNOW_ENABLED == 'true' &&
        github.event.deployment_status.state == 'success' &&
-       github.event.deployment_status.environment_url != null &&
-       startsWith(github.event.deployment_status.environment_url, 'https://www.mays-job-matcher.app'))
+       (github.event.deployment.environment == 'Production – mays-job-matcher' ||
+        github.event.deployment.environment == 'Production - mays-job-matcher'))
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      DEPLOY_SHA: ${{ github.event.deployment.sha || github.sha }}
+      CANONICAL_URL: https://www.mays-job-matcher.app/
     steps:
       - name: Checkout deployment commit
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.deployment.sha || github.sha }}
-          fetch-depth: 2
+          fetch-depth: 0
+
+      - name: Restore submission cache
+        if: github.event_name != 'workflow_dispatch'
+        id: submitted
+        uses: actions/cache@v4
+        with:
+          path: .indexnow-submitted
+          key: indexnow-submitted-${{ env.DEPLOY_SHA }}
+
+      - name: Validate canonical production site and build SHA
+        if: github.event_name == 'workflow_dispatch' || steps.submitted.outputs.cache-hit != 'true'
+        run: node scripts/seo/validate-production.mjs --url "$CANONICAL_URL" --sha "$DEPLOY_SHA"
 
       - name: Determine changed public files
+        if: github.event_name == 'workflow_dispatch' || steps.submitted.outputs.cache-hit != 'true'
+        id: changed
         env:
-          DEPLOY_SHA: ${{ github.event.deployment.sha }}
           INPUT_CHANGED: ${{ inputs.changed_files }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           if [ -n "${INPUT_CHANGED:-}" ]; then
             printf '%s\n' "$INPUT_CHANGED" > changed.txt
-          elif [ -n "${DEPLOY_SHA:-}" ] && git rev-parse --verify "${DEPLOY_SHA}^" >/dev/null 2>&1; then
-            git diff --name-only "${DEPLOY_SHA}^" "${DEPLOY_SHA}" > changed.txt
+            echo "initial=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+              git diff --name-only HEAD^ HEAD > changed.txt
+            else
+              : > changed.txt
+            fi
+            echo "initial=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          PREVIOUS="$(node scripts/seo/previous-production-sha.mjs --current "$DEPLOY_SHA")"
+          if [ -n "$PREVIOUS" ] && git cat-file -e "${PREVIOUS}^{commit}" 2>/dev/null; then
+            git diff --name-only "$PREVIOUS" "$DEPLOY_SHA" > changed.txt
+            echo "initial=false" >> "$GITHUB_OUTPUT"
           else
-            git diff --name-only HEAD^ HEAD > changed.txt
+            : > changed.txt
+            echo "initial=true" >> "$GITHUB_OUTPUT"
           fi
           echo "Changed files:"
           cat changed.txt
 
-      - name: Verify canonical production host
-        run: |
-          set -euo pipefail
-          html="$(curl -fsS --max-time 30 https://www.mays-job-matcher.app/)"
-          grep -q 'rel="canonical" href="https://www.mays-job-matcher.app/"' <<<"$html"
-
       - name: Prepare or submit IndexNow
+        if: github.event_name == 'workflow_dispatch' || steps.submitted.outputs.cache-hit != 'true'
         env:
           ENABLED: ${{ vars.INDEXNOW_ENABLED }}
           SUBMIT_INPUT: ${{ inputs.submit }}
           EVENT_NAME: ${{ github.event_name }}
+          INITIAL: ${{ steps.changed.outputs.initial }}
         run: |
           set -euo pipefail
+          ARGS=(--changed-file changed.txt)
+          if [ "$INITIAL" = "true" ]; then
+            ARGS+=(--all-public)
+          fi
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             if [ "$SUBMIT_INPUT" = "true" ] && [ "$ENABLED" = "true" ]; then
-              node scripts/seo/indexnow.mjs --changed-file changed.txt --submit
-            else
-              node scripts/seo/indexnow.mjs --changed-file changed.txt
+              ARGS+=(--submit)
             fi
           else
-            node scripts/seo/indexnow.mjs --changed-file changed.txt --submit
+            ARGS+=(--submit)
           fi
+          node scripts/seo/indexnow.mjs "${ARGS[@]}"
+
+      - name: Mark deployment as submitted
+        if: >
+          success() &&
+          steps.submitted.outputs.cache-hit != 'true' &&
+          (github.event_name != 'workflow_dispatch' || inputs.submit == 'true')
+        run: |
+          mkdir -p .indexnow-submitted
+          date -u +%FT%TZ > .indexnow-submitted/stamp

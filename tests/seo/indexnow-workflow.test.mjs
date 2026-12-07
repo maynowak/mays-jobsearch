@@ -16,17 +16,31 @@ describe("IndexNow workflow policy", () => {
     expect(workflow).toContain("--submit");
   });
 
-  it("gates automatic submission on the canonical production host", () => {
-    expect(workflow).toContain("deployment_status.state == 'success'");
-    expect(workflow).toContain(
-      "startsWith(github.event.deployment_status.environment_url, 'https://www.mays-job-matcher.app')"
+  it("uses the actual production environment and exact canonical validation", () => {
+    expect(workflow).toContain("Production – mays-job-matcher");
+    expect(workflow).toContain("validate-production.mjs");
+    expect(workflow).toContain("--sha \"$DEPLOY_SHA\"");
+    expect(workflow).not.toContain(
+      "startsWith(github.event.deployment_status.environment_url"
     );
-    expect(workflow).not.toContain("mays-jobsearch.vercel.app");
-    expect(workflow).not.toContain("mays-job-matcher.vercel.app");
+    expect(workflow).toContain("deployments: read");
   });
 
-  it("keeps the workflow read-only and does not bypass controls", () => {
-    expect(workflow).toContain("contents: read");
+  it("diffs against the previous production deployment and handles the initial run", () => {
+    expect(workflow).toContain("previous-production-sha.mjs");
+    expect(workflow).toContain("--all-public");
+    expect(workflow).toContain("git diff --name-only \"$PREVIOUS\" \"$DEPLOY_SHA\"");
+  });
+
+  it("prevents duplicate submissions for the same deployment SHA", () => {
+    expect(workflow).toContain("actions/cache@v4");
+    expect(workflow).toContain("indexnow-submitted-${{ env.DEPLOY_SHA }}");
+    expect(workflow).toContain("cache-hit != 'true'");
+  });
+
+  it("never targets preview or alternative Vercel hosts", () => {
+    expect(workflow).not.toContain("mays-jobsearch.vercel.app");
+    expect(workflow).not.toContain("mays-job-matcher.vercel.app");
     expect(workflow).not.toContain("--admin");
     expect(workflow).not.toContain("force-push");
   });
