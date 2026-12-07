@@ -7997,7 +7997,7 @@
       "status": "** Bounded fixes implemented; independent review PASS (final delta; Model unverified in review session).",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "f39aaf0 2026-12-07",
+      "lastCommit": "3504f30 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -12453,7 +12453,7 @@
       "status": "** MINOR RELEASE CANDIDATE — Draft PR; no main merge, tag or deployment.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
-      "lastCommit": "f39aaf0 2026-12-07",
+      "lastCommit": "3504f30 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
