@@ -1,3 +1,11 @@
+2026-12-07 — Version 2.9.1 (MOCEF Checkbox Runtime Hotfix PATCH, PR #113)
+
+- Fix optional MOCEF export checkbox crash by capturing `event.currentTarget.checked` before the deferred `setSelection` update.
+- Preserve all initial privacy defaults; no automatic scope expansion or data transfer.
+- Add regression coverage for rapid toggles, selection preservation, repository rerender, empty state and synthetic remote mode.
+- Add safe read compatibility for historical release-ledger IDs/statuses while keeping new release IDs strict.
+- Add P1 backlog JM-APPLICATION-RESILIENCE-AND-RECOVERY-01; no general recovery implementation.
+
 2026-12-07 — Version 2.9.0 (MOCEF Exchange Intelligence MINOR, PR #111)
 
 - MOCEF Markdown engine with strict parser, duplicate-key/size/depth/operation limits and schema/domain validation.

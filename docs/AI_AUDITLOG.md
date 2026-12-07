@@ -1,3 +1,12 @@
+2026-12-07 · JM-MOCEF-UX-HOTFIX-01 — MOCEF CHECKBOX RUNTIME PATCH CANDIDATE
+- Typ: PATCH-Kandidat 2.9.1 auf Basis `fd34362`; Branch `feature/jm-mocef-ux-hotfix-01`; Draft PR #113; kein Merge/Tag/Deployment.
+- Root Cause: `event.currentTarget.checked` wurde in der funktionalen `setSelection`-Updater-Funktion gelesen; nach dem Event war `currentTarget` null. Fix: Wert synchron vor `setSelection` erfassen. Keine Design-/Default-/Scope-Änderung.
+- Privacy: alle fünf optionalen Exportfelder bleiben initial deaktiviert; keine automatische Erweiterung oder Datenübertragung; keine Provider-/KI-Aufrufe.
+- Tests/Evidence: Privacy-Regression, schnelle Mehrfachauswahl/-abwahl, Auswahl-Erhalt nach Rerender, Empty State, synthetischer Remote-Modus; Chromium/Firefox Desktop/Mobile ohne Runtime-Fehler, Overflow oder echte Navbar-Überlagerung.
+- Release-Tooling: historische Ledger-IDs mit sicheren Versionspunkten und historische Statuswerte read-compatible; neue IDs bleiben strikt; keine historischen Einträge umgeschrieben; Regressionstests.
+- Backlog: JM-APPLICATION-RESILIENCE-AND-RECOVERY-01 (P1), keine allgemeine Recovery-Implementierung. PR #112 bleibt unverändert.
+- Gates: fokussierte Privacy-/Workspace- und Release-Tooling-Tests PASS; finale Vollsuite 2748 passed / 5 skipped; Build/TS/API/release:verify 5/5 PASS; Chromium/Firefox Desktop/Mobile PASS. Offen: unabhängiger Review, PR-Checks/Previews, Owner-Release-Gate.
+
 2026-12-07 · JM-MOCEF-2.9.0 — FINAL HARDENING & APPLICATION WORKFLOW ROADMAP
 - Owner decision: 2.9.0 bleibt session-only MOCEF Exchange; alle Remote-Writes sind in 2.9.0 temporär blockiert. Autorizierter RIS-Export und Session-Import bleiben verfügbar. Der sequenzielle Application Workflow wird eigenständig 2.10.0; keine RIS-Batch-API, keine RIS-/AWS-/Terraform-/Cognito-Mutation, keine Abhängigkeit von der RIS-Upgrade-Pipeline.
 - A1: `runBatch` führt Schreibvorgänge in einem privaten Clone unter exklusiver Queue aus; öffentliche Reads/Writes warten, kein sichtbarer Teilzustand, kein Rollback über unabhängige Änderungen, Invalidierung wird vor Commit geprüft, vorherige Benutzerdaten werden nicht wiederhergestellt.

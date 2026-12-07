@@ -275,6 +275,27 @@
         "report": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-07 · JM-MOCEF-2.9.0 — FINAL HARDENING & APPLICATION WORKFLOW ROADMAP"
       }
+    },
+    {
+      "releaseId": "rel-2026-12-07-2-9-1",
+      "title": "MOCEF Checkbox Runtime Hotfix",
+      "date": "2026-12-07",
+      "baseVersion": "2.9.0",
+      "version": "2.9.1",
+      "impact": "PATCH",
+      "sourceCommit": "77fe64aa38f571c0b40a62271c22fb891d3844d1",
+      "prs": [
+        {
+          "pr": 113,
+          "impact": "PATCH",
+          "note": null
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 · JM-MOCEF-UX-HOTFIX-01 — MOCEF CHECKBOX RUNTIME PATCH CANDIDATE"
+      }
     }
   ]
 }
