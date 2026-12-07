@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1829,
-    "topLevelReports": 671,
+    "reportFilesTotal": 1830,
+    "topLevelReports": 672,
     "nestedReports": 2,
     "assets": 1156,
     "orphanedAssets": 870,
-    "bytes": 298880431
+    "bytes": 298886552
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 298,
+      "entries": 299,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
-      "reportRefs": 337,
+      "reportRefs": 338,
       "prs": [
         1,
         2,
@@ -528,6 +528,7 @@
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
@@ -584,7 +585,7 @@
     ]
   },
   "linkCheck": {
-    "files": 791,
+    "files": 793,
     "links": 340,
     "localLinks": 213,
     "broken": [
@@ -9526,6 +9527,26 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-11-25 · JM-SECURITY-CODEQL-REMEDIATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
+      "bytes": 6121,
+      "contentHash": "af5d084c75e915f9",
+      "title": "JM-SEO-MULTI-ENGINE-INDEXING-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `MULTI-ENGINE SEO — READY FOR CONTROLLED INDEXING`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "3409099 2026-12-07",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
