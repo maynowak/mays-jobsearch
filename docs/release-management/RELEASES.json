@@ -289,6 +289,11 @@
           "pr": 112,
           "impact": "MINOR",
           "note": "Privacy Consent Center MINOR; owner-approved controlled release."
+        },
+        {
+          "pr": 115,
+          "impact": "PATCH",
+          "note": "MOCEF roadmap text alignment; no MOCEF logic change."
         }
       ],
       "status": "prepared",

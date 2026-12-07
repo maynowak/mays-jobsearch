@@ -5,6 +5,7 @@
 - Direkte Navigation: Deep Links `/profil?tab=settings#privacy-…` sowie kontextuelle Links aus Übersicht, CV-Liste, Suchprofilen und Storage-Auswahl.
 - CV-Grant erst nach expliziter Art.-9-Checkbox; keine neuen Zwecke, Texte oder Gates; KI bleibt pro Aktion und ohne dauerhafte Einwilligung.
 - Tests: 2757 PASS / 5 skipped; Build PASS; E2E 320/390/768/1440 + Grant-Flow PASS. Kein RIS-/AWS-/Terraform-/Cognito-Eingriff, kein Production-Deployment.
+- PR #115 (PATCH): MOCEF-Roadmap-Texte nach dem 2.10.0-Release auf 2.11.0/2.12.0/2.13.0 ausgerichtet; keine MOCEF-Logikänderung.
 
 2026-12-07 — Version 2.9.0 (MOCEF Exchange Intelligence MINOR, PR #111)
 
