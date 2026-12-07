@@ -1,9 +1,9 @@
 2026-12-06 — Version 2.8.0 (Quality & Security Intelligence MINOR, PR #109)
 
 - ATS language/action and ESM fix; 64 KB body and max. 5 AI formulations.
-- Job-details 10-slug/128 KB; match 50-job/256 KB; provider catalogue timeout; explicit free-pricing fields; EdenAI production key separation.
+- Job-details 10-slug/128 KB; match 250-job/1 MB; provider catalogue timeout; explicit free-pricing fields; EdenAI production key separation.
 - Matching prompt injection guard, target-role/description evidence, JSON-skill normalization, score clamp and slug dedupe; synthetic quality dataset.
-- Consent-gated remote application writes; reads/export/delete preserved on withdrawal; no RIS contract change.
+- Consent-gated remote application writes are enforced in the BFF and client; reads/export/delete preserved on withdrawal; no RIS contract change.
 - Chromium multi-tab 21/21; Firefox PASS; WebKit host-blocked; no live AI/Cognito PASS claimed.
 
 2026-12-06 — Version 2.7.3 (Translation Resilience PATCH, PR #108) — DEPLOYED / PENDING PROVIDER ACCEPTANCE

@@ -141,7 +141,7 @@ Client-Fehlerhandling: `ApiError { message, status?, code? }`, Retries nur via `
 
 - `GET /api/alerts` (`{ count }` — nur Server-seitig; alte Doku nannte nur POST/DELETE).
 - `ai.model` und `ai.language` am ATS-Endpunkt (language additiv seit JM-UX-52A); ATS-Legacy-Body max. 64 KB, max. 5 KI-Formulierungen.
-- `/api/match` max. 50 Jobs und 256 KB; `/api/job-details` max. 10 Slugs und 128 KB.
+- `/api/match` max. 250 Jobs und 1 MB; `/api/job-details` max. 10 Slugs und 128 KB.
 - Session-Cookie (`Set-Cookie: mj-session`) auf `/api/match`, `/api/job-details` **und `/api/jobs`** (Anonyme Identität für Arbeitsagentur-Detail-Enrichment + Per-User-Quotas, seit JOB-SOURCES-01 auch Jobs).
 - `x-mj-attempt`-Request-Header (Modell-Fallback-Attempt-Propagierung) auf `/api/match`, `/api/profile`, `/api/cover-letter`.
 - Job-Quellen-Metadaten (`meta.sources`, `meta.sourceCounts`, `meta.sourceDetails`, **`meta.sourceReasons`**) in `/api/jobs` — `disabledSources`/`sourceReasons` werden seit JOB-SOURCES-01 in der JobSources-UI angezeigt (inkl. Cut-Rows für herausgefilterte Quellen).

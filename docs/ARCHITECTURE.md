@@ -52,7 +52,7 @@ Arbeitnow          Apify (Arbeitsagentur)
      Expand locally (no second request)
 ```
 
-The browser (`src/`) talks to Vercel Functions (`api/*.mjs`) on the same origin. Public search and documented AI endpoints remain anonymous; consent-gated RIS writes require a GRANTED application-storage consent. Recent QSI bounds: ATS 64 KB body / 5 formulations, job details 10 slugs / 128 KB, match 50 jobs / 256 KB, provider catalogue timeout 5 s, free pricing requires explicit zero price fields.
+The browser (`src/`) talks to Vercel Functions (`api/*.mjs`) on the same origin. Public search and documented AI endpoints remain anonymous; consent-gated RIS writes require a GRANTED application-storage consent. Recent QSI bounds: ATS 64 KB body / 5 formulations, job details 10 slugs / 128 KB, match 250 jobs / 1 MB, provider catalogue timeout 5 s, free pricing requires explicit zero price fields.
 
 ```
 Browser (src/ React app)

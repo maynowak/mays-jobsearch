@@ -9,9 +9,9 @@
 | Finding | Fix | Evidence |
 |---|---|---|
 | ATS ESM `require("./_lib/model.mjs")` could fail in the server runtime | Static ESM import; `getModelInfo` no longer uses CommonJS `require` | `api/ats-analysis.mjs`; ATS model/language tests |
-| ATS AI formulation fan-out was unbounded | Max 5 AI formulations per request; streamed body capped at 64 KB | `api/ats-analysis.mjs`; `ats-language.test.mjs` |
-| `/api/job-details` accepted arbitrary slug batches into one paid Apify batch | Max 10 detail slugs; streamed body capped at 128 KB; `detailEnrich` defense-in-depth cap | `api/job-details.mjs`, `api/_lib/detailEnrich.mjs`; tests |
-| `/api/match` accepted an unbounded job array | Max 50 jobs; streamed body capped at 256 KB | `api/match.mjs`; `match-cache.test.mjs` |
+| ATS AI formulation fan-out was unbounded | Max 5 AI formulations per request; streamed/object body capped at 64 KB | `api/ats-analysis.mjs`; `ats-language.test.mjs` |
+| `/api/job-details` accepted arbitrary slug batches into one paid Apify batch | Max 10 detail slugs; streamed/object body capped at 128 KB; `detailEnrich` defense-in-depth cap | `api/job-details.mjs`, `api/_lib/detailEnrich.mjs`; tests |
+| `/api/match` accepted an unbounded job array | Max 250 jobs; streamed/object body capped at 1 MB | `api/match.mjs`; `match-cache.test.mjs` |
 | Matching prompt lacked explicit untrusted-data containment | System/prompt now treat candidate/job text as untrusted data; job descriptions are bounded to 600 chars | `api/_lib/matching.mjs`; `qsi-matching-quality.test.mjs` |
 | Provider catalogue fetch could hang until function timeout | 5s `AbortSignal.timeout` mapped to `models_unavailable` | `openrouter.mjs`, `edenai.mjs` |
 | Missing price fields were treated as free | Prompt/completion (OpenRouter) and input/output (EdenAI) must be explicitly present and zero; optional request price must be zero if present | provider tests |

@@ -6,9 +6,9 @@
 | Scenario | Status | Evidence / remaining |
 |---|---|---|
 | C1 anonymous | PASS (local) | Guest search and session-only application/CV paths; no forced login |
-| C2 signed in, no storage consent | PARTIAL → write guard implemented | Remote reads remain possible for existing authorized data; POST/PATCH writes now require GRANTED; tests added |
+| C2 signed in, no storage consent | PARTIAL → server-side write guard implemented | Remote reads remain possible for existing authorized data; BFF POST/PATCH require GRANTED; tests added |
 | C3 signed in, valid consent | PARTIAL / PENDING | Existing grant/read tests; live grant/reload unavailable without authorized identity; historical RIS Art. 9/text proof issue remains external |
-| C4 refused/withdrawn | PARTIAL → write guard + error mapping | Writes blocked; GET/export/DELETE remain available; 403 consent code maps to `storage_consent_required` |
+| C4 refused/withdrawn | PARTIAL → server-side write guard + error mapping | Writes blocked by BFF; GET/export/DELETE remain available; 403 code maps to `storage_consent_required` |
 | C5 RIS unavailable | PASS (local/synthetic) | Fail-closed 503, session search preserved, no automatic paid retry |
 | Live Cognito/multi-tab | PENDING | Synthetic multi-tab 21/21 Chromium PASS; no real identity |
 

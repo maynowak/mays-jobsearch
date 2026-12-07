@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1143,
     "orphanedAssets": 870,
-    "bytes": 290841139
+    "bytes": 290841486
   },
   "reconciliation": {
     "auditlog": {
@@ -7951,8 +7951,8 @@
     },
     {
       "path": "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
-      "bytes": 1336,
-      "contentHash": "bbea184c26de90de",
+      "bytes": 1352,
+      "contentHash": "6ca86d28b99b22f1",
       "title": "JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE",
       "category": "privacy-ris",
       "classification": "auto",
@@ -7989,8 +7989,8 @@
     },
     {
       "path": "docs/reports/JM-QSI-SECURITY-API-01.md",
-      "bytes": 2896,
-      "contentHash": "87bc9f630fd862d9",
+      "bytes": 2916,
+      "contentHash": "66dd0bd727ca6dcd",
       "title": "JM-QSI-SECURITY-API-01 — API Security & Cost Bounds",
       "category": "security",
       "classification": "auto",
@@ -12425,8 +12425,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-      "bytes": 7473,
-      "contentHash": "393cbd4d593bc931",
+      "bytes": 7706,
+      "contentHash": "33558fa8ec095a88",
       "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
       "category": "release",
       "classification": "auto",
@@ -12445,8 +12445,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
-      "bytes": 2602,
-      "contentHash": "c15fcad4de02d920",
+      "bytes": 2680,
+      "contentHash": "b4778a129fdb8302",
       "title": "REL-2026-12-06-2.8.0 — Quality & Security Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",
