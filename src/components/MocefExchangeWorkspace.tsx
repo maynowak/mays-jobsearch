@@ -105,12 +105,23 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const [importError, setImportError] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [previewBusy, setPreviewBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const importTextRef = useRef("");
   const previewEpochRef = useRef(0);
+  const previewRunsRef = useRef(0);
   const helpButtonRef = useRef<HTMLButtonElement>(null);
+
+  const beginPreviewRun = () => {
+    previewRunsRef.current += 1;
+    setPreviewBusy(true);
+  };
+  const endPreviewRun = () => {
+    previewRunsRef.current = Math.max(0, previewRunsRef.current - 1);
+    if (previewRunsRef.current === 0) setPreviewBusy(false);
+  };
 
   const invalidatePreview = () => {
     previewEpochRef.current += 1;
@@ -189,7 +200,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     setImportError("");
     setPreview(null);
     setConfirmed(false);
-    setBusy(true);
+    beginPreviewRun();
     try {
       const parsed = parseMocefMarkdown(markdown);
       if (epoch !== previewEpochRef.current) return;
@@ -203,7 +214,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     } catch (error) {
       if (epoch === previewEpochRef.current) setImportError(error instanceof Error ? error.message : t("mocef.import.invalid"));
     } finally {
-      if (epoch === previewEpochRef.current) setBusy(false);
+      endPreviewRun();
     }
   };
 
@@ -333,6 +344,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
 
           {tab === "import" && (
             <div id="mocef-panel-import" role="tabpanel" aria-labelledby="mocef-tab-import" className="mocef-import">
+              {storageMode === "remote" && <p className="mocef-warning" role="status">{t("mocef.import.risBlocked")}</p>}
               <div className="mocef-drop" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
                 <p>{t("mocef.import.drop")}</p>
                 <input ref={fileRef} type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
@@ -347,8 +359,8 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                   invalidatePreview();
                 }} rows={8} spellCheck={false} />
               </label>
-              <button type="button" className="letter-btn" disabled={busy || !importText.trim()} onClick={() => void parseAndPreview(importText)}>{t("mocef.import.preview")}</button>
-              {busy && <p role="status">{t("mocef.loading")}</p>}
+              <button type="button" className="letter-btn" disabled={busy || previewBusy || !importText.trim()} onClick={() => void parseAndPreview(importText)}>{t("mocef.import.preview")}</button>
+              {(busy || previewBusy) && <p role="status">{t("mocef.loading")}</p>}
               {importError && <p className="mocef-error" role="alert">{importError}</p>}
               {preview && (
                 <div className="mocef-preview">
@@ -370,7 +382,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                     <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.currentTarget.checked)} />
                     {t("mocef.import.confirm")}
                   </label>
-                  <button type="button" className="letter-btn" disabled={!preview.canApply || busy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
+                  <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
                 </div>
               )}
             </div>
