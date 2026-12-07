@@ -1,0 +1,169 @@
+import type { ApplicationRepository } from "../applications/repositoryTypes";
+import type { SessionApplicationV1 } from "../applications/sessionApplications";
+import { MOCEF_APPLICATION_FORMAT, MOCEF_MAX_BYTES, MOCEF_MAX_SNAPSHOT, MOCEF_SCHEMA_VERSION, MocefError, type MocefApplicationDocument, type MocefExportScope, type MocefSnapshot, type MocefStorage } from "./types";
+import { documentId, nowIso, serializeApplicationDocument } from "./serializer";
+
+export interface MocefExportSelection {
+  includeContact?: boolean;
+  includeNotes?: boolean;
+  includeCoverLetters?: boolean;
+  includeHistory?: boolean;
+  includeDocuments?: boolean;
+  includeCvReference?: boolean;
+  summaryOnly?: boolean;
+}
+
+export interface MocefExportedFile {
+  fileName: string;
+  markdown: string;
+  document: MocefApplicationDocument;
+  part: number;
+  totalParts: number;
+}
+
+function cleanObject<T extends Record<string, unknown>>(value: T): T {
+  for (const key of Object.keys(value)) {
+    if (value[key] === undefined) delete value[key];
+  }
+  return value;
+}
+
+export function toMocefSnapshot(application: SessionApplicationV1, selection: MocefExportSelection = {}): MocefSnapshot {
+  const documents = application.documents;
+  const includeDocuments = selection.includeDocuments === true;
+  const includeCoverLetters = selection.includeCoverLetters === true;
+  const includeHistory = selection.includeHistory === true;
+  const includeCv = selection.includeCvReference === true;
+  const snapshot: MocefSnapshot = cleanObject({
+    applicationId: application.localId,
+    version: application.version,
+    job: application.job,
+    status: application.status,
+    applicationDate: application.applicationDate,
+    applicationChannel: application.applicationChannel,
+    ...(includeDocuments
+      ? {
+          documents: cleanObject({
+            coverLetterDraft: includeCoverLetters ? documents.coverLetterDraft : undefined,
+            coverLetterVersions: includeCoverLetters ? documents.coverLetterVersions : undefined,
+            cvReference: includeCv ? documents.cvReference : undefined,
+            documentStatus: documents.documentStatus,
+          }),
+        }
+      : {}),
+    contact: selection.includeContact === true ? application.contact : undefined,
+    notes: selection.includeNotes === true ? application.notes : undefined,
+    salary: application.salary,
+    followUp: application.followUp,
+    ...(includeHistory ? { statusHistory: application.statusHistory, history: application.history } : {}),
+    createdAt: application.createdAt,
+    updatedAt: application.updatedAt,
+  });
+  return snapshot;
+}
+
+export async function collectAllApplications(repository: ApplicationRepository, signal?: AbortSignal): Promise<SessionApplicationV1[]> {
+  const all: SessionApplicationV1[] = [];
+  const seenCursors = new Set<string>();
+  let cursor: string | null = null;
+  do {
+    const page = await repository.list({ cursor: cursor ?? undefined, limit: 100, signal });
+    all.push(...page.items);
+    cursor = page.nextCursor;
+    if (cursor && seenCursors.has(cursor)) throw new MocefError("mocef_pagination_loop", "Repository pagination loop detected");
+    if (cursor) seenCursors.add(cursor);
+    if (all.length > 10000) throw new MocefError("mocef_too_large", "Application set exceeds the safe export limit");
+  } while (cursor);
+  return all;
+}
+
+function portfolioDocument(
+  applications: SessionApplicationV1[],
+  storage: MocefStorage,
+  scope: MocefExportScope,
+  selection: MocefExportSelection,
+  part: number,
+  totalParts: number,
+): MocefApplicationDocument {
+  return {
+    format: MOCEF_APPLICATION_FORMAT,
+    schemaVersion: MOCEF_SCHEMA_VERSION,
+    kind: "portfolio",
+    documentId: documentId(`mocef-${storage}-${part}`),
+    generatedAt: nowIso(),
+    language: "de",
+    producer: { kind: "jobsearch", name: "mays-job-matcher" },
+    exportScope: scope,
+    snapshot: applications.map((application) => toMocefSnapshot(application, selection)),
+    operations: [],
+    extensions: totalParts > 1
+      ? { "mays.partition": { part, totalParts, storage } }
+      : {},
+  };
+}
+
+export function buildPortfolioFiles(
+  applications: SessionApplicationV1[],
+  storage: MocefStorage,
+  scope: MocefExportScope,
+  selection: MocefExportSelection = {},
+): MocefExportedFile[] {
+  if (applications.length === 0) {
+    const empty = portfolioDocument([], storage, scope, selection, 1, 1);
+    return [{ fileName: `mocef-${storage}-empty.md`, markdown: serializeApplicationDocument(empty), document: empty, part: 1, totalParts: 1 }];
+  }
+  const chunks: SessionApplicationV1[][] = [];
+  let current: SessionApplicationV1[] = [];
+  for (const application of applications) {
+    const candidate = [...current, application];
+    const tentative = portfolioDocument(candidate, storage, scope, selection, 1, 1);
+    if (candidate.length <= MOCEF_MAX_SNAPSHOT && new TextEncoder().encode(JSON.stringify(tentative)).length < MOCEF_MAX_BYTES - 8192) {
+      current = candidate;
+    } else {
+      if (!current.length) throw new MocefError("mocef_too_large", "A single application exceeds the MOCEF export budget");
+      chunks.push(current);
+      current = [application];
+    }
+  }
+  if (current.length) chunks.push(current);
+  return chunks.map((chunk, index) => {
+    const document = portfolioDocument(chunk, storage, scope, selection, index + 1, chunks.length);
+    const part = index + 1;
+    return { fileName: `mocef-${storage}-${part}-of-${chunks.length}.md`, markdown: serializeApplicationDocument(document), document, part, totalParts: chunks.length };
+  });
+}
+
+export function buildTemplate(lang: "de" | "en" = "de"): MocefExportedFile {
+  const document: MocefApplicationDocument = {
+    format: MOCEF_APPLICATION_FORMAT,
+    schemaVersion: MOCEF_SCHEMA_VERSION,
+    kind: "template",
+    documentId: documentId("mocef-template"),
+    generatedAt: nowIso(),
+    language: lang,
+    producer: { kind: "jobsearch", name: "mays-job-matcher" },
+    exportScope: "template",
+    snapshot: [],
+    operations: [],
+    extensions: {},
+  };
+  return { fileName: "mocef-ai-template.md", markdown: serializeApplicationDocument(document, "MOCEF — KI-Vorlage"), document, part: 1, totalParts: 1 };
+}
+
+export function buildChangesTemplate(applications: SessionApplicationV1[], storage: MocefStorage): MocefExportedFile {
+  const targets = applications.map((application) => ({ storage, id: application.localId, version: application.version }));
+  const document: MocefApplicationDocument = {
+    format: MOCEF_APPLICATION_FORMAT,
+    schemaVersion: MOCEF_SCHEMA_VERSION,
+    kind: "template",
+    documentId: documentId("mocef-changes-template"),
+    generatedAt: nowIso(),
+    language: "de",
+    producer: { kind: "jobsearch", name: "mays-job-matcher" },
+    exportScope: "template",
+    snapshot: [],
+    operations: [],
+    extensions: { "mays.targets": targets },
+  };
+  return { fileName: "mocef-changes-template.md", markdown: serializeApplicationDocument(document, "MOCEF — Changes-Vorlage"), document, part: 1, totalParts: 1 };
+}

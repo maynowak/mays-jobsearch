@@ -47,6 +47,10 @@ Every evolved template contains a short instruction block. The canonical instruc
 
 Before generating, the AI MUST ask the user which fields may be exported if the request is not a create/template. Default excludes contact details, CV text, tokens and third-party data. The user chooses `selected_fields` or `full_authorized`; no silent full export.
 
+## Product illustration
+
+The visual guide for this collaboration model is stored at `public/images/mocef/mocef-career-intelligence-overview.webp` (original: `docs/assets/mocef/mocef-career-intelligence-overview.png`). It is AI-generated product illustration, not evidence of implemented dashboard/career-context functionality; those areas are labelled as roadmap.
+
 ## Human review gate
 
 The UI/importer (future) MUST show a preview, schema validation, operation count, target/version conflicts, redaction summary and explicit confirmation. The AI's output is never automatically applied.

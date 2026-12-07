@@ -1,0 +1,318 @@
+import type { ApplicationRepository } from "../applications/repositoryTypes";
+import type {
+  ApplicationJobReferenceV1,
+  ApplicationStatus,
+  CoverLetterVersionV1,
+} from "../applications/contractTypes";
+import type { SessionApplicationV1, SessionApplicationUpdateChanges } from "../applications/sessionApplications";
+import { ApplicationRepositoryError } from "../applications/repositoryTypes";
+import { canTransitionApplicationStatus } from "../applications/applicationDomain";
+import { isValidCalendarDate } from "../applications/followUp";
+import { collectAllApplications } from "./export";
+import { canonicalDocument, nowIso, sha256Hex } from "./serializer";
+import { MocefError, type MocefApplicationDocument, type MocefOperation, type MocefTarget } from "./types";
+
+export type MocefPreviewStatus =
+  | "new"
+  | "update"
+  | "unchanged"
+  | "duplicate"
+  | "version_conflict"
+  | "unknown_target"
+  | "storage_conflict"
+  | "unsupported"
+  | "needs_confirmation"
+  | "blocked";
+
+export interface MocefPreviewItem {
+  operationId: string;
+  op: MocefOperation["op"];
+  status: MocefPreviewStatus;
+  targetId: string | null;
+  title: string;
+  before?: SessionApplicationV1;
+  after?: Partial<SessionApplicationV1>;
+  reasons: string[];
+}
+
+export interface MocefPreview {
+  document: MocefApplicationDocument;
+  storageMode: "session" | "remote";
+  items: MocefPreviewItem[];
+  fingerprint: string;
+  canApply: boolean;
+  warnings: string[];
+}
+
+function targetFor(operation: MocefOperation): MocefTarget | null {
+  return "target" in operation ? operation.target : null;
+}
+
+function findApplication(applications: SessionApplicationV1[], target: MocefTarget): SessionApplicationV1 | null {
+  return applications.find((application) => application.localId === target.id) ?? null;
+}
+
+function storageMatches(mode: "session" | "remote", target: MocefTarget): boolean {
+  return (mode === "session" && target.storage === "session") || (mode === "remote" && target.storage === "ris");
+}
+
+function updateChanges(operation: Extract<MocefOperation, { op: "update" }>): SessionApplicationUpdateChanges {
+  const changes = operation.changes;
+  const output: SessionApplicationUpdateChanges = {};
+  if (changes.documents) {
+    if (changes.documents.coverLetterVersions) {
+      throw new MocefError("mocef_operation_unsupported", "Update cannot replace cover-letter versions; use add_cover_letter_version");
+    }
+    if (changes.documents.coverLetterDraft !== undefined) output.coverLetterDraft = changes.documents.coverLetterDraft;
+    if (changes.documents.documentStatus !== undefined) output.documentStatus = changes.documents.documentStatus;
+    if (changes.documents.cvReference !== undefined) output.cvReference = changes.documents.cvReference;
+  }
+  if (changes.applicationDate !== undefined) output.applicationDate = changes.applicationDate;
+  if (changes.applicationChannel !== undefined) output.applicationChannel = changes.applicationChannel;
+  if (changes.contact !== undefined) output.contact = changes.contact;
+  if (changes.notes !== undefined) output.notes = changes.notes;
+  if (changes.salary !== undefined) output.salary = changes.salary;
+  if (changes.followUp !== undefined) output.followUp = changes.followUp;
+  return output;
+}
+
+function operationTitle(operation: MocefOperation): string {
+  if (operation.op === "create") return operation.input.job.title;
+  return operation.target.id;
+}
+
+function createAfter(operation: Extract<MocefOperation, { op: "create" }>): Partial<SessionApplicationV1> {
+  return {
+    job: operation.input.job,
+    applicationDate: operation.input.applicationDate,
+    applicationChannel: operation.input.applicationChannel,
+    contact: operation.input.contact,
+    notes: operation.input.notes,
+    salary: operation.input.salary,
+    followUp: operation.input.followUp,
+    status: "draft",
+  } as Partial<SessionApplicationV1>;
+}
+
+function appendAfter(application: SessionApplicationV1, operation: Extract<MocefOperation, { op: "append_history" }>): Partial<SessionApplicationV1> {
+  return {
+    history: [...application.history, operation.event as SessionApplicationV1["history"][number]],
+    version: application.version + 1,
+  };
+}
+
+function item(
+  operation: MocefOperation,
+  status: MocefPreviewStatus,
+  reasons: string[] = [],
+  before?: SessionApplicationV1,
+  after?: Partial<SessionApplicationV1>,
+): MocefPreviewItem {
+  return {
+    operationId: operation.operationId,
+    op: operation.op,
+    status,
+    targetId: targetFor(operation)?.id ?? null,
+    title: operationTitle(operation),
+    ...(before ? { before } : {}),
+    ...(after ? { after } : {}),
+    reasons,
+  };
+}
+
+export async function previewMocefImport(
+  document: MocefApplicationDocument,
+  repository: ApplicationRepository,
+  storageMode: "session" | "remote",
+): Promise<MocefPreview> {
+  if (document.kind !== "changes") {
+    throw new MocefError("mocef_operation_unsupported", "Only changes documents can be imported");
+  }
+  const applications = await collectAllApplications(repository);
+  const items: MocefPreviewItem[] = [];
+  const warnings: string[] = [];
+  const pendingCreateJobs = new Set<string>();
+  for (const operation of document.operations) {
+    const target = targetFor(operation);
+    if (target && !storageMatches(storageMode, target)) {
+      items.push(item(operation, "storage_conflict", ["Target storage does not match the active repository"]));
+      continue;
+    }
+    if (storageMode === "remote") {
+      items.push(item(operation, "blocked", ["RIS mass import is blocked; use an individual compatible Write through the existing BFF"]));
+      continue;
+    }
+    if (operation.op === "create") {
+      const job = operation.input.job as ApplicationJobReferenceV1;
+      const duplicate = applications.some((application) => application.job.jobId === job.jobId) || pendingCreateJobs.has(job.jobId);
+      if (duplicate) {
+        items.push(item(operation, "duplicate", ["An application for this job already exists"]));
+      } else {
+        pendingCreateJobs.add(job.jobId);
+        const reasons: string[] = [];
+        if (operation.input.documents?.coverLetterVersions && operation.input.documents.coverLetterVersions.length > 1) {
+          items.push(item(operation, "unsupported", ["A create cannot accept multiple cover-letter versions"]));
+          continue;
+        }
+        if (operation.planning?.applicationDeadline) warnings.push("Application deadline is planning-only and will not be persisted.");
+        items.push(item(operation, "new", reasons, undefined, createAfter(operation)));
+      }
+      continue;
+    }
+    const application = findApplication(applications, target as MocefTarget);
+    if (!application) {
+      items.push(item(operation, "unknown_target", ["Target application was not found"]));
+      continue;
+    }
+    if (operation.expectedVersion !== application.version) {
+      items.push(item(operation, "version_conflict", [`Expected version ${operation.expectedVersion}, current ${application.version}`], application));
+      continue;
+    }
+    if (operation.op === "update") {
+      try {
+        const changes = updateChanges(operation);
+        if (Object.keys(changes).length === 0) items.push(item(operation, "unchanged", [], application));
+        else items.push(item(operation, "update", [], application, { ...application, ...changes } as unknown as Partial<SessionApplicationV1>));
+      } catch (error) {
+        items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Unsupported update"], application));
+      }
+      continue;
+    }
+    if (operation.op === "transition_status") {
+      if (!canTransitionApplicationStatus(application.status, operation.to as ApplicationStatus)) {
+        items.push(item(operation, "unsupported", [`Invalid status transition ${application.status} -> ${operation.to}`], application));
+      } else if (application.status === "draft" && operation.to === "submitted") {
+        items.push(item(operation, "needs_confirmation", ["Submission requires explicit user confirmation"], application, { ...application, status: "submitted" }));
+      } else {
+        items.push(item(operation, "update", [], application, { ...application, status: operation.to }));
+      }
+      continue;
+    }
+    if (operation.op === "append_history") {
+      if (application.status === "draft") items.push(item(operation, "unsupported", ["History cannot be added to a draft"], application));
+      else items.push(item(operation, "update", [], application, appendAfter(application, operation)));
+      continue;
+    }
+    if (operation.op === "set_follow_up") {
+      if (operation.followUp !== null && (!isValidCalendarDate(operation.followUp.dueOn) || !["open", "completed"].includes(operation.followUp.status))) {
+        items.push(item(operation, "unsupported", ["Invalid follow-up"], application));
+      } else {
+        items.push(item(operation, "update", [], application, { ...application, followUp: operation.followUp ?? undefined }));
+      }
+      continue;
+    }
+    if (operation.op === "add_cover_letter_version") {
+      if (operation.version.jobId !== application.job.jobId) {
+        items.push(item(operation, "unsupported", ["Cover-letter version belongs to another job"], application));
+      } else {
+        items.push(item(operation, "update", [], application, {
+          ...application,
+          documents: {
+            ...application.documents,
+            coverLetterVersions: [...application.documents.coverLetterVersions, operation.version],
+          },
+        }));
+      }
+    }
+  }
+  const fingerprint = await sha256Hex(canonicalDocument({
+    document,
+    storageMode,
+    versions: applications.map((application) => [application.localId, application.version, application.updatedAt]),
+  } as never));
+  const blockingStatuses = new Set<MocefPreviewStatus>([
+    "duplicate", "version_conflict", "unknown_target", "storage_conflict", "unsupported", "blocked",
+  ]);
+  const canApply = storageMode === "session" && typeof repository.runBatch === "function" && !items.some((entry) => blockingStatuses.has(entry.status));
+  return { document, storageMode, items, fingerprint, canApply, warnings };
+}
+
+async function applyOperation(
+  repository: ApplicationRepository,
+  operation: MocefOperation,
+  userConfirmed: boolean,
+): Promise<void> {
+  if (operation.op === "create") {
+    const input = operation.input;
+    const created = await repository.create({
+      job: input.job,
+      coverLetter: input.documents?.coverLetterDraft ?? "",
+      cvReference: input.documents?.cvReference,
+      coverLetterVersion: input.documents?.coverLetterVersions?.[0] as CoverLetterVersionV1 | undefined,
+      idempotencyKey: `mocef:${operation.operationId}`,
+    });
+    const changes: SessionApplicationUpdateChanges = {};
+    if (input.applicationDate !== undefined) changes.applicationDate = input.applicationDate;
+    if (input.applicationChannel !== undefined) changes.applicationChannel = input.applicationChannel;
+    if (input.contact !== undefined) changes.contact = input.contact;
+    if (input.notes !== undefined) changes.notes = input.notes;
+    if (input.salary !== undefined) changes.salary = input.salary;
+    if (input.followUp !== undefined) changes.followUp = input.followUp;
+    if (input.documents?.documentStatus !== undefined) changes.documentStatus = input.documents.documentStatus;
+    if (Object.keys(changes).length) {
+      await repository.update(created.localId, { expectedVersion: created.version, changes });
+    }
+    return;
+  }
+  const target = operation.target;
+  if (target.storage !== "session") throw new MocefError("mocef_storage_conflict", "Session apply only accepts session targets");
+  if (operation.op === "update") {
+    await repository.update(target.id, { expectedVersion: operation.expectedVersion, changes: updateChanges(operation) });
+    return;
+  }
+  if (operation.op === "transition_status") {
+    await repository.transitionStatus(target.id, {
+      expectedVersion: operation.expectedVersion,
+      to: operation.to,
+      at: operation.at ?? nowIso(),
+      ...(operation.note ? { note: operation.note } : {}),
+      // A flag inside an imported file is never user confirmation.
+      ...(userConfirmed ? { confirmed: true } : {}),
+    });
+    return;
+  }
+  if (operation.op === "append_history") {
+    await repository.addHistory(target.id, { ...operation.event, expectedVersion: operation.expectedVersion });
+    return;
+  }
+  if (operation.op === "set_follow_up") {
+    await repository.update(target.id, { expectedVersion: operation.expectedVersion, changes: { followUp: operation.followUp } });
+    return;
+  }
+  if (operation.op === "add_cover_letter_version") {
+    await repository.addCoverLetterVersion(target.id, { expectedVersion: operation.expectedVersion, version: operation.version });
+    return;
+  }
+  throw new MocefError("mocef_operation_unsupported", "Unsupported MOCEF operation");
+}
+
+export async function applyMocefImport(
+  document: MocefApplicationDocument,
+  repository: ApplicationRepository,
+  storageMode: "session" | "remote",
+  expectedFingerprint: string,
+  userConfirmed: boolean,
+): Promise<MocefPreviewItem[]> {
+  if (storageMode !== "session") throw new MocefError("mocef_ris_import_blocked", "RIS mass import is blocked");
+  if (!repository.runBatch) throw new MocefError("mocef_unsupported_repository", "This repository has no atomic batch boundary");
+  const preview = await previewMocefImport(document, repository, storageMode);
+  if (preview.fingerprint !== expectedFingerprint) throw new MocefError("mocef_preview_stale", "Preview is stale; reload the applications and preview again");
+  if (!preview.canApply) throw new MocefError("mocef_conflict", "Import has blocking preview items");
+  if (!userConfirmed && preview.items.some((item) => item.status === "needs_confirmation")) {
+    throw new MocefError("mocef_confirmation_required", "Submission requires explicit user confirmation");
+  }
+  await repository.runBatch(async (active) => {
+    for (const operation of document.operations) {
+      const item = preview.items.find((entry) => entry.operationId === operation.operationId);
+      if (item?.status === "unchanged") continue;
+      await applyOperation(active, operation, userConfirmed);
+    }
+  });
+  return preview.items;
+}
+
+export function isBlockingPreview(item: MocefPreviewItem): boolean {
+  return !["new", "update", "unchanged", "needs_confirmation"].includes(item.status);
+}
+
+export { ApplicationRepositoryError };

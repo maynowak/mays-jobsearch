@@ -1,0 +1,74 @@
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { useLang } from "../i18n";
+
+interface Props {
+  onClose: () => void;
+}
+
+export default function MocefHelpDialog({ onClose }: Props) {
+  const { t } = useLang();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const fullscreen = () => {
+    const image = imageRef.current;
+    if (image && typeof image.requestFullscreen === "function") {
+      void image.requestFullscreen().catch(() => undefined);
+    }
+  };
+
+  const dialog = (
+    <div className="mocef-help-backdrop" role="presentation" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) onClose();
+    }}>
+      <section className="mocef-help-dialog" role="dialog" aria-modal="true" aria-labelledby="mocef-help-title">
+        <header className="mocef-help-dialog__head">
+          <div>
+            <h3 id="mocef-help-title">{t("mocef.help.title")}</h3>
+            <p>{t("mocef.help.intro")}</p>
+          </div>
+          <button ref={closeRef} type="button" className="mocef-help-dialog__close" onClick={onClose} aria-label={t("mocef.help.close")}>
+            ×
+          </button>
+        </header>
+        <div className="mocef-help-dialog__body">
+          <figure className="mocef-help-dialog__figure">
+            <img
+              ref={imageRef}
+              src="/images/mocef/mocef-career-intelligence-overview.webp"
+              alt={t("mocef.help.alt")}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{t("mocef.help.caption")}</figcaption>
+          </figure>
+          <div className="mocef-help-dialog__actions">
+            <button type="button" className="btn-ghost" onClick={fullscreen}>{t("mocef.help.fullscreen")}</button>
+            <p className="mocef-help-dialog__note">{t("mocef.help.roadmap")}</p>
+          </div>
+          <div className="mocef-help-dialog__text">
+            <h4>{t("mocef.help.howTitle")}</h4>
+            <ol>
+              <li>{t("mocef.help.stepExport")}</li>
+              <li>{t("mocef.help.stepEdit")}</li>
+              <li>{t("mocef.help.stepPreview")}</li>
+              <li>{t("mocef.help.stepApply")}</li>
+            </ol>
+            <p>{t("mocef.help.privacy")}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+  return typeof document === "undefined" ? dialog : createPortal(dialog, document.body);
+}

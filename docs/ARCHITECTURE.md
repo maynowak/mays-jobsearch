@@ -652,3 +652,7 @@ All configuration arrives as environment variables (see `docs/DEPLOYMENT.md`).
 `vercel.json` schedules `/api/cron/digest` daily at 07:00 UTC.
 
 The endpoint checks the `Authorization: Bearer <CRON_SECRET>` header (or `x-vercel-cron`).
+
+### MOCEF (2.9.0)
+
+`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. RIS mass import is blocked. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.

@@ -388,3 +388,7 @@ this parser work. No RIS contract migration is implied.
 ---
 
 *Ende API Contract v1.0.0 — rein deklarativ.*
+
+### MOCEF exchange (2.9.0)
+
+MOCEF Markdown parsing/export/import preview/apply is browser-local and uses the existing ApplicationV1 repository/BFF. No MOCEF serverless endpoint is introduced in 2.9.0. Future `/api/v1/applications/exchange/*` endpoints require a separate API review. The MOCEF schema version is independent of the product version; schemas remain `draft-for-review` until acceptance.

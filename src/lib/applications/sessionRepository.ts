@@ -104,7 +104,7 @@ export function createSessionApplicationRepository(
     return updated;
   };
 
-  return {
+  const repository: ApplicationRepository = {
     async list(query: ApplicationListQuery = {}): Promise<ApplicationPage> {
       assertActive();
       assertAbort(query.signal);
@@ -295,4 +295,22 @@ export function createSessionApplicationRepository(
       idempotency.clear();
     },
   };
+
+  repository.runBatch = async <T>(callback: (active: ApplicationRepository) => Promise<T>): Promise<T> => {
+    assertActive();
+    const previousApplications = applications.map((application) =>
+      JSON.parse(JSON.stringify(application)) as SessionApplicationV1
+    );
+    const previousIdempotency = new Map(idempotency);
+    try {
+      return await callback(repository);
+    } catch (error) {
+      applications = previousApplications;
+      idempotency.clear();
+      for (const [key, value] of previousIdempotency) idempotency.set(key, value);
+      throw error;
+    }
+  };
+
+  return repository;
 }

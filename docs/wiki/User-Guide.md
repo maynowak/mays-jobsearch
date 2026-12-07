@@ -26,3 +26,7 @@ Die vollständige Anleitung steht im Repository:
 | Screenshot | 📸 Screenshot-Ansicht / Screenshot-Ansicht beenden |
 | CV-Editor-Ansicht | Ansicht wechseln |
 | Erster Fehler | Zum ersten Fehler |
+
+## MOCEF application exchange
+
+Open **Bewerbungen → MOCEF-Bewerbungsaustausch** to export selected or authorized applications as Markdown, edit them with any AI chat and import only reviewed changes. Contact details, notes, cover letters and CV content are excluded by default. RIS mass import is not available yet; session imports are atomic and explicit. The **Hey, guck mal!** help button shows an AI-generated product illustration; Dashboard and Personal Career Context are roadmap items, not shipped features.

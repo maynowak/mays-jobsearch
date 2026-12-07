@@ -52,6 +52,8 @@ The three supplied drafts are preserved byte-for-byte in `reference/original/`:
 
 The evolved, normative template drafts are in `templates/`. The originals are not edited.
 
+The product illustration **“Hey, guck mal! — Deine Bewerbungen und deine Lieblings-KI”** is stored as an unchanged original at `docs/assets/mocef/mocef-career-intelligence-overview.png` and as an optimized web asset at `public/images/mocef/mocef-career-intelligence-overview.webp`. It is an AI-generated product illustration; dashboard and career-context panels shown in it are explicitly roadmap/planned, not shipped features. The MOCEF workspace exposes it only through an explicit help button.
+
 ## Contract versioning
 
 - MOCEF format version: **1** (`schemaVersion: 1`).
@@ -90,3 +92,7 @@ MOCEF v1 keeps them in separate fields and operations. A dashboard must label th
 ## Non-goals
 
 No parser/import implementation, no dashboard implementation, no RIS/AWS/Terraform/Cognito change, no new AI provider, no extra billing, no automatic AI calls, no production data, no version increase, no main merge and no deployment.
+
+## Implementation status (2.9.0)
+
+MOCEF/1 parser, export, preview and session-only atomic apply are implemented on the 2.9.0 candidate. RIS mass import is documented as blocked; career-context/dashboard remain architecture/roadmap. See `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.
