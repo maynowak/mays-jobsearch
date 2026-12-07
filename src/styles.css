@@ -19423,6 +19423,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .privacy-consent-area .consent-action:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
 
 /* JM-MOCEF-EXCHANGE-01 — modular application exchange workspace. */
 .mocef-workspace {
