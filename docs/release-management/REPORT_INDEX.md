@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1817 |
-| Top-level reports (classified) | 668 |
-| Nested reports | 2 |
-| Assets | 1147 |
+| Report files (docs/reports, recursive) | 1828 |
+| Top-level reports (classified) | 670 |
+| Nested reports | 3 |
+| Assets | 1155 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 293939663 |
+| Bytes | 302146161 |
 
 ## Classification by category
 
@@ -27,18 +27,18 @@
 | execution | 230 |
 | feature | 119 |
 | privacy-ris | 57 |
-| release | 48 |
+| release | 49 |
 | security | 10 |
 | unclassified | 13 |
-| ux | 138 |
+| ux | 139 |
 | verification | 11 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 407 |
-| auto | 44 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 409 |
+| auto | 46 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 13 | |  |  |
 
@@ -47,12 +47,12 @@
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 334 | 317 | delta |
+| Unreferenced reports | 336 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 668 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 670 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -94,7 +94,7 @@
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 50
+- Accounted reports from release-management tasks: 51
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
@@ -140,6 +140,7 @@
   - docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md
+  - docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
   - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md

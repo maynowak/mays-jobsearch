@@ -3,16 +3,16 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1817,
-    "topLevelReports": 668,
-    "nestedReports": 2,
-    "assets": 1147,
+    "reportFilesTotal": 1828,
+    "topLevelReports": 670,
+    "nestedReports": 3,
+    "assets": 1155,
     "orphanedAssets": 870,
-    "bytes": 293939663
+    "bytes": 302146161
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 292,
+      "entries": 293,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
       "reportRefs": 336,
@@ -79,7 +79,9 @@
         107,
         108,
         109,
-        111
+        111,
+        112,
+        113
       ]
     },
     "missingReports": [
@@ -216,6 +218,7 @@
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
+      "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -331,6 +334,7 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
@@ -428,10 +432,10 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 334,
+    "unreferencedCount": 336,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 751,
+      "tokens": 752,
       "verified": true,
       "numericRunOrDeploymentIds": 41,
       "uuidFragments": 21,
@@ -573,6 +577,7 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
@@ -581,9 +586,9 @@
     ]
   },
   "linkCheck": {
-    "files": 788,
-    "links": 330,
-    "localLinks": 200,
+    "files": 791,
+    "links": 346,
+    "localLinks": 216,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -719,7 +724,8 @@
   },
   "nestedReports": [
     "docs/reports/agent-evidence/JM-RIS-STORAGE-ACTIVATION-01-jobsearch-requirements.md",
-    "docs/reports/assets/JM-MOCEF-EXCHANGE-01/README.md"
+    "docs/reports/assets/JM-MOCEF-EXCHANGE-01/README.md",
+    "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/README.md"
   ],
   "outsideScopeArtifacts": {
     "root": [
@@ -7112,6 +7118,30 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
+      "bytes": 5210,
+      "contentHash": "3f57d5af1f786baf",
+      "title": "JM-MOCEF-UX-HOTFIX-01 — Checkbox Runtime Regression",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** PATCH candidate; all local gates green; owner merge/deployment/tag gate pending.",
+      "firstDate": "2026-12-03",
+      "era": "auditlog-era",
+      "lastCommit": "b10ef67 2026-12-07",
+      "prs": [
+        113,
+        112
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 8,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical",
+        "changed-since-index"
+      ]
+    },
+    {
       "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "bytes": 10366,
       "contentHash": "dd8c09575c5975d2",
@@ -12515,6 +12545,29 @@
       ]
     },
     {
+      "path": "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
+      "bytes": 1655,
+      "contentHash": "d6b69e302e4d4340",
+      "title": "REL-2026-12-07-2-9-1 — MOCEF Checkbox Runtime PATCH Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": "** PATCH release candidate; local gates green; owner release gate pending.",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "b10ef67 2026-12-07",
+      "prs": [
+        113,
+        112
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "changed-since-index"
+      ]
+    },
+    {
       "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "bytes": 2376,
       "contentHash": "f854eedf89a5618b",
@@ -17757,6 +17810,46 @@
     {
       "path": "docs/reports/assets/JM-MOCEF-EXCHANGE-01/mobile-390-workspace.png",
       "bytes": 154626,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-desktop-full.png",
+      "bytes": 1868741,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-desktop-viewport.png",
+      "bytes": 1339598,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-mobile-full.png",
+      "bytes": 591981,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-mobile-viewport.png",
+      "bytes": 354256,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-desktop-full.png",
+      "bytes": 1722672,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-desktop-viewport.png",
+      "bytes": 1407749,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-mobile-full.png",
+      "bytes": 555377,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-mobile-viewport.png",
+      "bytes": 358213,
       "referenced": true
     },
     {
