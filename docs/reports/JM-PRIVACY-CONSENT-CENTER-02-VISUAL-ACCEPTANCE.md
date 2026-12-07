@@ -1,6 +1,6 @@
 # JM-PRIVACY-CONSENT-CENTER-02 — VISUAL ACCEPTANCE
 
-**Status:** `PRIVACY CONSENT CENTER — READY FOR OWNER ACCEPTANCE`
+**Status:** `PRIVACY CONSENT CENTER — CI VERIFIED — READY FOR OWNER MERGE APPROVAL`
 **Branch:** `feature/jm-privacy-consent-center-01`
 **Code-HEAD (verifiziert):** `a9f7897e962e9459e3640ba544435dedafc0155e`
 **Docs-only Acceptance-Head:** Branch-Spitze nach diesem Dokument/Index
@@ -96,14 +96,24 @@ war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
 ## 6. PR / CI / Mergefähigkeit
 
 - **PR:** [#112](https://github.com/maynowak/mays-jobsearch/pull/112) — **Draft**,
-  Basis `main`, Head `feature/jm-privacy-consent-center-01`.
+  Basis `main`, Head `1f847142` (Stand der CI-Verifikation).
 - **Release impact:** **MINOR**; Changelog-Eintrag `#112` vorhanden;
-  lokale PR-Klassifikation **PASS**; Release approval **pending**.
+  PR-Klassifikation **PASS**; Release approval **pending**.
 - **Readiness:** lokaler Dry-Run **PASS**; Vorschlag 2.9.0 ist nur ein Vorschlag,
   keine Versionierung/Tag.
-- **CI:** CodeQL und Release-Classifikation laufen auf dem PR; Ergebnisse werden
-  nach dem Lauf im Bericht/Auditlog ergänzt.
-- **Mergefähigkeit:** PR #112 wird nach den Checks geprüft; kein Merge.
+- **Checks (alle bestanden):**
+  - CodeQL Analysis: **pass** (Run 47801073971)
+  - PR release classification: **pass** (Run 47801073925)
+  - Vercel – mays-job-matcher: **pass**
+  - Vercel – mays-jobsearch: **pass**
+  - Vercel Deployments / Preview Comments: **pass**
+- **Mergefährigkeit:** `mergeable = MERGEABLE`;
+  `mergeStateStatus = BLOCKED` wegen Draft/ausstehender Owner-Freigabe — **kein**
+  Konflikt und **kein** Merge.
+- **Preview (verifiziert):**
+  `https://mays-job-matcher-git-feature-jm-privacy-consent-7e64fe-maymilly.vercel.app`
+  — Build `1f847142`, `/` 200, `/profil` 200, Code enthalten;
+  `GET /api/ris/consents` **503 `consent_disabled`** (Preview ohne RIS-Env).
 - **Parallel-PR #111 (MOCEF 2.9.0):** Merge mit unserem Branch kollidiert
   voraussichtlich nur in generiertem Report-Index, additivem CSS und dem
   Changelog-Kopf. Keine Eingriffe in #111; Auflösung bleibt dem Owner/Integrator
