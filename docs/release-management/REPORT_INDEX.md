@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1829 |
-| Top-level reports (classified) | 671 |
-| Nested reports | 2 |
-| Assets | 1156 |
+| Report files (docs/reports, recursive) | 1847 |
+| Top-level reports (classified) | 674 |
+| Nested reports | 3 |
+| Assets | 1170 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 298880431 |
+| Bytes | 307101142 |
 
 ## Classification by category
 
@@ -27,18 +27,18 @@
 | execution | 230 |
 | feature | 119 |
 | privacy-ris | 58 |
-| release | 49 |
+| release | 51 |
 | security | 10 |
 | unclassified | 13 |
-| ux | 139 |
+| ux | 140 |
 | verification | 11 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 410 |
-| auto | 47 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 413 |
+| auto | 50 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 13 | |  |  |
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 671 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 674 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -94,7 +94,7 @@
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 50
+- Accounted reports from release-management tasks: 53
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
@@ -107,6 +107,7 @@
   - docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md
   - docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md
   - docs/reports/JM-MOBILE-RESPONSIVE-01.md
+  - docs/reports/JM-MOCEF-UX-HOTFIX-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md
   - docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md
@@ -140,6 +141,8 @@
   - docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md
+  - docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md
+  - docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
   - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md

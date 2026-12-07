@@ -326,7 +326,10 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                   ["includeHistory", "mocef.export.history"],
                   ["includeCvReference", "mocef.export.cvReference"],
                 ] as const).map(([key, label]) => (
-                  <label key={key}><input type="checkbox" checked={selection[key] === true} onChange={(event) => setSelection((previous) => ({ ...previous, [key]: event.currentTarget.checked }))} /> {t(label)}</label>
+                  <label key={key}><input type="checkbox" checked={selection[key] === true} onChange={(event) => {
+                    const checked = event.currentTarget.checked;
+                    setSelection((previous) => ({ ...previous, [key]: checked }));
+                  }} /> {t(label)}</label>
                 ))}
                 <p className="mocef-privacy__default">{t("mocef.export.defaultExcluded")}</p>
               </fieldset>

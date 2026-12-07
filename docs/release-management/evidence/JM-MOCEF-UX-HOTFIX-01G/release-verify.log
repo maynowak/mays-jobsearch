@@ -1,0 +1,9 @@
+npm notice run mays-job-matcher@2.10.1 release:verify
+npm notice run node scripts/release-management/verify-release.mjs
+release verify (read-only) — root: /home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/mocef-ux-hotfix-01
+  PASS  version consistency (exit 0)
+  PASS  build metadata (exit 0)
+  PASS  release readiness (exit 0)
+  PASS  report index (exit 0)
+  PASS  reference integrity (exit 0)
+PASS — release verification: 5/5 steps green

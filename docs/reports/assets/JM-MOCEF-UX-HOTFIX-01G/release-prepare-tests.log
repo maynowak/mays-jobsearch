@@ -1,0 +1,11 @@
+npm notice run mays-job-matcher@2.10.1 npx
+npm notice run 'vitest' run tests/release-management/prepare-release.test.mjs
+
+ RUN  v4.1.12 /home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/mocef-ux-hotfix-01
+
+
+ Test Files  1 passed (1)
+      Tests  69 passed (69)
+   Start at  19:08:35
+   Duration  13.06s (transform 101ms, setup 57ms, import 224ms, tests 11.39s, environment 1.18s)
+

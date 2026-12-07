@@ -162,6 +162,77 @@ describe("prepare-release — explicit write mode (fixtures only)", () => {
     expect(duplicate.stdout).toContain("duplicate release protection");
   });
 
+  it("does not let a superseded never-released candidate block the active release PR", () => {
+    const created = fixture();
+    run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "superseded-never-released";
+    ledger.releases[0].tag = null;
+    ledger.releases[0].githubRelease = null;
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-current", "--pr", "10:PATCH"]);
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+    expect(result.stdout).toContain("dry-run");
+  });
+
+  it("keeps duplicate protection for a multi-PR superseded candidate", () => {
+    const created = fixture();
+    run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--pr", "11:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "superseded-never-released";
+    ledger.releases[0].tag = null;
+    ledger.releases[0].githubRelease = null;
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-current", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("duplicate release protection");
+  });
+
+  it("keeps duplicate protection for a superseded candidate with a GitHub release", () => {
+    const created = fixture();
+    run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "superseded-never-released";
+    ledger.releases[0].tag = null;
+    ledger.releases[0].githubRelease = "https://github.com/example/releases/tag/v1.0.1";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-current", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("duplicate release protection");
+  });
+
+  it("keeps duplicate protection for a superseded candidate with a published tag", () => {
+    const created = fixture();
+    run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "superseded-never-released";
+    ledger.releases[0].tag = "v1.0.1";
+    ledger.releases[0].githubRelease = null;
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-current", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("duplicate release protection");
+  });
+
+  it("keeps duplicate protection for a superseded candidate with a production deployment", () => {
+    const created = fixture();
+    run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "superseded-never-released";
+    ledger.releases[0].tag = null;
+    ledger.releases[0].githubRelease = null;
+    ledger.releases[0].productionDeployments = ["dpl_example"];
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-current", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("duplicate release protection");
+  });
+
   it("blocks concurrent candidates from the same base that target the same version", () => {
     const created = fixture();
     run(created, ["--release", "rel-alpha", "--pr", "10:PATCH", "--write"]);
@@ -498,5 +569,51 @@ describe("prepare-release — REL-F19 candidate identity includes the title", ()
     const result = run(created, ["--release", "rel-title4", "--pr", "12:MINOR"]);
     expect(result.status).toBe(2);
     expect(result.stderr).toContain("title is required");
+  });
+});
+
+describe("prepare-release — historical release-id compatibility", () => {
+  it("loads a historical dotted ledger id without rewriting it", () => {
+    const created = withBuildInfo();
+    expect(run(created, ["--release", "rel-legacy", "--pr", "10:PATCH", "--write"]).status).toBe(0);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].releaseId = "rel-2026-12-03-2.4.0";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-next", "--pr", "11:PATCH"]);
+    expect(result.stderr).not.toContain("invalid releaseId");
+    expect(JSON.parse(read(created, "docs/release-management/RELEASES.json")).releases[0].releaseId).toBe("rel-2026-12-03-2.4.0");
+  });
+
+  it("keeps new release ids strict and rejects dotted CLI ids", () => {
+    const created = fixture();
+    const result = run(created, ["--release", "rel-2026-12-07-2.9.1", "--pr", "12:PATCH"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("not a valid slug");
+  });
+
+  it("rejects traversal-shaped ledger ids", () => {
+    const created = withBuildInfo();
+    expect(run(created, ["--release", "rel-traversal", "--pr", "12:PATCH", "--write"]).status).toBe(0);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].releaseId = "rel-2026-12-03-2.4.0/../../x";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-next2", "--pr", "13:PATCH"]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("invalid releaseId");
+  });
+
+
+  it("loads historical lifecycle statuses without rewriting them", () => {
+    const created = withBuildInfo();
+    expect(run(created, ["--release", "rel-status", "--pr", "14:PATCH", "--write"]).status).toBe(0);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "owner-approved";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-next3", "--pr", "15:PATCH"]);
+    expect(result.stderr).not.toContain("invalid status");
+    expect(JSON.parse(read(created, "docs/release-management/RELEASES.json")).releases[0].status).toBe("owner-approved");
   });
 });

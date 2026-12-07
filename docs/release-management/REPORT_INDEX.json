@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1829,
-    "topLevelReports": 671,
-    "nestedReports": 2,
-    "assets": 1156,
+    "reportFilesTotal": 1847,
+    "topLevelReports": 674,
+    "nestedReports": 3,
+    "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 298880431
+    "bytes": 307101142
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 298,
+      "entries": 300,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
-      "reportRefs": 337,
+      "reportRefs": 340,
       "prs": [
         1,
         2,
@@ -80,7 +80,8 @@
         108,
         109,
         111,
-        112
+        112,
+        113
       ]
     },
     "missingReports": [
@@ -434,7 +435,7 @@
     "unreferencedCount": 336,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 757,
+      "tokens": 758,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -543,6 +544,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
+      "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",
       "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
@@ -576,6 +578,8 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
@@ -584,9 +588,9 @@
     ]
   },
   "linkCheck": {
-    "files": 791,
-    "links": 340,
-    "localLinks": 213,
+    "files": 795,
+    "links": 363,
+    "localLinks": 236,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -722,7 +726,8 @@
   },
   "nestedReports": [
     "docs/reports/agent-evidence/JM-RIS-STORAGE-ACTIVATION-01-jobsearch-requirements.md",
-    "docs/reports/assets/JM-MOCEF-EXCHANGE-01/README.md"
+    "docs/reports/assets/JM-MOCEF-EXCHANGE-01/README.md",
+    "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/README.md"
   ],
   "outsideScopeArtifacts": {
     "root": [
@@ -7115,6 +7120,32 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
+      "bytes": 5529,
+      "contentHash": "96d9b9f06302861e",
+      "title": "JM-MOCEF-UX-HOTFIX-01 — Checkbox Runtime Regression",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** PATCH candidate; all local gates green; owner merge/deployment/tag gate pending.",
+      "firstDate": "2026-12-03",
+      "era": "auditlog-era",
+      "lastCommit": "1605b2d 2026-12-07",
+      "prs": [
+        113,
+        112
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-MOCEF-UX-HOTFIX-01G",
+        "2026-12-07 · JM-MOCEF-UX-HOTFIX-01"
+      ],
+      "assetRefCount": 8,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
       "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "bytes": 10366,
       "contentHash": "dd8c09575c5975d2",
@@ -12559,6 +12590,55 @@
       ]
     },
     {
+      "path": "docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md",
+      "bytes": 7935,
+      "contentHash": "eb0f829554223a63",
+      "title": "REL-2026-12-07-2-10-1 — MOCEF Checkbox Hotfix 2.10.1 (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASE CANDIDATE — OWNER APPROVAL PENDING`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "1605b2d 2026-12-07",
+      "prs": [
+        113
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-MOCEF-UX-HOTFIX-01G"
+      ],
+      "assetRefCount": 6,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
+      "bytes": 1785,
+      "contentHash": "c8e754e13be9415a",
+      "title": "REL-2026-12-07-2-9-1 — MOCEF Checkbox Runtime PATCH Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": "** SUPERSEDED — never released; hotfix continues in 2.10.1. Local gates were green at the checkpoint.",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "1605b2d 2026-12-07",
+      "prs": [
+        113,
+        112
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-MOCEF-UX-HOTFIX-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
       "path": "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
       "bytes": 4655,
       "contentHash": "cf0ab2df7aecb22c",
@@ -17821,6 +17901,76 @@
     {
       "path": "docs/reports/assets/JM-MOCEF-EXCHANGE-01/mobile-390-workspace.png",
       "bytes": 154626,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-desktop-full.png",
+      "bytes": 1868741,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-desktop-viewport.png",
+      "bytes": 1339598,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-mobile-full.png",
+      "bytes": 591981,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/chromium-mobile-viewport.png",
+      "bytes": 354256,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-desktop-full.png",
+      "bytes": 1722672,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-desktop-viewport.png",
+      "bytes": 1407749,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-mobile-full.png",
+      "bytes": 555377,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-mobile-viewport.png",
+      "bytes": 358213,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/api-syntax.log",
+      "bytes": 76,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/build.log",
+      "bytes": 2427,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/focused-tests.log",
+      "bytes": 723,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/full-suite-serial.log",
+      "bytes": 1734,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/privacy-center-e2e.log",
+      "bytes": 465,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/release-prepare-tests.log",
+      "bytes": 404,
       "referenced": true
     },
     {
