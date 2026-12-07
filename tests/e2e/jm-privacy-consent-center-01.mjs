@@ -279,6 +279,14 @@ async function check(browser, width, height) {
       path: resolve(evidenceDir, `settings-privacy-center-${width}.png`),
       fullPage: false,
     });
+    if (width === 1440) {
+      await page.locator("#privacy-ai").scrollIntoViewIfNeeded();
+      await page.waitForTimeout(500);
+      await page.screenshot({
+        path: resolve(evidenceDir, "settings-privacy-ai-1440.png"),
+        fullPage: false,
+      });
+    }
 
     // Overview: the same granted truth, no contradictory prompt.
     await page.goto(`${base}/profil`, { waitUntil: "domcontentloaded" });
@@ -461,15 +469,19 @@ async function grantFlow(browser) {
       throw new Error(`${label}: grant was not confirmed in the panel`);
     }
 
-    // The fix: the overview must use the refreshed shared status immediately.
-    await page.goto(`${base}/profil`, { waitUntil: "domcontentloaded" });
+    // The fix: switch to the overview **in-app** (no reload) and assert that
+    // the shared status has already been refreshed after the grant.
+    await page.locator("#dashboard-section-select").selectOption("overview");
     await page
       .locator('[data-testid="profile-status-overview"]')
       .waitFor({ timeout: 20000 });
-    await page.waitForTimeout(1000);
-    const state = await page
-      .locator('[data-row="applications"]')
-      .getAttribute("data-state");
+    const row = page.locator('[data-row="applications"]');
+    let state = null;
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      state = await row.getAttribute("data-state");
+      if (state === "consent-granted") break;
+      await page.waitForTimeout(250);
+    }
     if (state !== "consent-granted") {
       throw new Error(`${label}: applications row is ${state} after grant`);
     }

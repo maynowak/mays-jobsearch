@@ -19418,3 +19418,9 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   height: 1.15rem;
   flex: 0 0 auto;
 }
+
+.privacy-consent-area .btn-ghost:disabled,
+.privacy-consent-area .consent-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

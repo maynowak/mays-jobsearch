@@ -127,12 +127,14 @@ describe("StorageConsentSection with live application storage", () => {
 
   it("meldet den Live-Status an die übergeordnete Ansicht (JM-22)", async () => {
     const onApplicationConsentState = vi.fn();
+    const onApplicationConsentChanged = vi.fn();
     render(
       <LangProvider>
         <StorageConsentSection
           identityVerified
           liveConsentEnabled
           onApplicationConsentState={onApplicationConsentState}
+          onApplicationConsentChanged={onApplicationConsentChanged}
         />
       </LangProvider>
     );
@@ -144,6 +146,9 @@ describe("StorageConsentSection with live application storage", () => {
         error: false,
       })
     );
+    // The shared App-level hook is refreshed so the overview cannot stay on a
+    // stale NOT_GRANTED state after a settings grant/withdraw.
+    await vi.waitFor(() => expect(onApplicationConsentChanged).toHaveBeenCalled());
   });
 
   it("shows checking instead of preparation before the server response", () => {
