@@ -1,12 +1,12 @@
 # JM-SEO-MULTI-ENGINE-INDEXING-01
 
-**Status:** `MULTI-ENGINE SEO — READY FOR CONTROLLED INDEXING`
-**Baseline:** Production 2.10.0 (`60af2a47`)
+**Status:** `MULTI-ENGINE SEO 2.11.0 — RELEASE CANDIDATE, OWNER APPROVAL PENDING`
+**Baseline:** Main/Production 2.10.1 (`3ca93ae7`); SEO implementation `a93e7952`; integrated main `1cd352c0`
 **Branch:** `feature/jm-seo-multi-engine-indexing-01`
 **Datum:** 2026-12-07
 
 Keine RIS-/AWS-/Terraform-/Cognito-Änderung, keine Live-Übermittlung, kein
-Main-Merge, kein Production-Deployment.
+Feature→Main-Merge, kein Production-Deployment, kein Tag/Release.
 
 ---
 
@@ -143,18 +143,29 @@ Auto-Generated-Content-Seiten aus privaten Daten.
 ## 9. Release-Vorbereitung
 
 - Release-Klassifikation: **MINOR** (neue Multi-Engine-Indexing-Fähigkeit).
-- Nächste Version: **2.11.0** (Basis 2.10.0); keine Kollision mit dem parallelen
-  MOCEF-Hotfix (offener PR #113, `2.9.1`/2.10.1-Kandidat, DIRTY — nicht berührt).
+- Zielversion: **2.11.0**, Basis **2.10.1**; `main` (`3ca93ae7`) integriert,
+  Konflikte im Changelog und generierten Report-Index gezielt aufgelöst.
+- MOCEF 2.10.1 und Privacy Consent Center vollständig erhalten.
+- Roadmap konsistent angewendet: **2.12.0** Sequential Application Workflow,
+  **2.13.0** Career Dashboard, **2.14.0** Personal Career Knowledge
+  (Dokumente + UI-Texte).
+- Release Notes `2.11.0`, Ledger-Kandidat und Release-Candidate-Report
+  vorbereitet.
 - Draft-PR **#116** mit Klassifikation, Report-Referenz und Changelog-Eintrag;
-  kein Merge/Deployment.
+  kein Merge/Deployment/Tag.
 - `INDEXNOW_ENABLED` bleibt deaktiviert; keine Live-Übermittlung.
+- **Bing (Owner-Update):** Website ist bei Bing Webmaster Tools angemeldet;
+  keine erneute Property-Anmeldung erforderlich. Bestehende Verifikation wird
+  vorausgesetzt; kein neues Token konfiguriert. Sitemap-Einreichung bleibt ein
+  manueller Owner-Schritt.
 
 ## 10. NEXT
 
-1. Owner-Freigabe für das kontrollierte Deployment der SEO-Vorbereitung.
-2. Bing-Webmaster-Token in der Production-Umgebung setzen und Verifikation
-   durchführen.
-3. `INDEXNOW_ENABLED=true` erst nach kontrollierter Prüfung setzen; danach
-   automatische Production-Übermittlung beobachten.
-4. Indexierungsstatus separat in Bing Webmaster / Search Console dokumentieren.
-5. SEO-Produktseiten als eigene Roadmap-Tasks starten.
+1. Owner-Freigabe für Merge/Deployment/Release 2.11.0.
+2. Nach Deployment: Production-SHA/Canonical/Sitemap/Key validieren.
+3. Bing-Sitemap im bereits angemeldeten Konto einreichen/Verifikationsstatus
+   dokumentieren.
+4. Separates IndexNow-GO: initialen Dry-Run und einmalige Live-Übermittlung;
+   erst danach `INDEXNOW_ENABLED=true` erwägen.
+5. Indexierungsstatus separat in Bing Webmaster / Search Console dokumentieren.
+6. SEO-Produktseiten als eigene Roadmap-Tasks starten.

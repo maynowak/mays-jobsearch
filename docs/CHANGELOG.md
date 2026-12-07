@@ -1,11 +1,11 @@
-## Unreleased — Multi-Engine SEO (MINOR, PR #116)
+2026-12-07 — Version 2.11.0 (Multi-Engine SEO MINOR, PR #116) — RELEASE CANDIDATE
 
 - Neue Funktion: Multi-Engine-SEO-Vorbereitung mit exakter Production-Host- und Build-SHA-Validierung, IndexNow-Dry-Run und gegatetem `deployment_status`-Workflow.
 - Nur geänderte öffentliche Sitemap-URLs seit dem vorherigen erfolgreichen Production-Deployment; initial vier öffentliche URLs; Preview- und alternative Vercel-Hosts ausgeschlossen.
 - Per-SHA-Cache und Concurrency gegen Doppel-Übermittlung; Key-Datei- und Sitemap-Prüfung; HTTP 200/202 getrennt vom Indexing-Status.
 - Bing-Webmaster-Verifikation über `VITE_BING_SITE_VERIFICATION` vorbereitet; `INDEXNOW_ENABLED` bleibt deaktiviert.
 - Robots/noindex nach Google-Empfehlung: nur `/api/` disallowed, private Routen crawlbar mit `X-Robots-Tag: noindex` und Authentifizierung.
-- Tests: 39 fokussiert PASS; Build PASS; keine Live-Übermittlung.
+- Tests: 2782 PASS / 5 skipped; 39 fokussiert PASS; Build PASS; release:verify 5/5; keine Live-Übermittlung.
 
 2026-12-07 — Version 2.10.1 (MOCEF Checkbox Hotfix PATCH, PR #113) — RELEASE CANDIDATE
 
@@ -23,7 +23,7 @@
 - Direkte Navigation: Deep Links `/profil?tab=settings#privacy-…` sowie kontextuelle Links aus Übersicht, CV-Liste, Suchprofilen und Storage-Auswahl.
 - CV-Grant erst nach expliziter Art.-9-Checkbox; keine neuen Zwecke, Texte oder Gates; KI bleibt pro Aktion und ohne dauerhafte Einwilligung.
 - Tests: 2757 PASS / 5 skipped; Build PASS; E2E 320/390/768/1440 + Grant-Flow PASS. Kein RIS-/AWS-/Terraform-/Cognito-Eingriff, kein Production-Deployment.
-- PR #115 (PATCH): MOCEF-Roadmap-Texte nach dem 2.10.0-Release auf 2.11.0/2.12.0/2.13.0 ausgerichtet; keine MOCEF-Logikänderung.
+- PR #115 (PATCH): MOCEF-Roadmap-Texte nach dem 2.10.0-Release auf 2.12.0/2.13.0/2.14.0 ausgerichtet; keine MOCEF-Logikänderung.
 
 2026-12-07 — Version 2.9.1 (MOCEF Checkbox Runtime Hotfix PATCH, PR #113) — SUPERSEDED, NEVER RELEASED
 
@@ -42,7 +42,7 @@
 - MOCEF workspace with file/drop/paste import, before/after preview, explicit confirmation and responsive help.
 - Review hardening: payload-scoped create idempotency, domain-validated previews, sequential same-target operations, invalidierungs-sicherer Batch-Rollback and follow-up-note privacy.
 - Final hardening A1–A4: locked private-batch isolation, in-transaction fingerprint recheck, preview invalidation/late-result guards, exact domain diffs, serialized-size/export-group checks, parser/schema alignment and help focus trap.
-- Owner roadmap: 2.9.0 session-only; sequential Application Workflow is 2.11.0 with existing RIS single-item services and no batch API.
+- Owner roadmap: 2.9.0 session-only; sequential Application Workflow is 2.12.0 with existing RIS single-item services and no batch API.
 - “Hey, guck mal!” AI-generated infographic added as original PNG and optimized WebP; dashboard/career context are marked roadmap.
 
 2026-12-06 — Version 2.8.0 (Quality & Security Intelligence MINOR, PR #109) — OWNER-APPROVED

@@ -9420,3 +9420,18 @@ Ergebnis:
 - Bing Webmaster: kein Google-/Bing-Zugang, kein Token, keine Sitemap-Einreichung
 - Gates: 2782 PASS / 5 skipped, Build PASS, release:verify 5/5, fokussiert 39 PASS
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung; kein Production-Eingriff
+
+2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-04 — 2.11.0 RELEASE CANDIDATE
+- MOCEF 2.10.1 veröffentlicht; `main` `3ca93ae7` (Version 2.10.1) in den
+  SEO-Branch integriert; Merge-Konflikte nur Changelog und Report-Index
+- Version **2.11.0** vorbereitet (package/lock), Changelog-Eintrag, Release
+  Notes und Release-Candidate-Report; Ledger `rel-2026-12-07-2.11.0`
+  (prepared, releaseApproval pending)
+- Roadmap konsistent verschoben: Workflow 2.12.0, Career Dashboard 2.13.0,
+  Personal Career Knowledge 2.14.0 (Dokumente + UI-Texte)
+- MOCEF-2.10.1-Hotfix und Privacy Consent Center erhalten
+- Bing-Property laut Owner bereits angemeldet; keine erneute Anmeldung/Token-
+  Änderung; Sitemap-Einreichung bleibt manueller Schritt
+- `INDEXNOW_ENABLED` deaktiviert; keine Live-Übermittlung, kein Merge,
+  Deployment, Tag oder Release
+- Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung

@@ -1,7 +1,7 @@
-# MOCEF Application Workflow v1 — 2.11.0 Scope
+# MOCEF Application Workflow v1 — 2.12.0 Scope
 
 - **Status:** owner-approved architecture correction; implementation starts after 2.9.0.
-- **Product version:** 2.11.0 (not part of 2.9.0).
+- **Product version:** 2.12.0 (not part of 2.9.0).
 - **Purpose:** orchestrate existing application create/edit services instead of introducing a RIS batch API.
 
 ## 1. Owner decision
@@ -54,4 +54,4 @@ No UI click simulation is used. The workflow calls the same services as manual e
 
 ## 6. Compatibility and release
 
-2.9.0 stays session-only and keeps remote writes blocked. The workflow is built as an independent module and released as 2.11.0 after its own architecture, security and acceptance gates. The existing 2.9.0 schema remains draft-for-review until full contract conformance is demonstrated.
+2.9.0 stays session-only and keeps remote writes blocked. The workflow is built as an independent module and released as 2.12.0 after its own architecture, security and acceptance gates. The existing 2.9.0 schema remains draft-for-review until full contract conformance is demonstrated.
