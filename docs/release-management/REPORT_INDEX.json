@@ -8,11 +8,11 @@
     "nestedReports": 2,
     "assets": 1156,
     "orphanedAssets": 870,
-    "bytes": 298875621
+    "bytes": 298875765
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 295,
+      "entries": 296,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
       "reportRefs": 337,
@@ -7203,15 +7203,15 @@
     },
     {
       "path": "docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
-      "bytes": 6403,
-      "contentHash": "caf7b0efad809e40",
+      "bytes": 6547,
+      "contentHash": "dc34a48662faaaaa",
       "title": "JM-PRIVACY-CONSENT-CENTER-02 — VISUAL ACCEPTANCE",
       "category": "ux",
       "classification": "auto",
-      "status": "** `PRIVACY CONSENT CENTER — CI VERIFIED — READY FOR OWNER MERGE APPROVAL`",
+      "status": "** `PRIVACY CONSENT CENTER — ALL RELEASE GATES GREEN — READY FOR FINAL MERGE`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "e0d44d4 2026-12-07",
+      "lastCommit": "83a8216 2026-12-07",
       "prs": [
         112,
         111
