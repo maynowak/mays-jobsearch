@@ -9354,3 +9354,10 @@ Ergebnis:
   Required PR Checks PASS
 - Kein RIS/AWS/Terraform/Cognito/Allowlist-Eingriff, keine automatische
   Consent-Änderung, kein Direct-Main-Push, kein Force-Push
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05-ROADMAP — ROADMAP TEXT ALIGNMENT
+- PR [#115] richtet die nutzersichtbaren MOCEF-Roadmap-Texte nach dem
+  2.10.0-Release auf 2.11.0 (sequenzieller Application Workflow), 2.12.0
+  (Career Dashboard) und 2.13.0 (Personal Career Knowledge) aus
+- Keine MOCEF-Modul-, Parser-, Export-, Import- oder API-Änderung; keine
+  RIS/AWS/Terraform/Cognito/Allowlist-Änderung
