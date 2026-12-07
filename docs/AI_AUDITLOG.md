@@ -9376,3 +9376,15 @@ Ergebnis:
   Terraform/Cognito/Allowlist-Änderung
 - Report: docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md;
   Betriebsdoku: docs/seo/MULTI-ENGINE-INDEXING.md
+
+2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-02 — FINAL REVIEW / RELEASE PREP
+- PR [#116] (MINOR, Ziel 2.11.0): exakte Canonical-Host-Validierung, Live-Build-
+  SHA-Abgleich, tatsächliche Vercel-Umgebung `Production – mays-job-matcher`,
+  Previous-Production-SHA-Diff, Per-SHA-Cache/Concurrency, Key-Datei- und
+  Sitemap-Prüfung, getrennte HTTP-200/202-Dokumentation
+- Robots/noindex nach Google-Empfehlung: nur `/api/` disallowed; private Routen
+  crawlbar mit `X-Robots-Tag: noindex` und Authentifizierung
+- Paralleler MOCEF-Hotfix PR #113 nicht berührt; MINOR 2.11.0 kollidiert nicht
+  mit 2.9.1/2.10.1
+- `INDEXNOW_ENABLED` deaktiviert; keine Live-Übermittlung, kein Deployment,
+  kein Main-Merge, keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung

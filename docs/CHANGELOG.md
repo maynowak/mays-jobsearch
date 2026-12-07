@@ -1,3 +1,12 @@
+## Unreleased — Multi-Engine SEO (MINOR, PR #116)
+
+- Neue Funktion: Multi-Engine-SEO-Vorbereitung mit exakter Production-Host- und Build-SHA-Validierung, IndexNow-Dry-Run und gegatetem `deployment_status`-Workflow.
+- Nur geänderte öffentliche Sitemap-URLs seit dem vorherigen erfolgreichen Production-Deployment; initial vier öffentliche URLs; Preview- und alternative Vercel-Hosts ausgeschlossen.
+- Per-SHA-Cache und Concurrency gegen Doppel-Übermittlung; Key-Datei- und Sitemap-Prüfung; HTTP 200/202 getrennt vom Indexing-Status.
+- Bing-Webmaster-Verifikation über `VITE_BING_SITE_VERIFICATION` vorbereitet; `INDEXNOW_ENABLED` bleibt deaktiviert.
+- Robots/noindex nach Google-Empfehlung: nur `/api/` disallowed, private Routen crawlbar mit `X-Robots-Tag: noindex` und Authentifizierung.
+- Tests: 39 fokussiert PASS; Build PASS; keine Live-Übermittlung.
+
 2026-12-07 — Version 2.10.0 (Privacy Consent Center MINOR, PR #112) — OWNER-APPROVED
 
 - Neue Funktion: zentraler Datenschutzbereich unter Profil → Einstellungen mit getrennten Bereichen für Bewerbungs-, Lebenslauf-, Such-/ATS-Profil- und KI-Verarbeitungsinformationen.

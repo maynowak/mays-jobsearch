@@ -14,9 +14,11 @@ Only these canonical URLs may be submitted:
 
 Private routes (`/profil`, `/search`, `/cv-builder/workspace`, `/auth/*`,
 `/anmelden`, `/registrieren`, `/email-bestaetigen`, `/dev/*`, `/app.html`,
-`/landingspage2`) are excluded by robots.txt, `X-Robots-Tag` and the IndexNow
-URL policy. Alternative hosts (`*.vercel.app`, preview deployments) are never
-submitted.
+`/landingspage2`) are protected by authentication and `X-Robots-Tag:
+noindex, nofollow`; they are deliberately **not** blocked in robots.txt, so
+search engines can see and honor the noindex directive. The IndexNow URL policy
+also excludes them. Alternative hosts (`*.vercel.app`, preview deployments) are
+never submitted.
 
 ## Bing Webmaster verification
 
@@ -54,8 +56,9 @@ node scripts/seo/indexnow.mjs --changed-file changed.txt --submit
 
 The script rejects non-canonical hosts, private routes, query strings, trailing
 slashes and unknown paths before any network request. Submission success
-(HTTP 200/202) is **not** indexing success; indexing status must be checked
-separately in Bing Webmaster and Google Search Console.
+is **not** indexing success. HTTP 200 (`accepted`) and HTTP 202 (`accepted for
+processing`) are logged separately; indexing status must be checked separately
+in Bing Webmaster and Google Search Console.
 
 ## Automatic after Production deployment
 
@@ -63,20 +66,29 @@ separately in Bing Webmaster and Google Search Console.
 runs when:
 
 - the deployment state is `success`,
-- the deployment environment URL starts with `https://www.mays-job-matcher.app`,
+- the deployment environment is `Production – mays-job-matcher` (the actual
+  Vercel environment name),
 - the repository variable `INDEXNOW_ENABLED=true`.
 
-It computes changed files from the deployment commit, maps them to public URLs
-and submits only those. Previews and alternative hosts are excluded. Without
-`INDEXNOW_ENABLED=true`, automatic submission is inert; manual workflow dispatch
-remains a dry run unless `submit=true` and the variable is enabled.
+The workflow validates the **exact canonical host**
+`https://www.mays-job-matcher.app` (no prefix/subdomain match), the deployed
+build SHA against the live bundle, the public IndexNow key file and the sitemap
+before submission. It diffs the deployment SHA against the previous successful
+matcher production deployment, maps changed files to public URLs and submits
+only those; on the first controlled run it prepares the four public sitemap
+URLs. A per-deployment cache prevents duplicate submission of the same SHA.
+Previews and alternative hosts are excluded. Without `INDEXNOW_ENABLED=true`,
+automatic submission is inert; manual workflow dispatch remains a dry run unless
+`submit=true` and the variable is enabled.
 
 ## Robots and AI crawlers
 
 `public/robots.txt` allows public pages for `User-agent: *`, including search
-engines and AI search crawlers. Private account/application/CV routes are
-disallowed and additionally carry `X-Robots-Tag: noindex, nofollow`. No private
-profile, CV or application data is submitted or indexed.
+engines and AI search crawlers, and only disallows `/api/`. Private
+account/application/CV routes carry `X-Robots-Tag: noindex, nofollow` and are
+authentication-protected; per Google guidance they remain crawlable so the
+noindex directive is visible. No private profile, CV or application data is
+submitted or indexed.
 
 ## SEO product pages — separate roadmap tasks
 

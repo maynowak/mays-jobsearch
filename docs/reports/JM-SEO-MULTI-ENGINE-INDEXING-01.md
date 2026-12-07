@@ -23,15 +23,17 @@ Main-Merge, kein Production-Deployment.
 
 ## 2. DONE
 
-- `public/robots.txt` um private Disallows ergänzt (Profil, Suche, CV-Workspace,
-  Auth, Anmeldung, Registrierung, E-Mail-Bestätigung, Dev, App-Shell).
+- `public/robots.txt` auf `Disallow: /api/` begrenzt; private Routen bleiben
+  crawlbar und werden über `X-Robots-Tag: noindex` + Authentifizierung
+  geschützt (Google-Empfehlung: noindex muss sichtbar sein).
 - Bing-Verifikation: `VITE_BING_SITE_VERIFICATION` wird nur in `index.html`
   injiziert; kein Token committet, `app.html` bleibt unverändert.
 - IndexNow: öffentlicher Schlüssel `public/1763ff5bceb2ddf0969580a2624113c5.txt`,
   Dry-Run-Skript `scripts/seo/indexnow.mjs`, Tests und
   `.github/workflows/indexnow-submit.yml`.
-- Automatischer Workflow ist **gegatet**: nur erfolgreicher Production-Deployment-
-  Status, kanonischer Host und Repository-Variable `INDEXNOW_ENABLED=true`.
+- Automatischer Workflow ist **gegatet**: erfolgreicher Production-Deployment-
+  Status, Umgebung `Production – mays-job-matcher`, exakter kanonischer Host,
+  Build-SHA-Abgleich und Repository-Variable `INDEXNOW_ENABLED=true`.
 - Nur öffentliche, kanonische URLs werden akzeptiert; Preview- und alternative
   Vercel-Hosts werden vor jedem Netzwerkaufruf abgelehnt.
 - Betriebsdokumentation: `docs/seo/MULTI-ENGINE-INDEXING.md`.
@@ -44,7 +46,7 @@ Main-Merge, kein Production-Deployment.
 | `/datenschutz`, `/impressum`, `/datenschutzprinzipien` | 200; `index,follow`; Self-Canonical |
 | `/profil`, `/search`, `/cv-builder/workspace`, `/anmelden`, `/registrieren`, `/auth/callback` | 200; `X-Robots-Tag: noindex, nofollow` |
 | Unbekannte Pfade | echte 404 |
-| `robots.txt` | `Allow: /`, `Disallow: /api/`, Sitemap-Referenz |
+| `robots.txt` | `Allow: /`, nur `Disallow: /api/`, Sitemap-Referenz; private Routen nicht per robots.txt blockiert |
 | `sitemap.xml` | 4 öffentliche URLs; keine privaten Routen |
 | HTTP → HTTPS | 308, beabsichtigt |
 | Non-www → www | 308, beabsichtigt |
@@ -69,16 +71,29 @@ und in der Sitemap enthalten.
   `public/datenschutz/**` → `/datenschutz`; analog Impressum/Prinzipien;
   technische Dateien und private `src`-Komponenten → keine Übermittlung.
 - **Dry-Run ist Default.** `--submit` ist explizit erforderlich.
-- **Automatik:** `deployment_status` + Production-Host + `INDEXNOW_ENABLED=true`;
-  Workflow berechnet die geänderten Dateien aus dem Deployment-Commit und
-  übermittelt nur die daraus abgeleiteten öffentlichen URLs.
+- **Exakte Production-Validierung:** Hostname exakt `www.mays-job-matcher.app`
+  (kein Prefix/Subdomain-Match), HTTPS, Port 443/leer, Pfad `/`, keine Query/
+  Fragment/Zugangsdaten; zusätzlich Build-SHA im ausgelieferten Bundle,
+  Canonical-Tag, Key-Datei und Sitemap.
+- **Tatsächliche Vercel-Events:** Umgebung `Production – mays-job-matcher`;
+  `environment_url` ist die Deployment-URL, nicht die Canonical-URL. Der
+  Workflow nutzt die Umgebung als Gate und validiert die Canonical-Site separat.
+- **Vorheriger Production-Stand:** GitHub-Deployments-API ermittelt den letzten
+  erfolgreichen matcher-Production-SHA; `git diff` liefert die geänderten
+  Dateien seit diesem Stand. Beim ersten Lauf werden die vier öffentlichen
+  Sitemap-URLs vorbereitet.
+- **Doppelte Übermittlung:** Per-SHA-Cache (`indexnow-submitted-<sha>`) und
+  Concurrency-Gruppe verhindern wiederholte Submissions desselben Stands.
+- **Key-Datei:** Erreichbarkeit (HTTP 200) und Inhalt werden vor jeder
+  Live-Übermittlung geprüft.
 - **Keine Live-Übermittlung in diesem Auftrag.**
 
 ### Submission vs. Indexing
 
 | Begriff | Bedeutung |
 |---|---|
-| Submission success | IndexNow antwortet HTTP 200/202; die URL wurde angenommen. |
+| HTTP 200 | `accepted` — IndexNow hat die URL angenommen. |
+| HTTP 202 | `accepted for processing` — IndexNow hat die URL zur Verarbeitung angenommen. |
 | Indexing status | Suchmaschine entscheidet über Aufnahme; separat in Bing Webmaster / Search Console prüfen. |
 
 Die beiden Zustände werden im Skript und in diesem Bericht getrennt ausgewiesen.
@@ -93,8 +108,9 @@ Die beiden Zustände werden im Skript und in diesem Bericht getrennt ausgewiesen
 
 ## 6. KI-Suchdienste / Crawlability
 
-- `User-agent: *` erlaubt öffentliche Seiten; private Routen sind disallowed
-  und zusätzlich `noindex`.
+- `User-agent: *` erlaubt öffentliche Seiten; nur `/api/` ist disallowed.
+  Private Routen bleiben crawlbar und tragen `X-Robots-Tag: noindex` (Google:
+  noindex muss für Crawler sichtbar sein).
 - Keine AI-spezifische Blockade; öffentliche Inhalte dürfen von Such- und
   KI-Suchdiensten gecrawlt werden.
 - Keine privaten Profil-, CV- oder Bewerbungsdaten werden übermittelt oder
@@ -113,9 +129,9 @@ Auto-Generated-Content-Seiten aus privaten Daten.
 
 ## 8. Tests / GIT
 
-- Fokussiert: 27 PASS (Bing-Injection, IndexNow-Policy/Workflow,
-  SEO-HTTP-Delivery).
-- Volle Vitest-Serie: **2770 PASS / 5 skipped** (254 Dateien); Build PASS;
+- Fokussiert: 39 PASS (Bing-Injection, IndexNow-Policy/Workflow,
+  Production-Validator, Previous-Deployment, SEO-HTTP-Delivery).
+- Volle Vitest-Serie: **PASS** (finaler Quality-Gate-Lauf); Build PASS;
   `release:verify` 5/5.
 - Build: PASS (mit und ohne Bing-Token; Token nur in `index.html`).
 - Dry-Run: 2 öffentliche URLs aus `index.html` + `public/datenschutz/**`;
@@ -124,7 +140,16 @@ Auto-Generated-Content-Seiten aus privaten Daten.
   kein Netzwerkaufruf.
 - Kein Main-Merge, kein Deployment, keine Live-Übermittlung.
 
-## 9. NEXT
+## 9. Release-Vorbereitung
+
+- Release-Klassifikation: **MINOR** (neue Multi-Engine-Indexing-Fähigkeit).
+- Nächste Version: **2.11.0** (Basis 2.10.0); keine Kollision mit dem parallelen
+  MOCEF-Hotfix (offener PR #113, `2.9.1`/2.10.1-Kandidat, DIRTY — nicht berührt).
+- Draft-PR **#116** mit Klassifikation, Report-Referenz und Changelog-Eintrag;
+  kein Merge/Deployment.
+- `INDEXNOW_ENABLED` bleibt deaktiviert; keine Live-Übermittlung.
+
+## 10. NEXT
 
 1. Owner-Freigabe für das kontrollierte Deployment der SEO-Vorbereitung.
 2. Bing-Webmaster-Token in der Production-Umgebung setzen und Verifikation
