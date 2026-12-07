@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1819 |
-| Top-level reports (classified) | 666 |
+| Report files (docs/reports, recursive) | 1820 |
+| Top-level reports (classified) | 667 |
 | Nested reports | 1 |
 | Assets | 1152 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 295771308 |
+| Bytes | 295776561 |
 
 ## Classification by category
 
@@ -30,15 +30,15 @@
 | release | 47 |
 | security | 10 |
 | unclassified | 11 |
-| ux | 138 |
+| ux | 139 |
 | verification | 11 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 405 |
-| auto | 44 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 406 |
+| auto | 45 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 11 | |  |  |
 
@@ -47,12 +47,12 @@
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 333 | 317 | delta |
+| Unreferenced reports | 334 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 666 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 667 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -76,8 +76,10 @@
 
 ## Validation
 
-- Status: **PASS**
-- Regressions (must be empty): 0
+- Status: **FAIL**
+- Regressions (must be empty): 2
+  - new report without explicit accounting: docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md
+  - report without auditlog reference added: docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 11
