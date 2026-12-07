@@ -185,7 +185,7 @@
           "note": "2.7.2 merged and deployed; live translation acceptance failed; no tag/release."
         }
       ],
-      "status": "deployed-unaccepted",
+      "status": "superseded-acceptance-failed",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH — RECONCILED"
@@ -196,7 +196,9 @@
       ],
       "tag": null,
       "githubRelease": null,
-      "acceptance": "failed"
+      "acceptance": "failed",
+      "disposition": "SUPERSEDED — ACCEPTANCE FAILED",
+      "supersededBy": "2.8.0"
     },
     {
       "releaseId": "rel-2026-12-06-2.7.3",
@@ -213,7 +215,7 @@
           "note": "2.7.3 merged and deployed at a3e9609; live translation pending external 429 availability; no tag/release."
         }
       ],
-      "status": "deployed-pending-provider-acceptance",
+      "status": "superseded-by-2.8.0-pending-provider-acceptance",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · REL-2026-12-06-2.7.3 — TRANSLATION RESILIENCE PATCH"
@@ -225,7 +227,9 @@
       ],
       "tag": null,
       "githubRelease": null,
-      "acceptance": "pending_provider_availability"
+      "acceptance": "pending_provider_availability",
+      "disposition": "SUPERSEDED BY 2.8.0 — LIVE TRANSLATION PROVIDER ACCEPTANCE PENDING",
+      "supersededBy": "2.8.0"
     },
     {
       "releaseId": "rel-2026-12-06-2.8.0",
@@ -242,11 +246,14 @@
           "note": "QSI MINOR candidate; owner release decision pending."
         }
       ],
-      "status": "prepared",
+      "status": "owner-approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-06 · JM-MEGA-ORCHESTRA-QUALITY-SECURITY-INTELLIGENCE-01 — QSI CANDIDATE"
-      }
+      },
+      "ownerDecision": "approved 2026-12-07",
+      "ownerException": "Forward release approved despite pending external live-translation acceptance; no policy-wide relaxation.",
+      "releaseApproval": "approved"
     }
   ]
 }

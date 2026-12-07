@@ -1,3 +1,11 @@
+2026-12-07 · JM-QSI-2.8.0 — OWNER PRODUCTION RELEASE DECISION
+- Owner gave explicit joint approval for PR #109 merge, both automatic Vercel Production deployments, signed annotated tag v2.8.0 and GitHub Release 2.8.0.
+- Release disposition: 2.7.2 SUPERSEDED — ACCEPTANCE FAILED; 2.7.3 SUPERSEDED BY 2.8.0 — LIVE TRANSLATION PROVIDER ACCEPTANCE PENDING. Neither receives a retroactive tag or GitHub Release.
+- Documented owner exception: the pending external live-translation gate is replaced for the forward 2.8.0 release decision only. The tested quota/rate-limit/cost/error paths remain in force. No successful live translation is claimed. No general release-policy relaxation.
+- Live-Cognito, authenticated RIS acceptance, live AI quality and WebKit/iOS remain open according to actual evidence.
+- Pre-release HEAD: `ad73cab11b35e05873324527ee99ed7611f409e3`; expected main `a3e9609`; target 2.8.0 MINOR.
+- This entry records the decision before merge. Release execution evidence (merge/deploy/tag/release) is reported separately.
+
 2026-12-06 · JM-MEGA-ORCHESTRA-QUALITY-SECURITY-INTELLIGENCE-01 — QSI CANDIDATE
 - Typ: MINOR-Kandidat 2.8.0 auf Basis Main `a3e9609` + Auditlog `53a0975`; Branch `feature/jm-quality-security-intelligence-01`; Draft PR #109; kein Main-Merge, kein Tag, kein Production-Deployment.
 - Scope: API Security/Cost, Consent-Write-Capability, AI-Matching-Qualität, ATS-Sprache/Qualität, Multi-Tab/Browser und Release-Dokumentation. Keine neue RIS-/AWS-/Cognito-/Provider-Infrastruktur; Alerts/Digest bleiben deaktiviert.

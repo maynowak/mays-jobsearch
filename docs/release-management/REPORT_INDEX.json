@@ -8,7 +8,7 @@
     "nestedReports": 1,
     "assets": 1143,
     "orphanedAssets": 870,
-    "bytes": 290841533
+    "bytes": 290841753
   },
   "reconciliation": {
     "auditlog": {
@@ -429,7 +429,7 @@
     "unreferencedCount": 333,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 748,
+      "tokens": 749,
       "verified": true,
       "numericRunOrDeploymentIds": 41,
       "uuidFragments": 21,
@@ -12407,12 +12407,12 @@
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
-      "bytes": 3051,
-      "contentHash": "00a426f6d5211f03",
+      "bytes": 3079,
+      "contentHash": "65cdf8c76c9ea444",
       "title": "REL-2026-12-06-2.7.2 — Translation Production Repair PATCH",
       "category": "release",
       "classification": "auto",
-      "status": "** PRODUCTION DEPLOYED — ACCEPTANCE FAILED — NOT TAGGED — NOT RELEASED.",
+      "status": "** PRODUCTION DEPLOYED — ACCEPTANCE FAILED — NOT TAGGED — NOT RELEASED — **SUPERSEDED BY 2.8.0**.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
       "lastCommit": "6462c7a 2026-12-06",
@@ -12421,16 +12421,18 @@
       "auditlogEntries": [],
       "assetRefCount": 2,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
-      "bytes": 7706,
-      "contentHash": "33558fa8ec095a88",
+      "bytes": 7734,
+      "contentHash": "26e1aecc87f2ffb4",
       "title": "REL-2026-12-06-2.7.3 — Translation Resilience and Release Recovery PATCH",
       "category": "release",
       "classification": "auto",
-      "status": "** PRODUCTION DEPLOYED — LIVE TRANSLATION **PENDING_PROVIDER_AVAILABILITY** — NOT TAGGED — NOT RELEASED.",
+      "status": "** PRODUCTION DEPLOYED — LIVE TRANSLATION **PENDING_PROVIDER_AVAILABILITY** — NOT TAGGED — NOT RELEASED — **SUPERSEDED B",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
       "lastCommit": "f39aaf0 2026-12-07",
@@ -12441,16 +12443,18 @@
       "auditlogEntries": [],
       "assetRefCount": 10,
       "hasDeployEvidence": true,
-      "flags": []
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
-      "bytes": 2680,
-      "contentHash": "1dd44202a403c5dc",
+      "bytes": 2844,
+      "contentHash": "26d21026c862847b",
       "title": "REL-2026-12-06-2.8.0 — Quality & Security Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",
-      "status": "** MINOR RELEASE CANDIDATE — Draft PR; no main merge, tag or deployment.",
+      "status": "** OWNER-APPROVED MINOR RELEASE — execution in progress.",
       "firstDate": "2026-12-06",
       "era": "auditlog-era",
       "lastCommit": "3504f30 2026-12-07",
@@ -12459,7 +12463,9 @@
       "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
