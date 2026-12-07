@@ -94,7 +94,8 @@ function checkJob(value: unknown, path: string): void {
   text(job.title, `${path}.title`, 500);
   text(job.companyName, `${path}.companyName`, 500);
   array(job.location, `${path}.location`, 20).forEach((entry, index) => text(entry, `${path}.location[${index}]`, 200));
-  array(job.source, `${path}.source`, 20).forEach((entry, index) => text(entry, `${path}.source[${index}]`, 100));
+  const sources = array(job.source, `${path}.source`, 20);
+  sources.forEach((entry, index) => text(entry, `${path}.source[${index}]`, 100));
   if (job.originalUrl !== undefined) {
     const url = text(job.originalUrl, `${path}.originalUrl`, 2000) as string;
     if (!/^https?:\/\//.test(url)) fail("mocef_schema_invalid", "Job URL must be http(s)", `${path}.originalUrl`);
@@ -102,7 +103,8 @@ function checkJob(value: unknown, path: string): void {
   if (job.jobOrigin !== undefined && job.jobOrigin !== "source" && job.jobOrigin !== "manual") {
     fail("mocef_schema_invalid", "Invalid jobOrigin", `${path}.jobOrigin`);
   }
-  if (job.jobOrigin === "source" && !job.originalUrl) {
+  const inferredSource = job.jobOrigin === undefined && sources.some((source) => source !== "manual");
+  if ((job.jobOrigin === "source" || inferredSource) && !job.originalUrl) {
     fail("mocef_schema_invalid", "Source jobs require originalUrl", `${path}.originalUrl`);
   }
 }
@@ -156,10 +158,14 @@ function checkSnapshot(value: unknown, index: number): MocefSnapshot {
   checkJob(snapshot.job, `${path}.job`);
   if (!STATUSES.has(String(snapshot.status))) fail("mocef_schema_invalid", "Invalid application status", `${path}.status`);
   if (snapshot.documents !== undefined) checkDocuments(snapshot.documents, `${path}.documents`);
+  if (snapshot.notes !== undefined) text(snapshot.notes, `${path}.notes`, 10000);
   if (snapshot.followUp !== undefined) checkFollowUp(snapshot.followUp, `${path}.followUp`);
   if (snapshot.contact !== undefined) {
     const contact = record(snapshot.contact, `${path}.contact`);
     checkKeys(contact, ["name", "email", "phone"], `${path}.contact`);
+    if (contact.name !== undefined) text(contact.name, `${path}.contact.name`, 500);
+    if (contact.email !== undefined) text(contact.email, `${path}.contact.email`, 500);
+    if (contact.phone !== undefined) text(contact.phone, `${path}.contact.phone`, 500);
   }
   return snapshot as unknown as MocefSnapshot;
 }
@@ -171,7 +177,7 @@ function checkHistoryEvent(value: unknown, path: string): void {
   text(event.id, `${path}.id`, 200);
   checkDate(event.at, `${path}.at`);
   if (event.kind === "interview") checkDate(event.scheduledAt, `${path}.scheduledAt`);
-  else text(event.text, `${path}.text`, 60000);
+  else text(event.text, `${path}.text`, 5000);
   if (event.note !== undefined) text(event.note, `${path}.note`, 2000);
 }
 
@@ -186,6 +192,7 @@ function checkOperation(value: unknown, index: number): MocefOperation {
     checkKeys(input, ["job", "documents", "applicationDate", "applicationChannel", "contact", "notes", "salary", "followUp"], `${path}.input`);
     checkJob(input.job, `${path}.input.job`);
     if (input.documents !== undefined) checkDocuments(input.documents, `${path}.input.documents`);
+    if (input.notes !== undefined) text(input.notes, `${path}.input.notes`, 10000);
     if (input.applicationDate !== undefined) checkDate(input.applicationDate, `${path}.input.applicationDate`);
     if (input.applicationChannel !== undefined && !CHANNELS.has(String(input.applicationChannel))) fail("mocef_schema_invalid", "Invalid channel", `${path}.input.applicationChannel`);
     if (input.followUp !== undefined) checkFollowUp(input.followUp, `${path}.input.followUp`);
@@ -211,6 +218,7 @@ function checkOperation(value: unknown, index: number): MocefOperation {
     }
     checkKeys(changes, ["documents", "applicationDate", "applicationChannel", "contact", "notes", "salary", "followUp"], `${path}.changes`);
     if (changes.documents !== undefined) checkDocuments(changes.documents, `${path}.changes.documents`);
+    if (changes.notes !== undefined) text(changes.notes, `${path}.changes.notes`, 10000);
     if (changes.followUp !== undefined) checkFollowUp(changes.followUp, `${path}.changes.followUp`, true);
   } else if (operation.op === "transition_status") {
     checkKeys(operation, ["operationId", "op", "target", "expectedVersion", "to", "at", "note", "confirmed"], path);

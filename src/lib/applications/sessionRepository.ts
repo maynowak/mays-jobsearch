@@ -305,9 +305,12 @@ export function createSessionApplicationRepository(
     try {
       return await callback(repository);
     } catch (error) {
-      applications = previousApplications;
-      idempotency.clear();
-      for (const [key, value] of previousIdempotency) idempotency.set(key, value);
+      // Never resurrect a previous user's data after an auth/session invalidation.
+      if (!invalidated) {
+        applications = previousApplications;
+        idempotency.clear();
+        for (const [key, value] of previousIdempotency) idempotency.set(key, value);
+      }
       throw error;
     }
   };

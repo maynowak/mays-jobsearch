@@ -30,7 +30,7 @@ function cleanObject<T extends Record<string, unknown>>(value: T): T {
 
 export function toMocefSnapshot(application: SessionApplicationV1, selection: MocefExportSelection = {}): MocefSnapshot {
   const documents = application.documents;
-  const includeDocuments = selection.includeDocuments === true;
+  const includeDocuments = selection.includeDocuments === true && selection.summaryOnly !== true;
   const includeCoverLetters = selection.includeCoverLetters === true;
   const includeHistory = selection.includeHistory === true;
   const includeCv = selection.includeCvReference === true;
@@ -53,8 +53,18 @@ export function toMocefSnapshot(application: SessionApplicationV1, selection: Mo
       : {}),
     contact: selection.includeContact === true ? application.contact : undefined,
     notes: selection.includeNotes === true ? application.notes : undefined,
-    salary: application.salary,
-    followUp: application.followUp,
+    ...(selection.summaryOnly === true
+      ? {}
+      : {
+          salary: application.salary,
+          followUp: application.followUp
+            ? cleanObject({
+                ...application.followUp,
+                // followUp.note is free text and must follow the notes opt-in.
+                note: selection.includeNotes === true ? application.followUp.note : undefined,
+              })
+            : undefined,
+        }),
     ...(includeHistory ? { statusHistory: application.statusHistory, history: application.history } : {}),
     createdAt: application.createdAt,
     updatedAt: application.updatedAt,

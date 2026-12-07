@@ -128,3 +128,87 @@ describe("MOCEF export/import", () => {
     expect((await collectAllApplications(repository))[0].status).toBe("submitted");
   });
 });
+
+describe("MOCEF review regressions", () => {
+  it("scopes create idempotency to document + payload and never rewrites another job", async () => {
+    const repository = repo(0);
+    const first = changeDocument({
+      operationId: "create-reused",
+      op: "create",
+      input: {
+        job: { jobId: "manual:first", title: "First", companyName: "Synthetic", location: ["Berlin"], source: ["manual"], jobOrigin: "manual" },
+        notes: "first note",
+      },
+    });
+    first.documentId = "document-a";
+    const firstPreview = await previewMocefImport(first, repository, "session");
+    await applyMocefImport(first, repository, "session", firstPreview.fingerprint, true);
+
+    const second = changeDocument({
+      operationId: "create-reused",
+      op: "create",
+      input: {
+        job: { jobId: "manual:second", title: "Second", companyName: "Synthetic", location: ["Berlin"], source: ["manual"], jobOrigin: "manual" },
+        notes: "second note",
+      },
+    });
+    second.documentId = "document-b";
+    const secondPreview = await previewMocefImport(second, repository, "session");
+    expect(secondPreview.items[0].status).toBe("new");
+    await applyMocefImport(second, repository, "session", secondPreview.fingerprint, true);
+
+    const all = await collectAllApplications(repository);
+    expect(all).toHaveLength(2);
+    expect(all.find((application) => application.job.jobId === "manual:first")?.notes).toBe("first note");
+    expect(all.find((application) => application.job.jobId === "manual:second")?.notes).toBe("second note");
+  });
+
+  it("keeps multiple operations on the same target previewable and applicable in order", async () => {
+    const repository = repo(1);
+    const snapshot = (await collectAllApplications(repository))[0];
+    const document = changeDocument({
+      operationId: "multi-1",
+      op: "update",
+      target: { storage: "session", id: snapshot.localId },
+      expectedVersion: 1,
+      changes: { notes: "first update" },
+    });
+    document.operations.push({
+      operationId: "multi-2",
+      op: "update",
+      target: { storage: "session", id: snapshot.localId },
+      expectedVersion: 2,
+      changes: { notes: "second update" },
+    });
+    const preview = await previewMocefImport(document, repository, "session");
+    expect(preview.items.map((item) => item.status)).toEqual(["update", "update"]);
+    await applyMocefImport(document, repository, "session", preview.fingerprint, true);
+    const updated = (await collectAllApplications(repository))[0];
+    expect(updated.notes).toBe("second update");
+    expect(updated.version).toBe(3);
+  });
+
+  it("does not resurrect applications after a session invalidation during a failed batch", async () => {
+    const repository = repo(1);
+    await expect(repository.runBatch?.(async (active) => {
+      active.invalidate();
+      throw new Error("cancel");
+    })).rejects.toThrow("cancel");
+    await expect(collectAllApplications(repository)).rejects.toThrow();
+  });
+
+  it("excludes free-text follow-up notes unless notes are explicitly included", async () => {
+    const repository = repo(1);
+    const snapshot = (await collectAllApplications(repository))[0];
+    await repository.update(snapshot.localId, {
+      expectedVersion: snapshot.version,
+      changes: { notes: "private note", followUp: { dueOn: "2026-12-20", status: "open", note: "private follow-up" } },
+    });
+    const all = await collectAllApplications(repository);
+    const files = buildPortfolioFiles(all, "session", "selected_fields", {});
+    const first = files[0].document.snapshot[0];
+    expect(first.notes).toBeUndefined();
+    expect(first.followUp?.note).toBeUndefined();
+    expect(first.followUp?.dueOn).toBe("2026-12-20");
+  });
+});

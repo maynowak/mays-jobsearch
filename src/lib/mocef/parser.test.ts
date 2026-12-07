@@ -39,4 +39,11 @@ describe("MOCEF parser", () => {
     const source = example("04-full-portfolio-export.md").replace(/"originalUrl"\s*:\s*"https:\/\/example\.org\/jobs\/synthetic-job-201",?/, "");
     expect(() => parseMocefMarkdown(source)).toThrowError(/originalUrl/i);
   });
+
+  it("infers source jobs from non-manual sources and requires a URL", () => {
+    const source = example("04-full-portfolio-export.md")
+      .replace(/"originalUrl"\s*:\s*"https:\/\/example\.org\/jobs\/synthetic-job-201",?/, "")
+      .replace(',"jobOrigin": "source"', "");
+    expect(() => parseMocefMarkdown(source)).toThrowError(/originalUrl/i);
+  });
 });

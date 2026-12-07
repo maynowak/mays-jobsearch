@@ -5,11 +5,11 @@ import type {
   CoverLetterVersionV1,
 } from "../applications/contractTypes";
 import type { SessionApplicationV1, SessionApplicationUpdateChanges } from "../applications/sessionApplications";
-import { ApplicationRepositoryError } from "../applications/repositoryTypes";
 import { canTransitionApplicationStatus } from "../applications/applicationDomain";
 import { isValidCalendarDate } from "../applications/followUp";
+import { validateCreateApplicationDraftInput, validateFollowUp, validateUpdateApplicationDraftInput } from "../applications/applicationValidation";
 import { collectAllApplications } from "./export";
-import { canonicalDocument, nowIso, sha256Hex } from "./serializer";
+import { canonicalDocument, nowIso, sha256Hex, stableStringify } from "./serializer";
 import { MocefError, type MocefApplicationDocument, type MocefOperation, type MocefTarget } from "./types";
 
 export type MocefPreviewStatus =
@@ -48,8 +48,25 @@ function targetFor(operation: MocefOperation): MocefTarget | null {
   return "target" in operation ? operation.target : null;
 }
 
-function findApplication(applications: SessionApplicationV1[], target: MocefTarget): SessionApplicationV1 | null {
-  return applications.find((application) => application.localId === target.id) ?? null;
+function bump(application: SessionApplicationV1, patch: Partial<SessionApplicationV1>): SessionApplicationV1 {
+  return { ...application, ...patch, version: application.version + 1 } as SessionApplicationV1;
+}
+
+function validateCreate(operation: Extract<MocefOperation, { op: "create" }>): void {
+  const { followUp, ...draft } = operation.input;
+  validateCreateApplicationDraftInput(draft);
+  if (followUp !== undefined) validateFollowUp(followUp);
+}
+
+function validateUpdate(operation: Extract<MocefOperation, { op: "update" }>): void {
+  const changes = operation.changes;
+  const draft: Record<string, unknown> = { expectedVersion: operation.expectedVersion };
+  if (changes.documents !== undefined) draft.documents = changes.documents;
+  for (const key of ["applicationDate", "applicationChannel", "contact", "notes", "salary", "followUp"] as const) {
+    const value = changes[key];
+    if (value !== undefined && value !== null) draft[key] = value;
+  }
+  validateUpdateApplicationDraftInput(draft);
 }
 
 function storageMatches(mode: "session" | "remote", target: MocefTarget): boolean {
@@ -129,6 +146,7 @@ export async function previewMocefImport(
     throw new MocefError("mocef_operation_unsupported", "Only changes documents can be imported");
   }
   const applications = await collectAllApplications(repository);
+  const previewApplications = new Map(applications.map((application) => [application.localId, application]));
   const items: MocefPreviewItem[] = [];
   const warnings: string[] = [];
   const pendingCreateJobs = new Set<string>();
@@ -148,6 +166,12 @@ export async function previewMocefImport(
       if (duplicate) {
         items.push(item(operation, "duplicate", ["An application for this job already exists"]));
       } else {
+        try {
+          validateCreate(operation);
+        } catch (error) {
+          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid create input"]));
+          continue;
+        }
         pendingCreateJobs.add(job.jobId);
         const reasons: string[] = [];
         if (operation.input.documents?.coverLetterVersions && operation.input.documents.coverLetterVersions.length > 1) {
@@ -159,7 +183,7 @@ export async function previewMocefImport(
       }
       continue;
     }
-    const application = findApplication(applications, target as MocefTarget);
+    const application = previewApplications.get((target as MocefTarget).id) ?? null;
     if (!application) {
       items.push(item(operation, "unknown_target", ["Target application was not found"]));
       continue;
@@ -170,9 +194,15 @@ export async function previewMocefImport(
     }
     if (operation.op === "update") {
       try {
+        validateUpdate(operation);
         const changes = updateChanges(operation);
-        if (Object.keys(changes).length === 0) items.push(item(operation, "unchanged", [], application));
-        else items.push(item(operation, "update", [], application, { ...application, ...changes } as unknown as Partial<SessionApplicationV1>));
+        if (Object.keys(changes).length === 0) {
+          items.push(item(operation, "unchanged", [], application));
+        } else {
+          const after = { ...application, ...changes } as unknown as SessionApplicationV1;
+          items.push(item(operation, "update", [], application, after));
+          previewApplications.set(application.localId, bump(application, after));
+        }
       } catch (error) {
         items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Unsupported update"], application));
       }
@@ -183,14 +213,21 @@ export async function previewMocefImport(
         items.push(item(operation, "unsupported", [`Invalid status transition ${application.status} -> ${operation.to}`], application));
       } else if (application.status === "draft" && operation.to === "submitted") {
         items.push(item(operation, "needs_confirmation", ["Submission requires explicit user confirmation"], application, { ...application, status: "submitted" }));
+        previewApplications.set(application.localId, bump(application, { status: "submitted" }));
       } else {
         items.push(item(operation, "update", [], application, { ...application, status: operation.to }));
+        previewApplications.set(application.localId, bump(application, { status: operation.to }));
       }
       continue;
     }
     if (operation.op === "append_history") {
-      if (application.status === "draft") items.push(item(operation, "unsupported", ["History cannot be added to a draft"], application));
-      else items.push(item(operation, "update", [], application, appendAfter(application, operation)));
+      if (application.status === "draft") {
+        items.push(item(operation, "unsupported", ["History cannot be added to a draft"], application));
+      } else {
+        const after = appendAfter(application, operation);
+        items.push(item(operation, "update", [], application, after));
+        previewApplications.set(application.localId, bump(application, after));
+      }
       continue;
     }
     if (operation.op === "set_follow_up") {
@@ -198,6 +235,7 @@ export async function previewMocefImport(
         items.push(item(operation, "unsupported", ["Invalid follow-up"], application));
       } else {
         items.push(item(operation, "update", [], application, { ...application, followUp: operation.followUp ?? undefined }));
+        previewApplications.set(application.localId, bump(application, { followUp: operation.followUp ?? undefined }));
       }
       continue;
     }
@@ -205,13 +243,12 @@ export async function previewMocefImport(
       if (operation.version.jobId !== application.job.jobId) {
         items.push(item(operation, "unsupported", ["Cover-letter version belongs to another job"], application));
       } else {
-        items.push(item(operation, "update", [], application, {
-          ...application,
-          documents: {
-            ...application.documents,
-            coverLetterVersions: [...application.documents.coverLetterVersions, operation.version],
-          },
-        }));
+        const documents = {
+          ...application.documents,
+          coverLetterVersions: [...application.documents.coverLetterVersions, operation.version],
+        };
+        items.push(item(operation, "update", [], application, { ...application, documents }));
+        previewApplications.set(application.localId, bump(application, { documents }));
       }
     }
   }
@@ -231,6 +268,7 @@ async function applyOperation(
   repository: ApplicationRepository,
   operation: MocefOperation,
   userConfirmed: boolean,
+  documentId: string,
 ): Promise<void> {
   if (operation.op === "create") {
     const input = operation.input;
@@ -239,7 +277,7 @@ async function applyOperation(
       coverLetter: input.documents?.coverLetterDraft ?? "",
       cvReference: input.documents?.cvReference,
       coverLetterVersion: input.documents?.coverLetterVersions?.[0] as CoverLetterVersionV1 | undefined,
-      idempotencyKey: `mocef:${operation.operationId}`,
+      idempotencyKey: `mocef:${documentId}:${operation.operationId}:${await sha256Hex(stableStringify(operation))}`,
     });
     const changes: SessionApplicationUpdateChanges = {};
     if (input.applicationDate !== undefined) changes.applicationDate = input.applicationDate;
@@ -305,7 +343,7 @@ export async function applyMocefImport(
     for (const operation of document.operations) {
       const item = preview.items.find((entry) => entry.operationId === operation.operationId);
       if (item?.status === "unchanged") continue;
-      await applyOperation(active, operation, userConfirmed);
+      await applyOperation(active, operation, userConfirmed, document.documentId);
     }
   });
   return preview.items;
@@ -314,5 +352,3 @@ export async function applyMocefImport(
 export function isBlockingPreview(item: MocefPreviewItem): boolean {
   return !["new", "update", "unchanged", "needs_confirmation"].includes(item.status);
 }
-
-export { ApplicationRepositoryError };
