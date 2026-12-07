@@ -9361,3 +9361,18 @@ Ergebnis:
   (Career Dashboard) und 2.13.0 (Personal Career Knowledge) aus
 - Keine MOCEF-Modul-, Parser-, Export-, Import- oder API-Änderung; keine
   RIS/AWS/Terraform/Cognito/Allowlist-Änderung
+
+2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-01 — READY FOR CONTROLLED INDEXING
+- SEO-Discovery read-only auf Production 2.10.0: Landing/Rechtsseiten indexierbar,
+  private Routen noindex, Sitemap 4 öffentliche URLs, Redirects beabsichtigt
+- Bing-Webmaster-Verifikation über VITE_BING_SITE_VERIFICATION vorbereitet;
+  Injektion nur in index.html, kein Token im Repository
+- IndexNow: öffentliche Key-Datei, Dry-Run-Skript, Tests und gegateter
+  deployment_status-Workflow; nur kanonischer Production-Host, nur geänderte
+  öffentliche URLs; Previews/alternative Vercel-Hosts ausgeschlossen
+- Robots um private Disallows ergänzt; KI-/Suchmaschinen-Crawlability öffentlicher
+  Seiten dokumentiert; keine privaten Profil-/CV-/Bewerbungsdaten indexiert
+- Keine Live-Übermittlung, kein Deployment, kein Main-Merge, keine RIS/AWS/
+  Terraform/Cognito/Allowlist-Änderung
+- Report: docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md;
+  Betriebsdoku: docs/seo/MULTI-ENGINE-INDEXING.md
