@@ -1,6 +1,6 @@
 # JM-PRIVACY-CONSENT-CENTER-02 — VISUAL ACCEPTANCE
 
-**Status:** `PRIVACY CONSENT CENTER — CI VERIFIED — READY FOR OWNER MERGE APPROVAL`
+**Status:** `PRIVACY CONSENT CENTER — ALL RELEASE GATES GREEN — READY FOR FINAL MERGE`
 **Branch:** `feature/jm-privacy-consent-center-01`
 **Code-HEAD (verifiziert):** `a9f7897e962e9459e3640ba544435dedafc0155e`
 **Docs-only Acceptance-Head:** Branch-Spitze nach diesem Dokument/Index
@@ -114,10 +114,11 @@ war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
 - **Mergefähigkeit:** `mergeable = MERGEABLE`;
   `mergeStateStatus = BLOCKED` wegen Draft/ausstehender Owner-Freigabe — **kein**
   Konflikt und **kein** Merge.
-- **`release:verify`:** 4/5 grün (Version, Build-Metadaten, Readiness,
-  Report-Index). Reference Integrity meldet **nur** den bereits auf sauberem
-  `origin/main` (`fd343621`) reproduzierbaren Bestandsbefund
-  `docs/USER_GUIDE.md`; **neue** Befunde: 0. Keine aufgabenfremde Korrektur.
+- **`release:verify`: 5/5 PASS** (Version, Build-Metadaten, Readiness,
+  Report-Index, Reference Integrity). Der frühere `docs/USER_GUIDE.md`-Befund
+  wurde als separater Dokumentationsfix über repository-relative Wiki-Links
+  (`../USER_GUIDE.md`) behoben; keine MOCEF-Codeänderung, keine neuen Befunde.
+- **PR-Test-Evidenz:** auf **2757 PASS / 5 skipped** aktualisiert.
 - **Preview (verifiziert):**
   `https://mays-job-matcher-git-feature-jm-privacy-consent-7e64fe-maymilly.vercel.app`
   — Build `9bd38df1`, `/` 200, `/profil` 200, Code enthalten;
@@ -129,8 +130,9 @@ war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
 - Fokussiert (geänderte Bereiche): **21 PASS**.
 - Build: **PASS** (CSS-Mergefehler behoben).
 - E2E: **5/5** (320/390/768/1440 + Grant-Flow ohne Seiten-Reload).
-- Code-HEAD `9bd38df1`; PR #112 (Draft), Changelog `#112`,
-  Release impact MINOR; Docs-only-Nachträge auf demselben Branch.
+- Code-HEAD `9bd38df1`; nachgelagerte Docs-Fixes (relative `USER_GUIDE`-Links,
+  Report/Index) sind dokumentations-only; PR #112 (Draft), Changelog `#112`,
+  Release impact MINOR.
 - Kein Merge des Feature-Branches nach `main`, kein Production-Deployment,
   keine RIS-/AWS-/Terraform-/Cognito-/Allowlist-Änderung, keine Versionierung/Tag.
 

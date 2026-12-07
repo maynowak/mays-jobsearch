@@ -9328,3 +9328,15 @@ Ergebnis:
   /api/ris/consents 503 consent_disabled (Preview ohne RIS-Env)
 - Kein Feature→main-Merge, kein Production-Deployment, keine RIS/AWS/
   Terraform/Cognito/Allowlist-Änderung
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-04 — ALL RELEASE GATES GREEN
+- Reference-Integrity-Fix als separater Dokumentationsfix: Wiki-Links von
+  absolutem `blob/main/docs/USER_GUIDE.md` auf relatives `../USER_GUIDE.md`;
+  keine MOCEF-Codeänderung
+- `release:verify`: **5/5 PASS** (Version, Build-Metadaten, Readiness,
+  Report-Index, Reference Integrity); keine neuen Befunde
+- Volle Serie: 2757 PASS / 5 skipped (251 Dateien); Build PASS; E2E 5/5
+- PR #112 (Draft), Changelog #112, MINOR, Readiness PASS (2.9.0 → Vorschlag
+  2.10.0 nur Vorschlag); PR-Test-Evidenz auf 2757 PASS aktualisiert
+- Kein Feature→main-Merge, kein Deployment, keine RIS/AWS/Terraform/Cognito/
+  Allowlist-Änderung, keine Versionierung/Tag
