@@ -7101,7 +7101,7 @@
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "d4074f2 2026-12-07",
+      "lastCommit": "403524f 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -7109,9 +7109,7 @@
       ],
       "assetRefCount": 4,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
@@ -12526,7 +12524,7 @@
       "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "d4074f2 2026-12-07",
+      "lastCommit": "403524f 2026-12-07",
       "prs": [
         111
       ],
@@ -12534,9 +12532,7 @@
       "auditlogEntries": [],
       "assetRefCount": 1,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
