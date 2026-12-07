@@ -1,0 +1,27 @@
+npm notice run mays-job-matcher@2.10.1 test:e2e:privacy-consent-center-01
+npm notice run node tests/e2e/jm-privacy-consent-center-01.mjs
+{
+  "results": [
+    {
+      "label": "320x800",
+      "ok": true
+    },
+    {
+      "label": "390x844",
+      "ok": true
+    },
+    {
+      "label": "768x1024",
+      "ok": true
+    },
+    {
+      "label": "1440x900",
+      "ok": true
+    },
+    {
+      "label": "grant-390x844",
+      "ok": true
+    }
+  ],
+  "failures": []
+}

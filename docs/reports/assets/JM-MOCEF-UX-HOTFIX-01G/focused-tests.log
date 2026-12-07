@@ -1,0 +1,11 @@
+npm notice run mays-job-matcher@2.10.1 npx
+npm notice run 'vitest' run src/components/MocefExchangeWorkspace.privacy.test.tsx src/components/MocefExchangeWorkspace.test.tsx src/components/MocefExchangeWorkspace.inflight.test.tsx src/components/PrivacyConsentArea.test.tsx src/components/StorageConsentSection.privacyCenter.test.tsx tests/release-management/prepare-release.test.mjs tests/release-management/version-consistency.test.mjs
+
+ RUN  v4.1.12 /home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/mocef-ux-hotfix-01
+
+
+ Test Files  7 passed (7)
+      Tests  124 passed (124)
+   Start at  19:09:01
+   Duration  15.97s (transform 4.21s, setup 665ms, import 7.30s, tests 21.09s, environment 17.14s)
+
