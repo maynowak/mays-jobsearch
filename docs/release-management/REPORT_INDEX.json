@@ -4595,7 +4595,7 @@
       "status": "** COMPLETE for the documentation audit on isolated branch `docs/jm-auditlog-reconciliation-01`.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "31d9951 2026-12-06",
+      "lastCommit": "91fdf0e 2026-12-07",
       "prs": [
         104,
         103,
@@ -4799,7 +4799,7 @@
       "status": "** Architecture and contract design complete; independent architecture review **PASS** (initial FAIL blockers corrected ",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "91fdf0e 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -7103,7 +7103,7 @@
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "403524f 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -12567,7 +12567,7 @@
       "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "403524f 2026-12-07",
       "prs": [
         111
       ],
