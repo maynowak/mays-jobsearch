@@ -1,3 +1,12 @@
+2026-12-07 — Version 2.10.1 (MOCEF Checkbox Hotfix PATCH, PR #113) — RELEASE CANDIDATE
+
+- Integriert den MOCEF-Checkbox-Hotfix auf Main 2.10.0; der Checkbox-Wert wird synchron vor dem funktionalen State-Updater erfasst.
+- Privacy Consent Center aus 2.10.0 vollständig erhalten; keine Änderung an Consent-Zwecken, Texten oder Gates.
+- 2.9.1 bleibt als nie veröffentlichter, durch 2.10.0 abgelöster Kandidat dokumentiert; der Hotfix wird als 2.10.1 weitergeführt.
+- Regressionstests für schnelle Checkbox-Wechsel, Mehrfachauswahl, Rerender, leere Auswahl, Privacy-Defaults und Exportdaten erhalten.
+- Release-Tooling: superseded-never-released-Kandidaten blockieren die erneute Vorbereitung desselben PR nicht; aktive, getaggte und deployte Kandidaten bleiben geschützt.
+- Keine RIS-/AWS-/Terraform-/Cognito-Mutation, keine zusätzlichen KI-/Provider-Aufrufe, keine Extra-Abrechnung.
+
 2026-12-07 — Version 2.10.0 (Privacy Consent Center MINOR, PR #112) — OWNER-APPROVED
 
 - Neue Funktion: zentraler Datenschutzbereich unter Profil → Einstellungen mit getrennten Bereichen für Bewerbungs-, Lebenslauf-, Such-/ATS-Profil- und KI-Verarbeitungsinformationen.

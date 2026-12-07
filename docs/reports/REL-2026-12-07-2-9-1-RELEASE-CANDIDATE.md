@@ -26,6 +26,8 @@
 - PR #113 required checks and both previews: final gate after push.
 - Independent focused review: final gate after push.
 
+- Historical note: the 2.9.1 tooling suite was 64/64; the integrated 2.10.1 tooling suite is 69/69.
+
 ## Limits
 
 - No merge, deployment, tag or GitHub Release without the owner gate.

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1840,
-    "topLevelReports": 673,
+    "reportFilesTotal": 1847,
+    "topLevelReports": 674,
     "nestedReports": 3,
-    "assets": 1164,
+    "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307086958
+    "bytes": 307101142
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 299,
+      "entries": 300,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
-      "reportRefs": 339,
+      "reportRefs": 340,
       "prs": [
         1,
         2,
@@ -578,6 +578,7 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
@@ -587,9 +588,9 @@
     ]
   },
   "linkCheck": {
-    "files": 794,
-    "links": 356,
-    "localLinks": 229,
+    "files": 795,
+    "links": 363,
+    "localLinks": 236,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -7108,7 +7109,7 @@
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "403524f 2026-12-07",
+      "lastCommit": "a0a9814 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -7120,8 +7121,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
-      "bytes": 5210,
-      "contentHash": "3f57d5af1f786baf",
+      "bytes": 5529,
+      "contentHash": "96d9b9f06302861e",
       "title": "JM-MOCEF-UX-HOTFIX-01 — Checkbox Runtime Regression",
       "category": "ux",
       "classification": "auto",
@@ -7135,6 +7136,7 @@
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
+        "2026-12-07 · JM-MOCEF-UX-HOTFIX-01G",
         "2026-12-07 · JM-MOCEF-UX-HOTFIX-01"
       ],
       "assetRefCount": 8,
@@ -7221,7 +7223,7 @@
       "status": "** `PRIVACY CONSENT CENTER — READY FOR VISUAL REVIEW`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "a0a9814 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -7241,7 +7243,7 @@
       "status": "** `PRIVACY CONSENT CENTER — ALL RELEASE GATES GREEN — READY FOR FINAL MERGE`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "a0a9814 2026-12-07",
       "prs": [
         112,
         111
@@ -12588,9 +12590,33 @@
       ]
     },
     {
+      "path": "docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md",
+      "bytes": 7935,
+      "contentHash": "eb0f829554223a63",
+      "title": "REL-2026-12-07-2-10-1 — MOCEF Checkbox Hotfix 2.10.1 (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASE CANDIDATE — OWNER APPROVAL PENDING`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        113
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-MOCEF-UX-HOTFIX-01G"
+      ],
+      "assetRefCount": 6,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
       "path": "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
-      "bytes": 1684,
-      "contentHash": "ad963c4093a2fdb6",
+      "bytes": 1785,
+      "contentHash": "c8e754e13be9415a",
       "title": "REL-2026-12-07-2-9-1 — MOCEF Checkbox Runtime PATCH Candidate",
       "category": "release",
       "classification": "auto",
@@ -12622,7 +12648,7 @@
       "status": "** `OWNER-APPROVED — CONTROLLED MERGE AND RELEASE`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "a0a9814 2026-12-07",
       "prs": [
         112
       ],
@@ -12642,7 +12668,7 @@
       "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "403524f 2026-12-07",
+      "lastCommit": "a0a9814 2026-12-07",
       "prs": [
         111
       ],
@@ -17915,6 +17941,36 @@
     {
       "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01/firefox-mobile-viewport.png",
       "bytes": 358213,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/api-syntax.log",
+      "bytes": 76,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/build.log",
+      "bytes": 2427,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/focused-tests.log",
+      "bytes": 723,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/full-suite-serial.log",
+      "bytes": 1734,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/privacy-center-e2e.log",
+      "bytes": 465,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-MOCEF-UX-HOTFIX-01G/release-prepare-tests.log",
+      "bytes": 404,
       "referenced": true
     },
     {

@@ -176,6 +176,34 @@ describe("prepare-release — explicit write mode (fixtures only)", () => {
     expect(result.stdout).toContain("dry-run");
   });
 
+  it("keeps duplicate protection for a multi-PR superseded candidate", () => {
+    const created = fixture();
+    run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--pr", "11:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "superseded-never-released";
+    ledger.releases[0].tag = null;
+    ledger.releases[0].githubRelease = null;
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-current", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("duplicate release protection");
+  });
+
+  it("keeps duplicate protection for a superseded candidate with a GitHub release", () => {
+    const created = fixture();
+    run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--write"]);
+    const ledgerPath = join(created.root, "docs/release-management/RELEASES.json");
+    const ledger = JSON.parse(read(created, "docs/release-management/RELEASES.json"));
+    ledger.releases[0].status = "superseded-never-released";
+    ledger.releases[0].tag = null;
+    ledger.releases[0].githubRelease = "https://github.com/example/releases/tag/v1.0.1";
+    writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+    const result = run(created, ["--release", "rel-current", "--pr", "10:PATCH"]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("duplicate release protection");
+  });
+
   it("keeps duplicate protection for a superseded candidate with a published tag", () => {
     const created = fixture();
     run(created, ["--release", "rel-old", "--pr", "10:PATCH", "--write"]);

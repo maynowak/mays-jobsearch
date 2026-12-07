@@ -8,11 +8,13 @@
 - **Draft PR:** #113 — https://github.com/maynowak/mays-jobsearch/pull/113
 - **Status:** PATCH candidate; all local gates green; owner merge/deployment/tag gate pending.
 
+> **Historical basis:** This report documents the 2.9.1 candidate on base `fd34362`. It was superseded by 2.10.0 before merge; the fix continues in the 2.10.1 candidate. The 2.9.1 release-tooling suite was 64/64; the integrated 2.10.1 suite is 69/69.
+
 ## 1. Root cause
 
 The five optional MOCEF export checkboxes read `event.currentTarget.checked` inside the functional `setSelection` updater. React invokes that updater after the event handler; `currentTarget` is then `null`.
 
-Reproduced stacktrace:
+Captured historical runtime stack trace (2.9.1 report; no separate red-before-green run):
 
 ```
 TypeError: Cannot read properties of null (reading 'checked')

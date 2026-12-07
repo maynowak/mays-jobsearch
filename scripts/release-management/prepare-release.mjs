@@ -49,6 +49,7 @@ const IMPACTS = ["NONE", "PATCH", "MINOR", "MAJOR", "UNCLASSIFIED"];
 // unreleased: superseded status, no tag, no GitHub release and no production deploy.
 const isProvablyUnreleasedSuperseded = (record) =>
   record?.status === "superseded-never-released" &&
+  Array.isArray(record.prs) && record.prs.length === 1 &&
   record.tag == null &&
   record.githubRelease == null &&
   (!Array.isArray(record.productionDeployments) || record.productionDeployments.length === 0);
