@@ -7,6 +7,15 @@
 - Robots/noindex nach Google-Empfehlung: nur `/api/` disallowed, private Routen crawlbar mit `X-Robots-Tag: noindex` und Authentifizierung.
 - Tests: 39 fokussiert PASS; Build PASS; keine Live-Übermittlung.
 
+2026-12-07 — Version 2.10.1 (MOCEF Checkbox Hotfix PATCH, PR #113) — RELEASE CANDIDATE
+
+- Integriert den MOCEF-Checkbox-Hotfix auf Main 2.10.0; der Checkbox-Wert wird synchron vor dem funktionalen State-Updater erfasst.
+- Privacy Consent Center aus 2.10.0 vollständig erhalten; keine Änderung an Consent-Zwecken, Texten oder Gates.
+- 2.9.1 bleibt als nie veröffentlichter, durch 2.10.0 abgelöster Kandidat dokumentiert; der Hotfix wird als 2.10.1 weitergeführt.
+- Regressionstests für schnelle Checkbox-Wechsel, Mehrfachauswahl, Rerender, leere Auswahl, Privacy-Defaults und Exportdaten erhalten.
+- Release-Tooling: superseded-never-released-Kandidaten blockieren die erneute Vorbereitung desselben PR nicht; aktive, getaggte und deployte Kandidaten bleiben geschützt.
+- Keine RIS-/AWS-/Terraform-/Cognito-Mutation, keine zusätzlichen KI-/Provider-Aufrufe, keine Extra-Abrechnung.
+
 2026-12-07 — Version 2.10.0 (Privacy Consent Center MINOR, PR #112) — OWNER-APPROVED
 
 - Neue Funktion: zentraler Datenschutzbereich unter Profil → Einstellungen mit getrennten Bereichen für Bewerbungs-, Lebenslauf-, Such-/ATS-Profil- und KI-Verarbeitungsinformationen.
@@ -15,6 +24,15 @@
 - CV-Grant erst nach expliziter Art.-9-Checkbox; keine neuen Zwecke, Texte oder Gates; KI bleibt pro Aktion und ohne dauerhafte Einwilligung.
 - Tests: 2757 PASS / 5 skipped; Build PASS; E2E 320/390/768/1440 + Grant-Flow PASS. Kein RIS-/AWS-/Terraform-/Cognito-Eingriff, kein Production-Deployment.
 - PR #115 (PATCH): MOCEF-Roadmap-Texte nach dem 2.10.0-Release auf 2.11.0/2.12.0/2.13.0 ausgerichtet; keine MOCEF-Logikänderung.
+
+2026-12-07 — Version 2.9.1 (MOCEF Checkbox Runtime Hotfix PATCH, PR #113) — SUPERSEDED, NEVER RELEASED
+
+- Superseded by 2.10.0 before merge; the same checkbox fix continues in the 2.10.1 release candidate.
+- Fix optional MOCEF export checkbox crash by capturing `event.currentTarget.checked` before the deferred `setSelection` update.
+- Preserve all initial privacy defaults; no automatic scope expansion or data transfer.
+- Add regression coverage for rapid toggles, selection preservation, repository rerender, empty state and synthetic remote mode.
+- Add safe read compatibility for historical release-ledger IDs/statuses while keeping new release IDs strict.
+- Add P1 backlog JM-APPLICATION-RESILIENCE-AND-RECOVERY-01; no general recovery implementation.
 
 2026-12-07 — Version 2.9.0 (MOCEF Exchange Intelligence MINOR, PR #111)
 

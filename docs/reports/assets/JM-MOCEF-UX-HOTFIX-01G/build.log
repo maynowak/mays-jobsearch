@@ -1,0 +1,34 @@
+npm notice run mays-job-matcher@2.10.1 build
+npm notice run tsc -b && vite build
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 405 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/app.html                                                                 0.63 kB │ gzip:   0.40 kB
+dist/index.html                                                               2.43 kB │ gzip:   0.79 kB
+dist/assets/jm-profile-globe-CwFftMgV.webp                                   60.58 kB
+dist/assets/jm-cv-human-D1dl-834.webp                                       179.76 kB
+dist/assets/jm-cv-city---YqrR5l.webp                                        209.79 kB
+dist/assets/jm-profile-dual-right-coy9HDKs.webp                             233.95 kB
+dist/assets/jm-profile-dual-left-CuEVzqWh.webp                              252.34 kB
+dist/assets/DejaVuSerif-Bold-Cx_8Lz6X.ttf                                   356.66 kB
+dist/assets/DejaVuSerif-DghJTtZ-.ttf                                        380.66 kB
+dist/assets/jm-profile-waves-BuZ4DJg_.webp                                  615.90 kB
+dist/assets/DejaVuSans-Bold-D5xQDVUG.ttf                                    708.92 kB
+dist/assets/DejaVuSans-uCh15Ap1.ttf                                         759.72 kB
+dist/assets/pdf.worker.min-CHFwMXne.mjs                                   1,262.39 kB
+dist/assets/Futuristische_Stadt_im_blauen_Abendlicht2-6mwq4ooo.png        1,640.16 kB
+dist/assets/job-matcher-next-step-searchpage-DBhP2L1q.png                 1,700.24 kB
+dist/assets/job-matcher-next-step-CR_eHHHN.png                            1,795.35 kB
+dist/assets/Futuristische_Lobby_mit_holografischen_Displays-BZXP6YGX.png  2,672.03 kB
+dist/assets/main-nQSsTJtf.css                                               326.18 kB │ gzip:  56.15 kB
+dist/assets/pdfExport-D--a00Rn.js                                         1,139.35 kB │ gzip: 507.66 kB
+dist/assets/main-CvTEm69G.js                                              1,813.59 kB │ gzip: 491.09 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.23s

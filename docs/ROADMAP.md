@@ -27,14 +27,15 @@ This document defines the project phases and the sprint backlog aligned with the
 
 ### Offene Arbeitspakete
 
-1. **`JM-COVER-LETTER-MODEL-FAILURE-SESSION-UX-01`** — geplant; resiliente
+1. **`JM-APPLICATION-RESILIENCE-AND-RECOVERY-01` — P1** — geplant; eigenständige Architektur für modulare Fehlerbehandlung, sicheren Navigationskontext, Workspace-Recovery, Draft Protection und Auth Return-To. Nicht Teil des MOCEF-Hotfixes.
+2. **`JM-COVER-LETTER-MODEL-FAILURE-SESSION-UX-01`** — geplant; resiliente
    Session-UX bei Modellfehlern in der Anschreibenerstellung. Noch keine
    Implementierung in diesem Release.
-2. **`JM-JOB-APPLICATION-MATCHING-01`** — geplant; Bewerbungen und
+3. **`JM-JOB-APPLICATION-MATCHING-01`** — geplant; Bewerbungen und
    Stellenangebote sinnvoll zusammenführen. Noch keine Implementierung.
-3. **`JM-APPLICATION-LOADING-STATE-01`** — geplant; Ladezustand in der
+4. **`JM-APPLICATION-LOADING-STATE-01`** — geplant; Ladezustand in der
    Bewerbungsverwaltung. Noch keine Implementierung.
-4. **CV-Builder Legacy E2E Maintenance** — `cv-builder-workflow-02a` erwartet
+5. **CV-Builder Legacy E2E Maintenance** — `cv-builder-workflow-02a` erwartet
    den alten Buttontext „Lebenslauf speichern“ statt „Entwurf übernehmen“ und
    schlägt bereits auf der vorherigen Main-Basis fehl. Minimale
    Testkorrektur; keine Produktänderung.

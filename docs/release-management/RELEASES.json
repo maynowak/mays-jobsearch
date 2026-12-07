@@ -277,6 +277,31 @@
       }
     },
     {
+      "releaseId": "rel-2026-12-07-2-9-1",
+      "title": "MOCEF Checkbox Runtime Hotfix",
+      "date": "2026-12-07",
+      "baseVersion": "2.9.0",
+      "version": "2.9.1",
+      "impact": "PATCH",
+      "sourceCommit": "77fe64aa38f571c0b40a62271c22fb891d3844d1",
+      "prs": [
+        {
+          "pr": 113,
+          "impact": "PATCH",
+          "note": "Superseded by 2.10.0 before merge; hotfix continues in 2.10.1."
+        }
+      ],
+      "status": "superseded-never-released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 · JM-MOCEF-UX-HOTFIX-01 — MOCEF CHECKBOX RUNTIME PATCH CANDIDATE"
+      },
+      "tag": null,
+      "githubRelease": null,
+      "disposition": "SUPERSEDED BY 2.10.0 — NEVER RELEASED",
+      "supersededBy": "2.10.0"
+    },
+    {
       "releaseId": "rel-2026-12-07-2.10.0",
       "title": "May’s Job Matcher 2.10.0 Privacy Consent Center",
       "date": "2026-12-07",
@@ -303,6 +328,30 @@
       },
       "ownerDecision": "approved 2026-12-07",
       "releaseApproval": "approved"
+    },
+    {
+      "releaseId": "rel-2026-12-07-2-10-1",
+      "title": "MOCEF Checkbox Hotfix 2.10.1",
+      "date": "2026-12-07",
+      "baseVersion": "2.10.0",
+      "version": "2.10.1",
+      "impact": "PATCH",
+      "sourceCommit": "f8dfb1f9ca19514e6fdecb2214399d8ff451fbd5",
+      "prs": [
+        {
+          "pr": 113,
+          "impact": "PATCH",
+          "note": "MOCEF checkbox hotfix integrated on Main 2.10.0; release candidate."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE"
+      },
+      "tag": null,
+      "githubRelease": null,
+      "releaseApproval": "pending"
     }
   ]
 }
