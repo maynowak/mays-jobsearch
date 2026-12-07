@@ -34,8 +34,8 @@ Blocking external dependencies: RIS ApplicationV1 field support (single location
 
 - **2.9.0:** MOCEF exchange, parser/validator, export/preview and session-only atomic apply; all remote writes explicitly blocked.
 - **2.11.0:** owner-approved sequential Application Workflow (`REVIEW_STEP_BY_STEP` / `CONFIRMED_SEQUENTIAL`) using existing application forms and RIS single-item services; not atomic.
-- **2.11.0:** Career Dashboard metrics.
-- **2.12.0:** Personal Career Context, research provenance and coordinated RIS field extensions.
+- **2.12.0:** Career Dashboard metrics.
+- **2.13.0:** Personal Career Context, research provenance and coordinated RIS field extensions.
 - Versions are proposals only; no version bump or release is made in this architecture mission.
 
 ## 4. Risks
