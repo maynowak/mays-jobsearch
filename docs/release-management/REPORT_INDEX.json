@@ -3,16 +3,16 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1830,
-    "topLevelReports": 672,
+    "reportFilesTotal": 1831,
+    "topLevelReports": 673,
     "nestedReports": 2,
     "assets": 1156,
     "orphanedAssets": 870,
-    "bytes": 298888273
+    "bytes": 298893240
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 300,
+      "entries": 301,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
       "reportRefs": 338,
@@ -81,7 +81,8 @@
         109,
         111,
         112,
-        113
+        113,
+        116
       ]
     },
     "missingReports": [
@@ -230,6 +231,7 @@
       "docs/reports/JM-RIS-CV-PROFILE-VISIBILITY-AND-MAY-HELP-01-REPORT.md",
       "docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01-CROSS-REPO-REPORT.md",
       "docs/reports/JM-SEARCH-RESULTS-MOBILE-UX-04.md",
+      "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION.md",
       "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
       "docs/reports/JM-UX-NAV-HELP-01-INTEGRATION-REVIEW.md",
       "docs/reports/JM-UX-NAV-HELP-01-REPORT.md",
@@ -432,10 +434,10 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 336,
+    "unreferencedCount": 337,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 757,
+      "tokens": 758,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -586,7 +588,7 @@
     ]
   },
   "linkCheck": {
-    "files": 793,
+    "files": 794,
     "links": 340,
     "localLinks": 213,
     "broken": [
@@ -9553,6 +9555,27 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION.md",
+      "bytes": 4967,
+      "contentHash": "cd6c2553fb29ab68",
+      "title": "JM-SEO-MULTI-ENGINE-INDEXING-03 — Release Coordination",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `BLOCKED — MOCEF HOTFIX #113 NOT RELEASED / OWNER APPROVALS PENDING`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        116,
+        113
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
