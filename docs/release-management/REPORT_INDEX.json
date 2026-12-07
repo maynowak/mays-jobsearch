@@ -7101,7 +7101,7 @@
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "803a63e 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -12524,7 +12524,7 @@
       "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "803a63e 2026-12-07",
       "prs": [],
       "auditlogReferenced": false,
       "auditlogEntries": [],
