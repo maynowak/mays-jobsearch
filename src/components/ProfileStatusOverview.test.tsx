@@ -41,7 +41,10 @@ function signals(overrides?: (value: ProfileStatusSignals) => void): ProfileStat
 
 function renderOverview(
   overrides?: (value: ProfileStatusSignals) => void,
-  props: { onRetry?: (row: ProfileStatusRowId) => void; onOpenSettings?: () => void } = {}
+  props: {
+    onRetry?: (row: ProfileStatusRowId) => void;
+    onOpenSettings?: (section?: string) => void;
+  } = {}
 ) {
   const rows = deriveProfileStatusRows(signals(overrides));
   return render(
@@ -77,7 +80,9 @@ describe("ProfileStatusOverview", () => {
     expect(within(region).getByText("Profil")).toBeTruthy();
     expect(within(region).getByText("Deine Profilinformationen stehen bereit.")).toBeTruthy();
     expect(within(region).getByText("Datenschutz")).toBeTruthy();
-    expect(within(region).getByText("Wir haben deine Einwilligungen geprüft.")).toBeTruthy();
+    expect(
+      within(region).getByText("Alle verfügbaren Speicher-Einwilligungen sind erteilt.")
+    ).toBeTruthy();
     expect(within(region).getByText("Lebensläufe")).toBeTruthy();
     expect(within(region).getByText("Bewerbungen")).toBeTruthy();
   });
@@ -91,13 +96,13 @@ describe("ProfileStatusOverview", () => {
     expect(states).toEqual([
       "loaded",
       "loaded",
-      "loaded",
+      "consent-granted",
       "consent-granted",
       "consent-granted",
     ]);
     // Jede Zeile trägt ihr Status-Label als Text.
-    expect(screen.getAllByText("Geladen").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("Zugelassen").length).toBe(2);
+    expect(screen.getAllByText("Geladen")).toHaveLength(1);
+    expect(screen.getAllByText("Erteilt").length).toBe(3);
   });
 
   it("zeigt Ladezustände mit Spinner und beendet die Animation danach", () => {
@@ -121,7 +126,7 @@ describe("ProfileStatusOverview", () => {
     expect(within(region).getByText("User account")).toBeTruthy();
     expect(within(region).getByText("Signed in")).toBeTruthy();
     expect(within(region).getByText("Your sign-in has been confirmed.")).toBeTruthy();
-    expect(within(region).getAllByText("Approved")).toHaveLength(2);
+    expect(within(region).getAllByText("Granted")).toHaveLength(3);
   });
 
   it("bietet 'Erneut laden' nur für betroffene Bereiche an", () => {
@@ -159,13 +164,18 @@ describe("ProfileStatusOverview", () => {
       { onOpenSettings }
     );
 
-    expect(screen.getByText("Zustimmung erforderlich")).toBeTruthy();
+    expect(screen.getAllByText("Zustimmung erforderlich").length).toBeGreaterThanOrEqual(1);
     expect(
       screen.getByText("Für die dauerhafte Speicherung benötigen wir deine Zustimmung.")
     ).toBeTruthy();
-    const button = screen.getByRole("button", { name: "Einstellungen öffnen" });
+    const cvsRow = document.querySelector('[data-row="cvs"]');
+    expect(cvsRow).toBeTruthy();
+    const button = within(cvsRow as HTMLElement).getByRole("button", {
+      name: "Einstellungen öffnen",
+    });
     fireEvent.click(button);
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
+    expect(onOpenSettings).toHaveBeenCalledWith("privacy-cv");
   });
 
   it("zeigt einen unbekannten Consent-Status nie als fehlende Einwilligung", () => {

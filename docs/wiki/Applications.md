@@ -29,5 +29,5 @@ Session-Entwürfe bleiben im Tab. RIS-Entwürfe werden nur nach Login,
 serverseitiger Freigabe und Einwilligung dauerhaft gespeichert. Die App zeigt
 den Modus an und überträgt Session-Daten nicht automatisch.
 
-Kanonisch: [Benutzerhandbuch](https://github.com/maynowak/mays-jobsearch/blob/main/docs/USER_GUIDE.md) ·
+Kanonisch: [Benutzerhandbuch](../USER_GUIDE.md) ·
 [Architektur](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ARCHITECTURE.md)

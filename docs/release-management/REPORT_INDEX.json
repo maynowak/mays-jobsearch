@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1817,
-    "topLevelReports": 668,
+    "reportFilesTotal": 1829,
+    "topLevelReports": 671,
     "nestedReports": 2,
-    "assets": 1147,
+    "assets": 1156,
     "orphanedAssets": 870,
-    "bytes": 293939663
+    "bytes": 298880431
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 292,
+      "entries": 297,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
-      "reportRefs": 336,
+      "reportRefs": 337,
       "prs": [
         1,
         2,
@@ -79,7 +79,8 @@
         107,
         108,
         109,
-        111
+        111,
+        112
       ]
     },
     "missingReports": [
@@ -216,6 +217,7 @@
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
+      "docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -331,6 +333,7 @@
       "docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
@@ -428,12 +431,12 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 334,
+    "unreferencedCount": 336,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 751,
+      "tokens": 757,
       "verified": true,
-      "numericRunOrDeploymentIds": 41,
+      "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -581,9 +584,9 @@
     ]
   },
   "linkCheck": {
-    "files": 788,
-    "links": 330,
-    "localLinks": 200,
+    "files": 791,
+    "links": 340,
+    "localLinks": 213,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -7094,14 +7097,14 @@
     {
       "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "bytes": 8217,
-      "contentHash": "5ad65fc1fbcb8e89",
+      "contentHash": "87ef2c3417d37ea1",
       "title": "JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — Implementation & Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "403524f 2026-12-07",
+      "lastCommit": "68414c8 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -7176,6 +7179,47 @@
         "2026-12-02 · JM-PR95-RECONCILIATION-01"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PRIVACY-CONSENT-CENTER-01.md",
+      "bytes": 7032,
+      "contentHash": "06d66d75d1e1253b",
+      "title": "JM-PRIVACY-CONSENT-CENTER-01",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "** `PRIVACY CONSENT CENTER — READY FOR VISUAL REVIEW`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "b9fd97d 2026-12-07",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-PRIVACY-CONSENT-CENTER-01"
+      ],
+      "assetRefCount": 10,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
+      "bytes": 6558,
+      "contentHash": "4e8e3898a724a18c",
+      "title": "JM-PRIVACY-CONSENT-CENTER-02 — VISUAL ACCEPTANCE",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** `PRIVACY CONSENT CENTER — ALL RELEASE GATES GREEN — READY FOR FINAL MERGE`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "68414c8 2026-12-07",
+      "prs": [
+        112,
+        111
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 9,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -12515,16 +12559,36 @@
       ]
     },
     {
+      "path": "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
+      "bytes": 4655,
+      "contentHash": "cf0ab2df7aecb22c",
+      "title": "REL-2026-12-07-2.10.0 — Privacy Consent Center (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER-APPROVED — CONTROLLED MERGE AND RELEASE`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "68414c8 2026-12-07",
+      "prs": [
+        112
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "bytes": 2376,
-      "contentHash": "f854eedf89a5618b",
+      "contentHash": "7ec73732f78ca5a5",
       "title": "REL-2026-12-07-2.9.0 — MOCEF Exchange Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",
       "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "403524f 2026-12-07",
+      "lastCommit": "68414c8 2026-12-07",
       "prs": [
         111
       ],
@@ -17833,6 +17897,51 @@
       "path": "docs/reports/assets/JM-NAV-SCROLL-UX-02/tablet-768-nav-visible.png",
       "bytes": 519913,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-1440.png",
+      "bytes": 1165067,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-320.png",
+      "bytes": 132511,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-390.png",
+      "bytes": 170644,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/overview-privacy-center-768.png",
+      "bytes": 530147,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-ai-1440.png",
+      "bytes": 1095709,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-1440.png",
+      "bytes": 1070544,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-320.png",
+      "bytes": 130534,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-390.png",
+      "bytes": 149964,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-768.png",
+      "bytes": 477403,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loaded-1440.webp",

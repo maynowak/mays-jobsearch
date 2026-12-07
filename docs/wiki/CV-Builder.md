@@ -30,4 +30,4 @@ Acht Abschnitte, Live-Vorschau und die Templates **Klassisch**, **Modern**,
 - Keine Ansichtsaktion speichert Daten oder startet KI/ATS/RIS.
 
 Kanonisch: [Architektur](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ARCHITECTURE.md) ·
-[Benutzerhandbuch](https://github.com/maynowak/mays-jobsearch/blob/main/docs/USER_GUIDE.md)
+[Benutzerhandbuch](../USER_GUIDE.md)

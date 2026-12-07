@@ -9275,3 +9275,82 @@ Ergebnis:
 - External: keine GitHub API Aufrufe, keine sensiblen ENV-Variablen im Browser
 - Constraints: kein Bump, keine Haupt-Merge, kein Tag, kein Deployment, keine Parallel-Branches
 - RIS/AWS/Terraform/DSGVO: keine ndnerungen
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-01 — READY FOR VISUAL REVIEW
+- Typ: Targeted UX + Status-Konsistenz; keine neuen Consent-Zwecke/Texte/Gates
+- Root Cause: App-Level-Bewerbungsstatus wurde nach Grant/Withdraw in den
+  Einstellungen nicht neu geladen; Übersicht behielt NOT_GRANTED
+- Fix: gemeinsames `PrivacyConsentWiring`, Reload nach bestätigter Änderung,
+  Übersicht unterscheidet granted/required/loading; Label „Erteilt“
+- Zentraler Bereich: `#privacy-application`, `#privacy-cv`,
+  `#privacy-search-profiles`, `#privacy-ai` mit Status, Zweck, Speicherort,
+  Daten, Grant/Withdraw (nur vorhandene APIs), Verlauf, technischen Nachweisen
+- KI: nur informativ (Einwilligung pro Aktion, keine dauerhafte KI-Einwilligung)
+- Direkte Navigation: Deep Links `/profil?tab=settings#privacy-…`, Hash/Event,
+  Scroll/Fokus; Übersicht, CV-Liste, Suchprofile und Storage-Choice verlinkt
+- Tests: fokussiert 74 PASS, neue Navigation/Area 8 PASS, zentraler Bereich 5 PASS,
+  bestehende Storage/CV/Suchprofil 47 PASS; volle Serie 2731 PASS / 5 skipped;
+  E2E 320/390/768/1440 + Grant-Flow PASS; Build PASS
+- Kein Main-Merge, kein Deployment, keine RIS/AWS/Terraform/Cognito-Änderung
+- XRepo-Vorgänger MAYS-XR-CONSENT-RESTORE-001: Seq 6 VERIFIED / Seq 7 COMPLETED;
+  Grant+Reload+Persistenz belegt, Withdraw/Regrant nicht ausgeführt/ nicht PASS
+- Report: `docs/reports/JM-PRIVACY-CONSENT-CENTER-01.md`
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-03 — RELEASE PREPARATION
+- Typ: Release-Vorbereitung (MINOR), keine erneute Implementierung
+- Basis `93e9fbc9`; `origin/main` `994e5881`; Branch 11 ahead/0 behind;
+  Merge mit `main` konfliktfrei
+- Draft-PR #112 (base main); Changelog `#112`; Release impact MINOR;
+  lokale PR-Klassifikation PASS; Release-Readiness PASS (Vorschlag 2.9.0,
+  keine Versionierung/Tag)
+- Parallel-PR #111: erwartete Kollisionen nur in generiertem Report-Index,
+  additivem CSS und Changelog-Kopf; keine Eingriffe
+- Kein Main-Merge, kein Deployment, keine RIS-/AWS-/Terraform-/Cognito-/
+  Allowlist-Änderung
+- Nächster Schritt: PR-Checks (CodeQL, Release-Classifikation) verifizieren
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-03 — MAIN MERGE + CI VERIFIED
+- Parallel-PR #111 (MOCEF 2.9.0) als `fd343621` gemergt; Feature-Branch mit
+  `main` aktualisiert; Konflikte nur Changelog-Kopf (Unreleased über 2.9.0),
+  generierter Report-Index und additives CSS; CSS-Schließung task-bezogen
+  korrigiert
+- Volle Serie nach Merge: 2757 PASS / 5 skipped (251 Dateien); Build PASS;
+  E2E 5/5
+- PR #112 (Draft), Head `9bd38df1`; Changelog #112; MINOR; Readiness PASS
+  (aktuell 2.9.0, Vorschlag 2.10.0 nur Vorschlag); keine Versionierung/Tag
+- CI: CodeQL PASS (47804493482), Release-Classifikation PASS (47804493541),
+  Vercel matcher/jobsearch/deployments PASS; mergeable MERGEABLE,
+  mergeStateStatus BLOCKED (Draft/Owner-Freigabe)
+- release:verify 4/5; Reference Integrity nur mit dem auf sauberem
+  origin/main fd343621 reproduzierbaren Bestandsbefund docs/USER_GUIDE.md;
+  neue Befunde 0
+- Preview: Branch-Alias, Build `9bd38df1`, / und /profil 200,
+  /api/ris/consents 503 consent_disabled (Preview ohne RIS-Env)
+- Kein Feature→main-Merge, kein Production-Deployment, keine RIS/AWS/
+  Terraform/Cognito/Allowlist-Änderung
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-04 — ALL RELEASE GATES GREEN
+- Reference-Integrity-Fix als separater Dokumentationsfix: Wiki-Links von
+  absolutem `blob/main/docs/USER_GUIDE.md` auf relatives `../USER_GUIDE.md`;
+  keine MOCEF-Codeänderung
+- `release:verify`: **5/5 PASS** (Version, Build-Metadaten, Readiness,
+  Report-Index, Reference Integrity); keine neuen Befunde
+- Volle Serie: 2757 PASS / 5 skipped (251 Dateien); Build PASS; E2E 5/5
+- PR #112 (Draft), Changelog #112, MINOR, Readiness PASS (2.9.0 → Vorschlag
+  2.10.0 nur Vorschlag); PR-Test-Evidenz auf 2757 PASS aktualisiert
+- Kein Feature→main-Merge, kein Deployment, keine RIS/AWS/Terraform/Cognito/
+  Allowlist-Änderung, keine Versionierung/Tag
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05 — CONTROLLED RELEASE 2.10.0
+- Owner genehmigt kontrollierten Merge und Release des Privacy Consent Centers
+  als 2.10.0 (MINOR, Basis 2.9.0, PR #112)
+- Version 2.10.0 in package.json und beiden package-lock-Versionsfeldern;
+  datierter Changelog-Eintrag; Release Notes 2.10.0; Release-Candidate-Report;
+  RELEASES.json-Datensatz rel-2026-12-07-2.10.0 (prepared, releaseApproval
+  approved)
+- MOCEF-Roadmap „sequenzieller Application Workflow“ von 2.10.0 auf 2.11.0
+  verschoben (keine MOCEF-Codeänderung)
+- Gates: 2757 PASS / 5 skipped, Build PASS, E2E 5/5, release:verify 5/5,
+  Required PR Checks PASS
+- Kein RIS/AWS/Terraform/Cognito/Allowlist-Eingriff, keine automatische
+  Consent-Änderung, kein Direct-Main-Push, kein Force-Push
