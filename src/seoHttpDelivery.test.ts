@@ -142,6 +142,20 @@ describe("technical SEO files", () => {
     expect(response.headers.get("content-type")).toContain("text/plain");
     expect(body).toContain(`Sitemap: ${HOME_URL}sitemap.xml`);
     expect(body).toContain("Disallow: /api/");
+    for (const route of [
+      "/profil",
+      "/search",
+      "/cv-builder/workspace",
+      "/auth/",
+      "/anmelden",
+      "/registrieren",
+      "/email-bestaetigen",
+      "/landingspage2",
+      "/app.html",
+      "/dev/",
+    ]) {
+      expect(body).toContain(`Disallow: ${route}`);
+    }
   });
 
   it("serves a sitemap with landing and public legal pages, without private routes", async () => {

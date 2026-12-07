@@ -1,5 +1,17 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /profil
+Disallow: /search
+Disallow: /cv-builder/workspace
+Disallow: /auth/
+Disallow: /anmelden
+Disallow: /registrieren
+Disallow: /email-bestaetigen
+Disallow: /landingspage2
+Disallow: /app.html
+Disallow: /dev/
 
+# Public landing and legal pages remain crawlable for search engines and AI
+# search services. Private account, application and CV routes are excluded.
 Sitemap: https://www.mays-job-matcher.app/sitemap.xml

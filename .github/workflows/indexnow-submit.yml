@@ -1,0 +1,81 @@
+name: IndexNow submit
+
+# JM-SEO-MULTI-ENGINE-INDEXING-01 — prepared, gated integration.
+# Automatic submission only after a successful production deployment on the
+# canonical host and only when the repository variable INDEXNOW_ENABLED=true.
+# Previews and alternative Vercel hosts are excluded by the host gate.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: "Submit to IndexNow (requires INDEXNOW_ENABLED=true)"
+        required: false
+        type: boolean
+        default: false
+      changed_files:
+        description: "Optional newline-separated changed repository files"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (vars.INDEXNOW_ENABLED == 'true' &&
+       github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment_status.environment_url, 'https://www.mays-job-matcher.app'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout deployment commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 2
+
+      - name: Determine changed public files
+        env:
+          DEPLOY_SHA: ${{ github.event.deployment.sha }}
+          INPUT_CHANGED: ${{ inputs.changed_files }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_CHANGED:-}" ]; then
+            printf '%s\n' "$INPUT_CHANGED" > changed.txt
+          elif [ -n "${DEPLOY_SHA:-}" ] && git rev-parse --verify "${DEPLOY_SHA}^" >/dev/null 2>&1; then
+            git diff --name-only "${DEPLOY_SHA}^" "${DEPLOY_SHA}" > changed.txt
+          else
+            git diff --name-only HEAD^ HEAD > changed.txt
+          fi
+          echo "Changed files:"
+          cat changed.txt
+
+      - name: Verify canonical production host
+        run: |
+          set -euo pipefail
+          html="$(curl -fsS --max-time 30 https://www.mays-job-matcher.app/)"
+          grep -q 'rel="canonical" href="https://www.mays-job-matcher.app/"' <<<"$html"
+
+      - name: Prepare or submit IndexNow
+        env:
+          ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+          SUBMIT_INPUT: ${{ inputs.submit }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$SUBMIT_INPUT" = "true" ] && [ "$ENABLED" = "true" ]; then
+              node scripts/seo/indexnow.mjs --changed-file changed.txt --submit
+            else
+              node scripts/seo/indexnow.mjs --changed-file changed.txt
+            fi
+          else
+            node scripts/seo/indexnow.mjs --changed-file changed.txt --submit
+          fi
