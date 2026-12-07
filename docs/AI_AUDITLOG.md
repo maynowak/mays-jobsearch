@@ -9265,3 +9265,16 @@ Ergebnis:
 - XRepo-Vorgänger MAYS-XR-CONSENT-RESTORE-001: Seq 6 VERIFIED / Seq 7 COMPLETED;
   Grant+Reload+Persistenz belegt, Withdraw/Regrant nicht ausgeführt/ nicht PASS
 - Report: `docs/reports/JM-PRIVACY-CONSENT-CENTER-01.md`
+
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-03 — RELEASE PREPARATION
+- Typ: Release-Vorbereitung (MINOR), keine erneute Implementierung
+- Basis `93e9fbc9`; `origin/main` `994e5881`; Branch 11 ahead/0 behind;
+  Merge mit `main` konfliktfrei
+- Draft-PR #112 (base main); Changelog `#112`; Release impact MINOR;
+  lokale PR-Klassifikation PASS; Release-Readiness PASS (Vorschlag 2.9.0,
+  keine Versionierung/Tag)
+- Parallel-PR #111: erwartete Kollisionen nur in generiertem Report-Index,
+  additivem CSS und Changelog-Kopf; keine Eingriffe
+- Kein Main-Merge, kein Deployment, keine RIS-/AWS-/Terraform-/Cognito-/
+  Allowlist-Änderung
+- Nächster Schritt: PR-Checks (CodeQL, Release-Classifikation) verifizieren

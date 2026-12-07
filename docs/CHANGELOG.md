@@ -1,3 +1,11 @@
+## Unreleased — Privacy Consent Center (MINOR, PR #112)
+
+- Neue Funktion: zentraler Datenschutzbereich unter Profil → Einstellungen mit getrennten Bereichen für Bewerbungs-, Lebenslauf-, Such-/ATS-Profil- und KI-Verarbeitungsinformationen.
+- Einheitliche Statusquelle: Übersicht und Einstellungen teilen den serverseitigen Consent-Status; nach Grant/Withdraw wird die Übersicht ohne Seiten-Reload aktualisiert.
+- Direkte Navigation: Deep Links `/profil?tab=settings#privacy-…` sowie kontextuelle Links aus Übersicht, CV-Liste, Suchprofilen und Storage-Auswahl.
+- CV-Grant erst nach expliziter Art.-9-Checkbox; keine neuen Zwecke, Texte oder Gates; KI bleibt pro Aktion und ohne dauerhafte Einwilligung.
+- Tests: 2731 PASS / 5 skipped; Build PASS; E2E 320/390/768/1440 + Grant-Flow PASS. Kein RIS-/AWS-/Terraform-/Cognito-Eingriff, kein Production-Deployment.
+
 2026-12-06 — Version 2.8.0 (Quality & Security Intelligence MINOR, PR #109) — OWNER-APPROVED
 
 - ATS language/action and ESM fix; 64 KB body and max. 5 AI formulations.

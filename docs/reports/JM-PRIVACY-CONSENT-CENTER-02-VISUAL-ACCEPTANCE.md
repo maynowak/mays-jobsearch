@@ -95,21 +95,21 @@ war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
 
 ## 6. PR / CI / Mergefähigkeit
 
-- **PR:** derzeit **nicht vorhanden** (`gh pr list --head …` leer).
-- **Branch-CI:** keine Runs; CodeQL und Release-Classifikation laufen nur auf
-  `main` bzw. Pull Requests.
-- **Mergefähigkeit:** ohne PR nicht anwendbar.
-- **Vorbereiteter PR-Body** (Release-Klassifikation):
-  - Release impact: **MINOR**
-  - Task ID: `JM-PRIVACY-CONSENT-CENTER-01`
-  - Report: `docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md`
-  - Changelog requirement: **required**
-  - Test evidence: `npx vitest run --maxWorkers=2` (2731 PASS / 5 skipped),
-    `npm run build`, `node tests/e2e/jm-privacy-consent-center-01.mjs`
-  - Release approval status: **pending**
-- Die Release-Classifikation benötigt die PR-Nummer für den Changelog-Eintrag.
-  Deshalb ist das Öffnen des PR eine **Release-Owner-Entscheidung** (MINOR,
-  Changelog/Version), keine stille Nebenwirkung dieses Abnahmevorbereitung.
+- **PR:** [#112](https://github.com/maynowak/mays-jobsearch/pull/112) — **Draft**,
+  Basis `main`, Head `feature/jm-privacy-consent-center-01`.
+- **Release impact:** **MINOR**; Changelog-Eintrag `#112` vorhanden;
+  lokale PR-Klassifikation **PASS**; Release approval **pending**.
+- **Readiness:** lokaler Dry-Run **PASS**; Vorschlag 2.9.0 ist nur ein Vorschlag,
+  keine Versionierung/Tag.
+- **CI:** CodeQL und Release-Classifikation laufen auf dem PR; Ergebnisse werden
+  nach dem Lauf im Bericht/Auditlog ergänzt.
+- **Mergefähigkeit:** PR #112 wird nach den Checks geprüft; kein Merge.
+- **Parallel-PR #111 (MOCEF 2.9.0):** Merge mit unserem Branch kollidiert
+  voraussichtlich nur in generiertem Report-Index, additivem CSS und dem
+  Changelog-Kopf. Keine Eingriffe in #111; Auflösung bleibt dem Owner/Integrator
+  vorbehalten.
+- Die Release-Classifikation benötigt die PR-Nummer für den Changelog-Eintrag;
+  sie ist jetzt mit #112 dokumentiert.
 
 ## 7. Tests / GIT
 
@@ -117,10 +117,10 @@ war zum Abnahmezeitpunkt noch in der Build-Queue; die UI ist identisch.
 - Fokussiert (geänderte Bereiche): **21 PASS**.
 - Build: **PASS**.
 - E2E: **5/5** (320/390/768/1440 + Grant-Flow ohne Seiten-Reload).
-- Branch-Code-HEAD `a9f7897e`; dieses Dokument und der Report-Index werden als
-  Docs-only-Nachtrag gepusht (UI unverändert).
+- Branch-Code-HEAD `a9f7897e`; PR #112 (Draft), Changelog `#112`,
+  Release impact MINOR; Docs-only-Nachträge auf demselben Branch.
 - Kein Main-Merge, kein Production-Deployment, keine RIS-/AWS-/Terraform-/
-  Cognito-Änderung.
+  Cognito-Änderung, keine Versionierung/Tag.
 
 ## 8. NEXT
 
