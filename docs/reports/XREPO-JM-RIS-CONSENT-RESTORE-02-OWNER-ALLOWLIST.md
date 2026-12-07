@@ -6,8 +6,8 @@
 
 Keine RIS-Codeänderung, kein RIS-Pull, kein Terraform-Apply, keine
 Quota-Erhöhung, keine Änderung der Consent Gates, keine pauschale
-Benutzerfreigabe, kein Deployment. Die Korrektur ist **vorbereitet**, nicht
-angewendet.
+Benutzerfreigabe. Die Korrektur wurde nach ausdrücklicher Owner-Freigabe
+angewendet; der sensitive Alt-Wert ist nicht backupbar.
 
 ---
 
@@ -29,8 +29,8 @@ RIS-Lambda zeigte im Testfenster keine Consent-Fehler.
 
 | Rolle | Issuer | Sub | Nachweis |
 |---|---|---|---|
-| **Aktueller Owner-Login** | `…/eu-central-1_ZURSMpD2O` | `23b4b8d2-c061-7084-a664-cc4137d612ed` | Owner-Bestätigung `may-nowak@web.de`, Cognito `CONFIRMED`, angelegt 2026-11-30 |
-| Historische Owner-Freigabe | `…/eu-central-1_ZURSMpD2O` | `2344d8d2-f0e1-70a4-a1ff-1b7a6c843558` | dokumentiert in `JM-RIS-CV-STORAGE-CONSENT-V1-APPROVAL-PACKET`; Consent-Zeile 2026-11-08 07:56Z |
+| **Aktueller Owner-Login** | `…/eu-central-1_ZURSMpD2O` | `23b4b8d2-…` | Owner-Bestätigung web.de-Konto, Cognito `CONFIRMED`, angelegt 2026-11-30 |
+| Historische Owner-Freigabe | `…/eu-central-1_ZURSMpD2O` | `2344d8d2-…` | dokumentiert in `JM-RIS-CV-STORAGE-CONSENT-V1-APPROVAL-PACKET`; Consent-Zeile 2026-11-08 07:56Z |
 | Weiterer RIS-Pilot | `…/eu-central-1_ZURSMpD2O` | `23749802…` | aktueller `CONSENT_PILOT_ALLOWLIST`-Eintrag der RIS-Lambda |
 
 Der aktuelle Login ist **nicht** die historische Owner-Identität. Das erklärt
@@ -54,9 +54,9 @@ Neuer Wert für `RIS_TEST_USER_ALLOWLIST` (Production), **3 spezifische
 Einträge**, keine pauschale Freigabe:
 
 ```text
-https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O|2344d8d2-f0e1-70a4-a1ff-1b7a6c843558
+https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O|2344d8d2-…
 https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O|23749802…
-https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O|23b4b8d2-c061-7084-a664-cc4137d612ed
+https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O|23b4b8d2-…
 ```
 
 (Die mittlere Sub ist im Bericht maskiert; der exakte Wert liegt nur lokal in
