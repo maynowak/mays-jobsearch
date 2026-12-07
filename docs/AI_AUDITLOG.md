@@ -1,5 +1,5 @@
 2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE
-- Typ: MINOR-Kandidat 2.9.0 auf Basis 2.8.0 `994e588` + MOCEF-Architektur `8892a26`; Branch `feature/jm-mocef-exchange-intelligence-01`; Draft PR #110; kein Main-Merge/Tag/Deployment.
+- Typ: MINOR-Kandidat 2.9.0 auf Basis 2.8.0 `994e588` + MOCEF-Architektur `8892a26`; Branch `feature/jm-mocef-exchange-intelligence-01`; Draft PR #111; kein Main-Merge/Tag/Deployment.
 - Umfang: MOCEF/1 Parser/Engine, strikte Duplicate-Key-/BOM-/CRLF-/Größen-/Tiefen-/Operationslimits, Domain-Validierung, Template-/Einzel-/Auswahl-/Gesamt-/Summary-Export, Import-Preview/Konflikte, Session-only atomarer Apply, MOCEF-UI und Hilfe.
 - Sicherheit/Privacy: keine KI-/Provider-Aufrufe beim Parsen/Preview; Import-Anweisungen werden nie ausgeführt; Kontakt/Notizen/Anschreiben/CV/History standardmäßig ausgeschlossen; RIS-Massenimport blockiert; keine neue Persistenz/Serverless-Function; bestehende Auth/Consent/RIS-Grenzen unverändert.
 - MOCEF-Schemas bleiben draft-for-review; Career Context nur Schema/Parser/Template; Dashboard/Career-Context nicht implementiert.

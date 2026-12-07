@@ -1,4 +1,4 @@
-2026-12-07 — Version 2.9.0 (MOCEF Exchange Intelligence MINOR, PR #110)
+2026-12-07 — Version 2.9.0 (MOCEF Exchange Intelligence MINOR, PR #111)
 
 - MOCEF Markdown engine with strict parser, duplicate-key/size/depth/operation limits and schema/domain validation.
 - Template, selected, summary, changes-template and complete authorized exports with privacy defaults and segmented part files.

@@ -289,4 +289,4 @@ Weitere Informationen:
 
 ## MOCEF application exchange
 
-Open **Bewerbungen → MOCEF-Bewerbungsaustausch** to export selected or authorized applications as Markdown, edit them with any AI chat and import only reviewed changes. Contact details, notes, cover letters and CV content are excluded by default. RIS mass import is not available yet; session imports are atomic and explicit. The **Hey, guck mal!** help button shows an AI-generated product illustration; Dashboard and Personal Career Context are roadmap items, not shipped features.
+Open **Bewerbungen → MOCEF-Bewerbungsaustausch** to export selected or authorized applications as Markdown, edit them with any AI chat and import only reviewed changes. Contact details, notes, cover letters and CV content are excluded by default. RIS mass import is not available yet; session imports are atomic and explicit. The **Hey, guck mal!** help button shows an AI-generated product illustration (`public/images/mocef/mocef-career-intelligence-overview.webp`; original `docs/assets/mocef/mocef-career-intelligence-overview.png`); Dashboard and Personal Career Context are roadmap items, not shipped features.

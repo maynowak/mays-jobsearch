@@ -8,7 +8,7 @@
     "nestedReports": 2,
     "assets": 1147,
     "orphanedAssets": 870,
-    "bytes": 293936236
+    "bytes": 293936313
   },
   "reconciliation": {
     "auditlog": {
@@ -79,7 +79,7 @@
         107,
         108,
         109,
-        110
+        111
       ]
     },
     "missingReports": [
@@ -12516,8 +12516,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
-      "bytes": 1820,
-      "contentHash": "7b3e51496c12ad79",
+      "bytes": 1897,
+      "contentHash": "d29a28e6a6e2fb47",
       "title": "REL-2026-12-07-2.9.0 — MOCEF Exchange Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",
@@ -12525,12 +12525,16 @@
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
       "lastCommit": "803a63e 2026-12-07",
-      "prs": [],
+      "prs": [
+        111
+      ],
       "auditlogReferenced": false,
       "auditlogEntries": [],
       "assetRefCount": 1,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
