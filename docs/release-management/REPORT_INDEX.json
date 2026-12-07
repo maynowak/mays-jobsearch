@@ -8,11 +8,11 @@
     "nestedReports": 2,
     "assets": 1156,
     "orphanedAssets": 870,
-    "bytes": 298886651
+    "bytes": 298888273
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 299,
+      "entries": 300,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
       "reportRefs": 338,
@@ -80,7 +80,8 @@
         108,
         109,
         111,
-        112
+        112,
+        113
       ]
     },
     "missingReports": [
@@ -9534,22 +9535,24 @@
     },
     {
       "path": "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
-      "bytes": 6220,
-      "contentHash": "3fe167b4d850971f",
+      "bytes": 7842,
+      "contentHash": "c59b1a33ce54cdf4",
       "title": "JM-SEO-MULTI-ENGINE-INDEXING-01",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** `MULTI-ENGINE SEO — READY FOR CONTROLLED INDEXING`",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "0872ac1 2026-12-07",
-      "prs": [],
+      "lastCommit": "4e1f22e 2026-12-07",
+      "prs": [
+        113
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-01"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
