@@ -50,6 +50,24 @@ describe("MOCEF export/import", () => {
     expect(files.length).toBe(2);
     expect(files.reduce((sum, file) => sum + file.document.snapshot.length, 0)).toBe(251);
     expect(parseMocefMarkdown(files[0].markdown).kind).toBe("portfolio");
+    const group = files[0].document.extensions?.["mays.exchange"];
+    expect(group).toMatchObject({ part: 1, totalParts: 2, storage: "session" });
+    expect(files[1].document.extensions?.["mays.exchange"]).toMatchObject({ part: 2, totalParts: 2, storage: "session" });
+    expect((files[0].document.extensions?.["mays.exchange"] as { group?: string }).group).toBe(
+      (files[1].document.extensions?.["mays.exchange"] as { group?: string }).group
+    );
+  });
+
+  it("keeps summary exports compact and preserves storage context", () => {
+    const all = [app(1)];
+    const files = buildPortfolioFiles(all, "session", "selected_fields", { summaryOnly: true, includeContact: true, includeNotes: true });
+    const snapshot = files[0].document.snapshot[0];
+    expect(snapshot.contact).toBeUndefined();
+    expect(snapshot.notes).toBeUndefined();
+    expect(snapshot.documents).toBeUndefined();
+    expect(snapshot.salary).toBeUndefined();
+    expect(snapshot.followUp).toBeUndefined();
+    expect(files[0].document.extensions?.["mays.exchange"]).toMatchObject({ part: 1, totalParts: 1, storage: "session" });
   });
 
   it("builds a changes template without making the portfolio writable", () => {
@@ -188,13 +206,13 @@ describe("MOCEF review regressions", () => {
     expect(updated.version).toBe(3);
   });
 
-  it("does not resurrect applications after a session invalidation during a failed batch", async () => {
+  it("discards a private batch clone without touching the active repository", async () => {
     const repository = repo(1);
     await expect(repository.runBatch?.(async (active) => {
       active.invalidate();
       throw new Error("cancel");
     })).rejects.toThrow("cancel");
-    await expect(collectAllApplications(repository)).rejects.toThrow();
+    expect(await collectAllApplications(repository)).toHaveLength(1);
   });
 
   it("excludes free-text follow-up notes unless notes are explicitly included", async () => {
@@ -210,5 +228,53 @@ describe("MOCEF review regressions", () => {
     expect(first.notes).toBeUndefined();
     expect(first.followUp?.note).toBeUndefined();
     expect(first.followUp?.dueOn).toBe("2026-12-20");
+  });
+});
+
+describe("MOCEF preview domain fidelity", () => {
+  it("shows and applies the actual document, follow-up, transition and history changes", async () => {
+    const repository = repo(1);
+    const original = (await collectAllApplications(repository))[0];
+    const document = changeDocument({
+      operationId: "domain-1",
+      op: "update",
+      target: { storage: "session", id: original.localId },
+      expectedVersion: 1,
+      changes: {
+        documents: { coverLetterDraft: "Revised draft", documentStatus: "ready" },
+        followUp: { dueOn: "2026-12-20", status: "open", note: "Follow up" },
+      },
+    });
+    document.operations.push({
+      operationId: "domain-2",
+      op: "transition_status",
+      target: { storage: "session", id: original.localId },
+      expectedVersion: 2,
+      to: "submitted",
+      at: "2026-12-07T10:00:00Z",
+    });
+    document.operations.push({
+      operationId: "domain-3",
+      op: "append_history",
+      target: { storage: "session", id: original.localId },
+      expectedVersion: 3,
+      event: { kind: "feedback", id: "feedback-1", at: "2026-12-07T11:00:00Z", text: "Positive feedback" },
+    });
+    const preview = await previewMocefImport(document, repository, "session");
+    expect(preview.items.map((item) => item.status)).toEqual(["update", "needs_confirmation", "update"]);
+    expect(preview.items[0].after?.documents?.coverLetterDraft).toBe("Revised draft");
+    expect(preview.items[0].after?.documents?.documentStatus).toBe("ready");
+    expect(preview.items[0].after?.followUp?.dueOn).toBe("2026-12-20");
+    expect(preview.items[1].after?.status).toBe("submitted");
+    expect(preview.items[1].after?.version).toBe(3);
+    expect(preview.items[2].after?.history?.at(-1)).toMatchObject({ kind: "feedback", text: "Positive feedback" });
+    await applyMocefImport(document, repository, "session", preview.fingerprint, true);
+    const applied = (await collectAllApplications(repository))[0];
+    expect(applied.documents.coverLetterDraft).toBe("Revised draft");
+    expect(applied.documents.documentStatus).toBe("ready");
+    expect(applied.followUp?.note).toBe("Follow up");
+    expect(applied.status).toBe("submitted");
+    expect(applied.history.at(-1)).toMatchObject({ kind: "feedback", text: "Positive feedback" });
+    expect(applied.version).toBe(4);
   });
 });

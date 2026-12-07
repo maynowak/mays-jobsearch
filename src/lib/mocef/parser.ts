@@ -112,7 +112,7 @@ function checkJob(value: unknown, path: string): void {
 function checkDocuments(value: unknown, path: string): void {
   const docs = record(value, path);
   checkKeys(docs, ["coverLetterDraft", "coverLetterVersions", "cvReference", "documentStatus"], path);
-  if (docs.coverLetterDraft !== undefined) text(docs.coverLetterDraft, `${path}.coverLetterDraft`, 100000);
+  if (docs.coverLetterDraft !== undefined) text(docs.coverLetterDraft, `${path}.coverLetterDraft`, 50000);
   if (docs.documentStatus !== undefined && !["missing", "draft", "ready"].includes(String(docs.documentStatus))) {
     fail("mocef_schema_invalid", "Invalid document status", `${path}.documentStatus`);
   }
@@ -130,7 +130,7 @@ function checkDocuments(value: unknown, path: string): void {
       checkKeys(version, ["versionId", "jobId", "createdAt", "content", "source", "language", "model"], `${path}.coverLetterVersions[${index}]`);
       text(version.versionId, `${path}.coverLetterVersions[${index}].versionId`, 200);
       text(version.jobId, `${path}.coverLetterVersions[${index}].jobId`, 200);
-      text(version.content, `${path}.coverLetterVersions[${index}].content`, 100000);
+      text(version.content, `${path}.coverLetterVersions[${index}].content`, 50000);
       if (!["generated", "revised", "manual"].includes(String(version.source))) {
         fail("mocef_schema_invalid", "Invalid cover-letter source", `${path}.coverLetterVersions[${index}].source`);
       }
@@ -224,6 +224,7 @@ function checkOperation(value: unknown, index: number): MocefOperation {
     checkKeys(operation, ["operationId", "op", "target", "expectedVersion", "to", "at", "note", "confirmed"], path);
     if (!STATUSES.has(String(operation.to))) fail("mocef_schema_invalid", "Invalid target status", `${path}.to`);
     if (operation.at !== undefined) checkDate(operation.at, `${path}.at`);
+    if (operation.note !== undefined) text(operation.note, `${path}.note`, 2000);
   } else if (operation.op === "append_history") {
     checkKeys(operation, ["operationId", "op", "target", "expectedVersion", "event"], path);
     checkHistoryEvent(operation.event, `${path}.event`);
@@ -236,7 +237,7 @@ function checkOperation(value: unknown, index: number): MocefOperation {
     checkKeys(version, ["versionId", "jobId", "createdAt", "content", "source", "language", "model"], `${path}.version`);
     text(version.versionId, `${path}.version.versionId`, 200);
     text(version.jobId, `${path}.version.jobId`, 200);
-    text(version.content, `${path}.version.content`, 100000);
+    text(version.content, `${path}.version.content`, 50000);
     if (!["generated", "revised", "manual"].includes(String(version.source))) fail("mocef_schema_invalid", "Invalid source", `${path}.version.source`);
   }
   return operation as unknown as MocefOperation;
@@ -269,6 +270,8 @@ export function validateApplicationDocument(value: unknown): MocefApplicationDoc
   return fail("mocef_schema_unsupported", "Unsupported format", "$.format");
 }
 
+// Career-context validation is intentionally envelope/array-bound only. It does
+// not claim semantic completeness for facts, research provenance or recommendations.
 export function validateCareerDocument(value: unknown): MocefCareerDocument {
   const doc = record(value, "$");
   if (doc.format !== MOCEF_CAREER_FORMAT) fail("mocef_schema_unsupported", "Unknown career format", "$.format");
@@ -292,6 +295,9 @@ export function extractMachinePayload(markdown: string): { machineText: string; 
   if (new TextEncoder().encode(normalized).length > MOCEF_MAX_BYTES) fail("mocef_too_large", "MOCEF file exceeds 1 MiB");
   const heading = HEADING.exec(normalized);
   if (!heading) fail("mocef_block_missing", "No Maschinendaten section");
+  if ((normalized.match(/^##\s+Maschinendaten\s*$/gim) ?? []).length > 1) {
+    fail("mocef_block_ambiguous", "Multiple Maschinendaten sections");
+  }
   const start = heading.index + heading[0].length;
   const rest = normalized.slice(start);
   const nextHeading = rest.search(/^##\s+/m);

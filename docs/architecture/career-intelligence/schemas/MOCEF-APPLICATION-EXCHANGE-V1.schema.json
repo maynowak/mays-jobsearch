@@ -270,7 +270,49 @@
             "manual"
           ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "jobOrigin"
+            ],
+            "properties": {
+              "jobOrigin": {
+                "const": "source"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "originalUrl"
+            ]
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "jobOrigin"
+              ]
+            },
+            "properties": {
+              "source": {
+                "contains": {
+                  "not": {
+                    "const": "manual"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "originalUrl"
+            ]
+          }
+        }
+      ]
     },
     "cvReference": {
       "type": "object",
@@ -319,7 +361,7 @@
         },
         "content": {
           "type": "string",
-          "maxLength": 100000
+          "maxLength": 50000
         },
         "source": {
           "enum": [
@@ -346,7 +388,7 @@
       "properties": {
         "coverLetterDraft": {
           "type": "string",
-          "maxLength": 100000
+          "maxLength": 50000
         },
         "coverLetterVersions": {
           "type": "array",
@@ -474,7 +516,7 @@
             },
             "text": {
               "type": "string",
-              "maxLength": 60000
+              "maxLength": 5000
             }
           }
         },
@@ -530,7 +572,7 @@
             },
             "text": {
               "type": "string",
-              "maxLength": 60000
+              "maxLength": 5000
             }
           }
         }
@@ -611,7 +653,7 @@
         },
         "notes": {
           "type": "string",
-          "maxLength": 60000
+          "maxLength": 10000
         },
         "salary": {
           "$ref": "#/$defs/salary"
@@ -688,7 +730,7 @@
         },
         "notes": {
           "type": "string",
-          "maxLength": 60000
+          "maxLength": 10000
         },
         "salary": {
           "$ref": "#/$defs/salary"
@@ -736,7 +778,7 @@
         },
         "notes": {
           "type": "string",
-          "maxLength": 60000
+          "maxLength": 10000
         },
         "salary": {
           "$ref": "#/$defs/salary"

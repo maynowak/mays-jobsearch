@@ -5,6 +5,8 @@
 - Import preview/conflict categories and safe session-only atomic apply; RIS mass import blocked without new BFF contracts.
 - MOCEF workspace with file/drop/paste import, before/after preview, explicit confirmation and responsive help.
 - Review hardening: payload-scoped create idempotency, domain-validated previews, sequential same-target operations, invalidierungs-sicherer Batch-Rollback and follow-up-note privacy.
+- Final hardening A1–A4: locked private-batch isolation, in-transaction fingerprint recheck, preview invalidation/late-result guards, exact domain diffs, serialized-size/export-group checks, parser/schema alignment and help focus trap.
+- Owner roadmap: 2.9.0 session-only; sequential Application Workflow is 2.10.0 with existing RIS single-item services and no batch API.
 - “Hey, guck mal!” AI-generated infographic added as original PNG and optimized WebP; dashboard/career context are marked roadmap.
 
 2026-12-06 — Version 2.8.0 (Quality & Security Intelligence MINOR, PR #109) — OWNER-APPROVED

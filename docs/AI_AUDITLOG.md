@@ -1,3 +1,11 @@
+2026-12-07 · JM-MOCEF-2.9.0 — FINAL HARDENING & APPLICATION WORKFLOW ROADMAP
+- Owner decision: 2.9.0 bleibt session-only MOCEF Exchange; alle Remote-Writes sind in 2.9.0 temporär blockiert. Autorizierter RIS-Export und Session-Import bleiben verfügbar. Der sequenzielle Application Workflow wird eigenständig 2.10.0; keine RIS-Batch-API, keine RIS-/AWS-/Terraform-/Cognito-Mutation, keine Abhängigkeit von der RIS-Upgrade-Pipeline.
+- A1: `runBatch` führt Schreibvorgänge in einem privaten Clone unter exklusiver Queue aus; öffentliche Reads/Writes warten, kein sichtbarer Teilzustand, kein Rollback über unabhängige Änderungen, Invalidierung wird vor Commit geprüft, vorherige Benutzerdaten werden nicht wiederhergestellt.
+- A2: Preview-Fingerprint wird innerhalb der Transaktion neu geprüft; Markdown-/Repository-/Storage-/Session-/Applications-Wechsel und verspätete Async-Ergebnisse invalidieren Preview und Bestätigung; Vorher/Nachher nutzt echte Domain-Transformationen für Dokumente, Follow-up, Status, History und Coverletter-Versionen.
+- A3: Parser/Schema-Limits angeglichen; mehrere Maschinendaten-Abschnitte abgelehnt; alle Templates/Beispiele geparst; serialisierte Markdown-Größe und Exportgruppe/Storage-Kontext geprüft; Summary-Test; Career-Context bleibt ausdrücklich envelope-/array-begrenzt.
+- A4: Help-Fokus-Trap und Fokus-Rückgabe; Originalasset unverändert; Roadmap und Help kommunizieren 2.9.0-Remote-Blockade und 2.10.0-Workflow korrekt.
+- Evidence: fokussierte Parser-/Export-/Preview-/Apply-/Concurrency-/UI-Tests, danach finale Vollsuite/Build/TS/API/release:verify/Review; keine neuen Provider-/Produkt-KI-Aufrufe, keine Extra-Abrechnung.
+
 2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE
 - Typ: MINOR-Kandidat 2.9.0 auf Basis 2.8.0 `994e588` + MOCEF-Architektur `8892a26`; Branch `feature/jm-mocef-exchange-intelligence-01`; Draft PR #111; kein Main-Merge/Tag/Deployment.
 - Umfang: MOCEF/1 Parser/Engine, strikte Duplicate-Key-/BOM-/CRLF-/Größen-/Tiefen-/Operationslimits, Domain-Validierung, Template-/Einzel-/Auswahl-/Gesamt-/Summary-Export, Import-Preview/Konflikte, Session-only atomarer Apply, MOCEF-UI und Hilfe.

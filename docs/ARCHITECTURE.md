@@ -655,4 +655,4 @@ The endpoint checks the `Authorization: Bearer <CRON_SECRET>` header (or `x-verc
 
 ### MOCEF (2.9.0)
 
-`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. RIS mass import is blocked. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.
+`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. All remote writes are explicitly blocked in 2.9.0; authorized RIS export and session import remain available. The owner-approved sequential Application Workflow is the independent 2.10.0 module (`MOCEF-APPLICATION-WORKFLOW-V1.md`) and uses existing forms/single-item services without a new RIS batch API. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.

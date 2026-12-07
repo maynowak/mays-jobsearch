@@ -4,9 +4,17 @@ import type {
   ApplicationStatus,
   CoverLetterVersionV1,
 } from "../applications/contractTypes";
-import type { SessionApplicationV1, SessionApplicationUpdateChanges } from "../applications/sessionApplications";
+import {
+  addSessionCoverLetterVersion,
+  addSessionFeedback,
+  addSessionInterview,
+  addSessionNote,
+  transitionSessionStatus,
+  updateSessionApplication,
+  type SessionApplicationV1,
+  type SessionApplicationUpdateChanges,
+} from "../applications/sessionApplications";
 import { canTransitionApplicationStatus } from "../applications/applicationDomain";
-import { isValidCalendarDate } from "../applications/followUp";
 import { validateCreateApplicationDraftInput, validateFollowUp, validateUpdateApplicationDraftInput } from "../applications/applicationValidation";
 import { collectAllApplications } from "./export";
 import { canonicalDocument, nowIso, sha256Hex, stableStringify } from "./serializer";
@@ -46,10 +54,6 @@ export interface MocefPreview {
 
 function targetFor(operation: MocefOperation): MocefTarget | null {
   return "target" in operation ? operation.target : null;
-}
-
-function bump(application: SessionApplicationV1, patch: Partial<SessionApplicationV1>): SessionApplicationV1 {
-  return { ...application, ...patch, version: application.version + 1 } as SessionApplicationV1;
 }
 
 function validateCreate(operation: Extract<MocefOperation, { op: "create" }>): void {
@@ -108,14 +112,14 @@ function createAfter(operation: Extract<MocefOperation, { op: "create" }>): Part
     salary: operation.input.salary,
     followUp: operation.input.followUp,
     status: "draft",
+    documents: {
+      coverLetterDraft: operation.input.documents?.coverLetterDraft ?? "",
+      coverLetterVersions: operation.input.documents?.coverLetterVersions ?? [],
+      documentStatus: operation.input.documents?.documentStatus
+        ?? ((operation.input.documents?.coverLetterDraft ?? "").trim() ? "draft" : "missing"),
+      ...(operation.input.documents?.cvReference ? { cvReference: operation.input.documents.cvReference } : {}),
+    },
   } as Partial<SessionApplicationV1>;
-}
-
-function appendAfter(application: SessionApplicationV1, operation: Extract<MocefOperation, { op: "append_history" }>): Partial<SessionApplicationV1> {
-  return {
-    history: [...application.history, operation.event as SessionApplicationV1["history"][number]],
-    version: application.version + 1,
-  };
 }
 
 function item(
@@ -199,9 +203,9 @@ export async function previewMocefImport(
         if (Object.keys(changes).length === 0) {
           items.push(item(operation, "unchanged", [], application));
         } else {
-          const after = { ...application, ...changes } as unknown as SessionApplicationV1;
+          const after = updateSessionApplication(application, application.version, changes, nowIso());
           items.push(item(operation, "update", [], application, after));
-          previewApplications.set(application.localId, bump(application, after));
+          previewApplications.set(application.localId, after);
         }
       } catch (error) {
         items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Unsupported update"], application));
@@ -211,12 +215,25 @@ export async function previewMocefImport(
     if (operation.op === "transition_status") {
       if (!canTransitionApplicationStatus(application.status, operation.to as ApplicationStatus)) {
         items.push(item(operation, "unsupported", [`Invalid status transition ${application.status} -> ${operation.to}`], application));
-      } else if (application.status === "draft" && operation.to === "submitted") {
-        items.push(item(operation, "needs_confirmation", ["Submission requires explicit user confirmation"], application, { ...application, status: "submitted" }));
-        previewApplications.set(application.localId, bump(application, { status: "submitted" }));
       } else {
-        items.push(item(operation, "update", [], application, { ...application, status: operation.to }));
-        previewApplications.set(application.localId, bump(application, { status: operation.to }));
+        try {
+          const after = transitionSessionStatus(application, {
+            expectedVersion: application.version,
+            to: operation.to,
+            at: operation.at ?? nowIso(),
+            ...(operation.note === undefined ? {} : { note: operation.note }),
+            // Simulation only; UI confirmation is still required before apply.
+            confirmed: true,
+          });
+          if (application.status === "draft" && operation.to === "submitted") {
+            items.push(item(operation, "needs_confirmation", ["Submission requires explicit user confirmation"], application, after));
+          } else {
+            items.push(item(operation, "update", [], application, after));
+          }
+          previewApplications.set(application.localId, after);
+        } catch (error) {
+          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid transition"], application));
+        }
       }
       continue;
     }
@@ -224,18 +241,35 @@ export async function previewMocefImport(
       if (application.status === "draft") {
         items.push(item(operation, "unsupported", ["History cannot be added to a draft"], application));
       } else {
-        const after = appendAfter(application, operation);
-        items.push(item(operation, "update", [], application, after));
-        previewApplications.set(application.localId, bump(application, after));
+        try {
+          const event = operation.event;
+          const after = event.kind === "feedback"
+            ? addSessionFeedback(application, {
+                expectedVersion: application.version, id: event.id, at: event.at, text: event.text,
+              })
+            : event.kind === "interview"
+              ? addSessionInterview(application, {
+                  expectedVersion: application.version, id: event.id, at: event.at,
+                  scheduledAt: event.scheduledAt, ...(event.note === undefined ? {} : { note: event.note }),
+                })
+              : addSessionNote(application, {
+                  expectedVersion: application.version, id: event.id, at: event.at, text: event.text,
+                });
+          items.push(item(operation, "update", [], application, after));
+          previewApplications.set(application.localId, after);
+        } catch (error) {
+          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid history event"], application));
+        }
       }
       continue;
     }
     if (operation.op === "set_follow_up") {
-      if (operation.followUp !== null && (!isValidCalendarDate(operation.followUp.dueOn) || !["open", "completed"].includes(operation.followUp.status))) {
-        items.push(item(operation, "unsupported", ["Invalid follow-up"], application));
-      } else {
-        items.push(item(operation, "update", [], application, { ...application, followUp: operation.followUp ?? undefined }));
-        previewApplications.set(application.localId, bump(application, { followUp: operation.followUp ?? undefined }));
+      try {
+        const after = updateSessionApplication(application, application.version, { followUp: operation.followUp }, nowIso());
+        items.push(item(operation, "update", [], application, after));
+        previewApplications.set(application.localId, after);
+      } catch (error) {
+        items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid follow-up"], application));
       }
       continue;
     }
@@ -243,12 +277,16 @@ export async function previewMocefImport(
       if (operation.version.jobId !== application.job.jobId) {
         items.push(item(operation, "unsupported", ["Cover-letter version belongs to another job"], application));
       } else {
-        const documents = {
-          ...application.documents,
-          coverLetterVersions: [...application.documents.coverLetterVersions, operation.version],
-        };
-        items.push(item(operation, "update", [], application, { ...application, documents }));
-        previewApplications.set(application.localId, bump(application, { documents }));
+        try {
+          const after = addSessionCoverLetterVersion(application, {
+            expectedVersion: application.version,
+            version: operation.version,
+          });
+          items.push(item(operation, "update", [], application, after));
+          previewApplications.set(application.localId, after);
+        } catch (error) {
+          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid cover-letter version"], application));
+        }
       }
     }
   }
@@ -333,20 +371,24 @@ export async function applyMocefImport(
 ): Promise<MocefPreviewItem[]> {
   if (storageMode !== "session") throw new MocefError("mocef_ris_import_blocked", "RIS mass import is blocked");
   if (!repository.runBatch) throw new MocefError("mocef_unsupported_repository", "This repository has no atomic batch boundary");
-  const preview = await previewMocefImport(document, repository, storageMode);
-  if (preview.fingerprint !== expectedFingerprint) throw new MocefError("mocef_preview_stale", "Preview is stale; reload the applications and preview again");
-  if (!preview.canApply) throw new MocefError("mocef_conflict", "Import has blocking preview items");
-  if (!userConfirmed && preview.items.some((item) => item.status === "needs_confirmation")) {
-    throw new MocefError("mocef_confirmation_required", "Submission requires explicit user confirmation");
-  }
-  await repository.runBatch(async (active) => {
+  return repository.runBatch(async (active) => {
+    // Recompute the fingerprint against the state inside the same locked
+    // transaction boundary. A preview produced before another write is stale.
+    const preview = await previewMocefImport(document, active, storageMode);
+    if (preview.fingerprint !== expectedFingerprint) {
+      throw new MocefError("mocef_preview_stale", "Preview is stale; reload the applications and preview again");
+    }
+    if (!preview.canApply) throw new MocefError("mocef_conflict", "Import has blocking preview items");
+    if (!userConfirmed && preview.items.some((item) => item.status === "needs_confirmation")) {
+      throw new MocefError("mocef_confirmation_required", "Submission requires explicit user confirmation");
+    }
     for (const operation of document.operations) {
       const item = preview.items.find((entry) => entry.operationId === operation.operationId);
       if (item?.status === "unchanged") continue;
       await applyOperation(active, operation, userConfirmed, document.documentId);
     }
+    return preview.items;
   });
-  return preview.items;
 }
 
 export function isBlockingPreview(item: MocefPreviewItem): boolean {

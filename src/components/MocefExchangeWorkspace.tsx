@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import type { ApplicationRepository } from "../lib/applications/repositoryTypes";
 import type { SessionApplicationV1 } from "../lib/applications/sessionApplications";
 import { useLang } from "../i18n";
@@ -108,6 +108,26 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const [confirmed, setConfirmed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const importTextRef = useRef("");
+  const previewEpochRef = useRef(0);
+  const helpButtonRef = useRef<HTMLButtonElement>(null);
+
+  const invalidatePreview = () => {
+    previewEpochRef.current += 1;
+    setPreview(null);
+    setConfirmed(false);
+    setImportError("");
+  };
+
+  useEffect(() => {
+    // A repository, storage-mode or session/applications change invalidates any
+    // preview and confirmation that belongs to the previous state.
+    invalidatePreview();
+  }, [repository, storageMode, applications]);
+
+  useEffect(() => {
+    importTextRef.current = importText;
+  }, [importText]);
 
   const selected = useMemo(
     () => applications.filter((application) => selectedIds.has(application.localId)),
@@ -165,22 +185,25 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   };
 
   const parseAndPreview = async (markdown: string) => {
+    const epoch = ++previewEpochRef.current;
     setImportError("");
     setPreview(null);
     setConfirmed(false);
     setBusy(true);
     try {
       const parsed = parseMocefMarkdown(markdown);
+      if (epoch !== previewEpochRef.current) return;
       if (parsed.kind === "career-context" || parsed.kind === "portfolio" || parsed.kind === "template") {
         setImportError(t("mocef.import.onlyChanges"));
         return;
       }
       const result = await previewMocefImport(parsed.document as MocefApplicationDocument, repository, storageMode);
+      if (epoch !== previewEpochRef.current || markdown !== importTextRef.current) return;
       setPreview(result);
     } catch (error) {
-      setImportError(error instanceof Error ? error.message : t("mocef.import.invalid"));
+      if (epoch === previewEpochRef.current) setImportError(error instanceof Error ? error.message : t("mocef.import.invalid"));
     } finally {
-      setBusy(false);
+      if (epoch === previewEpochRef.current) setBusy(false);
     }
   };
 
@@ -195,6 +218,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     try {
       const text = await file.text();
       setImportText(text);
+      importTextRef.current = text;
       await parseAndPreview(text);
     } catch {
       setImportError(t("mocef.import.invalid"));
@@ -222,6 +246,8 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
       setConfirmed(false);
       onChanged?.();
     } catch (error) {
+      const code = error && typeof error === "object" && "code" in error ? (error as { code?: string }).code : undefined;
+      if (code === "mocef_preview_stale") invalidatePreview();
       setImportError(error instanceof Error ? error.message : t("mocef.import.applyFailed"));
     } finally {
       setBusy(false);
@@ -242,7 +268,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
           <p>{t("mocef.subtitle")}</p>
         </div>
         <div className="mocef-workspace__bar-actions">
-          <button type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
+          <button ref={helpButtonRef} type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
           <button type="button" className="btn-ghost" aria-expanded={open} aria-controls="mocef-workspace-panel" onClick={() => setOpen((value) => !value)}>
             {open ? t("mocef.close") : t("mocef.open")}
           </button>
@@ -252,12 +278,12 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
       {open && (
         <div id="mocef-workspace-panel" className="mocef-workspace__panel">
           <div className="mocef-tabs" role="tablist" aria-label={t("mocef.title")}>
-            <button type="button" role="tab" aria-selected={tab === "export"} onClick={() => setTab("export")}>{t("mocef.tab.export")}</button>
-            <button type="button" role="tab" aria-selected={tab === "import"} onClick={() => setTab("import")}>{t("mocef.tab.import")}</button>
+            <button id="mocef-tab-export" type="button" role="tab" aria-selected={tab === "export"} aria-controls="mocef-panel-export" onClick={() => setTab("export")}>{t("mocef.tab.export")}</button>
+            <button id="mocef-tab-import" type="button" role="tab" aria-selected={tab === "import"} aria-controls="mocef-panel-import" onClick={() => setTab("import")}>{t("mocef.tab.import")}</button>
           </div>
 
           {tab === "export" && (
-            <div className="mocef-export">
+            <div id="mocef-panel-export" role="tabpanel" aria-labelledby="mocef-tab-export" className="mocef-export">
               <p className="mocef-callout">{t("mocef.export.privacyHint")}</p>
               <div className="mocef-selection">
                 <strong>{t("mocef.export.selected")}</strong>
@@ -306,7 +332,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
           )}
 
           {tab === "import" && (
-            <div className="mocef-import">
+            <div id="mocef-panel-import" role="tabpanel" aria-labelledby="mocef-tab-import" className="mocef-import">
               <div className="mocef-drop" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
                 <p>{t("mocef.import.drop")}</p>
                 <input ref={fileRef} type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
@@ -314,7 +340,12 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
               </div>
               <label className="mocef-import__paste">
                 <span>{t("mocef.import.paste")}</span>
-                <textarea value={importText} onChange={(event) => setImportText(event.target.value)} rows={8} spellCheck={false} />
+                <textarea value={importText} onChange={(event) => {
+                  const value = event.currentTarget.value;
+                  setImportText(value);
+                  importTextRef.current = value;
+                  invalidatePreview();
+                }} rows={8} spellCheck={false} />
               </label>
               <button type="button" className="letter-btn" disabled={busy || !importText.trim()} onClick={() => void parseAndPreview(importText)}>{t("mocef.import.preview")}</button>
               {busy && <p role="status">{t("mocef.loading")}</p>}
@@ -347,7 +378,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
           {message && <p className="mocef-ok" role="status">{message}</p>}
         </div>
       )}
-      {helpOpen && <MocefHelpDialog onClose={() => setHelpOpen(false)} />}
+      {helpOpen && <MocefHelpDialog onClose={() => { setHelpOpen(false); helpButtonRef.current?.focus(); }} />}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseMocefMarkdown } from "./parser";
@@ -26,6 +26,8 @@ describe("MOCEF parser", () => {
   it("rejects multiple machine blocks and unknown major versions", () => {
     const two = "## Maschinendaten\n\n```json\n{}\n```\n```json\n{}\n```\n";
     expect(() => parseMocefMarkdown(two)).toThrowError(/more than one/i);
+    const sections = "## Maschinendaten\n\n```json\n{}\n```\n\n## Maschinendaten\n\n```json\n{}\n```\n";
+    expect(() => parseMocefMarkdown(sections)).toThrowError(/Multiple Maschinendaten sections/i);
     const unknown = "## Maschinendaten\n\n```json\n{\"format\":\"mays.application-exchange\",\"schemaVersion\":99}\n```\n";
     expect(() => parseMocefMarkdown(unknown)).toThrowError(/schemaVersion/i);
   });
@@ -38,6 +40,16 @@ describe("MOCEF parser", () => {
   it("rejects source jobs without a URL", () => {
     const source = example("04-full-portfolio-export.md").replace(/"originalUrl"\s*:\s*"https:\/\/example\.org\/jobs\/synthetic-job-201",?/, "");
     expect(() => parseMocefMarkdown(source)).toThrowError(/originalUrl/i);
+  });
+
+  it("parses every committed application template and example", () => {
+    const roots = ["examples", "templates"];
+    for (const root of roots) {
+      const dir = resolve(process.cwd(), `docs/architecture/career-intelligence/${root}`);
+      for (const file of readdirSync(dir).filter((name) => name.endsWith(".md"))) {
+        expect(() => parseMocefMarkdown(readFileSync(resolve(dir, file), "utf8")), `${root}/${file}`).not.toThrow();
+      }
+    }
   });
 
   it("infers source jobs from non-manual sources and requires a URL", () => {

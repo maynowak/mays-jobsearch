@@ -28,12 +28,14 @@ Blocking external dependencies: RIS ApplicationV1 field support (single location
 | P5 | dashboard metrics | hand-computed fixture tests; no invented data |
 | P6 | career-context facts/research/provenance | citation/provenance/review tests |
 | P7 | RIS-coordinated new fields (if approved) | separate RIS/XRepo contract; no jobsearch-only mutation |
+| P8 | sequential Application Workflow (2.10.0) | queue/state/resume tests; existing forms/BFF; no new RIS batch API |
 
 ## 3. Release roadmap
 
-- **2.9.x candidate:** parser/validator/schema registry and read-only export (if owner approves).
-- **2.10.x candidate:** preview/dry-run import and session-repository apply.
-- **2.11.x/3.x:** dashboard, career context, research provenance, RIS-coordinated extensions.
+- **2.9.0:** MOCEF exchange, parser/validator, export/preview and session-only atomic apply; all remote writes explicitly blocked.
+- **2.10.0:** owner-approved sequential Application Workflow (`REVIEW_STEP_BY_STEP` / `CONFIRMED_SEQUENTIAL`) using existing application forms and RIS single-item services; not atomic.
+- **2.11.0:** Career Dashboard metrics.
+- **2.12.0:** Personal Career Context, research provenance and coordinated RIS field extensions.
 - Versions are proposals only; no version bump or release is made in this architecture mission.
 
 ## 4. Risks

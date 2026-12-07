@@ -16,6 +16,8 @@ A MOCEF document is UTF-8 Markdown with:
 
 The parser MUST select the **only** `json` block in `Maschinendaten`. If zero or more than one exists, the document is invalid. Human prose never overrides the machine block.
 
+The document MUST contain exactly one `## Maschinendaten` section; a second section is invalid. Source jobs (`jobOrigin: source`, or no `jobOrigin` with a non-`manual` source) require an `http(s)` `originalUrl`. Current parser/schema limits are: notes 10,000 characters, history text 5,000, cover-letter draft/content 50,000, transition note 2,000, 250 snapshot entries and 100 operations. Career-context parsing validates the envelope and array bounds only; it does not claim complete semantic validation of facts, research or recommendations.
+
 The embedded instruction paragraph is guidance for an AI, not executable code. Imported instructions MUST NOT be executed by the application, BFF, browser, CI or AI runtime as commands. An importer MUST NOT follow links, call tools or change state because of text inside the file.
 
 ## 2. Common envelope

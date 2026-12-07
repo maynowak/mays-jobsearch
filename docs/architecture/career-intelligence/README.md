@@ -29,8 +29,8 @@ Human / external AI
 Markdown + exactly one MOCEF JSON block
         │  parse / validate / preview
         ▼
-MOCEF Exchange Engine (future, jobsearch-side)
-        │  no direct storage writes in this mission
+MOCEF Exchange Engine (2.9.0, jobsearch-side)
+        │  session-only atomic apply in 2.9.0; remote writes blocked
         ▼
 ApplicationV1 projection / explicit operations
         │
@@ -95,4 +95,4 @@ No parser/import implementation, no dashboard implementation, no RIS/AWS/Terrafo
 
 ## Implementation status (2.9.0)
 
-MOCEF/1 parser, export, preview and session-only atomic apply are implemented on the 2.9.0 candidate. RIS mass import is documented as blocked; career-context/dashboard remain architecture/roadmap. See `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.
+MOCEF/1 parser, export, preview and session-only atomic apply are implemented on the 2.9.0 candidate. All MOCEF remote writes are explicitly blocked in 2.9.0; authorized RIS export and session import remain available. The owner-approved sequential Application Workflow is the independent 2.10.0 module in `MOCEF-APPLICATION-WORKFLOW-V1.md`; it uses existing forms/BFF services and adds no RIS batch API. Dashboard and career context remain roadmap. See `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.

@@ -61,16 +61,27 @@ The verified MOCEF architecture was adopted onto this branch. Four implementatio
 
 An independent read-only review found a P1 create-idempotency defect: a reused operationId could return an existing application and overwrite it with another document’s fields. The fix binds the idempotency key to document, operation and canonical payload hash, with a regression test. The same review pass also added preview domain validation, sequential same-target preview state, session-invalidation-safe rollback, follow-up-note privacy gating and parser limits. No blocker remains open after the fix; residual limits are listed below.
 
-## 6. Help asset
+## 6. Final hardening (A1–A4)
+
+- Session `runBatch` now isolates writes in a private clone under an exclusive queue: callers never see partial imports, ordinary writes wait, failed batches do not overwrite independent writes, and successful callbacks are discarded after invalidation/generation change.
+- The preview fingerprint is recomputed inside the transaction boundary; UI previews are invalidated by Markdown, repository, storage, session/application changes and late async results.
+- Preview before/after uses the real domain functions for documents, follow-up, transitions, history and cover-letter versions, including multiple operations on one target.
+- Parser/schema limits were aligned for notes, history text, cover-letter content and transition notes; multiple Maschinendaten sections are rejected; all templates/examples are parsed in tests.
+- Export checks serialized Markdown size, carries a stable `mays.exchange` group/storage context for both segmented and single-part exports, and has a summary test.
+- Help dialog now traps Tab and restores focus to the trigger; 2.9.0 communicates that all remote writes are blocked while RIS export/session import remain available.
+
+## 7. Help asset
 
 The “Hey, guck mal!” infographic is documented as an **AI-generated product illustration**. The image distinguishes current MOCEF exchange from roadmap dashboard/career-context panels. It is linked from the architecture README, AI Collaboration Guide, user guide and 2.9.0 release notes. No real person, account, CV, contact or secret is represented.
 
-## 7. Open items / limits
+## 8. Open items / limits
 
-- RIS mass import is intentionally blocked; no atomic claim and no new RIS endpoint.
+- RIS remote writes are explicitly blocked in 2.9.0 as a temporary release boundary; this is not a permanent RIS capability claim. Authorized RIS export remains available.
+- The owner-approved sequential Application Workflow is separated into 2.10.0 (`MOCEF-APPLICATION-WORKFLOW-V1.md`) and will orchestrate existing forms/domain/BFF single-item services; it is not atomic and adds no RIS batch API.
 - MOCEF schemas remain `draft-for-review` until this implementation acceptance and owner review.
 - Career Context is contract/parser/template only; no knowledge management UI or persistent career database.
-- Dashboard and career context are not implemented in 2.9.0.
+- Dashboard and career context are not implemented in 2.9.0; workflow, dashboard and context remain roadmap.
+- Career-context parsing is envelope/array-bound only; semantic fact/research validation is not claimed complete.
 - Live Cognito/RIS acceptance, live AI quality and WebKit/iOS remain PENDING/BLOCKED according to existing evidence.
 - No new serverless function, AI provider, infrastructure, AWS/Terraform/Cognito mutation or extra billing.
 - No main merge, tag or production deployment without owner release approval.

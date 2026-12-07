@@ -51,6 +51,10 @@ Before generating, the AI MUST ask the user which fields may be exported if the 
 
 The visual guide for this collaboration model is stored at `public/images/mocef/mocef-career-intelligence-overview.webp` (original: `docs/assets/mocef/mocef-career-intelligence-overview.png`). It is AI-generated product illustration, not evidence of implemented dashboard/career-context functionality; those areas are labelled as roadmap.
 
+## Release boundary (2.9.0 vs 2.10.0)
+
+In 2.9.0 the assistant may prepare session MOCEF changes; all remote write operations remain blocked. The 2.10.0 sequential Application Workflow uses the existing create/edit forms and RIS single-item services, with per-item review and non-atomic partial success. A file never authorizes an automatic save.
+
 ## Human review gate
 
 The UI/importer (future) MUST show a preview, schema validation, operation count, target/version conflicts, redaction summary and explicit confirmation. The AI's output is never automatically applied.
