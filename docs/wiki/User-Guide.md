@@ -1,7 +1,7 @@
 # User Guide
 
 Die vollständige Anleitung steht im Repository:
-[Benutzerhandbuch](https://github.com/maynowak/mays-jobsearch/blob/main/docs/USER_GUIDE.md).
+[Benutzerhandbuch](../USER_GUIDE.md).
 
 ## Kurzüberblick
 

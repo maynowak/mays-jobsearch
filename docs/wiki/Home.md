@@ -20,7 +20,7 @@ CV-Workspace in einer Anwendung.
 
 - [README](https://github.com/maynowak/mays-jobsearch/blob/main/README.md)
 - [Architektur](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ARCHITECTURE.md)
-- [Benutzerhandbuch](https://github.com/maynowak/mays-jobsearch/blob/main/docs/USER_GUIDE.md)
+- [Benutzerhandbuch](../USER_GUIDE.md)
 - [Roadmap](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ROADMAP.md)
 - [Deployment](https://github.com/maynowak/mays-jobsearch/blob/main/docs/DEPLOYMENT.md)
 - [Testing/Development](https://github.com/maynowak/mays-jobsearch/blob/main/docs/DEVELOPMENT_WORKFLOW.md)
