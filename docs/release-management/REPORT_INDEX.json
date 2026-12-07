@@ -12524,7 +12524,7 @@
       "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "803a63e 2026-12-07",
+      "lastCommit": "56b2a6f 2026-12-07",
       "prs": [
         111
       ],
@@ -12532,9 +12532,7 @@
       "auditlogEntries": [],
       "assetRefCount": 1,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
