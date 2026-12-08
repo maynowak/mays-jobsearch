@@ -9441,4 +9441,4 @@ Ergebnis:
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
-D — Execution Log: 2026-12-08 tests 14/14 PASS; build PASS; no AI/provider calls, no RIS/AWS/Cognito access, no raw CV/PDF or secrets; synthetic fixtures only.
+D — Execution Log: 2026-12-08 tests 16/16 PASS; build PASS; no AI/provider calls, no RIS/AWS/Cognito access, no raw CV/PDF or secrets; synthetic fixtures only.
