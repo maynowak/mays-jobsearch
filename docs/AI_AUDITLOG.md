@@ -1,6 +1,6 @@
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-D — PERSONAL CAREER KNOWLEDGE CANDIDATE
 - Scope: versioned CareerContextV1, provenance/evidence validation, derived metrics, research references/findings, recommendations and review states.
-- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 11/11 tests; build PASS.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 14/14 tests; build PASS.
 - Limits: no UI/global integration; E/F/G consumers pending; no AI calls, no RIS access, no production data.
 
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
@@ -9440,3 +9440,5 @@ Ergebnis:
 - `INDEXNOW_ENABLED` deaktiviert; keine Live-Übermittlung, kein Merge,
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
+
+D — Execution Log: 2026-12-08 tests 14/14 PASS; build PASS; no AI/provider calls, no RIS/AWS/Cognito access, no raw CV/PDF or secrets; synthetic fixtures only.

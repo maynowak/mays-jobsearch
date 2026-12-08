@@ -256,8 +256,10 @@ export function validateCareerContext(context: CareerContextV1): string[] {
       errors.push(error instanceof Error ? error.message : "invalid recommendation");
     }
   }
-  if (context.kind === "context" && context.reviewStatus !== "accepted") {
-    errors.push("final context requires accepted reviewStatus");
+  if (context.kind === "context") {
+    if (context.reviewStatus !== "accepted") errors.push("final context requires accepted reviewStatus");
+    if (context.facts.some((fact) => fact.reviewStatus === "pending_user_review")) errors.push("final context contains unreviewed facts");
+    if (context.recommendations.some((recommendation) => recommendation.status === "proposed")) errors.push("final context contains proposed recommendations");
   }
   return errors;
 }
@@ -287,7 +289,7 @@ export function reviewRecommendation(
   };
 }
 
-function mergeEntities<T extends { id: string; statement?: string; citation?: string; label?: string }>(
+function mergeEntities<T extends { id: string; statement?: string; citation?: string; label?: string; name?: string }>(
   base: T[],
   incoming: T[],
   entity: CareerContextMergeConflict["entity"],
@@ -316,7 +318,16 @@ export function mergeCareerContext(base: CareerContextV1, incoming: CareerContex
   const refs = mergeEntities(base.researchReferences, incoming.researchReferences, "researchReference");
   const findings = mergeEntities(base.researchFindings, incoming.researchFindings, "researchFinding");
   const recommendations = mergeEntities(base.recommendations, incoming.recommendations, "recommendation");
-  conflicts.push(...sources.conflicts, ...facts.conflicts, ...refs.conflicts, ...findings.conflicts, ...recommendations.conflicts);
+  const derived = mergeEntities(base.derivedMetrics, incoming.derivedMetrics, "fact");
+  conflicts.push(
+    ...sources.conflicts,
+    ...facts.conflicts,
+    ...refs.conflicts,
+    ...findings.conflicts,
+    ...recommendations.conflicts,
+    ...derived.conflicts,
+  );
+  const extensions = { ...(base.extensions ?? {}), ...(incoming.extensions ?? {}) };
   return {
     context: {
       ...base,
@@ -325,8 +336,10 @@ export function mergeCareerContext(base: CareerContextV1, incoming: CareerContex
       researchReferences: refs.values,
       researchFindings: findings.values,
       recommendations: recommendations.values,
+      derivedMetrics: derived.values,
       openQuestions: [...new Set([...base.openQuestions, ...incoming.openQuestions])],
       reviewStatus: "pending_user_review",
+      extensions,
     },
     conflicts,
   };
