@@ -136,7 +136,7 @@ Screenshot-Referenzen:
 - `PUBLIC_INDEXABLE_ROUTES` enthält sechs Routen; private Routen bleiben
   ausgeschlossen.
 - `mapChangedFilesToUrls` ordnet Produktseiten und gemeinsame CSS korrekt zu.
-- Validator erwartet sechs Sitemap-URLs und fetcht jede öffentliche Route auf HTTP 200 und Canonical; fokussierte Tests aktualisiert.
+- Validator prüft die sechs Sitemap-URLs und fetcht jede öffentliche Route auf HTTP 200 und Canonical; fokussierte Tests aktualisiert.
 - Keine Live-IndexNow-Übermittlung; `INDEXNOW_ENABLED` unverändert.
 - `docs/seo/MULTI-ENGINE-INDEXING.md` auf sechs öffentliche URLs und korrekte
   Session-/Login-Trennung aktualisiert.
@@ -178,7 +178,7 @@ unkontrollierten Fallbacks.
 - Build: **PASS**
 - Statische Auslieferung aus `dist/`: beide Seiten **HTTP 200**
 - Screenshots 320/390/768/1440: erstellt; 320/390/768/1440 visuell geprüft
-- Vollständige Testserie: **ausstehend** nach Review-Fixes
+- Vollständige Testserie: **2809 PASS / 5 skipped** (258 Dateien, 3 skipped)
 
 ## 11. REVIEW
 
@@ -239,22 +239,21 @@ eingearbeitet:
 - Worktree: `worktrees/jobsearch-seo-product-pages-01`
 - Branch: `feature/jm-seo-product-pages-01`
 - Basis: `ffa51430`
-- Checkpoint `59465110` ist SSH-signiert; finaler Review-/Index-Commit und Push folgen.
+- Signierte Commits: `59465110` (Implementierung), `99f0aa7f` (Claims/Evidence),
+  `457c4483` (Index); finaler Review-/Index-Commit folgt.
 - GitHub-Verifikation wird nach dem Push geprüft.
 - Kein Main-Merge, kein Production-Deployment, keine Versionsänderung.
 
 ## 13. OPEN
 
-1. Vollständige Testsuite final bestätigen.
-2. Signierten Review-/Index-Commit erstellen und Feature-Branch pushen.
-3. Owner-Visual-Abnahme der beiden Seiten.
-4. B02–B04 erst nach separater Freigabe.
+1. Signierten Review-/Index-Commit erstellen und Feature-Branch pushen.
+2. Owner-Visual-Abnahme der beiden Seiten.
+3. B02–B04 erst nach separater Freigabe.
 
 ## 14. NEXT
 
-1. Finale Testsuite abschließen und Report-Index rebuilder.
-2. Signiert committen und Feature-Branch pushen.
-3. Owner-Entscheidung über visuelle Abnahme und B02–B04.
+1. Signiert committen und Feature-Branch pushen.
+2. Owner-Entscheidung über visuelle Abnahme und B02–B04.
 
 ---
 
