@@ -59,22 +59,23 @@ Kernentscheidungen:
 
 ### 3.1 Produkt und belegbarer Umfang
 
-| Funktion | Belegter Umfang | Verfügbarkeit | Einschränkung |
-|---|---|---|---|
-| Jobsuche | Arbeitnow + Arbeitsagentur über Apify; Filter für Skills, Zielrolle, Ort, Umkreis, Arbeitsmodell, Arbeitszeit; Quellen-Deduplizierung | Öffentlich, ohne Login | Nur konfigurierte Quellen; bezahlte Quellen für Gäste gesperrt; Filter „best effort“ |
-| KI-Matching | Keyword-Vorauswahl, max. 10 Kandidaten, Score 0–100, Begründung, Vorbereitungsfrage; Top 5 sofort, weitere lokal | Öffentlich | KI bewertet nicht alle Jobs; Score ist Vorschlag, keine Garantie |
-| ATS-Analyse | Deterministische Anforderungsextraktion + Evidenzabgleich; Rollen-Match getrennt von Anforderungsabdeckung; max. 5 KI-Formulierungen | Öffentlich, explizite Aktion, KI-Consent | Kein Parser-Score; konservative Extraktion; „nicht ausreichend bewertbar“ möglich |
-| CV-Analyse | `/api/profile` erzeugt editierbares Suchprofil aus CV-Text | Öffentlich | Kein Server-Cache, keine OCR, jeder Request = KI-Extraktion |
-| CV-Import | PDF-Textextraktion im Browser, Prüfliste, manuelle Zuordnung, Pagination | Öffentlich/session | PDF wird nicht hochgeladen; extrahierter Text kann an Analyse gehen; Zwei-Spalten/Scans schwach |
-| CV-Builder | Acht Abschnitte, Live-Vorschau, drei Templates, Validierung, PDF-Export, Radar/Screenshot-Modus | Öffentlich/session; dauerhafte PDF-Speicherung Limited Pilot | Persistenz nur mit Login + CV-Consent; keine automatische Migration |
-| Bewerbungsverwaltung | Entwürfe, Liste/Filter/Sortierung, Statusverlauf, Wiedervorlagen, Export/Löschung, Dirty-State-Schutz | Authentifiziert; Session-Standard, RIS dauerhaft Limited Pilot | Kein Auto-Transfer; dauerhaft nur Login + Capability + Consent |
-| Anschreiben | Eigenes Anschreiben ohne KI; KI-Assistent als Vorschlag/Version | Authentifiziert | KI-Text kann allgemein/fehlerhaft sein; kein Erfolgsversprechen |
-| Such-/ATS-Profile | Manuelle, CV- und ATS-Profile; max. 5 ATS-Profile je Suchprofil | Session; dauerhaft Limited Pilot | Dauerhaft nur mit Eltern-Suchprofil und Consent |
-| MOCEF/1 | Markdown-Austausch mit einem JSON-Block, Validierung, Import-Vorschau, Session-Import; Bearbeitung in externem KI-Chat | Authentifiziert; implementiert | **Remote-/Massen-Schreibvorgänge blockiert**; kein Senden/Löschen; sensible Felder standardmäßig ausgeschlossen |
-| Consent Center | Getrennte Einwilligungen für Anwendung, CV, Suchprofil; Status/Widerruf/Löschung | Authentifiziert | Widerruf ≠ sofortige physische Löschung; Löschmarker möglich |
-| Session vs. dauerhaft | Session = Tab-Speicher; dauerhaft = RIS nach Login, Capability, Consent | Session öffentlich; dauerhaft Limited Pilot | Kein stiller Transfer; fehlende Freigabe hält Session-Modus |
-| Demo | Fiktive Profildaten, Demo-Modus | Öffentlich | Keine echten Accounts/RIS-Schreibvorgänge |
-| Alerts/Digest | `/api/alerts`, täglicher Cron | Konfigurationsabhängig | Zustellung nicht als allgemein verifiziert behandeln |
+| Funktion | Belegter Umfang | Verfügbarkeit | Einschränkung | Evidenz |
+|---|---|---|---|---|
+| Jobsuche | Arbeitnow + Arbeitsagentur über Apify; Filter für Skills, Zielrolle, Ort, Umkreis, Arbeitsmodell, Arbeitszeit; Quellen-Deduplizierung | Öffentlich, ohne Login | Nur konfigurierte Quellen; bezahlte Quellen für Gäste gesperrt; Filter „best effort“ | `README.md` Funktionsübersicht; `docs/ARCHITECTURE.md` Jobquellen; `api/_lib/sourcePolicy.mjs` |
+| KI-Matching | Keyword-Vorauswahl, max. 10 Kandidaten, Score 0–100, Begründung, Vorbereitungsfrage; Top 5 sofort, weitere lokal | Öffentlich | KI bewertet nicht alle Jobs; Score ist Vorschlag, keine Garantie | `README.md`; `docs/ARCHITECTURE.md` Matching; `docs/USER_GUIDE.md` §3; `src/components/Results.tsx` |
+| ATS-Analyse | Deterministische Anforderungsextraktion + Evidenzabgleich; Rollen-Match getrennt von Anforderungsabdeckung; max. 5 KI-Formulierungen | Öffentlich, explizite Aktion, KI-Consent | Kein Parser-Score; konservative Extraktion; „nicht ausreichend bewertbar“ möglich | `docs/API_CONTRACT.md`; `docs/architecture/ATS_MODULE_AND_INTERFACES.md`; `api/ats-analysis.mjs`; `JM-ATS-MATCHING-QUALITY-01.md` |
+| CV-Analyse | `/api/profile` erzeugt editierbares Suchprofil aus CV-Text | Öffentlich; CV-Consent-Gate | Kein Server-Cache, keine OCR, jeder Request = KI-Extraktion | `docs/ARCHITECTURE.md` CV-Workflow; `api/profile.mjs` |
+| CV-Import | PDF-Textextraktion im Browser, Prüfliste, manuelle Zuordnung, Pagination | Öffentlich/session | PDF wird nicht hochgeladen; extrahierter Text kann an Analyse gehen; Zwei-Spalten/Scans schwach | `README.md`; `docs/USER_GUIDE.md` §7–8; `docs/wiki/FAQ.md` |
+| CV-Builder | Acht Abschnitte, Live-Vorschau, drei Templates, Validierung, PDF-Export, Radar/Screenshot-Modus | Öffentlich/session; dauerhafte PDF-Speicherung Limited Pilot | Persistenz nur mit Login + CV-Consent; keine automatische Migration | `README.md`; `docs/USER_GUIDE.md` §9–12; `docs/DEPLOYMENT.md` |
+| Bewerbungsverwaltung | Entwürfe, Liste/Filter/Sortierung, Statusverlauf, Wiedervorlagen, Export/Löschung, Dirty-State-Schutz | Authentifiziert; Session-Standard, RIS dauerhaft Limited Pilot | Kein Auto-Transfer; dauerhaft nur Login + Capability + Consent | `README.md`; `docs/USER_GUIDE.md` §4–5; `docs/ARCHITECTURE.md` |
+| Anschreiben | Eigenes Anschreiben ohne KI; KI-Assistent als Vorschlag/Version | Authentifiziert | KI-Text kann allgemein/fehlerhaft sein; kein Erfolgsversprechen | `README.md`; `docs/USER_GUIDE.md` §6 |
+| Such-/ATS-Profile | Manuelle, CV- und ATS-Profile; max. 5 ATS-Profile je Suchprofil | Session; dauerhaft Limited Pilot | Dauerhaft nur mit Eltern-Suchprofil und Consent | `docs/USER_GUIDE.md`; `src/lib/cvProfileStore.ts`; `docs/DEPLOYMENT.md` |
+| MOCEF/1 | Markdown-Austausch mit einem JSON-Block, Validierung, Import-Vorschau, Session-Import; Bearbeitung in externem KI-Chat | Authentifiziert; implementiert | **Remote-/Massen-Schreibvorgänge blockiert**; kein Senden/Löschen; sensible Felder standardmäßig ausgeschlossen | `README.md`; `docs/USER_GUIDE.md`; `docs/architecture/career-intelligence/README.md`; `MOCEF-AI-COLLABORATION-GUIDE-V1.md` |
+| Consent Center | Getrennte Einwilligungen für Anwendung, CV, Suchprofil; Status/Widerruf/Löschung | Authentifiziert | Widerruf ≠ sofortige physische Löschung; Löschmarker möglich | `release-notes/2.10.0.md`; `docs/USER_GUIDE.md` §14; `docs/wiki/Security-and-Privacy.md` |
+| Session vs. dauerhaft | Session = Tab-Speicher; dauerhaft = RIS nach Login, Capability, Consent | Session öffentlich; dauerhaft Limited Pilot | Kein stiller Transfer; fehlende Freigabe hält Session-Modus | `README.md`; `docs/USER_GUIDE.md` §13 |
+| Demo | Fiktive Profildaten, Demo-Modus | Öffentlich | Keine echten Accounts/RIS-Schreibvorgänge | `src/lib/demoMode.ts`; `src/App.tsx`; `src/i18n.tsx` |
+| Alerts/Digest | `/api/alerts`, täglicher Cron | Konfigurationsabhängig | Zustellung nicht als allgemein verifiziert behandeln | `api/alerts.mjs`; `api/cron/digest.mjs`; `docs/ARCHITECTURE.md` |
+
 
 **Nicht als verfügbar vermarkten:**
 
@@ -92,7 +93,7 @@ Kernentscheidungen:
 
 **Primär (P0):**
 
-1. Aktiv suchende Tech-/Digital-Fachkräfte (Software, IT, Cloud, Data, Product).
+1. Aktiv suchende Tech-/Digital-Fachkräfte (Softwareentwickler, IT-Fachkräfte, Cloud Engineers, Data/Product als Subsegmente).
 2. Menschen mit vielen laufenden Bewerbungen.
 
 **Sekundär (P1):**
@@ -168,7 +169,7 @@ Datenschutzanforderungen, Aufwand und Priorität: `docs/marketing/CONTENT-ROADMA
 |---|---|---|
 | Google Search Console | Kein Zugriff in diesem Task | **UNKNOWN** |
 | Bing Webmaster Tools | Konto eingerichtet, kein Zugriff in diesem Task | **UNKNOWN** |
-| GitHub Traffic (2026-11-24–12-07) | 356 Views / 12 unique; 3.495 Clones / 1.211 unique | Nur Repository-Signal, **keine Nutzerzahl** |
+| GitHub Traffic (2026-11-24–12-07; GitHub Traffic API, Abruf 2026-12-08) | 356 Views / 12 unique; 3.495 Clones / 1.211 unique | Nur Repository-Signal, **keine Nutzerzahl** |
 | Vercel Analytics | Keine Auswertung in diesem Task | **UNKNOWN/BLOCKED** |
 | IndexNow | Erste manuelle Übermittlung 4 URLs: HTTP 202; automatische Übermittlung aktiviert; keine automatische Live-Übermittlung | Submission ≠ Indexierung |
 | Sitemap | 4 öffentliche URLs | Technische Baseline, keine Ranking-Aussage |
@@ -263,6 +264,22 @@ dieser Tabelle dokumentiert.
 - Privacy Review: **ausstehend**.
 - Independent Review: **ausstehend**.
 - Acceptance Gate A wird nach beiden Reviews mit Evidenz aktualisiert.
+
+### Acceptance Gate A
+
+| Prüfung | Erwartung | Status |
+|---|---|---|
+| Produktanalyse | Evidenzbasiert | PASS (Product Review) |
+| Zielgruppen | Priorisiert | PASS |
+| Keyword-Matrix | Nachvollziehbar | PASS (qualitativ, ohne erfundene Volumina) |
+| Wettbewerbsanalyse | Quellenbasiert | PASS (5 Angebote, Abruf 2026-12-08) |
+| Produktpositionierung | Verständlich | PASS (Claim, Kurz-/Langtext, Nutzen, Grenzen) |
+| Content-Pilot | Drei bis fünf Seiten | PASS (fünf Seiten) |
+| Reichweiten-Baseline | Dokumentiert | PASS mit UNKNOWN für GSC/Bing/Vercel |
+| Orchestra B–G | Konkret vorbereitet | PASS |
+| Independent Review | Abgeschlossen | **AUSSTEHEND** |
+| Dokumentation | Signiert committed und gepusht | Commit erstellt; Push nach Review |
+| Zusätzliche Abrechnung | Keine | PASS |
 
 ## 12. GIT
 

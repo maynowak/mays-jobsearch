@@ -9435,3 +9435,25 @@ Ergebnis:
 - `INDEXNOW_ENABLED` deaktiviert; keine Live-Übermittlung, kein Merge,
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
+
+2026-12-08 · JM-SEO-MARKETING-STRATEGY-01 — ORCHESTRA A STRATEGY
+- Neue Marketingdokumente: SEO-/Marketingstrategie, Keyword-Matrix,
+  Produktpositionierung, Content-Roadmap, Orchestra B–G; Abschlussbericht
+- Product/SEO/Market Review: tatsächliche Funktionen, 30 qualitative Keywords
+  ohne erfundene Volumina, fünf Wettbewerber mit öffentlichen Quellen
+  (Abruf 2026-12-08), fünf Pilotseiten, Baseline mit UNKNOWN für GSC/Bing/
+  Vercel; GitHub-Clones nicht als Nutzer gewertet
+- Erste Zielgruppen: Tech-/Digital-Fachkräfte und Menschen mit vielen
+  Bewerbungen; zweite Welle Quereinsteiger/Wiedereinsteiger; Datenschutz als
+  Vertrauensschicht; MOCEF/öffentlicher Dienst zurückgestellt
+- Keine allgemeine CV-Verbesserung als verfügbare Funktion behauptet;
+  MOCEF-Remote-Writes, ATS-Grenzen, Session-/Konto-Trennung und Consent
+  ausdrücklich begrenzt
+- Native Subagent-Sessions für Product, SEO, Market, Privacy und Independent
+  Review; GO-Modell DeepSeek V4.1 Flash; keine zusätzliche Abrechnung
+- Keine Produktseiten, kein Produktcode, keine Sitemap-/robots-/IndexNow-
+  Änderung, kein Main-Merge, kein Deployment, keine Versionsänderung, keine
+  RIS-/AWS-/Terraform-/Cognito-/Allowlist-Änderung
+- Bericht: docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
+- Privacy Review und Independent Review: Ergebnisse werden vor dem finalen
+  Commit in den Bericht übernommen

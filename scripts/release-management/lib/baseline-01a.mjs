@@ -61,6 +61,8 @@ export const BASELINE_01A = Object.freeze({
 // Reports added by the release-management tasks themselves (explicit accounting,
 // Phase C/E). Paths absent from the repository are ignored by validation.
 export const ACCOUNTED_REPORTS = Object.freeze({
+  "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md":
+    "Added by JM-SEO-MARKETING-STRATEGY-01 (Orchestra A SEO and marketing strategy); registered at creation.",
   "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md":
     "Added by JM-MULTITAB-SESSION-INTEGRITY-01 (multi-tab session integrity); registered at creation.",
   "docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md":

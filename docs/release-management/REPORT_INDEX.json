@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1850,
-    "topLevelReports": 677,
+    "reportFilesTotal": 1851,
+    "topLevelReports": 678,
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307118260
+    "bytes": 307135941
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 304,
+      "entries": 305,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-07",
-      "reportRefs": 341,
+      "lastEntry": "2026-12-08",
+      "reportRefs": 342,
       "prs": [
         1,
         2,
@@ -532,6 +532,7 @@
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
@@ -571,6 +572,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
       "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
       "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
@@ -592,7 +594,7 @@
     ]
   },
   "linkCheck": {
-    "files": 799,
+    "files": 805,
     "links": 363,
     "localLinks": 236,
     "broken": [
@@ -9561,6 +9563,26 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-11-25 · JM-SECURITY-CODEQL-REMEDIATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
+      "bytes": 17681,
+      "contentHash": "54038f54861a8b1c",
+      "title": "JM-SEO-MARKETING-STRATEGY-01 — Orchestra A Abschlussbericht",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `ORCHESTRA A — SEO & MARKETING STRATEGY READY FOR OWNER REVIEW`",
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": "ec0b1b0 2026-12-08",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-08 · JM-SEO-MARKETING-STRATEGY-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

@@ -45,9 +45,9 @@ Die Strategie stützt sich ausschließlich auf tatsächlich belegte Funktionen a
 | Jobsuche | Öffentliche Suche nach Fähigkeiten, Zielrolle, Ort, Umkreis, Arbeitsmodell und Arbeitszeit; verfügbare Quellen konfigurationsabhängig |
 | Matching | Keyword-Vorauswahl, danach optionale KI-Bewertung von maximal zehn Kandidaten; Top-5 mit Score, Begründung und Vorbereitungsfrage |
 | ATS-Analyse | ATS-orientierter Vergleich für eine konkrete Stelle; deterministische Basis plus optionale KI-Formulierungen mit Consent |
-| CV | PDF-Import im Browser, Importprüfung, strukturierter Editor, drei Templates, PDF-Export; dauerhafte Speicherung optional |
+| CV | PDF-Import im Browser, Importprüfung, strukturierter Editor, drei Templates, PDF-Export; extrahierter Text kann für KI-Funktionen mit Consent übermittelt werden; dauerhafte Speicherung optional im freigegebenen Limited Pilot |
 | Bewerbungen | Authentifiziert; Entwürfe, Statusverlauf, Wiedervorlagen, Anschreiben, Export/Löschung; Session-Standard oder RIS-Konto (Limited Pilot) |
-| Such-/ATS-Profile | Manuelle, CV-basierte und ATS-basierte Profile; dauerhafte Speicherung nur mit Konto und Einwilligung |
+| Such-/ATS-Profile | Manuelle, CV-basierte und ATS-basierte Profile; dauerhafte Speicherung nur mit Konto und Einwilligung im Limited Pilot |
 | MOCEF | Browser-lokaler Markdown-Austausch für externe KI-Zusammenarbeit; Remote-Writes in 2.9.0 blockiert, Dashboard/Career Context Roadmap |
 | Datenschutz | Separate Einwilligungen für Anwendung, CV und Suchprofile; Session vs. dauerhafte Speicherung; keine pauschale Anonymitätsaussage |
 
@@ -114,7 +114,7 @@ Die erste Phase vergleicht maximal fünf öffentliche Angebote aus Jobplattforme
 
 | Angebot | Zielgruppe | Öffentlich belegte Funktionen | Öffentlicher Content-Ansatz | Positionierung | Differenzierung für May’s Job Matcher | Quelle |
 |---|---|---|---|---|---|---|
-| **StepStone** | Jobsuchende und Arbeitgeber in Deutschland | Jobsuche, Matching-Technologie, Gehaltsreport, Karriere-Magazin; nach eigenen Angaben >600.000 Stellen | Gehalts-/Arbeitsmarkt-Inhalte, Studien, Magazin, Stellenmarkt | Reichweite, Marktführerschaft, Gehaltstransparenz | Nicht Stellenvolumen kopieren; die Arbeit **nach dem Fund** (ATS/CV, Status, Wiedervorlagen) in einem deutschen Ablauf abbilden | https://www.stepstone.de/ · https://www.thestepstonegroup.com/deutsch/ueber-uns/ |
+| **StepStone** | Jobsuchende und Arbeitgeber in Deutschland | Jobsuche, Matching-Technologie, Gehaltsreport, Karriere-Magazin; nach eigenen Angaben >600.000 Stellen | Gehalts-/Arbeitsmarkt-Inhalte, Studien, Magazin, Stellenmarkt | Reichweite und Gehaltstransparenz | Nicht Stellenvolumen kopieren; die Arbeit **nach dem Fund** (ATS/CV, Status, Wiedervorlagen) in einem deutschen Ablauf abbilden | https://www.stepstone.de/ · https://www.thestepstonegroup.com/deutsch/ueber-uns/ |
 | **Indeed** | Weltweite Jobsuchende, auch Deutschland | Jobsuche, Lebenslauf, Unternehmensrecherche, Gehaltssuche, KI-Matching; globale Reichweite | Unternehmensbewertungen, Gehaltsdaten, Hilfe/About | Globale Masse und Reichweite | Kein Inventar-/Gehaltswettbewerb; deutsche End-to-End-Begleitung und nachvollziehbare KI-Ergebnisse | https://de.indeed.com/about |
 | **Jobscan** | Englischsprachige Bewerbende, Career Services | ATS-Match-Report, AI Optimize, LinkedIn-Optimierung, Auto Apply, Resume Builder, Job Tracker | Breiter ATS-/Bewerbungsblog, Templates, FAQ | „Beat the ATS“, Score-getrieben | Deutschsprachige, erklärbare ATS-Analyse mit getrennter Rollen-/Anforderungsabdeckung; **kein Auto-Apply** | https://www.jobscan.co/ |
 | **Teal** | Englischsprachige Bewerbende, Karrierewechsler | KI-Resume-Builder, Job Tracker, Chrome-Erweiterung, ATS-Checker, Matching, Interview-Training, Templates | Career Hub, viele Resume-/Cover-Letter-Beispiele und Templates | All-in-One, Self-Service | Deutscher Markt plus sichtbare Consent-/Speichertrennung; Fokus statt Content-Volumen | https://www.tealhq.com/ |
@@ -133,10 +133,10 @@ Die erste Phase vergleicht maximal fünf öffentliche Angebote aus Jobplattforme
 | Priorität | URL-Vorschlag | Primäres Thema | Zielgruppe | CTA |
 |---|---|---|---|---|
 | 1 | `/ki-jobsuche` | KI-gestützte Jobsuche | Tech-/Digital-Fachkräfte, aktive Suchende | „Jobsuche starten“ → `/search` |
-| 2 | `/bewerbungsverwaltung` | Bewerbungen organisieren | Menschen mit vielen Bewerbungen | „Bewerbungen organisieren“ → `/profil` bzw. Login |
-| 3 | `/lebenslauf-analyse` | CV analysieren und strukturieren | Quereinsteiger, Tech, alle CV-Bedürfnisse | „Lebenslauf bearbeiten“ → `/cv-builder/workspace` |
-| 4 | `/ats-analyse` | ATS-orientierter Stellenvergleich | Aktive Tech-Bewerber | „Jobs finden und ATS prüfen“ → `/search` |
-| 5 | `/job-matching` | Stellen-/Profilvergleich mit KI | Tech-/Digital-Fachkräfte | „Passende Jobs finden“ → `/search` |
+| 2 | `/job-matching` | Stellen-/Profilvergleich mit KI | Tech-/Digital-Fachkräfte | „Passende Jobs finden“ → `/search` |
+| 3 | `/bewerbungsverwaltung` | Bewerbungen organisieren | Menschen mit vielen Bewerbungen | „Bewerbungen organisieren“ → `/profil` bzw. Login |
+| 4 | `/lebenslauf-analyse` | CV analysieren und strukturieren | Quereinsteiger, Tech, alle CV-Bedürfnisse | „Lebenslauf bearbeiten“ → `/cv-builder/workspace` |
+| 5 | `/ats-analyse` | ATS-orientierter Stellenvergleich | Aktive Tech-Bewerber | „Jobs finden und ATS prüfen“ → `/search` |
 
 Ein späterer `/funktionen`-Hub kann als Übersichts- und Verlinkungsseite folgen, ist aber nicht Teil der ersten fünf, um keine zusätzliche, intent-schwache Seite zu erzeugen.
 
@@ -161,7 +161,7 @@ Jede Seite erhält: Zielgruppe, Problem, primäres und ergänzende Keywords, Tit
 |---|---|---|
 | Google Search Console | Kein Zugriff in diesem Task | **UNKNOWN** |
 | Bing Webmaster Tools | Konto eingerichtet, kein Zugriff in diesem Task | **UNKNOWN** |
-| GitHub Traffic (14 Tage, 2026-11-24–12-07) | 356 Views / 12 unique; 3.495 Clones / 1.211 unique | Nur Repository-Signal, **keine Nutzerzahl** |
+| GitHub Traffic (14 Tage, 2026-11-24–12-07; GitHub Traffic API, Abruf 2026-12-08) | 356 Views / 12 unique; 3.495 Clones / 1.211 unique | Nur Repository-Signal, **keine Nutzerzahl** |
 | Vercel Analytics | Kein Zugriff/keine Auswertung in diesem Task | **UNKNOWN/BLOCKED** |
 | IndexNow | Erste manuelle Übermittlung 4 URLs: HTTP 202; automatische Übermittlung aktiviert; keine automatische Live-Übermittlung | Submission ≠ Indexierung |
 | Öffentliche Sitemap | 4 URLs | Technische Baseline, keine Ranking-Aussage |

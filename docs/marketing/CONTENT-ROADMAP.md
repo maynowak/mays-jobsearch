@@ -87,7 +87,7 @@
 | **Seitentitel** | Lebenslauf analysieren und strukturiert bearbeiten \| May’s Job Matcher |
 | **Meta-Description** | Importiere deinen Lebenslauf, prüfe erkannte Angaben und bearbeite ihn in einem strukturierten Editor – mit lokaler PDF-Textextraktion und optionaler KI-Unterstützung. |
 | **Inhaltsstruktur** | H1 Lebenslauf analysieren; lokaler PDF-Import; Prüfliste statt automatischer Übernahme; strukturierter Editor; Templates; Export; KI-Verbesserung als Vorschlag; Speicherung/Consent; Grenzen; FAQ; CTA |
-| **Belegte Funktion** | PDF-Textextraktion im Browser, Importprüfung, acht Abschnitte, drei Templates, PDF-Export, optionale KI-Profil-Extraktion, optionale dauerhafte Speicherung. Allgemeine CV-Verbesserung ist **nicht** als erreichbare UI-Funktion belegt; ATS-bezogene Vorschläge gehören zu `/ats-analyse`. |
+| **Belegte Funktion** | PDF-Textextraktion im Browser, Importprüfung, acht Abschnitte, drei Templates, PDF-Export, optionale KI-Profil-Extraktion, optionale dauerhafte Speicherung im Limited Pilot. Allgemeine CV-Verbesserung ist **nicht** als erreichbare UI-Funktion belegt; ATS-bezogene Vorschläge gehören zu `/ats-analyse`. |
 | **Call-to-Action** | **„Lebenslauf bearbeiten“** → `/cv-builder/workspace`; sekundär „ATS-Check verstehen“ → `/ats-analyse` |
 | **Interne Verlinkung** | `/ats-analyse`, `/bewerbungsverwaltung`, `/job-matching` |
 | **Datenschutzanforderungen** | PDF wird im Browser gelesen; extrahierter Text kann für KI-Funktionen mit Einwilligung übermittelt werden; keine „PDF bleibt immer lokal“-Pauschale; dauerhafte Speicherung optional |

@@ -32,7 +32,7 @@ May’s Job Matcher hilft Menschen, ihre Jobsuche nicht nur zu sammeln, sondern 
 
 3. **Bewerbungen wirklich organisieren.** Entwürfe, Statusverlauf, Wiedervorlagen und Anschreiben bleiben in einem Workspace zusammen – statt über Notizen, Tabellen und Dateien verteilt zu sein.
 
-4. **Lebenslauf mit Kontrolle bearbeiten.** PDF-Textextraktion im Browser, Importprüfung, strukturierter Editor, Vorschau und PDF-Export; dauerhafte Speicherung ist optional und an Konto und Einwilligung gebunden.  
+4. **Lebenslauf mit Kontrolle bearbeiten.** PDF-Textextraktion im Browser, Importprüfung, strukturierter Editor, Vorschau und PDF-Export; der extrahierte Text kann für KI-Funktionen mit Einwilligung übermittelt werden. Die dauerhafte Speicherung ist optional und – im freigegebenen Limited Pilot – an Konto und Einwilligung gebunden.
    *Grenze:* Der Import ist keine OCR-Garantie; ungewöhnliche Layouts können Prüfung erfordern.
 
 5. **Datenschutzentscheidungen sichtbar machen.** Session- und Konto-Speicherung sind getrennt; Anwendungs-, CV- und Suchprofil-Speicherung haben separate Einwilligungen.  
@@ -62,7 +62,7 @@ Die ersten beiden Gruppen sind die primäre Marketingpriorität. Die dritte Grup
 | Mehrere Schritte in einer Anwendung | `README.md` Funktionsübersicht: Suche, Matching, Bewerbungen, CV | Nicht „alles automatisch“; Nutzer prüft |
 | KI-gestützter Stellen-/Profilvergleich | `README.md`; `src/components/Results.tsx`; `/api/match` | Score ist Einschätzung, keine Garantie |
 | ATS-orientierte Analyse | `README.md`; `docs/API_CONTRACT.md`; `/api/ats-analysis` | Keine ATS-Zertifizierung, kein garantiertes Ranking |
-| Strukturierte Bewerbungsverwaltung | `README.md`; `ApplicationsSection` | Session- oder Konto-Speicherung; nicht immer dauerhaft |
+| Strukturierte Bewerbungsverwaltung | `README.md`; `ApplicationsSection` | Authentifiziert; Session-Standard oder Konto (Limited Pilot); nicht immer dauerhaft |
 | Lebenslauf-Workspace | `README.md`; `docs/USER_GUIDE.md` | PDF-Import lokal; KI-Textübermittlung nur mit Einwilligung |
 | Externe KI-Zusammenarbeit über MOCEF | `docs/architecture/career-intelligence/MOCEF-AI-COLLABORATION-GUIDE-V1.md` | Manueller Markdown-Austausch; Remote-Writes in 2.9.0 blockiert |
 | Transparente Einwilligungen | `README.md`; Consent Center; `docs/wiki/Security-and-Privacy.md` | Keine pauschale Datenschutzgarantie |
