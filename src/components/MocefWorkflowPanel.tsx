@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ApplicationRepository } from "../lib/applications/repositoryTypes";
 import type { MocefPreview } from "../lib/mocef/preview";
 import { ApplicationWorkflowEngine } from "../lib/applications/workflow/engine";
@@ -7,6 +7,10 @@ import type {
   ApplicationWorkflowSnapshot,
 } from "../lib/applications/workflow/types";
 import { useLang } from "../i18n";
+import ApplicationEditForm from "./ApplicationEditForm";
+import NewApplicationForm from "./NewApplicationForm";
+import type { ApplicationJobReferenceV1 } from "../lib/applications/contractTypes";
+import type { SessionApplicationUpdateChanges } from "../lib/applications/sessionApplications";
 
 interface Props {
   preview: MocefPreview;
@@ -52,6 +56,11 @@ function labels(lang: "de" | "en") {
         review: "Prüfung erforderlich",
         empty: "Keine ausführbaren Bewerbungen.",
         error: "Der Workflow wurde angehalten. Der Fehler wird strukturiert angezeigt; abhängige Operationen laufen nicht weiter.",
+        openForm: "Bestehendes Formular öffnen",
+        formHint: "Werte prüfen und im bestehenden Formular ausdrücklich speichern; danach wird die nächste Bewerbung angeboten.",
+        formCancel: "Formular schließen",
+        formSave: "Speichern und zur nächsten Bewerbung",
+        markCompleted: "Als gespeichert markieren",
       }
     : {
         title: "Controlled Application Workflow",
@@ -87,6 +96,11 @@ function labels(lang: "de" | "en") {
         review: "Review required",
         empty: "No executable applications.",
         error: "The workflow stopped. The structured error is shown; dependent operations do not continue.",
+        openForm: "Open existing form",
+        formHint: "Review and explicitly save in the existing form; the next application is offered afterwards.",
+        formCancel: "Close form",
+        formSave: "Save and continue to next application",
+        markCompleted: "Mark as saved",
       };
 }
 
@@ -137,6 +151,11 @@ export default function MocefWorkflowPanel({
   const [error, setError] = useState("");
   const [engine, setEngine] = useState<ApplicationWorkflowEngine | null>(null);
   const [snapshot, setSnapshot] = useState<ApplicationWorkflowSnapshot | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [formBusy, setFormBusy] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [formDirty, setFormDirty] = useState(false);
+  const [confirmClose, setConfirmClose] = useState(false);
 
   useEffect(() => {
     const next = new ApplicationWorkflowEngine(preview, repository, {
@@ -159,12 +178,94 @@ export default function MocefWorkflowPanel({
     onChanged?.();
   };
 
-  const run = async (action: () => ApplicationWorkflowSnapshot | Promise<ApplicationWorkflowSnapshot>) => {
+  const handleFormDirty = useCallback((dirty: boolean) => {
+    setFormDirty(dirty);
+    if (!dirty) setConfirmClose(false);
+  }, []);
+
+  const closeForm = () => {
+    if (formDirty && !confirmClose) {
+      setConfirmClose(true);
+      return;
+    }
+    setFormOpen(false);
+    setFormDirty(false);
+    setConfirmClose(false);
+    setFormError("");
+  };
+
+  const canUseExistingForm = Boolean(
+    current &&
+    current.operations.length === 1 &&
+    (current.operations[0].op === "create" || current.operations[0].op === "update")
+  );
+
+  const saveEdit = async (changes: SessionApplicationUpdateChanges) => {
+    if (!engine || !current?.before) return;
+    setFormBusy(true);
+    setFormError("");
+    try {
+      const updated = await repository.update(current.before.localId, {
+        expectedVersion: current.before.version,
+        changes,
+      });
+      const verified = await repository.get(updated.localId);
+      if (!verified) throw new Error("Saved application could not be verified");
+      setSnapshot(await engine.completeCurrentWith(verified));
+      setFormOpen(false);
+      onChanged?.();
+    } catch (cause) {
+      setFormError(cause instanceof Error ? cause.message : copy.error);
+    } finally {
+      setFormBusy(false);
+    }
+  };
+
+  const saveCreate = async (reference: ApplicationJobReferenceV1) => {
+    if (!engine || !current) return;
+    const source = current.operations[0].source;
+    if (source.op !== "create") return;
+    setFormBusy(true);
+    setFormError("");
+    try {
+      const created = await repository.create({
+        job: { ...source.input.job, ...reference },
+        coverLetter: source.input.documents?.coverLetterDraft ?? "",
+        ...(source.input.documents?.cvReference ? { cvReference: source.input.documents.cvReference } : {}),
+      });
+      const changes: SessionApplicationUpdateChanges = {};
+      if (source.input.applicationDate !== undefined) changes.applicationDate = source.input.applicationDate;
+      if (source.input.applicationChannel !== undefined) changes.applicationChannel = source.input.applicationChannel;
+      if (source.input.contact !== undefined) changes.contact = source.input.contact;
+      if (source.input.notes !== undefined) changes.notes = source.input.notes;
+      if (source.input.salary !== undefined) changes.salary = source.input.salary;
+      if (source.input.followUp !== undefined) changes.followUp = source.input.followUp;
+      if (source.input.documents?.documentStatus !== undefined) changes.documentStatus = source.input.documents.documentStatus;
+      if (Object.keys(changes).length > 0) {
+        await repository.update(created.localId, { expectedVersion: created.version, changes });
+      }
+      const verified = await repository.get(created.localId);
+      if (!verified) throw new Error("Created application could not be verified");
+      setSnapshot(await engine.completeCurrentWith(verified));
+      setFormOpen(false);
+      onChanged?.();
+    } catch (cause) {
+      setFormError(cause instanceof Error ? cause.message : copy.error);
+    } finally {
+      setFormBusy(false);
+    }
+  };
+
+  const run = async (
+    action: () => ApplicationWorkflowSnapshot | Promise<ApplicationWorkflowSnapshot>,
+    notify = false
+  ) => {
     if (!engine || busy) return;
     setBusy(true);
     setError("");
     try {
       applySnapshot(await action());
+      if (notify) onChanged?.();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : copy.error);
     } finally {
@@ -187,11 +288,18 @@ export default function MocefWorkflowPanel({
   const next = async () => {
     if (!engine || !current) return;
     if (mode === "REVIEW_STEP_BY_STEP") {
+      if (canUseExistingForm) {
+        setFormError("");
+        setFormDirty(false);
+        setConfirmClose(false);
+        setFormOpen(true);
+        return;
+      }
       if (current.state === "REVIEW_REQUIRED" || current.state === "PENDING") engine.confirmCurrent();
-      await run(() => engine.processCurrent());
+      await run(() => engine.processCurrent(), true);
       return;
     }
-    await run(() => engine.runSequential());
+    await run(() => engine.runSequential(), true);
   };
 
   const canStart = snapshot?.state === "IDLE";
@@ -281,13 +389,52 @@ export default function MocefWorkflowPanel({
 
       {error && <p className="mocef-error" role="alert">{error}</p>}
 
+      {formOpen && current && (
+        <div className="mocef-workflow__form">
+          <p className="mocef-hint">{copy.formHint}</p>
+          {formError && <p className="mocef-error" role="alert">{formError}</p>}
+          {current.operations[0]?.op === "update" && current.before && (
+            <ApplicationEditForm
+              application={current.before}
+              busy={formBusy}
+              error={formError}
+              onSave={(changes) => { void saveEdit(changes); }}
+              onDirtyChange={handleFormDirty}
+              onCancel={closeForm}
+            />
+          )}
+          {current.operations[0]?.op === "create" && current.operations[0].source.op === "create" && (
+            <NewApplicationForm
+              initialJob={current.operations[0].source.input.job}
+              canSaveDraft
+              onSaveDraft={async () => undefined}
+              onSaveWorkflow={saveCreate}
+              onGenerate={() => undefined}
+              onCancel={closeForm}
+            />
+          )}
+          {current.operations[0]?.op === "update" && !current.before && <p className="mocef-error">{copy.error}</p>}
+          {confirmClose && (
+            <div className="mocef-workflow__confirm" role="alert">
+              <span>{lang === "de" ? "Ungespeicherte Änderungen verwerfen?" : "Discard unsaved changes?"}</span>
+              <button type="button" className="btn-ghost" onClick={closeForm}>{lang === "de" ? "Verwerfen" : "Discard"}</button>
+              <button type="button" className="btn-ghost" onClick={() => setConfirmClose(false)}>{lang === "de" ? "Weiter bearbeiten" : "Continue editing"}</button>
+            </div>
+          )}
+          <button type="button" className="btn-ghost" onClick={closeForm}>{copy.formCancel}</button>
+        </div>
+      )}
+
       <div className="mocef-workflow__actions">
         {canStart && <button type="button" className="letter-btn" disabled={busy} onClick={() => void start()}>{copy.start}</button>}
-        {canNext && <button type="button" className="letter-btn" disabled={busy} onClick={() => void next()}>{mode === "REVIEW_STEP_BY_STEP" ? copy.save : copy.run}</button>}
+        {canNext && !formOpen && <button type="button" className="letter-btn" disabled={busy} onClick={() => void next()}>{mode === "REVIEW_STEP_BY_STEP" ? (canUseExistingForm ? copy.openForm : copy.save) : copy.run}</button>}
         {snapshot?.state === "RUNNING" && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.pause())}>{copy.pause}</button>}
         {canResume && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.resume())}>{copy.resume}</button>}
         {canNext && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.skipCurrent())}>{copy.skip}</button>}
         {canReconcile && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.reconcileCurrent())}>{copy.reconcile}</button>}
+        {current?.conflict?.code === "WRITE_OUTCOME_UNKNOWN" && current.targetId && (
+          <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.markCurrentCompletedByOwner(), true)}>{copy.markCompleted}</button>
+        )}
         {snapshot?.state !== "COMPLETED" && snapshot?.state !== "CANCELLED" && (
           <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.cancel())}>{copy.cancel}</button>
         )}

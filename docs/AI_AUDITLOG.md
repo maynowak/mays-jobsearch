@@ -1,3 +1,12 @@
+2026-12-08 · JM-APPLICATION-WORKFLOW-INTELLIGENCE-01A — CONTROLLED APPLICATION WORKFLOW IMPLEMENTATION CANDIDATE
+- Typ: MINOR-Kandidat `2.12.0 PROVISIONAL` auf Basis Main `3ca93ae`; Branch `feature/jm-application-workflow-intelligence-01`; kein Main-Merge/Tag/Deployment.
+- Implementierung: storage-neutrale Workflow-Engine, Queue-/State-Modell, Single-Writer, expectedVersion-/Consent-/Ownership-Prüfungen, Pause/Resume/Skip/Cancel und read-only Reconciliation.
+- Formulare: bestehendes `NewApplicationForm` für Create und `ApplicationEditForm` für Update integriert; Werte vorausgefüllt, Benutzerbestätigung und Repository-Verifikation vor Queue-Fortschritt.
+- Sicherheit: ungewisse Writes bleiben `WRITE_OUTCOME_UNKNOWN`; kein blinder Retry, `findByJob` nicht als Erfolgsbeweis; atomarer Session-Import unverändert; RIS nicht atomar.
+- Tests: Workflow-Engine 24/24, Workflow-Panel 3/3, Workflow-Acceptance 2/2; fokussierte Workflow-/MOCEF-/Privacy-Suite 52/52; finale Gesamtsuite 2797 PASS / 5 skipped (seriell; paralleler Report-Index-Drift isoliert, Standalone 22/22); Browser Chromium/Firefox Desktop/Mobile ohne Page-Errors.
+- Evidenz: docs/reports/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01.md; docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/.
+- Offen: unabhängiger Review, signierter Abschlusscommit, Feature-Branch-Push und separater Draft-PR. Keine RIS-/AWS-/Terraform-/Cognito-Mutation, keine zusätzliche Abrechnung.
+
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
 - Integration: Hotfix-Branch kontrolliert mit Main 2.10.0 zusammengeführt; Privacy Consent Center und Release-Evidenz erhalten; 2.9.1 als superseded-never-released dokumentiert.

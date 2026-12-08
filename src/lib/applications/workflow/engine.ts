@@ -487,6 +487,38 @@ export class ApplicationWorkflowEngine {
     return this.snapshot();
   }
 
+  /**
+   * Called only after an existing create/edit form has completed its own
+   * repository save. The result is read back before the queue advances.
+   */
+  async completeCurrentWith(saved: SessionApplicationV1): Promise<ApplicationWorkflowSnapshot> {
+    this.assertActive();
+    const application = this.current();
+    if (!application) throw new Error("No current application");
+    if (!application.operations.every((operation) => operation.op === "create" || operation.op === "update")) {
+      throw new Error("The current application has operations that require workflow execution");
+    }
+    const verified = await this.repository.get(saved.localId);
+    if (!verified) {
+      throw new WorkflowConflictError("WRITE_OUTCOME_UNKNOWN", "Saved application could not be verified");
+    }
+    application.targetId = verified.localId;
+    application.after = verified;
+    application.state = "COMPLETED";
+    application.writeOutcomeUnknown = false;
+    application.confirmed = false;
+    for (const operation of application.operations) {
+      operation.state = "COMPLETED";
+    }
+    this.currentIndex += 1;
+    const next = this.current();
+    if (next && this.mode === "REVIEW_STEP_BY_STEP" && next.state === "PENDING") {
+      next.state = "REVIEW_REQUIRED";
+    }
+    if (!next) this.state = "COMPLETED";
+    return this.snapshot();
+  }
+
   pause(): ApplicationWorkflowSnapshot {
     if (this.active) throw new Error("Cannot pause during an active write");
     this.state = "PAUSED";
@@ -527,11 +559,15 @@ export class ApplicationWorkflowEngine {
       if (existing) {
         application.targetId = existing.localId;
         application.after = existing;
-        application.state = "COMPLETED";
-        application.writeOutcomeUnknown = false;
-        operation.state = "COMPLETED";
-        operation.writeOutcomeUnknown = false;
-        this.currentIndex += 1;
+        application.conflict = {
+          code: "WRITE_OUTCOME_UNKNOWN",
+          message: "A matching job exists, but findByJob alone is not proof of this create; owner decision required",
+          operationId: operation.operationId,
+          targetId: existing.localId,
+          actualVersion: existing.version,
+        };
+        application.state = "CONFLICT";
+        operation.state = "CONFLICT";
         this.state = "PAUSED";
         return this.snapshot();
       }
@@ -561,6 +597,24 @@ export class ApplicationWorkflowEngine {
     application.state = "CONFLICT";
     operation.state = "CONFLICT";
     this.state = "PAUSED";
+    return this.snapshot();
+  }
+
+  /** Explicit owner decision after reconciliation; never invoked automatically. */
+  markCurrentCompletedByOwner(): ApplicationWorkflowSnapshot {
+    this.assertActive();
+    const application = this.current();
+    if (!application || application.conflict?.code !== "WRITE_OUTCOME_UNKNOWN") {
+      throw new Error("Only an uncertain write can be marked completed by the owner");
+    }
+    if (!application.targetId) throw new Error("The reconciled target identity is missing");
+    application.state = "COMPLETED";
+    application.writeOutcomeUnknown = false;
+    for (const operation of application.operations) operation.state = "COMPLETED";
+    this.currentIndex += 1;
+    const next = this.current();
+    if (next && this.mode === "REVIEW_STEP_BY_STEP" && next.state === "PENDING") next.state = "REVIEW_REQUIRED";
+    if (!next) this.state = "COMPLETED";
     return this.snapshot();
   }
 

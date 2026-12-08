@@ -1,0 +1,9 @@
+npm notice run mays-job-matcher@2.10.1 release:check
+npm notice run node scripts/release-management/check-version-consistency.mjs
+version consistency: PASS
+  - package.json version: 2.10.1 (strict SemVer)
+  - package-lock.json "version": 2.10.1
+  - package-lock.json packages[""].version: 2.10.1
+  - Footer.tsx: order version · env · branch · commitSha
+  - changelog ordering: 25 release entries, newest-first
+  - changelog coverage: 14 auditlog PRs, 10 covered, 4 excepted, 0 unresolved

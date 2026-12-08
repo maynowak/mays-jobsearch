@@ -1,0 +1,11 @@
+npm notice run mays-job-matcher@2.10.1 npx
+npm notice run 'vitest' run src/lib/applications/workflow src/components/MocefWorkflowPanel.test.tsx src/components/MocefExchangeWorkspace.test.tsx src/components/MocefExchangeWorkspace.privacy.test.tsx src/components/MocefExchangeWorkspace.inflight.test.tsx src/lib/mocef/exchange.test.ts src/components/PrivacyConsentArea.test.tsx
+
+ RUN  v4.1.12 /home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/application-workflow-intelligence-01
+
+
+ Test Files  8 passed (8)
+      Tests  52 passed (52)
+   Start at  10:06:03
+   Duration  7.94s (transform 4.32s, setup 956ms, import 9.27s, tests 6.98s, environment 23.08s)
+

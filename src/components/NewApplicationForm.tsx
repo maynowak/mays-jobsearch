@@ -24,6 +24,10 @@ interface Props {
   onCancel: () => void;
   canSaveDraft?: boolean;
   onSaveDraft?: (job: Job, reference: ApplicationJobReferenceV1) => Promise<void>;
+  /** Prefill for the controlled MOCEF workflow; the user still edits and saves explicitly. */
+  initialJob?: ApplicationJobReferenceV1;
+  /** Workflow save path; receives the validated reference chosen in this form. */
+  onSaveWorkflow?: (reference: ApplicationJobReferenceV1) => Promise<void>;
 }
 
 function completenessKey(completeness: DescriptionCompleteness): string {
@@ -35,16 +39,20 @@ export default function NewApplicationForm({
   onCancel,
   canSaveDraft = false,
   onSaveDraft,
+  initialJob,
+  onSaveWorkflow,
 }: Props) {
   const { t, lang } = useLang();
   const ids = useId();
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
-  const [jobId] = useState(createManualJobId);
-  const [description, setDescription] = useState("");
-  const [title, setTitle] = useState("");
-  const [company, setCompany] = useState("");
-  const [location, setLocation] = useState("");
-  const [url, setUrl] = useState("");
+  const [jobId] = useState(() => initialJob?.jobId ?? createManualJobId());
+  const [description, setDescription] = useState(() =>
+    initialJob ? `${initialJob.title}\n${initialJob.companyName}` : ""
+  );
+  const [title, setTitle] = useState(initialJob?.title ?? "");
+  const [company, setCompany] = useState(initialJob?.companyName ?? "");
+  const [location, setLocation] = useState(initialJob?.location.join(", ") ?? "");
+  const [url, setUrl] = useState(initialJob?.originalUrl ?? "");
   const [errors, setErrors] = useState<ManualJobErrors>({});
   const [cancelConfirm, setCancelConfirm] = useState(false);
   const [generated, setGenerated] = useState(false);
@@ -105,11 +113,18 @@ export default function NewApplicationForm({
       updatedAt: new Date().toISOString(),
     });
     setGenerated(true);
+    if (onSaveWorkflow) {
+      setDraftBusy(true);
+      void onSaveWorkflow(result.reference)
+        .catch(() => setDraftError(t("applications.new.draftError")))
+        .finally(() => setDraftBusy(false));
+      return;
+    }
     onGenerate(result.job);
   };
 
   const handleSaveDraft = async () => {
-    if (!onSaveDraft || draftBusy) return;
+    if ((!onSaveDraft && !onSaveWorkflow) || draftBusy) return;
     const result = validate();
     setErrors(result.errors);
     setGenerated(false);
@@ -123,7 +138,8 @@ export default function NewApplicationForm({
     });
     setDraftBusy(true);
     try {
-      await onSaveDraft(result.job, result.reference);
+      if (onSaveWorkflow) await onSaveWorkflow(result.reference);
+      else if (onSaveDraft) await onSaveDraft(result.job, result.reference);
     } catch {
       setDraftError(t("applications.new.draftError"));
     } finally {
@@ -282,7 +298,7 @@ export default function NewApplicationForm({
         <button type="submit" className="letter-btn">
           {t("applications.new.generate")}
         </button>
-        {canSaveDraft && onSaveDraft && (
+        {canSaveDraft && (onSaveDraft || onSaveWorkflow) && (
           <button
             type="button"
             className="btn-ghost"

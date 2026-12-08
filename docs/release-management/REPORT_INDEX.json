@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1847,
-    "topLevelReports": 674,
+    "reportFilesTotal": 1865,
+    "topLevelReports": 675,
     "nestedReports": 3,
-    "assets": 1170,
+    "assets": 1187,
     "orphanedAssets": 870,
-    "bytes": 307101142
+    "bytes": 319605006
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 300,
+      "entries": 301,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-07",
-      "reportRefs": 340,
+      "lastEntry": "2026-12-08",
+      "reportRefs": 341,
       "prs": [
         1,
         2,
@@ -435,7 +435,7 @@
     "unreferencedCount": 336,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 758,
+      "tokens": 759,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -519,6 +519,7 @@
     "unclassified": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
@@ -534,6 +535,7 @@
     "accountedReportsPresent": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01.md",
       "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
@@ -588,9 +590,9 @@
     ]
   },
   "linkCheck": {
-    "files": 795,
-    "links": 363,
-    "localLinks": 236,
+    "files": 796,
+    "links": 380,
+    "localLinks": 253,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -4429,6 +4431,28 @@
         "2026-11-25 · JM-APPLICATION-SAVE-UX-01"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01.md",
+      "bytes": 8977,
+      "contentHash": "0928ccb85a950e1c",
+      "title": "JM-APPLICATION-WORKFLOW-INTELLIGENCE-01 — Implementation Candidate",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `IMPLEMENTATION CANDIDATE — INDEPENDENT REVIEW PENDING`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        116
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-08 · JM-APPLICATION-WORKFLOW-INTELLIGENCE-01A"
+      ],
+      "assetRefCount": 17,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -15892,6 +15916,91 @@
       "path": "docs/reports/assets/JM-APPLICATION-MANAGEMENT-UX-05C/mobile-390-letter-dialog.png",
       "bytes": 75635,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/api-syntax.log",
+      "bytes": 0,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/build.log",
+      "bytes": 2427,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/focused-workflow-tests.log",
+      "bytes": 677,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/full-suite.log",
+      "bytes": 1752,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/release-check.log",
+      "bytes": 491,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-complete-chromium-desktop.png",
+      "bytes": 1923980,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-complete-chromium-mobile.png",
+      "bytes": 748762,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-complete-firefox-desktop.png",
+      "bytes": 1410274,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-complete-firefox-mobile.png",
+      "bytes": 544457,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-form-chromium-desktop.png",
+      "bytes": 1821946,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-form-chromium-mobile.png",
+      "bytes": 703663,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-form-firefox-desktop.png",
+      "bytes": 1398861,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-form-firefox-mobile.png",
+      "bytes": 573404,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-preview-chromium-desktop.png",
+      "bytes": 1344508,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-preview-chromium-mobile.png",
+      "bytes": 454691,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-preview-firefox-desktop.png",
+      "bytes": 1207613,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01/workflow-preview-firefox-mobile.png",
+      "bytes": 357381,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-CONSENT-MOBILE-UX-01/01-status-loading-mobile.png",

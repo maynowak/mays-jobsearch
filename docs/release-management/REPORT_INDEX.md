@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1847 |
-| Top-level reports (classified) | 674 |
+| Report files (docs/reports, recursive) | 1865 |
+| Top-level reports (classified) | 675 |
 | Nested reports | 3 |
-| Assets | 1170 |
+| Assets | 1187 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 307101142 |
+| Bytes | 319605006 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 51 |
 | security | 10 |
-| unclassified | 13 |
+| unclassified | 14 |
 | ux | 140 |
 | verification | 11 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 413 |
+| baseline | 611 | | auditlog-era | 414 |
 | auto | 50 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 13 | |  |  |
+| unclassified | 14 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 674 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 675 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,9 +80,10 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 13
+- Unclassified reports (need reliable evidence): 14
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
+  - docs/reports/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-MAINTENANCE-01.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
@@ -94,9 +95,10 @@
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 53
+- Accounted reports from release-management tasks: 54
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
+  - docs/reports/JM-APPLICATION-WORKFLOW-INTELLIGENCE-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md

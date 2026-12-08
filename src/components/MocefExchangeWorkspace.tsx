@@ -115,6 +115,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const previewEpochRef = useRef(0);
   const previewRunsRef = useRef(0);
   const helpButtonRef = useRef<HTMLButtonElement>(null);
+  const workflowWriteRef = useRef(0);
 
   const beginPreviewRun = () => {
     previewRunsRef.current += 1;
@@ -133,11 +134,15 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   };
 
   useEffect(() => {
-    // A repository, storage-mode or session/applications change invalidates any
-    // preview and confirmation that belongs to the previous state. An open
-    // workflow owns its queue state and must survive its own successful writes.
-    if (!workflowOpen) invalidatePreview();
-  }, [repository, storageMode, applications, workflowOpen]);
+    // Own verified workflow writes advance the expected state. Any other
+    // repository/application change invalidates the preview, including while
+    // a workflow is open.
+    if (workflowWriteRef.current > 0) {
+      workflowWriteRef.current -= 1;
+      return;
+    }
+    invalidatePreview();
+  }, [repository, storageMode, applications]);
 
   useEffect(() => {
     importTextRef.current = importText;
@@ -401,7 +406,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                   preview={preview}
                   repository={repository}
                   storageMode={storageMode}
-                  onChanged={() => onChanged?.()}
+                  onChanged={() => { workflowWriteRef.current += 1; onChanged?.(); }}
                   onClose={() => { setWorkflowOpen(false); setPreview(null); setConfirmed(false); }}
                 />
               )}

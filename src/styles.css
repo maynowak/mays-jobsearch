@@ -19511,3 +19511,5 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   .mocef-workflow { padding: 10px; }
   .mocef-workflow__head { flex-direction: column; }
 }
+
+.mocef-workflow__confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--amber); border-radius: var(--radius-sm); }

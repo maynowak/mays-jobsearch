@@ -1,7 +1,7 @@
-# MOCEF Application Workflow v1 — 2.11.0 Scope
+# MOCEF Application Workflow v1 — 2.12.0 Provisional Scope
 
-- **Status:** owner-approved architecture correction; implementation starts after 2.9.0.
-- **Product version:** 2.11.0 (not part of 2.9.0).
+- **Status:** architecture reconciliation and implementation candidate; 2.12.0 is provisional and depends on the 2.11.0 SEO release.
+- **Product version:** 2.12.0 PROVISIONAL (not part of 2.9.0/2.10.x).
 - **Purpose:** orchestrate existing application create/edit services instead of introducing a RIS batch API.
 
 ## 1. Owner decision
@@ -54,4 +54,16 @@ No UI click simulation is used. The workflow calls the same services as manual e
 
 ## 6. Compatibility and release
 
-2.9.0 stays session-only and keeps remote writes blocked. The workflow is built as an independent module and released as 2.11.0 after its own architecture, security and acceptance gates. The existing 2.9.0 schema remains draft-for-review until full contract conformance is demonstrated.
+2.9.0 stays session-only and keeps remote writes blocked. The workflow is built as an independent module and targeted as 2.12.0 PROVISIONAL after its own architecture, security and acceptance gates. It must not become a final release candidate before SEO 2.11.0 is released and integrated into Main. The existing 2.9.0 schema remains draft-for-review until full contract conformance is demonstrated.
+
+
+## 7. Implementation candidate — 01A
+
+- `src/lib/applications/workflow/engine.ts` implements a storage-neutral queue over the existing `ApplicationRepository`.
+- Queue operations are deterministic and single-writer; `expectedVersion` is rechecked before every mutation.
+- `REVIEW_STEP_BY_STEP` is integrated with the existing `NewApplicationForm` and `ApplicationEditForm`; saving remains explicit and the repository result is read back before advancing.
+- `CONFIRMED_SEQUENTIAL` uses the same repository operations without a new RIS batch API.
+- Session `runBatch` remains all-or-nothing and is not used as the RIS contract. RIS is sequential and non-atomic.
+- The engine marks uncertain writes as `WRITE_OUTCOME_UNKNOWN`; `findByJob` alone does not prove a successful create.
+- Workflow state is in memory only. Reload recovery is not claimed; no sensitive workflow data is written to localStorage/IndexedDB.
+- Known limitation: step-by-step form integration currently covers a single create or update operation. Other supported operations use the controlled workflow executor and are visibly marked.
