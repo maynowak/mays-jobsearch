@@ -59,6 +59,9 @@ describe("B01 public product pages", () => {
       const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");
       expect(html).not.toMatch(/lorem ipsum|TODO|FIXME|garantiert|100\s*%|anonyme Bewerbung|vollständig anonym|DSGVO-konform|DSGVO-Siegel|kostenlos|alle Jobs (finden|verfügbar|enthalten)|ChatGPT-Integration/i);
       expect(html).toContain("keine Erfolgsgarantie");
+      expect(html).toMatch(/maximal zehn|bis zu zehn/i);
+      expect(html).toMatch(/fünf besten (zusätzlich|erhalten zusätzlich)/i);
+      expect(html).not.toMatch(/Top 5|Top-5|lokal einblenden/i);
     }
   });
 

@@ -35,7 +35,7 @@ Compact, repo-specific guidance for OpenCode sessions. Only keep what changes be
 - CV upload: PDF processed in-browser with `pdfjs-dist`. PDF never uploaded. Text is normalized and hashed via `crypto.subtle` for browser-session profile lists only. There is no server-side CV profile cache; `POST /api/profile` runs the AI profile extraction on every request. The old `cv-profile:` Redis namespace is retired.
 - Job sources: modular registry `api/_lib/sources/`. Enabled via `JOB_SOURCE_*_ENABLED`. Default sources: Arbeitnow, Arbeitsagentur via Apify Actor `blackfalcondata~arbeitsagentur-jobs-feed`.
 - Apify cache: L1 Redis `job-source:<sourceId>:<query>|<location>` TTL 600s. L2 dataset reuse metadata with time-of-day window: peak 08:00-18:00 Europe/Berlin → reuse `APIFY_DATASET_REFRESH_PEAK_HOURS` default 6h, off-peak default 12h. Refresh only on dataset 404/410.
-- Matching pipeline: `/api/jobs` → keyword preselection → max 10 candidates → `/api/match` AI scores. Frontend shows top 5 initially, expands locally without re-request.
+- Matching pipeline: `/api/jobs` → keyword preselection → max 10 candidates → `/api/match` AI scores. Frontend shows all evaluated candidates paginated; the five best additionally carry why/prepare text; no second request.
 - Search parameters `Umkreis` / `Arbeitsmodell` / `Arbeitszeit` filtered server-side best-effort; `radiusKm` geocoded via Nominatim.
 
 ## Config & env

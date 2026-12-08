@@ -51,8 +51,8 @@ wählen** die Sidebar.
    besten erhalten zusätzlich Begründung und Vorbereitungsfrage. Für weitere
    Treffer ist kein zweiter Suchlauf nötig.
 
-Jede Trefferkarte zeigt einen Score, eine Begründung und eine
-Vorbereitungsfrage. Der Score ist eine KI-Einschätzung, keine Garantie.
+Jede Trefferkarte zeigt einen Score; die fünf besten zusätzlich eine
+Begründung und eine Vorbereitungsfrage. Der Score ist eine KI-Einschätzung, keine Garantie.
 Prüfe die Originalanzeige.
 
 ---

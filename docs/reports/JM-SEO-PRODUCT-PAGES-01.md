@@ -90,13 +90,28 @@ Fassung wurde als redaktionelle Grundlage verwendet.
 - Kein sichtbarer horizontaler Überlauf in den Screenshots.
 - Screenshots:
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-1440.png`
+  - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-1024.png`
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-768.png`
+  - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-430.png`
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-390.png`
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-320.png`
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/job-matching-1440.png`
+  - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/job-matching-1024.png`
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/job-matching-768.png`
+  - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/job-matching-430.png`
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/job-matching-390.png`
   - `docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/job-matching-320.png`
+
+Screenshot-Referenzen:
+
+![KI-Jobsuche 320](assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-320.png)
+![KI-Jobsuche 430](assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-430.png)
+![KI-Jobsuche 768](assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-768.png)
+![KI-Jobsuche 1024](assets/JM-SEO-PRODUCT-PAGES-01/ki-jobsuche-1024.png)
+![Job-Matching 320](assets/JM-SEO-PRODUCT-PAGES-01/job-matching-320.png)
+![Job-Matching 430](assets/JM-SEO-PRODUCT-PAGES-01/job-matching-430.png)
+![Job-Matching 768](assets/JM-SEO-PRODUCT-PAGES-01/job-matching-768.png)
+![Job-Matching 1024](assets/JM-SEO-PRODUCT-PAGES-01/job-matching-1024.png)
 
 ## 5. PRIVACY
 
@@ -135,7 +150,7 @@ Fassung wurde als redaktionelle Grundlage verwendet.
 | Content Developer | `ses_daaacd89affebm8xrrWn1UroHD` · DeepSeek V4.1 Flash | abgeschlossen |
 | Frontend/Test Reviewer | `ses_daaa61c3effeW6hUP8rTY5YQ91` · DeepSeek V4.1 Flash | abgeschlossen; Fixes eingearbeitet |
 | Privacy Reviewer | `ses_daaa61c44ffeU1EIpU1RZ4JVts` · DeepSeek V4.1 Flash | abgeschlossen; Fixes eingearbeitet |
-| Independent Reviewer | `ses_daa3fd497ffeKA21X0rqXDbVh2` · DeepSeek V4.1 Flash | läuft |
+| Independent Reviewer | `ses_daa3fd497ffeKA21X0rqXDbVh2` · DeepSeek V4.1 Flash | abgeschlossen; Fixes eingearbeitet |
 
 Native Subagent-Sessions; kein Managed Controller im Workspace. Keine
 erfundenen Sessions, keine Managed-Loop-Behauptung.
@@ -155,7 +170,7 @@ unkontrollierten Fallbacks.
 
 ## 10. TESTS
 
-- Fokussierte Tests: **90/90 PASS**
+- Fokussierte Tests: **92/92 PASS**
   - `tests/seo/*`
   - `src/productPages.test.ts`
   - `src/components/Footer.test.tsx`
@@ -199,30 +214,47 @@ eingearbeitet:
 
 ### Independent Review
 
-**ausstehend.** Öffentliche Freigabe erst nach Abschluss und Owner-Abnahme.
+**PASS WITH FIXES.** Findings B01-01–B01-11 geprüft und adressiert:
+
+- **B01-01/B01-02:** „Jeder bewertete Treffer“ und „Top-5-Anzeige/lokal
+  einblenden“ korrigiert: alle bewerteten Kandidaten mit Score, paginiert; die
+  fünf besten zusätzlich mit Begründung/Vorbereitungsfrage.
+- **B01-03:** Report-Index wird mit dem finalen Commit aktualisiert.
+- **B01-04:** Audit-Zahlen auf 92/final aktualisiert.
+- **B01-05:** Zwischenstand `59465110` ist SSH-signiert; Verifikation mit
+  `allowedSigners`/GitHub folgt beim finalen Push.
+- **B01-06:** Screenshots 320/390/430/768/1024/1440 vorhanden.
+- **B01-07:** README/User Guide/Architecture/AGENTS auf die tatsächliche
+  Ergebnisliste aktualisiert.
+- **B01-08:** positive Claim-Guards und Validator-Fehlerfälle (404/missing
+  canonical) ergänzt.
+- **B01-09:** statische Landing-Links getestet; Platzierung bleibt bewusst
+  unterhalb der SPA, ohne private Route.
+- **B01-10/B01-11:** Whitespace/Editorial bereinigt.
+
+Öffentliche Freigabe erst nach Owner-Visual-Abnahme.
 
 ## 12. GIT
 
 - Worktree: `worktrees/jobsearch-seo-product-pages-01`
 - Branch: `feature/jm-seo-product-pages-01`
 - Basis: `ffa51430`
-- Commits: nach Review-Fixes; signiert.
+- Checkpoint `59465110` ist SSH-signiert; finaler Review-/Index-Commit und Push folgen.
+- GitHub-Verifikation wird nach dem Push geprüft.
 - Kein Main-Merge, kein Production-Deployment, keine Versionsänderung.
 
 ## 13. OPEN
 
-1. Review-Findings einarbeiten.
-2. Vollständige Testsuite/Build final bestätigen.
-3. Signierte Commits und Push.
-4. Owner-Visual-Abnahme der beiden Seiten.
-5. B02–B04 erst nach separater Freigabe.
+1. Vollständige Testsuite final bestätigen.
+2. Signierten Review-/Index-Commit erstellen und Feature-Branch pushen.
+3. Owner-Visual-Abnahme der beiden Seiten.
+4. B02–B04 erst nach separater Freigabe.
 
 ## 14. NEXT
 
-1. Reviews abschließen und Findings beheben.
-2. Finale Tests/Build und Screenshots aktualisieren.
-3. Signiert committen und Feature-Branch pushen.
-4. Owner-Entscheidung über visuelle Abnahme und B02–B04.
+1. Finale Testsuite abschließen und Report-Index rebuilder.
+2. Signiert committen und Feature-Branch pushen.
+3. Owner-Entscheidung über visuelle Abnahme und B02–B04.
 
 ---
 

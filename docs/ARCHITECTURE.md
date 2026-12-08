@@ -331,14 +331,14 @@ Combined job pool
   → max 10 candidates (MATCH_EVAL_LIMIT = 10)
   → AI evaluation (0–100, why + prepare)
   → sorted matches
-  → frontend shows bewertete Kandidaten initially
-  → user expands locally to all evaluated matches
+  → frontend shows all evaluated candidates paginated
+  → the five best additionally carry why/prepare text
 ```
 
 - The initial candidate selection is **heuristic/keyword-based**; the AI performs the deeper evaluation on the selected candidates. It does **not** evaluate all found jobs.
 - The prompt passes only the compact candidate list (bounded input), requests at most the first 5 with full `why`/`prepare`, and caps output (`maxTokens: 2500`).
-- Meta returned by `/api/match`: `totalFound` (pool size), `evaluated` (actually scored), `displayedInitially` (5).
-- Expanding the list is purely local (`Results`); it never triggers a second `/api/match` request.
+- Meta returned by `/api/match`: `totalFound` (pool size), `evaluated` (actually scored), `displayedInitially` (legacy metadata; current UI paginates all evaluated candidates).
+- The results list is paginated locally (`Results`); it never triggers a second `/api/match` request.
 
 ### Why K=10 (match cost / latency design)
 

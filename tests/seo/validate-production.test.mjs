@@ -95,4 +95,30 @@ describe("validateProduction", () => {
       })
     ).rejects.toThrow(/private path/);
   });
+
+  it("rejects a missing public product page", async () => {
+    const base = mockFetch();
+    const fetchImpl = vi.fn(async (url) => {
+      if (String(url) === `${SITE_ORIGIN}/ki-jobsuche`) {
+        return { status: 404, text: async () => "" };
+      }
+      return base(url);
+    });
+    await expect(validateProduction({ sha, fetchImpl })).rejects.toThrow(
+      /public page \/ki-jobsuche returned HTTP 404/
+    );
+  });
+
+  it("rejects a public product page without its canonical URL", async () => {
+    const base = mockFetch();
+    const fetchImpl = vi.fn(async (url) => {
+      if (String(url) === `${SITE_ORIGIN}/job-matching`) {
+        return { status: 200, text: async () => "<html><head></head><body></body></html>" };
+      }
+      return base(url);
+    });
+    await expect(validateProduction({ sha, fetchImpl })).rejects.toThrow(
+      /public page \/job-matching is missing its canonical URL/
+    );
+  });
 });

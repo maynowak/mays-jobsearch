@@ -9472,8 +9472,16 @@ Ergebnis:
   auf sechs öffentliche URLs erweitert; private Routen bleiben ausgeschlossen
 - Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
   Sessions für Content/Frontend/Test/Privacy/Independent dokumentiert
-- Fokussiert 86/86 PASS; Build PASS; Desktop-/Mobile-Screenshots erstellt;
-  vollständige Serie und Reviews werden vor dem finalen Commit abgeschlossen
+- Fokussiert 92/92 PASS; Build PASS; Screenshots 320/390/430/768/1024/1440;
+  Privacy-, Frontend/Test- und Independent-Review PASS WITH FIXES;
+  vollständige Serie wird vor dem finalen Commit abgeschlossen
 - Kein Main-Merge, kein Production-Deployment, keine Live-IndexNow-Übermittlung,
   INDEXNOW_ENABLED unverändert, keine Versions-/RIS-/AWS-/Terraform-Änderung
+- Privacy: PR-01–PR-06 korrigiert (Pilotfreigabe, Ergebnislisten-Wording,
+  Apify-Nennung, 44px, historische Release-Notes, Claim-Guards)
+- Frontend/Test: B01-01–B01-08 adressiert (statische Landing-Links,
+  Validator-Route-Checks, Link-Allowlist, 44px, OG-Bild, Screenshots,
+  No-JS/ARIA/Heading-Tests)
+- Independent: B01-01–B01-11 adressiert (Ergebnislisten-Wording, Index,
+  Audit, Signaturhinweis, Screenshots, Doku-Konsistenz, Claim-/Validator-Tests)
 - Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-01.md
