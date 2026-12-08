@@ -119,3 +119,25 @@ describe("career knowledge context", () => {
     expect(validateCareerContext(c).join(" ")).toMatch(/unsafe URL/);
   });
 });
+
+describe("career knowledge review corrections", () => {
+  it("rejects recommendation sources that do not exist", () => {
+    const c = context();
+    c.recommendations[0] = { ...c.recommendations[0], sourceIds: ["missing"] };
+    expect(validateCareerContext(c).join(" ")).toMatch(/recommendation rec-1 references unknown source/);
+  });
+
+  it("rejects derived metrics without a valid source and method scope", () => {
+    const c = context();
+    c.derivedMetrics = [{ id: "metric-1", name: "Rate", value: 1, method: "test method", scope: "synthetic snapshot", asOf: "2026-12-08", sourceIds: ["missing"] }];
+    expect(validateCareerContext(c).join(" ")).toMatch(/invalid derived metric|unknown source/);
+  });
+
+  it("detects non-statement field changes during merge", () => {
+    const base = context();
+    const incoming = context();
+    incoming.facts[0] = { ...incoming.facts[0], sourceIds: ["src-research"] };
+    const result = mergeCareerContext(base, incoming);
+    expect(result.conflicts.some((conflict) => conflict.id === "fact-1")).toBe(true);
+  });
+});

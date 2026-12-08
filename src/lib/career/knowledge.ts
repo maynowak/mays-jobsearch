@@ -174,6 +174,7 @@ export function validateCareerContext(context: CareerContextV1): string[] {
       sourceIds.add(source.id);
       if (source.synthetic !== true && source.synthetic !== false) errors.push(`source ${source.id} synthetic flag required`);
       if (source.type === "cv" && !source.referenceId) errors.push(`cv source ${source.id} requires opaque referenceId`);
+      if (source.referenceId && !ID_RE.test(source.referenceId)) errors.push(`source ${source.id} referenceId is not opaque`);
       if (source.sensitivity === "secret") errors.push(`secret source is not allowed: ${source.id}`);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : "invalid source");
@@ -193,8 +194,24 @@ export function validateCareerContext(context: CareerContextV1): string[] {
       if (fact.evidenceStatus === "research_supported" && !context.researchReferences.some((ref) => fact.sourceIds.includes(ref.provenanceSourceId))) {
         errors.push(`research fact ${fact.id} has no research reference`);
       }
+      if (typeof fact.synthetic !== "boolean") errors.push(`fact ${fact.id} synthetic flag required`);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : "invalid fact");
+    }
+  }
+  for (const metric of context.derivedMetrics) {
+    try {
+      id(metric.id, "derived metric");
+      text(metric.name, 500);
+      text(metric.method, 1000);
+      text(metric.scope, 1000);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(metric.asOf)) errors.push(`derived metric ${metric.id} has invalid asOf`);
+      uniqueIds(metric.sourceIds, `derived metric ${metric.id}`);
+      for (const sourceId of metric.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`derived metric ${metric.id} references unknown source ${sourceId}`);
+      }
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : "invalid derived metric");
     }
   }
   for (const ref of context.researchReferences) {
@@ -203,6 +220,7 @@ export function validateCareerContext(context: CareerContextV1): string[] {
       text(ref.citation, 4000);
       if (!sourceIds.has(ref.provenanceSourceId)) errors.push(`reference ${ref.id} has unknown provenance source`);
       if (ref.url && !/^https?:\/\//i.test(ref.url)) errors.push(`reference ${ref.id} has unsafe URL`);
+      if (typeof ref.synthetic !== "boolean") errors.push(`reference ${ref.id} synthetic flag required`);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : "invalid research reference");
     }
@@ -217,6 +235,7 @@ export function validateCareerContext(context: CareerContextV1): string[] {
           errors.push(`finding ${finding.id} references unknown research reference ${refId}`);
         }
       }
+      if (typeof finding.synthetic !== "boolean") errors.push(`finding ${finding.id} synthetic flag required`);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : "invalid research finding");
     }
@@ -226,12 +245,19 @@ export function validateCareerContext(context: CareerContextV1): string[] {
       id(recommendation.id, "recommendation");
       text(recommendation.statement);
       uniqueIds(recommendation.sourceIds, `recommendation ${recommendation.id}`);
+      for (const sourceId of recommendation.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`recommendation ${recommendation.id} references unknown source ${sourceId}`);
+      }
+      if (typeof recommendation.synthetic !== "boolean") errors.push(`recommendation ${recommendation.id} synthetic flag required`);
       if (recommendation.status !== "proposed" && recommendation.status !== "accepted" && recommendation.status !== "rejected") {
         errors.push(`recommendation ${recommendation.id} has invalid status`);
       }
     } catch (error) {
       errors.push(error instanceof Error ? error.message : "invalid recommendation");
     }
+  }
+  if (context.kind === "context" && context.reviewStatus !== "accepted") {
+    errors.push("final context requires accepted reviewStatus");
   }
   return errors;
 }
@@ -276,9 +302,9 @@ function mergeEntities<T extends { id: string; statement?: string; citation?: st
       index.set(next.id, next);
       continue;
     }
-    const currentText = current.statement ?? current.citation ?? current.label ?? "";
-    const nextText = next.statement ?? next.citation ?? next.label ?? "";
-    if (currentText !== nextText) conflicts.push({ entity, id: next.id, reason: "same id with different content" });
+    if (JSON.stringify(current) !== JSON.stringify(next)) {
+      conflicts.push({ entity, id: next.id, reason: "same id with different content" });
+    }
   }
   return { values, conflicts };
 }
