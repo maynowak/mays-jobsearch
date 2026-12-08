@@ -113,7 +113,9 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     }
   });
 
-  it("offers 10/20/50/100/250/all page sizes", () => {
+  // Rendering 250 cards twice is heavy; the default 5s timeout is not
+  // deterministic on slower machines. Timeout only — assertions unchanged.
+  it("offers 10/20/50/100/250/all page sizes", { timeout: 15000 }, () => {
     const jobs = makeJobs(250);
     renderResults([], jobs);
     const size = within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite");
