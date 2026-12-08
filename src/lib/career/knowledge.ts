@@ -98,7 +98,7 @@ export interface CareerContextV1 {
 }
 
 export interface CareerContextMergeConflict {
-  entity: "source" | "fact" | "researchReference" | "researchFinding" | "recommendation";
+  entity: "source" | "fact" | "derivedMetric" | "researchReference" | "researchFinding" | "recommendation";
   id: string;
   reason: string;
 }
@@ -318,7 +318,7 @@ export function mergeCareerContext(base: CareerContextV1, incoming: CareerContex
   const refs = mergeEntities(base.researchReferences, incoming.researchReferences, "researchReference");
   const findings = mergeEntities(base.researchFindings, incoming.researchFindings, "researchFinding");
   const recommendations = mergeEntities(base.recommendations, incoming.recommendations, "recommendation");
-  const derived = mergeEntities(base.derivedMetrics, incoming.derivedMetrics, "fact");
+  const derived = mergeEntities(base.derivedMetrics, incoming.derivedMetrics, "derivedMetric");
   conflicts.push(
     ...sources.conflicts,
     ...facts.conflicts,

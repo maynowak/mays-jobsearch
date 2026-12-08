@@ -1,6 +1,6 @@
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-D — PERSONAL CAREER KNOWLEDGE CANDIDATE
 - Scope: versioned CareerContextV1, provenance/evidence validation, derived metrics, research references/findings, recommendations and review states.
-- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 14/14 tests; build PASS.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 16/16 tests; build PASS.
 - Limits: no UI/global integration; E/F/G consumers pending; no AI calls, no RIS access, no production data.
 
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE

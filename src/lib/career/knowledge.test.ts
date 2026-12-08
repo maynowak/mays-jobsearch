@@ -141,3 +141,23 @@ describe("career knowledge review corrections", () => {
     expect(result.conflicts.some((conflict) => conflict.id === "fact-1")).toBe(true);
   });
 });
+describe("D contract closure", () => {
+  it("retains a valid derived metric through merge", () => {
+    const base = context();
+    const incoming = context();
+    incoming.derivedMetrics = [{ id: "metric-positive", name: "Rate", value: 0.5, method: "count/total", scope: "snapshot", asOf: "2026-12-08", sourceIds: ["src-user"] }];
+    const result = mergeCareerContext(base, incoming);
+    expect(result.context.derivedMetrics).toHaveLength(1);
+    expect(result.context.derivedMetrics[0].id).toBe("metric-positive");
+  });
+
+  it("retains extensions through merge", () => {
+    const base = context();
+    const incoming = context();
+    base.extensions = { "mays.planning": { source: "base" } };
+    incoming.extensions = { "mays.research": { source: "incoming" } };
+    const result = mergeCareerContext(base, incoming);
+    expect(result.context.extensions).toHaveProperty("mays.planning");
+    expect(result.context.extensions).toHaveProperty("mays.research");
+  });
+});
