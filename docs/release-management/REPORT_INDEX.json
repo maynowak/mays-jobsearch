@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1182,
     "orphanedAssets": 870,
-    "bytes": 313596674
+    "bytes": 313596581
   },
   "reconciliation": {
     "auditlog": {
@@ -9633,8 +9633,8 @@
     },
     {
       "path": "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
-      "bytes": 12405,
-      "contentHash": "276cbe3a0fb9f09f",
+      "bytes": 12312,
+      "contentHash": "30c88ec33ac0b096",
       "title": "JM-SEO-PRODUCT-PAGES-01 — Orchestra B01",
       "category": "unclassified",
       "classification": "unclassified",
@@ -9649,7 +9649,9 @@
       ],
       "assetRefCount": 12,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md",

@@ -9484,4 +9484,5 @@ Ergebnis:
   No-JS/ARIA/Heading-Tests)
 - Independent: B01-01–B01-11 adressiert (Ergebnislisten-Wording, Index,
   Audit, Signaturhinweis, Screenshots, Doku-Konsistenz, Claim-/Validator-Tests)
+- Branch `feature/jm-seo-product-pages-01` gepusht; alle Commits GitHub-verified
 - Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-01.md

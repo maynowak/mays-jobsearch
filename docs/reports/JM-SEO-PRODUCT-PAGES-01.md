@@ -219,10 +219,10 @@ eingearbeitet:
 - **B01-01/B01-02:** „Jeder bewertete Treffer“ und „Top-5-Anzeige/lokal
   einblenden“ korrigiert: alle bewerteten Kandidaten mit Score, paginiert; die
   fünf besten zusätzlich mit Begründung/Vorbereitungsfrage.
-- **B01-03:** Report-Index wird mit dem finalen Commit aktualisiert.
+- **B01-03:** Report-Index ist mit dem finalen Commit aktualisiert.
 - **B01-04:** Audit-Zahlen auf 92/final aktualisiert.
-- **B01-05:** Zwischenstand `59465110` ist SSH-signiert; Verifikation mit
-  `allowedSigners`/GitHub folgt beim finalen Push.
+- **B01-05:** Alle Commits sind SSH-signiert; GitHub-Verifikation nach dem Push
+  ist PASS.
 - **B01-06:** Screenshots 320/390/430/768/1024/1440 vorhanden.
 - **B01-07:** README/User Guide/Architecture/AGENTS auf die tatsächliche
   Ergebnisliste aktualisiert.
@@ -240,20 +240,19 @@ eingearbeitet:
 - Branch: `feature/jm-seo-product-pages-01`
 - Basis: `ffa51430`
 - Signierte Commits: `59465110` (Implementierung), `99f0aa7f` (Claims/Evidence),
-  `457c4483` (Index); finaler Review-/Index-Commit folgt.
-- GitHub-Verifikation wird nach dem Push geprüft.
+  `457c4483` (Index), `2b67749d` (Acceptance), `c02e5906` (finaler Index).
+- Branch `origin/feature/jm-seo-product-pages-01` gepusht; alle Commits sind
+  GitHub-verified.
 - Kein Main-Merge, kein Production-Deployment, keine Versionsänderung.
 
 ## 13. OPEN
 
-1. Signierten Review-/Index-Commit erstellen und Feature-Branch pushen.
-2. Owner-Visual-Abnahme der beiden Seiten.
-3. B02–B04 erst nach separater Freigabe.
+1. Owner-Visual-Abnahme der beiden Seiten.
+2. B02–B04 erst nach separater Freigabe.
 
 ## 14. NEXT
 
-1. Signiert committen und Feature-Branch pushen.
-2. Owner-Entscheidung über visuelle Abnahme und B02–B04.
+1. Owner-Entscheidung über visuelle Abnahme und B02–B04.
 
 ---
 
