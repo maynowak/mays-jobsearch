@@ -19495,3 +19495,15 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 @media (prefers-reduced-motion: reduce) {
   .mocef-workspace *, .mocef-help-dialog * { transition: none !important; animation: none !important; }
 }
+
+.career-planning { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.career-planning__head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.career-planning__head h3 { margin: 0; }
+.career-planning__head span, .career-planning__counts { color: var(--muted); font-size: var(--text-sm); }
+.career-planning__counts { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.career-planning__list, .career-planning__warnings { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.career-planning__item { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.career-planning__item.is-high { border-color: var(--red); }
+.career-planning__kind, .career-planning__overdue { color: var(--amber-strong); font-size: var(--text-xs); }
+.career-planning__warnings { color: var(--amber-strong); font-size: var(--text-xs); }
+@media (max-width: 640px) { .career-planning { padding: 12px; } }
