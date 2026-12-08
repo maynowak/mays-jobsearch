@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1847,
-    "topLevelReports": 674,
+    "reportFilesTotal": 1850,
+    "topLevelReports": 677,
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307101142
+    "bytes": 307118260
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 300,
+      "entries": 304,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-07",
-      "reportRefs": 340,
+      "reportRefs": 341,
       "prs": [
         1,
         2,
@@ -81,7 +81,8 @@
         109,
         111,
         112,
-        113
+        113,
+        116
       ]
     },
     "missingReports": [
@@ -230,6 +231,7 @@
       "docs/reports/JM-RIS-CV-PROFILE-VISIBILITY-AND-MAY-HELP-01-REPORT.md",
       "docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01-CROSS-REPO-REPORT.md",
       "docs/reports/JM-SEARCH-RESULTS-MOBILE-UX-04.md",
+      "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION.md",
       "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
       "docs/reports/JM-UX-NAV-HELP-01-INTEGRATION-REVIEW.md",
       "docs/reports/JM-UX-NAV-HELP-01-REPORT.md",
@@ -335,6 +337,7 @@
       "docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-07-2.11.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/RESPONSIVE-00-EXECUTION_LOG.md",
       "docs/reports/RESPONSIVE-01-EXECUTION_LOG.md",
@@ -432,10 +435,10 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 336,
+    "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 758,
+      "tokens": 760,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -529,6 +532,7 @@
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
@@ -588,7 +592,7 @@
     ]
   },
   "linkCheck": {
-    "files": 795,
+    "files": 799,
     "links": 363,
     "localLinks": 236,
     "broken": [
@@ -7102,14 +7106,14 @@
     {
       "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "bytes": 8217,
-      "contentHash": "87ef2c3417d37ea1",
+      "contentHash": "11e4027ea9db5552",
       "title": "JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — Implementation & Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** MINOR candidate implemented; Draft PR pending; no main merge, tag or deployment.",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "a0a9814 2026-12-07",
+      "lastCommit": "466f97f 2026-12-07",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -9558,6 +9562,47 @@
       "auditlogEntries": [
         "2026-11-25 · JM-SECURITY-CODEQL-REMEDIATION-01"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
+      "bytes": 8575,
+      "contentHash": "0aa99d5dc2d5a4ce",
+      "title": "JM-SEO-MULTI-ENGINE-INDEXING-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `MULTI-ENGINE SEO 2.11.0 — RELEASE CANDIDATE, OWNER APPROVAL PENDING`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "466f97f 2026-12-07",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION.md",
+      "bytes": 4967,
+      "contentHash": "cd6c2553fb29ab68",
+      "title": "JM-SEO-MULTI-ENGINE-INDEXING-03 — Release Coordination",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `BLOCKED — MOCEF HOTFIX #113 NOT RELEASED / OWNER APPROVALS PENDING`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "73c19ac 2026-12-07",
+      "prs": [
+        116,
+        113
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
@@ -12659,16 +12704,37 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-07-2.11.0-RELEASE-CANDIDATE.md",
+      "bytes": 3576,
+      "contentHash": "6901f2ca75610e07",
+      "title": "REL-2026-12-07-2.11.0 — Multi-Engine SEO (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER APPROVAL PENDING — RELEASE CANDIDATE`",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": "a973b63 2026-12-07",
+      "prs": [
+        113,
+        116
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "bytes": 2376,
-      "contentHash": "7ec73732f78ca5a5",
+      "contentHash": "0b2e3d3bc4fe3d45",
       "title": "REL-2026-12-07-2.9.0 — MOCEF Exchange Intelligence MINOR Candidate",
       "category": "release",
       "classification": "auto",
       "status": "** MINOR release candidate — Draft PR pending; no main merge, tag or deployment.",
       "firstDate": "2026-12-07",
       "era": "auditlog-era",
-      "lastCommit": "a0a9814 2026-12-07",
+      "lastCommit": "466f97f 2026-12-07",
       "prs": [
         111
       ],

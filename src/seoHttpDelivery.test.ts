@@ -142,6 +142,22 @@ describe("technical SEO files", () => {
     expect(response.headers.get("content-type")).toContain("text/plain");
     expect(body).toContain(`Sitemap: ${HOME_URL}sitemap.xml`);
     expect(body).toContain("Disallow: /api/");
+    // Google guidance: noindex pages must remain crawlable so the directive
+    // can be seen. Private routes are protected by X-Robots-Tag, not robots.txt.
+    for (const route of [
+      "/profil",
+      "/search",
+      "/cv-builder/workspace",
+      "/auth/",
+      "/anmelden",
+      "/registrieren",
+      "/email-bestaetigen",
+      "/landingspage2",
+      "/app.html",
+      "/dev/",
+    ]) {
+      expect(body).not.toContain(`Disallow: ${route}`);
+    }
   });
 
   it("serves a sitemap with landing and public legal pages, without private routes", async () => {

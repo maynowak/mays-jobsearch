@@ -352,6 +352,30 @@
       "tag": null,
       "githubRelease": null,
       "releaseApproval": "pending"
+    },
+    {
+      "releaseId": "rel-2026-12-07-2.11.0",
+      "title": "May’s Job Matcher 2.11.0 Multi-Engine SEO",
+      "date": "2026-12-07",
+      "baseVersion": "2.10.1",
+      "version": "2.11.0",
+      "impact": "MINOR",
+      "sourceCommit": "a93e7952704c5b8d6a5282dc3f274ee4d0880de1",
+      "prs": [
+        {
+          "pr": 116,
+          "impact": "MINOR",
+          "note": "Multi-Engine SEO preparation; owner release approval pending."
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-07-2.11.0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-04 — 2.11.0 RELEASE CANDIDATE"
+      },
+      "releaseApproval": "pending",
+      "tag": null,
+      "githubRelease": null
     }
   ]
 }

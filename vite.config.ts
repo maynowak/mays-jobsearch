@@ -2,9 +2,22 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { buildInfo } from "./buildInfo.ts";
+import { injectBingVerification } from "./src/lib/bingVerification";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: "bing-site-verification",
+      transformIndexHtml(html: string, ctx: { path: string }) {
+        return injectBingVerification(
+          html,
+          process.env.VITE_BING_SITE_VERIFICATION,
+          ctx.path
+        );
+      },
+    },
+  ],
   define: buildInfo(),
   oxc: { define: buildInfo() },
   server: {
