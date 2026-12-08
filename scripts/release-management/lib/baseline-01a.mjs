@@ -99,8 +99,6 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by REL-2026-12-07-2-10-1 (MOCEF checkbox hotfix PATCH candidate); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md":
     "Added by JM-CAREER-INTELLIGENCE-02-D (career intelligence implementation candidate); registered at creation.",
-  "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md":
-    "Added by JM-CAREER-INTELLIGENCE-02-E (career context MD exchange); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md":
     "Added by JM-CAREER-INTELLIGENCE-02-F (scientific research intelligence); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md":

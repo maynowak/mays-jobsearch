@@ -112,6 +112,16 @@ function references(value: unknown, label: string): string[] {
   return [...seen];
 }
 
+function validUrl(value: unknown): boolean {
+  if (typeof value !== "string" || value.length > 2048 || /[\s\x00-\x1f\x7f]/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 function bytes(value: string): number {
   return new TextEncoder().encode(value).length;
 }
@@ -126,6 +136,11 @@ function depth(value: unknown, level = 0): number {
 function count(contract: ResearchContractV1): number {
   return contract.references.length + contract.studyResults.length +
     contract.interpretations.length + contract.recommendations.length;
+}
+
+function allCollections(contract: ResearchContractV1): boolean {
+  return Array.isArray(contract.references) && Array.isArray(contract.studyResults) &&
+    Array.isArray(contract.interpretations) && Array.isArray(contract.recommendations);
 }
 
 function shapeIssues(contract: ResearchContractV1): ResearchIssue[] {
@@ -143,7 +158,7 @@ function shapeIssues(contract: ResearchContractV1): ResearchIssue[] {
   ] as Array<[string, unknown]>) {
     if (!Array.isArray(value)) issues.push({ code: "structure", message: `${name} muss ein Array sein.` });
   }
-  if (Array.isArray(contract.references) && count(contract) > RESEARCH_MAX_ITEMS) {
+  if (allCollections(contract) && count(contract) > RESEARCH_MAX_ITEMS) {
     issues.push({ code: "size", message: `Zu viele Einträge (> ${RESEARCH_MAX_ITEMS}).` });
   }
   if (depth(contract) > RESEARCH_MAX_DEPTH) issues.push({ code: "depth", message: `Verschachtelung zu tief (> ${RESEARCH_MAX_DEPTH}).` });
@@ -168,6 +183,9 @@ export function createResearchContract(input: { title: string; asOf?: string }):
 
 export function validateResearchContract(contract: ResearchContractV1): string[] {
   const errors: string[] = [];
+  if (!allCollections(contract)) {
+    return ["invalid collections: references, studyResults, interpretations and recommendations must be arrays"];
+  }
   try {
     if (contract.format !== RESEARCH_FORMAT) errors.push("invalid format");
     if (contract.schemaVersion !== RESEARCH_SCHEMA_VERSION) errors.push("unsupported schemaVersion");
@@ -188,6 +206,8 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
       text(reference.title, 1000);
       if (!Array.isArray(reference.authors) || reference.authors.some((author) => typeof author !== "string")) {
         errors.push(`reference ${reference.id} authors must be strings`);
+      } else if (reference.authors.length > 50 || reference.authors.some((author) => author.length > 200)) {
+        errors.push(`reference ${reference.id} authors exceed limits`);
       }
       if (!PUBLICATION_TYPES.includes(reference.publicationType)) errors.push(`reference ${reference.id} invalid publicationType`);
       if (!SOURCE_STATUSES.includes(reference.sourceStatus)) errors.push(`reference ${reference.id} invalid sourceStatus`);
@@ -195,10 +215,13 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
       text(reference.limitations, 4000);
       id(reference.provenanceSourceId, "provenance source");
       if (typeof reference.synthetic !== "boolean") errors.push(`reference ${reference.id} synthetic flag required`);
+      if ((reference.sourceStatus === "synthetic") !== reference.synthetic) {
+        errors.push(`reference ${reference.id} synthetic flag and sourceStatus disagree`);
+      }
       if (reference.doi !== undefined && (typeof reference.doi !== "string" || !DOI_RE.test(reference.doi))) {
         errors.push(`reference ${reference.id} invalid DOI`);
       }
-      if (reference.url !== undefined && (typeof reference.url !== "string" || !/^https?:\/\//i.test(reference.url))) {
+      if (reference.url !== undefined && !validUrl(reference.url)) {
         errors.push(`reference ${reference.id} unsafe URL`);
       }
       if (reference.year !== undefined) {
@@ -283,7 +306,9 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
 }
 
 function assertValid(contract: ResearchContractV1): void {
-  const issues = [...shapeIssues(contract), ...validateResearchContract(contract).map((message) => ({ code: "validation", message }))];
+  const shape = shapeIssues(contract);
+  if (shape.length > 0) throw new ResearchImportError("Research-Vertrag ungültig.", shape);
+  const issues = validateResearchContract(contract).map((message) => ({ code: "validation", message }));
   if (issues.length > 0) throw new ResearchImportError("Research-Vertrag ungültig.", issues);
 }
 
@@ -303,6 +328,15 @@ export function parseResearchContractJson(input: string): ResearchContractV1 {
   const candidate = parsed as ResearchContractV1;
   const issues = shapeIssues(candidate);
   if (issues.length > 0) throw new ResearchImportError("Research-Vertrag abgelehnt.", issues);
+  // Untrusted import is always a draft pending explicit user review. A source
+  // can declare its own evidence status, but it cannot self-approve the contract.
+  candidate.kind = "research-draft";
+  candidate.reviewStatus = "pending_user_review";
+  candidate.recommendations = candidate.recommendations.map((recommendation) => ({
+    ...recommendation,
+    status: "proposed",
+  }));
+  delete candidate.extensions;
   assertValid(candidate);
   return candidate;
 }

@@ -83,7 +83,7 @@ describe("F02 source references", () => {
 describe("F03 missing source data", () => {
   it("allows unknown values without inventing them", () => {
     const value = contract();
-    value.references[0] = { ...value.references[0], doi: undefined, url: undefined, year: undefined, sourceStatus: "unknown" };
+    value.references[0] = { ...value.references[0], doi: undefined, url: undefined, year: undefined, sourceStatus: "unknown", synthetic: false };
     expect(validateResearchContract(value)).toEqual([]);
     expect(value.references[0].year).toBeUndefined();
   });
@@ -95,6 +95,22 @@ describe("F04 invalid references", () => {
     value.references[0] = { ...value.references[0], doi: "not-a-doi", url: "javascript:alert(1)" };
     value.studyResults[0] = { ...value.studyResults[0], referenceIds: ["missing"] };
     expect(validateResearchContract(value).join(" ")).toMatch(/invalid DOI|unsafe URL|unknown reference/);
+  });
+
+  it("rejects prefix-only URLs and mismatched synthetic status", () => {
+    const value = contract();
+    value.references[0] = { ...value.references[0], url: "https://", synthetic: false };
+    const text = validateResearchContract(value).join(" ");
+    expect(text).toMatch(/unsafe URL/);
+    expect(text).toMatch(/synthetic flag and sourceStatus disagree/);
+  });
+
+  it("rejects missing collections without a raw TypeError", () => {
+    expect(() => parseResearchContractJson(JSON.stringify({
+      format: "mays.research",
+      schemaVersion: 1,
+      references: [],
+    }))).toThrow(ResearchImportError);
   });
 });
 
@@ -146,6 +162,17 @@ describe("F10 no automatic approval", () => {
     value.kind = "research";
     value.reviewStatus = "accepted";
     expect(validateResearchContract(value).join(" ")).toMatch(/proposed recommendations/);
+  });
+
+  it("normalizes an untrusted self-approved import to a draft", () => {
+    const value = contract();
+    value.kind = "research";
+    value.reviewStatus = "accepted";
+    value.recommendations[0] = { ...value.recommendations[0], status: "accepted" };
+    const parsed = parseResearchContractJson(JSON.stringify(value));
+    expect(parsed.kind).toBe("research-draft");
+    expect(parsed.reviewStatus).toBe("pending_user_review");
+    expect(parsed.recommendations[0].status).toBe("proposed");
   });
 });
 
