@@ -9641,7 +9641,7 @@
       "status": "** `ORCHESTRA B01 — PUBLIC PRODUCT PAGES READY FOR VISUAL ACCEPTANCE`",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": "2b67749 2026-12-08",
+      "lastCommit": "99d73a0 2026-12-08",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -9649,9 +9649,7 @@
       ],
       "assetRefCount": 12,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md",
