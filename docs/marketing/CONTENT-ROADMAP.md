@@ -14,7 +14,7 @@
 - **Keine Massen-Landingpages.** Fünf Pilotseiten, danach evaluieren.
 - **Keine Erfolgsgarantien.** Keine „100 % ATS“, „garantiert passende Jobs“ oder „mehr Einladungen“-Versprechen.
 - **Keine privaten Daten.** Keine echten CVs, Bewerbungen, Kontaktdaten oder privaten URLs in Marketinginhalten.
-- **Indexierung nur öffentlicher Seiten.** Private App-Routen bleiben `noindex` und auth-geschützt.
+- **Indexierung nur öffentlicher Seiten.** App-Routen bleiben `noindex`; `/search` und der CV-Workspace sind öffentlich/session-basiert, dauerhafte Profil-/Bewerbungsdaten erfordern Login.
 - **Bestehende Startseite bleibt Marken-/Überblicksseite.** Die neuen Seiten sind intent-spezifische Vertiefungen, keine Ersatz-Homepage.
 - **Deutsch zuerst.** Englische Versionen erst nach deutscher Abnahme und nur mit konsistenten Claims.
 
@@ -56,7 +56,7 @@
 | **Interne Verlinkung** | `/ki-jobsuche`, `/ats-analyse`, `/lebenslauf-analyse`, `/bewerbungsverwaltung` |
 | **Datenschutzanforderungen** | Keine Garantie; AI-Einsatz und Datenfluss erklären; keine „anonyme“ Aussage; CV-/Profilübermittlung nur mit Consent |
 | **Umsetzungsaufwand** | Mittel |
-| **Priorität** | **P0/P1** |
+| **Priorität** | **P1** |
 
 ### 2.3 `/bewerbungsverwaltung`
 
@@ -67,12 +67,12 @@
 | **Primäres Keyword** | Bewerbungen verwalten |
 | **Ergänzende Keywords** | Bewerbungsmanager, Bewerbungstracker, Bewerbungen organisieren, Anschreiben mit KI |
 | **Seitentitel** | Bewerbungen verwalten: Status, Fristen und Unterlagen \| May’s Job Matcher |
-| **Meta-Description** | Organisiere Bewerbungen mit Statusverlauf, Wiedervorlagen und Anschreiben an einem Ort. Session- oder Konto-Speicherung – transparent und einwilligungsbasiert. |
-| **Inhaltsstruktur** | H1 Bewerbungen verwalten; Das Problem verstreuter Unterlagen; Übersicht/Status/Verlauf; Wiedervorlagen; Anschreiben; Session vs. Konto; Export/Löschung; Datenschutz; FAQ; CTA |
-| **Belegte Funktion** | Authentifiziert; Bewerbungsentwürfe, Übersicht, Filter, Statusverlauf, Wiedervorlagen, eigene/KI-Anschreiben, Export/Löschung; Session-Standard oder RIS-Konto (Limited Pilot) |
-| **Call-to-Action** | **„Bewerbungen organisieren“** → `/profil` (Login für Konto-Speicherung); Hinweis auf Session-/Konto-Modus |
+| **Meta-Description** | Organisiere Bewerbungen mit Statusverlauf, Wiedervorlagen und Anschreiben an einem Ort. Session- oder Konto-Speicherung im freigegebenen Limited Pilot – transparent und einwilligungsbasiert. |
+| **Inhaltsstruktur** | H1 Bewerbungen verwalten; Das Problem verstreuter Unterlagen; Übersicht/Status/Verlauf; Wiedervorlagen; Anschreiben; nach Login Session vs. Konto; Export; Löschmarker statt physischer Löschung; Datenschutz; FAQ; CTA |
+| **Belegte Funktion** | Login erforderlich; Bewerbungsentwürfe, Übersicht, Filter, Statusverlauf, Wiedervorlagen, eigene/KI-Anschreiben, Export; Löschung setzt Löschmarker, keine sofortige physische Löschung; nach Login Session- oder RIS-Konto-Speicherung (Limited Pilot) |
+| **Call-to-Action** | **„Bewerbungen organisieren“** → `/profil` (Login erforderlich; danach Session- oder Konto-Speicherung) |
 | **Interne Verlinkung** | `/job-matching`, `/lebenslauf-analyse`, `/datenschutzprinzipien` |
-| **Datenschutzanforderungen** | Keine echten Bewerbungsdaten; separate Anwendungseinwilligung; keine „automatische Bewerbung“; keine Garantie auf Einladungen |
+| **Datenschutzanforderungen** | Keine echten Bewerbungsdaten; separate Anwendungseinwilligung; keine „automatische Bewerbung“; keine Garantie auf Einladungen. KI-Anschreiben ist eine separate explizite AI-Aktion; Output ist Vorschlag; Datenschutz-/AI-Provider-Hinweis verlinken. Löschung nur als Löschmarker erklären. |
 | **Umsetzungsaufwand** | Mittel |
 | **Priorität** | **P0** |
 
@@ -86,13 +86,13 @@
 | **Ergänzende Keywords** | Lebenslauf erstellen, CV Builder; allgemeine „Lebenslauf mit KI optimieren“ erst nach belegter UI-Funktion |
 | **Seitentitel** | Lebenslauf analysieren und strukturiert bearbeiten \| May’s Job Matcher |
 | **Meta-Description** | Importiere deinen Lebenslauf, prüfe erkannte Angaben und bearbeite ihn in einem strukturierten Editor – mit lokaler PDF-Textextraktion und optionaler KI-Unterstützung. |
-| **Inhaltsstruktur** | H1 Lebenslauf analysieren; lokaler PDF-Import; Prüfliste statt automatischer Übernahme; strukturierter Editor; Templates; Export; KI-Verbesserung als Vorschlag; Speicherung/Consent; Grenzen; FAQ; CTA |
+| **Inhaltsstruktur** | H1 Lebenslauf analysieren; lokaler PDF-Import; Prüfliste statt automatischer Übernahme; strukturierter Editor; Templates; Export; ATS-bezogene Formulierungsvorschläge nur auf separater ATS-Seite; Speicherung/Consent; Grenzen; FAQ; CTA |
 | **Belegte Funktion** | PDF-Textextraktion im Browser, Importprüfung, acht Abschnitte, drei Templates, PDF-Export, optionale KI-Profil-Extraktion, optionale dauerhafte Speicherung im Limited Pilot. Allgemeine CV-Verbesserung ist **nicht** als erreichbare UI-Funktion belegt; ATS-bezogene Vorschläge gehören zu `/ats-analyse`. |
 | **Call-to-Action** | **„Lebenslauf bearbeiten“** → `/cv-builder/workspace`; sekundär „ATS-Check verstehen“ → `/ats-analyse` |
 | **Interne Verlinkung** | `/ats-analyse`, `/bewerbungsverwaltung`, `/job-matching` |
-| **Datenschutzanforderungen** | PDF wird im Browser gelesen; extrahierter Text kann für KI-Funktionen mit Einwilligung übermittelt werden; keine „PDF bleibt immer lokal“-Pauschale; dauerhafte Speicherung optional |
+| **Datenschutzanforderungen** | PDF-Datei wird im Browser gelesen; extrahierter Text wird für die gewählte CV-/Profilanalyse verarbeitet; KI-Formulierungen sind separate explizite Aktionen. Keine „PDF/alle Daten bleiben lokal“-Pauschale. CV-Einwilligung mit explizitem Art.-9-Hinweis/Checkbox; sensible Kategorien vermeiden; dauerhafte Speicherung nur im freigegebenen Limited Pilot. |
 | **Umsetzungsaufwand** | Mittel |
-| **Priorität** | **P0/P1** |
+| **Priorität** | **P1** |
 
 ### 2.5 `/ats-analyse`
 
@@ -110,7 +110,7 @@
 | **Interne Verlinkung** | `/lebenslauf-analyse`, `/job-matching`, `/bewerbungsverwaltung` |
 | **Datenschutzanforderungen** | Keine ATS-Zertifizierung oder Ranking-Garantie; keine „100 % ATS“-Aussage; AI-Consent separat; keine echten Bewerbungsdaten |
 | **Umsetzungsaufwand** | Mittel |
-| **Priorität** | **P0/P1** |
+| **Priorität** | **P1** |
 
 ---
 
@@ -128,7 +128,7 @@ Die Startseite bleibt die Marken- und Überblicksseite. Die Pilotseiten müssen 
 
 | URL-Vorschlag | Thema | Entscheidung | Begründung |
 |---|---|---|---|
-| `/mocef` | KI-Interoperabilität | später | Manueller Markdown-Austausch; Remote-Writes in 2.9.0 blockiert; kein direkter ChatGPT-Connector |
+| `/mocef` | KI-Interoperabilität | später | Manueller Markdown-Austausch; Remote-Writes in der aktuellen Version weiterhin blockiert (seit 2.9.0); Kontakt/Notizen/Anschreiben/CV standardmäßig ausgeschlossen, nur opt-in; kein direkter ChatGPT-Connector |
 | `/funktionen` | Produktübersicht | später | Sinnvoller Hub, aber intent-schwach; erst nach den fünf Intent-Seiten |
 | `/lebenslauf-vorlagen` | Templates/Beispiele | später | Hohe Konkurrenz, Thin-Content-Risiko; echte Templates und redaktioneller Mehrwert nötig |
 | `/ratgeber` | allgemeine Bewerbungsthemen | später | Breites Content-Portal; nicht ohne Redaktion und eindeutige Produktbrücke |

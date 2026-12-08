@@ -28,14 +28,17 @@ B ist der erste sichtbare Hebel. C, D und E bauen auf den Produktseiten und ihre
 
 ## 2. Phasenübersicht
 
-| Phase | Ziel | Abhängigkeiten | Priorität | Rollen | Acceptance Criteria | Relativer Aufwand | Erwarteter Produktnutzen |
-|---|---|---|---|---|---|---|---|
-| **B — Öffentliche Produktseiten** | Fünf intent-spezifische Seiten zu KI-Jobsuche, Job-Matching, Bewerbungsverwaltung, CV-Analyse, ATS-Analyse | A-Strategie, Claim-/Privacy-Freigabe | **P0** | Product Analyst, SEO Analyst, Content, Privacy Reviewer, Design, Frontend, QA | 5 Seiten öffentlich/kanonisch/indexierbar; je Seite Problem, belegte Funktion, Grenze, CTA, interne Links; private Routen unverändert noindex; keine unbelegten Claims | **M** | Qualifizierte organische Einstiege in bestehende Funktionen; bessere Erklärbarkeit der Produktkombination |
-| **C — Berufs-/Regionalinhalte** | Rollen- und regionsbezogene Inhalte erst nach belegter Stellenabdeckung und redaktioneller Tiefe | B, Keyword-/Datenprüfung, Content-Redaktion | **P1/P2** | SEO, Content, Product/Data, Privacy, QA | Echte Inhalte je Rolle/Region; keine Thin-/Duplicate-Seiten; klare Produktbrücke; Sitemap-Kontrolle | **L** | Long-Tail-Reichweite; nur bei echter Daten-/Content-Tiefe |
-| **D — ATS/CV/MOCEF-Vertiefung** | Fachliche Tiefe zu ATS, CV-Workflow und externer KI-Zusammenarbeit | B, Product/Privacy-Freigabe | **P1** | Product, ATS/CV-Fachrolle, Privacy, Content, QA | ATS-Seite ohne Parser-/Ranking-Garantie; CV-Seite mit lokaler PDF-Wahrheit; MOCEF nur mit blockierten Remote-Writes und manueller Prüfung | **M** | Höhere Qualifikation der Besucher; Vertrauen; weniger Fehlerwartungen |
-| **E — KI-Suchmaschinen-Sichtbarkeit** | Klare Entitäten, zitierfähige Antworten, strukturierte FAQ und Beobachtung von AI-Referrals | B–D, Content-Freigabe | **P1** | SEO, AI/Content, Privacy, QA | Keine erfundenen Zitate; klare Quellen; keine private Daten; AI-Referral-Messung nur soweit verfügbar | **M** | Zusätzliche Auffindbarkeit in KI-Suche; kein Ranking-/Traffic-Versprechen |
-| **F — Marketing Analytics** | Baseline und Vorher-/Nachher-Messung ohne neue Tracking-Infrastruktur | A-Baseline, GSC-/Bing-Zugriff des Owners | **P0/P1** | Analytics, SEO, Privacy, Commander | Baseline dokumentiert; Queries/Indexierung/CTA-Signale vergleichbar; UNKNOWN klar markiert; keine PII | **S/M** | Entscheidungsgrundlage; keine blinden Content-Investitionen |
-| **G — Integration/Release** | Seiten, Links, Sitemap, Canonical, QA und Release zusammenführen | B–F, Freigaben | **P0** | Commander, QA, Release, Frontend, SEO, Privacy | Build/SEO/Privacy/Claim-Gates PASS; keine private Indexierung; Sitemap/Canonical korrekt; Release-Freigabe | **M** | Kontrollierte, messbare Veröffentlichung ohne Regression |
+| Phase | Ziel | Abhängigkeiten | Priorität | Rollen | Scope (in/out) | Acceptance Criteria | Relativer Aufwand | Erwarteter Produktnutzen |
+|---|---|---|---|---|---|---|---|---|
+| **B — Öffentliche Produktseiten** | Fünf intent-spezifische Seiten zu KI-Jobsuche, Job-Matching, Bewerbungsverwaltung, CV-Analyse, ATS-Analyse | A-Strategie, Claim-/Privacy-Freigabe | **P0** | Product Analyst, SEO Analyst, Content, Privacy Reviewer, Design, Frontend, QA | In: fünf Seiten, Metadaten, interne Links; Out: Produktcode, private Indexierung, Tracking | 5 Seiten öffentlich/kanonisch/indexierbar; je Seite Problem, belegte Funktion, Grenze, CTA, interne Links; private Routen unverändert noindex; keine unbelegten Claims | **M** | Qualifizierte organische Einstiege in bestehende Funktionen; bessere Erklärbarkeit der Produktkombination |
+| **C — Berufs-/Regionalinhalte** | Rollen- und regionsbezogene Inhalte erst nach belegter Stellenabdeckung und redaktioneller Tiefe | B, Keyword-/Datenprüfung, Content-Redaktion | **P1/P2** | SEO, Content, Product/Data, Privacy, QA | In: belegte Rollen-/Regionsseiten; Out: Thin Content, unbelegte Städte/Rollen | Echte Inhalte je Rolle/Region; keine Thin-/Duplicate-Seiten; klare Produktbrücke; Sitemap-Kontrolle | **L** | Long-Tail-Reichweite; nur bei echter Daten-/Content-Tiefe |
+| **D — ATS/CV/MOCEF-Vertiefung** | Fachliche Tiefe zu ATS, CV-Workflow und externer KI-Zusammenarbeit | B, Product/Privacy-Freigabe | **P1** | Product, ATS/CV-Fachrolle, Privacy, Content, QA | In: ATS/CV/MOCEF-Erklärungen; Out: neue Produktfunktionen, Parser-/Ranking-Garantien | ATS-Seite ohne Parser-/Ranking-Garantie; CV-Seite mit lokaler PDF-Wahrheit; MOCEF nur mit in der aktuellen Version blockierten Remote-Writes und manueller Prüfung | **M** | Höhere Qualifikation der Besucher; Vertrauen; weniger Fehlerwartungen |
+| **E — KI-Suchmaschinen-Sichtbarkeit** | Klare Entitäten, zitierfähige Antworten, strukturierte FAQ und Beobachtung von AI-Referrals | B–D, Content-Freigabe | **P1** | SEO, AI/Content, Privacy, QA | In: Entitäten/FAQ/AI-Referral-Beobachtung; Out: Ranking-/Traffic-Garantien, erfundene Zitate | Keine erfundenen Zitate; klare Quellen; keine private Daten; AI-Referral-Messung nur soweit verfügbar | **M** | Zusätzliche Auffindbarkeit in KI-Suche; kein Ranking-/Traffic-Versprechen |
+| **F — Marketing Analytics** | Baseline und Vorher-/Nachher-Messung ohne neue Tracking-Infrastruktur | A-Baseline, GSC-/Bing-Zugriff des Owners | **P0/P1** | Analytics, SEO, Privacy, Commander | In: Baseline/Messplan; Out: neue Tracker, PII, Umsatzbehauptungen | Baseline dokumentiert; Queries/Indexierung/CTA-Signale vergleichbar; UNKNOWN klar markiert; keine PII | **S/M** | Entscheidungsgrundlage; keine blinden Content-Investitionen |
+| **G — Integration/Release** | Seiten, Links, Sitemap, Canonical, QA und Release zusammenführen | B–F, Freigaben | **P0** | Commander, QA, Release, Frontend, SEO, Privacy | In: Integration/QA/Release; Out: Merge/Deploy ohne Freigabe, Versionsänderung | Build/SEO/Privacy/Claim-Gates PASS; keine private Indexierung; Sitemap/Canonical korrekt; Release-Freigabe | **M** | Kontrollierte, messbare Veröffentlichung ohne Regression |
+
+**Aufwand:** S = klein, M = mittel, L = groß (relativ; keine Zeit- oder Kostenschätzung). **Scope** trennt bewusst In- und Out-of-Scope je Phase.
+
 
 ---
 
@@ -88,7 +91,7 @@ Startkandidaten nach Datenlage: Softwareentwicklung, Cloud/DevOps, IT-Support/Ad
 
 - **ATS:** job-spezifischer Anforderungsabgleich, getrennte Rollen-/Anforderungsabdeckung, „Nicht ausreichend bewertbar“, keine Parser-/Ranking-Garantie.
 - **CV:** lokaler PDF-Import, Prüfliste, strukturierter Editor, drei Templates, PDF-Export; keine allgemeine „CV-Verbesserung“ als erfundene Funktion.
-- **MOCEF:** manueller Markdown-Austausch, Remote-Writes in 2.9.0 blockiert, keine direkte ChatGPT-Integration; Seite erst nach Produkt-/Privacy-Freigabe.
+- **MOCEF:** manueller Markdown-Austausch, Remote-Writes in der aktuellen Version weiterhin blockiert (seit 2.9.0), keine direkte ChatGPT-Integration; Seite erst nach Produkt-/Privacy-Freigabe.
 
 ---
 

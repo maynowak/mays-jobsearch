@@ -9455,5 +9455,10 @@ Ergebnis:
   Änderung, kein Main-Merge, kein Deployment, keine Versionsänderung, keine
   RIS-/AWS-/Terraform-/Cognito-/Allowlist-Änderung
 - Bericht: docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
-- Privacy Review und Independent Review: Ergebnisse werden vor dem finalen
-  Commit in den Bericht übernommen
+- Privacy Review abgeschlossen: 14 Findings; P1–P11 korrigiert (Session-/Login-
+  Wording, Löschmarker, CV-/Art.-9-Hinweis, AI-Anschreiben-Consent, MOCEF-
+  Aktualität, IndexNow-/GSC-/Bing-Evidenz, Wettbewerbs-Selbstauskünfte)
+- Independent Review abgeschlossen: PASS WITH MINOR FIXES; F1 (durable storage
+  als Limited Pilot) korrigiert, F2–F13 eingearbeitet, finaler Freeze/Index-
+  Rebuild schließt F3/F4/F14
+- Keine öffentliche Seite ohne Orchestra-B-Privacy-/Claim-Gate freigegeben

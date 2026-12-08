@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307135941
+    "bytes": 307140081
   },
   "reconciliation": {
     "auditlog": {
@@ -9570,23 +9570,25 @@
     },
     {
       "path": "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
-      "bytes": 17681,
-      "contentHash": "54038f54861a8b1c",
+      "bytes": 21821,
+      "contentHash": "ab83345b18313e63",
       "title": "JM-SEO-MARKETING-STRATEGY-01 — Orchestra A Abschlussbericht",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** `ORCHESTRA A — SEO & MARKETING STRATEGY READY FOR OWNER REVIEW`",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": "ec0b1b0 2026-12-08",
+      "lastCommit": "1594bd0 2026-12-08",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-08 · JM-SEO-MARKETING-STRATEGY-01"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
-      "flags": []
+      "hasDeployEvidence": true,
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",

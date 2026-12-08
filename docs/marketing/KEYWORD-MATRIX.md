@@ -17,7 +17,31 @@
 
 ---
 
-## 2. Intentionsklassen
+## 2. Owner-Ausgangsbegriffe und Abdeckung
+
+Die folgenden Begriffe stammen aus dem Owner-Auftrag. Sie sind hier festgehalten, damit die Abdeckung nachvollziehbar bleibt; die vollständige qualitative Matrix steht in §4.
+
+| Owner-Beispiel | Abdeckung |
+|---|---|
+| KI Jobsuche | Matrix + Pilotseite `/ki-jobsuche` |
+| Job Matcher | Matrix + Pilotseite `/job-matching` |
+| Bewerbungen verwalten | Matrix + Pilotseite `/bewerbungsverwaltung` |
+| Bewerbungsmanager | Matrix + Pilotseite `/bewerbungsverwaltung` |
+| Bewerbungstracker | Matrix + Pilotseite `/bewerbungsverwaltung` |
+| Lebenslauf analysieren | Matrix + Pilotseite `/lebenslauf-analyse` |
+| Lebenslauf mit KI optimieren | **bedingt/zurückgestellt**: keine allgemeine CV-Optimierung als erreichbare UI-Funktion bestätigt; ATS-bezogene Vorschläge nur auf `/ats-analyse` |
+| ATS Lebenslauf Check | Matrix + Pilotseite `/ats-analyse` |
+| Bewerbung mit ChatGPT | **zurückgestellt**: MOCEF nur manueller Markdown-Austausch, keine direkte Integration |
+| Stellenanzeige mit Lebenslauf vergleichen | Matrix + Pilotseite `/job-matching` |
+| Passende Jobs finden | Matrix + Pilotseite `/ki-jobsuche` |
+| Datenschutz bei KI-Bewerbungen | Matrix + bestehende `/datenschutzprinzipien`; kein neues Rechtsportal |
+| IT Jobs finden | **später**: Rolle/Region erst mit belegter Abdeckung |
+| Softwareentwickler Jobs | **später**: Rolle/Region erst mit belegter Abdeckung |
+| Cloud Engineer Jobs | **später**: Rolle/Region erst mit belegter Abdeckung |
+
+---
+
+## 3. Intentionsklassen
 
 | Intention | Bedeutung | Beispiel |
 |---|---|---|
@@ -29,7 +53,7 @@
 
 ---
 
-## 3. Keyword-Matrix
+## 4. Keyword-Matrix
 
 | Keyword | Suchintention | Zielgruppe | Produktfunktion | Vorgeschlagene Seite | Priorität | Evidenz/Begründung |
 |---|---|---|---|---|---|---|
@@ -53,7 +77,7 @@
 | ATS Lebenslauf Check | Produktbezogen | Tech, aktive Bewerber | ATS-orientierte Analyse | `/ats-analyse` | P0 | Hohe Tool-Intention; Funktion belegt |
 | ATS Check Lebenslauf | Produktbezogen | Aktive Bewerber | ATS-orientierte Analyse | `/ats-analyse` | P0 | Variante; gleiche Intention |
 | ATS Analyse | Produktbezogen/informativ | Aktive Bewerber | ATS-Analyse pro Stelle | `/ats-analyse` | P1 | Erklärt Grenzen und Nutzen |
-| Bewerbung mit ChatGPT | Informativ | Nutzer externer KI-Assistenten | MOCEF-Markdown-Austausch | später `/mocef` oder Abschnitt `/ki-jobsuche` | P1 (später) | Kein direkter ChatGPT-Connector; Remote-Writes in 2.9.0 blockiert |
+| Bewerbung mit ChatGPT | Informativ | Nutzer externer KI-Assistenten | MOCEF-Markdown-Austausch | später `/mocef` oder Abschnitt `/ki-jobsuche` | P1 (später) | Kein direkter ChatGPT-Connector; Remote-Writes in der aktuellen Version weiterhin blockiert (seit 2.9.0) |
 | Datenschutz bei KI-Bewerbungen | Informativ | Datenschutzbewusste | Session/Konto/Consent | `/datenschutzprinzipien` | P1 | Vertrauensintention; bestehende Prinzipien-Seite |
 | KI Bewerbung Datenschutz | Informativ | Datenschutzbewusste | Consent Center | `/datenschutzprinzipien` | P1 | Variante; keine neue Seite nötig |
 | IT Jobs finden | Transaktional/regional | IT-Fachkräfte | Suche | später C | P1 (später) | Breit; benötigt Region-/Rollen-Tiefe |
@@ -68,7 +92,7 @@
 
 ---
 
-## 4. Seitencluster und interne Verlinkung
+## 5. Seitencluster und interne Verlinkung
 
 ### Pilotcluster
 
@@ -96,7 +120,7 @@
 
 ---
 
-## 5. Zurückstellen / nicht bauen
+## 6. Zurückstellen / nicht bauen
 
 | Thema | Grund |
 |---|---|
@@ -110,7 +134,7 @@
 
 ---
 
-## 6. Erfolgsmessung
+## 7. Erfolgsmessung
 
 - Queries/Impressionen/Klicks in GSC und Bing, getrennt nach Pilotseiten.
 - Indexabdeckung der fünf öffentlichen URLs.
