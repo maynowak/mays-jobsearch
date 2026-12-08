@@ -4833,7 +4833,7 @@
       "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 PENDING",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": "bdc3b29 2026-12-08",
+      "lastCommit": "85e5a98 2026-12-08",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -4841,9 +4841,7 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
