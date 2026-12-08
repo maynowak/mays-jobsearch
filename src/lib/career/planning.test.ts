@@ -73,4 +73,17 @@ describe("career planning", () => {
     expect(result.items[0].status).toBe("open");
     expect(result.items[0].source).toBe("application");
   });
+  it("uses the reporting timezone at the day boundary", () => {
+    const result = buildCareerPlanning([
+      app("1", { followUp: { dueOn: "2026-12-08", status: "open" } }),
+    ], [], { asOf: "2026-12-08T23:30:00Z", timezone: "Europe/Berlin" });
+    expect(result.items[0].overdue).toBe(true);
+  });
+
+  it("converts interview timestamps to the reporting timezone", () => {
+    const result = buildCareerPlanning([
+      app("1", { history: [{ kind: "interview", id: "i1", at: "2026-12-01T00:00:00Z", scheduledAt: "2026-12-08T23:30:00Z" }] }),
+    ], [], { asOf: "2026-12-08", timezone: "Europe/Berlin" });
+    expect(result.items[0].dueOn).toBe("2026-12-09");
+  });
 });

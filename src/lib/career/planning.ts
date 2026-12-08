@@ -38,6 +38,27 @@ export interface CareerPlanningV1 {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+function calendarDate(value: string, timeZone: string): string {
+  if (DATE_RE.test(value)) return value;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(value));
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function localToday(timeZone: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
 function parseDate(value: string): number {
   if (!DATE_RE.test(value)) throw new Error(`invalid planning date: ${value}`);
   const timestamp = Date.parse(`${value}T00:00:00.000Z`);
@@ -59,8 +80,9 @@ export function buildCareerPlanning(
   deadlines: PlanningDeadlineV1[],
   options: { asOf?: string; timezone?: string } = {},
 ): CareerPlanningV1 {
-  const asOf = options.asOf ?? new Date().toISOString().slice(0, 10);
-  const today = parseDate(asOf.slice(0, 10));
+  const timezone = options.timezone ?? "Europe/Berlin";
+  const asOf = options.asOf ? calendarDate(options.asOf, timezone) : localToday(timezone);
+  const today = parseDate(asOf);
   const byId = new Map(applications.map((application) => [application.localId, application]));
   const warnings: string[] = [];
   const items: PlanningItemV1[] = [];
@@ -108,7 +130,7 @@ export function buildCareerPlanning(
     }
     for (const entry of application.history) {
       if (entry.kind !== "interview") continue;
-      const date = entry.scheduledAt.slice(0, 10);
+      const date = calendarDate(entry.scheduledAt, timezone);
       let due: number;
       try { due = parseDate(date); } catch { warnings.push(`invalid interview skipped: ${application.localId}`); continue; }
       items.push({
@@ -134,7 +156,7 @@ export function buildCareerPlanning(
 
   return {
     asOf,
-    timezone: options.timezone ?? "Europe/Berlin",
+    timezone,
     items,
     counts: {
       deadlines: items.filter((item) => item.kind === "deadline").length,

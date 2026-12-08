@@ -1,3 +1,8 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-C — DEADLINE & CALENDAR INTELLIGENCE CANDIDATE
+- Scope: separate deadline/follow-up/interview items, timezone-aware calendar conversion, priority/overdue logic, responsive panel.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-C.md; 11/11 tests; build PASS.
+- Limits: no global navigation integration; no external calendar action; browser acceptance deferred to H; no AI calls, no RIS access.
+
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
 - Integration: Hotfix-Branch kontrolliert mit Main 2.10.0 zusammengeführt; Privacy Consent Center und Release-Evidenz erhalten; 2.9.1 als superseded-never-released dokumentiert.
