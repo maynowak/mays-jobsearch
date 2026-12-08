@@ -9578,7 +9578,7 @@
       "status": "** `ORCHESTRA A — SEO & MARKETING STRATEGY READY FOR OWNER REVIEW`",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": "1594bd0 2026-12-08",
+      "lastCommit": "32ae4a5 2026-12-08",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -9586,9 +9586,7 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
