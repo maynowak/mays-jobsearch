@@ -1,3 +1,11 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-B — CAREER DASHBOARD INTELLIGENCE CANDIDATE
+- Scope: storage-neutral metrics, timezone-aware calendar comparisons, version-aware dedupe, population-consistent rates; responsive component.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-B.md; HEAD `fe498e4`; 14/14 tests; build PASS.
+- Execution Log: 2026-12-08 `npx vitest run src/lib/career/dashboard.test.ts src/components/CareerDashboard.test.tsx` → 14/14 PASS; `npm run build` → PASS; `git diff --check` → PASS.
+- AI/privacy: no AI/provider calls, no RIS/AWS access, authorized snapshot only.
+- B Metric semantics: interview windows are instant-based; rates use submitted-or-later denominator; response history is population-restricted; follow-ups use timezone calendar dates.
+- Limits: no global navigation integration; screenshots/acceptance deferred to H; no AI calls, no RIS access, no production data.
+
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
 - Integration: Hotfix-Branch kontrolliert mit Main 2.10.0 zusammengeführt; Privacy Consent Center und Release-Evidenz erhalten; 2.9.1 als superseded-never-released dokumentiert.
@@ -9435,3 +9443,4 @@ Ergebnis:
 - `INDEXNOW_ENABLED` deaktiviert; keine Live-Übermittlung, kein Merge,
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
+
