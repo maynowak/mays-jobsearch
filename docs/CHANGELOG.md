@@ -1,3 +1,7 @@
+2026-12-08 — Career Context Knowledge D draft PR #120 (2.12.0 PROVISIONAL)
+
+- Provisional Career Intelligence package; no release, merge, tag or deployment.
+
 2026-12-07 — Version 2.11.0 (Multi-Engine SEO MINOR, PR #116) — RELEASE CANDIDATE
 
 - Neue Funktion: Multi-Engine-SEO-Vorbereitung mit exakter Production-Host- und Build-SHA-Validierung, IndexNow-Dry-Run und gegatetem `deployment_status`-Workflow.
