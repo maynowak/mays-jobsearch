@@ -55,7 +55,7 @@ Die Strategie stützt sich ausschließlich auf tatsächlich belegte Funktionen a
 | Matching | Keyword-Vorauswahl, danach optionale KI-Bewertung von maximal zehn Kandidaten; bis zu zehn bewertete Kandidaten mit Score; die fünf besten zusätzlich mit Begründung und Vorbereitungsfrage |
 | ATS-Analyse | ATS-orientierter Vergleich für eine konkrete Stelle; deterministische Basis plus optionale KI-Formulierungen mit Consent |
 | CV | PDF-Import im Browser, Importprüfung, strukturierter Editor, drei Templates, PDF-Export; extrahierter Text kann für KI-Funktionen mit Consent übermittelt werden; dauerhafte Speicherung optional im freigegebenen Limited Pilot |
-| Bewerbungen | Login erforderlich; Entwürfe, Statusverlauf, Wiedervorlagen, Anschreiben, Export; Löschung setzt Löschmarker (keine sofortige physische Löschung); nach Login Session- oder RIS-Konto-Speicherung (Limited Pilot) |
+| Bewerbungen | Im Konto-Bereich auch ohne Login session-basiert; Entwürfe, Statusverlauf, Wiedervorlagen, Anschreiben, lokaler Export; Löschung setzt Löschmarker; dauerhafte RIS-Konto-Speicherung nur nach Login im begrenzten Pilotbetrieb |
 | Such-/ATS-Profile | Manuelle, CV-basierte und ATS-basierte Profile; dauerhafte Speicherung nur mit Konto und Einwilligung im Limited Pilot |
 | MOCEF | Browser-lokaler Markdown-Austausch für externe KI-Zusammenarbeit; Remote-Writes in der aktuellen Version weiterhin blockiert (seit 2.9.0), Dashboard/Career Context Roadmap |
 | Datenschutz | Separate Einwilligungen für Anwendung, CV und Suchprofile; Session vs. dauerhafte Speicherung; keine pauschale Anonymitätsaussage |
@@ -143,7 +143,7 @@ Die erste Phase vergleicht maximal fünf öffentliche Angebote aus Jobplattforme
 |---|---|---|---|---|
 | 1 | `/ki-jobsuche` | KI-gestützte Jobsuche | Tech-/Digital-Fachkräfte, aktive Suchende | „Jobsuche starten“ → `/search` |
 | 2 | `/job-matching` | Stellen-/Profilvergleich mit KI | Tech-/Digital-Fachkräfte | „Passende Jobs finden“ → `/search` |
-| 3 | `/bewerbungsverwaltung` | Bewerbungen organisieren | Menschen mit vielen Bewerbungen | „Bewerbungen organisieren“ → `/profil` (Login erforderlich; danach Session-/Konto-Speicherung) |
+| 3 | `/bewerbungsverwaltung` | Bewerbungen organisieren | Menschen mit vielen Bewerbungen | „Bewerbungen organisieren“ → `/profil` (ohne Login session-basiert; dauerhaft nach Login) |
 | 4 | `/lebenslauf-analyse` | CV analysieren und strukturieren | Quereinsteiger, Tech, alle CV-Bedürfnisse | „Lebenslauf bearbeiten“ → `/cv-builder/workspace` |
 | 5 | `/ats-analyse` | ATS-orientierter Stellenvergleich | Aktive Tech-Bewerber | „Jobs finden und ATS prüfen“ → `/search` |
 

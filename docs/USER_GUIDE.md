@@ -14,9 +14,10 @@ Bezeichnungen stehen in Klammern, wo sie abweichen.
 ## 1. Einstieg und Anmeldung
 
 1. Öffne [www.mays-job-matcher.app](https://www.mays-job-matcher.app/).
-2. Für die Jobsuche kannst du direkt starten. Für Konto-, Bewerbungs- und
-   RIS-Funktionen wähle **Anmelden** (Sign in) und melde dich über den
-   Cognito-Login an.
+2. Für die Jobsuche kannst du direkt starten. Für Konto- und RIS-Funktionen
+   wähle **Anmelden** (Sign in) und melde dich über den Cognito-Login an.
+   Bewerbungen im Konto-Bereich sind auch ohne Login session-basiert; dauerhafte
+   Speicherung braucht Login, Freigabe und Consent.
 3. Nach der Anmeldung öffnet sich **Profil** mit den sechs Bereichen:
    **Übersicht**, **Mein Profil**, **Lebenslauf**, **Bewerbungen**,
    **Job-Präferenzen**, **Einstellungen**.
@@ -61,7 +62,7 @@ Prüfe die Originalanzeige.
 
 ### Neue Bewerbung
 
-1. Öffne **Profil → Bewerbungen**.
+1. Öffne **Profil → Bewerbungen**. Ohne Login bleiben die Daten in der Sitzung; dauerhafte Konto-Speicherung erfordert Login, Freigabe und Consent.
 2. Wähle **Neue Bewerbung**.
 3. Füge die Stellenbeschreibung ein, optional Stellenbezeichnung, Unternehmen,
    Standort und Original-URL.

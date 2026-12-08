@@ -68,9 +68,9 @@
 | **Ergänzende Keywords** | Bewerbungsmanager, Bewerbungstracker, Bewerbungen organisieren, Anschreiben mit KI |
 | **Seitentitel** | Bewerbungen verwalten: Status, Fristen und Unterlagen \| May’s Job Matcher |
 | **Meta-Description** | Organisiere Bewerbungen mit Statusverlauf, Wiedervorlagen und Anschreiben an einem Ort. Session- oder Konto-Speicherung im freigegebenen Limited Pilot – transparent und einwilligungsbasiert. |
-| **Inhaltsstruktur** | H1 Bewerbungen verwalten; Das Problem verstreuter Unterlagen; Übersicht/Status/Verlauf; Wiedervorlagen; Anschreiben; nach Login Session vs. Konto; Export; Löschmarker statt physischer Löschung; Datenschutz; FAQ; CTA |
-| **Belegte Funktion** | Login erforderlich; Bewerbungsentwürfe, Übersicht, Filter, Statusverlauf, Wiedervorlagen, eigene/KI-Anschreiben, Export; Löschung setzt Löschmarker, keine sofortige physische Löschung; nach Login Session- oder RIS-Konto-Speicherung (Limited Pilot) |
-| **Call-to-Action** | **„Bewerbungen organisieren“** → `/profil` (Login erforderlich; danach Session- oder Konto-Speicherung) |
+| **Inhaltsstruktur** | H1 Bewerbungen verwalten; Problem verstreuter Unterlagen; Übersicht/Status/Verlauf; Wiedervorlagen; Anschreiben; Session ohne Login vs. Konto nach Login; lokaler Export; Löschmarker; Datenschutz; FAQ; CTA |
+| **Belegte Funktion** | Im Konto-Bereich ohne Login session-basiert; Bewerbungsentwürfe, Übersicht, Filter, Statusverlauf, Wiedervorlagen, eigene/KI-Anschreiben, lokaler Export; Löschmarker; dauerhafte RIS-Konto-Speicherung nur nach Login im begrenzten Pilotbetrieb |
+| **Call-to-Action** | **„Bewerbungen organisieren“** → `/profil` (ohne Login session-basiert; dauerhaft nach Login) |
 | **Interne Verlinkung** | `/job-matching`, `/lebenslauf-analyse`, `/datenschutzprinzipien` |
 | **Datenschutzanforderungen** | Keine echten Bewerbungsdaten; separate Anwendungseinwilligung; keine „automatische Bewerbung“; keine Garantie auf Einladungen. KI-Anschreiben ist eine separate explizite AI-Aktion; Output ist Vorschlag; Datenschutz-/AI-Provider-Hinweis verlinken. Löschung nur als Löschmarker erklären. |
 | **Umsetzungsaufwand** | Mittel |

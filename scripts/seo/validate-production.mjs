@@ -68,14 +68,24 @@ export async function validateProduction({
     throw new Error(`sitemap returned HTTP ${sitemapResponse.status}`);
   }
   const sitemap = await sitemapResponse.text();
-  for (const route of PUBLIC_INDEXABLE_ROUTES) {
-    if (!sitemap.includes(`<loc>${canonicalUrl(route)}</loc>`)) {
-      throw new Error(`sitemap is missing public URL ${canonicalUrl(route)}`);
-    }
-  }
   for (const path of PRIVATE_PATHS) {
     if (sitemap.includes(`<loc>${SITE_ORIGIN}${path}</loc>`)) {
       throw new Error(`sitemap contains private path ${path}`);
+    }
+  }
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
+  const expectedSitemapUrls = PUBLIC_INDEXABLE_ROUTES.map(canonicalUrl);
+  if (sitemapUrls.length !== expectedSitemapUrls.length) {
+    throw new Error(`sitemap contains ${sitemapUrls.length} URLs; expected ${expectedSitemapUrls.length}`);
+  }
+  for (const expectedUrl of expectedSitemapUrls) {
+    if (!sitemapUrls.includes(expectedUrl)) {
+      throw new Error(`sitemap is missing public URL ${expectedUrl}`);
+    }
+  }
+  for (const sitemapUrl of sitemapUrls) {
+    if (!expectedSitemapUrls.includes(sitemapUrl)) {
+      throw new Error(`sitemap contains unlisted URL ${sitemapUrl}`);
     }
   }
 
@@ -92,6 +102,9 @@ export async function validateProduction({
     if (!pageHtml.includes(`rel="canonical" href="${publicUrl}"`)) {
       throw new Error(`public page ${route} is missing its canonical URL`);
     }
+    if (!pageHtml.includes('name="robots" content="index')) {
+      throw new Error(`public page ${route} is not indexable`);
+    }
   }
 
   return {
@@ -99,7 +112,7 @@ export async function validateProduction({
     url: SITE_ORIGIN,
     sha: sha ?? null,
     keyLocation: keyInfo.keyLocation,
-    sitemapUrls: PUBLIC_INDEXABLE_ROUTES.length,
+    sitemapUrls: sitemapUrls.length,
   };
 }
 

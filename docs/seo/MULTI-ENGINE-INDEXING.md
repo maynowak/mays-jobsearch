@@ -10,6 +10,9 @@ Only these canonical URLs may be submitted:
 - `https://www.mays-job-matcher.app/`
 - `https://www.mays-job-matcher.app/ki-jobsuche`
 - `https://www.mays-job-matcher.app/job-matching`
+- `https://www.mays-job-matcher.app/bewerbungsverwaltung`
+- `https://www.mays-job-matcher.app/lebenslauf-analyse`
+- `https://www.mays-job-matcher.app/ats-analyse`
 - `https://www.mays-job-matcher.app/datenschutz`
 - `https://www.mays-job-matcher.app/impressum`
 - `https://www.mays-job-matcher.app/datenschutzprinzipien`
@@ -77,7 +80,7 @@ The workflow validates the **exact canonical host**
 build SHA against the live bundle, the public IndexNow key file and the sitemap
 before submission. It diffs the deployment SHA against the previous successful
 matcher production deployment, maps changed files to public URLs and submits
-only those; on the first controlled run it prepares the six public sitemap
+only those; on the first controlled run it prepares the nine public sitemap
 URLs. A per-deployment cache prevents duplicate submission of the same SHA.
 Previews and alternative hosts are excluded. Without `INDEXNOW_ENABLED=true`,
 automatic submission is inert; manual workflow dispatch remains a dry run unless

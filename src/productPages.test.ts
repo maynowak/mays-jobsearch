@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const routes = ["/ki-jobsuche", "/job-matching"] as const;
+const routes = ["/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"] as const;
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 const content = (doc: Document, selector: string) =>
   doc.querySelector(selector)?.getAttribute("content") ?? null;
@@ -36,20 +36,11 @@ describe("B01 public product pages", () => {
     expect(doc.querySelector('a[href="/datenschutz"]')).toBeTruthy();
   });
 
-  it("does not link to unimplemented B02–B04 product pages", () => {
+  it("limits private app links to the intended product CTAs", () => {
+    const disallowed = ["/auth/", "/anmelden", "/registrieren", "/email-bestaetigen", "/dev/", "/app.html", "/landingspage2"];
     for (const route of routes) {
       const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");
-      for (const future of ["/lebenslauf-analyse", "/ats-analyse", "/bewerbungsverwaltung"]) {
-        expect(html).not.toContain(`href="${future}"`);
-      }
-    }
-  });
-
-  it("keeps private app routes out of the static product page templates", () => {
-    for (const route of routes) {
-      const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");
-      expect(html).not.toContain('href="/profil"');
-      expect(html).not.toContain('href="/cv-builder/workspace"');
+      for (const privateRoute of disallowed) expect(html).not.toContain(`href="${privateRoute}`);
       expect(html).not.toContain("noindex");
     }
   });
@@ -58,14 +49,17 @@ describe("B01 public product pages", () => {
     for (const route of routes) {
       const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");
       expect(html).not.toMatch(/lorem ipsum|TODO|FIXME|garantiert|100\s*%|anonyme Bewerbung|vollständig anonym|DSGVO-konform|DSGVO-Siegel|kostenlos|alle Jobs (finden|verfügbar|enthalten)|ChatGPT-Integration/i);
-      expect(html).toContain("keine Erfolgsgarantie");
+      expect(html).toMatch(/keine Erfolgsgarantie/i);
+      expect(html).not.toMatch(/Top 5|Top-5|lokal einblenden|Kandidaten/i);
+    }
+    for (const route of ["/ki-jobsuche", "/job-matching"]) {
+      const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");
       expect(html).toMatch(/maximal zehn|bis zu zehn/i);
       expect(html).toMatch(/fünf besten (zusätzlich|erhalten zusätzlich)/i);
-      expect(html).not.toMatch(/Top 5|Top-5|lokal einblenden/i);
     }
   });
 
-  it("includes both product URLs in the sitemap exactly once", () => {
+  it("includes all five product URLs in the sitemap exactly once", () => {
     const sitemap = readFileSync(resolve(root, "public/sitemap.xml"), "utf8");
     for (const route of routes) {
       const loc = `<loc>https://www.mays-job-matcher.app${route}</loc>`;
@@ -75,9 +69,38 @@ describe("B01 public product pages", () => {
 
   it("provides crawlable product links from the static landing shell", () => {
     const html = readFileSync(resolve(root, "index.html"), "utf8");
-    expect(html).toContain('aria-label="Produktseiten"');
-    expect(html).toContain('href="/ki-jobsuche"');
-    expect(html).toContain('href="/job-matching"');
+    expect(html).toContain('aria-label="Produktübersicht"');
+    for (const route of routes) expect(html).toContain(`href="${route}"`);
+  });
+
+  it("links every product page to all five product routes and one current page", () => {
+    for (const route of routes) {
+      const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");
+      expect((html.match(/aria-current="page"/g) ?? []).length).toBe(1);
+      for (const target of routes) expect(html).toContain(`href="${target}"`);
+    }
+  });
+
+  it("keeps 44px touch targets and the focus ring in the shared CSS", () => {
+    const css = readFileSync(resolve(root, "public/product-pages.css"), "utf8");
+    for (const selector of ["summary {", ".brand {", ".button {", ".related a {", ".footer-nav a {"]) {
+      const start = css.indexOf(selector);
+      expect(start, `missing ${selector}`).toBeGreaterThanOrEqual(0);
+      const block = css.slice(start, start + 240);
+      expect(block).toMatch(/min-height:\s*44px|min-height:\s*46px/);
+    }
+    expect(css).toContain("outline: 3px solid var(--pp-brand-dark)");
+  });
+
+  it("asserts the factual product limits", () => {
+    const ki = readFileSync(resolve(root, "public/ki-jobsuche/index.html"), "utf8");
+    expect(ki).toMatch(/ohne Anmeldung/);
+    expect(ki).toMatch(/maximal zehn|bis zu zehn/i);
+    const ats = readFileSync(resolve(root, "public/ats-analyse/index.html"), "utf8");
+    expect(ats).toMatch(/maximal fünf|bis zu fünf/i);
+    const cv = readFileSync(resolve(root, "public/lebenslauf-analyse/index.html"), "utf8");
+    expect(cv).toMatch(/acht Abschnitte/i);
+    expect(cv).toMatch(/drei (Vorlagen|Templates)/i);
   });
 
   it("uses only the approved public link allowlist", () => {
@@ -86,7 +109,12 @@ describe("B01 public product pages", () => {
       "/",
       "/ki-jobsuche",
       "/job-matching",
+      "/bewerbungsverwaltung",
+      "/lebenslauf-analyse",
+      "/ats-analyse",
       "/search",
+      "/profil",
+      "/cv-builder/workspace",
       "/datenschutz",
       "/impressum",
       "/datenschutzprinzipien",

@@ -14,6 +14,15 @@ import {
 } from "../../scripts/seo/indexnow.mjs";
 
 describe("IndexNow URL policy", () => {
+  it("contains exactly the nine public indexable routes", () => {
+    expect(PUBLIC_INDEXABLE_ROUTES).toHaveLength(9);
+    expect(PUBLIC_INDEXABLE_ROUTES).toEqual(expect.arrayContaining([
+      "/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung",
+      "/lebenslauf-analyse", "/ats-analyse", "/datenschutz", "/impressum",
+      "/datenschutzprinzipien",
+    ]));
+  });
+
   it("validates the exact canonical production host", () => {
     expect(isCanonicalProductionHost("https://www.mays-job-matcher.app/")).toBe(true);
     expect(isCanonicalProductionHost("https://www.mays-job-matcher.app")).toBe(true);
@@ -47,6 +56,9 @@ describe("changed-file mapping", () => {
       "src/App.tsx",
       "public/ki-jobsuche/index.html",
       "public/job-matching/index.html",
+      "public/bewerbungsverwaltung/index.html",
+      "public/lebenslauf-analyse/index.html",
+      "public/ats-analyse/index.html",
       "public/product-pages.css",
       "public/datenschutz/index.html",
       "public/impressum/index.html",
@@ -61,6 +73,9 @@ describe("changed-file mapping", () => {
         canonicalUrl("/"),
         canonicalUrl("/ki-jobsuche"),
         canonicalUrl("/job-matching"),
+        canonicalUrl("/bewerbungsverwaltung"),
+        canonicalUrl("/lebenslauf-analyse"),
+        canonicalUrl("/ats-analyse"),
         canonicalUrl("/datenschutz"),
         canonicalUrl("/impressum"),
         canonicalUrl("/datenschutzprinzipien"),
@@ -129,7 +144,7 @@ describe("runIndexNow", () => {
     expect(log.mock.calls.join(" ")).toContain("Indexing status: not verified");
   });
 
-  it("reports HTTP 200 separately and supports the initial six public URLs", async () => {
+  it("reports HTTP 200 separately and supports the initial nine public URLs", async () => {
     const fetchImpl = vi.fn(async () => ({ status: 200 }));
     const log = vi.fn();
     const result = await runIndexNow({

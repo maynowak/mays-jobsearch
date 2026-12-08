@@ -42,8 +42,9 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--pp-accent);
+  outline: 3px solid var(--pp-brand-dark);
   outline-offset: 3px;
+  box-shadow: 0 0 0 5px #ffffff;
 }
 
 .skip-link {

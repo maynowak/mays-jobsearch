@@ -9486,3 +9486,26 @@ Ergebnis:
   Audit, Signaturhinweis, Screenshots, Doku-Konsistenz, Claim-/Validator-Tests)
 - Branch `feature/jm-seo-product-pages-01` gepusht; alle Commits GitHub-verified
 - Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-01.md
+
+2026-12-08 · JM-SEO-PRODUCT-PAGES-02 — ORCHESTRA B02 PUBLIC PRODUCT PAGES
+- Drei weitere statische Produktseiten `/bewerbungsverwaltung`,
+  `/lebenslauf-analyse` und `/ats-analyse` mit gemeinsamer Design-CSS,
+  individuellen Metadaten/Canonicals, Header-/Footer-Navigation und CTAs
+  `/profil`, `/cv-builder/workspace`, `/search`
+- B01-Sprachkorrektur: nutzerseitig „Kandidaten“ durch „Stellenangebote“/
+  „Stellen“ ersetzt; doppelte Ergebnis-Erklärung reduziert; interne
+  Datenmodelle unverändert
+- Sitemap, IndexNow-Allowlist, URL-Mapping und Production-Validator auf neun
+  öffentliche URLs erweitert; Validator prüft HTTP 200, Canonical und
+  `index` für alle öffentlichen Routen; private Routen bleiben noindex
+- Navigation und Landing-Shell auf alle fünf Produktseiten erweitert;
+  Screenshots 1440/390 für alle fünf, neue Seiten zusätzlich 320
+- Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
+  Sessions für Content/Frontend/Test/Privacy/Independent dokumentiert
+- Fokussiert 157/157 PASS; vollständige Serie 2825 PASS / 5 skipped;
+  Build PASS; Responsive-Messmatrix 5×6 Breiten ohne Überlauf; Privacy
+  (Claude Haiku 5.5), Frontend/Test (DeepSeek V4.1 Flash) und Independent
+  Review (Claude Haiku 5.5) PASS WITH FIXES
+- Kein Main-Merge, kein Production-Deployment, keine Live-IndexNow-Übermittlung,
+  INDEXNOW_ENABLED unverändert, keine Versions-/RIS-/AWS-/Terraform-Änderung
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-02.md
