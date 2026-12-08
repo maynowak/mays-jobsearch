@@ -10,7 +10,7 @@
 
 ## Execution Log
 
-- HEAD `5eb6650`; historical Base `bf2da3e`; current origin/main documented separately at review time.
+- HEAD `5eb6650`; historical Base `bf2da3e`; current origin/main at acceptance: `bf2da3e` (verified before review).
 - `npx vitest run src/lib/career/planning.test.ts src/components/CareerPlanningPanel.test.tsx` → 13/13 PASS (2026-12-08).
 - `npm run build` → PASS (2026-12-08).
 - `git diff --check` → PASS.
