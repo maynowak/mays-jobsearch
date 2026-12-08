@@ -86,4 +86,19 @@ describe("career planning", () => {
     ], [], { asOf: "2026-12-08", timezone: "Europe/Berlin" });
     expect(result.items[0].dueOn).toBe("2026-12-09");
   });
+  it("does not mark past interviews as overdue", () => {
+    const result = buildCareerPlanning([
+      app("1", { history: [{ kind: "interview", id: "i1", at: "2026-12-01T00:00:00Z", scheduledAt: "2026-12-01T10:00:00Z" }] }),
+    ], [], { asOf: "2026-12-08" });
+    expect(result.items[0].overdue).toBe(false);
+    expect(result.counts.overdue).toBe(0);
+  });
+
+  it("skips malformed interview timestamps", () => {
+    const result = buildCareerPlanning([
+      app("1", { history: [{ kind: "interview", id: "i1", at: "2026-12-01T00:00:00Z", scheduledAt: "not-a-date" }] }),
+    ], [], { asOf: "2026-12-08" });
+    expect(result.items).toHaveLength(0);
+    expect(result.warnings.join(" ")).toMatch(/invalid interview/);
+  });
 });

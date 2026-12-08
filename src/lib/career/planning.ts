@@ -130,17 +130,24 @@ export function buildCareerPlanning(
     }
     for (const entry of application.history) {
       if (entry.kind !== "interview") continue;
-      const date = calendarDate(entry.scheduledAt, timezone);
+      let date: string;
       let due: number;
-      try { due = parseDate(date); } catch { warnings.push(`invalid interview skipped: ${application.localId}`); continue; }
+      try {
+        date = calendarDate(entry.scheduledAt, timezone);
+        due = parseDate(date);
+      } catch {
+        warnings.push(`invalid interview skipped: ${application.localId}`);
+        continue;
+      }
+      const past = due < today;
       items.push({
         id: `interview:${application.localId}:${entry.id}`,
         applicationId: application.localId,
         kind: "interview",
         dueOn: date,
         title: application.job.title,
-        priority: priorityFor(due, today),
-        overdue: due < today,
+        priority: past ? "low" : priorityFor(due, today),
+        overdue: false,
         status: "open",
         source: "application",
       });

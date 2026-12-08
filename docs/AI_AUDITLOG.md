@@ -1,6 +1,6 @@
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-C — DEADLINE & CALENDAR INTELLIGENCE CANDIDATE
 - Scope: separate deadline/follow-up/interview items, timezone-aware calendar conversion, priority/overdue logic, responsive panel.
-- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-C.md; 11/11 tests; build PASS.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-C.md; 13/13 tests; build PASS.
 - Limits: no global navigation integration; no external calendar action; browser acceptance deferred to H; no AI calls, no RIS access.
 
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
@@ -9440,3 +9440,5 @@ Ergebnis:
 - `INDEXNOW_ENABLED` deaktiviert; keine Live-Übermittlung, kein Merge,
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
+
+C Execution Log: 2026-12-08 planning tests 13/13 PASS; build PASS; no AI/external calendar/RIS/AWS access.
