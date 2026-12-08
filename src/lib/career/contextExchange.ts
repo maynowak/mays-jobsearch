@@ -320,6 +320,7 @@ export function previewCareerContextImport(
     };
   }
   const normalized = clone(incoming);
+  delete normalized.extensions;
   normalized.kind = "context-draft";
   normalized.reviewStatus = "pending_user_review";
   normalized.facts = normalized.facts.map((fact) => ({ ...fact, reviewStatus: "pending_user_review" }));

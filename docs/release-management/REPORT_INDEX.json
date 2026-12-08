@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307122105
+    "bytes": 307122625
   },
   "reconciliation": {
     "auditlog": {
@@ -4825,12 +4825,12 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
-      "bytes": 2721,
-      "contentHash": "d5a9c1051ff8a32b",
+      "bytes": 3241,
+      "contentHash": "064693158c5cfdf0",
       "title": "JM-CAREER-INTELLIGENCE-02-E — Career Context MD Exchange",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** IMPLEMENTATION CANDIDATE — INDEPENDENT REVIEW BLOCKED",
+      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 PENDING",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
       "lastCommit": "bdc3b29 2026-12-08",
@@ -4841,7 +4841,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

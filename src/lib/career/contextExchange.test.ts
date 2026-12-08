@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   CareerContextExchangeError,
   applyCareerContextImport,
@@ -71,8 +72,17 @@ describe("E01 export/import roundtrip", () => {
     const parsed = parseCareerContextMarkdown(markdown);
     expect(validateCareerContext(parsed)).toEqual([]);
     expect(parsed.documentId).toBe(original.documentId);
-    expect(parsed.facts[0].id).toBe("fact-1");
+    expect(parsed.sources).toEqual(original.sources);
+    expect(parsed.facts).toEqual(original.facts);
+    expect(parsed.researchReferences).toEqual(original.researchReferences);
+    expect(parsed.researchFindings).toEqual(original.researchFindings);
+    expect(parsed.recommendations).toEqual(original.recommendations);
     expect(parsed.reviewStatus).toBe("pending_user_review");
+  });
+
+  it("parses the synthetic example file", () => {
+    const markdown = readFileSync("docs/examples/career-context-v1.synthetic.md", "utf8");
+    expect(parseCareerContextMarkdown(markdown).documentId).toBe("example-career-context-01");
   });
 });
 
@@ -129,6 +139,17 @@ describe("E08 synthetic sources", () => {
   it("keeps the synthetic marker visible in preview", () => {
     const preview = previewCareerContextImport(context(), context());
     expect(preview.synthetic).toBe(true);
+  });
+
+  it("reports a non-synthetic import as non-synthetic", () => {
+    const incoming = context();
+    incoming.sources = [{ ...incoming.sources[0], synthetic: false }];
+    incoming.facts = [{ ...incoming.facts[0], synthetic: false }];
+    incoming.researchReferences = [];
+    incoming.researchFindings = [];
+    incoming.recommendations = [];
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(preview.synthetic).toBe(false);
   });
 });
 
@@ -190,8 +211,7 @@ describe("E13 untrusted Markdown content", () => {
   });
 });
 
-describe("E14 size and structure limits", () => {
-  it("rejects oversized input", () => {
+describe("E14 size and structure limits", () => {  it("rejects oversized input", () => {
     expect(() => parseCareerContextMarkdown("x".repeat(256 * 1024 + 1))).toThrow(/zu groß/);
   });
 
@@ -223,5 +243,18 @@ describe("E14 size and structure limits", () => {
       const issueText = (error as CareerContextExchangeError).issues.map((issue) => issue.message).join(" ");
       expect(issueText).toMatch(/Verschachtelung/);
     }
+  });
+
+  it("handles uppercase fences and fails closed for embedded fence markers", () => {
+    const block = exportCareerContextMarkdown(context()).match(/```json[\s\S]*?```/)?.[0] ?? "";
+    expect(parseCareerContextMarkdown(block.replace("```json", "```JSON")).documentId).toBe("career-exchange-1");
+    expect(() => parseCareerContextMarkdown(block.replace('"TypeScript"', '"```"'))).toThrow(/Ungültiges JSON|abgelehnt/);
+  });
+
+  it("supports locator export only when explicitly requested", () => {
+    const withLocator = context();
+    withLocator.sources[0] = { ...withLocator.sources[0], locator: "opaque-locator" };
+    expect(exportCareerContextMarkdown(withLocator)).not.toContain("opaque-locator");
+    expect(exportCareerContextMarkdown(withLocator, { includeLocator: true })).toContain("opaque-locator");
   });
 });
