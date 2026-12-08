@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307122223
+    "bytes": 307122798
   },
   "reconciliation": {
     "auditlog": {
@@ -4825,12 +4825,12 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
-      "bytes": 2839,
-      "contentHash": "0b561221f197b92d",
+      "bytes": 3414,
+      "contentHash": "21b717059681ada1",
       "title": "JM-CAREER-INTELLIGENCE-02-F — Scientific Research Intelligence",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** IMPLEMENTATION CANDIDATE — INDEPENDENT REVIEW BLOCKED",
+      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 PENDING",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
       "lastCommit": "127c9ec 2026-12-08",
@@ -4841,7 +4841,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

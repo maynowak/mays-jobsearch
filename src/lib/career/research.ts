@@ -122,6 +122,12 @@ function validUrl(value: unknown): boolean {
   }
 }
 
+function validDate(value: unknown): boolean {
+  if (typeof value !== "string" || !DATE_RE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 function bytes(value: string): number {
   return new TextEncoder().encode(value).length;
 }
@@ -191,7 +197,7 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
     if (contract.schemaVersion !== RESEARCH_SCHEMA_VERSION) errors.push("unsupported schemaVersion");
     if (!["research-draft", "research"].includes(contract.kind)) errors.push("invalid kind");
     text(contract.title, 500);
-    if (!DATE_RE.test(contract.asOf)) errors.push("invalid asOf");
+    if (!validDate(contract.asOf)) errors.push("invalid asOf");
     if (!REVIEW_STATUSES.includes(contract.reviewStatus)) errors.push("invalid reviewStatus");
   } catch (error) {
     errors.push(error instanceof Error ? error.message : "invalid envelope");
@@ -230,7 +236,7 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
           errors.push(`reference ${reference.id} invalid year`);
         }
       }
-      if (reference.retrievedAt !== undefined && !DATE_RE.test(reference.retrievedAt)) {
+      if (reference.retrievedAt !== undefined && !validDate(reference.retrievedAt)) {
         errors.push(`reference ${reference.id} invalid retrievedAt`);
       }
     } catch (error) {

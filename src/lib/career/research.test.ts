@@ -191,4 +191,38 @@ describe("F12 untrusted import", () => {
     expect(() => parseResearchContractMarkdown(`${block}\n${block}`)).toThrow(ResearchImportError);
     expect(() => parseResearchContractJson("{ invalid")).toThrow(/Ungültiges JSON/);
   });
+
+  it("rejects oversized input", () => {
+    expect(() => parseResearchContractJson("x".repeat(256 * 1024 + 1))).toThrow(/zu groß/);
+  });
+
+  it("rejects too many items and excessive depth", () => {
+    const tooMany = contract();
+    tooMany.references = Array.from({ length: 501 }, (_, index) => ({
+      ...tooMany.references[0],
+      id: `ref-${index}`,
+    }));
+    expect(() => parseResearchContractJson(JSON.stringify(tooMany))).toThrow(ResearchImportError);
+    try {
+      parseResearchContractJson(JSON.stringify(tooMany));
+    } catch (error) {
+      expect(error).toBeInstanceOf(ResearchImportError);
+      const issueText = (error as ResearchImportError).issues.map((issue) => issue.message).join(" ");
+      expect(issueText).toMatch(/Zu viele Einträge/);
+    }
+
+    const nested = contract() as ResearchContractV1 & { extensions?: Record<string, unknown> };
+    nested.extensions = { a: { b: { c: { d: { e: { f: { g: { h: { i: 1 } } } } } } } } };
+    expect(() => parseResearchContractJson(JSON.stringify(nested))).toThrow(ResearchImportError);
+  });
+
+  it("rejects invalid calendar dates and impossible years", () => {
+    const value = contract();
+    value.asOf = "2026-13-45";
+    value.references[0] = { ...value.references[0], retrievedAt: "2026-02-31", year: 1800 };
+    const text = validateResearchContract(value).join(" ");
+    expect(text).toMatch(/invalid asOf/);
+    expect(text).toMatch(/invalid retrievedAt/);
+    expect(text).toMatch(/invalid year/);
+  });
 });

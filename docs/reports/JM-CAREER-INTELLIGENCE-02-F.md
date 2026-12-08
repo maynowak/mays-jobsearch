@@ -1,13 +1,14 @@
 # JM-CAREER-INTELLIGENCE-02-F — Scientific Research Intelligence
 
-- **Status:** IMPLEMENTATION CANDIDATE — INDEPENDENT REVIEW BLOCKED
+- **Status:** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 PENDING
 - **Base Main:** `bf2da3e696b3b502690b3f229833e25d78217db0`
 - **Dependency Base:** `b606922109ff3191e3b702757f4538eb42548327` (D contract)
 - **Scope:** versioned `mays.research` contract, references, study results, interpretations, recommendations, evidence/uncertainty/limitation fields and untrusted import
-- **Tests:** `research.test.ts` — **12/12 PASS**
+- **Tests:** `research.test.ts` — **18/18 PASS**
 - **Build/TypeScript:** **PASS**
-- **Security:** No external research APIs, no network/AI calls, no secrets; 256 KiB import limit; 500-item/depth-8 limits; DOI/URL validation; missing values remain unknown; no automatic scientific confirmation.
-- **Limitations:** No live research ingestion; no global navigation; independent review was not executed because no permitted managed review route was available. This is not a review PASS.
+- **Review 1:** Claude Haiku 5.5 — **FINDINGS**: self-approval risk, synthetic/status consistency, URL and structural validation, test gaps; corrections applied and locally verified. No review PASS yet.
+- **Security:** No external research APIs, no network/AI calls, no secrets; 256 KiB import limit; 500-item/depth-8 limits; DOI/URL validation; strict calendar-date validation; missing values remain unknown; no automatic scientific confirmation.
+- **Limitations:** No live research ingestion; no global navigation; independent Review 2 is pending. This is not a review PASS.
 
 ## Contract
 
@@ -37,13 +38,15 @@
 
 ## Execution Log
 
-- 2026-12-08: `npx vitest run src/lib/career/research.test.ts` → 12/12 PASS.
+- 2026-12-08: Review 1 (Claude Haiku 5.5) — FINDINGS F-1..F-8; untrusted self-approval, synthetic/status mismatch, URL prefix, raw TypeError, test gaps.
+- 2026-12-08: Correction 1 — untrusted import normalized to draft/pending/proposed; strict URL and calendar validation; synthetic/status cross-check; structural guards; author caps; extensions stripped.
+- 2026-12-08: `npx vitest run src/lib/career/research.test.ts` → 18/18 PASS.
 - 2026-12-08: `npm run build` → PASS.
-- 2026-12-08: `git diff --check` → PASS.
+- 2026-12-08: `npm run release:verify` → 5/5 PASS; report index drift none; `git diff --check` → PASS.
 - AI/privacy impact: no AI/provider calls, no external research calls, no network, no RIS/AWS/Cognito access, no production data; all examples synthetic.
 
 ## Open Items
 
-- Independent review with Claude Haiku 5.5: **BLOCKED — no permitted/available managed route**.
+- Independent Review 2 with Claude Haiku 5.5: **PENDING**.
 - Later AI-assisted research and MOCEF research import remain future integration work.
 - No merge, release, tag or deployment.
