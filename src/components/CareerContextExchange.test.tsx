@@ -26,9 +26,10 @@ function context(): CareerContextV1 {
 }
 
 describe("CareerContextExchange", () => {
-  it("shows a preview and requires explicit confirmation", () => {
+  it("shows a preview, requires confirmation and forwards the merged context", () => {
     const base = context();
-    render(<CareerContextExchange baseContext={base} />);
+    const applied: CareerContextV1[] = [];
+    render(<CareerContextExchange baseContext={base} onApply={(value) => applied.push(value)} />);
     const markdown = exportCareerContextMarkdown(base);
     fireEvent.change(screen.getByLabelText("Markdown-Import"), { target: { value: markdown } });
     fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
@@ -39,5 +40,7 @@ describe("CareerContextExchange", () => {
     expect(screen.getByRole("button", { name: "Import übernehmen" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Import übernehmen" }));
     expect(screen.getByRole("status")).toHaveTextContent("pending_user_review");
+    expect(applied).toHaveLength(1);
+    expect(applied[0].reviewStatus).toBe("pending_user_review");
   });
 });

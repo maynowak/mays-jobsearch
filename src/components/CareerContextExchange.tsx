@@ -9,9 +9,10 @@ import type { CareerContextV1 } from "../lib/career/knowledge";
 
 export interface CareerContextExchangeProps {
   baseContext: CareerContextV1;
+  onApply?: (context: CareerContextV1) => void;
 }
 
-export function CareerContextExchange({ baseContext }: CareerContextExchangeProps) {
+export function CareerContextExchange({ baseContext, onApply }: CareerContextExchangeProps) {
   const [markdown, setMarkdown] = useState("");
   const [preview, setPreview] = useState<CareerContextImportPreview | null>(null);
   const [applied, setApplied] = useState<CareerContextApplyResult | null>(null);
@@ -33,14 +34,20 @@ export function CareerContextExchange({ baseContext }: CareerContextExchangeProp
   const apply = () => {
     if (!preview) return;
     try {
-      setApplied(applyCareerContextImport(baseContext, preview, confirmed));
+      const result = applyCareerContextImport(baseContext, preview, confirmed);
+      setApplied(result);
+      onApply?.(result.context);
       setError(null);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Import konnte nicht übernommen werden.");
     }
   };
 
-  const blocked = !preview || preview.errors.length > 0 || !confirmed;
+  const blocked =
+    !preview ||
+    preview.errors.length > 0 ||
+    preview.conflicts.length > 0 ||
+    !confirmed;
 
   return (
     <section aria-labelledby="career-context-exchange-title">
@@ -71,6 +78,16 @@ export function CareerContextExchange({ baseContext }: CareerContextExchangeProp
             Empfehlungen {preview.additions.recommendations ?? 0}.
           </p>
           <p>Synthetische Kennzeichnung: {preview.synthetic ? "ja" : "nein"}</p>
+          {preview.errors.length > 0 ? (
+            <div role="alert">
+              <p>Validierungsfehler:</p>
+              <ul>
+                {preview.errors.map((issue, index) => (
+                  <li key={`${issue.code}-${index}`}>{issue.message}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {preview.duplicateIds.length > 0 ? (
             <p role="alert">Doppelte Identitäten: {preview.duplicateIds.join(", ")}</p>
           ) : null}

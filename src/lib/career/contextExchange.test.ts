@@ -133,11 +133,18 @@ describe("E08 synthetic sources", () => {
 });
 
 describe("E09 review status", () => {
-  it("never promotes review status on import", () => {
+  it("never promotes any review status on import", () => {
     const incoming = context();
     incoming.reviewStatus = "accepted";
-    const result = applyCareerContextImport(context(), previewCareerContextImport(context(), incoming), true);
+    incoming.facts[0] = { ...incoming.facts[0], reviewStatus: "accepted" };
+    incoming.recommendations[0] = { ...incoming.recommendations[0], status: "accepted" };
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(preview.incoming.facts[0].reviewStatus).toBe("pending_user_review");
+    expect(preview.incoming.recommendations[0].status).toBe("proposed");
+    const result = applyCareerContextImport(context(), preview, true);
     expect(result.context.reviewStatus).toBe("pending_user_review");
+    expect(result.context.facts[0].reviewStatus).toBe("pending_user_review");
+    expect(result.context.recommendations[0].status).toBe("proposed");
   });
 });
 
@@ -202,6 +209,19 @@ describe("E14 size and structure limits", () => {
       expect(error).toBeInstanceOf(CareerContextExchangeError);
       const issueText = (error as CareerContextExchangeError).issues.map((issue) => issue.message).join(" ");
       expect(issueText).toMatch(/Zu viele Einträge/);
+    }
+  });
+
+  it("rejects excessive nesting depth", () => {
+    const nested = context() as CareerContextV1 & { extensions?: Record<string, unknown> };
+    nested.extensions = { a: { b: { c: { d: { e: { f: { g: { h: { i: 1 } } } } } } } } };
+    try {
+      parseCareerContextJson(JSON.stringify(nested));
+      throw new Error("expected rejection");
+    } catch (error) {
+      expect(error).toBeInstanceOf(CareerContextExchangeError);
+      const issueText = (error as CareerContextExchangeError).issues.map((issue) => issue.message).join(" ");
+      expect(issueText).toMatch(/Verschachtelung/);
     }
   });
 });

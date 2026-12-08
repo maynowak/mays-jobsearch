@@ -189,13 +189,11 @@ export function exportCareerContextMarkdown(
 ): string {
   assertValid(context);
   const safe = clone(context);
-  safe.sources = safe.sources
-    .filter((source) => source.sensitivity !== "secret")
-    .map((source) => {
-      const next = { ...source };
-      if (!options.includeLocator) delete next.locator;
-      return next;
-    });
+  safe.sources = safe.sources.map((source) => {
+    const next = { ...source };
+    if (!options.includeLocator) delete next.locator;
+    return next;
+  });
   // Extensions are intentionally not exported: they are opaque consumer data and
   // may contain local identifiers that are not part of the portable exchange.
   delete safe.extensions;
@@ -246,6 +244,14 @@ export function parseCareerContextJson(input: string): CareerContextV1 {
     ]);
   }
   const candidate = parsed as CareerContextV1;
+  if (objectDepth(candidate) > CAREER_CONTEXT_MAX_DEPTH) {
+    throw new CareerContextExchangeError("Karriere-Kontext abgelehnt.", [
+      { code: "depth", message: `Verschachtelung zu tief (> ${CAREER_CONTEXT_MAX_DEPTH}).` },
+    ]);
+  }
+  // Imported extensions are untrusted and unused by this exchange; do not merge
+  // opaque consumer payloads into the target context.
+  delete candidate.extensions;
   const issues = shapeIssues(candidate);
   if (issues.length > 0) throw new CareerContextExchangeError("Karriere-Kontext abgelehnt.", issues);
   assertValid(candidate);
@@ -292,28 +298,58 @@ export function previewCareerContextImport(
   incoming: CareerContextV1,
 ): CareerContextImportPreview {
   assertValid(base);
-  const errors = [...shapeIssues(incoming), ...validationIssues(incoming)];
-  const duplicates = duplicateIds(incoming);
+  const structural = shapeIssues(incoming);
+  if (structural.length > 0) {
+    return {
+      incoming,
+      errors: structural,
+      warnings: [],
+      additions: {
+        sources: 0,
+        facts: 0,
+        derivedMetrics: 0,
+        researchReferences: 0,
+        researchFindings: 0,
+        recommendations: 0,
+      },
+      conflicts: [],
+      duplicateIds: [],
+      sourceErrors: [],
+      synthetic: false,
+      requiresConfirmation: true,
+    };
+  }
+  const normalized = clone(incoming);
+  normalized.kind = "context-draft";
+  normalized.reviewStatus = "pending_user_review";
+  normalized.facts = normalized.facts.map((fact) => ({ ...fact, reviewStatus: "pending_user_review" }));
+  normalized.recommendations = normalized.recommendations.map((recommendation) => ({
+    ...recommendation,
+    status: "proposed",
+  }));
+
+  const errors = [...shapeIssues(normalized), ...validationIssues(normalized)];
+  const duplicates = duplicateIds(normalized);
   if (duplicates.length > 0) {
     errors.push({
       code: "duplicate",
       message: `Doppelte Identitäten im Import: ${duplicates.join(", ")}`,
     });
   }
-  const sourceErrors = sourceReferenceErrors(incoming);
+  const sourceErrors = sourceReferenceErrors(normalized);
   for (const error of sourceErrors) errors.push({ code: "source-reference", message: error });
-  const merged = mergeCareerContext(base, incoming);
+  const merged = mergeCareerContext(base, normalized);
   const synthetic =
-    incoming.sources.some((source) => source.synthetic) ||
-    incoming.facts.some((fact) => fact.synthetic) ||
-    incoming.researchReferences.some((reference) => reference.synthetic) ||
-    incoming.researchFindings.some((finding) => finding.synthetic) ||
-    incoming.recommendations.some((recommendation) => recommendation.synthetic);
+    normalized.sources.some((source) => source.synthetic) ||
+    normalized.facts.some((fact) => fact.synthetic) ||
+    normalized.researchReferences.some((reference) => reference.synthetic) ||
+    normalized.researchFindings.some((finding) => finding.synthetic) ||
+    normalized.recommendations.some((recommendation) => recommendation.synthetic);
   return {
-    incoming,
+    incoming: normalized,
     errors,
     warnings: merged.conflicts.length > 0 ? ["Konflikte erfordern eine explizite Prüfung."] : [],
-    additions: additions(base, incoming),
+    additions: additions(base, normalized),
     conflicts: merged.conflicts,
     duplicateIds: duplicates,
     sourceErrors,
