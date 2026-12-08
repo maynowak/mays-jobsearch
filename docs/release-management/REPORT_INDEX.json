@@ -9663,7 +9663,7 @@
       "status": "** `ORCHESTRA B02 — ALL FIVE PUBLIC PRODUCT PAGES READY FOR VISUAL ACCEPTANCE`",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "2adb6c1 2026-12-08",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -9671,9 +9671,7 @@
       ],
       "assetRefCount": 14,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md",
