@@ -1,3 +1,9 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-E — CAREER CONTEXT MD EXCHANGE CANDIDATE
+- Scope: versioned mays.career-context Markdown exchange, untrusted parser, preview, duplicate/conflict/source checks, explicit confirmation and synthetic example.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-E.md; 16/16 tests; build PASS; no AI/network/RIS/AWS access; no production data.
+- Execution Log: 2026-12-08 focused vitest → 16/16 PASS; npm run build → PASS; git diff --check → PASS.
+- Limits: no global navigation; browser acceptance pending for H; independent review BLOCKED (no permitted/available managed route).
+
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-D — PERSONAL CAREER KNOWLEDGE CANDIDATE
 - Scope: versioned CareerContextV1, provenance/evidence validation, derived metrics, research references/findings, recommendations and review states.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 16/16 tests; build PASS.

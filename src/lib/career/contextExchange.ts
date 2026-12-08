@@ -1,0 +1,353 @@
+import {
+  CAREER_CONTEXT_FORMAT,
+  CAREER_CONTEXT_SCHEMA_VERSION,
+  mergeCareerContext,
+  validateCareerContext,
+  type CareerContextMergeConflict,
+  type CareerContextV1,
+} from "./knowledge";
+
+export const CAREER_CONTEXT_MARKDOWN_MAX_BYTES = 256 * 1024;
+export const CAREER_CONTEXT_MAX_ENTITIES = 500;
+export const CAREER_CONTEXT_MAX_DEPTH = 8;
+
+export interface CareerContextExchangeIssue {
+  code: string;
+  message: string;
+}
+
+export class CareerContextExchangeError extends Error {
+  readonly issues: CareerContextExchangeIssue[];
+
+  constructor(message: string, issues: CareerContextExchangeIssue[] = []) {
+    super(message);
+    this.name = "CareerContextExchangeError";
+    this.issues = issues;
+  }
+}
+
+export interface CareerContextExportOptions {
+  /** Locator is omitted by default because it can contain local paths or personal data. */
+  includeLocator?: boolean;
+}
+
+export interface CareerContextImportPreview {
+  incoming: CareerContextV1;
+  errors: CareerContextExchangeIssue[];
+  warnings: string[];
+  additions: Record<string, number>;
+  conflicts: CareerContextMergeConflict[];
+  duplicateIds: string[];
+  sourceErrors: string[];
+  synthetic: boolean;
+  requiresConfirmation: true;
+}
+
+export interface CareerContextApplyResult {
+  context: CareerContextV1;
+  conflicts: CareerContextMergeConflict[];
+}
+
+function byteLength(value: string): number {
+  return new TextEncoder().encode(value).length;
+}
+
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function entityCount(context: CareerContextV1): number {
+  return (
+    context.sources.length +
+    context.facts.length +
+    context.derivedMetrics.length +
+    context.researchReferences.length +
+    context.researchFindings.length +
+    context.recommendations.length
+  );
+}
+
+function objectDepth(value: unknown, depth = 0): number {
+  if (depth > CAREER_CONTEXT_MAX_DEPTH) return depth;
+  if (value === null || typeof value !== "object") return depth;
+  if (Array.isArray(value)) {
+    return value.reduce<number>((max, item) => Math.max(max, objectDepth(item, depth + 1)), depth);
+  }
+  return Object.values(value as Record<string, unknown>).reduce<number>(
+    (max, item) => Math.max(max, objectDepth(item, depth + 1)),
+    depth,
+  );
+}
+
+function duplicateIds(context: CareerContextV1): string[] {
+  const collections: Array<[string, Array<{ id: string }>]> = [
+    ["source", context.sources],
+    ["fact", context.facts],
+    ["derivedMetric", context.derivedMetrics],
+    ["researchReference", context.researchReferences],
+    ["researchFinding", context.researchFindings],
+    ["recommendation", context.recommendations],
+  ];
+  const duplicates: string[] = [];
+  for (const [label, values] of collections) {
+    const seen = new Set<string>();
+    for (const value of values) {
+      if (seen.has(value.id)) duplicates.push(`${label}:${value.id}`);
+      seen.add(value.id);
+    }
+  }
+  return duplicates.sort();
+}
+
+function shapeIssues(context: CareerContextV1): CareerContextExchangeIssue[] {
+  const issues: CareerContextExchangeIssue[] = [];
+  if (typeof context !== "object" || context === null) {
+    return [{ code: "envelope", message: "Der Kontext muss ein JSON-Objekt sein." }];
+  }
+  if (context.format !== CAREER_CONTEXT_FORMAT) {
+    issues.push({ code: "format", message: "Unbekanntes Format; erwartet wird mays.career-context." });
+  }
+  if (context.schemaVersion !== CAREER_CONTEXT_SCHEMA_VERSION) {
+    issues.push({ code: "schemaVersion", message: "Unbekannte Schema-Version; Import abgelehnt." });
+  }
+  const arrays: Array<[string, unknown]> = [
+    ["sources", context.sources],
+    ["facts", context.facts],
+    ["derivedMetrics", context.derivedMetrics],
+    ["researchReferences", context.researchReferences],
+    ["researchFindings", context.researchFindings],
+    ["recommendations", context.recommendations],
+    ["openQuestions", context.openQuestions],
+  ];
+  for (const [name, value] of arrays) {
+    if (!Array.isArray(value)) issues.push({ code: "structure", message: `${name} muss ein Array sein.` });
+  }
+  if (entityCount(context) > CAREER_CONTEXT_MAX_ENTITIES) {
+    issues.push({
+      code: "size",
+      message: `Zu viele Einträge (${entityCount(context)} > ${CAREER_CONTEXT_MAX_ENTITIES}).`,
+    });
+  }
+  if (objectDepth(context) > CAREER_CONTEXT_MAX_DEPTH) {
+    issues.push({ code: "depth", message: `Verschachtelung zu tief (> ${CAREER_CONTEXT_MAX_DEPTH}).` });
+  }
+  return issues;
+}
+
+function validationIssues(context: CareerContextV1): CareerContextExchangeIssue[] {
+  let errors: string[] = [];
+  try {
+    errors = validateCareerContext(context);
+  } catch (error) {
+    return [{ code: "validation", message: error instanceof Error ? error.message : "Validierung fehlgeschlagen." }];
+  }
+  return errors.map((message) => ({ code: "validation", message }));
+}
+
+function sourceReferenceErrors(context: CareerContextV1): string[] {
+  const sourceIds = new Set(context.sources.map((source) => source.id));
+  const errors: string[] = [];
+  for (const fact of context.facts) {
+    for (const sourceId of fact.sourceIds) {
+      if (!sourceIds.has(sourceId)) errors.push(`fact ${fact.id} references unknown source ${sourceId}`);
+    }
+  }
+  for (const metric of context.derivedMetrics) {
+    for (const sourceId of metric.sourceIds) {
+      if (!sourceIds.has(sourceId)) errors.push(`derived metric ${metric.id} references unknown source ${sourceId}`);
+    }
+  }
+  for (const reference of context.researchReferences) {
+    if (!sourceIds.has(reference.provenanceSourceId)) {
+      errors.push(`reference ${reference.id} has unknown provenance source ${reference.provenanceSourceId}`);
+    }
+  }
+  for (const finding of context.researchFindings) {
+    const referenceIds = new Set(context.researchReferences.map((reference) => reference.id));
+    for (const referenceId of finding.referenceIds) {
+      if (!referenceIds.has(referenceId)) errors.push(`finding ${finding.id} references unknown research reference ${referenceId}`);
+    }
+  }
+  for (const recommendation of context.recommendations) {
+    for (const sourceId of recommendation.sourceIds) {
+      if (!sourceIds.has(sourceId)) errors.push(`recommendation ${recommendation.id} references unknown source ${sourceId}`);
+    }
+  }
+  return errors;
+}
+
+function assertValid(context: CareerContextV1): void {
+  const issues = [...shapeIssues(context), ...validationIssues(context)];
+  if (issues.length > 0) {
+    throw new CareerContextExchangeError("Der Karriere-Kontext ist ungültig.", issues);
+  }
+}
+
+export function exportCareerContextMarkdown(
+  context: CareerContextV1,
+  options: CareerContextExportOptions = {},
+): string {
+  assertValid(context);
+  const safe = clone(context);
+  safe.sources = safe.sources
+    .filter((source) => source.sensitivity !== "secret")
+    .map((source) => {
+      const next = { ...source };
+      if (!options.includeLocator) delete next.locator;
+      return next;
+    });
+  // Extensions are intentionally not exported: they are opaque consumer data and
+  // may contain local identifiers that are not part of the portable exchange.
+  delete safe.extensions;
+  const json = JSON.stringify(safe, null, 2);
+  return [
+    "# Mays Career Context",
+    "",
+    `- Format: ${CAREER_CONTEXT_FORMAT}`,
+    `- Schema-Version: ${CAREER_CONTEXT_SCHEMA_VERSION}`,
+    `- Dokument: ${safe.documentId}`,
+    `- Stand: ${safe.asOf}`,
+    `- Quellen: ${safe.sources.length}; Fakten: ${safe.facts.length}; Empfehlungen: ${safe.recommendations.length}`,
+    "",
+    "> Dieser Export enthält keine CV-Rohdaten, keine Kontaktdaten und keine Secrets. Er ist ein synthetischer bzw. nutzergesteuerter Datenaustausch.",
+    "",
+    "```json",
+    json,
+    "```",
+    "",
+  ].join("\n");
+}
+
+function fencedJsonBlocks(markdown: string): string[] {
+  const blocks: string[] = [];
+  const re = /```json[ \t]*\r?\n([\s\S]*?)```/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(markdown)) !== null) blocks.push(match[1]);
+  return blocks;
+}
+
+export function parseCareerContextJson(input: string): CareerContextV1 {
+  if (byteLength(input) > CAREER_CONTEXT_MARKDOWN_MAX_BYTES) {
+    throw new CareerContextExchangeError("Der Import ist zu groß.", [
+      { code: "size", message: `Maximal ${CAREER_CONTEXT_MARKDOWN_MAX_BYTES} Bytes erlaubt.` },
+    ]);
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(input);
+  } catch {
+    throw new CareerContextExchangeError("Ungültiges JSON im Karriere-Kontext.", [
+      { code: "json", message: "Der JSON-Block konnte nicht geparst werden." },
+    ]);
+  }
+  if (typeof parsed !== "object" || parsed === null) {
+    throw new CareerContextExchangeError("Ungültiger Karriere-Kontext.", [
+      { code: "envelope", message: "Der JSON-Block muss ein Objekt enthalten." },
+    ]);
+  }
+  const candidate = parsed as CareerContextV1;
+  const issues = shapeIssues(candidate);
+  if (issues.length > 0) throw new CareerContextExchangeError("Karriere-Kontext abgelehnt.", issues);
+  assertValid(candidate);
+  return candidate;
+}
+
+export function parseCareerContextMarkdown(markdown: string): CareerContextV1 {
+  if (byteLength(markdown) > CAREER_CONTEXT_MARKDOWN_MAX_BYTES) {
+    throw new CareerContextExchangeError("Der Markdown-Import ist zu groß.", [
+      { code: "size", message: `Maximal ${CAREER_CONTEXT_MARKDOWN_MAX_BYTES} Bytes erlaubt.` },
+    ]);
+  }
+  const blocks = fencedJsonBlocks(markdown);
+  if (blocks.length !== 1) {
+    throw new CareerContextExchangeError("Mehrdeutiger Markdown-Import.", [
+      {
+        code: "json-blocks",
+        message: `Genau ein JSON-Block wird erwartet; gefunden: ${blocks.length}.`,
+      },
+    ]);
+  }
+  return parseCareerContextJson(blocks[0]);
+}
+
+function additions(base: CareerContextV1, incoming: CareerContextV1): Record<string, number> {
+  const collections: Array<[string, Array<{ id: string }>, Array<{ id: string }>]> = [
+    ["sources", base.sources, incoming.sources],
+    ["facts", base.facts, incoming.facts],
+    ["derivedMetrics", base.derivedMetrics, incoming.derivedMetrics],
+    ["researchReferences", base.researchReferences, incoming.researchReferences],
+    ["researchFindings", base.researchFindings, incoming.researchFindings],
+    ["recommendations", base.recommendations, incoming.recommendations],
+  ];
+  const result: Record<string, number> = {};
+  for (const [name, existing, next] of collections) {
+    const ids = new Set(existing.map((entry) => entry.id));
+    result[name] = next.filter((entry) => !ids.has(entry.id)).length;
+  }
+  return result;
+}
+
+export function previewCareerContextImport(
+  base: CareerContextV1,
+  incoming: CareerContextV1,
+): CareerContextImportPreview {
+  assertValid(base);
+  const errors = [...shapeIssues(incoming), ...validationIssues(incoming)];
+  const duplicates = duplicateIds(incoming);
+  if (duplicates.length > 0) {
+    errors.push({
+      code: "duplicate",
+      message: `Doppelte Identitäten im Import: ${duplicates.join(", ")}`,
+    });
+  }
+  const sourceErrors = sourceReferenceErrors(incoming);
+  for (const error of sourceErrors) errors.push({ code: "source-reference", message: error });
+  const merged = mergeCareerContext(base, incoming);
+  const synthetic =
+    incoming.sources.some((source) => source.synthetic) ||
+    incoming.facts.some((fact) => fact.synthetic) ||
+    incoming.researchReferences.some((reference) => reference.synthetic) ||
+    incoming.researchFindings.some((finding) => finding.synthetic) ||
+    incoming.recommendations.some((recommendation) => recommendation.synthetic);
+  return {
+    incoming,
+    errors,
+    warnings: merged.conflicts.length > 0 ? ["Konflikte erfordern eine explizite Prüfung."] : [],
+    additions: additions(base, incoming),
+    conflicts: merged.conflicts,
+    duplicateIds: duplicates,
+    sourceErrors,
+    synthetic,
+    requiresConfirmation: true,
+  };
+}
+
+export function applyCareerContextImport(
+  base: CareerContextV1,
+  preview: CareerContextImportPreview,
+  confirmed: boolean,
+): CareerContextApplyResult {
+  if (!confirmed) {
+    throw new CareerContextExchangeError("Import nicht bestätigt.", [
+      { code: "confirmation", message: "Der Import darf erst nach expliziter Benutzerprüfung übernommen werden." },
+    ]);
+  }
+  if (preview.errors.length > 0) {
+    throw new CareerContextExchangeError("Import enthält Fehler.", preview.errors);
+  }
+  const merged = mergeCareerContext(base, preview.incoming);
+  return {
+    context: {
+      ...merged.context,
+      reviewStatus: "pending_user_review",
+    },
+    conflicts: merged.conflicts,
+  };
+}
+
+export function parseAndPreviewCareerContextMarkdown(
+  base: CareerContextV1,
+  markdown: string,
+): CareerContextImportPreview {
+  return previewCareerContextImport(base, parseCareerContextMarkdown(markdown));
+}

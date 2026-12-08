@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1851,
-    "topLevelReports": 678,
+    "reportFilesTotal": 1852,
+    "topLevelReports": 679,
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307119384
+    "bytes": 307122105
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 305,
+      "entries": 306,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-08",
-      "reportRefs": 342,
+      "reportRefs": 343,
       "prs": [
         1,
         2,
@@ -523,6 +523,7 @@
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
@@ -541,6 +542,7 @@
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
@@ -594,7 +596,7 @@
     ]
   },
   "linkCheck": {
-    "files": 800,
+    "files": 802,
     "links": 363,
     "localLinks": 236,
     "broken": [
@@ -4816,6 +4818,26 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-08 · JM-CAREER-INTELLIGENCE-02-D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
+      "bytes": 2721,
+      "contentHash": "d5a9c1051ff8a32b",
+      "title": "JM-CAREER-INTELLIGENCE-02-E — Career Context MD Exchange",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — INDEPENDENT REVIEW BLOCKED",
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-08 · JM-CAREER-INTELLIGENCE-02-E"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
