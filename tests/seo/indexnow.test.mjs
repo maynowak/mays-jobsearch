@@ -45,6 +45,9 @@ describe("changed-file mapping", () => {
     const urls = mapChangedFilesToUrls([
       "index.html",
       "src/App.tsx",
+      "public/ki-jobsuche/index.html",
+      "public/job-matching/index.html",
+      "public/product-pages.css",
       "public/datenschutz/index.html",
       "public/impressum/index.html",
       "public/datenschutzprinzipien/index.html",
@@ -56,6 +59,8 @@ describe("changed-file mapping", () => {
     expect(urls).toEqual(
       [
         canonicalUrl("/"),
+        canonicalUrl("/ki-jobsuche"),
+        canonicalUrl("/job-matching"),
         canonicalUrl("/datenschutz"),
         canonicalUrl("/impressum"),
         canonicalUrl("/datenschutzprinzipien"),
@@ -124,7 +129,7 @@ describe("runIndexNow", () => {
     expect(log.mock.calls.join(" ")).toContain("Indexing status: not verified");
   });
 
-  it("reports HTTP 200 separately and supports the initial four public URLs", async () => {
+  it("reports HTTP 200 separately and supports the initial six public URLs", async () => {
     const fetchImpl = vi.fn(async () => ({ status: 200 }));
     const log = vi.fn();
     const result = await runIndexNow({

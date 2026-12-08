@@ -8,17 +8,19 @@
 Only these canonical URLs may be submitted:
 
 - `https://www.mays-job-matcher.app/`
+- `https://www.mays-job-matcher.app/ki-jobsuche`
+- `https://www.mays-job-matcher.app/job-matching`
 - `https://www.mays-job-matcher.app/datenschutz`
 - `https://www.mays-job-matcher.app/impressum`
 - `https://www.mays-job-matcher.app/datenschutzprinzipien`
 
-Private routes (`/profil`, `/search`, `/cv-builder/workspace`, `/auth/*`,
-`/anmelden`, `/registrieren`, `/email-bestaetigen`, `/dev/*`, `/app.html`,
-`/landingspage2`) are protected by authentication and `X-Robots-Tag:
-noindex, nofollow`; they are deliberately **not** blocked in robots.txt, so
-search engines can see and honor the noindex directive. The IndexNow URL policy
-also excludes them. Alternative hosts (`*.vercel.app`, preview deployments) are
-never submitted.
+`/search` and `/cv-builder/workspace` are public/session-based but remain
+`X-Robots-Tag: noindex, nofollow`; `/profil`, `/auth/*`, `/anmelden`,
+`/registrieren`, `/email-bestaetigen`, `/dev/*`, `/app.html` and
+`/landingspage2` are login-gated or application shells. These routes are
+deliberately **not** blocked in robots.txt, so search engines can see and honor
+the noindex directive. The IndexNow URL policy also excludes them. Alternative
+hosts (`*.vercel.app`, preview deployments) are never submitted.
 
 ## Bing Webmaster verification
 
@@ -75,7 +77,7 @@ The workflow validates the **exact canonical host**
 build SHA against the live bundle, the public IndexNow key file and the sitemap
 before submission. It diffs the deployment SHA against the previous successful
 matcher production deployment, maps changed files to public URLs and submits
-only those; on the first controlled run it prepares the four public sitemap
+only those; on the first controlled run it prepares the six public sitemap
 URLs. A per-deployment cache prevents duplicate submission of the same SHA.
 Previews and alternative hosts are excluded. Without `INDEXNOW_ENABLED=true`,
 automatic submission is inert; manual workflow dispatch remains a dry run unless

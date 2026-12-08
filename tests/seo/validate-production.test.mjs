@@ -23,12 +23,28 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
     if (value === `${SITE_ORIGIN}/assets/main-abc.js`) {
       return { status: 200, text: async () => `commitSha:"${sha}"` };
     }
+    if (
+      [
+        "/ki-jobsuche",
+        "/job-matching",
+        "/datenschutz",
+        "/impressum",
+        "/datenschutzprinzipien",
+      ].includes(value.slice(SITE_ORIGIN.length))
+    ) {
+      return {
+        status: 200,
+        text: async () => `<html><head><link rel="canonical" href="${value}" /></head></html>`,
+      };
+    }
     if (value === keyInfo.keyLocation) {
       return { status: 200, text: async () => keyText };
     }
     if (value === `${SITE_ORIGIN}/sitemap.xml`) {
       const locs = [
         "/",
+        "/ki-jobsuche",
+        "/job-matching",
         "/datenschutz",
         "/impressum",
         "/datenschutzprinzipien",
@@ -46,7 +62,7 @@ describe("validateProduction", () => {
     const result = await validateProduction({ sha, fetchImpl: mockFetch() });
     expect(result.ok).toBe(true);
     expect(result.sha).toBe(sha);
-    expect(result.sitemapUrls).toBe(4);
+    expect(result.sitemapUrls).toBe(6);
   });
 
   it("rejects an alternative or non-canonical host before fetching", async () => {

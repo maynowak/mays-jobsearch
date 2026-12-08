@@ -33,7 +33,7 @@
 | **Seitentitel** | KI-Jobsuche mit Passungsvergleich \| May’s Job Matcher |
 | **Meta-Description** | Starte deine Jobsuche mit individuellen Suchprofilen und optionalem KI-Matching. Vergleiche Stellen, Anforderungen und deine Qualifikationen in May’s Job Matcher. |
 | **Inhaltsstruktur** | H1 KI-Jobsuche; Einstieg ohne Anmeldung; Suchprofil; Stellenquellen; KI-Matching; Score/Begründung/Vorbereitungsfrage; Grenzen; Datenschutz; FAQ; CTA |
-| **Belegte Funktion** | Öffentliche Suche, Suchprofil, Keyword-Vorauswahl, optionale KI-Bewertung von max. 10 Kandidaten, Top-5 mit Score/Begründung/Vorbereitungsfrage |
+| **Belegte Funktion** | Öffentliche Suche, Suchprofil, Keyword-Vorauswahl, optionale KI-Bewertung von max. 10 Kandidaten, bis zu zehn bewertete Kandidaten mit Score; die fünf besten zusätzlich mit Begründung und Vorbereitungsfrage |
 | **Call-to-Action** | **„Jobsuche starten“** → `/search`; sekundär „Matching verstehen“ → `/job-matching` |
 | **Interne Verlinkung** | `/job-matching`, `/lebenslauf-analyse`, `/bewerbungsverwaltung`, `/datenschutzprinzipien` |
 | **Datenschutzanforderungen** | Suche ohne Login möglich; KI-Nutzung transparent erklären; keine Aussage „anonym“; keine CV-Rohdaten in Marketing; AI-Consent nur dort, wo tatsächlich AI genutzt wird |

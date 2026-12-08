@@ -47,8 +47,9 @@ wählen** die Sidebar.
    Arbeitsmodell und Arbeitszeit.
 3. Starte die Suche. Die App lädt Stellen, wählt Kandidaten vor und bewertet
    maximal zehn davon per KI.
-4. Die ersten fünf Treffer werden angezeigt. Weitere bewertete Treffer kannst
-   du lokal einblenden; dafür ist kein zweiter Suchlauf nötig.
+4. Alle bewerteten Treffer erscheinen mit Score und sind paginiert; die fünf
+   besten erhalten zusätzlich Begründung und Vorbereitungsfrage. Für weitere
+   Treffer ist kein zweiter Suchlauf nötig.
 
 Jede Trefferkarte zeigt einen Score, eine Begründung und eine
 Vorbereitungsfrage. Der Score ist eine KI-Einschätzung, keine Garantie.

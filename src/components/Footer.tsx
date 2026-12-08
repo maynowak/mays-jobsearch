@@ -12,6 +12,11 @@ export default function Footer({ info = {} }: Props) {
 
   return (
     <footer className="footer">
+      <nav className="footer-links" aria-label={t("footer.productAriaLabel")}>
+        <a href="/ki-jobsuche">{t("footer.aiJobSearch")}</a>
+        <span aria-hidden="true">·</span>
+        <a href="/job-matching">{t("footer.jobMatching")}</a>
+      </nav>
       <nav className="footer-links" aria-label={t("footer.legalAriaLabel")}>
         <a href="/impressum">{t("footer.imprint")}</a>
         <span aria-hidden="true">·</span>

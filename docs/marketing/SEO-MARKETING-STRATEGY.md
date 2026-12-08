@@ -52,7 +52,7 @@ Die Strategie stützt sich ausschließlich auf tatsächlich belegte Funktionen a
 | Bereich | Belegter Umfang |
 |---|---|
 | Jobsuche | Öffentliche Suche nach Fähigkeiten, Zielrolle, Ort, Umkreis, Arbeitsmodell und Arbeitszeit; verfügbare Quellen konfigurationsabhängig |
-| Matching | Keyword-Vorauswahl, danach optionale KI-Bewertung von maximal zehn Kandidaten; Top-5 mit Score, Begründung und Vorbereitungsfrage |
+| Matching | Keyword-Vorauswahl, danach optionale KI-Bewertung von maximal zehn Kandidaten; bis zu zehn bewertete Kandidaten mit Score; die fünf besten zusätzlich mit Begründung und Vorbereitungsfrage |
 | ATS-Analyse | ATS-orientierter Vergleich für eine konkrete Stelle; deterministische Basis plus optionale KI-Formulierungen mit Consent |
 | CV | PDF-Import im Browser, Importprüfung, strukturierter Editor, drei Templates, PDF-Export; extrahierter Text kann für KI-Funktionen mit Consent übermittelt werden; dauerhafte Speicherung optional im freigegebenen Limited Pilot |
 | Bewerbungen | Login erforderlich; Entwürfe, Statusverlauf, Wiedervorlagen, Anschreiben, Export; Löschung setzt Löschmarker (keine sofortige physische Löschung); nach Login Session- oder RIS-Konto-Speicherung (Limited Pilot) |

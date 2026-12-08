@@ -79,6 +79,21 @@ export async function validateProduction({
     }
   }
 
+  // Fail closed when a URL advertised in the sitemap is not actually served as
+  // an indexable public page. This catches routing/rewrite regressions before
+  // IndexNow can submit a 404 or a redirect to the SPA shell.
+  for (const route of PUBLIC_INDEXABLE_ROUTES) {
+    const publicUrl = canonicalUrl(route);
+    const pageResponse = await fetchImpl(publicUrl);
+    if (pageResponse.status !== 200) {
+      throw new Error(`public page ${route} returned HTTP ${pageResponse.status}`);
+    }
+    const pageHtml = await pageResponse.text();
+    if (!pageHtml.includes(`rel="canonical" href="${publicUrl}"`)) {
+      throw new Error(`public page ${route} is missing its canonical URL`);
+    }
+  }
+
   return {
     ok: true,
     url: SITE_ORIGIN,

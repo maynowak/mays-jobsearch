@@ -46,6 +46,31 @@ describe("LEGAL-IMPRINT-01: Footer mit Legal-Links", () => {
     expect(principlesLink).toHaveAttribute("href", "/datenschutzprinzipien");
   });
 
+  it("enthält die beiden öffentlichen Produktseiten", () => {
+    render(
+      <LangProvider>
+        <Footer />
+      </LangProvider>
+    );
+
+    expect(screen.getByRole("link", { name: "KI-Jobsuche" })).toHaveAttribute("href", "/ki-jobsuche");
+    expect(screen.getByRole("link", { name: "Job-Matching" })).toHaveAttribute("href", "/job-matching");
+    expect(screen.getByRole("navigation", { name: "Produktseiten" })).toBeInTheDocument();
+  });
+
+  it("englische Produkt-Labels bei EN-Sprache", () => {
+    localStorage.setItem("mj-lang", "en");
+    render(
+      <LangProvider>
+        <Footer />
+      </LangProvider>
+    );
+
+    expect(screen.getByRole("link", { name: "AI job search" })).toHaveAttribute("href", "/ki-jobsuche");
+    expect(screen.getByRole("link", { name: "Job matching" })).toHaveAttribute("href", "/job-matching");
+    expect(screen.getByRole("navigation", { name: "Product pages" })).toBeInTheDocument();
+  });
+
   it("Legal-Links sind in nav mit aria-label 'Rechtliche Links'", () => {
     render(
       <LangProvider>

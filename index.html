@@ -36,9 +36,37 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>" />
     <link rel="stylesheet" href="/src/styles.css" />
     <link rel="stylesheet" href="/src/landingpage2.css" />
+    <style>
+      .static-product-links {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0.9rem 1.25rem 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem 0.9rem;
+        flex-wrap: wrap;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.9rem;
+        color: #4b6470;
+      }
+      .static-product-links span { font-weight: 700; color: #102a2e; }
+      .static-product-links a {
+        color: #0f766e;
+        font-weight: 650;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .static-product-links a:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <nav class="static-product-links" aria-label="Produktseiten">
+      <span>Produktseiten:</span>
+      <a href="/ki-jobsuche">KI-Jobsuche</a>
+      <a href="/job-matching">Job-Matching</a>
+    </nav>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

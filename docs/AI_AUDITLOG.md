@@ -9462,3 +9462,18 @@ Ergebnis:
   als Limited Pilot) korrigiert, F2–F13 eingearbeitet, finaler Freeze/Index-
   Rebuild schließt F3/F4/F14
 - Keine öffentliche Seite ohne Orchestra-B-Privacy-/Claim-Gate freigegeben
+
+2026-12-08 · JM-SEO-PRODUCT-PAGES-01 — ORCHESTRA B01 PUBLIC PRODUCT PAGES
+- Zwei statische, crawlbereite Produktseiten `/ki-jobsuche` und `/job-matching`
+  mit gemeinsamer Design-CSS, individuellen Titeln/Meta-Descriptions/Canonicals,
+  Header-/Footer-Navigation und CTA `/search`
+- Footer um Produktlinks DE/EN ergänzt; Landing-/App-Navigation unverändert
+- Sitemap, IndexNow-Allowlist, URL-Mapping und validatorische Sitemap-Erwartung
+  auf sechs öffentliche URLs erweitert; private Routen bleiben ausgeschlossen
+- Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
+  Sessions für Content/Frontend/Test/Privacy/Independent dokumentiert
+- Fokussiert 86/86 PASS; Build PASS; Desktop-/Mobile-Screenshots erstellt;
+  vollständige Serie und Reviews werden vor dem finalen Commit abgeschlossen
+- Kein Main-Merge, kein Production-Deployment, keine Live-IndexNow-Übermittlung,
+  INDEXNOW_ENABLED unverändert, keine Versions-/RIS-/AWS-/Terraform-Änderung
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-01.md
