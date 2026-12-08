@@ -26,7 +26,7 @@ describe("CareerDashboard", () => {
     render(<LangProvider><CareerDashboard dashboard={model} /></LangProvider>);
     expect(screen.getByRole("heading", { name: "Career Intelligence" })).toBeInTheDocument();
     expect(screen.getAllByText("Bewerbungen").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("N/A").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/k\. A\./).length).toBeGreaterThan(0);
     expect(screen.getByText(/Berechtigter Snapshot/)).toBeInTheDocument();
   });
 });

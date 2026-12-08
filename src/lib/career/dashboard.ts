@@ -129,7 +129,7 @@ export function computeCareerDashboard(
   const interviews = apps.flatMap((application) =>
     application.history
       .filter((entry) => entry.kind === "interview")
-      .map((entry) => ({ application, at: Date.parse(`${calendarDate(entry.scheduledAt, scope.timezone)}T00:00:00.000Z`) }))
+      .map((entry) => ({ application, at: Date.parse(entry.scheduledAt) }))
   );
   const responseDurations = apps
     .map((application) => {
@@ -175,8 +175,8 @@ export function computeCareerDashboard(
   };
 }
 
-export function formatMetric(metricValue: CareerDashboardMetric): string {
-  if (metricValue.value === null) return "N/A";
+export function formatMetric(metricValue: CareerDashboardMetric, naLabel = "N/A"): string {
+  if (metricValue.value === null) return naLabel;
   if (metricValue.unit === "ratio") return `${Math.round(metricValue.value * 100)}%`;
   if (metricValue.unit === "days") return `${metricValue.value.toFixed(1)} d`;
   return String(metricValue.value);

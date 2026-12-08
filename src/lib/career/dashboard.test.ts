@@ -113,4 +113,10 @@ describe("career dashboard metrics", () => {
     expect(result.totalApplications.value).toBe(1);
     expect(result.activeApplications.value).toBe(1);
   });
+  it("keeps an interview later today in the upcoming window", () => {
+    const result = computeCareerDashboard([
+      app("1", { history: [{ kind: "interview", id: "i1", at: "2026-12-08T08:00:00Z", scheduledAt: "2026-12-08T18:00:00Z" }] }),
+    ], { asOf: "2026-12-08T12:00:00Z", timezone: "Europe/Berlin", population: "authorized-snapshot" });
+    expect(result.upcomingInterviews7.value).toBe(1);
+  });
 });
