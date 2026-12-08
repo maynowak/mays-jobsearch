@@ -1,3 +1,8 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-B — CAREER DASHBOARD INTELLIGENCE CANDIDATE
+- Scope: storage-neutral metrics, timezone-aware calendar comparisons, version-aware dedupe, population-consistent rates; responsive component.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-B.md; 13/13 tests; build PASS.
+- Limits: no global navigation integration; screenshots/acceptance deferred to H; no AI calls, no RIS access, no production data.
+
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
 - Integration: Hotfix-Branch kontrolliert mit Main 2.10.0 zusammengeführt; Privacy Consent Center und Release-Evidenz erhalten; 2.9.1 als superseded-never-released dokumentiert.

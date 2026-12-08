@@ -27,6 +27,6 @@ describe("CareerDashboard", () => {
     expect(screen.getByRole("heading", { name: "Career Intelligence" })).toBeInTheDocument();
     expect(screen.getAllByText("Bewerbungen").length).toBeGreaterThan(0);
     expect(screen.getAllByText("N/A").length).toBeGreaterThan(0);
-    expect(screen.getByText(/authorized-snapshot/)).toBeInTheDocument();
+    expect(screen.getByText(/Berechtigter Snapshot/)).toBeInTheDocument();
   });
 });

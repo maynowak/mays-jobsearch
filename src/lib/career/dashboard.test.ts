@@ -89,4 +89,28 @@ describe("career dashboard metrics", () => {
     expect(result.medianTimeToFirstResponseDays.value).toBeNull();
     expect(result.medianTimeToFirstResponseDays.exclusions).toContain("requires at least two known response timestamps");
   });
+  it("uses the reporting timezone for calendar boundaries", () => {
+    const result = computeCareerDashboard([
+      app("1", { followUp: { dueOn: "2026-12-08", status: "open" } }),
+    ], { asOf: "2026-12-08T23:30:00Z", timezone: "Europe/Berlin", population: "authorized-snapshot" });
+    expect(result.overdueFollowUps.value).toBe(1);
+    expect(result.followUpsNext7Days.value).toBe(0);
+  });
+
+  it("does not count withdrawn response history in the response numerator", () => {
+    const result = computeCareerDashboard([
+      app("1", { status: "submitted" }),
+      app("2", { status: "withdrawn", history: [{ kind: "feedback", id: "f1", at: "2026-12-01T00:00:00Z", text: "response" }] }),
+    ], scope);
+    expect(result.responseRate.value).toBe(0);
+  });
+
+  it("keeps the highest version for duplicate ids", () => {
+    const result = computeCareerDashboard([
+      app("1", { version: 1, status: "draft" }),
+      app("1", { version: 2, status: "submitted" }),
+    ], scope);
+    expect(result.totalApplications.value).toBe(1);
+    expect(result.activeApplications.value).toBe(1);
+  });
 });

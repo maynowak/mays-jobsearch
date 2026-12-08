@@ -5,13 +5,13 @@ interface Props {
   dashboard: CareerDashboardModel;
 }
 
-function Metric({ label, metric }: { label: string; metric: CareerDashboardMetric }) {
+function Metric({ label, metric, unit }: { label: string; metric: CareerDashboardMetric; unit: string }) {
   return (
     <div className="career-dashboard__card">
       <span className="career-dashboard__label">{label}</span>
       <strong className="career-dashboard__value">{formatMetric(metric)}</strong>
       <span className="career-dashboard__scope">
-        {metric.denominator !== undefined ? `${metric.numerator ?? 0}/${metric.denominator}` : metric.unit}
+        {metric.denominator !== undefined ? `${metric.numerator ?? 0}/${metric.denominator}` : unit}
       </span>
     </div>
   );
@@ -36,6 +36,10 @@ export default function CareerDashboard({ dashboard }: Props) {
         source: "Quellenverteilung",
         asOf: "Stand",
         noData: "Keine Daten",
+        synthetic: "Synthetisch",
+        unitCount: "Anzahl",
+        unitRatio: "Anteil",
+        unitDays: "Tage",
       }
     : {
         title: "Career Intelligence",
@@ -53,6 +57,10 @@ export default function CareerDashboard({ dashboard }: Props) {
         source: "Source distribution",
         asOf: "As of",
         noData: "No data",
+        synthetic: "Synthetic",
+        unitCount: "count",
+        unitRatio: "ratio",
+        unitDays: "days",
       };
   const sourceEntries = Object.entries(dashboard.sourceDistribution);
   return (
@@ -60,21 +68,21 @@ export default function CareerDashboard({ dashboard }: Props) {
       <header className="career-dashboard__head">
         <div>
           <h3 id="career-dashboard-title">{copy.title}</h3>
-          <p>{dashboard.scope.population} · {dashboard.scope.timezone}</p>
+          <p>{copy.scope} · {dashboard.scope.timezone}{dashboard.scope.synthetic ? ` · ${copy.synthetic}` : ""}</p>
         </div>
-        <span className="career-dashboard__scope">{copy.asOf}: {dashboard.scope.asOf}</span>
+        <span className="career-dashboard__scope">{copy.asOf}: {dashboard.scope.asOf} · {dashboard.scope.timezone}</span>
       </header>
       <div className="career-dashboard__grid">
-        <Metric label={copy.total} metric={dashboard.totalApplications} />
-        <Metric label={copy.active} metric={dashboard.activeApplications} />
-        <Metric label={copy.drafts} metric={dashboard.drafts} />
-        <Metric label={copy.response} metric={dashboard.responseRate} />
-        <Metric label={copy.interviews} metric={dashboard.interviewCount} />
-        <Metric label={copy.offers} metric={dashboard.offerCount} />
-        <Metric label={copy.overdue} metric={dashboard.overdueFollowUps} />
-        <Metric label={copy.next7} metric={dashboard.followUpsNext7Days} />
-        <Metric label={copy.interviews7} metric={dashboard.upcomingInterviews7} />
-        <Metric label={copy.stale} metric={dashboard.staleDrafts} />
+        <Metric label={copy.total} metric={dashboard.totalApplications} unit={dashboard.totalApplications.unit === "days" ? copy.unitDays : dashboard.totalApplications.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.active} metric={dashboard.activeApplications} unit={dashboard.activeApplications.unit === "days" ? copy.unitDays : dashboard.activeApplications.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.drafts} metric={dashboard.drafts} unit={dashboard.drafts.unit === "days" ? copy.unitDays : dashboard.drafts.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.response} metric={dashboard.responseRate} unit={dashboard.responseRate.unit === "days" ? copy.unitDays : dashboard.responseRate.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.interviews} metric={dashboard.interviewCount} unit={dashboard.interviewCount.unit === "days" ? copy.unitDays : dashboard.interviewCount.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.offers} metric={dashboard.offerCount} unit={dashboard.offerCount.unit === "days" ? copy.unitDays : dashboard.offerCount.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.overdue} metric={dashboard.overdueFollowUps} unit={dashboard.overdueFollowUps.unit === "days" ? copy.unitDays : dashboard.overdueFollowUps.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.next7} metric={dashboard.followUpsNext7Days} unit={dashboard.followUpsNext7Days.unit === "days" ? copy.unitDays : dashboard.followUpsNext7Days.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.interviews7} metric={dashboard.upcomingInterviews7} unit={dashboard.upcomingInterviews7.unit === "days" ? copy.unitDays : dashboard.upcomingInterviews7.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
+        <Metric label={copy.stale} metric={dashboard.staleDrafts} unit={dashboard.staleDrafts.unit === "days" ? copy.unitDays : dashboard.staleDrafts.unit === "ratio" ? copy.unitRatio : copy.unitCount} />
       </div>
       <div className="career-dashboard__sources">
         <strong>{copy.source}</strong>

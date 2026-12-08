@@ -46,11 +46,30 @@ const RESPONSE: ApplicationStatus[] = ["feedback", "interview", "offer", "reject
 const SUBMITTED_OR_LATER: ApplicationStatus[] = ["submitted", "feedback", "interview", "offer", "rejected"];
 
 function uniqueApplications(applications: SessionApplicationV1[]): SessionApplicationV1[] {
-  return [...new Map(applications.map((application) => [application.localId, application])).values()];
+  const unique = new Map<string, SessionApplicationV1>();
+  for (const application of applications) {
+    const current = unique.get(application.localId);
+    if (!current || application.version > current.version || (application.version === current.version && application.updatedAt > current.updatedAt)) {
+      unique.set(application.localId, application);
+    }
+  }
+  return [...unique.values()];
 }
 
-function day(value: string): number {
-  return Date.parse(`${value.slice(0, 10)}T00:00:00.000Z`);
+function calendarDate(value: string, timeZone: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(value));
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function day(value: string, timeZone: string): number {
+  return Date.parse(`${calendarDate(value, timeZone)}T00:00:00.000Z`);
 }
 
 function metric(
@@ -95,7 +114,7 @@ export function computeCareerDashboard(
 ): CareerDashboard {
   const apps = uniqueApplications(applications);
   const now = Date.parse(scope.asOf);
-  const today = day(scope.asOf.slice(0, 10));
+  const today = day(scope.asOf, scope.timezone);
   const count = (predicate: (application: SessionApplicationV1) => boolean) => apps.filter(predicate).length;
   const sourceDistribution: Record<string, number> = {};
   const channelDistribution: Record<string, number> = {};
@@ -110,7 +129,7 @@ export function computeCareerDashboard(
   const interviews = apps.flatMap((application) =>
     application.history
       .filter((entry) => entry.kind === "interview")
-      .map((entry) => ({ application, at: Date.parse(entry.scheduledAt) }))
+      .map((entry) => ({ application, at: Date.parse(`${calendarDate(entry.scheduledAt, scope.timezone)}T00:00:00.000Z`) }))
   );
   const responseDurations = apps
     .map((application) => {
@@ -126,15 +145,15 @@ export function computeCareerDashboard(
     activeApplications: metric(count((application) => ACTIVE.includes(application.status)), scope, "count"),
     drafts: metric(count((application) => application.status === "draft"), scope, "count"),
     submittedOrLater: metric(count((application) => SUBMITTED_OR_LATER.includes(application.status)), scope, "count"),
-    responseCount: metric(count((application) => RESPONSE.includes(application.status) || firstResponseAt(application) !== null), scope, "count"),
+    responseCount: metric(count((application) => SUBMITTED_OR_LATER.includes(application.status) && (RESPONSE.includes(application.status) || firstResponseAt(application) !== null)), scope, "count"),
     responseRate: ratio(
-      count((application) => RESPONSE.includes(application.status) || firstResponseAt(application) !== null),
+      count((application) => SUBMITTED_OR_LATER.includes(application.status) && (RESPONSE.includes(application.status) || firstResponseAt(application) !== null)),
       count((application) => SUBMITTED_OR_LATER.includes(application.status)),
       scope,
     ),
     interviewCount: metric(count((application) => application.status === "interview" || application.history.some((entry) => entry.kind === "interview")), scope, "count"),
     interviewRate: ratio(
-      count((application) => application.status === "interview" || application.history.some((entry) => entry.kind === "interview")),
+      count((application) => SUBMITTED_OR_LATER.includes(application.status) && (application.status === "interview" || application.history.some((entry) => entry.kind === "interview"))),
       count((application) => SUBMITTED_OR_LATER.includes(application.status)),
       scope,
     ),
@@ -142,9 +161,9 @@ export function computeCareerDashboard(
     offerRate: ratio(count((application) => application.status === "offer"), count((application) => SUBMITTED_OR_LATER.includes(application.status)), scope),
     rejectionCount: metric(count((application) => application.status === "rejected"), scope, "count"),
     withdrawnCount: metric(count((application) => application.status === "withdrawn"), scope, "count"),
-    overdueFollowUps: metric(openFollowUps.filter((application) => day(application.followUp!.dueOn) < today).length, scope, "count"),
+    overdueFollowUps: metric(openFollowUps.filter((application) => day(application.followUp!.dueOn, scope.timezone) < today).length, scope, "count"),
     followUpsNext7Days: metric(openFollowUps.filter((application) => {
-      const due = day(application.followUp!.dueOn);
+      const due = day(application.followUp!.dueOn, scope.timezone);
       return due >= today && due < today + 7 * 86_400_000;
     }).length, scope, "count"),
     upcomingInterviews7: metric(interviews.filter((entry) => entry.at >= now && entry.at < now + 7 * 86_400_000).length, scope, "count"),
