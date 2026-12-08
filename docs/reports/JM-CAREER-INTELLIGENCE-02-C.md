@@ -5,10 +5,13 @@
 - **Scope:** separate deadline/follow-up/interview planning contract, priorities, calendar projection
 - **Tests:** `planning.test.ts` + `CareerPlanningPanel.test.tsx` — 13/13 PASS
 - **Build/TypeScript:** PASS
-- **Scope:** timezone-aware calendar dates; no external calendar writes; no AI calls; no RIS access
+- **Contract:** timezone-aware calendar dates; no external calendar writes; no AI calls; no RIS access
 - **Limitations:** panel not mounted in global navigation yet; browser acceptance deferred to H
 
 ## Execution Log
 
-- 2026-12-08: planning tests 13/13 PASS; build PASS.
+- HEAD `5eb6650`; historical Base `bf2da3e`; current origin/main documented separately at review time.
+- `npx vitest run src/lib/career/planning.test.ts src/components/CareerPlanningPanel.test.tsx` → 13/13 PASS (2026-12-08).
+- `npm run build` → PASS (2026-12-08).
+- `git diff --check` → PASS.
 - AI/privacy impact: no AI/provider calls, no external calendar action, no RIS/AWS access.
