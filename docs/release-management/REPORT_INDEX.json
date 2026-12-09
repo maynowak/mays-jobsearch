@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1261,
     "orphanedAssets": 870,
-    "bytes": 339942983
+    "bytes": 339943161
   },
   "reconciliation": {
     "auditlog": {
@@ -85,7 +85,8 @@
         116,
         124,
         127,
-        130
+        130,
+        133
       ]
     },
     "missingReports": [
@@ -441,7 +442,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 770,
+      "tokens": 771,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
@@ -615,7 +616,7 @@
   },
   "linkCheck": {
     "files": 815,
-    "links": 451,
+    "links": 452,
     "localLinks": 320,
     "broken": [
       {
@@ -9632,16 +9633,18 @@
     },
     {
       "path": "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
-      "bytes": 11293,
-      "contentHash": "b803f26bc7309768",
+      "bytes": 11471,
+      "contentHash": "66d68e65c16d1ef3",
       "title": "JM-SEO-METADATA-QUALITY-01",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** `IMPLEMENTED / VERIFIED LOCAL — EXTERNAL BING RE-TEST PENDING`",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
-      "prs": [],
+      "lastCommit": "f7de299 2026-12-09",
+      "prs": [
+        133
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-09 · JM-SEO-METADATA-QUALITY-01"
