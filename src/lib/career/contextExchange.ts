@@ -239,6 +239,14 @@ function unsafeTextIssues(value: unknown): CareerContextExchangeIssue[] {
           issues.push({ code: "url-text", message: "Freitext enthält eine unsichere oder vertrauliche URL." });
         }
       }
+      const schemeLess = [
+        /(?:^|\s)([^\s:@]+:[^\s@]+@[^\s]+)/i,
+        /(?:^|\s)(\/\/[^\s]+)/i,
+        /(?:^|\s)((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\/[^\s]*(?:token|api[-_]?key|access[-_]?token)=[^\s]+)/i,
+      ];
+      if (schemeLess.some((pattern) => pattern.test(node))) {
+        issues.push({ code: "url-text", message: "Freitext enthält eine unsichere scheme-less Referenz." });
+      }
       return;
     }
     if (Array.isArray(node)) {

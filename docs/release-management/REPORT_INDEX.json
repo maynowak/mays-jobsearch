@@ -4978,14 +4978,14 @@
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md",
       "bytes": 3476,
-      "contentHash": "c673406bf01f5154",
+      "contentHash": "593a5cbb7639a235",
       "title": "JM-CAREER-INTELLIGENCE-02-H0P — Preview & Locator Privacy",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** IMPLEMENTATION CANDIDATE — FINDINGS, NO BLOCKER; DRAFT HANDOVER",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": "0a1f70f 2026-12-09",
+      "lastCommit": "44816d6 2026-12-09",
       "prs": [
         123
       ],

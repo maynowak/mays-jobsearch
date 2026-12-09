@@ -470,4 +470,18 @@ describe("H0P free-text URL privacy", () => {
     const exported = exportCareerContextMarkdown(value);
     expect(exported).toContain("https://doi.org/10.0000/synthetic.2026.001");
   });
+
+  it("blocks scheme-less, protocol-relative and token-bearing free text", () => {
+    for (const statement of [
+      "Contact user:pass@example.test for details",
+      "See //user:pass@example.test/x",
+      "Reference example.test/paper?access-token=secret",
+    ]) {
+      const value = context();
+      value.facts[0] = { ...value.facts[0], statement };
+      expect(() => exportCareerContextMarkdown(value)).toThrow(CareerContextExchangeError);
+      const preview = previewCareerContextImport(context(), value);
+      expect(preview.errors.some((issue) => issue.code === "url-text")).toBe(true);
+    }
+  });
 });
