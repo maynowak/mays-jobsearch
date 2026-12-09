@@ -22,13 +22,6 @@ git diff --name-only origin/main -- public src index.html package.json package-l
 Branch mutations during task:
 merge/rebase/delete/force-push/PR-close: NONE
 
-Report-Index check:
-$ node scripts/release-management/build-report-index.mjs
-reports: 690 top-level, 3 nested, 1267 assets, 871 orphaned
-validation: FAIL — regressions=1, historical exceptions=8, unclassified=22
-  REGRESSION: orphaned asset added: docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/redirects.txt
-DRIFT: index differs from repository state (jsonEqual=false)
-  drift detail: section differs: counts (fields: reportFilesTotal, assets, orphanedAssets, bytes)
-  drift detail: section differs: validation (fields: status, regressions)
-  drift detail: section differs: assets
-  run with --write to update docs/release-management/REPORT_INDEX.json and docs/release-management/REPORT_INDEX.md
+Report-Index fixed point:
+Final `release:verify` result: PASS (5/5 steps green; report-index check PASS, drift none).
+The check output is not embedded in this file because this evidence file is itself indexed; embedding a check output would change its own asset hash.

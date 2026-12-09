@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 339983438
+    "bytes": 339983001
   },
   "reconciliation": {
     "auditlog": {
@@ -19601,7 +19601,7 @@
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt",
-      "bytes": 1583,
+      "bytes": 1146,
       "referenced": true
     },
     {
