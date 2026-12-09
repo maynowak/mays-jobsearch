@@ -8,13 +8,13 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307122877
+    "bytes": 307124347
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 306,
+      "entries": 307,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-08",
+      "lastEntry": "2026-12-09",
       "reportRefs": 343,
       "prs": [
         1,
@@ -4825,15 +4825,15 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
-      "bytes": 3493,
-      "contentHash": "8b5cb2812f37a72a",
+      "bytes": 4963,
+      "contentHash": "3c07117acacba7a6",
       "title": "JM-CAREER-INTELLIGENCE-02-E — Career Context MD Exchange",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 3 APPLIED; FINAL REVIEW PENDING",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": "e6c60c0 2026-12-09",
+      "lastCommit": "959ef7b 2026-12-09",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [

@@ -53,3 +53,26 @@
 - Final native verification: **PENDING**.
 - Global navigation integration, browser screenshots and H acceptance: pending.
 - No merge, release, tag or deployment.
+
+## Handover / Deferred Findings
+
+- **Review status:** FINDINGS_NO_BLOCKER. Accepted only for separate Draft-PR handover and module development; no merge/release approval.
+- **Historical base:** `bf2da3e696b3b502690b3f229833e25d78217db0`.
+- **Current `origin/main` at handover:** `bf2da3e696b3b502690b3f229833e25d78217db0`.
+- **D dependency:** `b606922109ff3191e3b702757f4538eb42548327`.
+
+| ID | Task | Category | Priority | Deferred to gate |
+|---|---|---|---|---|
+| E-DF1 | Structured parse errors are not fully surfaced in the UI | Product/UX | Medium | H acceptance |
+| E-DF2 | `baseContext` object identity can reset preview/checkbox | Product/UX | Low | E integration |
+| E-DF3 | Missing UI tests for edit-invalidation and conflict blocking; non-boolean confirmation | Test | Low | H acceptance |
+| E-DF4 | Report/audit review-history wording and current-main reconciliation | Documentation | Low | Handover review |
+
+## Review History
+
+- Review 1: `ses_da90b90cbffeeXB0al2tZgAwVf` — BLOCKER E09; corrected.
+- Review 2: `ses_da8fcb442fferl6fgwYwUe4h4O` — FINDINGS, no blocker.
+- Review 3: `ses_da6a6e095ffe581BFZcsJHSyIN` — FINDINGS, no blocker.
+- Final verification: `ses_da69eef9effeEJ3YYPBaCnYJzO` — FINDINGS, no blocker. No PASS/GREEN claim.
+
+- **Governance:** project policy has `allowPush:false`; this task carries explicit owner authorization for feature-branch push and separate Draft-PRs only. Merge, release, tag and deployment remain forbidden.
