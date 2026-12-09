@@ -1,14 +1,11 @@
-2026-12-08 — Deadline & Calendar Intelligence C draft PR #119 (2.12.0 PROVISIONAL)
+2026-12-09 — Career Intelligence B–F integrated MINOR (2.12.0 PROVISIONAL, Integration PR #TBD)
 
-- Provisional Career Intelligence package; no release, merge, tag or deployment.
-
-2026-12-08 — Career Dashboard Intelligence B draft PR #118 (2.12.0 PROVISIONAL)
-
-- Provisional Career Intelligence package; no release, merge, tag or deployment.
-
-2026-12-08 — Career Context Knowledge D draft PR #120 (2.12.0 PROVISIONAL)
-
-- Provisional Career Intelligence package; no release, merge, tag or deployment.
+- D: stable CareerContextV1 knowledge/provenance contract.
+- E: versioned mays.career-context Markdown exchange with untrusted import and explicit confirmation.
+- F: versioned mays.research contract with research-draft isolation and evidence normalization.
+- B: scoped dashboard intelligence.
+- C: deadline and calendar intelligence.
+- Provisional only; no final release, merge, tag or production deployment. Deferred findings remain documented.
 
 2026-12-07 — Version 2.11.0 (Multi-Engine SEO MINOR, PR #116) — RELEASE CANDIDATE
 

@@ -1,3 +1,9 @@
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — CONTROLLED B–F CONSOLIDATION CANDIDATE
+- Integrated B, C, D, E, F checkpoints on feature/jm-career-intelligence-02-integration using signed --no-ff merges; no rebase, cherry-pick or source-branch changes.
+- Conflict resolution: chronological auditlog union, one provisional MINOR changelog entry, baseline union for all five package reports, report index regenerated (not hand-merged), B/C styles preserved.
+- Review status: existing B/C FINDINGS, D blocker corrected without re-review, E/F FINDINGS_NO_BLOCKER; integration review pending. No PASS/GREEN claim.
+- Limits: G waiting; H pending; no merge, release, tag, production deployment or MOCEF/agent-system change.
+
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-C — DEADLINE & CALENDAR INTELLIGENCE CANDIDATE
 - Scope: separate deadline/follow-up/interview items, timezone-aware calendar conversion, priority/overdue logic, responsive panel.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-C.md; HEAD `5eb6650`; 13/13 tests; build PASS.
