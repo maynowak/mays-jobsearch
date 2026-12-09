@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1855 |
-| Top-level reports (classified) | 682 |
+| Report files (docs/reports, recursive) | 1856 |
+| Top-level reports (classified) | 683 |
 | Nested reports | 3 |
 | Assets | 1170 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 307132674 |
+| Bytes | 307135660 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 53 |
 | security | 10 |
-| unclassified | 19 |
+| unclassified | 20 |
 | ux | 140 |
 | verification | 11 |
 
@@ -37,22 +37,22 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 421 |
+| baseline | 611 | | auditlog-era | 422 |
 | auto | 52 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 19 | |  |  |
+| unclassified | 20 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 338 | 317 | delta |
+| Unreferenced reports | 339 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 682 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 683 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,7 +80,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 19
+- Unclassified reports (need reliable evidence): 20
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-02-B.md
@@ -88,6 +88,7 @@
   - docs/reports/JM-CAREER-INTELLIGENCE-02-D.md
   - docs/reports/JM-CAREER-INTELLIGENCE-02-E.md
   - docs/reports/JM-CAREER-INTELLIGENCE-02-F.md
+  - docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-MAINTENANCE-01.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
@@ -100,7 +101,7 @@
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 58
+- Accounted reports from release-management tasks: 59
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
@@ -109,6 +110,7 @@
   - docs/reports/JM-CAREER-INTELLIGENCE-02-D.md
   - docs/reports/JM-CAREER-INTELLIGENCE-02-E.md
   - docs/reports/JM-CAREER-INTELLIGENCE-02-F.md
+  - docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md

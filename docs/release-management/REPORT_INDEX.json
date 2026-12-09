@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1855,
-    "topLevelReports": 682,
+    "reportFilesTotal": 1856,
+    "topLevelReports": 683,
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307132674
+    "bytes": 307135660
   },
   "reconciliation": {
     "auditlog": {
@@ -217,6 +217,7 @@
       "docs/reports/HTTP500-SKILLS-PARSING-01-EXECUTION_LOG.md",
       "docs/reports/JAVA-ONLY-SOURCES-01-EXECUTION_LOG.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
       "docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
@@ -435,7 +436,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 338,
+    "unreferencedCount": 339,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 763,
@@ -527,6 +528,7 @@
       "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
@@ -549,6 +551,7 @@
       "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
@@ -602,7 +605,7 @@
     ]
   },
   "linkCheck": {
-    "files": 805,
+    "files": 806,
     "links": 363,
     "localLinks": 236,
     "broken": [
@@ -4905,6 +4908,26 @@
       "auditlogEntries": [
         "2026-12-08 · JM-CAREER-INTELLIGENCE-02-F"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
+      "bytes": 2986,
+      "contentHash": "3399fe2c95d4a4f3",
+      "title": "JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — B–F Consolidation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** INTEGRATION CANDIDATE — FINDINGS_NO_BLOCKER; no PASS/GREEN claim",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        123
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
