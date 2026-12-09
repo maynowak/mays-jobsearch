@@ -15,7 +15,7 @@
       "entries": 311,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 346,
+      "reportRefs": 347,
       "prs": [
         1,
         2,
@@ -217,7 +217,6 @@
       "docs/reports/HTTP500-SKILLS-PARSING-01-EXECUTION_LOG.md",
       "docs/reports/JAVA-ONLY-SOURCES-01-EXECUTION_LOG.md",
       "docs/reports/JM-AI-QUALITY-01.md",
-      "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CV-BUILDER-01A.md",
       "docs/reports/JM-CV-BUILDER-01B.md",
       "docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md",
@@ -436,7 +435,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 339,
+    "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 763,
@@ -4922,12 +4921,14 @@
       "status": "** INTEGRATION CANDIDATE — FINDINGS_NO_BLOCKER; no PASS/GREEN claim",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "8dd8388 2026-12-09",
       "prs": [
         123
       ],
-      "auditlogReferenced": false,
-      "auditlogEntries": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
