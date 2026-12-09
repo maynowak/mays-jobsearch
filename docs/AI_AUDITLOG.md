@@ -1,3 +1,80 @@
+- H0 integration review: FINDINGS, no blocker; H0-R8 preview-security gate remains H7; H1 IA may proceed only after CI, preview integration blocked.
+- H0 consolidation: signed --no-ff merge on integration branch; H0 checkpoint 471ddd03; focused B-G/H0 116/116, full 2909 passed / 5 skipped; H0-R7 closed; H0-R8 preview-security gate blocks preview UI; H1 IA preparation allowed, preview integration blocked.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0 — EVIDENCE POLICY & CONTRACT HARDENING CANDIDATE
+- Scope: conservative research evidence policy, strict dates/timezones, source traceability, privacy and untrusted input.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md; 73/73 tests (analytics/research/contextExchange/component); build PASS; no provider/network/RIS/AWS calls.
+- Policy: accepted/draft research alone never legitimizes strong/moderate/verified; effective evidence remains unknown absent a trusted review process; synthetic provenance retained; recommendations proposed; no automatic writes.
+- Review: FINDINGS, no blocker; H0-R1/R6/R7 closed; final H0-R7/direct-path review `ses_da5f02cabffeX5fZnWU4rXCp9i` FINDINGS, no blocker; H0-R8..R11 residual; no PASS/GREEN claim.
+- Limits: H1–H8 not implemented; global UI/navigation pending; H1_READINESS BLOCKED.
+
+- G integration: signed --no-ff merge on the integration branch; G checkpoint 4a2dd87a; B-G focused 109/109, full 2902 passed / 5 skipped; H policy contract documented in integration report; H PENDING_DEPENDENCY.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-G — CAREER ANALYTICS & RECOMMENDATIONS CANDIDATE
+- Scope: storage-neutral career analytics, transparent populations/denominators, timeline/feedback metrics, qualification matching, research-draft isolation and proposed recommendations.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-G.md; 19/19 tests; build PASS; no network/AI/provider/RIS/AWS access; no automatic profile/application writes.
+- Review 1: BLOCKER H1 + M1–M8; correction 1 applied; Review 2 pending. No PASS/GREEN claim.
+- Review 2: FINDINGS, no blocker; H1 closed; accepted-contract unknown test added; timezone-window and accepted strong-evidence policy deferred to owner.
+- AI/privacy impact: no provider/network/RIS/AWS calls; no automatic profile/application writes; research drafts isolated; synthetic fixtures only.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — HANDOVER
+- Handover: integration Draft PR #123 against main; release classification MINOR, approval pending; no merge, release, tag or deployment.
+
+- D-DF1 closure: targeted independent D re-review session `ses_da67ddffeffe0HG4ky2torR3ZD`; verdict FINDINGS, no BLOCKER; detailed findings recorded in docs/reports/JM-CAREER-INTELLIGENCE-02-D.md. No D source-branch change.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — CONTROLLED B–F CONSOLIDATION CANDIDATE
+- Integrated B, C, D, E, F checkpoints on feature/jm-career-intelligence-02-integration using signed --no-ff merges; no rebase, cherry-pick or source-branch changes.
+- Conflict resolution: chronological auditlog union, one provisional MINOR changelog entry, baseline union for all five package reports, report index regenerated (not hand-merged), B/C styles preserved.
+- Review status: existing B/C FINDINGS, D blocker corrected; targeted D re-review completed (FINDINGS, no blocker), E/F FINDINGS_NO_BLOCKER; integration review pending. No PASS/GREEN claim.
+- Limits: G waiting; H pending; no merge, release, tag, production deployment or MOCEF/agent-system change.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md; focused 90/90, full suite 2883 passed / 5 skipped, build/release:verify PASS; integration review FINDINGS, no blocker.
+
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-C — DEADLINE & CALENDAR INTELLIGENCE CANDIDATE
+- Scope: separate deadline/follow-up/interview items, timezone-aware calendar conversion, priority/overdue logic, responsive panel.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-C.md; HEAD `5eb6650`; 13/13 tests; build PASS.
+- Execution Log: 2026-12-08 `npx vitest run src/lib/career/planning.test.ts src/components/CareerPlanningPanel.test.tsx` → 13/13 PASS; `npm run build` → PASS; `git diff --check` → PASS.
+- AI/privacy: no AI/provider calls, no external calendar action, no RIS/AWS access.
+- C Base: historical branch base `bf2da3e`; current origin/main verified as `bf2da3e` at acceptance.
+- Limits: no global navigation integration; no external calendar action; browser acceptance deferred to H; no AI calls, no RIS access.
+
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-B — CAREER DASHBOARD INTELLIGENCE CANDIDATE
+- Scope: storage-neutral metrics, timezone-aware calendar comparisons, version-aware dedupe, population-consistent rates; responsive component.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-B.md; HEAD `fe498e4`; 14/14 tests; build PASS.
+- Execution Log: 2026-12-08 `npx vitest run src/lib/career/dashboard.test.ts src/components/CareerDashboard.test.tsx` → 14/14 PASS; `npm run build` → PASS; `git diff --check` → PASS.
+- AI/privacy: no AI/provider calls, no RIS/AWS access, authorized snapshot only.
+- B Metric semantics: interview windows are instant-based; rates use submitted-or-later denominator; response history is population-restricted; follow-ups use timezone calendar dates.
+- Limits: no global navigation integration; screenshots/acceptance deferred to H; no AI calls, no RIS access, no production data.
+
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-F — SCIENTIFIC RESEARCH INTELLIGENCE CANDIDATE
+- Scope: versioned mays.research contract, references, study results, interpretations, recommendations, evidence/uncertainty/limitations and untrusted import.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-F.md; 22/22 tests; build PASS; no external research/AI/network/RIS/AWS access; no production data.
+- Execution Log: 2026-12-08 Review 1 FINDINGS, Review 2 BLOCKER; corrections 1-3 applied; focused vitest → 22/22 PASS; npm run build → PASS; release:verify 5/5 PASS; git diff --check → PASS.
+- Limits: no live research ingestion; final verification FINDINGS, no blocker; Review status remains FINDINGS_NO_BLOCKER.
+
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-E — CAREER CONTEXT MD EXCHANGE CANDIDATE
+- Scope: versioned mays.career-context Markdown exchange, untrusted parser, preview, duplicate/conflict/source checks, explicit confirmation and synthetic example.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-E.md; 25/25 tests; build PASS; no AI/network/RIS/AWS access; no production data.
+- Execution Log: 2026-12-08 Review 1 BLOCKER, Review 2 FINDINGS; corrections 1-2 applied; focused vitest → 25/25 PASS; npm run build → PASS; release:verify 5/5 PASS; git diff --check → PASS.
+- Limits: no global navigation; browser acceptance pending for H; Final review PENDING; correction 3 applied.
+
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-D — PERSONAL CAREER KNOWLEDGE CANDIDATE
+- Scope: versioned CareerContextV1, provenance/evidence validation, derived metrics, research references/findings, recommendations and review states.
+
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 16/16 tests; build PASS.
+- Limits: no UI/global integration; E/F/G consumers pending; no AI calls, no RIS access, no production data.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-E — HANDOVER (FINDINGS_NO_BLOCKER)
+- Review history: Review 1 BLOCKER E09; Reviews 2/3 and final verification FINDINGS, no blocker; no PASS/GREEN claim.
+- Deferred findings: E-DF1 UI structured-error display; E-DF2 baseContext identity reset; E-DF3 test gaps; E-DF4 documentation/base reconciliation.
+- Handover: separate Draft-PR only; no merge, release, tag or deployment. D dependency remains mandatory.
+
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
 - Integration: Hotfix-Branch kontrolliert mit Main 2.10.0 zusammengeführt; Privacy Consent Center und Release-Evidenz erhalten; 2.9.1 als superseded-never-released dokumentiert.

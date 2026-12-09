@@ -5,6 +5,14 @@
 - feat: sichtbarer mobiler Navigations-Scrollbalken, aktiver Punkt sichtbar und sichere Anker-/Fokusparameter.
 - Änderungen sind als MINOR-Kandidat vorbereitet; Main-Merge, Deployment und Tag bleiben separate, noch nicht freigegebene Schritte.
 
+### Career Intelligence B–F (provisional, PR #123)
+
+- D: stable CareerContextV1 knowledge/provenance contract.
+- E: versioned mays.career-context Markdown exchange with untrusted import and explicit confirmation.
+- F: versioned mays.research contract with research-draft isolation and evidence normalization.
+- B: scoped dashboard intelligence; C: deadline/calendar intelligence.
+- Provisional only; no final release, merge, tag or production deployment. Deferred findings remain documented.
+
 2026-12-07 — Version 2.11.0 (Multi-Engine SEO MINOR, PR #116) — RELEASE CANDIDATE
 
 - Neue Funktion: Multi-Engine-SEO-Vorbereitung mit exakter Production-Host- und Build-SHA-Validierung, IndexNow-Dry-Run und gegatetem `deployment_status`-Workflow.

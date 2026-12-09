@@ -109,6 +109,22 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-MOCEF-UX-HOTFIX-01 (MOCEF checkbox runtime regression); registered at creation.",
   "docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-07-2-10-1 (MOCEF checkbox hotfix PATCH candidate); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-D (career intelligence implementation candidate); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-E (career context MD exchange); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-F (scientific research intelligence); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-B.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-B (career intelligence implementation candidate); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-C.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-C (career intelligence implementation candidate); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 (B-F controlled consolidation); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-G.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-G (career analytics and recommendations); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-H0 (evidence policy and contract hardening); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md":
     "Added by JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 (MOCEF architecture); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
