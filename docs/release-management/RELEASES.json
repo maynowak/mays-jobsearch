@@ -391,14 +391,15 @@
           "impact": "MINOR"
         }
       ],
-      "status": "prepared",
+      "status": "owner-approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-09 · rel-2026-12-09-2-12-0 — RELEASE-KANDIDAT: 2.11.0 → 2.12.0 (MINOR; #124 MINOR) — Quelle c352d062b408430c876021336d22173e7f426f8f — Freigabe/Ausführung offen"
       },
-      "releaseApproval": "pending",
+      "releaseApproval": "approved",
       "tag": null,
-      "githubRelease": null
+      "githubRelease": null,
+      "releaseCommit": "49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f"
     },
     {
       "releaseId": "rel-2026-12-09-2-12-1",
@@ -414,14 +415,15 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "owner-approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 4702b26dd0f5f5e6a43eb19f255fa2fb0920354f — Freigabe/Ausführung offen"
       },
-      "releaseApproval": "pending",
+      "releaseApproval": "approved",
       "tag": null,
-      "githubRelease": null
+      "githubRelease": null,
+      "releaseCommit": "1306855a2bcf0ffcdf07f78dd165c152355d3f63"
     }
   ]
 }

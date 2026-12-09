@@ -1,3 +1,8 @@
+2026-12-09 · JM-RELEASE-LEDGER-RECONCILIATION-2.12-01 — AUTHORITATIVE LEDGER CORRECTION
+- 2.12.0 PR #124 merged at 49e6ecbe; 2.12.1 PR #127 merged at 1306855a with release approval approved and documented deployment evidence.
+- RELEASES.json status set to owner-approved, releaseApproval approved, releaseCommit pinned; tag/GitHubRelease remain null.
+- Historical RC prepared/pending evidence preserved; no Main merge, tag, GitHub Release or product version change in this task.
+
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
 - Integration: Hotfix-Branch kontrolliert mit Main 2.10.0 zusammengeführt; Privacy Consent Center und Release-Evidenz erhalten; 2.9.1 als superseded-never-released dokumentiert.

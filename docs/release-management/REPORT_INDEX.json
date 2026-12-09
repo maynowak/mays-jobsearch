@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1932,
-    "topLevelReports": 685,
+    "reportFilesTotal": 1933,
+    "topLevelReports": 686,
     "nestedReports": 3,
     "assets": 1244,
     "orphanedAssets": 870,
-    "bytes": 339901600
+    "bytes": 339903249
   },
   "reconciliation": {
     "auditlog": {
@@ -225,6 +225,7 @@
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-RELEASE-LEDGER-RECONCILIATION-2.12-01.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md",
@@ -437,10 +438,10 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 338,
+    "unreferencedCount": 339,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 767,
+      "tokens": 768,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
@@ -567,6 +568,7 @@
       "docs/reports/JM-QSI-SECURITY-API-01.md",
       "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
+      "docs/reports/JM-RELEASE-LEDGER-RECONCILIATION-2.12-01.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md",
@@ -608,7 +610,7 @@
     ]
   },
   "linkCheck": {
-    "files": 812,
+    "files": 813,
     "links": 434,
     "localLinks": 303,
     "broken": [
@@ -8269,6 +8271,27 @@
       "flags": [
         "self-declared-superseded-or-historical"
       ]
+    },
+    {
+      "path": "docs/reports/JM-RELEASE-LEDGER-RECONCILIATION-2.12-01.md",
+      "bytes": 1649,
+      "contentHash": "800dd9cf7a07283d",
+      "title": "JM-RELEASE-LEDGER-RECONCILIATION-2.12-01",
+      "category": "release",
+      "classification": "auto",
+      "status": "** RELEASE-LEDGER CORRECTION — PR PREPARATION",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        124,
+        127
+      ],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
