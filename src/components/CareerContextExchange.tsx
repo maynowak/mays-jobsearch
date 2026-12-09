@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   applyCareerContextImport,
   parseAndPreviewCareerContextMarkdown,
@@ -18,6 +18,13 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
   const [applied, setApplied] = useState<CareerContextApplyResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+
+  useEffect(() => {
+    setPreview(null);
+    setApplied(null);
+    setConfirmed(false);
+    setError(null);
+  }, [baseContext]);
 
   const prepare = () => {
     setApplied(null);

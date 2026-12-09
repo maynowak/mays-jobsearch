@@ -210,6 +210,12 @@ describe("E11 privacy/data minimization", () => {
     });
     expect(() => exportCareerContextMarkdown(secret)).toThrow(CareerContextExchangeError);
   });
+
+  it("strips locators on preview/import entry points", () => {
+    const incoming = context();
+    incoming.sources[0] = { ...incoming.sources[0], locator: "private-locator" };
+    expect(previewCareerContextImport(context(), incoming).incoming.sources[0].locator).toBeUndefined();
+  });
 });
 
 describe("E12 D contract compatibility", () => {
@@ -273,6 +279,13 @@ describe("E14 size and structure limits", () => {  it("rejects oversized input",
     withLocator.sources[0] = { ...withLocator.sources[0], locator: "opaque-locator" };
     expect(exportCareerContextMarkdown(withLocator)).not.toContain("opaque-locator");
     expect(exportCareerContextMarkdown(withLocator, { includeLocator: true })).toContain("opaque-locator");
+  });
+
+  it("roundtrips content containing Markdown fence sequences", () => {
+    const value = context();
+    value.facts[0] = { ...value.facts[0], statement: "Code ``` fence" };
+    const parsed = parseCareerContextMarkdown(exportCareerContextMarkdown(value));
+    expect(parsed.facts[0].statement).toBe("Code ``` fence");
   });
 
   it("returns structured errors for structurally invalid previews", () => {

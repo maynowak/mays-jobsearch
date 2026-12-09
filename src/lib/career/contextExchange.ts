@@ -56,6 +56,16 @@ function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function invalidEntries(label: string, values: unknown): CareerContextExchangeIssue[] {
+  if (!Array.isArray(values)) return [{ code: "structure", message: `${label} muss ein Array sein.` }];
+  const invalid = values.some((value) => !isRecord(value) || typeof value.id !== "string");
+  return invalid ? [{ code: "structure", message: `${label} enthält null oder nicht-objektförmige Einträge.` }] : [];
+}
+
 function entityCount(context: CareerContextV1): number {
   return (
     context.sources.length +
@@ -129,6 +139,14 @@ function shapeIssues(context: CareerContextV1): CareerContextExchangeIssue[] {
   for (const [name, value] of arrays) {
     if (!Array.isArray(value)) issues.push({ code: "structure", message: `${name} muss ein Array sein.` });
   }
+  issues.push(
+    ...invalidEntries("sources", context.sources),
+    ...invalidEntries("facts", context.facts),
+    ...invalidEntries("derivedMetrics", context.derivedMetrics),
+    ...invalidEntries("researchReferences", context.researchReferences),
+    ...invalidEntries("researchFindings", context.researchFindings),
+    ...invalidEntries("recommendations", context.recommendations),
+  );
   if (allCollections(context) && entityCount(context) > CAREER_CONTEXT_MAX_ENTITIES) {
     issues.push({
       code: "size",
@@ -204,7 +222,7 @@ export function exportCareerContextMarkdown(
   // Extensions are intentionally not exported: they are opaque consumer data and
   // may contain local identifiers that are not part of the portable exchange.
   delete safe.extensions;
-  const json = JSON.stringify(safe, null, 2);
+  const json = JSON.stringify(safe, null, 2).replace(/`/g, "\\u0060");
   return [
     "# Mays Career Context",
     "",
@@ -333,6 +351,11 @@ export function previewCareerContextImport(
   }
   const normalized = clone(incoming);
   delete normalized.extensions;
+  normalized.sources = normalized.sources.map((source) => {
+    const next = { ...source };
+    delete next.locator;
+    return next;
+  });
   normalized.kind = "context-draft";
   normalized.reviewStatus = "pending_user_review";
   normalized.facts = normalized.facts.map((fact) => ({ ...fact, reviewStatus: "pending_user_review" }));
@@ -376,7 +399,7 @@ export function applyCareerContextImport(
   preview: CareerContextImportPreview,
   confirmed: boolean,
 ): CareerContextApplyResult {
-  if (!confirmed) {
+  if (confirmed !== true) {
     throw new CareerContextExchangeError("Import nicht bestätigt.", [
       { code: "confirmation", message: "Der Import darf erst nach expliziter Benutzerprüfung übernommen werden." },
     ]);
