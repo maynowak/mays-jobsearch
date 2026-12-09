@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1932,
-    "topLevelReports": 685,
+    "reportFilesTotal": 1941,
+    "topLevelReports": 686,
     "nestedReports": 3,
-    "assets": 1244,
+    "assets": 1252,
     "orphanedAssets": 870,
-    "bytes": 339901600
+    "bytes": 339914593
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 310,
+      "entries": 311,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 349,
+      "reportRefs": 350,
       "prs": [
         1,
         2,
@@ -537,6 +537,7 @@
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
+      "docs/reports/JM-SEO-PRODUCT-FAVICON-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-02.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-03.md",
@@ -581,6 +582,7 @@
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
+      "docs/reports/JM-SEO-PRODUCT-FAVICON-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-02.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-03.md",
@@ -608,9 +610,9 @@
     ]
   },
   "linkCheck": {
-    "files": 812,
-    "links": 434,
-    "localLinks": 303,
+    "files": 813,
+    "links": 442,
+    "localLinks": 311,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -9663,6 +9665,26 @@
       "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-PRODUCT-FAVICON-01.md",
+      "bytes": 8028,
+      "contentHash": "1849e9d952082c60",
+      "title": "JM-SEO-PRODUCT-FAVICON-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `IMPLEMENTED / VERIFIED LOCAL — PRODUCTION ACCEPTANCE PENDING`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-SEO-PRODUCT-FAVICON-01"
+      ],
+      "assetRefCount": 9,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
@@ -19511,6 +19533,46 @@
     {
       "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/root-cause.txt",
       "bytes": 1054,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/browser-smoke.txt",
+      "bytes": 1015,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/changed.txt",
+      "bytes": 974,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/indexnow-dry-run.txt",
+      "bytes": 631,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/local-http.txt",
+      "bytes": 224,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/mapped-urls.txt",
+      "bytes": 419,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/release-verify.txt",
+      "bytes": 470,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/report-index.txt",
+      "bytes": 816,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-FAVICON-01/vitest.txt",
+      "bytes": 416,
       "referenced": true
     },
     {

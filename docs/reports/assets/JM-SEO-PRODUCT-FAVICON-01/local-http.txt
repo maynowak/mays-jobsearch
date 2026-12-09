@@ -1,0 +1,6 @@
+/favicon.ico HTTP/1.0 200 OK
+/favicon.ico Content-type: image/vnd.microsoft.icon
+/favicon.ico Content-Length: 6071
+/favicon.svg HTTP/1.0 200 OK
+/favicon.svg Content-type: image/svg+xml
+/favicon.svg Content-Length: 257

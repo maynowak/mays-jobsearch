@@ -1,0 +1,20 @@
+page	width	iconCount	iconHrefs	faviconErrors
+/	1440	2	/favicon.ico,/favicon.svg	none
+/	390	2	/favicon.ico,/favicon.svg	none
+/ki-jobsuche/	1440	2	/favicon.ico,/favicon.svg	none
+/ki-jobsuche/	390	2	/favicon.ico,/favicon.svg	none
+/job-matching/	1440	2	/favicon.ico,/favicon.svg	none
+/job-matching/	390	2	/favicon.ico,/favicon.svg	none
+/bewerbungsverwaltung/	1440	2	/favicon.ico,/favicon.svg	none
+/bewerbungsverwaltung/	390	2	/favicon.ico,/favicon.svg	none
+/lebenslauf-analyse/	1440	2	/favicon.ico,/favicon.svg	none
+/lebenslauf-analyse/	390	2	/favicon.ico,/favicon.svg	none
+/ats-analyse/	1440	2	/favicon.ico,/favicon.svg	none
+/ats-analyse/	390	2	/favicon.ico,/favicon.svg	none
+/datenschutz/	1440	2	/favicon.ico,/favicon.svg	none
+/datenschutz/	390	2	/favicon.ico,/favicon.svg	none
+/impressum/	1440	2	/favicon.ico,/favicon.svg	none
+/impressum/	390	2	/favicon.ico,/favicon.svg	none
+/datenschutzprinzipien/	1440	2	/favicon.ico,/favicon.svg	none
+/datenschutzprinzipien/	390	2	/favicon.ico,/favicon.svg	none
+TOTAL_FAILURES	0

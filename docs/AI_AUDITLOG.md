@@ -9659,3 +9659,17 @@ Ergebnis:
 - Tests: 63/63 SEO, 20/20 Matrix; Build/Release-Verify/Report-Index nach
   finalem Commit; keine Live-Übermittlung
 - Bericht: docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md
+
+2026-12-09 · JM-SEO-PRODUCT-FAVICON-01 — PUBLIC FAVICON CONSISTENCY
+- Production-Reproduktion vor Fix: `/favicon.ico` und `/favicon.svg` HTTP 404;
+  Root/App nutzten nur Inline-Data-URI, öffentliche Unterseiten keine Referenz.
+- Fix: bestehendes Briefcase-Symbol als `public/favicon.svg` externalisiert,
+  gültige `public/favicon.ico` mit 16/32/48/64 px erzeugt; alle neun öffentlichen
+  Seiten sowie Root/App mit genau zwei root-relativen Icon-Referenzen.
+- Lokal: ICO 200/`image/vnd.microsoft.icon`, SVG 200/`image/svg+xml`; 9 Seiten ×
+  1440/390 ohne Favicon-404; Build enthält beide Assets.
+- Tests: 42/42 PASS; release:verify 5/5; Report-Index PASS; `git diff --check` PASS.
+- IndexNow-Dry-Run: 9 URLs, 0 POSTs, keine Live-Übermittlung; Mapping unverändert.
+- Keine Versionsänderung, kein Main-Merge, kein Deployment, kein Tag/Release;
+  PATCH-Kandidat 2.12.2 nur als Vorschlag.
+- Bericht: docs/reports/JM-SEO-PRODUCT-FAVICON-01.md
