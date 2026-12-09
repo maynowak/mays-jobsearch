@@ -130,6 +130,15 @@ describe("G08 unknown evidence", () => {
     expect(artifact.research.evidenceStatus.unknown).toBe(1);
     expect(artifact.research.evidenceStatus.strong).toBeUndefined();
   });
+
+  it("keeps unknown evidence on an accepted research contract", () => {
+    const accepted = research();
+    accepted.kind = "research";
+    accepted.reviewStatus = "accepted";
+    const artifact = buildCareerAnalytics({ applications: [app("1")], context: context(), research: accepted, scope });
+    expect(artifact.research.isolatedDraft).toBe(false);
+    expect(artifact.research.evidenceStatus.unknown).toBe(1);
+  });
 });
 
 describe("G09 synthetic provenance", () => {
