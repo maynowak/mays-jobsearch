@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1932,
-    "topLevelReports": 685,
+    "reportFilesTotal": 1941,
+    "topLevelReports": 694,
     "nestedReports": 3,
     "assets": 1244,
     "orphanedAssets": 870,
-    "bytes": 339901600
+    "bytes": 339934047
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 310,
+      "entries": 321,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 349,
+      "reportRefs": 358,
       "prs": [
         1,
         2,
@@ -83,6 +83,7 @@
         112,
         113,
         116,
+        123,
         124,
         127
       ]
@@ -440,10 +441,10 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 767,
+      "tokens": 774,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
-      "uuidFragments": 21,
+      "uuidFragments": 23,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -524,6 +525,15 @@
     "unclassified": [
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-B.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-C.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-G.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
@@ -547,6 +557,15 @@
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-AUDITLOG-RECONCILIATION-01.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-B.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-C.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-G.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
       "docs/reports/JM-CV-MOBILE-UPLOAD-02.md",
@@ -608,7 +627,7 @@
     ]
   },
   "linkCheck": {
-    "files": 812,
+    "files": 822,
     "links": 434,
     "localLinks": 303,
     "broken": [
@@ -4814,6 +4833,195 @@
       "flags": [
         "category-preserved-from-index"
       ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-B.md",
+      "bytes": 1678,
+      "contentHash": "e3433b2c5854fe9e",
+      "title": "JM-CAREER-INTELLIGENCE-02-B — Career Dashboard Intelligence",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": "09bb251 2026-12-08",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-08 · JM-CAREER-INTELLIGENCE-02-B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-C.md",
+      "bytes": 1018,
+      "contentHash": "b134408b57f97e69",
+      "title": "JM-CAREER-INTELLIGENCE-02-C — Deadline & Calendar Intelligence",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": "b243258 2026-12-08",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-08 · JM-CAREER-INTELLIGENCE-02-C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
+      "bytes": 1761,
+      "contentHash": "11581638fbc99a71",
+      "title": "JM-CAREER-INTELLIGENCE-02-D — Personal Career Knowledge",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — FINDINGS, NO BLOCKER (D re-review; no PASS/GREEN)",
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": "eef3a6b 2026-12-09",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01",
+        "2026-12-08 · JM-CAREER-INTELLIGENCE-02-D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
+      "bytes": 4963,
+      "contentHash": "3c07117acacba7a6",
+      "title": "JM-CAREER-INTELLIGENCE-02-E — Career Context MD Exchange",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 3 APPLIED; FINAL REVIEW PENDING",
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": "efc9d61 2026-12-09",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-08 · JM-CAREER-INTELLIGENCE-02-E"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
+      "bytes": 4994,
+      "contentHash": "c3049866c49ba5a7",
+      "title": "JM-CAREER-INTELLIGENCE-02-F — Scientific Research Intelligence",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 3 APPLIED; FINAL REVIEW PENDING",
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": "1bda3f6 2026-12-09",
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-08 · JM-CAREER-INTELLIGENCE-02-F"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-G.md",
+      "bytes": 2861,
+      "contentHash": "e0aa26e0763e3f02",
+      "title": "JM-CAREER-INTELLIGENCE-02-G — Career Analytics & Recommendations",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 FINDINGS, NO BLOCKER",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": "4a2dd87 2026-12-09",
+      "prs": [
+        123
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-G"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md",
+      "bytes": 5118,
+      "contentHash": "34ae4969cc31aeb8",
+      "title": "JM-CAREER-INTELLIGENCE-02-H0 — Evidence Policy & Contract Hardening",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": "471ddd0 2026-12-09",
+      "prs": [
+        123
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md",
+      "bytes": 3476,
+      "contentHash": "c673406bf01f5154",
+      "title": "JM-CAREER-INTELLIGENCE-02-H0P — Preview & Locator Privacy",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — FINDINGS, NO BLOCKER; DRAFT HANDOVER",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": "44816d6 2026-12-09",
+      "prs": [
+        123
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0P"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
+      "bytes": 6578,
+      "contentHash": "dc378e8ee518e9a2",
+      "title": "JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — B–F Consolidation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** INTEGRATION CANDIDATE — FINDINGS_NO_BLOCKER; no PASS/GREEN claim",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": "f649e0d 2026-12-09",
+      "prs": [
+        123
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

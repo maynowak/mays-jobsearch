@@ -85,3 +85,14 @@ G readiness for H: contracts and analytics artifact are available, but G/H findi
   - H0-R13: documentation owner of H0-R8/H7 vs H1/preview gate must be reconciled.
   - H0-R14: apply-rejection test should assert no secret text; H7.
 - H1 information-architecture preparation may proceed only after integration CI; preview integration remains blocked by H0-R8.
+
+## Main 2.12.1 and H0-P Consolidation
+
+- Main `1306855a2bcf0ffcdf07f78dd165c152355d3f63` integrated by signed `--no-ff` merge `092e14767800493acca19eaa217686fec1cb1235`; release 2.12.1 preserved.
+- H0-P `44816d6457adc07e6f11f70a56d6101636d94140` integrated by signed `--no-ff` merge `fdd5fe4564f89b5bb7a8d40df762cfc8cdce4b52`.
+- Focused B–G/H0P: **127/127 PASS**; full suite: **2994 passed / 5 skipped**; build/API/release:verify/git diff-check PASS.
+- Version remains **2.12.1**; proposed next candidate is **2.13.0 PROVISIONAL MINOR**, not finalized.
+- Security gates:
+  - NAVIGATION_READINESS: READY only after integration CI; navigation/profile-hub work may start.
+  - PREVIEW_EXPORT_READINESS: **BLOCKED** until H0P-R9 is closed and independently verified. No preview/export activation.
+- H0P-R6/R7/R8/R9 remain documented; H1-B not implemented.
