@@ -1,3 +1,9 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-E — CAREER CONTEXT MD EXCHANGE CANDIDATE
+- Scope: versioned mays.career-context Markdown exchange, untrusted parser, preview, duplicate/conflict/source checks, explicit confirmation and synthetic example.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-E.md; 25/25 tests; build PASS; no AI/network/RIS/AWS access; no production data.
+- Execution Log: 2026-12-08 Review 1 BLOCKER, Review 2 FINDINGS; corrections 1-2 applied; focused vitest → 25/25 PASS; npm run build → PASS; release:verify 5/5 PASS; git diff --check → PASS.
+- Limits: no global navigation; browser acceptance pending for H; Final review PENDING; correction 3 applied.
+
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-D — PERSONAL CAREER KNOWLEDGE CANDIDATE
 - Scope: versioned CareerContextV1, provenance/evidence validation, derived metrics, research references/findings, recommendations and review states.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 16/16 tests; build PASS.
@@ -9442,3 +9448,8 @@ Ergebnis:
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
 D — Execution Log: 2026-12-08 tests 16/16 PASS; build PASS; no AI/provider calls, no RIS/AWS/Cognito access, no raw CV/PDF or secrets; synthetic fixtures only.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-E — HANDOVER (FINDINGS_NO_BLOCKER)
+- Review history: Review 1 BLOCKER E09; Reviews 2/3 and final verification FINDINGS, no blocker; no PASS/GREEN claim.
+- Deferred findings: E-DF1 UI structured-error display; E-DF2 baseContext identity reset; E-DF3 test gaps; E-DF4 documentation/base reconciliation.
+- Handover: separate Draft-PR only; no merge, release, tag or deployment. D dependency remains mandatory.
