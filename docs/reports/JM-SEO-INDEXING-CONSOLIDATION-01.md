@@ -93,7 +93,7 @@ Vollständige Maschinenlesbarkeit:
 | `fix/jm-seo-product-favicon-01` | `1b7aacaa` | 0/7 | #130 merged | ALREADY_INTEGRATED | KEEP_FOR_HISTORY |
 | `feature/jm-seo-product-pages-01` | `a1f74efa` | 0/22 | #124 merged | ALREADY_INTEGRATED | KEEP_FOR_HISTORY |
 | `feature/jm-seo-marketing-strategy-01` | `ffa51430` | 0/38 | none | ALREADY_INTEGRATED | KEEP_FOR_HISTORY |
-| `fix/jm-seo-metadata-quality-01` | `c83eb0ee` | 0/3 | #133 merged | ALREADY_INTEGRATED | KEEP_FOR_HISTORY |
+| `fix/jm-seo-metadata-quality-01` | `c83eb0ee` | 0/1 | #133 merged | ALREADY_INTEGRATED | KEEP_FOR_HISTORY |
 
 `KEEP_FOR_HISTORY` bedeutet: Branch bleibt unangetastet; eine spätere Löschung
 ist erst nach separater Worktree-/Owner-Freigabe zulässig. Es wurde **kein**
