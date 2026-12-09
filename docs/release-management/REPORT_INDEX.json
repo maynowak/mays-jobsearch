@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1244,
     "orphanedAssets": 870,
-    "bytes": 339901599
+    "bytes": 339901600
   },
   "reconciliation": {
     "auditlog": {
@@ -9584,15 +9584,15 @@
     },
     {
       "path": "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
-      "bytes": 13657,
-      "contentHash": "06b75dc30472602f",
+      "bytes": 13658,
+      "contentHash": "e87c73c4155f56a4",
       "title": "JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** `IMPLEMENTED / VERIFIED LOCAL — READY FOR OWNER REVIEW`",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "4702b26 2026-12-09",
+      "lastCommit": "1bfaa57 2026-12-09",
       "prs": [
         127
       ],
@@ -12909,14 +12909,14 @@
     {
       "path": "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
       "bytes": 4475,
-      "contentHash": "f313353edab6c9ba",
+      "contentHash": "003c61246973c49f",
       "title": "REL-2026-12-09-2-12-1 — IndexNow Predecessor Hardening (PATCH)",
       "category": "release",
       "classification": "auto",
       "status": "** `OWNER PATCH PREPARATION APPROVED — RELEASE APPROVAL PENDING`",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": "4702b26 2026-12-09",
+      "lastCommit": "1bfaa57 2026-12-09",
       "prs": [
         127
       ],
