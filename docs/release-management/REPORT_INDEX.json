@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1266,
     "orphanedAssets": 870,
-    "bytes": 339981445
+    "bytes": 339981686
   },
   "reconciliation": {
     "auditlog": {
@@ -620,7 +620,7 @@
   },
   "linkCheck": {
     "files": 817,
-    "links": 457,
+    "links": 458,
     "localLinks": 325,
     "broken": [
       {
@@ -9595,21 +9595,22 @@
     },
     {
       "path": "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md",
-      "bytes": 16644,
-      "contentHash": "6770dcd3f22988ad",
+      "bytes": 16885,
+      "contentHash": "45b238ebb175b50c",
       "title": "JM-SEO-INDEXING-CONSOLIDATION-01",
       "category": "docs",
       "classification": "auto",
       "status": "** `SEO INDEXING CONSOLIDATED — REUSABLE WORK PRESERVED — RECONCILIATION VERIFIED — READY FOR OWNER REVIEW`",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "a4873cd 2026-12-09",
       "prs": [
         129,
         116,
         131,
         127,
-        132
+        132,
+        134
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [

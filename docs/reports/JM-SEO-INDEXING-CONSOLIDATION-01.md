@@ -352,8 +352,12 @@ Evidenz: [acceptance.txt](assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt
 ## HEAD / REMOTE_HEAD / PR / CI
 
 - Branch: `feature/jm-seo-indexing-consolidation-01`.
-- HEAD/Remote-HEAD und Draft-PR werden nach dem signierten Commit dokumentiert.
+- HEAD: `a4873cdcc4c20d27b03e533d97e4c14671dc378f` (initial docs commit).
+- Draft PR: [#134](https://github.com/maynowak/mays-jobsearch/pull/134).
 - Kein Main-Merge, kein Production-Deployment, kein Tag, kein Release.
+- PR-CI: Release Classification pending wegen Index-Fixed-Point nach diesem
+  Commit; Vercel-Previews PASS; CodeQL/Reviewer werden nach dem Folgecommit
+  final dokumentiert.
 
 ## MODEL / SESSION / BILLING
 
