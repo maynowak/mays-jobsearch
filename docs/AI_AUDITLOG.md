@@ -9689,3 +9689,16 @@ Ergebnis:
 - Keine Versionsänderung über 2.12.2 hinaus, kein Main-Merge, kein Tag/Release,
   keine zusätzliche Abrechnung
 - Bericht: docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md
+
+2026-12-09 · JM-SEO-METADATA-QUALITY-01 — PUBLIC METADATA QUALITY
+- Owner-Bing-Evidenz dokumentiert: Root nicht indexiert wegen historischer
+  Weiterleitung; Live-Test 14:49 MEZ meldet „Meta-Beschreibung zu lang oder zu
+  kurz“ (OpenGraph); neun übermittelte URLs am 08:47/14:27 MEZ, keine
+  Indexierungsbestätigung.
+- 9-Seiten-Inventur: UTF-8/Content-Type, genau eine Description, Self-Canonicals,
+  Social-Metadaten, keine JSON-LD; OG-Bild 1536×1024 WebP.
+- Einzige Korrektur: Root-Description 172→149 Zeichen, Meta/OG/Twitter synchron;
+  acht Seiten NO CHANGE. Kein Encoding-/Double-Escape-Befund.
+- Tests 98/98; Build PASS; IndexNow-Dry-Run 1 URL (`/`), 0 POSTs; keine
+  Live-Übermittlung; Version 2.12.3 nur Vorschlag.
+- Bericht: docs/reports/JM-SEO-METADATA-QUALITY-01.md

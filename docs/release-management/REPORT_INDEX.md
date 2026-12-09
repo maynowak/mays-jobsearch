@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1942 |
-| Top-level reports (classified) | 687 |
+| Report files (docs/reports, recursive) | 1952 |
+| Top-level reports (classified) | 688 |
 | Nested reports | 3 |
-| Assets | 1252 |
+| Assets | 1261 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 339917706 |
+| Bytes | 339942983 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 56 |
 | security | 10 |
-| unclassified | 21 |
+| unclassified | 22 |
 | ux | 140 |
 | verification | 11 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 426 |
+| baseline | 611 | | auditlog-era | 427 |
 | auto | 55 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 21 | |  |  |
+| unclassified | 22 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 687 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 688 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,7 +80,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 21
+- Unclassified reports (need reliable evidence): 22
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
@@ -95,6 +95,7 @@
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
+  - docs/reports/JM-SEO-METADATA-QUALITY-01.md
   - docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md
   - docs/reports/JM-SEO-PRODUCT-FAVICON-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-01.md
@@ -102,7 +103,7 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 63
+- Accounted reports from release-management tasks: 64
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
@@ -140,6 +141,7 @@
   - docs/reports/JM-RIS-CONSENT-UX-02.md
   - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
+  - docs/reports/JM-SEO-METADATA-QUALITY-01.md
   - docs/reports/JM-SEO-PRODUCT-FAVICON-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-02.md

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1942,
-    "topLevelReports": 687,
+    "reportFilesTotal": 1952,
+    "topLevelReports": 688,
     "nestedReports": 3,
-    "assets": 1252,
+    "assets": 1261,
     "orphanedAssets": 870,
-    "bytes": 339917706
+    "bytes": 339942983
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 311,
+      "entries": 312,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 351,
+      "reportRefs": 352,
       "prs": [
         1,
         2,
@@ -537,6 +537,7 @@
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
+      "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
       "docs/reports/JM-SEO-PRODUCT-FAVICON-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
@@ -583,6 +584,7 @@
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
+      "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
       "docs/reports/JM-SEO-PRODUCT-FAVICON-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-02.md",
@@ -612,9 +614,9 @@
     ]
   },
   "linkCheck": {
-    "files": 814,
-    "links": 442,
-    "localLinks": 311,
+    "files": 815,
+    "links": 451,
+    "localLinks": 320,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -9626,6 +9628,26 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
+      "bytes": 11293,
+      "contentHash": "b803f26bc7309768",
+      "title": "JM-SEO-METADATA-QUALITY-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `IMPLEMENTED / VERIFIED LOCAL — EXTERNAL BING RE-TEST PENDING`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-SEO-METADATA-QUALITY-01"
+      ],
+      "assetRefCount": 9,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
@@ -19557,6 +19579,51 @@
     {
       "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/root-cause.txt",
       "bytes": 1054,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/before-after.json",
+      "bytes": 1308,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/changed.txt",
+      "bytes": 63,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/http-headers.txt",
+      "bytes": 617,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/indexnow-dry-run.txt",
+      "bytes": 230,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/metadata-inventory.json",
+      "bytes": 9662,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/og-image.txt",
+      "bytes": 63,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/private-headers.txt",
+      "bytes": 179,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/redirect-headers.txt",
+      "bytes": 145,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-METADATA-QUALITY-01/sitemap.xml",
+      "bytes": 1717,
       "referenced": true
     },
     {

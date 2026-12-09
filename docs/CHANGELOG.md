@@ -1,3 +1,8 @@
+## Unreleased — SEO metadata quality (PATCH candidate)
+
+- fix: shorten the landing meta description from 172 to 149 characters and synchronize Meta, OpenGraph and Twitter descriptions; no other public-page copy changed.
+- Version 2.12.3 remains a proposal only; no version is applied in this branch.
+
 2026-12-09 — Version 2.12.2 (Public Favicon Consistency PATCH, PR #130) — RELEASE CANDIDATE
 
 - fix: valid root `favicon.ico` plus existing briefcase SVG; consistent root-relative icon references on all nine public pages and app entry.
