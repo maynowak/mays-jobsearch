@@ -96,3 +96,20 @@ G readiness for H: contracts and analytics artifact are available, but G/H findi
   - NAVIGATION_READINESS: READY only after integration CI; navigation/profile-hub work may start.
   - PREVIEW_EXPORT_READINESS: **BLOCKED** until H0P-R9 is closed and independently verified. No preview/export activation.
 - H0P-R6/R7/R8/R9 remain documented; H1-B not implemented.
+
+## 2.12.1 Governance Reconciliation
+
+Verified evidence (read-only):
+- PR #127: `state=MERGED`, `mergedAt=2026-12-09T12:00:15Z`, merge SHA `1306855a2bcf0ffcdf07f78dd165c152355d3f63`.
+- PR body: Release impact PATCH, task `JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-03`, release approval `approved`; owner-approved regular merge and automatic Production deployment documented.
+- Vercel Jobsearch/Matcher/overall PASS.
+
+Historical RC preparation vs later approval:
+- The 2.12.1 RC report and authoritative Main `docs/release-management/RELEASES.json` still record `status: prepared`, `releaseApproval: pending`, no tag/GitHub Release.
+- These are historical pre-merge RC fields, not evidence that the merge did not occur. However they are inconsistent with the later merged/approved PR #127.
+- This Career integration does not claim a final 2.12.1 release closure and does not modify Main or the authoritative RELEASES.json.
+- Correcting the authoritative Main release ledger requires the responsible release team. HIGH Governance finding remains **OPEN / RELEASE-TEAM ACTION** until that correction is recorded.
+
+Roadmap constraint:
+- 2.13.0 Sequential Application Workflow; 2.14.0 Career Dashboard; 2.15.0 Personal Career Knowledge.
+- Career Intelligence target remains PROVISIONAL; no final version assignment.

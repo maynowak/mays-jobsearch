@@ -1,3 +1,4 @@
+- Governance reconciliation: PR #127 MERGED at 1306855a (approval approved, Vercel PASS) but Main RELEASES.json/RC still prepared/pending; HIGH remains OPEN pending release-team correction; no main/release mutation in Career integration.
 - Main 2.12.1 + H0-P consolidation: signed merges 092e1476/fdd5fe45; 127/127 focused, 2994/5 full; NAVIGATION_READINESS after CI, PREVIEW_EXPORT_READINESS blocked by H0P-R9.
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0P — PREVIEW & LOCATOR PRIVACY CANDIDATE
 - Scope: H0-R8 preview secret removal, H0-R12 locator sanitizer, H0-R14 secret assertions, R7-11 idempotence.
