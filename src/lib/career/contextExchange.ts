@@ -386,6 +386,7 @@ export function previewCareerContextImport(
   });
   const normalizedReferences = sanitizeResearchReferences(normalized.researchReferences);
   normalized.researchReferences = normalizedReferences.references;
+  normalized.researchFindings = normalized.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
   normalized.kind = "context-draft";
   normalized.reviewStatus = "pending_user_review";
   normalized.facts = normalized.facts.map((fact) => ({ ...fact, reviewStatus: "pending_user_review" }));
@@ -404,7 +405,9 @@ export function previewCareerContextImport(
   }
   const sourceErrors = sourceReferenceErrors(normalized);
   for (const error of sourceErrors) errors.push({ code: "source-reference", message: error });
-  const merged = mergeCareerContext(base, normalized);
+  const normalizedBase = clone(base);
+  normalizedBase.researchFindings = normalizedBase.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
+  const merged = mergeCareerContext(normalizedBase, normalized);
   const synthetic =
     normalized.sources.some((source) => source.synthetic) ||
     normalized.facts.some((fact) => fact.synthetic) ||
@@ -447,7 +450,9 @@ export function applyCareerContextImport(
       })),
     ]);
   }
-  const merged = mergeCareerContext(base, checked.incoming);
+  const normalizedBase = clone(base);
+  normalizedBase.researchFindings = normalizedBase.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
+  const merged = mergeCareerContext(normalizedBase, checked.incoming);
   return {
     context: {
       ...merged.context,

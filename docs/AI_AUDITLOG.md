@@ -1,6 +1,6 @@
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0 — EVIDENCE POLICY & CONTRACT HARDENING CANDIDATE
 - Scope: conservative research evidence policy, strict dates/timezones, source traceability, privacy and untrusted input.
-- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md; 72/72 tests; build PASS; no provider/network/RIS/AWS calls.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md; 73/73 tests; build PASS; no provider/network/RIS/AWS calls.
 - Policy: accepted/draft research alone never legitimizes strong/moderate/verified; effective evidence remains unknown absent a trusted review process; synthetic provenance retained; recommendations proposed; no automatic writes.
 - Review: FINDINGS, no blocker; H0-R1/R6/R7 closed after context-URL hardening; H0-R2 partial, H0-R3/R4/R5 remain deferred; final targeted verification pending; no PASS/GREEN claim.
 - Limits: H1–H8 not implemented; global UI/navigation pending; H1_READINESS BLOCKED.

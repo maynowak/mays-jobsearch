@@ -335,3 +335,14 @@ describe("H0-R7 context URL security", () => {
     expect(() => exportCareerContextMarkdown(unsafe)).toThrow(CareerContextExchangeError);
   });
 });
+
+describe("H0-R6 direct context evidence path", () => {
+  it("forces research finding strength to unknown on direct preview/apply", () => {
+    const incoming = context();
+    incoming.researchFindings[0] = { ...incoming.researchFindings[0], strength: "strong" };
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(preview.incoming.researchFindings[0].strength).toBe("unknown");
+    const applied = applyCareerContextImport(context(), preview, true);
+    expect(applied.context.researchFindings[0].strength).toBe("unknown");
+  });
+});
