@@ -4859,7 +4859,7 @@
       "status": "** IMPLEMENTATION CANDIDATE — FINDINGS, NO BLOCKER (D re-review; no PASS/GREEN)",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": "4f9a496 2026-12-09",
+      "lastCommit": "eef3a6b 2026-12-09",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -4867,9 +4867,7 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
