@@ -1,3 +1,11 @@
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-G — CAREER ANALYTICS & RECOMMENDATIONS CANDIDATE
+- Scope: storage-neutral career analytics, transparent populations/denominators, timeline/feedback metrics, qualification matching, research-draft isolation and proposed recommendations.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-G.md; 19/19 tests; build PASS; no network/AI/provider/RIS/AWS access; no automatic profile/application writes.
+- Review 1: BLOCKER H1 + M1–M8; correction 1 applied; Review 2 pending. No PASS/GREEN claim.
+- Review 2: FINDINGS, no blocker; H1 closed; accepted-contract unknown test added; timezone-window and accepted strong-evidence policy deferred to owner.
+- AI/privacy impact: no provider/network/RIS/AWS calls; no automatic profile/application writes; research drafts isolated; synthetic fixtures only.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — HANDOVER
 - Handover: integration Draft PR #123 against main; release classification MINOR, approval pending; no merge, release, tag or deployment.
 - D-DF1 closure: targeted independent D re-review session `ses_da67ddffeffe0HG4ky2torR3ZD`; verdict FINDINGS, no BLOCKER; detailed findings recorded in docs/reports/JM-CAREER-INTELLIGENCE-02-D.md. No D source-branch change.
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — CONTROLLED B–F CONSOLIDATION CANDIDATE
