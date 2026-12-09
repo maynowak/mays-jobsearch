@@ -47,3 +47,21 @@ All five checkpoints are ancestry-verified against the integration HEAD.
 - Draft PR: #123, base `main`.
 - Scope: controlled integration only; no merge, release, tag, deployment, main merge, or source-branch changes.
 - G remains blocked pending integration/release gates; H remains PENDING_DEPENDENCY.
+
+## G Integration and H Policy Contract
+
+- G checkpoint `4a2dd87a2ea75016c242e5bb71545309ca075c7a` integrated by signed `--no-ff` merge `b26e986b218e121722a5c0dfb008cfbb8d355a26`.
+- G focused tests: `npx vitest run ... analytics.test.ts` — 19/19 PASS.
+- Consolidated B–G focused tests: **109/109 PASS**; full suite: **2902 passed / 5 skipped**.
+- Build/API syntax/release:verify/git diff-check: PASS.
+
+H policy decisions:
+
+1. User approval is not scientific evidence verification.
+2. Research drafts remain unverified suggestions and are isolated from approved career facts.
+3. `strong`/`moderate` evidence requires a traceable, trustworthy evidence assessment; otherwise `evidenceStatus` remains `unknown`.
+4. Synthetic provenance remains preserved.
+5. No automatic profile or application writes.
+6. F-DF1, F-DF2 and G residual findings remain open until H implementation evidence exists.
+
+G readiness for H: contracts and analytics artifact are available, but G/H findings and the Draft-PR/integration gate remain open. H remains PENDING_DEPENDENCY.

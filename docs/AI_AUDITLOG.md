@@ -1,3 +1,4 @@
+- G integration: signed --no-ff merge b26e986b218e121722a5c0dfb008cfbb8d355a26; G checkpoint 4a2dd87a; B-G focused 109/109, full 2902 passed / 5 skipped; H policy contract documented in integration report; H PENDING_DEPENDENCY.
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-G — CAREER ANALYTICS & RECOMMENDATIONS CANDIDATE
 - Scope: storage-neutral career analytics, transparent populations/denominators, timeline/feedback metrics, qualification matching, research-draft isolation and proposed recommendations.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-G.md; 19/19 tests; build PASS; no network/AI/provider/RIS/AWS access; no automatic profile/application writes.

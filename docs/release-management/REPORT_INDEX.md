@@ -14,7 +14,7 @@
 | Nested reports | 3 |
 | Assets | 1170 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 307138521 |
+| Bytes | 307139577 |
 
 ## Classification by category
 
@@ -51,7 +51,7 @@
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
-| Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
+| Unresolved SHA tokens | 3 | 2 | historical exception (listed below) |
 | Top-level reports | 684 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
@@ -62,6 +62,7 @@
 ### Unresolved SHA tokens (historical, 01A)
 
 - `1e6dd34` — `integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an
+- `b26e986b218e121722a5c0dfb008cfbb8d355a26` — - G integration: signed --no-ff merge b26e986b218e121722a5c0dfb008cfbb8d355a26; G checkpoint 4a2dd87a; B-G focused 109/109, full 2902 passed / 5 skipped; H poli
 - `c3fe23a` — HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)
 
 ### Broken links by class
@@ -76,8 +77,9 @@
 
 ## Validation
 
-- Status: **PASS**
-- Regressions (must be empty): 0
+- Status: **FAIL**
+- Regressions (must be empty): 1
+  - unresolved auditlog SHA token not in 01A baseline: b26e986b218e121722a5c0dfb008cfbb8d355a26 (- G integration: signed --no-ff merge b26e986b218e121722a5c0dfb008cfbb8d355a26; G checkpoi)
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 21

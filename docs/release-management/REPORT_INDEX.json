@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307138521
+    "bytes": 307139577
   },
   "reconciliation": {
     "auditlog": {
@@ -439,7 +439,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 763,
+      "tokens": 765,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -450,6 +450,10 @@
         {
           "token": "1e6dd34",
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
+        },
+        {
+          "token": "b26e986b218e121722a5c0dfb008cfbb8d355a26",
+          "context": "- G integration: signed --no-ff merge b26e986b218e121722a5c0dfb008cfbb8d355a26; G checkpoint 4a2dd87a; B-G focused 109/109, full 2902 passed / 5 skipped; H poli"
         },
         {
           "token": "c3fe23a",
@@ -507,8 +511,10 @@
     "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03-2.4.0 (Career Intelligence Command Center release candidate); registered at creation."
   },
   "validation": {
-    "status": "pass",
-    "regressions": [],
+    "status": "fail",
+    "regressions": [
+      "unresolved auditlog SHA token not in 01A baseline: b26e986b218e121722a5c0dfb008cfbb8d355a26 (- G integration: signed --no-ff merge b26e986b218e121722a5c0dfb008cfbb8d355a26; G checkpoi)"
+    ],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
@@ -4925,7 +4931,7 @@
       "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 FINDINGS, NO BLOCKER",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": "be9e6a8 2026-12-09",
+      "lastCommit": "4a2dd87 2026-12-09",
       "prs": [
         123
       ],
@@ -4939,8 +4945,8 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
-      "bytes": 2986,
-      "contentHash": "3399fe2c95d4a4f3",
+      "bytes": 4042,
+      "contentHash": "12d7e5074d65ab3a",
       "title": "JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — B–F Consolidation",
       "category": "unclassified",
       "classification": "unclassified",
