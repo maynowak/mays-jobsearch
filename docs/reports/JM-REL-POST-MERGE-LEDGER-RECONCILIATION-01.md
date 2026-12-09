@@ -119,3 +119,14 @@ APPLY checks the expected HEAD and plan hash, stops on drift, changes only `docs
 - 2026-12-09: PLAN produced stable plan hash and one proposed documentation change; APPLY gates for owner approval, plan hash and expected HEAD covered by tests.
 - 2026-12-09: `npm run build` → PASS; `npm run release:verify` → 5/5 PASS; `git diff --check` → PASS.
 - No GitHub/Vercel mutation, no product version change, no tag/release.
+
+## Review 2 / Residual Hardening
+
+- Session: `ses_da5184602ffe73oQ3Kdzl8ROH2` — **FINDINGS, no CRITICAL/HIGH/BLOCKER**.
+- Closed: canonical plan-hash recomputation, separate owner/APPLY authorization, actual Git-HEAD and plan-HEAD comparison, dirty-ledger/ledger-hash drift, blocked-plan APPLY refusal, allowed fields, missing evidence UNKNOWN.
+- Residual medium/low hardenings (accepted for this engine candidate, not release-critical):
+  - Plan is not cryptographically bound to the evidence file at APPLY; operator must re-run PLAN if evidence changes.
+  - Plan hash is integrity-only, not authorization; `--owner-approved` remains an explicit operator gate.
+  - APPLY validates allowed fields but not every target value/status/tag format.
+  - Some tests do not isolate field-allowlist and dirty-ledger causes; additional CLI tamper tests recommended.
+- No release ledger mutation, no live GitHub/Vercel call, no tag/release.
