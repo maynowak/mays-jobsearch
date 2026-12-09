@@ -9585,4 +9585,6 @@ Ergebnis:
   IndexNow-Übermittlung, keine zusätzliche Abrechnung
 - Managed Controller nicht vorhanden; native OpenCode-Subagent-Sessions
   verwendet und dokumentiert
+- B04-Hauptcommit `69582cbbd03d8343ee65b90b2539cecf9763fde6` signiert/gepusht;
+  Draft PR #124 (Ziel main, Release Approval pending), kein Merge
 - Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-04.md

@@ -263,8 +263,10 @@ Task-/Mission-Ausführung wird behauptet.
 - Branch: `feature/jm-seo-product-pages-01`
 - `origin/main`: `bf2da3e696b3b502690b3f229833e25d78217db0`
 - Main-Kompatibilität: `origin/main` ist Ancestor; Branch 0 hinter `main`.
-- B04-Commits: nach finalem Testlauf signiert und gepusht; SHA in der
-  Abschlussmeldung.
+- B04-Commit: `69582cbbd03d8343ee65b90b2539cecf9763fde6` (signiert und
+  gepusht); Report-Index-Folgecommit in der Abschlussmeldung.
+- Draft PR: [#124](https://github.com/maynowak/mays-jobsearch/pull/124),
+  Ziel `main`, Draft, Release Approval pending.
 - Keine Main-Änderung, kein Merge, kein Tag, kein GitHub Release.
 
 ## 14. RELEASE CLASSIFICATION
@@ -277,8 +279,9 @@ Task-/Mission-Ausführung wird behauptet.
   `2.12.0` Sequential Application Workflow, `2.13.0` Career Dashboard und
   `2.14.0` Personal Career Knowledge reserviert sind.
 - Keine eigenmächtige Versionszuweisung; `package.json` bleibt `2.11.0`.
-- Draft-PR wird nach dem finalen Push vorbereitet; Release Approval bleibt
-  pending. Die Version ist nicht zugewiesen.
+- Draft PR [#124](https://github.com/maynowak/mays-jobsearch/pull/124) ist
+  vorbereitet; Release Approval bleibt pending. Die Version ist nicht
+  zugewiesen.
 - Nach einem Merge muss der Report-Index wegen des neuen Last-Commit-Stands
   erneut gebaut werden.
 
@@ -332,7 +335,8 @@ Dateien:
   Review ist PASS WITH FIXES und die Fixes sind eingearbeitet.
 - Bei ≤500 px ist der aktive Navigationspunkt visuell zuerst, die DOM-/Tab-
   Reihenfolge bleibt unverändert (dokumentierter UX-Trade-off).
-- Draft PR wird nach finalem Push erstellt; keine Freigabe/Merge.
+- Draft PR [#124](https://github.com/maynowak/mays-jobsearch/pull/124) ist
+  erstellt; keine Freigabe/Merge.
 - Erste automatische Live-IndexNow-Übermittlung erst nach dem separat
   freigegebenen Production-Release beobachten und verifizieren.
 - Report-Index nach einem möglichen Main-Merge erneut bauen.

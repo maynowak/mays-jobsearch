@@ -1,4 +1,4 @@
-## Unreleased — SEO product pages (MINOR candidate)
+## Unreleased — SEO product pages (MINOR candidate, Draft PR #124)
 
 - feat: fünf öffentliche Produktseiten (`/ki-jobsuche`, `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`, `/ats-analyse`) mit konsolidierter Terminologie, fiktivem Matching-Beispiel und gemeinsamer Navigation.
 - feat: Sitemap/IndexNow/Validator auf neun öffentliche URLs erweitert; private App-Routen bleiben `noindex`.

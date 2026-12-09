@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1234,
     "orphanedAssets": 870,
-    "bytes": 339862309
+    "bytes": 339862555
   },
   "reconciliation": {
     "auditlog": {
@@ -82,7 +82,8 @@
         111,
         112,
         113,
-        116
+        116,
+        124
       ]
     },
     "missingReports": [
@@ -438,7 +439,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 760,
+      "tokens": 761,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -603,7 +604,7 @@
   },
   "linkCheck": {
     "files": 809,
-    "links": 423,
+    "links": 426,
     "localLinks": 296,
     "broken": [
       {
@@ -9699,16 +9700,18 @@
     },
     {
       "path": "docs/reports/JM-SEO-PRODUCT-PAGES-04.md",
-      "bytes": 16893,
-      "contentHash": "eb01a042eba0f488",
+      "bytes": 17139,
+      "contentHash": "9d2ee1b2630f6b61",
       "title": "JM-SEO-PRODUCT-PAGES-04 — Orchestra B04",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** `ORCHESTRA B04 — ALL FIVE PUBLIC PRODUCT PAGES VERIFIED — READY FOR OWNER RELEASE APPROVAL`",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": null,
-      "prs": [],
+      "lastCommit": "69582cb 2026-12-09",
+      "prs": [
+        124
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-09 · JM-SEO-PRODUCT-PAGES-04"
