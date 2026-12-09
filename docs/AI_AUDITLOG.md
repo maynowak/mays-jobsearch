@@ -1,3 +1,11 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-C — DEADLINE & CALENDAR INTELLIGENCE CANDIDATE
+- Scope: separate deadline/follow-up/interview items, timezone-aware calendar conversion, priority/overdue logic, responsive panel.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-C.md; HEAD `5eb6650`; 13/13 tests; build PASS.
+- Execution Log: 2026-12-08 `npx vitest run src/lib/career/planning.test.ts src/components/CareerPlanningPanel.test.tsx` → 13/13 PASS; `npm run build` → PASS; `git diff --check` → PASS.
+- AI/privacy: no AI/provider calls, no external calendar action, no RIS/AWS access.
+- C Base: historical branch base `bf2da3e`; current origin/main verified as `bf2da3e` at acceptance.
+- Limits: no global navigation integration; no external calendar action; browser acceptance deferred to H; no AI calls, no RIS access.
+
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-B — CAREER DASHBOARD INTELLIGENCE CANDIDATE
 - Scope: storage-neutral metrics, timezone-aware calendar comparisons, version-aware dedupe, population-consistent rates; responsive component.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-B.md; HEAD `fe498e4`; 14/14 tests; build PASS.
