@@ -453,3 +453,21 @@ describe("H0P-R1/R2/R4 structural and locator boundaries", () => {
     expect(exported).toContain("id=7");
   });
 });
+
+describe("H0P free-text URL privacy", () => {
+  it("blocks credential URLs embedded in facts and previews", () => {
+    const value = context();
+    value.facts[0] = { ...value.facts[0], statement: "See https://user:pass@example.test/x?token=secret" };
+    expect(() => exportCareerContextMarkdown(value)).toThrow(CareerContextExchangeError);
+    const preview = previewCareerContextImport(context(), value);
+    expect(preview.errors.some((issue) => issue.code === "url-text")).toBe(true);
+    expect(JSON.stringify(preview)).not.toContain("user:pass");
+  });
+
+  it("keeps legitimate public URLs in free text", () => {
+    const value = context();
+    value.facts[0] = { ...value.facts[0], statement: "Reference https://doi.org/10.0000/synthetic.2026.001" };
+    const exported = exportCareerContextMarkdown(value);
+    expect(exported).toContain("https://doi.org/10.0000/synthetic.2026.001");
+  });
+});

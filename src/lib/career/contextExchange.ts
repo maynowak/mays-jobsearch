@@ -227,11 +227,56 @@ function sanitizeResearchReferences(
   return { references: sanitized, errors };
 }
 
+function unsafeTextIssues(value: unknown): CareerContextExchangeIssue[] {
+  const issues: CareerContextExchangeIssue[] = [];
+  const visit = (node: unknown): void => {
+    if (typeof node === "string") {
+      const urls = node.match(/https?:\/\/[^\s<>"']+/gi) ?? [];
+      for (const raw of urls) {
+        const candidate = raw.replace(/[),.;:!?]+$/, "");
+        const safe = sanitizeResearchUrl(candidate);
+        if (safe === null || safe !== candidate || /\/(?:token|secret|password|api[-_]?key|access[-_]?token)\//i.test(candidate)) {
+          issues.push({ code: "url-text", message: "Freitext enthält eine unsichere oder vertrauliche URL." });
+        }
+      }
+      return;
+    }
+    if (Array.isArray(node)) {
+      for (const entry of node) visit(entry);
+      return;
+    }
+    if (isRecord(node)) {
+      for (const entry of Object.values(node)) visit(entry);
+    }
+  };
+  visit(value);
+  return [...new Map(issues.map((issue) => [issue.message, issue])).values()];
+}
+
+function withoutStructuredUrls(context: CareerContextV1): CareerContextV1 {
+  const copy = clone(context);
+  copy.sources = copy.sources.map((source) => {
+    const next = { ...source };
+    delete next.locator;
+    return next;
+  });
+  copy.researchReferences = copy.researchReferences.map((reference) => {
+    const next = { ...reference };
+    delete next.url;
+    return next;
+  });
+  return copy;
+}
+
 export function exportCareerContextMarkdown(
   context: CareerContextV1,
   options: CareerContextExportOptions = {},
 ): string {
   assertValid(context);
+  const textIssues = unsafeTextIssues(withoutStructuredUrls(context));
+  if (textIssues.length > 0) {
+    throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Freitext-URLs.", textIssues);
+  }
   const safe = clone(context);
   const sanitizedReferences = sanitizeResearchReferences(safe.researchReferences);
   if (sanitizedReferences.errors.length > 0) {
@@ -429,6 +474,8 @@ export function previewCareerContextImport(
   }
   const structural = shapeIssues(incoming);
   if (structural.length > 0) return structuralPreview(base, structural);
+  const textIssues = unsafeTextIssues(withoutStructuredUrls(incoming));
+  if (textIssues.length > 0) return structuralPreview(base, textIssues);
   const normalized = clone(incoming);
   delete normalized.extensions;
   normalized.sources = normalized.sources.map((source) => {

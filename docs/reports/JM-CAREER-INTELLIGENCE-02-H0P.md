@@ -4,7 +4,7 @@
 - **Base Main:** `49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f`
 - **Integration Base:** `b74f97945e143d538a9edd0fc4383705dababf9e` (PR #123)
 - **Scope:** H0-R8, H0-R12, H0-R14, R7-11; no global UI/navigation, no H1-B implementation
-- **Tests:** `analytics.test.ts`, `research.test.ts`, `contextExchange.test.ts`, `CareerContextExchange.test.tsx` — **82/82 PASS**
+- **Tests:** `analytics.test.ts`, `research.test.ts`, `contextExchange.test.ts`, `CareerContextExchange.test.tsx` — **84/84 PASS**
 - **Build/TypeScript:** **PASS**
 
 ## Security Closures
@@ -29,7 +29,7 @@
 
 ## Execution Log
 
-- 2026-12-09: focused analytics/research/contextExchange/component → 82/82 PASS.
+- 2026-12-09: focused analytics/research/contextExchange/component → 84/84 PASS.
 - 2026-12-09: `npm run build` → PASS.
 - No external URL calls; synthetic fixtures only.
 
@@ -44,7 +44,7 @@
 - Closed: rejected URL removed from normal preview; apply rejection; includeLocator http/whitespace/credential locator rejection; structural source locator strip; null reference structured; secret assertions; idempotence.
 - Residual H0P findings:
   - H0P-R1: CLOSED — structural/null/non-array previews return only safe empty metadata; no raw input echo.
-  - H0P-R2: CLOSED — scheme-less, other-scheme, slash/query/userinfo-bearing and non-string locators rejected; legitimate HTTP refs preserved.
+  - H0P-R2: CLOSED — scheme-less, other-scheme, slash/query/userinfo-bearing and non-string locators rejected; free-text URLs fail closed; legitimate HTTP refs preserved.
   - H0P-R3: CLOSED — access-token/api-key/auth-token/private_token and presigned/OAuth variants stripped.
   - H0P-R4: CLOSED — null top-level preview returns structured envelope error.
   - H0P-R5: CLOSED — structural, null, non-array, scheme-less, encoded-param and secret assertions added.
