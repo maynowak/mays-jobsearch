@@ -439,7 +439,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 765,
+      "tokens": 764,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -450,10 +450,6 @@
         {
           "token": "1e6dd34",
           "context": "`integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an"
-        },
-        {
-          "token": "b26e986b218e121722a5c0dfb008cfbb8d355a26",
-          "context": "- G integration: signed --no-ff merge b26e986b218e121722a5c0dfb008cfbb8d355a26; G checkpoint 4a2dd87a; B-G focused 109/109, full 2902 passed / 5 skipped; H poli"
         },
         {
           "token": "c3fe23a",
@@ -511,10 +507,8 @@
     "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03-2.4.0 (Career Intelligence Command Center release candidate); registered at creation."
   },
   "validation": {
-    "status": "fail",
-    "regressions": [
-      "unresolved auditlog SHA token not in 01A baseline: b26e986b218e121722a5c0dfb008cfbb8d355a26 (- G integration: signed --no-ff merge b26e986b218e121722a5c0dfb008cfbb8d355a26; G checkpoi)"
-    ],
+    "status": "pass",
+    "regressions": [],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
@@ -4953,7 +4947,7 @@
       "status": "** INTEGRATION CANDIDATE — FINDINGS_NO_BLOCKER; no PASS/GREEN claim",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "8dd8388 2026-12-09",
+      "lastCommit": "8af42b6 2026-12-09",
       "prs": [
         123
       ],
