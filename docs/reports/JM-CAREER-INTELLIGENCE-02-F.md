@@ -51,3 +51,26 @@
 - Final native verification: **PENDING**.
 - Later AI-assisted research and MOCEF research import remain future integration work.
 - No merge, release, tag or deployment.
+
+## Handover / Deferred Findings
+
+- **Review status:** FINDINGS_NO_BLOCKER. Accepted only for separate Draft-PR handover and module development; no merge/release approval.
+- **Historical base:** `bf2da3e696b3b502690b3f229833e25d78217db0`.
+- **Current `origin/main` at handover:** `bf2da3e696b3b502690b3f229833e25d78217db0`.
+- **D dependency:** `b606922109ff3191e3b702757f4538eb42548327`.
+
+| ID | Task | Category | Priority | Deferred to gate |
+|---|---|---|---|---|
+| F-DF1 | Draft research mapping to D fields is permitted; document or restrict | Product | Low | G/H integration |
+| F-DF2 | Imported evidence is always unknown; confirm as product decision | Product | Low | G research design |
+| F-DF3 | D `unknown` evidence path and example test not end-to-end covered | Test | Low | G integration |
+| F-DF4 | Report/audit review-history wording and current-main reconciliation | Documentation | Low | Handover review |
+
+## Review History
+
+- Review 1: `ses_da90b90ceffeu7kxOvlhJiy6Eo` — FINDINGS.
+- Review 2: `ses_da8fcb45bffeWhVk2l4uQROUYU` — BLOCKER (untrusted verified/strong); corrected.
+- Review 3: `ses_da6a6e097ffePsQnMhmcmgY6JM` — FINDINGS, no blocker.
+- Final verification: `ses_da69eefa0ffe0XyG9fs5K1O3v1` — FINDINGS, no blocker. No PASS/GREEN claim.
+
+- **Governance:** project policy has `allowPush:false`; this task carries explicit owner authorization for feature-branch push and separate Draft-PRs only. Merge, release, tag and deployment remain forbidden.

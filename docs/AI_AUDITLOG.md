@@ -9448,3 +9448,8 @@ Ergebnis:
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
 D — Execution Log: 2026-12-08 tests 16/16 PASS; build PASS; no AI/provider calls, no RIS/AWS/Cognito access, no raw CV/PDF or secrets; synthetic fixtures only.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-F — HANDOVER (FINDINGS_NO_BLOCKER)
+- Review history: Review 1 FINDINGS; Review 2 BLOCKER (self-declared verified/strong), corrected; Review 3 and final verification FINDINGS, no blocker; no PASS/GREEN claim.
+- Deferred findings: F-DF1 draft-to-D mapping policy; F-DF2 unknown evidence product decision; F-DF3 D unknown-evidence test; F-DF4 documentation/base reconciliation.
+- Handover: separate Draft-PR only; no merge, release, tag or deployment. D dependency remains mandatory.
