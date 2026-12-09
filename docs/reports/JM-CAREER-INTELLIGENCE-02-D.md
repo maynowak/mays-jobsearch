@@ -1,6 +1,6 @@
 # JM-CAREER-INTELLIGENCE-02-D — Personal Career Knowledge
 
-- **Status:** IMPLEMENTATION CANDIDATE — REVIEW PENDING
+- **Status:** IMPLEMENTATION CANDIDATE — FINDINGS, NO BLOCKER (D re-review; no PASS/GREEN)
 - **Base Main:** `bf2da3e696b3b502690b3f229833e25d78217db0`
 - **Scope:** versioned CareerContextV1 model, sources, facts, derived metrics, research, recommendations, review states
 - **Tests:** `knowledge.test.ts` — 16/16 PASS

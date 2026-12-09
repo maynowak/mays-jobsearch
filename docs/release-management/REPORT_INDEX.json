@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307132037
+    "bytes": 307132674
   },
   "reconciliation": {
     "auditlog": {
@@ -4851,15 +4851,15 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-D.md",
-      "bytes": 1124,
-      "contentHash": "0886850dabc95935",
+      "bytes": 1761,
+      "contentHash": "11581638fbc99a71",
       "title": "JM-CAREER-INTELLIGENCE-02-D — Personal Career Knowledge",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
+      "status": "** IMPLEMENTATION CANDIDATE — FINDINGS, NO BLOCKER (D re-review; no PASS/GREEN)",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
-      "lastCommit": "18378af 2026-12-08",
+      "lastCommit": "4f9a496 2026-12-09",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -4867,7 +4867,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "changed-since-index"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
