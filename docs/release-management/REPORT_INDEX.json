@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1236,
     "orphanedAssets": 870,
-    "bytes": 339905868
+    "bytes": 339905831
   },
   "reconciliation": {
     "auditlog": {
@@ -4977,15 +4977,15 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md",
-      "bytes": 2798,
-      "contentHash": "2fc31ce5207ebf48",
+      "bytes": 2761,
+      "contentHash": "c71bd9d4a0bc7b65",
       "title": "JM-CAREER-INTELLIGENCE-02-H0P — Preview & Locator Privacy",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": "7ce4d7a 2026-12-09",
+      "lastCommit": "188a52e 2026-12-09",
       "prs": [
         123
       ],

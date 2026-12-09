@@ -243,12 +243,22 @@ export function exportCareerContextMarkdown(
     const next = { ...source };
     if (!options.includeLocator) {
       delete next.locator;
-    } else if (next.locator && (next.locator.includes("://") || /^https?:/i.test(next.locator.trim()))) {
-      const safeLocator = sanitizeResearchUrl(next.locator.trim());
-      if (safeLocator === null) {
-        locatorErrors.push({ code: "locator", message: `source ${source.id} has an unsafe locator URL.` });
+    } else if (next.locator !== undefined) {
+      if (typeof next.locator !== "string") {
+        locatorErrors.push({ code: "locator", message: `source ${source.id} has a non-string locator.` });
       } else {
-        next.locator = safeLocator;
+        const trimmed = next.locator.trim();
+        const looksLikeUrl = trimmed.includes("://") || /^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+        if (looksLikeUrl) {
+          const safeLocator = sanitizeResearchUrl(trimmed);
+          if (safeLocator === null) {
+            locatorErrors.push({ code: "locator", message: `source ${source.id} has an unsafe locator URL.` });
+          } else {
+            next.locator = safeLocator;
+          }
+        } else {
+          next.locator = trimmed;
+        }
       }
     }
     return next;
@@ -366,44 +376,59 @@ function additions(base: CareerContextV1, incoming: CareerContextV1): Record<str
   return result;
 }
 
+export function safeRejectedInput(base: CareerContextV1): CareerContextV1 {
+  return {
+    format: CAREER_CONTEXT_FORMAT,
+    schemaVersion: CAREER_CONTEXT_SCHEMA_VERSION,
+    kind: "context-draft",
+    documentId: "rejected-import",
+    language: "de",
+    asOf: base.asOf,
+    sources: [],
+    facts: [],
+    derivedMetrics: [],
+    researchReferences: [],
+    researchFindings: [],
+    recommendations: [],
+    openQuestions: [],
+    reviewStatus: "pending_user_review",
+  };
+}
+
+function structuralPreview(
+  base: CareerContextV1,
+  errors: CareerContextExchangeIssue[],
+): CareerContextImportPreview {
+  return {
+    incoming: safeRejectedInput(base),
+    errors,
+    warnings: [],
+    additions: {
+      sources: 0,
+      facts: 0,
+      derivedMetrics: 0,
+      researchReferences: 0,
+      researchFindings: 0,
+      recommendations: 0,
+    },
+    conflicts: [],
+    duplicateIds: [],
+    sourceErrors: [],
+    synthetic: false,
+    requiresConfirmation: true,
+  };
+}
+
 export function previewCareerContextImport(
   base: CareerContextV1,
   incoming: CareerContextV1,
 ): CareerContextImportPreview {
   assertValid(base);
-  const structural = shapeIssues(incoming);
-  if (structural.length > 0) {
-    const safeIncoming = clone(incoming);
-    delete safeIncoming.extensions;
-    if (Array.isArray(safeIncoming.sources)) {
-      safeIncoming.sources = safeIncoming.sources.map((source) => {
-        const next = { ...source };
-        delete next.locator;
-        return next;
-      });
-    }
-    const incomingRefs = Array.isArray(safeIncoming.researchReferences)
-      ? sanitizeResearchReferences(safeIncoming.researchReferences)
-      : { references: safeIncoming.researchReferences, errors: [] };
-    return {
-      incoming: { ...safeIncoming, researchReferences: incomingRefs.references },
-      errors: [...structural, ...incomingRefs.errors],
-      warnings: [],
-      additions: {
-        sources: 0,
-        facts: 0,
-        derivedMetrics: 0,
-        researchReferences: 0,
-        researchFindings: 0,
-        recommendations: 0,
-      },
-      conflicts: [],
-      duplicateIds: [],
-      sourceErrors: [],
-      synthetic: false,
-      requiresConfirmation: true,
-    };
+  if (!isRecord(incoming)) {
+    return structuralPreview(base, [{ code: "envelope", message: "Der Preview-Input muss ein Objekt sein." }]);
   }
+  const structural = shapeIssues(incoming);
+  if (structural.length > 0) return structuralPreview(base, structural);
   const normalized = clone(incoming);
   delete normalized.extensions;
   normalized.sources = normalized.sources.map((source) => {

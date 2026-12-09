@@ -413,3 +413,39 @@ describe("H0-P locator and malformed reference hardening", () => {
     }
   });
 });
+
+describe("H0P-R1/R2/R4 structural and locator boundaries", () => {
+  it("returns only safe metadata for null/non-array structural input", () => {
+    const nullPreview = previewCareerContextImport(context(), null as unknown as CareerContextV1);
+    expect(JSON.stringify(nullPreview)).not.toContain("user:pass");
+    expect(nullPreview.errors.some((issue) => issue.code === "envelope")).toBe(true);
+
+    const nonArray = context() as unknown as Record<string, unknown>;
+    nonArray.sources = { locator: "https://user:pass@example.test/x?token=secret" };
+    const nonArrayPreview = previewCareerContextImport(context(), nonArray as unknown as CareerContextV1);
+    expect(JSON.stringify(nonArrayPreview)).not.toContain("user:pass");
+    expect(JSON.stringify(nonArrayPreview)).not.toContain("token=secret");
+  });
+
+  it("rejects scheme-less, non-string and other-scheme locators", () => {
+    const schemeLess = context();
+    schemeLess.sources[0] = { ...schemeLess.sources[0], locator: "user:pass@example.test/x" };
+    expect(() => exportCareerContextMarkdown(schemeLess, { includeLocator: true })).toThrow(CareerContextExchangeError);
+
+    const otherScheme = context();
+    otherScheme.sources[0] = { ...otherScheme.sources[0], locator: "javascript:alert(1)" };
+    expect(() => exportCareerContextMarkdown(otherScheme, { includeLocator: true })).toThrow(CareerContextExchangeError);
+
+    const nonString = context();
+    nonString.sources[0] = { ...nonString.sources[0], locator: 42 as unknown as string };
+    expect(() => exportCareerContextMarkdown(nonString, { includeLocator: true })).toThrow(CareerContextExchangeError);
+  });
+
+  it("handles encoded sensitive parameters and preserves legitimate refs", () => {
+    const encoded = context();
+    encoded.researchReferences[0] = { ...encoded.researchReferences[0], url: "https://example.test/paper?access%2Dtoken=secret&id=7" };
+    const exported = exportCareerContextMarkdown(encoded);
+    expect(exported).not.toContain("access-token");
+    expect(exported).toContain("id=7");
+  });
+});
