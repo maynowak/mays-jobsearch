@@ -1,4 +1,4 @@
-## Unreleased — Public favicon consistency (PATCH candidate)
+## Unreleased — Public favicon consistency (PATCH candidate, Draft PR #130)
 
 - fix: serve a valid root `favicon.ico` plus the existing briefcase SVG and add consistent root-relative icon references to all nine public pages and app entry.
 - Version 2.12.2 remains a proposal only; no version is applied in this branch.

@@ -9672,4 +9672,5 @@ Ergebnis:
 - IndexNow-Dry-Run: 9 URLs, 0 POSTs, keine Live-Übermittlung; Mapping unverändert.
 - Keine Versionsänderung, kein Main-Merge, kein Deployment, kein Tag/Release;
   PATCH-Kandidat 2.12.2 nur als Vorschlag.
+- Draft PR #130; erster signierter Commit `c4c5bafe…`; kein Merge
 - Bericht: docs/reports/JM-SEO-PRODUCT-FAVICON-01.md
