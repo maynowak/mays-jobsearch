@@ -9636,4 +9636,5 @@ Ergebnis:
   PASS WITH FIXES; Root-Cause-Positionsformulierung präzisiert, statische
   Matrixfälle markiert, P01 an den echten Replay-Dateidiff gebunden,
   `node_modules` nicht committed; F-04 accepted-success semantics dokumentiert.
+- Draft PR #127; erster signierter Commit `a738122f…`; kein Merge
 - Bericht: docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md

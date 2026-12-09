@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1243,
     "orphanedAssets": 870,
-    "bytes": 339894805
+    "bytes": 339894915
   },
   "reconciliation": {
     "auditlog": {
@@ -83,7 +83,8 @@
         112,
         113,
         116,
-        124
+        124,
+        127
       ]
     },
     "missingReports": [
@@ -439,7 +440,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 764,
+      "tokens": 765,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
@@ -607,7 +608,7 @@
   },
   "linkCheck": {
     "files": 811,
-    "links": 433,
+    "links": 434,
     "localLinks": 303,
     "broken": [
       {
@@ -9582,16 +9583,18 @@
     },
     {
       "path": "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
-      "bytes": 11341,
-      "contentHash": "b26a4a4d57f86385",
+      "bytes": 11451,
+      "contentHash": "7b3ef707071af140",
       "title": "JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** `IMPLEMENTED / VERIFIED LOCAL — READY FOR OWNER REVIEW`",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": null,
-      "prs": [],
+      "lastCommit": "a738122 2026-12-09",
+      "prs": [
+        127
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-09 · JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01"

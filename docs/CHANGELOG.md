@@ -1,4 +1,4 @@
-## Unreleased — IndexNow predecessor detection (PATCH candidate)
+## Unreleased — IndexNow predecessor detection (PATCH candidate, Draft PR #127)
 
 - fix: paginated, deployment-id-specific previous matcher Production detection; missing/ambiguous predecessor, API/pagination failures and missing commits now fail closed instead of triggering an all-public submission.
 - The existing explicit initial fallback remains available only through the manual `allow_initial` dispatch input.
