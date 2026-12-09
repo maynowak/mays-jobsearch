@@ -1,3 +1,9 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-F — SCIENTIFIC RESEARCH INTELLIGENCE CANDIDATE
+- Scope: versioned mays.research contract, references, study results, interpretations, recommendations, evidence/uncertainty/limitations and untrusted import.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-F.md; 22/22 tests; build PASS; no external research/AI/network/RIS/AWS access; no production data.
+- Execution Log: 2026-12-08 Review 1 FINDINGS, Review 2 BLOCKER; corrections 1-3 applied; focused vitest → 22/22 PASS; npm run build → PASS; release:verify 5/5 PASS; git diff --check → PASS.
+- Limits: no live research ingestion; final verification FINDINGS, no blocker; Review status remains FINDINGS_NO_BLOCKER.
+
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-E — CAREER CONTEXT MD EXCHANGE CANDIDATE
 - Scope: versioned mays.career-context Markdown exchange, untrusted parser, preview, duplicate/conflict/source checks, explicit confirmation and synthetic example.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-E.md; 25/25 tests; build PASS; no AI/network/RIS/AWS access; no production data.

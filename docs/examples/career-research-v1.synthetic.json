@@ -1,0 +1,56 @@
+{
+  "format": "mays.research",
+  "schemaVersion": 1,
+  "kind": "research-draft",
+  "title": "Synthetische Recherche zu Karrierefragen",
+  "asOf": "2026-12-08",
+  "references": [
+    {
+      "id": "example-ref-01",
+      "title": "Synthetic Example Study",
+      "authors": ["Synthetic Author"],
+      "year": 2026,
+      "publicationType": "preprint",
+      "doi": "10.0000/synthetic.2026.001",
+      "url": "https://example.test/synthetic-study",
+      "retrievedAt": "2026-12-08",
+      "sourceStatus": "synthetic",
+      "evidenceStatus": "weak",
+      "limitations": "Synthetisches Beispiel; keine reale Evidenz.",
+      "synthetic": true,
+      "provenanceSourceId": "example-research-source"
+    }
+  ],
+  "studyResults": [
+    {
+      "id": "example-result-01",
+      "statement": "Synthetisches Studienergebnis; keine reale Aussage.",
+      "referenceIds": ["example-ref-01"],
+      "evidenceStatus": "weak",
+      "uncertainty": "Synthetisch und nicht verallgemeinerbar.",
+      "limitations": "Nur Beispiel für Provenienz und Unsicherheit.",
+      "synthetic": true
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "example-interpretation-01",
+      "statement": "Synthetische Interpretation, getrennt vom Studienergebnis.",
+      "referenceIds": ["example-ref-01"],
+      "uncertainty": "Synthetisch.",
+      "limitations": "Keine reale Evidenz.",
+      "synthetic": true
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "example-research-rec-01",
+      "statement": "Die synthetische Quelle nur als Beispiel verwenden.",
+      "referenceIds": ["example-ref-01"],
+      "status": "proposed",
+      "synthetic": true
+    }
+  ],
+  "reviewStatus": "pending_user_review",
+  "extensions": {}
+}
