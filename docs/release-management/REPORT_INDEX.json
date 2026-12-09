@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1953,
-    "topLevelReports": 689,
+    "reportFilesTotal": 1954,
+    "topLevelReports": 690,
     "nestedReports": 3,
     "assets": 1261,
     "orphanedAssets": 870,
-    "bytes": 339945739
+    "bytes": 339954577
   },
   "reconciliation": {
     "auditlog": {
       "entries": 312,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 353,
+      "reportRefs": 354,
       "prs": [
         1,
         2,
@@ -85,6 +85,7 @@
         116,
         124,
         127,
+        129,
         130,
         133
       ]
@@ -442,9 +443,9 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 773,
+      "tokens": 783,
       "verified": true,
-      "numericRunOrDeploymentIds": 44,
+      "numericRunOrDeploymentIds": 49,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -609,6 +610,7 @@
       "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-09-2-12-3-RELEASE-FINAL.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -616,7 +618,7 @@
     ]
   },
   "linkCheck": {
-    "files": 816,
+    "files": 817,
     "links": 452,
     "localLinks": 320,
     "broken": [
@@ -13013,6 +13015,29 @@
       "lastCommit": "426339c 2026-12-09",
       "prs": [
         133
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · rel-2026-12-09-2-12-3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-09-2-12-3-RELEASE-FINAL.md",
+      "bytes": 8838,
+      "contentHash": "de1f035943938683",
+      "title": "REL-2026-12-09-2-12-3 — Public Metadata Quality — FINAL RELEASE",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASED AND VERIFIED — SELECTIVE INDEXNOW LIVE ACCEPTANCE PASS`",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        133,
+        129
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [

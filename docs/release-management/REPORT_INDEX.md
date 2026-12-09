@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1953 |
-| Top-level reports (classified) | 689 |
+| Report files (docs/reports, recursive) | 1954 |
+| Top-level reports (classified) | 690 |
 | Nested reports | 3 |
 | Assets | 1261 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 339945739 |
+| Bytes | 339954577 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 230 |
 | feature | 119 |
 | privacy-ris | 58 |
-| release | 57 |
+| release | 58 |
 | security | 10 |
 | unclassified | 22 |
 | ux | 140 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 428 |
-| auto | 56 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 429 |
+| auto | 57 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
 | unclassified | 22 | |  |  |
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 689 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 690 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -103,7 +103,7 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 65
+- Accounted reports from release-management tasks: 66
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
@@ -165,6 +165,7 @@
   - docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md
+  - docs/reports/REL-2026-12-09-2-12-3-RELEASE-FINAL.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
   - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md
   - docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md

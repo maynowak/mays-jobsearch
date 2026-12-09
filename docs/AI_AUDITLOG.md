@@ -9719,3 +9719,21 @@ Ergebnis:
 - Keine Versionsänderung über 2.12.3 hinaus, kein Merge/Tag/Release, keine
   zusätzliche Abrechnung
 - Bericht: docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md
+
+2026-12-09 · rel-2026-12-09-2-12-3 — RELEASED AND VERIFIED
+- PR #133 regular merge `d520435fea3399c3660c7e6a6cd6128d1509f96d`
+  (parents `dcb2c049` + `c83eb0ee`); merge tree `a228a2b`; signature valid.
+- Main CodeQL `48323977691` PASS; `release:verify` 5/5; Report-Index no drift;
+  version 2.12.3.
+- Production: matcher deployment `8412404695`, jobsearch `8412382588`,
+  both `d520435`; three hosts footer 2.12.3; nine pages 200; validator PASS;
+  sitemap 9; private noindex; favicon/OG/redirect unchanged.
+- IndexNow `48324321324`: previous `8410778480`/`dcb2c049`, current
+  `8412404695`/`d520435`, INITIAL=false, exactly 1 URL, HTTP 200 accepted,
+  marker set; no manual submission; no exactly-once claim.
+- Tag `v2.12.3` object `5b14ebc6`, SSH signature verified, target `d520435`;
+  GitHub Release public, not draft/prerelease.
+- External Bing acceptance `PENDING_OWNER_REVIEW`; indexing NOT VERIFIED.
+- Docs closure on `docs/jm-seo-metadata-quality-02-release`; main/tag/product
+  remain unchanged. PR #129 untouched.
+- Bericht: docs/reports/REL-2026-12-09-2-12-3-RELEASE-FINAL.md

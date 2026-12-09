@@ -65,6 +65,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-SEO-PRODUCT-FAVICON-01 (consistent public favicon assets and direct-subpage references); registered at creation.",
   "docs/reports/JM-SEO-METADATA-QUALITY-01.md":
     "Added by JM-SEO-METADATA-QUALITY-01 (landing metadata length/social consistency remediation); registered at creation.",
+  "docs/reports/REL-2026-12-09-2-12-3-RELEASE-FINAL.md":
+    "Added by JM-SEO-METADATA-QUALITY-02 (2.12.3 released/production/indexnow final closure).",
   "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md":
     "Added by JM-SEO-METADATA-QUALITY-02 (2.12.3 Public Metadata Quality PATCH candidate); registered at creation.",
   "docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md":

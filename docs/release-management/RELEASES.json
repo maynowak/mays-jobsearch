@@ -460,14 +460,33 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-09 · rel-2026-12-09-2-12-3 — RELEASE-KANDIDAT: 2.12.2 → 2.12.3 (PATCH; #133 PATCH) — Quelle a9d163bae2acc6ba55fbd6631718ae9afc7893e4 — Freigabe/Ausführung offen"
       },
-      "releaseApproval": "pending",
-      "tag": null,
-      "githubRelease": null
+      "releaseApproval": "approved",
+      "tag": "v2.12.3",
+      "githubRelease": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.3",
+      "mainCommit": "d520435fea3399c3660c7e6a6cd6128d1509f96d",
+      "tagObject": "5b14ebc60ea2e835400bdd628335a57d5a372fe9",
+      "production": {
+        "mays-job-matcher": {
+          "deploymentId": 8412404695,
+          "sha": "d520435fea3399c3660c7e6a6cd6128d1509f96d"
+        },
+        "mays-jobsearch": {
+          "deploymentId": 8412382588,
+          "sha": "d520435fea3399c3660c7e6a6cd6128d1509f96d"
+        }
+      },
+      "indexnow": {
+        "runId": 48324321324,
+        "urls": 1,
+        "http": 200,
+        "submission": "accepted",
+        "marker": "set"
+      }
     }
   ]
 }
