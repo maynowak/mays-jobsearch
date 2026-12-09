@@ -346,3 +346,128 @@ describe("H0-R6 direct context evidence path", () => {
     expect(applied.context.researchFindings[0].strength).toBe("unknown");
   });
 });
+
+describe("H0-P preview and locator privacy", () => {
+  it("removes rejected credential URLs from the returned preview object", () => {
+    const incoming = context();
+    incoming.researchReferences[0] = { ...incoming.researchReferences[0], url: "https://user:pass@example.test/paper?token=secret#frag" };
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(preview.incoming.researchReferences[0].url).toBeUndefined();
+    expect(JSON.stringify(preview)).not.toContain("user:pass");
+    expect(() => applyCareerContextImport(context(), preview, true)).toThrow(/nicht konfliktfrei|Fehler/);
+  });
+
+  it("sanitizes structural-error previews and includeLocator export", () => {
+    const incoming = context();
+    incoming.researchReferences[0] = { ...incoming.researchReferences[0], url: "https://example.test/paper?X-Amz-Signature=secret" };
+    incoming.sources = null as unknown as typeof incoming.sources;
+    const structural = previewCareerContextImport(context(), incoming);
+    expect(JSON.stringify(structural)).not.toContain("X-Amz-Signature");
+
+    const locator = context();
+    locator.sources[0] = { ...locator.sources[0], locator: "https://example.test/paper?token=secret" };
+    const exported = exportCareerContextMarkdown(locator, { includeLocator: true });
+    expect(exported).not.toContain("token=secret");
+    expect(exported).not.toContain("user:pass");
+
+    const unsafeLocator = context();
+    unsafeLocator.sources[0] = { ...unsafeLocator.sources[0], locator: "https://user:pass@example.test/paper" };
+    expect(() => exportCareerContextMarkdown(unsafeLocator, { includeLocator: true })).toThrow(CareerContextExchangeError);
+  });
+});
+
+describe("H0-P locator and malformed reference hardening", () => {
+  it("rejects non-http and whitespace-prefixed credential locators", () => {
+    for (const locator of ["ftp://user:pass@example.test/x", "  https://user:pass@example.test/x"]) {
+      const value = context();
+      value.sources[0] = { ...value.sources[0], locator };
+      expect(() => exportCareerContextMarkdown(value, { includeLocator: true })).toThrow(CareerContextExchangeError);
+    }
+  });
+
+  it("removes structural-preview locators and handles null references", () => {
+    const incoming = context();
+    incoming.sources[0] = { ...incoming.sources[0], locator: "https://user:pass@example.test/x?token=secret" };
+    incoming.facts = null as unknown as typeof incoming.facts;
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(JSON.stringify(preview)).not.toContain("user:pass");
+    expect(JSON.stringify(preview)).not.toContain("token=secret");
+
+    const nullRef = context();
+    nullRef.researchReferences = [null as unknown as typeof nullRef.researchReferences[number]];
+    const nullPreview = previewCareerContextImport(context(), nullRef);
+    expect(nullPreview.errors.some((issue) => issue.code === "structure")).toBe(true);
+  });
+
+  it("does not include secrets in apply rejection issues", () => {
+    const incoming = context();
+    incoming.researchReferences[0] = { ...incoming.researchReferences[0], url: "https://user:pass@example.test/paper?token=secret" };
+    const preview = previewCareerContextImport(context(), incoming);
+    try {
+      applyCareerContextImport(context(), preview, true);
+      throw new Error("expected rejection");
+    } catch (error) {
+      expect(error).toBeInstanceOf(CareerContextExchangeError);
+      expect(JSON.stringify((error as CareerContextExchangeError).issues)).not.toContain("user:pass");
+      expect(JSON.stringify((error as CareerContextExchangeError).issues)).not.toContain("token=secret");
+    }
+  });
+});
+
+describe("H0P-R1/R2/R4 structural and locator boundaries", () => {
+  it("returns only safe metadata for null/non-array structural input", () => {
+    const nullPreview = previewCareerContextImport(context(), null as unknown as CareerContextV1);
+    expect(JSON.stringify(nullPreview)).not.toContain("user:pass");
+    expect(nullPreview.errors.some((issue) => issue.code === "envelope")).toBe(true);
+
+    const nonArray = context() as unknown as Record<string, unknown>;
+    nonArray.sources = { locator: "https://user:pass@example.test/x?token=secret" };
+    const nonArrayPreview = previewCareerContextImport(context(), nonArray as unknown as CareerContextV1);
+    expect(JSON.stringify(nonArrayPreview)).not.toContain("user:pass");
+    expect(JSON.stringify(nonArrayPreview)).not.toContain("token=secret");
+  });
+
+  it("rejects scheme-less, non-string and other-scheme locators", () => {
+    for (const locator of [
+      "user:pass@example.test/x",
+      "javascript:alert(1)",
+      "example.test/paper?token=secret",
+      "//user:pass@example.test/x",
+      "user@example.test/x?access_token=secret",
+    ]) {
+      const value = context();
+      value.sources[0] = { ...value.sources[0], locator };
+      expect(() => exportCareerContextMarkdown(value, { includeLocator: true })).toThrow(CareerContextExchangeError);
+    }
+
+    const nonString = context();
+    nonString.sources[0] = { ...nonString.sources[0], locator: 42 as unknown as string };
+    expect(() => exportCareerContextMarkdown(nonString, { includeLocator: true })).toThrow(CareerContextExchangeError);
+  });
+
+  it("handles encoded sensitive parameters and preserves legitimate refs", () => {
+    const encoded = context();
+    encoded.researchReferences[0] = { ...encoded.researchReferences[0], url: "https://example.test/paper?access%2Dtoken=secret&id=7" };
+    const exported = exportCareerContextMarkdown(encoded);
+    expect(exported).not.toContain("access-token");
+    expect(exported).toContain("id=7");
+  });
+});
+
+describe("H0P free-text URL privacy", () => {
+  it("blocks credential URLs embedded in facts and previews", () => {
+    const value = context();
+    value.facts[0] = { ...value.facts[0], statement: "See https://user:pass@example.test/x?token=secret" };
+    expect(() => exportCareerContextMarkdown(value)).toThrow(CareerContextExchangeError);
+    const preview = previewCareerContextImport(context(), value);
+    expect(preview.errors.some((issue) => issue.code === "url-text")).toBe(true);
+    expect(JSON.stringify(preview)).not.toContain("user:pass");
+  });
+
+  it("keeps legitimate public URLs in free text", () => {
+    const value = context();
+    value.facts[0] = { ...value.facts[0], statement: "Reference https://doi.org/10.0000/synthetic.2026.001" };
+    const exported = exportCareerContextMarkdown(value);
+    expect(exported).toContain("https://doi.org/10.0000/synthetic.2026.001");
+  });
+});

@@ -123,10 +123,10 @@ function validUrl(value: unknown): boolean {
 }
 
 const SENSITIVE_URL_PARAMS = new Set([
-  "token", "access_token", "id_token", "refresh_token", "auth_token", "api_key", "apikey", "key",
-  "secret", "client_secret", "password", "auth", "sig", "signature", "expires", "exp",
-  "x-amz-signature", "x-amz-credential", "x-amz-security-token", "x-goog-signature", "code",
-  "session", "sessionid", "jwt",
+  "token", "access_token", "access-token", "auth_token", "auth-token", "private_token", "id_token", "refresh_token",
+  "api_key", "api-key", "apikey", "key", "secret", "client_secret", "password", "auth", "sig", "signature",
+  "expires", "exp", "x-amz-signature", "x-amz-credential", "x-amz-security-token", "x-amz-date", "x-amz-expires",
+  "x-goog-signature", "x-goog-credential", "awssaccesskeyid", "awsaccesskeyid", "code", "session", "sessionid", "jwt",
 ]);
 
 export function sanitizeResearchUrl(value: string): string | null {
