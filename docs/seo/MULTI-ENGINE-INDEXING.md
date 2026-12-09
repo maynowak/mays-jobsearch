@@ -78,13 +78,26 @@ runs when:
 The workflow validates the **exact canonical host**
 `https://www.mays-job-matcher.app` (no prefix/subdomain match), the deployed
 build SHA against the live bundle, the public IndexNow key file and the sitemap
-before submission. It diffs the deployment SHA against the previous successful
-matcher production deployment, maps changed files to public URLs and submits
-only those; on the first controlled run it prepares the nine public sitemap
-URLs. A per-deployment cache prevents duplicate submission of the same SHA.
-Previews and alternative hosts are excluded. Without `INDEXNOW_ENABLED=true`,
-automatic submission is inert; manual workflow dispatch remains a dry run unless
-`submit=true` and the variable is enabled.
+before submission. It resolves the current matcher Production deployment by
+deployment ID, SHA and event timestamp, then finds the immediately preceding
+successful matcher Production deployment from paginated deployment/status
+history. Only deployments created before the current deployment are eligible;
+previews, the alternative Vercel project, failed/cancelled deployments and
+future deployments are excluded.
+
+The resulting Git diff is mapped to public URLs. An empty diff is `SKIPPED`; a
+missing predecessor, incomplete API evidence, pagination exhaustion, a missing
+predecessor commit or a mismatching deployment identity is `BLOCKED`. A missing
+predecessor is **not** an automatic all-public submission. The initial nine-URL
+fallback is available only through the explicit manual `allow_initial` dispatch
+input, never through a `deployment_status` event. A per-deployment cache and
+stamp prevent duplicate submission of the same SHA; a technical redeployment
+with unchanged content produces an empty diff and is skipped.
+
+Without `INDEXNOW_ENABLED=true`, automatic submission is inert; manual workflow
+dispatch remains a dry run unless `submit=true` and the variable is enabled.
+Pagination, cache and historical deployment evidence have documented limits;
+the workflow never claims exactly-once delivery or search-engine indexing.
 
 ## Robots and AI crawlers
 

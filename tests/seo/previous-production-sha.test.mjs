@@ -8,7 +8,7 @@ const repository = "maynowak/mays-jobsearch";
 function mockFetch(deployments, statusesById) {
   return vi.fn(async (url) => {
     const value = String(url);
-    if (value === `${apiBase}/repos/${repository}/deployments?per_page=50`) {
+    if (value.includes(`/repos/${repository}/deployments?`) && !value.includes("/statuses")) {
       return { status: 200, json: async () => deployments };
     }
     const match = value.match(/deployments\/(\d+)\/statuses/);
@@ -23,11 +23,11 @@ describe("findPreviousProductionSha", () => {
   it("returns the previous successful matcher production deployment, skipping previews and the current SHA", async () => {
     const fetchImpl = mockFetch(
       [
-        { id: 1, sha: "current", environment: "Production – mays-job-matcher" },
-        { id: 2, sha: "previous", environment: "Production – mays-job-matcher" },
-        { id: 3, sha: "preview", environment: "Preview – mays-job-matcher" },
+        { id: 1, sha: "current", environment: "Production – mays-job-matcher", created_at: "2026-01-02T00:00:00Z" },
+        { id: 2, sha: "previous", environment: "Production – mays-job-matcher", created_at: "2026-01-01T00:00:00Z" },
+        { id: 3, sha: "preview", environment: "Preview – mays-job-matcher", created_at: "2026-01-01T12:00:00Z" },
       ],
-      { 1: [{ state: "success" }], 2: [{ state: "success" }], 3: [{ state: "success" }] }
+      { 1: [{ state: "success", created_at: "2026-01-02T00:00:00Z" }], 2: [{ state: "success", created_at: "2026-01-01T00:00:00Z" }], 3: [{ state: "success", created_at: "2026-01-01T12:00:00Z" }] }
     );
     const sha = await findPreviousProductionSha({
       token: "t",
@@ -40,8 +40,8 @@ describe("findPreviousProductionSha", () => {
 
   it("returns null when there is no earlier successful production deployment", async () => {
     const fetchImpl = mockFetch(
-      [{ id: 1, sha: "current", environment: "Production – mays-job-matcher" }],
-      { 1: [{ state: "success" }] }
+      [{ id: 1, sha: "current", environment: "Production – mays-job-matcher", created_at: "2026-01-02T00:00:00Z" }],
+      { 1: [{ state: "success", created_at: "2026-01-02T00:00:00Z" }] }
     );
     const sha = await findPreviousProductionSha({
       token: "t",

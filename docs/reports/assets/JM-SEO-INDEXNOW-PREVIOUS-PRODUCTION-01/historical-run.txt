@@ -1,0 +1,10 @@
+run_id=48254906381
+event=deployment_status
+deployment_sha=49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f
+matcher_deployment_id=8403027205
+submission=HTTP 200: accepted
+submitted_urls=9
+expected_urls=6
+initial=true
+manual_submission=false
+indexing_status=not verified

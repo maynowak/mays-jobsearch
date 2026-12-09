@@ -1,0 +1,9 @@
+Historical range: bf2da3e696b3b502690b3f229833e25d78217db0 -> 49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f
+Mapped public URLs: 6
+Network calls: 0
+https://www.mays-job-matcher.app/
+https://www.mays-job-matcher.app/ats-analyse
+https://www.mays-job-matcher.app/bewerbungsverwaltung
+https://www.mays-job-matcher.app/job-matching
+https://www.mays-job-matcher.app/ki-jobsuche
+https://www.mays-job-matcher.app/lebenslauf-analyse
