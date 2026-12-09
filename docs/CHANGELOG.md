@@ -1,3 +1,7 @@
+2026-12-08 — Career Dashboard Intelligence B draft PR #118 (2.12.0 PROVISIONAL)
+
+- Provisional Career Intelligence package; no release, merge, tag or deployment.
+
 2026-12-08 — Career Context Knowledge D draft PR #120 (2.12.0 PROVISIONAL)
 
 - Provisional Career Intelligence package; no release, merge, tag or deployment.

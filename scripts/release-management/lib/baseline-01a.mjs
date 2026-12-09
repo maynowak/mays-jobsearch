@@ -103,6 +103,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-CAREER-INTELLIGENCE-02-E (career context MD exchange); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md":
     "Added by JM-CAREER-INTELLIGENCE-02-F (scientific research intelligence); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-B.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-B (career intelligence implementation candidate); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md":
     "Added by JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 (MOCEF architecture); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
