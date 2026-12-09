@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1952,
-    "topLevelReports": 688,
+    "reportFilesTotal": 1953,
+    "topLevelReports": 689,
     "nestedReports": 3,
     "assets": 1261,
     "orphanedAssets": 870,
-    "bytes": 339943161
+    "bytes": 339945739
   },
   "reconciliation": {
     "auditlog": {
       "entries": 312,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 352,
+      "reportRefs": 353,
       "prs": [
         1,
         2,
@@ -442,7 +442,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 771,
+      "tokens": 773,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
@@ -608,6 +608,7 @@
       "docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -615,7 +616,7 @@
     ]
   },
   "linkCheck": {
-    "files": 815,
+    "files": 816,
     "links": 452,
     "localLinks": 320,
     "broken": [
@@ -12994,6 +12995,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-09 · rel-2026-12-09-2-12-2"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md",
+      "bytes": 2578,
+      "contentHash": "b66356c34c24bec2",
+      "title": "REL-2026-12-09-2-12-3 — Public Metadata Quality (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER PATCH PREPARATION APPROVED — RELEASE APPROVAL PENDING`",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        133
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · rel-2026-12-09-2-12-3"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

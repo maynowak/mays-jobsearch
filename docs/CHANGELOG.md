@@ -1,7 +1,8 @@
-## Unreleased — SEO metadata quality (PATCH candidate, Draft PR #133)
+2026-12-09 — Version 2.12.3 (Public Metadata Quality PATCH, PR #133) — RELEASE CANDIDATE
 
-- fix: shorten the landing meta description from 172 to 149 characters and synchronize Meta, OpenGraph and Twitter descriptions; no other public-page copy changed.
-- Version 2.12.3 remains a proposal only; no version is applied in this branch.
+- fix: landing meta description shortened from 172 to 158 characters while preserving the “wirklich” headline claim and synchronizing Meta, OpenGraph and Twitter descriptions.
+- fix: direct-subpage and public metadata audit retained UTF-8, exactly one description, unique titles, self-canonicals, sitemap/robots/private-noindex and favicon contract.
+- Version 2.12.3 prepared as PATCH candidate; Main, Deployment and Tag remain separate approval gates.
 
 2026-12-09 — Version 2.12.2 (Public Favicon Consistency PATCH, PR #130) — RELEASE CANDIDATE
 
