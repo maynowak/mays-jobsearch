@@ -20,3 +20,13 @@
 - `npx vitest run src/lib/career/knowledge.test.ts` → 16/16 PASS (2026-12-08).
 - `npm run build` → PASS.
 - derivedMetrics and extensions retention covered; conflict entity is `derivedMetric`; no AI/RIS/AWS access.
+
+## Independent D Re-Review (D-DF1)
+
+- Session: `ses_da67ddffeffe0HG4ky2torR3ZD`
+- Model: `opencode-go/claude-haiku-5-5`
+- Verdict: **FINDINGS, no BLOCKER**.
+- Scope: D `CareerContextV1`, merge/validation behavior, derivedMetrics/extensions, provenance, review statuses, D-DF1 evidence.
+- Findings retained as deferred: enum validation gaps, final-context reachability, extension collision behavior, key-order-sensitive conflict detection, duplicate/value checks, and test gaps.
+- No D source branch was modified; this review evidence is recorded on the integration branch only.
+- No PASS/GREEN claim.
