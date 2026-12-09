@@ -8,7 +8,7 @@ const parse = (html: string) => new DOMParser().parseFromString(html, "text/html
 const content = (doc: Document, selector: string) =>
   doc.querySelector(selector)?.getAttribute("content") ?? null;
 
-describe("B03 public product pages", () => {
+describe("B04 public product pages", () => {
   it.each([...routes])("serves %s as static HTML with indexable metadata", (route) => {
     const path = resolve(root, "public", route.slice(1), "index.html");
     const html = readFileSync(path, "utf8");
@@ -113,6 +113,22 @@ describe("B03 public product pages", () => {
     expect(example?.textContent).toContain("Vorbereitungsfrage");
     expect(html).toContain("keine echte Stelle");
     expect(example?.textContent).toContain("aus der Begründung abgeleitet");
+    expect(example?.querySelector(".example-reason")?.textContent).toContain("SQL, Python, Excel, Datenvisualisierung und analytischem Denken");
+    expect(example?.querySelector(".example-reason")?.textContent).toContain("dbt");
+    expect(example?.querySelector(".example-reason")?.textContent).toContain("Cloud-Datenplattform");
+    const matches = [...(example?.querySelectorAll(".example-matches li") ?? [])].map((item) => item.textContent ?? "");
+    const gaps = [...(example?.querySelectorAll(".example-gaps li") ?? [])].map((item) => item.textContent ?? "");
+    const reason = example?.querySelector(".example-reason")?.textContent ?? "";
+    expect(matches).toHaveLength(4);
+    expect(gaps).toHaveLength(2);
+    for (const match of matches) {
+      for (const term of match.split(/\s+und\s+/)) {
+        const expected = term.trim() === "Analytisches Denken" ? "analytischem Denken" : term.trim();
+        expect(reason.toLowerCase()).toContain(expected.toLowerCase());
+      }
+    }
+    expect(reason).toContain("dbt");
+    expect(reason).toContain("Cloud-Datenplattform");
     expect(example?.querySelectorAll("a")).toHaveLength(0);
     expect(example?.querySelectorAll("script")).toHaveLength(0);
     expect(html).not.toMatch(/on(click|submit|load)=/i);
@@ -140,10 +156,13 @@ describe("B03 public product pages", () => {
 
   it("provides a compact, scrollable mobile navigation and safe anchor offset", () => {
     const css = readFileSync(resolve(root, "public/product-pages.css"), "utf8");
-    expect(css).toContain("@media (max-width: 820px)");
+    expect(css).toContain("@media (max-width: 1023px)");
     expect(css).toMatch(/\.site-nav\s*{[^}]*flex-wrap:\s*nowrap/s);
     expect(css).toMatch(/\.site-nav\s*{[^}]*overflow-x:\s*auto/s);
-    expect(css).toContain("scroll-padding-top: 116px");
+    expect(css).toContain("scroll-padding-top: 132px");
+    expect(css).toContain("scrollbar-width: thin");
+    expect(css).toContain("scroll-snap-type: x proximity");
+    expect(css).toMatch(/@media \(max-width: 500px\)[\s\S]*?\.site-nav a\[aria-current="page"\]\s*{[^}]*order:\s*-1/s);
     expect(css).toMatch(/\.site-nav a\[href="\/"\][\s\S]{0,80}display:\s*none/);
   });
 
@@ -184,6 +203,9 @@ describe("B03 public product pages", () => {
     const ki = readFileSync(resolve(root, "public/ki-jobsuche/index.html"), "utf8");
     expect(ki).toMatch(/ohne Anmeldung/);
     expect(ki).toMatch(/maximal zehn|bis zu zehn/i);
+    expect(ki).toContain("keine gesonderte Einwilligung vorgesehen");
+    expect(ki).toContain("besondere Kategorien personenbezogener Daten");
+    expect(readFileSync(resolve(root, "public/job-matching/index.html"), "utf8")).toContain("keine gesonderte Einwilligung vorgesehen");
     const ats = readFileSync(resolve(root, "public/ats-analyse/index.html"), "utf8");
     expect(ats).toMatch(/maximal fünf|bis zu fünf/i);
     const cv = readFileSync(resolve(root, "public/lebenslauf-analyse/index.html"), "utf8");

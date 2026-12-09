@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1898 |
-| Top-level reports (classified) | 681 |
+| Report files (docs/reports, recursive) | 1919 |
+| Top-level reports (classified) | 682 |
 | Nested reports | 3 |
-| Assets | 1214 |
+| Assets | 1234 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 330124926 |
+| Bytes | 339862309 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 53 |
 | security | 10 |
-| unclassified | 18 |
+| unclassified | 19 |
 | ux | 140 |
 | verification | 11 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 420 |
+| baseline | 611 | | auditlog-era | 421 |
 | auto | 52 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 18 | |  |  |
+| unclassified | 19 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 681 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 682 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,7 +80,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 18
+- Unclassified reports (need reliable evidence): 19
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
@@ -98,8 +98,9 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-02.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
+  - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 57
+- Accounted reports from release-management tasks: 58
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
@@ -139,6 +140,7 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-02.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
+  - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-UX-52A-ATS-LANGUAGE.md
   - docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md
   - docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md

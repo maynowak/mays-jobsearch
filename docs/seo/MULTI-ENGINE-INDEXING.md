@@ -95,10 +95,16 @@ authentication-protected; per Google guidance they remain crawlable so the
 noindex directive is visible. No private profile, CV or application data is
 submitted or indexed.
 
-## SEO product pages — separate roadmap tasks
+## SEO product pages — implemented set and future expansion
 
-The following are **not implemented** and must be separate tasks with their own
-content, legal/privacy review, canonical, sitemap and indexing gates:
+The five public product pages `/ki-jobsuche`, `/job-matching`,
+`/bewerbungsverwaltung`, `/lebenslauf-analyse` and `/ats-analyse` are
+implemented as static, crawlable pages with their own canonical, metadata,
+privacy review and shared navigation. They are part of the current B04 release
+candidate; publication remains gated by owner release approval.
+
+The following remain **future, separate tasks** with their own content,
+legal/privacy review, canonical, sitemap and indexing gates:
 
 - role/city job landing pages (for example `/jobs/<role>`),
 - CV templates and application guides,

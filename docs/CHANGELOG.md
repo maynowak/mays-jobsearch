@@ -1,3 +1,9 @@
+## Unreleased — SEO product pages (MINOR candidate)
+
+- feat: fünf öffentliche Produktseiten (`/ki-jobsuche`, `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`, `/ats-analyse`) mit konsolidierter Terminologie, fiktivem Matching-Beispiel und gemeinsamer Navigation.
+- feat: Sitemap/IndexNow/Validator auf neun öffentliche URLs erweitert; private App-Routen bleiben `noindex`.
+- Änderungen sind noch nicht freigegeben; Entscheidung über Version und Release bleibt beim Owner. Keine Versionszuweisung in diesem Eintrag.
+
 2026-12-07 — Version 2.11.0 (Multi-Engine SEO MINOR, PR #116) — RELEASE CANDIDATE
 
 - Neue Funktion: Multi-Engine-SEO-Vorbereitung mit exakter Production-Host- und Build-SHA-Validierung, IndexNow-Dry-Run und gegatetem `deployment_status`-Workflow.

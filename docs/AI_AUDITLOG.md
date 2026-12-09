@@ -9545,3 +9545,44 @@ Ergebnis:
 - Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
   Sessions verwendet und dokumentiert
 - Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-03.md
+
+2026-12-09 · JM-SEO-PRODUCT-PAGES-04 — ORCHESTRA B04 FINAL ACCEPTANCE
+- Fünf öffentliche Produktseiten final abgenommen: `/ki-jobsuche`,
+  `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`,
+  `/ats-analyse`; gemeinsame Terminologie, Claims, CTAs, Rückweg zur
+  Startseite und fünf-Seiten-Navigation geprüft
+- Fiktives Matching-Beispiel konsistent: alle Übereinstimmungen und offenen
+  Anforderungen aus der Begründung ableitbar; 78/100, Vorbereitungsfrage,
+  fiktive Stelle/Person, keine Garantie, kein Live-KI-Aufruf
+- Mobile Navigation: sichtbarer Scrollbalken, Scroll-Snap, aktiver Punkt zuerst
+  sichtbar; Header 125 px bei 320–430 px, 115 px bei 768 px, 71 px ab 1024 px;
+  `scroll-padding-top` 132 px; Skip-Link-Fokus auf `main`
+- KI-Passungsbewertung transparent: keine gesonderte Einwilligung im
+  Code-Gate; Nutzeraktion und mögliche Anbieterübermittlung benannt
+- SEO: 9 Sitemap-/Allowlist-URLs, individuelle Titel/Descriptions/Canonicals,
+  OG/Twitter, private Routen noindex, Validator für alle 9; keine Änderung an
+  `INDEXNOW_ENABLED` oder robots.txt
+- IndexNow lokaler Dry-Run aus Production-Diff bf2d→Kandidat: 6 URLs (`/` plus
+  fünf Produktseiten); drei unveränderte Legal-URLs ausgeschlossen; 0
+  Netzwerkaufrufe; `changed.txt` als Evidenz; Initialfall ohne Vorgänger =
+  9 URLs; Duplikatcache pro Deployment-SHA und Concurrency dokumentiert;
+  HTTP 200/202 nicht als Indexierung gewertet; keine Live-Übermittlung
+- Privacy Review (Claude Haiku 5.5, `ses_da6798a39fferoV6MkFuoll1NG`) PASS
+  WITH FIXES; Nachbestätigung PASS (Code-Gate geprüft), Art.-9-Hinweis für
+  gespeicherte CV-Profile ergänzt; Frontend/Test Review (DeepSeek V4.1 Flash,
+  `ses_da6795fe7ffeoR0Q3RxbY2pdOz`) PASS WITH FIXES; Independent Review
+  (Claude Haiku 5.5, `ses_da673d51effePcAbx58cdEUrVE`) PASS WITH FIXES,
+  Evidenz-/Dokumentationskorrekturen eingearbeitet
+- 60/60 Responsive-Prüfungen ohne Überlauf; aktiver Navigationspunkt sichtbar;
+  CTAs und Marken-Rückweg korrekt; Header 125/115/71 px; `scroll-padding`
+  132/96 px; Build PASS; fokussiert 107/107 PASS (30 Produkt + 33 SEO + 44
+  Metadaten); vollständige Regression und `release:verify` siehe
+  Abschlussstand; Sitemap-`lastmod` für sechs geänderte öffentliche Seiten
+  aktualisiert
+- Release impact MINOR; Policy-Vorschlag 2.12.0, roadmap-sicherer Vorschlag
+  2.15.0 zur Owner-Entscheidung; keine Versionszuweisung, kein Tag, kein
+  GitHub Release, kein Main-Merge/Production-Deployment, keine Live-
+  IndexNow-Übermittlung, keine zusätzliche Abrechnung
+- Managed Controller nicht vorhanden; native OpenCode-Subagent-Sessions
+  verwendet und dokumentiert
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-04.md
