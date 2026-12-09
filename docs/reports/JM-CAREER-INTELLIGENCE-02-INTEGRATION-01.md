@@ -65,3 +65,12 @@ H policy decisions:
 6. F-DF1, F-DF2 and G residual findings remain open until H implementation evidence exists.
 
 G readiness for H: contracts and analytics artifact are available, but G/H findings and the Draft-PR/integration gate remain open. H remains PENDING_DEPENDENCY.
+
+## H0 Consolidation
+
+- H0 checkpoint `471ddd031784940c2faac68e2d4fc4e5cfbc98cc` integrated by signed `--no-ff` merge `6ae1da91b2bce99b671262797b8173a1b2428da0`.
+- H0-R7 security closure: shared URL sanitizer on research/context import, preview/apply and export; credential/userinfo rejection; fragment and sensitive/presigned parameter stripping; direct context finding strength forced unknown.
+- Focused B–G/H0: **116/116 PASS**; full suite: **2909 passed / 5 skipped**; build/API/release:verify/git diff-check PASS.
+- **H0-R8 security gate:** the in-memory preview may retain a rejected credential URL; it must not be logged/rendered. Preview integration into H UI is blocked until H0-R8 is closed.
+- H0-R2/R3/R4/R5/R8–R11 remain documented deferred findings; no PASS/GREEN claim.
+- H1 may prepare information architecture; preview integration is blocked by H0-R8.

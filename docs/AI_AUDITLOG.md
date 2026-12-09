@@ -1,3 +1,4 @@
+- H0 consolidation: signed --no-ff merge on integration branch; H0 checkpoint 471ddd03; focused B-G/H0 116/116, full 2909 passed / 5 skipped; H0-R7 closed; H0-R8 preview-security gate blocks preview UI; H1 IA preparation allowed, preview integration blocked.
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0 — EVIDENCE POLICY & CONTRACT HARDENING CANDIDATE
 - Scope: conservative research evidence policy, strict dates/timezones, source traceability, privacy and untrusted input.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md; 73/73 tests (analytics/research/contextExchange/component); build PASS; no provider/network/RIS/AWS calls.

@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307144695
+    "bytes": 307145567
   },
   "reconciliation": {
     "auditlog": {
@@ -439,7 +439,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 764,
+      "tokens": 765,
       "verified": true,
       "numericRunOrDeploymentIds": 43,
       "uuidFragments": 21,
@@ -4949,7 +4949,7 @@
       "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": "2b188d0 2026-12-09",
+      "lastCommit": "471ddd0 2026-12-09",
       "prs": [
         123
       ],
@@ -4963,8 +4963,8 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
-      "bytes": 4042,
-      "contentHash": "12d7e5074d65ab3a",
+      "bytes": 4914,
+      "contentHash": "7610378144047a40",
       "title": "JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — B–F Consolidation",
       "category": "unclassified",
       "classification": "unclassified",
