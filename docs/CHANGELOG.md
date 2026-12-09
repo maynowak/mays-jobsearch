@@ -1,4 +1,4 @@
-2026-12-09 — Career Intelligence B–F integrated MINOR (2.12.0 PROVISIONAL, Integration PR #TBD)
+2026-12-09 — Career Intelligence B–F integrated MINOR (2.12.0 PROVISIONAL, Integration PR #123)
 
 - D: stable CareerContextV1 knowledge/provenance contract.
 - E: versioned mays.career-context Markdown exchange with untrusted import and explicit confirmation.

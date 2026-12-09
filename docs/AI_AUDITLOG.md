@@ -1,3 +1,4 @@
+- Handover: integration Draft PR #123 against main; release classification MINOR, approval pending; no merge, release, tag or deployment.
 - D-DF1 closure: targeted independent D re-review session `ses_da67ddffeffe0HG4ky2torR3ZD`; verdict FINDINGS, no BLOCKER; detailed findings recorded in docs/reports/JM-CAREER-INTELLIGENCE-02-D.md. No D source-branch change.
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — CONTROLLED B–F CONSOLIDATION CANDIDATE
 - Integrated B, C, D, E, F checkpoints on feature/jm-career-intelligence-02-integration using signed --no-ff merges; no rebase, cherry-pick or source-branch changes.
