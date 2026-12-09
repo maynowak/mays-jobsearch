@@ -29,7 +29,7 @@ function apiMock({ pages = {}, statuses = {} } = {}) {
     if (match) {
       const id = match[1];
       const page = Number(parsed.searchParams.get("page") ?? "1");
-      const pagesForId = statuses[id] ?? [[{ state: "success" }]];
+      const pagesForId = statuses[id] ?? [[{ state: "success", created_at: "2025-12-31T00:00:00Z" }]];
       return { status: 200, json: async () => pagesForId[page - 1] ?? [] };
     }
     return { status: 404, json: async () => ({}) };
@@ -86,7 +86,7 @@ describe("JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01 acceptance matrix", () => {
 
   it("SEO-P03 reads multi-page status history and finds success on a later page", async () => {
     const statuses = {
-      90: [Array.from({ length: 100 }, () => ({ state: "failure" })), [{ state: "success" }]],
+      90: [Array.from({ length: 100 }, () => ({ state: "failure", created_at: "2026-01-01T00:00:00Z" })), [{ state: "success", created_at: "2026-01-01T00:00:00Z" }]],
     };
     const result = await resolvePreviousProduction(options({ fetchImpl: apiMock({ pages: { 1: [deployment({ id: 100, sha: currentSha, createdAt: currentAt }), deployment({ id: 90 })] }, statuses }) }));
     expect(result.status).toBe("FOUND");
@@ -118,7 +118,7 @@ describe("JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01 acceptance matrix", () => {
     const result = await resolvePreviousProduction(options({
       fetchImpl: apiMock({
         pages: { 1: [deployment({ id: 100, sha: currentSha, createdAt: currentAt }), deployment({ id: 90 })] },
-        statuses: { 90: [[{ state: "success" }, { state: "inactive" }]] },
+        statuses: { 90: [[{ state: "success", created_at: "2026-01-01T00:00:00Z" }, { state: "inactive", created_at: "2026-01-01T00:00:00Z" }]] },
       }),
     }));
     expect(result.status).toBe("FOUND");
@@ -237,6 +237,63 @@ describe("JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01 acceptance matrix", () => {
     await expect(validateProduction({ sha: currentSha, fetchImpl })).rejects.toThrow(/key content/);
   });
 
+  it("requires the predecessor success timestamp to precede the current deployment", async () => {
+    const result = await resolvePreviousProduction(options({
+      fetchImpl: apiMock({
+        pages: { 1: [
+          deployment({ id: 100, sha: currentSha, createdAt: currentAt }),
+          deployment({ id: 90, sha: previousSha, createdAt: "2026-01-01T12:00:00Z" }),
+          deployment({ id: 80, sha: "cccccccccccccccccccccccccccccccccccccccc", createdAt: "2026-01-01T00:00:00Z" }),
+        ] },
+        statuses: {
+          90: [[{ state: "success", created_at: "2026-01-02T01:00:00Z" }]],
+          80: [[{ state: "success", created_at: "2026-01-01T22:00:00Z" }]],
+        },
+      }),
+    }));
+    expect(result).toMatchObject({ status: "FOUND", sha: "cccccccccccccccccccccccccccccccccccccccc" });
+  });
+
+  it("blocks a candidate with mixed timed and untimed success statuses", async () => {
+    await expect(resolvePreviousProduction(options({
+      fetchImpl: apiMock({
+        pages: { 1: [deployment({ id: 100, sha: currentSha, createdAt: currentAt }), deployment({ id: 90 })] },
+        statuses: { 90: [[
+          { state: "success", created_at: "2026-01-02T01:00:00Z" },
+          { state: "success" },
+        ]] },
+      }),
+    }))).rejects.toMatchObject({ code: "STATUS_TIME_MISSING" });
+  });
+
+  it("blocks ambiguous production deployments at the same timestamp with different SHAs", async () => {
+    await expect(resolvePreviousProduction(options({
+      fetchImpl: apiMock({ pages: { 1: [
+        deployment({ id: 100, sha: currentSha, createdAt: currentAt }),
+        deployment({ id: 90, sha: previousSha, createdAt: "2026-01-01T00:00:00Z" }),
+        deployment({ id: 80, sha: "cccccccccccccccccccccccccccccccccccccccc", createdAt: "2026-01-01T00:00:00Z" }),
+      ] } }),
+    }))).rejects.toMatchObject({ code: "AMBIGUOUS_ORDER" });
+  });
+
+  it("blocks a predecessor whose success timestamp equals the current deployment time", async () => {
+    await expect(resolvePreviousProduction(options({
+      fetchImpl: apiMock({
+        pages: { 1: [deployment({ id: 100, sha: currentSha, createdAt: currentAt }), deployment({ id: 90 })] },
+        statuses: { 90: [[{ state: "success", created_at: currentAt }]] },
+      }),
+    }))).rejects.toMatchObject({ code: "AMBIGUOUS_ORDER" });
+  });
+
+  it("fails closed when a successful status has no timestamp", async () => {
+    await expect(resolvePreviousProduction(options({
+      fetchImpl: apiMock({
+        pages: { 1: [deployment({ id: 100, sha: currentSha, createdAt: currentAt }), deployment({ id: 90 })] },
+        statuses: { 90: [[{ state: "success" }]] },
+      }),
+    }))).rejects.toMatchObject({ code: "STATUS_TIME_MISSING" });
+  });
+
   it("rejects a current deployment id that is not in canonical matcher history", async () => {
     await expect(resolvePreviousProduction(options({
       fetchImpl: apiMock({ pages: { 1: [deployment({ id: 101, sha: currentSha, createdAt: currentAt })] } }),
@@ -254,7 +311,7 @@ describe("JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01 acceptance matrix", () => {
     await expect(resolvePreviousProduction(options({
       fetchImpl: apiMock({
         pages: { 1: [deployment({ id: 100, sha: currentSha, createdAt: currentAt })] },
-        statuses: { 100: [[{ state: "failure" }]] },
+        statuses: { 100: [[{ state: "failure", created_at: "2026-01-02T00:00:00Z" }]] },
       }),
     }))).rejects.toMatchObject({ code: "CURRENT_NOT_SUCCESSFUL" });
   });

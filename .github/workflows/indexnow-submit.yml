@@ -125,7 +125,7 @@ jobs:
           INITIAL: ${{ steps.changed.outputs.initial }}
         run: |
           set -euo pipefail
-          ARGS=(--changed-file changed.txt)
+          ARGS=(--changed-file changed.txt --result-file indexnow-result.json)
           if [ "$INITIAL" = "true" ]; then
             ARGS+=(--all-public)
           fi
@@ -138,10 +138,24 @@ jobs:
           fi
           node scripts/seo/indexnow.mjs "${ARGS[@]}"
 
+      - name: Read submission result
+        id: submission
+        if: success()
+        run: |
+          set -euo pipefail
+          if [ ! -f indexnow-result.json ]; then
+            echo "submitted=false" >> "$GITHUB_OUTPUT"
+            echo "accepted=false" >> "$GITHUB_OUTPUT"
+            echo "status=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node -e 'const fs=require("fs"); const r=JSON.parse(fs.readFileSync("indexnow-result.json","utf8")); console.log(`submitted=${r.submitted === true}`); console.log(`accepted=${r.accepted === true}`); console.log(`status=${r.status ?? ""}`);' >> "$GITHUB_OUTPUT"
+
       - name: Mark deployment as submitted
         if: >
           success() &&
           steps.submitted.outputs.cache-hit != 'true' &&
+          steps.submission.outputs.accepted == 'true' &&
           (github.event_name != 'workflow_dispatch' || inputs.submit == 'true')
         run: |
           mkdir -p .indexnow-submitted

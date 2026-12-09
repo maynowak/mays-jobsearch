@@ -43,6 +43,13 @@ describe("IndexNow workflow policy", () => {
     expect(workflow).toContain("deployment id/timestamp missing");
   });
 
+  it("only records a submission marker for an accepted submission", () => {
+    expect(workflow).toContain("--result-file indexnow-result.json");
+    expect(workflow).toContain("steps.submission.outputs.accepted == 'true'");
+    expect(workflow).toContain("submitted=false");
+    expect(workflow).toContain("accepted=false");
+  });
+
   it("prevents duplicate submissions for the same deployment SHA", () => {
     expect(workflow).toContain("actions/cache@v4");
     expect(workflow).toContain("indexnow-submitted-${{ env.DEPLOY_SHA }}");

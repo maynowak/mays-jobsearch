@@ -79,6 +79,24 @@ function isSuccessful(statuses) {
   return statuses.some((status) => status.state === "success");
 }
 
+/**
+ * A deployment is a temporal predecessor only if it became successful before
+ * the current deployment was created. Status rows without a usable timestamp
+ * are not trusted; callers must fail closed rather than guess.
+ */
+function successTimestamp(statuses) {
+  const successes = statuses.filter((status) => status.state === "success");
+  if (successes.length === 0) return null;
+  const times = successes
+    .map((status) => Date.parse(status.created_at ?? status.updated_at ?? ""))
+    .filter((time) => Number.isFinite(time))
+    .sort((a, b) => a - b);
+  // A mix of timed and untimed success rows is not trustworthy. Returning
+  // null makes the caller fail closed instead of silently dropping the
+  // untimed success and selecting an older predecessor.
+  return times.length === successes.length ? times[0] : null;
+}
+
 function parseTime(value, label) {
   const time = Date.parse(value);
   if (!Number.isFinite(time)) {
@@ -194,7 +212,33 @@ export async function resolvePreviousProduction({
             "CURRENT_NOT_SUCCESSFUL"
           );
         }
+        if (successTimestamp(currentStatuses) === null) {
+          throw new PreviousProductionError(
+            `current deployment ${current.id} has no successful-status timestamp`,
+            "STATUS_TIME_MISSING"
+          );
+        }
         currentStatusChecked = true;
+      }
+
+      // Two distinct SHAs at the same deployment timestamp have no unambiguous
+      // temporal order. Do not use GitHub id as a silent tie-breaker for a
+      // production predecessor.
+      const sameTime = new Map();
+      for (const deployment of productionDeployments) {
+        if (String(deployment.id) === String(current.id)) continue;
+        const key = String(deployment.created_at ?? "");
+        if (!key) continue;
+        if (!sameTime.has(key)) sameTime.set(key, new Set());
+        sameTime.get(key).add(String(deployment.sha));
+      }
+      for (const shas of sameTime.values()) {
+        if (shas.size > 1) {
+          throw new PreviousProductionError(
+            "ambiguous production deployment timestamps with different SHAs",
+            "AMBIGUOUS_ORDER"
+          );
+        }
       }
 
       const candidates = productionDeployments
@@ -219,16 +263,36 @@ export async function resolvePreviousProduction({
           maxPages,
           label: `deployment ${candidate.id} statuses`,
         });
-        if (isSuccessful(statuses)) {
-          return {
-            status: "FOUND",
-            sha: String(candidate.sha),
-            deploymentId: String(current.id),
-            previousDeploymentId: String(candidate.id),
-            createdAt: current.created_at,
-            previousCreatedAt: candidate.created_at,
-          };
+        const successfulAt = successTimestamp(statuses);
+        if (successfulAt === null) {
+          if (isSuccessful(statuses)) {
+            throw new PreviousProductionError(
+              `deployment ${candidate.id} is successful but has no status timestamp`,
+              "STATUS_TIME_MISSING"
+            );
+          }
+          continue;
         }
+        if (successfulAt === currentTime) {
+          throw new PreviousProductionError(
+            `deployment ${candidate.id} and the current deployment share the same success timestamp`,
+            "AMBIGUOUS_ORDER"
+          );
+        }
+        if (successfulAt > currentTime) {
+          // It was created earlier but only succeeded after the current
+          // deployment. It was not a valid predecessor at current creation.
+          continue;
+        }
+        return {
+          status: "FOUND",
+          sha: String(candidate.sha),
+          deploymentId: String(current.id),
+          previousDeploymentId: String(candidate.id),
+          createdAt: current.created_at,
+          previousCreatedAt: candidate.created_at,
+          previousSuccessAt: new Date(successfulAt).toISOString(),
+        };
       }
     }
 

@@ -6,7 +6,7 @@
 // preview and alternative Vercel hosts are rejected. Submission success is not
 // indexing success: the search engine decides if/when a URL is indexed.
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -219,13 +219,18 @@ export async function runIndexNow({
 }
 
 export function parseArgs(argv) {
-  const opts = { changedFiles: [], urls: [], submit: false, json: false };
+  const opts = { changedFiles: [], urls: [], submit: false, json: false, resultFile: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") opts.help = true;
     else if (arg === "--submit") opts.submit = true;
     else if (arg === "--all-public") opts.allPublic = true;
     else if (arg === "--json") opts.json = true;
+    else if (arg === "--result-file") {
+      const file = argv[++i];
+      if (!file) throw new Error("--result-file requires a path");
+      opts.resultFile = file;
+    }
     else if (arg === "--changed-file") {
       const file = argv[++i];
       if (!file) throw new Error("--changed-file requires a path");
@@ -250,7 +255,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
     console.log(
-      "Usage: node scripts/seo/indexnow.mjs [--changed-file <path>] [--url <canonical-url>] [--all-public] [--submit] [--json]"
+      "Usage: node scripts/seo/indexnow.mjs [--changed-file <path>] [--url <canonical-url>] [--all-public] [--submit] [--json] [--result-file <path>]"
     );
     return 0;
   }
@@ -261,6 +266,19 @@ async function main() {
       allPublic: opts.allPublic,
       submit: opts.submit,
     });
+    if (opts.resultFile) {
+      writeFileSync(
+        resolve(process.cwd(), opts.resultFile),
+        JSON.stringify({
+          submitted: result.submitted,
+          accepted: result.accepted,
+          status: result.status,
+          urls: result.urls,
+          indexingStatus: "not verified",
+        }, null, 2) + "\n",
+        "utf8"
+      );
+    }
     if (opts.json) console.log(JSON.stringify(result, null, 2));
     return result.submitted && !result.accepted ? 1 : 0;
   } catch (error) {

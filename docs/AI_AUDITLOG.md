@@ -9638,3 +9638,24 @@ Ergebnis:
   `node_modules` nicht committed; F-04 accepted-success semantics dokumentiert.
 - Draft PR #127; erster signierter Commit `a738122f…`; kein Merge
 - Bericht: docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
+
+2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 3c841b8f550ea806d484eaff299b2ff8ff6919ec — Freigabe/Ausführung offen
+- Owner-Freigabe für die Vorbereitung des PATCH-Release **2.12.1 — IndexNow
+  Predecessor Hardening** auf Basis 2.12.0 `49e6ecbe`; PR #127; keine
+  Merge-/Production-/Tag-/Live-IndexNow-Freigabe
+- Version/Lockfile 2.12.1; Changelog #127; `release-notes/2.12.1.md`;
+  Ledger `rel-2026-12-09-2-12-1`; Release-Candidate-Report; Report-Index
+  und Auditlog
+- Temporale Semantik: Vorgänger-Success muss vor aktuellem Deployment liegen;
+  gleiche/überlappende Zeitstempel, fehlende Statuszeit und unterschiedliche
+  SHAs am selben Zeitpunkt werden BLOCKED
+- Submission-Marker nur bei tatsächlich akzeptierter Übermittlung; Dry-Run,
+  leerer Diff und Fehler erzeugen keinen Erfolgsmarker
+- Externe Owner-Evidenz Bing Webmaster Tools: 09.12.2026 08:47 MEZ, neun
+  öffentliche URLs, Quelle Self, Run 48254906381; keine bestätigte Indexierung,
+  kein Screenshot verfügbar → Owner-Beobachtung
+- PATCH erwartet nach Production **0 IndexNow-URLs**; historischer
+  2.12.0-Replay 6 URLs; `INDEXNOW_ENABLED=true` unverändert
+- Tests: 63/63 SEO, 20/20 Matrix; Build/Release-Verify/Report-Index nach
+  finalem Commit; keine Live-Übermittlung
+- Bericht: docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md

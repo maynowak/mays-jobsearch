@@ -4,7 +4,7 @@
 **Branch:** `fix/jm-seo-indexnow-previous-production-01`  
 **Base Main:** `49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f`  
 **Base Version:** 2.12.0  
-**Impact:** PATCH candidate / proposed 2.12.1 — no version applied
+**Impact:** PATCH — 2.12.1 release candidate (package.json 2.12.1)
 
 Keine erneute Live-IndexNow-Übermittlung, kein Main-Merge, kein
 Production-Deployment, kein Tag, kein GitHub Release und keine zusätzliche
@@ -37,7 +37,7 @@ Abrechnung.
 | Fehlende Evidenz | BLOCKED, kein all-public Submit |
 | Historischer Replay | 6 URLs, 0 Netzwerkaufrufe |
 | Matrix | 20/20 PASS |
-| Fokussierte SEO-Suite | 58/58 PASS |
+| Fokussierte SEO-Suite | 64/64 PASS |
 | Build | PASS |
 | `release:verify` | 5/5 PASS |
 | Report-Index | ohne Drift |
@@ -48,7 +48,8 @@ Abrechnung.
 - Draft PR und finale CI-Evidenz.
 - Nächste automatische Live-Abnahme erst bei einem neuen qualifizierten
   Production-Deployment; kein Retry des 2.12.0-Releases.
-- Version 2.12.1 bleibt Vorschlag; Release Approval pending.
+- 2.12.1 ist als PATCH-Release-Kandidat vorbereitet; Release Approval
+  pending, kein Merge/Deployment.
 
 ### BLOCKED
 
@@ -110,6 +111,48 @@ Evidenzdateien:
 - [old-resolver-result.txt](assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/old-resolver-result.txt)
 - [resolver-after.json](assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/resolver-after.json)
 - [historical-run.txt](assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/historical-run.txt)
+
+## EXTERNAL ACCEPTANCE EVIDENCE
+
+Owner observation from Bing Webmaster Tools:
+
+- Datum: **09.12.2026**
+- Uhrzeit: **08:47 MEZ**
+- Neun übermittelte öffentliche URLs sichtbar
+- Quelle: **Self**
+- Übereinstimmung mit Workflow `48254906381`
+- Keine bestätigte Indexierung
+- Screenshot: **nicht verfügbar**; daher Owner-Beobachtung, kein Screenshot-Nachweis
+
+Die Beobachtung bestätigt die neun-URL-Abweichung, nicht eine tatsächliche
+Indexierung. Es wird keine erneute Übermittlung ausgelöst.
+
+## TEMPORAL CONTRACT
+
+Ein Vorgänger ist nur gültig, wenn:
+
+- sein erfolgreicher Status **vor dem `created_at` des aktuellen Deployments**
+  eingetreten ist,
+- sein Status einen verwertbaren Zeitstempel besitzt,
+- sein Produktions-Environment exakt `Production – mays-job-matcher` ist,
+- seine Deployment-ID nicht die aktuelle ist,
+- keine zwei unterschiedlichen SHAs denselben Produktions-Zeitstempel haben.
+
+Gleiche Success-Zeit wie das aktuelle Deployment oder unterschiedliche SHAs
+mit identischem Created-at führen zu `AMBIGUOUS_ORDER`; fehlende bzw. gemischt
+getimte/untimed Success-Zeit führt zu `STATUS_TIME_MISSING` und damit zu
+BLOCKED. Ein früher erstelltes Deployment, das erst nach dem aktuellen
+Deployment erfolgreich wurde, wird übersprungen und ist kein Vorgänger.
+Technische Redeployments desselben SHA werden nicht als neuer Inhaltsstand
+behandelt; ein leerer Diff bleibt SKIPPED.
+
+## SUBMISSION MARKERS
+
+Der Workflow schreibt `indexnow-result.json` und setzt den
+`.indexnow-submitted/stamp` nur, wenn der IndexNow-Lauf tatsächlich
+`accepted=true` meldet. Ein fehlender Diff, manueller Dry-Run, HTTP-Fehler oder
+nicht akzeptierter Lauf erzeugt keinen Erfolgsmarker. Der Per-SHA-Cache bleibt
+als Duplikatschutz erhalten.
 
 ## PREVIOUS_PRODUCTION_DETECTION
 
@@ -241,9 +284,13 @@ Evidenz:
 
 ## TESTS / BUILD / REVIEW
 
-- `npx vitest run tests/seo --maxWorkers=1`: **58/58 PASS**.
+- `npx vitest run tests/seo --maxWorkers=1`: **64/64 PASS**.
 - Akzeptanzmatrix: **20/20 PASS** (Verhaltensfälle plus klar markierte
   statische Workflow-Verträge für P11/P16/P17).
+- Submission-Marker: Workflow-Vertrag statisch; die zugrunde liegenden
+  HTTP-Statuspfade (200/202/4xx/5xx, Dry-Run) sind verhaltensgeprüft.
+- Zusätzliche Grenzfälle für Success-Zeit, überlappende Zeitstempel,
+  fehlende Statuszeit, Submission-Marker und technisches Redeployment: PASS.
 - P01 liest zusätzlich den echten Replay-Datei-Diff aus
   `historical-changed.txt`.
 - `node --check scripts/seo/previous-production-sha.mjs`: PASS.
@@ -281,10 +328,12 @@ B06-/B07-Produktions- und Release-Evidenz wurde wiederverwendet.
 
 ## RELEASE_IMPACT
 
-- **PATCH candidate**.
-- Möglicher Zielstand: **2.12.1**.
-- Keine Versionsänderung in diesem Branch; `package.json` bleibt `2.12.0`.
+- **PATCH**; Zielstand **2.12.1**.
+- Release-Artefakte: Version/Lockfile 2.12.1, Changelog, Notes, Ledger,
+  Release-Candidate-Report, Auditlog und Report-Index.
 - Kein Release-Approval, kein Main-Merge, kein Tag, kein Production-Deployment.
+- Der PATCH erwartet automatisch **0 öffentliche URLs**; historischer
+  2.12.0-Replay bleibt 6 URLs.
 
 ## LIVE_ACCEPTANCE_READINESS
 

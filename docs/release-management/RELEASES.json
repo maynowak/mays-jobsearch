@@ -399,6 +399,29 @@
       "releaseApproval": "pending",
       "tag": null,
       "githubRelease": null
+    },
+    {
+      "releaseId": "rel-2026-12-09-2-12-1",
+      "title": "IndexNow Predecessor Hardening",
+      "date": "2026-12-09",
+      "baseVersion": "2.12.0",
+      "version": "2.12.1",
+      "impact": "PATCH",
+      "sourceCommit": "3c841b8f550ea806d484eaff299b2ff8ff6919ec",
+      "prs": [
+        {
+          "pr": 127,
+          "impact": "PATCH"
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 3c841b8f550ea806d484eaff299b2ff8ff6919ec — Freigabe/Ausführung offen"
+      },
+      "releaseApproval": "pending",
+      "tag": null,
+      "githubRelease": null
     }
   ]
 }
