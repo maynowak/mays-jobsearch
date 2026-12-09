@@ -294,3 +294,44 @@ describe("E14 size and structure limits", () => {  it("rejects oversized input",
     expect(preview.errors.some((issue) => issue.code === "structure")).toBe(true);
   });
 });
+
+describe("H0-R7 context URL security", () => {
+  it("rejects credential-bearing URLs on JSON and Markdown import without leaking them", () => {
+    const value = context();
+    value.researchReferences[0] = { ...value.researchReferences[0], url: "https://user:pass@example.test/paper?token=secret" };
+    const markdown = exportCareerContextMarkdown(context()).replace("https://example.test/paper", "https://user:pass@example.test/paper?token=secret");
+    for (const input of [JSON.stringify(value), markdown]) {
+      try {
+        if (input.startsWith("{")) parseCareerContextJson(input);
+        else parseCareerContextMarkdown(input);
+        throw new Error("expected rejection");
+      } catch (error) {
+        expect(error).toBeInstanceOf(CareerContextExchangeError);
+        expect(String(error)).not.toContain("user:pass");
+      }
+    }
+  });
+
+  it("rejects unsafe URLs in direct preview and export", () => {
+    const incoming = context();
+    incoming.researchReferences[0] = { ...incoming.researchReferences[0], url: "https://user:pass@example.test/paper?token=secret" };
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(preview.errors.some((issue) => issue.code === "url")).toBe(true);
+    expect(() => applyCareerContextImport(context(), preview, true)).toThrow(/nicht konfliktfrei|Fehler/);
+
+    const tokenOnly = context();
+    tokenOnly.researchReferences[0] = { ...tokenOnly.researchReferences[0], url: "https://example.test/paper?X-Amz-Signature=secret#access_token=secret" };
+    const safePreview = previewCareerContextImport(context(), tokenOnly);
+    expect(safePreview.incoming.researchReferences[0].url).toBe("https://example.test/paper");
+
+    const existing = context();
+    existing.researchReferences[0] = { ...existing.researchReferences[0], url: "https://example.test/paper?token=secret#frag" };
+    const exported = exportCareerContextMarkdown(existing);
+    expect(exported).not.toContain("token=secret");
+    expect(exported).not.toContain("#frag");
+
+    const unsafe = context();
+    unsafe.researchReferences[0] = { ...unsafe.researchReferences[0], url: "https://user:pass@example.test/paper" };
+    expect(() => exportCareerContextMarkdown(unsafe)).toThrow(CareerContextExchangeError);
+  });
+});

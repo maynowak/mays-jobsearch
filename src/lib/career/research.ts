@@ -129,7 +129,7 @@ const SENSITIVE_URL_PARAMS = new Set([
   "session", "sessionid", "jwt",
 ]);
 
-function sanitizeResearchUrl(value: string): string | null {
+export function sanitizeResearchUrl(value: string): string | null {
   if (!validUrl(value)) return null;
   const url = new URL(value);
   url.hash = "";
