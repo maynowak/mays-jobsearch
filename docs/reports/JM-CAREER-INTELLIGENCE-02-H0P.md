@@ -1,6 +1,6 @@
 # JM-CAREER-INTELLIGENCE-02-H0P — Preview & Locator Privacy
 
-- **Status:** IMPLEMENTATION CANDIDATE — REVIEW PENDING
+- **Status:** IMPLEMENTATION CANDIDATE — FINDINGS, NO BLOCKER; DRAFT HANDOVER
 - **Base Main:** `49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f`
 - **Integration Base:** `b74f97945e143d538a9edd0fc4383705dababf9e` (PR #123)
 - **Scope:** H0-R8, H0-R12, H0-R14, R7-11; no global UI/navigation, no H1-B implementation
@@ -35,7 +35,8 @@
 
 ## Review History
 
-- Pending native Claude-Haiku-5.5 H0-P review.
+- Review 1: `ses_da552001fffe3oWy88aZS2DsHf` — FINDINGS, no blocker.
+- Final free-text verification: `ses_da53cc8a5ffeKY4BWLzpzrVK0i` — FINDINGS, no secret-leak blocker.
 - H1-B not implemented; no consolidation in this task.
 
 ## H0-P Final Security Review
@@ -50,3 +51,10 @@
   - H0P-R5: CLOSED — structural, null, non-array, scheme-less, encoded-param and secret assertions added.
   - H0P-R6 (Documentation): auditlog placement/date headers.
 - H1-B not implemented; no consolidation in this task.
+
+## Final Residual H0P Findings
+
+- H0P-R7 (Test/Product): free-text URL check rejects some legitimate URLs due URL normalization (bare domain, fragment, uppercase host); H1-B follow-up.
+- H0P-R8 (Test/Product): `includeLocator:true` now rejects local path-like locators; document/decide in H1-B.
+- H0P-R9 (Security, residual): scheme-less/protocol-relative credential strings in free text are not detected; H7/H1 security decision.
+- H0P-R6 (Documentation): report/audit status and placement remaining.
