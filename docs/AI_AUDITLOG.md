@@ -9588,3 +9588,29 @@ Ergebnis:
 - B04-Hauptcommit `69582cbbd03d8343ee65b90b2539cecf9763fde6` signiert/gepusht;
   Draft PR #124 (Ziel main, Release Approval pending), kein Merge
 - Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-04.md
+
+2026-12-09 · rel-2026-12-09-2-12-0 — RELEASE-KANDIDAT: 2.11.0 → 2.12.0 (MINOR; #124 MINOR) — Quelle c352d062b408430c876021336d22173e7f426f8f — Freigabe/Ausführung offen
+- Owner-Freigabe für die Vorbereitung von **2.12.0 — Public Product Pages &
+  SEO** (MINOR) auf Basis 2.11.0 `bf2da3e6`; PR #124; keine Main-Merge-,
+  Deployment-, Tag- oder Live-IndexNow-Freigabe
+- Release-Artefakte: `package.json`/beide Lockfile-Felder 2.12.0,
+  Changelog-Eintrag `#124`, `release-notes/2.12.0.md`, Ledger-Eintrag
+  `rel-2026-12-09-2-12-0`, Release-Candidate-Report, Report-Index und
+  Auditlog
+- Roadmap konsistent verschoben: 2.13.0 Sequential Application Workflow,
+  2.14.0 Career Dashboard, 2.15.0 Personal Career Knowledge; Dokumente und
+  MOCEF-UI-Texte ausgerichtet
+- Produktumfang unverändert: fünf öffentliche Produktseiten, neun
+  Sitemap-/Allowlist-URLs, erweiterter Validator, unveränderte
+  Datenschutz-/Anwendungsgrenzen; keine neue Produktimplementierung
+- Release-Gates: finale Regression 2836 PASS / 5 skipped, Build PASS,
+  `release:verify` 5/5 PASS, Report-Index PASS; finaler Release-HEAD-CI
+  (CodeQL, Vercel-Preview, Required Checks) wird im PR #124 nachgetragen
+- IndexNow: `INDEXNOW_ENABLED=true` unverändert; erwarteter automatischer
+  Umfang Startseite + fünf Produktseiten; drei unveränderte Rechtsseiten
+  ausgeschlossen; keine Live-Übermittlung
+- Alle 18 bisherigen PR-Commits GitHub-verified; neue Release-Commits werden
+  signiert und geprüft
+- Managed Controller nicht vorhanden; native OpenCode-Subagent-Sessions
+  verwendet; keine Managed-Ausführung behauptet
+- Bericht: docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md

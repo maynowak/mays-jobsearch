@@ -2,7 +2,7 @@
 
 **Status:** Orchestra A · abhängiger Umsetzungsplan  
 **Stand:** 2026-12-08  
-**Grenze:** Keine Versionszuweisung, keine Produktimplementierung in Orchestra A. Die bestehende Roadmap bleibt unverändert: **2.12.0** Sequential Application Workflow, **2.13.0** Career Dashboard, **2.14.0** Personal Career Knowledge.
+**Grenze:** Keine Versionszuweisung, keine Produktimplementierung in Orchestra A. Die von B05 vorbereitete Roadmap: **2.12.0** Public Product Pages & SEO (Release Candidate), **2.13.0** Sequential Application Workflow, **2.14.0** Career Dashboard, **2.15.0** Personal Career Knowledge.
 
 ---
 
@@ -70,7 +70,7 @@ Fünf öffentliche Produktseiten, die jeweils eine konkrete Suchintention bedien
 - **Sitemap:** neue öffentliche URLs erst nach Freigabe und Implementierung ergänzen.
 - **CTA-Ziele:** `/search` (öffentlich), `/cv-builder/workspace` (öffentlich/session), `/profil` (Login für Bewerbungen).
 - **Keine neuen Tracking-Dienste** ohne separaten Privacy-/Owner-Beschluss.
-- **Keine Versionszuweisung:** Content kann unabhängig von 2.12.0/2.13.0/2.14.0 erscheinen; Produktfunktionen bleiben unverändert.
+- **Keine Versionszuweisung:** Content kann unabhängig von 2.13.0/2.14.0/2.15.0 erscheinen; Produktfunktionen bleiben unverändert.
 
 ---
 

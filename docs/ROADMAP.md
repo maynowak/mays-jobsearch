@@ -9,7 +9,16 @@ This document defines the project phases and the sprint backlog aligned with the
 
 ---
 
-## Current release status (2026-11-25)
+## Current release status (2026-12-09)
+
+**Release-Kandidat:** `2.12.0 — Public Product Pages & SEO` (PR #124; MINOR;
+Release-Vorbereitung freigegeben, Release Approval pending)
+**Production-Basis:** `bf2da3e696b3b502690b3f229833e25d78217db0`
+(`Version 2.11.0 · production · main`)
+**Nächste Roadmap:** 2.13.0 Sequential Application Workflow, 2.14.0 Career
+Dashboard, 2.15.0 Personal Career Knowledge.
+
+## Historical release status (2026-11-25)
 
 **Production-Basis:** `df1fe01983487b6badcc29653a3f8474f10a5938`
 (`Version 2.2.0 · production · main`)

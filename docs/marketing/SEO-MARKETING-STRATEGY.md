@@ -203,9 +203,10 @@ Die Umsetzung wird in abhängige Phasen geteilt: öffentliche Produktseiten (B),
 
 Es werden **keine Versionen** vergeben. Die bestehende Roadmap bleibt:
 
-- **2.12.0** Sequential Application Workflow
-- **2.13.0** Career Dashboard
-- **2.14.0** Personal Career Knowledge
+- **2.12.0** Public Product Pages & SEO (Release Candidate)
+- **2.13.0** Sequential Application Workflow
+- **2.14.0** Career Dashboard
+- **2.15.0** Personal Career Knowledge
 
 ---
 
