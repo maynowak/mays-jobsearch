@@ -1,6 +1,6 @@
 2026-12-09 · JM-REL-POST-MERGE-LEDGER-RECONCILIATION-01 — RELEASE LIFECYCLE INTELLIGENCE CANDIDATE
 - Scope: read-only CHECK/PLAN/APPLY reconciliation of release ledger, PR/merge, CI, deployment, live acceptance, tag and GitHub Release evidence.
-- Evidence: docs/reports/JM-REL-POST-MERGE-LEDGER-RECONCILIATION-01.md; 7/7 focused tests; CLI CHECK blocked 8/17 contradictions; PLAN stable hash; build/release:verify PASS; no live release/GitHub mutation; no product version change.
+- Evidence: docs/reports/JM-REL-POST-MERGE-LEDGER-RECONCILIATION-01.md; 12/12 focused tests; CLI CHECK blocked 8/17 contradictions; APPLY tamper/HEAD/dirty/blocked/authorization tests; PLAN stable hash; build/release:verify PASS; no live release/GitHub mutation; no product version change.
 - Limits: CHECK/PLAN read-only; APPLY requires explicit owner approval, plan hash and expected HEAD; 2.12.1 repair remains separate; review pending.
 
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE

@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { spawnSync, execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import {
   applyPlan,
   planFromReconciliation,
@@ -36,10 +40,10 @@ const evidence = (overrides = {}) => ({
 
 describe("release lifecycle reconciliation", () => {
   it("reconciles a complete lifecycle to released with proposed ledger changes", () => {
-    const result = reconcileRelease(release(), evidence());
+    const result = reconcileRelease(release({ status: "owner-approved", releaseApproval: "approved" }), evidence());
     expect(result.OBSERVED_STATE).toBe("github-released");
     expect(result.EXPECTED_STATE).toBe("github-released");
-    expect(result.CONTRADICTIONS.length).toBeGreaterThan(0);
+    expect(result.CONTRADICTIONS).toEqual([]);
     expect(result.PROPOSED_CHANGES.some((change) => change.to === "released")).toBe(true);
   });
 
@@ -53,7 +57,7 @@ describe("release lifecycle reconciliation", () => {
     expect(result.OBSERVED_STATE).toBe("main-ci-pass");
     expect(result.EXPECTED_STATE).toBe("main-ci-pass");
     expect(result.CONTRADICTIONS.join(" ")).toMatch(/prepared|approval/);
-    expect(result.PROPOSED_CHANGES.some((change) => change.field.endsWith("releaseApproval") && change.to === "approved")).toBe(true);
+    expect(result.PROPOSED_CHANGES.some((change) => change.field.endsWith("releaseApproval"))).toBe(false);
   });
 
   it("keeps missing live acceptance as MISSING_EVIDENCE/UNKNOWN, never PASS", () => {
@@ -83,7 +87,7 @@ describe("release lifecycle reconciliation", () => {
   });
 
   it("produces a stable plan hash and blocks hash/head/approval drift", () => {
-    const ledger = { releases: [release()] };
+    const ledger = { releases: [release({ status: "owner-approved", releaseApproval: "approved" })] };
     const plan = planFromReconciliation(reconcileLedger(ledger, evidence()));
     expect(plan.planHash).toHaveLength(64);
     expect(planFromReconciliation(reconcileLedger(ledger, evidence())).planHash).toBe(plan.planHash);
@@ -93,11 +97,79 @@ describe("release lifecycle reconciliation", () => {
   });
 
   it("applies only proposed documentation fields without dropping historical evidence", () => {
-    const ledger = { releases: [release({ trace: { report: "docs/reports/REL.md", auditlog: "historical" } })] };
+    const ledger = { releases: [release({ status: "owner-approved", releaseApproval: "approved", trace: { report: "docs/reports/REL.md", auditlog: "historical" } })] };
     const plan = planFromReconciliation(reconcileLedger(ledger, evidence()));
     const next = applyPlan(ledger, plan, { expectedHead: head, planHash: plan.planHash, ownerApproved: true });
     expect(next.releases[0].status).toBe("released");
     expect(next.releases[0].trace).toEqual(ledger.releases[0].trace);
-    expect(ledger.releases[0].status).toBe("prepared");
+    expect(ledger.releases[0].status).toBe("owner-approved");
+  });
+});
+
+describe("APPLY safety hardening", () => {
+  it("rejects missing evidence as unknown", () => {
+    const result = reconcileRelease(release(), { head, releases: [] });
+    expect(result.OBSERVED_STATE).toBe("unknown");
+    expect(result.MISSING_EVIDENCE).toContain("no release evidence supplied");
+  });
+
+  it("rejects tampered plan content even with the original hash", () => {
+    const ledger = { releases: [release({ status: "owner-approved", releaseApproval: "approved" })] };
+    const plan = planFromReconciliation(reconcileLedger(ledger, evidence()));
+    plan.changes.push({ releaseId: "rel-test-2-13-0", field: "releases[rel-test-2-13-0].status", from: "owner-approved", to: "released" });
+    expect(() => applyPlan(ledger, plan, { expectedHead: head, planHash: plan.planHash, ownerApproved: true })).toThrow(/hash/i);
+  });
+
+  it("rejects ledger content drift and blocked plans", () => {
+    const cleanLedger = { releases: [release({ status: "owner-approved", releaseApproval: "approved" })] };
+    const plan = planFromReconciliation(reconcileLedger(cleanLedger, evidence()));
+    const drifted = { releases: [{ ...cleanLedger.releases[0], title: "drifted" }] };
+    expect(() => applyPlan(drifted, plan, { expectedHead: head, planHash: plan.planHash, ownerApproved: true })).toThrow(/drift/i);
+
+    const blockedLedger = { releases: [release()] };
+    const blockedPlan = planFromReconciliation(reconcileLedger(blockedLedger, evidence()));
+    expect(() => applyPlan(blockedLedger, blockedPlan, { expectedHead: head, planHash: blockedPlan.planHash, ownerApproved: true })).toThrow(/blocked/i);
+  });
+
+  it("rejects fields outside the allowed ledger set", () => {
+    const ledger = { releases: [release({ status: "owner-approved", releaseApproval: "approved" })] };
+    const plan = planFromReconciliation(reconcileLedger(ledger, evidence()));
+    plan.changes = [{ releaseId: "rel-test-2-13-0", field: "releases[rel-test-2-13-0].title", from: "Test release", to: "Tampered" }];
+    plan.planHash = "0".repeat(64);
+    expect(() => applyPlan(ledger, plan, { expectedHead: head, planHash: plan.planHash, ownerApproved: true })).toThrow(/hash|allowed/i);
+  });
+});
+
+describe("CLI APPLY Git gates", () => {
+  it("rejects HEAD drift, then applies only with matching HEAD/plan and stops on dirty ledger", () => {
+    const root = mkdtempSync(join(tmpdir(), "release-reconcile-"));
+    mkdirSync(join(root, "docs", "release-management"), { recursive: true });
+    const ledgerPath = join(root, "docs", "release-management", "RELEASES.json");
+    const ledger = { schemaVersion: 1, releases: [release({ status: "owner-approved", releaseApproval: "approved" })] };
+    writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
+    const evidencePath = join(root, "evidence.json");
+    execFileSync("git", ["init"], { cwd: root });
+    execFileSync("git", ["config", "user.email", "test@example.test"], { cwd: root });
+    execFileSync("git", ["config", "user.name", "Test"], { cwd: root });
+    execFileSync("git", ["add", "."], { cwd: root });
+    execFileSync("git", ["commit", "-m", "fixture"], { cwd: root });
+    const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+    writeFileSync(evidencePath, JSON.stringify({ ...evidence(), head }, null, 2));
+    const cli = resolve("scripts/release-management/reconcile-release-lifecycle.mjs");
+    const planPath = join(root, "plan.json");
+    const planResult = spawnSync(process.execPath, [cli, "plan", "--root", root, "--evidence", evidencePath, "--out", planPath], { encoding: "utf8" });
+    expect(planResult.status).toBe(0);
+    const plan = JSON.parse(readFileSync(planPath, "utf8"));
+    const before = readFileSync(ledgerPath, "utf8");
+    const wrongHead = spawnSync(process.execPath, [cli, "apply", "--root", root, "--plan", planPath, "--plan-hash", plan.planHash, "--expected-head", "deadbeef", "--owner-approved"], { encoding: "utf8" });
+    expect(wrongHead.status).toBe(2);
+    expect(readFileSync(ledgerPath, "utf8")).toBe(before);
+    const applied = spawnSync(process.execPath, [cli, "apply", "--root", root, "--plan", planPath, "--plan-hash", plan.planHash, "--expected-head", head, "--owner-approved"], { encoding: "utf8" });
+    expect(applied.status).toBe(0);
+    expect(JSON.parse(readFileSync(ledgerPath, "utf8")).releases[0].status).toBe("released");
+    const dirtyBefore = readFileSync(ledgerPath, "utf8");
+    const dirty = spawnSync(process.execPath, [cli, "apply", "--root", root, "--plan", planPath, "--plan-hash", plan.planHash, "--expected-head", head, "--owner-approved"], { encoding: "utf8" });
+    expect(dirty.status).toBe(2);
+    expect(readFileSync(ledgerPath, "utf8")).toBe(dirtyBefore);
   });
 });

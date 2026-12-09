@@ -66,6 +66,22 @@ function evidenceFor(entry, evidence) {
   const githubReleased = github.published === true && github.tag === tag.name;
   const approvalApproved = approval.status === "approved";
   const observed = [];
+  const hasEvidenceEntry = Boolean(byId && Object.keys(byId).length > 0);
+  if (!hasEvidenceEntry) {
+    return {
+      evidence: { pr, ci, deployment, acceptance, tag, github, approval, mergeCommit, ancestryPass },
+      observed: "unknown",
+      observedStates: [],
+      missing: ["no release evidence supplied"],
+      approvalApproved: false,
+      merged: false,
+      mainCiPass: false,
+      deployed: false,
+      liveAccepted: false,
+      tagged: false,
+      githubReleased: false,
+    };
+  }
   observed.push("candidate-prepared");
   if (approvalApproved) observed.push("owner-approved");
   if (merged) observed.push("merged");
@@ -131,11 +147,11 @@ function contradictions(entry, observed) {
 
 function proposedChanges(entry, observed) {
   const changes = [];
-  if (observed.approvalApproved && entry.releaseApproval !== "approved") {
-    changes.push({ field: `releases[${entry.releaseId}].releaseApproval`, from: entry.releaseApproval ?? null, to: "approved" });
-  }
   if (observed.observed === "github-released" && entry.status !== "released") {
     changes.push({ field: `releases[${entry.releaseId}].status`, from: entry.status, to: "released" });
+    if (entry.releaseApproval !== "approved") {
+      changes.push({ field: `releases[${entry.releaseId}].releaseApproval`, from: entry.releaseApproval ?? null, to: "approved" });
+    }
     if (observed.evidence.mergeCommit && entry.releaseCommit !== observed.evidence.mergeCommit) {
       changes.push({ field: `releases[${entry.releaseId}].releaseCommit`, from: entry.releaseCommit ?? null, to: observed.evidence.mergeCommit });
     }
@@ -156,8 +172,7 @@ export function reconcileRelease(entry, evidence) {
   const changes = proposedChanges(entry, observed);
   return {
     releaseId: entry.releaseId,
-    version: entry.version,
-    DOCUMENTED_STATE: entry.status,
+    version: entry.version,    DOCUMENTED_STATE: entry.status,
     OBSERVED_STATE: observed.observed,
     EXPECTED_STATE: observed.observed,
     documentedLifecycle: documented,
@@ -178,6 +193,7 @@ export function reconcileLedger(ledger, evidence) {
     schemaVersion: 1,
     generatedFrom: LEDGER,
     expectedHead: evidence?.head ?? null,
+    ledgerHash: sha256(stable(ledger)),
     releases: results,
     summary: {
       total: results.length,
@@ -194,22 +210,28 @@ export function planFromReconciliation(reconciliation) {
     schema: "mays.release-lifecycle-plan",
     schemaVersion: 1,
     expectedHead: reconciliation.expectedHead,
+    ledgerHash: reconciliation.ledgerHash,
     changes,
     blocked: reconciliation.releases.filter((release) => release.CONTRADICTIONS.length > 0).map((release) => release.releaseId),
     requiredOwnerAction: "Explicit owner approval required before APPLY.",
   };
-  plan.planHash = sha256(stable({ changes: plan.changes, expectedHead: plan.expectedHead, blocked: plan.blocked }));
+  plan.planHash = sha256(stable({ changes: plan.changes, expectedHead: plan.expectedHead, ledgerHash: plan.ledgerHash, blocked: plan.blocked }));
   return plan;
 }
 
 export function applyPlan(ledger, plan, { expectedHead, planHash, ownerApproved }) {
   if (ownerApproved !== true) throw new Error("APPLY requires explicit owner approval.");
+  if (Array.isArray(plan.blocked) && plan.blocked.length > 0) throw new Error("APPLY stopped: plan contains blocked releases.");
+  const calculatedPlanHash = sha256(stable({ changes: plan.changes, expectedHead: plan.expectedHead, ledgerHash: plan.ledgerHash, blocked: plan.blocked }));
+  if (!planHash || planHash !== calculatedPlanHash) throw new Error("Plan hash mismatch; APPLY stopped.");
   if (!expectedHead || expectedHead !== plan.expectedHead) throw new Error("Expected HEAD drift; APPLY stopped.");
-  if (!planHash || planHash !== plan.planHash) throw new Error("Plan hash mismatch; APPLY stopped.");
+  if (!plan.ledgerHash || plan.ledgerHash !== sha256(stable(ledger))) throw new Error("Ledger content drift; APPLY stopped.");
+  const allowedFields = new Set(["releaseApproval", "status", "releaseCommit", "tag", "githubRelease", "releasedAt"]);
   const next = JSON.parse(JSON.stringify(ledger));
   for (const change of plan.changes) {
-    const match = change.field.match(/^releases\[([^\]]+)\]\.(.+)$/);
+    const match = change.field.match(/^releases\[([^\]]+)\]\.([A-Za-z0-9]+)$/);
     if (!match) throw new Error(`Unsupported plan field: ${change.field}`);
+    if (!allowedFields.has(match[2])) throw new Error(`Field is not allowed for APPLY: ${match[2]}`);
     const release = next.releases.find((entry) => entry.releaseId === match[1]);
     if (!release) throw new Error(`Release not found: ${match[1]}`);
     release[match[2]] = change.to;
@@ -255,11 +277,16 @@ function main() {
     const ledger = readJson(ledgerPath);
     if (opts.command === "apply") {
       if (!opts.plan) throw new Error("--plan is required");
+      if (!opts.expectedHead) throw new Error("--expected-head is required");
       const plan = readJson(opts.plan);
       const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: opts.root, encoding: "utf8" }).trim();
-      const next = applyPlan(ledger, plan, { expectedHead: opts.expectedHead ?? head, planHash: opts.planHash, ownerApproved: opts.ownerApproved });
+      if (opts.expectedHead !== head) throw new Error(`Expected HEAD drift: argument ${opts.expectedHead} != actual ${head}`);
+      if (plan.expectedHead !== head) throw new Error(`Plan HEAD drift: plan ${plan.expectedHead} != actual ${head}`);
+      const dirty = execFileSync("git", ["status", "--porcelain", "--", LEDGER], { cwd: opts.root, encoding: "utf8" }).trim();
+      if (dirty) throw new Error(`Ledger file has uncommitted drift: ${dirty}`);
+      const next = applyPlan(ledger, plan, { expectedHead: head, planHash: opts.planHash, ownerApproved: opts.ownerApproved });
       writeFileSync(ledgerPath, `${JSON.stringify(next, null, 2)}\n`);
-      console.log(`APPLIED ${plan.changes.length} documentation change(s) at HEAD ${opts.expectedHead ?? head}`);
+      console.log(`APPLIED ${plan.changes.length} documentation change(s) at HEAD ${head}`);
       return 0;
     }
     if (!opts.evidence) throw new Error("--evidence is required");

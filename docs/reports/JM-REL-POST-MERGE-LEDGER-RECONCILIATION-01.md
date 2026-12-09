@@ -91,9 +91,9 @@ APPLY checks the expected HEAD and plan hash, stops on drift, changes only `docs
 | RL06 Missing evidence UNKNOWN | Missing-evidence test |
 | RL07 Contradictions fail-closed | SHA/tag mismatch and prepared/merged tests |
 | RL08 Idempotence | Same evidence yields same reconciliation/plan hash |
-| RL09 APPLY plan-hash/HEAD/approval gates | Drift tests throw |
+| RL09 APPLY plan-hash/HEAD/approval gates | Tampered hash, Git HEAD drift, dirty ledger and missing authorization tests |
 | RL10 Historical evidence preserved | APPLY keeps trace/history |
-| RL11 No automatic release approval | APPLY requires explicit owner flag |
+| RL11 No automatic release approval | APPLY requires explicit owner flag; release-owner evidence is separate |
 | RL12 No product version change | Only release docs/script/tests changed |
 
 ## Operator Handson
@@ -114,7 +114,7 @@ APPLY checks the expected HEAD and plan hash, stops on drift, changes only `docs
 
 ## Execution Log
 
-- 2026-12-09: `npx vitest run tests/release-management/reconcile-release-lifecycle.test.mjs` → 7/7 PASS.
+- 2026-12-09: `npx vitest run tests/release-management/reconcile-release-lifecycle.test.mjs` → 12/12 PASS.
 - 2026-12-09: CHECK against synthetic/live-shaped evidence: 17 releases evaluated, 8 contradictions blocked, exit 1; no repository write.
 - 2026-12-09: PLAN produced stable plan hash and one proposed documentation change; APPLY gates for owner approval, plan hash and expected HEAD covered by tests.
 - 2026-12-09: `npm run build` → PASS; `npm run release:verify` → 5/5 PASS; `git diff --check` → PASS.

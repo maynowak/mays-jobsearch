@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1244,
     "orphanedAssets": 870,
-    "bytes": 339906707
+    "bytes": 339906803
   },
   "reconciliation": {
     "auditlog": {
@@ -8178,15 +8178,15 @@
     },
     {
       "path": "docs/reports/JM-REL-POST-MERGE-LEDGER-RECONCILIATION-01.md",
-      "bytes": 5107,
-      "contentHash": "df690102b39313b7",
+      "bytes": 5203,
+      "contentHash": "217060c59d248dc1",
       "title": "JM-REL-POST-MERGE-LEDGER-RECONCILIATION-01 — Release Lifecycle Intelligence",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "42c6d48 2026-12-09",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
