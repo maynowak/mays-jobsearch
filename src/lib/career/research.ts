@@ -189,6 +189,9 @@ export function createResearchContract(input: { title: string; asOf?: string }):
 
 export function validateResearchContract(contract: ResearchContractV1): string[] {
   const errors: string[] = [];
+  if (typeof contract !== "object" || contract === null) {
+    return ["invalid envelope: contract must be an object"];
+  }
   if (!allCollections(contract)) {
     return ["invalid collections: references, studyResults, interpretations and recommendations must be arrays"];
   }
@@ -338,6 +341,15 @@ export function parseResearchContractJson(input: string): ResearchContractV1 {
   // can declare its own evidence status, but it cannot self-approve the contract.
   candidate.kind = "research-draft";
   candidate.reviewStatus = "pending_user_review";
+  candidate.references = candidate.references.map((reference) => ({
+    ...reference,
+    sourceStatus: reference.synthetic ? "synthetic" : "unverified",
+    evidenceStatus: "unknown",
+  }));
+  candidate.studyResults = candidate.studyResults.map((result) => ({
+    ...result,
+    evidenceStatus: "unknown",
+  }));
   candidate.recommendations = candidate.recommendations.map((recommendation) => ({
     ...recommendation,
     status: "proposed",

@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307122798
+    "bytes": 307122785
   },
   "reconciliation": {
     "auditlog": {
@@ -4825,12 +4825,12 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
-      "bytes": 3414,
-      "contentHash": "21b717059681ada1",
+      "bytes": 3401,
+      "contentHash": "2af9bdb4e7fad169",
       "title": "JM-CAREER-INTELLIGENCE-02-F — Scientific Research Intelligence",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 PENDING",
+      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 2 APPLIED; FINAL REVIEW PENDING",
       "firstDate": "2026-12-08",
       "era": "auditlog-era",
       "lastCommit": "64535d8 2026-12-08",

@@ -8,6 +8,7 @@ import {
   validateResearchContract,
   type ResearchContractV1,
 } from "./research";
+import { createCareerContext, validateCareerContext } from "./knowledge";
 
 function contract(): ResearchContractV1 {
   const base = createResearchContract({ title: "Synthetic research", asOf: "2026-12-08" });
@@ -111,6 +112,7 @@ describe("F04 invalid references", () => {
       schemaVersion: 1,
       references: [],
     }))).toThrow(ResearchImportError);
+    expect(validateResearchContract(null as unknown as ResearchContractV1)).toContain("invalid envelope: contract must be an object");
   });
 });
 
@@ -174,6 +176,16 @@ describe("F10 no automatic approval", () => {
     expect(parsed.reviewStatus).toBe("pending_user_review");
     expect(parsed.recommendations[0].status).toBe("proposed");
   });
+
+  it("does not trust self-declared verified/strong evidence on import", () => {
+    const value = contract();
+    value.references[0] = { ...value.references[0], sourceStatus: "verified", evidenceStatus: "strong", synthetic: false };
+    value.studyResults[0] = { ...value.studyResults[0], evidenceStatus: "strong" };
+    const parsed = parseResearchContractJson(JSON.stringify(value));
+    expect(parsed.references[0].sourceStatus).toBe("unverified");
+    expect(parsed.references[0].evidenceStatus).toBe("unknown");
+    expect(parsed.studyResults[0].evidenceStatus).toBe("unknown");
+  });
 });
 
 describe("F11 D compatibility", () => {
@@ -181,6 +193,24 @@ describe("F11 D compatibility", () => {
     const mapped = toCareerResearchFields(contract());
     expect(mapped.researchReferences[0].provenanceSourceId).toBe("src-research");
     expect(mapped.researchFindings[0].strength).toBe("weak");
+  });
+
+  it("produces a D-valid context with matching provenance source", () => {
+    const mapped = toCareerResearchFields(contract());
+    const base = createCareerContext({ documentId: "research-d-1", asOf: "2026-12-08" });
+    const context = {
+      ...base,
+      sources: [{
+        id: "src-research",
+        type: "research" as const,
+        label: "Synthetic research",
+        synthetic: true,
+        sensitivity: "public" as const,
+      }],
+      researchReferences: mapped.researchReferences,
+      researchFindings: mapped.researchFindings,
+    };
+    expect(validateCareerContext(context)).toEqual([]);
   });
 });
 
