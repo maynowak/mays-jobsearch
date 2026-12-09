@@ -1,0 +1,12 @@
+IndexNow dry-run: 9 URL(s); no network request.
+- https://www.mays-job-matcher.app/
+- https://www.mays-job-matcher.app/ats-analyse
+- https://www.mays-job-matcher.app/bewerbungsverwaltung
+- https://www.mays-job-matcher.app/datenschutz
+- https://www.mays-job-matcher.app/datenschutzprinzipien
+- https://www.mays-job-matcher.app/impressum
+- https://www.mays-job-matcher.app/job-matching
+- https://www.mays-job-matcher.app/ki-jobsuche
+- https://www.mays-job-matcher.app/lebenslauf-analyse
+Key location: https://www.mays-job-matcher.app/1763ff5bceb2ddf0969580a2624113c5.txt
+Submission: skipped (dry-run). Indexing status: not verified.

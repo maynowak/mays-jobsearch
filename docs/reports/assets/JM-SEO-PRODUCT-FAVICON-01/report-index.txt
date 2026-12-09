@@ -1,0 +1,4 @@
+reports: 686 top-level, 3 nested, 1252 assets, 870 orphaned
+validation: PASS — regressions=0, historical exceptions=8, unclassified=21
+written: docs/release-management/REPORT_INDEX.json
+written: docs/release-management/REPORT_INDEX.md
