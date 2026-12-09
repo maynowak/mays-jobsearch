@@ -49,3 +49,17 @@
 - H0 is accepted only for the next policy/H-gate, not release.
 - F-DF1/F-DF2 and G-R1 evidence policy addressed conservatively with `unknown`.
 - Remaining G/H findings remain documented; H1–H8 not implemented.
+
+## H0 Review 2 / Remaining H-Gate Findings
+
+- Review: `ses_da64713c2ffevc3vbvm1HKVu3g` — **FINDINGS, no BLOCKER**. No HIGH/CRITICAL.
+- Closed: draft/accepted strong evidence forced to unknown; no trusted process means unknown; synthetic provenance; proposed-only recommendations; no automatic writes; null/malformed input.
+- Remaining H-gate findings (non-blocking):
+  - H0-R1 (Product/Test): impossible calendar dates such as 2026-02-30 need a dedicated regression test; analytics `validTimestamp` is Date.parse-only.
+  - H0-R2 (Product/Test): offset-less timestamps are host-dependent; 30/60-day windows remain UTC rolling windows while month buckets use the reporting timezone. Semantics documented here: **rolling UTC 30/60-day windows; calendar month buckets in reporting timezone**.
+  - H0-R3 (Product/Security): recommendation basisSourceIds currently use context source set rather than per-recommendation source/fact union.
+  - H0-R4 (Documentation): auditlog insertion split/placement and H0 report wording.
+  - H0-R5 (Documentation): Base Main `bf2da3e` vs current release-gate baseline must be reconciled at H1.
+  - H0-R6 (Product/Test): forced `strength:"unknown"` is an intentional D-output policy change and must be recorded against H0-12 compatibility.
+  - H0-R7 (Security): research URLs may contain query strings/tokens; privacy review required before rendering as links.
+- H1_READINESS remains **BLOCKED** until H1–H8 implementation and these findings are addressed.
