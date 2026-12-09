@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307145567
+    "bytes": 307146377
   },
   "reconciliation": {
     "auditlog": {
@@ -4963,15 +4963,15 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
-      "bytes": 4914,
-      "contentHash": "7610378144047a40",
+      "bytes": 5724,
+      "contentHash": "96ec004d3e68558b",
       "title": "JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — B–F Consolidation",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** INTEGRATION CANDIDATE — FINDINGS_NO_BLOCKER; no PASS/GREEN claim",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "8af42b6 2026-12-09",
+      "lastCommit": "855561e 2026-12-09",
       "prs": [
         123
       ],

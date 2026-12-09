@@ -1,3 +1,4 @@
+- H0 integration review: FINDINGS, no blocker; H0-R8 preview-security gate remains H7; H1 IA may proceed only after CI, preview integration blocked.
 - H0 consolidation: signed --no-ff merge on integration branch; H0 checkpoint 471ddd03; focused B-G/H0 116/116, full 2909 passed / 5 skipped; H0-R7 closed; H0-R8 preview-security gate blocks preview UI; H1 IA preparation allowed, preview integration blocked.
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0 — EVIDENCE POLICY & CONTRACT HARDENING CANDIDATE
 - Scope: conservative research evidence policy, strict dates/timezones, source traceability, privacy and untrusted input.

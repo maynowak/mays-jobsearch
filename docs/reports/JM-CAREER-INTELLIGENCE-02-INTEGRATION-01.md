@@ -74,3 +74,14 @@ G readiness for H: contracts and analytics artifact are available, but G/H findi
 - **H0-R8 security gate:** the in-memory preview may retain a rejected credential URL; it must not be logged/rendered. Preview integration into H UI is blocked until H0-R8 is closed.
 - H0-R2/R3/R4/R5/R8–R11 remain documented deferred findings; no PASS/GREEN claim.
 - H1 may prepare information architecture; preview integration is blocked by H0-R8.
+
+## H0 Integration Review
+
+- Session: `ses_da591f33affeV6U14zcxI4HPVh` — **FINDINGS, no blocker**; no HIGH/CRITICAL.
+- Verified: evidence policy across F→D/E/G; unknown evidence; URL sanitizer; no automatic writes; merge/index/baseline consistency.
+- Remaining findings:
+  - H0-R8: rejected credential URL can remain in the in-memory preview object; preview UI integration is blocked until the unsafe URL is removed/blanked and tested.
+  - H0-R12: `locator` with `includeLocator:true` is not URL-sanitized; H7/H2 privacy review.
+  - H0-R13: documentation owner of H0-R8/H7 vs H1/preview gate must be reconciled.
+  - H0-R14: apply-rejection test should assert no secret text; H7.
+- H1 information-architecture preparation may proceed only after integration CI; preview integration remains blocked by H0-R8.
