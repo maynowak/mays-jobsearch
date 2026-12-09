@@ -134,6 +134,16 @@ describe("H0 URL privacy", () => {
     credential.references[0] = { ...credential.references[0], url: "https://user:pass@example.test/paper" };
     expect(() => parseResearchContractJson(JSON.stringify(credential))).toThrow(/Unsafe|privacy-safe/);
   });
+
+  it("strips fragments and presigned credential parameters", () => {
+    const value = contract();
+    value.references[0] = {
+      ...value.references[0],
+      url: "https://example.test/paper?X-Amz-Signature=abc#access_token=xyz",
+    };
+    const parsed = parseResearchContractJson(JSON.stringify(value));
+    expect(parsed.references[0].url).toBe("https://example.test/paper");
+  });
 });
 
 describe("F05 duplicate references", () => {

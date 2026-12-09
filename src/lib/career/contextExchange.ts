@@ -285,6 +285,7 @@ export function parseCareerContextJson(input: string): CareerContextV1 {
     delete next.locator;
     return next;
   });
+  candidate.researchFindings = candidate.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
   return candidate;
 }
 

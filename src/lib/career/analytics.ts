@@ -149,13 +149,19 @@ function inputIssues(input: CareerAnalyticsInput): CareerAnalyticsIssue[] {
     for (const application of input.applications) {
       if (!isRecord(application) || typeof application.localId !== "string") continue;
       if (!isRecord(application.job)) issues.push({ code: "structure", message: `application ${application.localId} has invalid job.` });
+      if (typeof application.createdAt !== "string" || !validTimestamp(application.createdAt)) {
+        issues.push({ code: "date", message: `application ${application.localId} has invalid createdAt.` });
+      }
+      if (typeof application.updatedAt !== "string" || !validTimestamp(application.updatedAt)) {
+        issues.push({ code: "date", message: `application ${application.localId} has invalid updatedAt.` });
+      }
       if (application.applicationDate !== undefined && (typeof application.applicationDate !== "string" || !validTimestamp(application.applicationDate))) {
         issues.push({ code: "date", message: `application ${application.localId} has invalid applicationDate.` });
       }
-      if (!Array.isArray(application.statusHistory) || application.statusHistory.some((entry) => !isRecord(entry) || typeof entry.at !== "string" || typeof entry.to !== "string")) {
+      if (!Array.isArray(application.statusHistory) || application.statusHistory.some((entry) => !isRecord(entry) || typeof entry.at !== "string" || !validTimestamp(entry.at) || typeof entry.to !== "string")) {
         issues.push({ code: "structure", message: `application ${application.localId} has invalid statusHistory.` });
       }
-      if (!Array.isArray(application.history) || application.history.some((entry) => !isRecord(entry) || typeof entry.id !== "string")) {
+      if (!Array.isArray(application.history) || application.history.some((entry) => !isRecord(entry) || typeof entry.id !== "string" || (entry.at !== undefined && (typeof entry.at !== "string" || !validTimestamp(entry.at))))) {
         issues.push({ code: "structure", message: `application ${application.localId} has invalid history.` });
       }
       if (application.followUp !== undefined && (!isRecord(application.followUp) || typeof application.followUp.dueOn !== "string")) {

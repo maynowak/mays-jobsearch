@@ -75,7 +75,7 @@ describe("E01 export/import roundtrip", () => {
     expect(parsed.sources).toEqual(original.sources);
     expect(parsed.facts).toEqual(original.facts);
     expect(parsed.researchReferences).toEqual(original.researchReferences);
-    expect(parsed.researchFindings).toEqual(original.researchFindings);
+    expect(parsed.researchFindings).toEqual(original.researchFindings.map((finding) => ({ ...finding, strength: "unknown" })));
     expect(parsed.recommendations).toEqual(original.recommendations);
     expect(parsed.reviewStatus).toBe("pending_user_review");
   });

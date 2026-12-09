@@ -4,7 +4,7 @@
 - **Base Main:** `bf2da3e696b3b502690b3f229833e25d78217db0`
 - **Integration Base:** `df3d7d0ee2aa02a8a71115ea2255cd985cf762bb` (PR #123)
 - **Scope:** evidence policy, conservative research evidence, strict date/timezone validation, source traceability, privacy and untrusted-input hardening
-- **Tests:** `analytics.test.ts` + `research.test.ts` — **44/44 PASS**
+- **Tests:** `analytics.test.ts` + `research.test.ts` — **70/70 PASS**
 - **Build/TypeScript:** **PASS**
 - **Security:** No trusted scientific verification process exists in H0; effective evidence is `unknown`. No external verification infrastructure invented. No automatic profile/application writes.
 - **Limitations:** H1–H8 not implemented; global UI/navigation not bound; no PASS/GREEN claim.
@@ -40,7 +40,7 @@
 
 ## Execution Log
 
-- 2026-12-09: `npx vitest run src/lib/career/analytics.test.ts src/lib/career/research.test.ts` → 44/44 PASS.
+- 2026-12-09: `npx vitest run src/lib/career/analytics.test.ts src/lib/career/research.test.ts` → 70/70 PASS.
 - 2026-12-09: `npm run build` → PASS.
 - No provider/network/RIS/AWS calls; synthetic fixtures only.
 
@@ -56,10 +56,10 @@
 - Closed: draft/accepted strong evidence forced to unknown; no trusted process means unknown; synthetic provenance; proposed-only recommendations; no automatic writes; null/malformed input.
 - Remaining H-gate findings (non-blocking):
   - H0-R1 (Product/Test): CLOSED — 2026-02-30 and offset-less timestamps rejected; tests added.
-  - H0-R2 (Product/Test): PARTIAL — explicit Z/offset required; 30/60-day windows remain UTC rolling windows, month buckets use reporting timezone; documented for H2.
+  - H0-R2 (Product/Test): PARTIAL — explicit Z/offset enforced for timestamps; date-only values remain calendar dates and 30/60-day windows UTC rolling; documentation for H2.
   - H0-R3 (Product/Security): recommendation basisSourceIds currently use context source set rather than per-recommendation source/fact union.
   - H0-R4 (Documentation): auditlog insertion split/placement and H0 report wording.
   - H0-R5 (Documentation): Base Main `bf2da3e` vs current release-gate baseline must be reconciled at H1.
   - H0-R6 (Product/Test): CLOSED — forced `strength:"unknown"` is recorded as intentional D-output policy for H0-12; F→D→G regression tests pass.
-  - H0-R7 (Security): CLOSED — sensitive query parameters stripped and credential-bearing URLs rejected on import/mapping; privacy tests added.
+  - H0-R7 (Security): CLOSED — fragments and sensitive/presigned query parameters stripped; credential-bearing URLs rejected; context-import strength forced unknown; privacy tests added.
 - H1_READINESS remains **BLOCKED** until H1–H8 implementation and these findings are addressed.

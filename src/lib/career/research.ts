@@ -116,18 +116,23 @@ function validUrl(value: unknown): boolean {
   if (typeof value !== "string" || value.length > 2048 || /[\s\x00-\x1f\x7f]/.test(value)) return false;
   try {
     const url = new URL(value);
-    return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.length > 0;
+    return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.length > 0 && !url.username && !url.password;
   } catch {
     return false;
   }
 }
 
-const SENSITIVE_URL_PARAMS = new Set(["token", "access_token", "api_key", "apikey", "key", "secret", "password", "auth", "sig", "signature", "expires", "exp"]);
+const SENSITIVE_URL_PARAMS = new Set([
+  "token", "access_token", "id_token", "refresh_token", "auth_token", "api_key", "apikey", "key",
+  "secret", "client_secret", "password", "auth", "sig", "signature", "expires", "exp",
+  "x-amz-signature", "x-amz-credential", "x-amz-security-token", "x-goog-signature", "code",
+  "session", "sessionid", "jwt",
+]);
 
 function sanitizeResearchUrl(value: string): string | null {
   if (!validUrl(value)) return null;
   const url = new URL(value);
-  if (url.username || url.password) return null;
+  url.hash = "";
   for (const key of [...url.searchParams.keys()]) {
     if (SENSITIVE_URL_PARAMS.has(key.toLowerCase())) url.searchParams.delete(key);
   }
