@@ -346,3 +346,32 @@ describe("H0-R6 direct context evidence path", () => {
     expect(applied.context.researchFindings[0].strength).toBe("unknown");
   });
 });
+
+describe("H0-P preview and locator privacy", () => {
+  it("removes rejected credential URLs from the returned preview object", () => {
+    const incoming = context();
+    incoming.researchReferences[0] = { ...incoming.researchReferences[0], url: "https://user:pass@example.test/paper?token=secret#frag" };
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(preview.incoming.researchReferences[0].url).toBeUndefined();
+    expect(JSON.stringify(preview)).not.toContain("user:pass");
+    expect(() => applyCareerContextImport(context(), preview, true)).toThrow(/nicht konfliktfrei|Fehler/);
+  });
+
+  it("sanitizes structural-error previews and includeLocator export", () => {
+    const incoming = context();
+    incoming.researchReferences[0] = { ...incoming.researchReferences[0], url: "https://example.test/paper?X-Amz-Signature=secret" };
+    incoming.sources = null as unknown as typeof incoming.sources;
+    const structural = previewCareerContextImport(context(), incoming);
+    expect(JSON.stringify(structural)).not.toContain("X-Amz-Signature");
+
+    const locator = context();
+    locator.sources[0] = { ...locator.sources[0], locator: "https://example.test/paper?token=secret" };
+    const exported = exportCareerContextMarkdown(locator, { includeLocator: true });
+    expect(exported).not.toContain("token=secret");
+    expect(exported).not.toContain("user:pass");
+
+    const unsafeLocator = context();
+    unsafeLocator.sources[0] = { ...unsafeLocator.sources[0], locator: "https://user:pass@example.test/paper" };
+    expect(() => exportCareerContextMarkdown(unsafeLocator, { includeLocator: true })).toThrow(CareerContextExchangeError);
+  });
+});

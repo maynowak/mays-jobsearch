@@ -218,7 +218,7 @@ function sanitizeResearchReferences(
     const safe = sanitizeResearchUrl(reference.url);
     if (safe === null) {
       errors.push({ code: "url", message: `reference ${reference.id} has an unsafe or credential-bearing URL.` });
-      return reference;
+      return { ...reference, url: undefined };
     }
     return { ...reference, url: safe };
   });
@@ -236,11 +236,24 @@ export function exportCareerContextMarkdown(
     throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Referenz-URLs.", sanitizedReferences.errors);
   }
   safe.researchReferences = sanitizedReferences.references;
+  const locatorErrors: CareerContextExchangeIssue[] = [];
   safe.sources = safe.sources.map((source) => {
     const next = { ...source };
-    if (!options.includeLocator) delete next.locator;
+    if (!options.includeLocator) {
+      delete next.locator;
+    } else if (next.locator && /^https?:\/\//i.test(next.locator)) {
+      const safeLocator = sanitizeResearchUrl(next.locator);
+      if (safeLocator === null) {
+        locatorErrors.push({ code: "locator", message: `source ${source.id} has an unsafe locator URL.` });
+      } else {
+        next.locator = safeLocator;
+      }
+    }
     return next;
   });
+  if (locatorErrors.length > 0) {
+    throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Locator-URLs.", locatorErrors);
+  }
   // Extensions are intentionally not exported: they are opaque consumer data and
   // may contain local identifiers that are not part of the portable exchange.
   delete safe.extensions;
@@ -358,9 +371,12 @@ export function previewCareerContextImport(
   assertValid(base);
   const structural = shapeIssues(incoming);
   if (structural.length > 0) {
+    const incomingRefs = Array.isArray(incoming.researchReferences)
+      ? sanitizeResearchReferences(incoming.researchReferences)
+      : { references: incoming.researchReferences, errors: [] };
     return {
-      incoming,
-      errors: structural,
+      incoming: { ...incoming, researchReferences: incomingRefs.references },
+      errors: [...structural, ...incomingRefs.errors],
       warnings: [],
       additions: {
         sources: 0,
