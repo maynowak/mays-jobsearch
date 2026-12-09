@@ -1,3 +1,10 @@
+2026-12-09 — Version 2.12.1 (IndexNow Predecessor Hardening PATCH, PR #127) — RELEASE CANDIDATE
+
+- fix: paginated, deployment-id-specific previous matcher Production detection; missing/ambiguous predecessor, API/pagination failures, missing commits and temporally invalid predecessors now fail closed instead of triggering an all-public submission.
+- fix: submission markers are written only after an actually accepted IndexNow run; dry-runs, empty diffs and failed submissions create no success marker.
+- The explicit initial fallback remains available only through the manual `allow_initial` dispatch input.
+- Version 2.12.1 is prepared as a PATCH candidate; Main-Merge, Deployment and Tag remain separate approval gates.
+
 2026-12-09 — Version 2.12.0 (Public Product Pages & SEO MINOR, PR #124) — RELEASE CANDIDATE
 
 - feat: fünf öffentliche Produktseiten (`/ki-jobsuche`, `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`, `/ats-analyse`) mit konsolidierter Terminologie, fiktivem Matching-Beispiel und gemeinsamer responsiver Navigation.

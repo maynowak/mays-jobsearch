@@ -26,10 +26,28 @@ describe("IndexNow workflow policy", () => {
     expect(workflow).toContain("deployments: read");
   });
 
-  it("diffs against the previous production deployment and handles the initial run", () => {
+  it("resolves a paginated, deployment-specific predecessor and fails closed", () => {
     expect(workflow).toContain("previous-production-sha.mjs");
-    expect(workflow).toContain("--all-public");
+    expect(workflow).toContain("--current-deployment-id");
+    expect(workflow).toContain("--current-created-at");
     expect(workflow).toContain("git diff --name-only \"$PREVIOUS\" \"$DEPLOY_SHA\"");
+    expect(workflow).toContain("BLOCKED: previous production deployment could not be resolved");
+    expect(workflow).toContain("BLOCKED: predecessor commit");
+    expect(workflow).toContain("allow_initial");
+    expect(workflow).toContain("--all-public");
+  });
+
+  it("does not turn a missing predecessor into an automatic all-public submission", () => {
+    expect(workflow).not.toMatch(/initial=true[\s\S]{0,120}PREVIOUS/);
+    expect(workflow).toContain("no automatic all-public submission");
+    expect(workflow).toContain("deployment id/timestamp missing");
+  });
+
+  it("only records a submission marker for an accepted submission", () => {
+    expect(workflow).toContain("--result-file indexnow-result.json");
+    expect(workflow).toContain("steps.submission.outputs.accepted == 'true'");
+    expect(workflow).toContain("submitted=false");
+    expect(workflow).toContain("accepted=false");
   });
 
   it("prevents duplicate submissions for the same deployment SHA", () => {

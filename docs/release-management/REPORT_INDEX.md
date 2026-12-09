@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1930 |
-| Top-level reports (classified) | 691 |
+| Report files (docs/reports, recursive) | 1932 |
+| Top-level reports (classified) | 685 |
 | Nested reports | 3 |
-| Assets | 1236 |
+| Assets | 1244 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 339903070 |
+| Bytes | 339901600 |
 
 ## Classification by category
 
@@ -27,9 +27,9 @@
 | execution | 230 |
 | feature | 119 |
 | privacy-ris | 58 |
-| release | 54 |
+| release | 55 |
 | security | 10 |
-| unclassified | 27 |
+| unclassified | 20 |
 | ux | 140 |
 | verification | 11 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 430 |
-| auto | 53 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 424 |
+| auto | 54 | | pre-auditlog | 261 |
 | verified | 0 | |  |  |
-| unclassified | 27 | |  |  |
+| unclassified | 20 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 26 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 691 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 685 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,17 +80,9 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 8
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 27
+- Unclassified reports (need reliable evidence): 20
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-B.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-C.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-D.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-E.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-F.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-G.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-MAINTENANCE-01.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
@@ -101,6 +93,7 @@
   - docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
+  - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
   - docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-01.md
@@ -108,18 +101,10 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 67
+- Accounted reports from release-management tasks: 61
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-B.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-C.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-D.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-E.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-F.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-G.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md
-  - docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-CONSENT-MOBILE-UX-01.md
   - docs/reports/JM-CV-MOBILE-UPLOAD-02.md
@@ -152,6 +137,7 @@
   - docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md
   - docs/reports/JM-RIS-CONSENT-UX-02.md
+  - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-01.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-02.md
@@ -172,6 +158,7 @@
   - docs/reports/REL-2026-12-07-2-9-1-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md
+  - docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
   - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md
   - docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md
