@@ -9659,3 +9659,26 @@ Ergebnis:
 - Tests: 63/63 SEO, 20/20 Matrix; Build/Release-Verify/Report-Index nach
   finalem Commit; keine Live-Übermittlung
 - Bericht: docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md
+
+2026-12-09 · JM-MARKETING-ANALYTICS-BASELINE-01 — F00 ORGANIC/MARKETING BASELINE
+- Read-only baseline nach Production 2.12.1 (`1306855a`) und Tag `v2.12.1`;
+  keine Produkt-, Tracking-, IndexNow- oder Versionsänderung
+- Technisch: 9/9 öffentliche URLs HTTP 200 mit Self-Canonical; Production-
+  Validator PASS; keine privaten Daten in der Sitemap
+- GitHub Traffic per API verifiziert (25.11.–08.12.2026): 3.696 Clones /
+  1.245 Unique Cloners, 363 Views / 12 Unique Visitors, 1 Star, 0 Forks;
+  Clones ausdrücklich nicht als menschliche Nutzer interpretiert
+- GSC, Bing Performance/Index/Keyword/AI: ACCESS_BLOCKED; Vercel Web
+  Analytics: NOT_IMPLEMENTED; fehlende Werte nicht als Null dokumentiert
+- IndexNow: 2.12.0 Run 48254906381 mit neun Owner-beobachteten URLs (HTTP 200,
+  keine Indexierungsbestätigung); 2.12.1 Run 48297285723 mit 0 URLs/0 POSTs,
+  Submission SKIPPED, kein Marker
+- Keyword-Matrix mit 30 qualitativen Begriffen übernommen; zehn F00-Prioritäten
+  ohne erfundene Nachfragewerte
+- Baseline-Status: PARTIAL — OWNER EVIDENCE REQUIRED; Messplan D+7/14/28/60/90
+- Delta enthält nur Dokumentation plus Registrierung des Reports in
+  `scripts/release-management/lib/baseline-01a.mjs`; keine Produktänderung
+- Independent Review Claude Haiku 5.5 (`ses_da53c16bdffepDSembk4zPTetV`):
+  PASS WITH FIXES; Registrierung offengelegt, Bing-Beobachtung als kollektiv
+  präzisiert, Vorher/Nachher-Grenze und Self-Review-Status ergänzt
+- Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md

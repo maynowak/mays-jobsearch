@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1932,
-    "topLevelReports": 685,
+    "reportFilesTotal": 1933,
+    "topLevelReports": 686,
     "nestedReports": 3,
     "assets": 1244,
     "orphanedAssets": 870,
-    "bytes": 339901600
+    "bytes": 339913230
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 310,
+      "entries": 311,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 349,
+      "reportRefs": 350,
       "prs": [
         1,
         2,
@@ -440,9 +440,9 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 767,
+      "tokens": 769,
       "verified": true,
-      "numericRunOrDeploymentIds": 44,
+      "numericRunOrDeploymentIds": 45,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -529,6 +529,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
@@ -554,6 +555,7 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MOBILE-RESPONSIVE-01.md",
       "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
@@ -608,7 +610,7 @@
     ]
   },
   "linkCheck": {
-    "files": 812,
+    "files": 818,
     "links": 434,
     "localLinks": 303,
     "broken": [
@@ -7004,6 +7006,26 @@
       ],
       "assetRefCount": 3,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
+      "bytes": 11630,
+      "contentHash": "93cbe0fbf4ac07d1",
+      "title": "JM-MARKETING-ANALYTICS-BASELINE-01 — F00 Baseline",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `MARKETING ANALYTICS BASELINE PARTIAL — OWNER EVIDENCE REQUIRED`",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-MARKETING-ANALYTICS-BASELINE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
