@@ -1,3 +1,10 @@
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0 — EVIDENCE POLICY & CONTRACT HARDENING CANDIDATE
+- Scope: conservative research evidence policy, strict dates/timezones, source traceability, privacy and untrusted input.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md; 73/73 tests (analytics/research/contextExchange/component); build PASS; no provider/network/RIS/AWS calls.
+- Policy: accepted/draft research alone never legitimizes strong/moderate/verified; effective evidence remains unknown absent a trusted review process; synthetic provenance retained; recommendations proposed; no automatic writes.
+- Review: FINDINGS, no blocker; H0-R1/R6/R7 closed; final H0-R7/direct-path review `ses_da5f02cabffeX5fZnWU4rXCp9i` FINDINGS, no blocker; H0-R8..R11 residual; no PASS/GREEN claim.
+- Limits: H1–H8 not implemented; global UI/navigation pending; H1_READINESS BLOCKED.
+
 - G integration: signed --no-ff merge on the integration branch; G checkpoint 4a2dd87a; B-G focused 109/109, full 2902 passed / 5 skipped; H policy contract documented in integration report; H PENDING_DEPENDENCY.
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-G — CAREER ANALYTICS & RECOMMENDATIONS CANDIDATE
 - Scope: storage-neutral career analytics, transparent populations/denominators, timeline/feedback metrics, qualification matching, research-draft isolation and proposed recommendations.

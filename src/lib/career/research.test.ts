@@ -124,6 +124,28 @@ describe("F04 invalid references", () => {
   });
 });
 
+describe("H0 URL privacy", () => {
+  it("strips sensitive query parameters and rejects credentials", () => {
+    const value = contract();
+    value.references[0] = { ...value.references[0], url: "https://example.test/paper?token=secret&id=42" };
+    const parsed = parseResearchContractJson(JSON.stringify(value));
+    expect(parsed.references[0].url).toBe("https://example.test/paper?id=42");
+    const credential = contract();
+    credential.references[0] = { ...credential.references[0], url: "https://user:pass@example.test/paper" };
+    expect(() => parseResearchContractJson(JSON.stringify(credential))).toThrow(/Unsafe|privacy-safe/);
+  });
+
+  it("strips fragments and presigned credential parameters", () => {
+    const value = contract();
+    value.references[0] = {
+      ...value.references[0],
+      url: "https://example.test/paper?X-Amz-Signature=abc#access_token=xyz",
+    };
+    const parsed = parseResearchContractJson(JSON.stringify(value));
+    expect(parsed.references[0].url).toBe("https://example.test/paper");
+  });
+});
+
 describe("F05 duplicate references", () => {
   it("rejects duplicate reference ids", () => {
     const value = contract();
@@ -200,7 +222,7 @@ describe("F11 D compatibility", () => {
   it("maps references and findings to the D research fields", () => {
     const mapped = toCareerResearchFields(contract());
     expect(mapped.researchReferences[0].provenanceSourceId).toBe("src-research");
-    expect(mapped.researchFindings[0].strength).toBe("weak");
+    expect(mapped.researchFindings[0].strength).toBe("unknown");
   });
 
   it("produces a D-valid context with matching provenance source", () => {

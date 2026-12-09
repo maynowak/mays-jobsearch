@@ -135,9 +135,11 @@ describe("G08 unknown evidence", () => {
     const accepted = research();
     accepted.kind = "research";
     accepted.reviewStatus = "accepted";
+    accepted.studyResults[0] = { ...accepted.studyResults[0], evidenceStatus: "strong" };
     const artifact = buildCareerAnalytics({ applications: [app("1")], context: context(), research: accepted, scope });
     expect(artifact.research.isolatedDraft).toBe(false);
     expect(artifact.research.evidenceStatus.unknown).toBe(1);
+    expect(artifact.research.evidenceStatus.strong).toBeUndefined();
   });
 });
 
@@ -193,6 +195,19 @@ describe("G13 untrusted input", () => {
     const issues = validateCareerAnalyticsInput(invalid);
     expect(issues.some((issue) => issue.code === "date")).toBe(true);
     expect(issues.some((issue) => issue.code === "scope")).toBe(true);
+  });
+
+  it("rejects date strings with trailing junk", () => {
+    const invalid = { applications: [app("1")], context: context(), scope: { ...scope, asOf: "2026-12-08xyz" } } as unknown as Parameters<typeof validateCareerAnalyticsInput>[0];
+    const issues = validateCareerAnalyticsInput(invalid);
+    expect(issues.some((issue) => issue.code === "date")).toBe(true);
+  });
+
+  it("rejects impossible calendar dates and offset-less timestamps", () => {
+    for (const asOf of ["2026-02-30", "2026-12-08T12:00"]) {
+      const invalid = { applications: [app("1")], context: context(), scope: { ...scope, asOf } } as unknown as Parameters<typeof validateCareerAnalyticsInput>[0];
+      expect(validateCareerAnalyticsInput(invalid).some((issue) => issue.code === "date")).toBe(true);
+    }
   });
 });
 

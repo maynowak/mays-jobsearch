@@ -6,6 +6,7 @@ import {
   type CareerContextMergeConflict,
   type CareerContextV1,
 } from "./knowledge";
+import { sanitizeResearchUrl } from "./research";
 
 export const CAREER_CONTEXT_MARKDOWN_MAX_BYTES = 256 * 1024;
 export const CAREER_CONTEXT_MAX_ENTITIES = 500;
@@ -208,12 +209,33 @@ function assertValid(context: CareerContextV1): void {
   }
 }
 
+function sanitizeResearchReferences(
+  references: CareerContextV1["researchReferences"],
+): { references: CareerContextV1["researchReferences"]; errors: CareerContextExchangeIssue[] } {
+  const errors: CareerContextExchangeIssue[] = [];
+  const sanitized = references.map((reference) => {
+    if (reference.url === undefined) return reference;
+    const safe = sanitizeResearchUrl(reference.url);
+    if (safe === null) {
+      errors.push({ code: "url", message: `reference ${reference.id} has an unsafe or credential-bearing URL.` });
+      return reference;
+    }
+    return { ...reference, url: safe };
+  });
+  return { references: sanitized, errors };
+}
+
 export function exportCareerContextMarkdown(
   context: CareerContextV1,
   options: CareerContextExportOptions = {},
 ): string {
   assertValid(context);
   const safe = clone(context);
+  const sanitizedReferences = sanitizeResearchReferences(safe.researchReferences);
+  if (sanitizedReferences.errors.length > 0) {
+    throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Referenz-URLs.", sanitizedReferences.errors);
+  }
+  safe.researchReferences = sanitizedReferences.references;
   safe.sources = safe.sources.map((source) => {
     const next = { ...source };
     if (!options.includeLocator) delete next.locator;
@@ -285,6 +307,12 @@ export function parseCareerContextJson(input: string): CareerContextV1 {
     delete next.locator;
     return next;
   });
+  const sanitizedReferences = sanitizeResearchReferences(candidate.researchReferences);
+  if (sanitizedReferences.errors.length > 0) {
+    throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Referenz-URLs.", sanitizedReferences.errors);
+  }
+  candidate.researchReferences = sanitizedReferences.references;
+  candidate.researchFindings = candidate.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
   return candidate;
 }
 
@@ -356,6 +384,9 @@ export function previewCareerContextImport(
     delete next.locator;
     return next;
   });
+  const normalizedReferences = sanitizeResearchReferences(normalized.researchReferences);
+  normalized.researchReferences = normalizedReferences.references;
+  normalized.researchFindings = normalized.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
   normalized.kind = "context-draft";
   normalized.reviewStatus = "pending_user_review";
   normalized.facts = normalized.facts.map((fact) => ({ ...fact, reviewStatus: "pending_user_review" }));
@@ -364,7 +395,7 @@ export function previewCareerContextImport(
     status: "proposed",
   }));
 
-  const errors = [...shapeIssues(normalized), ...validationIssues(normalized)];
+  const errors = [...normalizedReferences.errors, ...shapeIssues(normalized), ...validationIssues(normalized)];
   const duplicates = duplicateIds(normalized);
   if (duplicates.length > 0) {
     errors.push({
@@ -374,7 +405,9 @@ export function previewCareerContextImport(
   }
   const sourceErrors = sourceReferenceErrors(normalized);
   for (const error of sourceErrors) errors.push({ code: "source-reference", message: error });
-  const merged = mergeCareerContext(base, normalized);
+  const normalizedBase = clone(base);
+  normalizedBase.researchFindings = normalizedBase.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
+  const merged = mergeCareerContext(normalizedBase, normalized);
   const synthetic =
     normalized.sources.some((source) => source.synthetic) ||
     normalized.facts.some((fact) => fact.synthetic) ||
@@ -417,7 +450,9 @@ export function applyCareerContextImport(
       })),
     ]);
   }
-  const merged = mergeCareerContext(base, checked.incoming);
+  const normalizedBase = clone(base);
+  normalizedBase.researchFindings = normalizedBase.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
+  const merged = mergeCareerContext(normalizedBase, checked.incoming);
   return {
     context: {
       ...merged.context,

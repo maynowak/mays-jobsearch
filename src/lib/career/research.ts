@@ -116,10 +116,27 @@ function validUrl(value: unknown): boolean {
   if (typeof value !== "string" || value.length > 2048 || /[\s\x00-\x1f\x7f]/.test(value)) return false;
   try {
     const url = new URL(value);
-    return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.length > 0;
+    return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.length > 0 && !url.username && !url.password;
   } catch {
     return false;
   }
+}
+
+const SENSITIVE_URL_PARAMS = new Set([
+  "token", "access_token", "id_token", "refresh_token", "auth_token", "api_key", "apikey", "key",
+  "secret", "client_secret", "password", "auth", "sig", "signature", "expires", "exp",
+  "x-amz-signature", "x-amz-credential", "x-amz-security-token", "x-goog-signature", "code",
+  "session", "sessionid", "jwt",
+]);
+
+export function sanitizeResearchUrl(value: string): string | null {
+  if (!validUrl(value)) return null;
+  const url = new URL(value);
+  url.hash = "";
+  for (const key of [...url.searchParams.keys()]) {
+    if (SENSITIVE_URL_PARAMS.has(key.toLowerCase())) url.searchParams.delete(key);
+  }
+  return url.toString();
 }
 
 function validDate(value: unknown): boolean {
@@ -376,6 +393,14 @@ export function parseResearchContractJson(input: string): ResearchContractV1 {
     sourceStatus: reference.synthetic ? "synthetic" : "unverified",
     evidenceStatus: "unknown",
   }));
+  candidate.references = candidate.references.map((reference) => {
+    if (reference.url === undefined) return reference;
+    const safe = sanitizeResearchUrl(reference.url);
+    if (safe === null) throw new ResearchImportError("Unsafe or credential-bearing research URL.", [
+      { code: "url", message: `reference ${reference.id} URL is not privacy-safe.` },
+    ]);
+    return { ...reference, url: safe };
+  });
   candidate.studyResults = candidate.studyResults.map((result) => ({
     ...result,
     evidenceStatus: "unknown",
@@ -418,7 +443,7 @@ export function toCareerResearchFields(contract: ResearchContractV1): {
       synthetic: reference.synthetic,
       provenanceSourceId: reference.provenanceSourceId,
       doi: reference.doi,
-      url: reference.url,
+      url: reference.url ? sanitizeResearchUrl(reference.url) ?? undefined : undefined,
       year: reference.year,
       authors: reference.authors.length > 0 ? reference.authors : undefined,
     })),
@@ -426,7 +451,10 @@ export function toCareerResearchFields(contract: ResearchContractV1): {
       id: result.id,
       statement: result.statement,
       referenceIds: result.referenceIds,
-      strength: result.evidenceStatus,
+      // No trusted scientific verification process exists in H0; declared
+      // evidenceStrength is not a verification. Keep the effective D evidence
+      // conservative until a separate review gate exists.
+      strength: "unknown",
       limitations: result.limitations,
       synthetic: result.synthetic,
     })),
