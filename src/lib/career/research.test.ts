@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   ResearchImportError,
   createResearchContract,
@@ -113,6 +114,13 @@ describe("F04 invalid references", () => {
       references: [],
     }))).toThrow(ResearchImportError);
     expect(validateResearchContract(null as unknown as ResearchContractV1)).toContain("invalid envelope: contract must be an object");
+  });
+
+  it("rejects null entries without a raw TypeError", () => {
+    const value = contract();
+    value.references = [null as unknown as ResearchContractV1["references"][number]];
+    expect(() => parseResearchContractJson(JSON.stringify(value))).toThrow(ResearchImportError);
+    expect(validateResearchContract(value).join(" ")).toMatch(/invalid entries/);
   });
 });
 
@@ -254,5 +262,12 @@ describe("F12 untrusted import", () => {
     expect(text).toMatch(/invalid asOf/);
     expect(text).toMatch(/invalid retrievedAt/);
     expect(text).toMatch(/invalid year/);
+  });
+
+  it("parses the synthetic example", () => {
+    const example = readFileSync("docs/examples/career-research-v1.synthetic.json", "utf8");
+    const parsed = parseResearchContractJson(example);
+    expect(parsed.references[0].synthetic).toBe(true);
+    expect(parsed.reviewStatus).toBe("pending_user_review");
   });
 });

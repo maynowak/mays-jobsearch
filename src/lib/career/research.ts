@@ -149,6 +149,14 @@ function allCollections(contract: ResearchContractV1): boolean {
     Array.isArray(contract.interpretations) && Array.isArray(contract.recommendations);
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function entryObject(value: unknown): boolean {
+  return isRecord(value) && typeof value.id === "string";
+}
+
 function shapeIssues(contract: ResearchContractV1): ResearchIssue[] {
   if (typeof contract !== "object" || contract === null) {
     return [{ code: "envelope", message: "Research-Vertrag muss ein JSON-Objekt sein." }];
@@ -163,6 +171,9 @@ function shapeIssues(contract: ResearchContractV1): ResearchIssue[] {
     ["recommendations", contract.recommendations],
   ] as Array<[string, unknown]>) {
     if (!Array.isArray(value)) issues.push({ code: "structure", message: `${name} muss ein Array sein.` });
+    else if (value.some((entry) => !entryObject(entry))) {
+      issues.push({ code: "structure", message: `${name} enthält null oder nicht-objektförmige Einträge.` });
+    }
   }
   if (allCollections(contract) && count(contract) > RESEARCH_MAX_ITEMS) {
     issues.push({ code: "size", message: `Zu viele Einträge (> ${RESEARCH_MAX_ITEMS}).` });
@@ -194,6 +205,14 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
   }
   if (!allCollections(contract)) {
     return ["invalid collections: references, studyResults, interpretations and recommendations must be arrays"];
+  }
+  if (
+    contract.references.some((entry) => !entryObject(entry)) ||
+    contract.studyResults.some((entry) => !entryObject(entry)) ||
+    contract.interpretations.some((entry) => !entryObject(entry)) ||
+    contract.recommendations.some((entry) => !entryObject(entry))
+  ) {
+    return ["invalid entries: collections must contain non-null objects with an id"];
   }
   try {
     if (contract.format !== RESEARCH_FORMAT) errors.push("invalid format");
@@ -256,6 +275,14 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
       errors.push(error instanceof Error ? error.message : `invalid ${label}`);
     }
   };
+  const syntheticReferences = new Set(
+    contract.references.filter((reference) => reference.synthetic).map((reference) => reference.id),
+  );
+  const checkSyntheticProvenance = (referenceIds: string[], synthetic: boolean, label: string): void => {
+    if (!synthetic && referenceIds.some((referenceId) => syntheticReferences.has(referenceId))) {
+      errors.push(`${label} is non-synthetic but cites a synthetic reference`);
+    }
+  };
 
   const studyIds = new Set<string>();
   for (const result of contract.studyResults) {
@@ -265,6 +292,7 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
       studyIds.add(result.id);
       text(result.statement, 5000);
       checkReferences(result.referenceIds, `study result ${result.id}`);
+      checkSyntheticProvenance(result.referenceIds, result.synthetic, `study result ${result.id}`);
       if (!EVIDENCE_STATUSES.includes(result.evidenceStatus)) errors.push(`study result ${result.id} invalid evidenceStatus`);
       text(result.uncertainty, 2000);
       text(result.limitations, 4000);
@@ -282,6 +310,7 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
       interpretationIds.add(interpretation.id);
       text(interpretation.statement, 5000);
       checkReferences(interpretation.referenceIds, `interpretation ${interpretation.id}`);
+      checkSyntheticProvenance(interpretation.referenceIds, interpretation.synthetic, `interpretation ${interpretation.id}`);
       text(interpretation.uncertainty, 2000);
       text(interpretation.limitations, 4000);
       if (typeof interpretation.synthetic !== "boolean") errors.push(`interpretation ${interpretation.id} synthetic flag required`);
@@ -298,6 +327,7 @@ export function validateResearchContract(contract: ResearchContractV1): string[]
       recommendationIds.add(recommendation.id);
       text(recommendation.statement, 5000);
       checkReferences(recommendation.referenceIds, `recommendation ${recommendation.id}`);
+      checkSyntheticProvenance(recommendation.referenceIds, recommendation.synthetic, `recommendation ${recommendation.id}`);
       if (!["proposed", "accepted", "rejected"].includes(recommendation.status)) errors.push(`recommendation ${recommendation.id} invalid status`);
       if (typeof recommendation.synthetic !== "boolean") errors.push(`recommendation ${recommendation.id} synthetic flag required`);
     } catch (error) {
