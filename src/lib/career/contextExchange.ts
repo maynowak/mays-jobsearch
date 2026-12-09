@@ -248,9 +248,9 @@ export function exportCareerContextMarkdown(
         locatorErrors.push({ code: "locator", message: `source ${source.id} has a non-string locator.` });
       } else {
         const trimmed = next.locator.trim();
-        const looksLikeUrl = trimmed.includes("://") || /^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+        const looksLikeUrl = /[@?#=/:]/.test(trimmed) || trimmed.includes("://");
         if (looksLikeUrl) {
-          const safeLocator = sanitizeResearchUrl(trimmed);
+          const safeLocator = /^https?:\/\//i.test(trimmed) ? sanitizeResearchUrl(trimmed) : null;
           if (safeLocator === null) {
             locatorErrors.push({ code: "locator", message: `source ${source.id} has an unsafe locator URL.` });
           } else {
@@ -376,7 +376,7 @@ function additions(base: CareerContextV1, incoming: CareerContextV1): Record<str
   return result;
 }
 
-export function safeRejectedInput(base: CareerContextV1): CareerContextV1 {
+function safeRejectedInput(base: CareerContextV1): CareerContextV1 {
   return {
     format: CAREER_CONTEXT_FORMAT,
     schemaVersion: CAREER_CONTEXT_SCHEMA_VERSION,

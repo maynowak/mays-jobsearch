@@ -7,10 +7,10 @@ import {
   parseResearchContractMarkdown,
   toCareerResearchFields,
   validateResearchContract,
+  sanitizeResearchUrl,
   type ResearchContractV1,
 } from "./research";
 import { createCareerContext, validateCareerContext } from "./knowledge";
-import { sanitizeResearchUrl } from "./research";
 
 function contract(): ResearchContractV1 {
   const base = createResearchContract({ title: "Synthetic research", asOf: "2026-12-08" });

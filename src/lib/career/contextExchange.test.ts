@@ -428,13 +428,17 @@ describe("H0P-R1/R2/R4 structural and locator boundaries", () => {
   });
 
   it("rejects scheme-less, non-string and other-scheme locators", () => {
-    const schemeLess = context();
-    schemeLess.sources[0] = { ...schemeLess.sources[0], locator: "user:pass@example.test/x" };
-    expect(() => exportCareerContextMarkdown(schemeLess, { includeLocator: true })).toThrow(CareerContextExchangeError);
-
-    const otherScheme = context();
-    otherScheme.sources[0] = { ...otherScheme.sources[0], locator: "javascript:alert(1)" };
-    expect(() => exportCareerContextMarkdown(otherScheme, { includeLocator: true })).toThrow(CareerContextExchangeError);
+    for (const locator of [
+      "user:pass@example.test/x",
+      "javascript:alert(1)",
+      "example.test/paper?token=secret",
+      "//user:pass@example.test/x",
+      "user@example.test/x?access_token=secret",
+    ]) {
+      const value = context();
+      value.sources[0] = { ...value.sources[0], locator };
+      expect(() => exportCareerContextMarkdown(value, { includeLocator: true })).toThrow(CareerContextExchangeError);
+    }
 
     const nonString = context();
     nonString.sources[0] = { ...nonString.sources[0], locator: 42 as unknown as string };

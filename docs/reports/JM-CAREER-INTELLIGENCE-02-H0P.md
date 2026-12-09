@@ -44,7 +44,7 @@
 - Closed: rejected URL removed from normal preview; apply rejection; includeLocator http/whitespace/credential locator rejection; structural source locator strip; null reference structured; secret assertions; idempotence.
 - Residual H0P findings:
   - H0P-R1: CLOSED — structural/null/non-array previews return only safe empty metadata; no raw input echo.
-  - H0P-R2: CLOSED — scheme-less/other-scheme/non-string locators rejected; legitimate HTTP refs preserved.
+  - H0P-R2: CLOSED — scheme-less, other-scheme, slash/query/userinfo-bearing and non-string locators rejected; legitimate HTTP refs preserved.
   - H0P-R3: CLOSED — access-token/api-key/auth-token/private_token and presigned/OAuth variants stripped.
   - H0P-R4: CLOSED — null top-level preview returns structured envelope error.
   - H0P-R5: CLOSED — structural, null, non-array, scheme-less, encoded-param and secret assertions added.
