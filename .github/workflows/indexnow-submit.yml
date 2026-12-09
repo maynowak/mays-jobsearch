@@ -18,6 +18,11 @@ on:
         description: "Optional newline-separated changed repository files"
         required: false
         type: string
+      allow_initial:
+        description: "Explicitly allow the initial all-public submission; only for a genuinely first deployment"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,6 +44,8 @@ jobs:
     timeout-minutes: 15
     env:
       DEPLOY_SHA: ${{ github.event.deployment.sha || github.sha }}
+      CURRENT_DEPLOYMENT_ID: ${{ github.event.deployment.id || github.event.deployment_status.deployment.id }}
+      CURRENT_DEPLOYMENT_CREATED_AT: ${{ github.event.deployment.created_at || github.event.deployment_status.created_at }}
       CANONICAL_URL: https://www.mays-job-matcher.app/
     steps:
       - name: Checkout deployment commit
@@ -64,6 +71,7 @@ jobs:
         id: changed
         env:
           INPUT_CHANGED: ${{ inputs.changed_files }}
+          ALLOW_INITIAL_INPUT: ${{ inputs.allow_initial }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
@@ -74,23 +82,38 @@ jobs:
             exit 0
           fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if git rev-parse --verify HEAD^ >/dev/null 2>&1; then
-              git diff --name-only HEAD^ HEAD > changed.txt
-            else
+            if [ "${ALLOW_INITIAL_INPUT:-false}" = "true" ]; then
               : > changed.txt
+              echo "initial=true" >> "$GITHUB_OUTPUT"
+              echo "Explicit initial submission requested by workflow dispatch."
+            elif git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+              git diff --name-only HEAD^ HEAD > changed.txt
+              echo "initial=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "BLOCKED: manual dispatch has no predecessor diff and no explicit initial approval." >&2
+              exit 1
             fi
-            echo "initial=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          PREVIOUS="$(node scripts/seo/previous-production-sha.mjs --current "$DEPLOY_SHA")"
-          if [ -n "$PREVIOUS" ] && git cat-file -e "${PREVIOUS}^{commit}" 2>/dev/null; then
-            git diff --name-only "$PREVIOUS" "$DEPLOY_SHA" > changed.txt
-            echo "initial=false" >> "$GITHUB_OUTPUT"
-          else
-            : > changed.txt
-            echo "initial=true" >> "$GITHUB_OUTPUT"
+          if [ -z "${CURRENT_DEPLOYMENT_ID:-}" ] || [ -z "${CURRENT_DEPLOYMENT_CREATED_AT:-}" ]; then
+            echo "BLOCKED: deployment id/timestamp missing; refusing to guess a predecessor." >&2
+            exit 1
           fi
-          echo "Changed files:"
+          if ! PREVIOUS="$(node scripts/seo/previous-production-sha.mjs --current "$DEPLOY_SHA" --current-deployment-id "$CURRENT_DEPLOYMENT_ID" --current-created-at "$CURRENT_DEPLOYMENT_CREATED_AT")"; then
+            echo "BLOCKED: previous production deployment could not be resolved; no submission." >&2
+            exit 1
+          fi
+          if [ -z "$PREVIOUS" ] || [ "$PREVIOUS" = "INITIAL" ]; then
+            echo "BLOCKED: no usable predecessor SHA; no automatic all-public submission." >&2
+            exit 1
+          fi
+          if ! git cat-file -e "${PREVIOUS}^{commit}" 2>/dev/null; then
+            echo "BLOCKED: predecessor commit ${PREVIOUS} is not available in the checkout." >&2
+            exit 1
+          fi
+          git diff --name-only "$PREVIOUS" "$DEPLOY_SHA" > changed.txt
+          echo "initial=false" >> "$GITHUB_OUTPUT"
+          echo "Changed files against ${PREVIOUS}:"
           cat changed.txt
 
       - name: Prepare or submit IndexNow

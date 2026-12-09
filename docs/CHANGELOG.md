@@ -1,3 +1,9 @@
+## Unreleased — IndexNow predecessor detection (PATCH candidate)
+
+- fix: paginated, deployment-id-specific previous matcher Production detection; missing/ambiguous predecessor, API/pagination failures and missing commits now fail closed instead of triggering an all-public submission.
+- The existing explicit initial fallback remains available only through the manual `allow_initial` dispatch input.
+- Version 2.12.1 remains a proposal only; no version is applied in this branch.
+
 2026-12-09 — Version 2.12.0 (Public Product Pages & SEO MINOR, PR #124) — RELEASE CANDIDATE
 
 - feat: fünf öffentliche Produktseiten (`/ki-jobsuche`, `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`, `/ats-analyse`) mit konsolidierter Terminologie, fiktivem Matching-Beispiel und gemeinsamer responsiver Navigation.

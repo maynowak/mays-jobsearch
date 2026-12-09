@@ -1,0 +1,27 @@
+ROOT CAUSE — IndexNow 2.12.0 initial fallback
+
+Old implementation:
+- deployments: per_page=50, no pagination
+- statuses: per_page=20, no pagination
+
+Observed predecessor:
+- bf2da3e696b3b502690b3f229833e25d78217db0
+- at B06 run time: outside the first 50 deployments
+- later observation after more deployments: predecessor pair at positions 69/70 (both Vercel projects); exact historical position is not needed for the conclusion
+- actual current run: 48254906381
+- workflow log: INITIAL: true
+- changed.txt: empty
+- fallback: --all-public
+
+Old resolver replay against the current history:
+- command: git show 49e6:scripts/seo/previous-production-sha.mjs > /tmp/previous-production-old.mjs
+- CURRENT_SHA=49e6ecbe... node /tmp/previous-production-old.mjs
+- exit: 0
+- stdout bytes: 0
+
+New resolver replay:
+- current deployment id: 8403027205
+- current SHA: 49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f
+- result: FOUND bf2da3e696b3b502690b3f229833e25d78217db0
+- previous deployment id: 8374742987
+- no API error; the cause is the fixed window, not permissions

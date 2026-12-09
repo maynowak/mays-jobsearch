@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1922,
-    "topLevelReports": 683,
+    "reportFilesTotal": 1930,
+    "topLevelReports": 684,
     "nestedReports": 3,
-    "assets": 1236,
+    "assets": 1243,
     "orphanedAssets": 870,
-    "bytes": 339874953
+    "bytes": 339894805
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 309,
+      "entries": 310,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 347,
+      "reportRefs": 348,
       "prs": [
         1,
         2,
@@ -439,9 +439,9 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 763,
+      "tokens": 764,
       "verified": true,
-      "numericRunOrDeploymentIds": 43,
+      "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -533,6 +533,7 @@
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
@@ -577,6 +578,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-02.md",
@@ -604,9 +606,9 @@
     ]
   },
   "linkCheck": {
-    "files": 810,
-    "links": 426,
-    "localLinks": 296,
+    "files": 811,
+    "links": 433,
+    "localLinks": 303,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -9575,6 +9577,26 @@
         "2026-11-25 · JM-SECURITY-CODEQL-REMEDIATION-01"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
+      "bytes": 11341,
+      "contentHash": "b26a4a4d57f86385",
+      "title": "JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `IMPLEMENTED / VERIFIED LOCAL — READY FOR OWNER REVIEW`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01"
+      ],
+      "assetRefCount": 7,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -19424,6 +19446,41 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/historical-changed.txt",
+      "bytes": 6175,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/historical-run.txt",
+      "bytes": 261,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/old-resolver-result.txt",
+      "bytes": 92,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/replay-summary.txt",
+      "bytes": 418,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/replay-urls.txt",
+      "bytes": 276,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/resolver-after.json",
+      "bytes": 235,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/root-cause.txt",
+      "bytes": 1054,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-01/job-matching-1024.png",

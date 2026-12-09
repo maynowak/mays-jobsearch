@@ -9614,3 +9614,26 @@ Ergebnis:
 - Managed Controller nicht vorhanden; native OpenCode-Subagent-Sessions
   verwendet; keine Managed-Ausführung behauptet
 - Bericht: docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md
+
+2026-12-09 · JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01 — INDEXNOW PREDECESSOR HARDENING
+- Root Cause bestätigt: `previous-production-sha.mjs` las nur die ersten 50
+  Deployments und Statusseiten mit 20 Einträgen; `bf2da3e6` lag außerhalb
+  (B06-Position 68; aktuelle Position 69/70). Der Workflow setzte deshalb
+  `INITIAL: true` und übermittelte im Lauf 48254906381 neun statt sechs URLs.
+- Fix: paginierte Deployment-/Status-Historie, exakte Current-Deployment-ID,
+  SHA- und Event-Zeit-Prüfung, nur zeitlich vorausgehende erfolgreiche
+  Matcher-Production-Deployments, Preview-/Jobsearch-/Future-Ausschluss,
+  Vorgänger-Commit-Validierung, Fail-closed bei API-/Pagination-/Evidenzfehlern.
+- Automatischer Initialfall entfernt; all-public nur über expliziten manuellen
+  `allow_initial`-Dispatch. Keine erneute Live-Übermittlung, kein Retry für
+  2.12.0.
+- Historischer Replay: bf2d→49e6 = 6 URLs, 0 Netzwerkaufrufe; Rechtsseiten
+  ausgeschlossen. Acceptance-Matrix 20/20 PASS; SEO-Suite 58/58 PASS.
+- Release impact PATCH candidate / möglicher 2.12.1-Vorschlag; keine
+  Versionsänderung, kein Main-Merge, kein Tag/Release, keine zusätzliche
+  Abrechnung.
+- Independent Review Claude Haiku 5.5 (`ses_da5868a50ffeXuReZfyyfKAYtS`):
+  PASS WITH FIXES; Root-Cause-Positionsformulierung präzisiert, statische
+  Matrixfälle markiert, P01 an den echten Replay-Dateidiff gebunden,
+  `node_modules` nicht committed; F-04 accepted-success semantics dokumentiert.
+- Bericht: docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
