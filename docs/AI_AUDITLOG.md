@@ -1,3 +1,9 @@
+2026-12-08 · JM-CAREER-INTELLIGENCE-02-F — SCIENTIFIC RESEARCH INTELLIGENCE CANDIDATE
+- Scope: versioned mays.research contract, references, study results, interpretations, recommendations, evidence/uncertainty/limitations and untrusted import.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-F.md; 22/22 tests; build PASS; no external research/AI/network/RIS/AWS access; no production data.
+- Execution Log: 2026-12-08 Review 1 FINDINGS, Review 2 BLOCKER; corrections 1-2 applied; focused vitest → 22/22 PASS; npm run build → PASS; release:verify 5/5 PASS; git diff --check → PASS.
+- Limits: no live research ingestion; Final review PENDING; correction 3 applied.
+
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-D — PERSONAL CAREER KNOWLEDGE CANDIDATE
 - Scope: versioned CareerContextV1, provenance/evidence validation, derived metrics, research references/findings, recommendations and review states.
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 16/16 tests; build PASS.
@@ -9442,3 +9448,8 @@ Ergebnis:
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
 D — Execution Log: 2026-12-08 tests 16/16 PASS; build PASS; no AI/provider calls, no RIS/AWS/Cognito access, no raw CV/PDF or secrets; synthetic fixtures only.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-F — HANDOVER (FINDINGS_NO_BLOCKER)
+- Review history: Review 1 FINDINGS; Review 2 BLOCKER (self-declared verified/strong), corrected; Review 3 and final verification FINDINGS, no blocker; no PASS/GREEN claim.
+- Deferred findings: F-DF1 draft-to-D mapping policy; F-DF2 unknown evidence product decision; F-DF3 D unknown-evidence test; F-DF4 documentation/base reconciliation.
+- Handover: separate Draft-PR only; no merge, release, tag or deployment. D dependency remains mandatory.
