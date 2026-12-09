@@ -426,7 +426,10 @@ export function toCareerResearchFields(contract: ResearchContractV1): {
       id: result.id,
       statement: result.statement,
       referenceIds: result.referenceIds,
-      strength: result.evidenceStatus,
+      // No trusted scientific verification process exists in H0; declared
+      // evidenceStrength is not a verification. Keep the effective D evidence
+      // conservative until a separate review gate exists.
+      strength: "unknown",
       limitations: result.limitations,
       synthetic: result.synthetic,
     })),

@@ -200,7 +200,7 @@ describe("F11 D compatibility", () => {
   it("maps references and findings to the D research fields", () => {
     const mapped = toCareerResearchFields(contract());
     expect(mapped.researchReferences[0].provenanceSourceId).toBe("src-research");
-    expect(mapped.researchFindings[0].strength).toBe("weak");
+    expect(mapped.researchFindings[0].strength).toBe("unknown");
   });
 
   it("produces a D-valid context with matching provenance source", () => {

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1857,
-    "topLevelReports": 684,
+    "reportFilesTotal": 1858,
+    "topLevelReports": 685,
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307139577
+    "bytes": 307142302
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 313,
+      "entries": 314,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 348,
+      "reportRefs": 349,
       "prs": [
         1,
         2,
@@ -529,6 +529,7 @@
       "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-G.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -553,6 +554,7 @@
       "docs/reports/JM-CAREER-INTELLIGENCE-02-E.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-F.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-G.md",
+      "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-CONSENT-MOBILE-UX-01.md",
@@ -607,7 +609,7 @@
     ]
   },
   "linkCheck": {
-    "files": 807,
+    "files": 808,
     "links": 363,
     "localLinks": 236,
     "broken": [
@@ -4932,6 +4934,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-09 · JM-CAREER-INTELLIGENCE-02-G"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md",
+      "bytes": 2725,
+      "contentHash": "ef47f5c4fd7c34e2",
+      "title": "JM-CAREER-INTELLIGENCE-02-H0 — Evidence Policy & Contract Hardening",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        123
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

@@ -1,7 +1,7 @@
 import type { SessionApplicationV1 } from "../applications/sessionApplications";
 import { computeCareerDashboard, type CareerDashboard } from "./dashboard";
-import { validateCareerContext, type CareerContextV1, type CareerFactV1 } from "./knowledge";
-import { validateResearchContract, type ResearchContractV1, type ResearchEvidenceStatus } from "./research";
+import { validateCareerContext, type CareerContextV1 } from "./knowledge";
+import { validateResearchContract, type ResearchContractV1 } from "./research";
 
 export const CAREER_ANALYTICS_FORMAT = "mays.career-analytics" as const;
 export const CAREER_ANALYTICS_SCHEMA_VERSION = 1 as const;
@@ -99,16 +99,9 @@ export interface CareerAnalyticsArtifact {
 }
 
 const APPLICATION_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,120}$/;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function validDate(value: unknown): boolean {
-  if (typeof value !== "string" || !DATE_RE.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 function uniqueApplications(applications: SessionApplicationV1[]): SessionApplicationV1[] {
@@ -126,8 +119,8 @@ function inputIssues(input: CareerAnalyticsInput): CareerAnalyticsIssue[] {
   if (!isRecord(input)) return [{ code: "input", message: "Analytics input must be an object." }];
   const issues: CareerAnalyticsIssue[] = [];
   const scope = isRecord(input.scope) ? input.scope : null;
-  if (!scope || typeof scope.asOf !== "string" || !validDate(scope.asOf.slice(0, 10))) {
-    issues.push({ code: "date", message: "scope.asOf must be a valid calendar date." });
+  if (!scope || typeof scope.asOf !== "string" || !validTimestamp(scope.asOf)) {
+    issues.push({ code: "date", message: "scope.asOf must be a valid date or ISO timestamp." });
   }
   if (!scope || typeof scope.timezone !== "string" || !scope.timezone.trim()) {
     issues.push({ code: "scope", message: "scope.timezone is required." });
@@ -149,7 +142,7 @@ function inputIssues(input: CareerAnalyticsInput): CareerAnalyticsIssue[] {
     for (const application of input.applications) {
       if (!isRecord(application) || typeof application.localId !== "string") continue;
       if (!isRecord(application.job)) issues.push({ code: "structure", message: `application ${application.localId} has invalid job.` });
-      if (application.applicationDate !== undefined && (typeof application.applicationDate !== "string" || !validDate(application.applicationDate.slice(0, 10)))) {
+      if (application.applicationDate !== undefined && (typeof application.applicationDate !== "string" || !validTimestamp(application.applicationDate))) {
         issues.push({ code: "date", message: `application ${application.localId} has invalid applicationDate.` });
       }
       if (!Array.isArray(application.statusHistory) || application.statusHistory.some((entry) => !isRecord(entry) || typeof entry.at !== "string" || typeof entry.to !== "string")) {
@@ -191,10 +184,6 @@ function inputIssues(input: CareerAnalyticsInput): CareerAnalyticsIssue[] {
 function syntheticContext(context: CareerContextV1): boolean {
   return context.sources.some((source) => source.synthetic) || context.facts.some((fact) => fact.synthetic) ||
     context.researchReferences.some((reference) => reference.synthetic) || context.researchFindings.some((finding) => finding.synthetic);
-}
-
-function factStatus(fact: CareerFactV1): string {
-  return fact.reviewStatus === "accepted" ? "accepted" : "pending_or_unreviewed";
 }
 
 function responseCount(application: SessionApplicationV1): number {
@@ -239,6 +228,11 @@ function countInWindow(applications: SessionApplicationV1[], start: number, end:
   return { applications: count, responses, interviews };
 }
 
+function validTimestamp(value: unknown): boolean {
+  if (typeof value !== "string" || value.length === 0 || value.length > 40 || /\s/.test(value)) return false;
+  return Number.isFinite(Date.parse(value));
+}
+
 function buildQualifications(context: CareerContextV1, targets: string[]): CareerAnalyticsArtifact["qualifications"] {
   const byCategory: Record<string, number> = {};
   const evidenceStatus: Record<string, number> = {};
@@ -268,16 +262,10 @@ function buildResearch(research?: ResearchContractV1): CareerAnalyticsArtifact["
   if (!research) {
     return { present: false, isolatedDraft: false, references: 0, findings: 0, evidenceStatus: {}, warnings: ["no research contract supplied"] };
   }
-  const evidenceStatus: Record<string, number> = {};
+  const evidenceStatus: Record<string, number> = { unknown: research.studyResults.length };
   const isolatedDraft = research.kind === "research-draft" || research.reviewStatus !== "accepted";
-  for (const result of research.studyResults) {
-    const status = isolatedDraft ? "unknown" : result.evidenceStatus;
-    evidenceStatus[status] = (evidenceStatus[status] ?? 0) + 1;
-  }
-  const warnings: string[] = [];
-  if (isolatedDraft) warnings.push("research draft is isolated from approved career facts; evidence forced to unknown");
-  const unknown = research.studyResults.some((result) => result.evidenceStatus === "unknown") || isolatedDraft;
-  if (unknown) warnings.push("unknown evidence remains unknown");
+  const warnings: string[] = ["no trusted scientific verification process; effective evidence is unknown"];
+  if (isolatedDraft) warnings.push("research draft is isolated from approved career facts");
   return {
     present: true,
     isolatedDraft,
@@ -461,12 +449,4 @@ export function toCareerAnalyticsExchangeArtifact(artifact: CareerAnalyticsArtif
 
 export function formatCareerAnalyticsArtifact(artifact: CareerAnalyticsArtifact): string {
   return JSON.stringify(toCareerAnalyticsExchangeArtifact(artifact), null, 2);
-}
-
-export function evidenceLabel(status: ResearchEvidenceStatus): string {
-  return status === "unknown" ? "unknown" : status;
-}
-
-export function factReviewLabel(fact: CareerFactV1): string {
-  return factStatus(fact);
 }
