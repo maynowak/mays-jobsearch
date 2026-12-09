@@ -37,3 +37,16 @@
 
 - Pending native Claude-Haiku-5.5 H0-P review.
 - H1-B not implemented; no consolidation in this task.
+
+## H0-P Final Security Review
+
+- Session: `ses_da552001fffe3oWy88aZS2DsHf` — **FINDINGS, no HIGH/CRITICAL/BLOCKER**.
+- Closed: rejected URL removed from normal preview; apply rejection; includeLocator http/whitespace/credential locator rejection; structural source locator strip; null reference structured; secret assertions; idempotence.
+- Residual H0P findings:
+  - H0P-R1 (Security, MEDIUM): structural preview can echo secrets if sources/researchReferences are non-array containers; apply still rejects. H7/H1 preview gate.
+  - H0P-R2 (Security, LOW): scheme-less/other-scheme locators are exported unchecked; non-string locator can TypeError.
+  - H0P-R3 (Security, LOW): sensitive-parameter list gaps (`access-token`, `api-key`, etc.).
+  - H0P-R4 (Product, LOW): null top-level preview input throws TypeError for direct callers.
+  - H0P-R5 (Test): non-array/null/scheme-less/tampered-preview tests still missing.
+  - H0P-R6 (Documentation): auditlog placement/date headers.
+- H1-B not implemented; no consolidation in this task.
