@@ -1,0 +1,5 @@
+HTTP/1.0 308 Permanent Redirect
+Location: https://mays-job-matcher.app/
+HTTP/2 308 
+location: https://www.mays-job-matcher.app/
+HTTP/2 200 

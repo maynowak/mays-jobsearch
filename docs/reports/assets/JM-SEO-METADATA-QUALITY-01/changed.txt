@@ -1,0 +1,3 @@
+index.html
+src/metadataQuality.test.ts
+src/seoMetadata.test.ts

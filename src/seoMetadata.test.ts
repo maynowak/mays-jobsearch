@@ -36,7 +36,7 @@ const content = (doc: Document, selector: string) =>
 
 const EXPECTED_TITLE = "KI-gestützte Jobsuche & Job Matching | May's Job Matcher";
 const EXPECTED_DESCRIPTION =
-  "Finde Jobs, die wirklich zu dir passen – mit individuellen Suchprofilen, KI-gestütztem Job Matching und Lebenslaufanalyse. Organisiere deine Jobsuche mit May's Job Matcher.";
+  "Finde Jobs, die wirklich zu dir passen – mit Suchprofilen, KI-gestütztem Job Matching und Lebenslaufanalyse. Organisiere deine Jobsuche mit May's Job Matcher.";
 const EXPECTED_IMAGE = "https://www.mays-job-matcher.app/job-matcher-next-step.webp";
 
 // Legal pages that are now served as indexable static HTML
@@ -54,6 +54,8 @@ describe("landing page SEO metadata (index.html)", () => {
 
   it("keeps the meta description aligned with the landing headline", () => {
     expect(EXPECTED_DESCRIPTION).toContain("Finde Jobs, die wirklich zu dir passen");
+    expect(EXPECTED_DESCRIPTION.length).toBeGreaterThanOrEqual(140);
+    expect(EXPECTED_DESCRIPTION.length).toBeLessThanOrEqual(160);
   });
 
   it("allows indexing and sets the canonical landing URL", () => {

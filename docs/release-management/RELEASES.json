@@ -445,6 +445,29 @@
       "releaseApproval": "pending",
       "tag": null,
       "githubRelease": null
+    },
+    {
+      "releaseId": "rel-2026-12-09-2-12-3",
+      "title": "Public Metadata Quality",
+      "date": "2026-12-09",
+      "baseVersion": "2.12.2",
+      "version": "2.12.3",
+      "impact": "PATCH",
+      "sourceCommit": "a9d163bae2acc6ba55fbd6631718ae9afc7893e4",
+      "prs": [
+        {
+          "pr": 133,
+          "impact": "PATCH"
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-09 · rel-2026-12-09-2-12-3 — RELEASE-KANDIDAT: 2.12.2 → 2.12.3 (PATCH; #133 PATCH) — Quelle a9d163bae2acc6ba55fbd6631718ae9afc7893e4 — Freigabe/Ausführung offen"
+      },
+      "releaseApproval": "pending",
+      "tag": null,
+      "githubRelease": null
     }
   ]
 }

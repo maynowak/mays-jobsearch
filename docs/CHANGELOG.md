@@ -1,3 +1,9 @@
+2026-12-09 — Version 2.12.3 (Public Metadata Quality PATCH, PR #133) — RELEASE CANDIDATE
+
+- fix: landing meta description shortened from 172 to 158 characters while preserving the “wirklich” headline claim and synchronizing Meta, OpenGraph and Twitter descriptions.
+- fix: direct-subpage and public metadata audit retained UTF-8, exactly one description, unique titles, self-canonicals, sitemap/robots/private-noindex and favicon contract.
+- Version 2.12.3 prepared as PATCH candidate; Main, Deployment and Tag remain separate approval gates.
+
 2026-12-09 — Version 2.12.2 (Public Favicon Consistency PATCH, PR #130) — RELEASE CANDIDATE
 
 - fix: valid root `favicon.ico` plus existing briefcase SVG; consistent root-relative icon references on all nine public pages and app entry.

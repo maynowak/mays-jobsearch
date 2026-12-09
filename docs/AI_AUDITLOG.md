@@ -9689,3 +9689,33 @@ Ergebnis:
 - Keine Versionsänderung über 2.12.2 hinaus, kein Main-Merge, kein Tag/Release,
   keine zusätzliche Abrechnung
 - Bericht: docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md
+
+2026-12-09 · JM-SEO-METADATA-QUALITY-01 — PUBLIC METADATA QUALITY
+- Owner-Bing-Evidenz dokumentiert: Root nicht indexiert wegen historischer
+  Weiterleitung; Live-Test 14:49 MEZ meldet „Meta-Beschreibung zu lang oder zu
+  kurz“ (OpenGraph); neun übermittelte URLs am 08:47/14:27 MEZ, keine
+  Indexierungsbestätigung.
+- 9-Seiten-Inventur: UTF-8/Content-Type, genau eine Description, Self-Canonicals,
+  Social-Metadaten, keine JSON-LD; OG-Bild 1536×1024 WebP.
+- Einzige Korrektur: Root-Description 172→149 Zeichen, Meta/OG/Twitter synchron;
+  acht Seiten NO CHANGE. Kein Encoding-/Double-Escape-Befund.
+- Tests 98/98; Build PASS; IndexNow-Dry-Run 1 URL (`/`), 0 POSTs; keine
+  Live-Übermittlung; Version 2.12.3 nur Vorschlag.
+- Draft PR #133; erster signierter Commit `0ceb8f8a…`; kein Merge
+- Bericht: docs/reports/JM-SEO-METADATA-QUALITY-01.md
+
+2026-12-09 · rel-2026-12-09-2-12-3 — RELEASE-KANDIDAT: 2.12.2 → 2.12.3 (PATCH; #133 PATCH) — Quelle a9d163bae2acc6ba55fbd6631718ae9afc7893e4 — Freigabe/Ausführung offen
+- Owner-Freigabe für die Vorbereitung des PATCH-Release **2.12.3 — Public
+  Metadata Quality** auf Basis 2.12.2 `dcb2c049`; PR #133; keine Merge-/
+  Deployment-/Live-Freigabe in der Vorbereitung
+- Version/Lockfile 2.12.3; Changelog #133; `release-notes/2.12.3.md`;
+  Ledger `rel-2026-12-09-2-12-3`; Release-Candidate-Report; Report-Index/Auditlog
+- Root-Description 172→158 Zeichen, Meta/OG/Twitter synchron; übrige acht
+  Seiten NO CHANGE; Encoding/Schema/Favicon/Sitemap/Canonical unverändert
+- 98/98 fokussierte Tests, Build PASS, release:verify 5/5, Report-Index PASS;
+  IndexNow-Dry-Run 1 URL (`/`), 0 POSTs
+- Bing-Live-Nachprüfung bleibt EXTERNAL_BING_ACCEPTANCE=PENDING_OWNER_REVIEW;
+  tatsächliche Indexierung NOT VERIFIED
+- Keine Versionsänderung über 2.12.3 hinaus, kein Merge/Tag/Release, keine
+  zusätzliche Abrechnung
+- Bericht: docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md
