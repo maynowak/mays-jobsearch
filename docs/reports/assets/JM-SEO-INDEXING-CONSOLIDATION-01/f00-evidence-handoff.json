@@ -1,0 +1,49 @@
+{
+  "pr": "#129",
+  "branch": "feature/jm-marketing-analytics-baseline-01",
+  "head": "21f26a5dba76ab82e8b78fb3e556bfc2ee5b33f2",
+  "baselineRelease": "2.12.1",
+  "status": "ACTIVE_WORK; DO NOT OVERWRITE",
+  "preserveOriginalBaseline": true,
+  "newEvidence": [
+    {
+      "item": "Bing IndexNow visibility",
+      "observedAt": "2026-12-09T08:47+01:00 and 14:27+01:00",
+      "value": "18 submissions of 9 distinct public URLs; source Self; no indexing confirmation"
+    },
+    {
+      "item": "Historical root index status",
+      "observedAt": "2026-12-09 owner review",
+      "value": "Discover 12.10.2026; last documented crawl attempt 12.10.2026 22:18; crawl allowed; fetch OK; indexing allowed; not indexed because of redirect; target matched reviewed root"
+    },
+    {
+      "item": "Bing live test",
+      "observedAt": "2026-12-09T14:49+01:00",
+      "value": "URL can be indexed; one SEO/GEO issue: meta description too long or too short; OpenGraph markup type; no current indexing blocker reported"
+    },
+    {
+      "item": "Metadata correction",
+      "release": "2.12.3",
+      "value": "landing description 172→158 chars; Meta/OG/Twitter synchronized; headline claim preserved"
+    },
+    {
+      "item": "Selective IndexNow",
+      "release": "2.12.3",
+      "value": "run 48324321324; previous 8410778480/dcb2c049; current 8412404695/d520435; INITIAL=false; exactly 1 URL; HTTP 200 accepted; marker set"
+    },
+    {
+      "item": "Production",
+      "release": "2.12.3",
+      "value": "main d520435; matcher deployment 8412404695; jobsearch 8412382588; all three hosts footer 2.12.3"
+    }
+  ],
+  "unavailable": {
+    "googleSearchConsole": "ACCESS_BLOCKED / NO_DATA",
+    "bingPerformance": "ACCESS_BLOCKED / NO_DATA",
+    "bingKeywordResearch": "ACCESS_BLOCKED / NO_DATA",
+    "bingAiPerformance": "ACCESS_BLOCKED / NO_DATA",
+    "vercelWebAnalytics": "NOT_IMPLEMENTED",
+    "searchEngineIndexStatus": "NOT_VERIFIED"
+  },
+  "instruction": "Use as supplemental evidence only; do not replace the 2.12.1 baseline, do not infer zeros, do not claim indexing."
+}

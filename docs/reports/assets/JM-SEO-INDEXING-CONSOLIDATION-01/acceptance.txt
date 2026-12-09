@@ -1,0 +1,23 @@
+JM-SEO-INDEXING-CONSOLIDATION-01 — acceptance evidence
+generated: 2026-12-09
+
+Focused tests:
+npx vitest run src/metadataQuality.test.ts src/seoMetadata.test.ts src/seoHttpDelivery.test.ts src/favicon.test.ts --maxWorkers=1
+RESULT: 4 files passed, 82 tests passed
+
+Build: PASS
+release:verify: 5/5 PASS
+git diff --check: PASS
+
+Production read-only:
+validator: {"ok": true, "url":"https://www.mays-job-matcher.app", "sha":"d520435...", "sitemapUrls":9}
+nine public URLs: HTTP 200
+private /search /profil /cv-builder/workspace: HTTP 200 + x-robots-tag noindex, nofollow
+INDEXNOW_ENABLED=true (variable, unchanged)
+live IndexNow submission during this task: NONE
+
+No product/public/version changes:
+git diff --name-only origin/main -- public src index.html package.json package-lock.json release-notes:
+
+Branch mutations during task:
+merge/rebase/delete/force-push/PR-close: NONE
