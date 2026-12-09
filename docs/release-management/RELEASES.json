@@ -422,6 +422,29 @@
       "releaseApproval": "pending",
       "tag": null,
       "githubRelease": null
+    },
+    {
+      "releaseId": "rel-2026-12-09-2-12-2",
+      "title": "Public Favicon Consistency",
+      "date": "2026-12-09",
+      "baseVersion": "2.12.1",
+      "version": "2.12.2",
+      "impact": "PATCH",
+      "sourceCommit": "7e62e6998502cfa08f42f69ee9e434744195b0a2",
+      "prs": [
+        {
+          "pr": 130,
+          "impact": "PATCH"
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-09 · rel-2026-12-09-2-12-2 — RELEASE-KANDIDAT: 2.12.1 → 2.12.2 (PATCH; #130 PATCH) — Quelle 7e62e6998502cfa08f42f69ee9e434744195b0a2 — Freigabe/Ausführung offen"
+      },
+      "releaseApproval": "pending",
+      "tag": null,
+      "githubRelease": null
     }
   ]
 }

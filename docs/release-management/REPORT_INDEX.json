@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1941,
-    "topLevelReports": 686,
+    "reportFilesTotal": 1942,
+    "topLevelReports": 687,
     "nestedReports": 3,
     "assets": 1252,
     "orphanedAssets": 870,
-    "bytes": 339914014
+    "bytes": 339917706
   },
   "reconciliation": {
     "auditlog": {
       "entries": 311,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 350,
+      "reportRefs": 351,
       "prs": [
         1,
         2,
@@ -441,7 +441,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 768,
+      "tokens": 770,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
@@ -604,6 +604,7 @@
       "docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md",
       "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
+      "docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
@@ -611,7 +612,7 @@
     ]
   },
   "linkCheck": {
-    "files": 813,
+    "files": 814,
     "links": 442,
     "localLinks": 311,
     "broken": [
@@ -12948,6 +12949,28 @@
         "2026-12-09 · rel-2026-12-09-2-12-1"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md",
+      "bytes": 3692,
+      "contentHash": "687cb8bf1f404c2a",
+      "title": "REL-2026-12-09-2-12-2 — Public Favicon Consistency (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER PATCH PREPARATION APPROVED — RELEASE APPROVAL PENDING`",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        130
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · rel-2026-12-09-2-12-2"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },

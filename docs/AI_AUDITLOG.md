@@ -9674,3 +9674,18 @@ Ergebnis:
   PATCH-Kandidat 2.12.2 nur als Vorschlag.
 - Draft PR #130; erster signierter Commit `c4c5bafe…`; kein Merge
 - Bericht: docs/reports/JM-SEO-PRODUCT-FAVICON-01.md
+
+2026-12-09 · rel-2026-12-09-2-12-2 — RELEASE-KANDIDAT: 2.12.1 → 2.12.2 (PATCH; #130 PATCH) — Quelle 7e62e6998502cfa08f42f69ee9e434744195b0a2 — Freigabe/Ausführung offen
+- Owner-Freigabe für die Vorbereitung des PATCH-Release **2.12.2 — Public
+  Favicon Consistency** auf Basis 2.12.1 `1306855a`; PR #130; keine
+  Merge-/Deployment-/Tag-/Live-IndexNow-Freigabe
+- Version/Lockfile 2.12.2; Changelog #130; `release-notes/2.12.2.md`;
+  Ledger `rel-2026-12-09-2-12-2`; Release-Candidate-Report; Report-Index/Auditlog
+- Favicon-Fix: bestehendes Briefcase-Symbol als SVG, gültiges ICO, neun
+  öffentliche Seiten + Root/App konsistent; lokale 42/42 Tests, Build,
+  18/18 Browser-Smoke, keine Favicon-404
+- IndexNow-Erwartung: 9 öffentliche URLs, 0 POSTs im Dry-Run; Mapping nicht
+  verändert; keine manuelle Übermittlung
+- Keine Versionsänderung über 2.12.2 hinaus, kein Main-Merge, kein Tag/Release,
+  keine zusätzliche Abrechnung
+- Bericht: docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md
