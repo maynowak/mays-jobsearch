@@ -9509,3 +9509,39 @@ Ergebnis:
 - Kein Main-Merge, kein Production-Deployment, keine Live-IndexNow-Übermittlung,
   INDEXNOW_ENABLED unverändert, keine Versions-/RIS-/AWS-/Terraform-Änderung
 - Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-02.md
+
+2026-12-09 · JM-SEO-PRODUCT-PAGES-03 — ORCHESTRA B03 PRODUCT PAGES CONSOLIDATED
+- Fünf öffentliche Produktseiten konsolidiert: Consent→Einwilligung,
+  Templates→Vorlagen, Workspace→Arbeitsbereich, Paginierung→verständliche
+  Seitenaufteilung, Score→Passungsbewertung, Session→Sitzung; Artikel,
+  Pronomen und Grammatik nach Review korrigiert
+- Fiktives Matching-Beispiel auf `/job-matching`: fiktive Stelle/Fähigkeiten,
+  78/100, Begründung, Übereinstimmungen, offene Anforderungen,
+  Vorbereitungsfrage; ausdrücklich fiktiv, statisch, keine echte Stelle/Person,
+  kein Live-KI-Aufruf, keine Garantie; abgeleitete Blöcke gekennzeichnet
+- Navigation: fünf Produktseiten in Header/Footer, genau ein aktiver Zustand,
+  CTAs `/search`, `/profil`, `/cv-builder/workspace`; mobile Produktzeile
+  horizontal scrollbar (Header 112 px bei 320–768 px), Skip-Link-Fokus auf
+  `main` (`tabindex="-1"`)
+- SEO/IndexNow: Sitemap und Allowlist exakt 9 öffentliche URLs; Mapping
+  geänderte Seite/CSS-Fan-out/private Ausschluss; individuelle Titel,
+  Descriptions, Canonicals, OG/Twitter; private Routen noindex;
+  `INDEXNOW_ENABLED` unverändert, keine Live-Übermittlung
+- Privacy: KI-Anschreiben-Übermittlung transparent; vier getrennte
+  CV-Datenflüsse (lokales PDF, KI, CV-Speicherung, Suchprofil); ATS
+  deterministisch/kein Parser-Score/keine Garantie; Bewerbungen anonyme
+  Sitzung vs. Login/Pilot/Einwilligung
+- Content Review (DeepSeek V4.1 Flash, `ses_da69938c2ffex72R9u3H3ixGyg`),
+  Frontend/Test Review (DeepSeek V4.1 Flash, `ses_da69938bdffexTKoit8ZTvwAD8`),
+  Privacy Review (Claude Haiku 5.5, `ses_da69938b6ffe3kgUUVPV41KCWv`) und
+  Independent Review (Claude Haiku 5.5, `ses_da68fbbddffe4V32D2lo5eFx2u`):
+  PASS WITH FIXES; alle Medium-/High-Findings eingearbeitet
+- Fokussiert 107/107 PASS; vollständige Serie 2836 PASS / 5 skipped
+  (258 Dateien); Build PASS; release:verify 5/5 PASS; Report-Index PASS ohne
+  Regressionen; Responsive-Matrix 5×6 ohne Überlauf
+- Kein Main-Merge, kein Production-Deployment, keine Versionsänderung, keine
+  Live-IndexNow-Übermittlung, keine RIS-/AWS-/Terraform-/Cognito-/Allowlist-
+  Änderung, keine zusätzliche Abrechnung
+- Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
+  Sessions verwendet und dokumentiert
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-03.md

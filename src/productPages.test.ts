@@ -8,7 +8,7 @@ const parse = (html: string) => new DOMParser().parseFromString(html, "text/html
 const content = (doc: Document, selector: string) =>
   doc.querySelector(selector)?.getAttribute("content") ?? null;
 
-describe("B01 public product pages", () => {
+describe("B03 public product pages", () => {
   it.each([...routes])("serves %s as static HTML with indexable metadata", (route) => {
     const path = resolve(root, "public", route.slice(1), "index.html");
     const html = readFileSync(path, "utf8");
@@ -24,6 +24,48 @@ describe("B01 public product pages", () => {
     expect(doc.querySelectorAll("h1")).toHaveLength(1);
     expect(doc.querySelector("h1")?.textContent?.trim().length).toBeGreaterThan(20);
     expect(doc.querySelector('link[rel="stylesheet"][href="/product-pages.css"]')).toBeTruthy();
+  });
+
+  it.each([...routes])("sets the active navigation state and intended primary CTA for %s", (route) => {
+    const doc = parse(readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8"));
+    const current = doc.querySelectorAll('.site-nav a[aria-current="page"]');
+    expect(current).toHaveLength(1);
+    expect(current[0]?.getAttribute("href")).toBe(route);
+
+    const expectedCta = route === "/bewerbungsverwaltung"
+      ? "/profil"
+      : route === "/lebenslauf-analyse"
+        ? "/cv-builder/workspace"
+        : "/search";
+    expect(doc.querySelector(`.hero__actions a[href="${expectedCta}"]`)).toBeTruthy();
+  });
+
+  it("uses unique titles, descriptions and social metadata on all five pages", () => {
+    const seen = new Map<string, Set<string>>();
+    for (const field of ["title", "description", "og:title", "og:description", "twitter:title", "twitter:description"]) {
+      seen.set(field, new Set());
+    }
+    for (const route of routes) {
+      const doc = parse(readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8"));
+      const values: Record<string, string | null> = {
+        title: doc.title,
+        description: content(doc, 'meta[name="description"]'),
+        "og:title": content(doc, 'meta[property="og:title"]'),
+        "og:description": content(doc, 'meta[property="og:description"]'),
+        "twitter:title": content(doc, 'meta[name="twitter:title"]'),
+        "twitter:description": content(doc, 'meta[name="twitter:description"]'),
+      };
+      for (const [field, value] of Object.entries(values)) {
+        expect(value, `${field} missing on ${route}`).toBeTruthy();
+        const bucket = seen.get(field)!;
+        expect(bucket.has(value!), `${field} duplicated on ${route}`).toBe(false);
+        bucket.add(value!);
+      }
+      expect(content(doc, 'meta[property="og:url"]')).toBe(`https://www.mays-job-matcher.app${route}`);
+      expect(content(doc, 'meta[property="og:image"]')).toBeTruthy();
+      expect(content(doc, 'meta[name="twitter:image"]')).toBeTruthy();
+      expect(doc.querySelector('main#main[tabindex="-1"]')).toBeTruthy();
+    }
   });
 
   it.each([...routes])("links %s to the intended CTA and the other product page", (route) => {
@@ -57,6 +99,52 @@ describe("B01 public product pages", () => {
       expect(html).toMatch(/maximal zehn|bis zu zehn/i);
       expect(html).toMatch(/fünf besten (zusätzlich|erhalten zusätzlich)/i);
     }
+  });
+
+  it("shows a clearly fictional, static matching example in the real output format", () => {
+    const html = readFileSync(resolve(root, "public/job-matching/index.html"), "utf8");
+    const doc = parse(html);
+    const example = doc.querySelector(".matching-example");
+    expect(example).toBeTruthy();
+    expect(example?.querySelector(".example-label")?.textContent).toContain("FIKTIVES BEISPIEL");
+    expect(example?.textContent).toContain("Junior Data Analyst (fiktiv)");
+    expect(example?.textContent).toContain("Beispielunternehmen");
+    expect(example?.textContent).toContain("78 / 100");
+    expect(example?.textContent).toContain("Vorbereitungsfrage");
+    expect(html).toContain("keine echte Stelle");
+    expect(example?.textContent).toContain("aus der Begründung abgeleitet");
+    expect(example?.querySelectorAll("a")).toHaveLength(0);
+    expect(example?.querySelectorAll("script")).toHaveLength(0);
+    expect(html).not.toMatch(/on(click|submit|load)=/i);
+  });
+
+  it("uses consolidated user terminology and grammar on all five pages", () => {
+    const banned = /\bConsent\b|\bTemplates?\b|\bWorkspace\b|\bSession\b|\bScore\b|\bSkills\b|paginier|\bReload\b|Speicherpfad|Anwendungs-Einwilligung|einen Passungsbewertung|Er (ordnet|kann|hängt|ersetzt)|Ein hoher Passungsbewertung|Ein niedriger Passungsbewertung|ein niedrige Passungsbewertung|Kein Parser-Bewertung|ein ATS-Bewertung|keinen allgemeinen (ATS-)?Parser-Bewertung|nachvollziehbarer Passungsbewertung/i;
+    for (const route of routes) {
+      const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");
+      const doc = parse(html);
+      expect(doc.body?.textContent ?? "").not.toMatch(banned);
+      expect(doc.head.textContent ?? "").not.toMatch(banned);
+    }
+    expect(readFileSync(resolve(root, "public/job-matching/index.html"), "utf8")).toContain("Passungsbewertung");
+    expect(readFileSync(resolve(root, "public/lebenslauf-analyse/index.html"), "utf8")).toContain("Vorlagen");
+  });
+
+  it("keeps the public positioning document aligned with the five-page terminology", () => {
+    const text = readFileSync(resolve(root, "docs/marketing/PRODUCT-POSITIONING.md"), "utf8");
+    expect(text).not.toMatch(/\bScore\b|\bConsent\b|\bTemplates?\b|\bWorkspace\b|\bSession\b|\bKandidaten\b|\bSkills\b|Limited Pilot|Löschmarker|paginier/i);
+    expect(text).toContain("Arbeitsbereich");
+    expect(text).toContain("Sitzung");
+    expect(text).toContain("Einwilligung");
+  });
+
+  it("provides a compact, scrollable mobile navigation and safe anchor offset", () => {
+    const css = readFileSync(resolve(root, "public/product-pages.css"), "utf8");
+    expect(css).toContain("@media (max-width: 820px)");
+    expect(css).toMatch(/\.site-nav\s*{[^}]*flex-wrap:\s*nowrap/s);
+    expect(css).toMatch(/\.site-nav\s*{[^}]*overflow-x:\s*auto/s);
+    expect(css).toContain("scroll-padding-top: 116px");
+    expect(css).toMatch(/\.site-nav a\[href="\/"\][\s\S]{0,80}display:\s*none/);
   });
 
   it("includes all five product URLs in the sitemap exactly once", () => {

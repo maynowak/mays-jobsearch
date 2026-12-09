@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1879,
-    "topLevelReports": 680,
+    "reportFilesTotal": 1898,
+    "topLevelReports": 681,
     "nestedReports": 3,
-    "assets": 1196,
+    "assets": 1214,
     "orphanedAssets": 870,
-    "bytes": 320713426
+    "bytes": 330124926
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 307,
+      "entries": 308,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-08",
-      "reportRefs": 344,
+      "lastEntry": "2026-12-09",
+      "reportRefs": 345,
       "prs": [
         1,
         2,
@@ -536,6 +536,7 @@
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-02.md",
+      "docs/reports/JM-SEO-PRODUCT-PAGES-03.md",
       "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
     ],
     "accountedReportsPresent": [
@@ -577,6 +578,7 @@
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-01.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-02.md",
+      "docs/reports/JM-SEO-PRODUCT-PAGES-03.md",
       "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
       "docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md",
       "docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md",
@@ -598,9 +600,9 @@
     ]
   },
   "linkCheck": {
-    "files": 807,
-    "links": 385,
-    "localLinks": 258,
+    "files": 808,
+    "links": 403,
+    "localLinks": 276,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -9670,6 +9672,26 @@
         "2026-12-08 · JM-SEO-PRODUCT-PAGES-02"
       ],
       "assetRefCount": 14,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-PRODUCT-PAGES-03.md",
+      "bytes": 14816,
+      "contentHash": "b05f262a2165dcfe",
+      "title": "JM-SEO-PRODUCT-PAGES-03 — Orchestra B03",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `ORCHESTRA B03 — PRODUCT PAGES CONSOLIDATED — READY FOR FINAL ACCEPTANCE B04`",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-SEO-PRODUCT-PAGES-03"
+      ],
+      "assetRefCount": 18,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -19483,6 +19505,96 @@
     {
       "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-02/responsive-matrix.txt",
       "bytes": 1065,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/ats-analyse-1440.png",
+      "bytes": 795946,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/ats-analyse-320.png",
+      "bytes": 370104,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/ats-analyse-390.png",
+      "bytes": 424159,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/bewerbungsverwaltung-1440.png",
+      "bytes": 796225,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/bewerbungsverwaltung-320.png",
+      "bytes": 372078,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/bewerbungsverwaltung-390.png",
+      "bytes": 426106,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/job-matching-1440.png",
+      "bytes": 773841,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/job-matching-320.png",
+      "bytes": 351576,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/job-matching-390.png",
+      "bytes": 407141,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/job-matching-full-1440.png",
+      "bytes": 998409,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/job-matching-full-390.png",
+      "bytes": 567321,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/ki-jobsuche-1440.png",
+      "bytes": 777849,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/ki-jobsuche-320.png",
+      "bytes": 359757,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/ki-jobsuche-390.png",
+      "bytes": 407218,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/lebenslauf-analyse-1440.png",
+      "bytes": 783165,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/lebenslauf-analyse-320.png",
+      "bytes": 365180,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/lebenslauf-analyse-390.png",
+      "bytes": 419170,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-PRODUCT-PAGES-03/responsive-matrix.txt",
+      "bytes": 1439,
       "referenced": true
     },
     {

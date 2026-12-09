@@ -83,6 +83,20 @@ describe("changed-file mapping", () => {
     );
   });
 
+  it("maps only the changed product page and fans shared CSS out to all five", () => {
+    expect(mapChangedFilesToUrls([
+      "public/job-matching/index.html",
+      "public/sitemap.xml",
+      "src/components/ProfileStatusOverview.tsx",
+      "public/profil/index.html",
+    ])).toEqual([canonicalUrl("/job-matching")]);
+    expect(mapChangedFilesToUrls(["public/product-pages.css"]).sort()).toEqual(
+      ["/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"]
+        .map(canonicalUrl)
+        .sort()
+    );
+  });
+
   it("returns no URLs for private or technical-only changes", () => {
     expect(
       mapChangedFilesToUrls([
