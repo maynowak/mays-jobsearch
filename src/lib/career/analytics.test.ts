@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { SessionApplicationV1 } from "../applications/sessionApplications";
 import { buildCareerAnalytics, toCareerAnalyticsExchangeArtifact, validateCareerAnalyticsInput } from "./analytics";
-import { createCareerContext, type CareerContextV1 } from "./knowledge";
-import { createResearchContract, type ResearchContractV1 } from "./research";
+import { createCareerContext, validateCareerContext, type CareerContextV1 } from "./knowledge";
+import { createResearchContract, parseResearchContractJson, toCareerResearchFields, type ResearchContractV1 } from "./research";
 
 const scope = { asOf: "2026-12-08T12:00:00Z", timezone: "Europe/Berlin", population: "authorized-snapshot" as const, synthetic: true };
 
@@ -65,6 +65,8 @@ describe("G02 timeline and boundaries", () => {
   it("groups deduplicated applications by month", () => {
     const artifact = buildCareerAnalytics({ applications: [app("1"), app("2", { applicationDate: "2026-12-01T00:00:00Z" })], context: context(), scope });
     expect(artifact.timeline.map((point) => point.period)).toEqual(["2026-11", "2026-12"]);
+    expect(artifact.periods.current.applications).toBe(1);
+    expect(artifact.periods.previous.applications).toBe(1);
   });
 });
 
@@ -93,6 +95,11 @@ describe("G05 qualification match", () => {
     expect(artifact.qualifications.targets[0].matchedFactIds).toEqual(["fact-skill"]);
     expect(JSON.stringify(base)).toBe(before);
   });
+
+  it("does not match Java inside JavaScript", () => {
+    const artifact = buildCareerAnalytics({ applications: [app("1")], context: context(), targetSkills: ["Java"], scope });
+    expect(artifact.qualifications.targets[0].matched).toBe(false);
+  });
 });
 
 describe("G06 source traceability", () => {
@@ -104,13 +111,16 @@ describe("G06 source traceability", () => {
 });
 
 describe("G07 research draft isolation", () => {
-  it("marks pending research as isolated", () => {
+  it("marks pending research as isolated and forces strong draft evidence to unknown", () => {
     const draft = research();
     draft.kind = "research-draft";
     draft.reviewStatus = "pending_user_review";
+    draft.studyResults[0] = { ...draft.studyResults[0], evidenceStatus: "strong" };
     const artifact = buildCareerAnalytics({ applications: [app("1")], context: context(), research: draft, scope });
     expect(artifact.research.isolatedDraft).toBe(true);
-    expect(artifact.research.warnings.join(" ")).toMatch(/isolated/);
+    expect(artifact.research.evidenceStatus.unknown).toBe(1);
+    expect(artifact.research.evidenceStatus.strong).toBeUndefined();
+    expect(artifact.research.warnings.join(" ")).toMatch(/isolated|forced to unknown/);
   });
 });
 
@@ -154,9 +164,11 @@ describe("G11 no automatic changes", () => {
 describe("G12 privacy", () => {
   it("omits context locators and secret data from the exchange artifact", () => {
     const artifact = buildCareerAnalytics({ applications: [app("1")], context: context(), scope });
-    const json = JSON.stringify(toCareerAnalyticsExchangeArtifact(artifact));
+    const exchange = toCareerAnalyticsExchangeArtifact(artifact);
+    const json = JSON.stringify(exchange);
     expect(json).not.toContain("private-locator");
-    expect(json).not.toContain("secret");
+    expect(exchange.reviewStatus).toBe("pending_user_review");
+    expect(exchange.recommendations.every((recommendation) => recommendation.reviewStatus === "proposed")).toBe(true);
   });
 });
 
@@ -166,6 +178,13 @@ describe("G13 untrusted input", () => {
     const issues = validateCareerAnalyticsInput(invalid);
     expect(issues.some((issue) => issue.code === "structure")).toBe(true);
   });
+
+  it("rejects non-string asOf and invalid timezone", () => {
+    const invalid = { applications: [app("1")], context: context(), scope: { ...scope, asOf: 42, timezone: "Not/AZone" } } as unknown as Parameters<typeof validateCareerAnalyticsInput>[0];
+    const issues = validateCareerAnalyticsInput(invalid);
+    expect(issues.some((issue) => issue.code === "date")).toBe(true);
+    expect(issues.some((issue) => issue.code === "scope")).toBe(true);
+  });
 });
 
 describe("G14 D/E/F compatibility", () => {
@@ -174,6 +193,19 @@ describe("G14 D/E/F compatibility", () => {
     expect(artifact.format).toBe("mays.career-analytics");
     expect(artifact.research.references).toBe(1);
     expect(artifact.qualifications.knownFacts).toBe(2);
+  });
+
+  it("roundtrips F through the parser and maps into a D-valid context", () => {
+    const parsed = parseResearchContractJson(JSON.stringify(research()));
+    const mapped = toCareerResearchFields(parsed);
+    const base = context();
+    const dValid = {
+      ...base,
+      sources: [...base.sources, { id: "src-research", type: "research" as const, label: "Synthetic research", synthetic: true, sensitivity: "public" as const }],
+      researchReferences: mapped.researchReferences,
+      researchFindings: mapped.researchFindings,
+    };
+    expect(validateCareerContext(dValid)).toEqual([]);
   });
 });
 

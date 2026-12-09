@@ -8,11 +8,11 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307137907
+    "bytes": 307138269
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 312,
+      "entries": 313,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
       "reportRefs": 348,
@@ -4868,7 +4868,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-G",
+        "2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01",
         "2026-12-08 · JM-CAREER-INTELLIGENCE-02-D"
       ],
       "assetRefCount": 0,
@@ -4917,15 +4917,15 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-G.md",
-      "bytes": 2247,
-      "contentHash": "974eff3f484f0a41",
+      "bytes": 2609,
+      "contentHash": "2ba4a37bcb187741",
       "title": "JM-CAREER-INTELLIGENCE-02-G — Career Analytics & Recommendations",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
+      "status": "** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 PENDING",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "fd531c5 2026-12-09",
       "prs": [
         123
       ],

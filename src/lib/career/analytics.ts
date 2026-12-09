@@ -111,10 +111,6 @@ function validDate(value: unknown): boolean {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-function month(value: string): string {
-  return value.slice(0, 7);
-}
-
 function uniqueApplications(applications: SessionApplicationV1[]): SessionApplicationV1[] {
   const unique = new Map<string, SessionApplicationV1>();
   for (const application of applications) {
@@ -129,32 +125,65 @@ function uniqueApplications(applications: SessionApplicationV1[]): SessionApplic
 function inputIssues(input: CareerAnalyticsInput): CareerAnalyticsIssue[] {
   if (!isRecord(input)) return [{ code: "input", message: "Analytics input must be an object." }];
   const issues: CareerAnalyticsIssue[] = [];
+  const scope = isRecord(input.scope) ? input.scope : null;
+  if (!scope || typeof scope.asOf !== "string" || !validDate(scope.asOf.slice(0, 10))) {
+    issues.push({ code: "date", message: "scope.asOf must be a valid calendar date." });
+  }
+  if (!scope || typeof scope.timezone !== "string" || !scope.timezone.trim()) {
+    issues.push({ code: "scope", message: "scope.timezone is required." });
+  } else {
+    try { new Intl.DateTimeFormat("en-CA", { timeZone: scope.timezone }).format(new Date()); }
+    catch { issues.push({ code: "scope", message: "scope.timezone is invalid." }); }
+  }
+  if (scope && scope.population !== "authorized-snapshot") {
+    issues.push({ code: "scope", message: "only authorized-snapshot population is supported." });
+  }
+  if (input.targetSkills !== undefined && (!Array.isArray(input.targetSkills) || input.targetSkills.some((target) => typeof target !== "string"))) {
+    issues.push({ code: "targetSkills", message: "targetSkills must be an array of strings." });
+  }
   if (!Array.isArray(input.applications)) issues.push({ code: "structure", message: "applications must be an array." });
   else if (input.applications.some((application) => !isRecord(application) || typeof application.localId !== "string" || !APPLICATION_ID_RE.test(application.localId))) {
     issues.push({ code: "structure", message: "applications contain a null or invalid entry." });
   }
-  if (!validDate(input.scope?.asOf?.slice(0, 10))) issues.push({ code: "date", message: "scope.asOf must be a valid calendar date." });
-  if (!input.scope || typeof input.scope.timezone !== "string" || !input.scope.timezone.trim()) {
-    issues.push({ code: "scope", message: "scope.timezone is required." });
-  }
-  if (input.scope && input.scope.population !== "authorized-snapshot") {
-    issues.push({ code: "scope", message: "only authorized-snapshot population is supported." });
-  }
   if (input.applications && Array.isArray(input.applications)) {
     for (const application of input.applications) {
       if (!isRecord(application) || typeof application.localId !== "string") continue;
-      if (application.applicationDate !== undefined && !validDate(String(application.applicationDate).slice(0, 10))) {
+      if (!isRecord(application.job)) issues.push({ code: "structure", message: `application ${application.localId} has invalid job.` });
+      if (application.applicationDate !== undefined && (typeof application.applicationDate !== "string" || !validDate(application.applicationDate.slice(0, 10)))) {
         issues.push({ code: "date", message: `application ${application.localId} has invalid applicationDate.` });
+      }
+      if (!Array.isArray(application.statusHistory) || application.statusHistory.some((entry) => !isRecord(entry) || typeof entry.at !== "string" || typeof entry.to !== "string")) {
+        issues.push({ code: "structure", message: `application ${application.localId} has invalid statusHistory.` });
       }
       if (!Array.isArray(application.history) || application.history.some((entry) => !isRecord(entry) || typeof entry.id !== "string")) {
         issues.push({ code: "structure", message: `application ${application.localId} has invalid history.` });
       }
+      if (application.followUp !== undefined && (!isRecord(application.followUp) || typeof application.followUp.dueOn !== "string")) {
+        issues.push({ code: "structure", message: `application ${application.localId} has invalid followUp.` });
+      }
     }
   }
   if (!isRecord(input.context)) issues.push({ code: "context", message: "context is required." });
-  else issues.push(...validateCareerContext(input.context).map((message) => ({ code: "context", message })));
+  else {
+    const context = input.context as unknown as CareerContextV1;
+    if (!Array.isArray(context.sources) || !Array.isArray(context.facts) || !Array.isArray(context.derivedMetrics) ||
+      !Array.isArray(context.researchReferences) || !Array.isArray(context.researchFindings) || !Array.isArray(context.recommendations) ||
+      !Array.isArray(context.openQuestions)) {
+      issues.push({ code: "context", message: "context collections must be arrays." });
+    } else {
+      try {
+        issues.push(...validateCareerContext(context).map((message) => ({ code: "context", message })));
+      } catch (error) {
+        issues.push({ code: "context", message: error instanceof Error ? error.message : "context validation failed." });
+      }
+    }
+  }
   if (input.research !== undefined) {
-    issues.push(...validateResearchContract(input.research).map((message) => ({ code: "research", message })));
+    try {
+      issues.push(...validateResearchContract(input.research).map((message) => ({ code: "research", message })));
+    } catch (error) {
+      issues.push({ code: "research", message: error instanceof Error ? error.message : "research validation failed." });
+    }
   }
   return issues;
 }
@@ -168,16 +197,28 @@ function factStatus(fact: CareerFactV1): string {
   return fact.reviewStatus === "accepted" ? "accepted" : "pending_or_unreviewed";
 }
 
-function buildTimeline(applications: SessionApplicationV1[]): CareerTimelinePoint[] {
+function responseCount(application: SessionApplicationV1): number {
+  return application.statusHistory.some((entry) => ["feedback", "interview", "offer", "rejected"].includes(entry.to)) ||
+    application.history.some((entry) => entry.kind === "feedback" || entry.kind === "interview") ? 1 : 0;
+}
+
+function monthInTimezone(value: string, timezone: string): string | null {
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed)) return null;
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit" }).formatToParts(new Date(parsed));
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}`;
+}
+
+function buildTimeline(applications: SessionApplicationV1[], timezone: string): CareerTimelinePoint[] {
   const byMonth = new Map<string, CareerTimelinePoint>();
   for (const application of applications) {
     const timestamp = application.applicationDate ?? application.createdAt;
-    const parsed = Date.parse(timestamp);
-    if (!Number.isFinite(parsed)) continue;
-    const period = month(new Date(parsed).toISOString());
+    const period = monthInTimezone(timestamp, timezone);
+    if (!period) continue;
     const point = byMonth.get(period) ?? { period, applications: 0, responses: 0, interviews: 0 };
     point.applications += 1;
-    if (application.statusHistory.some((entry) => ["feedback", "interview", "offer", "rejected"].includes(entry.to))) point.responses += 1;
+    point.responses += responseCount(application);
     if (application.status === "interview" || application.history.some((entry) => entry.kind === "interview")) point.interviews += 1;
     byMonth.set(period, point);
   }
@@ -192,7 +233,7 @@ function countInWindow(applications: SessionApplicationV1[], start: number, end:
     const timestamp = Date.parse(application.applicationDate ?? application.createdAt);
     if (!Number.isFinite(timestamp) || timestamp < start || timestamp >= end) continue;
     count += 1;
-    if (application.statusHistory.some((entry) => ["feedback", "interview", "offer", "rejected"].includes(entry.to))) responses += 1;
+    responses += responseCount(application);
     if (application.status === "interview" || application.history.some((entry) => entry.kind === "interview")) interviews += 1;
   }
   return { applications: count, responses, interviews };
@@ -211,7 +252,9 @@ function buildQualifications(context: CareerContextV1, targets: string[]): Caree
     evidenceStatus,
     targets: targets.map((target) => {
       const normalized = target.trim().toLowerCase();
-      const matched = context.facts.filter((fact) => fact.statement.toLowerCase().includes(normalized));
+      const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const matcher = normalized.length >= 2 ? new RegExp(`\\b${escaped}\\b`, "i") : null;
+      const matched = matcher ? context.facts.filter((fact) => matcher.test(fact.statement)) : [];
       return {
         target,
         matchedFactIds: matched.map((fact) => fact.id),
@@ -226,11 +269,14 @@ function buildResearch(research?: ResearchContractV1): CareerAnalyticsArtifact["
     return { present: false, isolatedDraft: false, references: 0, findings: 0, evidenceStatus: {}, warnings: ["no research contract supplied"] };
   }
   const evidenceStatus: Record<string, number> = {};
-  for (const result of research.studyResults) evidenceStatus[result.evidenceStatus] = (evidenceStatus[result.evidenceStatus] ?? 0) + 1;
-  const warnings: string[] = [];
   const isolatedDraft = research.kind === "research-draft" || research.reviewStatus !== "accepted";
-  if (isolatedDraft) warnings.push("research draft is isolated from approved career facts");
-  const unknown = research.studyResults.some((result) => result.evidenceStatus === "unknown");
+  for (const result of research.studyResults) {
+    const status = isolatedDraft ? "unknown" : result.evidenceStatus;
+    evidenceStatus[status] = (evidenceStatus[status] ?? 0) + 1;
+  }
+  const warnings: string[] = [];
+  if (isolatedDraft) warnings.push("research draft is isolated from approved career facts; evidence forced to unknown");
+  const unknown = research.studyResults.some((result) => result.evidenceStatus === "unknown") || isolatedDraft;
   if (unknown) warnings.push("unknown evidence remains unknown");
   return {
     present: true,
@@ -271,8 +317,8 @@ function buildRecommendations(
   qualifications: CareerAnalyticsArtifact["qualifications"],
   research: CareerAnalyticsArtifact["research"],
   context: CareerContextV1,
+  synthetic: boolean,
 ): CareerRecommendationV1[] {
-  const synthetic = syntheticContext(context);
   const sourceIds = context.sources.map((source) => source.id);
   const matchedTargets = qualifications.targets.filter((target) => target.matched).length;
   const missingTargets = qualifications.targets.filter((target) => !target.matched).length;
@@ -366,13 +412,18 @@ export function buildCareerAnalytics(input: CareerAnalyticsInput): CareerAnalyti
     population: input.scope.population,
     synthetic: input.scope.synthetic,
   });
-  const timeline = buildTimeline(applications);
+  const timeline = buildTimeline(applications, input.scope.timezone);
   const asOf = Date.parse(input.scope.asOf);
   const current = countInWindow(applications, asOf - 30 * 86_400_000, asOf);
   const previous = countInWindow(applications, asOf - 60 * 86_400_000, asOf - 30 * 86_400_000);
   const qualification = buildQualifications(input.context, input.targetSkills ?? []);
   const research = buildResearch(input.research);
-  const recommendations = buildRecommendations(dashboard, qualification, research, input.context);
+  const synthetic = input.scope.synthetic === true || syntheticContext(input.context) ||
+    Boolean(input.research?.references.some((reference) => reference.synthetic)) ||
+    Boolean(input.research?.studyResults.some((result) => result.synthetic)) ||
+    Boolean(input.research?.interpretations.some((interpretation) => interpretation.synthetic)) ||
+    Boolean(input.research?.recommendations.some((recommendation) => recommendation.synthetic));
+  const recommendations = buildRecommendations(dashboard, qualification, research, input.context, synthetic);
   const responseDurations = dashboard.medianTimeToFirstResponseDays;
   return {
     format: CAREER_ANALYTICS_FORMAT,

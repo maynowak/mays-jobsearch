@@ -1,10 +1,10 @@
 # JM-CAREER-INTELLIGENCE-02-G — Career Analytics & Recommendations
 
-- **Status:** IMPLEMENTATION CANDIDATE — REVIEW PENDING
+- **Status:** IMPLEMENTATION CANDIDATE — CORRECTION 1 APPLIED; REVIEW 2 PENDING
 - **Base Main:** `bf2da3e696b3b502690b3f229833e25d78217db0`
 - **Integration Base:** `3d9d5d4ce8b41b49073ea94e12a9e243a1fb0577` (PR #123)
 - **Scope:** storage-neutral career analytics, transparent populations/denominators, timeline/feedback metrics, qualification matching, research-draft isolation and proposed recommendations
-- **Tests:** `analytics.test.ts` — **15/15 PASS**
+- **Tests:** `analytics.test.ts` — **18/18 PASS**
 - **Build/TypeScript:** **PASS**
 - **Security:** no network/AI/provider calls; no automatic profile/application writes; research drafts isolated; imported unknown evidence remains unknown; no secret/raw CV export.
 - **Limitations:** no global UI/navigation integration; recommendations remain `proposed`; this is not a release approval.
@@ -30,13 +30,13 @@
 | G15 | Identical input produces identical output |
 
 ## Deferred Findings
-- F-DF1 mapping policy, F-DF2 unknown-evidence decision, F-DF3/G integration test coverage, plus B/C/D/E outstanding findings remain deferred.
+- F-DF1 mapping policy, F-DF2 unknown-evidence decision (G forces unknown for isolated drafts), F-DF3 D unknown path now covered by G14, plus B/C/D/E outstanding findings remain deferred.
 - No PASS/GREEN claim; independent review required.
 
 ## Review History
-- Pending native Claude-Haiku-5.5 review.
+- Review 1: `ses_da66a682dffeKkRJyMO8D6u8Tn` — BLOCKER H1 (research draft evidence) plus M1–M8. Correction 1 applied: draft evidence forced to unknown, timezone/period/response alignment, input guards, qualification word-boundary matching, synthetic scope, D/F end-to-end test, privacy test. Review 2 pending; no PASS/GREEN claim.
 
 ## Execution Log
-- 2026-12-09: `npx vitest run src/lib/career/analytics.test.ts` → 15/15 PASS.
+- 2026-12-09: `npx vitest run src/lib/career/analytics.test.ts` → 18/18 PASS.
 - 2026-12-09: `npm run build` → PASS.
 - No AI/provider calls, no network, no RIS/AWS access; synthetic fixtures only.
