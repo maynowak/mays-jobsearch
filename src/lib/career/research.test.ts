@@ -124,6 +124,18 @@ describe("F04 invalid references", () => {
   });
 });
 
+describe("H0 URL privacy", () => {
+  it("strips sensitive query parameters and rejects credentials", () => {
+    const value = contract();
+    value.references[0] = { ...value.references[0], url: "https://example.test/paper?token=secret&id=42" };
+    const parsed = parseResearchContractJson(JSON.stringify(value));
+    expect(parsed.references[0].url).toBe("https://example.test/paper?id=42");
+    const credential = contract();
+    credential.references[0] = { ...credential.references[0], url: "https://user:pass@example.test/paper" };
+    expect(() => parseResearchContractJson(JSON.stringify(credential))).toThrow(/Unsafe|privacy-safe/);
+  });
+});
+
 describe("F05 duplicate references", () => {
   it("rejects duplicate reference ids", () => {
     const value = contract();

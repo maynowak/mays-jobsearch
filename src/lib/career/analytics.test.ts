@@ -202,6 +202,13 @@ describe("G13 untrusted input", () => {
     const issues = validateCareerAnalyticsInput(invalid);
     expect(issues.some((issue) => issue.code === "date")).toBe(true);
   });
+
+  it("rejects impossible calendar dates and offset-less timestamps", () => {
+    for (const asOf of ["2026-02-30", "2026-12-08T12:00"]) {
+      const invalid = { applications: [app("1")], context: context(), scope: { ...scope, asOf } } as unknown as Parameters<typeof validateCareerAnalyticsInput>[0];
+      expect(validateCareerAnalyticsInput(invalid).some((issue) => issue.code === "date")).toBe(true);
+    }
+  });
 });
 
 describe("G14 D/E/F compatibility", () => {

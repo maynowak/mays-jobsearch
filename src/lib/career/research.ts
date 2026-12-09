@@ -122,6 +122,18 @@ function validUrl(value: unknown): boolean {
   }
 }
 
+const SENSITIVE_URL_PARAMS = new Set(["token", "access_token", "api_key", "apikey", "key", "secret", "password", "auth", "sig", "signature", "expires", "exp"]);
+
+function sanitizeResearchUrl(value: string): string | null {
+  if (!validUrl(value)) return null;
+  const url = new URL(value);
+  if (url.username || url.password) return null;
+  for (const key of [...url.searchParams.keys()]) {
+    if (SENSITIVE_URL_PARAMS.has(key.toLowerCase())) url.searchParams.delete(key);
+  }
+  return url.toString();
+}
+
 function validDate(value: unknown): boolean {
   if (typeof value !== "string" || !DATE_RE.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
@@ -376,6 +388,14 @@ export function parseResearchContractJson(input: string): ResearchContractV1 {
     sourceStatus: reference.synthetic ? "synthetic" : "unverified",
     evidenceStatus: "unknown",
   }));
+  candidate.references = candidate.references.map((reference) => {
+    if (reference.url === undefined) return reference;
+    const safe = sanitizeResearchUrl(reference.url);
+    if (safe === null) throw new ResearchImportError("Unsafe or credential-bearing research URL.", [
+      { code: "url", message: `reference ${reference.id} URL is not privacy-safe.` },
+    ]);
+    return { ...reference, url: safe };
+  });
   candidate.studyResults = candidate.studyResults.map((result) => ({
     ...result,
     evidenceStatus: "unknown",
@@ -418,7 +438,7 @@ export function toCareerResearchFields(contract: ResearchContractV1): {
       synthetic: reference.synthetic,
       provenanceSourceId: reference.provenanceSourceId,
       doi: reference.doi,
-      url: reference.url,
+      url: reference.url ? sanitizeResearchUrl(reference.url) ?? undefined : undefined,
       year: reference.year,
       authors: reference.authors.length > 0 ? reference.authors : undefined,
     })),

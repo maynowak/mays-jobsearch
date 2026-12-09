@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1170,
     "orphanedAssets": 870,
-    "bytes": 307143792
+    "bytes": 307143744
   },
   "reconciliation": {
     "auditlog": {
@@ -4941,15 +4941,15 @@
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md",
-      "bytes": 4215,
-      "contentHash": "462f76c97600b7ac",
+      "bytes": 4167,
+      "contentHash": "f340895330628f2d",
       "title": "JM-CAREER-INTELLIGENCE-02-H0 — Evidence Policy & Contract Hardening",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** IMPLEMENTATION CANDIDATE — REVIEW PENDING",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": "447a576 2026-12-09",
+      "lastCommit": "e03b4fa 2026-12-09",
       "prs": [
         123
       ],

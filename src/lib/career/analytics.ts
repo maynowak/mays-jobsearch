@@ -99,6 +99,13 @@ export interface CareerAnalyticsArtifact {
 }
 
 const APPLICATION_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,120}$/;
+const DATE_PART_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function validCalendarDate(value: string): boolean {
+  if (!DATE_PART_RE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -230,6 +237,11 @@ function countInWindow(applications: SessionApplicationV1[], start: number, end:
 
 function validTimestamp(value: unknown): boolean {
   if (typeof value !== "string" || value.length === 0 || value.length > 40 || /\s/.test(value)) return false;
+  const datePart = value.slice(0, 10);
+  if (!validCalendarDate(datePart)) return false;
+  if (value.length === 10) return true;
+  const timePart = value.slice(10);
+  if (!/^T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$/.test(timePart)) return false;
   return Number.isFinite(Date.parse(value));
 }
 
