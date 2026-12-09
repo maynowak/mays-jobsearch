@@ -16,6 +16,11 @@ export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 
 export const PUBLIC_INDEXABLE_ROUTES = [
   "/",
+  "/ki-jobsuche",
+  "/job-matching",
+  "/bewerbungsverwaltung",
+  "/lebenslauf-analyse",
+  "/ats-analyse",
   "/datenschutz",
   "/impressum",
   "/datenschutzprinzipien",
@@ -94,6 +99,34 @@ export function mapChangedFilesToUrls(files) {
     }
     if (file.startsWith("public/legal/")) {
       for (const route of LEGAL_ROUTES) urls.add(canonicalUrl(route));
+      continue;
+    }
+    if (file.startsWith("public/ki-jobsuche/")) {
+      urls.add(canonicalUrl("/ki-jobsuche"));
+      continue;
+    }
+    if (file.startsWith("public/job-matching/")) {
+      urls.add(canonicalUrl("/job-matching"));
+      continue;
+    }
+    if (file.startsWith("public/bewerbungsverwaltung/")) {
+      urls.add(canonicalUrl("/bewerbungsverwaltung"));
+      continue;
+    }
+    if (file.startsWith("public/lebenslauf-analyse/")) {
+      urls.add(canonicalUrl("/lebenslauf-analyse"));
+      continue;
+    }
+    if (file.startsWith("public/ats-analyse/")) {
+      urls.add(canonicalUrl("/ats-analyse"));
+      continue;
+    }
+    if (file === "public/product-pages.css") {
+      urls.add(canonicalUrl("/ki-jobsuche"));
+      urls.add(canonicalUrl("/job-matching"));
+      urls.add(canonicalUrl("/bewerbungsverwaltung"));
+      urls.add(canonicalUrl("/lebenslauf-analyse"));
+      urls.add(canonicalUrl("/ats-analyse"));
       continue;
     }
     if (file.startsWith("public/images/") || /^public\/[^/]+\.(webp|png|jpg|jpeg|svg|css|js)$/.test(file)) {

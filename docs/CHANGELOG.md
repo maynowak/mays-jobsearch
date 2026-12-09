@@ -1,3 +1,10 @@
+2026-12-09 — Version 2.12.0 (Public Product Pages & SEO MINOR, PR #124) — RELEASE CANDIDATE
+
+- feat: fünf öffentliche Produktseiten (`/ki-jobsuche`, `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`, `/ats-analyse`) mit konsolidierter Terminologie, fiktivem Matching-Beispiel und gemeinsamer responsiver Navigation.
+- feat: Sitemap, IndexNow-Allowlist/Mapping und Production-Validator auf neun öffentliche URLs erweitert; private App-Routen bleiben `noindex`.
+- feat: sichtbarer mobiler Navigations-Scrollbalken, aktiver Punkt sichtbar und sichere Anker-/Fokusparameter.
+- Änderungen sind als MINOR-Kandidat vorbereitet; Main-Merge, Deployment und Tag bleiben separate, noch nicht freigegebene Schritte.
+
 2026-12-07 — Version 2.11.0 (Multi-Engine SEO MINOR, PR #116) — RELEASE CANDIDATE
 
 - Neue Funktion: Multi-Engine-SEO-Vorbereitung mit exakter Production-Host- und Build-SHA-Validierung, IndexNow-Dry-Run und gegatetem `deployment_status`-Workflow.
