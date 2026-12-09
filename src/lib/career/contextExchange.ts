@@ -67,6 +67,13 @@ function entityCount(context: CareerContextV1): number {
   );
 }
 
+function allCollections(context: CareerContextV1): boolean {
+  return Array.isArray(context.sources) && Array.isArray(context.facts) &&
+    Array.isArray(context.derivedMetrics) && Array.isArray(context.researchReferences) &&
+    Array.isArray(context.researchFindings) && Array.isArray(context.recommendations) &&
+    Array.isArray(context.openQuestions);
+}
+
 function objectDepth(value: unknown, depth = 0): number {
   if (depth > CAREER_CONTEXT_MAX_DEPTH) return depth;
   if (value === null || typeof value !== "object") return depth;
@@ -122,7 +129,7 @@ function shapeIssues(context: CareerContextV1): CareerContextExchangeIssue[] {
   for (const [name, value] of arrays) {
     if (!Array.isArray(value)) issues.push({ code: "structure", message: `${name} muss ein Array sein.` });
   }
-  if (entityCount(context) > CAREER_CONTEXT_MAX_ENTITIES) {
+  if (allCollections(context) && entityCount(context) > CAREER_CONTEXT_MAX_ENTITIES) {
     issues.push({
       code: "size",
       message: `Zu viele Einträge (${entityCount(context)} > ${CAREER_CONTEXT_MAX_ENTITIES}).`,
@@ -255,6 +262,11 @@ export function parseCareerContextJson(input: string): CareerContextV1 {
   const issues = shapeIssues(candidate);
   if (issues.length > 0) throw new CareerContextExchangeError("Karriere-Kontext abgelehnt.", issues);
   assertValid(candidate);
+  candidate.sources = candidate.sources.map((source) => {
+    const next = { ...source };
+    delete next.locator;
+    return next;
+  });
   return candidate;
 }
 
@@ -372,7 +384,17 @@ export function applyCareerContextImport(
   if (preview.errors.length > 0) {
     throw new CareerContextExchangeError("Import enthält Fehler.", preview.errors);
   }
-  const merged = mergeCareerContext(base, preview.incoming);
+  const checked = previewCareerContextImport(base, preview.incoming);
+  if (checked.errors.length > 0 || checked.conflicts.length > 0) {
+    throw new CareerContextExchangeError("Import ist nicht konfliktfrei.", [
+      ...checked.errors,
+      ...checked.conflicts.map((conflict) => ({
+        code: "conflict",
+        message: `${conflict.entity}:${conflict.id} — ${conflict.reason}`,
+      })),
+    ]);
+  }
+  const merged = mergeCareerContext(base, checked.incoming);
   return {
     context: {
       ...merged.context,

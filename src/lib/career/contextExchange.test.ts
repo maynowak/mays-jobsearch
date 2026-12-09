@@ -174,6 +174,23 @@ describe("E10 no automatic apply", () => {
     const preview = previewCareerContextImport(context(), context());
     expect(() => applyCareerContextImport(context(), preview, false)).toThrow(/nicht bestätigt/);
   });
+
+  it("revalidates a forged preview and refuses conflicts", () => {
+    const incoming = context();
+    incoming.facts[0] = { ...incoming.facts[0], reviewStatus: "accepted", statement: "Different" };
+    const forged = {
+      ...previewCareerContextImport(context(), context()),
+      incoming,
+      errors: [],
+      conflicts: [],
+    };
+    expect(() => applyCareerContextImport(context(), forged, true)).toThrow(/nicht konfliktfrei/);
+
+    const accepted = context();
+    accepted.facts[0] = { ...accepted.facts[0], reviewStatus: "accepted" };
+    const forgedAccepted = { ...previewCareerContextImport(context(), context()), incoming: accepted, errors: [], conflicts: [] };
+    expect(applyCareerContextImport(context(), forgedAccepted, true).context.facts[0].reviewStatus).toBe("pending_user_review");
+  });
 });
 
 describe("E11 privacy/data minimization", () => {
@@ -256,5 +273,11 @@ describe("E14 size and structure limits", () => {  it("rejects oversized input",
     withLocator.sources[0] = { ...withLocator.sources[0], locator: "opaque-locator" };
     expect(exportCareerContextMarkdown(withLocator)).not.toContain("opaque-locator");
     expect(exportCareerContextMarkdown(withLocator, { includeLocator: true })).toContain("opaque-locator");
+  });
+
+  it("returns structured errors for structurally invalid previews", () => {
+    const invalid = { ...context(), sources: null } as unknown as CareerContextV1;
+    const preview = previewCareerContextImport(context(), invalid);
+    expect(preview.errors.some((issue) => issue.code === "structure")).toBe(true);
   });
 });

@@ -60,7 +60,13 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
       <textarea
         id="career-context-markdown"
         value={markdown}
-        onChange={(event) => setMarkdown(event.target.value)}
+        onChange={(event) => {
+          setMarkdown(event.target.value);
+          setPreview(null);
+          setApplied(null);
+          setConfirmed(false);
+          setError(null);
+        }}
         rows={10}
         placeholder="mays.career-context Markdown mit genau einem ```json-Block"
       />
