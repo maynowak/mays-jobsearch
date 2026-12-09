@@ -44,8 +44,8 @@ echten Kontodaten.
 - Live-Stellen von **Arbeitnow** und **Arbeitsagentur über Apify**.
 - Suche nach Fähigkeiten, Zielrolle, Ort, Umkreis, Arbeitsmodell und Arbeitszeit.
 - Keyword-Vorauswahl, danach KI-Bewertung von maximal zehn Kandidaten.
-- Top-5-Ergebnisse mit Score, Begründung und Vorbereitungsfrage; weitere Treffer
-  lassen sich lokal ohne zweiten Request einblenden.
+- Bis zu zehn bewertete Kandidaten mit Score; die fünf besten zusätzlich mit Begründung
+  und Vorbereitungsfrage; weitere Treffer lassen sich lokal ohne zweiten Request einblenden.
 - Match-Radar zur Navigation durch die Ergebnisliste.
 
 ### Profilverwaltung

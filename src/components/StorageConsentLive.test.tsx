@@ -115,7 +115,7 @@ describe("StorageConsentLive", () => {
     ).toBeTruthy();
   });
 
-  it("zeigt Textversion, SHA-256 und Kandidatenstatus an", async () => {
+  it("zeigt Textversion, SHA-256 und Textstatus an", async () => {
     mockState(consentState());
 
     renderLive();
@@ -127,7 +127,7 @@ describe("StorageConsentLive", () => {
     // The code constant is provenance only; an approved server state must not
     // be contradicted by a client-side DRAFT label.
     expect(screen.queryByText(/Entwurf \(DRAFT\)/)).toBeNull();
-    expect(screen.queryByText(/Text-Kandidat/)).toBeNull();
+    expect(screen.queryByText(/Text für Betreiberfreigabe/)).toBeNull();
     // JM-CONSENT-MOBILE-UX-01: Die Erklärung öffnet als Dialog; die Seite
     // (und damit Zustand + Scrollposition) bleibt erhalten.
     const pathBefore = window.location.pathname;
@@ -156,7 +156,7 @@ describe("StorageConsentLive", () => {
     expect(screen.getByText(/Einwilligungs-Textfassung ist noch nicht freigegeben/)).toBeInTheDocument();
     expect(screen.getByText(/Textstatus: Entwurf \(DRAFT\)/)).toBeInTheDocument();
     expect(
-      screen.getByText(/Text-Kandidat \(Kandidat für Betreiberfreigabe\)/)
+      screen.getByText(/Text für Betreiberfreigabe \(Entwurf\)/)
     ).toBeInTheDocument();
   });
 
@@ -179,7 +179,7 @@ describe("StorageConsentLive", () => {
     expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
     expect(screen.getByText(/Textstatus: nicht konfiguriert/)).toBeInTheDocument();
     expect(
-      screen.getByText(/Text-Kandidat \(Kandidat für Betreiberfreigabe\)/)
+      screen.getByText(/Text für Betreiberfreigabe \(Entwurf\)/)
     ).toBeInTheDocument();
     expect(screen.getByText(/keine Einwilligungs-Textfassung konfiguriert/)).toBeInTheDocument();
   });

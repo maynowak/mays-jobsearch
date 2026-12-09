@@ -14,9 +14,10 @@ Bezeichnungen stehen in Klammern, wo sie abweichen.
 ## 1. Einstieg und Anmeldung
 
 1. Öffne [www.mays-job-matcher.app](https://www.mays-job-matcher.app/).
-2. Für die Jobsuche kannst du direkt starten. Für Konto-, Bewerbungs- und
-   RIS-Funktionen wähle **Anmelden** (Sign in) und melde dich über den
-   Cognito-Login an.
+2. Für die Jobsuche kannst du direkt starten. Für Konto- und RIS-Funktionen
+   wähle **Anmelden** (Sign in) und melde dich über den Cognito-Login an.
+   Bewerbungen im Konto-Bereich sind auch ohne Login session-basiert; dauerhafte
+   Speicherung braucht Login, Freigabe und Consent.
 3. Nach der Anmeldung öffnet sich **Profil** mit den sechs Bereichen:
    **Übersicht**, **Mein Profil**, **Lebenslauf**, **Bewerbungen**,
    **Job-Präferenzen**, **Einstellungen**.
@@ -47,11 +48,12 @@ wählen** die Sidebar.
    Arbeitsmodell und Arbeitszeit.
 3. Starte die Suche. Die App lädt Stellen, wählt Kandidaten vor und bewertet
    maximal zehn davon per KI.
-4. Die ersten fünf Treffer werden angezeigt. Weitere bewertete Treffer kannst
-   du lokal einblenden; dafür ist kein zweiter Suchlauf nötig.
+4. Alle bewerteten Treffer erscheinen mit Score und sind paginiert; die fünf
+   besten erhalten zusätzlich Begründung und Vorbereitungsfrage. Für weitere
+   Treffer ist kein zweiter Suchlauf nötig.
 
-Jede Trefferkarte zeigt einen Score, eine Begründung und eine
-Vorbereitungsfrage. Der Score ist eine KI-Einschätzung, keine Garantie.
+Jede Trefferkarte zeigt einen Score; die fünf besten zusätzlich eine
+Begründung und eine Vorbereitungsfrage. Der Score ist eine KI-Einschätzung, keine Garantie.
 Prüfe die Originalanzeige.
 
 ---
@@ -60,7 +62,7 @@ Prüfe die Originalanzeige.
 
 ### Neue Bewerbung
 
-1. Öffne **Profil → Bewerbungen**.
+1. Öffne **Profil → Bewerbungen**. Ohne Login bleiben die Daten in der Sitzung; dauerhafte Konto-Speicherung erfordert Login, Freigabe und Consent.
 2. Wähle **Neue Bewerbung**.
 3. Füge die Stellenbeschreibung ein, optional Stellenbezeichnung, Unternehmen,
    Standort und Original-URL.
@@ -289,4 +291,4 @@ Weitere Informationen:
 
 ## MOCEF application exchange
 
-Open **Bewerbungen → MOCEF-Bewerbungsaustausch** to export selected or authorized applications as Markdown, edit them with any AI chat and import only reviewed changes. Contact details, notes, cover letters and CV content are excluded by default. In 2.9.0 all MOCEF remote writes are blocked; authorized RIS export and session import remain available. The sequential Application Workflow is planned for 2.12.0 and will use the existing single-item RIS services, not a batch API. The **Hey, guck mal!** help button shows an AI-generated product illustration (`public/images/mocef/mocef-career-intelligence-overview.webp`; original `docs/assets/mocef/mocef-career-intelligence-overview.png`); Dashboard and Personal Career Context are roadmap items, not shipped features.
+Open **Bewerbungen → MOCEF-Bewerbungsaustausch** to export selected or authorized applications as Markdown, edit them with any AI chat and import only reviewed changes. Contact details, notes, cover letters and CV content are excluded by default. In 2.9.0 all MOCEF remote writes are blocked; authorized RIS export and session import remain available. The sequential Application Workflow is planned for 2.13.0 and will use the existing single-item RIS services, not a batch API. The **Hey, guck mal!** help button shows an AI-generated product illustration (`public/images/mocef/mocef-career-intelligence-overview.webp`; original `docs/assets/mocef/mocef-career-intelligence-overview.png`); Dashboard and Personal Career Context are roadmap items, not shipped features.

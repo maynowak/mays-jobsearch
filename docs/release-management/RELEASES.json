@@ -376,6 +376,29 @@
       "releaseApproval": "pending",
       "tag": null,
       "githubRelease": null
+    },
+    {
+      "releaseId": "rel-2026-12-09-2-12-0",
+      "title": "Public Product Pages & SEO",
+      "date": "2026-12-09",
+      "baseVersion": "2.11.0",
+      "version": "2.12.0",
+      "impact": "MINOR",
+      "sourceCommit": "c352d062b408430c876021336d22173e7f426f8f",
+      "prs": [
+        {
+          "pr": 124,
+          "impact": "MINOR"
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-09 · rel-2026-12-09-2-12-0 — RELEASE-KANDIDAT: 2.11.0 → 2.12.0 (MINOR; #124 MINOR) — Quelle c352d062b408430c876021336d22173e7f426f8f — Freigabe/Ausführung offen"
+      },
+      "releaseApproval": "pending",
+      "tag": null,
+      "githubRelease": null
     }
   ]
 }

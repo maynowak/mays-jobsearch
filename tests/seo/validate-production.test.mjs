@@ -17,11 +17,28 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
       return {
         status: 200,
         text: async () =>
-          `<html><head><link rel="canonical" href="${SITE_ORIGIN}/" /></head><body><script src="/assets/main-abc.js"></script></body></html>`,
+          `<html><head><link rel="canonical" href="${SITE_ORIGIN}/" /><meta name="robots" content="index,follow" /></head><body><script src="/assets/main-abc.js"></script></body></html>`,
       };
     }
     if (value === `${SITE_ORIGIN}/assets/main-abc.js`) {
       return { status: 200, text: async () => `commitSha:"${sha}"` };
+    }
+    if (
+      [
+        "/ki-jobsuche",
+        "/job-matching",
+        "/bewerbungsverwaltung",
+        "/lebenslauf-analyse",
+        "/ats-analyse",
+        "/datenschutz",
+        "/impressum",
+        "/datenschutzprinzipien",
+      ].includes(value.slice(SITE_ORIGIN.length))
+    ) {
+      return {
+        status: 200,
+        text: async () => `<html><head><link rel="canonical" href="${value}" /><meta name="robots" content="index,follow" /></head></html>`,
+      };
     }
     if (value === keyInfo.keyLocation) {
       return { status: 200, text: async () => keyText };
@@ -29,6 +46,11 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
     if (value === `${SITE_ORIGIN}/sitemap.xml`) {
       const locs = [
         "/",
+        "/ki-jobsuche",
+        "/job-matching",
+        "/bewerbungsverwaltung",
+        "/lebenslauf-analyse",
+        "/ats-analyse",
         "/datenschutz",
         "/impressum",
         "/datenschutzprinzipien",
@@ -46,7 +68,7 @@ describe("validateProduction", () => {
     const result = await validateProduction({ sha, fetchImpl: mockFetch() });
     expect(result.ok).toBe(true);
     expect(result.sha).toBe(sha);
-    expect(result.sitemapUrls).toBe(4);
+    expect(result.sitemapUrls).toBe(9);
   });
 
   it("rejects an alternative or non-canonical host before fetching", async () => {
@@ -69,6 +91,15 @@ describe("validateProduction", () => {
     ).rejects.toThrow(/key content/);
   });
 
+  it("rejects a sitemap with an unlisted extra URL", async () => {
+    await expect(
+      validateProduction({
+        sha,
+        fetchImpl: mockFetch({ sitemapExtra: `<url><loc>${SITE_ORIGIN}/extra-page</loc></url>` }),
+      })
+    ).rejects.toThrow(/sitemap contains 10 URLs; expected 9/);
+  });
+
   it("rejects a sitemap that contains a private URL", async () => {
     await expect(
       validateProduction({
@@ -78,5 +109,61 @@ describe("validateProduction", () => {
         }),
       })
     ).rejects.toThrow(/private path/);
+  });
+
+  it.each(["/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"])(
+    "rejects missing public page %s",
+    async (route) => {
+      const base = mockFetch();
+      const fetchImpl = vi.fn(async (url) => {
+        if (String(url) === `${SITE_ORIGIN}${route}`) return { status: 404, text: async () => "" };
+        return base(url);
+      });
+      await expect(validateProduction({ sha, fetchImpl })).rejects.toThrow(
+        new RegExp(`public page ${route} returned HTTP 404`)
+      );
+    }
+  );
+
+  it("rejects a missing public product page", async () => {
+    const base = mockFetch();
+    const fetchImpl = vi.fn(async (url) => {
+      if (String(url) === `${SITE_ORIGIN}/ki-jobsuche`) {
+        return { status: 404, text: async () => "" };
+      }
+      return base(url);
+    });
+    await expect(validateProduction({ sha, fetchImpl })).rejects.toThrow(
+      /public page \/ki-jobsuche returned HTTP 404/
+    );
+  });
+
+  it("rejects a public product page that is not indexable", async () => {
+    const base = mockFetch();
+    const fetchImpl = vi.fn(async (url) => {
+      if (String(url) === `${SITE_ORIGIN}/ats-analyse`) {
+        return {
+          status: 200,
+          text: async () => `<html><head><link rel="canonical" href="${SITE_ORIGIN}/ats-analyse" /></head></html>`,
+        };
+      }
+      return base(url);
+    });
+    await expect(validateProduction({ sha, fetchImpl })).rejects.toThrow(
+      /public page \/ats-analyse is not indexable/
+    );
+  });
+
+  it("rejects a public product page without its canonical URL", async () => {
+    const base = mockFetch();
+    const fetchImpl = vi.fn(async (url) => {
+      if (String(url) === `${SITE_ORIGIN}/job-matching`) {
+        return { status: 200, text: async () => "<html><head></head><body></body></html>" };
+      }
+      return base(url);
+    });
+    await expect(validateProduction({ sha, fetchImpl })).rejects.toThrow(
+      /public page \/job-matching is missing its canonical URL/
+    );
   });
 });

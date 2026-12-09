@@ -476,7 +476,7 @@ function stateLabel(state: string): string {
  * while the server has not approved the mapping.
  */
 function candidateLabel(state: string): string {
-  if (state === "DRAFT") return "Text-Kandidat (Kandidat für Betreiberfreigabe)";
+  if (state === "DRAFT") return "Text für Betreiberfreigabe (Entwurf)";
   return "bekannte Textfassung";
 }
 

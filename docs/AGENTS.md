@@ -31,7 +31,7 @@ The app:
 - fetches live job openings from the free Arbeitnow API
 - filters them by skills, target role, and one or more cities
 - scores the filtered jobs (0–100) with an AI via OpenRouter
-- returns the top 5 matches with a "why it fits" explanation and a preparation question
+- returns up to 10 evaluated candidates with scores; the five best additionally carry a "why it fits" explanation and a preparation question
 - generates a personalized cover letter for any match
 - offers daily email digests for saved search profiles
 

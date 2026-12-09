@@ -47,7 +47,7 @@ Arbeitnow          Apify (Arbeitsagentur)
            ▼
       Ranked matches
            │
-      Top 5 initially displayed
+      bewertete Kandidaten initially displayed
            │
      Expand locally (no second request)
 ```
@@ -198,7 +198,7 @@ Flow:
 2. For a CV upload, `CvUpload` extracts the text in the browser (PDF.js), hashes it, checks the profile cache, and only calls `/api/profile` on a cache miss.
 3. `App` calls `fetchJobs` (`GET /api/jobs?skills=&targetRole=&city=`), which combines both job sources.
 4. `App` calls `fetchMatches` (`POST /api/match`) with the profile + the combined jobs; the function evaluates at most 10 preselected candidates.
-5. `Results` renders the top 5 `MatchCard`s initially; the user can expand locally to all evaluated matches (no second `/api/match` request).
+5. `Results` renders the scored candidate `MatchCard`s; the list is paginated (default page size 20) and no second `/api/match` request is needed.
 6. "Bewerbung generieren" opens `LetterModal`, which calls `generateCoverLetter` (`POST /api/cover-letter`) and shows the letter with copy/download.
 
 ## Model selection
@@ -331,14 +331,14 @@ Combined job pool
   → max 10 candidates (MATCH_EVAL_LIMIT = 10)
   → AI evaluation (0–100, why + prepare)
   → sorted matches
-  → frontend shows Top 5 initially
-  → user expands locally to all evaluated matches
+  → frontend shows all evaluated candidates paginated
+  → the five best additionally carry why/prepare text
 ```
 
 - The initial candidate selection is **heuristic/keyword-based**; the AI performs the deeper evaluation on the selected candidates. It does **not** evaluate all found jobs.
 - The prompt passes only the compact candidate list (bounded input), requests at most the first 5 with full `why`/`prepare`, and caps output (`maxTokens: 2500`).
-- Meta returned by `/api/match`: `totalFound` (pool size), `evaluated` (actually scored), `displayedInitially` (5).
-- Expanding the list is purely local (`Results`); it never triggers a second `/api/match` request.
+- Meta returned by `/api/match`: `totalFound` (pool size), `evaluated` (actually scored), `displayedInitially` (legacy metadata; current UI paginates all evaluated candidates).
+- The results list is paginated locally (`Results`); it never triggers a second `/api/match` request.
 
 ### Why K=10 (match cost / latency design)
 
@@ -356,9 +356,9 @@ The UI distinguishes three numbers honestly:
 
 - **Found** — number of jobs returned by job-source filtering (`/api/jobs` meta `totalFiltered`).
 - **Evaluated** — number of candidates actually sent through AI evaluation (`/api/match` meta `evaluated`).
-- **Displayed** — number initially visible in the UI (`displayedInitially` = 5).
+- **Displayed** — number visible on the current results page (default page size 20; the UI paginates). `displayedInitially` is legacy metadata and does not cap the current UI.
 
-Example: "52 Jobs gefunden · 10 passende Kandidaten mit KI bewertet", then "Top 5 von 10", and after expansion "Alle 10 bewerteten Treffer".
+Example: "52 Jobs gefunden · 10 passende Kandidaten mit KI bewertet", then "bewertete Kandidaten von 10", and after expansion "Alle 10 bewerteten Treffer".
 
 Separately, the sidebar shows the delivered-job counts per source (`.job-sources` / `JobSources`): it counts the `source[]` arrays of the actual delivered jobs, lists only sources with a count > 0, and shows a total. This is purely computed on the frontend from the delivered `foundJobs` — it is **not** taken from `/api/jobs` `meta.sources` and makes no additional request.
 
@@ -655,4 +655,4 @@ The endpoint checks the `Authorization: Bearer <CRON_SECRET>` header (or `x-verc
 
 ### MOCEF (2.9.0)
 
-`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. All remote writes are explicitly blocked in 2.9.0; authorized RIS export and session import remain available. The owner-approved sequential Application Workflow is the independent 2.12.0 module (`MOCEF-APPLICATION-WORKFLOW-V1.md`) and uses existing forms/single-item services without a new RIS batch API. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.
+`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. All remote writes are explicitly blocked in 2.9.0; authorized RIS export and session import remain available. The owner-approved sequential Application Workflow is the independent 2.13.0 module (`MOCEF-APPLICATION-WORKFLOW-V1.md`) and uses existing forms/single-item services without a new RIS batch API. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.

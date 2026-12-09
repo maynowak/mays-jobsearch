@@ -1,15 +1,19 @@
 - H0 integration review: FINDINGS, no blocker; H0-R8 preview-security gate remains H7; H1 IA may proceed only after CI, preview integration blocked.
 - H0 consolidation: signed --no-ff merge on integration branch; H0 checkpoint 471ddd03; focused B-G/H0 116/116, full 2909 passed / 5 skipped; H0-R7 closed; H0-R8 preview-security gate blocks preview UI; H1 IA preparation allowed, preview integration blocked.
+
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0 — EVIDENCE POLICY & CONTRACT HARDENING CANDIDATE
 - Scope: conservative research evidence policy, strict dates/timezones, source traceability, privacy and untrusted input.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md; 73/73 tests (analytics/research/contextExchange/component); build PASS; no provider/network/RIS/AWS calls.
 - Policy: accepted/draft research alone never legitimizes strong/moderate/verified; effective evidence remains unknown absent a trusted review process; synthetic provenance retained; recommendations proposed; no automatic writes.
 - Review: FINDINGS, no blocker; H0-R1/R6/R7 closed; final H0-R7/direct-path review `ses_da5f02cabffeX5fZnWU4rXCp9i` FINDINGS, no blocker; H0-R8..R11 residual; no PASS/GREEN claim.
 - Limits: H1–H8 not implemented; global UI/navigation pending; H1_READINESS BLOCKED.
 
 - G integration: signed --no-ff merge on the integration branch; G checkpoint 4a2dd87a; B-G focused 109/109, full 2902 passed / 5 skipped; H policy contract documented in integration report; H PENDING_DEPENDENCY.
+
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-G — CAREER ANALYTICS & RECOMMENDATIONS CANDIDATE
 - Scope: storage-neutral career analytics, transparent populations/denominators, timeline/feedback metrics, qualification matching, research-draft isolation and proposed recommendations.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-G.md; 19/19 tests; build PASS; no network/AI/provider/RIS/AWS access; no automatic profile/application writes.
 - Review 1: BLOCKER H1 + M1–M8; correction 1 applied; Review 2 pending. No PASS/GREEN claim.
 - Review 2: FINDINGS, no blocker; H1 closed; accepted-contract unknown test added; timezone-window and accepted strong-evidence policy deferred to owner.
@@ -17,16 +21,20 @@
 
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — HANDOVER
 - Handover: integration Draft PR #123 against main; release classification MINOR, approval pending; no merge, release, tag or deployment.
+
 - D-DF1 closure: targeted independent D re-review session `ses_da67ddffeffe0HG4ky2torR3ZD`; verdict FINDINGS, no BLOCKER; detailed findings recorded in docs/reports/JM-CAREER-INTELLIGENCE-02-D.md. No D source-branch change.
+
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-INTEGRATION-01 — CONTROLLED B–F CONSOLIDATION CANDIDATE
 - Integrated B, C, D, E, F checkpoints on feature/jm-career-intelligence-02-integration using signed --no-ff merges; no rebase, cherry-pick or source-branch changes.
 - Conflict resolution: chronological auditlog union, one provisional MINOR changelog entry, baseline union for all five package reports, report index regenerated (not hand-merged), B/C styles preserved.
 - Review status: existing B/C FINDINGS, D blocker corrected; targeted D re-review completed (FINDINGS, no blocker), E/F FINDINGS_NO_BLOCKER; integration review pending. No PASS/GREEN claim.
 - Limits: G waiting; H pending; no merge, release, tag, production deployment or MOCEF/agent-system change.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-INTEGRATION-01.md; focused 90/90, full suite 2883 passed / 5 skipped, build/release:verify PASS; integration review FINDINGS, no blocker.
 
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-C — DEADLINE & CALENDAR INTELLIGENCE CANDIDATE
 - Scope: separate deadline/follow-up/interview items, timezone-aware calendar conversion, priority/overdue logic, responsive panel.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-C.md; HEAD `5eb6650`; 13/13 tests; build PASS.
 - Execution Log: 2026-12-08 `npx vitest run src/lib/career/planning.test.ts src/components/CareerPlanningPanel.test.tsx` → 13/13 PASS; `npm run build` → PASS; `git diff --check` → PASS.
 - AI/privacy: no AI/provider calls, no external calendar action, no RIS/AWS access.
@@ -35,6 +43,7 @@
 
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-B — CAREER DASHBOARD INTELLIGENCE CANDIDATE
 - Scope: storage-neutral metrics, timezone-aware calendar comparisons, version-aware dedupe, population-consistent rates; responsive component.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-B.md; HEAD `fe498e4`; 14/14 tests; build PASS.
 - Execution Log: 2026-12-08 `npx vitest run src/lib/career/dashboard.test.ts src/components/CareerDashboard.test.tsx` → 14/14 PASS; `npm run build` → PASS; `git diff --check` → PASS.
 - AI/privacy: no AI/provider calls, no RIS/AWS access, authorized snapshot only.
@@ -43,20 +52,28 @@
 
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-F — SCIENTIFIC RESEARCH INTELLIGENCE CANDIDATE
 - Scope: versioned mays.research contract, references, study results, interpretations, recommendations, evidence/uncertainty/limitations and untrusted import.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-F.md; 22/22 tests; build PASS; no external research/AI/network/RIS/AWS access; no production data.
 - Execution Log: 2026-12-08 Review 1 FINDINGS, Review 2 BLOCKER; corrections 1-3 applied; focused vitest → 22/22 PASS; npm run build → PASS; release:verify 5/5 PASS; git diff --check → PASS.
 - Limits: no live research ingestion; final verification FINDINGS, no blocker; Review status remains FINDINGS_NO_BLOCKER.
 
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-E — CAREER CONTEXT MD EXCHANGE CANDIDATE
 - Scope: versioned mays.career-context Markdown exchange, untrusted parser, preview, duplicate/conflict/source checks, explicit confirmation and synthetic example.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-E.md; 25/25 tests; build PASS; no AI/network/RIS/AWS access; no production data.
 - Execution Log: 2026-12-08 Review 1 BLOCKER, Review 2 FINDINGS; corrections 1-2 applied; focused vitest → 25/25 PASS; npm run build → PASS; release:verify 5/5 PASS; git diff --check → PASS.
 - Limits: no global navigation; browser acceptance pending for H; Final review PENDING; correction 3 applied.
 
 2026-12-08 · JM-CAREER-INTELLIGENCE-02-D — PERSONAL CAREER KNOWLEDGE CANDIDATE
 - Scope: versioned CareerContextV1, provenance/evidence validation, derived metrics, research references/findings, recommendations and review states.
+
 - Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-D.md; 16/16 tests; build PASS.
 - Limits: no UI/global integration; E/F/G consumers pending; no AI calls, no RIS access, no production data.
+
+2026-12-09 · JM-CAREER-INTELLIGENCE-02-E — HANDOVER (FINDINGS_NO_BLOCKER)
+- Review history: Review 1 BLOCKER E09; Reviews 2/3 and final verification FINDINGS, no blocker; no PASS/GREEN claim.
+- Deferred findings: E-DF1 UI structured-error display; E-DF2 baseContext identity reset; E-DF3 test gaps; E-DF4 documentation/base reconciliation.
+- Handover: separate Draft-PR only; no merge, release, tag or deployment. D dependency remains mandatory.
 
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
@@ -9496,9 +9513,181 @@ Ergebnis:
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
-D — Execution Log: 2026-12-08 tests 16/16 PASS; build PASS; no AI/provider calls, no RIS/AWS/Cognito access, no raw CV/PDF or secrets; synthetic fixtures only.
+2026-12-08 · JM-SEO-MARKETING-STRATEGY-01 — ORCHESTRA A STRATEGY
+- Neue Marketingdokumente: SEO-/Marketingstrategie, Keyword-Matrix,
+  Produktpositionierung, Content-Roadmap, Orchestra B–G; Abschlussbericht
+- Product/SEO/Market Review: tatsächliche Funktionen, 30 qualitative Keywords
+  ohne erfundene Volumina, fünf Wettbewerber mit öffentlichen Quellen
+  (Abruf 2026-12-08), fünf Pilotseiten, Baseline mit UNKNOWN für GSC/Bing/
+  Vercel; GitHub-Clones nicht als Nutzer gewertet
+- Erste Zielgruppen: Tech-/Digital-Fachkräfte und Menschen mit vielen
+  Bewerbungen; zweite Welle Quereinsteiger/Wiedereinsteiger; Datenschutz als
+  Vertrauensschicht; MOCEF/öffentlicher Dienst zurückgestellt
+- Keine allgemeine CV-Verbesserung als verfügbare Funktion behauptet;
+  MOCEF-Remote-Writes, ATS-Grenzen, Session-/Konto-Trennung und Consent
+  ausdrücklich begrenzt
+- Native Subagent-Sessions für Product, SEO, Market, Privacy und Independent
+  Review; GO-Modell DeepSeek V4.1 Flash; keine zusätzliche Abrechnung
+- Keine Produktseiten, kein Produktcode, keine Sitemap-/robots-/IndexNow-
+  Änderung, kein Main-Merge, kein Deployment, keine Versionsänderung, keine
+  RIS-/AWS-/Terraform-/Cognito-/Allowlist-Änderung
+- Bericht: docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
+- Privacy Review abgeschlossen: 14 Findings; P1–P11 korrigiert (Session-/Login-
+  Wording, Löschmarker, CV-/Art.-9-Hinweis, AI-Anschreiben-Consent, MOCEF-
+  Aktualität, IndexNow-/GSC-/Bing-Evidenz, Wettbewerbs-Selbstauskünfte)
+- Independent Review abgeschlossen: PASS WITH MINOR FIXES; F1 (durable storage
+  als Limited Pilot) korrigiert, F2–F13 eingearbeitet, finaler Freeze/Index-
+  Rebuild schließt F3/F4/F14
+- Keine öffentliche Seite ohne Orchestra-B-Privacy-/Claim-Gate freigegeben
 
-2026-12-09 · JM-CAREER-INTELLIGENCE-02-E — HANDOVER (FINDINGS_NO_BLOCKER)
-- Review history: Review 1 BLOCKER E09; Reviews 2/3 and final verification FINDINGS, no blocker; no PASS/GREEN claim.
-- Deferred findings: E-DF1 UI structured-error display; E-DF2 baseContext identity reset; E-DF3 test gaps; E-DF4 documentation/base reconciliation.
-- Handover: separate Draft-PR only; no merge, release, tag or deployment. D dependency remains mandatory.
+2026-12-08 · JM-SEO-PRODUCT-PAGES-01 — ORCHESTRA B01 PUBLIC PRODUCT PAGES
+- Zwei statische, crawlbereite Produktseiten `/ki-jobsuche` und `/job-matching`
+  mit gemeinsamer Design-CSS, individuellen Titeln/Meta-Descriptions/Canonicals,
+  Header-/Footer-Navigation und CTA `/search`
+- Footer um Produktlinks DE/EN ergänzt; Landing-/App-Navigation unverändert
+- Sitemap, IndexNow-Allowlist, URL-Mapping und validatorische Sitemap-Erwartung
+  auf sechs öffentliche URLs erweitert; private Routen bleiben ausgeschlossen
+- Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
+  Sessions für Content/Frontend/Test/Privacy/Independent dokumentiert
+- Fokussiert 92/92 PASS; vollständige Serie 2809 PASS / 5 skipped (258 Dateien);
+  Build PASS; Screenshots 320/390/430/768/1024/1440;
+  Privacy-, Frontend/Test- und Independent-Review PASS WITH FIXES
+- Kein Main-Merge, kein Production-Deployment, keine Live-IndexNow-Übermittlung,
+  INDEXNOW_ENABLED unverändert, keine Versions-/RIS-/AWS-/Terraform-Änderung
+- Privacy: PR-01–PR-06 korrigiert (Pilotfreigabe, Ergebnislisten-Wording,
+  Apify-Nennung, 44px, historische Release-Notes, Claim-Guards)
+- Frontend/Test: B01-01–B01-08 adressiert (statische Landing-Links,
+  Validator-Route-Checks, Link-Allowlist, 44px, OG-Bild, Screenshots,
+  No-JS/ARIA/Heading-Tests)
+- Independent: B01-01–B01-11 adressiert (Ergebnislisten-Wording, Index,
+  Audit, Signaturhinweis, Screenshots, Doku-Konsistenz, Claim-/Validator-Tests)
+- Branch `feature/jm-seo-product-pages-01` gepusht; alle Commits GitHub-verified
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-01.md
+
+2026-12-08 · JM-SEO-PRODUCT-PAGES-02 — ORCHESTRA B02 PUBLIC PRODUCT PAGES
+- Drei weitere statische Produktseiten `/bewerbungsverwaltung`,
+  `/lebenslauf-analyse` und `/ats-analyse` mit gemeinsamer Design-CSS,
+  individuellen Metadaten/Canonicals, Header-/Footer-Navigation und CTAs
+  `/profil`, `/cv-builder/workspace`, `/search`
+- B01-Sprachkorrektur: nutzerseitig „Kandidaten“ durch „Stellenangebote“/
+  „Stellen“ ersetzt; doppelte Ergebnis-Erklärung reduziert; interne
+  Datenmodelle unverändert
+- Sitemap, IndexNow-Allowlist, URL-Mapping und Production-Validator auf neun
+  öffentliche URLs erweitert; Validator prüft HTTP 200, Canonical und
+  `index` für alle öffentlichen Routen; private Routen bleiben noindex
+- Navigation und Landing-Shell auf alle fünf Produktseiten erweitert;
+  Screenshots 1440/390 für alle fünf, neue Seiten zusätzlich 320
+- Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
+  Sessions für Content/Frontend/Test/Privacy/Independent dokumentiert
+- Fokussiert 157/157 PASS; vollständige Serie 2825 PASS / 5 skipped;
+  Build PASS; Responsive-Messmatrix 5×6 Breiten ohne Überlauf; Privacy
+  (Claude Haiku 5.5), Frontend/Test (DeepSeek V4.1 Flash) und Independent
+  Review (Claude Haiku 5.5) PASS WITH FIXES
+- Kein Main-Merge, kein Production-Deployment, keine Live-IndexNow-Übermittlung,
+  INDEXNOW_ENABLED unverändert, keine Versions-/RIS-/AWS-/Terraform-Änderung
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-02.md
+
+2026-12-09 · JM-SEO-PRODUCT-PAGES-03 — ORCHESTRA B03 PRODUCT PAGES CONSOLIDATED
+- Fünf öffentliche Produktseiten konsolidiert: Consent→Einwilligung,
+  Templates→Vorlagen, Workspace→Arbeitsbereich, Paginierung→verständliche
+  Seitenaufteilung, Score→Passungsbewertung, Session→Sitzung; Artikel,
+  Pronomen und Grammatik nach Review korrigiert
+- Fiktives Matching-Beispiel auf `/job-matching`: fiktive Stelle/Fähigkeiten,
+  78/100, Begründung, Übereinstimmungen, offene Anforderungen,
+  Vorbereitungsfrage; ausdrücklich fiktiv, statisch, keine echte Stelle/Person,
+  kein Live-KI-Aufruf, keine Garantie; abgeleitete Blöcke gekennzeichnet
+- Navigation: fünf Produktseiten in Header/Footer, genau ein aktiver Zustand,
+  CTAs `/search`, `/profil`, `/cv-builder/workspace`; mobile Produktzeile
+  horizontal scrollbar (Header 112 px bei 320–768 px), Skip-Link-Fokus auf
+  `main` (`tabindex="-1"`)
+- SEO/IndexNow: Sitemap und Allowlist exakt 9 öffentliche URLs; Mapping
+  geänderte Seite/CSS-Fan-out/private Ausschluss; individuelle Titel,
+  Descriptions, Canonicals, OG/Twitter; private Routen noindex;
+  `INDEXNOW_ENABLED` unverändert, keine Live-Übermittlung
+- Privacy: KI-Anschreiben-Übermittlung transparent; vier getrennte
+  CV-Datenflüsse (lokales PDF, KI, CV-Speicherung, Suchprofil); ATS
+  deterministisch/kein Parser-Score/keine Garantie; Bewerbungen anonyme
+  Sitzung vs. Login/Pilot/Einwilligung
+- Content Review (DeepSeek V4.1 Flash, `ses_da69938c2ffex72R9u3H3ixGyg`),
+  Frontend/Test Review (DeepSeek V4.1 Flash, `ses_da69938bdffexTKoit8ZTvwAD8`),
+  Privacy Review (Claude Haiku 5.5, `ses_da69938b6ffe3kgUUVPV41KCWv`) und
+  Independent Review (Claude Haiku 5.5, `ses_da68fbbddffe4V32D2lo5eFx2u`):
+  PASS WITH FIXES; alle Medium-/High-Findings eingearbeitet
+- Fokussiert 107/107 PASS; vollständige Serie 2836 PASS / 5 skipped
+  (258 Dateien); Build PASS; release:verify 5/5 PASS; Report-Index PASS ohne
+  Regressionen; Responsive-Matrix 5×6 ohne Überlauf
+- Kein Main-Merge, kein Production-Deployment, keine Versionsänderung, keine
+  Live-IndexNow-Übermittlung, keine RIS-/AWS-/Terraform-/Cognito-/Allowlist-
+  Änderung, keine zusätzliche Abrechnung
+- Managed Controller im Workspace nicht vorhanden; native OpenCode-Subagent-
+  Sessions verwendet und dokumentiert
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-03.md
+
+2026-12-09 · JM-SEO-PRODUCT-PAGES-04 — ORCHESTRA B04 FINAL ACCEPTANCE
+- Fünf öffentliche Produktseiten final abgenommen: `/ki-jobsuche`,
+  `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`,
+  `/ats-analyse`; gemeinsame Terminologie, Claims, CTAs, Rückweg zur
+  Startseite und fünf-Seiten-Navigation geprüft
+- Fiktives Matching-Beispiel konsistent: alle Übereinstimmungen und offenen
+  Anforderungen aus der Begründung ableitbar; 78/100, Vorbereitungsfrage,
+  fiktive Stelle/Person, keine Garantie, kein Live-KI-Aufruf
+- Mobile Navigation: sichtbarer Scrollbalken, Scroll-Snap, aktiver Punkt zuerst
+  sichtbar; Header 125 px bei 320–430 px, 115 px bei 768 px, 71 px ab 1024 px;
+  `scroll-padding-top` 132 px; Skip-Link-Fokus auf `main`
+- KI-Passungsbewertung transparent: keine gesonderte Einwilligung im
+  Code-Gate; Nutzeraktion und mögliche Anbieterübermittlung benannt
+- SEO: 9 Sitemap-/Allowlist-URLs, individuelle Titel/Descriptions/Canonicals,
+  OG/Twitter, private Routen noindex, Validator für alle 9; keine Änderung an
+  `INDEXNOW_ENABLED` oder robots.txt
+- IndexNow lokaler Dry-Run aus Production-Diff bf2d→Kandidat: 6 URLs (`/` plus
+  fünf Produktseiten); drei unveränderte Legal-URLs ausgeschlossen; 0
+  Netzwerkaufrufe; `changed.txt` als Evidenz; Initialfall ohne Vorgänger =
+  9 URLs; Duplikatcache pro Deployment-SHA und Concurrency dokumentiert;
+  HTTP 200/202 nicht als Indexierung gewertet; keine Live-Übermittlung
+- Privacy Review (Claude Haiku 5.5, `ses_da6798a39fferoV6MkFuoll1NG`) PASS
+  WITH FIXES; Nachbestätigung PASS (Code-Gate geprüft), Art.-9-Hinweis für
+  gespeicherte CV-Profile ergänzt; Frontend/Test Review (DeepSeek V4.1 Flash,
+  `ses_da6795fe7ffeoR0Q3RxbY2pdOz`) PASS WITH FIXES; Independent Review
+  (Claude Haiku 5.5, `ses_da673d51effePcAbx58cdEUrVE`) PASS WITH FIXES,
+  Evidenz-/Dokumentationskorrekturen eingearbeitet
+- 60/60 Responsive-Prüfungen ohne Überlauf; aktiver Navigationspunkt sichtbar;
+  CTAs und Marken-Rückweg korrekt; Header 125/115/71 px; `scroll-padding`
+  132/96 px; Build PASS; fokussiert 107/107 PASS (30 Produkt + 33 SEO + 44
+  Metadaten); vollständige Regression und `release:verify` siehe
+  Abschlussstand; Sitemap-`lastmod` für sechs geänderte öffentliche Seiten
+  aktualisiert
+- Release impact MINOR; Policy-Vorschlag 2.12.0, roadmap-sicherer Vorschlag
+  2.15.0 zur Owner-Entscheidung; keine Versionszuweisung, kein Tag, kein
+  GitHub Release, kein Main-Merge/Production-Deployment, keine Live-
+  IndexNow-Übermittlung, keine zusätzliche Abrechnung
+- Managed Controller nicht vorhanden; native OpenCode-Subagent-Sessions
+  verwendet und dokumentiert
+- B04-Hauptcommit `69582cbbd03d8343ee65b90b2539cecf9763fde6` signiert/gepusht;
+  Draft PR #124 (Ziel main, Release Approval pending), kein Merge
+- Bericht: docs/reports/JM-SEO-PRODUCT-PAGES-04.md
+
+2026-12-09 · rel-2026-12-09-2-12-0 — RELEASE-KANDIDAT: 2.11.0 → 2.12.0 (MINOR; #124 MINOR) — Quelle c352d062b408430c876021336d22173e7f426f8f — Freigabe/Ausführung offen
+- Owner-Freigabe für die Vorbereitung von **2.12.0 — Public Product Pages &
+  SEO** (MINOR) auf Basis 2.11.0 `bf2da3e6`; PR #124; keine Main-Merge-,
+  Deployment-, Tag- oder Live-IndexNow-Freigabe
+- Release-Artefakte: `package.json`/beide Lockfile-Felder 2.12.0,
+  Changelog-Eintrag `#124`, `release-notes/2.12.0.md`, Ledger-Eintrag
+  `rel-2026-12-09-2-12-0`, Release-Candidate-Report, Report-Index und
+  Auditlog
+- Roadmap konsistent verschoben: 2.13.0 Sequential Application Workflow,
+  2.14.0 Career Dashboard, 2.15.0 Personal Career Knowledge; Dokumente und
+  MOCEF-UI-Texte ausgerichtet
+- Produktumfang unverändert: fünf öffentliche Produktseiten, neun
+  Sitemap-/Allowlist-URLs, erweiterter Validator, unveränderte
+  Datenschutz-/Anwendungsgrenzen; keine neue Produktimplementierung
+- Release-Gates: finale Regression 2836 PASS / 5 skipped, Build PASS,
+  `release:verify` 5/5 PASS, Report-Index PASS; finaler Release-HEAD-CI
+  (CodeQL, Vercel-Preview, Required Checks) wird im PR #124 nachgetragen
+- IndexNow: `INDEXNOW_ENABLED=true` unverändert; erwarteter automatischer
+  Umfang Startseite + fünf Produktseiten; drei unveränderte Rechtsseiten
+  ausgeschlossen; keine Live-Übermittlung
+- Alle 18 bisherigen PR-Commits GitHub-verified; neue Release-Commits werden
+  signiert und geprüft
+- Managed Controller nicht vorhanden; native OpenCode-Subagent-Sessions
+  verwendet; keine Managed-Ausführung behauptet
+- Bericht: docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md

@@ -1,10 +1,16 @@
-2026-12-09 — Career Intelligence B–F integrated MINOR (2.12.0 PROVISIONAL, Integration PR #123)
+2026-12-09 — Version 2.12.0 (Public Product Pages & SEO MINOR, PR #124) — RELEASE CANDIDATE
+
+- feat: fünf öffentliche Produktseiten (`/ki-jobsuche`, `/job-matching`, `/bewerbungsverwaltung`, `/lebenslauf-analyse`, `/ats-analyse`) mit konsolidierter Terminologie, fiktivem Matching-Beispiel und gemeinsamer responsiver Navigation.
+- feat: Sitemap, IndexNow-Allowlist/Mapping und Production-Validator auf neun öffentliche URLs erweitert; private App-Routen bleiben `noindex`.
+- feat: sichtbarer mobiler Navigations-Scrollbalken, aktiver Punkt sichtbar und sichere Anker-/Fokusparameter.
+- Änderungen sind als MINOR-Kandidat vorbereitet; Main-Merge, Deployment und Tag bleiben separate, noch nicht freigegebene Schritte.
+
+### Career Intelligence B–F (provisional, PR #123)
 
 - D: stable CareerContextV1 knowledge/provenance contract.
 - E: versioned mays.career-context Markdown exchange with untrusted import and explicit confirmation.
 - F: versioned mays.research contract with research-draft isolation and evidence normalization.
-- B: scoped dashboard intelligence.
-- C: deadline and calendar intelligence.
+- B: scoped dashboard intelligence; C: deadline/calendar intelligence.
 - Provisional only; no final release, merge, tag or production deployment. Deferred findings remain documented.
 
 2026-12-07 — Version 2.11.0 (Multi-Engine SEO MINOR, PR #116) — RELEASE CANDIDATE
