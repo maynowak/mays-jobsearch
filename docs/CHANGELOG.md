@@ -1,4 +1,4 @@
-## Unreleased — SEO metadata quality (PATCH candidate)
+## Unreleased — SEO metadata quality (PATCH candidate, Draft PR #133)
 
 - fix: shorten the landing meta description from 172 to 149 characters and synchronize Meta, OpenGraph and Twitter descriptions; no other public-page copy changed.
 - Version 2.12.3 remains a proposal only; no version is applied in this branch.

@@ -239,7 +239,10 @@ Externe Bing-Live-Abnahme: **PENDING**, erst nach Production-Deployment.
 ## HEAD / REMOTE_HEAD / DRAFT_PR / CI
 
 - Branch: `fix/jm-seo-metadata-quality-01`.
-- HEAD/Remote-HEAD und Draft-PR werden nach signiertem Commit/Push dokumentiert.
+- Draft PR: [#133](https://github.com/maynowak/mays-jobsearch/pull/133).
+- Erster signierter Commit: `0ceb8f8a89051fb30768e06270b56521333ca22f`.
+- Finaler HEAD/Remote-HEAD und CI-Werte werden nach dem Index-Folgecommit in
+  der Abschlussmeldung dokumentiert.
 - PR-CodeQL/Release Classification/Vercel-Previews werden danach geprüft.
 - Kein Main-Merge/Deployment/Tag/Release.
 

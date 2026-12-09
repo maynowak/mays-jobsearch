@@ -9701,4 +9701,5 @@ Ergebnis:
   acht Seiten NO CHANGE. Kein Encoding-/Double-Escape-Befund.
 - Tests 98/98; Build PASS; IndexNow-Dry-Run 1 URL (`/`), 0 POSTs; keine
   Live-Übermittlung; Version 2.12.3 nur Vorschlag.
+- Draft PR #133; erster signierter Commit `0ceb8f8a…`; kein Merge
 - Bericht: docs/reports/JM-SEO-METADATA-QUALITY-01.md
