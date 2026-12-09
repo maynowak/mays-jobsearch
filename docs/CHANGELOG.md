@@ -1,3 +1,8 @@
+## Unreleased — Public favicon consistency (PATCH candidate)
+
+- fix: serve a valid root `favicon.ico` plus the existing briefcase SVG and add consistent root-relative icon references to all nine public pages and app entry.
+- Version 2.12.2 remains a proposal only; no version is applied in this branch.
+
 2026-12-09 — Version 2.12.1 (IndexNow Predecessor Hardening PATCH, PR #127) — RELEASE CANDIDATE
 
 - fix: paginated, deployment-id-specific previous matcher Production detection; missing/ambiguous predecessor, API/pagination failures, missing commits and temporally invalid predecessors now fail closed instead of triggering an all-public submission.
