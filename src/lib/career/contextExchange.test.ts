@@ -375,3 +375,41 @@ describe("H0-P preview and locator privacy", () => {
     expect(() => exportCareerContextMarkdown(unsafeLocator, { includeLocator: true })).toThrow(CareerContextExchangeError);
   });
 });
+
+describe("H0-P locator and malformed reference hardening", () => {
+  it("rejects non-http and whitespace-prefixed credential locators", () => {
+    for (const locator of ["ftp://user:pass@example.test/x", "  https://user:pass@example.test/x"]) {
+      const value = context();
+      value.sources[0] = { ...value.sources[0], locator };
+      expect(() => exportCareerContextMarkdown(value, { includeLocator: true })).toThrow(CareerContextExchangeError);
+    }
+  });
+
+  it("removes structural-preview locators and handles null references", () => {
+    const incoming = context();
+    incoming.sources[0] = { ...incoming.sources[0], locator: "https://user:pass@example.test/x?token=secret" };
+    incoming.facts = null as unknown as typeof incoming.facts;
+    const preview = previewCareerContextImport(context(), incoming);
+    expect(JSON.stringify(preview)).not.toContain("user:pass");
+    expect(JSON.stringify(preview)).not.toContain("token=secret");
+
+    const nullRef = context();
+    nullRef.researchReferences = [null as unknown as typeof nullRef.researchReferences[number]];
+    const nullPreview = previewCareerContextImport(context(), nullRef);
+    expect(nullPreview.errors.some((issue) => issue.code === "structure")).toBe(true);
+  });
+
+  it("does not include secrets in apply rejection issues", () => {
+    const incoming = context();
+    incoming.researchReferences[0] = { ...incoming.researchReferences[0], url: "https://user:pass@example.test/paper?token=secret" };
+    const preview = previewCareerContextImport(context(), incoming);
+    try {
+      applyCareerContextImport(context(), preview, true);
+      throw new Error("expected rejection");
+    } catch (error) {
+      expect(error).toBeInstanceOf(CareerContextExchangeError);
+      expect(JSON.stringify((error as CareerContextExchangeError).issues)).not.toContain("user:pass");
+      expect(JSON.stringify((error as CareerContextExchangeError).issues)).not.toContain("token=secret");
+    }
+  });
+});

@@ -4,14 +4,14 @@
 - **Base Main:** `49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f`
 - **Integration Base:** `b74f97945e143d538a9edd0fc4383705dababf9e` (PR #123)
 - **Scope:** H0-R8, H0-R12, H0-R14, R7-11; no global UI/navigation, no H1-B implementation
-- **Tests:** `analytics.test.ts`, `research.test.ts`, `contextExchange.test.ts`, `CareerContextExchange.test.tsx` — **76/76 PASS**
+- **Tests:** `analytics.test.ts`, `research.test.ts`, `contextExchange.test.ts`, `CareerContextExchange.test.tsx` — **79/79 PASS**
 - **Build/TypeScript:** **PASS**
 
 ## Security Closures
 
 - H0-R8: rejected credential URLs are removed from returned preview objects; serialized previews carry no secret; apply still rejects invalid references.
-- H0-R12: `includeLocator:true` uses the shared URL sanitizer; unsafe URL locators are rejected, sensitive params/fragments stripped.
-- H0-R14: apply-rejection tests assert no secret appears in errors/preview serialization.
+- H0-R12: `includeLocator:true` uses the shared URL sanitizer; non-http/whitespace/credential URL locators rejected; sensitive params/fragments stripped.
+- H0-R14: apply-rejection tests assert no secret appears in errors/preview serialization, including structural/null paths.
 - R7-11: explicit sanitizer idempotence test.
 
 ## Acceptance Matrix
@@ -29,7 +29,7 @@
 
 ## Execution Log
 
-- 2026-12-09: focused analytics/research/contextExchange/component → 76/76 PASS.
+- 2026-12-09: focused analytics/research/contextExchange/component → 79/79 PASS.
 - 2026-12-09: `npm run build` → PASS.
 - No external URL calls; synthetic fixtures only.
 

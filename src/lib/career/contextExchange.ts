@@ -214,6 +214,8 @@ function sanitizeResearchReferences(
 ): { references: CareerContextV1["researchReferences"]; errors: CareerContextExchangeIssue[] } {
   const errors: CareerContextExchangeIssue[] = [];
   const sanitized = references.map((reference) => {
+    const raw = reference as unknown;
+    if (!isRecord(raw)) return reference;
     if (reference.url === undefined) return reference;
     const safe = sanitizeResearchUrl(reference.url);
     if (safe === null) {
@@ -241,8 +243,8 @@ export function exportCareerContextMarkdown(
     const next = { ...source };
     if (!options.includeLocator) {
       delete next.locator;
-    } else if (next.locator && /^https?:\/\//i.test(next.locator)) {
-      const safeLocator = sanitizeResearchUrl(next.locator);
+    } else if (next.locator && (next.locator.includes("://") || /^https?:/i.test(next.locator.trim()))) {
+      const safeLocator = sanitizeResearchUrl(next.locator.trim());
       if (safeLocator === null) {
         locatorErrors.push({ code: "locator", message: `source ${source.id} has an unsafe locator URL.` });
       } else {
@@ -371,11 +373,20 @@ export function previewCareerContextImport(
   assertValid(base);
   const structural = shapeIssues(incoming);
   if (structural.length > 0) {
-    const incomingRefs = Array.isArray(incoming.researchReferences)
-      ? sanitizeResearchReferences(incoming.researchReferences)
-      : { references: incoming.researchReferences, errors: [] };
+    const safeIncoming = clone(incoming);
+    delete safeIncoming.extensions;
+    if (Array.isArray(safeIncoming.sources)) {
+      safeIncoming.sources = safeIncoming.sources.map((source) => {
+        const next = { ...source };
+        delete next.locator;
+        return next;
+      });
+    }
+    const incomingRefs = Array.isArray(safeIncoming.researchReferences)
+      ? sanitizeResearchReferences(safeIncoming.researchReferences)
+      : { references: safeIncoming.researchReferences, errors: [] };
     return {
-      incoming: { ...incoming, researchReferences: incomingRefs.references },
+      incoming: { ...safeIncoming, researchReferences: incomingRefs.references },
       errors: [...structural, ...incomingRefs.errors],
       warnings: [],
       additions: {

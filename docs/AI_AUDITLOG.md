@@ -1,6 +1,6 @@
 2026-12-09 · JM-CAREER-INTELLIGENCE-02-H0P — PREVIEW & LOCATOR PRIVACY CANDIDATE
 - Scope: H0-R8 preview secret removal, H0-R12 locator sanitizer, H0-R14 secret assertions, R7-11 idempotence.
-- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md; 76/76 tests; build PASS; no external URL calls; synthetic fixtures only.
+- Evidence: docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md; 79/79 tests; build PASS; no external URL calls; synthetic fixtures only.
 - Limits: H1-B not implemented; preview UI remains gated by H0-R8 closure evidence; no PASS/GREEN claim.
 
 - H0 integration review: FINDINGS, no blocker; H0-R8 preview-security gate remains H7; H1 IA may proceed only after CI, preview integration blocked.
