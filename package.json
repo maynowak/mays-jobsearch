@@ -16,6 +16,7 @@
     "release:metadata": "node scripts/release-management/check-build-metadata.mjs",
     "release:readiness": "node scripts/release-management/check-release-readiness.mjs",
     "release:prepare": "node scripts/release-management/prepare-release.mjs",
+    "release:reconcile": "node scripts/release-management/reconcile-release-lifecycle.mjs",
     "release:verify": "node scripts/release-management/verify-release.mjs",
     "test:e2e:demo": "node tests/e2e/jm-demo-e2e-test.mjs",
     "test:e2e:guest-cv": "node tests/e2e/guest-cv-workflow.mjs",

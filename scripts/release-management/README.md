@@ -33,6 +33,13 @@ node scripts/release-management/check-build-metadata.mjs [--version X.Y.Z]
 # Release preparation (read-only dry run; --write is fixture-only)
 node scripts/release-management/prepare-release.mjs --release <id> --pr <N>:<IMPACT> [--pr ...]
 
+# Post-merge ledger/lifecycle reconciliation (CHECK is read-only; PLAN writes only --out)
+node scripts/release-management/reconcile-release-lifecycle.mjs check --root . --evidence evidence.json
+node scripts/release-management/reconcile-release-lifecycle.mjs plan --root . --evidence evidence.json --out plan.json
+
+# APPLY is documentation-only and requires explicit owner approval + plan hash + expected HEAD
+node scripts/release-management/reconcile-release-lifecycle.mjs apply --root . --plan plan.json --plan-hash <sha> --expected-head <sha> --owner-approved
+
 # Unified read-only verification (spawns the validators above)
 node scripts/release-management/verify-release.mjs
 

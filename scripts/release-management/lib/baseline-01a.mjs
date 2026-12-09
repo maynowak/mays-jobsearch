@@ -113,6 +113,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-MOCEF-UX-HOTFIX-01 (MOCEF checkbox runtime regression); registered at creation.",
   "docs/reports/REL-2026-12-07-2-10-1-RELEASE-CANDIDATE.md":
     "Added by REL-2026-12-07-2-10-1 (MOCEF checkbox hotfix PATCH candidate); registered at creation.",
+  "docs/reports/JM-REL-POST-MERGE-LEDGER-RECONCILIATION-01.md":
+    "Added by JM-REL-POST-MERGE-LEDGER-RECONCILIATION-01 (release lifecycle reconciliation); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md":
     "Added by JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 (MOCEF architecture); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":
