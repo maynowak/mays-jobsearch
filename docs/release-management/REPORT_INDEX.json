@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1959,
+    "reportFilesTotal": 1960,
     "topLevelReports": 690,
     "nestedReports": 3,
-    "assets": 1266,
+    "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 339981686
+    "bytes": 339983438
   },
   "reconciliation": {
     "auditlog": {
@@ -620,8 +620,8 @@
   },
   "linkCheck": {
     "files": 817,
-    "links": 458,
-    "localLinks": 325,
+    "links": 459,
+    "localLinks": 326,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -9595,12 +9595,12 @@
     },
     {
       "path": "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md",
-      "bytes": 16885,
-      "contentHash": "45b238ebb175b50c",
+      "bytes": 17092,
+      "contentHash": "9f040c49c53a5292",
       "title": "JM-SEO-INDEXING-CONSOLIDATION-01",
       "category": "docs",
       "classification": "auto",
-      "status": "** `SEO INDEXING CONSOLIDATED — REUSABLE WORK PRESERVED — RECONCILIATION VERIFIED — READY FOR OWNER REVIEW`",
+      "status": "** `SEO INDEXING CONSOLIDATED — REUSABLE WORK PRESERVED — RECONCILIATION VERIFIED — READY FOR OWNER REVIEW — INDEPENDENT",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
       "lastCommit": "f9a4ad2 2026-12-09",
@@ -9616,7 +9616,7 @@
       "auditlogEntries": [
         "2026-12-09 · JM-SEO-INDEXING-CONSOLIDATION-01"
       ],
-      "assetRefCount": 5,
+      "assetRefCount": 6,
       "hasDeployEvidence": false,
       "flags": [
         "self-declared-superseded-or-historical"
@@ -19601,7 +19601,7 @@
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt",
-      "bytes": 877,
+      "bytes": 1583,
       "referenced": true
     },
     {
@@ -19616,12 +19616,17 @@
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/f00-evidence-handoff.json",
-      "bytes": 2083,
+      "bytes": 2200,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/redirects.txt",
+      "bytes": 457,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/release-reconciliation-handoff.json",
-      "bytes": 3434,
+      "bytes": 3699,
       "referenced": true
     },
     {

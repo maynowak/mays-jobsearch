@@ -9,7 +9,9 @@
       "tagObject": "daeafe3260eead5b8293fc5d8a58d06a14a224dd",
       "tagTarget": "bf2da3e696b3b502690b3f229833e25d78217db0",
       "releasedAt": "2026-12-08T10:02:03Z",
-      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.11.0"
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.11.0",
+      "isDraft": false,
+      "isPrerelease": false
     },
     {
       "version": "2.12.0",
@@ -17,7 +19,9 @@
       "tagObject": "e81e3755f69d3f09671c6ebd14ea9cb3ab1395b3",
       "tagTarget": "49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f",
       "releasedAt": "2026-12-09T09:03:52Z",
-      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.0"
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.0",
+      "isDraft": false,
+      "isPrerelease": false
     },
     {
       "version": "2.12.1",
@@ -25,7 +29,9 @@
       "tagObject": "cddcf84a102212795b5a6f3a53d76137404285c9",
       "tagTarget": "1306855a2bcf0ffcdf07f78dd165c152355d3f63",
       "releasedAt": "2026-12-09T12:12:39Z",
-      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.1"
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.1",
+      "isDraft": false,
+      "isPrerelease": false
     },
     {
       "version": "2.12.2",
@@ -33,7 +39,9 @@
       "tagObject": "c1a7d1d588f6c6a3095b0957b90b5f490561cea3",
       "tagTarget": "dcb2c0494ab7b50eb04988e49ddb92199780be64",
       "releasedAt": "2026-12-09T13:32:10Z",
-      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.2"
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.2",
+      "isDraft": false,
+      "isPrerelease": false
     },
     {
       "version": "2.12.3",
@@ -41,7 +49,9 @@
       "tagObject": "5b14ebc60ea2e835400bdd628335a57d5a372fe9",
       "tagTarget": "d520435fea3399c3660c7e6a6cd6128d1509f96d",
       "releasedAt": "2026-12-09T14:34:15Z",
-      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.3"
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.3",
+      "isDraft": false,
+      "isPrerelease": false
     }
   ],
   "mainLedgerObserved": {

@@ -14,7 +14,7 @@
     {
       "item": "Historical root index status",
       "observedAt": "2026-12-09 owner review",
-      "value": "Discover 12.10.2026; last documented crawl attempt 12.10.2026 22:18; crawl allowed; fetch OK; indexing allowed; not indexed because of redirect; target matched reviewed root"
+      "value": "OWNER_REPORTED / NOT INDEPENDENTLY VERIFIED: Discover 12.10.2026; last documented crawl attempt 12.10.2026 22:18; crawl allowed; fetch OK; indexing allowed; Bing displayed “not indexed because of redirect”; redirect target matched reviewed root. Historical cause remains owner-reported."
     },
     {
       "item": "Bing live test",
