@@ -9639,7 +9639,7 @@ Ergebnis:
 - Draft PR #127; erster signierter Commit `a738122f…`; kein Merge
 - Bericht: docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
 
-2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 3c841b8f550ea806d484eaff299b2ff8ff6919ec — Freigabe/Ausführung offen
+2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 4702b26dd0f5f5e6a43eb19f255fa2fb0920354f — Freigabe/Ausführung offen
 - Owner-Freigabe für die Vorbereitung des PATCH-Release **2.12.1 — IndexNow
   Predecessor Hardening** auf Basis 2.12.0 `49e6ecbe`; PR #127; keine
   Merge-/Production-/Tag-/Live-IndexNow-Freigabe

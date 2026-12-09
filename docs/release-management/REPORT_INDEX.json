@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1931,
+    "reportFilesTotal": 1932,
     "topLevelReports": 685,
     "nestedReports": 3,
-    "assets": 1243,
+    "assets": 1244,
     "orphanedAssets": 870,
-    "bytes": 339901283
+    "bytes": 339901599
   },
   "reconciliation": {
     "auditlog": {
@@ -9584,15 +9584,15 @@
     },
     {
       "path": "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
-      "bytes": 13447,
-      "contentHash": "e8a4d7eb45522e45",
+      "bytes": 13657,
+      "contentHash": "06b75dc30472602f",
       "title": "JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01",
       "category": "unclassified",
       "classification": "unclassified",
       "status": "** `IMPLEMENTED / VERIFIED LOCAL — READY FOR OWNER REVIEW`",
       "firstDate": null,
       "era": "auditlog-era",
-      "lastCommit": "3824b3f 2026-12-09",
+      "lastCommit": "4702b26 2026-12-09",
       "prs": [
         127
       ],
@@ -12908,15 +12908,15 @@
     },
     {
       "path": "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
-      "bytes": 4372,
-      "contentHash": "b34a2c031c4d6fe7",
+      "bytes": 4475,
+      "contentHash": "f313353edab6c9ba",
       "title": "REL-2026-12-09-2-12-1 — IndexNow Predecessor Hardening (PATCH)",
       "category": "release",
       "classification": "auto",
       "status": "** `OWNER PATCH PREPARATION APPROVED — RELEASE APPROVAL PENDING`",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "4702b26 2026-12-09",
       "prs": [
         127
       ],
@@ -12924,7 +12924,7 @@
       "auditlogEntries": [
         "2026-12-09 · rel-2026-12-09-2-12-1"
       ],
-      "assetRefCount": 0,
+      "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -19486,6 +19486,11 @@
     {
       "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/old-resolver-result.txt",
       "bytes": 92,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/patch-expected-urls.json",
+      "bytes": 3,
       "referenced": true
     },
     {

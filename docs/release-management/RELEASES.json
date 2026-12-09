@@ -407,7 +407,7 @@
       "baseVersion": "2.12.0",
       "version": "2.12.1",
       "impact": "PATCH",
-      "sourceCommit": "3c841b8f550ea806d484eaff299b2ff8ff6919ec",
+      "sourceCommit": "4702b26dd0f5f5e6a43eb19f255fa2fb0920354f",
       "prs": [
         {
           "pr": 127,
@@ -417,7 +417,7 @@
       "status": "prepared",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 3c841b8f550ea806d484eaff299b2ff8ff6919ec — Freigabe/Ausführung offen"
+        "auditlog": "2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 4702b26dd0f5f5e6a43eb19f255fa2fb0920354f — Freigabe/Ausführung offen"
       },
       "releaseApproval": "pending",
       "tag": null,

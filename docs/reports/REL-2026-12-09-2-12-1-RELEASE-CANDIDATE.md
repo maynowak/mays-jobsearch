@@ -2,7 +2,7 @@
 
 **Status:** `OWNER PATCH PREPARATION APPROVED — RELEASE APPROVAL PENDING`  
 **Version:** 2.12.1 · **Base:** 2.12.0 (`49e6ecbe`) · **Impact:** PATCH  
-**PR:** #127 · **Source:** `3c841b8f550ea806d484eaff299b2ff8ff6919ec`  
+**PR:** #127 · **Source:** `4702b26dd0f5f5e6a43eb19f255fa2fb0920354f`  
 **Branch:** `fix/jm-seo-indexnow-previous-production-01`  
 **Datum:** 2026-12-09
 

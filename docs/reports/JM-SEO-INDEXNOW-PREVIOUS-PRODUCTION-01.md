@@ -320,9 +320,9 @@ B06-/B07-Produktions- und Release-Evidenz wurde wiederverwendet.
 
 - Branch: `fix/jm-seo-indexnow-previous-production-01`.
 - Base: `49e6ecbe`.
-- Erster signierter Commit: `a738122f13d2c111db48dc9fc798ffb85dc58893`.
+- Signierter Release-Commit: `4702b26dd0f5f5e6a43eb19f255fa2fb0920354f`.
 - Draft PR: [#127](https://github.com/maynowak/mays-jobsearch/pull/127).
-- Finaler HEAD, Remote-HEAD und CI-Run-IDs werden nach den zwei
+- Finaler HEAD, Remote-HEAD und CI-Run-IDs werden nach den
   Index-/Dokumentations-Commits in der Abschlussmeldung dokumentiert.
 - Draft-PR wird nicht gemerged.
 
