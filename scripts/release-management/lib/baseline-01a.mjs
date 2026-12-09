@@ -125,6 +125,8 @@ export const ACCOUNTED_REPORTS = Object.freeze({
     "Added by JM-CAREER-INTELLIGENCE-02-G (career analytics and recommendations); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-02-H0.md":
     "Added by JM-CAREER-INTELLIGENCE-02-H0 (evidence policy and contract hardening); registered at creation.",
+  "docs/reports/JM-CAREER-INTELLIGENCE-02-H0P.md":
+    "Added by JM-CAREER-INTELLIGENCE-02-H0P (preview and locator privacy); registered at creation.",
   "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md":
     "Added by JM-CAREER-INTELLIGENCE-ARCHITECTURE-01 (MOCEF architecture); registered at creation.",
   "docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md":

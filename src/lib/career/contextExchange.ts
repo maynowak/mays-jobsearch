@@ -214,15 +214,66 @@ function sanitizeResearchReferences(
 ): { references: CareerContextV1["researchReferences"]; errors: CareerContextExchangeIssue[] } {
   const errors: CareerContextExchangeIssue[] = [];
   const sanitized = references.map((reference) => {
+    const raw = reference as unknown;
+    if (!isRecord(raw)) return reference;
     if (reference.url === undefined) return reference;
     const safe = sanitizeResearchUrl(reference.url);
     if (safe === null) {
       errors.push({ code: "url", message: `reference ${reference.id} has an unsafe or credential-bearing URL.` });
-      return reference;
+      return { ...reference, url: undefined };
     }
     return { ...reference, url: safe };
   });
   return { references: sanitized, errors };
+}
+
+function unsafeTextIssues(value: unknown): CareerContextExchangeIssue[] {
+  const issues: CareerContextExchangeIssue[] = [];
+  const visit = (node: unknown): void => {
+    if (typeof node === "string") {
+      const urls = node.match(/https?:\/\/[^\s<>"']+/gi) ?? [];
+      for (const raw of urls) {
+        const candidate = raw.replace(/[),.;:!?]+$/, "");
+        const safe = sanitizeResearchUrl(candidate);
+        if (safe === null || safe !== candidate || /\/(?:token|secret|password|api[-_]?key|access[-_]?token)\//i.test(candidate)) {
+          issues.push({ code: "url-text", message: "Freitext enthält eine unsichere oder vertrauliche URL." });
+        }
+      }
+      const schemeLess = [
+        /(?:^|\s)([^\s:@]+:[^\s@]+@[^\s]+)/i,
+        /(?:^|\s)(\/\/[^\s]+)/i,
+        /(?:^|\s)((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\/[^\s]*(?:token|api[-_]?key|access[-_]?token)=[^\s]+)/i,
+      ];
+      if (schemeLess.some((pattern) => pattern.test(node))) {
+        issues.push({ code: "url-text", message: "Freitext enthält eine unsichere scheme-less Referenz." });
+      }
+      return;
+    }
+    if (Array.isArray(node)) {
+      for (const entry of node) visit(entry);
+      return;
+    }
+    if (isRecord(node)) {
+      for (const entry of Object.values(node)) visit(entry);
+    }
+  };
+  visit(value);
+  return [...new Map(issues.map((issue) => [issue.message, issue])).values()];
+}
+
+function withoutStructuredUrls(context: CareerContextV1): CareerContextV1 {
+  const copy = clone(context);
+  copy.sources = copy.sources.map((source) => {
+    const next = { ...source };
+    delete next.locator;
+    return next;
+  });
+  copy.researchReferences = copy.researchReferences.map((reference) => {
+    const next = { ...reference };
+    delete next.url;
+    return next;
+  });
+  return copy;
 }
 
 export function exportCareerContextMarkdown(
@@ -230,17 +281,44 @@ export function exportCareerContextMarkdown(
   options: CareerContextExportOptions = {},
 ): string {
   assertValid(context);
+  const textIssues = unsafeTextIssues(withoutStructuredUrls(context));
+  if (textIssues.length > 0) {
+    throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Freitext-URLs.", textIssues);
+  }
   const safe = clone(context);
   const sanitizedReferences = sanitizeResearchReferences(safe.researchReferences);
   if (sanitizedReferences.errors.length > 0) {
     throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Referenz-URLs.", sanitizedReferences.errors);
   }
   safe.researchReferences = sanitizedReferences.references;
+  const locatorErrors: CareerContextExchangeIssue[] = [];
   safe.sources = safe.sources.map((source) => {
     const next = { ...source };
-    if (!options.includeLocator) delete next.locator;
+    if (!options.includeLocator) {
+      delete next.locator;
+    } else if (next.locator !== undefined) {
+      if (typeof next.locator !== "string") {
+        locatorErrors.push({ code: "locator", message: `source ${source.id} has a non-string locator.` });
+      } else {
+        const trimmed = next.locator.trim();
+        const looksLikeUrl = /[@?#=/:]/.test(trimmed) || trimmed.includes("://");
+        if (looksLikeUrl) {
+          const safeLocator = /^https?:\/\//i.test(trimmed) ? sanitizeResearchUrl(trimmed) : null;
+          if (safeLocator === null) {
+            locatorErrors.push({ code: "locator", message: `source ${source.id} has an unsafe locator URL.` });
+          } else {
+            next.locator = safeLocator;
+          }
+        } else {
+          next.locator = trimmed;
+        }
+      }
+    }
     return next;
   });
+  if (locatorErrors.length > 0) {
+    throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Locator-URLs.", locatorErrors);
+  }
   // Extensions are intentionally not exported: they are opaque consumer data and
   // may contain local identifiers that are not part of the portable exchange.
   delete safe.extensions;
@@ -351,32 +429,61 @@ function additions(base: CareerContextV1, incoming: CareerContextV1): Record<str
   return result;
 }
 
+function safeRejectedInput(base: CareerContextV1): CareerContextV1 {
+  return {
+    format: CAREER_CONTEXT_FORMAT,
+    schemaVersion: CAREER_CONTEXT_SCHEMA_VERSION,
+    kind: "context-draft",
+    documentId: "rejected-import",
+    language: "de",
+    asOf: base.asOf,
+    sources: [],
+    facts: [],
+    derivedMetrics: [],
+    researchReferences: [],
+    researchFindings: [],
+    recommendations: [],
+    openQuestions: [],
+    reviewStatus: "pending_user_review",
+  };
+}
+
+function structuralPreview(
+  base: CareerContextV1,
+  errors: CareerContextExchangeIssue[],
+): CareerContextImportPreview {
+  return {
+    incoming: safeRejectedInput(base),
+    errors,
+    warnings: [],
+    additions: {
+      sources: 0,
+      facts: 0,
+      derivedMetrics: 0,
+      researchReferences: 0,
+      researchFindings: 0,
+      recommendations: 0,
+    },
+    conflicts: [],
+    duplicateIds: [],
+    sourceErrors: [],
+    synthetic: false,
+    requiresConfirmation: true,
+  };
+}
+
 export function previewCareerContextImport(
   base: CareerContextV1,
   incoming: CareerContextV1,
 ): CareerContextImportPreview {
   assertValid(base);
-  const structural = shapeIssues(incoming);
-  if (structural.length > 0) {
-    return {
-      incoming,
-      errors: structural,
-      warnings: [],
-      additions: {
-        sources: 0,
-        facts: 0,
-        derivedMetrics: 0,
-        researchReferences: 0,
-        researchFindings: 0,
-        recommendations: 0,
-      },
-      conflicts: [],
-      duplicateIds: [],
-      sourceErrors: [],
-      synthetic: false,
-      requiresConfirmation: true,
-    };
+  if (!isRecord(incoming)) {
+    return structuralPreview(base, [{ code: "envelope", message: "Der Preview-Input muss ein Objekt sein." }]);
   }
+  const structural = shapeIssues(incoming);
+  if (structural.length > 0) return structuralPreview(base, structural);
+  const textIssues = unsafeTextIssues(withoutStructuredUrls(incoming));
+  if (textIssues.length > 0) return structuralPreview(base, textIssues);
   const normalized = clone(incoming);
   delete normalized.extensions;
   normalized.sources = normalized.sources.map((source) => {

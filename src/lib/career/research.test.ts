@@ -7,6 +7,7 @@ import {
   parseResearchContractMarkdown,
   toCareerResearchFields,
   validateResearchContract,
+  sanitizeResearchUrl,
   type ResearchContractV1,
 } from "./research";
 import { createCareerContext, validateCareerContext } from "./knowledge";
@@ -291,5 +292,13 @@ describe("F12 untrusted import", () => {
     const parsed = parseResearchContractJson(example);
     expect(parsed.references[0].synthetic).toBe(true);
     expect(parsed.reviewStatus).toBe("pending_user_review");
+  });
+});
+
+describe("R7-11 sanitizer idempotence", () => {
+  it("returns the same sanitized URL on repeated calls", () => {
+    const once = sanitizeResearchUrl("https://example.test/paper?token=secret&id=42#frag");
+    expect(once).toBe("https://example.test/paper?id=42");
+    expect(sanitizeResearchUrl(once ?? "")).toBe(once);
   });
 });
