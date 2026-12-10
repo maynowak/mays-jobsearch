@@ -42,3 +42,6 @@ No changes performed.
 - Check `docs/reports/` evidence and the matching `docs/AI_AUDITLOG.md` entry for every gate.
 - Verify ATS save fixes normalize/validate both session and RIS paths, preserve casing variants, capacity and consent, and do not bypass auth or change RIS internals.
 - Confirm no accidental UX-08A, login-hydration or unrelated workspace changes; no secrets, new dependencies or unapproved Main merges.
+
+## Report obligation
+- Return a structured report as text following `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`; you do not write files — the Commander persists the returned report.

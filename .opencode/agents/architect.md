@@ -49,3 +49,6 @@ Architektur-Review und Design-Entscheidungen für Mays-Jobsearch.
 - ATS create/update must normalize name, exact-duplicate skills and target roles before validation in both session and RIS paths; casing variants remain distinct.
 - Versioned analysis APIs remain default-off; preserve one shared parser/ATS/matching engine and the RIS boundary.
 - Keep release evidence in `docs/reports/` and record each gate in `docs/AI_AUDITLOG.md`.
+
+## Report obligation
+- Return a structured report as text following `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`; you do not write files — the Commander persists the returned report.

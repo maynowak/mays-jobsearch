@@ -47,3 +47,6 @@ Orchestrator for Mays-Jobsearch repository. No AWS, no Mays-RIS, no Mays-Orders-
 - ATS save regression hotfix is prepared on `fix/jm-ats-profile-save-02` (normalized session create/update + reliable tests); it is not merged without explicit approval.
 - Main releases only through reviewed PR after explicit user approval. Automatic Vercel Git deployment applies; never run manual `vercel --prod` without approval and Build-SHA verification.
 - Preserve UX-08A, login-hydration work and all prior reports; update `docs/reports/` and `docs/AI_AUDITLOG.md` at each implementation/release gate.
+
+## Report obligation
+- Return a structured report following `docs/templates/EXECUTION_LOG_TEMPLATE.md`, persist subagent reports returned as text per `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`, and consolidate `docs/AI_AUDITLOG.md` (and `docs/AI_AUDITINDEX.md` if present); subagents must not edit them concurrently.

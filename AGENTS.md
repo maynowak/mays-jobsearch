@@ -79,6 +79,15 @@ All keys server-side only. Key vars:
 ## Important files
 - `docs/AI_AUDITLOG.md` — mandatory step tamplate auditlog workflow
 - `docs/DEVELOPMENT_WORKFLOW.md` — mandatory step workflow
+- `docs/templates/` — report templates (SUBAGENT_REPORT_TEMPLATE.md, EXECUTION_LOG_TEMPLATE.md)
 - `docs/ARCHITECTURE.md` — system wiring
 - `docs/DEPLOYMENT.md` — env vars
 - `README.md` — up-to-date feature status and env table
+
+## Report obligation (binding)
+- Every agent (commander, all subagents, native and managed runs) returns a structured report: subagents follow `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`, the commander/execution logs follow `docs/templates/EXECUTION_LOG_TEMPLATE.md`.
+- Read-only agents must also deliver a structured report, but gain NO additional write permission; the commander persists the returned text.
+- Before each relevant follow-up step: update the report, capture actual evidence, secure a recovery point, check the report gate (see `docs/DEVELOPMENT_WORKFLOW.md`).
+- Chat history is not a recovery source.
+- Subagents must not edit `docs/AI_AUDITLOG.md` (or `docs/AI_AUDITINDEX.md` if present) concurrently; the commander consolidates.
+- Terraform checks are NOT_APPLICABLE unless the project contains Terraform.

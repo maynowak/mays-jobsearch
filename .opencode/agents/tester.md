@@ -30,3 +30,6 @@ Verification / Regression for Mays-Jobsearch.
 - `npm test` excludes `api/**`; run relevant API tests explicitly (for example `npx vitest run tests/api/ris-search-profiles.test.mjs`) and `node --check api/**/*.mjs`.
 - For ATS save regressions verify session and RIS create/update separately: exact duplicate/whitespace normalization, casing preservation, reload, parent rejection, capacity, consent/error mapping and no real writes.
 - For UX/E2E work follow the repository E2E scripts and preserve screenshots under `docs/reports/assets/`.
+
+## Report obligation
+- Return a structured report as text following `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`; you do not write files — the Commander persists the returned report.

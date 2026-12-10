@@ -41,3 +41,6 @@ Edit allowed within project scope. Shell only within normal project scope. No au
 - ATS profile saves must normalize name, exact-duplicate skills and target roles before validation on session create/update as well as the RIS path; preserve casing variants and existing capacity/consent gates.
 - Do not change UX-08A, login-hydration or prior feature scope while fixing ATS regressions. Add focused tests that reproduce the actual failing path.
 - Keep analysis APIs default-off and never bypass RIS auth/consent or the BFF boundary.
+
+## Report obligation
+- Return a structured report following `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`; update the report with actual evidence before each relevant follow-up step.

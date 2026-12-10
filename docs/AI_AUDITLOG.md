@@ -9719,3 +9719,37 @@ Ergebnis:
 - Keine Versionsänderung über 2.12.3 hinaus, kein Merge/Tag/Release, keine
   zusätzliche Abrechnung
 - Bericht: docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md
+
+2026-12-10 · JM-AUDIT-GOVERNANCE-QUALITY-GATE-01 — BINDENDE REPORT-PFLICHT UND REPORT-GATE
+- Typ: Governance/Dokumentation (Markdown-only); Branch
+  `feature/agent-jm-audit-governance-quality-gate-01` ab `main` `d520435f`; Scope:
+  `AGENTS.md`, `docs/DEVELOPMENT_WORKFLOW.md`, `docs/templates/`, `docs/reports/`,
+  je eine Body-Zeile in den sieben Agent-Definitionen. Kein Produktcode.
+- Ergänzt: bindende Report-Pflicht in `AGENTS.md` (Abschnitt + 6 Bullets) und neuer
+  `## 5. Report gate` mit Schritten a–d in `docs/DEVELOPMENT_WORKFLOW.md`.
+- Neu: `docs/templates/SUBAGENT_REPORT_TEMPLATE.md` (155 Zeilen, Rückgabe als Text,
+  Read-only-Agents erhalten keine Schreibrechte) und
+  `docs/templates/EXECUTION_LOG_TEMPLATE.md` (153 Zeilen, 16 Pflicht-Auditpunkte).
+- Agent-Definitionen unverändert: keine Frontmatter-, Permission- oder Modell-Änderung,
+  nur zusätzliche Body-Zeilen (je +3 Zeilen).
+- Korrigiert: `docs/AI_AUDITINDEX.md`-Verweise in `AGENTS.md:92` und
+  `.opencode/agents/commander.md:52` auf „(falls vorhanden)“ umgestellt; keine neue
+  Governance-Datei angelegt. `docs/templates/` in „Important files“ indexiert;
+  Trailing-Newline in `docs/DEVELOPMENT_WORKFLOW.md` ergänzt.
+- Gates tatsächlich gelaufen: `git diff --check` (0), `git status --porcelain` (0),
+  Pfad-Existenzprüfung der 4 referenzierten Pfade (alle vorhanden), Terraform-Scan
+  (0 Dateien, NOT_APPLICABLE). `npm run build` und `npm test` = NOT_RUN, da reine
+  Dokumentationsänderung ohne Datei unter `src/` oder `api/`.
+- Evidenz: `docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md`
+  (16 Auditpunkte, Klassifikation YELLOW); Run-Provenance: managed Run
+  `run-jm-audit-governance-quality-gate-01-D-1796845394891`, nur `implement`
+  (glm-5.3-flash) ausgeführt, `test-author`/`test-run`/`review` nie gestartet,
+  `second-review` mit `condition: "never"`; Vorgänger-Run C BLOCKED; unabhängiges
+  Review `ses_da0bbf77cffeLM5Wj2WOSZnsAi` = FINALIZABLE-WITH-FIXES.
+- Offene Punkte (vorbestehend, nicht in diesem Gate gelöst): Widerspruch
+  „direkt auf `main`“ (`AGENTS.md`) vs. „jede Feature-Arbeit auf eigenem Branch“
+  (`DEVELOPMENT_WORKFLOW.md`); Widerspruch Branch-Löschverbot (`AGENTS.md`) vs.
+  `git branch -d`/`git push origin --delete` in §15. Zusätzlich zu korrigieren:
+  frühere Zählangaben (+22/+19/„305 Zeilen“) sind falsch, korrekt +20 bzw. je +3.
+- Kein Merge, kein Push, kein Deployment, keine RIS-/AWS-/Cognito-Berührung, keine
+  zusätzliche Abrechnung (`ALLOW_EXTRA_BILLING=false`); genau ein lokaler Commit.

@@ -49,3 +49,6 @@ Edit deny. Read-only. Respect AGENTS.md and AI_AUDITLOG.md.
 - Main `c1cb1f8` is the current released baseline. Check `docs/reports/` and recent `docs/AI_AUDITLOG.md` before tracing parser/API, ATS profile or workspace paths.
 - ATS save root-cause work should distinguish session repository persistence from the RIS/BFF client; reuse the existing normalization and test fixtures.
 - Treat RIS as external: use only the documented BFF contracts and local tests/fixtures; never inspect RIS internals.
+
+## Report obligation
+- Return a structured report as text following `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`; you do not write files — the Commander persists the returned report.

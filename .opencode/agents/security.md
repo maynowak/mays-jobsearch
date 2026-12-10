@@ -49,3 +49,6 @@ Sicherheitsprüfung für Mays-Jobsearch.
 - `/api/analysis/v1/*` remains default-off; service HMAC and signed analysis consent are required before activation.
 - Never inspect RIS internals or expose `RIS_PARTNER_CREDENTIAL`; ATS writes only through the existing BFF/RIS consent gates.
 - Missing consent, invalid parent, validation and capacity errors must fail closed with actionable, non-sensitive messages.
+
+## Report obligation
+- Return a structured report as text following `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`; you do not write files — the Commander persists the returned report.
