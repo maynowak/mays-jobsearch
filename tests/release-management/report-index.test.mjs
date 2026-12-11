@@ -11,7 +11,8 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   buildIndex, stableStringify, validateIndexObject, parseAuditlog,
-  classifyByRules, INDEX_JSON, INDEX_MD,
+  classifyByRules, classifyShaTokens, parseCatFileBatch,
+  INDEX_JSON, INDEX_MD,
 } from "../../scripts/release-management/lib/index-core.mjs";
 
 const BUILD_CLI = join(process.cwd(), "scripts/release-management/build-report-index.mjs");
@@ -290,6 +291,52 @@ describe("fail-closed behavior", () => {
     const r = spawnSync(process.execPath, [BUILD_CLI, "--root", root, "--baseline", join(root, "_missing.json")], { encoding: "utf8" });
     expect(r.status).toBe(2);
     expect(r.stderr).toContain("malformed");
+  });
+});
+
+describe("SHA token determinism (JM-REL-REPORT-INDEX-DETERMINISM-01)", () => {
+  const RIS_CONTEXT = [
+    "2026-11-08 · JM-RIS-FIXTURE-01 — FIXTURE",
+    "- branch `feature/jm-ris-vercel-test-env-05-integration @ e5716f1`; public evidence.",
+  ].join("\n");
+
+  function makeGitFixture() {
+    const root = makeFixture({ audit: RIS_CONTEXT });
+    spawnSync("git", ["init", "-q"], { cwd: root });
+    spawnSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--allow-empty", "-q", "-m", "fixture"], { cwd: root });
+    return root;
+  }
+
+  it("treats missing and ambiguous cat-file lines as unresolved evidence", () => {
+    const commitLine = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa commit";
+    expect(parseCatFileBatch(["aaaaaaaa"], commitLine).get("aaaaaaaa")).toBe("commit");
+    expect(parseCatFileBatch(["1111111"], "1111111 missing").get("1111111")).toBeNull();
+    expect(parseCatFileBatch(["2222222"], "2222222 ambiguous").get("2222222")).toBeNull();
+  });
+
+  it("keeps the historical cross-repo class independent of ref/object reachability", () => {
+    const reachable = classifyShaTokens(RIS_CONTEXT, process.cwd());
+    const isolated = classifyShaTokens(RIS_CONTEXT, makeGitFixture());
+    expect(reachable.crossRepoRis.map((x) => x.token)).toContain("e5716f1");
+    expect(isolated.crossRepoRis.map((x) => x.token)).toContain("e5716f1");
+    expect(stableStringify(reachable.crossRepoRis)).toBe(stableStringify(isolated.crossRepoRis));
+    expect(reachable.unresolved).toEqual([]);
+    expect(isolated.unresolved).toEqual([]);
+  });
+
+  it("still reports a new unknown SHA token as unresolved", () => {
+    const unknown = "1234567890abcdef1234567890abcdef12345678";
+    const text = `2026-12-01 · FIXTURE-01 — UNKNOWN\n- Commit \`${unknown}\` is not in any context class.`;
+    const result = classifyShaTokens(text, makeGitFixture());
+    expect(result.unresolved.map((x) => x.token)).toContain(unknown);
+    expect(result.crossRepoRis.map((x) => x.token)).not.toContain(unknown);
+  });
+
+  it("still classifies a new cross-repository SHA as crossRepoRis", () => {
+    const ris = "abcdef1234567890abcdef1234567890abcdef12";
+    const text = `2026-12-01 · FIXTURE-02 — CROSS REPO\n- RIS commit \`${ris}\` reviewed read-only.`;
+    const result = classifyShaTokens(text, makeGitFixture());
+    expect(result.crossRepoRis.map((x) => x.token)).toContain(ris);
   });
 });
 
