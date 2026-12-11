@@ -14,6 +14,9 @@
 | --- | --- |
 | Task ID | `<TASK-ID>` |
 | Subtask ID | `<SUBTASK-ID>` or `NOT_APPLICABLE — <reason>` |
+| Work branch | `<branch this report belongs to; never the integration branch unless nothing was branched>` |
+| Worktree | `<absolute worktree path, or the canonical checkout>` |
+| Base commit | `<full SHA the work started from>` |
 | Agent role | `<agent role, e.g. backend-developer>` |
 | Actual model | `<provider/model-id>` or `MODEL_UNVERIFIED` |
 | Session / run ID | `<ses_...>` or `<run-id>` or `NOT_PRESENT` or `UNKNOWN` |
@@ -24,6 +27,8 @@
 
 Notes on the metadata:
 
+- **Work branch / Worktree** name where this report was produced. A task report lives on its own
+  task branch; only the integration branch maintains `AI_AUDITLOG.md` and `AI_AUDITINDEX.md`.
 - **Actual model** is the model that actually ran, not the model implied by the agent role. If it cannot
   be verified, write `MODEL_UNVERIFIED`.
 - **Execution mode** is exactly one value. `NATIVE_UNMANAGED` = native session without controller
@@ -142,6 +147,15 @@ performed; those require explicit owner approval and are recorded as pending act
 ### 16. current resume point
 
 `<exact next step and checkpoint reference from the metadata, or "NONE — task complete">`
+
+## Ablage und Index (verbindlich)
+
+- Ablage: `docs/reports/<NO.>-<SUBWORKING>-<TASK-ID>-EXECUTION_LOG.md`
+- Nach dem Ausfüllen **eine Zeile** in `AI_AUDITINDEX.md` ergänzen:
+  `| <TASK-ID> | <Report-Pfad> | <DONE|PARTIAL|BLOCKED|PLAN|READ_ONLY> |`
+- Der Index ist die Übersicht, nicht der Inhalt. Report und Index ersetzen einander nicht.
+- `AI_AUDITLOG.md` führt die Vorgänge chronologisch und enthält **keine** Vorlage.
+- `npm run audit:check` prüft beide Richtungen: keine toten Links, kein unindizierter Report.
 
 ## Template invariants
 

@@ -7,50 +7,17 @@ liegt zusätzlich maschinenlesbar unter `docs/templates/` — beide tragen diese
 16 Pflichtpunkte in derselben Reihenfolge.
 
 ==================================================
-EXECUTION LOG / CRASH RECOVERY — MANDATORY
-==================================================
 
-Maintain a current execution log throughout the audit:
+## Vorlage
 
-docs/reports/[NO. OF TASK ++]-[SUBWORKING NO.]-[TASK]-EXECUTION_LOG.md
+Die Vorlage ist **nicht** Teil dieses Logs. Sie liegt unter:
 
-This is mandatory even though the audit is READ-ONLY.
+- `docs/templates/EXECUTION_LOG_TEMPLATE.md` — 16 Pflichtpunkte für den Task-Report
+- `docs/templates/SUBAGENT_REPORT_TEMPLATE.md` — Report-Pflicht für jeden Subagenten
 
-The execution log must be created or updated continuously after
-meaningful audit milestones, NOT only at the end.
+Beide Dateien sind byte-identisch mit `mays-opencode-agents/docs/templates/`.
+Ablage, Index-Pflicht und Statuswerte stehen in der Vorlage selbst.
 
-The log must preserve the latest verified state so that work can be
-resumed safely after an agent crash, terminal failure, streaming
-failure, IDE restart, or interrupted session.
-
-Record only verified facts. Never invent findings or validation results.
-
-The execution log must contain:
-
-- current status
-- audit date/time
-- current Git branch and HEAD
-- audit scope
-- completed audit sections
-- actual findings
-- evidence / file references
-- GREEN / YELLOW / ORANGE / RED / GRAY classification
-- Terraform checks actually executed and their results
-- Git status
-- files changed, if any
-- explicit confirmation when no files were changed
-- open questions
-- risks
-- recommended next actions
-- current resume point
-
-After each major section, update the execution log before continuing.
-
-At the end, finalize the log with the complete audit summary.
-
-IMPORTANT:
-The execution log itself is part of the audit workflow and must be
-kept accurate even if the audit remains completely read-only.
 
 ==================================================
 
@@ -9912,3 +9879,9 @@ Ergebnis:
 - Log: 405 Einträge unverändert, 16 Pflichtpunkte einmal. Index: 13 Reports dieser Arbeitsreihe verlinkt, alle Referenzen lösen auf; 689 historische Reports als solche benannt statt einzeln nachindiziert.
 - Referenzpaar `~/Dokumente/AI_AUDITLOG.md` und `~/Dokumente/AI_AUDITINDEX.md` auf dieselbe Struktur gebracht und mit Platzhaltern versehen.
 - Gates: Referenzprüfung 13/13 gültig; `docs/templates/` unverändert (16 Punkte).
+
+2026-12-11 · JM-AUDITLOG-TEMPLATES-WIRED-01 — VORLAGE IST VORLAGE, LOG IST LOG
+- Typ: Governance; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
+- Die 16 Pflichtpunkte stehen ab jetzt **nur** in `docs/templates/EXECUTION_LOG_TEMPLATE.md` und `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`. Beide Vorlagen tragen zusätzlich den Abschnitt „Ablage und Index" mit Ablagepfad, Pflichtzeile in `AI_AUDITINDEX.md`, Statuswerten und Verweis auf dieses Log.
+- Dieses Log enthält die Inline-Dublette nicht mehr, sondern den Verweis auf die Vorlagen. Einträge unverändert (406).
+- Die Vorlagen in diesem Repository sind byte-identisch mit `mays-opencode-agents/docs/templates/`; der dortige `check-audit` vergleicht die Hashes und meldet Abweichungen.

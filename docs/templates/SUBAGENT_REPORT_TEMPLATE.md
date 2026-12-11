@@ -17,6 +17,8 @@
 | Field | Value |
 | --- | --- |
 | Task ID | `<TASK-ID>` |
+| Work branch | `<branch this report belongs to>` |
+| Worktree | `<absolute worktree path, or the canonical checkout>` |
 | Subtask ID | `<SUBTASK-ID>` or `NOT_APPLICABLE — <reason>` |
 | Agent role | `<agent role, e.g. reviewer, explorer, analysis-01>` |
 | Actual model | `<provider/model-id from the task instructions>` or `MODEL_UNVERIFIED` |
@@ -142,6 +144,15 @@ owner approval.
 ### 16. current resume point
 
 `<exact next step, or "NONE — task complete">`; the commander owns the checkpoint.
+
+## Ablage und Index (verbindlich)
+
+- Der Subagent liefert den Report als Text und schreibt keine Datei.
+- Er fasst `AI_AUDITLOG.md` und `AI_AUDITINDEX.md` **nicht** an; das ist Sache des Commanders.
+- Der Commander persistiert ihn unter
+  `docs/reports/<NO.>-<SUBWORKING>-<TASK-ID>-<ROLLE>-EXECUTION_LOG.md`.
+- Danach eine Zeile in `AI_AUDITINDEX.md` mit demselben Task-ID wie der Task-Report.
+- `npm run audit:check` prüft beide Richtungen.
 
 ## Template invariants
 
