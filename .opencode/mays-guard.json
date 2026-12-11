@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "note": "Adapter policy. No absolute paths. The central guard implementation lives in mays-opencode-agents; its location is supplied via the named environment variable or a plugin option.",
+  "guardRootEnv": "MAYS_GUARD_ROOT",
+  "guardSha256": "35e4ba2ca5b69e20b1a3bc2a99c72d57fdf00d8e514d0a887c163be4db659d52",
+  "failClosed": true
+}
