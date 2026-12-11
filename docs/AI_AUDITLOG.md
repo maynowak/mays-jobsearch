@@ -11630,3 +11630,12 @@ Ergebnis:
 - **Klassifikation und bewusst erhaltene Angaben:** `docs/AUDIT_REDACTION-01.md` (öffentliche Domains, Vercel-Team-Slug in Preview-URLs, Umgebungsname, synthetische Test-IDs, SARIF-IDs, State-Lineage).
 - **Endstand:** 730 Einträge, 0 offene Befunde, `audit-index --check` PASS.
 - Log: docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md
+
+2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01C — SERVERSEITIGE DURCHSETZUNG GEPRÜFT
+- Typ: Release-Vorbereitung, read-only Bestandsaufnahme; Branch `release/audit-reporting-01`; kein Produktcode; keine Infrastrukturänderung.
+- **Jobsearch:** `main` ist über ein aktives Ruleset geschützt (`main-production-protection`, ID 28338835) — kein Force-Push, kein Löschen, signierte Commits, `bypass_actors: []`, `current_user_can_bypass: never`. Pflicht-Checks: `CodeQL`, `CodeQL Analysis (javascript-typescript, none)`, `PR release classification`. **Kein Audit-Check.** `required_approving_review_count: 0`. Klassische Protection: `404 Branch not protected`.
+- **Agenten-Repo:** kein `.github`, keine CI; Branch-Protection und Rulesets liefern `403 Upgrade to GitHub Pro or make this repository public`. Damit **keine serverseitige Durchsetzung**; direktes Schreiben und Force-Push auf `main` sind möglich.
+- **Lokale Hooks:** `core.hooksPath` ist nur lokal gesetzt (global/system ungesetzt) — ein frischer Klon hat keinen aktiven Hook. `--no-verify` umgeht ihn, `git push` hat kein Server-Gegenstück, der Merge-Fall ist im Jobsearch-Hook bewusst ausgenommen.
+- **Folgerung:** ein lokaler Hook ist kein nicht umgehbares Gate. Die Release-Gates sind lokal ausgeführt und belegt, nicht serverseitig erzwungen. Kein Workflow ruft `audit:check` auf; auch `release:verify` nicht.
+- **Empfehlungen ohne Umsetzung:** CI-Job `audit` als Pflicht-Check, mindestens eine Freigabe, Hook-Installation dokumentieren, Merge-Ausnahme durch Server-Check flankieren. Neue Infrastruktur bleibt ausdrücklich unausgeführt und freigabepflichtig.
+- Log: docs/reports/RELEASE-01C-QUALITY-GATE-AND-ENFORCEMENT.md
