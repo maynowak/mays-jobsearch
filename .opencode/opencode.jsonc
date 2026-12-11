@@ -1,0 +1,16 @@
+{
+  // Projekt-lokales Profil für Mays-Jobsearch.
+  // Wird nur erkannt, wenn OpenCode in diesem Repository (oder einem Unterordner)
+  // läuft. Es verändert weder die globale Konfiguration noch andere Repositories.
+  "$schema": "https://opencode.ai/config.json",
+
+  // Verschachtelte Delegation auf genau eine Ebene begrenzen.
+  // Die globale Konfiguration erlaubt depth 2; für dieses Repository gilt 1.
+  "experimental": {
+    "subagent_depth": 1
+  }
+
+  // Bewusst NICHT gesetzt:
+  // - default_agent: der Agent wird weiterhin explizit gewählt
+  // - providers/policies: bleibt Sache der globalen Konfiguration
+}
