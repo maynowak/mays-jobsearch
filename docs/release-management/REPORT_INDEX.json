@@ -13642,8 +13642,7 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": [
-        "no-status-marker",
-        "changed-since-index"
+        "no-status-marker"
       ]
     },
     {
