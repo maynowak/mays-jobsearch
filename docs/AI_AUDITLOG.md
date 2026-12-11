@@ -11649,3 +11649,13 @@ Ergebnis:
 - **Integrität der Zusammenführung belegt:** 737 → 730 Blöcke, 6 Titel-Gruppen, jede mit vollständiger Zeilenvereinigung; 0 vollständig verlorene Inhalte, 0 unvollständige Einzelblöcke, 38 entfernte Zeilen ausschließlich identische Dubletten. Sicherung dauerhaft außerhalb beider Repositories (`~/backups/audit-evidence/`, `0400`, SHA-256 `fdfb3f42…`). Verfahren: `docs/AUDIT_LOG_INTEGRITY-01.md`.
 - **Klassifikation:** H1, H2, H4, H5, A, C, D geschlossen; H3, H6, B als dokumentierte Einschränkung offen. `opencode.json` (`subagent_depth: 2`) stammt aus `main` (`04a5d9a5`) und ist nicht Teil des Release-Diffs.
 - Log: docs/reports/RELEASE-01D-CLOSURE-REVIEW.md
+
+2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01E — RELEASE-MANAGEMENT UND RELEASE-REPORT
+- Typ: Release-Vorbereitung; Branch `release/audit-reporting-01`; kein Produktcode; keine neue Infrastruktur; kein Push, kein Merge, kein Tag.
+- **Release-Report erstellt:** `docs/reports/MAYS-AUDIT-REPORTING-RELEASE-01.md` mit den 16 vereinbarten Abschnitten, allen ausgeführten Tests, den geschlossenen Findings und den offenen Einschränkungen.
+- **Impact nach `docs/release-management/RELEASES.md`: NONE.** Begründung nicht über fehlenden Produktcode allein, sondern über sechs Punkte: kein Artefakt- oder Abhängigkeitsunterschied, kein Laufzeit-/Schnittstellen-/Datenflussbezug, die neuen npm-Skripte werden nicht gebaut, die behobenen Defekte betrafen nie ausgelieferten Code, keine andere Klasse passt, und die Policy koppelt `NONE` an „Changelog nicht erforderlich". **Keine Versionsnummer erfunden** — Version bleibt 2.12.3, kein Tag.
+- **PR-Text** vorbereitet und mit dem Gate des Repositories validiert: `check-pr-classification.mjs` → `PR classification: PASS` (impact NONE, task, report, changelog not required, test evidence, approval pending).
+- **Rollback:** vor Merge Branches verwerfen; nach Merge `git revert -m 1`, `git config --unset core.hooksPath`, Deployment-Identität prüfen. Keine Datenmigration.
+- **Rückintegration geplant, nicht ausgeführt:** Reporting-Pfade einzeln per `git checkout <release> -- <Pfade>` in die Governance-Branches übernehmen; `opencode.jsonc`, `.opencode/agents/`, Guard und Permissions bleiben dort unberührt; Log und Index werden dort ergänzt, nicht überschrieben.
+- **Offene Einschränkungen vollständig übernommen** (u. a. keine serverseitige Durchsetzung, Merge-Ausnahme, `NOT_LINKED` selbstausgestellt, `feature/agent-*` ohne Inhaltsprüfung, Index liest Arbeitsbaum, Rebase unbelegt, Identifikatoren außerhalb des Release-Diffs, `subagent_depth: 2` in `opencode.json`, Orchestra-Findings H-b/H-c/M-c/M-d/M-e). Keine davon blockiert das Release; keine Release-Komponente hängt davon ab.
+- Log: docs/reports/MAYS-AUDIT-REPORTING-RELEASE-01.md
