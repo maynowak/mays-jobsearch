@@ -28,6 +28,7 @@ Letzte Aktualisierung: 2026-12-11
 | OC-NATIVE-CONFIG-02 | `docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md` | PARTIAL — implementiert, Aktivierung nach Neustart |
 | OC-NATIVE-CONFIG-02 (Acceptance) | `docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md` | **BLOCKED** — Ort statt Technik; Adapter-Fix F4 |
 | OC-NATIVE-CONFIG-03 | `docs/reports/27-03-OC-NATIVE-CONFIG-03-REGULAR-TUI-INTEGRATION.md` | PARTIAL — env-freie Guard-Auflösung verifiziert, Aktivierung = Branch-Entscheidung |
+| OC-NATIVE-CONFIG-03 (Integration) | `docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md` | READY FOR INTEGRATION REVIEW |
 
 ## Gegenstück im Agent-System-Repository
 

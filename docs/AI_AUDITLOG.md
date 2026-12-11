@@ -9814,3 +9814,14 @@ Ergebnis:
 - Betroffen: Plugin (Jobsearch + Agent-System, byte-identisch), `.opencode/mays-guard.json` (Policy 1.1.1), Harness-Fixture. Frühere Einträge bleiben unverändert; die Korrektur steht hier nachvollziehbar.
 - Verhalten unverändert: Geschwisterprojekt per Namen, keine Suche, Namensmuster `^[A-Za-z0-9._-]+$`, Integritäts-Pin `35e4ba2c…`.
 - Nachweis nach Umbenennung: Delegation im Worktree ohne `MAYS_GUARD_ROOT` erlaubt, Slots 0, Harness 30/30, `commander.md` `7e8d581c…0641`.
+
+2026-12-11 · OC-NATIVE-CONFIG-03 — INTEGRATION PREPARATION
+- Branchstand: Jobsearch `e4f46fbf` (+10 gegen `origin/main` `d520435f`), Agent-System `9f00388` (+17 gegen `main` `3276e65`). Tour-Branch `cccfea05` unverändert und clean.
+- Diff: je 32 Dateien, Jobsearch +2440/−1, Agent-System +3836/−46. **Kein Produktcode** (`src/`, `api/`, `package.json`) in beiden Branches.
+- **Reihenfolge zwingend:** Agent-System zuerst — der Jobsearch-Adapter pinnt `scripts/lib/guard.mjs` auf `35e4ba2c…9d52`, ein Stand, der nur im Agent-System-Branch existiert.
+- Plugin-Konsistenz: beide Kopien byte-identisch `c461bbf0…4b99`. Guard-Pin MATCH. Schlüssel `codingGuard2026Project` in beiden Repos.
+- **Punkt 5 getrennt geprüft:** native `policies` erlauben **Provider**, nicht Modelle. Die Billing-Klasse steht pro Modell in `config/allowlist.json`. Alle vier von Jobsearch-Agenten referenzierten Modelle sind `GO_SUBSCRIPTION_INCLUDED` und verfügbar; kein `opencode-go`-Modell ist derzeit nicht-inkludiert. **Residualrisiko:** ohne Guard-Quelle schützt nur der Provider-Filter, nicht die Billing-Klasse — beim Hinzufügen neuer Modelle beachten.
+- Caps unverändert (4/min · 20/h · 120/Tag · maxConcurrent 2). `commander.md` `7e8d581c…0641` unverändert.
+- Review- und Regressionstest-Plan vorbereitet, **nicht ausgeführt** (Produktcode nicht berührt). Independence-Nachweis in dieser Session nicht möglich → Review PENDING.
+- PR-Texte und Release-Impact (beide NONE) vorbereitet. Kein Push, kein Merge, kein Tag, kein Deployment.
+- Evidenz: `docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md`.
