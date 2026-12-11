@@ -39,6 +39,13 @@ if [ -n "$CODE" ] && [ -z "$NEW_REPORTS" ]; then
   exit 1
 fi
 
+BASELINE=$(echo "$STAGED" | grep -E '^docs/audit-baseline\.json$' || true)
+if [ -n "$BASELINE" ] && [ "${MAYS_BASELINE_APPROVED:-0}" != "1" ]; then
+  echo "[audit-gate] docs/audit-baseline.json staged without explicit approval"
+  echo "[audit-gate] widening the tolerated backlog is a deliberate act: MAYS_BASELINE_APPROVED=1"
+  exit 1
+fi
+
 if [ -f scripts/audit-index.mjs ]; then
   node scripts/audit-index.mjs --check >/dev/null 2>&1 || {
     echo "[audit-gate] audit index reports a new finding:"
