@@ -9871,7 +9871,7 @@ Ergebnis:
 
 2026-12-11 · JM-AUDITLOG-TEMPLATE-RESTORE-01 — TEMPLATE AN DEN ANFANG, 404 EINTRÄGE CHRONOLOGISCH
 - Typ: Dokumentations-/Governance-Reparatur; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
-- Ursache: ab `34a2a122` (2026-10-29) wurden Einträge oberhalb des Templates eingefügt; die Template-Position wuchs von Zeile 2 auf 3.663. Zwei Totalausfälle (`e4258426` löschte 7.703 Zeilen, `8d6cf38e` reparierte eine Merge-Union mit +8.500/−1) verstärkten den Zustand.
+- Ursache: ab `16b9d7df` (2026-10-23) wurden Einträge oberhalb des Templates eingefügt (Template Zeile 2 → 11); die Template-Position wuchs von Zeile 2 auf 3.663. Zwei Totalausfälle (`e4258426` löschte 7.703 Zeilen, `8d6cf38e` reparierte eine Merge-Union mit +8.500/−1) verstärkten den Zustand.
 - Behoben: Template-Block aus der Mitte entfernt und mit Überschrift und vollständigen Trennern an den Anfang gesetzt. 404 Einträge stabil chronologisch sortiert.
 - Integrität: 404 → 404 Einträge, 9.870 → 9.870 Zeilen, **Multiset-Vergleich 0 Unterschiede**, 0 chronologische Inversionen. Sicherungen unter `/tmp/opencode/AI_AUDITLOG.backup.md` und `.pre-sort.md`.
 - Kein History-Rewrite: 722 Commits wurden analysiert, nicht verändert.

@@ -25,12 +25,12 @@ Chronologische Sortierung · Integritätsprüfung.
 Alle 16 Pflichtpunkte vorhanden, Wortlaut unverändert. Es stand zuletzt ab Zeile **3663**
 mitten im Dokument und hatte die öffnende `=====`-Trennerzeile verloren.
 
-**Erster Drift: 2026-10-29** (`34a2a122`)
+**Erster Drift: 2026-10-23** (`16b9d7df`) — geprüft über alle 87 Commits bis 2026-10-30
 
 | Commit | Datum | Template in Zeile | Datei |
 |---|---|---|---|
 | `1da3c4f1` | 2026-09-13 | **2** | 45 Zeilen |
-| `34a2a122` | 2026-10-29 | 11 | 1.227 |
+| `16b9d7df` | 2026-10-23 | **11** | — |
 | `68cbc44c` | 2026-10-31 | 296 | 1.811 |
 | `4b9eac89` | 2026-11-04 | 1.325 | 2.840 |
 | `138297eb` | 2026-11-06 | 2.031 | 3.546 |
@@ -39,7 +39,7 @@ mitten im Dokument und hatte die öffnende `=====`-Trennerzeile verloren.
 | `a556da15` | 2026-12-05 | 3.485 | 9.119 |
 | `4702b26d` | 2026-12-09 | **3.663** | 9.661 |
 
-Ab dem 29.10. wurden Einträge **oberhalb** des Templates eingefügt. Danach wuchs die
+Ab dem 23.10. wurden Einträge **oberhalb** des Templates eingefügt (danach +9 Zeilen pro Commit). Danach wuchs die
 Datei auf beiden Seiten weiter — sie hatte nie wieder eine feste Ordnung.
 
 **Zwei Totalausfälle**
