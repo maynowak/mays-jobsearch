@@ -18,8 +18,8 @@
  */
 
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const DELEGATION_TOOLS = new Set(["task", "subagent"]);
@@ -68,10 +68,51 @@ function loadAdapterPolicy(workspace) {
   return readJson(join(workspace, ".opencode", "mays-guard.json"));
 }
 
+/**
+ * Canonical checkout of the current repository, derived from its own .git entry.
+ * For a linked worktree `.git` is a file pointing at
+ * `<canonical>/.git/worktrees/<name>`, so the canonical root is the part before
+ * `/.git/`. Nothing is searched on the filesystem: only this declared path is read.
+ */
+function canonicalCheckout(workspace) {
+  const dotGit = join(workspace, ".git");
+  try {
+    if (statSync(dotGit).isDirectory()) return workspace;
+  } catch {
+    return null;
+  }
+  try {
+    const text = readFileSync(dotGit, "utf8").trim();
+    const match = /^gitdir:\s*(.+)$/.exec(text);
+    if (!match) return null;
+    const gitdir = match[1];
+    const marker = gitdir.lastIndexOf("/.git/");
+    if (marker < 0) return null;
+    return gitdir.slice(0, marker);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve a sibling project by NAME only, next to the canonical checkout.
+ * A name containing a slash or `..` is rejected, so this cannot traverse or
+ * search arbitrary locations.
+ */
+function resolveGuardProject(workspace, projectName) {
+  if (typeof projectName !== "string" || !/^[A-Za-z0-9._-]+$/.test(projectName)) return null;
+  if (projectName === "." || projectName === "..") return null;
+  const canonical = canonicalCheckout(workspace);
+  if (!canonical) return null;
+  return join(dirname(canonical), projectName);
+}
+
 function resolveGuardRoot({ options, workspace, policy }) {
   if (typeof options?.guardRoot === "string" && options.guardRoot.length > 0) return options.guardRoot;
   const envName = typeof policy?.guardRootEnv === "string" ? policy.guardRootEnv : "MAYS_GUARD_ROOT";
   if (typeof process.env[envName] === "string" && process.env[envName].length > 0) return process.env[envName];
+  const project = resolveGuardProject(workspace, policy?.guardRootProject);
+  if (project) return project;
   return workspace;
 }
 

@@ -9797,3 +9797,14 @@ Ergebnis:
 - Kein Subagent gestartet, kein Modellaufruf, kein Push.
 - Evidenz: `docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md`.
 - Entscheidung offen: A (global), B (Worktree-Neustart mit Env), C (Haupt-Checkout ergänzen). Empfehlung: A + Guard-Quelle für den Haupt-Checkout.
+
+2026-12-11 · OC-NATIVE-CONFIG-03 — REGULAR TUI INTEGRATION (VARIANTE C, vorbereitet)
+- Commit-Zuordnung: `9415f42d` (Task Commander, Commands, Skill) und `1fae4857` (Adapter-Fix) liegen in Mays-Jobsearch; `4b570f2` (derselbe Fix zentral) in mays-opencode-agents. Governance-Branch 8 Commits vor `origin/main`.
+- **Guard-Auflösung ohne Environment-Variable:** neue Stufe `guardRootProject` — Geschwisterprojekt per **Namen**, kanonische Wurzel aus dem eigenen `.git` abgeleitet (Verzeichnis = Regulärbetrieb, Datei = Worktree über `gitdir: …/.git/worktrees/…`). Genau ein deklarierter Pfad wird gelesen, keine Suche; Projektname gegen `^[A-Za-z0-9._-]+$`, `..` und Pfadtrenner ausgeschlossen; Integrität über gepinnten SHA-256 `35e4ba2c…`.
+- Nachgewiesen ohne `MAYS_GUARD_ROOT` in beiden Layouts: Fixture mit `.git` als Verzeichnis und realer Worktree mit `.git` als Datei → Delegation jeweils erlaubt.
+- **Modell-/Provider-/Billing-Schutz ohne Guard-Quelle:** native `policies` im Projekt-Overlay sperren alle Provider außer `opencode` und `opencode-go`. Wirkt unabhängig vom Plugin.
+- Touren-Branch `feature/jm-tour-01a-global-demo-banner` @ `cccfea05` **unangetastet**, Haupt-Checkout clean. `commander.md` byte-identisch `7e8d581c…0641`.
+- Harness 30/30 (neuer Test: Auflösung über Geschwisterprojekt ohne Env).
+- Aktivierung benötigt **einen** Branchwechsel oder Merge nach Freigabe und **einen** Sessionstart; kein Service-Neustart, kein Env-Export, keine zusätzliche Konsole.
+- Offen: Branch-Entscheidung des Owners, danach Acceptance (6 Nachweise), dann Cap-Dimensionierung. Kein Push, kein Merge, kein Deployment.
+- Evidenz: `docs/reports/27-03-OC-NATIVE-CONFIG-03-REGULAR-TUI-INTEGRATION.md`.

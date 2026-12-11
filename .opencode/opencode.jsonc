@@ -11,7 +11,15 @@
   // Höhere Werte sind nicht Ziel dieses Projekts.
   "experimental": {
     "subagent_depth": 2
-  }
+  },
+
+  // Nativer Provider-Schutz, unabhängig vom Guard-Plugin:
+  // nur kostenloses Kontingent und das Go-Abo, kein Pay-per-Use.
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "opencode", "effect": "allow" },
+    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
+  ]
 
   // Bewusst NICHT gesetzt:
   // - default_agent: der Agent wird weiterhin explizit gewählt
