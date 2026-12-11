@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 730 |
-| Einträge mit Report-Verweis | 682 |
-| Verknüpfte Reports | 702 |
+| Log-Einträge | 731 |
+| Einträge mit Report-Verweis | 683 |
+| Verknüpfte Reports | 703 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 410 |
+| Einträge ohne Statusangabe | 411 |
 
 ## Verknüpfte Reports
 
@@ -813,4 +813,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-11 | JM-AUDIT-BACKFILL-01 | NOT_STATED | docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md |
 | 2026-12-11 | JM-AUDIT-GIT-BACKFILL-02 | NOT_STATED | docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md |
 | 2026-12-11 | JM-AUDIT-DEDUP-AND-DECLARE-01 | NOT_STATED | docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md |
+| 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01B | NOT_STATED | docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md |
 

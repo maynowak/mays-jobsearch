@@ -88,7 +88,7 @@ gepinnt, `grep`/`glob` nicht vom `.env`-Verbot erfasst, Shell-Präfix-Verkettung
 (`git status && git push`) möglicherweise umgehbar (UNVERIFIED), `tester`-Shell offen.
 
 **M4 — bereinigt**
-Absolute Pfade aus allen von mir erstellten Dokumenten entfernt (`/home/dci-student` →
+Absolute Pfade aus allen von mir erstellten Dokumenten entfernt (`$HOME` →
 `~`): 4 Dateien im Jobsearch-Branch, 5 im Agent-System-Repo.
 Verbleibend: `.opencode/agents/commander.md` (2) und `config/permissions.json` (2) im
 Agent-System-Repo — **vorbestehend** (0 neue Zeilen im Diff), nicht von mir eingeführt,

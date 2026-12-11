@@ -23,7 +23,7 @@ fi
 
 STAGED=$(git diff --cached --name-only)
 NEW_REPORTS=$(echo "$STAGED" | grep -E '^docs/reports/.*\.(md|json)$' | grep -v '^docs/reports/LEGACY' || true)
-CODE=$(echo "$STAGED" | grep -E '^(src/|api/)' || true)
+CODE=$(echo "$STAGED" | grep -E '^(src/|api/|scripts/|package.json|vercel.json)' || true)
 LOG_STAGED=$(echo "$STAGED" | grep -E '^docs/AI_AUDITLOG\.md$' || true)
 
 if [ -n "$NEW_REPORTS" ] && [ -z "$LOG_STAGED" ]; then
@@ -34,7 +34,7 @@ if [ -n "$NEW_REPORTS" ] && [ -z "$LOG_STAGED" ]; then
 fi
 
 if [ -n "$CODE" ] && [ -z "$NEW_REPORTS" ]; then
-  echo "[audit-gate] src/ or api/ changed without a report under docs/reports/"
+  echo "[audit-gate] code or build config changed without a report under docs/reports/"
   echo "$CODE" | sed 's/^/           /'
   exit 1
 fi
@@ -46,12 +46,14 @@ if [ -n "$BASELINE" ] && [ "${MAYS_BASELINE_APPROVED:-0}" != "1" ]; then
   exit 1
 fi
 
-if [ -f scripts/audit-index.mjs ]; then
-  node scripts/audit-index.mjs --check >/dev/null 2>&1 || {
-    echo "[audit-gate] audit index reports a new finding:"
-    node scripts/audit-index.mjs --check 2>&1 | sed -n '/FAIL/,$p' | head -20
-    exit 1
-  }
+if [ ! -f scripts/audit-index.mjs ]; then
+  echo "[audit-gate] scripts/audit-index.mjs missing — index cannot be verified"
+  exit 1
 fi
+node scripts/audit-index.mjs --check >/dev/null 2>&1 || {
+  echo "[audit-gate] audit index reports a new finding:"
+  node scripts/audit-index.mjs --check 2>&1 | sed -n '/FAIL/,$p' | head -20
+  exit 1
+}
 
 echo "[audit-gate] ok"

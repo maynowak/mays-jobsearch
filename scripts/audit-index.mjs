@@ -60,6 +60,17 @@ for (let i = 0; i < lines.length; i += 1) {
     const name = candidate.split("/").pop();
     if (reportSet.has(name) && !refs.includes(name)) refs.push(name);
   }
+  // A reference written as a docs/reports path to a file that does not exist is a dead
+  // link, not a silent no-op. Bare names cannot be validated: they may be prose.
+  const dead = [];
+  // only an explicit log line is a reference; prose may mention a path that intentionally
+  // lives on another branch
+  for (const line of block.split("\n").filter((l) => l.startsWith("- Log:"))) {
+    for (const path of line.match(/docs\/reports\/[A-Za-z0-9._/ -]+\.(?:md|json)/g) ?? []) {
+      const name = path.split("/").pop();
+      if (!reportSet.has(name)) dead.push(name);
+    }
+  }
 
   entries.push({
     date: m[1],
@@ -67,6 +78,9 @@ for (let i = 0; i < lines.length; i += 1) {
     start: i,
     end,
     taskId: title.split(/\s+—\s+|\s+-\s+/)[0].trim(),
+    declared: /^\s*-\s*Log:\s*NOT_LINKED/im.test(block),
+    justified: /^\s*-\s*Not-Linked-Reason:\s*\S/im.test(block),
+    dead,
     status: (statusRe.exec(block)?.[1] ?? "").trim() || "NOT_STATED",
     type: (typeRe.exec(block)?.[1] ?? "").trim() || "NOT_STATED",
     refs,
@@ -79,8 +93,15 @@ const linked = new Map(); // report name -> [entry]
 const deadLinks = new Map(); // referenced file that does not exist
 
 for (const entry of entries) {
-  const declared = /-\s*Log:\s*NOT_LINKED/i.test(lines.slice(entry.start, entry.end).join("\n"));
-  if (entry.refs.length === 0 && !declared) {
+  if (entry.declared && !entry.justified) {
+    problems.push(`NOT_LINKED without a reason: ${entry.date} · ${entry.title}`);
+    keys.push(`notlinked-unjustified:${entry.date}|${entry.title}`);
+  }
+  for (const name of entry.dead) {
+    problems.push(`dead report reference: docs/reports/${name}`);
+    keys.push(`dead-ref:docs/reports/${name}`);
+  }
+  if (entry.refs.length === 0 && !entry.declared) {
     problems.push(`entry without report reference: ${entry.date} · ${entry.title}`);
     keys.push(`entry-no-ref:${entry.date}|${entry.title}`);
   }

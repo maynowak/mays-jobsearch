@@ -1356,8 +1356,8 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 CHANGE RECORD — AUTH / COGNITO (REFERENCE)
 
 2026-10-23 · JOBMATCHER-COGNITO-IDP-FIX-01
-- Change: App Client `5hb3f6dj5ialg77jf4blur9g6g` (User Pool
-  `eu-central-1_ZURSMpD2O`) — `SupportedIdentityProviders` = `["COGNITO"]`.
+- Change: App Client `<CLIENT-A>` (User Pool
+  `<POOL-A>`) — `SupportedIdentityProviders` = `["COGNITO"]`.
 - Only field changed: `SupportedIdentityProviders` (plus `LastModifiedDate`).
   User Pool, Client-ID, Domains, Branding, Callback-/Logout-URLs,
   OAuth-Flows/-Scopes unchanged (verified by before/after describe).
@@ -1485,7 +1485,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 2026-10-24 · JOBMATCHER-COGNITO-BRANDING-IMPLEMENTATION-01
 - Typ: Branding-Configuration (Implementation Ready, AWS Apply Awaiting Approval)
 - Status: COMPLETE (Files committed, AWS CLI commands prepared but not executed)
-- Scope: Cognito Managed Login v2 Branding using existing AWS configuration (Profile: mayaws, Region: eu-central-1, User Pool: eu-central-1_ZURSMpD2O, App Client: 5hb3f6dj5ialg77jf4blur9g6g, Custom Domain: auth.mays-job-matcher.app, Frontend: https://www.mays-job-matcher.app)
+- Scope: Cognito Managed Login v2 Branding using existing AWS configuration (Profile: <AWS-PROFILE>, Region: eu-central-1, User Pool: <POOL-A>, App Client: <CLIENT-A>, Custom Domain: auth.mays-job-matcher.app, Frontend: https://www.mays-job-matcher.app)
 - Ergebnis: Branding-Konfiguration vorbereitet (branding-settings.json) mit bestehendem Jobsearch-Design-Token (#0d9488, #0f766e, #22d3ee, #f8fafc, #ffffff). Apply-Skript (apply-branding.sh) und Rollback-Skript (rollback-branding.sh) erstellt mit Pre-Flight-Checks und Fehlerbehandlung. README.md dokumentiert. Alle Dateien commitiert zu main (6a2de75). Kein AWS Branding wurde produktiv angewendet (STOP vor AWS write operation). Keine Änderungen an OAuth, OIDC, PKCE, User Pool, Client. Kein Vercel-Deplyoy. Keine neuen Libraries.
 - Files: branding-settings.json (291 Bytes), apply-branding.sh (4264 Bytes), rollback-branding.sh (2839 Bytes), README.md (6749 Bytes).
 - Tests: JSON syntaktisch gültig, Shell-Skripte haben set -euo pipefail, Pre-Flight-Checks implementiert.
@@ -1494,6 +1494,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-CALLBACK-DIAGNOSIS-01
 - Typ: Auth-Callback-Redirect-Fix
 - Status: COMPLETE (Code-Fix, Build GREEN, Testsuite 821 passed | 5 skipped)
@@ -1522,6 +1523,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-POSTLOGIN-UX-01
 - Typ: Post-Login-UX-Validierung
 - Status: GREEN (alle Checks bestanden, kein weiterer Code- oder AWS-Fix notwendig)
@@ -1543,6 +1545,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-OIDC-CALLBACK-URL-FIX-01
 - Typ: Callback-URL-/Render-Analyse
 - Status: INVESTIGATION (no reproducible error, existing fix 5c557d7 in place)
@@ -1597,6 +1600,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - AI-/Privacy-/Data-Flow impact: none. Keine Tokens/Codes in Reports. Eine Zeile Code-Änderung.
 - Log: Code-Änderung in src/App.tsx, Commit 982d4c1 auf main.
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01
 - Typ: Auth-Navigation-State-Fix für LandingPage2
 - Status: COMPLETE (AuthProvider always-rendered, LandingPage2 kann useAuth nutzen)
@@ -1609,6 +1613,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - Nachbeobachtung
 - Typ: Beobachtung des Login-Status auf LandingPage2
 - Status: BEobachtet (System funktionsfähig, UI-Text-Beobachtung)
@@ -1621,6 +1626,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Login/Logout Beobachtung
 - Typ: UI-Beobachtung (Login-Text nach Authentifizierung)
 - Status: Beobachtung abgeschlossen (keine Architekturänderung)
@@ -1632,6 +1638,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Beobachtung
 - Typ: UI-Beobachtung (Login-Text nach Authentifizierung)
 - Status: Beobachtung abgeschlossen (System funktionsfähig, UI-Text unverändert)
@@ -1644,6 +1651,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Beobachtung (Final)
 - Typ: UI-Beobachtung (Login-Text nach Authentifizierung)
 - Status: Beobachtung abgeschlossen (System funktionsfähig, UI-Text unverändert)
@@ -1655,6 +1663,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Login/Logout Update
 - Typ: UI-Update für LandingPage2
 - Status: COMPLETE (Login/Profil/Logout Links hinzugefügt)
@@ -1667,6 +1676,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - FIX COMPLETE
 - Typ: UI-Update für LandingPage2 mit Auth-aware Navigation
 - Status: COMPLETE (Login/Profil/Logout Links bedingt angezeigt)
@@ -1684,6 +1694,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 MAYS-AURORA-GLASS-DASHBOARD-01 - IMPLEMENTATION COMPLETE
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · MAYS-AURORA-GLASS-DASHBOARD-01
 - Typ: Feature-Implementierung (Dashboard mit Glassmorphismus)
 - Status: COMPLETE
@@ -1715,6 +1726,7 @@ MAYS-AURORA-GLASS-DASHBOARD-01 - IMPLEMENTATION COMPLETE
 JOBMATCHER-PRODUCTION-CONNECTION-INCIDENT-01
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-24 · JOBMATCHER-PRODUCTION-CONNECTION-INCIDENT-01
 - Typ: Produktionsdiagnose / Incident Report
 - Status: DIAGNOSIS COMPLETE (KEIN zusätzlicher Code geändert)
@@ -1742,6 +1754,7 @@ JOBMATCHER-PRODUCTION-CONNECTION-INCIDENT-01
 MAYS-AURORA-GLASS-LOCAL-PREVIEW-02
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-25 · MAYS-AURORA-GLASS-LOCAL-PREVIEW-02
 - Typ: Routing-Fix für /dev/dashboard
 - Status: IMPLEMENTED (NUR lokale Verifikation möglich)
@@ -1765,6 +1778,7 @@ MAYS-AURORA-GLASS-LOCAL-PREVIEW-02
 MAYS-AURORA-GLASS-LOCAL-PREVIEW-03
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-25 · MAYS-AURORA-GLASS-LOCAL-PREVIEW-03
 - Typ: UI-Korrektur (Duplication Fix)
 - Status: IMPLEMENTED
@@ -1784,6 +1798,7 @@ MAYS-AURORA-GLASS-LOCAL-PREVIEW-03
 MAYS-AURORA-GLASS-DASHBOARD-03B
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-25 · MAYS-AURORA-GLASS-DASHBOARD-03B
 - Typ: Layout-Implementierung (Sidebar, Desktop-Grid)
 - Status: IMPLEMENTED
@@ -1808,6 +1823,7 @@ MAYS-AURORA-GLASS-DASHBOARD-03B
 MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX
 - Typ: Test-Compatibility Fix für Dashboard-Integration
 - Status: IMPLEMENTED
@@ -1829,6 +1845,7 @@ MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX
 JOBMATCHER-AURORA-COGNITO-INTEGRATION-05 OPERATION COMPLETE
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-25 · COMPREHENSIVE STATUS
 
 ## GIT STATUS
@@ -1894,6 +1911,7 @@ Commits:
 MAYS-AURORA-GLASS-DASHBOARD-06 - FINAL STATUS
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-26 · PROFESSIONAL DASHBOARD CONTINUATION
 
 ## IMPLEMENTATION SUMMARY
@@ -2033,6 +2051,7 @@ MAYS-AURORA-GLASS-DASHBOARD-06 - CSS CONSOLIDATION COMPLETE
 MAYS-AURORA-GLASS-DASHBOARD-06-FINAL
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-26 · CSS Layout Fixes Complete
 
 ## IMPLEMENTIERTE ÄNDERUNGEN
@@ -2113,6 +2132,7 @@ Tests: ✅ 821 passed | 5 skipped
 MAYS-AURORA-GLASS-DASHBOARD-06 – ROOT CONTAINER FIX
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-27 · ROOT CONTAINER FIX (nachgewiesene Breitenbegrenzung behoben)
 
 - Typ: Layout-Root-Cause-Fix (kein Auth-, kein Cognito-, kein AWS-Change)
@@ -2162,6 +2182,7 @@ Kein Produktionsdeploy, keine AWS/Cognito/DNS-Änderungen.
 MAYS-AURORA-GLASS-DASHBOARD-07 – FEATURE GRID POLISH
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-27 · Feature-Grid-Polish (3 Kacheln gleichmaessig nebeneinander)
 
 - Typ: CSS-Layout-Feinschliff (kein Auth-, kein Cognito-, kein AWS-Change)
@@ -2212,6 +2233,7 @@ Kein Produktionsdeploy, keine AWS/Cognito/DNS/Aenderungen.
 MAYS-AURORA-GLASS-DASHBOARD-07-R – MINIMAL REGRESSION RECOVERY
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-27 · Breitenregression aus DASHBOARD-07 behoben (nur src/styles.css)
 
 - Typ: Minimaler CSS-Regressionsfix (kein Auth-, kein Cognito-, kein AWS-Change)
@@ -2270,6 +2292,7 @@ Kein Push, kein Produktionsdeploy, keine AWS/Cognito/DNS-Aenderungen.
 MAYS-AURORA-GLASS-DASHBOARD-09 — IMPLEMENTATION COMPLETE
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-27 · Vier Dashboard-Layout-Probleme behoben
 (src/App.tsx, src/components/Navbar.tsx, src/styles.css; +95/-20)
 
@@ -2403,8 +2426,8 @@ configured synthetic test user.
 - Pushed `f59aa4b..4e334d0`; production deployment `6e7rcjrz0` is `Ready`
   (previous four deployments had failed at "Deploying outputs").
 - Production env set (values never printed): `RIS_APPLICATION_STORAGE_ENABLED`,
-  `RIS_API_BASE_URL` (edge `c7e9pdwe78`), `RIS_COGNITO_ISSUER`/`CLIENT_ID`
-  (Jobsearch pool `ZURSMpD2O` / `5hb3…`), `RIS_PARTNER_CREDENTIAL` (new
+  `RIS_API_BASE_URL` (edge `<EDGE-ID>`), `RIS_COGNITO_ISSUER`/`CLIENT_ID`
+  (Jobsearch pool `<POOL-A>` / `<CLIENT-A>`), `RIS_PARTNER_CREDENTIAL` (new
   `mays-jobsearch` key), `RIS_CONSENT_SERVICE_ENABLED`, `RIS_CONSENT_NOTICE_VERSION=1.0`,
   `RIS_TEST_USER_ALLOWLIST`, `VITE_RIS_CONSENT_UI_ENABLED=true`.
   Stale `RIS_API_KEY` removed from production.
@@ -2419,6 +2442,7 @@ configured synthetic test user.
 - No Cognito/CloudFront/DNS/ACM changes, no RIS Terraform apply.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-29 · MAYS-CV-LINK-AND-ATS-SEARCH-01
 - Typ: Fix/Feature/UI/Data-Flow
 - Status: COMPLETE (full validation green)
@@ -2536,6 +2560,7 @@ Git:
 MAYS-DASHBOARD-09-R — TRANSLATIONS + LANDING FOOTER
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-29 · Implementation and verification
 Preflight:
 - HEAD `88dceae` was equal to `origin/main` and is a descendant of
@@ -2587,6 +2612,7 @@ existing auth mocks and `authFlow` unit tests cover the local contract.
 to `origin/main`; no deployment performed.
 MAYS-UI-ORCHESTRATOR-01 — S0 BESTAND UND EIGNUNG
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-29 · S0 complete
 
 - Branch created without reset/clean/stash: `feature/ui-orchestrator-s0`.
@@ -2811,6 +2837,7 @@ MAYS-UI-RELEASE-2.2.0 — KLASSIFIZIERUNG UND TESTFIXTURE
 MAYS-UI-RELEASE-2.2.0 — RELEASE PREPARATION
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-29 · Classification and feature-branch preparation complete
 
 - Open files were classified in `docs/reports/22-01-MAYS-UI-RELEASE-2.2.0.md`.
@@ -2858,6 +2885,7 @@ MAYS-UI-RELEASE-2.2.0 — MAIN UND VERCEL ABNAHME
   uncommitted and unpublished.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-29 · Final release identity
 
 - Final main HEAD `dc9fb6f`; final Vercel production deployment
@@ -2868,6 +2896,7 @@ MAYS-UI-RELEASE-2.2.0 — MAIN UND VERCEL ABNAHME
 MAYS-UI-S4 — VERSION 2.2.0
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-29 · Version bump complete
 
 - Central version source raised from `2.1.0` to `2.2.0` in `package.json`.
@@ -2882,6 +2911,7 @@ MAYS-UI-S4 — VERSION 2.2.0
 MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-10-29 · MAYS-AUTH-NAVBAR-10 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: IMPLEMENTATION COMPLETE; VERIFICATION COMPLETE; COMMITTED; PUSHED; NO DEPLOYMENT
@@ -3008,7 +3038,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 2026-10-31 · JM-AUTH-COGNITO-CUSTOM-DOMAIN-REGRESSION-01
 - Typ: Auth-Regression/Infrastruktur-Ursache/Security
 - Status: URSACHE IDENTIFIZIERT — keine Codeänderung, kein AWS-/Terraform-/Vercel-Deployment
-- Ursache: Nicht der Login-Code, sondern die Cognito-Custom-Domain `auth.mays-job-matcher.app` wurde am 31.10.2026 um 07:41:21 per Terraform (`DeleteUserPoolDomain`) vom Jobsearch-Pool `eu-central-1_ZURSMpD2O` entfernt; danach wurde die Prefix-Domain `mays-ris-dev` am Pool `ojbmoiYGM` angelegt. OIDC-Discovery liefert seither `ris-dev-jobsearch-dev.auth.eu-central-1.amazoncognito.com` statt der Custom Domain.
+- Ursache: Nicht der Login-Code, sondern die Cognito-Custom-Domain `auth.mays-job-matcher.app` wurde am 31.10.2026 um 07:41:21 per Terraform (`DeleteUserPoolDomain`) vom Jobsearch-Pool `<POOL-A>` entfernt; danach wurde die Prefix-Domain `<RIS-TENANT>` am Pool `<POOL-B>` angelegt. OIDC-Discovery liefert seither `ris-dev-jobsearch-dev.auth.eu-central-1.amazoncognito.com` statt der Custom Domain.
 - Code: `LoginForm`/`authFlow`/`oidcConfig` unverändert seit `fb88729` (23.10.2026); `signinRedirect` nutzt weiterhin die Discovery. Keine Hardcodierung der Login-Domain.
 - AWS-Zustand: aktueller Pool hat `Domain=ris-dev-jobsearch-dev`, `CustomDomain=null`; `describe-user-pool-domain auth...` leer. DNS `auth...` zeigt noch auf altes CloudFront, ist aber keine aktive Cognito-Custom-Domain.
 - AI-/Privacy-/Data-Flow: keine neue Datenübertragung, keine Token-/Cookie-Änderung, keine Gast-/Apify-/Redis-/Budget-/CV-/ATS-Änderung. Login funktioniert weiter über die Prefix-Domain.
@@ -3018,7 +3048,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 2026-10-31 · JM-RIS-COGNITO-SAME-HOST-LOGIN-02
 - Typ: Auth-Implementierungsgate/Dependency/Security
 - Status: BLOCKED — keine Implementierung, kein AWS-/Vercel-Deployment
-- Read-only AWS: Pool `eu-central-1_ZURSMpD2O`, Client `5hb3f6dj5ialg77jf4blur9g6g`; `ExplicitAuthFlows` nicht gesetzt, `AllowedOAuthFlows=["code"]`, kein Client-Secret, Token-Revocation aktiv, MFA OFF, Username=E-Mail. Nach AWS-Default sind `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH` und `ALLOW_CUSTOM_AUTH` aktiv; `USER_SRP_AUTH` damit konfigurationsseitig verfügbar. Kein Live-SRP-Handshake.
+- Read-only AWS: Pool `<POOL-A>`, Client `<CLIENT-A>`; `ExplicitAuthFlows` nicht gesetzt, `AllowedOAuthFlows=["code"]`, kein Client-Secret, Token-Revocation aktiv, MFA OFF, Username=E-Mail. Nach AWS-Default sind `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH` und `ALLOW_CUSTOM_AUTH` aktiv; `USER_SRP_AUTH` damit konfigurationsseitig verfügbar. Kein Live-SRP-Handshake.
 - Dependency-Blocker: `amazon-cognito-identity-js` (SRP/MFA/New-Password/Refresh) und `aws-jwt-verify` (ID-Token-Validierung) sind nicht installiert und nach AGENTS.md freigabepflichtig. Keine eigene SRP-/JWT-Kryptografie, kein Amplify.
 - RIS-Blocker: RIS-Verträge nennen teils andere Pool-IDs; Akzeptanz des aktuellen Issuers/Clients sowie die Zulässigkeit von direktem SRP statt OAuth sind NOT VERIFIED. Keine RIS-/Cognito-Änderung.
 - Unverändert: Gast-Jobsuche, Apify/Arbeitsagentur, Redis, Budgets, Cookie-Freiheit, CV/ATS, 10/2/5. Keine neuen Cookies/Secrets.
@@ -3037,7 +3067,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 2026-10-31 · JM-AUTH-SAME-DOMAIN-LOGIN-01
 - Typ: Auth-Architektur/Machbarkeit/Security
 - Status: BLOCKED — keine Implementierung, kein AWS-/Vercel-Deployment
-- Befund: `/anmelden` nutzt `react-oidc-context` + Authorization-Code-PKCE und leitet auf Cognito Managed Login (`auth.mays-job-matcher.app`) um. Der aktuelle App Client (`5hb3f6dj5ialg77jf4blur9g6g`, Pool `eu-central-1_ZURSMpD2O`) hat `AllowedOAuthFlows=["code"]` und kein `ExplicitAuthFlows`. Nach AWS-Dokumentation sind damit `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH` und `ALLOW_CUSTOM_AUTH` per Default aktiv; `ALLOW_USER_PASSWORD_AUTH` und `ALLOW_USER_AUTH` sind nicht nachgewiesen.
+- Befund: `/anmelden` nutzt `react-oidc-context` + Authorization-Code-PKCE und leitet auf Cognito Managed Login (`auth.mays-job-matcher.app`) um. Der aktuelle App Client (`<CLIENT-A>`, Pool `<POOL-A>`) hat `AllowedOAuthFlows=["code"]` und kein `ExplicitAuthFlows`. Nach AWS-Dokumentation sind damit `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH` und `ALLOW_CUSTOM_AUTH` per Default aktiv; `ALLOW_USER_PASSWORD_AUTH` und `ALLOW_USER_AUTH` sind nicht nachgewiesen.
 - Blockade: Same-Origin-Direktlogin ist über SRP konfigurationsseitig möglich, erfordert aber eine freigabepflichtige SRP-Bibliothek, eine sichere JWT-Validierung (z. B. `aws-jwt-verify`), eine Token-/Storage-Entscheidung und ein Testkonto. `amazon-cognito-identity-js` nutzt standardmäßig localStorage. MFA-, NEW_PASSWORD_REQUIRED- und Passwortzurücksetzungs-Flows sind nicht verifiziert.
 - Unverändert: Gast-Jobsuche, Apify/Arbeitsagentur, Redis, Budgets, Cookie-Freiheit, CV/ATS, 10/2/5, RIS/Cognito/AWS-Konfiguration. Keine neuen Cookies oder Secrets.
 - Tests: Auth-Baseline 22 Tests PASS; Gesamtsuite 1031 passed/5 skipped; TypeScript/Build/diff PASS. Same-Origin-/MFA-Tests nicht ausgeführt (keine Implementierung). AWS-Live-Verifikation NOT VERIFIED.
@@ -4215,7 +4245,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Audit-Zeitpunkt: 2026-11-05 (Europe/Berlin)
 - Git-Baseline: Jobsearch `main` `3e60010`; `origin/main` `fec135c`; **9 ahead / 0 behind**; Pull ist No-op; 4 untracked Dokumente unangetastet.
 - Vercel: linked `maymilly/mays-job-matcher`; `RIS_API_KEY` nur in Production vorhanden; `RIS_API_BASE_URL`, `RIS_COGNITO_ISSUER`, `RIS_COGNITO_CLIENT_ID`, `RIS_APPLICATION_STORAGE_ENABLED`, `VITE_RIS_APPLICATION_STORAGE_ENABLED` fehlen; `mays-jobsearch`-Projekt ohne Env; `.env.local` ohne RIS-Variablen.
-- RIS-DEV (read-only): Partner Applications/APIProfiles/Credentials/Offers/Entitlements/Profiles/Applications = 0; Agent Catalog 2; `PARTNER_SURFACE_ENABLED=false`; Authorizer `ojbmoiYGM`/`7ldh…`; Testbenutzer im Jobsearch-Pool (`sub 93a43852-…`), kein `custom:tenant_id`, kein Grant.
+- RIS-DEV (read-only): Partner Applications/APIProfiles/Credentials/Offers/Entitlements/Profiles/Applications = 0; Agent Catalog 2; `PARTNER_SURFACE_ENABLED=false`; Authorizer `<POOL-B>`/`<CLIENT-B>`; Testbenutzer im Jobsearch-Pool (`sub <TEST-USER-SUB>-…`), kein `custom:tenant_id`, kein Grant.
 - Gaps: G1 Provisionierung (Trust Anchor fehlt), G2 Authorizer für Jobsearch-Pool/Client, G3 Surface, G4 Testbenutzer-Grant, G5 Tenant-Claim, G6 Vercel-Env, G7 BFF nicht im Produktionsstand (9 lokale Commits nicht gepusht), G8 History/Cover-Letter, G9 Server-Consent.
 - Schließungsreihenfolge: Trust Anchor → APIProfile/Credential/Partner/Offer/Grant → Authorizer → Surface-Testfenster → Vercel-Env → Push/Deploy-Freigabe → synthetischer E2E.
 - E2E-Pfad: Vercel Production-Env (`vercel env pull`/`vercel dev` oder Preview); Key allein genügt nicht; ohne G1–G3 endet er bei 401/503. Kein E2E gestartet.
@@ -4234,11 +4264,11 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Typ: Read-only RIS-DEV-Verifikation/Provisionierungsplan
 - Status: COMPLETE — **GAP VERIFIED · PROVISIONING BLOCKED**; keine Mutation, kein Push
 - Audit-Zeitpunkt: 2026-11-05 (Europe/Berlin)
-- Git-Baseline: Jobsearch `main` `a6412a4`; AWS read-only `240571105849` (`user/Mayaws`), `eu-central-1`.
-- Befund: Auf `ris-dev` sind Partner Applications, APIProfiles, Credentials, Offers, Entitlements, Partner-/User-Profiles und Applications **0**; Agent Catalog **2** (`jobsearch-agent`, `reference_agent`). Lambda `PARTNER_SURFACE_ENABLED=false`, Erasure/Ledger false. Human JWT Authorizer: Issuer `eu-central-1_ojbmoiYGM`, Audience `7ldhihlpdgsgcl3puvu4oi7ksv`.
-- Testbenutzer: Jobsearch-Pool `ZURSMpD2O`, Client `5hb3…`, `sub 93a43852-a051-7036-28e3-0eee4362cffb`, CONFIRMED/verified, **kein `custom:tenant_id`**; nicht im RIS-Pool.
+- Git-Baseline: Jobsearch `main` `a6412a4`; AWS read-only `<ACCOUNT-ID>` (`user/<IAM-USER>`), `eu-central-1`.
+- Befund: Auf `ris-dev` sind Partner Applications, APIProfiles, Credentials, Offers, Entitlements, Partner-/User-Profiles und Applications **0**; Agent Catalog **2** (`jobsearch-agent`, `reference_agent`). Lambda `PARTNER_SURFACE_ENABLED=false`, Erasure/Ledger false. Human JWT Authorizer: Issuer `<POOL-B>`, Audience `<CLIENT-B>`.
+- Testbenutzer: Jobsearch-Pool `<POOL-A>`, Client `<CLIENT-A>`, `sub <TEST-USER-SUB>`, CONFIRMED/verified, **kein `custom:tenant_id`**; nicht im RIS-Pool.
 - Konsequenz: Jobsearch-Token wird vom aktuellen Authorizer nicht akzeptiert; Partnerroute bleibt 503; ohne Partnerressourcen kein ApplicationV1.
-- Anschlussplan: (1) owner-only `RIS_ADMIN_AUTHORIZATION_FILE` für `arn:aws:iam::240571105849:user/Mayaws`/admin/Tenant `mays-ris-dev` out-of-band; (2) `ris-admin apiprofile create/activate`; (3) `credential issue` in sichere Datei; (4) `partner create` mit Jobsearch-Client; (5) `offer create` + `offer grant` für Testbenutzer-sub; (6) JWT-Authorizer für Jobsearch-Pool/Client (Option A) oder Wechsel auf RIS-Pool-Client (Option B); (7) `PARTNER_SURFACE_ENABLED=true` im Testfenster; (8) Jobsearch-BFF-Env.
+- Anschlussplan: (1) owner-only `RIS_ADMIN_AUTHORIZATION_FILE` für `arn:aws:iam::<ACCOUNT-ID>:user/<IAM-USER>`/admin/Tenant `<RIS-TENANT>` out-of-band; (2) `ris-admin apiprofile create/activate`; (3) `credential issue` in sichere Datei; (4) `partner create` mit Jobsearch-Client; (5) `offer create` + `offer grant` für Testbenutzer-sub; (6) JWT-Authorizer für Jobsearch-Pool/Client (Option A) oder Wechsel auf RIS-Pool-Client (Option B); (7) `PARTNER_SURFACE_ENABLED=true` im Testfenster; (8) Jobsearch-BFF-Env.
 - Identitätsentscheidung: Option A (RIS autorisiert Jobsearch-Pool/Client) bevorzugt; Option B ändert Jobsearch-Login; Token-Übersetzung abgelehnt. Tenant-Claim muss über Registry/Credential aufgelöst werden.
 - Klassifikation: **YELLOW / BLOCKED** — Read-only-Nachweis vollständig; Provisionierung und E2E nicht freigegeben.
 - Terraform-Checks: keine ausgeführt.
@@ -4258,7 +4288,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Phasen: 01A `92be5c1`, 01B `67af66a`, 01C `68ae5de`, 01D `a3c9a04`, 01E `362592d`, 01F `d60ce6a`, Boundary `da10601`.
 - Implementierung: BFF `/api/ris/applications` (List/Detail/Create/Update/Status/Export/Delete/Metrics/Action-Routen), Remote-Adapter, UI-Modi SESSION/REMOTE_PREVIEW, Migration mit Consent-Gate.
 - Vertrag: `location[]`/`source[]` nur genau 1 Wert; manuelle Stellen/Builder-CV blockiert; `status`↔`stage` gemappt; `statusHistory`/`history` im Detail GAP; Delete nur lokales Receipt; `addFeedback`/`addInterview`/`addNote`/`addCoverLetterVersion` bewusst nicht unterstützt.
-- Identität: Jobsearch `ZURSMpD2O`/`5hb3…`; DEV2 öffentlich `K3dkdSipZ`/`21j28…`; RIS-DEV historisch `ojbmoiYGM`/`7ldh…`. Keine automatische JWT-Kompatibilität; RIS muss Jobsearch-Issuer/Client autorisieren. `custom:tenant_id`-Vertrag (Access vs. ID Token) offen.
+- Identität: Jobsearch `<POOL-A>`/`<CLIENT-A>`; DEV2 öffentlich `K3dkdSipZ`/`21j28…`; RIS-DEV historisch `<POOL-B>`/`<CLIENT-B>`. Keine automatische JWT-Kompatibilität; RIS muss Jobsearch-Issuer/Client autorisieren. `custom:tenant_id`-Vertrag (Access vs. ID Token) offen.
 - Live: RIS-interner DEV2-E2E PASS; **Jobsearch-spezifischer DEV2-Pfad BLOCKED** (keine Partnerbindung/Credential/Tenant); `ris-dev` Quellenkonflikt (Apply vs. Hands-on-Handoff „live inventory BLOCKED“). Keine AWS-Abfragen.
 - Ergänzung: `RIS_API_KEY`/`RIS_API_CREDENTIAL` als serverseitige Credential-Aliase zusätzlich zu `RIS_PARTNER_CREDENTIAL`.
 - Tests: BFF **26/26**, Migration **16/16**, Dialog **2/2**, Adapter **21/21**, Bridge **12/12**, UI **2/2**, Boundary **5/5**, Gesamtsuite **1498 passed / 5 skipped**, Build und `git diff --check` PASS.
@@ -4277,7 +4307,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Status: COMPLETE — **YELLOW**; Prozessvorfall dokumentiert; keine RIS-/AWS-Mutation; kein Push
 - Audit-Zeitpunkt: 2026-11-05 (Europe/Berlin)
 - Git-Baseline: Jobsearch `main` `d60ce6a`.
-- Incident: Im Rahmen der RIS-Readiness-Vorbereitung wurden read-only AWS-Abfragen im RIS-DEV-Account `240571105849` und Einsichten in das lokale RIS-Repo durchgeführt, ohne separates ausdrückliches Mandat. Kategorien: DynamoDB-Metadaten/Items, Lambda-Env-Flags, API-Gateway-Routen/Authorizer, Cognito-Pool-/Client-/Testbenutzer-Metadaten. Keine Mutation, keine Secrets/Tokens, keine RIS-Repo-Änderung, keine echten RIS-Requests.
+- Incident: Im Rahmen der RIS-Readiness-Vorbereitung wurden read-only AWS-Abfragen im RIS-DEV-Account `<ACCOUNT-ID>` und Einsichten in das lokale RIS-Repo durchgeführt, ohne separates ausdrückliches Mandat. Kategorien: DynamoDB-Metadaten/Items, Lambda-Env-Flags, API-Gateway-Routen/Authorizer, Cognito-Pool-/Client-/Testbenutzer-Metadaten. Keine Mutation, keine Secrets/Tokens, keine RIS-Repo-Änderung, keine echten RIS-Requests.
 - Impact: Konkrete RIS-Interna sind **quarantänisiert** und werden nicht als Jobsearch-Evidenz verwendet/reproduziert. Die Aussage „Jobsearch nutzt RIS nur über den öffentlichen Vertrag“ wird künftig ausschließlich Jobsearch-seitig belegt.
 - Remediation: `AGENTS.md` Abschnitt „External system boundary — Mays-RIS“; `.opencode/agents/commander.md` Constraint; statischer Boundary-Test `tests/api/ris-boundary.test.mjs` (kein AWS SDK/RIS-Code, keine execute-api-URL, Credential nur serverseitig, ein Browser-Egress, AGENTS-Regel).
 - Tests: Boundary **5/5 PASS**; Gesamtsuite **1497 passed / 5 skipped**; Build und `git diff --check` PASS.
@@ -4388,7 +4418,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Git-Baseline: Jobsearch `main` `fec135c`; RIS lokal `5ebefbd` (enthält `c28c668`, R08 `e0a3fe4`); `ris-dev` R08-Apply 52/4/0/0, `PARTNER_SURFACE_ENABLED=false`.
 - Scope: Testbenutzer-/Cognito-Prüfung, RIS-DEV-Autorisierungsstatus, Endpoint-Matrix, lokaler BFF mit Mock-RIS, Regression.
 - Phase A: Cognito-JWKS öffentlich erreichbar (HTTP 200, 2 Keys); Issuer/Client aus Code verifiziert; tatsächliche Login-/Token-Prüfung **BLOCKED** (IAM `DescribeUserPoolClient` verweigert; Passwort bewusst nicht über unsicheren Shell-Kanal verwendet). Keine Zugangsdaten dokumentiert.
-- Phase B: AWS-Identität `992382612204` ist nicht der ris-dev-Account `240571105849`; kein Zugriff auf Registry/Credential/Tenant. Partner-Registrierung NOT VERIFIED, Credential BLOCKED, Surface nicht live verifiziert (Quelle: DISABLED).
+- Phase B: AWS-Identität `992382612204` ist nicht der ris-dev-Account `<ACCOUNT-ID>`; kein Zugriff auf Registry/Credential/Tenant. Partner-Registrierung NOT VERIFIED, Credential BLOCKED, Surface nicht live verifiziert (Quelle: DISABLED).
 - Phase C: alle ApplicationV1-Routen im RIS-Code implementiert, auf ris-dev2 historisch verifiziert, auf ris-dev deployt, live **BLOCKED** (503).
 - Phase D: BFF unter `api/ris/applications.mjs` mit `api/_lib/ris/{config,auth,client,map}.mjs`; Feature standardmäßig OFF; JWT-RS256/JWKS-Verifikation; Credential nur serverseitig; feste Pfad-Allowlist; kein offener Proxy; 10 s Timeout; keine Retries; explizite 422 bei nicht verlustfreiem Mapping (`location[]`/`source[]` >1, Builder-CV, `imported`); Status→`stage`; Delete-Receipt lokal.
 - Phase E: BFF-Mock-Tests **13/13 PASS**; Gesamtsuite **1427 passed / 5 skipped**; `npm run build`, `git diff --check`, `node --check` PASS. Erster Lauf scheiterte an fehlendem `pdf-lib` im alten `node_modules`; nach `npm ci` grün (keine Versionsänderung, kein `audit fix`).
@@ -4409,7 +4439,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Audit-Zeitpunkt: 2026-11-05 (Europe/Berlin)
 - Git-Baseline: Jobsearch `main` `fec135c` (4 untracked Dokumente unangetastet); RIS lokal `5ebefbd`, enthält `c28c668` und R08 `e0a3fe4`; `ris-dev` R08-Apply 52/4/0/0, `PARTNER_SURFACE_ENABLED=false`.
 - Scope: Phase 01A — Endpoint-, Feld- und Identitätsabgleich zwischen vorhandener Jobsearch-Bewerbungsverwaltung und RIS ApplicationV1.
-- Befunde: RIS-Routen `/v1/partner/me/applications` (Create/List/Detail/Patch/Status/History/Cover-Letter/Export/Delete) vorhanden; Dual-Auth JWT + `X-Api-Credential`. Jobsearch-Issuer/Client (`ZURSMpD2O`/`5hb3…`) ist auf `ris-dev` nicht als Partner autorisiert; kein Credential, kein Tenant, Surface geschlossen (503). Frontend sendet derzeit kein Access-Token an eigene API-Routen.
+- Befunde: RIS-Routen `/v1/partner/me/applications` (Create/List/Detail/Patch/Status/History/Cover-Letter/Export/Delete) vorhanden; Dual-Auth JWT + `X-Api-Credential`. Jobsearch-Issuer/Client (`<POOL-A>`/`<CLIENT-A>`) ist auf `ris-dev` nicht als Partner autorisiert; kein Credential, kein Tenant, Surface geschlossen (503). Frontend sendet derzeit kein Access-Token an eigene API-Routen.
 - Contract-GAPs: `location[]`→`string`, `source[]`→`string`, `jobOrigin` nicht erlaubt, `cvSource` (builder) nicht erlaubt, `statusHistory`/`history` nicht in Detail/List, Delete nur 204 ohne Receipt; OpenAPI-Drift bei `job.url` und `CoverLetterVersion.source`.
 - Mapping: Jobsearch-Status ↔ RIS `stage` verlustfrei; RIS `status` wird serverseitig abgeleitet.
 - Klassifikation: **YELLOW / BLOCKED** — keine reale RIS-Anbindung ohne Identitäts- und Feldentscheidungen.
@@ -4462,6 +4492,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Log: Dieser Auditlog-Eintrag (kein separater Bericht).
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-11-05 · JM-PRIVACY-CACHE-STATEMENT-FIX-01
 - Typ: Legal-Text/Privacy-Transparenz/Fix
 - Status: COMPLETE — Website-Texte korrigiert; **keine Veröffentlichung**, kein Deployment
@@ -4485,6 +4516,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Log: Dieser Auditlog-Eintrag (kein separater Bericht, da Gate bereits dokumentiert).
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01
 - Typ: Repo-Hygiene/Worktree-Konsolidierung/Audit
 - Status: COMPLETE — **Mays-Jobsearch ist jetzt der `main`-Arbeitscheckout**; kein Push, kein Deployment
@@ -4930,6 +4962,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Log: `docs/contracts/JM-RIS-STORAGE-CONSENT-CONTRACT-01.md`
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-11-06 · JM-RIS-VERCEL-PREVIEW-CONFIG-06
 - Typ: Vercel-Preview-Konfiguration/Sicherheits-Gate
 - Status: BLOCKED — **PREVIEW SECRET ISOLATION BLOCKED · NO MUTATIONS · NO DEPLOYMENT**
@@ -4967,6 +5000,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Log: diese Datei.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-11-06 · JM-RIS-VERCEL-TEST-ENV-05-MAIN
 - Typ: Main-Integration/Readiness/Audit
 - Status: COMPLETE — **FAST-FORWARD NACH MAIN · PREVIEW ENV BLOCKED**; kein Push, kein Deployment
@@ -5188,7 +5222,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
   Einwilligungserklaerung. Notice `1.0` bleibt `DRAFT`,
   `legalApprovalRef=null`. Keine Rechtsfreigabe durch Agenten.
 - Environment-Analyse bestaetigt: `ris-dev` ist mit der Jobsearch-Partner-Edge
-  geteilt (`ris-dev-jobsearch-api`, API `c7e9pdwe78`); der Pilot braucht einen
+  geteilt (`ris-dev-jobsearch-api`, API `<EDGE-ID>`); der Pilot braucht einen
   dedizierten Workspace/API, nicht `ris-dev`. `ris-dev2` ist in diesem Account
   nicht vorhanden.
 - Plan: `docs/reports/JM-RIS-STORAGE-PILOT-02-PREVIEW-CONFIG.md` —
@@ -5334,7 +5368,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 **Status:** `CONSENT TEXT READY FOR OPERATOR REVIEW` / `RIS-DEV DEPLOYMENT PREFLIGHT READY`
 
 - Full user-visible text: `application-storage-consent-2026-11-07-v1`, SHA-256 `2615314738ca991f232314529d0bd473585758b4d1dd4b780f29bcc4c5289953`; still DRAFT, no legal approval/mapping.
-- RIS-DEV preflight read-only: `ris-dev-dev-agent` active, `APPLICATION_CONSENT_ENFORCED=false`, `PARTNER_SURFACE_ENABLED=true`, `CONSENT_NOTICE_STATE_ENFORCED`/`CONSENT_PILOT_ALLOWLIST` absent; `c7e9pdwe78` = `ris-dev-jobsearch-api` uses the same Lambda; `g6901and25` also same Lambda; tables ACTIVE, consents TTL disabled, applications TTL enabled on expiresAt.
+- RIS-DEV preflight read-only: `ris-dev-dev-agent` active, `APPLICATION_CONSENT_ENFORCED=false`, `PARTNER_SURFACE_ENABLED=true`, `CONSENT_NOTICE_STATE_ENFORCED`/`CONSENT_PILOT_ALLOWLIST` absent; `<EDGE-ID>` = `ris-dev-jobsearch-api` uses the same Lambda; `g6901and25` also same Lambda; tables ACTIVE, consents TTL disabled, applications TTL enabled on expiresAt.
 - Deployment impact: shared Lambda for partner edge + kernel; scoped allowlist required; global gates must remain false; plan/apply and preview deployment are separate approvals.
 - No push/merge/deploy/apply/env/notice change; no live write. Report: `docs/reports/JM-RIS-STORAGE-PILOT-04-REPORT.md`.
 
@@ -5351,7 +5385,7 @@ Ergänzung zum PILOT-04-Eintrag oben; keine neue Ausführung, kein neuer Testlau
   anerkannte Zuordnung zu RIS `application-storage/1.0`.
 - Preflight-Impact explizit: Der gemeinsame Lambda `ris-dev-dev-agent` bedient
   sowohl `ris-dev-dev-api` (`g6901and25`) als auch `ris-dev-jobsearch-api`
-  (`c7e9pdwe78`, Partner-Edge mit Produktions-Jobsearch-Cognito). Ein globales
+  (`<EDGE-ID>`, Partner-Edge mit Produktions-Jobsearch-Cognito). Ein globales
   `APPLICATION_CONSENT_ENFORCED`/`CONSENT_NOTICE_STATE_ENFORCED` würde daher die
   geteilte Partner-Edge treffen.
 - Deshalb müssen beide globalen Gates `false` bleiben; nur die exakte scoped
@@ -5400,7 +5434,7 @@ Ergänzung zum PILOT-04-Eintrag oben; keine neue Ausführung, kein neuer Testlau
 **Status:** `BLOCKED — OPERATOR/LEGAL TEXT APPROVAL + LEGAL APPROVAL REFERENCE + SYNTHETIC TEST IDENTITY REQUIRED`
 
 - Phase A local update committed `47f73c4`: consent text v2 `application-storage-consent-2026-11-07-v2`, SHA-256 `232cc8206261b5d14f7a269f63a58320f76eea435a65f7e039b25c62d26da0ca`; explicit Bewerbungsstatus/Statusänderungen/Statusverlauf; tests 15/15 + 44/44, build PASS.
-- No final Terraform plan/apply, deployment, push or merge. No `legalApprovalRef`, no notice approval, no synthetic test identity in pool `ZURSMpD2O`; `CONSENT_PILOT_ALLOWLIST` cannot be finalized.
+- No final Terraform plan/apply, deployment, push or merge. No `legalApprovalRef`, no notice approval, no synthetic test identity in pool `<POOL-A>`; `CONSENT_PILOT_ALLOWLIST` cannot be finalized.
 - Required: operator/legal approval of v2 and a real `legalApprovalRef`; approved synthetic `<issuer>|<sub>` (or approval to create one); then saved plan review and exact bundled GO.
 - No live persistence. Report: `docs/reports/JM-RIS-STORAGE-ONE-SHOT-05-REPORT.md`.
 
@@ -6150,9 +6184,9 @@ Ergänzung zum FINAL-PLAN-Eintrag oben; keine Duplikation:
   `FlXserJvs+Cxi0uGTyKkIReLFs2kOTyJXtGTivNe8+0=`, allowlist restored to the
   original operator only. Synthetic test user/data were removed.
 - Actual blocker: `POST /me/erasure` is on the kernel API with Cognito pool
-  `eu-central-1_ojbmoiYGM` / client `7ldhihlpdgsgcl3puvu4oi7ksv`; the
-  Jobsearch partner edge uses pool `eu-central-1_ZURSMpD2O` / client
-  `5hb3f6dj5ialg77jf4blur9g6g` and has no erasure route. Jobsearch tokens get
+  `<POOL-B>` / client `<CLIENT-B>`; the
+  Jobsearch partner edge uses pool `<POOL-A>` / client
+  `<CLIENT-A>` and has no erasure route. Jobsearch tokens get
   401 from the kernel route.
 - Minimal correction: add `POST /v1/partner/me/erasure` to the partner edge
   with the existing JWT authorizer, dispatch to `_handle_me_erasure`, and point
@@ -8487,7 +8521,9 @@ clean. Code commit `c67883a`; no main merge/deploy/RIS/AWS/consent change.
 
 **Status:** `READY FOR VISUAL REVIEW`
 
-**Report:** [27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md](reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md)
+- Log: NOT_LINKED — Report `27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md` existiert in diesem Repository nicht (Stand 2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
+- Not-Linked-Reason: Verweis war tot; Datei liegt nicht in diesem Repository
 
 - Branch `feature/jm-one-click-demo-01`, PR #74; kein Main-Merge, kein Production-Deployment, keine Cognito-/RIS-/AWS-/Consent-Änderung.
 - Auf Basis des bereits fixierten CI-Regressors von JM-DEMO-01 wurde der Demo-Ausstieg robuster gemacht.
@@ -8532,7 +8568,9 @@ clean. Code commit `c67883a`; no main merge/deploy/RIS/AWS/consent change.
 
 **Status:** `READY FOR VISUAL REVIEW`
 
-**Report:** [27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md](reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md)
+- Log: NOT_LINKED — Report `27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md` existiert in diesem Repository nicht (Stand 2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
+- Not-Linked-Reason: Verweis war tot; Datei liegt nicht in diesem Repository
 
 - Branch `feature/jm-one-click-demo-01`, PR #74; kein Main-Merge, kein Production-Deployment, keine Cognito-/RIS-/AWS-/Consent-Änderung.
 - Auf Basis des bereits fixierten CI-Regressors von JM-DEMO-01 wurde der Demo-Ausstieg robuster gemacht.
@@ -9912,6 +9950,7 @@ Ergebnis:
 - Bericht: `docs/DOCUMENTATION_CONSISTENCY_REPORT.md`; Inventar: `docs/DOCUMENTATION_MATRIX.md`; Wiki vorbereitet, nicht veröffentlicht.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-11-25 · JM-UX-CONSOLIDATED-RELEASE-01 — CONTROLLED UX INTEGRATION & RELEASE VERIFICATION
 - Typ: Integrationsbranch, drei UX-Pakete, Konfliktauflösung, gemeinsame Regression, visuelle Abnahme
 - Status: **READY FOR RELEASE APPROVAL**
@@ -10807,6 +10846,7 @@ Ergebnis:
 - Finale QA: Vollsuite 2644/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 PASS; `release:verify` 5/5. Alerts-API 503 und Digest-Pause bleiben aktiv.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-06 · REL-2026-12-06-2.7.2-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -10861,6 +10901,7 @@ Ergebnis:
 - Evidence: fokussierte Parser-/Export-/Preview-/Apply-/Concurrency-/UI-Tests PASS; finale Vollsuite 2742 passed / 5 skipped; Build/TS/API/release:verify 5/5 PASS. A1–A4 Review: PASS für A1/A3/A4; A2-Busy-Lock-Regression gefunden und mit Preview-Run-Zähler + In-Flight-Test behoben; finale Re-Review und Preview-/Release-Gates folgen. Keine neuen Provider-/Produkt-KI-Aufrufe, keine Extra-Abrechnung.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE
 - Typ: MINOR-Kandidat 2.9.0 auf Basis 2.8.0 `994e588` + MOCEF-Architektur `8892a26`; Branch `feature/jm-mocef-exchange-intelligence-01`; Draft PR #111; kein Main-Merge/Tag/Deployment.
 - Umfang: MOCEF/1 Parser/Engine, strikte Duplicate-Key-/BOM-/CRLF-/Größen-/Tiefen-/Operationslimits, Domain-Validierung, Template-/Einzel-/Auswahl-/Gesamt-/Summary-Export, Import-Preview/Konflikte, Session-only atomarer Apply, MOCEF-UI und Hilfe.
@@ -10892,6 +10933,7 @@ Ergebnis:
 - This entry records the decision before merge. Release execution evidence (merge/deploy/tag/release) is reported separately.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-01 — READY FOR VISUAL REVIEW
 - Typ: Targeted UX + Status-Konsistenz; keine neuen Consent-Zwecke/Texte/Gates
 - Root Cause: App-Level-Bewerbungsstatus wurde nach Grant/Withdraw in den
@@ -10926,6 +10968,7 @@ Ergebnis:
 - Nächster Schritt: PR-Checks (CodeQL, Release-Classifikation) verifizieren
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-03 — MAIN MERGE + CI VERIFIED
 - Parallel-PR #111 (MOCEF 2.9.0) als `fd343621` gemergt; Feature-Branch mit
   `main` aktualisiert; Konflikte nur Changelog-Kopf (Unreleased über 2.9.0),
@@ -10947,6 +10990,7 @@ Ergebnis:
   Terraform/Cognito/Allowlist-Änderung
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-04 — ALL RELEASE GATES GREEN
 - Reference-Integrity-Fix als separater Dokumentationsfix: Wiki-Links von
   absolutem `blob/main/docs/USER_GUIDE.md` auf relatives `../USER_GUIDE.md`;
@@ -10960,6 +11004,7 @@ Ergebnis:
   Allowlist-Änderung, keine Versionierung/Tag
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05 — CONTROLLED RELEASE 2.10.0
 - Owner genehmigt kontrollierten Merge und Release des Privacy Consent Centers
   als 2.10.0 (MINOR, Basis 2.9.0, PR #112)
@@ -10975,6 +11020,7 @@ Ergebnis:
   Consent-Änderung, kein Direct-Main-Push, kein Force-Push
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05-ROADMAP — ROADMAP TEXT ALIGNMENT
 - PR [#115] richtet die nutzersichtbaren MOCEF-Roadmap-Texte nach dem
   2.10.0-Release auf 2.11.0 (sequenzieller Application Workflow), 2.12.0
@@ -10983,6 +11029,7 @@ Ergebnis:
   RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-01 — READY FOR CONTROLLED INDEXING
 - SEO-Discovery read-only auf Production 2.10.0: Landing/Rechtsseiten indexierbar,
   private Routen noindex, Sitemap 4 öffentliche URLs, Redirects beabsichtigt
@@ -11011,6 +11058,7 @@ Ergebnis:
   kein Main-Merge, keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-03 — BLOCKED (MOCEF HOTFIX #113)
 - PR #116 HEAD `4cc1d60b` verifiziert; Draft, MERGEABLE, BLOCKED; Checks
   CodeQL/Classification/Vercel PASS, `indexnow` skipping (Gate deaktiviert)
@@ -11040,6 +11088,7 @@ Ergebnis:
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-07 · REL-2026-12-07-2.11.0-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -11509,6 +11558,7 @@ Ergebnis:
 - Gates: Referenzprüfung 13/13 gültig; `docs/templates/` unverändert (16 Punkte).
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-11 · JM-AUDITLOG-TEMPLATES-WIRED-01 — VORLAGE IST VORLAGE, LOG IST LOG
 - Typ: Governance; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
 - Die 16 Pflichtpunkte stehen ab jetzt **nur** in `docs/templates/EXECUTION_LOG_TEMPLATE.md` und `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`. Beide Vorlagen tragen zusätzlich den Abschnitt „Ablage und Index" mit Ablagepfad, Pflichtzeile in `AI_AUDITINDEX.md`, Statuswerten und Verweis auf dieses Log.
@@ -11516,6 +11566,7 @@ Ergebnis:
 - Die Vorlagen in diesem Repository sind byte-identisch mit `mays-opencode-agents/docs/templates/`; der dortige `check-audit` vergleicht die Hashes und meldet Abweichungen.
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-11 · JM-AUDIT-INDEX-GENERATOR-01 — INDEX WIRD AUS DEM LOG ERZEUGT
 - Typ: Governance/Tooling; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
 - Neu: `scripts/audit-index.mjs` leitet `docs/AI_AUDITINDEX.md` vollständig aus `docs/AI_AUDITLOG.md` ab. Der Index ist damit eine Ableitung und kann nicht mehr veralten.
@@ -11526,6 +11577,7 @@ Ergebnis:
 - Evidenz: docs/AI_AUDITINDEX.md (erzeugt), docs/reports/29-01-…-EXECUTION_LOG.md
 
 - Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
+- Not-Linked-Reason: historischer Eintrag; kein Report vorhanden (Stand 2026-12-11)
 2026-12-11 · JM-AUDIT-GATE-01 — BASELINE UND COMMIT-GATE IM PRODUKT-REPO
 - Typ: Governance/Tooling; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
 - Baseline: `docs/audit-baseline.json` friert **427** bestehende Befunde ein (340 verwaiste Reports, 85 Einträge ohne Verweis, 2 tote Verweise). `audit-index --check` meldet ab jetzt nur noch **neue** Befunde und endet nur dann mit Exit 1.
@@ -11569,3 +11621,12 @@ Ergebnis:
 - **Parser:** `NOT_LINKED` gilt als bewusste Erklärung und wird nicht mehr als Befund gezählt.
 - **Endstand:** 729 Einträge, 681 mit Report, 48 erklärt, **702 von 702 Reports verknüpft, 0 verwaist, 0 Befunde**. Baseline 83 → **0**.
 - Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
+
+2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01B — HOOK RECOVERY, NEGATIVTESTS, AUDIT-REDAKTION
+- Typ: Release-Vorbereitung; Branch `release/audit-reporting-01`; kein Produktcode.
+- **Hook-Reparatur:** der Agenten-Hook war syntaktisch defekt (`{` … `fi`). Als `if`-Kette wiederhergestellt; `sh -n` OK in beiden Repositories. Fehlende Prüfer blockieren jetzt fail-closed, die Selbstausnahme `scripts/git-hooks/` ist entfernt, und der Jobsearch-Hook deckt zusätzlich `scripts/`, `package.json` und `vercel.json` ab.
+- **Negativtests tatsächlich ausgeführt:** Jobsearch N1, N1b, N2, N3, N3b, N4, N5, N5b, P1; Agenten-Repo N1, N2, N3, N4, N6, P1. Alle blockierten bzw. erlaubten wie erwartet. N5 im Agenten-Repo nicht anwendbar (keine Baseline).
+- **Redaktion:** elf Kategorien von Infrastruktur- und Personen-Identifikatoren in `docs/AI_AUDITLOG.md` durch neutrale Platzhalter ersetzt — zwei Cognito-Pools, zwei App-Clients, AWS-Konto, IAM-Benutzer, CLI-Profil, Edge-Kennung, Testbenutzer-`sub`, Tenant-Name, absoluter Nutzerpfad. Nachsuche über alle Release-Dateien: 0 Treffer. Aussagen, Ergebnisse und Evidenzketten unverändert; keine History-Umschreibung.
+- **Klassifikation und bewusst erhaltene Angaben:** `docs/AUDIT_REDACTION-01.md` (öffentliche Domains, Vercel-Team-Slug in Preview-URLs, Umgebungsname, synthetische Test-IDs, SARIF-IDs, State-Lineage).
+- **Endstand:** 730 Einträge, 0 offene Befunde, `audit-index --check` PASS.
+- Log: docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md
