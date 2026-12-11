@@ -1,6 +1,7 @@
 ---
 description: Test authoring for Mays-Jobsearch; writes and adjusts test files only, never product logic.
 mode: subagent
+model: opencode-go/deepseek-v4.1-flash
 permissions:
   - action: edit
     resource: "*"

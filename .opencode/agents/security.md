@@ -1,6 +1,7 @@
 ---
 description: Read-only security, auth and privacy review for Mays-Jobsearch.
 mode: subagent
+model: opencode-go/gpt-6-luna
 permissions:
   - action: edit
     resource: "*"

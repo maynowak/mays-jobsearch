@@ -1,6 +1,7 @@
 ---
 description: Read-only task observer for Mays-Jobsearch; watches one assigned task and reports drift and missing gates.
 mode: subagent
+model: opencode-go/claude-haiku-5-5
 permissions:
   - action: edit
     resource: "*"

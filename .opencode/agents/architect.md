@@ -1,6 +1,7 @@
 ---
 description: Read-only architecture and contract review for Mays-Jobsearch.
 mode: subagent
+model: opencode-go/gpt-6-luna
 permissions:
   - action: edit
     resource: "*"

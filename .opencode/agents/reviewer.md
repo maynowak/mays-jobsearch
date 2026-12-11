@@ -1,6 +1,7 @@
 ---
 description: Read-only review of scope, regressions, tests and audit compliance.
 mode: subagent
+model: opencode-go/claude-haiku-5-5
 permissions:
   - action: edit
     resource: "*"

@@ -1,6 +1,7 @@
 ---
 description: Read-only second review for high-risk or contested changes in Mays-Jobsearch.
 mode: subagent
+model: opencode-go/gpt-6-luna
 permissions:
   - action: edit
     resource: "*"

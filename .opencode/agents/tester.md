@@ -1,6 +1,7 @@
 ---
 description: Verification and regression runner for Mays-Jobsearch; does not change product logic.
 mode: subagent
+model: opencode-go/glm-5.3-flash
 permissions:
   - action: edit
     resource: "*"

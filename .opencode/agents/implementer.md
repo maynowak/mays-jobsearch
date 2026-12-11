@@ -1,6 +1,7 @@
 ---
 description: Scoped implementation agent for Mays-Jobsearch.
 mode: subagent
+model: opencode-go/glm-5.3-flash
 permissions:
   - action: edit
     resource: "*"
