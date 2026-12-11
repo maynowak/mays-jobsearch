@@ -1,7 +1,10 @@
-# AI Audit Log — mays-jobsearch
+# mays-jobsearch — AI Audit Log
 
-Dieses Log wird fortlaufend geführt. Der Block unten ist das **Template** und bleibt
-unverändert; Einträge werden darunter angehängt.
+Current workspace: `https://github.com/maynowak/mays-jobsearch.git` (branch `feature/agent-jm-audit-governance-quality-gate-01`)
+
+Diese Datei ist das **Log**. Der **Index** steht in `AI_AUDITINDEX.md`. Die Vorlage
+liegt zusätzlich maschinenlesbar unter `docs/templates/` — beide tragen dieselben
+16 Pflichtpunkte in derselben Reihenfolge.
 
 ==================================================
 EXECUTION LOG / CRASH RECOVERY — MANDATORY
@@ -48,6 +51,31 @@ At the end, finalize the log with the complete audit summary.
 IMPORTANT:
 The execution log itself is part of the audit workflow and must be
 kept accurate even if the audit remains completely read-only.
+
+==================================================
+
+## AGENT & SUBAGENT-REPORT-PFLICHT (verbindlich)
+
+Jeder beauftragte Subagent (Research/Explore/Review/Observer/** — read-only oder
+schreibend) liefert sein Ergebnis als strukturierten Report nach den 16 Pflichtpunkten.
+Die Agenten-Beschreibung (Prompt) MUSS diese Report-Pflicht ausdrücklich enthalten.
+Der Orchestrator trägt die Subagent-Reports eigenständig nach unter:
+
+    docs/reports/<TASK-ID>-<SUBWORKING>-<AUFGABE>-EXECUTION_LOG.md
+
+Der Chatverlauf ist keine Recovery-Quelle.
+
+==================================================
+
+## INDEX
+
+Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich in
+`AI_AUDITINDEX.md`; dort steht auch die Namenskonvention.
+
+==================================================
+
+## EINTRÄGE (chronologisch)
+
 
 2026-10-23 · JOBMATCHER-LOGOUT-FIX-01
 - Typ: Fix/Auth
@@ -9876,3 +9904,11 @@ Ergebnis:
 - Integrität: 404 → 404 Einträge, 9.870 → 9.870 Zeilen, **Multiset-Vergleich 0 Unterschiede**, 0 chronologische Inversionen. Sicherungen unter `/tmp/opencode/AI_AUDITLOG.backup.md` und `.pre-sort.md`.
 - Kein History-Rewrite: 722 Commits wurden analysiert, nicht verändert.
 - Evidenz: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
+
+2026-12-11 · JM-AUDITLOG-CONSOLIDATION-01 — LOG UND INDEX GETRENNT, REFERENZPAAR BEREINIGT
+- Typ: Governance/Konsolidierung; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
+- Befund: die Referenzdateien widersprachen sich selbst — Titel „AI Audit Index" in der Log-Datei, hartcodierte Branch, `Remote: XXXXXX`, eine Platzhalterzeile innerhalb der Index-Tabelle, ein zweiter konkurrierender Index-Abschnitt im Log samt veraltetem Beispiel (`f5235ca`).
+- Konsolidiert: **Log = Log** (Pflicht, 16 Punkte, Subagenten-Report-Pflicht, Verweis auf den Index). **Index = Index** (Konvention, Tabelle, Status-Legende). Kein zweiter Index mehr im Log, keine Platzhalter in der Tabelle.
+- Log: 405 Einträge unverändert, 16 Pflichtpunkte einmal. Index: 13 Reports dieser Arbeitsreihe verlinkt, alle Referenzen lösen auf; 689 historische Reports als solche benannt statt einzeln nachindiziert.
+- Referenzpaar `~/Dokumente/AI_AUDITLOG.md` und `~/Dokumente/AI_AUDITINDEX.md` auf dieselbe Struktur gebracht und mit Platzhaltern versehen.
+- Gates: Referenzprüfung 13/13 gültig; `docs/templates/` unverändert (16 Punkte).
