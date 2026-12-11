@@ -49,6 +49,41 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/07-FLIGHT-BUGFIX-CLICK-NOTES-EXECUTION_LOG.md
+2026-08-16 · TEST_SAFETY_PHASE1_CURRENT — AUS GIT-HISTORIE (COMMIT e5c2aa17)
+- Typ: Nachtrag
+- Status: **COMPLETE**
+- Quelle: Git-Commit `e5c2aa17` vom 2026-08-16 — chore: vercel environment audit step 1 — EDENAI_DEV_API_KEY ABSENT, EDENAI_API_KEY ABSENT, OPENROUTER_API_KEY ABSENT, AP
+- Log: docs/reports/TEST_SAFETY_PHASE1_CURRENT.md
+2026-08-16 · FEATURE_APP_VERSION_FOOTER — AUS GIT-HISTORIE (COMMIT c68a9179)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `c68a9179` vom 2026-08-16 — docs: add feature recovery checkpoint
+- Log: docs/reports/FEATURE_APP_VERSION_FOOTER.md
+2026-08-16 · FEATURE_AI_MATCHING_TIMEOUT — AUS GIT-HISTORIE (COMMIT 00799939)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `00799939` vom 2026-08-16 — docs: analyze ai matching timeout behavior
+- Log: docs/reports/FEATURE_AI_MATCHING_TIMEOUT.md
+2026-08-19 · FEATURE_MATCHING_RETRY_NO_REFETCH — AUS GIT-HISTORIE (COMMIT 12d547f6)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `12d547f6` vom 2026-08-19 — feat: matching retry without job re-fetch
+- Log: docs/reports/FEATURE_MATCHING_RETRY_NO_REFETCH.md
+2026-08-20 · FEATURE_PRECISE_MODEL_FALLBACK_FEEDBACK — AUS GIT-HISTORIE (COMMIT 14dd3230)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `14dd3230` vom 2026-08-20 — feat: precise model fallback feedback
+- Log: docs/reports/FEATURE_PRECISE_MODEL_FALLBACK_FEEDBACK.md
+2026-08-20 · FEATURE_PRECISE_MODEL_FALLBACK_FEEDBACK — AUS GIT-HISTORIE (COMMIT e554c180)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `e554c180` vom 2026-08-20 — docs: execution log for precise model fallback feedback (step 2 finalization)
+- Log: docs/reports/FEATURE_PRECISE_MODEL_FALLBACK_FEEDBACK-EXECUTION-LOG.md
+2026-08-23 · FEATURE_SEARCH_CLEARING — AUS GIT-HISTORIE (COMMIT 55d3d8bc)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `55d3d8bc` vom 2026-08-23 — fix: clear previous search results on new search
+- Log: docs/reports/FEATURE_SEARCH_CLEARING.md
 2026-08-24 · FEATURE_UI_POLISH_EXECUTION-LOG — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -124,11 +159,111 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/STEP_23B_LANDING_ROUTING_EXECUTION_LOG.md
+2026-08-27 · STEP_24_GERMAN_FIRST_LOCALE_LOCATION_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT 69ea6969)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `69ea6969` vom 2026-08-27 — feat: make German the locale-aware default
+- Log: docs/reports/STEP_24_GERMAN_FIRST_LOCALE_LOCATION_EXECUTION_LOG.md
 2026-08-31 · STEP_25_HTML_ENTITY_AND_TRANSLATION_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/STEP_25_HTML_ENTITY_AND_TRANSLATION_EXECUTION_LOG.md
+2026-09-11 · STEP_37E_ATS_API_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT 37cf1a20)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `37cf1a20` vom 2026-09-11 — feat: add ATS analysis API endpoint
+- Log: docs/reports/STEP_37E_ATS_API_EXECUTION_LOG.md
+2026-09-11 · STEP_37D_PRIVACY_AI_DATA_BOUNDARY_DESIGN — AUS GIT-HISTORIE (COMMIT e2ddb8cb)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `e2ddb8cb` vom 2026-09-11 — feat: add AI CV formulation and privacy boundary
+- Log: docs/reports/STEP_37D_PRIVACY_AI_DATA_BOUNDARY_DESIGN.md
+2026-09-11 · STEP_37F_ATS_UI_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT c0291799)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `c0291799` vom 2026-09-11 — feat: add ATS UI and AI consent gate
+- Log: docs/reports/STEP_37F_ATS_UI_EXECUTION_LOG.md
+2026-09-12 · STEP_37G-3_ATS_OVERLAY_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT 3ba0ad39)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `3ba0ad39` vom 2026-09-12 — feat: add ATS overlay with optional AI evaluation
+- Log: docs/reports/STEP_37G-3_ATS_OVERLAY_EXECUTION_LOG.md
+2026-09-13 · STEP_36A_ATS_MATCH_CV_TAILORING_ANALYSIS — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_36A_ATS_MATCH_CV_TAILORING_ANALYSIS.md
+2026-09-13 · STEP_37G_PRODUCT_UI_FOUNDATION_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_37G_PRODUCT_UI_FOUNDATION_EXECUTION_LOG.md
+2026-09-13 · STEP_36C_ATS_REQUIREMENT_EVIDENCE_RULES — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_36C_ATS_REQUIREMENT_EVIDENCE_RULES.md
+2026-09-13 · STEP_23D_M_CANONICAL_HTML_RESET_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_23D_M_CANONICAL_HTML_RESET_EXECUTION_LOG.md
+2026-09-13 · STEP_8_FINAL_REVIEW_REPORT — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_8_FINAL_REVIEW_REPORT.md
+2026-09-13 · STEP_36B_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_36B_EXECUTION_LOG.md
+2026-09-13 · STEP_37A_ATS_EXTRACTION_CORE — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_37A_ATS_EXTRACTION_CORE.md
+2026-09-13 · STEP_36B_JOB_POSTING_DATA_CANONICAL_JOB_MAPPING — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_36B_JOB_POSTING_DATA_CANONICAL_JOB_MAPPING.md
+2026-09-13 · STEP_37G_ATS_UI_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_37G_ATS_UI_EXECUTION_LOG.md
+2026-09-13 · STEP_36A_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_36A_EXECUTION_LOG.md
+2026-09-13 · STEP_36C_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_36C_EXECUTION_LOG.md
+2026-09-13 · STEP_36D_ATS_DATA_CONTRACT_AND_EXTRACTION_ARCHITECTURE — AUS GIT-HISTORIE (COMMIT b3678ee4)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b3678ee4` vom 2026-09-13 — docs: add step execution logs and analysis reports
+- Log: docs/reports/STEP_36D_ATS_DATA_CONTRACT_AND_EXTRACTION_ARCHITECTURE.md
+2026-09-14 · STEP_37G_11_ATS_OVERLAY_REDESIGN_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT d1a203a5)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `d1a203a5` vom 2026-09-14 — docs: add STEP 37G-11 execution log
+- Log: docs/reports/STEP_37G_11_ATS_OVERLAY_REDESIGN_EXECUTION_LOG.md
+2026-09-15 · STEP_37G_14_PRODUCT_UI_VISUAL_POLISH_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT 79eabe8e)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `79eabe8e` vom 2026-09-15 — feat: refine product workspace visual identity
+- Log: docs/reports/STEP_37G_14_PRODUCT_UI_VISUAL_POLISH_EXECUTION_LOG.md
+2026-09-15 · STEP_37G_13_SEARCH_PERSISTENCE_EXECUTION_LOG — AUS GIT-HISTORIE (COMMIT 68d26264)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `68d26264` vom 2026-09-15 — docs: add execution log for STEP 37G-13
+- Log: docs/reports/STEP_37G_13_SEARCH_PERSISTENCE_EXECUTION_LOG.md
 2026-09-18 · RESPONSIVE-01 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -319,6 +454,11 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/CODEQL-01-VERIFICATION-REPORT.md
+2026-09-20 · DESIGN-SYSTEM-01 — AUS GIT-HISTORIE (COMMIT 7d079cb6)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `7d079cb6` vom 2026-09-20 — feat: add ATS re-analysis and improvement delta (CV-IMPROVEMENT-03)
+- Log: docs/reports/DESIGN-SYSTEM-01-EXECUTION_LOG.md
 2026-09-25 · API-CONTRACT-01 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -434,6 +574,26 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: COMPLETE (read-only consolidation, no API code changed)
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/API-CONSOLIDATION-02-EXECUTION_LOG.md
+2026-09-27 · BORDER-COLOR-UPDATE — AUS GIT-HISTORIE (COMMIT 840ce1e9)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `840ce1e9` vom 2026-09-27 — docs: AUDITLOG-CLEANUP-01 - AI_AUDITLOG auf Template reduziert, Eintraege in reports/ je Task
+- Log: docs/reports/BORDER-COLOR-UPDATE-EXECUTION_LOG.md
+2026-09-27 · CV-UPLOAD-UX-11 — AUS GIT-HISTORIE (COMMIT 37c5f533)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `37c5f533` vom 2026-09-27 — fix: CV-Upload UX - Zielrolle im Suchprofil editier-/entfernbar
+- Log: docs/reports/CV-UPLOAD-UX-11-EXECUTION_LOG.md
+2026-09-27 · ATS-PROFILE-INVESTIGATION-01 — AUS GIT-HISTORIE (COMMIT 19c2cbe6)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `19c2cbe6` vom 2026-09-27 — feat: CV-Upload UX - Suche erst mit gewaehltem Profil + ATS-Profil-Untersuchung
+- Log: docs/reports/ATS-PROFILE-INVESTIGATION-01-EXECUTION_LOG.md
+2026-09-27 · CV-UPLOAD-UX-10 — AUS GIT-HISTORIE (COMMIT 19c2cbe6)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `19c2cbe6` vom 2026-09-27 — feat: CV-Upload UX - Suche erst mit gewaehltem Profil + ATS-Profil-Untersuchung
+- Log: docs/reports/CV-UPLOAD-UX-10-EXECUTION_LOG.md
 2026-09-28 · ATS-DEEP-INVESTIGATION-01 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -459,6 +619,16 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/LEGAL-IMPRINT-01-EXECUTION_LOG.md
+2026-09-28 · CV-UPLOAD-UX-12 — AUS GIT-HISTORIE (COMMIT 5fa3bd75)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `5fa3bd75` vom 2026-09-28 — feat: CV-Upload UX - Mehrere Zielrollen im Suchprofil (UX-12)
+- Log: docs/reports/CV-UPLOAD-UX-12-EXECUTION_LOG.md
+2026-09-28 · API-TARGETROLES-01 — AUS GIT-HISTORIE (COMMIT feb3a492)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `feb3a492` vom 2026-09-28 — fix: API - Support multiple targetRole parameters (fixes 500 error)
+- Log: docs/reports/API-TARGETROLES-01-EXECUTION_LOG.md
 2026-09-29 · APIFY-LIVE-TESTS-01 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -749,6 +919,26 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: DECIDED (Kapazitätszahlen 10/2/5 + Nutzungsmodell als Produktvorgabe
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/PROFILE-HIERARCHY-05-EXECUTION_LOG.md
+2026-10-03 · PROFILE-HIERARCHY-04 — AUS GIT-HISTORIE (COMMIT 907d4464)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `907d4464` vom 2026-10-03 — docs: PROFILE-HIERARCHY-04 target behavior specification
+- Log: docs/reports/PROFILE-HIERARCHY-04-EXECUTION_LOG.md
+2026-10-03 · PROFILE-HIERARCHY-03 — AUS GIT-HISTORIE (COMMIT a67d384a)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `a67d384a` vom 2026-10-03 — docs: PROFILE-HIERARCHY-03 search and ATS selection flow audit
+- Log: docs/reports/PROFILE-HIERARCHY-03-EXECUTION_LOG.md
+2026-10-03 · PROFILE-HIERARCHY-01 — AUS GIT-HISTORIE (COMMIT be173fee)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `be173fee` vom 2026-10-03 — docs: PROFILE-HIERARCHY-01 CV search ATS hierarchy audit
+- Log: docs/reports/PROFILE-HIERARCHY-01-EXECUTION_LOG.md
+2026-10-03 · PROFILE-HIERARCHY-02 — AUS GIT-HISTORIE (COMMIT 2e5cd418)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `2e5cd418` vom 2026-10-03 — docs: PROFILE-HIERARCHY-02 data model and migration gap
+- Log: docs/reports/PROFILE-HIERARCHY-02-EXECUTION_LOG.md
 2026-10-04 · SEARCH-HERO-BG-02 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: DONE
@@ -764,6 +954,16 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: DONE
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/SEARCH-HERO-BG-03-EXECUTION_LOG.md
+2026-10-04 · SEARCH-BG-POSITION-01 — AUS GIT-HISTORIE (COMMIT 17ff9eac)
+- Typ: Nachtrag
+- Status: DONE
+- Quelle: Git-Commit `17ff9eac` vom 2026-10-04 — feat: SEARCH-BG-POSITION-01 atrium background behind search area
+- Log: docs/reports/SEARCH-BG-POSITION-01-EXECUTION_LOG.md
+2026-10-04 · SEARCH-WORLD-01 — AUS GIT-HISTORIE (COMMIT f6f954c6)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `f6f954c6` vom 2026-10-04 — feat: SEARCH-WORLD-01 future search world section with intelligence layer
+- Log: docs/reports/SEARCH-WORLD-01-EXECUTION_LOG.md
 2026-10-05 · SEARCH-WORLD-11 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -774,6 +974,51 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/SEARCH-WORLD-10-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-04 — AUS GIT-HISTORIE (COMMIT e6710e94)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `e6710e94` vom 2026-10-05 — feat: SEARCH-WORLD-04 scroll motion for deck columns and floor
+- Log: docs/reports/SEARCH-WORLD-04-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-03 — AUS GIT-HISTORIE (COMMIT 37428012)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `37428012` vom 2026-10-05 — feat: SEARCH-WORLD-03 add AI MATCH ATS intelligence columns
+- Log: docs/reports/SEARCH-WORLD-03-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-07 — AUS GIT-HISTORIE (COMMIT cfc12c43)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `cfc12c43` vom 2026-10-05 — fix: SEARCH-WORLD-07 give results the larger width share
+- Log: docs/reports/SEARCH-WORLD-07-EXECUTION_LOG.md
+2026-10-05 · SEARCH-BG-STATE-01 — AUS GIT-HISTORIE (COMMIT e7c69bbe)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `e7c69bbe` vom 2026-10-05 — fix: SEARCH-BG-STATE-01 keep atrium world vivid after search
+- Log: docs/reports/SEARCH-BG-STATE-01-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-09 — AUS GIT-HISTORIE (COMMIT 34472dcc)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `34472dcc` vom 2026-10-05 — SEARCH-WORLD-09: Halbrundes Podium hinter/unter den Footer als letzter Abschluss
+- Log: docs/reports/SEARCH-WORLD-09-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-05 — AUS GIT-HISTORIE (COMMIT 24387cbe)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `24387cbe` vom 2026-10-05 — feat: SEARCH-WORLD-05 integrate results state into search world
+- Log: docs/reports/SEARCH-WORLD-05-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-06 — AUS GIT-HISTORIE (COMMIT e25b97d8)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `e25b97d8` vom 2026-10-05 — fix: SEARCH-WORLD-06 open job results instead of results pillar
+- Log: docs/reports/SEARCH-WORLD-06-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-08 — AUS GIT-HISTORIE (COMMIT cb78b9a7)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `cb78b9a7` vom 2026-10-05 — fix: SEARCH-WORLD-08 compact and center intelligence world
+- Log: docs/reports/SEARCH-WORLD-08-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-02 — AUS GIT-HISTORIE (COMMIT 42da25b0)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `42da25b0` vom 2026-10-05 — feat: SEARCH-WORLD-02 top-light portal, intelligence deck, half-round floor
+- Log: docs/reports/SEARCH-WORLD-02-EXECUTION_LOG.md
 2026-10-06 · TOP-MENU-02 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -799,6 +1044,46 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/LANDING-JOBSTREAM-02-EXECUTION_LOG.md
+2026-10-07 · LANDING-KI-PULSE-02 — AUS GIT-HISTORIE (COMMIT 899d5757)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `899d5757` vom 2026-10-07 — feat: landing KI pulse sync and interactive\n\n- Sync visual pulse with MATCH_PULSE_EVENT\n- Make mit KI pulse clickable
+- Log: docs/reports/LANDING-KI-PULSE-02-EXECUTION_LOG.md
+2026-10-07 · LANDING-KI-PULSE-03 — AUS GIT-HISTORIE (COMMIT 28addcd2)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `28addcd2` vom 2026-10-07 — fix: landing KI pulse regression and user click spawn\n\n- Fix pulse visibility via animation restart\n- Separate user c
+- Log: docs/reports/LANDING-KI-PULSE-03-EXECUTION_LOG.md
+2026-10-07 · LANDING-KI-PULSE-01 — AUS GIT-HISTORIE (COMMIT 802e1440)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `802e1440` vom 2026-10-07 — feat: landing KI pulse markanter random signal
+- Log: docs/reports/LANDING-KI-PULSE-01-EXECUTION_LOG.md
+2026-10-07 · LANDING-JOBSTREAM-05 — AUS GIT-HISTORIE (COMMIT 27d2b16c)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `27d2b16c` vom 2026-10-07 — fix: user spawn lifecycle for jobstream notes\n\n- Fix immediate disappearance via negative delay\n- Proper removal afte
+- Log: docs/reports/LANDING-JOBSTREAM-05-EXECUTION_LOG.md
+2026-10-07 · LANDING-JOBSTREAM-04 — AUS GIT-HISTORIE (COMMIT 70c80b17)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `70c80b17` vom 2026-10-07 — feat: responsive jobstream note density optimization
+- Log: docs/reports/LANDING-JOBSTREAM-04-EXECUTION_LOG.md
+2026-10-07 · OPENCODE-ORCHESTRATION-01 — AUS GIT-HISTORIE (COMMIT 03cf068c)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `03cf068c` vom 2026-10-07 — feat: OpenCode orchestration foundation for Mays-Jobsearch
+- Log: docs/reports/OPENCODE-ORCHESTRATION-01-EXECUTION_LOG.md
+2026-10-07 · LANDING-JOBSTREAM-03 — AUS GIT-HISTORIE (COMMIT 91a8782b)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `91a8782b` vom 2026-10-07 — fix: landing jobstream note render geometry
+- Log: docs/reports/LANDING-JOBSTREAM-03-EXECUTION_LOG.md
+2026-10-07 · LANDING-JOBSTREAM-06 — AUS GIT-HISTORIE (COMMIT 44797c0d)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `44797c0d` vom 2026-10-07 — feat: landing jobstream organic multi-direction + dynamic cap\n\n- Shared dynamic headroom +10\n- Multi-direction spawn 
+- Log: docs/reports/LANDING-JOBSTREAM-06-EXECUTION_LOG.md
 2026-10-08 · 10-ARBEITSMODELL-CHECKBOX-LAYOUT — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -1004,6 +1289,16 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/JOBMATCHER-ATS-SEMANTIC-NORMALIZATION-01.md
+2026-10-15 · JOBMATCHER-ATS-COMPARISON-LIVE-UPDATE-01 — AUS GIT-HISTORIE (COMMIT 8ac72b4a)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `8ac72b4a` vom 2026-10-15 — feat(ATS): live update for skill addition in comparison view
+- Log: docs/reports/JOBMATCHER-ATS-COMPARISON-LIVE-UPDATE-01.md
+2026-10-15 · JOBMATCHER-CV-CONTEXT-EVIDENCE-INTEGRITY-01 — AUS GIT-HISTORIE (COMMIT 36893273)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `36893273` vom 2026-10-15 — feat(CV): implement evidence integrity for context inference
+- Log: docs/reports/JOBMATCHER-CV-CONTEXT-EVIDENCE-INTEGRITY-01.md
 2026-10-16 · ATS-OVERLAY-PERSISTENCE-FIX — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -1014,6 +1309,11 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/ATS-TABLE-LAYOUT-01-EXECUTION_LOG.md
+2026-10-16 · JOBMATCHER-ATS-OVERLAY-PERSISTENCE-HOTFIX-01 — AUS GIT-HISTORIE (COMMIT d71b7d3e)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `d71b7d3e` vom 2026-10-16 — docs: add execution log for ATS overlay persistence fix
+- Log: docs/reports/JOBMATCHER-ATS-OVERLAY-PERSISTENCE-HOTFIX-01.md
 2026-10-21 · JOBMATCHER-COGNITO-FRONTEND-AUTH-03 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -8908,11 +9208,66 @@ Ergebnis:
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/RIS-ACCOUNT-ERASURE-SEARCH-PROFILES-03-REPORT.md
+2026-11-09 · JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01 — AUS GIT-HISTORIE (COMMIT 4b8b7878)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `4b8b7878` vom 2026-11-09 — docs(cv): record durable default correction
+- Log: docs/reports/JM-RIS-CV-PROFILE-DEFAULT-DURABLE-01-REPORT.md
+2026-11-09 · JM-RIS-CV-PROFILE-VISIBILITY-AND-MAY-HELP-01 — AUS GIT-HISTORIE (COMMIT 3a0e53b0)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `3a0e53b0` vom 2026-11-09 — docs(cv): record visibility and May help verification
+- Log: docs/reports/JM-RIS-CV-PROFILE-VISIBILITY-AND-MAY-HELP-01-REPORT.md
+2026-11-09 · JM-RIS-CV-DERIVED-PROFILE-STORAGE-01 — AUS GIT-HISTORIE (COMMIT ba332fef)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `ba332fef` vom 2026-11-09 — docs(cv): record derived profile storage verification
+- Log: docs/reports/JM-RIS-CV-DERIVED-PROFILE-STORAGE-01-REPORT.md
+2026-11-09 · JM-RIS-CV-PERSISTENT-PROFILES-01 — AUS GIT-HISTORIE (COMMIT 2c8529e1)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `2c8529e1` vom 2026-11-09 — docs(cv): record stored-CV profile reachability fix
+- Log: docs/reports/JM-RIS-CV-PERSISTENT-PROFILES-01-REPORT.md
 2026-11-10 · LIVE-PRODUCTION-BROWSER-E2E-2026-11-10 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/LIVE-PRODUCTION-BROWSER-E2E-2026-11-10.md
+2026-11-10 · CV-BUILDER-IMPORT-01A — AUS GIT-HISTORIE (COMMIT 078aba83)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `078aba83` vom 2026-11-10 — docs(cv-builder): record PDF import verification
+- Log: docs/reports/CV-BUILDER-IMPORT-01A-REPORT.md
+2026-11-10 · CV-BUILDER-IMPORT-01B — AUS GIT-HISTORIE (COMMIT b41709ff)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `b41709ff` vom 2026-11-10 — docs(cv-builder): record parser quality improvements
+- Log: docs/reports/CV-BUILDER-IMPORT-01B-REPORT.md
+2026-11-10 · DESIGN-PROFILE-UX-CONSOLIDATION-01 — AUS GIT-HISTORIE (COMMIT 2ec64af6)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `2ec64af6` vom 2026-11-10 — docs(ux): record profile consolidation verification
+- Log: docs/reports/DESIGN-PROFILE-UX-CONSOLIDATION-01-REPORT.md
+2026-11-10 · DESIGN-PROFILE-UX-CONSOLIDATION-01-FINAL-POLISH — AUS GIT-HISTORIE (COMMIT 35d09370)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `35d09370` vom 2026-11-10 — docs(ux): record final profile hierarchy polish
+- Log: docs/reports/DESIGN-PROFILE-UX-CONSOLIDATION-01-FINAL-POLISH-REPORT.md
+2026-11-10 · PROFILE-UX-CONSOLIDATION-01-DIRECT-SEARCH — AUS GIT-HISTORIE (COMMIT 3d88a887)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `3d88a887` vom 2026-11-10 — docs(search): record direct profile search verification
+- Log: docs/reports/PROFILE-UX-CONSOLIDATION-01-DIRECT-SEARCH-REPORT.md
+2026-11-10 · CV-BUILDER-IMPORT-01B-R1 — AUS GIT-HISTORIE (COMMIT eaed775e)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `eaed775e` vom 2026-11-10 — docs(cv-builder): record R1 real-cv fixes
+- Log: docs/reports/CV-BUILDER-IMPORT-01B-R1-REPORT.md
+2026-11-10 · PROFILE-UX-CONSOLIDATION-01-MOBILE-POLISH — AUS GIT-HISTORIE (COMMIT be1bda96)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `be1bda96` vom 2026-11-10 — docs(ux): record mobile visual review and polish
+- Log: docs/reports/PROFILE-UX-CONSOLIDATION-01-MOBILE-POLISH-REPORT.md
 2026-11-11 · CV-BUILDER-02F-FINAL-MERGE-REVIEW-01 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -8928,6 +9283,41 @@ Ergebnis:
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/CV-BUILDER-02D-MAIN-INTEGRATION-01-REPORT.md
+2026-11-11 · CV-BUILDER-WORKFLOW-02A — AUS GIT-HISTORIE (COMMIT aa87d4c0)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `aa87d4c0` vom 2026-11-11 — docs(cv-builder): record workflow verification
+- Log: docs/reports/CV-BUILDER-WORKFLOW-02A-REPORT.md
+2026-11-11 · CV-BUILDER-MAPPING-02C — AUS GIT-HISTORIE (COMMIT f64f9276)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `f64f9276` vom 2026-11-11 — feat(cv-import): add mapping provenance contract
+- Log: docs/reports/CV-BUILDER-MAPPING-02C-REPORT.md
+2026-11-11 · CV-BUILDER-02F-CORRECTION-01 — AUS GIT-HISTORIE (COMMIT ae7a2b59)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `ae7a2b59` vom 2026-11-11 — docs(cv-import): record 02f real pdf correction
+- Log: docs/reports/CV-BUILDER-02F-CORRECTION-01-REPORT.md
+2026-11-11 · CV-BUILDER-PDF-EXPORT-FIX-01 — AUS GIT-HISTORIE (COMMIT f57a57d0)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `f57a57d0` vom 2026-11-11 — docs(cv-export): record pdf export root cause
+- Log: docs/reports/CV-BUILDER-PDF-EXPORT-FIX-01-REPORT.md
+2026-11-11 · CV-BUILDER-REAL-WORLD-QA-02E — AUS GIT-HISTORIE (COMMIT 69dd4a6b)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `69dd4a6b` vom 2026-11-11 — fix(cv-import): recognise skill architecture headings
+- Log: docs/reports/CV-BUILDER-REAL-WORLD-QA-02E-REPORT.md
+2026-11-11 · CV-BUILDER-IMPORT-UX-02D — AUS GIT-HISTORIE (COMMIT a0937034)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `a0937034` vom 2026-11-11 — feat(cv-import): add guided review and correction workflow
+- Log: docs/reports/CV-BUILDER-IMPORT-UX-02D-REPORT.md
+2026-11-11 · CV-BUILDER-PARSER-02B — AUS GIT-HISTORIE (COMMIT 6c4e0f60)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `6c4e0f60` vom 2026-11-11 — docs(cv-import): record 02b steps a and b
+- Log: docs/reports/CV-BUILDER-PARSER-02B-REPORT.md
 2026-11-12 · CV-BUILDER-03A-HANDOFF-SAFETY-01 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -9582,6 +9972,11 @@ Ergebnis:
 - Grenzen: keine RIS-/AWS-/Cognito-/Consent-/Storage-Vertrags-/Datenänderung, keine zusätzlichen API-/KI-Aufrufe.
 - Bericht: `docs/reports/JM-APPLICATION-SAVE-UX-01.md`.
 
+2026-11-27 · JM-DEMO-GUIDED-TOUR-01-ROADMAP — AUS GIT-HISTORIE (COMMIT de820165)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `de820165` vom 2026-11-27 — chore: add JM-DEMO-GUIDED-TOUR-01 roadmap execution log
+- Log: docs/reports/27-11-JM-DEMO-GUIDED-TOUR-01-ROADMAP-EXECUTION_LOG.md
 2026-11-29 · JM-SEC-CODEQL-MAIN-REMEDIATION-01 — 21 OFFENE MAIN-ALERTS AUFGEKLÄRT
 - Typ: CodeQL-Alert-Reconciliation, Kategorie-Migration, Security-/Quality-Nachweis, Doku
 - Status: **VERIFIED & MERGED** — 21/21 Main-Alerts `fixed`, 0 Dismissals, 0 offene Alerts; kontrolliert auf `origin/main`, kein manuelles Deployment
@@ -9784,6 +10179,11 @@ Ergebnis:
 - External link verification optional; unterscheidet network failures (unreachable) von missing targets (404/410)
 - 19/19 Focused tests PASS; Vollsuite 2216 PASS / 5 SKIP; keine Regressionen
 
+2026-11-30 · JM-RELEASE-MANAGEMENT-01C — AUS GIT-HISTORIE (COMMIT 47d6b398)
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: Git-Commit `47d6b398` vom 2026-11-30 — feat(release-mgmt): JM-REL-01D version and changelog consistency module (read-only validator + changelog audit + release
+- Log: docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
 2026-12-01 · JM-RELEASE-MANAGEMENT-03D-SEC — SECURITY REMEDIATION & LEGACY-CODEQL-ANALYSE
 - Typ: CodeQL-Remediation (7 Findings), Regressionstests, Legacy-Konfigurations-Analyse, Doku
 - Status: **SECURITY REMEDIATED — READY FOR FINAL MERGE PREFLIGHT** — kein Main-Merge, keine Dismissals/Risikoakzeptanz, keine Ruleset-/Required-Check-Änderung, keine SARIF-/Analyse-Eingriffe, kein Version-Bump (2.2.0), kein Deployment, keine Parallel-Branch-Änderung.
@@ -10382,12 +10782,14 @@ Ergebnis:
 - JM-UX-57C: vorhandener `.navbar.scrolled`-State wird wiederverwendet; Sidebar `top` folgt sichtbar/ausgeblendet (90px/16px bei 74px Navbar), Wheel-Grenzen werden nach dem Übergang neu berechnet und geklemmt; echter Chromium-Wheel-Test inkl. Richtungswechsel, Reduced Motion (0s) und Mobile (static, kein Overflow) PASS. Evidenz `docs/reports/assets/JM-UX-57C/57c-navbar-sidebar-sync.json`.
 - JM-UX-58: Radar-Labels 13px (12px <=1100), dynamische Breite, zweizeilig, voller Titel via title/aria/focus. Chromium-Abnahme 1920/1440/1280/1024: keine Label-/Karten-/Aktions-Overlaps; Mobile Labels hidden, kein Overflow. Header-Gutter und 48px Label-Gap; Radar-Punkte/Animationen/Farben unverändert. Evidenz `docs/reports/assets/JM-UX-58/radar-label-assertions.json` + Screenshots.
 - QA: Fokus-/HTTP-Integration und Vollsuite 2687/5 PASS; Build/API PASS; JM-UX-58 Browser-Abnahme PASS. Unabhängige Review-Session `ses_db3bc0b1affegTDNoMrRO0KAOf` (Reviewer, Modell nicht unabhängig verifizierbar → Model unverified): **PASS** am Head `6462c7a` und **PASS** für JM-UX-58 am Head `189170c`; Preview-/Production-Gates ausstehend.
+- Log: docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md
 2026-12-06 · REL-2026-12-06-2.7.2 — TRANSLATION REPAIR PATCH — RECONCILED
 - Typ: PATCH auf 2.7.1; PR #107 gemergt und in Production deployed (`8b63bd4`); **kein Tag, kein GitHub Release**.
 - Befund: Gemma 26B free → HTTP 502/model_unavailable; Gemma 31B free → HTTP 200/DE-Übersetzung. Kein kostenpflichtiger Fallback. Production-Acceptance fehlgeschlagen; keine rückwirkende Erfolgsbehauptung.
 - Fix/Ergebnis: ausgewähltes Modell an Detail-Translation übergeben; freier Fallback-Versuch; konkrete Modell-/Quota-Fehler; Request-ID-Race-Schutz; Originaltext bleibt. Der Live-Fallback führte nicht zu einer erfolgreichen Übersetzung; 2.7.3 korrigiert die Architektur.
 - Sicherheit: Quota, Alerts 503, Digest-Pause, tokenfreie Multi-Tab-Signale und Design Freeze unverändert.
 - QA: Vollsuite 2664/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21; `release:verify` 5/5.
+- Log: docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md
 
 2026-12-06 · REL-2026-12-06-2.7.1 — JM-UX-57 SIDEBAR PATCH
 - Typ: PATCH-Kandidat auf 2.7.0; PR #106; keine Production-Veröffentlichung.
@@ -10984,7 +11386,7 @@ Ergebnis:
 - Paket C: zentraler Guard über Adapter `.opencode/plugin/mays-guard.js` + `.opencode/mays-guard.json`; Integritäts-Pin auf `guard.mjs` (`sha256 35e4ba2c…9d52`); kein absoluter Pfad im Repo; ohne gültige Guard-Quelle fail-closed.
 - Eigener Fehler gefunden und behoben: gleiche Modell-Kurz-ID über eine andere Route (`openrouter` statt `opencode-go`) wurde zunächst erlaubt, weil nur Billing, nicht die Route geprüft wurde. Jetzt `GUARD_MODEL_NOT_ALLOWED`; Harness 27/27.
 - Paket D: **nicht freigegeben**. Nur read-only Inventar (`docs/reports/26-02-…-TESTER-SHELL-INVENTORY.md`); `tester.md` unverändert. 8 Testbefehl-Familien, 53 E2E-Scripts; naive Allowlist würde vier Kern-Gates brechen.
-- Evidenz: `docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION-LOG.md`.
+- Evidenz: `docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md`.
 - Offen: native Live-Acceptance, unabhängiges Review, Runtime-Nachweis von `subagent_depth: 1`, Betriebsdokumentation für `MAYS_GUARD_ROOT`.
 - Gates: lokal `git diff --check`, Allowlist-/Katalog-Abgleich, Adapter-Gegenprobe, Harness 27/27 im Agent-System-Repo. `npm test`/`npm run build` in diesem Paket **NOT_RUN** (kein Produktcode geändert).
 - Kein Merge, kein Push, kein Deployment, keine RIS-/AWS-/Cognito-Berührung, keine zusätzliche Abrechnung.
@@ -11139,4 +11541,13 @@ Ergebnis:
 - Stattdessen: Einträge **aus dem Report selbst** erzeugt — Datum und Task-ID aus Dateiname/Inhalt, Status aus dem Report, Verweis auf den Report. Jeder Nachtrag trägt `- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag`, damit er sich nicht als Zeitzeuge ausgibt.
 - Ergebnis: 409 → **655** Einträge (+246). Verknüpfte Reports 366 → **612**. Verwaiste Reports 340 → **94** (die ohne erkennbares Datum). Baseline 427 → **181**.
 - 94 verwaiste Reports bleiben: kein Datum im Namen oder Inhalt. Sie stehen im Index namentlich und sind nicht gelöscht.
+- Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
+
+2026-12-11 · JM-AUDIT-GIT-BACKFILL-02 — 80 EINTRÄGE AUS DER GIT-HISTORIE, PARSER KORRIGIERT
+- Typ: Governance/Nachtrag; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
+- **80 Reports ohne Datum** in Name und Inhalt hatten alle einen Commit. Einträge daraus erzeugt, mit Commit als Quelle: `- Quelle: Git-Commit <sha> vom <datum> — <commit-message>`. Titel: `<DATUM> · <TASK-ID> — AUS GIT-HISTORIE (COMMIT <sha>)`.
+- **Parser-Fehler behoben:** die Erkennung akzeptierte nur `docs/reports/…`-Pfade. Drei reale Schreibweisen wurden nicht erkannt — nackter Dateiname in Backticks, Dateiname mit Leerzeichen (`01- JM-SECURITY…`), relativer Markdown-Link (`reports/…`). Jetzt zählt jede bekannte Report-Datei, die im Eintrag vorkommt, unabhängig von der Schreibweise.
+- **Zwei Verweise repariert:** `26-01-…-EXECUTION-LOG.md` (Bindestrich) → `_LOG.md`; fehlender Log-Verweis im 2.7.3-Eintrag ergänzt, ebenso im 2.7.2-Eintrag.
+- Ergebnis: 656 → **736 Einträge**; verknüpfte Reports 692 → **702 (alle)**; verwaiste Reports **0**; Baseline 101 → **83**.
+- Nebenbefund: **6 doppelte Titel-Paare** im Log (u. a. `JOBMATCHER-OIDC-CALLBACK-URL-FIX-01` 4×). Vorbestehend, nicht durch diesen Task verursacht; Zusammenführung wäre ein eigener Schritt.
 - Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
