@@ -8456,7 +8456,7 @@
       "status": "** DETERMINISM VERIFIED — RELEASE VERIFY 5/5 — READY FOR CONTROLLED MAIN RECOVERY",
       "firstDate": "2026-12-11",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "506f6cc 2026-12-11",
       "prs": [
         134,
         129
@@ -9900,7 +9900,7 @@
       "status": "** `SEO INDEXING CONSOLIDATED — REUSABLE WORK PRESERVED — RECONCILIATION VERIFIED — READY FOR OWNER REVIEW — INDEPENDENT",
       "firstDate": "2026-12-09",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "468f685 2026-12-09",
       "prs": [
         129,
         116,
