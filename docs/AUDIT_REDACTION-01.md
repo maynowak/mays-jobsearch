@@ -32,9 +32,23 @@ Kategorie erhalten bleibt (`<POOL-A>` ≠ `<POOL-B>`), ohne den Wert preiszugebe
 | RIS-Tenant-Name | `<RIS-TENANT>` | 2 | interne Mandantenbezeichnung |
 | Absoluter Nutzerpfad | `$HOME` | 1 (Report 28-03) | lokaler Pfad, kein Release-Inhalt |
 
+**Zweite Runde (2026-12-11, nach dem Abschlussreview).** Die erste Runde hatte sechs Kategorien
+übersehen; sie wurden nachträglich ersetzt:
+
+| Kategorie | Platzhalter | Treffer | Befund |
+|---|---|---:|---|
+| Zweites AWS-Konto | `<ACCOUNT-ID-B>` | 1 | rohe 12-stellige Konto-ID |
+| Dritter Cognito-Pool | `<POOL-C>` | 1 | Pool-Suffix |
+| Dritter Cognito-Client | `<CLIENT-C>` | 1 | Client-Fragment |
+| Cognito-Domain-Präfix | `<COGNITO-DOMAIN-PREFIX>` | 2 | Hosting-Domain |
+| Edge-Name in Klartext | `<EDGE-NAME>` | 4 | hob die Platzhalterwirkung auf |
+| Zweite Edge-Kennung | `<EDGE-ID-B>` | 2 | Infrastruktur-Topologie |
+
 Ersetzungen wurden auch in **verkürzten Schreibweisen** vorgenommen (z. B. `ZURSM…`, `5hb3…`,
 `7ldh…`, `93a43852-…`), da eine Teilkennung dieselbe Ressource identifiziert.
-Nachkontrolle: **0 Treffer** für alle ersetzten Muster über alle vom Release geänderten Dateien.
+Nachkontrolle: **0 Treffer** für alle ersetzten Muster über alle vom Release geänderten Dateien
+(Stand nach der zweiten Runde). Die erste Runde war unvollständig — sie hatte eine zweite
+AWS-Konto-ID als Zeitstempel fehlklassifiziert und zwei weitere Auth-Ressourcen übersehen.
 
 ## 3. Bewusst erhaltene Angaben
 
@@ -61,14 +75,18 @@ Die ersetzten Werte stehen unverändert in der **Git-Historie** dieses Repositor
 **keine History-Umschreibung** vorgenommen (Auftrag: keine History-Umschreibung). Für einen
 Klon vor diesem Commit bleiben sie daher sichtbar.
 
-Zusätzlich enthalten zwei **nicht vom Release geänderte** Reports auf `main` weiterhin einen
-vollständigen Testbenutzer-`sub`:
+Weiterhin enthalten **nicht vom Release geänderte** Dateien dieselben Kategorien. Sie liegen
+außerhalb des Release-Scopes und wurden **nicht** angefasst; eine Redaktion dort ist eine
+separate, ausdrücklich zu beauftragende Maßnahme:
 
-- `docs/reports/JM-RIS-INTEGRATION-GAP-CLOSURE-01.md`
-- `docs/reports/RIS-JOBSEARCH-DEV-CONNECT-01.md`
+- `docs/BRANDING.md` (Cognito-Pool/Client, Domain)
+- `docs/reports/JM-RIS-INTEGRATION-GAP-CLOSURE-01.md`, `docs/reports/RIS-JOBSEARCH-DEV-CONNECT-01.md`
+  (vollständiger Testbenutzer-`sub`)
+- `docs/reports/RIS-ACCOUNT-ERASURE-SEARCH-PROFILES-03-REPORT.md`,
+  `docs/reports/JM-RIS-CV-STORAGE-CONSENT-V1-APPROVAL-PACKET.md`,
+  `docs/reports/04-01-OAUTH-CALLBACK-FIX-01-EXECUTION_LOG.md` sowie weitere Reports
 
-Diese Dateien liegen außerhalb des Release-Scopes und wurden **nicht** angefasst. Eine
-Redaktion dort ist eine separate, ausdrücklich zu beauftragende Maßnahme.
+Diese Liste ist eine Stichprobe aus dem Abschlussreview, keine vollständige Inventur.
 
 ## 6. Nicht geändert
 

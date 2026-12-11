@@ -70,10 +70,21 @@ Daraus folgt:
 | `git commit --no-verify` | **unwirksam** |
 | `git push` | **unwirksam** — kein Server-Gegenstück |
 | Merge (Jobsearch-Hook, `MERGE_HEAD` vorhanden) | **bewusst ausgenommen**; Konfliktauflösung wird nicht geprüft |
-| Rebase | Hook läuft je Commit, `--no-verify` hebelt ihn aus |
+| Rebase | **nicht belegt**; ein Rebase kann Commits ohne Hook-Lauf erzeugen (`--no-verify` ohnehin) |
 
 Der Merge-Ausnahmefall ist sachlich begründet (sonst wäre jeder Merge blockiert), verschiebt die
 Prüfung aber auf den Zeitpunkt vor dem Merge. Er ist kein Ersatz für einen Server-Check.
+
+Weitere Einschränkungen, die das Gate nicht schließt:
+
+- **Baseline-Freigabe per Umgebungsvariable** (`MAYS_BASELINE_APPROVED=1`): verhindert ein
+  versehentliches Weiten, nicht ein bewusstes.
+- **`LEGACY`-Ausnahme** im Jobsearch-Hook: Dateien unter `docs/reports/LEGACY` sind vom
+  Report-Gate ausgenommen.
+- **Branch-Pfad `feature/agent-*`**: verlangt irgendeinen neuen Report, ohne Task-ID- oder
+  Inhaltsprüfung; der Branchname ist frei wählbar.
+- **Arbeitsbaum statt Index**: der Index-Check liest die Arbeitsdatei, nicht den gestagten Blob.
+  Eine ungestagte Änderung kann den Check daher beeinflussen.
 
 ## 5. Risikobewertung
 

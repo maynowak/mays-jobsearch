@@ -66,9 +66,12 @@ for (let i = 0; i < lines.length; i += 1) {
   // only an explicit log line is a reference; prose may mention a path that intentionally
   // lives on another branch
   for (const line of block.split("\n").filter((l) => l.startsWith("- Log:"))) {
-    for (const path of line.match(/docs\/reports\/[A-Za-z0-9._/ -]+\.(?:md|json)/g) ?? []) {
-      const name = path.split("/").pop();
-      if (!reportSet.has(name)) dead.push(name);
+    // a line may name more than one report; split it so every path is checked on its own
+    for (const part of line.split(/\s+und\s+|,\s+|;\s+/)) {
+      for (const path of part.match(/docs\/reports\/[A-Za-z0-9._/ -]+\.(?:md|json)/g) ?? []) {
+        const name = path.trim().split("/").pop();
+        if (!reportSet.has(name)) dead.push(name);
+      }
     }
   }
 

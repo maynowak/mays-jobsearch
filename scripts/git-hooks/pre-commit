@@ -22,8 +22,9 @@ if [ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then
 fi
 
 STAGED=$(git diff --cached --name-only)
-NEW_REPORTS=$(echo "$STAGED" | grep -E '^docs/reports/.*\.(md|json)$' | grep -v '^docs/reports/LEGACY' || true)
-CODE=$(echo "$STAGED" | grep -E '^(src/|api/|scripts/|package.json|vercel.json)' || true)
+# only a NEW report satisfies the gate; editing an existing one is not new evidence
+NEW_REPORTS=$(git diff --cached --diff-filter=A --name-only | grep -E '^docs/reports/.*\.(md|json)$' | grep -v '^docs/reports/LEGACY' || true)
+CODE=$(echo "$STAGED" | grep -E '^(src/|api/|scripts/|\.github/workflows/|index\.html|vite\.config\.ts|tsconfig|package\.json|vercel\.json|opencode\.json)' || true)
 LOG_STAGED=$(echo "$STAGED" | grep -E '^docs/AI_AUDITLOG\.md$' || true)
 
 if [ -n "$NEW_REPORTS" ] && [ -z "$LOG_STAGED" ]; then

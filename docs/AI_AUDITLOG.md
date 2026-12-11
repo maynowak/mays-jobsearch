@@ -11639,3 +11639,13 @@ Ergebnis:
 - **Folgerung:** ein lokaler Hook ist kein nicht umgehbares Gate. Die Release-Gates sind lokal ausgeführt und belegt, nicht serverseitig erzwungen. Kein Workflow ruft `audit:check` auf; auch `release:verify` nicht.
 - **Empfehlungen ohne Umsetzung:** CI-Job `audit` als Pflicht-Check, mindestens eine Freigabe, Hook-Installation dokumentieren, Merge-Ausnahme durch Server-Check flankieren. Neue Infrastruktur bleibt ausdrücklich unausgeführt und freigabepflichtig.
 - Log: docs/reports/RELEASE-01C-QUALITY-GATE-AND-ENFORCEMENT.md
+
+2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01D — ABSCHLUSSREVIEW, BLOCKER BEHOBEN
+- Typ: Release-Vorbereitung; Branch `release/audit-reporting-01`; kein Produktcode; keine neue Infrastruktur.
+- **Review:** `reviewer-01` auf `claude-haiku-5-5` (Provider `opencode-go`), Session `ses_d9addeaedffeGxSnZzwnf6YFnP`, read-only. Unabhängigkeit über Runtime-Metadaten gegen Commander `deepseek-v4.1-flash` belegt.
+- **BLOCKER im Review bestätigt:** die erste Redaktionsrunde hatte eine **zweite AWS-Konto-ID** übersehen (als Zeitstempel fehlklassifiziert) sowie einen dritten Cognito-Pool/Client, eine Cognito-Domain, einen Edge-Namen in Klartext und eine zweite Edge-Kennung. Sechs Kategorien nachträglich ersetzt; Nachsuche über das Log: **0 Treffer**.
+- **Report-Gate gehärtet:** nur **neu hinzugefügte** Reports erfüllen das Gate — eine geänderte Report-Datei genügt nicht mehr. Pfadabdeckung um `.github/workflows/`, `index.html`, `vite.config.ts`, `tsconfig*`, `opencode.json` erweitert. Agenten-Hook deckt zusätzlich `bin/`, `state/`, `tests/`, `package.json` ab.
+- **Tote Verweise:** eine `- Log:`-Zeile mit mehreren Pfaden wird jetzt je Pfad geprüft; zuvor blieb der erste Pfad ungeprüft.
+- **Integrität der Zusammenführung belegt:** 737 → 730 Blöcke, 6 Titel-Gruppen, jede mit vollständiger Zeilenvereinigung; 0 vollständig verlorene Inhalte, 0 unvollständige Einzelblöcke, 38 entfernte Zeilen ausschließlich identische Dubletten. Sicherung dauerhaft außerhalb beider Repositories (`~/backups/audit-evidence/`, `0400`, SHA-256 `fdfb3f42…`). Verfahren: `docs/AUDIT_LOG_INTEGRITY-01.md`.
+- **Klassifikation:** H1, H2, H4, H5, A, C, D geschlossen; H3, H6, B als dokumentierte Einschränkung offen. `opencode.json` (`subagent_depth: 2`) stammt aus `main` (`04a5d9a5`) und ist nicht Teil des Release-Diffs.
+- Log: docs/reports/RELEASE-01D-CLOSURE-REVIEW.md
