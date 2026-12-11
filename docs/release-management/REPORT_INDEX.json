@@ -8,11 +8,11 @@
     "nestedReports": 3,
     "assets": 1261,
     "orphanedAssets": 870,
-    "bytes": 340085065
+    "bytes": 340085179
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 644,
+      "entries": 645,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-11",
       "reportRefs": 697,
@@ -118,10 +118,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 862,
+      "tokens": 863,
       "verified": true,
       "numericRunOrDeploymentIds": 46,
-      "uuidFragments": 24,
+      "uuidFragments": 25,
       "crossRepoRis": 25,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -13625,15 +13625,15 @@
     },
     {
       "path": "docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md",
-      "bytes": 7575,
-      "contentHash": "155053c635151e9c",
+      "bytes": 7689,
+      "contentHash": "6f1da5dc6bf5a2f3",
       "title": "RELEASE-01G — Ledger-Abstimmung und Index-Konsolidierung",
       "category": "release",
       "classification": "auto",
       "status": null,
       "firstDate": "2026-12-11",
       "era": "auditlog-era",
-      "lastCommit": "ce550e2 2026-12-11",
+      "lastCommit": "fcee351 2026-12-11",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -13642,7 +13642,8 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": [
-        "no-status-marker"
+        "no-status-marker",
+        "changed-since-index"
       ]
     },
     {
