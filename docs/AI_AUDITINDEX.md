@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 737 |
-| Einträge mit Report-Verweis | 689 |
-| Verknüpfte Reports | 708 |
+| Log-Einträge | 739 |
+| Einträge mit Report-Verweis | 691 |
+| Verknüpfte Reports | 710 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 417 |
+| Einträge ohne Statusangabe | 419 |
 
 ## Verknüpfte Reports
 
@@ -794,6 +794,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-09 | rel-2026-12-09-2-12-2 | NOT_STATED | docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md |
 | 2026-12-09 | JM-SEO-METADATA-QUALITY-01 | NOT_STATED | docs/reports/JM-SEO-METADATA-QUALITY-01.md |
 | 2026-12-09 | rel-2026-12-09-2-12-3 | NOT_STATED | docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md |
+| 2026-12-09 | JM-SEO-INDEXING-CONSOLIDATION-01 | NOT_STATED | docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md |
 | 2026-12-10 | JM-AUDIT-GOVERNANCE-QUALITY-GATE-01 | NOT_STATED | docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md |
 | 2026-12-11 | OC-TUI-CONSOLIDATION-01 | NOT_STATED | docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md |
 | 2026-12-11 | OC-TUI-CONSOLIDATION-01 | NOT_STATED | docs/reports/26-03-OC-TUI-CONSOLIDATION-01-NATIVE-ACCEPTANCE-BLOCKED.md |
@@ -820,4 +821,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01F | NOT_STATED | docs/reports/RELEASE-01F-GOVERNANCE-INTEGRATION.md |
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01G | NOT_STATED | docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md |
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01G | NOT_STATED | docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md |
+| 2026-12-11 | JM-REL-REPORT-INDEX-DETERMINISM-01 | NOT_STATED | docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md |
 

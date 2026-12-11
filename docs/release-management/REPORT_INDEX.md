@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1972 |
-| Top-level reports (classified) | 708 |
+| Report files (docs/reports, recursive) | 1980 |
+| Top-level reports (classified) | 710 |
 | Nested reports | 3 |
-| Assets | 1261 |
+| Assets | 1267 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 340085514 |
+| Bytes | 340130882 |
 
 ## Classification by category
 
@@ -23,13 +23,13 @@
 | bugfix | 8 |
 | design | 8 |
 | diagnosis | 12 |
-| docs | 17 |
+| docs | 18 |
 | execution | 233 |
 | feature | 119 |
 | privacy-ris | 58 |
 | release | 63 |
 | security | 10 |
-| unclassified | 27 |
+| unclassified | 28 |
 | ux | 141 |
 | verification | 12 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 708 |
-| auto | 70 | | pre-auditlog | 0 |
+| baseline | 611 | | auditlog-era | 710 |
+| auto | 71 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 27 | |  |  |
+| unclassified | 28 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 708 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 710 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 27
+- Unclassified reports (need reliable evidence): 28
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -102,6 +102,7 @@
   - docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
+  - docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md
   - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
   - docs/reports/JM-SEO-METADATA-QUALITY-01.md
@@ -112,7 +113,7 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 84
+- Accounted reports from release-management tasks: 86
   - docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md
   - docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md
   - docs/reports/26-02-OC-TUI-CONSOLIDATION-01-TESTER-SHELL-INVENTORY.md
@@ -148,6 +149,7 @@
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-QSI-SECURITY-API-01.md
   - docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md
+  - docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md
   - docs/reports/JM-RELEASE-CONSOLIDATION-01.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md
@@ -161,6 +163,7 @@
   - docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md
   - docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md
   - docs/reports/JM-RIS-CONSENT-UX-02.md
+  - docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md
   - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
   - docs/reports/JM-SEO-METADATA-QUALITY-01.md

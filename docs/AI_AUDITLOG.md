@@ -11398,6 +11398,21 @@ Ergebnis:
   zusätzliche Abrechnung
 - Bericht: docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md
 
+
+2026-12-09 · JM-SEO-INDEXING-CONSOLIDATION-01 — BRANCH CONSOLIDATION
+- Base main `d520435` / 2.12.3; isolated worktree; no product/public code change.
+- 15 SEO/indexing/ledger branches classified; PR #116 tree is byte-identical to
+  squash merge `0f59406`, then functionally superseded by 2.12.1–2.12.3.
+- No legacy branch merged, rebased, deleted or PR closed; old automatic
+  all-public fallback not reintroduced; current main remains fail-closed.
+- Ledger handoff: actual tags/releases for 2.11.0–2.12.3 vs `prepared` main
+  ledger; PR #131/#132 and docs closure `b50f2133` remain owner-owned and
+  conflicting, no second engine created.
+- F00/PR #129 evidence handoff prepared without overwrite; GSC/Bing/Keyword/AI
+  values remain ACCESS_BLOCKED/NO_DATA and indexing NOT_VERIFIED.
+- Focused tests 82/82; build PASS; release:verify 5/5; report index PASS;
+  production read-only validator PASS, nine URLs 200, private noindex.
+- Report: docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md
 2026-12-10 · JM-AUDIT-GOVERNANCE-QUALITY-GATE-01 — BINDENDE REPORT-PFLICHT UND REPORT-GATE
 - Typ: Governance/Dokumentation (Markdown-only); Branch
   `feature/agent-jm-audit-governance-quality-gate-01` ab `main` `d520435f`; Scope:
@@ -11690,3 +11705,17 @@ Ergebnis:
 - **Verfahren:** Inhalts-Commit → dann `build-report-index --write` → Index in einem **eigenen Commit ohne Report-Änderung** → danach prüfen. Die aufgezeichneten `lastCommit`-Werte bleiben dadurch gültig.
 - **Ergebnis mit diesem Verfahren:** `release:verify` **5/5 PASS** bei sauberem Worktree (`fb744310`), `audit:check` PASS, Report-Index-Regressionen 0, Drift 0.
 - Log: docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md
+
+
+2026-12-11 · JM-REL-REPORT-INDEX-DETERMINISM-01 — DETERMINISM RECOVERY
+- Base main `fa7ec7e5` / 2.12.3; isolated worktree; no product/public/SEO code change.
+- Root cause: `e5716f1` was cited as
+  `feature/jm-ris-vercel-test-env-05-integration`; while the branch was
+  local-only the token was unreachable and classified crossRepoRis (26). The
+  later pushed branch made the commit reachable and silently reduced the bucket
+  to 25, drifting the report index and failing main CodeQL.
+- Fix: deterministic pinned classification for the historically evidenced token,
+  ambiguous cat-file prefixes fail closed, focused regression tests.
+- release:verify 5/5; report index drift none; 222 release-management tests PASS;
+  version 2.12.3 and tag `v2.12.3` on `d520435` unchanged.
+- Report: docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md

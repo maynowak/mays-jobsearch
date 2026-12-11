@@ -63,6 +63,10 @@ export const BASELINE_01A = Object.freeze({
 export const ACCOUNTED_REPORTS = Object.freeze({
   "docs/reports/JM-SEO-PRODUCT-FAVICON-01.md":
     "Added by JM-SEO-PRODUCT-FAVICON-01 (consistent public favicon assets and direct-subpage references); registered at creation.",
+  "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md":
+    "Added by JM-SEO-INDEXING-CONSOLIDATION-01 (branch reconciliation and handoff; documentation only).",
+  "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md":
+    "Added by JM-REL-REPORT-INDEX-DETERMINISM-01 (deterministic SHA token classification and report-index recovery).",
   "docs/reports/JM-SEO-METADATA-QUALITY-01.md":
     "Added by JM-SEO-METADATA-QUALITY-01 (landing metadata length/social consistency remediation); registered at creation.",
   "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md":

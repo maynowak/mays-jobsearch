@@ -1,0 +1,70 @@
+JM-SEO-INDEXING-CONSOLIDATION-01 — content equivalence evidence
+generated: 2026-12-09
+
+Base: origin/main d520435fea3399c3660c7e6a6cd6128d1509f96d
+
+[1] PR116 head 41bc66c2 vs squash merge 0f59406c
+diff_exit=0 (empty means exact tree)
+
+[2] Historical SEO files still present on main
+docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md branch=481ac0dde5 main=481ac0dde5
+docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION.md branch=d824250317 main=d824250317
+docs/reports/REL-2026-12-07-2.11.0-RELEASE-CANDIDATE.md branch=5b4494fc90 main=5b4494fc90
+release-notes/2.11.0.md branch=74832ef23f main=74832ef23f
+src/seoHttpDelivery.test.ts branch=b4f8cd9d44 main=b4f8cd9d44
+
+[3] Same PR116 files later changed on main
+ .github/workflows/indexnow-submit.yml   |  61 ++++-
+ public/favicon.ico                      | Bin 0 -> 6071 bytes
+ public/favicon.svg                      |   4 +
+ public/sitemap.xml                      |  32 ++-
+ scripts/seo/indexnow.mjs                |  57 ++++-
+ scripts/seo/previous-production-sha.mjs | 412 ++++++++++++++++++++++++++++----
+ scripts/seo/validate-production.mjs     |  40 +++-
+ src/seoMetadata.test.ts                 |  13 +-
+ 8 files changed, 549 insertions(+), 70 deletions(-)
+
+[4] Branch-side all-public / initial fallback (superseded)
+85:          PREVIOUS="$(node scripts/seo/previous-production-sha.mjs --current "$DEPLOY_SHA")"
+91:            echo "initial=true" >> "$GITHUB_OUTPUT"
+107:            ARGS+=(--all-public)
+
+[5] Current main fails closed instead of automatic all-public
+origin/main:.github/workflows/indexnow-submit.yml:74:          ALLOW_INITIAL_INPUT: ${{ inputs.allow_initial }}
+origin/main:.github/workflows/indexnow-submit.yml:85:            if [ "${ALLOW_INITIAL_INPUT:-false}" = "true" ]; then
+origin/main:.github/workflows/indexnow-submit.yml:107:            echo "BLOCKED: no usable predecessor SHA; no automatic all-public submission." >&2
+
+[6] Ancestor checks (by recorded HEAD; true = already integrated)
+fix/jm-seo-indexnow-previous-production-01 4fc87ac1 true
+fix/jm-seo-2.11.0-report-index-05b d77d9734 true
+feature/jm-release-index-reconciliation-01 19a1ef34 true
+fix/jm-seo-product-favicon-01 1b7aacaa true (remote branch absent; local/merged history)
+feature/jm-seo-product-pages-01 a1f74efa true
+feature/jm-seo-marketing-strategy-01 ffa51430 true
+fix/jm-seo-metadata-quality-01 c83eb0ee true
+
+[7] docs/jm-2.10.0-index-reconcile patch applicability
+- 11138bf35fe46d01c8f535d34405a1734427eebc
+(leading minus = applied upstream; index later regenerated)
+
+[8] docs/jm-seo-metadata-quality-02-release delta
+ docs/AI_AUDITLOG.md                                |  18 ++
+ docs/release-management/RELEASES.json              |  27 ++-
+ docs/release-management/REPORT_INDEX.json          |  39 +++-
+ docs/release-management/REPORT_INDEX.md            |  17 +-
+ .../reports/REL-2026-12-09-2-12-3-RELEASE-FINAL.md | 244 +++++++++++++++++++++
+ scripts/release-management/lib/baseline-01a.mjs    |   2 +
+ 6 files changed, 328 insertions(+), 19 deletions(-)
+
+[9] Active worktrees for target branches
+/home/dci-student/projects/mays-xrepo-orchestration/repos/mays-jobsearch                                           ae503cb1 [feature/jm-marketing-04b-legal-seo]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jm-marketing-04b-legal-seo                           ae503cb1 [feature/jm-marketing-04b-legal-seo] prunable
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-2.10.0-index-reconcile                     11138bf3 [docs/jm-2.10.0-index-reconcile]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-main-verify-06                             b50f2133 [docs/jm-seo-metadata-quality-02-release]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-marketing-analytics-baseline-01            21f26a5d [feature/jm-marketing-analytics-baseline-01]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-seo-indexnow-previous-production-01        4fc87ac1 [fix/jm-seo-indexnow-previous-production-01]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-seo-marketing-strategy-01                  ffa51430 [feature/jm-seo-marketing-strategy-01]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-seo-metadata-quality-01                    c83eb0ee [fix/jm-seo-metadata-quality-01]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-seo-multi-engine-01                        41bc66c2 [feature/jm-seo-multi-engine-indexing-01]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-seo-product-favicon-01                     1b7aacaa [fix/jm-seo-product-favicon-01]
+/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-seo-product-pages-01                       a1f74efa [feature/jm-seo-product-pages-01]

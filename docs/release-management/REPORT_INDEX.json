@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1972,
-    "topLevelReports": 708,
+    "reportFilesTotal": 1980,
+    "topLevelReports": 710,
     "nestedReports": 3,
-    "assets": 1261,
+    "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340085514
+    "bytes": 340130882
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 645,
+      "entries": 647,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-11",
-      "reportRefs": 697,
+      "reportRefs": 699,
       "prs": [
         1,
         2,
@@ -85,7 +85,9 @@
         116,
         124,
         127,
+        129,
         130,
+        131,
         133
       ]
     },
@@ -118,11 +120,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 863,
+      "tokens": 867,
       "verified": true,
       "numericRunOrDeploymentIds": 46,
-      "uuidFragments": 25,
-      "crossRepoRis": 25,
+      "uuidFragments": 24,
+      "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -257,6 +259,7 @@
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
@@ -304,6 +307,7 @@
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-QSI-SECURITY-API-01.md",
       "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
+      "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
@@ -317,6 +321,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
@@ -356,9 +361,9 @@
     ]
   },
   "linkCheck": {
-    "files": 841,
-    "links": 454,
-    "localLinks": 318,
+    "files": 843,
+    "links": 461,
+    "localLinks": 324,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -8442,6 +8447,29 @@
       ]
     },
     {
+      "path": "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
+      "bytes": 8106,
+      "contentHash": "79b39c2fd8bbf009",
+      "title": "JM-REL-REPORT-INDEX-DETERMINISM-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** DETERMINISM VERIFIED — RELEASE VERIFY 5/5 — READY FOR CONTROLLED MAIN RECOVERY",
+      "firstDate": "2026-12-11",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        134,
+        129
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-11 · JM-REL-REPORT-INDEX-DETERMINISM-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-RELEASE-01-INTEGRATION-REPORT.md",
       "bytes": 5491,
       "contentHash": "78e1f561667ddaad",
@@ -9861,6 +9889,35 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md",
+      "bytes": 17092,
+      "contentHash": "bf776fd3e8e793aa",
+      "title": "JM-SEO-INDEXING-CONSOLIDATION-01",
+      "category": "docs",
+      "classification": "auto",
+      "status": "** `SEO INDEXING CONSOLIDATED — REUSABLE WORK PRESERVED — RECONCILIATION VERIFIED — READY FOR OWNER REVIEW — INDEPENDENT",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        129,
+        116,
+        131,
+        127,
+        132,
+        134
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-SEO-INDEXING-CONSOLIDATION-01"
+      ],
+      "assetRefCount": 6,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
@@ -20371,6 +20428,36 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt",
+      "bytes": 1146,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/branch-inventory.json",
+      "bytes": 7806,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/content-equivalence.txt",
+      "bytes": 4862,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/f00-evidence-handoff.json",
+      "bytes": 2200,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/redirects.txt",
+      "bytes": 457,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/release-reconciliation-handoff.json",
+      "bytes": 3699,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/historical-changed.txt",
