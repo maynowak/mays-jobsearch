@@ -9753,3 +9753,16 @@ Ergebnis:
   frühere Zählangaben (+22/+19/„305 Zeilen“) sind falsch, korrekt +20 bzw. je +3.
 - Kein Merge, kein Push, kein Deployment, keine RIS-/AWS-/Cognito-Berührung, keine
   zusätzliche Abrechnung (`ALLOW_EXTRA_BILLING=false`); genau ein lokaler Commit.
+
+2026-12-11 · OC-TUI-CONSOLIDATION-01 — NATIVE ORCHESTRA INTEGRATION (PAKETE A, B, C)
+- Typ: Governance/Agenten-Integration; Branch `feature/agent-jm-audit-governance-quality-gate-01`; Basis `01f8135b`; geteilte TASK-ID mit `mays-opencode-agents`. Kein Produktcode.
+- Commander-Freeze: `sha256 7e8d581c3da9c5cf5d10d238999ef53e45e18224116e0c48ad253a4cecc10641` vor und nach allen Paketen identisch. Kein `model:`-Feld, keine Permission-Änderung, kein Textumbau.
+- Paket A (additiv): `second-reviewer`, `task-observer`, `test-author`, `.opencode/opencode.jsonc` mit `experimental.subagent_depth: 1`, `docs/AI_AUDITINDEX.md`. Commit `dc2caf5c`.
+- Paket B: je eine `model:`-Zeile in 9 Rollen (`glm-5.3-flash`, `gpt-6-luna`, `claude-haiku-5-5`, `deepseek-v4.1-flash`). Alle gegen `config/allowlist.json` und `config/model-catalog.json` verifiziert. Commit `35430e6a`.
+- Paket C: zentraler Guard über Adapter `.opencode/plugin/mays-guard.js` + `.opencode/mays-guard.json`; Integritäts-Pin auf `guard.mjs` (`sha256 35e4ba2c…9d52`); kein absoluter Pfad im Repo; ohne gültige Guard-Quelle fail-closed.
+- Eigener Fehler gefunden und behoben: gleiche Modell-Kurz-ID über eine andere Route (`openrouter` statt `opencode-go`) wurde zunächst erlaubt, weil nur Billing, nicht die Route geprüft wurde. Jetzt `GUARD_MODEL_NOT_ALLOWED`; Harness 27/27.
+- Paket D: **nicht freigegeben**. Nur read-only Inventar (`docs/reports/26-02-…-TESTER-SHELL-INVENTORY.md`); `tester.md` unverändert. 8 Testbefehl-Familien, 53 E2E-Scripts; naive Allowlist würde vier Kern-Gates brechen.
+- Evidenz: `docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION-LOG.md`.
+- Offen: native Live-Acceptance, unabhängiges Review, Runtime-Nachweis von `subagent_depth: 1`, Betriebsdokumentation für `MAYS_GUARD_ROOT`.
+- Gates: lokal `git diff --check`, Allowlist-/Katalog-Abgleich, Adapter-Gegenprobe, Harness 27/27 im Agent-System-Repo. `npm test`/`npm run build` in diesem Paket **NOT_RUN** (kein Produktcode geändert).
+- Kein Merge, kein Push, kein Deployment, keine RIS-/AWS-/Cognito-Berührung, keine zusätzliche Abrechnung.
