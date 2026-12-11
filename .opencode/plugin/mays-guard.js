@@ -298,6 +298,15 @@ export default async function maysGuard(input, options) {
       if (loadError) {
         throw deny("GUARD_CONFIG_INVALID", `guard unavailable: ${loadError.message}`);
       }
+      // H1 (review): a loadable guard without a usable model policy would admit
+      // delegation with no billing check at all. Delegation therefore requires the
+      // policy; the primary turn stays available (see chat.params).
+      if (!modelPolicy) {
+        throw deny(
+          "GUARD_CONFIG_INVALID",
+          "model and billing policy unavailable (config/allowlist.json); delegation requires it",
+        );
+      }
 
       const agent = sessionAgents.get(event.sessionID) ?? "unknown";
       if (NO_DELEGATE_AGENTS.has(agent)) {

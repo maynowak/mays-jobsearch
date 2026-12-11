@@ -56,6 +56,12 @@ permissions:
   - action: "edit"
     resource: "*"
     effect: deny
+  - action: "read"
+    resource: "**/.env"
+    effect: deny
+  - action: "read"
+    resource: "**/.env.*"
+    effect: deny
   - action: "edit"
     resource: "docs/reports/**"
     effect: allow

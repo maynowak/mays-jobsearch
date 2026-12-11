@@ -23,6 +23,7 @@
 
   // Bewusst NICHT gesetzt:
   // - default_agent: der Agent wird weiterhin explizit gewählt
-  // - providers/policies: bleibt Sache der globalen Konfiguration
   // - agents: Rollen liegen als Dateien unter .opencode/agents/, nicht dupliziert
+  // Hinweis: die Provider-Policy ist oben gesetzt und sperrt alles außer
+  // opencode und opencode-go.
 }

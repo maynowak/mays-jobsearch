@@ -9825,3 +9825,11 @@ Ergebnis:
 - Review- und Regressionstest-Plan vorbereitet, **nicht ausgeführt** (Produktcode nicht berührt). Independence-Nachweis in dieser Session nicht möglich → Review PENDING.
 - PR-Texte und Release-Impact (beide NONE) vorbereitet. Kein Push, kein Merge, kein Tag, kein Deployment.
 - Evidenz: `docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md`.
+
+2026-12-11 · OC-NATIVE-CONFIG-03 — INTEGRATION REVIEW (+ Korrekturrunde 1)
+- Tests tatsächlich gelaufen: Guard-Harness **30/30**, `validate` PASS (20 Agenten), `git diff --check` 0 Fehler in beiden Branches, `node --check` **75/75** `api/**/*.mjs`. **NOT_RUN:** `npm test` und `npm run build` — im Worktree existiert kein `node_modules`; CI führt sie beim PR aus.
+- Review durch Reviewer-Subagent: **kein BLOCKER**, 2 HIGH, 6 MEDIUM. Behoben: **H1** (Delegation verlangt jetzt eine ladbare Modell-Policy; Primär-Turn bleibt nutzbar), **H2** (`subagent_depth` Agent-System 1 → 2), **M3** (`read **/.env` und `**/.env.*` → deny in beiden Task-Commander-Dateien), **L1** (`git push` einheitlich `ask`), **L2** (widersprüchlicher Kommentar), **M6** (Rollenliste 13 → 16).
+- Bewusst offen: **M4** (absolute Pfade in Reports, Redaktion vor dem PR vorgeschlagen), **M2** (Cap 2 vs. „3 Spezialisten" — Cap-Erhöhung in diesem Auftrag verboten), **L3** (Deny-Code unscharf, Verhalten korrekt), **L4** (explizite Overrides bleiben unvalidiert), **L5** (Scope), **L6** (Freeze-Hash MATCH).
+- **Independence-Gate BLOCKED:** Reviewer-Session `ses_d9bed3276ffeEZVdX1dtPPNJmA` lief auf `deepseek-v4.1-flash` — identisch mit dem Commander. Grund: Agenten im Haupt-Checkout haben kein `model:` und erben das Session-Modell. Ein unabhängiges Review ist erst mit eigenen Rollenmodellen (nach Aktivierung) oder anderem Commander-Modell möglich.
+- Unverändert: `commander.md` `7e8d581c…0641`, Caps (4/min · 20/h · 120/Tag · maxConcurrent 2), `codingGuard2026Project`, Tour-Branch `cccfea05`. Kein Push, kein Merge.
+- Evidenz: `docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md`.
