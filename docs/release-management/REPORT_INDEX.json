@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1261,
     "orphanedAssets": 870,
-    "bytes": 340085179
+    "bytes": 340085514
   },
   "reconciliation": {
     "auditlog": {
@@ -13625,15 +13625,15 @@
     },
     {
       "path": "docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md",
-      "bytes": 7689,
-      "contentHash": "6f1da5dc6bf5a2f3",
+      "bytes": 8024,
+      "contentHash": "14fae64487e0a18a",
       "title": "RELEASE-01G — Ledger-Abstimmung und Index-Konsolidierung",
       "category": "release",
       "classification": "auto",
       "status": null,
       "firstDate": "2026-12-11",
       "era": "auditlog-era",
-      "lastCommit": "fcee351 2026-12-11",
+      "lastCommit": "9817c82 2026-12-11",
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
@@ -13642,7 +13642,8 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": [
-        "no-status-marker"
+        "no-status-marker",
+        "changed-since-index"
       ]
     },
     {
