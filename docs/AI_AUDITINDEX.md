@@ -31,7 +31,8 @@ Letzte Aktualisierung: 2026-12-11
 | OC-NATIVE-CONFIG-03 (Integration) | `docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md` | READY FOR INTEGRATION REVIEW |
 | OC-NATIVE-CONFIG-03 (Review) | `docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md` | FINDINGS; H1/H2/M3 behoben |
 | OC-NATIVE-CONFIG-03 (Independence) | `docs/reports/28-03-OC-NATIVE-CONFIG-03-INDEPENDENCE-GATE.md` | Independence PASSED · H-a zunächst falsch verortet |
-| OC-NATIVE-CONFIG-03 (H-a Ursache) | `docs/reports/28-04-OC-NATIVE-CONFIG-03-HA-ROOT-CAUSE.md` | **V1/V2-Inkompatibilität bestätigt** · SDK-Abhängigkeit blockiert |
+| OC-NATIVE-CONFIG-03 (H-a Ursache) | `docs/reports/28-04-OC-NATIVE-CONFIG-03-HA-ROOT-CAUSE.md` | V1/V2-Inkompatibilität bestätigt (SDK-Annahme widerlegt) |
+| OC-NATIVE-CONFIG-03 (V2 Guard) | `docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md` | **H-a BEHOBEN** · H-c offen (Worktrees laden keine Plugins) |
 
 ## Gegenstück im Agent-System-Repository
 

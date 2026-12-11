@@ -9851,3 +9851,13 @@ Ergebnis:
 - Log: keine Fehlermeldung zu `mays-guard` — konsistent mit „Quelle geladen, nicht instanziiert".
 - Unverändert: Plugin, Policy, Caps, Commander, Rollen, Tour-Branch. Kein Push, kein Merge.
 - Evidenz: `docs/reports/28-04-OC-NATIVE-CONFIG-03-HA-ROOT-CAUSE.md`.
+
+2026-12-11 · OC-NATIVE-CONFIG-03 — V2 GUARD: H-a BEHOBEN, zwei neue Befunde
+- **Kein SDK-Import nötig** (`define()` ist Identität). Plugin auf V2 portiert: `export default { id: "mays.guard", async setup(ctx) { … } }`, Hooks über `ctx.tool.hook`.
+- **Runtime-Nachweis:** `opencode plugin list` zeigt `mays.guard` (vorher `-`); Server loggt `loading plugin … entrypoint=file://…` ohne Fehler.
+- **Destruktiver Transform gefunden und entfernt:** ein `ctx.model.transform` entfernte **alle** 464 Modelle (messbar über `/api/model`: 0 im Plugin-Ort vs. 463 ohne) — auch die erlaubten. Ursache: die `Model.Info`-Form entspricht nicht der Annahme. Nach Entfernen wieder 464 Modelle. Modell-/Billing-Durchsetzung bleibt bei nativen `policies` + Admission.
+- **H-c (neu, strukturell):** verlinkte Worktrees laden **keine** Projekt-Plugins — `worktrees/arch03-depth-01` und der Jobsearch-Worktree zeigen „No plugins found", der kanonische Agent-Repo zeigt `mays.guard`. Der Guard ist in Worktrees nicht aktivierbar; das erklärt rückwirkend den inaktiven Jobsearch-Adapter.
+- **H-b/M-c/M-d/M-e offen:** `implementer` mit `edit *`/`shell *` (TC-Grenzen umgehbar), Allowlist/Katalog ungepinnt, `grep`/`glob` ohne `.env`-Schutz, Shell-Verkettung ungeprüft.
+- **Harness ersetzt:** V1-Harness obsolet; neuer V2-Struktur-Harness **9/9**, ausdrücklich als Harness (nicht Runtime) gekennzeichnet.
+- Unverändert: `commander.md`, `codingGuard2026Project`, Caps, Rollen, Tour-Branch. Kein Push, kein Merge, kein neues Paket.
+- Evidenz: `docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md`.
