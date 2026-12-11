@@ -9885,3 +9885,12 @@ Ergebnis:
 - Die 16 Pflichtpunkte stehen ab jetzt **nur** in `docs/templates/EXECUTION_LOG_TEMPLATE.md` und `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`. Beide Vorlagen tragen zusätzlich den Abschnitt „Ablage und Index" mit Ablagepfad, Pflichtzeile in `AI_AUDITINDEX.md`, Statuswerten und Verweis auf dieses Log.
 - Dieses Log enthält die Inline-Dublette nicht mehr, sondern den Verweis auf die Vorlagen. Einträge unverändert (406).
 - Die Vorlagen in diesem Repository sind byte-identisch mit `mays-opencode-agents/docs/templates/`; der dortige `check-audit` vergleicht die Hashes und meldet Abweichungen.
+
+2026-12-11 · JM-AUDIT-INDEX-GENERATOR-01 — INDEX WIRD AUS DEM LOG ERZEUGT
+- Typ: Governance/Tooling; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
+- Neu: `scripts/audit-index.mjs` leitet `docs/AI_AUDITINDEX.md` vollständig aus `docs/AI_AUDITLOG.md` ab. Der Index ist damit eine Ableitung und kann nicht mehr veralten.
+- Befehle: `npm run audit:index` (erzeugen), `npm run audit:check` (nur prüfen).
+- Befund beim ersten Lauf: 407 Einträge, 323 mit Report-Verweis, 366 verknüpfte Reports, **2 tote Verweise**, **340 Reports ohne Eintrag**, 94 Einträge ohne Statusangabe, 84 Einträge ganz ohne Verweis.
+- Der Bericht nennt die Probleme in eigenen Abschnitten (tote Verweise, verwaiste Reports) statt sie zu verschweigen; `--check` endet bei Problemen mit Exit 1.
+- Vorläuferehler behoben: fehlendes `m`-Flag in den Status-/Typ-Regexen hätte alle 407 Einträge als „ohne Status" gezählt.
+- Evidenz: docs/AI_AUDITINDEX.md (erzeugt), docs/reports/29-01-…-EXECUTION_LOG.md
