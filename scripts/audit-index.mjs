@@ -64,6 +64,8 @@ for (let i = 0; i < lines.length; i += 1) {
   entries.push({
     date: m[1],
     title,
+    start: i,
+    end,
     taskId: title.split(/\s+—\s+|\s+-\s+/)[0].trim(),
     status: (statusRe.exec(block)?.[1] ?? "").trim() || "NOT_STATED",
     type: (typeRe.exec(block)?.[1] ?? "").trim() || "NOT_STATED",
@@ -77,7 +79,8 @@ const linked = new Map(); // report name -> [entry]
 const deadLinks = new Map(); // referenced file that does not exist
 
 for (const entry of entries) {
-  if (entry.refs.length === 0) {
+  const declared = /-\s*Log:\s*NOT_LINKED/i.test(lines.slice(entry.start, entry.end).join("\n"));
+  if (entry.refs.length === 0 && !declared) {
     problems.push(`entry without report reference: ${entry.date} · ${entry.title}`);
     keys.push(`entry-no-ref:${entry.date}|${entry.title}`);
   }

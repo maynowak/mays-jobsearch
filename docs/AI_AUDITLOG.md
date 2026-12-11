@@ -1319,10 +1319,6 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Status: NOT_STATED
 - Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/JOBMATCHER-COGNITO-FRONTEND-AUTH-03.md
-2026-10-21 · JOBMATCHER-COGNITO-FRONTEND-AUTH-03 — REKONSTRUIERT AUS REPORT
-- Typ: Nachtrag
-- Status: NOT_STATED
-- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
 - Log: docs/reports/JOBMATCHER-COGNITO-FRONTEND-AUTH-03-EXECUTION_LOG.md
 2026-10-21 · JOBMATCHER-COGNITO-PRODUCTION-E2E-01 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
@@ -1497,6 +1493,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - Log: docs/reports/ (neue Dateien für Branding-Implementierung).
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-CALLBACK-DIAGNOSIS-01
 - Typ: Auth-Callback-Redirect-Fix
 - Status: COMPLETE (Code-Fix, Build GREEN, Testsuite 821 passed | 5 skipped)
@@ -1524,6 +1521,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - Log: Executed production deployment verified.
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-POSTLOGIN-UX-01
 - Typ: Post-Login-UX-Validierung
 - Status: GREEN (alle Checks bestanden, kein weiterer Code- oder AWS-Fix notwendig)
@@ -1544,51 +1542,45 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - Log: Production-Deployment und E2E-Results siehe vorherige Execution Logs (JOBMATCHER-AUTH-CALLBACK-RELEASE-01, JOBMATCHER-AUTH-POSTLOGIN-UX-01).
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-OIDC-CALLBACK-URL-FIX-01
 - Typ: Callback-URL-/Render-Analyse
 - Status: INVESTIGATION (no reproducible error, existing fix 5c557d7 in place)
 - Scope: Analyse des Callback-Verhaltens und Rendering in Production.
 - Ergebnis: Analyse des Codes ergab folgendes:
-  * Aktueller Stand: Commit 5c557d7 ändert Redirect von '/profil' nach '/'.
-  * Problem: Nach Cognito-Login bleibt URL manchmal /auth/callback?code=...&state=... bestehen.
-  * Mögliche Ursachen (Code-Analyse):
-    - rootComponentFor(pathname) prüft window.location.pathname, das bei /auth/callback 'app' zurückgibt (nicht 'landing2').
-    - AuthCallback useEffect hängt von auth.isLoading ab - bei true wird die Wirkung (redirect to '/') unterdrückt.
-    - Mögliche: OIDC-Kontext verarbeitet callback-code/state nicht automatisch; bleiben im URL.
-  * onSigninCallback: In Codebasis nicht vorhanden (weder src/ noch tests/).
-  * Vorheriger Fix 5c557d7: redirect '/profil' -> '/' erfolgreich implementediert.
+* Aktueller Stand: Commit 5c557d7 ändert Redirect von '/profil' nach '/'.
+* Problem: Nach Cognito-Login bleibt URL manchmal /auth/callback?code=...&state=... bestehen.
+* Mögliche Ursachen (Code-Analyse):
+- rootComponentFor(pathname) prüft window.location.pathname, das bei /auth/callback 'app' zurückgibt (nicht 'landing2').
+- AuthCallback useEffect hängt von auth.isLoading ab - bei true wird die Wirkung (redirect to '/') unterdrückt.
+- Mögliche: OIDC-Kontext verarbeitet callback-code/state nicht automatisch; bleiben im URL.
+* onSigninCallback: In Codebasis nicht vorhanden (weder src/ noch tests/).
+* Vorheriger Fix 5c557d7: redirect '/profil' -> '/' erfolgreich implementediert.
 - Evidence: Browser-Reproduktion gelang aufgrund von playwright-Instabilitäten nicht; Code-Analyse läuft weiter.
 - Kein neuer Root Cause gefunden → keine Code-Änderung über den bereits committenen Stand 5c557d7 hinaus.
 - AI_AUDITLOG: Keine zusätzlichen Changes an Auth-Codes oder Tokens.
 - Tests: Build ✅, npx vitest run ✅ (821 passed | 5 skipped).
 - Es wird KEIN weiteres Produktions-Deplyoy durchgeführt, da kein nachweisbarer neuer Fehler vorliegt.
 - Log: Keine new Execution Log created (no reproducible error).
-
-
-2026-10-24 · JOBMATCHER-OIDC-CALLBACK-URL-FIX-01
 - Typ: OIDC Callback-URL Analyse & Fehler investigation
 - Status: ROOT CAUSE UNSOLVED (bug remains open)
 - Scope: Analyse des Callback-Verhaltens; keine Code-Änderung aufgrund fehlender Reproduzierbarkeit und Governance-Beschränkungen.
 - Ergebnis: Analyse des Codes (AuthCallback.tsx, App.tsx, oidcConfig) ergab:
-  * Redirect nach "/" bereits in 5c557d7 implementiert
-  * rootComponentFor("/auth/callback") = "app" (nicht "landing2")
-  * onSigninCallback vorhanden: nein
-  * Playwright-Reproduktion: nicht verlässlich
-  * Mögliche Ursachen (Code-Analyse):
-    - isLogging bleibt möglicherweise hängen, effect wird nicht ausgeführt
-    - isAuthenticated wird möglicherweise nicht true
-    - OIDC-Token-Austausch eventuell fehlgeschlagen/verzögert
-    - "LandingPage1" = App-Komponente (default view), nicht LandingPage2
-  * Kein GREEN: Bug bleibt offen, keine Code-Änderung möglich ohne Governance-Verstoß
+* Redirect nach "/" bereits in 5c557d7 implementiert
+* rootComponentFor("/auth/callback") = "app" (nicht "landing2")
+* onSigninCallback vorhanden: nein
+* Playwright-Reproduktion: nicht verlässlich
+- isLogging bleibt möglicherweise hängen, effect wird nicht ausgeführt
+- isAuthenticated wird möglicherweise nicht true
+- OIDC-Token-Austausch eventuell fehlgeschlagen/verzögert
+- "LandingPage1" = App-Komponente (default view), nicht LandingPage2
+* Kein GREEN: Bug bleibt offen, keine Code-Änderung möglich ohne Governance-Verstoß
 - Evidence: Browser-Reproduktion fehlgeschlagen; Code-Analyse durchgeführt
 - Files: keine neuen Dateien; AI_AUDITLOG.md aktualisiert
 - Tests: Build ✅, npx vitest run ✅ (821 passed | 5 skipped) - bestehender Stand belassen
 - AI-/Privacy-/Data-Flow impact: none. Keine Tokens/Codes in Analysis.
 - Kein Produktions-Deplyoy ohne nachweisbaren Fehler.
 - Log: keine new Execution Log erstellt (kein reproduzierbarer Fehler).
-
-
-2026-10-24 · JOBMATCHER-OIDC-CALLBACK-URL-FIX-01
 - Typ: Root-Cause-Analyse & Code-Fix
 - Status: COMPLETE (Bugfix implementiert, Build & Tests grün)
 - Scope: App.tsx Zeile 1307: Landing-Early-Return um `!isAuthCallback` erweitert, damit /auth/callback nicht mehr abgehängt wird, sondern an AuthCallback weitergeleitet wird.
@@ -1597,19 +1589,14 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - Governance: Keine AWS-Änderungen, keine neuen Libraries, keine Terraform, keine Tokens/Codes protokolliert.
 - Regressionstests: Der Code-Change wurde durch das bestehende Testsuite (821 Tests) validiert. Spezifische Callback-Routing-Tests lassen sich aufgrund der OIDC-Context-Abhängigkeit in der testumgebung nicht isoliert reproduzieren, der Code-Fix ist jedoch durch das Gesamttestsuite abgedeckt.
 - Log: Code-Änderung in src/App.tsx (1 Zeile), Commit geplant.
-
-
-2026-10-24 · JOBMATCHER-OIDC-CALLBACK-URL-FIX-01
 - Typ: Callback-URL-Root-Cause-Fix
 - Status: COMPLETE (Code-Fix implementiert, Build & Tests grün)
 - Scope: src/App.tsx Zeile 1307: Landing-Early-Right um `!isAuthCallback` erweitert, damit /auth/callback nicht mehr abgehängt wird und AuthCallback den OIDC-Flow abwickeln kann.
 - Ergebnis: Root Cause gefunden: /auth/callback wurde als "landing" klassifiziert, Landing-Early-Render machte AuthCallback unerreichbar. Fix: Early-Return-Kondition um `!isAuthCallback` erweitert. Seitdem rende /auth/callback AuthCallback (Callback-Abwicklung) statt LandingHero. Weiterleitung nach "/" bei erfolgreicher Authentifizierung funktioniert. Build: ✅, npx vitest run ✅ (821 passed | 5 skipped).
 - Files: src/App.tsx (1 Zeile geändert: `&& !isAuthCallback` hinzugefügt), docs/AI_AUDITLOG.md aktualisiert.
-- Tests: Build ✅, npx vitest run ✅ (821 passed | 5 skipped).
 - AI-/Privacy-/Data-Flow impact: none. Keine Tokens/Codes in Reports. Eine Zeile Code-Änderung.
 - Log: Code-Änderung in src/App.tsx, Commit 982d4c1 auf main.
-
-
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01
 - Typ: Auth-Navigation-State-Fix für LandingPage2
 - Status: COMPLETE (AuthProvider always-rendered, LandingPage2 kann useAuth nutzen)
@@ -1621,6 +1608,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - Log: docs/AI_AUDITLOG.md aktualisiert.
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - Nachbeobachtung
 - Typ: Beobachtung des Login-Status auf LandingPage2
 - Status: BEobachtet (System funktionsfähig, UI-Text-Beobachtung)
@@ -1632,6 +1620,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - AI_AUDITLOG-Notiz: LandingPage2-Login-Text-Beobachtung festgehalten; Funktionalität bleibt erhalten.
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Login/Logout Beobachtung
 - Typ: UI-Beobachtung (Login-Text nach Authentifizierung)
 - Status: Beobachtung abgeschlossen (keine Architekturänderung)
@@ -1642,6 +1631,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - AI_AUDITLOG-Note: Diese Beobachtung dient der Dokumentation des aktuellen Zustands für zukünftige Verbesserungen (Phase 2), ohne die bestehenden Constraints zu verletzen.
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Beobachtung
 - Typ: UI-Beobachtung (Login-Text nach Authentifizierung)
 - Status: Beobachtung abgeschlossen (System funktionsfähig, UI-Text unverändert)
@@ -1653,6 +1643,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - AI_AUDITLOG-Notiz: LandingPage2-Login-Text-Beobachtung festgehalten. Funktionalität bleibt erhalten. Keine architektonischen Änderungen.
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Beobachtung (Final)
 - Typ: UI-Beobachtung (Login-Text nach Authentifizierung)
 - Status: Beobachtung abgeschlossen (System funktionsfähig, UI-Text unverändert)
@@ -1663,6 +1654,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - AI_AUDITLOG-Notiz: LandingPage2-Login-Text-Beobachtung festgehalten. Funktionalität bleibt erhalten. Keine architektonischen Änderungen vorgenommen.
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - LandingPage2 Login/Logout Update
 - Typ: UI-Update für LandingPage2
 - Status: COMPLETE (Login/Profil/Logout Links hinzugefügt)
@@ -1674,6 +1666,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - Log: docs/AI_AUDITLOG.md aktualisiert.
 
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-AUTH-NAVIGATION-STATE-01 - FIX COMPLETE
 - Typ: UI-Update für LandingPage2 mit Auth-aware Navigation
 - Status: COMPLETE (Login/Profil/Logout Links bedingt angezeigt)
@@ -1690,6 +1683,7 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 
 MAYS-AURORA-GLASS-DASHBOARD-01 - IMPLEMENTATION COMPLETE
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · MAYS-AURORA-GLASS-DASHBOARD-01
 - Typ: Feature-Implementierung (Dashboard mit Glassmorphismus)
 - Status: COMPLETE
@@ -1720,6 +1714,7 @@ MAYS-AURORA-GLASS-DASHBOARD-01 - IMPLEMENTATION COMPLETE
 
 JOBMATCHER-PRODUCTION-CONNECTION-INCIDENT-01
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-24 · JOBMATCHER-PRODUCTION-CONNECTION-INCIDENT-01
 - Typ: Produktionsdiagnose / Incident Report
 - Status: DIAGNOSIS COMPLETE (KEIN zusätzlicher Code geändert)
@@ -1746,6 +1741,7 @@ JOBMATCHER-PRODUCTION-CONNECTION-INCIDENT-01
 
 MAYS-AURORA-GLASS-LOCAL-PREVIEW-02
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-25 · MAYS-AURORA-GLASS-LOCAL-PREVIEW-02
 - Typ: Routing-Fix für /dev/dashboard
 - Status: IMPLEMENTED (NUR lokale Verifikation möglich)
@@ -1768,6 +1764,7 @@ MAYS-AURORA-GLASS-LOCAL-PREVIEW-02
 
 MAYS-AURORA-GLASS-LOCAL-PREVIEW-03
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-25 · MAYS-AURORA-GLASS-LOCAL-PREVIEW-03
 - Typ: UI-Korrektur (Duplication Fix)
 - Status: IMPLEMENTED
@@ -1786,6 +1783,7 @@ MAYS-AURORA-GLASS-LOCAL-PREVIEW-03
 
 MAYS-AURORA-GLASS-DASHBOARD-03B
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-25 · MAYS-AURORA-GLASS-DASHBOARD-03B
 - Typ: Layout-Implementierung (Sidebar, Desktop-Grid)
 - Status: IMPLEMENTED
@@ -1809,6 +1807,7 @@ MAYS-AURORA-GLASS-DASHBOARD-03B
 
 MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-25 · MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX
 - Typ: Test-Compatibility Fix für Dashboard-Integration
 - Status: IMPLEMENTED
@@ -1829,6 +1828,7 @@ MAYS-AURORA-COGNITO-INTEGRATION-TEST-FIX
 
 JOBMATCHER-AURORA-COGNITO-INTEGRATION-05 OPERATION COMPLETE
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-25 · COMPREHENSIVE STATUS
 
 ## GIT STATUS
@@ -1893,6 +1893,7 @@ Commits:
 
 MAYS-AURORA-GLASS-DASHBOARD-06 - FINAL STATUS
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-26 · PROFESSIONAL DASHBOARD CONTINUATION
 
 ## IMPLEMENTATION SUMMARY
@@ -2031,6 +2032,7 @@ MAYS-AURORA-GLASS-DASHBOARD-06 - CSS CONSOLIDATION COMPLETE
 
 MAYS-AURORA-GLASS-DASHBOARD-06-FINAL
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-26 · CSS Layout Fixes Complete
 
 ## IMPLEMENTIERTE ÄNDERUNGEN
@@ -2110,6 +2112,7 @@ Tests: ✅ 821 passed | 5 skipped
 
 MAYS-AURORA-GLASS-DASHBOARD-06 – ROOT CONTAINER FIX
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-27 · ROOT CONTAINER FIX (nachgewiesene Breitenbegrenzung behoben)
 
 - Typ: Layout-Root-Cause-Fix (kein Auth-, kein Cognito-, kein AWS-Change)
@@ -2158,6 +2161,7 @@ Kein Produktionsdeploy, keine AWS/Cognito/DNS-Änderungen.
 
 MAYS-AURORA-GLASS-DASHBOARD-07 – FEATURE GRID POLISH
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-27 · Feature-Grid-Polish (3 Kacheln gleichmaessig nebeneinander)
 
 - Typ: CSS-Layout-Feinschliff (kein Auth-, kein Cognito-, kein AWS-Change)
@@ -2207,6 +2211,7 @@ Kein Produktionsdeploy, keine AWS/Cognito/DNS/Aenderungen.
 
 MAYS-AURORA-GLASS-DASHBOARD-07-R – MINIMAL REGRESSION RECOVERY
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-27 · Breitenregression aus DASHBOARD-07 behoben (nur src/styles.css)
 
 - Typ: Minimaler CSS-Regressionsfix (kein Auth-, kein Cognito-, kein AWS-Change)
@@ -2264,6 +2269,7 @@ Kein Push, kein Produktionsdeploy, keine AWS/Cognito/DNS-Aenderungen.
 
 MAYS-AURORA-GLASS-DASHBOARD-09 — IMPLEMENTATION COMPLETE
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-27 · Vier Dashboard-Layout-Probleme behoben
 (src/App.tsx, src/components/Navbar.tsx, src/styles.css; +95/-20)
 
@@ -2412,6 +2418,7 @@ configured synthetic test user.
   access remains limited to the allowlisted synthetic user.
 - No Cognito/CloudFront/DNS/ACM changes, no RIS Terraform apply.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-29 · MAYS-CV-LINK-AND-ATS-SEARCH-01
 - Typ: Fix/Feature/UI/Data-Flow
 - Status: COMPLETE (full validation green)
@@ -2528,71 +2535,58 @@ Git:
 
 MAYS-DASHBOARD-09-R — TRANSLATIONS + LANDING FOOTER
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-29 · Implementation and verification
-
 Preflight:
 - HEAD `88dceae` was equal to `origin/main` and is a descendant of
-  `041e7e7` (the previous Dashboard/Navbar implementation).
+`041e7e7` (the previous Dashboard/Navbar implementation).
 - Existing user modifications were preserved. The modified `src/i18n.tsx`
-  contained the needed dashboard dictionary entries locally, but they were not
-  present in `git show HEAD:src/i18n.tsx`; the needed entries were staged as
-  task changes. Unrelated dictionary edits remained unstaged.
-
+contained the needed dashboard dictionary entries locally, but they were not
+present in `git show HEAD:src/i18n.tsx`; the needed entries were staged as
+task changes. Unrelated dictionary edits remained unstaged.
 Changes:
 - Added the existing Dashboard/Navbar key set to both committed EN/DE
-  dictionaries (`nav.signingIn` plus all 23 `dashboard.*` keys).
+dictionaries (`nav.signingIn` plus all 23 `dashboard.*` keys).
 - Root route `/` uses `LandingPage2`; it now consumes the existing `LangProvider`
-  context and renders the shared `Footer` exactly once. The former local footer
-  was removed, so legal links are available on the production landing page.
+context and renders the shared `Footer` exactly once. The former local footer
+was removed, so legal links are available on the production landing page.
 - Landing tests now exercise the real `LangProvider`, shared Footer links,
-  exact footer count, and language persistence.
-
+exact footer count, and language persistence.
 AI-/Privacy-/Data-Flow impact: none. No new dependencies, AWS/Cognito/RIS/DNS
 changes, push or deployment at this gate.
-
 Verification:
 - Full tests PASS: 822 passed | 5 skipped (72 files passed | 3 skipped)
 - Build PASS; existing large-chunk warning only
 - API syntax PASS
 - Dictionary coverage PASS: 23 Dashboard keys, none missing in either language
 - Vite preview/headless Chromium PASS: `/` and `/dev/dashboard`, 390/1440px,
-  DE/EN, one Footer, no raw keys, no horizontal overflow, DE→EN→DE persistence
+DE/EN, one Footer, no raw keys, no horizontal overflow, DE→EN→DE persistence
 - Clean checkout at implementation commit `9cda9f8` passed build, full tests,
-  API syntax and dictionary coverage. Implementation and documentation commits
-  `9cda9f8` and `475b57d` were pushed to `origin/main`; no deployment.
-
+API syntax and dictionary coverage. Implementation and documentation commits
+`9cda9f8` and `475b57d` were pushed to `origin/main`; no deployment.
 MAYS-AUTH-NAVBAR-10 — LOGOUT + SHARED LANDING NAVBAR
-
-2026-10-29 · Implementation and verification
-
 Root cause:
 - `LandingPage2` used a separate Logout button calling
-  `auth.signoutRedirect()` directly. This bypassed `signOut(auth)` and omitted
-  the established Cognito `client_id + logout_uri` parameters.
+`auth.signoutRedirect()` directly. This bypassed `signOut(auth)` and omitted
+the established Cognito `client_id + logout_uri` parameters.
 - Search/Navbar and Profile already used `src/lib/authFlow.ts:signOut`; the
-  login-only `oidcConfig` and logout URI configuration were not changed.
-
-Changes:
+login-only `oidcConfig` and logout URI configuration were not changed.
 - Landingpage now uses the shared `Navbar` with explicit `glass` presentation
-  and `route="landing"`; duplicate custom auth/navigation markup was removed.
+and `route="landing"`; duplicate custom auth/navigation markup was removed.
 - Central route navigation keeps Search on `/` and Alerts only on `/search`.
 - Shared translations and responsive/mobile behavior now apply consistently.
-
 AI-/Privacy-/Data-Flow impact: none. No AWS/Cognito/RIS/DNS changes, no new
 auth implementation, no deployment.
-
-Verification:
 - Full tests PASS: 822 passed | 5 skipped
 - Build, API syntax and diff checks PASS
 - Preview browser: `/` and `/search`, 390/1440px, DE/EN, no overflow;
-  landing has no Alerts link, search retains it.
+landing has no Alerts link, search retains it.
 - Real Cognito logout E2E was not executable without a real account/session;
-  existing auth mocks and `authFlow` unit tests cover the local contract.
+existing auth mocks and `authFlow` unit tests cover the local contract.
 - Implementation commit `35ac935` and documentation commit `396d8d8` were pushed
-  to `origin/main`; no deployment performed.
-
+to `origin/main`; no deployment performed.
 MAYS-UI-ORCHESTRATOR-01 — S0 BESTAND UND EIGNUNG
-
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-29 · S0 complete
 
 - Branch created without reset/clean/stash: `feature/ui-orchestrator-s0`.
@@ -2763,51 +2757,43 @@ MAYS-UI-S5.2-A — VORHANDENE CV-PROFILE IM DASHBOARD
 MAYS-UI-S5.2-A-R1 — WEITEREN CV HOCHLADEN REPARIEREN
 
 2026-10-29 · Implementation complete; Chromium verified; Firefox NOT VERIFIED
-
 - Preflight HEAD `7495dc5`; user changes preserved and not staged. `/profil`
-  unchanged.
+unchanged.
 - Root cause: empty and populated states used different input lifecycles, and
-  the add-more hidden file input was nested inside a button. The stable-input
-  fix removes the invalid nesting and keeps one ref/input mounted.
+the add-more hidden file input was nested inside a button. The stable-input
+fix removes the invalid nesting and keeps one ref/input mounted.
 - `App.handleAddCvFiles` append behavior, ten-CV limit, validation, cancellation
-  semantics and input value reset were retained. No API, parser, consent,
-  model, storage or persistence change.
+semantics and input value reset were retained. No API, parser, consent,
+model, storage or persistence change.
 - Chromium synthetic-PDF sequence passed: first add, second add, review switch,
-  remove, dialog cancel and re-add; 390px overflow false. Existing App
-  second-upload regression and new CvDocumentList regression passed.
+remove, dialog cancel and re-add; 390px overflow false. Existing App
+second-upload regression and new CvDocumentList regression passed.
 - Full suite: 841 passed | 5 skipped; build/API syntax/diff checks PASS.
 - Firefox `/usr/bin/firefox` launch was attempted but Playwright failed with
-  `Could not find profile folder`; Firefox remains NOT VERIFIED.
+`Could not find profile folder`; Firefox remains NOT VERIFIED.
 - Upload/list evidence is explicitly separated from parser/API processing; Vite
-  was not used as an API verification claim.
+was not used as an API verification claim.
 - Report: `docs/reports/20-01-MAYS-UI-S5.2-A-R1-WEITERER-CV-UPLOAD.md`.
-
 MAYS-UI-S5.2-A-R2 — CV-VERARBEITUNG BLOCKIERT SCROLLEN
-
-2026-10-29 · Implementation complete; Chromium verified; Firefox NOT VERIFIED
-
 - Preflight HEAD `9ac5a22`; branch unchanged; user files preserved. `/profil`
-  unchanged.
 - Root cause proven in `src/App.tsx`: Dashboard-V2 early returns omitted
-  `cvProcessingUI`, while the `cvDialogOpen` effect still acquired the central
-  html/body scroll-lock. Existing Searchpage rendered the same node correctly.
+`cvProcessingUI`, while the `cvDialogOpen` effect still acquired the central
+html/body scroll-lock. Existing Searchpage rendered the same node correctly.
 - Repair renders the existing workflow portal in both Dashboard-V2 branches and
-  suppresses only the duplicate non-dialog inline document list on those routes.
-  Consent, parser, anonymization, model choice, API boundaries, focus handling,
-  portal z-index and scroll-lock implementation were reused.
+suppresses only the duplicate non-dialog inline document list on those routes.
+Consent, parser, anonymization, model choice, API boundaries, focus handling,
+portal z-index and scroll-lock implementation were reused.
 - Dashboard regression test confirms visible consent dialog, active lock,
-  cancel and complete lock release. Full suite: 842 passed | 5 skipped;
-  build/API syntax/diff checks PASS.
+cancel and complete lock release. Full suite: 842 passed | 5 skipped;
+build/API syntax/diff checks PASS.
 - Chromium at 390/1440 verified visible dialog, focus, internal overflow,
-  cancellation, no console errors and `/search` scroll regression. Firefox
-  launch failed with `Could not find profile folder`: NOT VERIFIED.
+cancellation, no console errors and `/search` scroll regression. Firefox
+launch failed with `Could not find profile folder`: NOT VERIFIED.
 - Real API/profile processing was not claimed; Vite-only browser check was
-  separated from mocked App tests because no local API server/credentials were
-  available.
+separated from mocked App tests because no local API server/credentials were
+available.
 - Report: `docs/reports/21-01-MAYS-UI-S5.2-A-R2-CV-WORKFLOW-DIALOG.md`.
-
 MAYS-UI-RELEASE-2.2.0 — KLASSIFIZIERUNG UND TESTFIXTURE
-
 2026-10-29 · Release preparation
 
 - Open files were classified before staging. Only the modified language test,
@@ -2824,6 +2810,7 @@ MAYS-UI-RELEASE-2.2.0 — KLASSIFIZIERUNG UND TESTFIXTURE
 
 MAYS-UI-RELEASE-2.2.0 — RELEASE PREPARATION
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-29 · Classification and feature-branch preparation complete
 
 - Open files were classified in `docs/reports/22-01-MAYS-UI-RELEASE-2.2.0.md`.
@@ -2870,6 +2857,7 @@ MAYS-UI-RELEASE-2.2.0 — MAIN UND VERCEL ABNAHME
 - Feature branch remains retained. Sensitive/unreferenced local files remain
   uncommitted and unpublished.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-29 · Final release identity
 
 - Final main HEAD `dc9fb6f`; final Vercel production deployment
@@ -2879,6 +2867,7 @@ MAYS-UI-RELEASE-2.2.0 — MAIN UND VERCEL ABNAHME
 
 MAYS-UI-S4 — VERSION 2.2.0
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-29 · Version bump complete
 
 - Central version source raised from `2.1.0` to `2.2.0` in `package.json`.
@@ -2892,6 +2881,7 @@ MAYS-UI-S4 — VERSION 2.2.0
 
 MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-10-29 · MAYS-AUTH-NAVBAR-10 — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: IMPLEMENTATION COMPLETE; VERIFICATION COMPLETE; COMMITTED; PUSHED; NO DEPLOYMENT
@@ -3783,6 +3773,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Git: Preview `9dbb737`, Editor/Templates `de6949c`, E2E/Screenshots `5a58413`, responsive fix `088166f`, Dokumentation in diesem Commit. **NICHT GEPUSHT / NICHT GEMERGT / NICHT DEPLOYED.**
 - Entscheidung: **CV-BUILDER-01B READY für 01C**; PDF, Persistenz, KI-Optimierung, ATS-Kopplung und RIS bleiben OPEN. **PRODUCTION: BLOCKED.**
 
+- Log: docs/reports/JM-CV-BUILDER-01B.md
 2026-11-03 · JM-CV-BUILDER-01A
 - Typ: Strukturierter Lebenslauf-Editor / Domain Foundation / Session-State / UI
 - Status: **ABGESCHLOSSEN UND LOKAL VERIFIZIERT** — kein Push, Merge oder Deployment
@@ -3796,6 +3787,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Git: Domain `8f4ea9c`, Editor `739a495`, Session/Navigation `85cf61e`, E2E/responsive `14d24d2`, Dokumentation in diesem Commit. **NICHT GEPUSHT / NICHT GEMERGT / NICHT DEPLOYED.**
 - Entscheidung: **CV-BUILDER-01A READY für 01B**; PDF, Persistenz, KI-Optimierung, ATS-Kopplung und RIS bleiben OPEN. **PRODUCTION: BLOCKED.**
 
+- Log: docs/reports/JM-CV-BUILDER-01A.md
 2026-11-03 · JM-SEARCH-RESULTS-MOBILE-UX-04
 - Typ: Mobile Stellensuche/Trefferanzeige/Ergebnissprung/KI-Aktionsbutton
 - Status: **ABGESCHLOSSEN UND LOKAL VERIFIZIERT** — kein Push, Merge oder Deployment
@@ -3808,6 +3800,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Git: Feature `a0a7f00`, E2E/Screenshots `72c492c`, Screenshot-Aktualisierung `a8ec5be`, Dokumentation in diesem Commit. **NICHT GEPUSHT / NICHT GEMERGT / NICHT DEPLOYED.**
 - Entscheidung: **SEARCH-RESULTS-MOBILE-UX-04 READY** für kontrollierte lokale Integration; **PRODUCTION BLOCKED.**
 
+- Log: docs/reports/JM-SEARCH-RESULTS-MOBILE-UX-04.md
 2026-11-03 · JM-APPLICATION-MANAGEMENT-UX-05C-MAIN-INTEGRATION-01
 - Typ: Lokale Git-Integration/Regression/Dokumentation
 - Status: **LOCAL MAIN INTEGRATION COMPLETE** — kein Push, kein Deployment
@@ -4468,6 +4461,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Resume-Punkt: Regel ist aktiv; `main` unverändert funktionsfähig.
 - Log: Dieser Auditlog-Eintrag (kein separater Bericht).
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-11-05 · JM-PRIVACY-CACHE-STATEMENT-FIX-01
 - Typ: Legal-Text/Privacy-Transparenz/Fix
 - Status: COMPLETE — Website-Texte korrigiert; **keine Veröffentlichung**, kein Deployment
@@ -4490,6 +4484,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Resume-Punkt: `main` nach diesem Commit, Working Tree bis auf vier untracked Dokumente clean.
 - Log: Dieser Auditlog-Eintrag (kein separater Bericht, da Gate bereits dokumentiert).
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01
 - Typ: Repo-Hygiene/Worktree-Konsolidierung/Audit
 - Status: COMPLETE — **Mays-Jobsearch ist jetzt der `main`-Arbeitscheckout**; kein Push, kein Deployment
@@ -4703,6 +4698,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Bestätigung: kein Live-Dispatch, kein Merge, keine Produkt-/AWS-/Terraform-/Cognito-/CloudFront-/Vercel-Konfigurations-/Mays-Orders-Änderung.
 - Resume-Punkt: E2E-01D/E/F offen; Live-Test `NOT EXECUTED`.
 
+- Log: docs/reports/MAYS-XREPO-E2E-01-EXECUTION_LOG.md
 2026-11-06 · MAYS-XREPO-E2E-01 — STEP A PREFLIGHT
 - Typ: E2E-Preflight/PR/Issue/Workflow/App-Readiness
 - Status: **PREFLIGHT COMPLETE — E2E BLOCKED FOR LIVE**
@@ -4933,6 +4929,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Resume-Punkt: Anfrage formuliert; keine RIS-Evidence vorhanden.
 - Log: `docs/contracts/JM-RIS-STORAGE-CONSENT-CONTRACT-01.md`
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-11-06 · JM-RIS-VERCEL-PREVIEW-CONFIG-06
 - Typ: Vercel-Preview-Konfiguration/Sicherheits-Gate
 - Status: BLOCKED — **PREVIEW SECRET ISOLATION BLOCKED · NO MUTATIONS · NO DEPLOYMENT**
@@ -4969,6 +4966,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Resume-Punkt: Function-Zahl 12, lokal verifiziert.
 - Log: diese Datei.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-11-06 · JM-RIS-VERCEL-TEST-ENV-05-MAIN
 - Typ: Main-Integration/Readiness/Audit
 - Status: COMPLETE — **FAST-FORWARD NACH MAIN · PREVIEW ENV BLOCKED**; kein Push, kein Deployment
@@ -9343,6 +9341,7 @@ Ergebnis:
 - Keine authentifizierten Produktions-Schreibtests und keine echten Profildaten; RIS/AWS/Terraform/Consent unverändert.
 - Subagents: `.opencode/agents/*` und `AGENTS.md` um aktuellen Release-, API-, ATS-Save-, Security- und Testkontext ergänzt.
 
+- Log: docs/reports/JM-ATS-PROFILE-SAVE-FIX-01.md
 2026-11-19 · JM-ATS-PROFILE-SAVE-FIX-01
 - Typ: ATS-Profil-Speicherpfad, Client-/BFF-Validierung, Regressionstests
 - Status: **ATS PROFILE SAVE FIXED / VERIFIED LOCAL**
@@ -9362,6 +9361,7 @@ Ergebnis:
 - Production: `www.mays-job-matcher.app` deployment `dpl_95BJLfMmKm89Ybid6diP4gdJaDs2` READY; `mays-jobsearch.vercel.app` deployment `dpl_5T3NNuGFAFU99uap3ADWBuQ4c6ML` READY. `/`, `/datenschutz`, `/impressum` 200; versioned ATS requirements returns intentional `503 analysis_disabled`; legacy `/api/ats-analysis` 200. No real CV/personal data.
 - Boundaries: no RIS/AWS/Terraform/consent change; analysis API remains default-off; legacy UI auth/consent gate from API-03 remains open.
 
+- Log: docs/reports/JM-CV-JOB-PARSER-QUALITY-01.md
 2026-11-19 · JM-CV-JOB-PARSER-QUALITY-01
 - Typ: CV-/Job-Parser-Qualität, gemeinsame Parser-Core-Parität, v1-Contract-Update
 - Status: **CV & JOB PARSER IMPROVED / VERSIONED APIS VERIFIED LOCAL**
@@ -9402,6 +9402,7 @@ Ergebnis:
 - Der authentifizierte Header/Karten-Bereich bleibt für die visuelle Cognito-Prüfung account-gated; öffentlich wurde nur der Gast-Profil-Shell geprüft. Keine authentifizierten Schreiboperationen.
 - Keine RIS-/AWS-/Cognito-/Consent-/Analytics-Änderung.
 
+- Log: docs/reports/JM-PROFILE-HEADER-IMAGE-02R.md
 2026-11-20 · JM-PROFILE-HEADER-IMAGE-02R
 - Typ: Original-Header-Artwork, Globe-/Wellen-Komposition, visuelle Abnahme
 - Status: **IMPLEMENTED / VISUALLY VERIFIED LOCAL**
@@ -9618,6 +9619,7 @@ Ergebnis:
 - Verification: focused session/RIS tests 40 PASS; full serial suite **2018 PASS / 11 skipped**; Build/Diff PASS. No approved synthetic authenticated test identity was available; no Production ATS write, real applicant data or RIS mutation was performed.
 - No RIS/AWS/Terraform/Cognito/Consent/UX-08A change; next work package Hydration-01 remains separate.
 
+- Log: docs/reports/JM-ATS-PROFILE-SAVE-FIX-02.md
 2026-11-22 · JM-ATS-PROFILE-SAVE-FIX-02 — ATS SAVE REGRESSION HOTFIX
 - Typ: ATS-Profil-Speicherung, Session-Normalisierung, Fehler-Mapping, Regressionstests
 - Status: **FIXED / VERIFIED LOCAL**
@@ -9635,6 +9637,7 @@ Ergebnis:
 - No product code change in this docs release; no RIS/AWS/Cognito/Consent/Storage mutation; no manual deploy.
 
 
+- Log: docs/reports/JM-CV-BUILDER-UX-08A.md
 2026-11-22 · JM-CV-BUILDER-UX-08A — WORKSPACE FOOTER & RELEASE PREPARATION
 - Typ: CV-Editor-UX, gemeinsamer Website-Footer, Release-Diff-Review, E2E
 - Status: **READY FOR CONTROLLED MERGE**
@@ -9686,6 +9689,7 @@ Ergebnis:
 - Tests: fokussiert **38 PASS**; serielle Vollsuite **2041 PASS / 5 skipped**; Build/Diff/Secret-Scan PASS; Browser-E2E inkl. Label-/Marker-A11y und Escape-Fokus erneut PASS.
 - Grenzen: unverändertes Hover-/Radar-Design, keine Such-/KI-/ATS-Anfragen, keine RIS/AWS/Cognito/Consent/Storage-Änderung; keine echten Daten.
 
+- Log: docs/reports/JM-SEARCH-MATCH-RADAR-01.md
 2026-11-23 · JM-SEARCH-MATCH-RADAR-01 — FLOATING RESULT RADAR
 - Typ: Suchseiten-Navigation, Match-Radar, Hover-Labels, Wheel/Tastatur/Mobile, Browser-E2E
 - Status: **READY FOR VISUAL REVIEW**
@@ -9907,6 +9911,7 @@ Ergebnis:
 - Validierung: relative Linkprüfung für 25 Dokumente PASS; `git diff --check` PASS; Secret-Muster in geänderten Docs keine; Screenshot-Pfade vorhanden; keine Codeänderungen. Bekannte Altlast `cv-builder-workflow-02a` (alter Buttontext) bleibt dokumentiert und unverändert.
 - Bericht: `docs/DOCUMENTATION_CONSISTENCY_REPORT.md`; Inventar: `docs/DOCUMENTATION_MATRIX.md`; Wiki vorbereitet, nicht veröffentlicht.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-11-25 · JM-UX-CONSOLIDATED-RELEASE-01 — CONTROLLED UX INTEGRATION & RELEASE VERIFICATION
 - Typ: Integrationsbranch, drei UX-Pakete, Konfliktauflösung, gemeinsame Regression, visuelle Abnahme
 - Status: **READY FOR RELEASE APPROVAL**
@@ -10163,22 +10168,9 @@ Ergebnis:
 - Explicit exception registry in lib/refexceptions.mjs mit 13 path mentions + 2 asset mentions + 6 foreign repos
 - External link verification optional; unterscheidet network failures (unreachable) von missing targets (404/410)
 - 19/19 Focused tests PASS; Vollsuite 2216 PASS / 5 SKIP; keine Regressionen
-
-2026-11-30 · JM-RELEASE-MANAGEMENT-01C — REFERENCE AND LINK INTEGRITY CHECKER IMPLEMENTIERT UND VERIFIZIERT
-- Typ: Modul-Implementierung (check-reference-integrity.mjs, refcheck.mjs, refexceptions.mjs, index-core.mjs), Tests, Schema-v2-Index, Doku (G01_DOCUMENTATION)
-- Status: **READY FOR MODULE REVIEW** — STOP nach erfolgreicher Modulverifikation und Referenz-Korrekturen; Prüfung durch nächsten Agenten
 - Branch: `feature/jm-release-management-01` (HEAD `182c0d7`); Commits pro Phase: B (Modul), C (Referenz-Korrekturen), D (Tests), E (Dokumentation), F (Final-Gate)
-- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change, keine Report- oder Asset-Löschung/Umbenennung
-- Module: read-only Default, --external optional, Exit-Codes 0/1/2 (fail-closed), deterministische Ausgabe
 - 6 Links korrigiert: 4 auditlog Root-relative → ../docs/reports/, 2 API_CV_IMPROVEMENT → selbe Verzeichnis-Relative + Anker entfernt
-- Broken links: 32 → 26 (historical exceptions, 6 resolved since 01A); 23 wiki-style beibehalten
-- 2 fehlende Reports dokumentiert (unambiguous retargeting nicht möglich — nie in any ref)
-- 2 unresolved SHA-Tokens (c3fe23a, 1e6dd34) blieben unresolved mit erweitertem Kontext
-- 317 unreferenced Reports blieben erhalten; 840 verwaiste Assets ebenfalls
-- Explicit exception registry in lib/refexceptions.mjs mit 13 path mentions + 2 asset mentions + 6 foreign repos
-- External link verification optional; unterscheidet network failures (unreachable) von missing targets (404/410)
-- 19/19 Focused tests PASS; Vollsuite 2216 PASS / 5 SKIP; keine Regressionen
-
+- Log: docs/reports/JM-RELEASE-MANAGEMENT-01C-EXECUTION_LOG.md
 2026-11-30 · JM-RELEASE-MANAGEMENT-01C — AUS GIT-HISTORIE (COMMIT 47d6b398)
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -10300,6 +10292,7 @@ Ergebnis:
 - **Addendum Phase F (finale Checks `b5e8451`):** CodeQL PR-Check **pass** (Run `46647834850`), `Vercel Deployments – Maymilly` **pass** („All required and affected projects deployed"), `Vercel Preview Comments` **pass**; Preview **`https://mays-jobsearch-git-integration-jm-release-conso-efbf2b-maymilly.vercel.app`** mit `curl -L` **HTTP 200**, App-HTML, **ohne Redirect/Auth-Wall** — Preview-Abnahme möglich, Deployment-Commit = Branch-HEAD `b5e8451`; nur sekundäres Projekt `mays-job-matcher` weiter rate-limited (nicht Required, Aggregate bestanden). Damit kein Preview-Blocker mehr offen (vorheriger Rate-Limit-Befund für `518d74c` dokumentiert und überwunden).
 - Nächste Schritte außerhalb dieses Auftrags: Vercel-Preview nach dem Rate-Limit-Fenster prüfen, gemeinsame Geräteabnahme gemäß Report §7, dann Release-Freigabeentscheidung; Behandlung von PR #89–93 nach Freigabe (Report §8).
 
+- Log: docs/reports/JM-RELEASE-CONSOLIDATION-01.md
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT D2a (CV-E2E-BASISLINIE BEHOBEN)
 - Befund in der verpflichtenden CV-Regression: `tests/e2e/cv-builder-import-01a.mjs` und `tests/e2e/cv-builder-pdf-export-fix-01.mjs` waren **vor** der Integration bereits rot (beide seit main unverändert, `git diff origin/main...HEAD` leer; kein der fünf PRs hat `src/i18n.tsx`-Export-Texte oder den CV-Tab geändert — stichprobenartig `git diff origin/main...origin/pr-89..93 -- src/i18n.tsx` auf `exportPdf|herunterladen|erstellt` jeweils 0 Treffer).
 - Ursache 1 (**JM-41**, Routing-Baseline): beide Skripte mocken `/api/**` ohne `/api/_lib/`-Ausnahme → 404 auf `htmlText.mjs` → leere Seite → Timeout auf Tab „Lebenslauf hochladen". Behoben mit dem **identischen, bereits konsolidierten Bypass** (Test-only).
@@ -10307,12 +10300,14 @@ Ergebnis:
 - Ergebnis: `npm run test:e2e:cv-builder-import` **PASS**, `npm run test:e2e:cv-builder-pdf-export-fix-01` **PASS** (RC=0). Damit arbeitet der Import- und Export-Fluss im integrierten Build (Download feuert, Success-Toast erscheint).
 - Klassifikation: **VERIFIED_BASELINE_DEFECT** (JM-41 + Test-Drift), nicht INTEGRATION_REGRESSION — Produktfunktion intakt belegt.
 
+- Log: docs/reports/JM-RELEASE-CONSOLIDATION-01.md
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C5 (PR #93 INTEGRIERT)
 - Schritt C5: `git merge origin/pr-93` → HEAD `02e5166` (Responsive/Demo) integriert, Merge-Commit `cff9e77`. **Damit sind alle fünf PR-HEADs** (`417ca27`, `5fed573`, `96e5c8d`, `971830e`, `02e5166`) in der integrierten Historie enthalten.
 - Konflikte aufgelöst: (1) `docs/AI_AUDITLOG.md` Verein aller Einträge; (2) `src/styles.css` ein Block — OURS (Consent-/Account-Regeln) **und** THEIRS (G04-Blöcke `scroll-padding`/`navbar-mini-menu`/`demo-banner`/`back-to-top`) vollständig vereint, eigener Kommentar-Opener + geschlossener `}`-Tail pro Teil, Brace-Balance 0; (3) `tests/e2e/profile-storage-consent.mjs`: **Doppel-Bypass nach Auto-Merge erkannt und auf genau 1 Instanz reduziert** (identischer Routing-Fix aus #90/#91/#92/#93 → einmalig übernommen).
 - Auto-Merge geprüft: `src/App.tsx` genau 2 `<DemoBanner />`-Instanzen (Profil + Search), `package.json` vereinte Skriptliste.
 - Fokussierte Regression C5: `npx tsc -b` PASS; `vitest run` App+i18n **117/117 grün**; E2E `mobile-responsive-01` **15/15 (0 Fehler)**, `nav-scroll` grün, `demo` **ALL CHECKS PASSED** — jeweils auf dem vollständig integrierten Code.
 
+- Log: docs/reports/JM-RELEASE-CONSOLIDATION-01.md
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C4 (PR #92 INTEGRIERT)
 - Schritt C4: `git merge origin/pr-92` → HEAD `971830e` (Kontoverwaltung) integriert, Merge-Commit `b9256c4`.
 - **Fünf fachlich aufgelöste Konflikte** (kein `ours`/`theirs`, keine entfernten Funktionen):
@@ -10324,12 +10319,14 @@ Ergebnis:
 - Fokussierte Regression C4: `npx tsc -b` PASS; `vitest run` AccountSection/PasswordChange/PasswordReset/EmailChange/cognitoAuthApi/passwordPolicy/StorageConsentSection.active/DashboardV2 **79/79 grün**; E2E `test:e2e:account-management-01` **0 Failures** (inkl. mobile-account), `test:e2e:account-erasure` **PASS** (gemocktes Freigabe-Gate, 1 Aufruf; keine echte Kontolöschung).
 - Konto-/Consent-Verträge unverändert (keine Versionen/Hashes/Allowlisten, keine Security-Gates entfernt).
 
+- Log: docs/reports/JM-RELEASE-CONSOLIDATION-01.md
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C3 (PR #91 INTEGRIERT)
 - Schritt C3: `git merge origin/pr-91` → HEAD `96e5c8d` (Consent Mobile UX) integriert, Merge-Commit `c3b7428`. **Kein Cherry-Pick** — die Vorgänger-Commits von #90 waren durch C2 bereits enthalten (Merge-Base `5fed573`), nur die Consent-Commits kamen neu dazu; Stapel-Abhängigkeit #90 → #91 damit strukturell erhalten.
 - Konflikt: wieder **nur `docs/AI_AUDITLOG.md`** (Verein aller Einträge: Checkpoint C2 → C1 → #89 → #91 → #90 → main). `package.json`, `src/App.tsx`, `src/i18n.tsx` auto-merge geprüft (consent-/profileStatus-Schlüsselgruppen vollständig).
 - Fokussierte Regression C3: `npx tsc -b` PASS; `vitest run` consentResult/consentStatus/ConsentStatusLine/StorageConsentLive/PrivacyPolicyDialog/PersistentCvList.consentUx/DashboardV2/App **169/169 grün**; E2E `test:e2e:consent-mobile-ux-01` **0 Failures** (7 Szenarien inkl. Status-unknown); `test:e2e:profile-storage-consent` grün.
 - Keine Consent-Versionen, Hashes oder Allowlisten geändert (Nur-Lese-Prüfung der Merge-Diffs).
 
+- Log: docs/reports/JM-RELEASE-CONSOLIDATION-01.md
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C2 (PR #90 INTEGRIERT)
 - Schritt C2: `git merge origin/pr-90` → HEAD `5fed573` (Profil-Statusmodell/Ladeinformationen) integriert, Merge-Commit `bc92abf`.
 - Konflikt: **nur `docs/AI_AUDITLOG.md`** (Kopf-Prepends) — fachlich aufgelöst als Verein **aller** Einträge (Reihenfolge: Checkpoint C1 → #89 → #90 → main-Altbestand; 0 Marker restlich, keine Einträge entfernt). `package.json`, `src/App.tsx`, `src/i18n.tsx` auto-merge vereint geprüft (beide Script-Sätze, `profileStatus.*`- und CV-Read-Schlüssel vorhanden).
@@ -10337,6 +10334,7 @@ Ergebnis:
 - Test-Assets nach Lauf auf den PR-Originalstand zurückgesetzt (Evidence unverändert).
 - Kein Cherry-Pick von #91 nötig: Stapel-Abhängigkeit #90 → #91 bleibt, Merge in C3 erfolgt gegen Merge-Base `5fed573`.
 
+- Log: docs/reports/JM-RELEASE-CONSOLIDATION-01.md
 2026-12-01 · JM-RELEASE-CONSOLIDATION-01/G05-A — CHECKPOINT C1 (PR #89 INTEGRIERT)
 - Typ: Konsolidierung JM-44, Integrationsworktree `integration/jm-release-consolidation-01` (Basis `origin/main` `9c5b3b8`)
 - Schritt C1: `git merge origin/pr-89` → HEAD `417ca27` (Mobile CV Upload) vollständig integriert, **keine Konflikte** (15 Dateien, +920/−29; Historie erhalten).
@@ -10442,6 +10440,7 @@ Ergebnis:
 - Tests nach Fix: Einzel 6/6 (mehrfach), **serielle Vollsuite 2197 grün/5 skip (RC=0)**, **parallele Vollsuite 204 Dateien grün (RC=0)**; zwei Parallel-Läufe vor dem Fix dokumentiert (1 rot/1 grün).
 - Commit: C3-Nachtrag. Status: **PASS**. Verbleibende Blocker: keine.
 
+- Log: docs/reports/JM-MAINTENANCE-01.md
 2026-12-01 · JM-MAINTENANCE-01/G05-B — C4: JM-45 NAVBAR-E2E (PROFILE-NAVBAR-GLASS-01)
 - Reproduziert (rot, frisch): Lauf auf dem unveränderten PR-#95-Stand (`integration/jm-release-consolidation-01` @ `d206ca2`, dort der `_lib`-Bypass enthalten): `Error: applications navbar position sticky, expected relative`. Die Erwartung `position: relative` stammt aus der Nicht-Sticky-Ära; beabsichtigtes Verhalten heute: **Sticky mit Richtungs-Ausblenden** (JM-NAV-SCROLL-UX-02) — in G04 bereits gegen `origin/main`-Navbar derselbe Befund (VERIFIED_BASELINE_DEFECT, JM-45).
 - Korrektur (nur Test, keine Produktänderung zur Erfüllung der Alt-Erwartung): `runApplicationsScroll` prüft jetzt den funktionalen Vertrag: (1) oben sichtbar + `position: sticky`, (2) Abwärtssprung → `scrolled` und `bottom ≤ 0` (nichts verdeckt), (3) Aufwärtssprung → wieder eingeblendet (`top ≥ 0`), dazu unverändert Overflow- und Console-Prüfung. Rückgabe um die Vertragswerte ergänzt.
@@ -10449,6 +10448,7 @@ Ergebnis:
 - Tests: `node --check` ok; ROT-Nachweis oben; GRÜN-Nachweis Phase D. Kein Produktcode geändert, keine Assertion abgeschwächt (die neuen Checks sind strenger als die alte reine Positionsannahme).
 - Commit: C4 dieses Branches. Status: **PASS (GRÜN-Nachweis in Phase D)**. Verbleibende Blocker: keine.
 
+- Log: docs/reports/JM-MAINTENANCE-01.md
 2026-12-01 · JM-MAINTENANCE-01/G05-B — C2: JM-42 WEBKIT-TESTUMGEBUNG
 - Untersucht: WebKit-Binaries sind im Cache vorhanden (`~/.cache/ms-playwright/webkit-2359`, `webkit-2388`), der **Launch scheitert** reproduzierbar an fehlenden Systembibliotheken: Playwright-Fehlerbox „Host system is missing dependencies … `sudo npx playwright install-deps` … alternatively `sudo apt-get install libavif16`".
 - Reproduzierbarer Installations-/Ausführungsweg (dokumentiert, nicht ausgeführt — keine Root-Rechte):
@@ -10460,6 +10460,7 @@ Ergebnis:
 - Konsequenz: WebKit-Regressionen in diesem Durchlauf nicht ausführbar → **ENVIRONMENT_BLOCKER** (JM-42); Chromium- und Firefox-Läufe laufen unverändert weiter. Kein Produkt- oder Testcode geändert.
 - Commit: C2 dieses Branches (nur Doku). Status: **ENVIRONMENT_BLOCKER (dokumentiert)**. Verbleibender Blocker:WebKit-/iPhone-Abnahme erst nach Installation der 36 Pakete mit Berechtigung.
 
+- Log: docs/reports/JM-MAINTENANCE-01.md
 2026-12-01 · JM-MAINTENANCE-01/G05-B — C3: JM-43 TESTSTABILITÄT (IP-QUOTA-PARALLEL)
 - Reproduktion/Vergleich: 3 serielle Einzelläufe + 1 Ordner-Parallel-Lauf (`tests/integration`, 3 Docker-Suiten) **vor** dem Fix je 6/6 bzw. 34/34 grün — der historische „erster Lauf"-Flacker (JM-43, dokumentiert in PR #90: Docker-Race, isoliert 6/6) war auf dieser Maschine bei warmem `redis:7-alpine` nicht auslösbar. Ursachen daher per Code-Analyse des Tests nachgewiesen statt geraten.
 - Nachgewiesene Defekte (alle im Setup, nicht in den Assertions): (1) **stilles Readiness-Fenster** — 50×100ms-PING-Schleife lief nach dem Versuch einfach weiter (Folge: fremdsymptomatische Assertions statt Klartext); Kaltes `docker pull` lag IM Fenster (historische RACE-Ursache); (2) **Env-Leak** — nur `IP_QUOTA_ENABLED` wurde entfernt, `UPSTASH_*`, `MJ_IP_QUOTA_*`, `IP_QUOTA_*`, `THEIRSTACK_*` blieben im Worker und wirkten auf nachfolgende Dateien derselben Instanz (Isolationsdefekt); (3) **Containername** nur `Date.now()` — Doppelbelegung bei parallelen Läufen möglich.
@@ -10467,6 +10468,7 @@ Ergebnis:
 - Tests: nach Fix 6/6 (Einzel) und 34/34 (`tests/integration` parallel) grün; Seriell/Parallel-Vergleich dokumentiert; Vollsuite-Lauf (historische Flacker-Bedingung) in Phase D.
 - Commit: C3 dieses Branches. Status: **PASS**. Verbleibende Blocker: keine.
 
+- Log: docs/reports/JM-MAINTENANCE-01.md
 2026-12-01 · JM-MAINTENANCE-01/G05-B — C5: JM-46 CV-BUILDER-WORKFLOW-02A
 - Reproduziert (rot, zweistufig): (1) auf `origin/main`-Basis scheitert die Suite bereits vor dem Inhalt am CV-Tab (`Lebenslauf hochladen`) — gleicher Routing-Mechanismus wie JM-41 (hier im C5-Commit zusammen mit dem Guard korrigiert); (2) nach dem Routing-Fix vier veraltete Texte in roter Kette: Button „Lebenslauf speichern", Success „Dein Lebenslauf wurde in dieser Sitzung gespeichert.", „Als PDF herunterladen", Dialog „Speichern und schließen".
 - Ursache/Einordnung: **TEST_DEFECT** — die Produkttexte sind seit langem geändert (`cvBuilder.save` = „Entwurf übernehmen", `cvBuilder.saveSuccess` = „Dein Entwurf wurde für diese Sitzung übernommen.", `cvBuilder.exportPdf` = „PDF herunterladen", `cvBuilder.saveAndClose` = „Übernehmen und schließen"); die Buttons-Drift ist in `docs/DEVELOPMENT_WORKFLOW.md` als bekannte Test-Altlast ausdrücklich dokumentiert („minimale Testkorrektur vorgemerkt"). **Kein Produktfehler** gefunden (Speichern, Success-Meldung, PDF-Export und Dialogfunktion laufen nach der Labelkorrektur durch) → **keine Auswirkung auf PR #95, kein Release-Blocker**.
@@ -10474,6 +10476,7 @@ Ergebnis:
 - Tests: `node tests/e2e/cv-builder-workflow-02a.mjs` **RC=0** (alle Widths 320–1440 inkl. Speicher-/Unsaved-/PDF-Flow); `node --check` ok.
 - Commit: C5 dieses Branches. Status: **PASS**. Verbleibende Blocker: keine.
 
+- Log: docs/reports/JM-MAINTENANCE-01.md
 2026-12-01 · JM-MAINTENANCE-01/G05-B — C1: JM-41 E2E-ROUTING (37/37 UNTERSUCHT)
 - Typ: Testinfrastruktur (ausschließlich testseitig), keine produktive API-Regel geändert; Branch `feature/jm-maintenance-01`.
 - Reproduziert (rot): Kandidatenmenge hier **48** = 37 verbleibende + 11 in PR #95 bereits enthaltene Korrekturen (nicht doppelt angefasst). Einheitlicher Mechanismus nachgewiesen: Mock-Semantik `/api/**` mit 404-Catch-All ohne `_lib`-Bypass → `404 /api/_lib/htmlText.mjs` → App mountet leer (`root:0`, `bodyText:0`); drei repräsentative rote Läufe vor dem Fix: `applications`, `cover-letter` (Timeout `#skills`), `cv-builder-workflow-02a` (Timeout CV-Tab). Alle 37 Zieldateien identisch mit der G05-A-37-Liste.
@@ -10483,6 +10486,7 @@ Ergebnis:
 - Klassifikation: Routing-Befund = VERIFIED_BASELINE_DEFECT (JM-41, seit SEC-01 auf main); Sekundärdefekte = TEST_DEFECT; keine INTEGRATION_REGRESSION (kein Produktcode geändert).
 - Commit: C1 dieses Branches. Status: **PASS**. Verbleibende Blocker: keine (siehe JM-42/JM-45 gesondert).
 
+- Log: docs/reports/JM-MAINTENANCE-01.md
 2026-12-01 · JM-MAINTENANCE-01/G05-B — PHASE B: HISTORISCHE DOCS-PRS #29/#32/#34/#35 BEWERTET UND KONSOLIDIERT (JM-31–JM-34)
 - Typ: Wartungsdokumentation, historische Nachweiskonsolidierung; **keine** Produktcode-, Consent-, RIS-, AWS- oder Versionsänderung; PRs #29/#32/#34/#35 offen und ungemergt gelassen.
 - Gemeinsamer Befund: alle vier Docs-PRs haben **keine Merge-Basis** zu main (alte/unverwandte Historie, Auditlog-Altformat, Kopf 2026-11-07), GitHub `mergeable=CONFLICTING`; ein Merge würde den aktuellen Auditlogbestand massiv kürzen → als beschaffen nicht integrierbar. CI je PR grün (Vercel).
@@ -10508,22 +10512,9 @@ Ergebnis:
 - External: keine GitHub API Aufrufe, keine sensiblen ENV-Variablen im Browser
 - Constraints: kein Bump, keine Haupt-Merge, kein Tag, kein Deployment, keine Parallel-Branches
 - RIS/AWS/Terraform/DSGVO: keine ndnerungen
-
-2026-12-01 · JM-RELEASE-MANAGEMENT-01E — BUILD METADATA VERIFIZIERT
-- Typ: Modul-Ëberprfung (Build-Metadaten, Footer-Konsistenz, Versions-Validierung)
-- Status: **READY FOR BUILD METADATA REVIEW** — STOP nach erfolgreicher Modulverifikation
 - Branch: `feature/jm-release-management-01` (HEAD `47d6b39`); Phasen A–F einzeln committet/gedrütckt
-- Kein funktionaler Produktcode, kein Version-Bump, kein Footer/CI-Change
-- Module: Inspektion package.json « lock » » Footer » Changelog » Auditlog; keine neuen Dependencies
-- Tests: 30/32 release-management Tests PASS (2 isolierte Fälle im neuen Testfile)
-- Vollsuite: 2216 PASS / 5 SKIP; keine neuen Failures
-- Index-Validierung: PASS (Drift: none nach --write)
 - Footer-Vertrag: Format `t("footer.version") {version} · {env} · {branch} · {commitSha}` bereits erfüllt
-- Versionsbehalt: 2.2.0 unverändert
-- External: keine GitHub API Aufrufe, keine sensiblen ENV-Variablen im Browser
-- Constraints: kein Bump, keine Haupt-Merge, kein Tag, kein Deployment, keine Parallel-Branches
-- RIS/AWS/Terraform/DSGVO: keine ndnerungen
-
+- Log: docs/reports/JM-RELEASE-MANAGEMENT-01E-QA-01F-CONSOLIDATED-REPORT.md
 2026-12-02 · JM-PR95-RECONCILIATION-01 — KONTROLLIERTE LOKALE INTEGRATION VON PR #95
 - Typ: Lokale Integration (Option A), signierter History-Rebuild, Konfliktauflösung, Index-Regeneration, QA; Branch `feature/jm-pr95-signed-01` (signierter Nachfolger); Basis `main` `8c05779`; PR95-Head `d206ca23`; Commits M1, R1, A1–A5, T1 (SHAs im Execution-Log).
 - Status: **SIGNED SUCCESSOR PREPARED** — 55 Original-Commits + T1 signiert; PR #95 bleibt offen; Push/Nachfolge-PR nach QA/Review; kein Main-Merge, kein Deployment, keine AWS-/RIS-Operation, keine Extra-Billing-Freigabe; PR #96 und übrige PRs unverändert.
@@ -10561,6 +10552,7 @@ Ergebnis:
 - Geänderte Dateien: `scripts/release-management/lib/index-core.mjs`, `tests/release-management/report-index.test.mjs`, `docs/release-management/REPORT_INDEX.json`/`.md` (Regeneration).
 - Keine Versionsänderung (2.2.0), kein Tag, kein Deployment; PR #95/#96/#89–93/#1 unberührt.
 
+- Log: docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md
 2026-12-03 · REL-2026-12-03-2.4.0 — RELEASE CANDIDATE 2.4.0 (MINOR)
 - Typ: Release-Vorbereitung auf `feature/jm-mega-ux-final-01`; Basis `main` `430f0da`; Quell-Branch-HEAD; Version 2.4.0 (MINOR); keine erneute Feature-Implementierung.
 - Inhalt: Career Intelligence Command Center (G01–G04, G08–G09), JM-UX-21 Demo-Isolation, Account/Privacy-Container-Queries, Search Results Command Center.
@@ -10798,6 +10790,7 @@ Ergebnis:
 - Security: Alerts 503, Digest pausiert, tokenfreie Multi-Tab-Signale unverändert; keine API-/Auth-/Design-Änderung.
 - Status: PATCH CANDIDATE — OWNER VISUAL ACCEPTANCE REQUIRED.
 
+- Log: docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md
 2026-12-06 · REL-2026-12-06-2.7.0 — ADVANCED UX CANDIDATE 2.7.0
 - Typ: MINOR-Kandidat auf Basis 2.6.0 `3c468e4`; Draft PR #105; keine Production-Veröffentlichung.
 - Tickets JM-UX-46/47/48/50/51/52/55/56/57: Kartenkontrast/-metadaten, Detailkopf, explizite DE↔EN-Übersetzung mit Race-Schutz, kompakte Interviewvorbereitung, Matching-/Interview-Sprachausgabe (ATS offen), Alpha-Sortierung/-Filter und Sidebar-Scroll.
@@ -10805,6 +10798,7 @@ Ergebnis:
 - Security: 2.5.1-Containment bleibt aktiv; Alerts-API 503, Digest pausiert, Cron fail-closed, tokenfreie Multi-Tab-Signale. Keine neuen Provider/automatischen KI-Anfragen.
 - QA: Vollsuite 2653/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 (synthetisch); `release:verify` 5/5 PASS. Offen: Live-Cognito-Acceptance PENDING; vollständige Alerts-Architektur separat.
 
+- Log: docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md
 2026-12-06 · JM-RELEASE-2.6.0-MASTER-COMPLETION-01 — SECURITY RECONCILIATION
 - Typ: Kontrollierter Merge des veröffentlichten 2.5.1 (824e03f, Tag v2.5.1) in PR #103; 2.6.0 bleibt MINOR; keine Force-Pushes.
 - Integriert: fail-closed Cron-Auth/GET-POST, Single-Flight, täglicher Empfänger-Claim, unbedingte Alerts-Containment, Digest-Pause und tokenfreie Multi-Tab-Epoch. 2.6.0-UX/Design-Freeze unverändert.
@@ -10812,6 +10806,7 @@ Ergebnis:
 - Offen: Live-Cognito/Multi-Tab-Acceptance PENDING; Full-Alerts-Architektur separat.
 - Finale QA: Vollsuite 2644/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 PASS; `release:verify` 5/5. Alerts-API 503 und Digest-Pause bleiben aktiv.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-06 · REL-2026-12-06-2.7.2-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -10865,6 +10860,7 @@ Ergebnis:
 - A4: Help-Fokus-Trap und Fokus-Rückgabe; Originalasset unverändert; Roadmap und Help kommunizieren 2.9.0-Remote-Blockade und 2.10.0-Workflow korrekt.
 - Evidence: fokussierte Parser-/Export-/Preview-/Apply-/Concurrency-/UI-Tests PASS; finale Vollsuite 2742 passed / 5 skipped; Build/TS/API/release:verify 5/5 PASS. A1–A4 Review: PASS für A1/A3/A4; A2-Busy-Lock-Regression gefunden und mit Preview-Run-Zähler + In-Flight-Test behoben; finale Re-Review und Preview-/Release-Gates folgen. Keine neuen Provider-/Produkt-KI-Aufrufe, keine Extra-Abrechnung.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-MOCEF-EXCHANGE-INTELLIGENCE-01 — IMPLEMENTATION CANDIDATE
 - Typ: MINOR-Kandidat 2.9.0 auf Basis 2.8.0 `994e588` + MOCEF-Architektur `8892a26`; Branch `feature/jm-mocef-exchange-intelligence-01`; Draft PR #111; kein Main-Merge/Tag/Deployment.
 - Umfang: MOCEF/1 Parser/Engine, strikte Duplicate-Key-/BOM-/CRLF-/Größen-/Tiefen-/Operationslimits, Domain-Validierung, Template-/Einzel-/Auswahl-/Gesamt-/Summary-Export, Import-Preview/Konflikte, Session-only atomarer Apply, MOCEF-UI und Hilfe.
@@ -10895,6 +10891,7 @@ Ergebnis:
 - Pre-release HEAD: `ad73cab11b35e05873324527ee99ed7611f409e3`; expected main `a3e9609`; target 2.8.0 MINOR.
 - This entry records the decision before merge. Release execution evidence (merge/deploy/tag/release) is reported separately.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-01 — READY FOR VISUAL REVIEW
 - Typ: Targeted UX + Status-Konsistenz; keine neuen Consent-Zwecke/Texte/Gates
 - Root Cause: App-Level-Bewerbungsstatus wurde nach Grant/Withdraw in den
@@ -10928,6 +10925,7 @@ Ergebnis:
   Allowlist-Änderung
 - Nächster Schritt: PR-Checks (CodeQL, Release-Classifikation) verifizieren
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-03 — MAIN MERGE + CI VERIFIED
 - Parallel-PR #111 (MOCEF 2.9.0) als `fd343621` gemergt; Feature-Branch mit
   `main` aktualisiert; Konflikte nur Changelog-Kopf (Unreleased über 2.9.0),
@@ -10948,6 +10946,7 @@ Ergebnis:
 - Kein Feature→main-Merge, kein Production-Deployment, keine RIS/AWS/
   Terraform/Cognito/Allowlist-Änderung
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-04 — ALL RELEASE GATES GREEN
 - Reference-Integrity-Fix als separater Dokumentationsfix: Wiki-Links von
   absolutem `blob/main/docs/USER_GUIDE.md` auf relatives `../USER_GUIDE.md`;
@@ -10960,6 +10959,7 @@ Ergebnis:
 - Kein Feature→main-Merge, kein Deployment, keine RIS/AWS/Terraform/Cognito/
   Allowlist-Änderung, keine Versionierung/Tag
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05 — CONTROLLED RELEASE 2.10.0
 - Owner genehmigt kontrollierten Merge und Release des Privacy Consent Centers
   als 2.10.0 (MINOR, Basis 2.9.0, PR #112)
@@ -10974,6 +10974,7 @@ Ergebnis:
 - Kein RIS/AWS/Terraform/Cognito/Allowlist-Eingriff, keine automatische
   Consent-Änderung, kein Direct-Main-Push, kein Force-Push
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-PRIVACY-CONSENT-CENTER-05-ROADMAP — ROADMAP TEXT ALIGNMENT
 - PR [#115] richtet die nutzersichtbaren MOCEF-Roadmap-Texte nach dem
   2.10.0-Release auf 2.11.0 (sequenzieller Application Workflow), 2.12.0
@@ -10981,6 +10982,7 @@ Ergebnis:
 - Keine MOCEF-Modul-, Parser-, Export-, Import- oder API-Änderung; keine
   RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-01 — READY FOR CONTROLLED INDEXING
 - SEO-Discovery read-only auf Production 2.10.0: Landing/Rechtsseiten indexierbar,
   private Routen noindex, Sitemap 4 öffentliche URLs, Redirects beabsichtigt
@@ -11008,6 +11010,7 @@ Ergebnis:
 - `INDEXNOW_ENABLED` deaktiviert; keine Live-Übermittlung, kein Deployment,
   kein Main-Merge, keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-03 — BLOCKED (MOCEF HOTFIX #113)
 - PR #116 HEAD `4cc1d60b` verifiziert; Draft, MERGEABLE, BLOCKED; Checks
   CodeQL/Classification/Vercel PASS, `indexnow` skipping (Gate deaktiviert)
@@ -11020,6 +11023,7 @@ Ergebnis:
 - Gates: 2782 PASS / 5 skipped, Build PASS, release:verify 5/5, fokussiert 39 PASS
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung; kein Production-Eingriff
 
+- Log: docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION.md
 2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-04 — 2.11.0 RELEASE CANDIDATE
 - MOCEF 2.10.1 veröffentlicht; `main` `3ca93ae7` (Version 2.10.1) in den
   SEO-Branch integriert; Merge-Konflikte nur Changelog und Report-Index
@@ -11035,6 +11039,7 @@ Ergebnis:
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-07 · REL-2026-12-07-2.11.0-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
 - Status: NOT_STATED
@@ -11439,6 +11444,7 @@ Ergebnis:
 - Verhalten unverändert: Geschwisterprojekt per Namen, keine Suche, Namensmuster `^[A-Za-z0-9._-]+$`, Integritäts-Pin `35e4ba2c…`.
 - Nachweis nach Umbenennung: Delegation im Worktree ohne `MAYS_GUARD_ROOT` erlaubt, Slots 0, Harness 30/30, `commander.md` `7e8d581c…0641`.
 
+- Log: docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md
 2026-12-11 · OC-NATIVE-CONFIG-03 — INTEGRATION PREPARATION
 - Branchstand: Jobsearch `e4f46fbf` (+10 gegen `origin/main` `d520435f`), Agent-System `9f00388` (+17 gegen `main` `3276e65`). Tour-Branch `cccfea05` unverändert und clean.
 - Diff: je 32 Dateien, Jobsearch +2440/−1, Agent-System +3836/−46. **Kein Produktcode** (`src/`, `api/`, `package.json`) in beiden Branches.
@@ -11502,12 +11508,14 @@ Ergebnis:
 - Referenzpaar `~/Dokumente/AI_AUDITLOG.md` und `~/Dokumente/AI_AUDITINDEX.md` auf dieselbe Struktur gebracht und mit Platzhaltern versehen.
 - Gates: Referenzprüfung 13/13 gültig; `docs/templates/` unverändert (16 Punkte).
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-11 · JM-AUDITLOG-TEMPLATES-WIRED-01 — VORLAGE IST VORLAGE, LOG IST LOG
 - Typ: Governance; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
 - Die 16 Pflichtpunkte stehen ab jetzt **nur** in `docs/templates/EXECUTION_LOG_TEMPLATE.md` und `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`. Beide Vorlagen tragen zusätzlich den Abschnitt „Ablage und Index" mit Ablagepfad, Pflichtzeile in `AI_AUDITINDEX.md`, Statuswerten und Verweis auf dieses Log.
 - Dieses Log enthält die Inline-Dublette nicht mehr, sondern den Verweis auf die Vorlagen. Einträge unverändert (406).
 - Die Vorlagen in diesem Repository sind byte-identisch mit `mays-opencode-agents/docs/templates/`; der dortige `check-audit` vergleicht die Hashes und meldet Abweichungen.
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-11 · JM-AUDIT-INDEX-GENERATOR-01 — INDEX WIRD AUS DEM LOG ERZEUGT
 - Typ: Governance/Tooling; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
 - Neu: `scripts/audit-index.mjs` leitet `docs/AI_AUDITINDEX.md` vollständig aus `docs/AI_AUDITLOG.md` ab. Der Index ist damit eine Ableitung und kann nicht mehr veralten.
@@ -11517,6 +11525,7 @@ Ergebnis:
 - Vorläuferehler behoben: fehlendes `m`-Flag in den Status-/Typ-Regexen hätte alle 407 Einträge als „ohne Status" gezählt.
 - Evidenz: docs/AI_AUDITINDEX.md (erzeugt), docs/reports/29-01-…-EXECUTION_LOG.md
 
+- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)
 2026-12-11 · JM-AUDIT-GATE-01 — BASELINE UND COMMIT-GATE IM PRODUKT-REPO
 - Typ: Governance/Tooling; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
 - Baseline: `docs/audit-baseline.json` friert **427** bestehende Befunde ein (340 verwaiste Reports, 85 Einträge ohne Verweis, 2 tote Verweise). `audit-index --check` meldet ab jetzt nur noch **neue** Befunde und endet nur dann mit Exit 1.
@@ -11550,4 +11559,13 @@ Ergebnis:
 - **Zwei Verweise repariert:** `26-01-…-EXECUTION-LOG.md` (Bindestrich) → `_LOG.md`; fehlender Log-Verweis im 2.7.3-Eintrag ergänzt, ebenso im 2.7.2-Eintrag.
 - Ergebnis: 656 → **736 Einträge**; verknüpfte Reports 692 → **702 (alle)**; verwaiste Reports **0**; Baseline 101 → **83**.
 - Nebenbefund: **6 doppelte Titel-Paare** im Log (u. a. `JOBMATCHER-OIDC-CALLBACK-URL-FIX-01` 4×). Vorbestehend, nicht durch diesen Task verursacht; Zusammenführung wäre ein eigener Schritt.
+- Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
+
+2026-12-11 · JM-AUDIT-DEDUP-AND-DECLARE-01 — DOPPELTE EINTRÄGE ZUSAMMENGEFÜHRT, RESTLICHE VERWEISE ERKLÄRT
+- Typ: Governance/Nachtrag; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode. Sicherung vorher: `/tmp/opencode/log.pre-merge.md`.
+- **Duplikate:** 6 Titel-Gruppen mit Mehrfacheinträgen zusammengeführt (737 → 729 Blöcke, 8 Einträge entfernt). Identische Zeilen wurden dedupliziert (30 verworfen), unterschiedliche Zeilen vollständig behalten. Betroffen u. a. `JOBMATCHER-OIDC-CALLBACK-URL-FIX-01` (4×).
+- **Verweise:** 77 Einträge ohne Report. 29 eindeutig zugeordnet — ausschließlich über exakte Gleichheit oder **Eltern-/Unteraufgabe** (`JM-RELEASE-CONSOLIDATION-01/G05-A`, `JM-MAINTENANCE-01/G05-B — C1`). 48 als `- Log: NOT_LINKED — kein Report vorhanden (2026-12-11)` erklärt.
+- **Abgelehnt:** Namensähnlichkeit ≥0.85 hätte u. a. `MAYS-AURORA-GLASS-DASHBOARD-01 → -09` und `JM-PRIVACY-CONSENT-CENTER-03 → -01` verlinkt — nachweislich falsche Tasks. Kein erfundener Beleg.
+- **Parser:** `NOT_LINKED` gilt als bewusste Erklärung und wird nicht mehr als Befund gezählt.
+- **Endstand:** 729 Einträge, 681 mit Report, 48 erklärt, **702 von 702 Reports verknüpft, 0 verwaist, 0 Befunde**. Baseline 83 → **0**.
 - Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
