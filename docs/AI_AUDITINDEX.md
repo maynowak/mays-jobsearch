@@ -24,6 +24,7 @@ Letzte Aktualisierung: 2026-12-11
 | JM-AUDIT-GOVERNANCE-QUALITY-GATE-01 | `docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md` | DONE (YELLOW, Commit `01f8135b`) |
 | OC-TUI-CONSOLIDATION-01 | `docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md` | PARTIAL — A/B/C lokal umgesetzt, D nur inventarisiert |
 | OC-TUI-CONSOLIDATION-01 (D-Inventar) | `docs/reports/26-02-OC-TUI-CONSOLIDATION-01-TESTER-SHELL-INVENTORY.md` | READ-ONLY (Paket D nicht freigegeben) |
+| OC-TUI-CONSOLIDATION-01 (Native Acceptance) | `docs/reports/26-03-OC-TUI-CONSOLIDATION-01-NATIVE-ACCEPTANCE-BLOCKED.md` | **BLOCKED** — Plugin nicht geladen, keine Delegation ausgeführt |
 
 ## Gegenstück im Agent-System-Repository
 

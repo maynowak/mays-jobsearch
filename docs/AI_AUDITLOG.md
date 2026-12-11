@@ -9766,3 +9766,12 @@ Ergebnis:
 - Offen: native Live-Acceptance, unabhängiges Review, Runtime-Nachweis von `subagent_depth: 1`, Betriebsdokumentation für `MAYS_GUARD_ROOT`.
 - Gates: lokal `git diff --check`, Allowlist-/Katalog-Abgleich, Adapter-Gegenprobe, Harness 27/27 im Agent-System-Repo. `npm test`/`npm run build` in diesem Paket **NOT_RUN** (kein Produktcode geändert).
 - Kein Merge, kein Push, kein Deployment, keine RIS-/AWS-/Cognito-Berührung, keine zusätzliche Abrechnung.
+
+2026-12-11 · OC-TUI-CONSOLIDATION-01 — NATIVE ACCEPTANCE GATE: BLOCKED
+- Ergebnis: Preflight bestanden (Commander-Hash, HEADs, Guard-Pin, Plugin-Byte-Gleichheit), **Plugin-Aktivierung nicht nachgewiesen**. Keine Delegation, kein Modellaufruf.
+- Grund: die laufende Session hat als Arbeitsverzeichnis den Haupt-Checkout `Mays-Jobsearch`, nicht den Worktree. Dort existiert kein `.opencode/plugin/`; `MAYS_GUARD_ROOT` ist nicht gesetzt.
+- Nachweis der Nicht-Aktivierung: keine Guard-Entscheidung aus dieser Session im `reports/guard/decisions-*.ndjson`; letzter Eintrag 2026-12-10 (CLI-Test).
+- Bewusste Unterlassung: eine Delegation wäre ein ungeschützter Modellaufruf und hätte den Guard-Nachweis mit einem falschen Negativ kontaminiert.
+- Evidenz: `docs/reports/26-03-OC-TUI-CONSOLIDATION-01-NATIVE-ACCEPTANCE-BLOCKED.md`.
+- Commander `7e8d581c…0641` unverändert. Paket D weiter HOLD. Kein Push/Merge/Deploy/Cleanup, keine Abrechnung.
+- Resume: TUI im Worktree mit gesetzter `MAYS_GUARD_ROOT` starten, `/models` → `opencode-go/deepseek-v4.1-flash`, dann Acceptance 1–10 (D06 §4).
