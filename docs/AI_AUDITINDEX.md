@@ -14,12 +14,12 @@ die Vorlage für den zugehörigen Report steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 407 |
-| Einträge mit Report-Verweis | 323 |
+| Log-Einträge | 409 |
+| Einträge mit Report-Verweis | 324 |
 | Verknüpfte Reports | 366 |
 | Tote Verweise | 2 |
 | Reports ohne Log-Eintrag | 340 |
-| Einträge ohne Statusangabe | 94 |
+| Einträge ohne Statusangabe | 96 |
 
 ## Verknüpfte Reports
 
@@ -433,6 +433,7 @@ die Vorlage für den zugehörigen Report steht unter `docs/templates/`.
 | 2026-12-11 | OC-NATIVE-CONFIG-03 | NOT_STATED | docs/reports/28-04-OC-NATIVE-CONFIG-03-HA-ROOT-CAUSE.md |
 | 2026-12-11 | OC-NATIVE-CONFIG-03 | NOT_STATED | docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md |
 | 2026-12-11 | JM-AUDITLOG-TEMPLATE-RESTORE-01 | NOT_STATED | docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md |
+| 2026-12-11 | JM-AUDIT-GATE-01 | NOT_STATED | docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md |
 
 ## Tote Verweise
 

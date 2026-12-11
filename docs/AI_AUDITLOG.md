@@ -9894,3 +9894,11 @@ Ergebnis:
 - Der Bericht nennt die Probleme in eigenen Abschnitten (tote Verweise, verwaiste Reports) statt sie zu verschweigen; `--check` endet bei Problemen mit Exit 1.
 - Vorläuferehler behoben: fehlendes `m`-Flag in den Status-/Typ-Regexen hätte alle 407 Einträge als „ohne Status" gezählt.
 - Evidenz: docs/AI_AUDITINDEX.md (erzeugt), docs/reports/29-01-…-EXECUTION_LOG.md
+
+2026-12-11 · JM-AUDIT-GATE-01 — BASELINE UND COMMIT-GATE IM PRODUKT-REPO
+- Typ: Governance/Tooling; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
+- Baseline: `docs/audit-baseline.json` friert **427** bestehende Befunde ein (340 verwaiste Reports, 85 Einträge ohne Verweis, 2 tote Verweise). `audit-index --check` meldet ab jetzt nur noch **neue** Befunde und endet nur dann mit Exit 1.
+- Gate: `scripts/git-hooks/pre-commit` (installiert über `core.hooksPath`). Regeln: Report ohne Log-Eintrag blockiert; `src/`/`api/` ohne Report blockiert; Merge-Auflösungen sind ausgenommen; ein neuer Index-Befund blockiert.
+- Negativtests ausgeführt: Report ohne Eintrag → Exit 1; `src/`-Änderung ohne Report → Exit 1. Positivtest: Report + Eintrag → `[audit-gate] ok`.
+- Befehle: `npm run audit:index`, `npm run audit:check`, `node scripts/audit-index.mjs --update-baseline`.
+- Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md

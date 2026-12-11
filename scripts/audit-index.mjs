@@ -17,6 +17,7 @@ import { join } from "node:path";
 const argv = process.argv.slice(2);
 const CHECK = argv.includes("--check");
 const STDOUT = argv.includes("--stdout");
+const UPDATE_BASELINE = argv.includes("--update-baseline");
 
 const ROOT = process.cwd();
 const LOG = join(ROOT, "docs", "AI_AUDITLOG.md");
@@ -59,11 +60,15 @@ const allReports = existsSync(REPORTS)
   : [];
 
 const problems = [];
+const keys = []; // stable identifiers for the baseline
 const linked = new Map(); // report -> [entry]
 const deadLinks = new Map(); // report -> [entry]
 
 for (const entry of entries) {
-  if (entry.refs.length === 0) problems.push(`entry without report reference: ${entry.date} · ${entry.title}`);
+  if (entry.refs.length === 0) {
+    problems.push(`entry without report reference: ${entry.date} · ${entry.title}`);
+    keys.push(`entry-no-ref:${entry.date}|${entry.title}`);
+  }
   for (const ref of entry.refs) {
     const name = ref.split("/").pop();
     if (existsSync(join(ROOT, ref))) {
@@ -75,10 +80,25 @@ for (const entry of entries) {
     }
   }
 }
-for (const name of deadLinks.keys()) problems.push(`dead report reference: docs/reports/${name}`);
+for (const name of deadLinks.keys()) {
+  problems.push(`dead report reference: docs/reports/${name}`);
+  keys.push(`dead-ref:docs/reports/${name}`);
+}
 
 const orphans = allReports.filter((f) => !linked.has(f) && !deadLinks.has(f));
+for (const name of orphans) keys.push(`orphan:docs/reports/${name}`);
 const missingStatus = entries.filter((e) => e.status === "NOT_STATED").length;
+
+const BASELINE = join(ROOT, "docs", "audit-baseline.json");
+const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, "utf8")).known ?? [] : [];
+const known = new Set(baseline);
+const newKeys = keys.filter((k) => !known.has(k));
+
+if (UPDATE_BASELINE) {
+  writeFileSync(BASELINE, `${JSON.stringify({ generatedAt: new Date().toISOString(), count: keys.length, known: keys }, null, 2)}\n`);
+  console.log(`baseline written: docs/audit-baseline.json (${keys.length} known findings)`);
+  process.exit(0);
+}
 
 if (CHECK) {
   console.log(`entries            : ${entries.length}`);
@@ -87,12 +107,15 @@ if (CHECK) {
   console.log(`dead references    : ${deadLinks.size}`);
   console.log(`orphan reports     : ${orphans.length}`);
   console.log(`entries w/o status : ${missingStatus}`);
-  if (problems.length > 0) {
-    console.log(`\naudit-index: FAIL — ${problems.length} problem(s)`);
-    for (const p of problems.slice(0, 20)) console.log(`  ${p}`);
+  console.log(`known findings     : ${keys.length - newKeys.length}`);
+  console.log(`new findings       : ${newKeys.length}`);
+  if (newKeys.length > 0) {
+    console.log(`\naudit-index: FAIL — ${newKeys.length} new finding(s)`);
+    for (const k of newKeys.slice(0, 20)) console.log(`  ${k}`);
+    console.log("\nfix them, or record them deliberately with --update-baseline");
     process.exitCode = 1;
   } else {
-    console.log("\naudit-index: PASS");
+    console.log("\naudit-index: PASS (no new findings)");
   }
 } else {
   const out = [];
