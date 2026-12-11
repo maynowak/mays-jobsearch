@@ -113,25 +113,26 @@ soll bei fehlendem Accounting die auszuführende Zeile nennen, statt zu schreibe
   das Ergebnis beeinflussen.
 - Das Audit-Gate bleibt lokal und umgehbar (keine serverseitige Durchsetzung).
 
-## 10. Reihenfolge-Falle beim Ledger (beobachtet)
+## 10. Ursache der Ledger-Nachwirkung (geklärt)
 
-Ein grüner Validator-Lauf ist **nicht** belastbar, wenn er vor dem letzten `--write` liegt. Beim
-ersten Abschluss dieser Aufgabe war `release:verify` unmittelbar vor dem Commit 5/5; nach dem
-Commit meldete der Report-Index zwei Reports als „changed report not updated" — genau die beiden,
-die zuletzt geändert worden waren. Ein einzelner `build-report-index.mjs --write` stellte den
-Stand wieder her.
+Der Report-Index speichert je Report das Feld `lastCommit` — den letzten Commit, der die
+Datei berührt hat. Daraus folgt zwingend:
 
-Verbindliche Reihenfolge daraus:
+- Wird der Index im **selben** Commit wie die Reports committet, verweist er auf den Commit
+  davor. Nach dem Commit meldet der Validator „serialized index differs from regenerated index".
+- Wird der Content-Commit per `--amend` neu geschrieben, verschieben sich die `lastCommit`-Werte
+  erneut — der Index ist wieder veraltet. Genau das ist beim ersten Abschluss passiert.
 
-1. alle inhaltlichen Änderungen abschließen,
-2. **danach** `build-report-index.mjs --write` genau einmal,
-3. `validate-report-index.mjs` und `release:verify` prüfen,
-4. `REPORT_INDEX.json` **im selben Commit** wie die Reports committen,
-5. nach dem Commit erneut prüfen.
+**Verbindliches Verfahren:**
 
-Die Ursache der Nachwirkung ist nicht analysiert (Kandidaten: Hash-Berechnung über den
-Arbeitsbaum vs. Commit-Zeitpunkt, zweiter Konvergenzschritt). Die Reihenfolge oben ist
-unabhängig davon korrekt.
+1. Alle inhaltlichen Änderungen committen (Reports, Log).
+2. **Danach** `build-report-index.mjs --write` ausführen.
+3. Der Index wird in einem **eigenen Commit** committet, der keinen Report anfasst. Dadurch
+   bleiben die aufgezeichneten `lastCommit`-Werte gültig.
+4. `release:verify` nach diesem Commit prüfen: 5/5.
+
+Nachweis: mit diesem Verfahren `release:verify` **5/5 PASS** bei sauberem Worktree; der
+Index-Commit `fb744310` berührt ausschließlich `REPORT_INDEX.json` und `.md`.
 
 ## 11. Nicht ausgeführt
 

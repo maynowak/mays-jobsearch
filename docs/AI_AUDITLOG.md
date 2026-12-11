@@ -11683,3 +11683,10 @@ Ergebnis:
 - **Ergebnis:** `release:verify` **5/5 PASS**; `audit:check` PASS; Report-Index-Regressionen 0; Drift 0. Unverändert: Version `2.12.3`, `package-lock.json`, `CHANGELOG.md`, `RELEASES.json`, kein neuer Tag.
 - **Zukünftige Reports:** Optionen geprüft (ein `governance:sync`-Einstiegspunkt empfohlen; Generator-Schreiben und Hook-Schreiben verworfen) — nicht umgesetzt.
 - Log: docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md
+
+2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01G — LEDGER-KONVERGENZ GEKLÄRT, 5/5 NACH COMMIT
+- Typ: Nachtrag zur Ledger-Abstimmung; Branch `release/audit-reporting-01`; kein Produktcode.
+- **Ursache gefunden:** der Report-Index speichert je Report `lastCommit` (letzter Commit, der die Datei berührt hat). Ein Index im selben Commit wie die Reports verweist daher immer auf den Commit davor; ein `--amend` verschiebt die Werte erneut. Die frühere Annahme „zweiter Konvergenzschritt" war falsch.
+- **Verfahren:** Inhalts-Commit → dann `build-report-index --write` → Index in einem **eigenen Commit ohne Report-Änderung** → danach prüfen. Die aufgezeichneten `lastCommit`-Werte bleiben dadurch gültig.
+- **Ergebnis mit diesem Verfahren:** `release:verify` **5/5 PASS** bei sauberem Worktree (`fb744310`), `audit:check` PASS, Report-Index-Regressionen 0, Drift 0.
+- Log: docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md
