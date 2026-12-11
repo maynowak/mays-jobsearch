@@ -146,3 +146,17 @@ Rollen, Commander, Templates und Guard-Caps unverändert. Tour-Branch unverände
 
 Integration vorbereitet, `BLOCKED` nur durch die Branch-Entscheidung.
 Resume bei Aktivierung.
+
+---
+
+## Nachtrag 2026-12-11 · Namenskorrektur (Owner)
+
+Der Schlüssel hieß zunächst `guardRootProject`. Der Name war **meine Erfindung** und
+entsprach nicht der Owner-Konvention. Er heißt jetzt **`codingGuard2026Project`**.
+
+Geändert: Plugin (beide Repos, byte-identisch), `.opencode/mays-guard.json`
+(Policy-Version 1.1.1), Harness-Fixture. Verhalten unverändert: Geschwisterprojekt per
+Namen, keine Suche, `^[A-Za-z0-9._-]+$`, Integritäts-Pin `35e4ba2c…`.
+
+Verifikation nach der Umbenennung: Delegation im Worktree **ohne** `MAYS_GUARD_ROOT`
+erlaubt, Slots danach 0, Harness **30/30**, `commander.md` unverändert `7e8d581c…0641`.

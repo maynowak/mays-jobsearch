@@ -9808,3 +9808,9 @@ Ergebnis:
 - Aktivierung benötigt **einen** Branchwechsel oder Merge nach Freigabe und **einen** Sessionstart; kein Service-Neustart, kein Env-Export, keine zusätzliche Konsole.
 - Offen: Branch-Entscheidung des Owners, danach Acceptance (6 Nachweise), dann Cap-Dimensionierung. Kein Push, kein Merge, kein Deployment.
 - Evidenz: `docs/reports/27-03-OC-NATIVE-CONFIG-03-REGULAR-TUI-INTEGRATION.md`.
+
+2026-12-11 · OC-NATIVE-CONFIG-03 — NACHTRAG: Schlüssel umbenannt
+- `guardRootProject` → **`codingGuard2026Project`** auf Owner-Vorgabe. Der bisherige Name war eine Eigenkreation und entsprach nicht der Owner-Konvention.
+- Betroffen: Plugin (Jobsearch + Agent-System, byte-identisch), `.opencode/mays-guard.json` (Policy 1.1.1), Harness-Fixture. Frühere Einträge bleiben unverändert; die Korrektur steht hier nachvollziehbar.
+- Verhalten unverändert: Geschwisterprojekt per Namen, keine Suche, Namensmuster `^[A-Za-z0-9._-]+$`, Integritäts-Pin `35e4ba2c…`.
+- Nachweis nach Umbenennung: Delegation im Worktree ohne `MAYS_GUARD_ROOT` erlaubt, Slots 0, Harness 30/30, `commander.md` `7e8d581c…0641`.

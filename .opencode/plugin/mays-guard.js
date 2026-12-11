@@ -111,7 +111,7 @@ function resolveGuardRoot({ options, workspace, policy }) {
   if (typeof options?.guardRoot === "string" && options.guardRoot.length > 0) return options.guardRoot;
   const envName = typeof policy?.guardRootEnv === "string" ? policy.guardRootEnv : "MAYS_GUARD_ROOT";
   if (typeof process.env[envName] === "string" && process.env[envName].length > 0) return process.env[envName];
-  const project = resolveGuardProject(workspace, policy?.guardRootProject);
+  const project = resolveGuardProject(workspace, policy?.codingGuard2026Project);
   if (project) return project;
   return workspace;
 }
