@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1960,
-    "topLevelReports": 690,
+    "reportFilesTotal": 1961,
+    "topLevelReports": 691,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 339983001
+    "bytes": 339991107
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 313,
+      "entries": 314,
       "firstEntry": "2026-10-23",
-      "lastEntry": "2026-12-09",
-      "reportRefs": 354,
+      "lastEntry": "2026-12-11",
+      "reportRefs": 355,
       "prs": [
         1,
         2,
@@ -444,7 +444,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 776,
+      "tokens": 777,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
@@ -538,6 +538,7 @@
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
@@ -572,6 +573,7 @@
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-QSI-SECURITY-API-01.md",
       "docs/reports/JM-REL-03D-POST-MERGE-EXECUTION_LOG.md",
+      "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-RELEASE-CONSOLIDATION-01.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-01B-EXECUTION_LOG.md",
@@ -619,7 +621,7 @@
     ]
   },
   "linkCheck": {
-    "files": 817,
+    "files": 818,
     "links": 459,
     "localLinks": 326,
     "broken": [
@@ -8184,6 +8186,29 @@
       "flags": [
         "no-status-marker"
       ]
+    },
+    {
+      "path": "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
+      "bytes": 8106,
+      "contentHash": "79b39c2fd8bbf009",
+      "title": "JM-REL-REPORT-INDEX-DETERMINISM-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** DETERMINISM VERIFIED — RELEASE VERIFY 5/5 — READY FOR CONTROLLED MAIN RECOVERY",
+      "firstDate": "2026-12-11",
+      "era": "auditlog-era",
+      "lastCommit": "506f6cc 2026-12-11",
+      "prs": [
+        134,
+        129
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-11 · JM-REL-REPORT-INDEX-DETERMINISM-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-RELEASE-01-INTEGRATION-REPORT.md",

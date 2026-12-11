@@ -9734,3 +9734,16 @@ Ergebnis:
 - Focused tests 82/82; build PASS; release:verify 5/5; report index PASS;
   production read-only validator PASS, nine URLs 200, private noindex.
 - Report: docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md
+
+2026-12-11 · JM-REL-REPORT-INDEX-DETERMINISM-01 — DETERMINISM RECOVERY
+- Base main `fa7ec7e5` / 2.12.3; isolated worktree; no product/public/SEO code change.
+- Root cause: `e5716f1` was cited as
+  `feature/jm-ris-vercel-test-env-05-integration`; while the branch was
+  local-only the token was unreachable and classified crossRepoRis (26). The
+  later pushed branch made the commit reachable and silently reduced the bucket
+  to 25, drifting the report index and failing main CodeQL.
+- Fix: deterministic pinned classification for the historically evidenced token,
+  ambiguous cat-file prefixes fail closed, focused regression tests.
+- release:verify 5/5; report index drift none; 222 release-management tests PASS;
+  version 2.12.3 and tag `v2.12.3` on `d520435` unchanged.
+- Report: docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md

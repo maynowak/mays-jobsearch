@@ -331,6 +331,37 @@ function reachableCommitHashes(root) {
   }
 }
 
+// JM-REL-REPORT-INDEX-DETERMINISM-01: historical cross-repository tokens whose
+// evidence context is fixed but whose git reachability is not. `e5716f1` is a
+// jobsearch docs commit cited as `feature/jm-ris-vercel-test-env-05-integration
+// @ e5716f1`. While that branch was local-only the token was classified as
+// crossRepoRis, which is what the 2.12.3 index and the 01A baseline record (26).
+// Pushing the branch later made the commit reachable from origin and silently
+// reclassified it as verified (25), drifting main and failing the index gate.
+// Keep the historical class deterministic instead of deriving it from whatever
+// remote refs a checkout happens to have fetched.
+export const PINNED_CROSS_REPO_SHA_TOKENS = Object.freeze({
+  e5716f1: "feature/jm-ris-vercel-test-env-05-integration @ e5716f1 (historical cross-repo/branch evidence)",
+});
+
+// Parse `git cat-file --batch-check` output. Missing and ambiguous prefixes are
+// both treated as unresolved evidence (fail closed); only an unambiguous object
+// type counts as resolved.
+export function parseCatFileBatch(tokens, raw) {
+  const lines = raw.split("\n");
+  const types = new Map();
+  tokens.forEach((token, index) => {
+    const line = (lines[index] || "").trim();
+    if (!line || line.endsWith(" missing") || line.endsWith(" ambiguous")) {
+      types.set(token, null);
+      return;
+    }
+    const parts = line.split(" ");
+    types.set(token, parts.length >= 2 ? parts[1] : null);
+  });
+  return types;
+}
+
 export function classifyShaTokens(auditText, root) {
   const tokens = [...new Set([...auditText.matchAll(/\b[0-9a-f]{7,40}\b/gi)].map((x) => x[0].toLowerCase()))]
     .filter((s) => !/^(ffffff|0000000)/.test(s))
@@ -352,12 +383,7 @@ export function classifyShaTokens(auditText, root) {
       input: tokens.join("\n") + "\n",
       stdio: ["pipe", "pipe", "pipe"],
     });
-    const lines = raw.split("\n");
-    const types = new Map();
-    tokens.forEach((t, i) => {
-      const line = (lines[i] || "").trim();
-      types.set(t, !line || line.endsWith(" missing") ? null : line.split(" ")[1]);
-    });
+    const types = parseCatFileBatch(tokens, raw);
     // A commit is only "resolved" when it is reachable from a ref. A dangling
     // object exists in one clone but not in a fresh checkout — treating it as
     // resolved would make the index non-deterministic across checkouts (and
@@ -376,7 +402,16 @@ export function classifyShaTokens(auditText, root) {
     return out; // no git available: nothing verifiable, nothing reported
   }
   const lines = auditText.split("\n");
+  // Historical classifications pinned by evidence context, independent of the
+  // current ref/object state (see PINNED_CROSS_REPO_SHA_TOKENS).
+  for (const t of tokens) {
+    if (!Object.prototype.hasOwnProperty.call(PINNED_CROSS_REPO_SHA_TOKENS, t)) continue;
+    const idx = lines.findIndex((l) => l.includes(t));
+    const context = (idx >= 0 ? lines[idx] : PINNED_CROSS_REPO_SHA_TOKENS[t]).trim().slice(0, 160);
+    out.crossRepoRis.push({ token: t, context });
+  }
   for (const t of missing) {
+    if (Object.prototype.hasOwnProperty.call(PINNED_CROSS_REPO_SHA_TOKENS, t)) continue;
     if (/^[0-9]+$/.test(t)) { out.numericRunOrDeploymentIds.push(t); continue; }
     if (t.length === 8 || t.length === 12) { out.uuidFragments.push(t); continue; }
     const idx = lines.findIndex((l) => l.includes(t));
