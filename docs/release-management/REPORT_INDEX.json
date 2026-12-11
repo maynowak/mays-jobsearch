@@ -8197,7 +8197,7 @@
       "status": "** DETERMINISM VERIFIED — RELEASE VERIFY 5/5 — READY FOR CONTROLLED MAIN RECOVERY",
       "firstDate": "2026-12-11",
       "era": "auditlog-era",
-      "lastCommit": null,
+      "lastCommit": "506f6cc 2026-12-11",
       "prs": [
         134,
         129
