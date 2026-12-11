@@ -26,6 +26,7 @@ Letzte Aktualisierung: 2026-12-11
 | OC-TUI-CONSOLIDATION-01 (D-Inventar) | `docs/reports/26-02-OC-TUI-CONSOLIDATION-01-TESTER-SHELL-INVENTORY.md` | READ-ONLY (Paket D nicht freigegeben) |
 | OC-TUI-CONSOLIDATION-01 (Native Acceptance) | `docs/reports/26-03-OC-TUI-CONSOLIDATION-01-NATIVE-ACCEPTANCE-BLOCKED.md` | **BLOCKED** — Plugin nicht geladen, keine Delegation ausgeführt |
 | OC-NATIVE-CONFIG-02 | `docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md` | PARTIAL — implementiert, Aktivierung nach Neustart |
+| OC-NATIVE-CONFIG-02 (Acceptance) | `docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md` | **BLOCKED** — Ort statt Technik; Adapter-Fix F4 |
 
 ## Gegenstück im Agent-System-Repository
 

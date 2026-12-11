@@ -26,6 +26,10 @@ const DELEGATION_TOOLS = new Set(["task", "subagent"]);
 const ABORT_EVENT_TYPES = new Set(["session.idle", "session.deleted", "session.error"]);
 
 /** Roles that must never delegate. */
+/** Roles allowed to start child sessions. Everything else is blocked. */
+const DELEGATOR_AGENTS = new Set(["commander", "task-commander"]);
+
+/** Roles that must never delegate. */
 const NO_DELEGATE_AGENTS = new Set([
   "task-observer",
   "reviewer-01",
@@ -238,6 +242,11 @@ export default async function maysGuard(input, options) {
       if (!event?.model) return; // model not resolved yet; nothing to police
 
       const modelId = `${event.model.providerID}/${event.model.modelID}`;
+      // If the policy cannot be loaded at all (no guard root, no allowlist), do NOT
+      // block the primary turn: that would make the whole workspace unusable without
+      // closing any security hole, because no child session can start anyway.
+      // Delegation remains fail-closed further down.
+      if (!modelPolicy) return;
       const verdict = evaluateModel(modelPolicy, modelId);
       if (!verdict.ok) throw deny(verdict.code, verdict.reason);
     },
@@ -253,10 +262,10 @@ export default async function maysGuard(input, options) {
       if (NO_DELEGATE_AGENTS.has(agent)) {
         throw deny("GUARD_DELEGATION_FORBIDDEN", `agent '${agent}' must not start child sessions`);
       }
-      if (agent !== "commander") {
+      if (!DELEGATOR_AGENTS.has(agent)) {
         throw deny(
           "GUARD_DEPTH_EXCEEDED",
-          `delegation from agent '${agent}' would exceed subagent depth 1`,
+          `delegation from agent '${agent}' is not authorised (allowed: ${[...DELEGATOR_AGENTS].join(", ")})`,
         );
       }
 

@@ -9786,3 +9786,14 @@ Ergebnis:
 - Evidenz: `docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md`.
 - Offen: native Acceptance nach Neustart (Task Commander als Werkzeug, Delegation an `explorer`, `parentID`-Kette über `/api/session`), danach Cap-Dimensionierung. Variante 1 (global) nur vorbereiten, nicht installieren.
 - Kein Merge, kein Push, kein Deployment, keine RIS-/AWS-Berührung, keine zusätzliche Abrechnung.
+
+2026-12-11 · OC-NATIVE-CONFIG-02 — ACCEPTANCE: BLOCKED (Ort, nicht Technik)
+- **F1:** Variante 2 liegt im Governance-Worktree. Der Owner arbeitet im Haupt-Checkout; dort existieren 7 Agenten, **kein** `task-commander` und **kein** Plugin. Die Acceptance-Anforderung „aus der regulären Projekt-TUI verfügbar" ist damit nicht erfüllt — auch nach einem Neustart nicht.
+- **F2:** Im Haupt-Checkout gibt es keine Admission; Delegation wäre dort ungeschützt.
+- **F3:** Im Worktree blockiert der Guard jede Delegation, weil der Server-Prozess (PID 3660132, seit 2 Tagen, `cwd=/home/dci-student`) kein `MAYS_GUARD_ROOT` hat und das Produkt-Repo keine zentrale Guard-Implementierung enthält. Lokal belegt: `GUARD_CONFIG_INVALID: guard module not found`.
+- **F4 — gefunden und behoben:** Der Adapter blockierte bei fehlender Policy **jeden Modell-Turn** (`allowlist unavailable`) und hätte Sessions im Worktree unbrauchbar gemacht, ohne Sicherheitsgewinn. Jetzt bleibt der Primär-Turn erlaubt, Delegation bleibt fail-closed. Harness 29/29.
+- **F5:** 6 Sessions existieren im Worktree — die Konfiguration wird dort aufgelöst; es fehlt nur die Guard-Quelle im Server-Env.
+- **F6:** `commander.md` unverändert `7e8d581c…0641`.
+- Kein Subagent gestartet, kein Modellaufruf, kein Push.
+- Evidenz: `docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md`.
+- Entscheidung offen: A (global), B (Worktree-Neustart mit Env), C (Haupt-Checkout ergänzen). Empfehlung: A + Guard-Quelle für den Haupt-Checkout.
