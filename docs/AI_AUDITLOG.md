@@ -9740,8 +9740,8 @@ Ergebnis:
 - Root cause: `e5716f1` was cited as
   `feature/jm-ris-vercel-test-env-05-integration`; while the branch was
   local-only the token was unreachable and classified crossRepoRis (26). The
-  later pushed branch `24269065` made the commit reachable and silently reduced
-  the bucket to 25, drifting the report index and failing main CodeQL.
+  later pushed branch made the commit reachable and silently reduced the bucket
+  to 25, drifting the report index and failing main CodeQL.
 - Fix: deterministic pinned classification for the historically evidenced token,
   ambiguous cat-file prefixes fail closed, focused regression tests.
 - release:verify 5/5; report index drift none; 222 release-management tests PASS;
