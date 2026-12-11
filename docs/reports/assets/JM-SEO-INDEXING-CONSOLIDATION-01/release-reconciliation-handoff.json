@@ -1,0 +1,91 @@
+{
+  "baseMain": "d520435fea3399c3660c7e6a6cd6128d1509f96d",
+  "baseVersion": "2.12.3",
+  "note": "Read-only handoff for the owner of PR #131/#132. This is not a ledger mutation and not a second reconciliation engine.",
+  "actualReleases": [
+    {
+      "version": "2.11.0",
+      "tag": "v2.11.0",
+      "tagObject": "daeafe3260eead5b8293fc5d8a58d06a14a224dd",
+      "tagTarget": "bf2da3e696b3b502690b3f229833e25d78217db0",
+      "releasedAt": "2026-12-08T10:02:03Z",
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.11.0",
+      "isDraft": false,
+      "isPrerelease": false
+    },
+    {
+      "version": "2.12.0",
+      "tag": "v2.12.0",
+      "tagObject": "e81e3755f69d3f09671c6ebd14ea9cb3ab1395b3",
+      "tagTarget": "49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f",
+      "releasedAt": "2026-12-09T09:03:52Z",
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.0",
+      "isDraft": false,
+      "isPrerelease": false
+    },
+    {
+      "version": "2.12.1",
+      "tag": "v2.12.1",
+      "tagObject": "cddcf84a102212795b5a6f3a53d76137404285c9",
+      "tagTarget": "1306855a2bcf0ffcdf07f78dd165c152355d3f63",
+      "releasedAt": "2026-12-09T12:12:39Z",
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.1",
+      "isDraft": false,
+      "isPrerelease": false
+    },
+    {
+      "version": "2.12.2",
+      "tag": "v2.12.2",
+      "tagObject": "c1a7d1d588f6c6a3095b0957b90b5f490561cea3",
+      "tagTarget": "dcb2c0494ab7b50eb04988e49ddb92199780be64",
+      "releasedAt": "2026-12-09T13:32:10Z",
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.2",
+      "isDraft": false,
+      "isPrerelease": false
+    },
+    {
+      "version": "2.12.3",
+      "tag": "v2.12.3",
+      "tagObject": "5b14ebc60ea2e835400bdd628335a57d5a372fe9",
+      "tagTarget": "d520435fea3399c3660c7e6a6cd6128d1509f96d",
+      "releasedAt": "2026-12-09T14:34:15Z",
+      "url": "https://github.com/maynowak/mays-jobsearch/releases/tag/v2.12.3",
+      "isDraft": false,
+      "isPrerelease": false
+    }
+  ],
+  "mainLedgerObserved": {
+    "2.11.0": "prepared / tag null / githubRelease null",
+    "2.12.0": "prepared / tag null / githubRelease null",
+    "2.12.1": "prepared / tag null / githubRelease null",
+    "2.12.2": "prepared / tag null / githubRelease null",
+    "2.12.3": "prepared / tag null / githubRelease null; docs branch b50f has released evidence"
+  },
+  "openWork": {
+    "PR131": {
+      "head": "797551addb333b02e8163e11d0986ec034947b76",
+      "state": "OPEN DRAFT / DIRTY",
+      "scope": "lifecycle reconciliation engine, tests, docs",
+      "mergeOrder": "requires owner rebase/resolution; do not duplicate"
+    },
+    "PR132": {
+      "head": "c6d8dd1360ca7e5d703fceec619427e4d03d2686",
+      "state": "OPEN DRAFT / DIRTY",
+      "scope": "2.12.0/2.12.1 ledger evidence",
+      "mergeOrder": "owner-owned; currently owner-approved but tag/release still null"
+    },
+    "docsBranch": {
+      "branch": "docs/jm-seo-metadata-quality-02-release",
+      "head": "b50f2133a6b8d9a63ba503e10583a6b6e1bf34ed",
+      "scope": "2.12.3 final report and released ledger evidence",
+      "mergeOrder": "coordinate with PR131/132 after conflict resolution"
+    }
+  },
+  "recommendedOwnerSequence": [
+    "Resolve/refresh PR #132 for 2.12.0/2.12.1, then PR #131 engine without creating a second implementation.",
+    "Reconcile 2.11.0 and 2.12.2 entries with actual tags/targets; add 2.12.3 released facts from b50f.",
+    "Regenerate REPORT_INDEX only after ledger facts are final; keep RC reports historical.",
+    "Do not merge this consolidation branch into PR #129/#131/#132."
+  ],
+  "releaseFactsAreReadOnly": true
+}

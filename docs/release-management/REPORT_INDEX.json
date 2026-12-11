@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1953,
-    "topLevelReports": 689,
+    "reportFilesTotal": 1960,
+    "topLevelReports": 690,
     "nestedReports": 3,
-    "assets": 1261,
+    "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 339945739
+    "bytes": 339983001
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 312,
+      "entries": 313,
       "firstEntry": "2026-10-23",
       "lastEntry": "2026-12-09",
-      "reportRefs": 353,
+      "reportRefs": 354,
       "prs": [
         1,
         2,
@@ -85,7 +85,9 @@
         116,
         124,
         127,
+        129,
         130,
+        131,
         133
       ]
     },
@@ -442,7 +444,7 @@
     "unreferencedCount": 338,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 773,
+      "tokens": 776,
       "verified": true,
       "numericRunOrDeploymentIds": 44,
       "uuidFragments": 21,
@@ -583,6 +585,7 @@
       "docs/reports/JM-RELEASE-MANAGEMENT-03D-SEC-EXECUTION-LOG.md",
       "docs/reports/JM-RELEASE-MANAGEMENT-ACCEPTANCE-01.md",
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
+      "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
@@ -616,9 +619,9 @@
     ]
   },
   "linkCheck": {
-    "files": 816,
-    "links": 452,
-    "localLinks": 320,
+    "files": 817,
+    "links": 459,
+    "localLinks": 326,
     "broken": [
       {
         "file": "docs/AI_AUDITLOG.md",
@@ -9589,6 +9592,35 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md",
+      "bytes": 17092,
+      "contentHash": "bf776fd3e8e793aa",
+      "title": "JM-SEO-INDEXING-CONSOLIDATION-01",
+      "category": "docs",
+      "classification": "auto",
+      "status": "** `SEO INDEXING CONSOLIDATED — REUSABLE WORK PRESERVED — RECONCILIATION VERIFIED — READY FOR OWNER REVIEW — INDEPENDENT",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": "468f685 2026-12-09",
+      "prs": [
+        129,
+        116,
+        131,
+        127,
+        132,
+        134
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-SEO-INDEXING-CONSOLIDATION-01"
+      ],
+      "assetRefCount": 6,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
@@ -19566,6 +19598,36 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt",
+      "bytes": 1146,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/branch-inventory.json",
+      "bytes": 7806,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/content-equivalence.txt",
+      "bytes": 4862,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/f00-evidence-handoff.json",
+      "bytes": 2200,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/redirects.txt",
+      "bytes": 457,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/release-reconciliation-handoff.json",
+      "bytes": 3699,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/historical-changed.txt",
