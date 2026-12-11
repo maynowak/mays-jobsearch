@@ -9842,3 +9842,12 @@ Ergebnis:
 - **M4 bereinigt:** absolute Pfade aus 9 selbst erstellten Dokumenten entfernt. Verbleibend nur vorbestehende Treffer in `commander.md` und `config/permissions.json` (0 neue Zeilen im Diff).
 - Unverändert: Plugin-Pfad, `codingGuard2026Project`, Caps, Commander, `implementer`-Rechte, Tour-Branch. Kein Push, kein Merge.
 - Evidenz: `docs/reports/28-03-OC-NATIVE-CONFIG-03-INDEPENDENCE-GATE.md`.
+
+2026-12-11 · OC-NATIVE-CONFIG-03 — H-a URSACHE BESTÄTIGT (Korrektur meiner Aussage)
+- **Meine frühere H-a-Behauptung war falsch.** Discovery liest **beide** Namen (`names = ["plugin","plugins"]` in `source-directory.ts` v2.0.24), und `opencode plugin list` zeigt die Datei als geladen an.
+- **Echte Ursache:** V1/V2-Inkompatibilität. Die Migration schreibt: „V1 plugin implementations do not run in V2." Unser Plugin exportiert eine V1-Funktion, die ein Hook-Objekt zurückgibt; V2 verlangt `Plugin.define({ id, setup(ctx) })` mit `ctx.tool.hook(...)`. Erklärung für `ID: -` und für das Fehlen jeder Guard-Entscheidung aus echten Sessions.
+- **Behebung blockiert:** `@opencode/plugin` (Doku) ist nicht installiert; `@opencode-ai/plugin` ist **1.18.3** gegen OpenCode **2.0.24**, und dessen V2-Kontext hat **kein** `tool`/`session`/`event`/`permission`-Domain. Ein Port ist mit den vorhandenen Mitteln nicht möglich.
+- Nicht betroffen: `scripts/lib/guard.mjs` und `config/loop-guard.json` sind korrekt und wiederverwendbar; es fehlt nur der V2-Adapter.
+- Log: keine Fehlermeldung zu `mays-guard` — konsistent mit „Quelle geladen, nicht instanziiert".
+- Unverändert: Plugin, Policy, Caps, Commander, Rollen, Tour-Branch. Kein Push, kein Merge.
+- Evidenz: `docs/reports/28-04-OC-NATIVE-CONFIG-03-HA-ROOT-CAUSE.md`.
