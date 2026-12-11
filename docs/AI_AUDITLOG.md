@@ -44,6 +44,1011 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 ## EINTRÄGE (chronologisch)
 
 
+2026-01-07 · 07-FLIGHT-BUGFIX-CLICK-NOTES — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/07-FLIGHT-BUGFIX-CLICK-NOTES-EXECUTION_LOG.md
+2026-08-24 · FEATURE_UI_POLISH_EXECUTION-LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/FEATURE_UI_POLISH_EXECUTION-LOG.md
+2026-08-26 · STEP_23D_E_HTML_RENDERING_FORENSIC_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_E_HTML_RENDERING_FORENSIC_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_F_HTML_DATAFLOW_FORENSIC_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_F_HTML_DATAFLOW_FORENSIC_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_L_HTML_ENTITY_NORMALIZATION_FIX_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_L_HTML_ENTITY_NORMALIZATION_FIX_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_G_CANONICAL_HTML_RENDERING_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_G_CANONICAL_HTML_RENDERING_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_I_CONCRETE_PRODUCTION_DATAFLOW_FORENSICS_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_I_CONCRETE_PRODUCTION_DATAFLOW_FORENSICS_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_J_PRODUCTION_DATAFLOW_FIX_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_J_PRODUCTION_DATAFLOW_FIX_EXECUTION_LOG.md
+2026-08-26 · STEP_23C_RECOVERY_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23C_RECOVERY_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_K_PRODUCTION_API_FORENSICS_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_K_PRODUCTION_API_FORENSICS_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_J_PRODUCTION_DEPLOYMENT_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_J_PRODUCTION_DEPLOYMENT_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_C_ROOT_CAUSE_INVESTIGATION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_C_ROOT_CAUSE_INVESTIGATION_LOG.md
+2026-08-26 · STEP_23D_PRODUCTION_VERIFICATION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_PRODUCTION_VERIFICATION_LOG.md
+2026-08-26 · STEP_23D_HTML_RENDERING_HOTFIX_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_HTML_RENDERING_HOTFIX_EXECUTION_LOG.md
+2026-08-26 · STEP_23D_H_RUNTIME_RENDERING_FORENSICS_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23D_H_RUNTIME_RENDERING_FORENSICS_EXECUTION_LOG.md
+2026-08-27 · STEP_23B_LANDING_ROUTING_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_23B_LANDING_ROUTING_EXECUTION_LOG.md
+2026-08-31 · STEP_25_HTML_ENTITY_AND_TRANSLATION_EXECUTION_LOG — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/STEP_25_HTML_ENTITY_AND_TRANSLATION_EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-01-EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-01B — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-01B-EXECUTION_LOG.md
+2026-09-18 · VISUAL-CLEANUP-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/VISUAL-CLEANUP-01-EXECUTION_LOG.md
+2026-09-18 · DESIGN-SYSTEM-08 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DESIGN-SYSTEM-08-EXECUTION_LOG.md
+2026-09-18 · DESIGN-SYSTEM-07 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DESIGN-SYSTEM-07-EXECUTION_LOG.md
+2026-09-18 · HERO-IMAGE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/HERO-IMAGE-01-EXECUTION_LOG.md
+2026-09-18 · DESIGN-SYSTEM-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DESIGN-SYSTEM-04-EXECUTION_LOG.md
+2026-09-18 · DESIGN-SYSTEM-05 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DESIGN-SYSTEM-05-EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-03B — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-03B-EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-02-EXECUTION_LOG.md
+2026-09-18 · SEARCH-VISUAL-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-VISUAL-01-EXECUTION_LOG.md
+2026-09-18 · FOUNDATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/FOUNDATION-01-EXECUTION_LOG.md
+2026-09-18 · HERO-IMAGE-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/HERO-IMAGE-03-EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-02B — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-02B-EXECUTION_LOG.md
+2026-09-18 · DESIGN-SYSTEM-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DESIGN-SYSTEM-02-EXECUTION_LOG.md
+2026-09-18 · DESIGN-SYSTEM-06 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DESIGN-SYSTEM-06-EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-03-EXECUTION_LOG.md
+2026-09-18 · SEARCH-VISUAL-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-VISUAL-03-EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-04-EXECUTION_LOG.md
+2026-09-18 · DESIGN-SYSTEM-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DESIGN-SYSTEM-03-EXECUTION_LOG.md
+2026-09-18 · RESPONSIVE-00 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RESPONSIVE-00-EXECUTION_LOG.md
+2026-09-18 · TOKEN-CLEANUP-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/TOKEN-CLEANUP-01-EXECUTION_LOG.md
+2026-09-18 · SEARCH-VISUAL-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-VISUAL-02-EXECUTION_LOG.md
+2026-09-18 · HERO-IMAGE-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/HERO-IMAGE-02-EXECUTION_LOG.md
+2026-09-19 · CONSENT-PRIVACY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CONSENT-PRIVACY-01-EXECUTION_LOG.md
+2026-09-19 · SEARCH-MULTI-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-MULTI-01-EXECUTION-LOG.md
+2026-09-19 · FOUNDATION-01-FOLLOW-UP — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/FOUNDATION-01-FOLLOW-UP-EXECUTION_LOG.md
+2026-09-20 · CV-FLOW-06.3-PROFILE-CREATION — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-FLOW-06.3-PROFILE-CREATION.md
+2026-09-20 · CV-FLOW-06.5-GOAL-EXECUTION — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-FLOW-06.5-GOAL-EXECUTION.md
+2026-09-20 · TOKEN-CLEANUP-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/TOKEN-CLEANUP-02-EXECUTION-LOG.md
+2026-09-20 · CV-FLOW-06.8-RESULTS-DISPLAY — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-FLOW-06.8-RESULTS-DISPLAY.md
+2026-09-20 · CV-IMPROVEMENT-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-IMPROVEMENT-02-EXECUTION_LOG.md
+2026-09-20 · CV-FLOW-06.7-AI-JOB-SEARCH — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-FLOW-06.7-AI-JOB-SEARCH.md
+2026-09-20 · CV-FLOW-06.6-ATS-PROCESSING — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-FLOW-06.6-ATS-PROCESSING.md
+2026-09-20 · CV-FLOW-06-01-06-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-FLOW-06-01-06-02-EXECUTION_LOG.md
+2026-09-20 · CV-FLOW-06.4-ANONYMIZATION — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-FLOW-06.4-ANONYMIZATION.md
+2026-09-20 · CV-IMPROVEMENT-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-IMPROVEMENT-03-EXECUTION_LOG.md
+2026-09-20 · CODEQL-01-VERIFICATION — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CODEQL-01-VERIFICATION-REPORT.md
+2026-09-25 · API-CONTRACT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/API-CONTRACT-01-EXECUTION_LOG.md
+2026-09-25 · API-DOC-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/API-DOC-01-EXECUTION_LOG.md
+2026-09-25 · BROWSER-BUG-22 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/BROWSER-BUG-22-EXECUTION_LOG.md
+2026-09-26 · CV-PROFILE-LISTS-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-PROFILE-LISTS-03-EXECUTION_LOG.md
+2026-09-26 · MODEL-SELECT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/MODEL-SELECT-01-EXECUTION_LOG.md
+2026-09-26 · AUDITLOG-CLEANUP-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/AUDITLOG-CLEANUP-01-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-05 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-05-EXECUTION_LOG.md
+2026-09-26 · PRIVACY-BOUNDARY — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/PRIVACY-BOUNDARY-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-04-EXECUTION_LOG.md
+2026-09-26 · CV-PROFILE-LISTS-05 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-PROFILE-LISTS-05-EXECUTION_LOG.md
+2026-09-26 · CV-PROFILE-LISTS-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-PROFILE-LISTS-04-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-06 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-06-EXECUTION_LOG.md
+2026-09-26 · CV-PROFILE-LISTS-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-PROFILE-LISTS-02-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-09 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-09-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-PRODUCTION-BEFUND — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-PRODUCTION-BEFUND-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-07 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-07-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-PFAD-A — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-PFAD-A-EXECUTION_LOG.md
+2026-09-26 · CV-PROFILE-LISTS-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-PROFILE-LISTS-01-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-01-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-08 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-08-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-03-EXECUTION_LOG.md
+2026-09-26 · CV-UPLOAD-UX-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-UPLOAD-UX-02-EXECUTION_LOG.md
+2026-09-27 · API-CONSOLIDATION-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: COMPLETE (read-only consolidation, no API code changed)
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/API-CONSOLIDATION-02-EXECUTION_LOG.md
+2026-09-28 · ATS-DEEP-INVESTIGATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/ATS-DEEP-INVESTIGATION-01-EXECUTION_LOG.md
+2026-09-28 · ATS-UI-IMPROVEMENT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/ATS-UI-IMPROVEMENT-01-EXECUTION_LOG.md
+2026-09-28 · ATS-JOB-SOURCES-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/ATS-JOB-SOURCES-01-EXECUTION_LOG.md
+2026-09-28 · PUBLIC-ATS-SOURCES-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/PUBLIC-ATS-SOURCES-03-EXECUTION_LOG.md
+2026-09-28 · LEGAL-IMPRINT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LEGAL-IMPRINT-01-EXECUTION_LOG.md
+2026-09-29 · APIFY-LIVE-TESTS-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/APIFY-LIVE-TESTS-01-EXECUTION_LOG.md
+2026-09-29 · PROFILE-VERIFY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/PROFILE-VERIFY-01-EXECUTION_LOG.md
+2026-09-29 · APIFY-SCALEUP-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/APIFY-SCALEUP-01-EXECUTION_LOG.md
+2026-09-29 · BOARDS-AA-KEY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/BOARDS-AA-KEY-01-EXECUTION_LOG.md
+2026-09-29 · AA-LIVE-VS-WEBSITE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/AA-LIVE-VS-WEBSITE-01-EXECUTION_LOG.md
+2026-09-29 · APIFY-RUNNER-STATUS-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/APIFY-RUNNER-STATUS-01-EXECUTION_LOG.md
+2026-09-29 · SOURCE-INPUT-ADAPTER-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SOURCE-INPUT-ADAPTER-01-EXECUTION_LOG.md
+2026-09-29 · BA-BROWSER-MODEL-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/BA-BROWSER-MODEL-01-EXECUTION_LOG.md
+2026-09-29 · GEO-WORKMODE-GOOGLE-AI-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/GEO-WORKMODE-GOOGLE-AI-01-EXECUTION_LOG.md
+2026-09-29 · HTTP500-CV-PROFILE-SEARCH-FIX-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/HTTP500-CV-PROFILE-SEARCH-FIX-01-EXECUTION_LOG.md
+2026-09-29 · SOURCE-VISIBILITY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SOURCE-VISIBILITY-01-EXECUTION_LOG.md
+2026-09-29 · JOOBLE-KEY-INTEGRATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOOBLE-KEY-INTEGRATION-01-EXECUTION_LOG.md
+2026-09-29 · CV-SEARCH-SILENT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-SEARCH-SILENT-01-EXECUTION_LOG.md
+2026-09-29 · NEW-SOURCES-EMPTY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/NEW-SOURCES-EMPTY-01-EXECUTION_LOG.md
+2026-09-29 · CAP-50-VERIFY-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CAP-50-VERIFY-02-EXECUTION_LOG.md
+2026-09-29 · HTTP500-SKILLS-PARSING-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/HTTP500-SKILLS-PARSING-01-EXECUTION_LOG.md
+2026-09-29 · BA-DIRECT-PROBE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/BA-DIRECT-PROBE-01-EXECUTION_LOG.md
+2026-09-29 · TERRAFORM-RESPONSE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/TERRAFORM-RESPONSE-01-EXECUTION_LOG.md
+2026-09-29 · HTTP500-CV-WORKFLOW-SEARCH-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/HTTP500-CV-WORKFLOW-SEARCH-01-EXECUTION_LOG.md
+2026-09-29 · POOL-CAP-50-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/POOL-CAP-50-01-EXECUTION_LOG.md
+2026-09-29 · BA-LIST-DETAIL-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/BA-LIST-DETAIL-01-EXECUTION_LOG.md
+2026-09-29 · SOURCES-VISIBILITY-USERLIMIT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SOURCES-VISIBILITY-USERLIMIT-01-EXECUTION_LOG.md
+2026-09-29 · FIELD-CLEAR-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/FIELD-CLEAR-01-EXECUTION_LOG.md
+2026-09-29 · KEY-SOURCES-CACHE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/KEY-SOURCES-CACHE-01-EXECUTION_LOG.md
+2026-09-29 · JAVA-ONLY-SOURCES-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JAVA-ONLY-SOURCES-01-EXECUTION_LOG.md
+2026-09-29 · SOURCE-ADDON-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SOURCE-ADDON-01-EXECUTION_LOG.md
+2026-09-29 · ADZUNA-JOOBLE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/ADZUNA-JOOBLE-01-EXECUTION_LOG.md
+2026-09-29 · QUOTED-SKILLS-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/QUOTED-SKILLS-01-EXECUTION_LOG.md
+2026-09-29 · THEIRSTACK-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/THEIRSTACK-01-EXECUTION_LOG.md
+2026-09-29 · SKILLS-PREFILL-THRESHOLD-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SKILLS-PREFILL-THRESHOLD-01-EXECUTION_LOG.md
+2026-09-29 · CV-STARTBUTTON-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-STARTBUTTON-01-EXECUTION_LOG.md
+2026-10-01 · JOB-SOURCES-LIVE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOB-SOURCES-LIVE-01-EXECUTION_LOG.md
+2026-10-01 · JOB-SOURCES-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOB-SOURCES-01-EXECUTION_LOG.md
+2026-10-01 · JOBSPIPE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBSPIPE-01-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-HERO-ANIMATION-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-HERO-ANIMATION-03-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-REFINEMENT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-REFINEMENT-01-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-JOB-NOTES-FINETUNING-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-JOB-NOTES-FINETUNING-01-EXECUTION_LOG.md
+2026-10-02 · ATS-UI-DATA-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/ATS-UI-DATA-01-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-AI-MATCH-PULSE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-AI-MATCH-PULSE-01-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-REFINEMENT-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-REFINEMENT-02-EXECUTION_LOG.md
+2026-10-02 · DOCS-UPDATE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/DOCS-UPDATE-01-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-HERO-COMPOSITION-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-HERO-COMPOSITION-02-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-REFINEMENT-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-REFINEMENT-03-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-REFINEMENT-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-REFINEMENT-04-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-02-REFINEMENT-05 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-02-REFINEMENT-05-EXECUTION_LOG.md
+2026-10-02 · APP-NAVBAR-HERO-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/APP-NAVBAR-HERO-01-EXECUTION_LOG.md
+2026-10-02 · LANDINGPAGE-SWAP-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDINGPAGE-SWAP-01-EXECUTION_LOG.md
+2026-10-03 · PROFILE-TAB-STATE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/PROFILE-TAB-STATE-01-EXECUTION_LOG.md
+2026-10-03 · RIS-JOBSEARCH-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RIS-JOBSEARCH-03-EXECUTION_LOG.md
+2026-10-03 · RIS-JOBSEARCH-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RIS-JOBSEARCH-02-EXECUTION_LOG.md
+2026-10-03 · REGISTRATION-UI-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: DONE (UI-only; Gast-Flow verifiziert ungebrochen)
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REGISTRATION-UI-01-EXECUTION_LOG.md
+2026-10-03 · AUTH-UI-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: DONE (UI-only; Gast-Flow + Suite verifiziert ungebrochen)
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/AUTH-UI-01-EXECUTION_LOG.md
+2026-10-03 · PERSISTENCE-BOUNDARY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/PERSISTENCE-BOUNDARY-01-EXECUTION_LOG.md
+2026-10-03 · RIS-JOBSEARCH-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RIS-JOBSEARCH-04-EXECUTION_LOG.md
+2026-10-03 · RIS-JOBSEARCH-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RIS-JOBSEARCH-01-EXECUTION_LOG.md
+2026-10-03 · PROFILE-STATE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/PROFILE-STATE-01-EXECUTION_LOG.md
+2026-10-03 · PROFILE-HIERARCHY-05 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: DECIDED (Kapazitätszahlen 10/2/5 + Nutzungsmodell als Produktvorgabe
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/PROFILE-HIERARCHY-05-EXECUTION_LOG.md
+2026-10-04 · SEARCH-HERO-BG-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: DONE
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-HERO-BG-02-EXECUTION_LOG.md
+2026-10-04 · SEARCH-HERO-BG-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: DONE
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-HERO-BG-01-EXECUTION_LOG.md
+2026-10-04 · SEARCH-HERO-BG-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: DONE
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-HERO-BG-03-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-11 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-WORLD-11-EXECUTION_LOG.md
+2026-10-05 · SEARCH-WORLD-10 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-WORLD-10-EXECUTION_LOG.md
+2026-10-06 · TOP-MENU-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/TOP-MENU-02-EXECUTION_LOG.md
+2026-10-06 · SEARCH-WORLD-12 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-WORLD-12-EXECUTION_LOG.md
+2026-10-06 · TOP-MENU-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/TOP-MENU-01-EXECUTION_LOG.md
+2026-10-07 · LANDING-JOBSTREAM-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDING-JOBSTREAM-01-EXECUTION_LOG.md
+2026-10-07 · LANDING-JOBSTREAM-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LANDING-JOBSTREAM-02-EXECUTION_LOG.md
+2026-10-08 · 10-ARBEITSMODELL-CHECKBOX-LAYOUT — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/10-ARBEITSMODELL-CHECKBOX-LAYOUT-EXECUTION_LOG.md
+2026-10-08 · 08-REFACTOR-FLIGHT-PATH-MODULE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/08-REFACTOR-FLIGHT-PATH-MODULE-EXECUTION_LOG.md
+2026-10-08 · 09-GESAMTBERICHT-30H — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/09-GESAMTBERICHT-30H-EXECUTION_LOG.md
+2026-10-09 · JOBMATCHER-RIS-AUTH-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-RIS-AUTH-01-EXECUTION_LOG.md
+2026-10-09 · JOBMATCHER-OPENCODE-ORCHESTRATION-AUDIT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-OPENCODE-ORCHESTRATION-AUDIT-01-EXECUTION_LOG.md
+2026-10-09 · JOBMATCHER-COGNITO-OIDC-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-OIDC-02-EXECUTION_LOG.md
+2026-10-09 · JOBMATCHER-ORCH-BASELINE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ORCH-BASELINE-01-EXECUTION_LOG.md
+2026-10-09 · JOBMATCHER-COGNITO-OIDC-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-OIDC-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-OPENCODE-ORCHESTRATION-IMPLEMENT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-OPENCODE-ORCHESTRATION-IMPLEMENT-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-AUTH-E2E-READINESS-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-AUTH-E2E-READINESS-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-DATENSCHUTZ-LIVE-VERIFY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-DATENSCHUTZ-LIVE-VERIFY-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-DATENSCHUTZ-PRINZIPIEN-STYLE-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-DATENSCHUTZ-PRINZIPIEN-STYLE-02-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-LEGAL-DATENSCHUTZ-RESTORE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-LEGAL-DATENSCHUTZ-RESTORE-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-FOOTER-PRINCIPLES-LINK-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-FOOTER-PRINCIPLES-LINK-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-FOOTER-MENU-AUTH-LINK-AUDIT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-FOOTER-MENU-AUTH-LINK-AUDIT-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-DATENSCHUTZ-VERCEL-STATIC-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-DATENSCHUTZ-VERCEL-STATIC-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-AUTH-UI-UNIFICATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-AUTH-UI-UNIFICATION-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-IMPRESSUM-BACKGROUND-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-IMPRESSUM-BACKGROUND-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-MENU-GLASS-AUTH-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-MENU-GLASS-AUTH-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-DATENSCHUTZ-INTEGRATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-DATENSCHUTZ-INTEGRATION-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-DATENSCHUTZ-PRINZIPIEN-OVERLAY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-DATENSCHUTZ-PRINZIPIEN-OVERLAY-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-IMPRESSUM-3COL-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-IMPRESSUM-3COL-01-EXECUTION_LOG.md
+2026-10-10 · JOBMATCHER-DATENSCHUTZ-PRINZIPIEN-STYLE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-DATENSCHUTZ-PRINZIPIEN-STYLE-01-EXECUTION_LOG.md
+2026-10-12 · JOBMATCHER-AUTH-NEURAL-GATEWAY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-AUTH-NEURAL-GATEWAY-01-EXECUTION_LOG.md
+2026-10-12 · JOBMATCHER-AUTH-FLOATING-FOOTER-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-AUTH-FLOATING-FOOTER-01-EXECUTION_LOG.md
+2026-10-12 · JOBMATCHER-AUTH-VISUAL-REFINEMENT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-AUTH-VISUAL-REFINEMENT-01-EXECUTION_LOG.md
+2026-10-12 · JOBMATCHER-HOLOGRAPHIC-WORKSPACE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-HOLOGRAPHIC-WORKSPACE-01-EXECUTION_LOG.md
+2026-10-12 · JOBMATCHER-AUTH-NAVBAR-OVERLAP-FIX-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-AUTH-NAVBAR-OVERLAP-FIX-01-EXECUTION_LOG.md
+2026-10-12 · JOBMATCHER-AUTH-HOLOGRAPHIC-CONSOLE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-AUTH-HOLOGRAPHIC-CONSOLE-01-EXECUTION_LOG.md
+2026-10-13 · JOBMATCHER-ATS-HOLOGRAPHIC-STUDIO-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-HOLOGRAPHIC-STUDIO-01-EXECUTION_LOG.md
+2026-10-13 · JOBMATCHER-ATS-SKILL-INPUT-POLISH-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-SKILL-INPUT-POLISH-01-EXECUTION_LOG.md
+2026-10-13 · JOBMATCHER-CV-MODAL-ISOLATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-CV-MODAL-ISOLATION-01-EXECUTION_LOG.md
+2026-10-13 · JOBMATCHER-LANDINGPAGE-LOGIN-LINK-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-LANDINGPAGE-LOGIN-LINK-01-EXECUTION_LOG.md
+2026-10-13 · JOBMATCHER-ATS-WORKFLOW-TRACE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-WORKFLOW-TRACE-01.md
+2026-10-13 · JOBMATCHER-HOLOGRAPHIC-WORKSPACE-VISUAL-POLISH-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-HOLOGRAPHIC-WORKSPACE-VISUAL-POLISH-01-EXECUTION_LOG.md
+2026-10-13 · JOBMATCHER-SEARCH-SCROLL-REGRESSION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-SEARCH-SCROLL-REGRESSION-01-EXECUTION_LOG.md
+2026-10-13 · JOBMATCHER-ATS-HOLOGRAPHIC-LAYER-FIX-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-HOLOGRAPHIC-LAYER-FIX-01-EXECUTION_LOG.md
+2026-10-14 · JOBMATCHER-ATS-PROFILE-INTEGRITY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-PROFILE-INTEGRITY-01.md
+2026-10-14 · JOBMATCHER-ATS-SKILL-RECONCILIATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-SKILL-RECONCILIATION-01.md
+2026-10-14 · JOBMATCHER-ATS-SKILL-RECONCILIATION-UI-POLISH-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-SKILL-RECONCILIATION-UI-POLISH-01.md
+2026-10-14 · JOBMATCHER-ATS-SEMANTIC-NORMALIZATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-ATS-SEMANTIC-NORMALIZATION-01.md
+2026-10-16 · ATS-OVERLAY-PERSISTENCE-FIX — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/ATS-OVERLAY-PERSISTENCE-FIX-EXECUTION_LOG.md
+2026-10-16 · ATS-TABLE-LAYOUT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/ATS-TABLE-LAYOUT-01-EXECUTION_LOG.md
+2026-10-21 · JOBMATCHER-COGNITO-FRONTEND-AUTH-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-FRONTEND-AUTH-03.md
+2026-10-21 · JOBMATCHER-COGNITO-FRONTEND-AUTH-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-FRONTEND-AUTH-03-EXECUTION_LOG.md
+2026-10-21 · JOBMATCHER-COGNITO-PRODUCTION-E2E-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-PRODUCTION-E2E-01.md
+2026-10-21 · JOBMATCHER-COGNITO-SIGNUP-DIAGNOSTICS-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-SIGNUP-DIAGNOSTICS-01.md
+2026-10-22 · JOBMATCHER-COGNITO-PREVIEW-E2E-07 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-PREVIEW-E2E-07.md
+2026-10-22 · JOBMATCHER-COGNITO-HOSTED-UI-RECOVERY-05 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-HOSTED-UI-RECOVERY-05.md
+2026-10-22 · JOBMATCHER-COGNITO-DEDICATED-POOL-INTEGRATION-06 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-COGNITO-DEDICATED-POOL-INTEGRATION-06.md
 2026-10-23 · JOBMATCHER-LOGOUT-FIX-01
 - Typ: Fix/Auth
 - Status: Done
@@ -151,6 +1156,36 @@ CHANGE RECORD — AUTH SESSION UI (REFERENCE)
 - AI-/Privacy-/Data-Flow impact: none. Keine Tokens/Cookies in Reports; synthetische Session nur UI-Flow-Verifikation.
 - Log: docs/reports/01-01-PROFILE-RELEASE-01-EXECUTION_LOG.md
 
+2026-10-23 · OAUTH-CALLBACK-FIX-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/04-01-OAUTH-CALLBACK-FIX-01-EXECUTION_LOG.md
+2026-10-23 · GIT-LOCAL-CHANGES-AUDIT — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/01-01-GIT-LOCAL-CHANGES-AUDIT-EXECUTION_LOG.md
+2026-10-23 · JOBMATCHER-RIS-COGNITO-INTEGRATION-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-04.md
+2026-10-23 · REGISTRATION-AWS-PREFLIGHT-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/03-01-REGISTRATION-AWS-PREFLIGHT-01-EXECUTION_LOG.md
+2026-10-23 · REGISTRATION-EMAIL-ONLY — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/02-01-REGISTRATION-EMAIL-ONLY-EXECUTION_LOG.md
+2026-10-23 · MANAGED-LOGIN-ERROR-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/04-02-MANAGED-LOGIN-ERROR-01-EXECUTION_LOG.md
 2026-10-24 · JOBMATCHER-COGNITO-BRANDING-IMPLEMENTATION-01
 - Typ: Branding-Configuration (Implementation Ready, AWS Apply Awaiting Approval)
 - Status: COMPLETE (Files committed, AWS CLI commands prepared but not executed)
@@ -1557,6 +2592,26 @@ MAYS-UI-S4 — VERSION 2.2.0
 
 MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 
+2026-10-29 · MAYS-AUTH-NAVBAR-10 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: IMPLEMENTATION COMPLETE; VERIFICATION COMPLETE; COMMITTED; PUSHED; NO DEPLOYMENT
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/12-01-MAYS-AUTH-NAVBAR-10-EXECUTION_LOG.md
+2026-10-29 · MAYS-DASHBOARD-09-R — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: IMPLEMENTATION COMPLETE; VERIFICATION COMPLETE; COMMITTED; PUSHED; NO DEPLOYMENT
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/11-01-MAYS-DASHBOARD-09-R-EXECUTION_LOG.md
+2026-10-29 · MAYS-AURORA-GLASS-DASHBOARD-09 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: IMPLEMENTATION COMPLETE; VERIFICATION COMPLETE; COMMITTED; PUSHED; NO DEPLOYMENT
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/09-01-MAYS-AURORA-GLASS-DASHBOARD-09-EXECUTION_LOG.md
+2026-10-29 · CV-ANONYMIZER-REVIEW — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-ANONYMIZER-REVIEW-EXECUTION_LOG.md
 2026-10-30 · MAYS-SEARCH-UX-02
 - Typ: Feature/Privacy/Data-Flow/UI/Security-Boundary
 - Status: IMPLEMENTED (full tests/build/API syntax green; Chromium 1440/390 smoke green; Firefox and live authenticated flow NOT VERIFIED)
@@ -2597,6 +3652,21 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Git: Implementierung `11815ad`, Dokumentation in diesem Commit. **NICHT GEPUSHT / NICHT GEMERGT / NICHT DEPLOYED.**
 - Log: `docs/reports/JM-APPLICATION-MANAGEMENT-UX-05A.md`
 
+2026-11-03 · JM-CV-BUILDER-01B — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JM-CV-BUILDER-01B.md
+2026-11-03 · JM-CV-BUILDER-01A — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JM-CV-BUILDER-01A.md
+2026-11-03 · JM-SEARCH-RESULTS-MOBILE-UX-04 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JM-SEARCH-RESULTS-MOBILE-UX-04.md
 2026-11-04 · JM-CV-MANAGEMENT-MAIN-01
 - Typ: Final Review / lokale Fast-Forward-Integration / vollständige Regression
 - Status: **INTEGRATED LOCAL MAIN**; **LOCAL MAIN: VERIFIED**; **PRODUCTION: BLOCKED** — kein Push, kein Deployment
@@ -7773,6 +8843,106 @@ Ergebnis:
 
 **Status:** `TOUR-01A — READY FOR VISUAL REVIEW`
 
+2026-11-08 · SEARCH-PROFILE-STORAGE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-01-REPORT.md
+2026-11-08 · SEARCH-PROFILE-STORAGE-02-DEPLOYMENT-REVIEW — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-02-DEPLOYMENT-REVIEW.md
+2026-11-08 · SEARCH-PROFILE-STORAGE-03-FINAL-CONSENT-PACKET — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-03-FINAL-CONSENT-PACKET.md
+2026-11-08 · SEARCH-PROFILE-STORAGE-02-PRIVACY-ALIGNMENT — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-02-PRIVACY-ALIGNMENT.md
+2026-11-08 · SEARCH-PROFILE-STORAGE-03-APPROVAL-RECORD — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-03-APPROVAL-RECORD.md
+2026-11-08 · RIS-ACCOUNT-ERASURE-SEARCH-PROFILES-02 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RIS-ACCOUNT-ERASURE-SEARCH-PROFILES-02-REPORT.md
+2026-11-08 · SEARCH-PROFILE-STORAGE-02-SYNTHETIC-E2E-RUNBOOK — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-02-SYNTHETIC-E2E-RUNBOOK.md
+2026-11-08 · SEARCH-PROFILE-STORAGE-03-E2E-RUNBOOK — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-03-E2E-RUNBOOK.md
+2026-11-08 · SEARCH-PROFILE-STORAGE-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/SEARCH-PROFILE-STORAGE-03-REPORT.md
+2026-11-09 · JM-UX-NAV-HELP-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JM-UX-NAV-HELP-01-REPORT.md
+2026-11-09 · JM-UX-NAV-HELP-01-INTEGRATION-REVIEW — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JM-UX-NAV-HELP-01-INTEGRATION-REVIEW.md
+2026-11-09 · MAYS-XREPO-PR-MERGE-CONSOLIDATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/MAYS-XREPO-PR-MERGE-CONSOLIDATION-01-REPORT.md
+2026-11-09 · RIS-ACCOUNT-ERASURE-SEARCH-PROFILES-03 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/RIS-ACCOUNT-ERASURE-SEARCH-PROFILES-03-REPORT.md
+2026-11-10 · LIVE-PRODUCTION-BROWSER-E2E-2026-11-10 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/LIVE-PRODUCTION-BROWSER-E2E-2026-11-10.md
+2026-11-11 · CV-BUILDER-02F-FINAL-MERGE-REVIEW-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-BUILDER-02F-FINAL-MERGE-REVIEW-01-REPORT.md
+2026-11-11 · CV-BUILDER-02F-EDUCATION-PROVENANCE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-BUILDER-02F-EDUCATION-PROVENANCE-01-REPORT.md
+2026-11-11 · CV-BUILDER-02D-MAIN-INTEGRATION-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-BUILDER-02D-MAIN-INTEGRATION-01-REPORT.md
+2026-11-12 · CV-BUILDER-03A-HANDOFF-SAFETY-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-BUILDER-03A-HANDOFF-SAFETY-01-REPORT.md
+2026-11-12 · CV-BUILDER-03A-FINAL-MAIN-REVIEW-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-BUILDER-03A-FINAL-MAIN-REVIEW-01-REPORT.md
+2026-11-12 · CV-BUILDER-03A-FULL-PAGE-WORKSPACE-01 — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/CV-BUILDER-03A-FULL-PAGE-WORKSPACE-01-REPORT.md
 2026-11-19 · JM-ATS-PROFILE-SAVE-FIX-01 — CONTROLLED MAIN RELEASE
 - Typ: Controlled Merge, Production Smoke, Doku-/Subagent-Sync
 - Status: **MERGED TO MAIN / PRODUCTION DEPLOYED / LIVE SMOKE VERIFIED**
@@ -9240,6 +10410,31 @@ Ergebnis:
 - Offen: Live-Cognito/Multi-Tab-Acceptance PENDING; Full-Alerts-Architektur separat.
 - Finale QA: Vollsuite 2644/5 PASS; Build/API PASS; Multi-Tab-E2E 21/21 PASS; `release:verify` 5/5. Alerts-API 503 und Digest-Pause bleiben aktiv.
 
+2026-12-06 · REL-2026-12-06-2.7.2-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-06-2.7.2-RELEASE-CANDIDATE.md
+2026-12-06 · REL-2026-12-06-2.7.3-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-06-2.7.3-RELEASE-CANDIDATE.md
+2026-12-06 · REL-2026-12-06-2.8.0-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-06-2.8.0-RELEASE-CANDIDATE.md
+2026-12-06 · REL-2026-12-06-2.7.1-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-06-2.7.1-RELEASE-CANDIDATE.md
+2026-12-06 · REL-2026-12-06-2.7.0-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-06-2.7.0-RELEASE-CANDIDATE.md
 2026-12-07 · JM-MOCEF-UX-HOTFIX-01G — MOCEF CHECKBOX HOTFIX 2.10.1 RELEASE CANDIDATE
 - Typ: PATCH-Kandidat 2.10.1 auf Basis Main 2.10.0; Branch `feature/jm-mocef-ux-hotfix-01`; PR #113; Source-Commit: Branch-HEAD vor Release-Metadaten (siehe Release-Report); kein Main-Merge/Tag/Production-Deployment.
 - Integration: Hotfix-Branch kontrolliert mit Main 2.10.0 zusammengeführt; Privacy Consent Center und Release-Evidenz erhalten; 2.9.1 als superseded-never-released dokumentiert.
@@ -9438,6 +10633,31 @@ Ergebnis:
   Deployment, Tag oder Release
 - Keine RIS/AWS/Terraform/Cognito/Allowlist-Änderung
 
+2026-12-07 · REL-2026-12-07-2.11.0-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-07-2.11.0-RELEASE-CANDIDATE.md
+2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-03-RELEASE-COORDINATION.md
+2026-12-07 · JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/JM-PRIVACY-CONSENT-CENTER-02-VISUAL-ACCEPTANCE.md
+2026-12-07 · REL-2026-12-07-2.9.0-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-07-2.9.0-RELEASE-CANDIDATE.md
+2026-12-07 · REL-2026-12-07-2.10.0-RELEASE-CANDIDATE — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/REL-2026-12-07-2.10.0-RELEASE-CANDIDATE.md
 2026-12-08 · JM-SEO-MARKETING-STRATEGY-01 — ORCHESTRA A STRATEGY
 - Neue Marketingdokumente: SEO-/Marketingstrategie, Keyword-Matrix,
   Produktpositionierung, Content-Roadmap, Orchestra B–G; Abschlussbericht
@@ -9901,4 +11121,22 @@ Ergebnis:
 - Gate: `scripts/git-hooks/pre-commit` (installiert über `core.hooksPath`). Regeln: Report ohne Log-Eintrag blockiert; `src/`/`api/` ohne Report blockiert; Merge-Auflösungen sind ausgenommen; ein neuer Index-Befund blockiert.
 - Negativtests ausgeführt: Report ohne Eintrag → Exit 1; `src/`-Änderung ohne Report → Exit 1. Positivtest: Report + Eintrag → `[audit-gate] ok`.
 - Befehle: `npm run audit:index`, `npm run audit:check`, `node scripts/audit-index.mjs --update-baseline`.
+- Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
+
+2026-12-11 · JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md
+2026-12-11 · OC-TUI-CONSOLIDATION-01-TESTER-SHELL-INVENTORY — REKONSTRUIERT AUS REPORT
+- Typ: Nachtrag
+- Status: NOT_STATED
+- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag
+- Log: docs/reports/26-02-OC-TUI-CONSOLIDATION-01-TESTER-SHELL-INVENTORY.md
+2026-12-11 · JM-AUDIT-BACKFILL-01 — 246 EINTRÄGE AUS REPORTS REKONSTRUIERT
+- Typ: Governance/Nachtrag; Branch `feature/agent-jm-audit-governance-quality-gate-01`; kein Produktcode.
+- Befund: 340 Reports waren von keinem Eintrag referenziert. Automatisches Verlinken auf bestehende Einträge war **nicht** möglich — nur 10 eindeutige Treffer, 8 ähnliche davon teils falsch (z. B. `PROFILE-HIERARCHY-06` → `-04`). Verlinken hätte erfundene Evidenz erzeugt.
+- Stattdessen: Einträge **aus dem Report selbst** erzeugt — Datum und Task-ID aus Dateiname/Inhalt, Status aus dem Report, Verweis auf den Report. Jeder Nachtrag trägt `- Quelle: aus dem Report rekonstruiert (2026-12-11); kein Zeitzeugen-Eintrag`, damit er sich nicht als Zeitzeuge ausgibt.
+- Ergebnis: 409 → **655** Einträge (+246). Verknüpfte Reports 366 → **612**. Verwaiste Reports 340 → **94** (die ohne erkennbares Datum). Baseline 427 → **181**.
+- 94 verwaiste Reports bleiben: kein Datum im Namen oder Inhalt. Sie stehen im Index namentlich und sind nicht gelöscht.
 - Log: docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
