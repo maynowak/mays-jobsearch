@@ -17,7 +17,7 @@ und behoben worden (Punkt 6, F4).
 
 ### 3. current Git branch and HEAD
 
-Session: `/home/dci-student/projects/Mays-Jobsearch` @ `cccfea05` (tour-Branch).
+Session: `~/projects/Mays-Jobsearch` @ `cccfea05` (tour-Branch).
 Worktree: `feature/agent-jm-audit-governance-quality-gate-01` @ `9415f42d`.
 Agent-System: `feature/oc-tui-consolidation-01` @ `9c099ad`.
 
@@ -37,7 +37,7 @@ Session-Inventur, Fehlerbehebung, Commander-Hash.
 
 | Ort | Agenten | `task-commander` | Plugin | Sessions |
 |---|---|---|---|---|
-| Owner-Regulärbetrieb `/home/dci-student/projects/Mays-Jobsearch` | 7 | **nein** | **nein** | 12 |
+| Owner-Regulärbetrieb `~/projects/Mays-Jobsearch` | 7 | **nein** | **nein** | 12 |
 | Governance-Worktree | 11 | **ja** | ja | 6 |
 | Agent-System | 20 | ja | ja | 12 |
 
@@ -54,7 +54,7 @@ dort ergänzen, könnten beliebig viele Child-Sessions ohne Guard-Prüfung entst
 **F3 — im Worktree blockiert der Guard jede Delegation**
 `chat.params`/Delegation benötigen die zentrale Guard-Implementierung über
 `MAYS_GUARD_ROOT`. Der Server-Prozess (`opencode serve --service`, PID 3660132, läuft
-seit 2 Tagen, `cwd=/home/dci-student`) hat die Variable **nicht gesetzt**, und das
+seit 2 Tagen, `cwd=~`) hat die Variable **nicht gesetzt**, und das
 Produkt-Repo enthält **kein** `scripts/lib/guard.mjs`.
 Lokaler Nachweis: Delegation → `GUARD_CONFIG_INVALID: guard module not found`.
 Eine Acceptance im Worktree wäre also **ohne Server-Neustart mit gesetzter Variable
@@ -80,7 +80,7 @@ Das Problem ist nicht die Auflösung, sondern die fehlende Guard-Quelle im Serve
 ### 7. evidence / file references
 
 `/proc/3660132/environ` (kein `MAYS_GUARD_ROOT`, 53 Variablen) ·
-`/proc/3660132/cwd` → `/home/dci-student` · `GET /api/session` (Orte und Anzahl) ·
+`/proc/3660132/cwd` → `~` · `GET /api/session` (Orte und Anzahl) ·
 `mays-jobsearch/jm-audit-governance-quality-gate-01/.opencode/{agents,plugin}` ·
 `Mays-Jobsearch/.opencode/agents` (7 Rollen) · lokaler Adapter-Probe ·
 `scripts/guard-plugin-selftest.mjs` (29/29).

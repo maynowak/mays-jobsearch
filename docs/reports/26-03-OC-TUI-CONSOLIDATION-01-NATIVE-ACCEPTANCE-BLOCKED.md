@@ -40,7 +40,7 @@ Preflight (bestanden bis auf Plugin-Aktivierung). Phase B/C nicht gestartet.
 
 **Nicht bestanden — der Blocker**
 - Das Arbeitsverzeichnis der laufenden Session ist
-  `/home/dci-student/projects/Mays-Jobsearch` (Haupt-Checkout), **nicht** der
+  `~/projects/Mays-Jobsearch` (Haupt-Checkout), **nicht** der
   Worktree `…/worktrees/mays-jobsearch/jm-audit-governance-quality-gate-01`.
 - Dort existiert **kein** `.opencode/plugin/` → das Plugin wird nicht geladen.
 - `MAYS_GUARD_ROOT` ist **nicht gesetzt**.
@@ -55,7 +55,7 @@ verstößt gegen „Keine ungeschützten Modellaufrufe zum Testen" und gegen
 
 ### 7. evidence / file references
 
-`/home/dci-student/projects/Mays-Jobsearch/.opencode/` (kein `plugin/`) ·
+`~/projects/Mays-Jobsearch/.opencode/` (kein `plugin/`) ·
 Worktree-Plugin `a74cf4cf…` · `…/jm-audit-governance-quality-gate-01/.opencode/mays-guard.json` ·
 `mays-opencode-agents/reports/guard/decisions-2026-12-10.ndjson` ·
 `reports/OC-TUI-CONSOLIDATION-01-D06-ACTIVATION-HANDOVER.md`.

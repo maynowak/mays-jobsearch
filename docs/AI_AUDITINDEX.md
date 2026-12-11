@@ -29,7 +29,8 @@ Letzte Aktualisierung: 2026-12-11
 | OC-NATIVE-CONFIG-02 (Acceptance) | `docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md` | **BLOCKED** — Ort statt Technik; Adapter-Fix F4 |
 | OC-NATIVE-CONFIG-03 | `docs/reports/27-03-OC-NATIVE-CONFIG-03-REGULAR-TUI-INTEGRATION.md` | PARTIAL — env-freie Guard-Auflösung verifiziert, Aktivierung = Branch-Entscheidung |
 | OC-NATIVE-CONFIG-03 (Integration) | `docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md` | READY FOR INTEGRATION REVIEW |
-| OC-NATIVE-CONFIG-03 (Review) | `docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md` | **BLOCKED** am Independence-Gate; Findings H1/H2/M3 behoben |
+| OC-NATIVE-CONFIG-03 (Review) | `docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md` | FINDINGS; H1/H2/M3 behoben |
+| OC-NATIVE-CONFIG-03 (Independence) | `docs/reports/28-03-OC-NATIVE-CONFIG-03-INDEPENDENCE-GATE.md` | Independence PASSED · **BLOCKED** an H-a (Plugin-Pfad) |
 
 ## Gegenstück im Agent-System-Repository
 

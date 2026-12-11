@@ -679,7 +679,7 @@
 2026-11-30 · JM-CV-MOBILE-UPLOAD-02 — ANDROID-CHROME CV-UPLOAD REPARIERT
 - Typ: P0-Android-Fehlerdiagnose, Datei-Lesefehler-Härtung, Einzelparsing, Dokument-Deduplizierung, Mobile-/Desktop-E2E
 - Status: **READY FOR MOBILE DEVICE QA** — Draft-PR [#89](https://github.com/maynowak/mays-jobsearch/pull/89), `mergeStateStatus: CLEAN`; kein Main-Merge, kein Deployment, keine RIS-/AWS-/Terraform-/Cognito-/Consent-Vertragsänderung, keine Allowlisten- oder Gate-Änderung.
-- Branch: `feature/jm-cv-mobile-upload-02`; Basis `origin/main` `9c5b3b8ae47220d1b3aa340492b8c850044361c5`; Commits `6a0d296` (rot reproduziert), `7d55648` (Fix), `2e9fe58` (E2E BROWSER-Parameter), `1161f1c` (Guest-E2E-Route-Fix); jeder Schritt gepusht. Bestehender Arbeitsbaum `/home/dci-student/projects/mays-jobsearch` (uncommitted/untracked) unangetastet; Arbeit im isolierten Worktree `/tmp/opencode/mays-jobsearch-cv-mobile-02`.
+- Branch: `feature/jm-cv-mobile-upload-02`; Basis `origin/main` `9c5b3b8ae47220d1b3aa340492b8c850044361c5`; Commits `6a0d296` (rot reproduziert), `7d55648` (Fix), `2e9fe58` (E2E BROWSER-Parameter), `1161f1c` (Guest-E2E-Route-Fix); jeder Schritt gepusht. Bestehender Arbeitsbaum `~/projects/mays-jobsearch` (uncommitted/untracked) unangetastet; Arbeit im isolierten Worktree `/tmp/opencode/mays-jobsearch-cv-mobile-02`.
 - Reproduktion (rot): neuer E2E `tests/e2e/jm-cv-mobile-upload-02-diag.mjs` mit echtem Tap + echtem Filechooser, Android-UA, 393 px und gepatchtem `File.prototype.arrayBuffer` (Chromium-Issue 40123366, nur auf echten Geräten sichtbar). Vor dem Fix: generische Fehler statt Lesefehler-Hinweis (Szenarien F/G rot), **2** Dokumente nach erneuter Auswahl derselben Datei (H rot), stiller Zweitparse derselben Datei im Werkstatt-Import, `task.destroy()` fehlte bei abgelehntem `task.promise`; zusätzlich Guest-E2E-404 auf `/api/_lib/*.mjs` (seit SEC-01) auf sauberer Baseline `9c5b3b8` reproduziert.
 - Ursache: Android-Content-Provider-Lesefehler (`NotReadableError`/hängende Lesevorgänge, gerätespezifisch) endeten ohne Handlungsaufforderung; der Import verarbeitete dieselben Dateien bei Fehlschlag doppelt; erneute Auswahl duplizierte Dokumente. MIME-Validierung, `Content-Type: application/pdf`, Dropzone-Tap, Consent-Gates, Dev-vs-Build und PDF-Worker-Auslieferung als ursächlich ausgeschlossen.
 - Fixes: `src/lib/cvFileRead.ts` (20-s-Timeout, genau ein Retry bei transienten Fehlern, `file_read_failed`); `src/lib/pdf.ts` nutzt `readFileBytes` und zerstört den Task auch bei Fehlschlag; `src/App.tsx` (`cv.readError` DE/EN + Wiederverwendung noch nicht verarbeiteter Dokumente mit gleichem Namen/Größe statt Duplikat); `CvBuilderImportDialog` (genau ein Extraktionsversuch, `cvBuilder.import.errorRead`); i18n DE/EN. Consent-, RIS-Speicher- und PDF-only-Verhalten unverändert.
@@ -1581,9 +1581,9 @@
 - Typ: Workspace-/Path-Correction
 - Status: Canonical working directory corrected; no feature change
 - Audit-Zeitpunkt: 2026-11-06 (Europe/Berlin)
-- Alt: `/home/dci-student/projects/Mays-Jobsearch` (außerhalb des Orchestrierungs-Workspaces; auf `main` zurückgestellt).
-- Neu: `/home/dci-student/projects/mays-xrepo-orchestration/repos/mays-jobsearch`.
-- Regel: Alle Repo-Arbeiten müssen unter `/home/dci-student/projects/mays-xrepo-orchestration` bleiben.
+- Alt: `~/projects/Mays-Jobsearch` (außerhalb des Orchestrierungs-Workspaces; auf `main` zurückgestellt).
+- Neu: `~/projects/mays-xrepo-orchestration/repos/mays-jobsearch`.
+- Regel: Alle Repo-Arbeiten müssen unter `~/projects/mays-xrepo-orchestration` bleiben.
 - Bestätigung: kein Branch gelöscht, kein Force-Push, kein Produkt-/Infra-Change; Feature-Branch weiterhin auf `origin`.
 - Log: `docs/reports/MAYS-XREPO-ORCHESTRATION-01-EXECUTION_LOG.md`
 
@@ -9790,7 +9790,7 @@ Ergebnis:
 2026-12-11 · OC-NATIVE-CONFIG-02 — ACCEPTANCE: BLOCKED (Ort, nicht Technik)
 - **F1:** Variante 2 liegt im Governance-Worktree. Der Owner arbeitet im Haupt-Checkout; dort existieren 7 Agenten, **kein** `task-commander` und **kein** Plugin. Die Acceptance-Anforderung „aus der regulären Projekt-TUI verfügbar" ist damit nicht erfüllt — auch nach einem Neustart nicht.
 - **F2:** Im Haupt-Checkout gibt es keine Admission; Delegation wäre dort ungeschützt.
-- **F3:** Im Worktree blockiert der Guard jede Delegation, weil der Server-Prozess (PID 3660132, seit 2 Tagen, `cwd=/home/dci-student`) kein `MAYS_GUARD_ROOT` hat und das Produkt-Repo keine zentrale Guard-Implementierung enthält. Lokal belegt: `GUARD_CONFIG_INVALID: guard module not found`.
+- **F3:** Im Worktree blockiert der Guard jede Delegation, weil der Server-Prozess (PID 3660132, seit 2 Tagen, `cwd=~`) kein `MAYS_GUARD_ROOT` hat und das Produkt-Repo keine zentrale Guard-Implementierung enthält. Lokal belegt: `GUARD_CONFIG_INVALID: guard module not found`.
 - **F4 — gefunden und behoben:** Der Adapter blockierte bei fehlender Policy **jeden Modell-Turn** (`allowlist unavailable`) und hätte Sessions im Worktree unbrauchbar gemacht, ohne Sicherheitsgewinn. Jetzt bleibt der Primär-Turn erlaubt, Delegation bleibt fail-closed. Harness 29/29.
 - **F5:** 6 Sessions existieren im Worktree — die Konfiguration wird dort aufgelöst; es fehlt nur die Guard-Quelle im Server-Env.
 - **F6:** `commander.md` unverändert `7e8d581c…0641`.
@@ -9833,3 +9833,12 @@ Ergebnis:
 - **Independence-Gate BLOCKED:** Reviewer-Session `ses_d9bed3276ffeEZVdX1dtPPNJmA` lief auf `deepseek-v4.1-flash` — identisch mit dem Commander. Grund: Agenten im Haupt-Checkout haben kein `model:` und erben das Session-Modell. Ein unabhängiges Review ist erst mit eigenen Rollenmodellen (nach Aktivierung) oder anderem Commander-Modell möglich.
 - Unverändert: `commander.md` `7e8d581c…0641`, Caps (4/min · 20/h · 120/Tag · maxConcurrent 2), `codingGuard2026Project`, Tour-Branch `cccfea05`. Kein Push, kein Merge.
 - Evidenz: `docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md`.
+
+2026-12-11 · OC-NATIVE-CONFIG-03 — INDEPENDENCE GATE
+- **Independence BESTANDEN:** Reviewer mit explizitem `model: opencode-go/claude-haiku-5-5` gestartet; `/api/session` belegt `agent=reviewer`, `model=claude-haiku-5-5`, `provider=opencode-go`, `parent` = Commander-Session. Commander läuft `deepseek-v4.1-flash` → verschiedene Modelle, Runtime-belegt. Billing `GO_SUBSCRIPTION_INCLUDED`.
+- **H-a BLOCKER:** Die Plugin-Doku nennt Auto-Discovery **`.opencode/plugins/`** (Plural). Unser Plugin liegt in **`.opencode/plugin/`** (Singular) in beiden Repos, ohne `plugins`-Eintrag in der Config. `reports/guard/` enthält genau **eine** Entscheidung (2026-12-10, CLI-Test) — aus keiner echten Session. Der Guard war **nie aktiv**; alle bisherigen Nachweise waren lokale `import()`-Proben.
+- **H-b:** `implementer` hat `edit *` und `shell *`; der Task Commander darf dorthin delegieren → dessen `git push`-`ask`, `.env`-Verbot und Deploy-Verbot sind für die Kette unwirksam.
+- **M-a korrigiert:** Prosa-Liste der zentralen Rolle nennt 13, Permissions erlauben 16 (`analysis-01..03` fehlen). Mein früherer Eintrag „Rollenliste vervollständigt“ war unzutreffend. Datei **nicht** geändert (keine Config-Freigabe).
+- **M4 bereinigt:** absolute Pfade aus 9 selbst erstellten Dokumenten entfernt. Verbleibend nur vorbestehende Treffer in `commander.md` und `config/permissions.json` (0 neue Zeilen im Diff).
+- Unverändert: Plugin-Pfad, `codingGuard2026Project`, Caps, Commander, `implementer`-Rechte, Tour-Branch. Kein Push, kein Merge.
+- Evidenz: `docs/reports/28-03-OC-NATIVE-CONFIG-03-INDEPENDENCE-GATE.md`.

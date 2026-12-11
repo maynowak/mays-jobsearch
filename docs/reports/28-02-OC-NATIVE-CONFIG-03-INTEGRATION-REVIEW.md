@@ -65,7 +65,7 @@ Der Reviewer lieferte einen strukturierten Befund: **kein BLOCKER**, 2 HIGH, 6 M
   `task-commander` delegieren soll.
 - **M1** — Provider-Freigabe ≠ Billing-Klasse (deckungsgleich mit meinem Punkt 5).
 - **M3** — `read * allow` der neuen Rolle überschrieb den `.env`-Schutz der Basis.
-- **M4** — absolute `/home/dci-student/…`-Pfade in den Reports (von mir eingeführt).
+- **M4** — absolute `~/…`-Pfade in den Reports (von mir eingeführt).
 - **M5** — Zahlen im 28-01-Report waren zum Zeitpunkt des Commits bereits überholt.
 - **M6** — Prosa-Liste der erlaubten Kinder nannte 13, Permissions erlauben 16.
 
