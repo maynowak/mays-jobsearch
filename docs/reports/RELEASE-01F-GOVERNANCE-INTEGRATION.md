@@ -130,7 +130,8 @@ wurde vom Gate akzeptiert.
 1. **Ledger-Abstimmung** (`REPORT_INDEX.json` + Accounting der 17 Reports + 4 SHA-Token) — eine
    Aktualisierung, bewusst nicht in diesem Branch.
 2. `release:verify` ist damit erst nach dieser Aktualisierung vollständig grün; auf `main` ist der
-   Report-Index ebenfalls rot.
+   Report-Index ebenfalls rot. **Erledigt in 01G:** Ledger neu erzeugt, 22 Regressionen einzeln
+   abgestimmt, `release:verify` 5/5 — siehe `RELEASE-01G-LEDGER-RECONCILIATION.md`.
 3. Die übrigen Einschränkungen stehen im Release-Report, Abschnitt 13 (u. a. keine serverseitige
    Durchsetzung des Audit-Gates).
 

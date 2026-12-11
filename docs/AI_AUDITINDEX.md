@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 735 |
-| Einträge mit Report-Verweis | 687 |
-| Verknüpfte Reports | 707 |
+| Log-Einträge | 736 |
+| Einträge mit Report-Verweis | 688 |
+| Verknüpfte Reports | 708 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 415 |
+| Einträge ohne Statusangabe | 416 |
 
 ## Verknüpfte Reports
 
@@ -818,4 +818,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01D | NOT_STATED | docs/reports/RELEASE-01D-CLOSURE-REVIEW.md |
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01E | NOT_STATED | docs/reports/MAYS-AUDIT-REPORTING-RELEASE-01.md |
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01F | NOT_STATED | docs/reports/RELEASE-01F-GOVERNANCE-INTEGRATION.md |
+| 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01G | NOT_STATED | docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md |
 

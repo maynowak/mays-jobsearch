@@ -11671,3 +11671,15 @@ Ergebnis:
 - **Audit-Gates:** `npm run audit:check` PASS; Agenten-`check-audit.mjs` PASS (18/18 indiziert).
 - **Offen:** Ledger-Abstimmung (eine Aktualisierung löst alle 22) — bewusst nicht in diesem Branch, weil der Ledger unverändert bleiben soll.
 - Log: docs/reports/RELEASE-01F-GOVERNANCE-INTEGRATION.md
+
+2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01G — LEDGER ABGESTIMMT, RELEASE-VERIFY 5/5
+- Typ: Governance-Abstimmung; Branch `release/audit-reporting-01`; kein Produktcode; keine Versionsänderung; kein Tag; kein Push/Merge.
+- **Ausgangslage:** `release:verify` 4/5, Report-Index mit 22 Regressionen (18 Reports ohne Accounting, 4 SHA-Token) und 342 Drift-Einträgen.
+- **18 Reports einzeln verbucht** in einer **getrennten** Liste `ACCOUNTED_REPORTS_POST_01A` — je Eintrag Herkunft und Zweck; die bestehende Zuordnung bleibt unverändert. Keine pauschale Freigabe, kein Muster.
+- **4 SHA-Token evidenzbasiert geklärt:** `3276e65`, `4b570f2`, `9f00388` sind Commits des Agenten-Repositories (geprüft mit `git cat-file -t`; Betreff und Datum dokumentiert) → Klasse `crossRepoMaysAgents`. `f5235ca` existiert in **keinem** Repository; im Log als „veraltetes Beispiel" eines entfernten zweiten Index-Abschnitts zitiert → Klasse `historicalExampleToken`. Die eingefrorene 01A-Liste bleibt unverändert, die neuen Token stehen in `POST_01A_SHA_TOKENS`.
+- **Drift behoben:** `build-report-index.mjs --write` → 342 → 0; deterministisch (`sha256 e3d9abbd…`).
+- **Eine Einzelausnahme** ergänzt: `docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md` (`git log --all --full-history` = 0 Refs), genannt im 01A-Report, der den Befund selbst dokumentiert. Ein erster Einfügeversuch landete in `FOREIGN_REPOSITORIES` und wurde korrigiert.
+- **Verantwortlichkeiten getrennt:** `REPORT_INDEX.json` bleibt Release-Inventar, `AI_AUDITINDEX.md` bleibt Audit-Sicht. Kein Zusammenlegen.
+- **Ergebnis:** `release:verify` **5/5 PASS**; `audit:check` PASS; Report-Index-Regressionen 0; Drift 0. Unverändert: Version `2.12.3`, `package-lock.json`, `CHANGELOG.md`, `RELEASES.json`, kein neuer Tag.
+- **Zukünftige Reports:** Optionen geprüft (ein `governance:sync`-Einstiegspunkt empfohlen; Generator-Schreiben und Hook-Schreiben verworfen) — nicht umgesetzt.
+- Log: docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md
