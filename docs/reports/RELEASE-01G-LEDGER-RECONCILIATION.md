@@ -131,8 +131,13 @@ Datei berührt hat. Daraus folgt zwingend:
    bleiben die aufgezeichneten `lastCommit`-Werte gültig.
 4. `release:verify` nach diesem Commit prüfen: 5/5.
 
-Nachweis: mit diesem Verfahren `release:verify` **5/5 PASS** bei sauberem Worktree; der
-Index-Commit `fb744310` berührt ausschließlich `REPORT_INDEX.json` und `.md`.
+Nachweis: mit diesem Verfahren `release:verify` **5/5 PASS** bei sauberem Worktree. Der
+Index-Commit berührt ausschließlich `REPORT_INDEX.json` und `REPORT_INDEX.md` und damit keinen
+Report — nur so bleiben die aufgezeichneten `lastCommit`-Werte gültig.
+
+Bewusst ohne Commit-Kennung: der Nachweis wird bei jeder Report-Änderung neu erbracht und eine
+eingetragene Kennung wäre sofort wieder veraltet. Maßgeblich ist der jeweils letzte Commit der
+Release-Branch, nicht eine hier zitierte Kennung.
 
 ## 11. Nicht ausgeführt
 
