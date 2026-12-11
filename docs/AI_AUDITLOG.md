@@ -11659,3 +11659,15 @@ Ergebnis:
 - **Rückintegration geplant, nicht ausgeführt:** Reporting-Pfade einzeln per `git checkout <release> -- <Pfade>` in die Governance-Branches übernehmen; `opencode.jsonc`, `.opencode/agents/`, Guard und Permissions bleiben dort unberührt; Log und Index werden dort ergänzt, nicht überschrieben.
 - **Offene Einschränkungen vollständig übernommen** (u. a. keine serverseitige Durchsetzung, Merge-Ausnahme, `NOT_LINKED` selbstausgestellt, `feature/agent-*` ohne Inhaltsprüfung, Index liest Arbeitsbaum, Rebase unbelegt, Identifikatoren außerhalb des Release-Diffs, `subagent_depth: 2` in `opencode.json`, Orchestra-Findings H-b/H-c/M-c/M-d/M-e). Keine davon blockiert das Release; keine Release-Komponente hängt davon ab.
 - Log: docs/reports/MAYS-AUDIT-REPORTING-RELEASE-01.md
+
+2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01F — RELEASE-GOVERNANCE ANGEWENDET, INDEX-DRIFT GEMESSEN
+- Typ: Governance-Integration; Branch `release/audit-reporting-01`; `RELEASE_IMPACT=NONE`; kein Produktcode; kein Push/PR/Merge/Tag.
+- **Governance angewendet:** Impact-Klassen und Aggregation aus `docs/release-management/RELEASES.md`; PR-Text nach `PR-CLASSIFICATION-TEMPLATE.md` erstellt und mit `check-pr-classification.mjs` validiert → **PASS** (`impact NONE`, `changelog: not required` policy-konform, `approval: pending`).
+- **Überschneidung/Kompatibilität:** Release-Management (eingefrorene 01A-Baseline, 689 Reports, 312 Log-Einträge) und Audit-System (live, 706 Reports, 734 Einträge) verwalten dasselbe Verzeichnis mit unterschiedlichem Modell. Neue Reports erzeugen dort `new report without explicit accounting`.
+- **Index-Drift gemessen (gleicher Validator, beide Seiten):** `origin/main` `d520435f` → `regressions=0`, `unclassified=22`, Report-Index rot (Drift). Release-Branch → `regressions=22`, `unclassified=27`. Aufschlüsselung: **18** Reports ohne Accounting (13 aus der Konsolidierung + 5 Release-Reports) und **4** nicht aufgelöste SHA-Token. Kein neuer Fehlertyp; dieselbe Klasse mit 22 zusätzlichen offenen Zuordnungen. Die Zahl wächst mit jedem hinzugefügten Report.
+- **Zwei selbst verursachte tote Verweise repariert:** Testfixture-Name war als Pfad geschrieben (Report 01B); Report 26-03 verwies auf einen Report des Agenten-Repositories mit `reports/`-Präfix. Danach `reference integrity — PASS — no newly introduced reference or link regressions`.
+- **`npm run release:verify`: 4/5** (vor der Korrektur 3/5). Grün: version consistency, build metadata, release readiness, reference integrity. Rot: Report-Index (Drift + 21 Zuordnungen).
+- **Unverändert verifiziert:** Version `2.12.3` (package.json, lockfile und lockfile-Wurzel), `package-lock.json`, `docs/CHANGELOG.md`, `REPORT_INDEX.json`, `REPORT_INDEX.md`, `RELEASES.json` (19 Einträge). `package.json` geändert **nur** in den Skripten. Kein neuer Tag.
+- **Audit-Gates:** `npm run audit:check` PASS; Agenten-`check-audit.mjs` PASS (18/18 indiziert).
+- **Offen:** Ledger-Abstimmung (eine Aktualisierung löst alle 22) — bewusst nicht in diesem Branch, weil der Ledger unverändert bleiben soll.
+- Log: docs/reports/RELEASE-01F-GOVERNANCE-INTEGRATION.md

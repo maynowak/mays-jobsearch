@@ -106,9 +106,9 @@ nicht veröffentlicht.
 
 | Kennzahl | Vorher | Nachher |
 |---|---:|---:|
-| Log-Blöcke (Mays-Jobsearch) | 737 | 734 (730 nach Zusammenführung + 4 Release-Einträge) |
-| Einträge mit Report | 685 | 686 |
-| Verknüpfte Reports | 702 | 706 (705 vor diesem Report) |
+| Log-Blöcke (Mays-Jobsearch) | 737 | 735 (730 nach Zusammenführung + 5 Release-Einträge) |
+| Einträge mit Report | 685 | 687 |
+| Verknüpfte Reports | 702 | 707 |
 | Verwaiste Reports | 0 | 0 |
 | `NOT_LINKED` erklärt | 48 | 50 (alle mit Begründung) |
 | Baseline-Befunde | 0 | 0 |
@@ -171,7 +171,7 @@ Nicht enthalten: Guard-Plugin, Task Commander, Permissions, Modellrouting, Cap-W
 |---|---|
 | Audit-Index-Generierung | PASS |
 | Deterministische Re-Generierung | PASS — zwei Läufe, identischer SHA-256 |
-| Referenzintegrität | PASS — 706 verknüpfte Reports, 0 tote Verweise |
+| Referenzintegrität | PASS — 707 verknüpfte Reports, 0 tote Verweise |
 | Duplikaterkennung | PASS — 0 doppelte Titel |
 | Orphan-Erkennung | PASS — 0 verwaiste Reports |
 | Baseline-Prüfung | PASS — 0 bekannte, 0 neue Befunde |
@@ -180,6 +180,7 @@ Nicht enthalten: Guard-Plugin, Task Commander, Permissions, Modellrouting, Cap-W
 | `git diff --check` | PASS — beide Repositories |
 | Agenten-Validator / Drift | PASS — 18 Agenten, Definitionen deckungsgleich |
 | PR-Klassifikations-Gate | PASS — Block validiert mit dem Gate des Repositories |
+| `npm run release:verify` (Repository-Validator) | **4/5** — Report-Index rot: 22 offene Zuordnungen (18 Reports, 4 SHA-Token); auf `main` ebenfalls rot (Drift, 0 Regressionen) — siehe `RELEASE-01F-GOVERNANCE-INTEGRATION.md` |
 | Regressionstests, Produkt-Build | **nicht ausgeführt** — keine Produktdatei geändert; Begründung in § 13 |
 
 ---
@@ -295,6 +296,11 @@ vergeben; `1.0.0` bleibt unverändert.
     oder in der Build-Konfiguration wurde geändert; ein Build hätte dieselbe Eingabe wie `main`.
     Das ist eine begründete Nichtausführung, kein bestandener Test.
 
+11. **Ledger-Abstimmung offen.** Der Report-Index des Release-Managements kennt 689 Reports,
+    das Audit-System 706. Die 17 in diesem Branch hinzugefügten Reports und 4 Commit-Kennungen
+    sind dort nicht verbucht (`regressions=22`). Eine Ledger-Aktualisierung löst alle 22; sie ist
+    bewusst nicht Teil dieses Branches, weil der Ledger unverändert bleiben soll.
+
 **Release-Relevanz:** Keine der Einschränkungen blockiert dieses Release. Keine Release-Komponente
 hängt von den Orchestra-Findings ab. Die fehlende serverseitige Durchsetzung ist eine
 Eigenschaft des gelieferten Systems, keine Auslassung — sie ist im Report und in der Dokumentation
@@ -365,7 +371,7 @@ sondern um je einen Eintrag ergänzt.
 
 ## 16. Finaler Release-Status
 
-**MAYS AUDIT & REPORTING SYSTEM — READY FOR CONTROLLED RELEASE**
+**MAYS AUDIT & REPORTING SYSTEM — READY FOR CONTROLLED GOVERNANCE INTEGRATION**
 
 Alle Pflicht-Gates wurden tatsächlich ausgeführt und sind bestanden; der im Review gefundene
 Blocker ist geschlossen; die verbleibenden Findings sind klassifiziert und dokumentiert; der
@@ -378,3 +384,13 @@ erfolgt und bleiben Eigentümerentscheidung.
 **Bedingung der Freigabe:** Der Eigentümer muss zur Kenntnis nehmen, dass das Audit-Gate lokal und
 umgehbar ist (§ 13.1) — das ist die einzige Einschränkung, die den Charakter des gelieferten
 Systems betrifft, und sie ist nicht durch Code, sondern nur durch Server-Infrastruktur zu beheben.
+
+**Zwei Bedingungen der Integration:**
+
+1. **Ledger-Abstimmung** (§ 13.11). `release:verify` bleibt bis dahin bei 4/5; der Report-Index
+   ist auch auf `main` rot. Die Aktualisierung ist ein eigener, freigabepflichtiger Schritt.
+2. **Kenntnisnahme der lokalen Durchsetzung** (§ 13.1). Das Audit-Gate ist nicht serverseitig
+   erzwungen; das ist nur durch Server-Infrastruktur behebbar, die nicht beauftragt war.
+
+Der Branch ist damit **integrationsfähig unter Kontrolle**, aber **nicht merge-fertig ohne die
+Ledger-Abstimmung**.

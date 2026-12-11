@@ -45,7 +45,7 @@ abgeleitet.
 | N1 Code ohne Report (`src/`) | blockiert | `exit=1` — „code or build config changed without a report" |
 | N1b Skript ohne Report (`scripts/`) | blockiert | `exit=1` — gleiche Meldung (neue Pfadabdeckung wirkt) |
 | N2 Report ohne Log-Eintrag | blockiert | `exit=1` — „report(s) staged without an entry" |
-| N3 ungültiger Verweis | Befund | `dead-ref:docs/reports/GIBT-ES-NICHT.md` |
+| N3 ungültiger Verweis | Befund | `dead-ref:<test-fixture>.md` |
 | N3b `NOT_LINKED` ohne Begründung | Befund | `notlinked-unjustified:2026-12-11\|NEG-03B` |
 | N4 verwaister Report | Befund | `orphan reports : 1` |
 | N5 Baseline ohne Freigabe | blockiert | `exit=1` — Baseline-Sperre |

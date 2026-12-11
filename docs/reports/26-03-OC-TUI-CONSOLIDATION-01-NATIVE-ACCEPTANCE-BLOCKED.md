@@ -58,7 +58,7 @@ verstößt gegen „Keine ungeschützten Modellaufrufe zum Testen" und gegen
 `~/projects/Mays-Jobsearch/.opencode/` (kein `plugin/`) ·
 Worktree-Plugin `a74cf4cf…` · `…/jm-audit-governance-quality-gate-01/.opencode/mays-guard.json` ·
 `mays-opencode-agents/reports/guard/decisions-2026-12-10.ndjson` ·
-`reports/OC-TUI-CONSOLIDATION-01-D06-ACTIVATION-HANDOVER.md`.
+`OC-TUI-CONSOLIDATION-01-D06-ACTIVATION-HANDOVER.md` (Agenten-Repository, `reports/`).
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY
 
