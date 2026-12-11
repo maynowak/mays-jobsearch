@@ -284,3 +284,23 @@ Bei Absturz von Visual Studio / VS Code / Agent / Terminal:
 
 **Die Recovery-Datei ist die maßgebliche Arbeitsgrundlage nach einem Absturz.**
 Nur ein gepusster COMPLETE-Checkpoint gilt als sicher abgeschlossen.
+
+---
+
+## 5. Report gate
+
+Jeder Agent (Commander, alle Subagents, native und managed Runs) liefert einen strukturierten
+Report: Subagents nach `docs/templates/SUBAGENT_REPORT_TEMPLATE.md`, Commander/Execution-Log nach
+`docs/templates/EXECUTION_LOG_TEMPLATE.md`. Read-only-Agents liefern den Report als Text zurück und
+schreiben selbst keine Dateien; der Commander persistiert den zurückgegebenen Text.
+
+Nach jedem relevanten Schritt gilt dieser Report-Gate in genau dieser Reihenfolge:
+
+a. **Report aktualisieren** — Report auf den tatsächlichen Stand bringen (Template:
+   `docs/templates/SUBAGENT_REPORT_TEMPLATE.md` bzw. `docs/templates/EXECUTION_LOG_TEMPLATE.md`).
+b. **Evidenz aufzeichnen** — tatsächliche Ergebnisse festhalten (Datei:Zeile, Befehle, echte
+   Testergebnisse); erfundene Werte sind verboten.
+c. **Recovery-Punkt sichern** — Checkpoint-Referenz im Report/Feature-Report festhalten;
+   Chat-History ist keine Recovery-Quelle.
+d. **Report-Gate prüfen** — Report vollständig, Evidenz vorhanden, Recovery-Punkt referenziert,
+   bevor der nächste Schritt beginnt.
