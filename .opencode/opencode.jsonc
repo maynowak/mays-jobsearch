@@ -4,13 +4,17 @@
   // läuft. Es verändert weder die globale Konfiguration noch andere Repositories.
   "$schema": "https://opencode.ai/config.json",
 
-  // Verschachtelte Delegation auf genau eine Ebene begrenzen.
-  // Die globale Konfiguration erlaubt depth 2; für dieses Repository gilt 1.
+  // Native Delegationstiefe für die hierarchische Task-Orchestra.
+  // depth zählt Vorfahren (Wurzel 0); Block bei depth >= limit.
+  // Limit 2 erlaubt genau drei Agentenebenen:
+  //   Primary Commander (depth 0) -> Task Commander (depth 1) -> Spezialist (depth 2)
+  // Höhere Werte sind nicht Ziel dieses Projekts.
   "experimental": {
-    "subagent_depth": 1
+    "subagent_depth": 2
   }
 
   // Bewusst NICHT gesetzt:
   // - default_agent: der Agent wird weiterhin explizit gewählt
   // - providers/policies: bleibt Sache der globalen Konfiguration
+  // - agents: Rollen liegen als Dateien unter .opencode/agents/, nicht dupliziert
 }

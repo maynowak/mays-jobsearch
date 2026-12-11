@@ -9775,3 +9775,14 @@ Ergebnis:
 - Evidenz: `docs/reports/26-03-OC-TUI-CONSOLIDATION-01-NATIVE-ACCEPTANCE-BLOCKED.md`.
 - Commander `7e8d581c…0641` unverändert. Paket D weiter HOLD. Kein Push/Merge/Deploy/Cleanup, keine Abrechnung.
 - Resume: TUI im Worktree mit gesetzter `MAYS_GUARD_ROOT` starten, `/models` → `opencode-go/deepseek-v4.1-flash`, dann Acceptance 1–10 (D06 §4).
+
+2026-12-11 · OC-NATIVE-CONFIG-02 — TASK COMMANDER INTEGRATION (VARIANTE 2)
+- Typ: Native Agenten-Integration im Jobsearch-Governance-Branch; kein Produktcode, keine globale Konfiguration.
+- Neu: `.opencode/agents/task-commander.md` mit Delegation **nur** auf die in diesem Projekt vorhandenen Rollen (`explorer`, `architect`, `implementer`, `security`, `test-author`, `tester`, `reviewer`, `second-reviewer`, `task-observer`); `commander` und `task-commander` bewusst ausgeschlossen. Modell `opencode-go/deepseek-v4.1-flash` (GO_SUBSCRIPTION_INCLUDED). `git push` auf `ask`.
+- Tiefe: `.opencode/opencode.jsonc` `experimental.subagent_depth` 1 → 2; der widersprüchliche Kommentar wurde mitkorrigiert.
+- Neu: vier Commands (`/task-start`, `/task-report`, `/review-independent`, `/mission-plan`) und ein Skill `mays-task-lifecycle` mit elf Verfahren. Vorher existierten projektweit keine Commands und keine Skills. Die Prompt-Vorlage v3 bleibt der fachliche Auftragsvertrag; Commands/Skill enthalten nur die operativen Teile und verweisen auf AGENTS.md und die 16-Punkte-Templates.
+- Bestandsschutz: `commander.md` byte-identisch (`7e8d581c…0641`); die 10 Bestandsagenten unverändert; Agentenzahl 10 → 11.
+- Aktivierung: Commands laden live, Skills werden pro Schritt entdeckt, **Agenten und `experimental` erst beim Sessionstart** → einmaliger Neustart nötig, danach keine manuelle Startprozedur pro Task.
+- Evidenz: `docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md`.
+- Offen: native Acceptance nach Neustart (Task Commander als Werkzeug, Delegation an `explorer`, `parentID`-Kette über `/api/session`), danach Cap-Dimensionierung. Variante 1 (global) nur vorbereiten, nicht installieren.
+- Kein Merge, kein Push, kein Deployment, keine RIS-/AWS-Berührung, keine zusätzliche Abrechnung.
