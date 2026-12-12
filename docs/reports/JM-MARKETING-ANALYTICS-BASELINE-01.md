@@ -1,10 +1,10 @@
 # JM-MARKETING-ANALYTICS-BASELINE-01 — F00 Baseline
 
-**Status:** `MARKETING ANALYTICS BASELINE PARTIAL — OWNER EVIDENCE REQUIRED`  
-**Baseline-Datum:** 2026-12-09  
-**Erfassungszeitpunkt:** 2026-12-09T12:20:56Z / 13:20 MEZ  
-**Production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`  
-**Tag:** `v2.12.1`  
+**Status:** `MARKETING ANALYTICS BASELINE PARTIAL — OWNER EVIDENCE REQUIRED`
+**Baseline-Datum:** 2026-12-09
+**Erfassungszeitpunkt:** 2026-12-09T12:20:56Z / 13:20 MEZ
+**Production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`
+**Tag:** `v2.12.1`
 **Release Impact:** NONE · keine Versionsänderung
 
 Keine neue Tracking-Infrastruktur, keine Cookies/Pixel, keine neuen
@@ -137,7 +137,7 @@ Methodikeinschränkungen sind nicht bewertbar.
 
 ## GITHUB_TRAFFIC
 
-Quelle: GitHub REST API, Abruf 2026-12-09T12:20Z.  
+Quelle: GitHub REST API, Abruf 2026-12-09T12:20Z.
 Fenster: 2026-11-25–2026-12-08.
 
 | Kennzahl | Wert |
@@ -185,10 +185,10 @@ Keyword-Nachfrage und KI-Sichtbarkeit sind offene Baseline-Positionen.
 
 ## MEASUREMENT_PLAN
 
-D+7: Indexierung/Crawl/Sitemap.  
-D+14: erste Suchanfragen/Impressionen.  
-D+28: Suchperformance/Baseline-Vergleich.  
-D+60: Wirkung zusätzlicher Maßnahmen.  
+D+7: Indexierung/Crawl/Sitemap.
+D+14: erste Suchanfragen/Impressionen.
+D+28: Suchperformance/Baseline-Vergleich.
+D+60: Wirkung zusätzlicher Maßnahmen.
 D+90: Content-Strategie-Bewertung.
 
 Keine automatische Überwachung, keine Kausalitätsbehauptung, keine neuen

@@ -1082,7 +1082,7 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 2026-10-07 · LANDING-JOBSTREAM-06 — AUS GIT-HISTORIE (COMMIT 44797c0d)
 - Typ: Nachtrag
 - Status: NOT_STATED
-- Quelle: Git-Commit `44797c0d` vom 2026-10-07 — feat: landing jobstream organic multi-direction + dynamic cap\n\n- Shared dynamic headroom +10\n- Multi-direction spawn 
+- Quelle: Git-Commit `44797c0d` vom 2026-10-07 — feat: landing jobstream organic multi-direction + dynamic cap\n\n- Shared dynamic headroom +10\n- Multi-direction spawn
 - Log: docs/reports/LANDING-JOBSTREAM-06-EXECUTION_LOG.md
 2026-10-08 · 10-ARBEITSMODELL-CHECKBOX-LAYOUT — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
@@ -8848,7 +8848,7 @@ Mit dokumentierten Restbefinden für weitere Dependabot-Updates.
 
 **2. PR #82 nach main mergehen:**
 - PR #82: `chore: JM-SEC-12C Security Remediation - Dependency Updates`
-- Head-SHA: `9191f06` 
+- Head-SHA: `9191f06`
 - Vorheriger Main-Stand: `27b16db` (Merge JM-DEMO-01, JM-DEMO-CTA-UX-01, JM-DEMO-EXIT-01)
 - Neuer Main-Stand: `9191f06` (enthält alle JM-DEMO-Features + JM-SEC-12C-Updates)
 - Merge-Typ: Fast-forward (kein Merge-Commit, keine History-Änderung)
@@ -11769,8 +11769,8 @@ Ergebnis:
 - Keyword-Matrix mit 30 qualitativen Begriffen übernommen; zehn F00-Prioritäten
   ohne erfundene Nachfragewerte
 - Baseline-Status: PARTIAL — OWNER EVIDENCE REQUIRED; Messplan D+7/14/28/60/90
-- Delta enthält nur Dokumentation plus Registrierung des Reports in
-  `scripts/release-management/lib/baseline-01a.mjs`; keine Produktänderung
+- Delta enthält ausschließlich Dokumentation; Registrierung über den gemeinsamen
+  Auditlog, keine separate Accounting-Map; keine Produktänderung
 - Independent Review Claude Haiku 5.5 (`ses_da53c16bdffepDSembk4zPTetV`):
   PASS WITH FIXES; Registrierung offengelegt, Bing-Beobachtung als kollektiv
   präzisiert, Vorher/Nachher-Grenze und Self-Review-Status ergänzt
@@ -11785,5 +11785,4 @@ Ergebnis:
   Impressions-, Ranking- und Keyword-Daten ACCESS_BLOCKED/NO_DATA.
 - Keine neue SEO-Korrektur, keine Produkt-/Versionsänderung, keine
   IndexNow-Übermittlung.
-- Berichte: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md,
-  docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md
+- Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md

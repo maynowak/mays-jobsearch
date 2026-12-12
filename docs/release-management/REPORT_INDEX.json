@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340162176
+    "bytes": 340162156
   },
   "reconciliation": {
     "auditlog": {
@@ -8178,8 +8178,8 @@
     },
     {
       "path": "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
-      "bytes": 11630,
-      "contentHash": "93cbe0fbf4ac07d1",
+      "bytes": 11610,
+      "contentHash": "6e6ea30763ba5d7a",
       "title": "JM-MARKETING-ANALYTICS-BASELINE-01 — F00 Baseline",
       "category": "unclassified",
       "classification": "unclassified",
@@ -8190,8 +8190,7 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-09 · JM-MARKETING-ANALYTICS-BASELINE-01",
-        "2026-12-12 · JM-MARKETING-ANALYTICS-BASELINE-02"
+        "2026-12-09 · JM-MARKETING-ANALYTICS-BASELINE-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

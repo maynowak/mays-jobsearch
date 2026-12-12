@@ -1,8 +1,8 @@
 # Keyword Evidence — F00 Baseline
 
-**Status:** `QUALITATIVE ONLY — NO DEMAND DATA`  
-**Basis:** vorhandene `docs/marketing/KEYWORD-MATRIX.md` (30 Begriffe, Orchestra A)  
-**Zielmarkt:** Deutschland · **Sprache:** Deutsch  
+**Status:** `QUALITATIVE ONLY — NO DEMAND DATA`
+**Basis:** vorhandene `docs/marketing/KEYWORD-MATRIX.md` (30 Begriffe, Orchestra A)
+**Zielmarkt:** Deutschland · **Sprache:** Deutsch
 **Datenquelle für Nachfrage:** Bing Keyword Research — **ACCESS_BLOCKED**
 
 Es wurden **keine** Suchvolumina, CPCs, Difficulty-Scores, Rankings oder
