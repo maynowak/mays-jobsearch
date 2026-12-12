@@ -11,8 +11,8 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   buildIndex, stableStringify, validateIndexObject, parseAuditlog,
-  classifyByRules, classifyShaTokens, parseCatFileBatch,
-  INDEX_JSON, INDEX_MD,
+  classifyByRules, classifyShaTokens, parseCatFileBatch, shaEvidenceHash,
+  SHA_EVIDENCE_FILE, INDEX_JSON, INDEX_MD,
 } from "../../scripts/release-management/lib/index-core.mjs";
 
 const BUILD_CLI = join(process.cwd(), "scripts/release-management/build-report-index.mjs");
@@ -37,9 +37,14 @@ function makeFixture({ reports = { "FEATURE_ALPHA_EXECUTION_LOG.md": ALPHA }, au
   const root = mkdtempSync(join(tmpdir(), "relmgmt-"));
   roots.push(root);
   mkdirSync(join(root, "docs", "reports"), { recursive: true });
+  mkdirSync(join(root, "docs", "release-management"), { recursive: true });
   for (const [name, content] of Object.entries(reports)) writeFileSync(join(root, "docs", "reports", name), content);
   writeFileSync(join(root, "docs", "AI_AUDITLOG.md"), audit);
   writeFileSync(join(root, "_baseline.json"), JSON.stringify({ baseline, accounted }));
+  writeFileSync(
+    join(root, ...SHA_EVIDENCE_FILE.split("/")),
+    `${JSON.stringify({ version: 1, shaTokenEvidenceSha256: shaEvidenceHash({}), reviewReason: "fixture" }, null, 2)}\n`
+  );
   return root;
 }
 
@@ -111,7 +116,8 @@ describe("read-only mode and explicit write mode", () => {
     expect(r.status).toBe(1); // index missing => drift
     expect(r.stdout).toContain("missing");
     expect(snapshot(root)).toEqual(before);
-    expect(existsSync(join(root, "docs/release-management"))).toBe(false);
+    expect(existsSync(join(root, INDEX_JSON))).toBe(false);
+    expect(existsSync(join(root, INDEX_MD))).toBe(false);
   });
 
   it("--write creates the index artifacts and leaves no drift", () => {
@@ -148,6 +154,19 @@ describe("detection", () => {
     const v = runCli(VALIDATE_CLI, root);
     expect(v.status).toBe(1);
     expect(v.stdout).toContain("new report without explicit accounting: docs/reports/NEW_TASK_EXECUTION_LOG.md");
+  });
+
+  it("accepts an auditlog entry as the single manual report registration", () => {
+    const root = makeFixture();
+    expect(runCli(BUILD_CLI, root, ["--write"]).status).toBe(0);
+    writeFileSync(join(root, "docs/reports/NEW_AUDITED_REPORT.md"), "# Audited\n\n- Status: WIP\n");
+    appendFileSync(join(root, "docs/AI_AUDITLOG.md"), "- Bericht: `docs/reports/NEW_AUDITED_REPORT.md`.\n");
+    const ro = runCli(BUILD_CLI, root);
+    expect(ro.status).toBe(1); // drift until the index is regenerated
+    expect(ro.stdout).not.toContain("new report without explicit accounting");
+    expect(runCli(BUILD_CLI, root, ["--write"]).status).toBe(0);
+    const v = runCli(VALIDATE_CLI, root);
+    expect(v.status).toBe(0);
   });
 
   it("detects missing report references outside the historical baseline", () => {
@@ -337,6 +356,47 @@ describe("SHA token determinism (JM-REL-REPORT-INDEX-DETERMINISM-01)", () => {
     const text = `2026-12-01 · FIXTURE-02 — CROSS REPO\n- RIS commit \`${ris}\` reviewed read-only.`;
     const result = classifyShaTokens(text, makeGitFixture());
     expect(result.crossRepoRis.map((x) => x.token)).toContain(ris);
+  });
+});
+
+describe("SHA evidence trust anchor", () => {
+  const token = "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef";
+
+  function tamperedFixture() {
+    const root = makeFixture();
+    expect(runCli(BUILD_CLI, root, ["--write"]).status).toBe(0);
+    appendFileSync(join(root, "docs/AI_AUDITLOG.md"), `- Commit \`${token}\`.\n`);
+    const idx = JSON.parse(readFileSync(join(root, INDEX_JSON), "utf8"));
+    idx.reconciliation.shaTokenEvidence[token] = "verified";
+    writeFileSync(join(root, INDEX_JSON), JSON.stringify(idx));
+    return root;
+  }
+
+  it("fails closed when a snapshot entry is manually marked verified", () => {
+    const root = tamperedFixture();
+    const ro = runCli(BUILD_CLI, root);
+    expect(ro.status).toBe(1);
+    expect(ro.stdout).toContain("SHA EVIDENCE: FAIL — evidence hash mismatch");
+  });
+
+  it("refuses --accept-evidence without --write and leaves the anchor unchanged", () => {
+    const root = tamperedFixture();
+    const anchorPath = join(root, ...SHA_EVIDENCE_FILE.split("/"));
+    const before = readFileSync(anchorPath, "utf8");
+    const r = runCli(BUILD_CLI, root, ["--accept-evidence", "dry-run probe"]);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("requires --write");
+    expect(readFileSync(anchorPath, "utf8")).toBe(before);
+  });
+
+  it("accepts a reviewed evidence change only with an explicit reason", () => {
+    const root = tamperedFixture();
+    const accepted = runCli(BUILD_CLI, root, ["--write", "--accept-evidence", "fixture review"]);
+    expect(accepted.status).toBe(0);
+    expect(accepted.stdout).toContain("SHA evidence: accepted");
+    const ro = runCli(BUILD_CLI, root);
+    expect(ro.status).toBe(0);
+    expect(ro.stdout).not.toContain("SHA EVIDENCE: FAIL");
   });
 });
 

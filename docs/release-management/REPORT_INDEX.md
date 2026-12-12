@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1961 |
-| Top-level reports (classified) | 691 |
+| Report files (docs/reports, recursive) | 1983 |
+| Top-level reports (classified) | 713 |
 | Nested reports | 3 |
 | Assets | 1267 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 339991107 |
+| Bytes | 340136486 |
 
 ## Classification by category
 
@@ -22,47 +22,51 @@
 | --- | ---: |
 | bugfix | 8 |
 | design | 8 |
-| diagnosis | 11 |
-| docs | 16 |
-| execution | 230 |
+| diagnosis | 12 |
+| docs | 18 |
+| execution | 233 |
 | feature | 119 |
 | privacy-ris | 58 |
-| release | 57 |
+| release | 65 |
 | security | 10 |
-| unclassified | 23 |
-| ux | 140 |
-| verification | 11 |
+| unclassified | 28 |
+| ux | 141 |
+| verification | 13 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 430 |
-| auto | 57 | | pre-auditlog | 261 |
+| baseline | 611 | | auditlog-era | 713 |
+| auto | 74 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 23 | |  |  |
+| unclassified | 28 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 338 | 317 | delta |
+| Unreferenced reports | 14 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
-| Broken documentation links | 26 | 32 | historical exceptions (by class below) |
-| Unresolved SHA tokens | 2 | 2 | historical exception (listed below) |
-| Top-level reports | 691 | 611 | live count; baseline 611 is historical evidence only |
+| Broken documentation links | 24 | 32 | historical exceptions (by class below) |
+| Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
+| Top-level reports | 713 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
-- `docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md` — referenced by markdown link in docs/AI_AUDITLOG.md
+- `docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md` — referenced by auditlog entries: 2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01G
 - `docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md` — referenced by auditlog entries: 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01
 
 ### Unresolved SHA tokens (historical, 01A)
 
 - `1e6dd34` — `integration/mays-p3-jobsearch`, merge commit `1e6dd34`; feature branch is an
+- `3276e65` — - Branchstand: Jobsearch `e4f46fbf` (+10 gegen `origin/main` `d520435f`), Agent-System `9f00388` (+17 gegen `main` `3276e65`). Tour-Branch `cccfea05` unveränder
+- `4b570f2` — - Commit-Zuordnung: `9415f42d` (Task Commander, Commands, Skill) und `1fae4857` (Adapter-Fix) liegen in Mays-Jobsearch; `4b570f2` (derselbe Fix zentral) in mays
+- `9f00388` — - Branchstand: Jobsearch `e4f46fbf` (+10 gegen `origin/main` `d520435f`), Agent-System `9f00388` (+17 gegen `main` `3276e65`). Tour-Branch `cccfea05` unveränder
 - `c3fe23a` — HEAD: c3fe23a (MAYS-AURORA-GLASS-DASHBOARD-06-FINAL)
+- `f5235ca` — - Befund: die Referenzdateien widersprachen sich selbst — Titel „AI Audit Index" in der Log-Datei, hartcodierte Branch, `Remote: XXXXXX`, eine Platzhalterzeile 
 
 ### Broken links by class
 
@@ -70,7 +74,7 @@
 | --- | ---: | ---: |
 | absolute-path-github-valid | 0 | 2 |
 | absolute-path-missing | 1 | 1 |
-| missing-target | 2 | 2 |
+| missing-target | 0 | 2 |
 | root-relative-written-in-docs | 0 | 4 |
 | wiki-style-unpublished | 23 | 23 |
 
@@ -78,9 +82,14 @@
 
 - Status: **PASS**
 - Regressions (must be empty): 0
-- Historical exceptions acknowledged: 8
+- Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 23
+- Unclassified reports (need reliable evidence): 28
+  - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
+  - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
+  - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
+  - docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md
+  - docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
@@ -104,7 +113,20 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
-- Accounted reports from release-management tasks: 67
+- Accounted reports from release-management tasks: 86
+  - docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md
+  - docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md
+  - docs/reports/26-02-OC-TUI-CONSOLIDATION-01-TESTER-SHELL-INVENTORY.md
+  - docs/reports/26-03-OC-TUI-CONSOLIDATION-01-NATIVE-ACCEPTANCE-BLOCKED.md
+  - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
+  - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
+  - docs/reports/27-03-OC-NATIVE-CONFIG-03-REGULAR-TUI-INTEGRATION.md
+  - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
+  - docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md
+  - docs/reports/28-03-OC-NATIVE-CONFIG-03-INDEPENDENCE-GATE.md
+  - docs/reports/28-04-OC-NATIVE-CONFIG-03-HA-ROOT-CAUSE.md
+  - docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md
+  - docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
   - docs/reports/JM-AUDITLOG-RECONCILIATION-01.md
@@ -153,6 +175,7 @@
   - docs/reports/JM-UX-52A-ATS-LANGUAGE.md
   - docs/reports/JM-UX-54A-ACTIVITY-INDICATOR.md
   - docs/reports/JM-UX-54B-UPPER-STATUS-ACTIVITY.md
+  - docs/reports/MAYS-AUDIT-REPORTING-RELEASE-01.md
   - docs/reports/REL-2026-12-04-2.5.0-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-04-2.6.0-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-05-2.5.1-SECURITY-PATCH.md
@@ -168,6 +191,11 @@
   - docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md
   - docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md
+  - docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md
+  - docs/reports/RELEASE-01C-QUALITY-GATE-AND-ENFORCEMENT.md
+  - docs/reports/RELEASE-01D-CLOSURE-REVIEW.md
+  - docs/reports/RELEASE-01F-GOVERNANCE-INTEGRATION.md
+  - docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md
   - docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md
   - docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md
   - docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md

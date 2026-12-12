@@ -1,0 +1,60 @@
+#!/bin/sh
+# MAYS audit gate for this repository.
+#
+# Install once per clone/worktree owner:
+#   git config core.hooksPath scripts/git-hooks
+#
+# Rules:
+#  - a new report under docs/reports/ requires an entry in docs/AI_AUDITLOG.md
+#  - a change under src/ or api/ requires a report AND a log entry
+#  - the index must stay free of NEW findings (known backlog is baselined)
+#  - merge resolutions are exempt, otherwise merging would be blocked
+
+set -e
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+# merges resolve history, not new work
+if [ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then
+  echo "[audit-gate] merge in progress — skipped"
+  exit 0
+fi
+
+STAGED=$(git diff --cached --name-only)
+# only a NEW report satisfies the gate; editing an existing one is not new evidence
+NEW_REPORTS=$(git diff --cached --diff-filter=A --name-only | grep -E '^docs/reports/.*\.(md|json)$' | grep -v '^docs/reports/LEGACY' || true)
+CODE=$(echo "$STAGED" | grep -E '^(src/|api/|scripts/|\.github/workflows/|index\.html|vite\.config\.ts|tsconfig|package\.json|vercel\.json|opencode\.json)' || true)
+LOG_STAGED=$(echo "$STAGED" | grep -E '^docs/AI_AUDITLOG\.md$' || true)
+
+if [ -n "$NEW_REPORTS" ] && [ -z "$LOG_STAGED" ]; then
+  echo "[audit-gate] report(s) staged without an entry in docs/AI_AUDITLOG.md"
+  echo "$NEW_REPORTS" | sed 's/^/           /'
+  echo "[audit-gate] add a dated entry with a '- Log:' line pointing at the report"
+  exit 1
+fi
+
+if [ -n "$CODE" ] && [ -z "$NEW_REPORTS" ]; then
+  echo "[audit-gate] code or build config changed without a report under docs/reports/"
+  echo "$CODE" | sed 's/^/           /'
+  exit 1
+fi
+
+BASELINE=$(echo "$STAGED" | grep -E '^docs/audit-baseline\.json$' || true)
+if [ -n "$BASELINE" ] && [ "${MAYS_BASELINE_APPROVED:-0}" != "1" ]; then
+  echo "[audit-gate] docs/audit-baseline.json staged without explicit approval"
+  echo "[audit-gate] widening the tolerated backlog is a deliberate act: MAYS_BASELINE_APPROVED=1"
+  exit 1
+fi
+
+if [ ! -f scripts/audit-index.mjs ]; then
+  echo "[audit-gate] scripts/audit-index.mjs missing — index cannot be verified"
+  exit 1
+fi
+node scripts/audit-index.mjs --check >/dev/null 2>&1 || {
+  echo "[audit-gate] audit index reports a new finding:"
+  node scripts/audit-index.mjs --check 2>&1 | sed -n '/FAIL/,$p' | head -20
+  exit 1
+}
+
+echo "[audit-gate] ok"

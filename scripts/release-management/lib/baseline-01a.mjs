@@ -255,3 +255,78 @@ export const ACCOUNTED_ASSETS = Object.freeze([
   "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-privacy.png",
   "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-search.png",
 ]);
+
+// Reports added to this branch by MAYS-AUDIT-REPORTING-RELEASE-01. Each entry names the
+// task that produced the report and why it exists, so the accounting stays individual
+// rather than a blanket allowance. Paths absent from the repository are ignored.
+export const ACCOUNTED_REPORTS_POST_01A = Object.freeze({
+  "docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md":
+    "Execution log of JM-AUDIT-GOVERNANCE-QUALITY-GATE-01; carried into the release branch as audit evidence.",
+  "docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md":
+    "Integration execution log of JM-AUDIT-GOVERNANCE-QUALITY-GATE-01; carried into the release branch as audit evidence.",
+  "docs/reports/26-02-OC-TUI-CONSOLIDATION-01-TESTER-SHELL-INVENTORY.md":
+    "Tester shell inventory of OC-TUI-CONSOLIDATION-01; carried into the release branch as audit evidence.",
+  "docs/reports/26-03-OC-TUI-CONSOLIDATION-01-NATIVE-ACCEPTANCE-BLOCKED.md":
+    "Native acceptance record of OC-TUI-CONSOLIDATION-01 documenting a blocked result; carried into the release branch as audit evidence.",
+  "docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md":
+    "OC native configuration record (task commander integration); carried into the release branch as audit evidence.",
+  "docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md":
+    "OC native configuration record (acceptance blocked); carried into the release branch as audit evidence.",
+  "docs/reports/27-03-OC-NATIVE-CONFIG-03-REGULAR-TUI-INTEGRATION.md":
+    "OC native configuration record (regular TUI integration); carried into the release branch as audit evidence.",
+  "docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md":
+    "OC native configuration record (integration preparation); carried into the release branch as audit evidence.",
+  "docs/reports/28-02-OC-NATIVE-CONFIG-03-INTEGRATION-REVIEW.md":
+    "OC native configuration record (integration review); carried into the release branch as audit evidence.",
+  "docs/reports/28-03-OC-NATIVE-CONFIG-03-INDEPENDENCE-GATE.md":
+    "OC native configuration record (independence gate evidence); carried into the release branch as audit evidence.",
+  "docs/reports/28-04-OC-NATIVE-CONFIG-03-HA-ROOT-CAUSE.md":
+    "OC native configuration record (root cause analysis); carried into the release branch as audit evidence.",
+  "docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md":
+    "OC native configuration record (V2 guard compatibility); carried into the release branch as audit evidence.",
+  "docs/reports/29-01-JM-AUDITLOG-TEMPLATE-RESTORE-01-EXECUTION_LOG.md":
+    "Execution log of JM-AUDITLOG-TEMPLATE-RESTORE-01; carried into the release branch as audit evidence.",
+  "docs/reports/MAYS-AUDIT-REPORTING-RELEASE-01.md":
+    "Release report of MAYS-AUDIT-REPORTING-RELEASE-01 (16 sections); registered at creation.",
+  "docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md":
+    "Hook recovery, negative acceptance and audit redaction record of MAYS-AUDIT-REPORTING-RELEASE-01; registered at creation.",
+  "docs/reports/RELEASE-01C-QUALITY-GATE-AND-ENFORCEMENT.md":
+    "Read-only assessment of server-side enforcement, merge exemptions and --no-verify; registered at creation.",
+  "docs/reports/RELEASE-01D-CLOSURE-REVIEW.md":
+    "Closure review record with the finding classification and the corrected blocker; registered at creation.",
+  "docs/reports/RELEASE-01F-GOVERNANCE-INTEGRATION.md":
+    "Application of the release governance and measurement of the index drift; registered at creation.",
+  "docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md":
+    "Individual reconciliation of the 18 accounted reports and 4 SHA tokens, and the measured index drift; registered at creation.",
+});
+
+// SHA tokens that first appeared after the 01A discovery of 2026-11-30. Kept separate
+// from BASELINE_01A on purpose: the 01A list stays frozen, and every token here carries
+// its own verification. A token is only listed once it has been checked against a real
+// object or against the auditlog text that quotes it.
+export const POST_01A_SHA_TOKENS = Object.freeze([
+  {
+    token: "3276e65",
+    classification: "crossRepoMaysAgents",
+    evidence:
+      "mays-opencode-agents commit 3276e65 (2026-12-10, 'docs: OC-TUI-CONSOLIDATION-01 phase A reconciliation log'); verified with git cat-file -t in the agent repository. Not an object of this repository.",
+  },
+  {
+    token: "4b570f2",
+    classification: "crossRepoMaysAgents",
+    evidence:
+      "mays-opencode-agents commit 4b570f2 (2026-12-11, 'fix(guard): a missing policy no longer blocks the primary turn'); verified with git cat-file -t in the agent repository.",
+  },
+  {
+    token: "9f00388",
+    classification: "crossRepoMaysAgents",
+    evidence:
+      "mays-opencode-agents commit 9f00388 (2026-12-11, 'refactor(guard): rename guardRootProject to codingGuard2026Project'); verified with git cat-file -t in the agent repository.",
+  },
+  {
+    token: "f5235ca",
+    classification: "historicalExampleToken",
+    evidence:
+      "Quoted in auditlog entry 2026-12-11 · JM-AUDITLOG-CONSOLIDATION-01 as a stale example from a removed second index section. No object of this name exists in either repository; it is not a commit reference.",
+  },
+]);

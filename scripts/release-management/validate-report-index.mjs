@@ -11,8 +11,9 @@ import { fileURLToPath } from "node:url";
 import {
   MalformedError, parseIndexJson, buildIndex, compareIndex,
   loadBaselineOverride, INDEX_JSON, SCHEMA_VERSION,
+  SHA_EVIDENCE_FILE, shaEvidenceHash, loadShaEvidence,
 } from "./lib/index-core.mjs";
-import { BASELINE_01A, ACCOUNTED_REPORTS } from "./lib/baseline-01a.mjs";
+import { BASELINE_01A, ACCOUNTED_REPORTS, ACCOUNTED_REPORTS_POST_01A, POST_01A_SHA_TOKENS } from "./lib/baseline-01a.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
@@ -61,8 +62,8 @@ try {
     process.exit(0);
   }
 
-  let baseline = BASELINE_01A;
-  let accounted = ACCOUNTED_REPORTS;
+  let baseline = { ...BASELINE_01A, unresolvedShaTokens: [...BASELINE_01A.unresolvedShaTokens, ...POST_01A_SHA_TOKENS] };
+  let accounted = { ...ACCOUNTED_REPORTS, ...ACCOUNTED_REPORTS_POST_01A };
   if (opts.baselineFile) ({ baseline, accounted } = loadBaselineOverride(opts.baselineFile));
 
   const jsonPath = join(opts.root, INDEX_JSON);
@@ -83,6 +84,18 @@ try {
   });
   const drift = compareIndex(index, current);
   const findings = [...current.validation.regressions];
+
+  const trustedEvidence = loadShaEvidence(opts.root);
+  if (!trustedEvidence || typeof trustedEvidence.shaTokenEvidenceSha256 !== "string") {
+    findings.push(`SHA evidence trust anchor missing: ${SHA_EVIDENCE_FILE}`);
+  } else {
+    const actualEvidenceHash = shaEvidenceHash(current.reconciliation.shaTokenEvidence);
+    if (actualEvidenceHash !== trustedEvidence.shaTokenEvidenceSha256) {
+      findings.push(
+        `SHA evidence hash mismatch: trusted ${trustedEvidence.shaTokenEvidenceSha256.slice(0, 12)}… != actual ${actualEvidenceHash.slice(0, 12)}…`
+      );
+    }
+  }
 
   if (!drift.jsonEqual || drift.added.length || drift.removed.length || drift.changed.length) {
     for (const p of drift.added) findings.push(`index drift: new report not indexed: ${p}`);

@@ -98,11 +98,18 @@ export const REFERENCE_EXCEPTIONS = Object.freeze([
     evidence:
       "git log --all --full-history: 0 refs. Planned screenshot directory with <Step-Id> placeholder from 27-11-JM-DEMO-GUIDED-TOUR-01-ROADMAP-EXECUTION_LOG.md (roadmap step TOUR-01F); never created.",
   },
+  {
+    path: "docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md",
+    type: "never-existed-mention",
+    evidence:
+      "git log --all --full-history: 0 refs. The path is named in docs/reports/JM-RELEASE-MANAGEMENT-01A-EXECUTION_LOG.md line 39, which documents this very finding; the two auditlog links were converted to NOT_LINKED in MAYS-AUDIT-REPORTING-RELEASE-01. Neighbouring DEMO-01 reports exist but are different tasks.",
+  },
 ]);
 
 // Repositories that are never inspected or fetched (Mays-RIS boundary).
 export const FOREIGN_REPOSITORIES = Object.freeze([
   "maynowak/Mays-Recruiting-Intelligence-System",
+
 ]);
 
 export function exceptionFor(path) {
