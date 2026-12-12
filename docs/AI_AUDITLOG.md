@@ -11825,3 +11825,12 @@ Ergebnis:
 - **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
 - **Trust-Anchor:** unverändert; der Eintrag nennt keinen rohen Commit-Token.
 - Log: docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md
+
+2026-12-12 · JM-SEO-FOUNDATION-CONSOLIDATION-01 — ENCODING OHNE PRODUKTFEHLER, H1-RENDERING GESCHLOSSEN, DAUERHAFTE SEO-GATES
+- Typ: SEO-Konsolidierung und Gate-Ausbau; Branch `feature/jm-seo-foundation-consolidation-01`; Version 2.12.4 unverändert.
+- **Encoding:** NO_PRODUCT_DEFECT. Rohbytes valides UTF-8, `charset=utf-8` auf allen Hosts, `&amp;` korrekt; die Latin-1-Sicht reproduziert Bings Anzeige zeichengenau. Keine Encoding-Transformation vorgenommen.
+- **H1:** EXISTING_RENDERING_GAP geschlossen — die Startseite liefert im initialen HTML sichtbaren Hauptinhalt mit einer H1; React und initiales HTML sind textgleich, kein Duplikat nach dem Mount, kein Cloaking.
+- **JSON-LD:** EXISTING_CAPABILITY_GAP dokumentiert; Typvorschlag ohne erfundene Bewertungen oder Preise, Einführung nur mit separater Freigabe.
+- **Gates:** neuer Build-Artefakt-Validator für alle neun Sitemap-Routen inklusive Stale-Build-Erkennung, 10 Negativtests, sechster Schritt in `release:verify`, erweiterte Production-Validierung mit H1/UTF-8/OG und zweitem Projekt.
+- **Verifikation:** `release:verify` 6/6 PASS, SEO-Gate 9/9 PASS, 22 SEO-Tests grün.
+- Log: docs/reports/JM-SEO-FOUNDATION-CONSOLIDATION-01.md

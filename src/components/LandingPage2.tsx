@@ -258,7 +258,7 @@ export default function LandingPage2(): React.ReactElement {
         <div className="lp2-hero-content">
           <p className="lp2-kicker">{t.eyebrow}</p>
           <h1 className="lp2-title">
-            {t.titleA}
+            {t.titleA}{" "}
             <br />
             <span className="lp2-title-accent">{t.titleAccent}</span>{" "}
             <MatchPulse label={t.matchPulseLabel} />

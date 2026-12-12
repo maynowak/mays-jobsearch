@@ -59,10 +59,21 @@
         align-items: center;
       }
       .static-product-links a:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+      /* C00-B: the prerendered hero must not look unstyled before the mount. */
+      .lp2-prerender { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 88px 1.25rem 2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- C00-B: sichtbarer, crawler-lesbarer Hauptinhalt vor dem React-Mount.
+           Wird beim Mount ersetzt, daher keine doppelte H1. Kein Cloaking:
+           derselbe Text, derselbe Platz im Layout. -->
+      <div class="lp2-hero-content lp2-prerender">
+        <p class="lp2-kicker">MAY'S JOB MATCHER</p>
+        <h1 class="lp2-title">Finde Jobs,<br /><span class="lp2-title-accent">die wirklich zu dir passen.</span></h1>
+        <p class="lp2-subtitle">Entdecke Stellen aus mehreren Quellen, definiere eigene Suchprofile und vergleiche Anforderungen mit deinen Qualifikationen – auf Wunsch mit KI-Unterstützung.</p>
+      </div>
+    </div>
     <nav class="static-product-links" aria-label="Produktübersicht">
       <span>Produktseiten:</span>
       <a href="/ki-jobsuche">KI-Jobsuche</a>

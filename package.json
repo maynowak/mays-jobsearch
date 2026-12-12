@@ -79,7 +79,8 @@
     "test:e2e:privacy-consent-center-01": "node tests/e2e/jm-privacy-consent-center-01.mjs",
     "seo:indexnow": "node scripts/seo/indexnow.mjs",
     "audit:index": "node scripts/audit-index.mjs",
-    "audit:check": "node scripts/audit-index.mjs --check"
+    "audit:check": "node scripts/audit-index.mjs --check",
+    "seo:build": "node scripts/seo/validate-build-artifacts.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

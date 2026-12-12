@@ -17,7 +17,7 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
       return {
         status: 200,
         text: async () =>
-          `<html><head><link rel="canonical" href="${SITE_ORIGIN}/" /><meta name="robots" content="index,follow" /></head><body><script src="/assets/main-abc.js"></script></body></html>`,
+          `<html><head><meta charset="utf-8" /><meta property="og:title" content="Test Landing" /><meta property="og:description" content="Test description for the production validator fixture." /><meta property="og:site_name" content="May's Job Matcher" /><link rel="canonical" href="${SITE_ORIGIN}/" /><meta name="robots" content="index,follow" /></head><body><script src="/assets/main-abc.js"></script></body><h1>Test Landing</h1></html>`,
       };
     }
     if (value === `${SITE_ORIGIN}/assets/main-abc.js`) {
@@ -37,7 +37,7 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
     ) {
       return {
         status: 200,
-        text: async () => `<html><head><link rel="canonical" href="${value}" /><meta name="robots" content="index,follow" /></head></html>`,
+        text: async () => `<html><head><meta charset="utf-8" /><meta property="og:title" content="Test Landing" /><meta property="og:description" content="Test description for the production validator fixture." /><meta property="og:site_name" content="May's Job Matcher" /><link rel="canonical" href="${value}" /><meta name="robots" content="index,follow" /></head><h1>Test Landing</h1></html>`,
       };
     }
     if (value === keyInfo.keyLocation) {
@@ -144,7 +144,7 @@ describe("validateProduction", () => {
       if (String(url) === `${SITE_ORIGIN}/ats-analyse`) {
         return {
           status: 200,
-          text: async () => `<html><head><link rel="canonical" href="${SITE_ORIGIN}/ats-analyse" /></head></html>`,
+          text: async () => `<html><head><meta charset="utf-8" /><meta property="og:title" content="Test Landing" /><meta property="og:description" content="Test description for the production validator fixture." /><meta property="og:site_name" content="May's Job Matcher" /><link rel="canonical" href="${SITE_ORIGIN}/ats-analyse" /></head><h1>Test Landing</h1></html>`,
         };
       }
       return base(url);

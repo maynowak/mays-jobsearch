@@ -27,6 +27,24 @@ const PRIVATE_PATHS = [
   "/dev/",
 ];
 
+/** C00-C: crawler-visible SEO truth of one deployed HTML document. */
+export function assertSeoHead(html, label = "document") {
+  if (!/<meta[^>]+charset=["']?utf-8/i.test(html)) throw new Error(`${label} is missing a utf-8 charset declaration`);
+  if (/[\u00c3\u00a2][\u0080-\u00bf]/.test(html)) throw new Error(`${label} contains mojibake byte sequences`);
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  if (h1s.length !== 1) throw new Error(`${label} must expose exactly one h1 (found ${h1s.length})`);
+  const h1Text = h1s[0][1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  if (h1Text.length < 5) throw new Error(`${label} h1 is empty`);
+  for (const prop of ["og:title", "og:description", "og:site_name"]) {
+    const tag = html.match(new RegExp(`<meta[^>]*property="${prop}"[^>]*>`, "i"))?.[0];
+    if (!tag) throw new Error(`${label} is missing ${prop}`);
+    const content = tag.match(/content="([^"]*)"/i)?.[1] ?? "";
+    if (!content.trim()) throw new Error(`${label} ${prop} is empty`);
+    if (/&amp;(amp|#[0-9]+|[a-z]+);/i.test(content)) throw new Error(`${label} ${prop} is double-encoded`);
+  }
+  return { h1: h1Text };
+}
+
 export async function validateProduction({
   url = `${SITE_ORIGIN}/`,
   sha,
@@ -43,6 +61,8 @@ export async function validateProduction({
   if (!html.includes(`rel="canonical" href="${SITE_ORIGIN}/"`)) {
     throw new Error("landing canonical is missing or not the canonical production URL");
   }
+
+  assertSeoHead(html, "landing");
 
   if (sha) {
     const jsPath = html.match(/\/assets\/main-[A-Za-z0-9_-]+\.js/)?.[0];
@@ -105,6 +125,9 @@ export async function validateProduction({
     if (!pageHtml.includes('name="robots" content="index')) {
       throw new Error(`public page ${route} is not indexable`);
     }
+    if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(pageHtml)) {
+      throw new Error(`public page ${route} is missing its h1`);
+    }
   }
 
   return {
@@ -118,7 +141,7 @@ export async function validateProduction({
 
 async function main() {
   const argv = process.argv.slice(2);
-  const opts = { url: `${SITE_ORIGIN}/`, sha: undefined, json: false };
+  const opts = { url: `${SITE_ORIGIN}/`, sha: undefined, json: false, also: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") {
@@ -128,10 +151,17 @@ async function main() {
     if (arg === "--url") opts.url = argv[++i];
     else if (arg === "--sha") opts.sha = argv[++i];
     else if (arg === "--json") opts.json = true;
+    else if (arg === "--also") opts.also.push(argv[++i]);
     else throw new Error(`unknown argument: ${arg}`);
   }
   try {
     const result = await validateProduction(opts);
+    // C00-C: both production projects must satisfy the same head contract.
+    for (const extra of opts.also) {
+      const res = await globalThis.fetch(extra);
+      if (res.status !== 200) throw new Error(`${extra} returned HTTP ${res.status}`);
+      assertSeoHead(await res.text(), extra);
+    }
     console.log(opts.json ? JSON.stringify(result, null, 2) : `Production validation: PASS (${result.sha ?? "SHA not checked"})`);
     return 0;
   } catch (error) {
