@@ -4,7 +4,7 @@
 // files. APPLY is documentation-only and requires a matching plan hash, expected
 // HEAD and explicit owner approval.
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,16 +12,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
 const LEDGER = "docs/release-management/RELEASES.json";
-const LIFECYCLE_STATES = [
-  "candidate-prepared",
-  "owner-approved",
-  "merged",
-  "main-ci-pass",
-  "deployed",
-  "live-accepted",
-  "tagged",
-  "github-released",
-];
 
 function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -308,8 +298,15 @@ function main() {
   if (opts.command === "help") { usage(); return 0; }
   try {
     const ledgerPath = join(opts.root, LEDGER);
-    if (!existsSync(ledgerPath)) throw new Error(`missing ${LEDGER}`);
-    const ledger = readJson(ledgerPath);
+    // Read in one operation: a preceding existsSync would be a check-then-use
+    // race (CodeQL js/file-system-race) and is unnecessary.
+    let ledger;
+    try {
+      ledger = readJson(ledgerPath);
+    } catch (error) {
+      if (error.code === "ENOENT") throw new Error(`missing ${LEDGER}`);
+      throw error;
+    }
     if (opts.command === "apply") {
       if (!opts.plan) throw new Error("--plan is required");
       if (!opts.expectedHead) throw new Error("--expected-head is required");

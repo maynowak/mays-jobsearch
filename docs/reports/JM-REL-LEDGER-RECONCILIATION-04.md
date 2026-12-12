@@ -67,6 +67,13 @@ Unchanged: `sourceCommit`, `trace`, `releaseId`, `title`, `date`, `baseVersion`,
 | Version / lockfile / changelog | 2.12.3 / unchanged / unchanged |
 | Product code | unchanged |
 
+### CodeQL corrective follow-up
+
+The reused engine contained a check-then-read of `RELEASES.json` and an unused
+`LIFECYCLE_STATES` constant. Both were corrected before merge: the ledger is now read in one
+operation with `ENOENT` handling, and the unused constant is removed. Engine tests, release
+verification and audit checks remain green. GHAS must re-run on the corrected head.
+
 ## 5. Not executed
 
 No main merge, no version change, no tag, no release, no ruleset change, no product change,
