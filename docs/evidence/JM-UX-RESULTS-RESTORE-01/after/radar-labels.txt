@@ -1,0 +1,11 @@
+# JM-UX-RESULTS-RESTORE-01 — radar label clearance (hover)
+
+| width | labels | labelLeft | cardRight | clearance | card | control | header | overflowX |
+|---:|---:|---:|---:|---:|---|---|---|---:|
+| 1920 | 5 | 1749 | 1496 | 253 | false | false | false | 0 |
+| 1440 | 5 | 1284 | 1256 | 28 | false | false | false | 0 |
+| 1280 | 5 | 1135 | 1116 | 19 | false | false | false | 0 |
+| 1100 | 0 | - | 936 | - | false | false | false | 0 |
+| 1000 | 0 | - | 836 | - | false | false | false | 0 |
+| 768 | 0 | - | 748 | - | false | false | false | 0 |
+| 390 | 0 | - | 370 | - | false | false | false | 0 |

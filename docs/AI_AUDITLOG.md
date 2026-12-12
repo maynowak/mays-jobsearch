@@ -11794,3 +11794,42 @@ Ergebnis:
 - Keine neue SEO-Korrektur, keine Produkt-/Versionsänderung, keine
   IndexNow-Übermittlung.
 - Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md
+
+2026-12-12 · JM-UX-RESULTS-RESTORE-01 — TOOLBAR-VOLLBREITE, KARTEN-DETAILS, RADAR-CLEARANCE
+- Typ: UI-Wiederherstellung; Branch `feature/jm-ux-results-restore-01`; Produktcode `src/styles.css`, `src/components/MatchCard.tsx`; keine Versionsänderung.
+- **Befund:** Der Ergebnis-Header reservierte zusätzlich zu den 144 px der `.results-workspace`-Gutter weitere 140–320 px (JM-UX-58). Dadurch war die Toolbar samt Stichwortsuche bei 1440/1280/1000 nur 506/386/266 px breit. Die Radar-Label-Schiene war 340 px breit und überlappte Karten; die Bewerbungsvorbereitung war standardmäßig eingeklappt.
+- **Behoben:** Header-Margins entfernt, Label-Schiene auf `clamp(88px, 7vw, 116px)` begrenzt und zwischen 901–1100 px unterdrückt (JM-UX-40), `<details>` der Vorbereitung mit `open` geöffnet. Die linke Suchmaske blieb unverändert.
+- **Verifikation:** Toolbar 814/694/414 px bei 1440/1280/1000 (zuvor 506/386/266); Radar-Labels ohne Überlappung, 253/28/19 px Abstand; Overflow 0; 50/50 Tests grün; `npm run build` OK; Seitengrößen 10–250/Alle, Standard 20, 0 zusätzliche Netzwerk-Anfragen durch UI-Filter.
+- **Offen:** Independent Review nicht durchgeführt (`GUARD_CONCURRENCY: maxConcurrent 2`); App-Ebene nur im isolierten Harness gemessen.
+- Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md
+
+2026-12-12 · JM-UX-RESULTS-RESTORE-01 — ABNEHME IN DER ECHTEN APP
+- Typ: Abnahme-Nachweis; Branch `feature/jm-ux-results-restore-01` (Feature-Checkpoint dieser Runde); kein Produktcode geändert.
+- **App-Ebene statt Harness:** echte Vite-App, Suchmaske über „Suche", synthetische `/api/jobs` (50) und `/api/match` (10), Bewertung über „Mit KI bewerten".
+- **Ergebnis vorher → nachher:** Toolbar 506→814 px (1440), 386→694 (1280), 266→414 (1000); Label-Abstand −192→+28, −198→+19, bei 1000 Controls überlappt → unterdrückt; Vorbereitung zu → offen; 20 Karten (10 bewertet) je Breite; Overflow 0.
+- **Request aufgeklärt:** `GET /api/_lib/htmlText.mjs` ist ein Dev-Modulimport aus `src/lib/{jobMeta,safeHtml,jobDescriptionReview}` (432 Zeilen, keine Secrets/env/fetch); echter Datenaufruf ist `GET /api/models`.
+- **Verifikation:** 50/50 Tests, Build OK, `release:verify` 5/5, `audit:check` PASS.
+- **Offen:** Independent Review dreimal durch `GUARD_CONCURRENCY` blockiert.
+- Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md
+
+2026-12-12 · JM-UX-RESULTS-RESTORE-01 — INDEPENDENT REVIEW UND GRENZPRÜFUNGEN
+- Typ: Abnahme; Branch `feature/jm-ux-results-restore-01`; kein Produktcode geändert.
+- **Independent Review durchgeführt** (reviewer-01, Claude Haiku 5.5, read-only): Verdict PASS_WITH_FINDINGS, drei MEDIUM- und vier LOW-Befunde; Unabhängigkeit eingeschränkt, Vorher-Zustand vom Reviewer nicht geprüft.
+- **Behoben:** `--phase before` der Abnahme-Harness änderte nur den Zielordner; `--base` erzwingt jetzt den Basis-Commit und bricht sonst ab.
+- **Grenzprüfungen:** 1101–1256 px Labels 88 px mit +21 px Abstand, keine Überlappung; englische Oberfläche vollständig übersetzt; 158-Zeichen-Titel über 5–6 Zeilen ohne Kürzung und ohne Overflow; acht Tastatur-Stops mit sichtbarem Fokusring.
+- **Nicht behoben, weil kein Regress:** 88-px-Labels kürzen Titel (Vorgabe „kompakte Labels"), statisches `open` öffnet nach Remount erneut (Vorgabe „standardmäßig geöffnet").
+- **Verifikation:** `release:verify` 5/5, `audit:check` PASS, 50/50 Tests, Build OK.
+- Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md
+
+2026-12-12 · rel-2026-12-12-2-12-4 — RELEASE-KANDIDAT: 2.12.3 → 2.12.4 (PATCH; #139 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `feature/jm-ux-results-restore-01`; Version 2.12.4.
+- **Artefakte:** `package.json` und beide Lockfile-Felder auf 2.12.4; ein Changelog-Eintrag mit `#139`; Ledger-Eintrag `rel-2026-12-12-2-12-4` (Status `prepared`); Release-Report angelegt.
+- **Trust-Anchor:** unverändert. Der Log-Eintrag nennt den Source-Commit nicht als rohen Token; die Nachvollziehbarkeit liegt im Ledger und im Release-Report.
+- Log: docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md
+
+2026-12-12 · rel-2026-12-12-2-12-4 — RELEASE-STATUS: released (Tag v2.12.4, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report
+- Typ: Ledger-Reconciliation; Dokumentations-PR; Impact NONE; keine Versionsänderung, kein neues Tag, keine erneute Veröffentlichung.
+- **Evidenz:** Merge nach main, beide Production-Deployments erfolgreich, Footer im Browser mit Version 2.12.4, Tag und GitHub Release vorhanden. Der Source-Commit bleibt im Ledger und im Release-Report nachvollziehbar.
+- **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
+- **Trust-Anchor:** unverändert; der Eintrag nennt keinen rohen Commit-Token.
+- Log: docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md

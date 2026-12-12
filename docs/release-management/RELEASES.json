@@ -473,6 +473,30 @@
       "tag": "v2.12.3",
       "githubRelease": "v2.12.3",
       "releaseCommit": "d520435fea3399c3660c7e6a6cd6128d1509f96d"
+    },
+    {
+      "releaseId": "rel-2026-12-12-2-12-4",
+      "title": "Results Toolbar and Radar Clearance",
+      "date": "2026-12-12",
+      "baseVersion": "2.12.3",
+      "version": "2.12.4",
+      "impact": "PATCH",
+      "sourceCommit": "9f571cc0acfaa12d7243ad050394655809362d05",
+      "prs": [
+        {
+          "pr": 139,
+          "impact": "PATCH"
+        }
+      ],
+      "status": "released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-12 · rel-2026-12-12-2-12-4 — RELEASE-STATUS: released (Tag v2.12.4, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report"
+      },
+      "releaseApproval": "approved",
+      "tag": "v2.12.4",
+      "githubRelease": "v2.12.4",
+      "releaseCommit": "f70e4257ec55bc5b42a551186c2263a61a9e9904"
     }
   ]
 }

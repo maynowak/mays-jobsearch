@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1991,
-    "topLevelReports": 718,
+    "reportFilesTotal": 1993,
+    "topLevelReports": 720,
     "nestedReports": 3,
     "assets": 1270,
     "orphanedAssets": 870,
-    "bytes": 340172661
+    "bytes": 340184839
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 655,
+      "entries": 658,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 707,
+      "reportRefs": 709,
       "prs": [
         1,
         2,
@@ -1239,7 +1239,7 @@
     ]
   },
   "linkCheck": {
-    "files": 856,
+    "files": 858,
     "links": 464,
     "localLinks": 327,
     "broken": [
@@ -10937,8 +10937,8 @@
     },
     {
       "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
-      "bytes": 7382,
-      "contentHash": "b189bdb84c718030",
+      "bytes": 7475,
+      "contentHash": "9bb54dcc8e0340dd",
       "title": "JM-SEO-MARKETING-ORCHESTRA-C — Role and Regional SEO Pilot",
       "category": "unclassified",
       "classification": "unclassified",
@@ -11414,6 +11414,26 @@
         "2026-11-09 · JM-UX-NAV-HELP-01"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-RESULTS-RESTORE-01.md",
+      "bytes": 9527,
+      "contentHash": "4afd5d3af0924ffc",
+      "title": "JM-UX-RESULTS-RESTORE-01 — Results-Toolbar, Karten-Details, Radar-Clearance",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** IMPLEMENTIERT — Tests grün, Messungen belegt; **Independent Review nicht durchgeführt** (Guard blockiert, siehe §6)",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-UX-RESULTS-RESTORE-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -14604,6 +14624,28 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md",
+      "bytes": 2558,
+      "contentHash": "8db0a8fd7307809a",
+      "title": "REL-2026-12-12-2-12-4 — Results Toolbar and Radar Clearance (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASED — PRODUCTION VERIFIED`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        139
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · rel-2026-12-12-2-12-4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {

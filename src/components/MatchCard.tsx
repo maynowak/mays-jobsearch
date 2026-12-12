@@ -96,7 +96,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
         {match.why && renderHtmlContent(match.why)}
 
         {match.prepare && (
-          <details className="prepare prepare--compact">
+          <details className="prepare prepare--compact" open>
             <summary>{t("match.prepare")}</summary>
             <div className="prepare__body">{renderHtmlContent(match.prepare)}</div>
           </details>

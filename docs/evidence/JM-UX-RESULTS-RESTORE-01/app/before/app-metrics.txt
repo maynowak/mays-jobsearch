@@ -1,0 +1,10 @@
+# JM-UX-RESULTS-RESTORE-01 — app acceptance (before)
+
+| width | section | toolbar | keyword | cards | scored | perRow | labelClear | card/ctrl/hdr overlap | overflowX |
+|---:|---:|---:|---:|---:|---:|---|---:|---|---|
+| 1920 | 824 | 814 | 814 | 20 | 10 | 2/2/2 | 48 | false/false/false | 0 |
+| 1440 | 824 | 506 | 506 | 20 | 10 | 2/2/2 | -192 | false/false/false | 0 |
+| 1280 | 704 | 386 | 386 | 20 | 10 | 2/2/2 | -198 | false/false/false | 0 |
+| 1000 | 424 | 266 | 266 | 20 | 10 | 1/1/1 | -136 | false/true/false | 0 |
+| 768 | 728 | 728 | 728 | 20 | 10 | 2/2/2 | - | false/false/false | 0 |
+| 390 | 350 | 350 | 350 | 20 | 10 | 1/1/1 | - | false/false/false | 0 |

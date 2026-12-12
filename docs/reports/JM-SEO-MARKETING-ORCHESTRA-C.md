@@ -1,10 +1,10 @@
 # JM-SEO-MARKETING-ORCHESTRA-C — Role and Regional SEO Pilot
 
 **Status:** `ROLE & REGIONAL SEO PILOT READY — LOCAL VERIFIED — NO PRODUCTION ACTIVATION`  
-**Base main:** `7f333a8d016e43b33ca3d4317f6ce03f4965e4da`  
+**Base main:** `86e91a044d18e70c0a1db45356b01480947a8234`  
 **Branch:** `feature/jm-seo-marketing-orchestra-c`  
 **Implementation commit:** `5560207c4d003f43dbab0441d29a1b39c356ec9a`  
-**Version:** 2.12.3 (unchanged)  
+**Version:** 2.12.4 (current main; unchanged by this task)  
 **Release impact:** `MINOR_CANDIDATE`  
 **Target version (candidate only):** `2.13.0`  
 **Date:** 2026-12-12
@@ -36,7 +36,7 @@
 | Vollsuite serial | **2969 PASS / 5 skipped** |
 | Build | **PASS** |
 | Browser-Smoke 320/768/1440 | **30/30 PASS** |
-| Version / Lockfile / Changelog | 2.12.3 / unverändert / unverändert |
+| Version / Lockfile / Changelog | 2.12.4 / unverändert / unverändert |
 
 ### OPEN
 - Kein Production-Deployment und keine Live-Indexierung in diesem Auftrag.
@@ -134,6 +134,7 @@ Evidenz:
 
 - `RELEASE_IMPACT=MINOR_CANDIDATE`
 - `TARGET_VERSION=2.13.0` (nur Kandidat; keine Versionsänderung in diesem Auftrag)
+- Aktueller Main: 2.12.4; dieser Branch ändert die Version nicht
 - Kein Tag, kein Release, kein Ledger-APPLY, kein Production-Deployment, keine IndexNow-Übermittlung.
 
 ## AGENTEN / MODELLE
