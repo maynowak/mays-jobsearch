@@ -11833,3 +11833,9 @@ Ergebnis:
 - **Abnahme:** 10 169-Zeichen-Beschreibung, Anfang/Mitte/Ende, Anforderungen und Arbeitgeber sichtbar — bewertet/unbewertet, Raster/Liste, 1440/768/390; kein Overflow. Vorher: keine Beschreibung in bewerteten Karten, Tags bei 8.
 - **Tests:** 35/35 Komponententests, Build OK.
 - Log: docs/reports/JM-UX-JOB-DESCRIPTION-COMPLETENESS-01.md
+
+2026-12-12 · rel-2026-12-12-2-12-5 — RELEASE-KANDIDAT: 2.12.4 → 2.12.5 (PATCH; #141 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `feature/jm-ux-job-description-01`; Version 2.12.5.
+- **Artefakte:** beide Lockfile-Felder auf 2.12.5, ein Changelog-Eintrag mit `#141`, Ledger-Eintrag `prepared`, Release-Report angelegt.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md

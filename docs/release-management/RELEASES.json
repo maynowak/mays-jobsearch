@@ -497,6 +497,27 @@
       "tag": "v2.12.4",
       "githubRelease": "v2.12.4",
       "releaseCommit": "f70e4257ec55bc5b42a551186c2263a61a9e9904"
+    },
+    {
+      "releaseId": "rel-2026-12-12-2-12-5",
+      "title": "Full Job Descriptions",
+      "date": "2026-12-12",
+      "baseVersion": "2.12.4",
+      "version": "2.12.5",
+      "impact": "PATCH",
+      "sourceCommit": "6f3fc7b1d9d0769e5aa0fda2038fb65c4e726f01",
+      "prs": [
+        {
+          "pr": 141,
+          "impact": "PATCH"
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-12 · rel-2026-12-12-2-12-5 — RELEASE-KANDIDAT: 2.12.4 → 2.12.5 (PATCH; #141 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen"
+      },
+      "releaseApproval": "approved"
     }
   ]
 }
