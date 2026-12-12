@@ -93,7 +93,6 @@ for (let i = 0; i < lines.length; i += 1) {
 const problems = [];
 const keys = [];
 const linked = new Map(); // report name -> [entry]
-const deadLinks = new Map(); // referenced file that does not exist
 
 for (const entry of entries) {
   if (entry.declared && !entry.justified) {
@@ -118,9 +117,14 @@ const orphans = reports.filter((f) => !linked.has(f));
 for (const name of orphans) keys.push(`orphan:docs/reports/${name}`);
 
 const missingStatus = entries.filter((e) => e.status === "NOT_STATED").length;
-const known = existsSync(BASELINE)
-  ? new Set(JSON.parse(readFileSync(BASELINE, "utf8")).known ?? [])
-  : new Set();
+// Read without a separate existence check: a check-then-use on a path that is
+// written later is a TOCTOU race (CodeQL js/file-system-race).
+let known = new Set();
+try {
+  known = new Set(JSON.parse(readFileSync(BASELINE, "utf8")).known ?? []);
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
 const newKeys = keys.filter((k) => !known.has(k));
 
 if (UPDATE_BASELINE) {

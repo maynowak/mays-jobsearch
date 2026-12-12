@@ -11719,3 +11719,10 @@ Ergebnis:
 - release:verify 5/5; report index drift none; 222 release-management tests PASS;
   version 2.12.3 and tag `v2.12.3` on `d520435` unchanged.
 - Report: docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md
+2026-12-12 · MAYS-AUDIT-REPORTING-RELEASE-01I — CODEQL-BEFUNDE IM AUDIT-GENERATOR BEHOBEN
+- Typ: Release-Blocker-Behebung; Branch `release/audit-reporting-01`; kein Produktcode; keine Versionsänderung.
+- **Auslöser:** der Pflicht-Check `CodeQL` stand für `025b0347` auf `fail` — „2 new alerts including 1 high severity security vulnerability". Beide Alerts liegen in `scripts/audit-index.mjs`, also im Code dieses Releases; der Befund ist berechtigt.
+- **Behoben:** (1) `js/file-system-race` — die Baseline wurde per `existsSync` geprüft und danach gelesen, obwohl derselbe Pfad im `--update-baseline`-Zweig geschrieben wird; jetzt direkter Lesevorgang mit gezielter `ENOENT`-Behandlung. (2) unbenutzte Deklaration `deadLinks` entfernt — Rest der ersten Fassung, die Erkennung läuft über `entry.dead`.
+- **Verifikation:** `node --check` OK; `audit-index --check` PASS (0 neue Befunde); `release:verify` **5/5 PASS**; `audit:check` PASS. Verhalten unverändert.
+- **Offen:** der CodeQL-Check muss nach diesem Commit neu laufen; gemergt wird erst bei Grün.
+- Log: docs/reports/RELEASE-01I-CODEQL-FIX.md

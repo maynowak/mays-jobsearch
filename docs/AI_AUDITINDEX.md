@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 739 |
-| Einträge mit Report-Verweis | 691 |
-| Verknüpfte Reports | 710 |
+| Log-Einträge | 740 |
+| Einträge mit Report-Verweis | 692 |
+| Verknüpfte Reports | 711 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 419 |
+| Einträge ohne Statusangabe | 420 |
 
 ## Verknüpfte Reports
 
@@ -822,4 +822,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01G | NOT_STATED | docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md |
 | 2026-12-11 | MAYS-AUDIT-REPORTING-RELEASE-01G | NOT_STATED | docs/reports/RELEASE-01G-LEDGER-RECONCILIATION.md |
 | 2026-12-11 | JM-REL-REPORT-INDEX-DETERMINISM-01 | NOT_STATED | docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md |
+| 2026-12-12 | MAYS-AUDIT-REPORTING-RELEASE-01I | NOT_STATED | docs/reports/RELEASE-01I-CODEQL-FIX.md |
 
