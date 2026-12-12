@@ -39,3 +39,7 @@ Branch: feature/jm-seo-foundation-consolidation-01
 - locale en-US: initial static HTML German; after mount "Find jobs that really fit you." (one H1, no page errors)
 - This is an intentional runtime language switch, not cloaking. The static prerender remains German.
 - EN prerender is a separate owner decision; the DE default is exact.
+
+7. Regression
+- Vollsuite serial: 2936 PASS / 5 skipped (inkl. EN-Landing-Sprachtest)
+- node_modules is not tracked; .gitignore covers the local symlink.

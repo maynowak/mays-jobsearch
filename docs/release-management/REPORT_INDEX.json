@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1268,
     "orphanedAssets": 870,
-    "bytes": 340187463
+    "bytes": 340187647
   },
   "reconciliation": {
     "auditlog": {
@@ -10886,8 +10886,8 @@
     },
     {
       "path": "docs/reports/JM-SEO-FOUNDATION-CONSOLIDATION-01.md",
-      "bytes": 6503,
-      "contentHash": "64ba0a32c8685d69",
+      "bytes": 6532,
+      "contentHash": "7e2d21deab7fae1f",
       "title": "JM-SEO-FOUNDATION-CONSOLIDATION-01 — Befund, initiales Rendering und dauerhafte Gates",
       "category": "docs",
       "classification": "auto",
@@ -21580,7 +21580,7 @@
     },
     {
       "path": "docs/reports/assets/JM-SEO-FOUNDATION-CONSOLIDATION-01/acceptance.txt",
-      "bytes": 2052,
+      "bytes": 2207,
       "referenced": true
     },
     {

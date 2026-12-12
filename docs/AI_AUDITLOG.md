@@ -11828,7 +11828,7 @@ Ergebnis:
 - **H1:** EXISTING_RENDERING_GAP geschlossen — die Startseite liefert im initialen HTML sichtbaren Hauptinhalt mit einer H1; für DE sind React und initiales HTML exakt textgleich, kein Duplikat nach dem Mount, kein Cloaking. Bei `en-US` wechselt React nach dem Mount bewusst auf Englisch; ein EN-Prerender ist eine separate Owner-Entscheidung.
 - **JSON-LD:** EXISTING_CAPABILITY_GAP dokumentiert; Typvorschlag ohne erfundene Bewertungen oder Preise, Einführung nur mit separater Freigabe.
 - **Gates:** Build-Artefakt-Validator liest die gebaute Sitemap (aktuell 9 Routen, 19-Routen-kompatibel), Stale-Build-Erkennung, Negativtests, sechster Schritt in `release:verify`; PR-CI baut vor der Verifikation; neuer Main-Push-Workflow `seo-gates.yml`; Production-Validierung mit H1/UTF-8/OG, injizierbaren Routen und `--also`.
-- **Verifikation:** `release:verify` 6/6 PASS, SEO-Gate 9/9 PASS, 84 SEO-Tests und Vollsuite 2935/5 PASS; 19-Routen-Integration mit PR #142 temporär 19/19 PASS und `release:verify` 6/6, ohne PR-#142-Dateien zu übernehmen; Production-Live-Lauf bleibt bis zum Deployment offen.
+- **Verifikation:** `release:verify` 6/6 PASS, SEO-Gate 9/9 PASS, 84 SEO-Tests und Vollsuite 2936/5 PASS (inkl. EN-Landing-Sprachtest); 19-Routen-Integration mit PR #142 temporär 19/19 PASS und `release:verify` 6/6, ohne PR-#142-Dateien zu übernehmen; Production-Live-Lauf bleibt bis zum Deployment offen.
 - Log: docs/reports/JM-SEO-FOUNDATION-CONSOLIDATION-01.md
 
 2026-12-12 · JM-UX-JOB-DESCRIPTION-COMPLETENESS-01 — VOLLSTÄNDIGE STELLENBESCHREIBUNGEN

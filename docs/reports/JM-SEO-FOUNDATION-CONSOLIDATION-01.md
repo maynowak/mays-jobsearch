@@ -68,7 +68,7 @@ Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplicat
 | Vollsuite serial | **2936 PASS / 5 skipped** (nach EN-Test) |
 | Clean-Checkout ohne `dist` | Gate fail-closed; PR-Workflow baut jetzt vor der Verifikation |
 | Audit | **PASS**, 0 neue Findings |
-| Production-Validator | H1/UTF-8/OG/19-Routen-Vertrag implementiert; gegen aktuelle Production noch nicht erfolgreich, weil Foundation + PR #142 nicht deployt sind |
+| Production-Validator | Landing: Charset/Mojibake/H1/OG; je Route: H1/Canonical/Robots; 19-Routen-Vertrag injizierbar. Live noch nicht erfolgreich, weil Foundation + PR #142 nicht deployt sind |
 | Version/Lockfile | 2.12.5 / 2.12.5, unverändert |
 | F00-Baseline | unverändert |
 | 19-Routen-Integration (temporär mit PR #142) | **19/19 Sitemap-Routen PASS**, **19/19 H1 exakt**, `release:verify` 6/6, ohne PR-#142-Dateien in diesem Branch |
