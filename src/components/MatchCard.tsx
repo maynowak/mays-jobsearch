@@ -57,6 +57,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   const radarTitle = m.title ?? t("match.unknownRole");
   const originalUrl = safeExternalUrl(m.url);
   const published = formatJobDate(m.created_at, lang === "de" ? "de-DE" : "en-GB");
+  const jobDescription = (m.description || m.descriptionPlain || "").trim();
 
   return (
     <li
@@ -85,12 +86,25 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
 
         {(m.tags ?? []).length > 0 && (
           <div className="tags">
-            {(m.tags ?? []).slice(0, 8).map((tag) => (
+            {(m.tags ?? []).map((tag) => (
               <span key={tag} className="tag">
                 <HighlightedText text={tag} terms={highlightTerms} />
               </span>
             ))}
           </div>
+        )}
+
+        {jobDescription && (
+          <details className="match-description" open>
+            <summary>{t("jobDetail.description")}</summary>
+            <div
+              className="match-description__body"
+              lang={m.language}
+              translate={m.language === "en" ? "yes" : undefined}
+            >
+              {renderHtmlContent(jobDescription)}
+            </div>
+          </details>
         )}
 
         {match.why && renderHtmlContent(match.why)}

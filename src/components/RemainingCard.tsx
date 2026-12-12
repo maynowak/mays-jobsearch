@@ -19,7 +19,6 @@ import { translationErrorKey } from "../lib/translationError";
 import HighlightedText from "./HighlightedText";
 import { safeExternalUrl } from "../lib/safeExternalUrl";
 
-const DESCRIPTION_PREVIEW_LENGTH = 260;
 
 
 function renderHtmlContent(html: string, lang?: string) {
@@ -44,7 +43,6 @@ interface Props {
 
 export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, translationModel: initialTranslationModel = null }: Props) {
   const { t, lang } = useLang();
-  const [expanded, setExpanded] = useState(false);
   const [detailJob, setDetailJob] = useState<Job | null>(null);
   const [detailStatus, setDetailStatus] = useState<"idle" | "loading" | "error">("idle");
   const [atsLoading, setAtsLoading] = useState(false);
@@ -57,13 +55,11 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
 
   const loadDetails = async (): Promise<Job | null> => {
     if (detailJob) {
-      setExpanded(true);
       return detailJob;
     }
     if (detailPromiseRef.current) return detailPromiseRef.current;
 
     setDetailStatus("loading");
-    setExpanded(true);
     const promise = (async () => {
       try {
         const res = await fetchJobDetails([job.slug]);
@@ -71,8 +67,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         if (enriched && enriched.description) {
           setDetailJob(enriched);
           setDetailStatus("idle");
-          setExpanded(true);
-          return enriched;
+              return enriched;
         }
         setDetailStatus("error");
         return null;
@@ -129,18 +124,8 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   const translatedReady = translation.status === "ready";
   const visibleDescription =
     showTranslation && translatedReady ? translation.text : description;
-  const visibleDescriptionPlain =
-    showTranslation && translatedReady ? translation.text : descriptionPlain;
   const visibleDescriptionLang = showTranslation ? lang : descriptionLang;
   const hasDescription = visibleDescription.trim().length > 0;
-  const showDescriptionToggle =
-    visibleDescriptionPlain.replace(/\s+/g, " ").trim().length > DESCRIPTION_PREVIEW_LENGTH;
-
-  const previewText =
-    !expanded && showDescriptionToggle
-      ? visibleDescriptionPlain.slice(0, DESCRIPTION_PREVIEW_LENGTH).trimEnd() + "…"
-      : visibleDescriptionPlain;
-
   const canTranslate =
     (!isAA || Boolean(detailJob)) &&
     Boolean(descriptionLang) && descriptionLang !== lang &&
@@ -244,7 +229,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
 
       {(displayJob.tags ?? []).length > 0 && (
         <div className="tags">
-          {(displayJob.tags ?? []).slice(0, 8).map((tag) => (
+          {(displayJob.tags ?? []).map((tag) => (
             <span key={tag} className="tag">
               <HighlightedText text={tag} terms={highlightTerms} />
             </span>
@@ -346,29 +331,16 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
       )}
 
       {(!isAA || detailJob) && hasDescription && (
-        <div className="remaining-description-wrap">
-          {expanded || !showDescriptionToggle ? (
-            renderHtmlContent(visibleDescription, visibleDescriptionLang)
-          ) : (
-            <p
-              className="remaining-description"
-              lang={visibleDescriptionLang}
-              translate={visibleDescriptionLang === "en" ? "yes" : undefined}
-            >
-              {previewText}
-            </p>
-          )}
-          {showDescriptionToggle && (
-            <button
-              type="button"
-              className="remaining-more"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((value) => !value)}
-            >
-              {expanded ? t("results.showLess") : t("results.showMore")}
-            </button>
-          )}
-        </div>
+        <details className="remaining-description-wrap" open>
+          <summary className="remaining-more">{t("jobDetail.description")}</summary>
+          <div
+            className="remaining-description__body"
+            lang={visibleDescriptionLang}
+            translate={visibleDescriptionLang === "en" ? "yes" : undefined}
+          >
+            {renderHtmlContent(visibleDescription, visibleDescriptionLang)}
+          </div>
+        </details>
       )}
 
       <div className="job-actions">

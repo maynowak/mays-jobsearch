@@ -1,0 +1,16 @@
+# JM-UX-JOB-DESCRIPTION-01 — after
+
+| view | width | card | open | textLen | start | middle | end | req | employer | clamp | tags | overflowX |
+|---|---:|---|---:|---:|---|---|---|---|---|---:|---:|
+| match-list match-list--grid | 1440 | scored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list match-list--grid | 1440 | unscored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list match-list--grid | 768 | scored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list match-list--grid | 768 | unscored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list match-list--grid | 390 | scored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list match-list--grid | 390 | unscored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list | 1440 | scored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list | 1440 | unscored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list | 768 | scored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list | 768 | unscored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list | 390 | scored | true | 10169 | true | true | true | true | true | none | 12 | 0 |
+| match-list | 390 | unscored | true | 10169 | true | true | true | true | true | none | 12 | 0 |

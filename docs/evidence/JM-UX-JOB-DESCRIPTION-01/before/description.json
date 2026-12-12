@@ -1,0 +1,200 @@
+[
+  {
+    "view": "match-list match-list--grid",
+    "width": 1440,
+    "scored": {
+      "hasDescription": false,
+      "open": true,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "unscored": {
+      "hasDescription": false,
+      "open": null,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list match-list--grid",
+    "width": 768,
+    "scored": {
+      "hasDescription": false,
+      "open": true,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "unscored": {
+      "hasDescription": false,
+      "open": null,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list match-list--grid",
+    "width": 390,
+    "scored": {
+      "hasDescription": false,
+      "open": true,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "unscored": {
+      "hasDescription": false,
+      "open": null,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list",
+    "width": 1440,
+    "scored": {
+      "hasDescription": false,
+      "open": true,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "unscored": {
+      "hasDescription": false,
+      "open": null,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list",
+    "width": 768,
+    "scored": {
+      "hasDescription": false,
+      "open": true,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "unscored": {
+      "hasDescription": false,
+      "open": null,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list",
+    "width": 390,
+    "scored": {
+      "hasDescription": false,
+      "open": true,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "unscored": {
+      "hasDescription": false,
+      "open": null,
+      "textLength": 0,
+      "hasStart": false,
+      "hasMiddle": false,
+      "hasEnd": false,
+      "hasRequirements": false,
+      "hasEmployer": false,
+      "clamp": null,
+      "overflowY": null,
+      "height": 0,
+      "tags": 8
+    },
+    "overflowX": 0
+  }
+]

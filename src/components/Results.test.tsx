@@ -222,7 +222,10 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     const dialog = screen.getByRole("dialog", { name: "Job 0" });
     expect(dialog).toBeInTheDocument();
     expect(dialog.closest(".job-detail-overlay")?.parentElement).toBe(document.body);
-    expect(screen.getByText("Vollständige Beschreibung")).toBeInTheDocument();
+    // JM-UX-JOB-DESCRIPTION-COMPLETENESS-01: the card shows the description too,
+    // so the dialog assertion is scoped to the dialog.
+    expect(within(dialog).getByText("Vollständige Beschreibung")).toBeInTheDocument();
+    expect(within(document.querySelector(".match-card") as HTMLElement).getByText("Vollständige Beschreibung")).toBeInTheDocument();
     expect(document.body.style.overflow).toBe("hidden");
     fireEvent.click(screen.getByRole("button", { name: "Stellendetails schließen" }));
     expect(screen.queryByRole("dialog", { name: "Job 0" })).toBeNull();
