@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1988,
-    "topLevelReports": 718,
+    "reportFilesTotal": 1989,
+    "topLevelReports": 719,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340171683
+    "bytes": 340173824
   },
   "reconciliation": {
     "auditlog": {
       "entries": 657,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 707,
+      "reportRefs": 708,
       "prs": [
         1,
         2,
@@ -1238,7 +1238,7 @@
     ]
   },
   "linkCheck": {
-    "files": 856,
+    "files": 857,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -14600,6 +14600,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-09 · rel-2026-12-09-2-12-3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md",
+      "bytes": 2141,
+      "contentHash": "9740b113284d1629",
+      "title": "REL-2026-12-12-2-12-4 — Results Toolbar and Radar Clearance (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        139
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · rel-2026-12-12-2-12-4"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
