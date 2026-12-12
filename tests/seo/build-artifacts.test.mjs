@@ -49,6 +49,15 @@ describe("SEO build gate", () => {
     expect(findings).toContain("og:title is double-encoded");
   });
 
+  it("rejects a nested double-encoded entity after one decode", () => {
+    const { findings } = validateHtml({
+      route: "/",
+      html: page({ ogTitle: "KI-gest&amp;lt;tzte Jobsuche" }),
+      origin: ORIGIN,
+    });
+    expect(findings).toContain("og:title is double-encoded");
+  });
+
   it("accepts a single correct &amp; entity", () => {
     const { findings } = validateHtml({ route: "/", html: page(), origin: ORIGIN });
     expect(findings).not.toContain("og:title is double-encoded");

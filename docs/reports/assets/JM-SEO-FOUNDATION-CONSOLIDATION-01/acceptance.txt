@@ -6,7 +6,7 @@ Branch: feature/jm-seo-foundation-consolidation-01
 - npm run build: PASS
 - npm run seo:build: PASS — 9 sitemap routes, version 2.12.5
 - npm run release:verify: PASS — 6/6 steps
-- SEO tests: 84/84 PASS
+- SEO tests: 85/85 PASS
 - Initial root H1 and rendered root H1 are text-equal:
   "Finde Jobs, die wirklich zu dir passen."
 
@@ -41,5 +41,5 @@ Branch: feature/jm-seo-foundation-consolidation-01
 - EN prerender is a separate owner decision; the DE default is exact.
 
 7. Regression
-- Vollsuite serial: 2936 PASS / 5 skipped (inkl. EN-Landing-Sprachtest)
+- Vollsuite serial: 2937 PASS / 5 skipped (inkl. EN-Landing-Sprachtest)
 - node_modules is not tracked; .gitignore covers the local symlink.

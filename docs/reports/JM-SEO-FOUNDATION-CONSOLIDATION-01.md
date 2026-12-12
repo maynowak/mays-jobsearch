@@ -63,11 +63,12 @@ Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplicat
 |---|---|
 | Initiales HTML `/` | H1 vorhanden, sichtbarer Hauptinhalt, exakt textgleich nach Mount |
 | SEO-Build-Gate | **9/9** aktuelle Sitemap-Routen PASS; 19-Routen-Kompatibilitätstest PASS |
-| SEO-Tests | **84/84 PASS** (plus EN-Landing-Sprachtest) |
+| SEO-Tests | **85/85 PASS** (plus EN-Landing-Sprachtest) |
 | `release:verify` mit Build | **6/6 PASS** |
-| Vollsuite serial | **2936 PASS / 5 skipped** (nach EN-Test) |
+| Vollsuite serial | **2937 PASS / 5 skipped** (nach EN-Test) |
 | Clean-Checkout ohne `dist` | Gate fail-closed; PR-Workflow baut jetzt vor der Verifikation |
 | Audit | **PASS**, 0 neue Findings |
+| CodeQL | High-Finding `js/double-escaping` durch Single-Pass-Entity-Decoder behoben und mit verschachteltem Negativtest abgesichert |
 | Production-Validator | Landing: Charset/Mojibake/H1/OG; je Route: H1/Canonical/Robots; 19-Routen-Vertrag injizierbar. Live noch nicht erfolgreich, weil Foundation + PR #142 nicht deployt sind |
 | Version/Lockfile | 2.12.5 / 2.12.5, unverändert |
 | F00-Baseline | unverändert |

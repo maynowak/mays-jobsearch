@@ -76,13 +76,15 @@ export function readSitemapRoutes({ dist, origin = DEFAULT_ORIGIN } = {}) {
 /** Legal pages are public and indexable but intentionally have no OpenGraph. */
 const LEGAL_ROUTES = new Set(['/datenschutz', '/impressum', '/datenschutzprinzipien']);
 
-const decodeOnce = (value) => value
-  .replace(/&amp;/g, '&')
-  .replace(/&#(x?)([0-9a-f]+);/gi, (_, hex, code) => String.fromCodePoint(parseInt(code, hex ? 16 : 10)))
-  .replace(/&quot;/g, '"')
-  .replace(/&#39;|&apos;/g, "'")
-  .replace(/&lt;/g, '<')
-  .replace(/&gt;/g, '>');
+const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const ENTITY_PATTERN = /&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);/gi;
+const ENTITY_TEST = /&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);/i;
+const decodeOnce = (value) => value.replace(ENTITY_PATTERN, (entity) => {
+  const body = entity.slice(1, -1).toLowerCase();
+  if (body.startsWith('#x')) return String.fromCodePoint(parseInt(body.slice(2), 16));
+  if (body.startsWith('#')) return String.fromCodePoint(parseInt(body.slice(1), 10));
+  return NAMED_ENTITIES[body] ?? entity;
+});
 
 const attr = (html, selector) => {
   // selector: {tag, name, value}
@@ -137,10 +139,10 @@ export function validateHtml({ route, html, origin = DEFAULT_ORIGIN }) {
     const raw = attr(html, { name: 'property', value: prop });
     if (raw === null) { findings.push(`missing ${prop}`); continue; }
     if (raw.trim().length === 0) { findings.push(`${prop} is empty`); continue; }
-    if (/&amp;(amp|#[0-9]+|[a-z]+);/i.test(raw)) findings.push(`${prop} is double-encoded`);
+    if (/&amp;(amp|lt|gt|quot|apos|#[0-9]+|#x[0-9a-f]+);/i.test(raw)) findings.push(`${prop} is double-encoded`);
     if (/[\u00c3\u00a2][\u0080-\u00bf]/.test(raw)) findings.push(`${prop} contains mojibake`);
     const decoded = decodeOnce(raw);
-    if (/&amp;/.test(decoded) && !/&amp;/.test(raw)) findings.push(`${prop} decodes to a stray entity`);
+    if (ENTITY_TEST.test(decoded)) findings.push(`${prop} is double-encoded`);
   }
 
   // 6. Robots.
