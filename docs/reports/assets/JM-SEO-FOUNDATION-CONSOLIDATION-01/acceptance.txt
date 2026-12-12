@@ -1,0 +1,27 @@
+JM-SEO-FOUNDATION-CONSOLIDATION-01 — acceptance evidence
+Base main: 4f5a26cd9d2356a21d7b6070df9f5fd8a46b93da (2.12.5)
+Branch: feature/jm-seo-foundation-consolidation-01
+
+1. Foundation build (current 9-route sitemap)
+- npm run build: PASS
+- npm run seo:build: PASS — 9 sitemap routes, version 2.12.5
+- npm run release:verify: PASS — 6/6 steps
+- SEO tests: 84/84 PASS
+- Initial root H1 and rendered root H1 are text-equal:
+  "Finde Jobs, die wirklich zu dir passen."
+
+2. 19-route compatibility (temporary integration with PR #142, not committed)
+- merged foundation + PR #142 source in /tmp only
+- dist sitemap: 19 URLs, 10 pilot pages
+- npm run seo:build: PASS — 19 sitemap routes, version 2.12.5
+- npm run release:verify: PASS — 6/6 steps
+- No PR #142 source files were added to the foundation branch.
+
+3. CI wiring
+- release-classification.yml: npm ci + npm run build before release:verify
+- seo-gates.yml: push main, npm ci + npm run build + npm run seo:build
+- clean checkout without dist: gate fails closed; workflow now builds first
+
+4. Production
+- Current production: 2.12.5 / main 4f5a26c / sitemap 9
+- New H1/19-route production contract not yet live-verified; deployment is not authorized.

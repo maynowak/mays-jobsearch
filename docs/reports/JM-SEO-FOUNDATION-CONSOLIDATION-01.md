@@ -3,6 +3,7 @@
 **Status:** IMPLEMENTIERT — FINAL ACCEPTANCE PENDING INDEPENDENT REVIEW  
 **Basis:** `4f5a26cd9d2356a21d7b6070df9f5fd8a46b93da` (main, 2.12.5)  
 **Branch:** `feature/jm-seo-foundation-consolidation-01`  
+**Implementation commit:** `20c21084bfae3479d50b6720803b670c54f8063b`  
 **Version:** 2.12.5 unverändert  
 **Release-Impact:** PATCH-Kandidat (keine Versionsänderung)  
 **Zielversion (nur Kandidat):** 2.12.6  
@@ -68,6 +69,11 @@ Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplicat
 | Production-Validator | H1/UTF-8/OG/19-Routen-Vertrag implementiert; gegen aktuelle Production noch nicht erfolgreich, weil Foundation + PR #142 nicht deployt sind |
 | Version/Lockfile | 2.12.5 / 2.12.5, unverändert |
 | F00-Baseline | unverändert |
+| 19-Routen-Integration (temporär mit PR #142) | **19/19 Sitemap-Routen PASS**, `release:verify` 6/6, ohne PR-#142-Dateien in diesem Branch |
+
+## Evidenz
+
+[acceptance.txt](assets/JM-SEO-FOUNDATION-CONSOLIDATION-01/acceptance.txt).
 
 ## Open
 

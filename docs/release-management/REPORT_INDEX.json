@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1992,
+    "reportFilesTotal": 1993,
     "topLevelReports": 722,
     "nestedReports": 3,
-    "assets": 1267,
+    "assets": 1268,
     "orphanedAssets": 870,
-    "bytes": 340184541
+    "bytes": 340186055
   },
   "reconciliation": {
     "auditlog": {
@@ -89,7 +89,8 @@
         130,
         131,
         132,
-        133
+        133,
+        142
       ]
     },
     "missingReports": [
@@ -1239,8 +1240,8 @@
   },
   "linkCheck": {
     "files": 860,
-    "links": 461,
-    "localLinks": 324,
+    "links": 462,
+    "localLinks": 325,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -10885,8 +10886,8 @@
     },
     {
       "path": "docs/reports/JM-SEO-FOUNDATION-CONSOLIDATION-01.md",
-      "bytes": 5633,
-      "contentHash": "dd40805f94437c69",
+      "bytes": 5937,
+      "contentHash": "af153e956c8f43e0",
       "title": "JM-SEO-FOUNDATION-CONSOLIDATION-01 — Befund, initiales Rendering und dauerhafte Gates",
       "category": "docs",
       "classification": "auto",
@@ -10901,7 +10902,7 @@
       "auditlogEntries": [
         "2026-12-12 · JM-SEO-FOUNDATION-CONSOLIDATION-01"
       ],
-      "assetRefCount": 0,
+      "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -21576,6 +21577,11 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-FOUNDATION-CONSOLIDATION-01/acceptance.txt",
+      "bytes": 1210,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt",
