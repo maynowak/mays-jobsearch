@@ -90,6 +90,13 @@ Fünf öffentliche Produktseiten, die jeweils eine konkrete Suchintention bedien
 
 Startkandidaten nach Datenlage: Softwareentwicklung, Cloud/DevOps, IT-Support/Administration, Data/AI. Regionen erst nach Prüfung der tatsächlichen Quellenabdeckung. Keine Seiten für Städte/Rollen ohne belegten Mehrwert.
 
+**Status 2026-12-12 — Orchestra C Pilot:** Sechs Berufsfeldseiten (Softwareentwicklung, Cloud
+Engineering, IT-Administration, DevOps, IT-Security, IT im öffentlichen Dienst) und vier
+Regionsseiten (Frankfurt am Main, Darmstadt, Rhein-Main, Mainz) sind als eigenständige statische
+Pilotseiten implementiert. Keine Massenkombination Rolle × Region, keine Stellenanzeigen, keine
+erfundenen Gehälter/Statistiken. Sitemap umfasst nun 19 öffentliche URLs. Die Seiten sind noch
+nicht production-deployed; reguläre Indexierung bleibt `NOT_VERIFIED`.
+
 ---
 
 ## 5. Phase D — ATS/CV/MOCEF

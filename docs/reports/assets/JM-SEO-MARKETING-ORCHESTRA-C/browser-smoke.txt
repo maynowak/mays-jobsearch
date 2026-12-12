@@ -1,0 +1,38 @@
+Orchestra C static-page browser smoke
+Server: local static filesystem server over dist/ (filesystem precedence like Vercel)
+Viewports: 320, 768, 1440
+Routes: 10 pilot pages
+Checks per route: HTTP 200, one h1, self-canonical, lang=de, skip link, main#main[tabindex=-1], nav aria-label, pilot footer nav, no horizontal overflow, no console errors
+
+PASS 320px /berufsfelder/softwareentwicklung
+PASS 320px /berufsfelder/cloud-engineering
+PASS 320px /berufsfelder/it-administration
+PASS 320px /berufsfelder/devops
+PASS 320px /berufsfelder/it-security
+PASS 320px /berufsfelder/it-oeffentlicher-dienst
+PASS 320px /regionen/frankfurt-am-main
+PASS 320px /regionen/darmstadt
+PASS 320px /regionen/rhein-main
+PASS 320px /regionen/mainz
+PASS 768px /berufsfelder/softwareentwicklung
+PASS 768px /berufsfelder/cloud-engineering
+PASS 768px /berufsfelder/it-administration
+PASS 768px /berufsfelder/devops
+PASS 768px /berufsfelder/it-security
+PASS 768px /berufsfelder/it-oeffentlicher-dienst
+PASS 768px /regionen/frankfurt-am-main
+PASS 768px /regionen/darmstadt
+PASS 768px /regionen/rhein-main
+PASS 768px /regionen/mainz
+PASS 1440px /berufsfelder/softwareentwicklung
+PASS 1440px /berufsfelder/cloud-engineering
+PASS 1440px /berufsfelder/it-administration
+PASS 1440px /berufsfelder/devops
+PASS 1440px /berufsfelder/it-security
+PASS 1440px /berufsfelder/it-oeffentlicher-dienst
+PASS 1440px /regionen/frankfurt-am-main
+PASS 1440px /regionen/darmstadt
+PASS 1440px /regionen/rhein-main
+PASS 1440px /regionen/mainz
+
+Result: 30/30 PASS

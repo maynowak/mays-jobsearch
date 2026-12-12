@@ -21,6 +21,16 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   "/bewerbungsverwaltung",
   "/lebenslauf-analyse",
   "/ats-analyse",
+  "/berufsfelder/softwareentwicklung",
+  "/berufsfelder/cloud-engineering",
+  "/berufsfelder/it-administration",
+  "/berufsfelder/devops",
+  "/berufsfelder/it-security",
+  "/berufsfelder/it-oeffentlicher-dienst",
+  "/regionen/frankfurt-am-main",
+  "/regionen/darmstadt",
+  "/regionen/rhein-main",
+  "/regionen/mainz",
   "/datenschutz",
   "/impressum",
   "/datenschutzprinzipien",
@@ -121,12 +131,20 @@ export function mapChangedFilesToUrls(files) {
       urls.add(canonicalUrl("/ats-analyse"));
       continue;
     }
+    if (file.startsWith("public/berufsfelder/") || file.startsWith("public/regionen/")) {
+      const parts = file.split("/");
+      if (parts.length >= 3 && parts[2]) {
+        urls.add(canonicalUrl(`/${parts[1]}/${parts[2]}`));
+      }
+      continue;
+    }
     if (file === "public/product-pages.css") {
-      urls.add(canonicalUrl("/ki-jobsuche"));
-      urls.add(canonicalUrl("/job-matching"));
-      urls.add(canonicalUrl("/bewerbungsverwaltung"));
-      urls.add(canonicalUrl("/lebenslauf-analyse"));
-      urls.add(canonicalUrl("/ats-analyse"));
+      const shared = PUBLIC_INDEXABLE_ROUTES.filter((route) =>
+        route.startsWith("/berufsfelder/") ||
+        route.startsWith("/regionen/") ||
+        ["/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"].includes(route)
+      );
+      for (const route of shared) urls.add(canonicalUrl(route));
       continue;
     }
     if (file.startsWith("public/images/") || /^public\/[^/]+\.(webp|png|jpg|jpeg|svg|css|js)$/.test(file)) {

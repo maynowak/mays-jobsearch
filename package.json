@@ -78,6 +78,7 @@
     "test:e2e:multitab": "node tests/e2e/jm-multitab-session-integrity-01.mjs",
     "test:e2e:privacy-consent-center-01": "node tests/e2e/jm-privacy-consent-center-01.mjs",
     "seo:indexnow": "node scripts/seo/indexnow.mjs",
+    "seo:pilot-smoke": "node scripts/seo/pilot-browser-smoke.mjs",
     "audit:index": "node scripts/audit-index.mjs",
     "audit:check": "node scripts/audit-index.mjs --check"
   },

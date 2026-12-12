@@ -1,3 +1,10 @@
+2026-12-12 — Unreleased (Role and Regional SEO Pilot, PR #142) — MINOR CANDIDATE
+
+- feat: sechs eigenständige Berufsfeldseiten für Softwareentwicklung, Cloud Engineering, IT-Administration, DevOps, IT-Security und IT im öffentlichen Dienst.
+- feat: vier eigenständige Regionsseiten für Frankfurt am Main, Darmstadt, Rhein-Main und Mainz; keine Rolle-Region-Massengenerierung und keine erfundenen Stellen, Gehälter oder Arbeitsmarktzahlen.
+- feat: Sitemap, IndexNow-Routenliste und kanonische Metadaten auf 19 öffentliche URLs erweitert; keine Live-Übermittlung.
+- Keine Versionsänderung, kein Tag, kein Deployment und kein Main-Merge; Zielversion 2.13.0 bleibt Kandidat.
+
 2026-12-12 — Version 2.12.4 (Results Toolbar and Radar Clearance PATCH, PR #139) — RELEASE CANDIDATE
 
 - fix: results toolbar and keyword search span the full results area again (506 to 814 px at 1440); the duplicate header gutter reservation was removed.

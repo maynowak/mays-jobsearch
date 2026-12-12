@@ -30,6 +30,16 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
         "/bewerbungsverwaltung",
         "/lebenslauf-analyse",
         "/ats-analyse",
+        "/berufsfelder/softwareentwicklung",
+        "/berufsfelder/cloud-engineering",
+        "/berufsfelder/it-administration",
+        "/berufsfelder/devops",
+        "/berufsfelder/it-security",
+        "/berufsfelder/it-oeffentlicher-dienst",
+        "/regionen/frankfurt-am-main",
+        "/regionen/darmstadt",
+        "/regionen/rhein-main",
+        "/regionen/mainz",
         "/datenschutz",
         "/impressum",
         "/datenschutzprinzipien",
@@ -51,6 +61,16 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
         "/bewerbungsverwaltung",
         "/lebenslauf-analyse",
         "/ats-analyse",
+        "/berufsfelder/softwareentwicklung",
+        "/berufsfelder/cloud-engineering",
+        "/berufsfelder/it-administration",
+        "/berufsfelder/devops",
+        "/berufsfelder/it-security",
+        "/berufsfelder/it-oeffentlicher-dienst",
+        "/regionen/frankfurt-am-main",
+        "/regionen/darmstadt",
+        "/regionen/rhein-main",
+        "/regionen/mainz",
         "/datenschutz",
         "/impressum",
         "/datenschutzprinzipien",
@@ -68,7 +88,7 @@ describe("validateProduction", () => {
     const result = await validateProduction({ sha, fetchImpl: mockFetch() });
     expect(result.ok).toBe(true);
     expect(result.sha).toBe(sha);
-    expect(result.sitemapUrls).toBe(9);
+    expect(result.sitemapUrls).toBe(19);
   });
 
   it("rejects an alternative or non-canonical host before fetching", async () => {
@@ -97,7 +117,7 @@ describe("validateProduction", () => {
         sha,
         fetchImpl: mockFetch({ sitemapExtra: `<url><loc>${SITE_ORIGIN}/extra-page</loc></url>` }),
       })
-    ).rejects.toThrow(/sitemap contains 10 URLs; expected 9/);
+    ).rejects.toThrow(/sitemap contains 20 URLs; expected 19/);
   });
 
   it("rejects a sitemap that contains a private URL", async () => {

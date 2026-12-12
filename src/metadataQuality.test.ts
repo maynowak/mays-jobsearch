@@ -3,7 +3,13 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const routes = ["/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse", "/datenschutz", "/impressum", "/datenschutzprinzipien"];
+const routes = [
+  "/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse",
+  "/berufsfelder/softwareentwicklung", "/berufsfelder/cloud-engineering", "/berufsfelder/it-administration",
+  "/berufsfelder/devops", "/berufsfelder/it-security", "/berufsfelder/it-oeffentlicher-dienst",
+  "/regionen/frankfurt-am-main", "/regionen/darmstadt", "/regionen/rhein-main", "/regionen/mainz",
+  "/datenschutz", "/impressum", "/datenschutzprinzipien",
+];
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 const content = (doc: Document, selector: string) => doc.querySelector(selector)?.getAttribute("content") ?? null;
 const pagePath = (route: string) => route === "/" ? resolve(root, "index.html") : resolve(root, "public", route.slice(1), "index.html");
