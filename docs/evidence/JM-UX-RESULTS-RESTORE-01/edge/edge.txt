@@ -1,0 +1,14 @@
+# JM-UX-RESULTS-RESTORE-01 — edge checks
+
+| lang | width | toolbar | labels | labelW | clearance | card/ctrl overlap | overflowX | titleClipped | lang tag |
+|---|---:|---:|---:|---:|---:|---|---:|---|---|
+| de | 1101 | 515 | 5 | 88 | 21 | false/false | 0 | null | de |
+| de | 1150 | 564 | 5 | 88 | 21 | false/false | 0 | null | de |
+| de | 1200 | 614 | 5 | 88 | 21 | false/false | 0 | null | de |
+| de | 1256 | 670 | 5 | 88 | 21 | false/false | 0 | null | de |
+| de | 1440 | 814 | 5 | 101 | 28 | false/false | 0 | null | de |
+| en | 1101 | 515 | 5 | 88 | 21 | false/false | 0 | null | en |
+| en | 1150 | 564 | 5 | 88 | 21 | false/false | 0 | null | en |
+| en | 1200 | 614 | 5 | 88 | 21 | false/false | 0 | null | en |
+| en | 1256 | 670 | 5 | 88 | 21 | false/false | 0 | null | en |
+| en | 1440 | 814 | 5 | 101 | 28 | false/false | 0 | null | en |

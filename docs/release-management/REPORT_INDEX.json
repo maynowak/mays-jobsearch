@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1987,
-    "topLevelReports": 717,
+    "reportFilesTotal": 1989,
+    "topLevelReports": 719,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340162156
+    "bytes": 340173824
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 654,
+      "entries": 657,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 706,
+      "reportRefs": 708,
       "prs": [
         1,
         2,
@@ -1238,7 +1238,7 @@
     ]
   },
   "linkCheck": {
-    "files": 855,
+    "files": 857,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -11397,6 +11397,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-UX-RESULTS-RESTORE-01.md",
+      "bytes": 9527,
+      "contentHash": "4afd5d3af0924ffc",
+      "title": "JM-UX-RESULTS-RESTORE-01 — Results-Toolbar, Karten-Details, Radar-Clearance",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** IMPLEMENTIERT — Tests grün, Messungen belegt; **Independent Review nicht durchgeführt** (Guard blockiert, siehe §6)",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-UX-RESULTS-RESTORE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-WORKTREE-CONSOLIDATION-01.md",
       "bytes": 4473,
       "contentHash": "6e8c9ab4bd44c488",
@@ -14580,6 +14600,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-09 · rel-2026-12-09-2-12-3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md",
+      "bytes": 2141,
+      "contentHash": "9740b113284d1629",
+      "title": "REL-2026-12-12-2-12-4 — Results Toolbar and Radar Clearance (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        139
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · rel-2026-12-12-2-12-4"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

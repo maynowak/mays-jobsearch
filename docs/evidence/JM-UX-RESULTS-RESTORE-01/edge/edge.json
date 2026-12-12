@@ -1,0 +1,426 @@
+[
+  {
+    "lang": "de",
+    "width": 1101,
+    "toolbar": {
+      "x": 417,
+      "w": 515,
+      "right": 932,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 958,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sortieren",
+    "samplePageSize": "10 pro Seite",
+    "sampleView": "Liste",
+    "sampleKeywordLabel": "Geladene Treffer durchsuchen"
+  },
+  {
+    "lang": "de",
+    "width": 1150,
+    "toolbar": {
+      "x": 417,
+      "w": 564,
+      "right": 981,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 1007,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sortieren",
+    "samplePageSize": "10 pro Seite",
+    "sampleView": "Liste",
+    "sampleKeywordLabel": "Geladene Treffer durchsuchen"
+  },
+  {
+    "lang": "de",
+    "width": 1200,
+    "toolbar": {
+      "x": 417,
+      "w": 614,
+      "right": 1031,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 1057,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sortieren",
+    "samplePageSize": "10 pro Seite",
+    "sampleView": "Liste",
+    "sampleKeywordLabel": "Geladene Treffer durchsuchen"
+  },
+  {
+    "lang": "de",
+    "width": 1256,
+    "toolbar": {
+      "x": 417,
+      "w": 670,
+      "right": 1087,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 1113,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sortieren",
+    "samplePageSize": "10 pro Seite",
+    "sampleView": "Liste",
+    "sampleKeywordLabel": "Geladene Treffer durchsuchen"
+  },
+  {
+    "lang": "de",
+    "width": 1440,
+    "toolbar": {
+      "x": 437,
+      "w": 814,
+      "right": 1251,
+      "y": 355,
+      "h": 134,
+      "bottom": 489
+    },
+    "labels": 5,
+    "labelLeft": 1284,
+    "labelWidth": 101,
+    "clearance": 28,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sortieren",
+    "samplePageSize": "10 pro Seite",
+    "sampleView": "Liste",
+    "sampleKeywordLabel": "Geladene Treffer durchsuchen"
+  },
+  {
+    "lang": "de",
+    "width": "keyboard",
+    "keyboard": [
+      {
+        "tag": "input",
+        "label": "Geladene Treffer durchsuchen",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "input",
+        "label": "Alphabetischer Bereich",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "Alle",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "Unbewertet",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "select",
+        "label": "Titel A-ZTitel Z-A",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "Liste",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "Raster",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "select",
+        "label": "10 pro Seite20 pro Seite50 pro Sei",
+        "outline": true,
+        "shadow": false
+      }
+    ],
+    "toolbar": {
+      "x": 437,
+      "w": 814,
+      "right": 1251,
+      "y": 355,
+      "h": 134,
+      "bottom": 489
+    },
+    "labels": 0,
+    "labelLeft": null,
+    "labelWidth": null,
+    "clearance": null,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sortieren",
+    "samplePageSize": "10 pro Seite",
+    "sampleView": "Liste",
+    "sampleKeywordLabel": "Geladene Treffer durchsuchen"
+  },
+  {
+    "lang": "en",
+    "width": 1101,
+    "toolbar": {
+      "x": 417,
+      "w": 515,
+      "right": 932,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 958,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sort",
+    "samplePageSize": "10 per page",
+    "sampleView": "List",
+    "sampleKeywordLabel": "Search loaded results"
+  },
+  {
+    "lang": "en",
+    "width": 1150,
+    "toolbar": {
+      "x": 417,
+      "w": 564,
+      "right": 981,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 1007,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sort",
+    "samplePageSize": "10 per page",
+    "sampleView": "List",
+    "sampleKeywordLabel": "Search loaded results"
+  },
+  {
+    "lang": "en",
+    "width": 1200,
+    "toolbar": {
+      "x": 417,
+      "w": 614,
+      "right": 1031,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 1057,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sort",
+    "samplePageSize": "10 per page",
+    "sampleView": "List",
+    "sampleKeywordLabel": "Search loaded results"
+  },
+  {
+    "lang": "en",
+    "width": 1256,
+    "toolbar": {
+      "x": 417,
+      "w": 670,
+      "right": 1087,
+      "y": 401,
+      "h": 182,
+      "bottom": 583
+    },
+    "labels": 5,
+    "labelLeft": 1113,
+    "labelWidth": 88,
+    "clearance": 21,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sort",
+    "samplePageSize": "10 per page",
+    "sampleView": "List",
+    "sampleKeywordLabel": "Search loaded results"
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "toolbar": {
+      "x": 437,
+      "w": 814,
+      "right": 1251,
+      "y": 354,
+      "h": 134,
+      "bottom": 489
+    },
+    "labels": 5,
+    "labelLeft": 1284,
+    "labelWidth": 101,
+    "clearance": 28,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sort",
+    "samplePageSize": "10 per page",
+    "sampleView": "List",
+    "sampleKeywordLabel": "Search loaded results"
+  },
+  {
+    "lang": "en",
+    "width": "keyboard",
+    "keyboard": [
+      {
+        "tag": "input",
+        "label": "Search loaded results",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "input",
+        "label": "Alphabetical range",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "All",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "Unscored",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "select",
+        "label": "Title A-ZTitle Z-A",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "List",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "button",
+        "label": "Grid",
+        "outline": true,
+        "shadow": false
+      },
+      {
+        "tag": "select",
+        "label": "10 per page20 per page50 per page1",
+        "outline": true,
+        "shadow": false
+      }
+    ],
+    "toolbar": {
+      "x": 437,
+      "w": 814,
+      "right": 1251,
+      "y": 354,
+      "h": 134,
+      "bottom": 489
+    },
+    "labels": 0,
+    "labelLeft": null,
+    "labelWidth": null,
+    "clearance": null,
+    "overlapCard": false,
+    "overlapControl": false,
+    "overflowX": 0,
+    "titleClipped": null,
+    "titleLines": null,
+    "titleText": null,
+    "cardOverflowX": null,
+    "sampleSort": "Sort",
+    "samplePageSize": "10 per page",
+    "sampleView": "List",
+    "sampleKeywordLabel": "Search loaded results"
+  }
+]

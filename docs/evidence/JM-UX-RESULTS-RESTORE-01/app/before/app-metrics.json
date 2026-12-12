@@ -1,0 +1,670 @@
+[
+  {
+    "width": 1920,
+    "viewport": 1920,
+    "section": {
+      "x": 672,
+      "y": 317,
+      "w": 824,
+      "h": 5481,
+      "right": 1496,
+      "bottom": 5798
+    },
+    "toolbar": {
+      "x": 677,
+      "y": 429,
+      "w": 814,
+      "h": 182,
+      "right": 1491,
+      "bottom": 612
+    },
+    "keyword": {
+      "x": 677,
+      "y": 429,
+      "w": 814,
+      "h": 42,
+      "right": 1491,
+      "bottom": 471
+    },
+    "sidebar": {
+      "x": 280,
+      "y": 117,
+      "w": 360,
+      "h": 1262,
+      "right": 640,
+      "bottom": 1379
+    },
+    "header": {
+      "x": 664,
+      "y": 317,
+      "w": 840,
+      "h": 369,
+      "right": 1504,
+      "bottom": 686
+    },
+    "cardCount": 20,
+    "scoredCount": 10,
+    "unscoredCount": 10,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstCard": {
+      "x": 672,
+      "y": 710,
+      "w": 403,
+      "h": 536,
+      "right": 1075,
+      "bottom": 1246
+    },
+    "firstCardBody": {
+      "x": 693,
+      "y": 729,
+      "w": 361,
+      "h": 498,
+      "right": 1054,
+      "bottom": 1227
+    },
+    "cardFields": {
+      "kind": "match-card",
+      "title": true,
+      "company": true,
+      "meta": true,
+      "source": true,
+      "date": true,
+      "tags": true,
+      "why": true,
+      "prepareOpen": false,
+      "scorebar": true,
+      "rank": true,
+      "actions": 4
+    },
+    "scoredFields": {
+      "scorebarHorizontal": true,
+      "scorebarAboveBody": true,
+      "prepareOpen": false,
+      "why": true,
+      "title": true,
+      "company": true,
+      "location": true,
+      "date": true,
+      "tags": true,
+      "actions": 4
+    },
+    "labelsVisible": 5,
+    "labelClearance": 48,
+    "labelsOverlapCard": false,
+    "labelsOverlapControl": false,
+    "labelsOverlapHeader": false,
+    "pageOverflowX": 0,
+    "pageSizeValue": "20"
+  },
+  {
+    "width": 1440,
+    "viewport": 1440,
+    "section": {
+      "x": 432,
+      "y": 317,
+      "w": 824,
+      "h": 5481,
+      "right": 1256,
+      "bottom": 5798
+    },
+    "toolbar": {
+      "x": 437,
+      "y": 429,
+      "w": 506,
+      "h": 182,
+      "right": 943,
+      "bottom": 612
+    },
+    "keyword": {
+      "x": 437,
+      "y": 429,
+      "w": 506,
+      "h": 42,
+      "right": 943,
+      "bottom": 471
+    },
+    "sidebar": {
+      "x": 40,
+      "y": 117,
+      "w": 360,
+      "h": 1262,
+      "right": 400,
+      "bottom": 1379
+    },
+    "header": {
+      "x": 424,
+      "y": 317,
+      "w": 532,
+      "h": 369,
+      "right": 956,
+      "bottom": 686
+    },
+    "cardCount": 20,
+    "scoredCount": 10,
+    "unscoredCount": 10,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstCard": {
+      "x": 432,
+      "y": 710,
+      "w": 403,
+      "h": 536,
+      "right": 835,
+      "bottom": 1246
+    },
+    "firstCardBody": {
+      "x": 453,
+      "y": 729,
+      "w": 361,
+      "h": 498,
+      "right": 814,
+      "bottom": 1227
+    },
+    "cardFields": {
+      "kind": "match-card",
+      "title": true,
+      "company": true,
+      "meta": true,
+      "source": true,
+      "date": true,
+      "tags": true,
+      "why": true,
+      "prepareOpen": false,
+      "scorebar": true,
+      "rank": true,
+      "actions": 4
+    },
+    "scoredFields": {
+      "scorebarHorizontal": true,
+      "scorebarAboveBody": true,
+      "prepareOpen": false,
+      "why": true,
+      "title": true,
+      "company": true,
+      "location": true,
+      "date": true,
+      "tags": true,
+      "actions": 4
+    },
+    "labelsVisible": 5,
+    "labelClearance": -192,
+    "labelsOverlapCard": false,
+    "labelsOverlapControl": false,
+    "labelsOverlapHeader": false,
+    "pageOverflowX": 0,
+    "pageSizeValue": "20"
+  },
+  {
+    "width": 1280,
+    "viewport": 1280,
+    "section": {
+      "x": 412,
+      "y": 317,
+      "w": 704,
+      "h": 6085,
+      "right": 1116,
+      "bottom": 6401
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 429,
+      "w": 386,
+      "h": 293,
+      "right": 803,
+      "bottom": 723
+    },
+    "keyword": {
+      "x": 417,
+      "y": 429,
+      "w": 386,
+      "h": 42,
+      "right": 803,
+      "bottom": 471
+    },
+    "sidebar": {
+      "x": 20,
+      "y": 117,
+      "w": 360,
+      "h": 1262,
+      "right": 380,
+      "bottom": 1379
+    },
+    "header": {
+      "x": 404,
+      "y": 317,
+      "w": 412,
+      "h": 530,
+      "right": 816,
+      "bottom": 847
+    },
+    "cardCount": 20,
+    "scoredCount": 10,
+    "unscoredCount": 10,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstCard": {
+      "x": 412,
+      "y": 871,
+      "w": 343,
+      "h": 564,
+      "right": 755,
+      "bottom": 1434
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 890,
+      "w": 301,
+      "h": 526,
+      "right": 734,
+      "bottom": 1415
+    },
+    "cardFields": {
+      "kind": "match-card",
+      "title": true,
+      "company": true,
+      "meta": true,
+      "source": true,
+      "date": true,
+      "tags": true,
+      "why": true,
+      "prepareOpen": false,
+      "scorebar": true,
+      "rank": true,
+      "actions": 4
+    },
+    "scoredFields": {
+      "scorebarHorizontal": true,
+      "scorebarAboveBody": true,
+      "prepareOpen": false,
+      "why": true,
+      "title": true,
+      "company": true,
+      "location": true,
+      "date": true,
+      "tags": true,
+      "actions": 4
+    },
+    "labelsVisible": 5,
+    "labelClearance": -198,
+    "labelsOverlapCard": false,
+    "labelsOverlapControl": false,
+    "labelsOverlapHeader": false,
+    "pageOverflowX": 0,
+    "pageSizeValue": "20"
+  },
+  {
+    "width": 1000,
+    "viewport": 1000,
+    "section": {
+      "x": 412,
+      "y": 329,
+      "w": 424,
+      "h": 9819,
+      "right": 836,
+      "bottom": 10149
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 469,
+      "w": 266,
+      "h": 293,
+      "right": 683,
+      "bottom": 762
+    },
+    "keyword": {
+      "x": 417,
+      "y": 469,
+      "w": 266,
+      "h": 42,
+      "right": 683,
+      "bottom": 511
+    },
+    "sidebar": {
+      "x": 20,
+      "y": 117,
+      "w": 360,
+      "h": 1262,
+      "right": 380,
+      "bottom": 1379
+    },
+    "header": {
+      "x": 404,
+      "y": 329,
+      "w": 292,
+      "h": 588,
+      "right": 696,
+      "bottom": 917
+    },
+    "cardCount": 20,
+    "scoredCount": 10,
+    "unscoredCount": 10,
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "firstCard": {
+      "x": 412,
+      "y": 941,
+      "w": 424,
+      "h": 492,
+      "right": 836,
+      "bottom": 1434
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 960,
+      "w": 382,
+      "h": 454,
+      "right": 815,
+      "bottom": 1415
+    },
+    "cardFields": {
+      "kind": "match-card",
+      "title": true,
+      "company": true,
+      "meta": true,
+      "source": true,
+      "date": true,
+      "tags": true,
+      "why": true,
+      "prepareOpen": false,
+      "scorebar": true,
+      "rank": true,
+      "actions": 4
+    },
+    "scoredFields": {
+      "scorebarHorizontal": true,
+      "scorebarAboveBody": true,
+      "prepareOpen": false,
+      "why": true,
+      "title": true,
+      "company": true,
+      "location": true,
+      "date": true,
+      "tags": true,
+      "actions": 4
+    },
+    "labelsVisible": 5,
+    "labelClearance": -136,
+    "labelsOverlapCard": false,
+    "labelsOverlapControl": true,
+    "labelsOverlapHeader": false,
+    "pageOverflowX": 0,
+    "pageSizeValue": "20"
+  },
+  {
+    "width": 768,
+    "viewport": 768,
+    "section": {
+      "x": 20,
+      "y": 1460,
+      "w": 728,
+      "h": 6760,
+      "right": 748,
+      "bottom": 8221
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 1562,
+      "w": 728,
+      "h": 182,
+      "right": 748,
+      "bottom": 1744
+    },
+    "keyword": {
+      "x": 20,
+      "y": 1562,
+      "w": 728,
+      "h": 42,
+      "right": 748,
+      "bottom": 1604
+    },
+    "sidebar": {
+      "x": 20,
+      "y": 89,
+      "w": 728,
+      "h": 1140,
+      "right": 748,
+      "bottom": 1229
+    },
+    "header": {
+      "x": 20,
+      "y": 1460,
+      "w": 728,
+      "h": 366,
+      "right": 748,
+      "bottom": 1826
+    },
+    "cardCount": 20,
+    "scoredCount": 10,
+    "unscoredCount": 10,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "firstCard": {
+      "x": 20,
+      "y": 1902,
+      "w": 355,
+      "h": 639,
+      "right": 375,
+      "bottom": 2541
+    },
+    "firstCardBody": {
+      "x": 41,
+      "y": 1921,
+      "w": 313,
+      "h": 601,
+      "right": 354,
+      "bottom": 2522
+    },
+    "cardFields": {
+      "kind": "match-card",
+      "title": true,
+      "company": true,
+      "meta": true,
+      "source": true,
+      "date": true,
+      "tags": true,
+      "why": true,
+      "prepareOpen": false,
+      "scorebar": true,
+      "rank": true,
+      "actions": 4
+    },
+    "scoredFields": {
+      "scorebarHorizontal": true,
+      "scorebarAboveBody": true,
+      "prepareOpen": false,
+      "why": true,
+      "title": true,
+      "company": true,
+      "location": true,
+      "date": true,
+      "tags": true,
+      "actions": 4
+    },
+    "labelsVisible": 0,
+    "labelClearance": null,
+    "labelsOverlapCard": false,
+    "labelsOverlapControl": false,
+    "labelsOverlapHeader": false,
+    "pageOverflowX": 0,
+    "pageSizeValue": "20"
+  },
+  {
+    "width": 390,
+    "viewport": 390,
+    "section": {
+      "x": 20,
+      "y": 1659,
+      "w": 350,
+      "h": 12381,
+      "right": 370,
+      "bottom": 14039
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 1766,
+      "w": 350,
+      "h": 305,
+      "right": 370,
+      "bottom": 2071
+    },
+    "keyword": {
+      "x": 20,
+      "y": 1766,
+      "w": 350,
+      "h": 42,
+      "right": 370,
+      "bottom": 1808
+    },
+    "sidebar": {
+      "x": 20,
+      "y": 89,
+      "w": 350,
+      "h": 1276,
+      "right": 370,
+      "bottom": 1365
+    },
+    "header": {
+      "x": 20,
+      "y": 1659,
+      "w": 350,
+      "h": 548,
+      "right": 370,
+      "bottom": 2207
+    },
+    "cardCount": 20,
+    "scoredCount": 10,
+    "unscoredCount": 10,
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "firstCard": {
+      "x": 20,
+      "y": 2283,
+      "w": 350,
+      "h": 620,
+      "right": 370,
+      "bottom": 2903
+    },
+    "firstCardBody": {
+      "x": 35,
+      "y": 2298,
+      "w": 320,
+      "h": 590,
+      "right": 355,
+      "bottom": 2888
+    },
+    "cardFields": {
+      "kind": "match-card",
+      "title": true,
+      "company": true,
+      "meta": true,
+      "source": true,
+      "date": true,
+      "tags": true,
+      "why": true,
+      "prepareOpen": false,
+      "scorebar": true,
+      "rank": true,
+      "actions": 4
+    },
+    "scoredFields": {
+      "scorebarHorizontal": true,
+      "scorebarAboveBody": true,
+      "prepareOpen": false,
+      "why": true,
+      "title": true,
+      "company": true,
+      "location": true,
+      "date": true,
+      "tags": true,
+      "actions": 4
+    },
+    "labelsVisible": 0,
+    "labelClearance": null,
+    "labelsOverlapCard": false,
+    "labelsOverlapControl": false,
+    "labelsOverlapHeader": false,
+    "pageOverflowX": 0,
+    "pageSizeValue": "20"
+  }
+]
