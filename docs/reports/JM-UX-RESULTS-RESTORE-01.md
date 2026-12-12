@@ -1,0 +1,113 @@
+# JM-UX-RESULTS-RESTORE-01 — Results-Toolbar, Karten-Details, Radar-Clearance
+
+**Status:** IMPLEMENTIERT — Tests grün, Messungen belegt; **Independent Review nicht durchgeführt** (Guard blockiert, siehe §6)
+**Projekt:** mays-jobsearch
+**Branch:** `feature/jm-ux-results-restore-01` (Basis `772f5c77`, main, v2.12.3)
+**Version:** `2.12.3` — unverändert
+**Release-Klassifikation:** PATCH
+**Grenzen:** kein Main-Merge, kein Deployment, kein Tag, keine Ledger-Anwendung, keine Infrastruktur- oder RIS-/AWS-Änderung.
+
+## 1. Ausgangsbefund (gemessen, nicht vermutet)
+
+Die JM-UX-30–40-Implementierung war auf `main` vorhanden (`Results.tsx` mit Toolbar, Keyword-Chips, Alpha-Filter, Score-Filter, Sortierung, Ansichtswchsel, Pagination; `MatchCard`/`RemainingCard`). Drei konkrete Abweichungen wurden reproduziert und gemessen:
+
+| # | Abweichung | Beleg |
+|---|---|---|
+| 1 | Ergebnis-Toolbar und Stichwortsuche waren schmaler als der Ergebnisbereich | Toolbar 506 px bei 824 px Bereich (1440), 386/704 (1280), 266/424 (1000) |
+| 2 | Radar-Label-Schiene passte nicht in die reservierte Gutter und überlappte Karten | Label-Breite 340 px, Gutter 144 px |
+| 3 | Bewerbungsvorbereitung war standardmäßig eingeklappt | `<details>` ohne `open`, an allen sechs Breiten `open=false` |
+
+Ursache 1 war eine **doppelte Reservierung**: `.results-header` erhielt zusätzlich `margin-right: 140/300/320 px` (JM-UX-58), obwohl `.results-workspace` bereits `padding-right: 144px` reserviert.
+
+## 2. Änderungen
+
+| Datei | Änderung |
+|---|---|
+| `src/styles.css` | JM-UX-58-Header-Margins (140/300/320 px) entfernt; Begründung als Kommentar hinterlegt |
+| `src/styles.css` | `.match-radar__labels` → `clamp(88px, 7vw, 116px)`; Schiene passt in die 144-px-Gutter |
+| `src/styles.css` | 901–1100 px: `.match-radar__labels { display: none }` gemäß JM-UX-40; Marker behalten `aria-label`/`title` |
+| `src/components/MatchCard.tsx` | `<details className="prepare prepare--compact" open>` — Vorbereitung offen, weiterhin einklappbar |
+| `src/SearchLayout.test.tsx` | JM-UX-40-Assertion auf die wiederhergestellte Vertragsform gezogen (Breite + Unterdrückung) |
+
+Neu (Test-Tooling, kein Produktcode): `tests/e2e/results-harness.{html,tsx}` (isoliertes `Results`-Harness mit synthetischen Daten, kein API-Zugriff), `tests/e2e/jm-ux-results-restore-01-measure.mjs`, `tests/e2e/jm-ux-radar-labels-check.mjs`, `tests/e2e/results-diag.mjs`.
+
+Die linke Suchmaske (`App.tsx`, `SearchForm`) wurde **nicht** angefasst.
+
+## 3. Messung — vorher/nachher
+
+Synthetische Daten: 50 Stellen, 10 bewertet, 40 found-only, deutsch, 1440-px-Basis.
+
+| Viewport | Ergebnisbereich | Toolbar vorher | Toolbar nachher |
+|---:|---:|---:|---:|
+| 1920 | 824 | 814 | 814 |
+| 1440 | 824 | **506** | **814** |
+| 1280 | 704 | **386** | **694** |
+| 1000 | 424 | **266** | **414** |
+| 768 | 728 | 728 | 728 |
+| 390 | 350 | 350 | 350 |
+
+Horizontaler Overflow: **0** an allen sechs Breiten.
+
+### Raster und Liste
+
+| Viewport | Karten je Zeile (Raster) | Kartenbreite | Listenzeile |
+|---:|---|---:|---:|
+| 1920 / 1440 | 2 | 403 | 824 |
+| 1280 | 2 | 343 | 704 |
+| 1000 | 1 | 424 | 424 |
+| 768 | 2 | 355 | 728 |
+| 390 | 1 | 350 | 350 |
+
+Kartenhöhen unterscheiden sich (398–582 px bei 1920) — keine künstliche Angleichung.
+
+### Radar-Labels (Hover, echtes Layout)
+
+| Viewport | Labels sichtbar | Abstand zu Karten | Überlappung Karte / Control / Header |
+|---:|---:|---:|---|
+| 1920 | 5 | 253 px | nein / nein / nein |
+| 1440 | 5 | 28 px | nein / nein / nein |
+| 1280 | 5 | 19 px | nein / nein / nein |
+| 1100 | 0 (unterdrückt) | — | — |
+| 1000 | 0 (unterdrückt) | — | — |
+| 768 / 390 | 0 (Inline-Radar) | — | — |
+
+Erste Fassung mit 144 px Breite war 15–19 px zu breit und überlappte Karten, Controls und Header; in Korrekturrunde 1 auf 120 px und in Runde 2 auf `clamp(88px, 7vw, 116px)` reduziert.
+
+### Vorbereitung
+
+`<details>` ist an 1920/1440/1280/1000/768/390 `open=true` (vorher überall `false`), Inhalt 288 Zeichen, weiterhin manuell einklappbar.
+
+## 4. Funktionale Acceptance
+
+| Prüfung | Ergebnis |
+|---|---|
+| Seitengrößen | 10 / 20 / 50 / 100 / 250 / Alle vorhanden |
+| Standard | 20 |
+| Erste Seite | 20 Karten (10 bewertet, 10 unbewertet) |
+| Stichwortfilter | 25 von 50, Anzeige weiterhin auf 20 begrenzt → Sortierung/Filter vor Pagination |
+| Seitengröße 10 / 50 / Alle | 10 / 25 / 25 Karten |
+| Raster-/Listenwechsel | Liste = volle Zeilenbreite 824 px, Klasse ohne `--grid` |
+| Alphabetischer Filter A–C | 5 Karten |
+| Netzwerk durch UI-Filter | **0 zusätzliche** `/api`-Requests (insgesamt 1 beim Laden, URL nicht erfasst: UNVERIFIED) |
+| Score-Filter / Sortierung | 3 Buttons / 1 Select vorhanden |
+
+## 5. Tests und Build
+
+- `npx vitest run src/SearchLayout.test.tsx src/components/Results.test.tsx src/components/MatchCard.test.tsx` → **50/50 PASS**
+- `npm run build` (`tsc -b && vite build`) → **OK** (nur die bestehende Chunk-Size-Warnung)
+- Keine Änderung an `package.json`, `vercel.json`, `vite.config.ts`, `api/**`
+
+## 6. Independent Review
+
+**NICHT DURCHGEFÜHRT.** Zwei Versuche, `reviewer-01` zu starten, endeten mit `[MAYS-GUARD] GUARD_CONCURRENCY: maxConcurrent 2 reached`; `git-agent` verweigerte den Scope, `explorer` lieferte keinen Antworttext. Der Lauf wurde als Einzel-Schreiber fortgesetzt. Es liegt **keine unabhängige Bewertung** vor; die Aussagen dieses Reports stammen ausschließlich vom ausführenden Commander.
+
+## 7. Offene Punkte
+
+1. **Independent Review** durch `reviewer-01`/`reviewer-02` nachziehen, sobald der Guard freie Slots hat.
+2. **App-Ebene statt Harness:** die Messungen liefen im isolierten `Results`-Harness. Ein Sichtcheck in der laufenden App (Hover über Radar-Marker bei 1440/1280, gefülltes Suchformular) steht aus.
+3. **Der eine `/api`-Request beim Laden** ist nicht identifiziert; er entsteht nicht durch UI-Filter.
+4. **Label-Lesbarkeit** bei 88–116 px ist stark gekürzt; vollständiger Titel über `title` und `aria-label`.
+
+## 8. Nicht geändert
+
+Version `2.12.3`, kein Tag, kein Main-Merge, kein Deployment, keine Ledger-Anwendung, keine Trust-Anchor-Änderung, keine SEO-/MOCEF-/RIS-/AWS-Änderung, keine Tool-Berechtigungen, keine neuen Agenten oder Modelle.

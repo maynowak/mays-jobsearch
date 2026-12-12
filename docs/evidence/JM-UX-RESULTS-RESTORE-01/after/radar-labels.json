@@ -1,0 +1,219 @@
+[
+  {
+    "width": 1920,
+    "radarBox": {
+      "x": 1870,
+      "y": 240,
+      "w": 34,
+      "h": 520
+    },
+    "labelCount": 5,
+    "labelsBox": {
+      "x": 1749,
+      "y": 230,
+      "w": 116,
+      "h": 520,
+      "right": 1865,
+      "bottom": 750
+    },
+    "labelMinLeft": 1749,
+    "labelMaxRight": 1865,
+    "cardCount": 20,
+    "cardRightMax": 1496,
+    "header": {
+      "x": 664,
+      "y": 96,
+      "w": 840,
+      "h": 369,
+      "right": 1504,
+      "bottom": 465
+    },
+    "clearance": 253,
+    "overlapsCard": false,
+    "overlapsControl": false,
+    "overlapsHeader": false,
+    "pageOverflowX": 0
+  },
+  {
+    "width": 1440,
+    "radarBox": {
+      "x": 1390,
+      "y": 240,
+      "w": 34,
+      "h": 520
+    },
+    "labelCount": 5,
+    "labelsBox": {
+      "x": 1284,
+      "y": 230,
+      "w": 101,
+      "h": 520,
+      "right": 1385,
+      "bottom": 750
+    },
+    "labelMinLeft": 1284,
+    "labelMaxRight": 1385,
+    "cardCount": 20,
+    "cardRightMax": 1256,
+    "header": {
+      "x": 424,
+      "y": 96,
+      "w": 840,
+      "h": 369,
+      "right": 1264,
+      "bottom": 465
+    },
+    "clearance": 28,
+    "overlapsCard": false,
+    "overlapsControl": false,
+    "overlapsHeader": false,
+    "pageOverflowX": 0
+  },
+  {
+    "width": 1280,
+    "radarBox": {
+      "x": 1230,
+      "y": 240,
+      "w": 34,
+      "h": 520
+    },
+    "labelCount": 5,
+    "labelsBox": {
+      "x": 1135,
+      "y": 230,
+      "w": 90,
+      "h": 520,
+      "right": 1225,
+      "bottom": 750
+    },
+    "labelMinLeft": 1135,
+    "labelMaxRight": 1225,
+    "cardCount": 20,
+    "cardRightMax": 1116,
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 720,
+      "h": 369,
+      "right": 1124,
+      "bottom": 465
+    },
+    "clearance": 19,
+    "overlapsCard": false,
+    "overlapsControl": false,
+    "overlapsHeader": false,
+    "pageOverflowX": 0
+  },
+  {
+    "width": 1100,
+    "radarBox": {
+      "x": 1050,
+      "y": 240,
+      "w": 34,
+      "h": 520
+    },
+    "labelCount": 0,
+    "labelsBox": null,
+    "labelMinLeft": null,
+    "labelMaxRight": null,
+    "cardCount": 20,
+    "cardRightMax": 936,
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 540,
+      "h": 369,
+      "right": 944,
+      "bottom": 465
+    },
+    "clearance": null,
+    "overlapsCard": false,
+    "overlapsControl": false,
+    "overlapsHeader": false,
+    "pageOverflowX": 0
+  },
+  {
+    "width": 1000,
+    "radarBox": {
+      "x": 950,
+      "y": 240,
+      "w": 34,
+      "h": 520
+    },
+    "labelCount": 0,
+    "labelsBox": null,
+    "labelMinLeft": null,
+    "labelMaxRight": null,
+    "cardCount": 20,
+    "cardRightMax": 836,
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 440,
+      "h": 530,
+      "right": 844,
+      "bottom": 626
+    },
+    "clearance": null,
+    "overlapsCard": false,
+    "overlapsControl": false,
+    "overlapsHeader": false,
+    "pageOverflowX": 0
+  },
+  {
+    "width": 768,
+    "radarBox": {
+      "x": 20,
+      "y": 866,
+      "w": 728,
+      "h": 44
+    },
+    "labelCount": 0,
+    "labelsBox": null,
+    "labelMinLeft": null,
+    "labelMaxRight": null,
+    "cardCount": 20,
+    "cardRightMax": 748,
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 366,
+      "right": 748,
+      "bottom": 842
+    },
+    "clearance": null,
+    "overlapsCard": false,
+    "overlapsControl": false,
+    "overlapsHeader": false,
+    "pageOverflowX": 0
+  },
+  {
+    "width": 390,
+    "radarBox": {
+      "x": 20,
+      "y": 1048,
+      "w": 350,
+      "h": 44
+    },
+    "labelCount": 0,
+    "labelsBox": null,
+    "labelMinLeft": null,
+    "labelMaxRight": null,
+    "cardCount": 20,
+    "cardRightMax": 370,
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 548,
+      "right": 370,
+      "bottom": 1024
+    },
+    "clearance": null,
+    "overlapsCard": false,
+    "overlapsControl": false,
+    "overlapsHeader": false,
+    "pageOverflowX": 0
+  }
+]

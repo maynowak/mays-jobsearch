@@ -1,0 +1,34 @@
+# JM-UX-RESULTS-RESTORE-01 — before metrics
+
+| width | scenario | section | toolbar | keyword | card | body | cards/row | gutter | overflowX | radarOverlap |
+|---:|---|---:|---:|---:|---:|---:|---|---:|---:|---|
+| 1920 | grid-mixed | 824 | 814 | 814 | 403 | 361 | 2/2/2/2 | - | 0 | false |
+| 1920 | grid-found-only | 824 | 814 | 814 | 403 | - | 2/2/2/2 | - | 0 | false |
+| 1920 | list-mixed | 824 | 814 | 814 | 824 | 782 | 1/1/1/1 | - | 0 | false |
+| 1920 | grid-scored-only | 824 | 814 | 814 | 403 | 361 | 2/2/2/2 | - | 0 | false |
+| 1920 | grid-empty | 824 | - | - | - | - |  | - | 0 | false |
+| 1440 | grid-mixed | 824 | 506 | 506 | 403 | 361 | 2/2/2/2 | - | 0 | false |
+| 1440 | grid-found-only | 824 | 506 | 506 | 403 | - | 2/2/2/2 | - | 0 | false |
+| 1440 | list-mixed | 824 | 506 | 506 | 824 | 782 | 1/1/1/1 | - | 0 | false |
+| 1440 | grid-scored-only | 824 | 506 | 506 | 403 | 361 | 2/2/2/2 | - | 0 | false |
+| 1440 | grid-empty | 824 | - | - | - | - |  | - | 0 | false |
+| 1280 | grid-mixed | 704 | 386 | 386 | 343 | 301 | 2/2/2/2 | - | 0 | false |
+| 1280 | grid-found-only | 704 | 386 | 386 | 343 | - | 2/2/2/2 | - | 0 | false |
+| 1280 | list-mixed | 704 | 386 | 386 | 704 | 662 | 1/1/1/1 | - | 0 | false |
+| 1280 | grid-scored-only | 704 | 386 | 386 | 343 | 301 | 2/2/2/2 | - | 0 | false |
+| 1280 | grid-empty | 704 | - | - | - | - |  | - | 0 | false |
+| 1000 | grid-mixed | 424 | 266 | 266 | 424 | 382 | 1/1/1/1 | - | 0 | false |
+| 1000 | grid-found-only | 424 | 266 | 266 | 424 | - | 1/1/1/1 | - | 0 | false |
+| 1000 | list-mixed | 424 | 266 | 266 | 424 | 382 | 1/1/1/1 | - | 0 | false |
+| 1000 | grid-scored-only | 424 | 266 | 266 | 424 | 382 | 1/1/1/1 | - | 0 | false |
+| 1000 | grid-empty | 424 | - | - | - | - |  | - | 0 | false |
+| 768 | grid-mixed | 728 | 728 | 728 | 355 | 313 | 2/2/2/2 | - | 0 | false |
+| 768 | grid-found-only | 728 | 728 | 728 | 355 | - | 2/2/2/2 | - | 0 | false |
+| 768 | list-mixed | 728 | 728 | 728 | 728 | 686 | 1/1/1/1 | - | 0 | false |
+| 768 | grid-scored-only | 728 | 728 | 728 | 355 | 313 | 2/2/2/2 | - | 0 | false |
+| 768 | grid-empty | 728 | - | - | - | - |  | - | 0 | false |
+| 390 | grid-mixed | 350 | 350 | 350 | 350 | 320 | 1/1/1/1 | - | 0 | false |
+| 390 | grid-found-only | 350 | 350 | 350 | 350 | - | 1/1/1/1 | - | 0 | false |
+| 390 | list-mixed | 350 | 350 | 350 | 350 | 320 | 1/1/1/1 | - | 0 | false |
+| 390 | grid-scored-only | 350 | 350 | 350 | 350 | 320 | 1/1/1/1 | - | 0 | false |
+| 390 | grid-empty | 350 | - | - | - | - |  | - | 0 | false |

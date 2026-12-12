@@ -182,7 +182,10 @@ describe("SEARCH-WORLD-01: Search-World trägt Search-Bereich, kein Streifen am 
     const css = await readFile(resolve(process.cwd(), "src/styles.css"), "utf8");
     expect(css).toMatch(/\.results-workspace\s*\{[^}]*padding-right:\s*144px/);
     expect(css).toMatch(/\.match-radar__labels\s*\{[^}]*display:\s*block/);
-    expect(css).toMatch(/\.match-radar__labels\s*\{[^}]*width:\s*clamp\(190px, 24vw, 340px\)/);
+    // JM-UX-RESULTS-RESTORE-01: the label rail fits the reserved 144 px gutter.
+    expect(css).toMatch(/\.match-radar__labels\s*\{[^}]*width:\s*clamp\(88px, 7vw, 116px\)/);
+    // ...and is suppressed between 901 and 1100 px so it cannot cover cards.
+    expect(css).toMatch(/\.match-radar__labels\s*\{\s*display:\s*none/);
     expect(css).toMatch(/body:has\(\.results\) \.back-to-top\s*\{[^}]*display:\s*none/);
     expect(css).toMatch(/\.results-header\s*\{[^}]*position:\s*static/);
   });

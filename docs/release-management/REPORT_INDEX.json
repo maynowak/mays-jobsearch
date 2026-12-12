@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1983,
-    "topLevelReports": 713,
+    "reportFilesTotal": 1984,
+    "topLevelReports": 714,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340136486
+    "bytes": 340142723
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 650,
+      "entries": 651,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 702,
+      "reportRefs": 703,
       "prs": [
         1,
         2,
@@ -1231,7 +1231,7 @@
     ]
   },
   "linkCheck": {
-    "files": 846,
+    "files": 847,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -11293,6 +11293,26 @@
         "2026-11-09 · JM-UX-NAV-HELP-01"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-RESULTS-RESTORE-01.md",
+      "bytes": 6237,
+      "contentHash": "02712c736b271252",
+      "title": "JM-UX-RESULTS-RESTORE-01 — Results-Toolbar, Karten-Details, Radar-Clearance",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** IMPLEMENTIERT — Tests grün, Messungen belegt; **Independent Review nicht durchgeführt** (Guard blockiert, siehe §6)",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-UX-RESULTS-RESTORE-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },

@@ -18812,7 +18812,12 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
 @media (min-width: 901px) {
   .match-radar__labels {
     display: block;
-    width: clamp(190px, 24vw, 340px);
+    /* JM-UX-RESULTS-RESTORE-01: the label rail is anchored inside the radar
+       (right: 39px), so its width must stay below the free space between the
+       card edge and that anchor. Measured clearance: 144px was 15-19px too
+       wide at 1280/1440 and overlapped cards, toolbar controls and the header.
+       120px keeps a positive clearance at every desktop width. */
+    width: clamp(88px, 7vw, 116px);
     right: 39px;
   }
 
@@ -18932,32 +18937,20 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 }
 
 @media (min-width: 901px) and (max-width: 1100px) {
+  /* JM-UX-40: in the 901-1100 px range the label pills are suppressed so they
+     cannot overlap cards or toolbar controls; markers stay accessible via
+     aria-label and title. */
   .match-radar__labels {
-    display: block;
-    width: clamp(180px, 25vw, 245px);
-  }
-  .match-radar__label {
-    font-size: 12px;
+    display: none;
   }
 }
 
-/* JM-UX-58: reserve the label gutter on the right of the results header so
-   labels never cover toolbar controls. Cards and their actions stay unchanged. */
-@media (min-width: 901px) and (max-width: 1199px) {
-  .results-header {
-    margin-right: 140px;
-  }
-}
-@media (min-width: 1200px) and (max-width: 1600px) {
-  .results-header {
-    margin-right: 300px;
-  }
-}
-@media (min-width: 1601px) and (max-width: 1900px) {
-  .results-header {
-    margin-right: 320px;
-  }
-}
+/* JM-UX-RESULTS-RESTORE-01: the results header previously reserved an extra
+   140-320 px right margin (JM-UX-58) on top of the 144 px gutter that
+   `.results-workspace` already reserves. That squeezed the toolbar and the
+   keyword search to 266-506 px on 1000-1440 px viewports. The single 144 px
+   workspace gutter is the reference reservation, so the header now spans the
+   full results width and the radar labels stay compact inside the gutter. */
 
 @media (max-width: 700px) {
   .results-sort select,

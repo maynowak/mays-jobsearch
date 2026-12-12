@@ -11739,3 +11739,11 @@ Ergebnis:
 - Typ: Selbsttest der Governance-Gates; kein Produktcode.
 - Zweck: prüfen, ob ein Report, der ausschließlich im Log referenziert wird, beide Gates besteht.
 - Log: docs/reports/GATE-SELFTEST-01-LOG-ONLY-REGISTRATION.md
+
+2026-12-12 · JM-UX-RESULTS-RESTORE-01 — TOOLBAR-VOLLBREITE, KARTEN-DETAILS, RADAR-CLEARANCE
+- Typ: UI-Wiederherstellung; Branch `feature/jm-ux-results-restore-01`; Produktcode `src/styles.css`, `src/components/MatchCard.tsx`; keine Versionsänderung.
+- **Befund:** Der Ergebnis-Header reservierte zusätzlich zu den 144 px der `.results-workspace`-Gutter weitere 140–320 px (JM-UX-58). Dadurch war die Toolbar samt Stichwortsuche bei 1440/1280/1000 nur 506/386/266 px breit. Die Radar-Label-Schiene war 340 px breit und überlappte Karten; die Bewerbungsvorbereitung war standardmäßig eingeklappt.
+- **Behoben:** Header-Margins entfernt, Label-Schiene auf `clamp(88px, 7vw, 116px)` begrenzt und zwischen 901–1100 px unterdrückt (JM-UX-40), `<details>` der Vorbereitung mit `open` geöffnet. Die linke Suchmaske blieb unverändert.
+- **Verifikation:** Toolbar 814/694/414 px bei 1440/1280/1000 (zuvor 506/386/266); Radar-Labels ohne Überlappung, 253/28/19 px Abstand; Overflow 0; 50/50 Tests grün; `npm run build` OK; Seitengrößen 10–250/Alle, Standard 20, 0 zusätzliche Netzwerk-Anfragen durch UI-Filter.
+- **Offen:** Independent Review nicht durchgeführt (`GUARD_CONCURRENCY: maxConcurrent 2`); App-Ebene nur im isolierten Harness gemessen.
+- Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md

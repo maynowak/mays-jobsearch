@@ -1,0 +1,3362 @@
+[
+  {
+    "width": 1920,
+    "scenario": "grid-mixed",
+    "viewport": {
+      "w": 1920,
+      "h": 1100
+    },
+    "container": {
+      "x": 260,
+      "y": 0,
+      "w": 1400,
+      "h": 5980,
+      "right": 1660
+    },
+    "section": {
+      "x": 672,
+      "y": 96,
+      "w": 824,
+      "h": 5824,
+      "right": 1496
+    },
+    "header": {
+      "x": 664,
+      "y": 96,
+      "w": 840,
+      "h": 369,
+      "right": 1504
+    },
+    "toolbar": {
+      "x": 677,
+      "y": 209,
+      "w": 814,
+      "h": 182,
+      "right": 1491
+    },
+    "keywordInput": {
+      "x": 677,
+      "y": 209,
+      "w": 814,
+      "h": 42,
+      "right": 1491
+    },
+    "list": {
+      "x": 672,
+      "y": 489,
+      "w": 824,
+      "h": 5354,
+      "right": 1496
+    },
+    "pagination": {
+      "x": 677,
+      "y": 403,
+      "w": 814,
+      "h": 51,
+      "right": 1491
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 672,
+      "y": 489,
+      "w": 403,
+      "h": 582,
+      "right": 1075
+    },
+    "firstCardBody": {
+      "x": 693,
+      "y": 508,
+      "w": 361,
+      "h": 544,
+      "right": 1054
+    },
+    "scorebar": {
+      "x": 693,
+      "y": 508,
+      "w": 361,
+      "h": 34,
+      "right": 1054
+    },
+    "rank": {
+      "x": 693,
+      "y": 514,
+      "w": 19,
+      "h": 23,
+      "right": 712
+    },
+    "score": {
+      "x": 720,
+      "y": 508,
+      "w": 48,
+      "h": 34,
+      "right": 768
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 582
+    },
+    "radar": {
+      "x": 1870,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1904
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1920,
+    "scenario": "grid-found-only",
+    "viewport": {
+      "w": 1920,
+      "h": 1100
+    },
+    "container": {
+      "x": 260,
+      "y": 0,
+      "w": 1400,
+      "h": 4963,
+      "right": 1660
+    },
+    "section": {
+      "x": 672,
+      "y": 96,
+      "w": 824,
+      "h": 4807,
+      "right": 1496
+    },
+    "header": {
+      "x": 664,
+      "y": 96,
+      "w": 840,
+      "h": 292,
+      "right": 1504
+    },
+    "toolbar": {
+      "x": 677,
+      "y": 180,
+      "w": 814,
+      "h": 134,
+      "right": 1491
+    },
+    "keywordInput": {
+      "x": 677,
+      "y": 180,
+      "w": 814,
+      "h": 42,
+      "right": 1491
+    },
+    "list": {
+      "x": 672,
+      "y": 412,
+      "w": 824,
+      "h": 4414,
+      "right": 1496
+    },
+    "pagination": {
+      "x": 677,
+      "y": 326,
+      "w": 814,
+      "h": 51,
+      "right": 1491
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 672,
+      "y": 412,
+      "w": 403,
+      "h": 475,
+      "right": 1075
+    },
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 475
+    },
+    "radar": {
+      "x": 1870,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1904
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1920,
+    "scenario": "list-mixed",
+    "viewport": {
+      "w": 1920,
+      "h": 1100
+    },
+    "container": {
+      "x": 260,
+      "y": 0,
+      "w": 1400,
+      "h": 8892,
+      "right": 1660
+    },
+    "section": {
+      "x": 672,
+      "y": 96,
+      "w": 824,
+      "h": 8736,
+      "right": 1496
+    },
+    "header": {
+      "x": 664,
+      "y": 96,
+      "w": 840,
+      "h": 369,
+      "right": 1504
+    },
+    "toolbar": {
+      "x": 677,
+      "y": 209,
+      "w": 814,
+      "h": 182,
+      "right": 1491
+    },
+    "keywordInput": {
+      "x": 677,
+      "y": 209,
+      "w": 814,
+      "h": 42,
+      "right": 1491
+    },
+    "list": {
+      "x": 672,
+      "y": 489,
+      "w": 824,
+      "h": 8266,
+      "right": 1496
+    },
+    "pagination": {
+      "x": 677,
+      "y": 403,
+      "w": 814,
+      "h": 51,
+      "right": 1491
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 672,
+      "y": 489,
+      "w": 824,
+      "h": 430,
+      "right": 1496
+    },
+    "firstCardBody": {
+      "x": 693,
+      "y": 508,
+      "w": 782,
+      "h": 392,
+      "right": 1475
+    },
+    "scorebar": {
+      "x": 693,
+      "y": 508,
+      "w": 782,
+      "h": 34,
+      "right": 1475
+    },
+    "rank": {
+      "x": 693,
+      "y": 514,
+      "w": 19,
+      "h": 23,
+      "right": 712
+    },
+    "score": {
+      "x": 720,
+      "y": 508,
+      "w": 48,
+      "h": 34,
+      "right": 768
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 339,
+      "max": 430
+    },
+    "radar": {
+      "x": 1870,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1904
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list"
+  },
+  {
+    "width": 1920,
+    "scenario": "grid-scored-only",
+    "viewport": {
+      "w": 1920,
+      "h": 1100
+    },
+    "container": {
+      "x": 260,
+      "y": 0,
+      "w": 1400,
+      "h": 6036,
+      "right": 1660
+    },
+    "section": {
+      "x": 672,
+      "y": 96,
+      "w": 824,
+      "h": 5880,
+      "right": 1496
+    },
+    "header": {
+      "x": 664,
+      "y": 96,
+      "w": 840,
+      "h": 369,
+      "right": 1504
+    },
+    "toolbar": {
+      "x": 677,
+      "y": 209,
+      "w": 814,
+      "h": 182,
+      "right": 1491
+    },
+    "keywordInput": {
+      "x": 677,
+      "y": 209,
+      "w": 814,
+      "h": 42,
+      "right": 1491
+    },
+    "list": {
+      "x": 672,
+      "y": 489,
+      "w": 824,
+      "h": 5410,
+      "right": 1496
+    },
+    "pagination": {
+      "x": 677,
+      "y": 403,
+      "w": 814,
+      "h": 51,
+      "right": 1491
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 672,
+      "y": 489,
+      "w": 403,
+      "h": 582,
+      "right": 1075
+    },
+    "firstCardBody": {
+      "x": 693,
+      "y": 508,
+      "w": 361,
+      "h": 544,
+      "right": 1054
+    },
+    "scorebar": {
+      "x": 693,
+      "y": 508,
+      "w": 361,
+      "h": 34,
+      "right": 1054
+    },
+    "rank": {
+      "x": 693,
+      "y": 514,
+      "w": 19,
+      "h": 23,
+      "right": 712
+    },
+    "score": {
+      "x": 720,
+      "y": 508,
+      "w": 48,
+      "h": 34,
+      "right": 768
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 582
+    },
+    "radar": {
+      "x": 1870,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1904
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1920,
+    "scenario": "grid-empty",
+    "viewport": {
+      "w": 1920,
+      "h": 1100
+    },
+    "container": {
+      "x": 260,
+      "y": 0,
+      "w": 1400,
+      "h": 270,
+      "right": 1660
+    },
+    "section": {
+      "x": 672,
+      "y": 96,
+      "w": 824,
+      "h": 58,
+      "right": 1496
+    },
+    "header": {
+      "x": 664,
+      "y": 96,
+      "w": 840,
+      "h": 58,
+      "right": 1504
+    },
+    "toolbar": null,
+    "keywordInput": null,
+    "list": null,
+    "pagination": null,
+    "cardCount": 0,
+    "firstCard": null,
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [],
+    "cardHeights": {
+      "min": null,
+      "max": null
+    },
+    "radar": null,
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "",
+    "resultsCountText": null,
+    "viewMode": null
+  },
+  {
+    "width": 1440,
+    "scenario": "grid-mixed",
+    "viewport": {
+      "w": 1440,
+      "h": 1100
+    },
+    "container": {
+      "x": 20,
+      "y": 0,
+      "w": 1400,
+      "h": 5980,
+      "right": 1420
+    },
+    "section": {
+      "x": 432,
+      "y": 96,
+      "w": 824,
+      "h": 5824,
+      "right": 1256
+    },
+    "header": {
+      "x": 424,
+      "y": 96,
+      "w": 532,
+      "h": 369,
+      "right": 956
+    },
+    "toolbar": {
+      "x": 437,
+      "y": 209,
+      "w": 506,
+      "h": 182,
+      "right": 943
+    },
+    "keywordInput": {
+      "x": 437,
+      "y": 209,
+      "w": 506,
+      "h": 42,
+      "right": 943
+    },
+    "list": {
+      "x": 432,
+      "y": 489,
+      "w": 824,
+      "h": 5354,
+      "right": 1256
+    },
+    "pagination": {
+      "x": 437,
+      "y": 403,
+      "w": 506,
+      "h": 51,
+      "right": 943
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 432,
+      "y": 489,
+      "w": 403,
+      "h": 582,
+      "right": 835
+    },
+    "firstCardBody": {
+      "x": 453,
+      "y": 508,
+      "w": 361,
+      "h": 544,
+      "right": 814
+    },
+    "scorebar": {
+      "x": 453,
+      "y": 508,
+      "w": 361,
+      "h": 34,
+      "right": 814
+    },
+    "rank": {
+      "x": 453,
+      "y": 514,
+      "w": 19,
+      "h": 23,
+      "right": 472
+    },
+    "score": {
+      "x": 480,
+      "y": 508,
+      "w": 48,
+      "h": 34,
+      "right": 528
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 582
+    },
+    "radar": {
+      "x": 1390,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1424
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1440,
+    "scenario": "grid-found-only",
+    "viewport": {
+      "w": 1440,
+      "h": 1100
+    },
+    "container": {
+      "x": 20,
+      "y": 0,
+      "w": 1400,
+      "h": 5011,
+      "right": 1420
+    },
+    "section": {
+      "x": 432,
+      "y": 96,
+      "w": 824,
+      "h": 4855,
+      "right": 1256
+    },
+    "header": {
+      "x": 424,
+      "y": 96,
+      "w": 532,
+      "h": 340,
+      "right": 956
+    },
+    "toolbar": {
+      "x": 437,
+      "y": 180,
+      "w": 506,
+      "h": 182,
+      "right": 943
+    },
+    "keywordInput": {
+      "x": 437,
+      "y": 180,
+      "w": 506,
+      "h": 42,
+      "right": 943
+    },
+    "list": {
+      "x": 432,
+      "y": 460,
+      "w": 824,
+      "h": 4414,
+      "right": 1256
+    },
+    "pagination": {
+      "x": 437,
+      "y": 374,
+      "w": 506,
+      "h": 51,
+      "right": 943
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 432,
+      "y": 460,
+      "w": 403,
+      "h": 475,
+      "right": 835
+    },
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 475
+    },
+    "radar": {
+      "x": 1390,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1424
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1440,
+    "scenario": "list-mixed",
+    "viewport": {
+      "w": 1440,
+      "h": 1100
+    },
+    "container": {
+      "x": 20,
+      "y": 0,
+      "w": 1400,
+      "h": 8892,
+      "right": 1420
+    },
+    "section": {
+      "x": 432,
+      "y": 96,
+      "w": 824,
+      "h": 8736,
+      "right": 1256
+    },
+    "header": {
+      "x": 424,
+      "y": 96,
+      "w": 532,
+      "h": 369,
+      "right": 956
+    },
+    "toolbar": {
+      "x": 437,
+      "y": 209,
+      "w": 506,
+      "h": 182,
+      "right": 943
+    },
+    "keywordInput": {
+      "x": 437,
+      "y": 209,
+      "w": 506,
+      "h": 42,
+      "right": 943
+    },
+    "list": {
+      "x": 432,
+      "y": 489,
+      "w": 824,
+      "h": 8266,
+      "right": 1256
+    },
+    "pagination": {
+      "x": 437,
+      "y": 403,
+      "w": 506,
+      "h": 51,
+      "right": 943
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 432,
+      "y": 489,
+      "w": 824,
+      "h": 430,
+      "right": 1256
+    },
+    "firstCardBody": {
+      "x": 453,
+      "y": 508,
+      "w": 782,
+      "h": 392,
+      "right": 1235
+    },
+    "scorebar": {
+      "x": 453,
+      "y": 508,
+      "w": 782,
+      "h": 34,
+      "right": 1235
+    },
+    "rank": {
+      "x": 453,
+      "y": 514,
+      "w": 19,
+      "h": 23,
+      "right": 472
+    },
+    "score": {
+      "x": 480,
+      "y": 508,
+      "w": 48,
+      "h": 34,
+      "right": 528
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 339,
+      "max": 430
+    },
+    "radar": {
+      "x": 1390,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1424
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list"
+  },
+  {
+    "width": 1440,
+    "scenario": "grid-scored-only",
+    "viewport": {
+      "w": 1440,
+      "h": 1100
+    },
+    "container": {
+      "x": 20,
+      "y": 0,
+      "w": 1400,
+      "h": 6036,
+      "right": 1420
+    },
+    "section": {
+      "x": 432,
+      "y": 96,
+      "w": 824,
+      "h": 5880,
+      "right": 1256
+    },
+    "header": {
+      "x": 424,
+      "y": 96,
+      "w": 532,
+      "h": 369,
+      "right": 956
+    },
+    "toolbar": {
+      "x": 437,
+      "y": 209,
+      "w": 506,
+      "h": 182,
+      "right": 943
+    },
+    "keywordInput": {
+      "x": 437,
+      "y": 209,
+      "w": 506,
+      "h": 42,
+      "right": 943
+    },
+    "list": {
+      "x": 432,
+      "y": 489,
+      "w": 824,
+      "h": 5410,
+      "right": 1256
+    },
+    "pagination": {
+      "x": 437,
+      "y": 403,
+      "w": 506,
+      "h": 51,
+      "right": 943
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 432,
+      "y": 489,
+      "w": 403,
+      "h": 582,
+      "right": 835
+    },
+    "firstCardBody": {
+      "x": 453,
+      "y": 508,
+      "w": 361,
+      "h": 544,
+      "right": 814
+    },
+    "scorebar": {
+      "x": 453,
+      "y": 508,
+      "w": 361,
+      "h": 34,
+      "right": 814
+    },
+    "rank": {
+      "x": 453,
+      "y": 514,
+      "w": 19,
+      "h": 23,
+      "right": 472
+    },
+    "score": {
+      "x": 480,
+      "y": 508,
+      "w": 48,
+      "h": 34,
+      "right": 528
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 582
+    },
+    "radar": {
+      "x": 1390,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1424
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1440,
+    "scenario": "grid-empty",
+    "viewport": {
+      "w": 1440,
+      "h": 1100
+    },
+    "container": {
+      "x": 20,
+      "y": 0,
+      "w": 1400,
+      "h": 270,
+      "right": 1420
+    },
+    "section": {
+      "x": 432,
+      "y": 96,
+      "w": 824,
+      "h": 58,
+      "right": 1256
+    },
+    "header": {
+      "x": 424,
+      "y": 96,
+      "w": 532,
+      "h": 58,
+      "right": 956
+    },
+    "toolbar": null,
+    "keywordInput": null,
+    "list": null,
+    "pagination": null,
+    "cardCount": 0,
+    "firstCard": null,
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [],
+    "cardHeights": {
+      "min": null,
+      "max": null
+    },
+    "radar": null,
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "",
+    "resultsCountText": null,
+    "viewMode": null
+  },
+  {
+    "width": 1280,
+    "scenario": "grid-mixed",
+    "viewport": {
+      "w": 1280,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 6697,
+      "right": 1280
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 704,
+      "h": 6541,
+      "right": 1116
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 412,
+      "h": 530,
+      "right": 816
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 209,
+      "w": 386,
+      "h": 293,
+      "right": 803
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 209,
+      "w": 386,
+      "h": 42,
+      "right": 803
+    },
+    "list": {
+      "x": 412,
+      "y": 650,
+      "w": 704,
+      "h": 5910,
+      "right": 1116
+    },
+    "pagination": {
+      "x": 417,
+      "y": 514,
+      "w": 386,
+      "h": 101,
+      "right": 803
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 650,
+      "w": 343,
+      "h": 632,
+      "right": 755
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 669,
+      "w": 301,
+      "h": 594,
+      "right": 734
+    },
+    "scorebar": {
+      "x": 433,
+      "y": 669,
+      "w": 301,
+      "h": 34,
+      "right": 734
+    },
+    "rank": {
+      "x": 433,
+      "y": 675,
+      "w": 19,
+      "h": 23,
+      "right": 452
+    },
+    "score": {
+      "x": 460,
+      "y": 669,
+      "w": 48,
+      "h": 34,
+      "right": 508
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 632
+    },
+    "radar": {
+      "x": 1230,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1264
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1280,
+    "scenario": "grid-found-only",
+    "viewport": {
+      "w": 1280,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 5404,
+      "right": 1280
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 704,
+      "h": 5248,
+      "right": 1116
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 412,
+      "h": 453,
+      "right": 816
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 180,
+      "w": 386,
+      "h": 245,
+      "right": 803
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 180,
+      "w": 386,
+      "h": 42,
+      "right": 803
+    },
+    "list": {
+      "x": 412,
+      "y": 573,
+      "w": 704,
+      "h": 4693,
+      "right": 1116
+    },
+    "pagination": {
+      "x": 417,
+      "y": 437,
+      "w": 386,
+      "h": 101,
+      "right": 803
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 573,
+      "w": 343,
+      "h": 520,
+      "right": 755
+    },
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 558
+    },
+    "radar": {
+      "x": 1230,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1264
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1280,
+    "scenario": "list-mixed",
+    "viewport": {
+      "w": 1280,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 9167,
+      "right": 1280
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 704,
+      "h": 9011,
+      "right": 1116
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 412,
+      "h": 530,
+      "right": 816
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 209,
+      "w": 386,
+      "h": 293,
+      "right": 803
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 209,
+      "w": 386,
+      "h": 42,
+      "right": 803
+    },
+    "list": {
+      "x": 412,
+      "y": 650,
+      "w": 704,
+      "h": 8380,
+      "right": 1116
+    },
+    "pagination": {
+      "x": 417,
+      "y": 514,
+      "w": 386,
+      "h": 101,
+      "right": 803
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 650,
+      "w": 704,
+      "h": 430,
+      "right": 1116
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 669,
+      "w": 662,
+      "h": 392,
+      "right": 1095
+    },
+    "scorebar": {
+      "x": 433,
+      "y": 669,
+      "w": 662,
+      "h": 34,
+      "right": 1095
+    },
+    "rank": {
+      "x": 433,
+      "y": 675,
+      "w": 19,
+      "h": 23,
+      "right": 452
+    },
+    "score": {
+      "x": 460,
+      "y": 669,
+      "w": 48,
+      "h": 34,
+      "right": 508
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 339,
+      "max": 430
+    },
+    "radar": {
+      "x": 1230,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1264
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list"
+  },
+  {
+    "width": 1280,
+    "scenario": "grid-scored-only",
+    "viewport": {
+      "w": 1280,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 6804,
+      "right": 1280
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 704,
+      "h": 6648,
+      "right": 1116
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 412,
+      "h": 530,
+      "right": 816
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 209,
+      "w": 386,
+      "h": 293,
+      "right": 803
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 209,
+      "w": 386,
+      "h": 42,
+      "right": 803
+    },
+    "list": {
+      "x": 412,
+      "y": 650,
+      "w": 704,
+      "h": 6017,
+      "right": 1116
+    },
+    "pagination": {
+      "x": 417,
+      "y": 514,
+      "w": 386,
+      "h": 101,
+      "right": 803
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 650,
+      "w": 343,
+      "h": 632,
+      "right": 755
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 669,
+      "w": 301,
+      "h": 594,
+      "right": 734
+    },
+    "scorebar": {
+      "x": 433,
+      "y": 669,
+      "w": 301,
+      "h": 34,
+      "right": 734
+    },
+    "rank": {
+      "x": 433,
+      "y": 675,
+      "w": 19,
+      "h": 23,
+      "right": 452
+    },
+    "score": {
+      "x": 460,
+      "y": 669,
+      "w": 48,
+      "h": 34,
+      "right": 508
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 398,
+      "max": 632
+    },
+    "radar": {
+      "x": 1230,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 1264
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1280,
+    "scenario": "grid-empty",
+    "viewport": {
+      "w": 1280,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 270,
+      "right": 1280
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 704,
+      "h": 58,
+      "right": 1116
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 412,
+      "h": 58,
+      "right": 816
+    },
+    "toolbar": null,
+    "keywordInput": null,
+    "list": null,
+    "pagination": null,
+    "cardCount": 0,
+    "firstCard": null,
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [],
+    "cardHeights": {
+      "min": null,
+      "max": null
+    },
+    "radar": null,
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "",
+    "resultsCountText": null,
+    "viewMode": null
+  },
+  {
+    "width": 1000,
+    "scenario": "grid-mixed",
+    "viewport": {
+      "w": 1000,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 10546,
+      "right": 1000
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 424,
+      "h": 10390,
+      "right": 836
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 292,
+      "h": 588,
+      "right": 696
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 236,
+      "w": 266,
+      "h": 293,
+      "right": 683
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 236,
+      "w": 266,
+      "h": 42,
+      "right": 683
+    },
+    "list": {
+      "x": 412,
+      "y": 708,
+      "w": 424,
+      "h": 9651,
+      "right": 836
+    },
+    "pagination": {
+      "x": 417,
+      "y": 541,
+      "w": 266,
+      "h": 132,
+      "right": 683
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 708,
+      "w": 424,
+      "h": 538,
+      "right": 836
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 727,
+      "w": 382,
+      "h": 500,
+      "right": 815
+    },
+    "scorebar": {
+      "x": 433,
+      "y": 727,
+      "w": 382,
+      "h": 34,
+      "right": 815
+    },
+    "rank": {
+      "x": 433,
+      "y": 733,
+      "w": 19,
+      "h": 23,
+      "right": 452
+    },
+    "score": {
+      "x": 460,
+      "y": 727,
+      "w": 48,
+      "h": 34,
+      "right": 508
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 355,
+      "max": 538
+    },
+    "radar": {
+      "x": 950,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 984
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1000,
+    "scenario": "grid-found-only",
+    "viewport": {
+      "w": 1000,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 8984,
+      "right": 1000
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 424,
+      "h": 8828,
+      "right": 836
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 292,
+      "h": 559,
+      "right": 696
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 207,
+      "w": 266,
+      "h": 293,
+      "right": 683
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 207,
+      "w": 266,
+      "h": 42,
+      "right": 683
+    },
+    "list": {
+      "x": 412,
+      "y": 679,
+      "w": 424,
+      "h": 8118,
+      "right": 836
+    },
+    "pagination": {
+      "x": 417,
+      "y": 512,
+      "w": 266,
+      "h": 132,
+      "right": 683
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 679,
+      "w": 424,
+      "h": 465,
+      "right": 836
+    },
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 355,
+      "max": 465
+    },
+    "radar": {
+      "x": 950,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 984
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1000,
+    "scenario": "list-mixed",
+    "viewport": {
+      "w": 1000,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 10736,
+      "right": 1000
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 424,
+      "h": 10580,
+      "right": 836
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 292,
+      "h": 588,
+      "right": 696
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 236,
+      "w": 266,
+      "h": 293,
+      "right": 683
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 236,
+      "w": 266,
+      "h": 42,
+      "right": 683
+    },
+    "list": {
+      "x": 412,
+      "y": 708,
+      "w": 424,
+      "h": 9841,
+      "right": 836
+    },
+    "pagination": {
+      "x": 417,
+      "y": 541,
+      "w": 266,
+      "h": 132,
+      "right": 683
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 708,
+      "w": 424,
+      "h": 538,
+      "right": 836
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 727,
+      "w": 382,
+      "h": 500,
+      "right": 815
+    },
+    "scorebar": {
+      "x": 433,
+      "y": 727,
+      "w": 382,
+      "h": 34,
+      "right": 815
+    },
+    "rank": {
+      "x": 433,
+      "y": 733,
+      "w": 19,
+      "h": 23,
+      "right": 452
+    },
+    "score": {
+      "x": 460,
+      "y": 727,
+      "w": 48,
+      "h": 34,
+      "right": 508
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 355,
+      "max": 538
+    },
+    "radar": {
+      "x": 950,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 984
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list"
+  },
+  {
+    "width": 1000,
+    "scenario": "grid-scored-only",
+    "viewport": {
+      "w": 1000,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 10795,
+      "right": 1000
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 424,
+      "h": 10639,
+      "right": 836
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 292,
+      "h": 588,
+      "right": 696
+    },
+    "toolbar": {
+      "x": 417,
+      "y": 236,
+      "w": 266,
+      "h": 293,
+      "right": 683
+    },
+    "keywordInput": {
+      "x": 417,
+      "y": 236,
+      "w": 266,
+      "h": 42,
+      "right": 683
+    },
+    "list": {
+      "x": 412,
+      "y": 708,
+      "w": 424,
+      "h": 9900,
+      "right": 836
+    },
+    "pagination": {
+      "x": 417,
+      "y": 541,
+      "w": 266,
+      "h": 132,
+      "right": 683
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 412,
+      "y": 708,
+      "w": 424,
+      "h": 538,
+      "right": 836
+    },
+    "firstCardBody": {
+      "x": 433,
+      "y": 727,
+      "w": 382,
+      "h": 500,
+      "right": 815
+    },
+    "scorebar": {
+      "x": 433,
+      "y": 727,
+      "w": 382,
+      "h": 34,
+      "right": 815
+    },
+    "rank": {
+      "x": 433,
+      "y": 733,
+      "w": 19,
+      "h": 23,
+      "right": 452
+    },
+    "score": {
+      "x": 460,
+      "y": 727,
+      "w": 48,
+      "h": 34,
+      "right": 508
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 355,
+      "max": 538
+    },
+    "radar": {
+      "x": 950,
+      "y": 290,
+      "w": 34,
+      "h": 520,
+      "right": 984
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 1000,
+    "scenario": "grid-empty",
+    "viewport": {
+      "w": 1000,
+      "h": 1100
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 1000,
+      "h": 270,
+      "right": 1000
+    },
+    "section": {
+      "x": 412,
+      "y": 96,
+      "w": 424,
+      "h": 58,
+      "right": 836
+    },
+    "header": {
+      "x": 404,
+      "y": 96,
+      "w": 292,
+      "h": 58,
+      "right": 696
+    },
+    "toolbar": null,
+    "keywordInput": null,
+    "list": null,
+    "pagination": null,
+    "cardCount": 0,
+    "firstCard": null,
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [],
+    "cardHeights": {
+      "min": null,
+      "max": null
+    },
+    "radar": null,
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "",
+    "resultsCountText": null,
+    "viewMode": null
+  },
+  {
+    "width": 768,
+    "scenario": "grid-mixed",
+    "viewport": {
+      "w": 768,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 7753,
+      "right": 768
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 7217,
+      "right": 748
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 366,
+      "right": 748
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 578,
+      "w": 728,
+      "h": 182,
+      "right": 748
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 578,
+      "w": 728,
+      "h": 42,
+      "right": 748
+    },
+    "list": {
+      "x": 20,
+      "y": 918,
+      "w": 728,
+      "h": 6698,
+      "right": 748
+    },
+    "pagination": {
+      "x": 20,
+      "y": 772,
+      "w": 728,
+      "h": 51,
+      "right": 748
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 918,
+      "w": 355,
+      "h": 707,
+      "right": 375
+    },
+    "firstCardBody": {
+      "x": 41,
+      "y": 937,
+      "w": 313,
+      "h": 669,
+      "right": 354
+    },
+    "scorebar": {
+      "x": 41,
+      "y": 937,
+      "w": 313,
+      "h": 34,
+      "right": 354
+    },
+    "rank": {
+      "x": 41,
+      "y": 943,
+      "w": 19,
+      "h": 23,
+      "right": 60
+    },
+    "score": {
+      "x": 68,
+      "y": 937,
+      "w": 48,
+      "h": 34,
+      "right": 116
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 484,
+      "max": 707
+    },
+    "radar": {
+      "x": 20,
+      "y": 866,
+      "w": 728,
+      "h": 44,
+      "right": 748
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 768,
+    "scenario": "grid-found-only",
+    "viewport": {
+      "w": 768,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 6579,
+      "right": 768
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 6043,
+      "right": 748
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 337,
+      "right": 748
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 549,
+      "w": 728,
+      "h": 182,
+      "right": 748
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 549,
+      "w": 728,
+      "h": 42,
+      "right": 748
+    },
+    "list": {
+      "x": 20,
+      "y": 889,
+      "w": 728,
+      "h": 5553,
+      "right": 748
+    },
+    "pagination": {
+      "x": 20,
+      "y": 743,
+      "w": 728,
+      "h": 51,
+      "right": 748
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 889,
+      "w": 355,
+      "h": 606,
+      "right": 375
+    },
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 484,
+      "max": 644
+    },
+    "radar": {
+      "x": 20,
+      "y": 837,
+      "w": 728,
+      "h": 44,
+      "right": 748
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 768,
+    "scenario": "list-mixed",
+    "viewport": {
+      "w": 768,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 11621,
+      "right": 768
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 11085,
+      "right": 748
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 366,
+      "right": 748
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 578,
+      "w": 728,
+      "h": 182,
+      "right": 748
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 578,
+      "w": 728,
+      "h": 42,
+      "right": 748
+    },
+    "list": {
+      "x": 20,
+      "y": 918,
+      "w": 728,
+      "h": 10566,
+      "right": 748
+    },
+    "pagination": {
+      "x": 20,
+      "y": 772,
+      "w": 728,
+      "h": 51,
+      "right": 748
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 918,
+      "w": 728,
+      "h": 537,
+      "right": 748
+    },
+    "firstCardBody": {
+      "x": 41,
+      "y": 937,
+      "w": 686,
+      "h": 499,
+      "right": 727
+    },
+    "scorebar": {
+      "x": 41,
+      "y": 937,
+      "w": 686,
+      "h": 34,
+      "right": 727
+    },
+    "rank": {
+      "x": 41,
+      "y": 943,
+      "w": 19,
+      "h": 23,
+      "right": 60
+    },
+    "score": {
+      "x": 68,
+      "y": 937,
+      "w": 48,
+      "h": 34,
+      "right": 116
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 451,
+      "max": 537
+    },
+    "radar": {
+      "x": 20,
+      "y": 866,
+      "w": 728,
+      "h": 44,
+      "right": 748
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list"
+  },
+  {
+    "width": 768,
+    "scenario": "grid-scored-only",
+    "viewport": {
+      "w": 768,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 7849,
+      "right": 768
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 7313,
+      "right": 748
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 366,
+      "right": 748
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 578,
+      "w": 728,
+      "h": 182,
+      "right": 748
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 578,
+      "w": 728,
+      "h": 42,
+      "right": 748
+    },
+    "list": {
+      "x": 20,
+      "y": 918,
+      "w": 728,
+      "h": 6794,
+      "right": 748
+    },
+    "pagination": {
+      "x": 20,
+      "y": 772,
+      "w": 728,
+      "h": 51,
+      "right": 748
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 918,
+      "w": 355,
+      "h": 707,
+      "right": 375
+    },
+    "firstCardBody": {
+      "x": 41,
+      "y": 937,
+      "w": 313,
+      "h": 669,
+      "right": 354
+    },
+    "scorebar": {
+      "x": 41,
+      "y": 937,
+      "w": 313,
+      "h": 34,
+      "right": 354
+    },
+    "rank": {
+      "x": 41,
+      "y": 943,
+      "w": 19,
+      "h": 23,
+      "right": 60
+    },
+    "score": {
+      "x": 68,
+      "y": 937,
+      "w": 48,
+      "h": 34,
+      "right": 116
+    },
+    "cardsPerRow": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cardHeights": {
+      "min": 484,
+      "max": 707
+    },
+    "radar": {
+      "x": 20,
+      "y": 866,
+      "w": 728,
+      "h": 44,
+      "right": 748
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 768,
+    "scenario": "grid-empty",
+    "viewport": {
+      "w": 768,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 615,
+      "right": 768
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 55,
+      "right": 748
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 728,
+      "h": 55,
+      "right": 748
+    },
+    "toolbar": null,
+    "keywordInput": null,
+    "list": null,
+    "pagination": null,
+    "cardCount": 0,
+    "firstCard": null,
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [],
+    "cardHeights": {
+      "min": null,
+      "max": null
+    },
+    "radar": null,
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "",
+    "resultsCountText": null,
+    "viewMode": null
+  },
+  {
+    "width": 390,
+    "scenario": "grid-mixed",
+    "viewport": {
+      "w": 390,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 13244,
+      "right": 390
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 12708,
+      "right": 370
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 548,
+      "right": 370
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 583,
+      "w": 350,
+      "h": 305,
+      "right": 370
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 583,
+      "w": 350,
+      "h": 42,
+      "right": 370
+    },
+    "list": {
+      "x": 20,
+      "y": 1100,
+      "w": 350,
+      "h": 11953,
+      "right": 370
+    },
+    "pagination": {
+      "x": 20,
+      "y": 900,
+      "w": 350,
+      "h": 105,
+      "right": 370
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 1100,
+      "w": 350,
+      "h": 642,
+      "right": 370
+    },
+    "firstCardBody": {
+      "x": 35,
+      "y": 1115,
+      "w": 320,
+      "h": 612,
+      "right": 355
+    },
+    "scorebar": {
+      "x": 35,
+      "y": 1115,
+      "w": 320,
+      "h": 34,
+      "right": 355
+    },
+    "rank": {
+      "x": 35,
+      "y": 1121,
+      "w": 19,
+      "h": 23,
+      "right": 54
+    },
+    "score": {
+      "x": 62,
+      "y": 1115,
+      "w": 48,
+      "h": 34,
+      "right": 110
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 478,
+      "max": 642
+    },
+    "radar": {
+      "x": 20,
+      "y": 1048,
+      "w": 350,
+      "h": 44,
+      "right": 370
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 390,
+    "scenario": "grid-found-only",
+    "viewport": {
+      "w": 390,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 11987,
+      "right": 390
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 11451,
+      "right": 370
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 467,
+      "right": 370
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 554,
+      "w": 350,
+      "h": 253,
+      "right": 370
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 554,
+      "w": 350,
+      "h": 42,
+      "right": 370
+    },
+    "list": {
+      "x": 20,
+      "y": 1019,
+      "w": 350,
+      "h": 10777,
+      "right": 370
+    },
+    "pagination": {
+      "x": 20,
+      "y": 819,
+      "w": 350,
+      "h": 105,
+      "right": 370
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 1019,
+      "w": 350,
+      "h": 594,
+      "right": 370
+    },
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 478,
+      "max": 632
+    },
+    "radar": {
+      "x": 20,
+      "y": 967,
+      "w": 350,
+      "h": 44,
+      "right": 370
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 390,
+    "scenario": "list-mixed",
+    "viewport": {
+      "w": 390,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 13434,
+      "right": 390
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 12898,
+      "right": 370
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 548,
+      "right": 370
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 583,
+      "w": 350,
+      "h": 305,
+      "right": 370
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 583,
+      "w": 350,
+      "h": 42,
+      "right": 370
+    },
+    "list": {
+      "x": 20,
+      "y": 1100,
+      "w": 350,
+      "h": 12143,
+      "right": 370
+    },
+    "pagination": {
+      "x": 20,
+      "y": 900,
+      "w": 350,
+      "h": 105,
+      "right": 370
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 1100,
+      "w": 350,
+      "h": 642,
+      "right": 370
+    },
+    "firstCardBody": {
+      "x": 35,
+      "y": 1115,
+      "w": 320,
+      "h": 612,
+      "right": 355
+    },
+    "scorebar": {
+      "x": 35,
+      "y": 1115,
+      "w": 320,
+      "h": 34,
+      "right": 355
+    },
+    "rank": {
+      "x": 35,
+      "y": 1121,
+      "w": 19,
+      "h": 23,
+      "right": 54
+    },
+    "score": {
+      "x": 62,
+      "y": 1115,
+      "w": 48,
+      "h": 34,
+      "right": 110
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 478,
+      "max": 642
+    },
+    "radar": {
+      "x": 20,
+      "y": 1048,
+      "w": 350,
+      "h": 44,
+      "right": 370
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list"
+  },
+  {
+    "width": 390,
+    "scenario": "grid-scored-only",
+    "viewport": {
+      "w": 390,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 13396,
+      "right": 390
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 12860,
+      "right": 370
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 548,
+      "right": 370
+    },
+    "toolbar": {
+      "x": 20,
+      "y": 583,
+      "w": 350,
+      "h": 305,
+      "right": 370
+    },
+    "keywordInput": {
+      "x": 20,
+      "y": 583,
+      "w": 350,
+      "h": 42,
+      "right": 370
+    },
+    "list": {
+      "x": 20,
+      "y": 1100,
+      "w": 350,
+      "h": 12104,
+      "right": 370
+    },
+    "pagination": {
+      "x": 20,
+      "y": 900,
+      "w": 350,
+      "h": 105,
+      "right": 370
+    },
+    "cardCount": 20,
+    "firstCard": {
+      "x": 20,
+      "y": 1100,
+      "w": 350,
+      "h": 642,
+      "right": 370
+    },
+    "firstCardBody": {
+      "x": 35,
+      "y": 1115,
+      "w": 320,
+      "h": 612,
+      "right": 355
+    },
+    "scorebar": {
+      "x": 35,
+      "y": 1115,
+      "w": 320,
+      "h": 34,
+      "right": 355
+    },
+    "rank": {
+      "x": 35,
+      "y": 1121,
+      "w": 19,
+      "h": 23,
+      "right": 54
+    },
+    "score": {
+      "x": 62,
+      "y": 1115,
+      "w": 48,
+      "h": 34,
+      "right": 110
+    },
+    "cardsPerRow": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cardHeights": {
+      "min": 478,
+      "max": 642
+    },
+    "radar": {
+      "x": 20,
+      "y": 1048,
+      "w": 350,
+      "h": 44,
+      "right": 370
+    },
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": true,
+    "prepareOpen": false,
+    "prepareTextLength": 288,
+    "toolbarText": "Geladene Treffer durchsuchenDurchsucht nur bereits geladene Treffer. Es wird kei",
+    "resultsCountText": null,
+    "viewMode": "match-list match-list--grid"
+  },
+  {
+    "width": 390,
+    "scenario": "grid-empty",
+    "viewport": {
+      "w": 390,
+      "h": 900
+    },
+    "container": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 610,
+      "right": 390
+    },
+    "section": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 50,
+      "right": 370
+    },
+    "header": {
+      "x": 20,
+      "y": 476,
+      "w": 350,
+      "h": 50,
+      "right": 370
+    },
+    "toolbar": null,
+    "keywordInput": null,
+    "list": null,
+    "pagination": null,
+    "cardCount": 0,
+    "firstCard": null,
+    "firstCardBody": null,
+    "scorebar": null,
+    "rank": null,
+    "score": null,
+    "cardsPerRow": [],
+    "cardHeights": {
+      "min": null,
+      "max": null
+    },
+    "radar": null,
+    "radarLabels": null,
+    "radarLabelOverlap": false,
+    "cardGutter": null,
+    "pageOverflowX": 0,
+    "cardsWithHorizontalOverflow": 0,
+    "prepareIsDetails": null,
+    "prepareOpen": null,
+    "prepareTextLength": 0,
+    "toolbarText": "",
+    "resultsCountText": null,
+    "viewMode": null
+  }
+]
