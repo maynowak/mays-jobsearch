@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 745 |
-| Einträge mit Report-Verweis | 697 |
-| Verknüpfte Reports | 714 |
+| Log-Einträge | 746 |
+| Einträge mit Report-Verweis | 698 |
+| Verknüpfte Reports | 717 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 425 |
+| Einträge ohne Statusangabe | 426 |
 
 ## Verknüpfte Reports
 
@@ -825,7 +825,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | MAYS-AUDIT-REPORTING-RELEASE-01I | NOT_STATED | docs/reports/RELEASE-01I-CODEQL-FIX.md |
 | 2026-12-12 | MAYS-AUDIT-REPORTING-RELEASE-01J | NOT_STATED | docs/reports/RELEASE-01J-DUPLICATE-DETERMINISM-PRIVACY.md |
 | 2026-12-12 | GATE-SELFTEST-01 | NOT_STATED | docs/reports/GATE-SELFTEST-01-LOG-ONLY-REGISTRATION.md |
-| 2026-12-12 | JM-UX-RESULTS-RESTORE-01 | NOT_STATED | docs/reports/JM-UX-RESULTS-RESTORE-01.md |
-| 2026-12-12 | JM-UX-RESULTS-RESTORE-01 | NOT_STATED | docs/reports/JM-UX-RESULTS-RESTORE-01.md |
-| 2026-12-12 | JM-UX-RESULTS-RESTORE-01 | NOT_STATED | docs/reports/JM-UX-RESULTS-RESTORE-01.md |
+| 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-03 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md |
+| 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-04 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md |
+| 2026-12-09 | JM-MARKETING-ANALYTICS-BASELINE-01 | NOT_STATED | docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md |
+| 2026-12-12 | JM-MARKETING-ANALYTICS-BASELINE-02 | NOT_STATED | docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md |
 

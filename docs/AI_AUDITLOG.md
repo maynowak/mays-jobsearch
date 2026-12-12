@@ -1082,7 +1082,7 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 2026-10-07 · LANDING-JOBSTREAM-06 — AUS GIT-HISTORIE (COMMIT 44797c0d)
 - Typ: Nachtrag
 - Status: NOT_STATED
-- Quelle: Git-Commit `44797c0d` vom 2026-10-07 — feat: landing jobstream organic multi-direction + dynamic cap\n\n- Shared dynamic headroom +10\n- Multi-direction spawn 
+- Quelle: Git-Commit `44797c0d` vom 2026-10-07 — feat: landing jobstream organic multi-direction + dynamic cap\n\n- Shared dynamic headroom +10\n- Multi-direction spawn
 - Log: docs/reports/LANDING-JOBSTREAM-06-EXECUTION_LOG.md
 2026-10-08 · 10-ARBEITSMODELL-CHECKBOX-LAYOUT — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag
@@ -8848,7 +8848,7 @@ Mit dokumentierten Restbefinden für weitere Dependabot-Updates.
 
 **2. PR #82 nach main mergehen:**
 - PR #82: `chore: JM-SEC-12C Security Remediation - Dependency Updates`
-- Head-SHA: `9191f06` 
+- Head-SHA: `9191f06`
 - Vorheriger Main-Stand: `27b16db` (Merge JM-DEMO-01, JM-DEMO-CTA-UX-01, JM-DEMO-EXIT-01)
 - Neuer Main-Stand: `9191f06` (enthält alle JM-DEMO-Features + JM-SEC-12C-Updates)
 - Merge-Typ: Fast-forward (kein Merge-Commit, keine History-Änderung)
@@ -11739,6 +11739,53 @@ Ergebnis:
 - Typ: Selbsttest der Governance-Gates; kein Produktcode.
 - Zweck: prüfen, ob ein Report, der ausschließlich im Log referenziert wird, beide Gates besteht.
 - Log: docs/reports/GATE-SELFTEST-01-LOG-ONLY-REGISTRATION.md
+
+2026-12-12 · JM-REL-LEDGER-RECONCILIATION-03 — FIVE RELEASE LEDGER PLAN
+- Base main `772f5c77`; Lifecycle-Engine aus PR #131 und Evidenz aus PR #132 wiederverwendet.
+- 2.11.0–2.12.3: 25 Dokumentationsänderungen in einem gescopten Plan, 0 Blocker.
+- Kein APPLY, keine `RELEASES.json`-Mutation, kein Main-Merge, kein Tag/Release.
+- Log: docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md
+
+2026-12-12 · JM-REL-LEDGER-RECONCILIATION-04 — CONTROLLED FIVE-RELEASE APPLY
+- Der vom Owner genehmigte kanonische Plan wurde genau einmal angewendet.
+- Genau 25 Änderungen an fünf bereits veröffentlichten Releases; keine anderen Einträge.
+- Scoped Plan danach 0 Änderungen / 0 Blocker; sieben Out-of-Scope-Befunde unverändert.
+- Kein Main-Merge, keine Versions-, Tag- oder Release-Änderung.
+- Log: docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md
+
+2026-12-09 · JM-MARKETING-ANALYTICS-BASELINE-01 — F00 ORGANIC/MARKETING BASELINE
+- Read-only baseline nach Production 2.12.1 (`1306855a`) und Tag `v2.12.1`;
+  keine Produkt-, Tracking-, IndexNow- oder Versionsänderung
+- Technisch: 9/9 öffentliche URLs HTTP 200 mit Self-Canonical; Production-
+  Validator PASS; keine privaten Daten in der Sitemap
+- GitHub Traffic per API verifiziert (25.11.–08.12.2026): 3.696 Clones /
+  1.245 Unique Cloners, 363 Views / 12 Unique Visitors, 1 Star, 0 Forks;
+  Clones ausdrücklich nicht als menschliche Nutzer interpretiert
+- GSC, Bing Performance/Index/Keyword/AI: ACCESS_BLOCKED; Vercel Web
+  Analytics: NOT_IMPLEMENTED; fehlende Werte nicht als Null dokumentiert
+- IndexNow: 2.12.0 Run 48254906381 mit neun Owner-beobachteten URLs (HTTP 200,
+  keine Indexierungsbestätigung); 2.12.1 Run 48297285723 mit 0 URLs/0 POSTs,
+  Submission SKIPPED, kein Marker
+- Keyword-Matrix mit 30 qualitativen Begriffen übernommen; zehn F00-Prioritäten
+  ohne erfundene Nachfragewerte
+- Baseline-Status: PARTIAL — OWNER EVIDENCE REQUIRED; Messplan D+7/14/28/60/90
+- Delta enthält ausschließlich Dokumentation; Registrierung über den gemeinsamen
+  Auditlog, keine separate Accounting-Map; keine Produktänderung
+- Independent Review Claude Haiku 5.5 (`ses_da53c16bdffepDSembk4zPTetV`):
+  PASS WITH FIXES; Registrierung offengelegt, Bing-Beobachtung als kollektiv
+  präzisiert, Vorher/Nachher-Grenze und Self-Review-Status ergänzt
+- Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md
+
+2026-12-12 · JM-MARKETING-ANALYTICS-BASELINE-02 — BING LIVE RE-TEST
+- Historische F00-Baseline vom 09.12.2026 und Bericht 01 unverändert erhalten.
+- Bing-Webmaster-Owner-Screenshot 12.12.2026 13:07 CET: Live-Re-Test PASS,
+  live indexierbar TRUE, SEO-/GEO-Probleme 0, Meta-Description-Warnung
+  RESOLVED, OpenGraph DETECTED.
+- Regulärer Crawl und Indexierung NOT_VERIFIED; Performance-, Klick-,
+  Impressions-, Ranking- und Keyword-Daten ACCESS_BLOCKED/NO_DATA.
+- Keine neue SEO-Korrektur, keine Produkt-/Versionsänderung, keine
+  IndexNow-Übermittlung.
+- Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md
 
 2026-12-12 · JM-UX-RESULTS-RESTORE-01 — TOOLBAR-VOLLBREITE, KARTEN-DETAILS, RADAR-CLEARANCE
 - Typ: UI-Wiederherstellung; Branch `feature/jm-ux-results-restore-01`; Produktcode `src/styles.css`, `src/components/MatchCard.tsx`; keine Versionsänderung.

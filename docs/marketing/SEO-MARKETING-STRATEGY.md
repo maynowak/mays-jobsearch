@@ -1,9 +1,9 @@
 # SEO- und Marketingstrategie — May’s Job Matcher
 
-**Status:** Orchestra A — Strategieentwurf für Owner-Review  
-**Stand:** 2026-12-08  
-**Produktbasis:** Production 2.11.0 · Release-Commit `bf2da3e696b3b502690b3f229833e25d78217db0`  
-**Canonical:** `https://www.mays-job-matcher.app`  
+**Status:** Orchestra A — Strategieentwurf für Owner-Review
+**Stand:** 2026-12-08
+**Produktbasis:** Production 2.11.0 · Release-Commit `bf2da3e696b3b502690b3f229833e25d78217db0`
+**Canonical:** `https://www.mays-job-matcher.app`
 **Scope:** Strategie und Content-Planung. Keine Produktimplementierung, kein Deployment, keine Versionsänderung.
 
 ---

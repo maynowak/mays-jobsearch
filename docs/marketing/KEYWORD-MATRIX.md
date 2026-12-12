@@ -1,7 +1,7 @@
 # Keyword-Matrix — May’s Job Matcher
 
-**Status:** Orchestra A · qualitative Strategie, keine Volumenbehauptungen  
-**Stand:** 2026-12-08  
+**Status:** Orchestra A · qualitative Strategie, keine Volumenbehauptungen
+**Stand:** 2026-12-08
 **Geltungsbereich:** deutsche Suchintentionen für die öffentlichen Produktseiten. Keine Ranking-, CPC- oder Traffic-Prognose.
 
 ---
@@ -96,19 +96,19 @@ Die folgenden Begriffe stammen aus dem Owner-Auftrag. Sie sind hier festgehalten
 
 ### Pilotcluster
 
-1. **`/ki-jobsuche`** — Primär: KI Jobsuche. Ergänzend: Jobsuche mit KI, KI Job Matcher, passende Jobs finden, Jobsuche ohne Anmeldung.  
+1. **`/ki-jobsuche`** — Primär: KI Jobsuche. Ergänzend: Jobsuche mit KI, KI Job Matcher, passende Jobs finden, Jobsuche ohne Anmeldung.
    Links: `/job-matching`, `/lebenslauf-analyse`, `/bewerbungsverwaltung`, `/datenschutzprinzipien`.
 
-2. **`/job-matching`** — Primär: Job Matcher. Ergänzend: Job Matching, Stellenanzeige mit Lebenslauf vergleichen.  
+2. **`/job-matching`** — Primär: Job Matcher. Ergänzend: Job Matching, Stellenanzeige mit Lebenslauf vergleichen.
    Links: `/ki-jobsuche`, `/ats-analyse`, `/lebenslauf-analyse`.
 
-3. **`/bewerbungsverwaltung`** — Primär: Bewerbungen verwalten. Ergänzend: Bewerbungsmanager, Bewerbungstracker, Bewerbungen organisieren, Anschreiben mit KI.  
+3. **`/bewerbungsverwaltung`** — Primär: Bewerbungen verwalten. Ergänzend: Bewerbungsmanager, Bewerbungstracker, Bewerbungen organisieren, Anschreiben mit KI.
    Links: `/job-matching`, `/lebenslauf-analyse`, `/datenschutzprinzipien`.
 
-4. **`/lebenslauf-analyse`** — Primär: Lebenslauf analysieren. Ergänzend: Lebenslauf erstellen, CV Builder. Allgemeine CV-Optimierung erst nach belegter UI-Funktion; ATS-bezogene Vorschläge gehören zu `/ats-analyse`.  
+4. **`/lebenslauf-analyse`** — Primär: Lebenslauf analysieren. Ergänzend: Lebenslauf erstellen, CV Builder. Allgemeine CV-Optimierung erst nach belegter UI-Funktion; ATS-bezogene Vorschläge gehören zu `/ats-analyse`.
    Links: `/ats-analyse`, `/bewerbungsverwaltung`, `/job-matching`.
 
-5. **`/ats-analyse`** — Primär: ATS Lebenslauf Check. Ergänzend: ATS Check Lebenslauf, ATS Analyse.  
+5. **`/ats-analyse`** — Primär: ATS Lebenslauf Check. Ergänzend: ATS Check Lebenslauf, ATS Analyse.
    Links: `/lebenslauf-analyse`, `/job-matching`, `/bewerbungsverwaltung`.
 
 ### Spätere Cluster

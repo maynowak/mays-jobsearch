@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1984,
-    "topLevelReports": 714,
+    "reportFilesTotal": 1987,
+    "topLevelReports": 717,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340146013
+    "bytes": 340162156
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 653,
+      "entries": 654,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 703,
+      "reportRefs": 706,
       "prs": [
         1,
         2,
@@ -88,6 +88,7 @@
         129,
         130,
         131,
+        132,
         133
       ]
     },
@@ -120,9 +121,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 868,
+      "tokens": 870,
       "verified": true,
-      "numericRunOrDeploymentIds": 45,
+      "numericRunOrDeploymentIds": 46,
       "uuidFragments": 24,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -446,6 +447,7 @@
       "47d6b398": "verified",
       "47f73c4": "verified",
       "48254906381": "numericRunOrDeploymentIds",
+      "48297285723": "numericRunOrDeploymentIds",
       "483aa5d": "verified",
       "484129c": "verified",
       "48b8049": "verified",
@@ -584,6 +586,7 @@
       "75b8c63": "verified",
       "75f5cae": "verified",
       "770a96f": "verified",
+      "772f5c77": "verified",
       "776112b": "verified",
       "776ea4a": "verified",
       "7866d4e": "verified",
@@ -1124,11 +1127,15 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
+      "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
+      "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
       "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
@@ -1231,7 +1238,7 @@
     ]
   },
   "linkCheck": {
-    "files": 847,
+    "files": 855,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -8170,6 +8177,48 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
+      "bytes": 11610,
+      "contentHash": "6e6ea30763ba5d7a",
+      "title": "JM-MARKETING-ANALYTICS-BASELINE-01 — F00 Baseline",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `MARKETING ANALYTICS BASELINE PARTIAL — OWNER EVIDENCE REQUIRED`",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-MARKETING-ANALYTICS-BASELINE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md",
+      "bytes": 4358,
+      "contentHash": "516de18834b09fbc",
+      "title": "JM-MARKETING-ANALYTICS-BASELINE-02 — Bing Live Acceptance Re-Test",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `MARKETING BASELINE UPDATED — BING LIVE ACCEPTANCE VERIFIED — MARKETING CONTINUATION READY`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        129
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-MARKETING-ANALYTICS-BASELINE-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "bytes": 11828,
       "contentHash": "01a3ac187c569cbf",
@@ -9332,6 +9381,57 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-02 · JM-REL-03D-POST-MERGE"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
+      "bytes": 5792,
+      "contentHash": "79ca6d29aff2128c",
+      "title": "JM-REL-LEDGER-RECONCILIATION-03 — Five-Release Ledger Plan",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        131,
+        132
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-REL-LEDGER-RECONCILIATION-03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
+      "bytes": 3910,
+      "contentHash": "e6e09f36c72f7427",
+      "title": "JM-REL-LEDGER-RECONCILIATION-04 — Controlled Five-Release APPLY",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        116,
+        131,
+        132
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-REL-LEDGER-RECONCILIATION-04"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -11293,26 +11393,6 @@
         "2026-11-09 · JM-UX-NAV-HELP-01"
       ],
       "assetRefCount": 1,
-      "hasDeployEvidence": false,
-      "flags": []
-    },
-    {
-      "path": "docs/reports/JM-UX-RESULTS-RESTORE-01.md",
-      "bytes": 9527,
-      "contentHash": "4afd5d3af0924ffc",
-      "title": "JM-UX-RESULTS-RESTORE-01 — Results-Toolbar, Karten-Details, Radar-Clearance",
-      "category": "ux",
-      "classification": "auto",
-      "status": "** IMPLEMENTIERT — Tests grün, Messungen belegt; **Independent Review nicht durchgeführt** (Guard blockiert, siehe §6)",
-      "firstDate": null,
-      "era": "auditlog-era",
-      "lastCommit": null,
-      "prs": [],
-      "auditlogReferenced": true,
-      "auditlogEntries": [
-        "2026-12-12 · JM-UX-RESULTS-RESTORE-01"
-      ],
-      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },
