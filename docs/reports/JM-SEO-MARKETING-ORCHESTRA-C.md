@@ -3,6 +3,7 @@
 **Status:** `ROLE & REGIONAL SEO PILOT READY — LOCAL VERIFIED — NO PRODUCTION ACTIVATION`  
 **Base main:** `7f333a8d016e43b33ca3d4317f6ce03f4965e4da`  
 **Branch:** `feature/jm-seo-marketing-orchestra-c`  
+**Implementation commit:** `5560207c4d003f43dbab0441d29a1b39c356ec9a`  
 **Version:** 2.12.3 (unchanged)  
 **Release impact:** `MINOR_CANDIDATE`  
 **Target version (candidate only):** `2.13.0`  
