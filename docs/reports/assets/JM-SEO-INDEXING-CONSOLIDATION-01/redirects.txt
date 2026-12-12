@@ -1,0 +1,17 @@
+Redirect / private-route evidence — read-only 2026-12-09
+
+Apex HTTP -> HTTPS:
+HTTP/1.0 308 Permanent Redirect
+Location: https://mays-job-matcher.app/
+
+HTTPS apex -> www:
+HTTP/2 308 
+location: https://www.mays-job-matcher.app/
+
+Canonical www:
+HTTP/2 200 
+
+Private routes:
+/search HTTP/2 200  x-robots-tag: noindex, nofollow 
+/profil HTTP/2 200  x-robots-tag: noindex, nofollow 
+/cv-builder/workspace HTTP/2 200  x-robots-tag: noindex, nofollow 

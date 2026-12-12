@@ -1,0 +1,11 @@
+npm notice run mays-job-matcher@2.12.1 npx
+npm notice run 'vitest' run src/favicon.test.ts src/productPages.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/dci-student/projects/mays-xrepo-orchestration/worktrees/jobsearch-seo-product-favicon-01
+
+
+ Test Files  2 passed (2)
+      Tests  42 passed (42)
+   Start at  13:55:19
+   Duration  4.96s (transform 143ms, setup 111ms, import 476ms, tests 1.03s, environment 2.91s)
+

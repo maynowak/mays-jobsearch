@@ -1,7 +1,7 @@
 # SEO KPI Matrix — Baseline 2026-12-09
 
-**Status:** `PARTIAL — OWNER EVIDENCE REQUIRED`  
-**Production:** 2.12.1 (`1306855a`)  
+**Status:** `PARTIAL — OWNER EVIDENCE REQUIRED`
+**Production:** 2.12.1 (`1306855a`)
 Keine fehlenden Werte als numerische Null ausgeben.
 
 | KPI | Quelle | Zeitraum | Baseline | Evidenzstatus | Nächste Messung |
@@ -27,6 +27,17 @@ Keine fehlenden Werte als numerische Null ausgeben.
 | KI-Sichtbarkeit | Bing AI Performance | verfügbar | — | **ACCESS_BLOCKED / NO_DATA** | D+28 nach Zugriff |
 | Technische Erreichbarkeit | Production-Validator | 2026-12-09 | **9/9 HTTP 200, Canonicals PASS** | **VERIFIED** | D+7 |
 | Vercel Web Analytics | Vercel | — | — | **NOT_IMPLEMENTED** | separate approval required |
+| Bing Live-Re-Test 2.12.3 | BWT Owner-Screenshot | 2026-12-12 13:07 MEZ | **PASS** | **OWNER_VERIFIED** | nächster regulärer Crawl |
+| Bing live indexierbar | BWT Owner-Screenshot | 2026-12-12 | **TRUE** | **OWNER_VERIFIED** | Indexierung separat prüfen |
+| Bing SEO-/GEO-Probleme | BWT Owner-Screenshot | 2026-12-12 | **0** | **OWNER_VERIFIED** | D+7 |
+| Bing Meta-Description-Warnung | BWT Owner-Screenshot | 2026-12-12 | **RESOLVED** | **OWNER_VERIFIED** | D+7 |
+| Bing OpenGraph | BWT Owner-Screenshot | 2026-12-12 | **DETECTED** | **OWNER_VERIFIED** | D+7 |
+| Bing regulärer Crawl | BWT | 2026-12-12 | — | **NOT_VERIFIED** | D+7 |
+| Bing Indexierungsstatus | BWT | 2026-12-12 | — | **NOT_VERIFIED** | D+7 |
+
+Bing Live-Re-Test und Live-Indexierbarkeit sind **keine** Indexierungs- oder
+Performance-Aussage. Regulärer Crawl und Indexierung bleiben `NOT_VERIFIED`;
+GSC-/Bing-Performancewerte bleiben `ACCESS_BLOCKED`/`NO_DATA`.
 
 ## Nicht als KPI verwendet
 

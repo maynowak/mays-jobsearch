@@ -2,7 +2,7 @@
   "name": "mays-job-matcher",
   "private": true,
   "license": "AGPL-3.0-only",
-  "version": "2.12.1",
+  "version": "2.12.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,6 +16,7 @@
     "release:metadata": "node scripts/release-management/check-build-metadata.mjs",
     "release:readiness": "node scripts/release-management/check-release-readiness.mjs",
     "release:prepare": "node scripts/release-management/prepare-release.mjs",
+    "release:lifecycle": "node scripts/release-management/reconcile-release-lifecycle.mjs",
     "release:verify": "node scripts/release-management/verify-release.mjs",
     "test:e2e:demo": "node tests/e2e/jm-demo-e2e-test.mjs",
     "test:e2e:guest-cv": "node tests/e2e/guest-cv-workflow.mjs",
@@ -76,7 +77,9 @@
     "test:e2e:account-management-01": "node tests/e2e/jm-account-management-01.mjs",
     "test:e2e:multitab": "node tests/e2e/jm-multitab-session-integrity-01.mjs",
     "test:e2e:privacy-consent-center-01": "node tests/e2e/jm-privacy-consent-center-01.mjs",
-    "seo:indexnow": "node scripts/seo/indexnow.mjs"
+    "seo:indexnow": "node scripts/seo/indexnow.mjs",
+    "audit:index": "node scripts/audit-index.mjs",
+    "audit:check": "node scripts/audit-index.mjs --check"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

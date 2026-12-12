@@ -11,6 +11,45 @@
     "tag": "v2.12.1",
     "status": "VERIFIED"
   },
+  "productionReTest": {
+    "date": "2026-12-12",
+    "time": "13:07 CET",
+    "source": "BING_WEBMASTER_TOOLS",
+    "evidenceType": "SCREENSHOT_VERIFIED",
+    "url": "https://www.mays-job-matcher.app/",
+    "production": {
+      "version": "2.12.3",
+      "sha": "c9c722929df5b17faf974c81a5184ad524dc24c2",
+      "tag": "v2.12.3",
+      "status": "VERIFIED"
+    },
+    "bing": {
+      "liveRetest": "PASS",
+      "liveIndexable": true,
+      "seoGeoIssues": 0,
+      "metaDescriptionWarning": "RESOLVED",
+      "openGraph": "DETECTED",
+      "regularCrawl": "NOT_VERIFIED",
+      "indexingStatus": "NOT_VERIFIED"
+    },
+    "openGraph": {
+      "type": "website",
+      "locale": "de_DE",
+      "siteName": "May's Job Matcher",
+      "title": "KI-gestützte Jobsuche & Job Matching | May's Job Matcher",
+      "url": "https://www.mays-job-matcher.app/",
+      "image": "job-matcher-next-step.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    "seoCorrectionRequired": "NONE",
+    "notes": [
+      "Live indexability is not indexing; regular crawl and indexing remain NOT_VERIFIED.",
+      "Bing markup UI still shows encoding/entity rendering artifacts; the earlier UTF-8 source check found no source defect.",
+      "Historical baseline 2026-12-09 remains unchanged.",
+      "Performance, ranking, click and impression values remain ACCESS_BLOCKED/NO_DATA."
+    ]
+  },
   "sources": {
     "googleSearchConsole": {
       "status": "ACCESS_BLOCKED",

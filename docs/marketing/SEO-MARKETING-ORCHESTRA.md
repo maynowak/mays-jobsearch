@@ -1,11 +1,13 @@
 # SEO-Marketing-Orchestra — Phasen B–G
 
-**Status:** Orchestra A · abhängiger Umsetzungsplan  
-**Stand:** 2026-12-09
+**Status:** Orchestra A · abhängiger Umsetzungsplan
+**Stand:** 2026-12-12
 **Grenze:** Keine Produktimplementierung in Orchestra A. Orchestra B ist als
-**2.12.1** produktiv veröffentlicht; F00 ist eine partielle, read-only
-Baseline. Roadmap: **2.13.0** Sequential Application Workflow, **2.14.0**
-Career Dashboard, **2.15.0** Personal Career Knowledge.
+**2.12.3** produktiv veröffentlicht; F00 ist eine partielle, read-only
+Baseline. Der Bing-Live-Re-Test vom 12.12.2026 ist PASS, die tatsächliche
+Indexierung bleibt jedoch `NOT_VERIFIED`. Roadmap: **2.13.0** Sequential
+Application Workflow, **2.14.0** Career Dashboard, **2.15.0** Personal Career
+Knowledge.
 
 ---
 
@@ -137,6 +139,9 @@ Startkandidaten nach Datenlage: Softwareentwicklung, Cloud/DevOps, IT-Support/Ad
   `SEO-INDEXING-STATUS.md`, `KEYWORD-EVIDENCE.md`, `SEO-MEASUREMENT-PLAN.md`.
 - C–E starten nicht auf Basis fehlender Suchdaten als „verifiziert“; qualitative
   Entscheidungen bleiben als solche gekennzeichnet.
+- **Nachtrag 2026-12-12:** Bing-Live-Re-Test 2.12.3 PASS, live indexierbar TRUE,
+  SEO-/GEO-Probleme 0, Meta-Description-Warnung resolved, OpenGraph detected.
+  Regulärer Crawl/Indexierung bleiben `NOT_VERIFIED`; keine neue SEO-Korrektur.
 
 ## 8. Phase G — Integration/Release
 

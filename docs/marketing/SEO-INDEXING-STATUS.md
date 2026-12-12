@@ -1,11 +1,39 @@
 # SEO Indexing Status — 2026-12-09
 
-**Status:** `TECHNICAL VERIFIED / SEARCH-ENGINE INDEX STATUS UNKNOWN`  
-**Production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`  
-**Basis:** Production-Validator, HTTP/Canonical-Smoke, Sitemap, Owner-Bing-Beobachtung.  
+**Status:** `TECHNICAL VERIFIED / SEARCH-ENGINE INDEX STATUS UNKNOWN`
+**Production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`
+**Basis:** Production-Validator, HTTP/Canonical-Smoke, Sitemap, Owner-Bing-Beobachtung.
 Keine erneute Indexierungsanfrage und keine IndexNow-Übermittlung durchgeführt.
 
-## Neun öffentliche URLs
+## Production Re-Test 2026-12-12 — Bing Owner Evidence
+
+**Source:** Bing Webmaster Tools, screenshot-verified owner evidence
+**Date/time:** 2026-12-12, 13:07 CET
+**URL:** `https://www.mays-job-matcher.app/`
+**Production:** 2.12.3 · `c9c722929df5b17faf974c81a5184ad524dc24c2` · Tag `v2.12.3`
+
+| Signal | Result |
+|---|---|
+| `BING_LIVE_RETEST_2_12_3` | **PASS** |
+| `BING_LIVE_INDEXABLE` | **TRUE** |
+| `BING_SEO_GEO_ISSUES` | **0** |
+| `BING_META_DESCRIPTION_WARNING` | **RESOLVED** |
+| `BING_OPENGRAPH` | **DETECTED** |
+| `BING_REGULAR_CRAWL` | **NOT_VERIFIED** |
+| `BING_INDEXING_STATUS` | **NOT_VERIFIED** |
+| `SEO_CORRECTION_REQUIRED` | **NONE** |
+
+OpenGraph detected: `type=website`, `locale=de_DE`, `site_name=May's Job Matcher`,
+`title=KI-gestützte Jobsuche & Job Matching | May's Job Matcher`, canonical `www` root,
+`image=job-matcher-next-step.webp`, `width=1536`, `height=1024`.
+
+**Live indexability is not indexing.** No regular crawl and no indexed status are confirmed.
+The Bing markup UI still shows encoding/entity rendering artifacts; the earlier UTF-8 source
+check found no source defect. No new SEO correction is derived from this observation.
+
+The historical 2026-12-09 baseline below remains unchanged.
+
+## Historische Baseline 2026-12-09 — Neun öffentliche URLs
 
 | URL | Sitemap | HTTP | Canonical | Google bekannt/indexiert | Bing bekannt/indexiert | Letzter Crawl | Impressionen/Klicks | Status |
 |---|---|---|---|---|---|---|---|---|

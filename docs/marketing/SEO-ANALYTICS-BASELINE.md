@@ -1,11 +1,14 @@
 # SEO Analytics Baseline — May’s Job Matcher
 
-**Status:** `PARTIAL — OWNER EVIDENCE REQUIRED`  
-**Baseline-Datum:** 2026-12-09  
-**Erfassungszeitpunkt:** 2026-12-09T12:20:56Z UTC (2026-12-09 13:20 MEZ)  
-**Production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`  
-**Release-Tag:** `v2.12.1`  
+**Status:** `PARTIAL — OWNER EVIDENCE REQUIRED`
+**Baseline-Datum:** 2026-12-09
+**Erfassungszeitpunkt:** 2026-12-09T12:20:56Z UTC (2026-12-09 13:20 MEZ)
+**Production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`
+**Release-Tag:** `v2.12.1`
 **Scope:** ausschließlich aggregierte SEO-/Marketing-/Repositories-Kennzahlen; keine personenbezogenen Daten.
+
+> **Aktuellerer Production-Re-Test:** 2026-12-12 (2.12.3) — siehe Abschnitt 9.
+> Die historische Baseline vom 09.12.2026 bleibt unverändert.
 
 Dieser Snapshot ist die erste Baseline **nach** der Veröffentlichung der öffentlichen Produktseiten.
 Er ist keine rekonstruierte Vorher-Messung und enthält keine erfundenen Suchvolumina,
@@ -64,7 +67,7 @@ zugänglich und bleiben `NO_DATA`/`ACCESS_BLOCKED`.
 
 ## 5. GitHub Traffic — tatsächlich verfügbar
 
-Repository: `maynowak/mays-jobsearch`  
+Repository: `maynowak/mays-jobsearch`
 API-Fenster: **2026-11-25 bis 2026-12-08** (14 Tage, letzter API-Tag)
 Abruf: 2026-12-09T12:20Z
 
@@ -117,3 +120,32 @@ verschoben und nicht direkt identisch.
 
 Siehe `SEO-MEASUREMENT-PLAN.md`. Erste belastbare Aussagen sind erst nach
 verfügbarem GSC-/Bing-Zugriff und vergleichbaren 28-Tage-Fenstern möglich.
+
+## 9. Production Re-Test 2026-12-12 (separat von der Baseline)
+
+**Status:** `BING LIVE RETEST PASS — INDEXING NOT_VERIFIED`
+**Production:** 2.12.3 · `c9c722929df5b17faf974c81a5184ad524dc24c2` · Tag `v2.12.3`
+**Quelle:** Bing Webmaster Tools, screenshot-verifizierte Owner-Evidenz, 2026-12-12 13:07 CET
+**URL:** `https://www.mays-job-matcher.app/`
+
+| Signal | Ergebnis |
+|---|---|
+| Live-Re-Test 2.12.3 | **PASS** |
+| Live indexierbar | **TRUE** |
+| SEO-/GEO-Probleme | **0** |
+| Meta-Description-Warnung | **RESOLVED** |
+| OpenGraph | **DETECTED** |
+| Regulärer Crawl | **NOT_VERIFIED** |
+| Indexierungsstatus | **NOT_VERIFIED** |
+| SEO-Korrektur erforderlich | **NONE** |
+
+OpenGraph: `type=website`, `locale=de_DE`, `site_name=May's Job Matcher`,
+`title=KI-gestützte Jobsuche & Job Matching | May's Job Matcher`, kanonische `www`-Root,
+`image=job-matcher-next-step.webp`, `1536×1024`.
+
+Dieser Re-Test ist **keine neue Performance-Baseline**. GSC-/Bing-Performance-, Klick-,
+Impressionen-, Ranking- und Keyword-Daten bleiben `ACCESS_BLOCKED`/`NO_DATA`; es werden keine
+Werte erfunden. Live-Indexierbarkeit ist nicht mit tatsächlicher Indexierung gleichzusetzen.
+Die Bing-Markup-UI zeigt weiterhin Encoding-/Entity-Darstellungsartefakte; die frühere
+UTF-8-Quellcodeprüfung ergab keinen Quellcodefehler. Daraus wird keine neue SEO-Korrektur
+abgeleitet. Die Baseline vom 09.12.2026 bleibt unverändert.

@@ -1,0 +1,4 @@
+IndexNow dry-run: 1 URL(s); no network request.
+- https://www.mays-job-matcher.app/
+Key location: https://www.mays-job-matcher.app/1763ff5bceb2ddf0969580a2624113c5.txt
+Submission: skipped (dry-run). Indexing status: not verified.

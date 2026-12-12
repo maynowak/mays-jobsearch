@@ -1,0 +1,3 @@
+/search HTTP/2 200  x-robots-tag: noindex, nofollow 
+/profil HTTP/2 200  x-robots-tag: noindex, nofollow 
+/cv-builder/workspace HTTP/2 200  x-robots-tag: noindex, nofollow 

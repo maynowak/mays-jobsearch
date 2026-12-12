@@ -1,0 +1,9 @@
+/ HTTP/2 200  content-type: text/html; charset=utf-8 
+/ki-jobsuche HTTP/2 200  content-type: text/html; charset=utf-8 
+/job-matching HTTP/2 200  content-type: text/html; charset=utf-8 
+/bewerbungsverwaltung HTTP/2 200  content-type: text/html; charset=utf-8 
+/lebenslauf-analyse HTTP/2 200  content-type: text/html; charset=utf-8 
+/ats-analyse HTTP/2 200  content-type: text/html; charset=utf-8 
+/datenschutz HTTP/2 200  content-type: text/html; charset=utf-8 
+/impressum HTTP/2 200  content-type: text/html; charset=utf-8 
+/datenschutzprinzipien HTTP/2 200  content-type: text/html; charset=utf-8 

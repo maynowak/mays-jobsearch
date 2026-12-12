@@ -13,6 +13,15 @@
   vergleichbare Fenster wird zur neuen Baseline; Wirkung einer Änderung ist
   daraus allein nicht kausal ableitbar.
 
+## Production re-test 2026-12-12
+
+- Bing Webmaster Tools Owner-Screenshot: Live-Re-Test 2.12.3 **PASS**, live indexierbar
+  **TRUE**, SEO-/GEO-Probleme **0**, Meta-Description-Warnung **RESOLVED**, OpenGraph
+  **DETECTED**.
+- Regulärer Crawl und Indexierung bleiben **NOT_VERIFIED**; Performance-/Keyword-Daten
+  bleiben `ACCESS_BLOCKED`/`NO_DATA`.
+- Der Re-Test ersetzt die Baseline vom 09.12.2026 nicht und ist keine Performance-Messung.
+
 ## Beobachtungspunkte
 
 | Zeitpunkt | Schwerpunkt | Quellen | Akzeptanz |
