@@ -7,7 +7,7 @@
  *
  * Usage: node tests/e2e/jm-ux-app-acceptance.mjs --phase after|before
  */
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
@@ -17,6 +17,8 @@ const PORT = 5195;
 const BASE = `http://127.0.0.1:${PORT}`;
 const phaseIdx = process.argv.indexOf('--phase');
 const PHASE = phaseIdx > -1 ? process.argv[phaseIdx + 1] : 'after';
+const baseIdx = process.argv.indexOf('--base');
+const BASE_SHA = baseIdx > -1 ? process.argv[baseIdx + 1] : null;
 const OUT = path.join(ROOT, 'docs/evidence/JM-UX-RESULTS-RESTORE-01/app', PHASE);
 const API_LOG = path.join(ROOT, 'docs/evidence/JM-UX-RESULTS-RESTORE-01/app', `${PHASE}-api-requests.json`);
 
@@ -135,6 +137,19 @@ const probe = () => {
 };
 
 async function main() {
+  const head = (() => {
+    try { return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(); }
+    catch { return 'UNKNOWN'; }
+  })();
+  // Review finding M1: --phase only labelled the output folder. A BEFORE run
+  // from the wrong commit would silently record AFTER geometry as "before".
+  if (PHASE === 'before' && BASE_SHA && !head.startsWith(BASE_SHA)) {
+    console.error(`refusing to write BEFORE evidence from ${head.slice(0, 7)} — expected base ${BASE_SHA}`);
+    process.exit(1);
+  }
+  if (PHASE === 'before' && !BASE_SHA) {
+    console.warn(`WARNING: --phase before on ${head.slice(0, 7)} without --base. Run it from a checkout of the base commit.`);
+  }
   await mkdir(OUT, { recursive: true });
   const server = spawn(process.execPath, [path.join(ROOT, 'node_modules/vite/bin/vite.js'), '--port', String(PORT), '--strictPort'], {
     cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, BROWSER: 'none' },

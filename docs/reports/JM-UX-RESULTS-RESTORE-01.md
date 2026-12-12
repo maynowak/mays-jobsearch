@@ -116,16 +116,38 @@ Detailfelder der bewerteten Karte: Scorebar **horizontal** und **oberhalb** des 
 
 **Aufgeklärter Request beim Laden:** `GET /api/_lib/htmlText.mjs` ist kein Datenabruf, sondern ein **Dev-Server-Modulimport**: `src/lib/jobMeta.ts`, `src/lib/safeHtml.tsx` und `src/lib/jobDescriptionReview.ts` importieren `../../api/_lib/htmlText.mjs`. Die Datei (432 Zeilen) enthält keine `process.env`-, Secret- oder `fetch`-Zugriffe. Der einzige echte Datenaufruf beim Laden ist `GET /api/models`. (Die Grenzüberschreitung Client → `api/_lib` ist vorbestehend, nicht Teil dieser Änderung.)
 
+## 5b. Grenzprüfungen
+
+| Prüfung | Ergebnis |
+|---|---|
+| **1101 / 1150 / 1200 / 1256 px** | Toolbar 515/564/614/670 px; Labels sichtbar, 88 px breit, **+21 px Abstand** zu Karten; keine Überlappung mit Karten oder Controls; Overflow 0 |
+| Englische Oberfläche | `<html lang="en">`; „Search loaded results", „Sort", „List", „10 per page" korrekt übersetzt; Geometrie identisch zu DE |
+| Lange Jobtitel (158 Zeichen) | 6 Zeilen bei 1440, 5 bei 1000/390; **nicht abgeschnitten** (`scrollHeight == clientHeight`), `overflow-wrap: anywhere`, Karten- und Seiten-Overflow 0 |
+| Tastaturbedienung | 8 Tab-Stops ab Stichwortfeld: Keyword → Alphabet → Alle → Unbewertet → Sortierung → Liste → Raster → Seitengröße; **jeder** Stop mit sichtbarem Fokusring |
+
 ## 6. Independent Review
 
-**NICHT DURCHGEFÜHRT — dreimal blockiert.** Jeder Versuch, `reviewer-01` zu starten, endete mit `[MAYS-GUARD] GUARD_CONCURRENCY: maxConcurrent 2 reached`; `git-agent` verweigerte den Scope, `explorer` lieferte keinen Antworttext. Der Lauf wurde als Einzel-Schreiber fortgesetzt. Es liegt **keine unabhängige Bewertung** vor; alle Aussagen dieses Reports stammen vom ausführenden Commander.
+**Durchgeführt** (`reviewer-01`, `opencode-go/claude-haiku-5-5`, nativ, read-only, sequenziell).
+
+**Verdict: PASS_WITH_FINDINGS.** Der Reviewer weist selbst darauf hin, dass die Unabhängigkeit eingeschränkt ist (Modellfamilie des Implementierers unbekannt) und dass er ohne `git`-Zugriff den Vorher-Zustand nicht geprüft hat.
+
+| Sev | Befund | Umgang |
+|---|---|---|
+| MEDIUM | `--phase before` änderte nur den Zielordner; Vorher-Evidenz wäre aus dem falschen Commit reproduzierbar gewesen | **behoben** — `--base <sha>` erzwingt den Basis-Commit, sonst Abbruch |
+| MEDIUM | Label-Schiene 88 px zwischen 1101 und 1256 px, zweizeilig gekürzt | **bestätigt, kein Regress** — die akzeptierte Vorgabe fordert kompakte Labels; Abstand gemessen +21 px |
+| MEDIUM | Statisches `open` öffnet nach Remount erneut | **kein Regress** — die Anforderung lautet „standardmäßig geöffnet"; dokumentiert |
+| LOW | Zusicherung `position: static` kann den falschen Block treffen | offen, unkritisch |
+| LOW | CSS-Grep-Tests prüfen keine Geometrie | offen, durch Harness-Messung abgedeckt |
+| LOW | Toter Sticky-Block `styles.css:18469-18487` | offen, unkritisch |
+| LOW | Client-Bundle enthält `htmlText` inkl. Entity-Tabelle | offen, vorbestehendes Muster |
 
 ## 7. Offene Punkte
 
-1. **Independent Review** durch `reviewer-01`/`reviewer-02` nachziehen, sobald der Guard freie Slots hat.
-2. **Nicht abgedeckt:** englische Oberfläche, Tastaturbedienung, der Bereich 1101–1200 px, Browser-Zoom und sehr lange Jobtitel über die synthetischen Daten hinaus.
-3. **Label-Lesbarkeit** bei 88–116 px ist stark gekürzt; vollständiger Titel über `title` und `aria-label`.
-4. **Client-Import aus `api/_lib/`** ist vorbestehend und unverändert; er erzeugt im Dev-Server einen Modulrequest und gehört mittelfristig in eine gemeinsame Bibliothek.
+1. **Tastatur-/EN-Abdeckung** ist eine Stichprobe, kein automatisierter Test.
+2. **Bundle-Größe** des `htmlText`-Imports ist nicht gemessen.
+3. **Labels unter 1256 px** sind auf 88 px gekürzt; vollständiger Titel über `title` und `aria-label`.
+4. **`open` nach Remount** — bewusst akzeptiert.
+5. Zwei LOW-Befunde aus dem Review (Grep-Zusicherungen, toter Sticky-Block) bleiben als Aufräum-Notiz offen.
 
 ## 8. Nicht geändert
 

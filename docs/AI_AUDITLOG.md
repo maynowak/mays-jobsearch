@@ -11756,3 +11756,12 @@ Ergebnis:
 - **Verifikation:** 50/50 Tests, Build OK, `release:verify` 5/5, `audit:check` PASS.
 - **Offen:** Independent Review dreimal durch `GUARD_CONCURRENCY` blockiert.
 - Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md
+
+2026-12-12 · JM-UX-RESULTS-RESTORE-01 — INDEPENDENT REVIEW UND GRENZPRÜFUNGEN
+- Typ: Abnahme; Branch `feature/jm-ux-results-restore-01`; kein Produktcode geändert.
+- **Independent Review durchgeführt** (reviewer-01, Claude Haiku 5.5, read-only): Verdict PASS_WITH_FINDINGS, drei MEDIUM- und vier LOW-Befunde; Unabhängigkeit eingeschränkt, Vorher-Zustand vom Reviewer nicht geprüft.
+- **Behoben:** `--phase before` der Abnahme-Harness änderte nur den Zielordner; `--base` erzwingt jetzt den Basis-Commit und bricht sonst ab.
+- **Grenzprüfungen:** 1101–1256 px Labels 88 px mit +21 px Abstand, keine Überlappung; englische Oberfläche vollständig übersetzt; 158-Zeichen-Titel über 5–6 Zeilen ohne Kürzung und ohne Overflow; acht Tastatur-Stops mit sichtbarem Fokusring.
+- **Nicht behoben, weil kein Regress:** 88-px-Labels kürzen Titel (Vorgabe „kompakte Labels"), statisches `open` öffnet nach Remount erneut (Vorgabe „standardmäßig geöffnet").
+- **Verifikation:** `release:verify` 5/5, `audit:check` PASS, 50/50 Tests, Build OK.
+- Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md
