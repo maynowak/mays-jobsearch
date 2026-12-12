@@ -1,3 +1,10 @@
+2026-12-12 — Version 2.12.5 (Full Job Descriptions PATCH, PR #141) — RELEASE CANDIDATE
+
+- fix: both result cards render the complete job description by default, open and collapsible, without character limit or line clamp.
+- fix: MatchCard shows the job description at all; RemainingCard no longer truncates it at 260 characters.
+- fix: job tags are no longer capped at eight and long tokens wrap instead of overflowing.
+- Version 2.12.5 prepared as PATCH candidate; the version stays 2.12.4; Main-Merge, Deployment and Tag remain separate approval gates.
+
 2026-12-12 — Version 2.12.4 (Results Toolbar and Radar Clearance PATCH, PR #139) — RELEASE CANDIDATE
 
 - fix: results toolbar and keyword search span the full results area again (506 to 814 px at 1440); the duplicate header gutter reservation was removed.
