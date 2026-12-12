@@ -1,3 +1,11 @@
+2026-12-12 — Unreleased (SEO Foundation Consolidation, PR #145) — PATCH CANDIDATE
+
+- fix: prerender visible landing main content and an H1 in the initial HTML; the German H1 is text-equal to the React DOM, while `en-US` intentionally switches to English after mount.
+- feat: the build-artifact SEO gate derives every public route from the built sitemap, covering 19 routes automatically after PR #142 without adopting its source files prematurely.
+- feat: permanent PR/Main/Release/Production wiring: release-classification builds before verification, a new main-push `seo-gates` workflow runs the gate, `release:verify` has a sixth fail-closed SEO step, and production validation checks H1/UTF-8/OpenGraph with injectable 19-route contracts.
+- Chore: `node_modules` remains untracked; no version change, no tag, no deployment, no IndexNow.
+- Version 2.12.5 unchanged; target version 2.12.6 is a candidate only.
+
 2026-12-12 — Version 2.12.5 (Full Job Descriptions PATCH, PR #141) — RELEASE CANDIDATE
 
 - fix: both result cards render the complete job description by default, open and collapsible, without character limit or line clamp.
