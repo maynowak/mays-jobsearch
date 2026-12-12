@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340178510
+    "bytes": 340178908
   },
   "reconciliation": {
     "auditlog": {
@@ -14649,22 +14649,24 @@
     },
     {
       "path": "docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md",
-      "bytes": 1321,
-      "contentHash": "ce23298305bb52a7",
+      "bytes": 1719,
+      "contentHash": "5010b7778ed6cc73",
       "title": "REL-2026-12-12-2-12-5 — Full Job Descriptions (PATCH)",
       "category": "release",
       "classification": "auto",
-      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "status": "** `RELEASED — PRODUCTION VERIFIED`",
       "firstDate": "2026-12-12",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        141
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-12 · rel-2026-12-12-2-12-5"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {

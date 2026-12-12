@@ -1,6 +1,6 @@
 # REL-2026-12-12-2-12-5 — Full Job Descriptions (PATCH)
 
-**Status:** `OWNER RELEASE APPROVED — VERIFICATION PENDING`
+**Status:** `RELEASED — PRODUCTION VERIFIED`
 **Version:** 2.12.5 · **Base:** 2.12.4 (`86e91a04`) · **Impact:** PATCH
 **PR:** #141 · **Source:** `6f3fc7b1d9d0769e5aa0fda2038fb65c4e726f01`
 **Branch:** `feature/jm-ux-job-description-01` · **Datum:** 2026-12-12
@@ -29,6 +29,17 @@
 | `npm run build` | OK |
 | Visuelle Evidenz | 12 Screenshots, 10 169-Zeichen-Beschreibung |
 
-## 4. Trust-Anchor
+## 4. Freigabe und Ausführung
+
+| Schritt | Ergebnis |
+|---|---|
+| Merge PR #141 | Merge-Commit auf `main` |
+| Deployments | `mays-jobsearch` und `mays-job-matcher`: success |
+| Footer | `Version 2.12.5 · production · main · c5123c8` |
+| Beschreibung in Production | Anfang und Ende sichtbar, 12 Tags, kein Overflow |
+| Tag | `v2.12.5`, signiert, GitHub `verified=true` |
+| GitHub Release | veröffentlicht |
+
+## 5. Trust-Anchor
 
 Unverändert. Der Auditlog-Eintrag nennt keinen rohen Commit-Token.

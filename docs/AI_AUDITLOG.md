@@ -11839,3 +11839,10 @@ Ergebnis:
 - **Artefakte:** beide Lockfile-Felder auf 2.12.5, ein Changelog-Eintrag mit `#141`, Ledger-Eintrag `prepared`, Release-Report angelegt.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md
+
+2026-12-12 · rel-2026-12-12-2-12-5 — RELEASE-STATUS: released (Tag v2.12.5, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report
+- Typ: Ledger-Reconciliation; Dokumentations-PR; Impact NONE; keine Versionsänderung, kein neues Tag, keine erneute Veröffentlichung.
+- **Evidenz:** Merge nach main, beide Production-Deployments erfolgreich, Footer mit Version 2.12.5, vollständige Stellenbeschreibung im Production-Artefakt nachgewiesen, Tag und GitHub Release vorhanden.
+- **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md
