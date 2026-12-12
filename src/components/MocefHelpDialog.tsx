@@ -78,7 +78,21 @@ export default function MocefHelpDialog({ onClose }: Props) {
           </figure>
           <div className="mocef-help-dialog__actions">
             <button type="button" className="btn-ghost" onClick={fullscreen}>{t("mocef.help.fullscreen")}</button>
-            <p className="mocef-help-dialog__note">{t("mocef.help.roadmap")}</p>
+            <div className="mocef-help-dialog__note">
+              <p className="mocef-help-dialog__note-intro">{t("mocef.help.roadmapIntro")}</p>
+              <p className="mocef-help-dialog__note-label">{t("mocef.help.releasedLabel")}</p>
+              <ul className="mocef-help-dialog__roadmap">
+                <li>{t("mocef.help.releasedMocEF")}</li>
+                <li>{t("mocef.help.releasedProduct")}</li>
+              </ul>
+              <p className="mocef-help-dialog__note-label">{t("mocef.help.plannedLabel")}</p>
+              <ul className="mocef-help-dialog__roadmap">
+                <li>{t("mocef.help.plannedWorkflow")}</li>
+                <li>{t("mocef.help.plannedDashboard")}</li>
+                <li>{t("mocef.help.plannedKnowledge")}</li>
+              </ul>
+              <p className="mocef-help-dialog__note-disclaimer">{t("mocef.help.planningDisclaimer")}</p>
+            </div>
           </div>
           <div className="mocef-help-dialog__text">
             <h4>{t("mocef.help.howTitle")}</h4>

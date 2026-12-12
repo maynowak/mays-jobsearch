@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1991,
-    "topLevelReports": 721,
+    "reportFilesTotal": 1992,
+    "topLevelReports": 722,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340178908
+    "bytes": 340181469
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 658,
+      "entries": 659,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 710,
+      "reportRefs": 711,
       "prs": [
         1,
         2,
@@ -1132,6 +1132,7 @@
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
+      "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
@@ -1238,7 +1239,7 @@
     ]
   },
   "linkCheck": {
-    "files": 859,
+    "files": 860,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -8350,6 +8351,28 @@
       "assetRefCount": 4,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
+      "bytes": 2561,
+      "contentHash": "8d5f9e2dc5ecbf71",
+      "title": "JM-MOCEF-ROADMAP-UPDATE-01 — Roadmap unter der MOCEF-Infografik",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTIERT — visuelle Abnahme belegt",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-MOCEF-ROADMAP-UPDATE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
