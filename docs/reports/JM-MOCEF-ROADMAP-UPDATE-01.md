@@ -1,0 +1,50 @@
+# JM-MOCEF-ROADMAP-UPDATE-01 — Roadmap unter der MOCEF-Infografik
+
+**Status:** IMPLEMENTIERT — visuelle Abnahme belegt
+**Branch:** `feature/jm-mocef-roadmap-update-01` · **Basis:** `4f5a26cd` (main, 2.12.5) · **Impact:** PATCH · **Version:** 2.12.5 unverändert
+**Grenzen:** kein Merge, kein Deployment, keine SEO-Änderung, keine Versionsänderung.
+
+## 1. Ausgangslage
+
+Die MOCEF-Hilfe zeigte unter der Infografik eine einzige Textzeile (`mocef.help.roadmap`), die den Stand 2.9.0 als aktuell und 2.12.0 als Release Candidate beschrieb. Seit dem Lifecycle-Abschluss ist 2.12.5 veröffentlicht; die Zeile war damit nachweislich veraltet und trennte Ist und Planung nicht.
+
+## 2. Änderung
+
+Die Infografik bleibt unverändert. An ihrer Stelle steht jetzt eine strukturierte Roadmap mit zwei getrennten Blöcken und einem ausdrücklichen Planungsvorbehalt.
+
+| Block | Deutsch | Englisch |
+|---|---|---|
+| Ist-Stand | „Veröffentlicht" | „Released" |
+| Planung | „Geplant (unverbindlich)" | „Planned (non-binding)" |
+| Vorbehalt | „Versionsnummern und Stufen sind unverbindliche Planung, kein Versprechen." | „Version numbers and stages are non-binding planning, not a commitment." |
+
+Inhaltlich getrennt:
+
+- **Veröffentlicht:** 2.9.0 MOCEF-Austausch (Markdown-Export/-Import, KI-Chat, Vorschau, Übernahme); 2.12.0–2.12.5 öffentliche Produktseiten, SEO-Grundlage, vollständige Stellenbeschreibungen.
+- **Geplant (unverbindlich):** 2.13.0 Application Workflow, 2.14.0 Career Dashboard, 2.15.0 Personal Career Knowledge.
+
+Sachlich unverändert: Workflow, Dashboard und Career Context sind **heute nicht implementiert** — das steht weiterhin ausdrücklich im Disclaimer.
+
+## 3. Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `src/components/MocefHelpDialog.tsx` | einzeiliger Hinweis ersetzt durch strukturierte Blöcke (Labels, Listen, Disclaimer) |
+| `src/i18n.tsx` | 9 neue Schlüssel je Sprache, veralteter `mocef.help.roadmap` entfernt; Parität geprüft |
+| `src/styles.css` | Regeln für Labels, Listen und Disclaimer |
+
+## 4. Abnahme
+
+| Prüfung | Ergebnis |
+|---|---|
+| i18n-Parität | alle `mocef.help.*`-Schlüssel genau 2× (DE/EN) |
+| Build | OK |
+| Tests | 841/842 — ein Fehlschlag: bekannter `CvBuilderEditorPdf`-Umgebungsflake, isoliert grün |
+| DE 1440/768/390 | Labels, 5 Einträge, Disclaimer, Infografik geladen, Overflow 0 |
+| EN 1440/768/390 | dito |
+
+Evidenz: `docs/evidence/JM-MOCEF-ROADMAP-UPDATE-01/{de,en}-{1440,768,390}.png`
+
+## 5. Nicht geändert
+
+Infografik, SEO, Version, Tag, Deployment, MOCEF-Datenformat.
