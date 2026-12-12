@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1990,
-    "topLevelReports": 720,
+    "reportFilesTotal": 1991,
+    "topLevelReports": 721,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340177189
+    "bytes": 340178510
   },
   "reconciliation": {
     "auditlog": {
       "entries": 658,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 709,
+      "reportRefs": 710,
       "prs": [
         1,
         2,
@@ -1238,7 +1238,7 @@
     ]
   },
   "linkCheck": {
-    "files": 858,
+    "files": 859,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -14645,6 +14645,26 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md",
+      "bytes": 1321,
+      "contentHash": "ce23298305bb52a7",
+      "title": "REL-2026-12-12-2-12-5 — Full Job Descriptions (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · rel-2026-12-12-2-12-5"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
