@@ -11739,3 +11739,9 @@ Ergebnis:
 - Typ: Selbsttest der Governance-Gates; kein Produktcode.
 - Zweck: prüfen, ob ein Report, der ausschließlich im Log referenziert wird, beide Gates besteht.
 - Log: docs/reports/GATE-SELFTEST-01-LOG-ONLY-REGISTRATION.md
+
+2026-12-12 · JM-REL-LEDGER-RECONCILIATION-03 — FIVE RELEASE LEDGER PLAN
+- Base main `772f5c77`; Lifecycle-Engine aus PR #131 und Evidenz aus PR #132 wiederverwendet.
+- 2.11.0–2.12.3: 25 Dokumentationsänderungen in einem gescopten Plan, 0 Blocker.
+- Kein APPLY, keine `RELEASES.json`-Mutation, kein Main-Merge, kein Tag/Release.
+- Log: docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md

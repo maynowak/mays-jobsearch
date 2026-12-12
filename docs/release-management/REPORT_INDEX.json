@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1983,
-    "topLevelReports": 713,
+    "reportFilesTotal": 1984,
+    "topLevelReports": 714,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340136486
+    "bytes": 340141930
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 650,
+      "entries": 651,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 702,
+      "reportRefs": 703,
       "prs": [
         1,
         2,
@@ -88,6 +88,7 @@
         129,
         130,
         131,
+        132,
         133
       ]
     },
@@ -120,7 +121,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 868,
+      "tokens": 869,
       "verified": true,
       "numericRunOrDeploymentIds": 45,
       "uuidFragments": 24,
@@ -584,6 +585,7 @@
       "75b8c63": "verified",
       "75f5cae": "verified",
       "770a96f": "verified",
+      "772f5c77": "verified",
       "776112b": "verified",
       "776ea4a": "verified",
       "7866d4e": "verified",
@@ -1129,6 +1131,7 @@
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
+      "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
       "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
@@ -1231,7 +1234,7 @@
     ]
   },
   "linkCheck": {
-    "files": 846,
+    "files": 847,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -9332,6 +9335,31 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-02 · JM-REL-03D-POST-MERGE"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
+      "bytes": 5444,
+      "contentHash": "fb3291530e974623",
+      "title": "JM-REL-LEDGER-RECONCILIATION-03 — Five-Release Ledger Plan",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-08",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        131,
+        132
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-REL-LEDGER-RECONCILIATION-03"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
