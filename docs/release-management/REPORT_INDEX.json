@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340136341
+    "bytes": 340136345
   },
   "reconciliation": {
     "auditlog": {
@@ -120,9 +120,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 869,
+      "tokens": 868,
       "verified": true,
-      "numericRunOrDeploymentIds": 46,
+      "numericRunOrDeploymentIds": 45,
       "uuidFragments": 24,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -693,7 +693,6 @@
       "971830e": "verified",
       "97a60df": "crossRepoRis",
       "982d4c1": "verified",
-      "992382612204": "numericRunOrDeploymentIds",
       "994e588": "verified",
       "994e5881": "verified",
       "998bb95": "verified",
@@ -14599,8 +14598,8 @@
     },
     {
       "path": "docs/reports/RELEASE-01J-DUPLICATE-DETERMINISM-PRIVACY.md",
-      "bytes": 3025,
-      "contentHash": "5aa56d954a2c6acb",
+      "bytes": 3029,
+      "contentHash": "fe8f7e2972b7b977",
       "title": "RELEASE-01J — Duplikatprüfung, Ref-Unabhängigkeit, Datenschutz-Rest",
       "category": "release",
       "classification": "auto",

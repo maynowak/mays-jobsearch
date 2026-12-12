@@ -38,14 +38,14 @@ verglichen — siehe § 4.
 
 ## 3. Datenschutz-Rest im Release-Scope
 
-`992382612204` stand wieder in `docs/AI_AUDITLOG.md:4421`. Ursache ist nicht diese Arbeit,
+`<ACCOUNT-ID-B>` stand wieder in `docs/AI_AUDITLOG.md:4421`. Ursache ist nicht diese Arbeit,
 sondern die Historie: `8d6cf38e fix(merge): restore full auditlog and changelog after union
 resolution` hat den vollständigen Log wiederhergestellt und damit die zuvor ersetzte Kennung
 zurückgebracht — in `8edcd85a` und in `origin/main` je **1×** vorhanden.
 
 Ersetzt durch `<ACCOUNT-ID-B>`, konsistent zur ersten Redaktionsrunde. Nachsuche über alle
 Release-Dateien: **0 Treffer** für alle ersetzten Muster. Der abgeleitete Schlüssel im
-`REPORT_INDEX.json` (`"992382612204": "numericRunOrDeploymentIds"`) verschwindet mit der
+`REPORT_INDEX.json` (`"<ACCOUNT-ID-B>": "numericRunOrDeploymentIds"`) verschwindet mit der
 Neuerzeugung, weil er aus dem Log stammt.
 
 ## 4. Verifikation

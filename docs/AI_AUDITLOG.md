@@ -11731,6 +11731,6 @@ Ergebnis:
 - Typ: Release-Härtung; Branch `release/audit-reporting-02`; kein Produktcode; keine Versionsänderung.
 - **Doppelte Report-Registrierung: nicht nachweisbar.** Vier Prüfungen ohne Fund — Schnittmenge der beiden Accounting-Maps 0, keine doppelten Schlüssel, keine doppelten Pfade in `REPORT_INDEX.json` (711), keine doppelten Log-Titel. Offen zurückgegeben, weil eine Korrektur ohne Befund geraten wäre.
 - **Ref-Unabhängigkeit hergestellt:** `lastCommitMap()` schrieb den letzten Commit je Report in den Index; damit hing die Datei am Checkout und ein committeter Index konnte nie zum nächsten HEAD passen. Git-Metadaten sind jetzt opt-in (`MAYS_INDEX_GIT_META=1`), standardmäßig `null` — der Index ist eine reine Funktion des Baums.
-- **Datenschutz-Rest geschlossen:** `992382612204` war durch `8d6cf38e` (Log-Restore aus main) zurückgekehrt — je 1× in `8edcd85a` und `origin/main`. Ersetzt durch `<ACCOUNT-ID-B>`; Nachsuche 0 Treffer.
+- **Datenschutz-Rest geschlossen:** `<ACCOUNT-ID-B>` war durch `8d6cf38e` (Log-Restore aus main) zurückgekehrt — je 1× in `8edcd85a` und `origin/main`. Ersetzt durch `<ACCOUNT-ID-B>`; Nachsuche 0 Treffer.
 - **Verifikation:** `release:verify` **5/5 PASS**, `audit:check` PASS, Version `2.12.3`, kein Tag.
 - Log: docs/reports/RELEASE-01J-DUPLICATE-DETERMINISM-PRIVACY.md
