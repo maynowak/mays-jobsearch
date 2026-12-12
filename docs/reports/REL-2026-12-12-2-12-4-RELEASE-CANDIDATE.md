@@ -1,6 +1,6 @@
 # REL-2026-12-12-2-12-4 — Results Toolbar and Radar Clearance (PATCH)
 
-**Status:** `OWNER RELEASE APPROVED — VERIFICATION PENDING`
+**Status:** `RELEASED — PRODUCTION VERIFIED`
 **Version:** 2.12.4 · **Base:** 2.12.3 (`c9c72292`) · **Impact:** PATCH
 **PR:** #139 · **Source:** `9f571cc0acfaa12d7243ad050394655809362d05`
 **Branch:** `feature/jm-ux-results-restore-01`
@@ -42,6 +42,13 @@
 
 Der Auditlog-Eintrag dieses Releases referenziert den Source-Commit bewusst **ohne** rohen SHA-Token. Der Trust-Anchor (`SHA_EVIDENCE.json`) bleibt unverändert; eine neue Evidenzannahme war nicht erforderlich und ist ohne separate Freigabe nicht zulässig.
 
-## 6. Freigabe
+## 6. Freigabe und Ausführung
 
-Release durch den Owner genehmigt. Merge, Deployment und Tag folgen den getrennten Gates.
+| Schritt | Ergebnis |
+|---|---|
+| Merge PR #139 | `f70e4257ec55bc5b42a551186c2263a61a9e9904` (Eltern `7f333a8d` + `2314cb8e`) |
+| Production-Deployment | `mays-jobsearch` und `mays-job-matcher`, beide `success` für den Merge-Commit |
+| Footer im Browser | `Version 2.12.4 · production · main · f70e425` |
+| Tag | `v2.12.4`, annotiert und signiert, GitHub `verified=true` |
+| GitHub Release | `v2.12.4`, veröffentlicht, nicht Draft |
+| Ledger | `released` mit Tag, Release-Commit und GitHub Release |
