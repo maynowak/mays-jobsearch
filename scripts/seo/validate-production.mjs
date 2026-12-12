@@ -50,6 +50,7 @@ export async function validateProduction({
   sha,
   fetchImpl = globalThis.fetch,
   root = process.cwd(),
+  routes = PUBLIC_INDEXABLE_ROUTES,
 } = {}) {
   if (!isCanonicalProductionHost(url)) {
     throw new Error(`not the exact canonical production host: ${url}`);
@@ -94,7 +95,7 @@ export async function validateProduction({
     }
   }
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
-  const expectedSitemapUrls = PUBLIC_INDEXABLE_ROUTES.map(canonicalUrl);
+  const expectedSitemapUrls = routes.map(canonicalUrl);
   if (sitemapUrls.length !== expectedSitemapUrls.length) {
     throw new Error(`sitemap contains ${sitemapUrls.length} URLs; expected ${expectedSitemapUrls.length}`);
   }
@@ -112,7 +113,7 @@ export async function validateProduction({
   // Fail closed when a URL advertised in the sitemap is not actually served as
   // an indexable public page. This catches routing/rewrite regressions before
   // IndexNow can submit a 404 or a redirect to the SPA shell.
-  for (const route of PUBLIC_INDEXABLE_ROUTES) {
+  for (const route of routes) {
     const publicUrl = canonicalUrl(route);
     const pageResponse = await fetchImpl(publicUrl);
     if (pageResponse.status !== 200) {

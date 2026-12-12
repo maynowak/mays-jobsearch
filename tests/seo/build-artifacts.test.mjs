@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { validateHtml, PUBLIC_ROUTES, routeToFile } from "../../scripts/seo/validate-build-artifacts.mjs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { validateHtml, PUBLIC_ROUTES, readSitemapRoutes, routeToFile } from "../../scripts/seo/validate-build-artifacts.mjs";
 
 const ORIGIN = "https://www.mays-job-matcher.app";
 
@@ -73,5 +76,54 @@ describe("SEO build gate", () => {
   it("fails when the description is missing", () => {
     const html = page().replace(/<meta name="description"[^>]*>/, "");
     expect(validateHtml({ route: "/", html, origin: ORIGIN }).findings).toContain("expected exactly one description, found 0");
+  });
+
+  it("discovers all 19 public routes from a PR #142-compatible sitemap", () => {
+    const dist = mkdtempSync(join(tmpdir(), "seo-sitemap-"));
+    const routes = [
+      "/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse",
+      "/datenschutz", "/impressum", "/datenschutzprinzipien",
+      "/berufsfelder/softwareentwicklung", "/berufsfelder/cloud-engineering", "/berufsfelder/it-administration",
+      "/berufsfelder/devops", "/berufsfelder/it-security", "/berufsfelder/it-oeffentlicher-dienst",
+      "/regionen/frankfurt-am-main", "/regionen/darmstadt", "/regionen/rhein-main", "/regionen/mainz",
+    ];
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset>${routes.map((route) => `<url><loc>${ORIGIN}${route}</loc></url>`).join("")}</urlset>`;
+    writeFileSync(join(dist, "sitemap.xml"), sitemap);
+    const result = readSitemapRoutes({ dist, origin: ORIGIN });
+    rmSync(dist, { recursive: true, force: true });
+    expect(result.findings).toEqual([]);
+    expect(result.routes).toHaveLength(19);
+    expect(result.routes).toContain("/berufsfelder/softwareentwicklung");
+    expect(result.routes).toContain("/regionen/mainz");
+  });
+
+  it("fails closed when the build sitemap is missing", () => {
+    const dist = mkdtempSync(join(tmpdir(), "seo-sitemap-missing-"));
+    const result = readSitemapRoutes({ dist, origin: ORIGIN });
+    rmSync(dist, { recursive: true, force: true });
+    expect(result.routes).toEqual([]);
+    expect(result.findings).toContain("sitemap.xml is missing from the build");
+  });
+
+  it("requires OpenGraph and robots for non-legal pilot routes", () => {
+    const html = page({ route: "/berufsfelder/softwareentwicklung" }).replace(/<meta property="og:[^>]*>/g, "");
+    const { findings } = validateHtml({ route: "/berufsfelder/softwareentwicklung", html, origin: ORIGIN });
+    expect(findings).toContain("missing og:title");
+    expect(findings).toContain("missing og:description");
+    expect(findings).toContain("missing og:site_name");
+  });
+
+  it("allows legal pages without OpenGraph but still checks robots", () => {
+    const html = page({ route: "/impressum" }).replace(/<meta property="og:[^>]*>/g, "");
+    const { findings } = validateHtml({ route: "/impressum", html, origin: ORIGIN });
+    expect(findings.filter((finding) => finding.includes("og:"))).toEqual([]);
+    expect(findings.some((finding) => finding.startsWith("robots does not allow indexing"))).toBe(false);
+  });
+
+  it("keeps the static landing H1 text exact after the prerender", () => {
+    const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
+    const { findings, info } = validateHtml({ route: "/", html, origin: ORIGIN });
+    expect(findings).toEqual([]);
+    expect(info.h1).toBe("Finde Jobs, die wirklich zu dir passen.");
   });
 });

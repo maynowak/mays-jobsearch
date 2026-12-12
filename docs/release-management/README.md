@@ -24,6 +24,22 @@ node scripts/release-management/build-report-index.mjs --help
 
 `--root <dir>` (überwiegend für Tests) erlaubt die Arbeit an einem alternativen Repository-Root.
 
+## SEO-Build-Gate vor der Release-Verifikation
+
+`npm run release:verify` enthält seit C00-C den sechsten Schritt `seo build artifacts`.
+Dieser prüft die tatsächlich gebauten Dateien in `dist/` und schlägt ohne Build fail-closed fehl.
+Vor der Release-Verifikation daher immer:
+
+```bash
+npm ci
+npm run build
+npm run release:verify
+```
+
+Der PR-Check `release-classification` führt diese beiden Schritte selbst aus; der Main-Push-Workflow
+`seo-gates` baut und validiert ebenfalls. Die Route-Liste wird aus `dist/sitemap.xml` gelesen und
+wächst mit neuen öffentlichen Seiten automatisch mit.
+
 ## Was deterministisch garantiert ist
 
 - Ausgabe hängt **nur** vom Inhaltsstand ab: keine Zeitstempel, keine HEAD-SHAs, keine

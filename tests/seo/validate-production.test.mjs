@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import {
+  PUBLIC_INDEXABLE_ROUTES,
   SITE_ORIGIN,
   canonicalUrl,
   loadIndexNowKey,
@@ -10,7 +11,7 @@ import { validateProduction } from "../../scripts/seo/validate-production.mjs";
 const keyInfo = loadIndexNowKey(process.cwd());
 const sha = "0123456789abcdef0123456789abcdef01234567";
 
-function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
+function mockFetch({ keyText = keyInfo.key, sitemapExtra = "", routes = PUBLIC_INDEXABLE_ROUTES } = {}) {
   return vi.fn(async (url) => {
     const value = String(url);
     if (value === `${SITE_ORIGIN}/`) {
@@ -23,18 +24,7 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
     if (value === `${SITE_ORIGIN}/assets/main-abc.js`) {
       return { status: 200, text: async () => `commitSha:"${sha}"` };
     }
-    if (
-      [
-        "/ki-jobsuche",
-        "/job-matching",
-        "/bewerbungsverwaltung",
-        "/lebenslauf-analyse",
-        "/ats-analyse",
-        "/datenschutz",
-        "/impressum",
-        "/datenschutzprinzipien",
-      ].includes(value.slice(SITE_ORIGIN.length))
-    ) {
+    if (routes.includes(value.slice(SITE_ORIGIN.length))) {
       return {
         status: 200,
         text: async () => `<html><head><meta charset="utf-8" /><meta property="og:title" content="Test Landing" /><meta property="og:description" content="Test description for the production validator fixture." /><meta property="og:site_name" content="May's Job Matcher" /><link rel="canonical" href="${value}" /><meta name="robots" content="index,follow" /></head><h1>Test Landing</h1></html>`,
@@ -44,17 +34,7 @@ function mockFetch({ keyText = keyInfo.key, sitemapExtra = "" } = {}) {
       return { status: 200, text: async () => keyText };
     }
     if (value === `${SITE_ORIGIN}/sitemap.xml`) {
-      const locs = [
-        "/",
-        "/ki-jobsuche",
-        "/job-matching",
-        "/bewerbungsverwaltung",
-        "/lebenslauf-analyse",
-        "/ats-analyse",
-        "/datenschutz",
-        "/impressum",
-        "/datenschutzprinzipien",
-      ]
+      const locs = routes
         .map((route) => `<url><loc>${canonicalUrl(route)}</loc></url>`)
         .join("");
       return { status: 200, text: async () => `<urlset>${locs}${sitemapExtra}</urlset>` };
@@ -98,6 +78,19 @@ describe("validateProduction", () => {
         fetchImpl: mockFetch({ sitemapExtra: `<url><loc>${SITE_ORIGIN}/extra-page</loc></url>` }),
       })
     ).rejects.toThrow(/sitemap contains 10 URLs; expected 9/);
+  });
+
+  it("supports the 19 public routes from the PR #142 sitemap via injected routes", async () => {
+    const routes = [
+      "/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse",
+      "/datenschutz", "/impressum", "/datenschutzprinzipien",
+      "/berufsfelder/softwareentwicklung", "/berufsfelder/cloud-engineering", "/berufsfelder/it-administration",
+      "/berufsfelder/devops", "/berufsfelder/it-security", "/berufsfelder/it-oeffentlicher-dienst",
+      "/regionen/frankfurt-am-main", "/regionen/darmstadt", "/regionen/rhein-main", "/regionen/mainz",
+    ];
+    const result = await validateProduction({ sha, fetchImpl: mockFetch({ routes }), routes });
+    expect(result.ok).toBe(true);
+    expect(result.sitemapUrls).toBe(19);
   });
 
   it("rejects a sitemap that contains a private URL", async () => {

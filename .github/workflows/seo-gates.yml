@@ -1,0 +1,31 @@
+# Permanent SEO gate on main. PRs run the same build-artifact contract through
+# release-classification.yml -> release:verify -> seo build artifacts.
+# The gate derives its route list from the built sitemap, so new public pages
+# are covered automatically (including the 19-route sitemap after PR #142).
+name: "SEO gates"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-artifacts:
+    name: "SEO build artifacts"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: "Install dependencies"
+        run: npm ci
+      - name: "Build production artifacts"
+        run: npm run build
+      - name: "Validate every sitemap route in dist"
+        run: npm run seo:build

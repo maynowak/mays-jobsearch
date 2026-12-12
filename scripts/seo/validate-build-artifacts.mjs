@@ -14,6 +14,9 @@ import { join, resolve } from 'node:path';
 
 export const DEFAULT_ORIGIN = 'https://www.mays-job-matcher.app';
 
+// Baseline routes kept for unit fixtures. The runtime gate discovers the
+// actual public routes from the built sitemap, so PR #142's ten additional
+// pages are validated automatically after merge without hardcoding them here.
 export const PUBLIC_ROUTES = [
   '/',
   '/ki-jobsuche',
@@ -26,8 +29,52 @@ export const PUBLIC_ROUTES = [
   '/datenschutzprinzipien',
 ];
 
-/** Routes that must stay indexable; legal pages are public but not landing copy. */
-const INDEXABLE = new Set(['/', '/ki-jobsuche', '/job-matching', '/bewerbungsverwaltung', '/lebenslauf-analyse', '/ats-analyse']);
+/**
+ * Reads all public routes from the built sitemap. This makes the gate
+ * forward-compatible with new public pages (for example the ten Orchestra C
+ * role/regional pages in PR #142) while still failing closed on a missing or
+ * malformed sitemap.
+ * @returns {{routes: string[], findings: string[]}}
+ */
+export function readSitemapRoutes({ dist, origin = DEFAULT_ORIGIN } = {}) {
+  const findings = [];
+  if (!dist) return { routes: [], findings: ['dist directory is missing'] };
+  const sitemapPath = join(dist, 'sitemap.xml');
+  if (!existsSync(sitemapPath)) return { routes: [], findings: ['sitemap.xml is missing from the build'] };
+  const xml = readFileSync(sitemapPath, 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => match[1].trim());
+  if (!locs.length) return { routes: [], findings: ['sitemap.xml contains no <loc> entries'] };
+  const routes = [];
+  const seen = new Set();
+  for (const loc of locs) {
+    let parsed;
+    try {
+      parsed = new URL(loc);
+    } catch {
+      findings.push(`sitemap contains invalid URL: ${loc}`);
+      continue;
+    }
+    if (parsed.origin !== origin) {
+      findings.push(`sitemap URL has unexpected origin: ${loc}`);
+      continue;
+    }
+    if (parsed.search || parsed.hash) {
+      findings.push(`sitemap URL must not contain query or hash: ${loc}`);
+      continue;
+    }
+    const route = parsed.pathname;
+    if (seen.has(route)) {
+      findings.push(`sitemap contains duplicate route: ${route}`);
+      continue;
+    }
+    seen.add(route);
+    routes.push(route);
+  }
+  return { routes, findings };
+}
+
+/** Legal pages are public and indexable but intentionally have no OpenGraph. */
+const LEGAL_ROUTES = new Set(['/datenschutz', '/impressum', '/datenschutzprinzipien']);
 
 const decodeOnce = (value) => value
   .replace(/&amp;/g, '&')
@@ -86,7 +133,7 @@ export function validateHtml({ route, html, origin = DEFAULT_ORIGIN }) {
 
   // 5. OpenGraph values must exist and be decoded exactly once. Legal pages
   //    are deliberately without OpenGraph (they are not share targets).
-  for (const prop of INDEXABLE.has(route) ? ['og:title', 'og:description', 'og:site_name'] : []) {
+  for (const prop of LEGAL_ROUTES.has(route) ? [] : ['og:title', 'og:description', 'og:site_name']) {
     const raw = attr(html, { name: 'property', value: prop });
     if (raw === null) { findings.push(`missing ${prop}`); continue; }
     if (raw.trim().length === 0) { findings.push(`${prop} is empty`); continue; }
@@ -100,8 +147,8 @@ export function validateHtml({ route, html, origin = DEFAULT_ORIGIN }) {
   const robots = attr(html, { name: 'name', value: 'robots' }) ?? '';
   info.robots = robots;
   // \bindex\b must not match inside "noindex".
-  if (INDEXABLE.has(route) && !/\bindex\b/i.test(robots)) findings.push(`robots does not allow indexing: "${robots}"`);
-  if (INDEXABLE.has(route) && /\bnoindex\b/i.test(robots)) findings.push(`robots does not allow indexing: "${robots}"`);
+  if (!/\bindex\b/i.test(robots)) findings.push(`robots does not allow indexing: "${robots}"`);
+  if (/\bnoindex\b/i.test(robots)) findings.push(`robots does not allow indexing: "${robots}"`);
 
   return { findings, info };
 }
@@ -134,7 +181,9 @@ function main() {
   }
 
   const findings = [];
-  for (const route of PUBLIC_ROUTES) {
+  const discovery = readSitemapRoutes({ dist: opts.dist, origin: opts.origin });
+  findings.push(...discovery.findings);
+  for (const route of discovery.routes) {
     const file = routeToFile(opts.dist, route);
     if (!existsSync(file)) { findings.push(`${route}: build artifact missing (${file})`); continue; }
     let html;
@@ -160,7 +209,7 @@ function main() {
     for (const finding of findings) console.error(`  - ${finding}`);
     return 1;
   }
-  console.log(`SEO build gate: PASS — ${PUBLIC_ROUTES.length} routes, version ${version}`);
+  console.log(`SEO build gate: PASS — ${discovery.routes.length} sitemap routes, version ${version}`);
   return 0;
 }
 

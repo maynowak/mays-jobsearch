@@ -1,23 +1,28 @@
 # JM-SEO-FOUNDATION-CONSOLIDATION-01 — Befund, initiales Rendering und dauerhafte Gates
 
-**Status:** IMPLEMENTIERT — Gates grün, Negativtests belegt
-**Branch:** `feature/jm-seo-foundation-consolidation-01` · **Basis:** `86e91a04` (main, 2.12.4) · **Version:** 2.12.4 unverändert
+**Status:** IMPLEMENTIERT — FINAL ACCEPTANCE PENDING INDEPENDENT REVIEW  
+**Basis:** `4f5a26cd9d2356a21d7b6070df9f5fd8a46b93da` (main, 2.12.5)  
+**Branch:** `feature/jm-seo-foundation-consolidation-01`  
+**Version:** 2.12.5 unverändert  
+**Release-Impact:** PATCH-Kandidat (keine Versionsänderung)  
+**Zielversion (nur Kandidat):** 2.12.6  
 **Grenzen:** kein Merge, kein Release, kein Deployment, kein IndexNow.
 
 ## C00-A — Konsolidierung
 
 | Befund | Klassifikation | Evidenz |
 |---|---|---|
-| OpenGraph-Encoding | **NO_PRODUCT_DEFECT** | Rohbytes valides UTF-8, `charset=utf-8` auf allen vier Hosts; `&amp;` ist die korrekte Entität; Latin-1-Sicht reproduziert Bings `Ã¼` zeichengenau |
-| Fehlende H1 auf `/` | **EXISTING_RENDERING_GAP** | initiales HTML 3 190 B ohne `<h1>`, H1 nur nach JS; `git log -S"<h1" -- index.html` leer |
-| JSON-LD | **EXISTING_CAPABILITY_GAP** | 0 Blöcke auf allen neun Routen, `git log -S"application/ld+json"` leer |
-| Merge-Historie | **unauffällig** | `7f333a8d`/`86e91a04` berühren keine SEO-Datei; Head-Metadaten über F00 → Re-Test → HEAD identisch |
+| OpenGraph-Encoding | **NO_PRODUCT_DEFECT** | Rohbytes valides UTF-8, `charset=utf-8` auf allen Hosts; `&amp;` ist die korrekte Entität; Latin-1-Sicht reproduziert Bings `Ã¼` zeichengenau |
+| Fehlende H1 auf `/` | **EXISTING_RENDERING_GAP** | initiales Production-HTML 3 190 B ohne `<h1>`, H1 nur nach JS; in der Git-Historie nie vorhanden |
+| JSON-LD | **EXISTING_CAPABILITY_GAP** | 0 Blöcke auf allen 19 Routen; `git log -S"application/ld+json"` leer |
+| Merge-Historie | **unauffällig** | `7f333a8d..86e91a04` berührt keine SEO-/Sitemap-/Metadata-Datei; F00 → Re-Test → HEAD unverändert |
+| F00-Baseline | **unverändert** | keine Überschneidung mit diesem Branch; keine Encoding-Transformation |
 
-**Abweichende Bing-Re-Tests:** Bing zeigt weiterhin `KI-gestÃ¼tzte` und `May&#39;s`, obwohl die Auslieferung unverändert korrekt ist. Das ist eine **Anzeige-/Dekodierabweichung des Crawlers**, kein Regressionssignal. Die historische F00-Baseline (09.12.2026) bleibt unverändert.
+Die abweichende Bing-Anzeige (`KI-gestÃ¼tzte`, `May&#39;s`) bleibt eine **Crawler-Anzeige-/Dekodierabweichung**, kein Produktdefekt.
 
 ## C00-B — Crawler-Rendering
 
-Die Startseite liefert jetzt im **initialen HTML** den sichtbaren Hauptinhalt inklusive H1:
+Die Startseite liefert im initialen HTML sichtbaren Hauptinhalt inklusive H1:
 
 | Prüfung | Initial | Nach Mount |
 |---|---|---|
@@ -26,36 +31,53 @@ Die Startseite liefert jetzt im **initialen HTML** den sichtbaren Hauptinhalt in
 | Prerender-Knoten | vorhanden | vom Mount entfernt |
 | Page-Errors | — | keine |
 
-Kein Cloaking (derselbe Text, derselbe Platz), keine doppelte Überschrift, keine UX-Änderung. Die React-Seite erhielt dafür ein Leerzeichen vor dem `<br>`, damit die Texte exakt übereinstimmen.
+Das Leerzeichen vor `<br>` wurde sowohl im statischen H1 als auch in `LandingPage2.tsx` konsistent gemacht. Kein Cloaking, keine doppelte Überschrift, keine UX-Änderung.
 
 ## C00-C — Dauerhafte Gates
 
-| Ebene | Erweiterung |
+| Ebene | Umsetzung |
 |---|---|
-| PR / MAIN | neues `scripts/seo/validate-build-artifacts.mjs` prüft **die Build-Artefakte** aller neun Sitemap-Routen: genau eine H1, Titel, Beschreibung, Self-Canonical, dekodierte OG-Werte (kein `&amp;amp;`), UTF-8, Robots; erkennt zusätzlich **veraltete Builds** (Bundle ohne aktuelle Version) |
-| PR / MAIN | 10 Positiv-/Negativtests in `tests/seo/build-artifacts.test.mjs` |
-| RELEASE | `release:verify` hat jetzt einen sechsten Schritt `seo build artifacts` — fehlende oder veraltete Build-Evidenz blockiert die Acceptance |
-| PRODUCTION | `validate-production.mjs` prüft zusätzlich H1 je öffentlicher Route, UTF-8, Mojibake und OG-Werte; `--also <url>` prüft das zweite Production-Projekt mit demselben Vertrag |
+| **Build-Artefakte** | `scripts/seo/validate-build-artifacts.mjs` liest die **tatsächlich gebaute `dist/sitemap.xml`** und validiert jede dort beworbene Route: genau eine H1, Titel, eine Description, Self-Canonical, dekodierte OG-Werte, UTF-8, Robots; Stale-Build-Erkennung über die Bundle-Version. Keine hartkodierte 9-Routen-Liste mehr. |
+| **19-URL-Kompatibilität** | Auf diesem Branch werden 9 Sitemap-Routen geprüft; sobald PR #142 seine 19-URL-Sitemap mitbringt, prüft derselbe Gate automatisch alle 19. Ein Fixture-Test mit 19 Routen belegt die Kompatibilität, ohne PR-#142-Dateien vorzeitig zu übernehmen. |
+| **PR** | `release-classification.yml` führt jetzt `npm ci` und `npm run build` vor `npm run release:verify` aus; der sechste Release-Schritt `seo build artifacts` hat damit echte Build-Artefakte. |
+| **Main** | Neue Workflow-Datei `.github/workflows/seo-gates.yml` läuft bei Push auf `main`, baut die App und führt `npm run seo:build` aus. |
+| **Release** | `release:verify` enthält den sechsten Schritt `seo build artifacts`; ohne `dist` schlägt er fail-closed fehl. Release-Prozess: `npm ci && npm run build && npm run release:verify`. |
+| **Production** | `validate-production.mjs` prüft Charset, Mojibake, genau eine H1, OG-Werte und Doppelkodierung sowie H1/Canonical/Robots je öffentlicher Route. Die Routen sind injizierbar (`routes=`) und folgen standardmäßig `PUBLIC_INDEXABLE_ROUTES`; PR #142 erweitert diesen Vertrag automatisch auf 19. `--also <url>` prüft das zweite Production-Projekt. |
 
-Ergebnis: `release:verify` **6/6 PASS**, SEO-Gate **9 Routen PASS**, 22 SEO-Tests grün.
+### 19-URL-Vertrag
 
-## C00-D — Structured Data (Vorschlag, keine Umsetzung)
+- Aktueller Branch: **9** Sitemap-Routen (Produkt-, Rechts- und Startseite).
+- PR #142: **19** Sitemap-Routen (zusätzlich 6 Berufsfelder und 4 Regionen).
+- Der Build-Gate ist sitemap-dynamisch; ein 19-Routen-Fixture-Test und ein injectable Production-Routen-Test sichern die Kompatibilität.
+- Es werden **keine** PR-#142-Seiten, Sitemap-Einträge oder IndexNow-Änderungen in diesen Branch übernommen.
 
-| Typ | Ort | Begründung |
-|---|---|---|
-| `Organization` | `/` | Name, URL, Logo — aus vorhandenen, belegten Angaben |
-| `WebSite` + `SearchAction` | `/` | die Site hat eine echte Suchfunktion (`/search`) |
-| `WebApplication` | `/` | Browser-Anwendung ohne Preisangabe |
-| `FAQPage` | Produktseiten | nur wenn die FAQ-Inhalte bereits sichtbar sind |
+## C00-D — Structured Data
 
-**Nicht vorgeschlagen:** `AggregateRating`, `Review`, `Offer`/`price` — dafür fehlen belegte Daten. Einführung nur nach separater Owner-Entscheidung.
+Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplication`, optional `FAQPage` auf Produktseiten. Keine `AggregateRating`, `Review`, `Offer`/`price` — dafür fehlen belegte Daten. **Keine Implementierung; separate Owner-Entscheidung.**
 
 ## Acceptance
 
 | Kriterium | Ergebnis |
 |---|---|
-| Initiales HTML aller öffentlichen Routen | geprüft, 9/9 |
-| Gerendertes DOM | geprüft, 1 H1, identischer Text |
-| UTF-8 und OpenGraph | PASS |
-| SEO-Gates positiv/negativ | 10 Tests, PASS |
-| Regressionssuite | ausstehend im Abschlusslauf |
+| Initiales HTML `/` | H1 vorhanden, sichtbarer Hauptinhalt, exakt textgleich nach Mount |
+| SEO-Build-Gate | **9/9** aktuelle Sitemap-Routen PASS; 19-Routen-Kompatibilitätstest PASS |
+| SEO-Tests | **84/84 PASS** |
+| `release:verify` mit Build | **6/6 PASS** |
+| Clean-Checkout ohne `dist` | Gate fail-closed; PR-Workflow baut jetzt vor der Verifikation |
+| Audit | **PASS**, 0 neue Findings |
+| Production-Validator | H1/UTF-8/OG/19-Routen-Vertrag implementiert; gegen aktuelle Production noch nicht erfolgreich, weil Foundation + PR #142 nicht deployt sind |
+| Version/Lockfile | 2.12.5 / 2.12.5, unverändert |
+| F00-Baseline | unverändert |
+
+## Open
+
+1. Independent Review (Claude Haiku 5.5) und vollständige Regressionssuite.
+2. Production-Validierung gegen die echte Seite ist erst nach einem separat freigegebenen Deployment möglich; aktuelles Production liefert initial noch keine H1.
+3. JSON-LD bleibt bewusst unimplementiert und benötigt eine Owner-Entscheidung.
+4. PR #142 ist separat zu mergen; dieser Branch nimmt dessen 19 Seiten nicht vorweg.
+
+## Governance
+
+- Keine Encoding-Transformation, keine F00-Änderung, keine Versionsänderung.
+- Kein Main-Merge, kein Tag, kein Deployment, kein IndexNow.
+- AI_AUDITLOG, AI_AUDITINDEX und REPORT_INDEX werden nach dem finalen Lauf regeneriert.
