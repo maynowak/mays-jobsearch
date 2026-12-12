@@ -1,8 +1,13 @@
 # SEO-Marketing-Orchestra — Phasen B–G
 
-**Status:** Orchestra A · abhängiger Umsetzungsplan  
-**Stand:** 2026-12-08  
-**Grenze:** Keine Versionszuweisung, keine Produktimplementierung in Orchestra A. Die von B05 vorbereitete Roadmap: **2.12.0** Public Product Pages & SEO (Release Candidate), **2.13.0** Sequential Application Workflow, **2.14.0** Career Dashboard, **2.15.0** Personal Career Knowledge.
+**Status:** Orchestra A · abhängiger Umsetzungsplan
+**Stand:** 2026-12-12
+**Grenze:** Keine Produktimplementierung in Orchestra A. Orchestra B ist als
+**2.12.3** produktiv veröffentlicht; F00 ist eine partielle, read-only
+Baseline. Der Bing-Live-Re-Test vom 12.12.2026 ist PASS, die tatsächliche
+Indexierung bleibt jedoch `NOT_VERIFIED`. Roadmap: **2.13.0** Sequential
+Application Workflow, **2.14.0** Career Dashboard, **2.15.0** Personal Career
+Knowledge.
 
 ---
 
@@ -116,6 +121,27 @@ Startkandidaten nach Datenlage: Softwareentwicklung, Cloud/DevOps, IT-Support/Ad
 - UNKNOWN bleibt UNKNOWN; keine geschätzten Rankings oder Umsätze.
 
 ---
+
+## 7a. F00 — Baseline-Snapshot (2026-12-09)
+
+**Status:** `PARTIAL — OWNER EVIDENCE REQUIRED`
+
+- Production 2.12.1 und neun öffentliche URLs technisch verifiziert.
+- GitHub Traffic per API verifiziert (14 Tage); Clones sind keine menschlichen
+  Nutzer und enthalten Automatisierung.
+- Google Search Console und Bing Performance/Index/Keyword/AI sind in der
+  F00-Sitzung `ACCESS_BLOCKED`; Vercel Web Analytics ist `NOT_IMPLEMENTED`.
+- IndexNow: 2.12.0 mit neun Owner-beobachteten Übermittlungen; 2.12.1
+  No-change-Lauf mit 0 URLs, 0 POSTs und übersprungenem Marker.
+- Die Baseline ist keine Suchperformance-Behauptung. Fehlende Werte werden
+  nicht als Null ausgegeben.
+- Dokumente: `SEO-ANALYTICS-BASELINE.md`, `SEO-KPI-MATRIX.md`,
+  `SEO-INDEXING-STATUS.md`, `KEYWORD-EVIDENCE.md`, `SEO-MEASUREMENT-PLAN.md`.
+- C–E starten nicht auf Basis fehlender Suchdaten als „verifiziert“; qualitative
+  Entscheidungen bleiben als solche gekennzeichnet.
+- **Nachtrag 2026-12-12:** Bing-Live-Re-Test 2.12.3 PASS, live indexierbar TRUE,
+  SEO-/GEO-Probleme 0, Meta-Description-Warnung resolved, OpenGraph detected.
+  Regulärer Crawl/Indexierung bleiben `NOT_VERIFIED`; keine neue SEO-Korrektur.
 
 ## 8. Phase G — Integration/Release
 

@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "baselineId": "JM-MARKETING-ANALYTICS-BASELINE-01",
+  "baselineDate": "2026-12-09",
+  "capturedAt": "2026-12-09T12:20:56Z",
+  "timezone": "Europe/Berlin",
+  "project": "maynowak/mays-jobsearch",
+  "production": {
+    "version": "2.12.1",
+    "sha": "1306855a2bcf0ffcdf07f78dd165c152355d3f63",
+    "tag": "v2.12.1",
+    "status": "VERIFIED"
+  },
+  "productionReTest": {
+    "date": "2026-12-12",
+    "time": "13:07 CET",
+    "source": "BING_WEBMASTER_TOOLS",
+    "evidenceType": "SCREENSHOT_VERIFIED",
+    "url": "https://www.mays-job-matcher.app/",
+    "production": {
+      "version": "2.12.3",
+      "sha": "c9c722929df5b17faf974c81a5184ad524dc24c2",
+      "tag": "v2.12.3",
+      "status": "VERIFIED"
+    },
+    "bing": {
+      "liveRetest": "PASS",
+      "liveIndexable": true,
+      "seoGeoIssues": 0,
+      "metaDescriptionWarning": "RESOLVED",
+      "openGraph": "DETECTED",
+      "regularCrawl": "NOT_VERIFIED",
+      "indexingStatus": "NOT_VERIFIED"
+    },
+    "openGraph": {
+      "type": "website",
+      "locale": "de_DE",
+      "siteName": "May's Job Matcher",
+      "title": "KI-gestützte Jobsuche & Job Matching | May's Job Matcher",
+      "url": "https://www.mays-job-matcher.app/",
+      "image": "job-matcher-next-step.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    "seoCorrectionRequired": "NONE",
+    "notes": [
+      "Live indexability is not indexing; regular crawl and indexing remain NOT_VERIFIED.",
+      "Bing markup UI still shows encoding/entity rendering artifacts; the earlier UTF-8 source check found no source defect.",
+      "Historical baseline 2026-12-09 remains unchanged.",
+      "Performance, ranking, click and impression values remain ACCESS_BLOCKED/NO_DATA."
+    ]
+  },
+  "sources": {
+    "googleSearchConsole": {
+      "status": "ACCESS_BLOCKED",
+      "reason": "No authorized read-only access/tooling in this session.",
+      "periodsRequested": [
+        "7d",
+        "28d",
+        "90d"
+      ],
+      "values": null
+    },
+    "bingWebmaster": {
+      "status": "ACCESS_BLOCKED",
+      "performanceValues": null,
+      "ownerObservation": {
+        "status": "OWNER_REPORTED",
+        "date": "2026-12-09",
+        "time": "08:47 MEZ",
+        "source": "Self",
+        "submittedUrlsVisible": 9,
+        "workflowRun": "48254906381",
+        "http": 200,
+        "indexingConfirmed": false,
+        "screenshotAvailable": false
+      },
+      "submittedVisibility": "collective nine-URL owner observation; not per-URL verification; no index claim; no screenshot"
+    },
+    "bingKeywordResearch": {
+      "status": "ACCESS_BLOCKED",
+      "values": null,
+      "note": "No invented volume, CPC or difficulty values."
+    },
+    "bingAiPerformance": {
+      "status": "ACCESS_BLOCKED",
+      "values": null
+    },
+    "vercelWebAnalytics": {
+      "status": "NOT_IMPLEMENTED",
+      "note": "No analytics dependency; no new tracking enabled."
+    },
+    "githubTraffic": {
+      "status": "VERIFIED",
+      "apiCapturedAt": "2026-12-09T12:20:56Z",
+      "window": {
+        "from": "2026-11-25",
+        "to": "2026-12-08"
+      },
+      "clones": {
+        "count": 3696,
+        "uniques": 1245,
+        "daily": [
+          {
+            "date": "2026-11-25",
+            "count": 287,
+            "uniques": 150
+          },
+          {
+            "date": "2026-11-26",
+            "count": 98,
+            "uniques": 55
+          },
+          {
+            "date": "2026-11-27",
+            "count": 281,
+            "uniques": 123
+          },
+          {
+            "date": "2026-11-28",
+            "count": 168,
+            "uniques": 69
+          },
+          {
+            "date": "2026-11-29",
+            "count": 227,
+            "uniques": 98
+          },
+          {
+            "date": "2026-11-30",
+            "count": 311,
+            "uniques": 143
+          },
+          {
+            "date": "2026-12-01",
+            "count": 361,
+            "uniques": 155
+          },
+          {
+            "date": "2026-12-02",
+            "count": 248,
+            "uniques": 114
+          },
+          {
+            "date": "2026-12-03",
+            "count": 187,
+            "uniques": 93
+          },
+          {
+            "date": "2026-12-04",
+            "count": 95,
+            "uniques": 48
+          },
+          {
+            "date": "2026-12-05",
+            "count": 262,
+            "uniques": 94
+          },
+          {
+            "date": "2026-12-06",
+            "count": 348,
+            "uniques": 110
+          },
+          {
+            "date": "2026-12-07",
+            "count": 475,
+            "uniques": 171
+          },
+          {
+            "date": "2026-12-08",
+            "count": 348,
+            "uniques": 131
+          }
+        ]
+      },
+      "views": {
+        "count": 363,
+        "uniques": 12,
+        "daily": [
+          {
+            "date": "2026-11-25",
+            "count": 41,
+            "uniques": 3
+          },
+          {
+            "date": "2026-11-26",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "date": "2026-11-27",
+            "count": 47,
+            "uniques": 3
+          },
+          {
+            "date": "2026-11-28",
+            "count": 61,
+            "uniques": 1
+          },
+          {
+            "date": "2026-11-29",
+            "count": 26,
+            "uniques": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 11,
+            "uniques": 3
+          },
+          {
+            "date": "2026-12-01",
+            "count": 12,
+            "uniques": 1
+          },
+          {
+            "date": "2026-12-02",
+            "count": 70,
+            "uniques": 1
+          },
+          {
+            "date": "2026-12-03",
+            "count": 16,
+            "uniques": 6
+          },
+          {
+            "date": "2026-12-04",
+            "count": 12,
+            "uniques": 3
+          },
+          {
+            "date": "2026-12-05",
+            "count": 27,
+            "uniques": 2
+          },
+          {
+            "date": "2026-12-06",
+            "count": 11,
+            "uniques": 1
+          },
+          {
+            "date": "2026-12-07",
+            "count": 22,
+            "uniques": 2
+          },
+          {
+            "date": "2026-12-08",
+            "count": 7,
+            "uniques": 1
+          }
+        ]
+      },
+      "stars": 1,
+      "forks": 0,
+      "openIssues": 11,
+      "popularPaths": [
+        {
+          "path": "/maynowak/mays-jobsearch/graphs/traffic",
+          "title": "/graphs/traffic",
+          "count": 64,
+          "uniques": 1
+        },
+        {
+          "path": "/maynowak/mays-jobsearch",
+          "title": "Overview",
+          "count": 63,
+          "uniques": 9
+        },
+        {
+          "path": "/maynowak/mays-jobsearch/pulse",
+          "title": "/pulse",
+          "count": 43,
+          "uniques": 1
+        },
+        {
+          "path": "/maynowak/mays-jobsearch/pulls",
+          "title": "/pulls",
+          "count": 28,
+          "uniques": 1
+        },
+        {
+          "path": "/maynowak/mays-jobsearch/actions",
+          "title": "/actions",
+          "count": 25,
+          "uniques": 1
+        }
+      ],
+      "referrers": [
+        {
+          "referrer": "github.com",
+          "count": 38,
+          "uniques": 3
+        },
+        {
+          "referrer": "vercel.com",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
+      "limitations": [
+        "Clones include CI, agents and deployment automation; not human users or customers.",
+        "API window differs from the owner's historical screenshot window.",
+        "Traffic is not a product-usage or conversion metric."
+      ]
+    },
+    "historicalOwnerGitHub": {
+      "status": "OWNER_REPORTED",
+      "window": {
+        "from": "2026-11-24",
+        "to": "2026-12-07"
+      },
+      "clones": 3495,
+      "uniqueCloners": 1211,
+      "views": 356,
+      "uniqueVisitors": 12,
+      "screenshotAvailable": false
+    },
+    "indexNow": {
+      "status": "VERIFIED",
+      "enabled": true,
+      "release2120": {
+        "runId": "48254906381",
+        "event": "deployment_status",
+        "submittedUrls": 9,
+        "http": 200,
+        "indexingConfirmed": false
+      },
+      "release2121": {
+        "runId": "48297285723",
+        "event": "deployment_status",
+        "previousSha": "49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f",
+        "currentSha": "1306855a2bcf0ffcdf07f78dd165c152355d3f63",
+        "publicChanges": 0,
+        "urlCount": 0,
+        "postCount": 0,
+        "submission": "SKIPPED",
+        "marker": "SKIPPED",
+        "initial": false
+      }
+    }
+  },
+  "publicUrls": [
+    {
+      "url": "https://www.mays-job-matcher.app/",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/ki-jobsuche",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/job-matching",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/bewerbungsverwaltung",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/lebenslauf-analyse",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/ats-analyse",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/datenschutz",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/impressum",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    },
+    {
+      "url": "https://www.mays-job-matcher.app/datenschutzprinzipien",
+      "sitemap": true,
+      "http": 200,
+      "canonical": "self",
+      "googleKnown": "UNKNOWN",
+      "googleIndexed": "UNKNOWN",
+      "bingKnown": "UNKNOWN",
+      "bingIndexed": "UNKNOWN",
+      "lastCrawl": "UNKNOWN",
+      "impressions": "NO_DATA",
+      "clicks": "NO_DATA",
+      "status": "TECHNICAL_VERIFIED",
+      "bingOwnerObservation": "collective nine-URL submitted visibility only; indexed UNKNOWN"
+    }
+  ],
+  "limitations": [
+    "No Google Search Console data.",
+    "No Bing performance, indexing, keyword or AI-performance data.",
+    "No Vercel Web Analytics.",
+    "Bing owner observation confirms submitted URL visibility, not indexing.",
+    "No PII, no new tracking, no new credentials."
+  ]
+}

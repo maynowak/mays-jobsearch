@@ -1,8 +1,8 @@
 # Content-Roadmap — May’s Job Matcher
 
-**Status:** Orchestra A · priorisierter Content-Plan, keine Implementierung  
-**Stand:** 2026-12-08  
-**Produktbasis:** Production 2.11.0 · `bf2da3e6`  
+**Status:** Orchestra A · priorisierter Content-Plan, keine Implementierung
+**Stand:** 2026-12-08
+**Produktbasis:** Production 2.11.0 · `bf2da3e6`
 **Grenze:** Diese Datei beschreibt Seiten und Claims. Sie implementiert keine Seiten, ändert keine Sitemap und keine privaten Routen.
 
 ---

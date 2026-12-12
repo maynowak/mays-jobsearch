@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1985,
-    "topLevelReports": 715,
+    "reportFilesTotal": 1987,
+    "topLevelReports": 717,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340146188
+    "bytes": 340162156
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 652,
+      "entries": 654,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 704,
+      "reportRefs": 706,
       "prs": [
         1,
         2,
@@ -121,9 +121,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 869,
+      "tokens": 870,
       "verified": true,
-      "numericRunOrDeploymentIds": 45,
+      "numericRunOrDeploymentIds": 46,
       "uuidFragments": 24,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -447,6 +447,7 @@
       "47d6b398": "verified",
       "47f73c4": "verified",
       "48254906381": "numericRunOrDeploymentIds",
+      "48297285723": "numericRunOrDeploymentIds",
       "483aa5d": "verified",
       "484129c": "verified",
       "48b8049": "verified",
@@ -1126,6 +1127,8 @@
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02D-EXECUTION-LOG.md",
+      "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
+      "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md",
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
@@ -1235,7 +1238,7 @@
     ]
   },
   "linkCheck": {
-    "files": 848,
+    "files": 855,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -8170,6 +8173,48 @@
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
       ],
       "assetRefCount": 3,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md",
+      "bytes": 11610,
+      "contentHash": "6e6ea30763ba5d7a",
+      "title": "JM-MARKETING-ANALYTICS-BASELINE-01 — F00 Baseline",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `MARKETING ANALYTICS BASELINE PARTIAL — OWNER EVIDENCE REQUIRED`",
+      "firstDate": "2026-12-09",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-09 · JM-MARKETING-ANALYTICS-BASELINE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md",
+      "bytes": 4358,
+      "contentHash": "516de18834b09fbc",
+      "title": "JM-MARKETING-ANALYTICS-BASELINE-02 — Bing Live Acceptance Re-Test",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `MARKETING BASELINE UPDATED — BING LIVE ACCEPTANCE VERIFIED — MARKETING CONTINUATION READY`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        129
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-MARKETING-ANALYTICS-BASELINE-02"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
     },
