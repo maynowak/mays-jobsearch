@@ -44,11 +44,14 @@ Kategorie erhalten bleibt (`<POOL-A>` ≠ `<POOL-B>`), ohne den Wert preiszugebe
 | Edge-Name in Klartext | `<EDGE-NAME>` | 4 | hob die Platzhalterwirkung auf |
 | Zweite Edge-Kennung | `<EDGE-ID-B>` | 2 | Infrastruktur-Topologie |
 
-Ersetzungen wurden auch in **verkürzten Schreibweisen** vorgenommen (z. B. `ZURSM…`, `5hb3…`,
-`7ldh…`, `93a43852-…`), da eine Teilkennung dieselbe Ressource identifiziert.
+Ersetzungen wurden auch in **verkürzten Schreibweisen** vorgenommen (Pool-, Client-, Edge- und
+UUID-Präfixe), da eine Teilkennung dieselbe Ressource identifiziert. Die konkreten Präfixe
+werden hier nicht zitiert; die Zuordnung liegt ausschließlich in der gesicherten
+Pre-Redaction-Evidenz außerhalb des Repositories.
 Nachkontrolle: **0 Treffer** für alle ersetzten Muster über alle vom Release geänderten Dateien
-(Stand nach der zweiten Runde). Die erste Runde war unvollständig — sie hatte eine zweite
-AWS-Konto-ID als Zeitstempel fehlklassifiziert und zwei weitere Auth-Ressourcen übersehen.
+(Stand 2026-12-12, nach Entfernung der letzten fragmentarischen Beispiele aus diesem Report).
+Die erste Runde war unvollständig — sie hatte eine zweite AWS-Konto-ID als Zeitstempel
+fehlklassifiziert und zwei weitere Auth-Ressourcen übersehen.
 
 ## 3. Bewusst erhaltene Angaben
 
@@ -64,10 +67,10 @@ AWS-Konto-ID als Zeitstempel fehlklassifiziert und zwei weitere Auth-Ressourcen 
 
 ## 4. Keine Secrets
 
-Ein gezielter Scan der vom Release geänderten Dateien nach Zugangsdaten — `AKIA…`,
-`sk-…`, `ghp_…`, `github_pat_…`, JWT (`eyJ…`), `redis://`, `postgres://`,
-`password=`, `secret=`, `api_key=<lang>` — ergab **0 Treffer**. Es wurden keine
-Zugangsdaten gefunden und daher keine entfernt.
+Ein gezielter Scan der vom Release geänderten Dateien nach Zugangsdaten — AWS-Access-Key-IDs,
+OpenAI-/GitHub-Token-Präfixe, JWTs, Datenbank-URLs mit Credentials sowie
+`password=`/`secret=`/`api_key=<lang>` — ergab **0 Treffer**. Es wurden keine Zugangsdaten
+gefunden und daher keine entfernt.
 
 ## 5. Bereits historisch veröffentlichte Informationen
 
@@ -95,3 +98,22 @@ Diese Liste ist eine Stichprobe aus dem Abschlussreview, keine vollständige Inv
 - Keine Änderung an `docs/AI_AUDITINDEX.md` (die Indizierung ist namensbasiert und von der
   Redaktion nicht betroffen).
 - Keine neue Infrastruktur, kein Zugriff auf Fremdsysteme.
+
+## 7. Finalisierung 2026-12-12 (Release-Diff)
+
+- Die letzten fragmentarischen Beispielkennungen wurden aus diesem Report entfernt; der Report
+  enthält jetzt keine verkürzten Originalwerte mehr.
+- Der Release-Diff wurde erneut auf die bekannten Identifikatorklassen geprüft: keine
+  verbleibenden Treffer in den vom Release geänderten Dateien.
+- `docs/AI_AUDITLOG.md` enthält die ersetzten Identifikatorklassen nicht mehr; die
+  Konsolidierung bewahrt Aussagen, Ergebnisse, Zeitangaben, Commit-Hashes und Evidenzbezüge.
+- Sicherung: `~/backups/audit-evidence/AI_AUDITLOG-pre-merge-2026-12-11.md`, Modus `0400`,
+  SHA-256 `fdfb3f42f654aba5d2b4e6b2fefb398eb646ad8e897d9249e0bcaac616339de8`. Die Sicherung
+  bleibt außerhalb des Repositories und wird nicht in Reports oder Prompts übernommen.
+- **Sensitivitätsklassifikation:** Infrastruktur-/Auth-Identifikatoren, keine bestätigten
+  Zugangsdaten. Daher keine Credential-Rotation ausgelöst. Falls der Owner einzelne Werte
+  nachträglich als Zugangsdaten einstuft, gilt `ROTATION_REQUIRED` und eine separate Freigabe.
+- Die Redaktion im aktuellen Baum ist **keine** vollständige Entfernung aus der Git-Historie;
+  es wurde keine History-Umschreibung vorgenommen.
+- Nicht vom Release geänderte Dateien bleiben außerhalb dieses Scopes; ihre Redaktion ist eine
+  separate, ausdrücklich zu beauftragende Maßnahme.
