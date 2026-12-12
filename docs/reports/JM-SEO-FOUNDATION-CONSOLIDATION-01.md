@@ -1,6 +1,6 @@
 # JM-SEO-FOUNDATION-CONSOLIDATION-01 — Befund, initiales Rendering und dauerhafte Gates
 
-**Status:** IMPLEMENTIERT — FINAL ACCEPTANCE PENDING INDEPENDENT REVIEW  
+**Status:** FINAL ACCEPTANCE PASS — DRAFT PR READY FOR OWNER APPROVAL  
 **Basis:** `4f5a26cd9d2356a21d7b6070df9f5fd8a46b93da` (main, 2.12.5)  
 **Branch:** `feature/jm-seo-foundation-consolidation-01`  
 **Implementation commits:** `20c21084bfae3479d50b6720803b670c54f8063b` (merge/gates), `efa4a71ae605372bbef48a64d9a8c58aeecb8ff1` (19-route test isolation)  
@@ -80,10 +80,14 @@ Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplicat
 
 ## Open
 
-1. Independent Review (Claude Haiku 5.5) und vollständige Regressionssuite.
+1. **Independent Review: PASS für den Draft-PR** (Claude Haiku 5.5); Residual: EN-Prerender, Stale-Build-Heuristik, Production-Live-Lauf.
 2. Production-Validierung gegen die echte Seite ist erst nach einem separat freigegebenen Deployment möglich; aktuelles Production liefert initial noch keine H1.
 3. JSON-LD bleibt bewusst unimplementiert und benötigt eine Owner-Entscheidung; ebenso ein englischer Prerender (aktuell DE-Prerender + EN nach Mount).
 4. PR #142 ist separat zu mergen; dieser Branch nimmt dessen 19 Seiten nicht vorweg.
+
+## Independent Review
+
+**PASS für den Draft-PR.** Zwei Must-fix-Findings wurden behoben: der getrackte `node_modules`-Symlink und die EN-H1-Dokumentation/Testabdeckung. Verbleibende Residuals sind dokumentiert: EN-Prerender als Owner-Entscheidung, die bewusst schwache Stale-Build-Heuristik und die noch ausstehende Production-Live-Validierung.
 
 ## Governance
 
