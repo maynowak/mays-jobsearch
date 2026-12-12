@@ -77,10 +77,13 @@ For each of the five releases:
 No other ledger field is changed. `sourceCommit`, `releaseId`, `title`, `date`, `baseVersion`,
 `version`, `impact`, `prs`, `trace` and all historical evidence remain intact.
 
-The previous external plan `ed76bda4…` has the same five-release delta and was confirmed. Its
-format is not the engine plan format (no `expectedHead`, `ledgerHash`, `scope` or engine
-`planHash`), so it cannot be used by APPLY. A new canonical engine plan is generated at the
-final integration HEAD; its hash is handed over separately and must be used with that exact HEAD.
+The previous external plan `ed76bda4…` targets the same five releases and the same fields
+`status`, `releaseApproval`, `releaseCommit`, `tag` and `githubRelease`. One representation
+differs: the old plan stored the GitHub Release **URL** in `githubRelease`, while the lifecycle
+engine consistently uses the **tag identifier** (`vX.Y.Z`) and checks it against the verified
+tag. The old plan also lacks `expectedHead`, `ledgerHash`, `scope` and the engine `planHash`, so
+it is not APPLY-compatible. The new canonical engine plan is generated at the final integration
+HEAD; its hash is handed over separately and must be used with that exact HEAD.
 
 ## 5. Acceptance
 
