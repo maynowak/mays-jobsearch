@@ -11818,3 +11818,10 @@ Ergebnis:
 - **Artefakte:** `package.json` und beide Lockfile-Felder auf 2.12.4; ein Changelog-Eintrag mit `#139`; Ledger-Eintrag `rel-2026-12-12-2-12-4` (Status `prepared`); Release-Report angelegt.
 - **Trust-Anchor:** unverändert. Der Log-Eintrag nennt den Source-Commit nicht als rohen Token; die Nachvollziehbarkeit liegt im Ledger und im Release-Report.
 - Log: docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md
+
+2026-12-12 · rel-2026-12-12-2-12-4 — RELEASE-STATUS: released (Tag v2.12.4, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report
+- Typ: Ledger-Reconciliation; Dokumentations-PR; Impact NONE; keine Versionsänderung, kein neues Tag, keine erneute Veröffentlichung.
+- **Evidenz:** Merge nach main, beide Production-Deployments erfolgreich, Footer im Browser mit Version 2.12.4, Tag und GitHub Release vorhanden. Der Source-Commit bleibt im Ledger und im Release-Report nachvollziehbar.
+- **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
+- **Trust-Anchor:** unverändert; der Eintrag nennt keinen rohen Commit-Token.
+- Log: docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md

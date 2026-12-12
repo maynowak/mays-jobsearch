@@ -488,12 +488,15 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-12 · rel-2026-12-12-2-12-4 — RELEASE-KANDIDAT: 2.12.3 → 2.12.4 (PATCH; #139 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen"
+        "auditlog": "2026-12-12 · rel-2026-12-12-2-12-4 — RELEASE-STATUS: released (Tag v2.12.4, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report"
       },
-      "releaseApproval": "approved"
+      "releaseApproval": "approved",
+      "tag": "v2.12.4",
+      "githubRelease": "v2.12.4",
+      "releaseCommit": "f70e4257ec55bc5b42a551186c2263a61a9e9904"
     }
   ]
 }
