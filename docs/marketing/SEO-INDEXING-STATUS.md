@@ -1,8 +1,8 @@
 # SEO Indexing Status — Historical Baseline 2026-12-09 and Production Re-Test 2026-12-12
 
-**Historical status (2026-12-09):** `TECHNICAL VERIFIED / SEARCH-ENGINE INDEX STATUS UNKNOWN`  
-**Historical production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`  
-**Basis:** Production-Validator, HTTP/Canonical-Smoke, Sitemap, Owner-Bing-Beobachtung.  
+**Historical status (2026-12-09):** `TECHNICAL VERIFIED / SEARCH-ENGINE INDEX STATUS UNKNOWN`
+**Historical production:** 2.12.1 · `1306855a2bcf0ffcdf07f78dd165c152355d3f63`
+**Basis:** Production-Validator, HTTP/Canonical-Smoke, Sitemap, Owner-Bing-Beobachtung.
 Keine erneute Indexierungsanfrage und keine IndexNow-Übermittlung durchgeführt.
 
 > Der aktuelle Production-Re-Test vom 2026-12-12 (2.12.3) steht im folgenden Abschnitt;
