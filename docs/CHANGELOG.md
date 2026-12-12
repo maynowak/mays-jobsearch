@@ -1,3 +1,9 @@
+2026-12-12 — Version 2.12.6 (MOCEF Roadmap Clarity PATCH, PR #144) — RELEASE CANDIDATE
+
+- fix: the MOCEF help roadmap separates the released state (2.9.0, 2.12.0–2.12.5) from non-binding planned stages (2.13.0–2.15.0) in German and English.
+- fix: an explicit disclaimer states that version numbers and stages are planning, not a commitment.
+- Version 2.12.6 prepared as PATCH candidate; the version stays 2.12.5; Main-Merge, Deployment and Tag remain separate approval gates.
+
 2026-12-12 — Version 2.12.5 (Full Job Descriptions PATCH, PR #141) — RELEASE CANDIDATE
 
 - fix: both result cards render the complete job description by default, open and collapsible, without character limit or line clamp.
