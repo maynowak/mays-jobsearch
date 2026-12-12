@@ -11745,3 +11745,10 @@ Ergebnis:
 - 2.11.0–2.12.3: 25 Dokumentationsänderungen in einem gescopten Plan, 0 Blocker.
 - Kein APPLY, keine `RELEASES.json`-Mutation, kein Main-Merge, kein Tag/Release.
 - Log: docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md
+
+2026-12-12 · JM-REL-LEDGER-RECONCILIATION-04 — CONTROLLED FIVE-RELEASE APPLY
+- Der vom Owner genehmigte kanonische Plan wurde genau einmal angewendet.
+- Genau 25 Änderungen an fünf bereits veröffentlichten Releases; keine anderen Einträge.
+- Scoped Plan danach 0 Änderungen / 0 Blocker; sieben Out-of-Scope-Befunde unverändert.
+- Kein Main-Merge, keine Versions-, Tag- oder Release-Änderung.
+- Log: docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md

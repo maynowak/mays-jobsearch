@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 743 |
-| Einträge mit Report-Verweis | 695 |
-| Verknüpfte Reports | 714 |
+| Log-Einträge | 744 |
+| Einträge mit Report-Verweis | 696 |
+| Verknüpfte Reports | 715 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 423 |
+| Einträge ohne Statusangabe | 424 |
 
 ## Verknüpfte Reports
 
@@ -826,4 +826,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | MAYS-AUDIT-REPORTING-RELEASE-01J | NOT_STATED | docs/reports/RELEASE-01J-DUPLICATE-DETERMINISM-PRIVACY.md |
 | 2026-12-12 | GATE-SELFTEST-01 | NOT_STATED | docs/reports/GATE-SELFTEST-01-LOG-ONLY-REGISTRATION.md |
 | 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-03 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md |
+| 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-04 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md |
 

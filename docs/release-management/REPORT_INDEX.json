@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1984,
-    "topLevelReports": 714,
+    "reportFilesTotal": 1985,
+    "topLevelReports": 715,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340142278
+    "bytes": 340145806
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 651,
+      "entries": 652,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 703,
+      "reportRefs": 704,
       "prs": [
         1,
         2,
@@ -1132,6 +1132,7 @@
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
+      "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
       "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
@@ -1234,7 +1235,7 @@
     ]
   },
   "linkCheck": {
-    "files": 847,
+    "files": 848,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -9360,6 +9361,32 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-12 · JM-REL-LEDGER-RECONCILIATION-03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
+      "bytes": 3528,
+      "contentHash": "2f9f3653138c3c19",
+      "title": "JM-REL-LEDGER-RECONCILIATION-04 — Controlled Five-Release APPLY",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        116,
+        131,
+        132
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-REL-LEDGER-RECONCILIATION-04"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
