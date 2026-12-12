@@ -368,14 +368,15 @@
           "note": "Multi-Engine SEO preparation; owner release approval pending."
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-07-2.11.0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-07 · JM-SEO-MULTI-ENGINE-INDEXING-04 — 2.11.0 RELEASE CANDIDATE"
       },
-      "releaseApproval": "pending",
-      "tag": null,
-      "githubRelease": null
+      "releaseApproval": "approved",
+      "tag": "v2.11.0",
+      "githubRelease": "v2.11.0",
+      "releaseCommit": "bf2da3e696b3b502690b3f229833e25d78217db0"
     },
     {
       "releaseId": "rel-2026-12-09-2-12-0",
@@ -391,14 +392,15 @@
           "impact": "MINOR"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-0-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-09 · rel-2026-12-09-2-12-0 — RELEASE-KANDIDAT: 2.11.0 → 2.12.0 (MINOR; #124 MINOR) — Quelle c352d062b408430c876021336d22173e7f426f8f — Freigabe/Ausführung offen"
       },
-      "releaseApproval": "pending",
-      "tag": null,
-      "githubRelease": null
+      "releaseApproval": "approved",
+      "tag": "v2.12.0",
+      "githubRelease": "v2.12.0",
+      "releaseCommit": "49e6ecbe23c9f0efeeec7bd445a9336aeda17f8f"
     },
     {
       "releaseId": "rel-2026-12-09-2-12-1",
@@ -414,14 +416,15 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-1-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-09 · rel-2026-12-09-2-12-1 — RELEASE-KANDIDAT: 2.12.0 → 2.12.1 (PATCH; #127 PATCH) — Quelle 4702b26dd0f5f5e6a43eb19f255fa2fb0920354f — Freigabe/Ausführung offen"
       },
-      "releaseApproval": "pending",
-      "tag": null,
-      "githubRelease": null
+      "releaseApproval": "approved",
+      "tag": "v2.12.1",
+      "githubRelease": "v2.12.1",
+      "releaseCommit": "1306855a2bcf0ffcdf07f78dd165c152355d3f63"
     },
     {
       "releaseId": "rel-2026-12-09-2-12-2",
@@ -437,14 +440,15 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-2-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-09 · rel-2026-12-09-2-12-2 — RELEASE-KANDIDAT: 2.12.1 → 2.12.2 (PATCH; #130 PATCH) — Quelle 7e62e6998502cfa08f42f69ee9e434744195b0a2 — Freigabe/Ausführung offen"
       },
-      "releaseApproval": "pending",
-      "tag": null,
-      "githubRelease": null
+      "releaseApproval": "approved",
+      "tag": "v2.12.2",
+      "githubRelease": "v2.12.2",
+      "releaseCommit": "dcb2c0494ab7b50eb04988e49ddb92199780be64"
     },
     {
       "releaseId": "rel-2026-12-09-2-12-3",
@@ -460,14 +464,15 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-09-2-12-3-RELEASE-CANDIDATE.md",
         "auditlog": "2026-12-09 · rel-2026-12-09-2-12-3 — RELEASE-KANDIDAT: 2.12.2 → 2.12.3 (PATCH; #133 PATCH) — Quelle a9d163bae2acc6ba55fbd6631718ae9afc7893e4 — Freigabe/Ausführung offen"
       },
-      "releaseApproval": "pending",
-      "tag": null,
-      "githubRelease": null
+      "releaseApproval": "approved",
+      "tag": "v2.12.3",
+      "githubRelease": "v2.12.3",
+      "releaseCommit": "d520435fea3399c3660c7e6a6cd6128d1509f96d"
     }
   ]
 }

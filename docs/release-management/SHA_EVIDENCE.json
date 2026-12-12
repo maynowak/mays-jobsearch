@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "19edda7a3250e081efe4d73160a1645bdf4f7d331c4f55e9a3d8048bbb86100c",
-  "reviewReason": "Initial trusted snapshot for the reviewed governance integration"
+  "shaTokenEvidenceSha256": "714d2e6f4364b1ae47190e2b25b26307baf75758594dbd6336712d5ead091e90",
+  "reviewReason": "Reviewed ledger reconciliation report and auditlog entry"
 }
