@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1980,
-    "topLevelReports": 710,
+    "reportFilesTotal": 1981,
+    "topLevelReports": 711,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340130882
+    "bytes": 340133316
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 647,
+      "entries": 648,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-11",
-      "reportRefs": 699,
+      "lastEntry": "2026-12-12",
+      "reportRefs": 700,
       "prs": [
         1,
         2,
@@ -120,7 +120,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 867,
+      "tokens": 868,
       "verified": true,
       "numericRunOrDeploymentIds": 46,
       "uuidFragments": 24,
@@ -224,8 +224,10 @@
     "docs/reports/REL-2026-12-03-2.4.0-RELEASE-CANDIDATE.md": "Added by REL-2026-12-03-2.4.0 (Career Intelligence Command Center release candidate); registered at creation."
   },
   "validation": {
-    "status": "pass",
-    "regressions": [],
+    "status": "fail",
+    "regressions": [
+      "new report without explicit accounting: docs/reports/RELEASE-01I-CODEQL-FIX.md"
+    ],
     "historicalExceptions": [
       "missing report (01A): docs/reports/JOBMATCHER-RIS-COGNITO-INTEGRATION-01-EXECUTION_LOG.md — Backtick reference in auditlog entry 2026-11-05 · JM-WORKTREE-CONSOLIDATION-01; file absent on disk (01A §3).",
       "missing report (01A): docs/reports/27-11-JM-DEMO-EXIT-01-EXECUTION_LOG.md — Markdown link (2x) in docs/AI_AUDITLOG.md; target absent, neighbouring DEMO-01 reports exist (01A §3).",
@@ -361,7 +363,7 @@
     ]
   },
   "linkCheck": {
-    "files": 843,
+    "files": 844,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -13695,6 +13697,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-11 · MAYS-AUDIT-REPORTING-RELEASE-01G"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/RELEASE-01I-CODEQL-FIX.md",
+      "bytes": 2434,
+      "contentHash": "badebeda88b4bdc1",
+      "title": "RELEASE-01I — CodeQL-Befunde im Audit-Generator behoben",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": "96ba244 2026-12-12",
+      "prs": [
+        135
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · MAYS-AUDIT-REPORTING-RELEASE-01I"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

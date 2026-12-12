@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1980 |
-| Top-level reports (classified) | 710 |
+| Report files (docs/reports, recursive) | 1981 |
+| Top-level reports (classified) | 711 |
 | Nested reports | 3 |
 | Assets | 1267 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 340130882 |
+| Bytes | 340133316 |
 
 ## Classification by category
 
@@ -27,7 +27,7 @@
 | execution | 233 |
 | feature | 119 |
 | privacy-ris | 58 |
-| release | 63 |
+| release | 64 |
 | security | 10 |
 | unclassified | 28 |
 | ux | 141 |
@@ -37,8 +37,8 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 710 |
-| auto | 71 | | pre-auditlog | 0 |
+| baseline | 611 | | auditlog-era | 711 |
+| auto | 72 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
 | unclassified | 28 | |  |  |
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 710 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 711 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -80,8 +80,9 @@
 
 ## Validation
 
-- Status: **PASS**
-- Regressions (must be empty): 0
+- Status: **FAIL**
+- Regressions (must be empty): 1
+  - new report without explicit accounting: docs/reports/RELEASE-01I-CODEQL-FIX.md
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 28
