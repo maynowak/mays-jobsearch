@@ -362,7 +362,26 @@ export function parseCatFileBatch(tokens, raw) {
   return types;
 }
 
-export function classifyShaTokens(auditText, root) {
+export const SHA_EVIDENCE_CLASSES = Object.freeze([
+  "verified",
+  "numericRunOrDeploymentIds",
+  "uuidFragments",
+  "crossRepoRis",
+  "crossRepoMaysOrders",
+  "contentHashAbbreviations",
+  "unresolved",
+]);
+
+// Match a token on an exact token boundary. A plain substring lookup would
+// attach the wrong auditlog context when one SHA is a prefix of another.
+function tokenContext(lines, token) {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(^|[^0-9a-f])${escaped}(?![0-9a-f])`, "i");
+  const idx = lines.findIndex((line) => re.test(line));
+  return { idx, context: idx >= 0 ? lines[idx].trim().slice(0, 160) : "" };
+}
+
+export function classifyShaTokens(auditText, root, { evidence = null } = {}) {
   const tokens = [...new Set([...auditText.matchAll(/\b[0-9a-f]{7,40}\b/gi)].map((x) => x[0].toLowerCase()))]
     .filter((s) => !/^(ffffff|0000000)/.test(s))
     .sort();
@@ -375,22 +394,43 @@ export function classifyShaTokens(auditText, root) {
     crossRepoMaysOrders: [],
     contentHashAbbreviations: [],
     unresolved: [],
+    evidence: {},
   };
+  const lines = auditText.split("\n");
+  const historical = evidence && typeof evidence === "object" && !Array.isArray(evidence) ? evidence : {};
+  const add = (token, cls, contextOverride) => {
+    const safeClass = SHA_EVIDENCE_CLASSES.includes(cls) ? cls : "unresolved";
+    out.evidence[token] = safeClass;
+    if (safeClass === "verified") return;
+    const context = contextOverride ?? tokenContext(lines, token).context;
+    out[safeClass].push({ token, context });
+  };
+
+  // Historical evidence is authoritative. It is the deterministic snapshot of
+  // a reviewed classification; live git reachability must not reclassify it.
+  for (const token of tokens) {
+    if (Object.prototype.hasOwnProperty.call(historical, token)) {
+      add(token, historical[token], tokenContext(lines, token).context);
+    }
+  }
   if (!tokens.length) { out.verified = true; return out; }
+  const needsGit = tokens.filter((token) => !Object.prototype.hasOwnProperty.call(historical, token));
+  if (!needsGit.length) { out.verified = true; return out; }
+
   let missing = null;
   try {
     const raw = git("cat-file --batch-check='%(objectname) %(objecttype)'", root, {
-      input: tokens.join("\n") + "\n",
+      input: needsGit.join("\n") + "\n",
       stdio: ["pipe", "pipe", "pipe"],
     });
-    const types = parseCatFileBatch(tokens, raw);
+    const types = parseCatFileBatch(needsGit, raw);
     // A commit is only "resolved" when it is reachable from a ref. A dangling
     // object exists in one clone but not in a fresh checkout — treating it as
     // resolved would make the index non-deterministic across checkouts (and
     // break the CI gate). Unreachable commits are therefore classified like
     // missing ones (JM-REL-02 acceptance fix).
     const reachable = reachableCommitHashes(root);
-    missing = tokens.filter((token) => {
+    missing = needsGit.filter((token) => {
       const type = types.get(token);
       if (!type) return true;
       if (type !== "commit") return false; // blobs/trees/tags: existence is enough
@@ -399,28 +439,30 @@ export function classifyShaTokens(auditText, root) {
     });
     out.verified = true;
   } catch {
-    return out; // no git available: nothing verifiable, nothing reported
+    return out; // no git available: historical evidence stays, new tokens unclassified
   }
-  const lines = auditText.split("\n");
+
   // Historical classifications pinned by evidence context, independent of the
   // current ref/object state (see PINNED_CROSS_REPO_SHA_TOKENS).
-  for (const t of tokens) {
-    if (!Object.prototype.hasOwnProperty.call(PINNED_CROSS_REPO_SHA_TOKENS, t)) continue;
-    const idx = lines.findIndex((l) => l.includes(t));
-    const context = (idx >= 0 ? lines[idx] : PINNED_CROSS_REPO_SHA_TOKENS[t]).trim().slice(0, 160);
-    out.crossRepoRis.push({ token: t, context });
+  for (const token of needsGit) {
+    if (!Object.prototype.hasOwnProperty.call(PINNED_CROSS_REPO_SHA_TOKENS, token)) continue;
+    const { idx, context } = tokenContext(lines, token);
+    add(token, "crossRepoRis", idx >= 0 ? context : PINNED_CROSS_REPO_SHA_TOKENS[token]);
   }
-  for (const t of missing) {
-    if (Object.prototype.hasOwnProperty.call(PINNED_CROSS_REPO_SHA_TOKENS, t)) continue;
-    if (/^[0-9]+$/.test(t)) { out.numericRunOrDeploymentIds.push(t); continue; }
-    if (t.length === 8 || t.length === 12) { out.uuidFragments.push(t); continue; }
-    const idx = lines.findIndex((l) => l.includes(t));
+  for (const token of missing) {
+    if (Object.prototype.hasOwnProperty.call(PINNED_CROSS_REPO_SHA_TOKENS, token)) continue;
+    if (/^[0-9]+$/.test(token)) { add(token, "numericRunOrDeploymentIds"); continue; }
+    if (token.length === 8 || token.length === 12) { add(token, "uuidFragments"); continue; }
+    const { idx } = tokenContext(lines, token);
     const wide = idx >= 0 ? `${idx > 0 ? lines[idx - 1] : ""} ${lines[idx]}` : "";
-    const context = (idx >= 0 ? lines[idx] : "").trim().slice(0, 160);
-    if (/Mays-Orders|Orders revision/i.test(wide)) out.crossRepoMaysOrders.push({ token: t, context });
-    else if (/SHA-256|Applied (saved )?plan|plans:|plan hash|[0-9a-f]{64}/i.test(wide)) out.contentHashAbbreviations.push({ token: t, context });
-    else if (/RIS|xrepo|XREPO|Partner/i.test(wide)) out.crossRepoRis.push({ token: t, context });
-    else out.unresolved.push({ token: t, context });
+    const context = idx >= 0 ? lines[idx].trim().slice(0, 160) : "";
+    if (/Mays-Orders|Orders revision/i.test(wide)) add(token, "crossRepoMaysOrders", context);
+    else if (/SHA-256|Applied (saved )?plan|plans:|plan hash|[0-9a-f]{64}/i.test(wide)) add(token, "contentHashAbbreviations", context);
+    else if (/RIS|xrepo|XREPO|Partner/i.test(wide)) add(token, "crossRepoRis", context);
+    else add(token, "unresolved", context);
+  }
+  for (const token of needsGit) {
+    if (!Object.prototype.hasOwnProperty.call(out.evidence, token)) out.evidence[token] = "verified";
   }
   return out;
 }
@@ -601,12 +643,19 @@ export function validateIndexObject(obj) {
   }
   if (!obj.historicalBaseline || typeof obj.historicalBaseline !== "object") add("historicalBaseline must be an object");
   if (!obj.validation || !Array.isArray(obj.validation.regressions)) add("validation.regressions must be an array");
+  const evidence = obj.reconciliation && obj.reconciliation.shaTokenEvidence;
+  if (
+    evidence !== undefined &&
+    (!evidence || typeof evidence !== "object" || Array.isArray(evidence))
+  ) {
+    add("reconciliation.shaTokenEvidence must be an object");
+  }
   return errors;
 }
 
 /* ------------------------------------------------------------ git / prs */
 
-function computeReconciliation(root, audit, current) {
+function computeReconciliation(root, audit, current, shaEvidence = null) {
   const missing = [];
   const candidateRefs = new Map();
   for (const [path, labels] of audit.refs) candidateRefs.set(path, labels);
@@ -633,7 +682,7 @@ function computeReconciliation(root, audit, current) {
     .filter(([, paths]) => paths.length > 1)
     .map(([contentHash, paths]) => ({ contentHash, paths }))
     .sort((a, b) => a.paths[0].localeCompare(b.paths[0]));
-  const sha = classifyShaTokens(audit.raw, root);
+  const sha = classifyShaTokens(audit.raw, root, { evidence: shaEvidence });
   const { mergeCommitPrs, mentionedInMain } = prFacts(root);
   const prsUnverified = audit.prs.filter((p) => !mergeCommitPrs.includes(p) && !mentionedInMain.includes(p));
   return { missing, unreferenced, duplicates, sha, auditPrs: audit.prs, mergeCommitPrs, prsUnverified };
@@ -680,8 +729,18 @@ function computeValidation(current, existingIndexData, baseline, accounted) {
     const existingByPath = new Map((existingIndexData.reports || []).map((r) => [r.path, r]));
     const currentPaths = new Set(current.reports.map((r) => r.path));
     const accountedExisting = Object.entries(accounted).filter(([p]) => currentPaths.has(p));
+    // One manual registration is sufficient: an auditlog entry is the primary
+    // evidence. Only reports without either explicit accounting or an auditlog
+    // reference are unaccounted regressions.
+    const auditAccounted = new Set(
+      current.reports.filter((r) => r.auditlogReferenced === true).map((r) => r.path)
+    );
     for (const r of current.reports) {
-      if (!existingByPath.has(r.path) && !accountedExisting.some(([p]) => p === r.path)) {
+      if (
+        !existingByPath.has(r.path) &&
+        !accountedExisting.some(([p]) => p === r.path) &&
+        !auditAccounted.has(r.path)
+      ) {
         regressions.push(`new report without explicit accounting: ${r.path}`);
       }
     }
@@ -865,7 +924,10 @@ export function buildIndex(root, { existing = null, baseline = BASELINE_01A, acc
     };
   });
 
-  const reconciliation = computeReconciliation(root, audit, { reports });
+  const priorShaEvidence = existing && existing.reconciliation
+    ? existing.reconciliation.shaTokenEvidence ?? null
+    : null;
+  const reconciliation = computeReconciliation(root, audit, { reports }, priorShaEvidence);
   const linkCheck = checkLinks(root);
   const assets = assetFiles.map((f) => ({
     path: rel(root, f),
@@ -911,6 +973,12 @@ export function buildIndex(root, { existing = null, baseline = BASELINE_01A, acc
         contentHashAbbreviations: reconciliation.sha.contentHashAbbreviations.length,
         unresolved: reconciliation.sha.unresolved,
       },
+      // Deterministic evidence snapshot: reviewed token classes are reused for
+      // already-known tokens so a different remote-ref namespace cannot
+      // reclassify them. New tokens are classified against git and then added.
+      shaTokenEvidence: Object.fromEntries(
+        Object.entries(reconciliation.sha.evidence || {}).sort(([a], [b]) => a.localeCompare(b))
+      ),
     },
     historicalBaseline: baseline,
     validation: computeValidation(

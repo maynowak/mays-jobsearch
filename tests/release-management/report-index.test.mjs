@@ -150,6 +150,19 @@ describe("detection", () => {
     expect(v.stdout).toContain("new report without explicit accounting: docs/reports/NEW_TASK_EXECUTION_LOG.md");
   });
 
+  it("accepts an auditlog entry as the single manual report registration", () => {
+    const root = makeFixture();
+    expect(runCli(BUILD_CLI, root, ["--write"]).status).toBe(0);
+    writeFileSync(join(root, "docs/reports/NEW_AUDITED_REPORT.md"), "# Audited\n\n- Status: WIP\n");
+    appendFileSync(join(root, "docs/AI_AUDITLOG.md"), "- Bericht: `docs/reports/NEW_AUDITED_REPORT.md`.\n");
+    const ro = runCli(BUILD_CLI, root);
+    expect(ro.status).toBe(1); // drift until the index is regenerated
+    expect(ro.stdout).not.toContain("new report without explicit accounting");
+    expect(runCli(BUILD_CLI, root, ["--write"]).status).toBe(0);
+    const v = runCli(VALIDATE_CLI, root);
+    expect(v.status).toBe(0);
+  });
+
   it("detects missing report references outside the historical baseline", () => {
     const root = makeFixture();
     expect(runCli(BUILD_CLI, root, ["--write"]).status).toBe(0);
