@@ -80,9 +80,8 @@
 
 ## Validation
 
-- Status: **FAIL**
-- Regressions (must be empty): 1
-  - new report without explicit accounting: docs/reports/RELEASE-01I-CODEQL-FIX.md
+- Status: **PASS**
+- Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
 - Unclassified reports (need reliable evidence): 28
