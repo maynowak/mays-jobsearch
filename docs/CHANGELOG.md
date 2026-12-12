@@ -3,7 +3,7 @@
 - fix: results toolbar and keyword search span the full results area again (506 to 814 px at 1440); the duplicate header gutter reservation was removed.
 - fix: radar labels stay inside the reserved 144 px gutter (88-116 px wide) and are suppressed between 901 and 1100 px.
 - fix: the application preparation is open by default and remains user-collapsible.
-- Version 2.12.4 prepared as PATCH candidate; the version stays 2.12.3; Main-Merge, Deployment and Tag remain separate approval gates.
+- Version 2.12.4 released as PATCH; Main-Merge, Deployment and Tag follow the separate owner approval gates.
 
 2026-12-09 — Version 2.12.3 (Public Metadata Quality PATCH, PR #133) — RELEASE CANDIDATE
 

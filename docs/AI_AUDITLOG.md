@@ -11812,3 +11812,9 @@ Ergebnis:
 - **Nicht behoben, weil kein Regress:** 88-px-Labels kürzen Titel (Vorgabe „kompakte Labels"), statisches `open` öffnet nach Remount erneut (Vorgabe „standardmäßig geöffnet").
 - **Verifikation:** `release:verify` 5/5, `audit:check` PASS, 50/50 Tests, Build OK.
 - Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md
+
+2026-12-12 · rel-2026-12-12-2-12-4 — RELEASE-KANDIDAT: 2.12.3 → 2.12.4 (PATCH; #139 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `feature/jm-ux-results-restore-01`; Version 2.12.4.
+- **Artefakte:** `package.json` und beide Lockfile-Felder auf 2.12.4; ein Changelog-Eintrag mit `#139`; Ledger-Eintrag `rel-2026-12-12-2-12-4` (Status `prepared`); Release-Report angelegt.
+- **Trust-Anchor:** unverändert. Der Log-Eintrag nennt den Source-Commit nicht als rohen Token; die Nachvollziehbarkeit liegt im Ledger und im Release-Report.
+- Log: docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md
