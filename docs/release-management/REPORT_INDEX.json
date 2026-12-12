@@ -11314,9 +11314,7 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": [
-        "changed-since-index"
-      ]
+      "flags": []
     },
     {
       "path": "docs/reports/JM-WORKTREE-CONSOLIDATION-01.md",
