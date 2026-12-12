@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, render, fireEvent } from "@testing-library/react";
 import { LangProvider } from "./i18n";
 import App from "./App";
+import LandingPage2 from "./components/LandingPage2";
 
 beforeEach(() => {
   localStorage.setItem("mj-lang", "de");
@@ -42,5 +43,20 @@ describe("Landing page at root path", () => {
     fireEvent.click(headerLink);
     // After click, pathname should be "/" (via href navigation)
     // Note: In test env, we can't fully simulate navigation, but href is correct
+  });
+
+  it("C00-B: renders the documented English H1 when no stored language and browser is en-US", () => {
+    localStorage.removeItem("mj-lang");
+    Object.defineProperty(window.navigator, "language", { value: "en-US", configurable: true });
+    Object.defineProperty(window.navigator, "languages", { value: ["en-US"], configurable: true });
+    render(
+      <LangProvider>
+        <LandingPage2 />
+      </LangProvider>
+    );
+    expect(document.querySelectorAll(".lp2-title")).toHaveLength(1);
+    expect(document.querySelector(".lp2-title")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      "Find jobs that really fit you."
+    );
   });
 });

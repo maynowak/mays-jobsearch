@@ -28,11 +28,12 @@ Die Startseite liefert im initialen HTML sichtbaren Hauptinhalt inklusive H1:
 | Prüfung | Initial | Nach Mount |
 |---|---|---|
 | H1-Anzahl | 1 | 1 |
-| H1-Text | `Finde Jobs, die wirklich zu dir passen.` | **identisch** |
+| H1-Text (DE) | `Finde Jobs, die wirklich zu dir passen.` | **identisch** |
+| H1-Text (EN, `en-US`) | statisch Deutsch | `Find jobs that really fit you.` |
 | Prerender-Knoten | vorhanden | vom Mount entfernt |
 | Page-Errors | — | keine |
 
-Das Leerzeichen vor `<br>` wurde sowohl im statischen H1 als auch in `LandingPage2.tsx` konsistent gemacht. Kein Cloaking, keine doppelte Überschrift, keine UX-Änderung.
+Das Leerzeichen vor `<br>` wurde sowohl im statischen H1 als auch in `LandingPage2.tsx` konsistent gemacht. Für die deutsche Ausgangssprache sind initiales HTML und React-DOM exakt textgleich. Bei `en-US` bleibt das statische HTML deutsch und React wechselt nach dem Mount bewusst auf Englisch (ein H1, kein Cloaking); ein englischer Prerender ist eine separate Owner-Entscheidung.
 
 ## C00-C — Dauerhafte Gates
 
@@ -62,9 +63,9 @@ Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplicat
 |---|---|
 | Initiales HTML `/` | H1 vorhanden, sichtbarer Hauptinhalt, exakt textgleich nach Mount |
 | SEO-Build-Gate | **9/9** aktuelle Sitemap-Routen PASS; 19-Routen-Kompatibilitätstest PASS |
-| SEO-Tests | **84/84 PASS** |
+| SEO-Tests | **84/84 PASS** (plus EN-Landing-Sprachtest) |
 | `release:verify` mit Build | **6/6 PASS** |
-| Vollsuite serial | **2935 PASS / 5 skipped** |
+| Vollsuite serial | **2936 PASS / 5 skipped** (nach EN-Test) |
 | Clean-Checkout ohne `dist` | Gate fail-closed; PR-Workflow baut jetzt vor der Verifikation |
 | Audit | **PASS**, 0 neue Findings |
 | Production-Validator | H1/UTF-8/OG/19-Routen-Vertrag implementiert; gegen aktuelle Production noch nicht erfolgreich, weil Foundation + PR #142 nicht deployt sind |
@@ -80,7 +81,7 @@ Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplicat
 
 1. Independent Review (Claude Haiku 5.5) und vollständige Regressionssuite.
 2. Production-Validierung gegen die echte Seite ist erst nach einem separat freigegebenen Deployment möglich; aktuelles Production liefert initial noch keine H1.
-3. JSON-LD bleibt bewusst unimplementiert und benötigt eine Owner-Entscheidung.
+3. JSON-LD bleibt bewusst unimplementiert und benötigt eine Owner-Entscheidung; ebenso ein englischer Prerender (aktuell DE-Prerender + EN nach Mount).
 4. PR #142 ist separat zu mergen; dieser Branch nimmt dessen 19 Seiten nicht vorweg.
 
 ## Governance

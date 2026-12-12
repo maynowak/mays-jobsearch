@@ -33,3 +33,9 @@ Branch: feature/jm-seo-foundation-consolidation-01
 - Initial/rendered H1 exact equality: 19/19 PASS
 - Root initial/rendered: "Finde Jobs, die wirklich zu dir passen." (equal=true)
 - No PR #142 source files were added to the foundation branch.
+
+6. Language behavior (documented)
+- locale de-DE: initial "Finde Jobs, die wirklich zu dir passen." = rendered (exact)
+- locale en-US: initial static HTML German; after mount "Find jobs that really fit you." (one H1, no page errors)
+- This is an intentional runtime language switch, not cloaking. The static prerender remains German.
+- EN prerender is a separate owner decision; the DE default is exact.
