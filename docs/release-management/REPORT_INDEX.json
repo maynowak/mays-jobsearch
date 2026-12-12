@@ -8,11 +8,11 @@
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340142723
+    "bytes": 340144519
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 651,
+      "entries": 652,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
       "reportRefs": 703,
@@ -11298,8 +11298,8 @@
     },
     {
       "path": "docs/reports/JM-UX-RESULTS-RESTORE-01.md",
-      "bytes": 6237,
-      "contentHash": "02712c736b271252",
+      "bytes": 8033,
+      "contentHash": "baf9bf79fbb228de",
       "title": "JM-UX-RESULTS-RESTORE-01 — Results-Toolbar, Karten-Details, Radar-Clearance",
       "category": "ux",
       "classification": "auto",
