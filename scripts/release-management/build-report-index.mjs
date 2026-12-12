@@ -79,6 +79,12 @@ try {
     console.log(USAGE);
     process.exit(0);
   }
+  // Accepting evidence mutates the trust anchor and is only legal in the same
+  // explicit write run that persists the reviewed index. A read-only probe must
+  // never be able to change the anchor.
+  if (opts.acceptEvidence && !opts.write) {
+    throw new MalformedError("--accept-evidence requires --write");
+  }
 
   const jsonPath = join(opts.root, INDEX_JSON);
   const mdPath = join(opts.root, INDEX_MD);

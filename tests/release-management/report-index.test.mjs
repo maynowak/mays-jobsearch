@@ -379,6 +379,16 @@ describe("SHA evidence trust anchor", () => {
     expect(ro.stdout).toContain("SHA EVIDENCE: FAIL — evidence hash mismatch");
   });
 
+  it("refuses --accept-evidence without --write and leaves the anchor unchanged", () => {
+    const root = tamperedFixture();
+    const anchorPath = join(root, ...SHA_EVIDENCE_FILE.split("/"));
+    const before = readFileSync(anchorPath, "utf8");
+    const r = runCli(BUILD_CLI, root, ["--accept-evidence", "dry-run probe"]);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("requires --write");
+    expect(readFileSync(anchorPath, "utf8")).toBe(before);
+  });
+
   it("accepts a reviewed evidence change only with an explicit reason", () => {
     const root = tamperedFixture();
     const accepted = runCli(BUILD_CLI, root, ["--write", "--accept-evidence", "fixture review"]);
