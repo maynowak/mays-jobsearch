@@ -14,7 +14,7 @@ import {
   stableStringify, loadBaselineOverride, INDEX_JSON, INDEX_MD,
   SCHEMA_VERSION, diffIndex, stripMergeDependent,
 } from "./lib/index-core.mjs";
-import { BASELINE_01A, ACCOUNTED_REPORTS } from "./lib/baseline-01a.mjs";
+import { BASELINE_01A, ACCOUNTED_REPORTS, ACCOUNTED_REPORTS_POST_01A, POST_01A_SHA_TOKENS } from "./lib/baseline-01a.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
@@ -74,8 +74,8 @@ try {
   const jsonPath = join(opts.root, INDEX_JSON);
   const mdPath = join(opts.root, INDEX_MD);
 
-  let baseline = BASELINE_01A;
-  let accounted = ACCOUNTED_REPORTS;
+  let baseline = { ...BASELINE_01A, unresolvedShaTokens: [...BASELINE_01A.unresolvedShaTokens, ...POST_01A_SHA_TOKENS] };
+  let accounted = { ...ACCOUNTED_REPORTS, ...ACCOUNTED_REPORTS_POST_01A };
   if (opts.baselineFile) ({ baseline, accounted } = loadBaselineOverride(opts.baselineFile));
 
   // Read without a separate existence check: a check-then-use on a path that is
