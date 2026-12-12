@@ -116,7 +116,8 @@ describe("read-only mode and explicit write mode", () => {
     expect(r.status).toBe(1); // index missing => drift
     expect(r.stdout).toContain("missing");
     expect(snapshot(root)).toEqual(before);
-    expect(existsSync(join(root, "docs/release-management"))).toBe(false);
+    expect(existsSync(join(root, INDEX_JSON))).toBe(false);
+    expect(existsSync(join(root, INDEX_MD))).toBe(false);
   });
 
   it("--write creates the index artifacts and leaves no drift", () => {

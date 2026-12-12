@@ -18,6 +18,8 @@ import {
   renderMarkdown,
   SCHEMA_VERSION,
   stripMergeDependent,
+  shaEvidenceHash,
+  SHA_EVIDENCE_FILE,
 } from "../../scripts/release-management/lib/index-core.mjs";
 import { BASELINE_01A } from "../../scripts/release-management/lib/baseline-01a.mjs";
 
@@ -66,6 +68,10 @@ function gitFixture() {
   // Startzustand — die CLI soll ihn selbst frisch erzeugen.
   const indexPath = join(created.root, "docs/release-management/REPORT_INDEX.json");
   rmSync(indexPath, { force: true });
+  writeFileSync(
+    join(created.root, ...SHA_EVIDENCE_FILE.split("/")),
+    `${JSON.stringify({ version: 1, shaTokenEvidenceSha256: shaEvidenceHash({}), reviewReason: "fixture" }, null, 2)}\n`
+  );
   const git = (cmd) =>
     execSync(cmd, { cwd: created.root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("git init -q && git config user.email test@example.test && git config user.name Test && git add -A && git commit -qm base");
