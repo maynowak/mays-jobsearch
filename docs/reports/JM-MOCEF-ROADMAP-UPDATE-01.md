@@ -48,3 +48,15 @@ Evidenz: `docs/evidence/JM-MOCEF-ROADMAP-UPDATE-01/{de,en}-{1440,768,390}.png`
 ## 5. Nicht geändert
 
 Infografik, SEO, Version, Tag, Deployment, MOCEF-Datenformat.
+
+## 6. Independent Review
+
+`reviewer-01` (Claude Haiku 5.5, read-only): **PASS_WITH_FINDINGS**, Unabhängigkeit selbst als eingeschränkt gemeldet.
+
+| Sev | Befund | Umgang |
+|---|---|---|
+| MEDIUM | „released" für 2.12.0–2.12.5 sei nicht belegt | **widerlegt** — der Ledger führt alle sechs Versionen als `released` mit Tag `v2.12.x` |
+| LOW | 2.10.0/2.11.0 fehlen in der Ist-Liste | bewusst: der Block nennt die MOCEF- und Produktseiten-Stufen, keine Vollchronik |
+| LOW | Labels sind `<p>`, nicht als Gruppe benannt | **behoben** — `role="group"` + `aria-labelledby` je Block |
+| LOW | Aufnahmeskript nicht im Branch | **behoben** — `tests/e2e/mocef-help-capture.mjs` committet |
+| LOW | Changelog nennt 2.12.6 bei Version 2.12.5 | repo-übliches Muster für Kandidaten, Version unverändert |
