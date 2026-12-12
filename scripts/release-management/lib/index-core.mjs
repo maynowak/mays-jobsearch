@@ -68,6 +68,29 @@ export function stableStringify(obj) {
   return JSON.stringify(obj, null, 2) + "\n";
 }
 
+// Trusted anchor for the SHA evidence snapshot. The generated REPORT_INDEX.json
+// is an artifact; this separate file records the reviewed evidence hash so a
+// manual edit of a snapshot entry (for example marking an unknown token as
+// "verified") fails the gate instead of being silently trusted.
+export const SHA_EVIDENCE_FILE = "docs/release-management/SHA_EVIDENCE.json";
+
+export function shaEvidenceHash(evidence) {
+  const canonical = Object.fromEntries(
+    Object.entries(evidence && typeof evidence === "object" ? evidence : {}).sort(([a], [b]) => a.localeCompare(b))
+  );
+  return createHash("sha256").update(JSON.stringify(canonical)).digest("hex");
+}
+
+export function loadShaEvidence(root) {
+  const path = join(root, ...SHA_EVIDENCE_FILE.split("/"));
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
 function rel(root, p) {
   return relative(root, p).split("\\").join("/");
 }

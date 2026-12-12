@@ -11734,3 +11734,8 @@ Ergebnis:
 - **Datenschutz-Rest geschlossen:** `<ACCOUNT-ID-B>` war durch `8d6cf38e` (Log-Restore aus main) zurückgekehrt — je 1× in `8edcd85a` und `origin/main`. Ersetzt durch `<ACCOUNT-ID-B>`; Nachsuche 0 Treffer.
 - **Verifikation:** `release:verify` **5/5 PASS**, `audit:check` PASS, Version `2.12.3`, kein Tag.
 - Log: docs/reports/RELEASE-01J-DUPLICATE-DETERMINISM-PRIVACY.md
+
+2026-12-12 · GATE-SELFTEST-01 — REGISTRIERUNG NUR IM LOG
+- Typ: Selbsttest der Governance-Gates; kein Produktcode.
+- Zweck: prüfen, ob ein Report, der ausschließlich im Log referenziert wird, beide Gates besteht.
+- Log: docs/reports/GATE-SELFTEST-01-LOG-ONLY-REGISTRATION.md

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1982,
-    "topLevelReports": 712,
+    "reportFilesTotal": 1983,
+    "topLevelReports": 713,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340136345
+    "bytes": 340136486
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 649,
+      "entries": 650,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 701,
+      "reportRefs": 702,
       "prs": [
         1,
         2,
@@ -1231,7 +1231,7 @@
     ]
   },
   "linkCheck": {
-    "files": 845,
+    "files": 846,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -4717,6 +4717,29 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/GATE-SELFTEST-01-LOG-ONLY-REGISTRATION.md",
+      "bytes": 141,
+      "contentHash": "c833f17e8e34cada",
+      "title": "GATE SELFTEST 01 — Registrierung ausschließlich im Log",
+      "category": "verification",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · GATE-SELFTEST-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker",
+        "very-small"
+      ]
     },
     {
       "path": "docs/reports/GEO-WORKMODE-GOOGLE-AI-01-EXECUTION_LOG.md",

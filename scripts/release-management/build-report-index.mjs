@@ -13,6 +13,7 @@ import {
   MalformedError, parseIndexJson, buildIndex, compareIndex, renderMarkdown,
   stableStringify, loadBaselineOverride, INDEX_JSON, INDEX_MD,
   SCHEMA_VERSION, diffIndex, stripMergeDependent,
+  SHA_EVIDENCE_FILE, shaEvidenceHash, loadShaEvidence,
 } from "./lib/index-core.mjs";
 import { BASELINE_01A, ACCOUNTED_REPORTS, ACCOUNTED_REPORTS_POST_01A, POST_01A_SHA_TOKENS } from "./lib/baseline-01a.mjs";
 
@@ -27,6 +28,9 @@ git history and the documentation link scan.
 Options:
   --write        Explicit write mode: update REPORT_INDEX.json and REPORT_INDEX.md.
                  Without this flag the filesystem is never modified (read-only drift check).
+  --accept-evidence <reason>
+                 Deliberately accept a changed SHA evidence snapshot. Requires a non-empty
+                 review reason; without it a hash mismatch fails closed.
   --root <dir>   Repository root (default: repository containing this script; mainly for tests).
   --baseline <f> JSON file with {"baseline": ..., "accounted": ...} overriding the 01A
                  baseline (tests / alternate roots only).
@@ -39,10 +43,15 @@ Exit codes:
 `;
 
 export function parseArgs(argv) {
-  const opts = { root: DEFAULT_ROOT, write: false, help: false, baselineFile: null };
+  const opts = { root: DEFAULT_ROOT, write: false, help: false, baselineFile: null, acceptEvidence: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--write") opts.write = true;
+    else if (a === "--accept-evidence") {
+      const reason = argv[++i];
+      if (!reason || !reason.trim()) throw new MalformedError("--accept-evidence requires a review reason");
+      opts.acceptEvidence = reason.trim();
+    }
     else if (a === "--help" || a === "-h") opts.help = true;
     else if (a === "--root") {
       const v = argv[++i];
@@ -92,6 +101,35 @@ try {
     baseline,
     accounted,
   });
+
+  // The generated index is not a trust anchor. Its SHA evidence snapshot must
+  // match the separately reviewed SHA_EVIDENCE.json hash. A manually edited
+  // snapshot entry (for example an unknown token marked "verified") fails here.
+  const trustedEvidence = loadShaEvidence(opts.root);
+  if (!trustedEvidence || typeof trustedEvidence.shaTokenEvidenceSha256 !== "string") {
+    console.error(`SHA evidence: FAIL — ${SHA_EVIDENCE_FILE} is missing or has no shaTokenEvidenceSha256`);
+    console.error("Create it once for the repository, then update it deliberately with --accept-evidence for reviewed changes.");
+    process.exit(2);
+  }
+  const actualEvidenceHash = shaEvidenceHash(index.reconciliation.shaTokenEvidence);
+  if (actualEvidenceHash !== trustedEvidence.shaTokenEvidenceSha256) {
+    if (!opts.acceptEvidence) {
+      console.log("SHA EVIDENCE: FAIL — evidence hash mismatch (generated index is not trusted)");
+      console.log(`  trusted: ${trustedEvidence.shaTokenEvidenceSha256}`);
+      console.log(`  actual:  ${actualEvidenceHash}`);
+      console.log("  A reviewed evidence change must be accepted explicitly with --accept-evidence \"<reason>\".");
+      process.exit(1);
+    }
+    writeFileSync(
+      join(opts.root, ...SHA_EVIDENCE_FILE.split("/")),
+      `${JSON.stringify({
+        version: 1,
+        shaTokenEvidenceSha256: actualEvidenceHash,
+        reviewReason: opts.acceptEvidence,
+      }, null, 2)}\n`
+    );
+    console.log(`SHA evidence: accepted reviewed evidence change (${actualEvidenceHash.slice(0, 12)}…)`);
+  }
 
   console.log(`reports: ${index.counts.topLevelReports} top-level, ${index.counts.nestedReports} nested, ${index.counts.assets} assets, ${index.counts.orphanedAssets} orphaned`);
   printValidation(index.validation);
