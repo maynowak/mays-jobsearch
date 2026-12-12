@@ -4418,7 +4418,7 @@ MAYS-AURORA-GLASS-DASHBOARD-08 — DASHBOARD LAYOUT (NAVBAR/FOOTER/TEXT/GRID)
 - Git-Baseline: Jobsearch `main` `fec135c`; RIS lokal `5ebefbd` (enthält `c28c668`, R08 `e0a3fe4`); `ris-dev` R08-Apply 52/4/0/0, `PARTNER_SURFACE_ENABLED=false`.
 - Scope: Testbenutzer-/Cognito-Prüfung, RIS-DEV-Autorisierungsstatus, Endpoint-Matrix, lokaler BFF mit Mock-RIS, Regression.
 - Phase A: Cognito-JWKS öffentlich erreichbar (HTTP 200, 2 Keys); Issuer/Client aus Code verifiziert; tatsächliche Login-/Token-Prüfung **BLOCKED** (IAM `DescribeUserPoolClient` verweigert; Passwort bewusst nicht über unsicheren Shell-Kanal verwendet). Keine Zugangsdaten dokumentiert.
-- Phase B: AWS-Identität `992382612204` ist nicht der ris-dev-Account `<ACCOUNT-ID>`; kein Zugriff auf Registry/Credential/Tenant. Partner-Registrierung NOT VERIFIED, Credential BLOCKED, Surface nicht live verifiziert (Quelle: DISABLED).
+- Phase B: AWS-Identität `<ACCOUNT-ID-B>` ist nicht der ris-dev-Account `<ACCOUNT-ID>`; kein Zugriff auf Registry/Credential/Tenant. Partner-Registrierung NOT VERIFIED, Credential BLOCKED, Surface nicht live verifiziert (Quelle: DISABLED).
 - Phase C: alle ApplicationV1-Routen im RIS-Code implementiert, auf ris-dev2 historisch verifiziert, auf ris-dev deployt, live **BLOCKED** (503).
 - Phase D: BFF unter `api/ris/applications.mjs` mit `api/_lib/ris/{config,auth,client,map}.mjs`; Feature standardmäßig OFF; JWT-RS256/JWKS-Verifikation; Credential nur serverseitig; feste Pfad-Allowlist; kein offener Proxy; 10 s Timeout; keine Retries; explizite 422 bei nicht verlustfreiem Mapping (`location[]`/`source[]` >1, Builder-CV, `imported`); Status→`stage`; Delete-Receipt lokal.
 - Phase E: BFF-Mock-Tests **13/13 PASS**; Gesamtsuite **1427 passed / 5 skipped**; `npm run build`, `git diff --check`, `node --check` PASS. Erster Lauf scheiterte an fehlendem `pdf-lib` im alten `node_modules`; nach `npm ci` grün (keine Versionsänderung, kein `audit fix`).
@@ -11726,3 +11726,11 @@ Ergebnis:
 - **Verifikation:** `node --check` OK; `audit-index --check` PASS (0 neue Befunde); `release:verify` **5/5 PASS**; `audit:check` PASS. Verhalten unverändert.
 - **Offen:** der CodeQL-Check muss nach diesem Commit neu laufen; gemergt wird erst bei Grün.
 - Log: docs/reports/RELEASE-01I-CODEQL-FIX.md
+
+2026-12-12 · MAYS-AUDIT-REPORTING-RELEASE-01J — DUPLIKATPRÜFUNG, DETERMINISMUS, DATENSCHUTZ
+- Typ: Release-Härtung; Branch `release/audit-reporting-02`; kein Produktcode; keine Versionsänderung.
+- **Doppelte Report-Registrierung: nicht nachweisbar.** Vier Prüfungen ohne Fund — Schnittmenge der beiden Accounting-Maps 0, keine doppelten Schlüssel, keine doppelten Pfade in `REPORT_INDEX.json` (711), keine doppelten Log-Titel. Offen zurückgegeben, weil eine Korrektur ohne Befund geraten wäre.
+- **Ref-Unabhängigkeit hergestellt:** `lastCommitMap()` schrieb den letzten Commit je Report in den Index; damit hing die Datei am Checkout und ein committeter Index konnte nie zum nächsten HEAD passen. Git-Metadaten sind jetzt opt-in (`MAYS_INDEX_GIT_META=1`), standardmäßig `null` — der Index ist eine reine Funktion des Baums.
+- **Datenschutz-Rest geschlossen:** `992382612204` war durch `8d6cf38e` (Log-Restore aus main) zurückgekehrt — je 1× in `8edcd85a` und `origin/main`. Ersetzt durch `<ACCOUNT-ID-B>`; Nachsuche 0 Treffer.
+- **Verifikation:** `release:verify` **5/5 PASS**, `audit:check` PASS, Version `2.12.3`, kein Tag.
+- Log: docs/reports/RELEASE-01J-DUPLICATE-DETERMINISM-PRIVACY.md

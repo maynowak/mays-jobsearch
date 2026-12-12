@@ -284,7 +284,12 @@ function git(args, root, opts = {}) {
 }
 
 export function lastCommitMap(root) {
+  // The serialized index must be a function of the tree, not of the checkout's
+  // refs. A commit-derived field changes with every commit, so a committed index
+  // could never be consistent with the next HEAD. Git metadata is therefore
+  // opt-in and absent from the default output.
   const map = new Map();
+  if (process.env.MAYS_INDEX_GIT_META !== "1") return map;
   try {
     let cur = null;
     // Fixed abbreviation length: `%h` otherwise depends on the object count of
