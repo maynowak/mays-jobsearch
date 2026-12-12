@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340173824
+    "bytes": 340174241
   },
   "reconciliation": {
     "auditlog": {
@@ -14607,12 +14607,12 @@
     },
     {
       "path": "docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md",
-      "bytes": 2141,
-      "contentHash": "9740b113284d1629",
+      "bytes": 2558,
+      "contentHash": "8db0a8fd7307809a",
       "title": "REL-2026-12-12-2-12-4 — Results Toolbar and Radar Clearance (PATCH)",
       "category": "release",
       "classification": "auto",
-      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "status": "** `RELEASED — PRODUCTION VERIFIED`",
       "firstDate": "2026-12-12",
       "era": "auditlog-era",
       "lastCommit": null,
@@ -14624,7 +14624,7 @@
         "2026-12-12 · rel-2026-12-12-2-12-4"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
