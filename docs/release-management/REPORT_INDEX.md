@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1987 |
-| Top-level reports (classified) | 717 |
+| Report files (docs/reports, recursive) | 1991 |
+| Top-level reports (classified) | 718 |
 | Nested reports | 3 |
-| Assets | 1267 |
+| Assets | 1270 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 340162156 |
+| Bytes | 340172589 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 65 |
 | security | 10 |
-| unclassified | 32 |
+| unclassified | 33 |
 | ux | 141 |
 | verification | 13 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 717 |
+| baseline | 611 | | auditlog-era | 718 |
 | auto | 74 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 32 | |  |  |
+| unclassified | 33 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 717 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 718 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 32
+- Unclassified reports (need reliable evidence): 33
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -108,6 +108,7 @@
   - docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md
   - docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md
   - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
+  - docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
   - docs/reports/JM-SEO-METADATA-QUALITY-01.md
   - docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md

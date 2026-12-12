@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 746 |
-| Einträge mit Report-Verweis | 698 |
-| Verknüpfte Reports | 717 |
+| Log-Einträge | 747 |
+| Einträge mit Report-Verweis | 699 |
+| Verknüpfte Reports | 718 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 426 |
+| Einträge ohne Statusangabe | 427 |
 
 ## Verknüpfte Reports
 
@@ -828,5 +828,6 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-03 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md |
 | 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-04 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md |
 | 2026-12-09 | JM-MARKETING-ANALYTICS-BASELINE-01 | NOT_STATED | docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md |
+| 2026-12-12 | JM-SEO-MARKETING-ORCHESTRA-C | NOT_STATED | docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md |
 | 2026-12-12 | JM-MARKETING-ANALYTICS-BASELINE-02 | NOT_STATED | docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md |
 

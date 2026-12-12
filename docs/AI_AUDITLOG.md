@@ -11776,6 +11776,14 @@ Ergebnis:
   präzisiert, Vorher/Nachher-Grenze und Self-Review-Status ergänzt
 - Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md
 
+2026-12-12 · JM-SEO-MARKETING-ORCHESTRA-C — ROLE & REGIONAL SEO PILOT
+- Sechs Berufsfeldseiten und vier Regionsseiten als eigenständige statische Pilotseiten;
+  keine Massenkombination Rolle × Region, keine erfundenen Stellen/Gehälter/Statistiken.
+- Sitemap 19 öffentliche URLs; eindeutige Metadaten, Self-Canonicals und interne Verlinkung.
+- Fokussiert 204/204, Vollsuite serial 2969 PASS/5 skipped, Build PASS, Browser-Smoke 30/30.
+- Keine Produkt-/Versions-/Deployment-/IndexNow-Änderung; Indexierung NOT_VERIFIED.
+- Log: docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
+
 2026-12-12 · JM-MARKETING-ANALYTICS-BASELINE-02 — BING LIVE RE-TEST
 - Historische F00-Baseline vom 09.12.2026 und Bericht 01 unverändert erhalten.
 - Bing-Webmaster-Owner-Screenshot 12.12.2026 13:07 CET: Live-Re-Test PASS,

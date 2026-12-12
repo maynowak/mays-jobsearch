@@ -1,0 +1,5 @@
+Focused SEO/product/metadata tests: 205/205 PASS
+Full suite (serial, --no-file-parallelism): 2970 passed / 5 skipped (260 files passed, 3 skipped)
+Build: npm run build PASS
+Sitemap: 19 public URLs
+No JobPosting markup, no fake salaries/statistics/rankings, no private app links

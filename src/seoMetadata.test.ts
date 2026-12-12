@@ -121,12 +121,20 @@ describe("robots.txt and sitemap.xml", () => {
     expect(robotsTxt).toContain("Sitemap: https://www.mays-job-matcher.app/sitemap.xml");
   });
 
-  it("contains landing page, all five product pages and all three public legal pages", () => {
+  it("contains landing page, all five product pages, ten SEO pilot pages and all three public legal pages", () => {
     expect(sitemapXml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
-    // Count all <url> entries (landing page + 5 product pages + 3 legal pages)
-    expect(sitemapXml.match(/<url>/g)).toHaveLength(9);
+    // Count all <url> entries (landing + 5 product + 10 pilot + 3 legal)
+    expect(sitemapXml.match(/<url>/g)).toHaveLength(19);
     expect(sitemapXml).toContain(`<loc>${HOME_URL}</loc>`);
     for (const route of ["/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"]) {
+      expect(sitemapXml).toContain(`<loc>https://www.mays-job-matcher.app${route}</loc>`);
+    }
+    // Orchestra C role and regional pilot pages are indexable and in sitemap
+    for (const route of [
+      "/berufsfelder/softwareentwicklung", "/berufsfelder/cloud-engineering", "/berufsfelder/it-administration",
+      "/berufsfelder/devops", "/berufsfelder/it-security", "/berufsfelder/it-oeffentlicher-dienst",
+      "/regionen/frankfurt-am-main", "/regionen/darmstadt", "/regionen/rhein-main", "/regionen/mainz",
+    ]) {
       expect(sitemapXml).toContain(`<loc>https://www.mays-job-matcher.app${route}</loc>`);
     }
     // Legal pages are now indexable and in sitemap
