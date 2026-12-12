@@ -25,3 +25,11 @@ Branch: feature/jm-seo-foundation-consolidation-01
 4. Production
 - Current production: 2.12.5 / main 4f5a26c / sitemap 9
 - New H1/19-route production contract not yet live-verified; deployment is not authorized.
+
+5. Final integrated 19-route acceptance (temporary branch: foundation efa4a71a + PR #142 head)
+- dist sitemap: 19 URLs; 10 pilot pages
+- npm run seo:build: PASS — 19 sitemap routes, version 2.12.5
+- npm run release:verify: PASS — 6/6 steps
+- Initial/rendered H1 exact equality: 19/19 PASS
+- Root initial/rendered: "Finde Jobs, die wirklich zu dir passen." (equal=true)
+- No PR #142 source files were added to the foundation branch.

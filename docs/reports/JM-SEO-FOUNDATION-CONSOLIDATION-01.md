@@ -3,7 +3,7 @@
 **Status:** IMPLEMENTIERT — FINAL ACCEPTANCE PENDING INDEPENDENT REVIEW  
 **Basis:** `4f5a26cd9d2356a21d7b6070df9f5fd8a46b93da` (main, 2.12.5)  
 **Branch:** `feature/jm-seo-foundation-consolidation-01`  
-**Implementation commit:** `20c21084bfae3479d50b6720803b670c54f8063b`  
+**Implementation commits:** `20c21084bfae3479d50b6720803b670c54f8063b` (merge/gates), `efa4a71ae605372bbef48a64d9a8c58aeecb8ff1` (19-route test isolation)  
 **Version:** 2.12.5 unverändert  
 **Release-Impact:** PATCH-Kandidat (keine Versionsänderung)  
 **Zielversion (nur Kandidat):** 2.12.6  
@@ -64,12 +64,13 @@ Vorschlag dokumentiert: `Organization`, `WebSite` + `SearchAction`, `WebApplicat
 | SEO-Build-Gate | **9/9** aktuelle Sitemap-Routen PASS; 19-Routen-Kompatibilitätstest PASS |
 | SEO-Tests | **84/84 PASS** |
 | `release:verify` mit Build | **6/6 PASS** |
+| Vollsuite serial | **2935 PASS / 5 skipped** |
 | Clean-Checkout ohne `dist` | Gate fail-closed; PR-Workflow baut jetzt vor der Verifikation |
 | Audit | **PASS**, 0 neue Findings |
 | Production-Validator | H1/UTF-8/OG/19-Routen-Vertrag implementiert; gegen aktuelle Production noch nicht erfolgreich, weil Foundation + PR #142 nicht deployt sind |
 | Version/Lockfile | 2.12.5 / 2.12.5, unverändert |
 | F00-Baseline | unverändert |
-| 19-Routen-Integration (temporär mit PR #142) | **19/19 Sitemap-Routen PASS**, `release:verify` 6/6, ohne PR-#142-Dateien in diesem Branch |
+| 19-Routen-Integration (temporär mit PR #142) | **19/19 Sitemap-Routen PASS**, **19/19 H1 exakt**, `release:verify` 6/6, ohne PR-#142-Dateien in diesem Branch |
 
 ## Evidenz
 
