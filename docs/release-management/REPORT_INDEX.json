@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1989,
-    "topLevelReports": 719,
+    "reportFilesTotal": 1991,
+    "topLevelReports": 721,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340174241
+    "bytes": 340178510
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 657,
+      "entries": 658,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 708,
+      "reportRefs": 710,
       "prs": [
         1,
         2,
@@ -1238,7 +1238,7 @@
     ]
   },
   "linkCheck": {
-    "files": 857,
+    "files": 859,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -11355,6 +11355,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-UX-JOB-DESCRIPTION-COMPLETENESS-01.md",
+      "bytes": 2948,
+      "contentHash": "012bcada9006c4e0",
+      "title": "JM-UX-JOB-DESCRIPTION-COMPLETENESS-01 — Vollständige Stellenbeschreibungen",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** IMPLEMENTIERT — Tests grün, Abnahme belegt",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-UX-JOB-DESCRIPTION-COMPLETENESS-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-UX-NAV-HELP-01-INTEGRATION-REVIEW.md",
       "bytes": 3745,
       "contentHash": "603f036839013f47",
@@ -14625,6 +14645,26 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md",
+      "bytes": 1321,
+      "contentHash": "ce23298305bb52a7",
+      "title": "REL-2026-12-12-2-12-5 — Full Job Descriptions (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · rel-2026-12-12-2-12-5"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {

@@ -19491,3 +19491,44 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 @media (prefers-reduced-motion: reduce) {
   .mocef-workspace *, .mocef-help-dialog * { transition: none !important; animation: none !important; }
 }
+
+/* JM-UX-JOB-DESCRIPTION-COMPLETENESS-01: full job descriptions in result cards.
+   Open by default, collapsible by the user, no clamp and no character limit. */
+.match-description {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.match-description summary,
+.remaining-description-wrap summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: var(--text-sm);
+  color: var(--text-link);
+}
+
+.match-description summary:focus-visible,
+.remaining-description-wrap summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.match-description__body,
+.remaining-description__body {
+  margin-top: 6px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* JM-UX-JOB-DESCRIPTION-COMPLETENESS-01: job tags come from external data and
+   are no longer capped, so a single long token must wrap instead of overflowing
+   the card at 390 px. */
+.match-card .tag,
+.remaining-card .tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

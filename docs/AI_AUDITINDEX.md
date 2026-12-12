@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 751 |
-| Einträge mit Report-Verweis | 703 |
-| Verknüpfte Reports | 719 |
+| Log-Einträge | 753 |
+| Einträge mit Report-Verweis | 705 |
+| Verknüpfte Reports | 721 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 431 |
+| Einträge ohne Statusangabe | 433 |
 
 ## Verknüpfte Reports
 
@@ -834,4 +834,6 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | JM-UX-RESULTS-RESTORE-01 | NOT_STATED | docs/reports/JM-UX-RESULTS-RESTORE-01.md |
 | 2026-12-12 | rel-2026-12-12-2-12-4 | NOT_STATED | docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md |
 | 2026-12-12 | rel-2026-12-12-2-12-4 | NOT_STATED | docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md |
+| 2026-12-12 | JM-UX-JOB-DESCRIPTION-COMPLETENESS-01 | NOT_STATED | docs/reports/JM-UX-JOB-DESCRIPTION-COMPLETENESS-01.md |
+| 2026-12-12 | rel-2026-12-12-2-12-5 | NOT_STATED | docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md |
 
