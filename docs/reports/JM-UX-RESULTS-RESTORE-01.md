@@ -97,16 +97,35 @@ Erste Fassung mit 144 px Breite war 15–19 px zu breit und überlappte Karten, 
 - `npm run build` (`tsc -b && vite build`) → **OK** (nur die bestehende Chunk-Size-Warnung)
 - Keine Änderung an `package.json`, `vercel.json`, `vite.config.ts`, `api/**`
 
+## 5a. App-Ebene (echte Anwendung, nicht Harness)
+
+Zweiter Nachweis in der tatsächlichen Vite-App: Landing → „Suche" → linke Suchmaske (`#skills`, `#find-btn`), synthetische Antworten für `/api/jobs` (50 Stellen) und `/api/match` (10 bewertet), Bewertung über „✨Mit KI bewerten".
+
+| Viewport | Toolbar vorher | Toolbar nachher | Label-Abstand vorher | Label-Abstand nachher | Vorbereitung vorher | nachher |
+|---:|---:|---:|---:|---:|---|---|
+| 1920 | 814 | 814 | 48 | 253 | zu | offen |
+| 1440 | **506** | **814** | **−192** | **+28** | zu | offen |
+| 1280 | **386** | **694** | **−198** | **+19** | zu | offen |
+| 1000 | **266** | **414** | **−136**, Controls überlappt | unterdrückt (JM-UX-40) | zu | offen |
+| 768 | 728 | 728 | — (Inline-Radar) | — | zu | offen |
+| 390 | 350 | 350 | — | — | zu | offen |
+
+Karten je Breite: 20 sichtbar (10 bewertet, 10 unbewertet), Seitengröße 20, horizontaler Overflow 0.
+
+Detailfelder der bewerteten Karte: Scorebar **horizontal** und **oberhalb** des Inhalts, `why`-Begründung, Titel, Unternehmen, Ort, Datum, Tags, 4 Aktionen. Unbewertete Karte: Titel, Unternehmen, Metadaten, Quelle, Datum, Tags, 4 Aktionen. In der Basis fehlte ausschließlich `open` an der Vorbereitung.
+
+**Aufgeklärter Request beim Laden:** `GET /api/_lib/htmlText.mjs` ist kein Datenabruf, sondern ein **Dev-Server-Modulimport**: `src/lib/jobMeta.ts`, `src/lib/safeHtml.tsx` und `src/lib/jobDescriptionReview.ts` importieren `../../api/_lib/htmlText.mjs`. Die Datei (432 Zeilen) enthält keine `process.env`-, Secret- oder `fetch`-Zugriffe. Der einzige echte Datenaufruf beim Laden ist `GET /api/models`. (Die Grenzüberschreitung Client → `api/_lib` ist vorbestehend, nicht Teil dieser Änderung.)
+
 ## 6. Independent Review
 
-**NICHT DURCHGEFÜHRT.** Zwei Versuche, `reviewer-01` zu starten, endeten mit `[MAYS-GUARD] GUARD_CONCURRENCY: maxConcurrent 2 reached`; `git-agent` verweigerte den Scope, `explorer` lieferte keinen Antworttext. Der Lauf wurde als Einzel-Schreiber fortgesetzt. Es liegt **keine unabhängige Bewertung** vor; die Aussagen dieses Reports stammen ausschließlich vom ausführenden Commander.
+**NICHT DURCHGEFÜHRT — dreimal blockiert.** Jeder Versuch, `reviewer-01` zu starten, endete mit `[MAYS-GUARD] GUARD_CONCURRENCY: maxConcurrent 2 reached`; `git-agent` verweigerte den Scope, `explorer` lieferte keinen Antworttext. Der Lauf wurde als Einzel-Schreiber fortgesetzt. Es liegt **keine unabhängige Bewertung** vor; alle Aussagen dieses Reports stammen vom ausführenden Commander.
 
 ## 7. Offene Punkte
 
 1. **Independent Review** durch `reviewer-01`/`reviewer-02` nachziehen, sobald der Guard freie Slots hat.
-2. **App-Ebene statt Harness:** die Messungen liefen im isolierten `Results`-Harness. Ein Sichtcheck in der laufenden App (Hover über Radar-Marker bei 1440/1280, gefülltes Suchformular) steht aus.
-3. **Der eine `/api`-Request beim Laden** ist nicht identifiziert; er entsteht nicht durch UI-Filter.
-4. **Label-Lesbarkeit** bei 88–116 px ist stark gekürzt; vollständiger Titel über `title` und `aria-label`.
+2. **Nicht abgedeckt:** englische Oberfläche, Tastaturbedienung, der Bereich 1101–1200 px, Browser-Zoom und sehr lange Jobtitel über die synthetischen Daten hinaus.
+3. **Label-Lesbarkeit** bei 88–116 px ist stark gekürzt; vollständiger Titel über `title` und `aria-label`.
+4. **Client-Import aus `api/_lib/`** ist vorbestehend und unverändert; er erzeugt im Dev-Server einen Modulrequest und gehört mittelfristig in eine gemeinsame Bibliothek.
 
 ## 8. Nicht geändert
 

@@ -11747,3 +11747,12 @@ Ergebnis:
 - **Verifikation:** Toolbar 814/694/414 px bei 1440/1280/1000 (zuvor 506/386/266); Radar-Labels ohne Überlappung, 253/28/19 px Abstand; Overflow 0; 50/50 Tests grün; `npm run build` OK; Seitengrößen 10–250/Alle, Standard 20, 0 zusätzliche Netzwerk-Anfragen durch UI-Filter.
 - **Offen:** Independent Review nicht durchgeführt (`GUARD_CONCURRENCY: maxConcurrent 2`); App-Ebene nur im isolierten Harness gemessen.
 - Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md
+
+2026-12-12 · JM-UX-RESULTS-RESTORE-01 — ABNEHME IN DER ECHTEN APP
+- Typ: Abnahme-Nachweis; Branch `feature/jm-ux-results-restore-01` (HEAD 7758dbca); kein Produktcode geändert.
+- **App-Ebene statt Harness:** echte Vite-App, Suchmaske über „Suche", synthetische `/api/jobs` (50) und `/api/match` (10), Bewertung über „Mit KI bewerten".
+- **Ergebnis vorher → nachher:** Toolbar 506→814 px (1440), 386→694 (1280), 266→414 (1000); Label-Abstand −192→+28, −198→+19, bei 1000 Controls überlappt → unterdrückt; Vorbereitung zu → offen; 20 Karten (10 bewertet) je Breite; Overflow 0.
+- **Request aufgeklärt:** `GET /api/_lib/htmlText.mjs` ist ein Dev-Modulimport aus `src/lib/{jobMeta,safeHtml,jobDescriptionReview}` (432 Zeilen, keine Secrets/env/fetch); echter Datenaufruf ist `GET /api/models`.
+- **Verifikation:** 50/50 Tests, Build OK, `release:verify` 5/5, `audit:check` PASS.
+- **Offen:** Independent Review dreimal durch `GUARD_CONCURRENCY` blockiert.
+- Log: docs/reports/JM-UX-RESULTS-RESTORE-01.md

@@ -1,0 +1,4457 @@
+{
+  "phase": "before",
+  "preSearch": [
+    {
+      "url": "http://127.0.0.1:5195/",
+      "method": "GET",
+      "resource": "document"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@vite/client",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/styles.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/landingpage2.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/main.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@react-refresh",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom_client.js?v=c3715c9e",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/App.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingPage2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderWorkspacePage.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/i18n.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/rootRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-oidc-context.js?v=6464dd0f",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/oidcConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/tabSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TabSessionSync.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/seoHead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/Futuristische_Stadt_im_blauen_Abendlicht2.png?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobStream.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchPulse.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Footer.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Navbar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoMode.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/contractTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderDraftPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/workspaceHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authIdentity.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvStorageApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentCvStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvBuilderPdfRisStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DemoBanner.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/scrollLock.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/api.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/modelDisplayName.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/pdf.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/anonymize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingHero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Hero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobSources.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ModelSelector.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Status.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Results.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchResultsSummary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchIntelligence.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AlertCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LetterModal.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AtsOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useSearchWorldMotion.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RegisterForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LoginForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCallback.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailConfirmation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Dashboard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/UiComponentsPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileParticles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2AuthenticatedPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2CvSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationsSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvDocumentList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingStatus.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingSteps.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvGoalSelection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Imprint.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Privacy.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Principles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvAnonymizationChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfileResult.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStorageChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileStore.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ErrorBoundary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useAvailableModels.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useRisConsentLive.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/privacyNavigation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionApplications.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteSessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationMigration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/risRemoteRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProcessingHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfilesApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/atsProfileSaveError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteCapability.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJobSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJob.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/repositoryTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/devRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvSearchConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileRead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualSearchProfilesSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/manualSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/sessionRepositories.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileMappers.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/persistentProfileSearch.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvDerivedProfileStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authFlow.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/rolldown-runtime-C78Zp_UF.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-CzASQv-X.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom-O_Fo7_u-.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/flightPath.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/appInfo.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/navLinks.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/pdfImport.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MayHelp.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportReview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RadarNavigator.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/skills.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/validation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderScrollHands.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/templates.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCrossTabRefresh.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/vite/dist/client/env.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/pdfjs-dist.js?v=9bc98f97",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/documentStructure.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useCityAutocomplete.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvUpload.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/FieldClear.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobDetailDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RemainingCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchRadar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ResultsPagination.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/alphabeticalSort.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ActivityDots.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchWorldScroll.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cognitoAuthApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/passwordPolicy.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobDescriptionReview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyNotice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/toAnonymizedText.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/location.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/coverLetterRequest.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SourceBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Badge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Button.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Card.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/DashboardNavigation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/jm-profile-globe.webp?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoData.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStatusOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profileStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderProfileList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/fileSize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationDomain.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationEditForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationOwnLetterEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationMigrationDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationLetterComparison.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/NewApplicationForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualJobDescriptionPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefExchangeWorkspace.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/followUp.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/config/legal.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyDocument.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SkillChips.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/secureRandomId.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/risConsentApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentStatusLine.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfileStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/navigation/radarNavigator.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ScoreBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobMeta.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeHtml.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/HighlightedText.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeExternalUrl.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/atsJobHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationEnvelope.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TranslationModelPicker.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/_lib/htmlText.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsentDisplay.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentLive.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyConsentArea.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountErasureAction.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/accountErasureApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordResetForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/textDiff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/parser.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/export.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/preview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/serializer.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefHelpDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/dompurify.js?v=0f87054b",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentHistory.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applicationStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentResult.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyPolicyDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/json.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/Futuristische_Stadt_im_blauen_Abendlicht2.png",
+      "method": "GET",
+      "resource": "image"
+    },
+    {
+      "url": "http://127.0.0.1:5195/search",
+      "method": "GET",
+      "resource": "document"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@vite/client",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/styles.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/landingpage2.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/main.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@react-refresh",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/vite/dist/client/env.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom_client.js?v=c3715c9e",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/App.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingPage2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderWorkspacePage.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/i18n.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/rootRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-oidc-context.js?v=6464dd0f",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/oidcConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/tabSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TabSessionSync.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/seoHead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/Futuristische_Stadt_im_blauen_Abendlicht2.png?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobStream.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchPulse.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Footer.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Navbar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoMode.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/contractTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderDraftPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/workspaceHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authIdentity.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvStorageApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentCvStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvBuilderPdfRisStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DemoBanner.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/scrollLock.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/api.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/modelDisplayName.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/pdf.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/anonymize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingHero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Hero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobSources.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ModelSelector.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Status.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Results.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchResultsSummary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchIntelligence.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AlertCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LetterModal.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AtsOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useSearchWorldMotion.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RegisterForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LoginForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCallback.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailConfirmation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Dashboard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/UiComponentsPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileParticles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2AuthenticatedPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2CvSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationsSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvDocumentList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingStatus.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingSteps.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvGoalSelection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Imprint.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Privacy.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Principles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvAnonymizationChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfileResult.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStorageChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileStore.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ErrorBoundary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useAvailableModels.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useRisConsentLive.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/privacyNavigation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionApplications.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteSessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationMigration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/risRemoteRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProcessingHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfilesApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/atsProfileSaveError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteCapability.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJobSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJob.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/repositoryTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/devRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvSearchConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileRead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualSearchProfilesSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/manualSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/sessionRepositories.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileMappers.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/persistentProfileSearch.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvDerivedProfileStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authFlow.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/rolldown-runtime-C78Zp_UF.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-CzASQv-X.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/flightPath.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/appInfo.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/navLinks.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom-O_Fo7_u-.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/pdfImport.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MayHelp.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportReview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RadarNavigator.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/skills.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/validation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderScrollHands.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/templates.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCrossTabRefresh.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/pdfjs-dist.js?v=9bc98f97",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/documentStructure.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useCityAutocomplete.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvUpload.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/FieldClear.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobDetailDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RemainingCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchRadar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ResultsPagination.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/alphabeticalSort.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ActivityDots.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchWorldScroll.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cognitoAuthApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/passwordPolicy.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobDescriptionReview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyNotice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/toAnonymizedText.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/location.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/coverLetterRequest.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SourceBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Badge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Button.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Card.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/DashboardNavigation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/jm-profile-globe.webp?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoData.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStatusOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profileStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderProfileList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/fileSize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationDomain.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationEditForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationOwnLetterEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationMigrationDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationLetterComparison.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/NewApplicationForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualJobDescriptionPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefExchangeWorkspace.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/followUp.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/config/legal.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyDocument.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SkillChips.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/secureRandomId.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/risConsentApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentStatusLine.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfileStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/navigation/radarNavigator.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ScoreBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobMeta.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeHtml.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/HighlightedText.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeExternalUrl.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/atsJobHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationEnvelope.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TranslationModelPicker.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/_lib/htmlText.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsentDisplay.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentLive.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyConsentArea.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountErasureAction.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/accountErasureApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordResetForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/textDiff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/parser.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/export.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/preview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/serializer.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefHelpDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/dompurify.js?v=0f87054b",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applicationStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentResult.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyPolicyDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentHistory.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/json.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/job-matcher-next-step-searchpage.webp",
+      "method": "GET",
+      "resource": "image"
+    },
+    {
+      "url": "http://127.0.0.1:5195/futuristische-lobby-mit-holografischen-displays.webp",
+      "method": "GET",
+      "resource": "image"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/models",
+      "method": "GET",
+      "resource": "fetch"
+    }
+  ],
+  "all": [
+    {
+      "url": "http://127.0.0.1:5195/",
+      "method": "GET",
+      "resource": "document"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@vite/client",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/styles.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/landingpage2.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/main.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@react-refresh",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom_client.js?v=c3715c9e",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/App.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingPage2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderWorkspacePage.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/i18n.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/rootRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-oidc-context.js?v=6464dd0f",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/oidcConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/tabSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TabSessionSync.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/seoHead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/Futuristische_Stadt_im_blauen_Abendlicht2.png?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobStream.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchPulse.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Footer.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Navbar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoMode.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/contractTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderDraftPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/workspaceHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authIdentity.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvStorageApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentCvStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvBuilderPdfRisStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DemoBanner.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/scrollLock.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/api.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/modelDisplayName.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/pdf.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/anonymize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingHero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Hero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobSources.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ModelSelector.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Status.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Results.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchResultsSummary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchIntelligence.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AlertCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LetterModal.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AtsOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useSearchWorldMotion.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RegisterForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LoginForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCallback.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailConfirmation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Dashboard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/UiComponentsPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileParticles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2AuthenticatedPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2CvSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationsSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvDocumentList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingStatus.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingSteps.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvGoalSelection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Imprint.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Privacy.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Principles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvAnonymizationChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfileResult.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStorageChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileStore.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ErrorBoundary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useAvailableModels.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useRisConsentLive.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/privacyNavigation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionApplications.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteSessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationMigration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/risRemoteRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProcessingHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfilesApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/atsProfileSaveError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteCapability.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJobSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJob.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/repositoryTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/devRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvSearchConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileRead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualSearchProfilesSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/manualSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/sessionRepositories.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileMappers.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/persistentProfileSearch.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvDerivedProfileStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authFlow.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/rolldown-runtime-C78Zp_UF.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-CzASQv-X.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom-O_Fo7_u-.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/flightPath.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/appInfo.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/navLinks.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/pdfImport.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MayHelp.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportReview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RadarNavigator.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/skills.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/validation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderScrollHands.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/templates.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCrossTabRefresh.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/vite/dist/client/env.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/pdfjs-dist.js?v=9bc98f97",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/documentStructure.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useCityAutocomplete.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvUpload.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/FieldClear.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobDetailDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RemainingCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchRadar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ResultsPagination.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/alphabeticalSort.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ActivityDots.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchWorldScroll.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cognitoAuthApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/passwordPolicy.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobDescriptionReview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyNotice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/toAnonymizedText.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/location.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/coverLetterRequest.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SourceBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Badge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Button.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Card.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/DashboardNavigation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/jm-profile-globe.webp?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoData.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStatusOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profileStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderProfileList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/fileSize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationDomain.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationEditForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationOwnLetterEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationMigrationDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationLetterComparison.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/NewApplicationForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualJobDescriptionPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefExchangeWorkspace.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/followUp.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/config/legal.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyDocument.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SkillChips.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/secureRandomId.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/risConsentApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentStatusLine.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfileStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/navigation/radarNavigator.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ScoreBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobMeta.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeHtml.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/HighlightedText.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeExternalUrl.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/atsJobHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationEnvelope.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TranslationModelPicker.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/_lib/htmlText.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsentDisplay.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentLive.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyConsentArea.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountErasureAction.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/accountErasureApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordResetForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/textDiff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/parser.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/export.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/preview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/serializer.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefHelpDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/dompurify.js?v=0f87054b",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentHistory.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applicationStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentResult.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyPolicyDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/json.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/Futuristische_Stadt_im_blauen_Abendlicht2.png",
+      "method": "GET",
+      "resource": "image"
+    },
+    {
+      "url": "http://127.0.0.1:5195/search",
+      "method": "GET",
+      "resource": "document"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@vite/client",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/styles.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/landingpage2.css",
+      "method": "GET",
+      "resource": "stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/main.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@react-refresh",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/vite/dist/client/env.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom_client.js?v=c3715c9e",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/App.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingPage2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderWorkspacePage.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/i18n.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/rootRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-oidc-context.js?v=6464dd0f",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/oidcConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/tabSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TabSessionSync.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/seoHead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/Futuristische_Stadt_im_blauen_Abendlicht2.png?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobStream.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchPulse.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Footer.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Navbar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoMode.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/contractTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderDraftPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/workspaceHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authIdentity.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvStorageApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentCvStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvBuilderPdfRisStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/profileTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DemoBanner.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom.js?v=65aaa984",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/scrollLock.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/api.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/modelDisplayName.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/pdf.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/anonymize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LandingHero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Hero.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobSources.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ModelSelector.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Status.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Results.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchResultsSummary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SearchIntelligence.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AlertCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LetterModal.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AtsOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useSearchWorldMotion.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RegisterForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/LoginForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCallback.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailConfirmation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Dashboard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/UiComponentsPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileParticles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2AuthenticatedPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/DashboardV2CvSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationsSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvDocumentList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingStatus.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProcessingSteps.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvGoalSelection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Imprint.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Privacy.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/Principles.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvAnonymizationChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfileResult.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStorageChoice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileStore.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ErrorBoundary.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useAvailableModels.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useRisConsentLive.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/privacyNavigation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionApplications.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/sessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteSessionRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationMigration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/risRemoteRepository.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProcessingHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfilesApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/atsProfileSaveError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/usePersistentSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvProfileHydration.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/remoteCapability.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJobSession.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/manualJob.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/repositoryTypes.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/devRoute.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvSearchConfig.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvFileRead.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualSearchProfilesSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/manualSearchProfiles.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/sessionRepositories.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileMappers.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/persistentProfileSearch.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvDerivedProfileStorage.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/authFlow.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/rolldown-runtime-C78Zp_UF.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-CzASQv-X.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/flightPath.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/appInfo.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/navLinks.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/react-dom-O_Fo7_u-.js?v=ae09c811",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/pdfImport.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MayHelp.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderImportReview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RadarNavigator.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/skills.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/validation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderPreview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderScrollHands.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/templates.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/useCrossTabRefresh.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/pdfjs-dist.js?v=9bc98f97",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/@fs/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/alerts-containment-01/node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/documentStructure.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/hooks/useCityAutocomplete.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvUpload.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/FieldClear.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/JobDetailDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/RemainingCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MatchRadar.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ResultsPagination.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/alphabeticalSort.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ActivityDots.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchWorldScroll.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AuthCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cognitoAuthApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/passwordPolicy.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobDescriptionReview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentGate.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyNotice.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/cvBuilder/toAnonymizedText.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/location.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/coverLetterRequest.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SourceBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Badge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Button.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/Card.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ui/DashboardNavigation.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/assets/images/jm-profile-globe.webp?import",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/demoData.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ProfileStatusOverview.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profileStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountSection.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/CvBuilderProfileList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvList.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PersistentCvProfilesOverlay.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/fileSize.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/applicationDomain.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationEditForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationOwnLetterEditor.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationCard.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationMigrationDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ApplicationLetterComparison.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/NewApplicationForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ManualJobDescriptionPrompt.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefExchangeWorkspace.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applications/followUp.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/config/legal.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyDocument.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/SkillChips.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/secureRandomId.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/risConsentApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/profiles/profileValidation.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ConsentStatusLine.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/searchProfileStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/navigation/radarNavigator.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/ScoreBadge.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/jobMeta.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeHtml.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/HighlightedText.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/safeExternalUrl.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/atsJobHandoff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationError.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/translationEnvelope.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/TranslationModelPicker.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/_lib/htmlText.mjs",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/storageConsentDisplay.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/StorageConsentLive.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyConsentArea.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/AccountErasureAction.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/accountErasureApi.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PasswordResetForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/EmailChangeForm.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/textDiff.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/parser.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/export.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/preview.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/serializer.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/MocefHelpDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentStatus.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/node_modules/.vite/deps/dompurify.js?v=0f87054b",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/applicationStorageConsent.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentResult.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/components/PrivacyPolicyDialog.tsx",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/consentHistory.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/json.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/src/lib/mocef/types.ts",
+      "method": "GET",
+      "resource": "script"
+    },
+    {
+      "url": "http://127.0.0.1:5195/job-matcher-next-step-searchpage.webp",
+      "method": "GET",
+      "resource": "image"
+    },
+    {
+      "url": "http://127.0.0.1:5195/futuristische-lobby-mit-holografischen-displays.webp",
+      "method": "GET",
+      "resource": "image"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/models",
+      "method": "GET",
+      "resource": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/jobs?skills=%5B%22React%22%2C%22TypeScript%22%5D&employmentType=full_time",
+      "method": "GET",
+      "resource": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:5195/api/match",
+      "method": "POST",
+      "resource": "fetch"
+    }
+  ]
+}
