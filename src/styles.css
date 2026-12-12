@@ -19523,3 +19523,12 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   overflow-wrap: anywhere;
   white-space: normal;
 }
+
+/* JM-UX-JOB-DESCRIPTION-COMPLETENESS-01: job tags come from external data and
+   are no longer capped, so a single long token must wrap instead of overflowing
+   the card at 390 px. */
+.match-card .tag,
+.remaining-card .tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

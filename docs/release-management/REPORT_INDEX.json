@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1989,
-    "topLevelReports": 719,
+    "reportFilesTotal": 1990,
+    "topLevelReports": 720,
     "nestedReports": 3,
     "assets": 1267,
     "orphanedAssets": 870,
-    "bytes": 340174241
+    "bytes": 340177189
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 657,
+      "entries": 658,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 708,
+      "reportRefs": 709,
       "prs": [
         1,
         2,
@@ -1238,7 +1238,7 @@
     ]
   },
   "linkCheck": {
-    "files": 857,
+    "files": 858,
     "links": 461,
     "localLinks": 324,
     "broken": [
@@ -11351,6 +11351,26 @@
         "2026-11-25 · JM-UX-CONSOLIDATED-RELEASE-01"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DESCRIPTION-COMPLETENESS-01.md",
+      "bytes": 2948,
+      "contentHash": "012bcada9006c4e0",
+      "title": "JM-UX-JOB-DESCRIPTION-COMPLETENESS-01 — Vollständige Stellenbeschreibungen",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** IMPLEMENTIERT — Tests grün, Abnahme belegt",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-UX-JOB-DESCRIPTION-COMPLETENESS-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },

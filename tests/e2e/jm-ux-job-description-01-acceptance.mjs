@@ -151,6 +151,21 @@ async function main() {
         await page.screenshot({ path: path.join(OUT, `${view}-${width}.png`), fullPage: true });
       }
     }
+    if (PHASE === 'after') {
+      const problems = [];
+      for (const r of rows) {
+        for (const kind of ['scored', 'unscored']) {
+          const c = r[kind];
+          if (!c) { problems.push(`${r.view}@${r.width}: ${kind} card missing`); continue; }
+          if (!c.hasDescription) problems.push(`${r.view}@${r.width}: ${kind} has no description`);
+          if (c.open !== true) problems.push(`${r.view}@${r.width}: ${kind} details not open`);
+          if (c.clamp !== 'none') problems.push(`${r.view}@${r.width}: ${kind} clamped (${c.clamp})`);
+          if (!c.hasStart || !c.hasMiddle || !c.hasEnd) problems.push(`${r.view}@${r.width}: ${kind} sections missing`);
+          if (r.overflowX !== 0) problems.push(`${r.view}@${r.width}: horizontal overflow ${r.overflowX}`);
+        }
+      }
+      if (problems.length) { console.error('FAIL:'); problems.forEach((p) => console.error('  - ' + p)); process.exit(1); }
+    }
     await writeFile(path.join(OUT, 'description.json'), JSON.stringify(rows, null, 2));
     const lines = [
       `# JM-UX-JOB-DESCRIPTION-01 — ${PHASE}`,

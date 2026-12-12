@@ -76,11 +76,8 @@ describe("RemainingCard - canonical HTML rendering", () => {
 
 it("renders expanded description as actual HTML (DOM elements) when expanded", async () => {
     const { container } = renderWithProvider(createTestJob());
-    // Click "Mehr anzeigen" to expand (German locale)
-    const moreButton = screen.getByRole("button", { name: /mehr anzeigen/i });
-    moreButton.click();
 
-    // Wait for the expanded content to appear
+    // JM-UX-JOB-DESCRIPTION-COMPLETENESS-01: the description is rendered open by default.
     await screen.findByText(/About Sony Music Entertainment/i);
 
     // Should render actual HTML elements via dangerouslySetInnerHTML
@@ -116,15 +113,13 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
       descriptionPlain: "Hello ".repeat(50), // Long enough for toggle
     });
     const { unmount } = renderWithProvider(maliciousJob);
-    const moreButton = screen.getByRole("button", { name: /mehr anzeigen/i });
-    moreButton.click();
-    unmount();
 
-    // Dangerous elements should be removed by DOMPurify
-    expect(screen.queryByText(/onerror/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/alert/i)).not.toBeInTheDocument();
+    // The description renders open by default; DOMPurify must strip the payload.
+    expect(document.querySelector("details.remaining-description-wrap")?.hasAttribute("open")).toBe(true);
     expect(document.querySelector("img")).toBeNull();
     expect(document.querySelector("script")).toBeNull();
+    expect(screen.queryByText(/onerror/i)).not.toBeInTheDocument();
+    unmount();
   });
 
   it("uses already loaded Arbeitsagentur details for the letter without another detail request", async () => {
@@ -254,11 +249,15 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
     vi.mocked(fetchJobDetails).mockResolvedValue({ jobs: { [job.slug]: enriched } });
 
     renderWithProvider(job);
+    // AA jobs without a description load details through the explicit control.
     fireEvent.click(screen.getByRole("button", { name: "Mehr anzeigen" }));
     await waitFor(() => expect(fetchJobDetails).toHaveBeenCalledTimes(1));
 
-    fireEvent.click(screen.getByRole("button", { name: "Weniger anzeigen" }));
-    fireEvent.click(screen.getByRole("button", { name: "Mehr anzeigen" }));
+    // Collapsing and reopening the description must not fetch again.
+    const detailsEl = document.querySelector("details.remaining-description-wrap") as HTMLDetailsElement;
+    expect(detailsEl).not.toBeNull();
+    detailsEl.open = false;
+    detailsEl.open = true;
     expect(screen.getByText("Bereits geladene Details")).toBeInTheDocument();
     expect(fetchJobDetails).toHaveBeenCalledTimes(1);
   });
