@@ -30,7 +30,7 @@ export interface DescriptionEvaluation {
   hasPlaceholder: boolean;
   repetitive: boolean;
   marketingOnly: boolean;
-  reasons: Array<"tasks" | "requirements" | "placeholder" | "repetitive" | "marketing" | "short">;
+  reasons: Array<"tasks" | "requirements" | "placeholder" | "repetitive" | "marketing" | "short" | "truncated">;
 }
 
 export interface DescriptionPlausibilityResult {
@@ -68,6 +68,21 @@ const REQUIREMENT_SIGNAL =
   /\b(erfahrung|kenntnisse|abschluss|studium|qualifikation|voraussetzung|skills?|experience|degree|requirements?|knowledge|qualifications?|profil|ausbildung)\b/i;
 const MARKETING_SIGNAL =
   /\b(wir bieten|benefits?|great team|competitive salary|work-life|obstkorb|team events?|kultur|career growth)\b/i;
+/**
+ * Provider truncation: the payload itself ends mid-text. A trailing ellipsis or
+ * a missing terminal punctuation after a substantial body is a reliable signal,
+ * independent of task/requirement keywords.
+ */
+export function looksTruncated(value: string): boolean {
+  const text = value.replace(/\s+/g, " ").trim();
+  if (text.length < 40) return false;
+  if (/(?:\.\.\.|…)\s*$/.test(text)) return true;
+  // A cut word directly before the ellipsis ("rund um die Uhr …") is covered above;
+  // otherwise require an unterminated final sentence.
+  const last = text.slice(-1);
+  return !/[.!?:;)"'\]]/.test(last) && /[a-zäöüß,]$/i.test(last);
+}
+
 const PLACEHOLDER_SIGNAL =
   /\b(lorem ipsum|todo|tbd|n\/a|xxx+|platzhalter|placeholder|coming soon|keine beschreibung|no description|mustertext|beispieltext)\b/i;
 const LEGAL_ENTITY =
@@ -235,6 +250,7 @@ export function evaluateDescription(value: string | null | undefined): Descripti
   const uniqueRatio = wordCount ? new Set(words).size / wordCount : 0;
   const repetitive = wordCount > 40 && uniqueRatio < 0.34;
   const marketingOnly = wordCount > 30 && !hasResponsibilities && !hasRequirements && MARKETING_SIGNAL.test(text);
+  const truncated = looksTruncated(text);
   const reasons: DescriptionEvaluation["reasons"] = [];
   if (hasResponsibilities) reasons.push("tasks");
   if (hasRequirements) reasons.push("requirements");
@@ -242,11 +258,13 @@ export function evaluateDescription(value: string | null | undefined): Descripti
   if (repetitive) reasons.push("repetitive");
   if (marketingOnly) reasons.push("marketing");
   if (wordCount < 8) reasons.push("short");
+  if (truncated) reasons.push("truncated");
 
   let completeness: DescriptionCompleteness = "limited";
   if (wordCount < 3 || (hasPlaceholder && wordCount < 8) || !/[\p{L}\p{N}]/u.test(text)) {
     completeness = "missing";
   } else if (
+    !truncated &&
     !hasPlaceholder &&
     !repetitive &&
     !marketingOnly &&

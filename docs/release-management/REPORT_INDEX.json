@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2009,
-    "topLevelReports": 732,
+    "reportFilesTotal": 2012,
+    "topLevelReports": 735,
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340252235
+    "bytes": 340257913
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 667,
+      "entries": 669,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 721,
+      "reportRefs": 724,
       "prs": [
         1,
         2,
@@ -1246,7 +1246,7 @@
     ]
   },
   "linkCheck": {
-    "files": 871,
+    "files": 874,
     "links": 469,
     "localLinks": 332,
     "broken": [
@@ -11578,6 +11578,49 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md",
+      "bytes": 2451,
+      "contentHash": "f326c874afde4769",
+      "title": "JM-UX-JOB-DETAIL-COMPLETENESS-02 — Execution Log",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02",
+        "2026-12-13 · rel-2026-12-13-2-14-1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02.md",
+      "bytes": 2326,
+      "contentHash": "ec8ab37e7c722918",
+      "title": "JM-UX-JOB-DETAIL-COMPLETENESS-02 — Vollständige Stellendetails",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** IMPLEMENTIERT — Tests grün, Build OK",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-UX-NAV-HELP-01-INTEGRATION-REVIEW.md",
       "bytes": 3745,
       "contentHash": "603f036839013f47",
@@ -14915,6 +14958,26 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md",
+      "bytes": 901,
+      "contentHash": "f101ffba913e62f1",
+      "title": "REL-2026-12-13-2-14-1 — Job Detail Completeness (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PREPARED — OWNER APPROVAL PENDING`",
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · rel-2026-12-13-2-14-1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
