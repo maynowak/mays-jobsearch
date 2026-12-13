@@ -11944,4 +11944,4 @@ Ergebnis:
 - **Artefakte:** Lockfile beide Felder 2.14.0, Changelog-Eintrag, Ledger `prepared`, Release-Report, Execution Log nach 16-Punkte-Template.
 - **Befunde:** Clean-Build-Blocker behoben; Evidenz-Cap und Doppel-Apply geschlossen; fremde Harness-Dateien dokumentiert.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
-- Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md
+- Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md, docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
