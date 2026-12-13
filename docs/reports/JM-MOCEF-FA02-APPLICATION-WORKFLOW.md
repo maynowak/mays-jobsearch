@@ -41,3 +41,15 @@ Unverändert übernommen und getestet: `start`, `confirmAll`, `confirmCurrent`, 
 1. **Visuelle Abnahme** (Desktop/Tablet/Mobile) des Panels im echten Workspace steht aus.
 2. **Independent Review** noch nicht durchgeführt.
 3. Der Workflow ist eingehängt, aber noch nicht in `App.tsx` als eigener Einstieg beworben — der Einstieg liegt im MOCEF-Workspace unter der Vorschau.
+
+## 6. Korrektur nach Review (Runde 1)
+
+Der Reviewer meldete **FAIL** mit einem belegten Remote-Bypass: das Panel bot das bestehende Formular auch bei `storageMode="remote"` an, und `saveCreate` rief `repository.create` ohne Speicher-/Statusprüfung.
+
+| Befund | Korrektur |
+|---|---|
+| **F1** Remote-Bypass | `canUseExistingForm` verlangt jetzt `storageMode === "session"`; `saveCreate`/`saveEdit` brechen bei `remote` mit Fehler ab; der Workspace-Trigger wird nur im Session-Modus gerendert |
+| **F3** Konfliktstatus | Formular nur noch bei `state === "PENDING"` oder `"REVIEW_REQUIRED"` |
+| Regressionstest | „FA02 review F1: does not offer the existing form for remote storage" |
+
+**Weiterhin offen (nicht in Runde 1 behoben, bewusst):** F2 (stale form state bei Skip), F4 (Fingerprint im Workflow-Pfad), F5 (Idempotenz beim Create), F6 (Beschreibung wird verworfen), F7–F10. Diese sind als Restposten dokumentiert und gehören in einen eigenen Korrekturauftrag.

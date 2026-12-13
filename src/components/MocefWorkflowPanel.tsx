@@ -194,13 +194,19 @@ export default function MocefWorkflowPanel({
     setFormError("");
   };
 
+  // FA02 review F1/F3: the existing forms may only be used for session
+  // applications in a pending or review state. Remote storage is blocked by
+  // contract, and a conflicting item must not be saved through a form.
   const canUseExistingForm = Boolean(
+    storageMode === "session" &&
     current &&
+    (current.state === "PENDING" || current.state === "REVIEW_REQUIRED") &&
     current.operations.length === 1 &&
     (current.operations[0].op === "create" || current.operations[0].op === "update")
   );
 
   const saveEdit = async (changes: SessionApplicationUpdateChanges) => {
+    if (storageMode === "remote") { setFormError(copy.error); return; }
     if (!engine || !current?.before) return;
     setFormBusy(true);
     setFormError("");
@@ -222,6 +228,7 @@ export default function MocefWorkflowPanel({
   };
 
   const saveCreate = async (reference: ApplicationJobReferenceV1) => {
+    if (storageMode === "remote") { setFormError(copy.error); return; }
     if (!engine || !current) return;
     const source = current.operations[0].source;
     if (source.op !== "create") return;

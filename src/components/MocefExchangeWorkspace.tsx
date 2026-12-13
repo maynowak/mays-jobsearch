@@ -388,9 +388,11 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                     {t("mocef.import.confirm")}
                   </label>
                   <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
-                  <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen}>
-                    {t("mocef.workflow.open")}
-                  </button>
+                  {storageMode === "session" && (
+                    <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen}>
+                      {t("mocef.workflow.open")}
+                    </button>
+                  )}
                 </div>
               )}
               {preview && workflowOpen && (

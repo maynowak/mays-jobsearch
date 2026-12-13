@@ -54,6 +54,19 @@ describe("MOCEF workflow existing-form integration", () => {
     expect(await repository.findByJob(JOB.jobId)).not.toBeNull();
   });
 
+  it("FA02 review F1: does not offer the existing form for remote storage", async () => {
+    const repository = createSessionApplicationRepository({ initial: [] });
+    const doc = document([{ operationId: "create-remote", op: "create", input: { job: JOB } }]);
+    const preview = await previewMocefImport(doc, repository, "session");
+    render(
+      <LangProvider>
+        <MocefWorkflowPanel preview={preview} repository={repository} storageMode="remote" />
+      </LangProvider>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Workflow starten" }));
+    expect(screen.queryByRole("button", { name: "Bestehendes Formular öffnen" })).toBeNull();
+  });
+
   it("W30 shows a local workflow error without unmounting the panel", async () => {
     const base = createSessionApplicationRepository({ initial: [] });
     const failing: ApplicationRepository = {
