@@ -1,0 +1,34 @@
+# JM-MOCEF-RELEASE-2.14.0 — Execution Log
+
+## Mandatory metadata
+
+- Task: `JM-MOCEF-RELEASE-2.14.0` — Release Preparation
+- Commander: `opencode-go/deepseek-v4.1-flash`
+- PR: #150 · Head: `8707f680` · Main: `85d806d9` (2.13.0)
+- Impact: MINOR · Zielversion: 2.14.0 (nicht angewendet bis Owner-Freigabe)
+
+## Test evidence
+
+- Gesamtsuite am Produktstand: 3166 pass / 5 skipped / 1 bekannter Flake (isoliert 2× grün)
+- Betroffene Suites nach den letzten Änderungen: 193/193
+- Kombiniertes Abnahmegate: PASS (Import → Dashboard `Bewerbungen: 2` → Session → Reload → Reset)
+- `release:verify`: 6/6 · `audit:check`: PASS
+
+## Mandatory audit points
+
+1. **current status:** Release vorbereitet, nicht ausgeliefert; Version im Branch auf 2.14.0 gesetzt, Main unverändert 2.13.0.
+2. **audit date/time:** 2026-12-13.
+3. **current Git branch and HEAD:** `feature/jm-mocef-integration-01` @ `8707f680` (Basis des Release-Commits).
+4. **audit scope:** Release-Vorbereitung 2.14.0, Review-Zuordnung, übernommene Harness-Dateien, Reporting.
+5. **completed audit sections:** Preflight (Head/Main/Tags/Version), Release-Dry-Run, Produktabnahme-Verweise, Reporting.
+6. **actual findings:** (a) Clean-Build war durch einen ungenutzten Import blockiert — behoben. (b) Import konnte Evidenz über nicht-synthetische Quellen erhöhen — behoben. (c) Veraltete Vorschau war doppelt anwendbar — behoben. (d) Fremde Harness-Dateien `tests/e2e/mocef-product-harness.*` wurden durch `git add -A` mitgenommen — dokumentiert, nicht entfernt.
+7. **evidence / file references:** `docs/reports/JM-MOCEF-FA02…`, `FA03…`, `FA04…`, `FA05…`, `docs/evidence/JM-MOCEF-FA0{2,3,4,5}/`, `src/lib/career/contextTrust.test.ts`.
+8. **classification:** YELLOW — freigabefähig, mit einem offenen Residual (Independent Review der letzten Änderungen).
+9. **Terraform checks:** NOT_APPLICABLE (kein Terraform im Projekt).
+10. **Git status:** sauber vor der Änderung; Release-Änderungen als ein signierter Commit.
+11. **files changed:** `package.json`, `package-lock.json`, `docs/CHANGELOG.md`, `docs/release-management/RELEASES.json`, Release-Report, dieses Log, Auditlog, Indizes.
+12. **no-files confirmation:** nicht zutreffend (Release-Artefakte geändert).
+13. **open questions:** Review der letzten drei Änderungen; Verbleib der fremden Harness-Dateien.
+14. **risks:** nicht reviewte Trust-Änderung; bekannter CV-PDF-Umgebungsflake; Session-Storage ist tab-lokal (kein Durable Profile).
+15. **recommended next actions:** (1) Independent Review nachziehen — Owner/Guard-Slot; (2) Owner-Freigabe für 2.14.0; (3) Merge, Tag, Deployment erst danach.
+16. **explicit non-goals honoured:** kein Merge, kein Deployment, kein Tag, keine neue Architektur.

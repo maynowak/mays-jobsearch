@@ -11938,3 +11938,10 @@ Ergebnis:
 - **Independent Review:** PASS für den Draft-PR durch Claude Haiku 5.5; Finaler Review PASS; Residual: synthetischer Combined-Lauf statt Live-RIS, stille Token-Expiry ohne Remove-Event, Multi-User/Multi-Tab, Live-RIS/Cognito.
 - **Grenzen:** kein Main-Merge, kein Release, kein Deployment, keine neue RIS-API, kein Live-Schreibvorgang.
 - Log: docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md; docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — RELEASE-KANDIDAT: 2.13.0 → 2.14.0 (MINOR; #150 MINOR) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `feature/jm-mocef-integration-01`; Version im Branch 2.14.0, Main unverändert.
+- **Artefakte:** Lockfile beide Felder 2.14.0, Changelog-Eintrag, Ledger `prepared`, Release-Report, Execution Log nach 16-Punkte-Template.
+- **Befunde:** Clean-Build-Blocker behoben; Evidenz-Cap und Doppel-Apply geschlossen; fremde Harness-Dateien dokumentiert.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md

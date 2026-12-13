@@ -1,3 +1,9 @@
+2026-12-13 — Version 2.14.0 (MOCEF Career Intelligence, PR #150) — RELEASE CANDIDATE
+
+- feat: MOCEF Career Intelligence modules A–G — exchange engine, application import/export with remote-write lock, career dashboard, personal career context, session-only storage with reload restore, application workflow and the combined acceptance gate.
+- fix: imported evidence is capped at `self_reported`; a stale preview can no longer be applied twice; the career context is cleared on an auth change.
+- Version 2.14.0 prepared as MINOR candidate; Main-Merge, Deployment and Tag remain separate approval gates.
+
 2026-12-13 — Unreleased (MOCEF Career Intelligence FA02–FA05, PR #150) — MINOR CANDIDATE
 
 - feat: sequential application workflow closure with remote-write blocking, conflict/fingerprint protection, idempotency and DE/EN browser acceptance.

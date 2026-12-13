@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 766 |
-| Einträge mit Report-Verweis | 718 |
-| Verknüpfte Reports | 730 |
-| Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 446 |
+| Log-Einträge | 767 |
+| Einträge mit Report-Verweis | 719 |
+| Verknüpfte Reports | 731 |
+| Reports ohne Log-Eintrag | 1 |
+| Einträge ohne Statusangabe | 447 |
 
 ## Verknüpfte Reports
 
@@ -850,4 +850,14 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-13 | JM-MOCEF-FA04 | NOT_STATED | docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md |
 | 2026-12-13 | JM-MOCEF-FA04-FA05 | NOT_STATED | docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md |
 | 2026-12-13 | JM-MOCEF-FA04-FA05 | NOT_STATED | docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md |
+
+## Reports ohne Log-Eintrag
+
+Diese 1 Dateien existieren, werden aber von keinem Eintrag genannt.
+Sie sind Altbestand, solange kein Eintrag sie erwähnt — nicht gelöscht, nur benannt.
+
+| Report |
+| --- |
+| docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
 
