@@ -12040,3 +12040,5 @@ Ergebnis:
 - **Review:** unabhängig, PASS-WITH-FINDINGS; zwei MEDIUM-Befunde per Diff als vorbestehend belegt, LOW-Befunde offen.
 - **Guard:** zwei abgeschlossene Slots nach freigegebener Prozedur freigegeben (Backup + Lock).
 - Log: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+- Prüfthemen: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md
+- Messwerte: docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/SUMMARY.md

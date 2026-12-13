@@ -15,7 +15,7 @@
       "entries": 670,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 725,
+      "reportRefs": 727,
       "prs": [
         1,
         2,
@@ -115,13 +115,12 @@
       "docs/reports/JM-RIS-CONSENT-UX-02.md",
       "docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01-CROSS-REPO-REPORT.md",
       "docs/reports/JM-UX-52A-ATS-LANGUAGE.md",
-      "docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-FINAL-01.md",
       "docs/reports/XREPO-JM-RIS-CONSENT-LIVE-E2E-02.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 15,
+    "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 870,
@@ -11656,8 +11655,10 @@
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [],
-      "auditlogReferenced": false,
-      "auditlogEntries": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-UX-JOB-DETAIL-RECOVERY-03"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": [
