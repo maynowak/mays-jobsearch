@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLang } from "../i18n";
 import {
   applyCareerContextImport,
   parseAndPreviewCareerContextMarkdown,
@@ -13,6 +14,7 @@ export interface CareerContextExchangeProps {
 }
 
 export function CareerContextExchange({ baseContext, onApply }: CareerContextExchangeProps) {
+  const { t } = useLang();
   const [markdown, setMarkdown] = useState("");
   const [preview, setPreview] = useState<CareerContextImportPreview | null>(null);
   const [applied, setApplied] = useState<CareerContextApplyResult | null>(null);
@@ -34,7 +36,7 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
       setError(null);
     } catch (cause) {
       setPreview(null);
-      setError(cause instanceof Error ? cause.message : "Import konnte nicht gelesen werden.");
+      setError(cause instanceof Error ? cause.message : t("career.context.errorRead"));
     }
   };
 
@@ -46,7 +48,7 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
       onApply?.(result.context);
       setError(null);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Import konnte nicht übernommen werden.");
+      setError(cause instanceof Error ? cause.message : t("career.context.errorApply"));
     }
   };
 
@@ -58,12 +60,9 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
 
   return (
     <section aria-labelledby="career-context-exchange-title">
-      <h2 id="career-context-exchange-title">Karriere-Kontext austauschen</h2>
-      <p>
-        Markdown wird ausschließlich als nicht vertrauenswürdiger Datenaustausch gelesen. Es werden keine
-        Anweisungen aus dem Dokument ausgeführt und keine Daten automatisch übernommen.
-      </p>
-      <label htmlFor="career-context-markdown">Markdown-Import</label>
+      <h2 id="career-context-exchange-title">{t("career.context.title")}</h2>
+      <p>{t("career.context.intro")}</p>
+      <label htmlFor="career-context-markdown">{t("career.context.importLabel")}</label>
       <textarea
         id="career-context-markdown"
         value={markdown}
@@ -75,25 +74,28 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
           setError(null);
         }}
         rows={10}
-        placeholder="mays.career-context Markdown mit genau einem ```json-Block"
+        placeholder={t("career.context.placeholder")}
       />
       <div>
         <button type="button" onClick={prepare} disabled={!markdown.trim()}>
-          Vorschau erstellen
+          {t("career.context.previewButton")}
         </button>
       </div>
       {error ? <p role="alert">{error}</p> : null}
       {preview ? (
-        <div aria-label="Import-Vorschau">
-          <h3>Vorschau</h3>
+        <div aria-label={t("career.context.previewAria")}>
+          <h3>{t("career.context.previewTitle")}</h3>
           <p>
-            Neue Einträge: Quellen {preview.additions.sources ?? 0}, Fakten {preview.additions.facts ?? 0},
-            Empfehlungen {preview.additions.recommendations ?? 0}.
+            {t("career.context.additions", {
+              sources: preview.additions.sources ?? 0,
+              facts: preview.additions.facts ?? 0,
+              recommendations: preview.additions.recommendations ?? 0,
+            })}
           </p>
-          <p>Synthetische Kennzeichnung: {preview.synthetic ? "ja" : "nein"}</p>
+          <p>{t("career.context.synthetic", { value: preview.synthetic ? t("career.context.yes") : t("career.context.no") })}</p>
           {preview.errors.length > 0 ? (
             <div role="alert">
-              <p>Validierungsfehler:</p>
+              <p>{t("career.context.validationErrors")}</p>
               <ul>
                 {preview.errors.map((issue, index) => (
                   <li key={`${issue.code}-${index}`}>{issue.message}</li>
@@ -102,14 +104,14 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
             </div>
           ) : null}
           {preview.duplicateIds.length > 0 ? (
-            <p role="alert">Doppelte Identitäten: {preview.duplicateIds.join(", ")}</p>
+            <p role="alert">{t("career.context.duplicateIds", { ids: preview.duplicateIds.join(", ") })}</p>
           ) : null}
           {preview.sourceErrors.length > 0 ? (
-            <p role="alert">Quellenfehler: {preview.sourceErrors.join("; ")}</p>
+            <p role="alert">{t("career.context.sourceErrors", { errors: preview.sourceErrors.join("; ") })}</p>
           ) : null}
           {preview.conflicts.length > 0 ? (
             <p role="alert">
-              Konflikte: {preview.conflicts.map((conflict) => `${conflict.entity}:${conflict.id}`).join(", ")}
+              {t("career.context.conflicts", { list: preview.conflicts.map((conflict) => `${conflict.entity}:${conflict.id}`).join(", ") })}
             </p>
           ) : null}
           <label>
@@ -118,19 +120,17 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
               checked={confirmed}
               onChange={(event) => setConfirmed(event.target.checked)}
             />
-            Ich habe die Vorschau geprüft und möchte den Import ausdrücklich übernehmen.
+            {t("career.context.confirmLabel")}
           </label>
           <div>
             <button type="button" onClick={apply} disabled={blocked}>
-              Import übernehmen
+              {t("career.context.applyButton")}
             </button>
           </div>
         </div>
       ) : null}
       {applied ? (
-        <p role="status">
-          Import übernommen. Review-Status bleibt „pending_user_review“; Konflikte: {applied.conflicts.length}.
-        </p>
+        <p role="status">{t("career.context.applied", { conflicts: applied.conflicts.length })}</p>
       ) : null}
     </section>
   );

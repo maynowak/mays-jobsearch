@@ -11929,3 +11929,10 @@ Ergebnis:
 - **Verifikation:** Build OK, 179 Tests, visuelle Abnahme DE/EN × 1440/768/390 ohne Overflow.
 - **Offen:** der Exchange verwendet kein `useLang` und enthält deutsche Literale — DE/EN ist nicht vollständig; Import-/Export-Roundtrip im Browser und Independent Review stehen aus.
 - Log: docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md
+
+2026-12-13 · JM-MOCEF-FA04 — LOKALISIERUNG UND ROUNDTRIP
+- Typ: Fehlerbehebung; Version 2.13.0 unverändert.
+- **Lokalisierung:** `CareerContextExchange` nutzt `useLang` mit 20 Schlüsseln je Sprache; Parität 2× pro Schlüssel.
+- **Roundtrip:** Export → Import → Vorschau → Bestätigung → Übernahme → erneuter Export, DE/EN, als Gate mit Exit-Code; Übernahme vor Bestätigung blockiert.
+- **Offen:** kein autorisierter Persistenzmechanismus für den Karriere-Kontext (Reload verliert ihn); Independent Review.
+- Log: docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md
