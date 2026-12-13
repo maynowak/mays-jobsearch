@@ -63,6 +63,7 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
     <section aria-labelledby="career-context-exchange-title">
       <h2 id="career-context-exchange-title">{t("career.context.title")}</h2>
       <p>{t("career.context.intro")}</p>
+      <p className="career-context__session" role="note">{t("career.context.sessionBoundary")}</p>
       <label htmlFor="career-context-markdown">{t("career.context.importLabel")}</label>
       <textarea
         id="career-context-markdown"
@@ -99,7 +100,9 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
               <p>{t("career.context.validationErrors")}</p>
               <ul>
                 {preview.errors.map((issue, index) => (
-                  <li key={`${issue.code}-${index}`}>{issue.message}</li>
+                  <li key={`${issue.code}-${index}`}>
+                    {t(`career.context.issue.${issue.code}`, { defaultValue: t("career.context.issueGeneric") })}
+                  </li>
                 ))}
               </ul>
             </div>
