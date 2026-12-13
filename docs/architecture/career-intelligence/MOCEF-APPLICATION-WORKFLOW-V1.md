@@ -1,7 +1,7 @@
-# MOCEF Application Workflow v1 — 2.13.0 Scope
+# MOCEF Application Workflow v1 — 2.14.0 Scope (planned candidate)
 
 - **Status:** owner-approved architecture correction; implementation starts after 2.9.0.
-- **Product version:** 2.13.0 (not part of 2.9.0; 2.12.0 is Public Product Pages & SEO).
+- **Product version:** 2.14.0 planned candidate (not part of 2.9.0; 2.13.0 is the planned SEO pilot; 2.12.0 was Public Product Pages & SEO).
 - **Purpose:** orchestrate existing application create/edit services instead of introducing a RIS batch API.
 
 ## 1. Owner decision
@@ -54,4 +54,4 @@ No UI click simulation is used. The workflow calls the same services as manual e
 
 ## 6. Compatibility and release
 
-2.9.0 stays session-only and keeps remote writes blocked. The workflow is built as an independent module and released as 2.13.0 after its own architecture, security and acceptance gates. The existing 2.9.0 schema remains draft-for-review until full contract conformance is demonstrated.
+2.9.0 stays session-only and keeps remote writes blocked. The workflow is built as an independent module and remains a non-binding 2.14.0 candidate until its own architecture, security and acceptance gates are passed. The existing 2.9.0 schema remains draft-for-review until full contract conformance is demonstrated.

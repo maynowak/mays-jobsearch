@@ -1,3 +1,9 @@
+2026-12-12 — Unreleased (MOCEF Roadmap Clarity, PR #144) — PATCH CANDIDATE
+
+- fix: the MOCEF help roadmap separates the released state (2.12.5) from non-binding planned stages (2.13.0–2.16.0) in German and English.
+- fix: an explicit disclaimer states that version numbers and stages are planning, not a commitment.
+- Version remains 2.12.5; no version assignment, tag, deployment or main merge.
+
 2026-12-12 — Unreleased (SEO Foundation Consolidation, PR #145) — PATCH CANDIDATE
 
 - fix: prerender visible landing main content and an H1 in the initial HTML; the German H1 is text-equal to the React DOM, while `en-US` intentionally switches to English after mount.

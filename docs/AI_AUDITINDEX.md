@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 755 |
-| Einträge mit Report-Verweis | 707 |
-| Verknüpfte Reports | 722 |
+| Log-Einträge | 757 |
+| Einträge mit Report-Verweis | 709 |
+| Verknüpfte Reports | 723 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 435 |
+| Einträge ohne Statusangabe | 437 |
 
 ## Verknüpfte Reports
 
@@ -838,4 +838,6 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | JM-UX-JOB-DESCRIPTION-COMPLETENESS-01 | NOT_STATED | docs/reports/JM-UX-JOB-DESCRIPTION-COMPLETENESS-01.md |
 | 2026-12-12 | rel-2026-12-12-2-12-5 | NOT_STATED | docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md |
 | 2026-12-12 | rel-2026-12-12-2-12-5 | NOT_STATED | docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md |
+| 2026-12-12 | JM-MOCEF-ROADMAP-UPDATE-01 | NOT_STATED | docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md |
+| 2026-12-13 | JM-MOCEF-ROADMAP-UPDATE-01 / FA00 | NOT_STATED | docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md |
 

@@ -19532,3 +19532,10 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+/* JM-MOCEF-ROADMAP-UPDATE-01: release state and non-binding plan are separated. */
+.mocef-help-dialog__note-intro { margin: 0 0 6px; font-weight: 700; }
+.mocef-help-dialog__note-label { margin: 10px 0 2px; font-weight: 800; }
+.mocef-help-dialog__roadmap { margin: 0 0 2px; padding-left: 1.1rem; }
+.mocef-help-dialog__roadmap li { margin: 0 0 2px; }
+.mocef-help-dialog__note-disclaimer { margin: 8px 0 0; font-style: italic; }

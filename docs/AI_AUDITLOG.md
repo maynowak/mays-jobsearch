@@ -11852,3 +11852,18 @@ Ergebnis:
 - **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md
+
+2026-12-12 · JM-MOCEF-ROADMAP-UPDATE-01 — ROADMAP UNTER DER INFOGRAFIK AKTUALISIERT
+- Typ: UI-Inhaltsaktualisierung; Branch `feature/jm-mocef-roadmap-update-01`; Version 2.12.5 unverändert.
+- **Befund:** die bisherige Roadmap-Zeile nannte 2.9.0 als Stand und 2.12.0 als Release Candidate; veröffentlicht ist inzwischen 2.12.5, Ist und Planung waren nicht getrennt.
+- **Änderung:** strukturierte Roadmap mit „Veröffentlicht" (2.9.0, 2.12.0–2.12.5) und „Geplant (unverbindlich)" (2.13.0–2.15.0) plus ausdrücklichem Planungsvorbehalt, DE und EN. Infografik unverändert.
+- **Abnahme:** i18n-Parität, Build OK, 841/842 Tests (bekannter CV-PDF-Flake), visuelle Prüfung DE/EN bei 1440/768/390 ohne Overflow.
+- Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
+
+2026-12-13 · JM-MOCEF-ROADMAP-UPDATE-01 / FA00 — NEUE INFOGRAFIK UND VERSIONSANGLEICHUNG
+- Typ: UI-/Dokumentationsabgleich; Branch `feature/jm-mocef-roadmap-update-01`; Version 2.12.5 unverändert.
+- **Infografik:** neue Vorlage übernommen (1672×941, WebP 297 KB), gleiche Maße wie das Vorgängerbild.
+- **Roadmap:** Versionsplan an das Bild angeglichen (2.13.0 SEO-Pilot, 2.14.0 Workflow, 2.15.0 Dashboard, 2.16.0 Personal Knowledge, danach XRepo ohne Nummer); Dashboard als illustrative Produktvorschau gekennzeichnet.
+- **Dokumentation:** `docs/ROADMAP.md` auf Release 2.12.5 und die neuen Stufen aktualisiert.
+- **Behoben:** Architektur-, API- und Benutzerdokumente auf 2.14.0 Workflow, 2.15.0 Dashboard und 2.16.0 Personal Knowledge ausgerichtet; der frühere 2.13.0-Workflow-Hinweis ist geschlossen.
+- Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
