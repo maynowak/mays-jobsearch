@@ -12039,3 +12039,10 @@ Ergebnis:
 - **Kanonsequenz:** `www.mays-job-matcher.app` läuft weiter **2.14.0**.
 - **Folge:** **kein Tag, kein GitHub Release**, Ledger bleibt `prepared` — die Veröffentlichung ist auf der Hauptdomain nicht ausgeliefert.
 - Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — DEPLOY-VERSUCH ERNEUT AM LIMIT (BESTÄTIGT)
+- Typ: Resume-Prüfung; Main unverändert, Produktcode unverändert.
+- **Stand:** kanonische Domain weiterhin 2.14.0; `mays-jobsearch`-Projekt bereits auf 2.14.1.
+- **Versuch:** genau ein Production-Deployment für das Matcher-Projekt → `api-deployments-free-per-day` (mehr als 100 in 24 h).
+- **Folge:** kein Tag, kein GitHub Release, Ledger `prepared`; keine Kostenfreigabe, keine Kontingenterweiterung, kein Retry-Loop.
+- Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
