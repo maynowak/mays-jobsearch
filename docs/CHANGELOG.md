@@ -1,3 +1,4 @@
+- Release-Abschluss: Ledger auf `released`, Teilauslieferung dokumentiert (Doku-PR #154).
 2026-12-13 — Version 2.14.1 (Job Detail Completeness PATCH, PR #152) — RELEASE CANDIDATE
 
 - fix: the detail dialog loads the full job description through the existing detail endpoint and uses the same text for display, ATS and the cover letter.
