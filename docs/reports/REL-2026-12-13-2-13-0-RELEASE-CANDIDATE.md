@@ -2,7 +2,7 @@
 
 **Status:** `OWNER RELEASE APPROVED — VERIFICATION PENDING`
 **Version:** 2.13.0 · **Base:** 2.12.5 (`adbc6301`) · **Impact:** MINOR
-**PRs:** #142 MINOR, #145 PATCH, #144 PATCH · **Source:** `adbc6301ad6bacb46be0b3f67050725fdefca7b8`
+**PRs:** #142 MINOR, #145 PATCH, #144 PATCH · **Release PR:** #147 · **Source:** `adbc6301ad6bacb46be0b3f67050725fdefca7b8`
 **Branch:** `release/2.13.0` · **Datum:** 2026-12-13
 
 ## 1. Release-Inhalt

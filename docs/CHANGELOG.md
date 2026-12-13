@@ -7,6 +7,7 @@
 - fix (PR #144): MOCEF-Hilfe trennt veröffentlichten Stand von unverbindlicher Planung; Architektur-, API- und Benutzerdokumente sind angeglichen.
 - fix (PR #145): Startseite liefert sichtbaren statischen H1 und Hauptinhalt; Build-Artefakt-, PR-, Main-, Release- und Production-SEO-Gates sind dauerhaft verdrahtet.
 - Version 2.13.0 prepared as MINOR release candidate; Main-Merge, automatic production deployment and tag remain separate approval gates.
+- Release PR #147: version, lockfile, changelog, prepared ledger and release report only; no additional product change.
 
 2026-12-12 — Version 2.12.5 (Full Job Descriptions PATCH, PR #141) — RELEASE CANDIDATE
 

@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340218564
+    "bytes": 340218588
   },
   "reconciliation": {
     "auditlog": {
@@ -14742,8 +14742,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md",
-      "bytes": 2049,
-      "contentHash": "af72156c11ddd026",
+      "bytes": 2073,
+      "contentHash": "31bfd636d6ad8869",
       "title": "REL-2026-12-13-2-13-0 — SEO Marketing Orchestra C (MINOR)",
       "category": "release",
       "classification": "auto",
