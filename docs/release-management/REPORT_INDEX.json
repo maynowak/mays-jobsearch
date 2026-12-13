@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340240895
+    "bytes": 340241178
   },
   "reconciliation": {
     "auditlog": {
@@ -8422,12 +8422,12 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
-      "bytes": 2631,
-      "contentHash": "7b421827d4c283b3",
+      "bytes": 2714,
+      "contentHash": "44b8a81bd05a337e",
       "title": "JM-MOCEF-FA04 — Personal Career Knowledge",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW IN PROGRESS",
+      "status": "** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW PASS",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,
@@ -8443,12 +8443,12 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
-      "bytes": 3069,
-      "contentHash": "f29e4fc744af0cfa",
+      "bytes": 3269,
+      "contentHash": "c5d439687aed9205",
       "title": "JM-MOCEF-FA05 — Product Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** MODULAR GATES PASS — COMBINED LIVE E2E PENDING — INDEPENDENT REVIEW IN PROGRESS",
+      "status": "** MODULAR GATES PASS — INDEPENDENT REVIEW PASS — COMBINED LIVE E2E PENDING",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,

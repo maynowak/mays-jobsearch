@@ -1,6 +1,6 @@
 # JM-MOCEF-FA05 — Product Acceptance
 
-**Status:** MODULAR GATES PASS — COMBINED LIVE E2E PENDING — INDEPENDENT REVIEW IN PROGRESS
+**Status:** MODULAR GATES PASS — INDEPENDENT REVIEW PASS — COMBINED LIVE E2E PENDING
 **Basis:** `aff497b5` (FA02-Closure + FA03 + FA04) · **Version:** 2.13.0 unverändert
 **Zielversion:** 2.14.0 Kandidat, keine Versionsänderung
 
@@ -50,8 +50,10 @@ Die Schritte werden über die vorhandenen FA02-/FA03-/FA04-Gates modular belegt;
 | `release:verify` | **6/6 PASS** |
 | Audit / Report-Index | **PASS** |
 
-## 5. Offen / Grenzen
+## 5. Independent Review / Grenzen
 
-1. Gebündelter Independent Review FA01–FA04.
-2. Live-RIS/Cognito-Schreib- und Mehrbenutzer-Abnahme separat.
+**PASS** durch Claude Haiku 5.5 (`opencode-go/claude-haiku-5-5`, Session `ses_d90500cc3ffeY5p4v74eVLJBN7`).
+
+1. Combined Live-E2E der acht Schritte bleibt ausdrücklich offen und wird nicht behauptet.
+2. Auth-Expiry-/Remote-Logout-Pfad und Live-RIS/Cognito-Schreib-/Mehrbenutzer-Abnahme bleiben residual.
 3. Die modulare Abnahme ersetzt keinen autorisierten Live-E2E gegen RIS.
