@@ -64,12 +64,13 @@ describe("IndexNow result-file path safety", () => {
 
   it("rejects a symlink result file", () => {
     const dir = mkdtempSync(join(tmpdir(), "indexnow-link-"));
-    const outside = join(tmpdir(), `indexnow-outside-${process.pid}.json`);
+    const outsideDir = mkdtempSync(join(tmpdir(), "indexnow-outside-"));
+    const outside = join(outsideDir, "outside.json");
     writeFileSync(outside, "outside", "utf8");
     symlinkSync(outside, join(dir, "indexnow-result.json"));
     expect(() => writeResultFile(dir, "indexnow-result.json", { submitted: false, accepted: false, statusClass: null, urls: [] })).toThrow(/symbolic link/);
     rmSync(dir, { recursive: true, force: true });
-    rmSync(outside, { force: true });
+    rmSync(outsideDir, { recursive: true, force: true });
   });
 });
 

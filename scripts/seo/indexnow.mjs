@@ -6,8 +6,8 @@
 // preview and alternative Vercel hosts are rejected. Submission success is not
 // indexing success: the search engine decides if/when a URL is indexed.
 
-import { closeSync, constants, existsSync, lstatSync, openSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
+import { closeSync, constants, openSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const SITE_HOST = "www.mays-job-matcher.app";
@@ -242,11 +242,19 @@ export function writeResultFile(root, resultFile, result) {
   if (!/^[A-Za-z0-9._-]{1,128}$/.test(name)) {
     throw new Error("result-file name contains unsupported characters");
   }
-  if (existsSync(candidate) && lstatSync(candidate).isSymbolicLink()) {
-    throw new Error("result-file must not be a symbolic link");
+  if (typeof constants.O_NOFOLLOW !== "number") {
+    throw new Error("result-file writes require O_NOFOLLOW support");
   }
-  const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | (constants.O_NOFOLLOW ?? 0);
-  const fd = openSync(candidate, flags, 0o600);
+  // Atomic open with O_NOFOLLOW avoids a check-then-open symlink race.
+  let fd;
+  try {
+    fd = openSync(candidate, constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | constants.O_NOFOLLOW, 0o600);
+  } catch (error) {
+    if (error && typeof error === "object" && "code" in error && error.code === "ELOOP") {
+      throw new Error("result-file must not be a symbolic link");
+    }
+    throw error;
+  }
   try {
     writeFileSync(fd, `${JSON.stringify(buildResultFile(result), null, 2)}\n`, "utf8");
   } finally {
