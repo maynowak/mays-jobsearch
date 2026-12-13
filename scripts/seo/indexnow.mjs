@@ -86,6 +86,9 @@ export function isPublicIndexableUrl(value) {
     return false;
   }
   if (url.protocol !== "https:") return false;
+  // Exact canonical string only: reject uppercase hosts, explicit :443 and
+  // percent-encoded traversal that WHATWG otherwise normalizes to an allowed path.
+  if (url.href !== String(value)) return false;
   if (url.hostname !== SITE_HOST) return false;
   if (url.search || url.hash) return false;
   const pathname = url.pathname;

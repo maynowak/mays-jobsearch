@@ -1,6 +1,6 @@
 # JM-SEO-SECURITY-INDEXNOW-01 — CodeQL Alert #129
 
-**Status:** REMEDIATED LOCALLY — CODEQL RE-RUN PENDING
+**Status:** REMEDIATED — CODEQL PR CLEAN — MAIN ALERT OPEN PENDING MERGE — INDEPENDENT REVIEW PASS
 **Alert:** #129 · `js/http-to-file-access` · MEDIUM · `scripts/seo/indexnow.mjs`
 **Branch:** `feature/jm-seo-security-indexnow-01` · **Basis:** main `39b1335a` (2.14.0)
 **Release impact:** PATCH candidate; target `2.14.1` (not applied)
@@ -28,22 +28,26 @@
 - Explizite `--url`-Werte, `--all-public` und **alle** aus Changed Files gemappten URLs werden vor Payload/Netzwerk gegen die kanonische Public-Allowlist geprüft.
 - Changed-File-Pfade mit `.`/`..`/leeren Segmenten werden fail-closed abgelehnt; URL-Normalisierung kann keine privaten/ungültigen Pfade mehr zu `/` machen.
 - `buildPayload` validiert seine URL-Liste zusätzlich.
+- Exakt-kanonische Textform ist Pflicht: uppercase Host, expliziter `:443` und `%2e%2e` werden abgelehnt, obwohl WHATWG sie normalisieren würde.
 
 ## 3. Verifikation
 
 | Prüfung | Ergebnis |
 |---|---|
-| Neue Security-Tests | **15/15 PASS** (Status 200/202/99/600/NaN, Schema, Traversal, Symlink, Allowlist) |
-| Fokussierte IndexNow-/Workflow-/Validator-Tests | **77/77 PASS** |
+| Neue Security-Tests | **16/16 PASS** (Status 200/202/99/600/NaN, Schema, Traversal, Symlink, exakt-kanonische Allowlist) |
+| Fokussierte IndexNow-/Workflow-/Validator-Tests | **78/78 PASS** |
 | Build | **PASS** |
 | `release:verify` | **6/6 PASS** |
 | `audit:check` | **PASS** |
 | IndexNow-Verträge | 200/202-Klassifikation, Dry-Run, Duplicate-/Previous-Production, Workflow-Result-File erhalten |
 | Production-Validator | unverändert; keine Live-Submission |
-| CodeQL | **Re-Run auf PR/Branch ausstehend** |
+| CodeQL PR #153 | **PASS**, 0 offene PR-Alerts |
+| CodeQL Main #129 | **OFFEN** bis zum Merge; keine Dismissal/Unterdrückung |
+| Independent Review | **PASS** durch Claude Haiku 5.5 |
 
 ## 4. Grenzen
 
 - Keine Alert-Unterdrückung/Dismiss, keine Live-Submission, keine Deaktivierung der Automatisierung, keine Marketing-/Career-Änderung.
-- Alert #129 auf `main` bleibt offen, bis der Fix separat gemerged ist; der Branch muss analyze-seitig ohne neuen Alert bestätigt werden.
+- Alert #129 auf `main` bleibt offen, bis der Fix separat gemerged ist; der PR-Branch ist analyze-seitig ohne neue Alerts bestätigt. Keine Dismissal.
+- Der persistierte Status für nicht akzeptierte Antworten ist bewusst `0` statt des rohen HTTP-Codes.
 - Kein Main-Merge, Release, Tag oder Deployment.

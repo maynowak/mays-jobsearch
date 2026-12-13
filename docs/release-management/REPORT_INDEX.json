@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340255131
+    "bytes": 340255594
   },
   "reconciliation": {
     "auditlog": {
@@ -91,7 +91,8 @@
         132,
         133,
         142,
-        150
+        150,
+        153
       ]
     },
     "missingReports": [
@@ -11350,16 +11351,18 @@
     },
     {
       "path": "docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md",
-      "bytes": 2896,
-      "contentHash": "769f21e7eb4ba839",
+      "bytes": 3359,
+      "contentHash": "b2a680290688a601",
       "title": "JM-SEO-SECURITY-INDEXNOW-01 — CodeQL Alert #129",
       "category": "security",
       "classification": "auto",
-      "status": "** REMEDIATED LOCALLY — CODEQL RE-RUN PENDING",
+      "status": "** REMEDIATED — CODEQL PR CLEAN — MAIN ALERT OPEN PENDING MERGE — INDEPENDENT REVIEW PASS",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        153
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-13 · JM-SEO-SECURITY-INDEXNOW-01"

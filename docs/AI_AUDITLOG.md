@@ -12001,5 +12001,7 @@ Ergebnis:
 - **Alert:** #129 `js/http-to-file-access` MEDIUM; Taint `fetch response.status` → `result.status` → `writeFileSync`.
 - **Remediation:** numerische Statusvalidierung 100–599, feste Statusklassen und sanitized Result-Schema; root-gebundener symlink-sicherer Result-Pfad (`O_NOFOLLOW`, 0600); Allowlist-Validierung aller expliziten, all-public und gemappten URLs; fail-closed bei unsicheren Changed-File-Pfaden.
 - **Tests:** neue Security-Suite 15/15, fokussiert 77/77, Build PASS, release:verify 6/6, Audit PASS.
-- **Grenzen:** keine Alert-Unterdrückung, keine Live-Submission, kein Merge/Deploy; CodeQL-Re-Run und Independent Review stehen aus.
+- **CodeQL:** PR #153 PASS, 0 offene PR-Alerts; Main-#129 bleibt bis zum Merge offen, keine Dismissal.
+- **Independent Review:** PASS durch Claude Haiku 5.5; exakt-kanonische URL-Prüfung nachgezogen.
+- **Grenzen:** keine Alert-Unterdrückung, keine Live-Submission, kein Merge/Deploy.
 - Log: docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md

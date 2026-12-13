@@ -84,6 +84,18 @@ describe("IndexNow submit-source allowlist", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
+  it("rejects non-canonical textual forms even when URL parsing normalizes them", async () => {
+    const fetchImpl = vi.fn();
+    for (const value of [
+      "https://WWW.mays-job-matcher.app/",
+      "https://www.mays-job-matcher.app:443/",
+      "https://www.mays-job-matcher.app/%2e%2e/",
+    ]) {
+      await expect(runIndexNow({ urls: [value], submit: true, fetchImpl, log: vi.fn(), root })).rejects.toThrow(/non-canonical or non-public/);
+    }
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
   it("keeps valid canonical mapped URLs", async () => {
     const result = await runIndexNow({ changedFiles: ["index.html"], submit: false, log: vi.fn(), root });
     expect(result.urls).toEqual([`${SITE_ORIGIN}/`]);
