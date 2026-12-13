@@ -110,3 +110,18 @@ Der zweite Reviewer (claude-haiku-5-5; der vorgesehene `gpt-6-luna` ist im Works
 - Test: „reports dirty while a form with unsaved input is open" (6/6 Panel-Tests, zweimal stabil).
 
 **Main-Prüfung:** `origin/main` (adbc6301) enthält keine Änderung an `sessionApplications`, `repositoryTypes`, `preview` oder `ApplicationEditForm`; der Diff auf `NewApplicationForm` zeigt ausschließlich **unsere** noch nicht gemergten Ergänzungen (`prefill`, `onDirtyChange`) — kein Vertragsdrift von Main.
+
+## 11. Visual Acceptance (echter MOCEF-Workspace)
+
+Harness `tests/e2e/mocef-workspace-harness.{html,tsx}` rendert `MocefExchangeWorkspace` mit einem Session-Repository und einem synthetischen MOCEF-Dokument (2 Anwendungen, 1 646 Byte).
+
+Ablauf exakt nach Vorgabe: Workspace öffnen → `#mocef-tab-import` → `#mocef-panel-import textarea` füllen → Vorschau → `button[aria-controls="mocef-workflow-panel"]` → `#mocef-workflow-panel`.
+
+| Sprache | 1440 | 768 | 390 |
+|---|---|---|---|
+| DE | 2 Einträge, Overflow 0, Panel sichtbar | ✓ | ✓ |
+| EN | 2 Einträge, Overflow 0, Panel sichtbar | ✓ | ✓ |
+
+`tests/e2e/mocef-fa02-visual-acceptance.mjs` ist ein **Gate mit Assertions** (Exit 1 bei Page-Error, Overflow, fehlenden Vorschau-Einträgen oder leerem Panel). Ergebnis: **VISUAL ACCEPTANCE: PASS**.
+
+Evidenz: `docs/evidence/JM-MOCEF-FA02/{de,en}-{1440,768,390}.png`
