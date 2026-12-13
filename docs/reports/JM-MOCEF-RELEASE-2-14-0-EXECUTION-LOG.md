@@ -55,3 +55,15 @@
 - **Reaktion:** genau ein Versuch, keine Retry-Schleife, keine Guard-Manipulation.
 - **Konsequenz:** Die drei letzten Produktänderungen (Evidenz-Cap, Reset-gegen-Doppel-Apply, Build-Fix) bleiben **unreviewt**. Sie sind durch sechs Trust-Tests, den Doppel-Apply-Test und den Auth-Test abgedeckt, aber nicht unabhängig bewertet.
 - **Nicht behauptet:** Es wird kein Review-Ergebnis dokumentiert, das nicht existiert.
+
+## Externes Review (GPT-6.2)
+
+- **Modell:** GPT-6.2, extern und unabhängig; **nicht** als OpenCode-Subagent-Review ausgeführt.
+- **Geprüfter HEAD:** Release-Stand vor dieser Closure-Runde.
+- **Bestätigt:** Trust-Cap, Provenienz, Doppel-Apply-Schutz.
+- **Findings:** R01 (HIGH) fehlende Identitätsbindung des Session-Storage; R02 (MEDIUM) ungültiger Auth-Regressionstest.
+- **Grenzen:** Code-Lesung ohne Testausführung; keine Aussage über Runtime-Verhalten.
+
+### Umgang
+- **R01:** behoben — identitätsgebundener Key, Logout räumt alle Einträge, Identitätswechsel löscht den vorherigen Schlüssel.
+- **R02:** nicht abgeschlossen — der korrigierte Test brach 46 Tests und wurde zurückgesetzt; der bestehende Test prüft weiterhin nur die Abwesenheit nach dem Wechsel.

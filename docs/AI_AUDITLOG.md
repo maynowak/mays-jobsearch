@@ -11958,3 +11958,11 @@ Ergebnis:
 - **Versuch:** Independent Review der drei letzten Produktänderungen — durch `GUARD_CONCURRENCY: maxConcurrent 2` abgewiesen; genau ein Versuch, keine Schleife.
 - **Status:** Review bleibt offen; kein Review-Ergebnis erfunden. Abdeckung durch sechs Trust-Tests, Doppel-Apply-Test und Auth-Test.
 - Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — EXTERNES REVIEW: R01 BEHOBEN, R02 OFFEN
+- Typ: Review-Findings-Closure; Version 2.14.0 im Branch, Main unverändert.
+- **Externes Review:** GPT-6.2, geprüfter Stand vor dieser Runde; bestätigt: Trust-Cap, Provenienz, Doppel-Apply. Findings: R01 (HIGH) Identitätsbindung, R02 (MEDIUM) Auth-Test.
+- **R01 behoben:** Session-Key ist identitätsgebunden; Lesen/Schreiben/Löschen nehmen den Profil-Schlüssel; Logout räumt alle Karriere-Kontexte des Tabs; ein Identitätswechsel löscht den vorherigen Schlüssel vor dem Reset. Kein Kontext der Vorgängeridentität kann überleben.
+- **R02 offen:** der korrigierte Test wurde geschrieben, brach aber 46 Tests im selben File und wurde zurückgesetzt; der bestehende Auth-Test bleibt unverändert.
+- **Verifikation:** Build OK, 193 Tests, release:verify 6/6, audit:check PASS.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
