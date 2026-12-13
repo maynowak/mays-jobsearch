@@ -10,23 +10,22 @@ const params = new URLSearchParams(window.location.search);
 const lang = params.get('lang') === 'en' ? 'en' : 'de';
 localStorage.setItem('mj-lang', lang);
 
-type Hook = { exported: string; applied: CareerContextV1 | null };
-const hook: Hook = { exported: '', applied: null };
+const base: CareerContextV1 = createCareerContext({ documentId: 'fa04-roundtrip', language: lang as 'de' | 'en', asOf: '2026-12-13' });
+
+type Hook = { exported: string; applied: CareerContextV1 | null; applies: number };
+const hook: Hook = { exported: '', applied: null, applies: 0 };
 (window as unknown as { __career: Hook }).__career = hook;
 
 function Harness() {
-  const [context, setContext] = useState<CareerContextV1>(() =>
-    createCareerContext({ documentId: 'fa04-roundtrip', language: lang as 'de' | 'en', asOf: '2026-12-13' }),
-  );
-  // Export the current context once so the test can feed it back.
-  if (!hook.exported) {
-    hook.exported = exportCareerContextMarkdown(context);
-  }
+  // Parent state updates on apply — this is what reproduced the disappearing status (F2).
+  const [context, setContext] = useState<CareerContextV1>(base);
+  if (!hook.exported) hook.exported = exportCareerContextMarkdown(context);
   return (
     <CareerContextExchange
       baseContext={context}
       onApply={(next) => {
         hook.applied = next;
+        hook.applies += 1;
         setContext(next);
         hook.exported = exportCareerContextMarkdown(next);
       }}

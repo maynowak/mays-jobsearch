@@ -22,8 +22,9 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
   const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
+    // F2: a parent update after an apply must not wipe the success status.
+    // The status is cleared on the next user interaction (typing, preview).
     setPreview(null);
-    setApplied(null);
     setConfirmed(false);
     setError(null);
   }, [baseContext]);
