@@ -12023,3 +12023,11 @@ Ergebnis:
 - **Externes Review GPT-6.2:** PASS mit Einschränkungen (Heuristik-basiert; responsive nur über das Gate). Nicht als OpenCode-Subagent-Lauf.
 - **Bestätigt:** Kürzungserkennung, Provider-Gate, Ladeaktion, ATS-/Brief-Übergabe.
 - Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — MERGE ERFOLGT, DEPLOYMENT BLOCKIERT (RATE LIMIT)
+- Typ: Release-Ausführung mit Blocker; Main trägt 2.14.1, Production läuft weiter 2.14.0.
+- **Merge:** PR #152 regulär gemergt; Required Checks (CodeQL, CodeQL Analysis, PR release classification) grün.
+- **Blocker:** Vercel meldet „Deployment rate limited — retry in 24 hours"; für den Merge-Commit existieren **keine** Production-Deployments, beide Projekte stehen auf failure.
+- **Folge:** **kein Tag, kein GitHub Release, Ledger bleibt `prepared`.** Eine Freigabe wäre sonst eine Behauptung ohne ausgeliefertes Artefakt.
+- **Produktion:** letzte ausgelieferte Version 2.14.0; Code 2.14.1 liegt auf main ohne Deployment.
+- Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md

@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340257913
+    "bytes": 340258381
   },
   "reconciliation": {
     "auditlog": {
@@ -91,7 +91,8 @@
         132,
         133,
         142,
-        150
+        150,
+        152
       ]
     },
     "missingReports": [
@@ -14962,16 +14963,18 @@
     },
     {
       "path": "docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md",
-      "bytes": 901,
-      "contentHash": "f101ffba913e62f1",
+      "bytes": 1369,
+      "contentHash": "b967aa1ed8519247",
       "title": "REL-2026-12-13-2-14-1 — Job Detail Completeness (PATCH)",
       "category": "release",
       "classification": "auto",
-      "status": "** `PREPARED — OWNER APPROVAL PENDING`",
+      "status": "** `MERGED — DEPLOYMENT BLOCKED (Vercel rate limit)`",
       "firstDate": "2026-12-13",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        152
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-13 · rel-2026-12-13-2-14-1"
