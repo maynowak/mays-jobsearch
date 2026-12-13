@@ -54,6 +54,8 @@ Evidenz: `docs/evidence/JM-MOCEF-ROADMAP-UPDATE-01/{de,en}-{1440,768,390}.png`
 
 Infografik, SEO, Version, Tag, Deployment, MOCEF-Datenformat.
 
+**Benanntes Residual:** `docs/marketing/SEO-MARKETING-STRATEGY.md` und `SEO-MARKETING-ORCHESTRA.md` nennen noch 2.13 Workflow / 2.14 Dashboard / 2.15 Knowledge. Sie bleiben gemäß „keine SEO-Änderung" unangetastet; der Abgleich ist eine separate Aufgabe für den SEO-Owner und kein FA00-Blocker.
+
 ## 6. Independent Review
 
 `reviewer-01` (Claude Haiku 5.5, read-only): **PASS_WITH_FINDINGS**, Unabhängigkeit selbst als eingeschränkt gemeldet.

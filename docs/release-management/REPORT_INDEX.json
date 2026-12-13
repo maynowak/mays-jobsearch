@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1268,
     "orphanedAssets": 870,
-    "bytes": 340193259
+    "bytes": 340193560
   },
   "reconciliation": {
     "auditlog": {
@@ -8355,8 +8355,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
-      "bytes": 5069,
-      "contentHash": "f42105c2b955b793",
+      "bytes": 5370,
+      "contentHash": "58ed1dfe92de9a71",
       "title": "JM-MOCEF-ROADMAP-UPDATE-01 — Roadmap unter der MOCEF-Infografik",
       "category": "unclassified",
       "classification": "unclassified",
