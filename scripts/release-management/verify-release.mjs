@@ -23,6 +23,7 @@ const STEPS = [
   { label: "release readiness", script: "check-release-readiness.mjs", fixtureFlag: false },
   { label: "report index", script: "build-report-index.mjs", fixtureFlag: false },
   { label: "reference integrity", script: "check-reference-integrity.mjs", fixtureFlag: false },
+  { label: "seo build artifacts", script: "../seo/validate-build-artifacts.mjs", fixtureFlag: false },
 ];
 
 const USAGE = `Usage: node scripts/release-management/verify-release.mjs [--root <dir>] [--fixture] [--help]
