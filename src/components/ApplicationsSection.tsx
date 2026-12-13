@@ -14,7 +14,7 @@ import CareerPlanningPanel from "./CareerPlanningPanel";
 import { CareerContextExchange } from "./CareerContextExchange";
 import { buildCareerPlanning } from "../lib/career/planning";
 import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
-import { clearCareerContextSession, readCareerContextSession, writeCareerContextSession } from "../lib/career/contextSession";
+import { clearCareerContextSession, clearOtherCareerContextSessions, readCareerContextSession, writeCareerContextSession } from "../lib/career/contextSession";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
 import { ApplicationRepositoryError } from "../lib/applications/repositoryTypes";
 import type {
@@ -187,6 +187,10 @@ export default function ApplicationsSection({
   );
   const previousAuth = useRef(isAuthenticated);
   const previousProfileKey = useRef(careerProfileKey);
+  useEffect(() => {
+    // R01: a fresh mount must not leave another identity's context readable.
+    clearOtherCareerContextSessions(careerProfileKey);
+  }, [careerProfileKey]);
   useEffect(() => {
     writeCareerContextSession(careerProfileKey, careerContext);
   }, [careerContext, careerProfileKey]);

@@ -67,3 +67,16 @@
 ### Umgang
 - **R01:** behoben — identitätsgebundener Key, Logout räumt alle Einträge, Identitätswechsel löscht den vorherigen Schlüssel.
 - **R02:** nicht abgeschlossen — der korrigierte Test brach 46 Tests und wurde zurückgesetzt; der bestehende Test prüft weiterhin nur die Abwesenheit nach dem Wechsel.
+
+## R02 abgeschlossen
+
+Neue, eigenständige Testdatei `src/components/ApplicationsSection.identityContext.test.tsx` (bestehendes Testfile unverändert):
+
+| Fall | Ergebnis |
+|---|---|
+| Identität A mit einem gültigen Kontext (eine persönliche Tatsache) | Fakt vorhanden |
+| Wechsel zu B inklusive React-Remount | Key von A gelöscht, B ohne Fakten |
+| Reload unter B | keine Wiederherstellung von A |
+| Logout | alle Karriere-Kontexte des Tabs entfernt |
+
+**Dabei zusätzlich behoben:** beim reinen Mount unter einer Identität blieben fremde Karriere-Keys im Tab liegen. `clearOtherCareerContextSessions(profileKey)` räumt sie beim Mount und bei jedem Identitätswechsel.

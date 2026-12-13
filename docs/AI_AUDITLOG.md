@@ -11966,3 +11966,10 @@ Ergebnis:
 - **R02 offen:** der korrigierte Test wurde geschrieben, brach aber 46 Tests im selben File und wurde zurückgesetzt; der bestehende Auth-Test bleibt unverändert.
 - **Verifikation:** Build OK, 193 Tests, release:verify 6/6, audit:check PASS.
 - Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — R02 ABGESCHLOSSEN (IDENTITÄTSGEBUNDENER KONTEXT)
+- Typ: Review-Nacharbeit; Version 2.14.0 im Branch, Main unverändert.
+- **Neu:** eigenständige Testdatei `ApplicationsSection.identityContext.test.tsx` (3 Fälle: Identität A behält Fakten, Wechsel zu B stellt nichts wieder her, Reload unter B leer, Logout räumt alle Keys). Bestehendes Testfile unverändert.
+- **Zusatzbefund und Fix:** beim Mount unter einer Identität blieben fremde Karriere-Kontexte im Tab; `clearOtherCareerContextSessions` räumt sie bei Mount und Identitätswechsel.
+- **Verifikation:** Build OK, betroffene Suiten grün, `release:verify` 6/6, `audit:check` PASS.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md

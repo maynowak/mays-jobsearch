@@ -64,6 +64,19 @@ export function writeCareerContextSession(profileKey: string, context: CareerCon
   }
 }
 
+/** Removes every career context of this tab that belongs to another identity. */
+export function clearOtherCareerContextSessions(profileKey: string): void {
+  const store = storage();
+  if (!store) return;
+  const keep = careerContextSessionKey(profileKey);
+  const victims: string[] = [];
+  for (let index = 0; index < store.length; index += 1) {
+    const key = store.key(index);
+    if (key && key.startsWith(CAREER_CONTEXT_SESSION_BASE) && key !== keep) victims.push(key);
+  }
+  for (const key of victims) store.removeItem(key);
+}
+
 export function clearCareerContextSession(profileKey?: string): void {
   const store = storage();
   if (!store) return;
