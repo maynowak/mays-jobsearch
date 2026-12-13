@@ -50,3 +50,20 @@ Dieser Log, `docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md`, `docs/report
 
 ## 16. Ergebnis
 **COMPACT JOB OVERVIEW — AUTOMATIC DETAIL ENRICHMENT RESTORED — READY FOR PATCH RELEASE.**
+
+## Anhänge
+
+Prüfthemen vor der Umsetzung: [QA-Plan](JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md).
+
+Messwerte und Zusammenfassung: [SUMMARY.md](assets/JM-UX-JOB-DETAIL-RECOVERY-03/SUMMARY.md).
+
+| Ansicht | 1440 | 768 | 390 |
+|---|---|---|---|
+| Grid DE (geschlossen) | ![grid 1440](assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440.png) | ![grid 768](assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-768.png) | ![grid 390](assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390.png) |
+| Grid DE (aufgeklappt) | — | — | ![grid 390 expanded](assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390-expanded.png) |
+| Liste EN | ![list 1440](assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-1440.png) | ![list 768](assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-768.png) | ![list 390](assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-390.png) |
+| Grid EN (geschlossen) | ![en grid 1440](assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-1440.png) | ![en grid 768](assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-768.png) | ![en grid 390](assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-390.png) |
+| Liste EN (geschlossen) | ![en list 1440](assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-1440.png) | ![en list 768](assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-768.png) | ![en list 390](assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-390.png) |
+| Grid DE 1440 (aufgeklappt) | ![grid 1440 expanded](assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440-expanded.png) | — | — |
+
+Rohmessungen des Harness: [checks.txt](assets/JM-UX-JOB-DETAIL-RECOVERY-03/checks.txt) · [description.txt](assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.txt) · [description.json](assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.json).
