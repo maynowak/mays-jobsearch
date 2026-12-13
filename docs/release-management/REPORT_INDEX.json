@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2001,
-    "topLevelReports": 724,
+    "reportFilesTotal": 2002,
+    "topLevelReports": 725,
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340216515
+    "bytes": 340218588
   },
   "reconciliation": {
     "auditlog": {
       "entries": 662,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 713,
+      "reportRefs": 714,
       "prs": [
         1,
         2,
@@ -1241,7 +1241,7 @@
     ]
   },
   "linkCheck": {
-    "files": 862,
+    "files": 863,
     "links": 469,
     "localLinks": 332,
     "broken": [
@@ -14738,6 +14738,28 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md",
+      "bytes": 2073,
+      "contentHash": "31bfd636d6ad8869",
+      "title": "REL-2026-12-13-2-13-0 — SEO Marketing Orchestra C (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        142
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · rel-2026-12-13-2-13-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {
