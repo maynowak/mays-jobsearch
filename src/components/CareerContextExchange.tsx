@@ -43,17 +43,20 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
   const ownApplyRef = useRef(false);
 
   useEffect(() => {
+    // FA04: a stale preview and its confirmation must never survive a parent
+    // update — otherwise the same import could be applied twice. Only the
+    // success status survives an apply that this component performed itself.
+    setPreview(null);
+    setConfirmed(false);
+    setIssues([]);
+    setExported(false);
+    setDownloadUrl(null);
     if (ownApplyRef.current) {
       ownApplyRef.current = false;
       return;
     }
-    setPreview(null);
     setApplied(null);
-    setConfirmed(false);
     setError(null);
-    setIssues([]);
-    setExported(false);
-    setDownloadUrl(null);
   }, [baseContext]);
 
   useEffect(() => () => {

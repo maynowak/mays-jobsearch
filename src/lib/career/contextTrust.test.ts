@@ -11,18 +11,24 @@ const source = {
   referenceId: "cvref01",
 };
 
-function incoming(evidenceStatus: "source_supported" | "self_reported", synthetic = true): CareerContextV1 {
+const realSource = { ...source, id: "src-real", synthetic: false, type: "application" as const, referenceId: "appref01" };
+
+function incoming(
+  evidenceStatus: "source_supported" | "self_reported" | "unknown",
+  synthetic = true,
+  extraSource?: typeof realSource,
+): CareerContextV1 {
   return {
     ...createCareerContext({ documentId: "fa04-trust", language: "de", asOf: "2026-12-13" }),
     kind: "context",
-    sources: [source],
+    sources: extraSource ? [source, extraSource] : [source],
     facts: [
       {
         id: "fact-1",
         category: "qualification",
         statement: "Synthetische Qualifikation",
         evidenceStatus,
-        sourceIds: [source.id],
+        sourceIds: extraSource ? [source.id, extraSource.id] : [source.id],
         reviewStatus: "accepted",
         synthetic,
       },
@@ -46,6 +52,22 @@ describe("FA04 trust model on import", () => {
     const preview = previewCareerContextImport(base, incoming("self_reported"));
     const fact = preview.incoming.facts.find((entry) => entry.id === "fact-1");
     expect(fact?.evidenceStatus).toBe("self_reported");
+  });
+
+  it("keeps source_supported when a real (non-synthetic) source backs the claim", () => {
+    const base = createCareerContext({ documentId: "base", language: "de", asOf: "2026-12-13" });
+    const preview = previewCareerContextImport(base, incoming("source_supported", false, realSource));
+    const fact = preview.incoming.facts.find((entry) => entry.id === "fact-1");
+    expect(fact?.evidenceStatus).toBe("source_supported");
+    expect(fact?.sourceIds).toEqual([source.id, realSource.id]);
+  });
+
+  it("keeps an unknown evidence status untouched and still requires review", () => {
+    const base = createCareerContext({ documentId: "base", language: "de", asOf: "2026-12-13" });
+    const preview = previewCareerContextImport(base, incoming("unknown"));
+    const fact = preview.incoming.facts.find((entry) => entry.id === "fact-1");
+    expect(fact?.evidenceStatus).toBe("unknown");
+    expect(fact?.reviewStatus).toBe("pending_user_review");
   });
 
   it("never leaves an imported fact in an accepted review state", () => {

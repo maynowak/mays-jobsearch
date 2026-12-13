@@ -51,6 +51,33 @@ describe("CareerContextExchange", () => {
     expect(applied[0].reviewStatus).toBe("pending_user_review");
   });
 
+  it("FA04: a second import after apply must not reuse the stale preview", () => {
+    const base = context();
+    const applied: CareerContextV1[] = [];
+    const make = (value: CareerContextV1) => (
+      <LangProvider>
+        <CareerContextExchange baseContext={value} onApply={(next) => applied.push(next)} />
+      </LangProvider>
+    );
+    const { rerender } = render(make(base));
+
+    fireEvent.change(screen.getByLabelText(/Markdown-Import/i), { target: { value: exportCareerContextMarkdown(base) } });
+    fireEvent.click(screen.getByRole("button", { name: /Vorschau erstellen/i }));
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: /Import übernehmen/i }));
+    expect(applied).toHaveLength(1);
+
+    // The cockpit updates baseContext after onApply.
+    rerender(make(applied[0]));
+
+    // The stale preview must be gone: no apply button, no second application.
+    expect(screen.queryByRole("button", { name: /Import übernehmen/i })).toBeNull();
+    expect(applied).toHaveLength(1);
+
+    // The success status survives the parent update (F2).
+    expect(screen.getByRole("status").textContent).toMatch(/Import übernommen/);
+  });
+
   it("exports the current context and supports an import roundtrip", () => {
     const base = context();
     render(
