@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 773 |
-| Einträge mit Report-Verweis | 725 |
+| Log-Einträge | 774 |
+| Einträge mit Report-Verweis | 726 |
 | Verknüpfte Reports | 732 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 453 |
+| Einträge ohne Statusangabe | 454 |
 
 ## Verknüpfte Reports
 
@@ -858,4 +858,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
 | 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
 | 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md |
 
