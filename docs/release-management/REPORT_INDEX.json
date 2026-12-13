@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340240488
+    "bytes": 340240895
   },
   "reconciliation": {
     "auditlog": {
@@ -8380,8 +8380,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md",
-      "bytes": 10512,
-      "contentHash": "aae9ea1e46d2f832",
+      "bytes": 10563,
+      "contentHash": "45b7b8d5bb6b6bba",
       "title": "JM-MOCEF-FA02 — Application Workflow an den aktuellen Vertrag angepasst",
       "category": "unclassified",
       "classification": "unclassified",
@@ -8396,7 +8396,9 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
-      "flags": []
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
@@ -8420,12 +8422,12 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
-      "bytes": 2423,
-      "contentHash": "6d439fb4f4e15ae3",
+      "bytes": 2631,
+      "contentHash": "7b421827d4c283b3",
       "title": "JM-MOCEF-FA04 — Personal Career Knowledge",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW PENDING",
+      "status": "** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW IN PROGRESS",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,
@@ -8441,12 +8443,12 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
-      "bytes": 2921,
-      "contentHash": "af4b91874b232718",
+      "bytes": 3069,
+      "contentHash": "f29e4fc744af0cfa",
       "title": "JM-MOCEF-FA05 — Product Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** MODULAR PRODUCT ACCEPTANCE PASS — INDEPENDENT REVIEW PENDING",
+      "status": "** MODULAR GATES PASS — COMBINED LIVE E2E PENDING — INDEPENDENT REVIEW IN PROGRESS",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,

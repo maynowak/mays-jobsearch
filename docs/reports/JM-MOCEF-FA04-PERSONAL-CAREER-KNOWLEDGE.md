@@ -1,6 +1,6 @@
 # JM-MOCEF-FA04 — Personal Career Knowledge
 
-**Status:** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW PENDING
+**Status:** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW IN PROGRESS
 **Basis:** `aff497b5` (Integration nach FA02-Closure + FA04) · **Version:** 2.13.0 unverändert
 
 ## 1. Abschluss
@@ -9,7 +9,7 @@
 - vorhandene `exportCareerContextMarkdown`-Funktion ist im UI angebunden: Export in das Textfeld und kontrollierter Markdown-Download; der anschließende Import nutzt denselben bestehenden Parser/Preview/Apply-Pfad.
 - Import bleibt review-pflichtig: Vorschau, Checkbox-Bestätigung, Konfliktanzeige, keine automatische Übernahme.
 - **Session-Persistenz:** Der Kontext liegt ausschließlich in `sessionStorage` (`mays.career-context.session.v1`), ist an den Tab gebunden, wird bei Reload im selben Tab wiederhergestellt und beim Schließen des Tabs bzw. explizitem Reset gelöscht. Kein RIS-/Remote-Store, kein Durable Profile.
-- Auth-Wechsel löscht den Sitzungskontext, um Cross-User-Bleed zu vermeiden.
+- Auth-Wechsel und Logout löschen den Sitzungskontext, um Cross-User-Bleed zu vermeiden. Die Markdown-Exportheader folgen der Kontextsprache.
 - Provenienz/Synthetik werden aus dem bestehenden Kontextmodell angezeigt; keine erfundenen Quellen, Kennzahlen oder Empfehlungen.
 - Planung und Exchange sind in der Cockpit-Sektion eingebunden; die Planung nutzt ausschließlich die geladenen Bewerbungen.
 
@@ -20,7 +20,8 @@
 | Build | **PASS** |
 | `CareerContextExchange`-Komponententests | **3/3 PASS** (DE, EN, Export/Import) |
 | Session-Storage-Tests | **3/3 PASS** (Roundtrip, invalid/version mismatch, clear) |
-| Browser-E2E DE/EN × 1440/768/390 | **6/6 PASS**, Export→Preview→Apply, Reload-Restore, Overflow 0 |
+| Auth-Logout-Test | **PASS** — Sessionkontext wird vor Redirect gelöscht |
+| Browser-E2E DE/EN × 1440/768/390 | **6/6 PASS**, Export→Preview→Apply, Reload-Restore, unbestätigter Apply blockiert, Reset entfernt den Kontext, Overflow 0 |
 | Screenshots | `docs/evidence/JM-MOCEF-FA04/{de,en}-{1440,768,390}.png` |
 | Remote-/RIS-Write | **keiner** |
 | Owner-Kontrolle | explizite Bestätigung + Reset + Session-only-Hinweis |

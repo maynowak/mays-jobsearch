@@ -44,7 +44,7 @@ function Harness() {
   );
   const [context, setContext] = useState<CareerContextV1>(() => readCareerContextSession() ?? baseContext());
   useEffect(() => { writeCareerContextSession(context); }, [context]);
-  const reset = () => { clearCareerContextSession(); setContext(baseContext()); };
+  const reset = () => { clearCareerContextSession(); setContext(createCareerContext({ documentId: 'career-context-harness', language: lang as 'de' | 'en', asOf: '2026-12-13' })); };
   return (
     <>
       <CareerPlanningPanel planning={planning} />

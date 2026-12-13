@@ -132,9 +132,11 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     return window.confirm(t("mocef.workflow.discardPrompt"));
   };
 
-  const invalidatePreview = () => {
-    // Unsaved workflow form input must not be dropped silently.
-    if (!confirmDiscardWorkflow()) return;
+  const invalidatePreview = (confirmDirty = true) => {
+    // Unsaved workflow form input must not be dropped silently for user actions.
+    // Repository/data refreshes invalidate the preview without a blocking prompt;
+    // the apply path still checks the fingerprint and fails stale.
+    if (confirmDirty && !confirmDiscardWorkflow()) return;
     previewEpochRef.current += 1;
     setPreview(null);
     setConfirmed(false);
@@ -144,7 +146,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   useEffect(() => {
     // A repository, storage-mode or session/applications change invalidates any
     // preview and confirmation that belongs to the previous state.
-    invalidatePreview();
+    invalidatePreview(false);
   }, [repository, storageMode, applications]);
 
   useEffect(() => {

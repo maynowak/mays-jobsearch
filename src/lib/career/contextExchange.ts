@@ -323,16 +323,21 @@ export function exportCareerContextMarkdown(
   // may contain local identifiers that are not part of the portable exchange.
   delete safe.extensions;
   const json = JSON.stringify(safe, null, 2).replace(/`/g, "\\u0060");
+  const english = context.language === "en";
   return [
-    "# Mays Career Context",
+    english ? "# Mays Career Context" : "# Mays Karriere-Kontext",
     "",
-    `- Format: ${CAREER_CONTEXT_FORMAT}`,
-    `- Schema-Version: ${CAREER_CONTEXT_SCHEMA_VERSION}`,
-    `- Dokument: ${safe.documentId}`,
-    `- Stand: ${safe.asOf}`,
-    `- Quellen: ${safe.sources.length}; Fakten: ${safe.facts.length}; Empfehlungen: ${safe.recommendations.length}`,
+    english ? `- Format: ${CAREER_CONTEXT_FORMAT}` : `- Format: ${CAREER_CONTEXT_FORMAT}`,
+    english ? `- Schema version: ${CAREER_CONTEXT_SCHEMA_VERSION}` : `- Schema-Version: ${CAREER_CONTEXT_SCHEMA_VERSION}`,
+    english ? `- Document: ${safe.documentId}` : `- Dokument: ${safe.documentId}`,
+    english ? `- As of: ${safe.asOf}` : `- Stand: ${safe.asOf}`,
+    english
+      ? `- Sources: ${safe.sources.length}; facts: ${safe.facts.length}; recommendations: ${safe.recommendations.length}`
+      : `- Quellen: ${safe.sources.length}; Fakten: ${safe.facts.length}; Empfehlungen: ${safe.recommendations.length}`,
     "",
-    "> Dieser Export enthält keine CV-Rohdaten, keine Kontaktdaten und keine Secrets. Er ist ein synthetischer bzw. nutzergesteuerter Datenaustausch.",
+    english
+      ? "> This export contains no raw CV data, contact details or secrets. It is a synthetic or user-controlled exchange."
+      : "> Dieser Export enthält keine CV-Rohdaten, keine Kontaktdaten und keine Secrets. Er ist ein synthetischer bzw. nutzergesteuerter Datenaustausch.",
     "",
     "```json",
     json,

@@ -1,6 +1,6 @@
 # JM-MOCEF-FA05 — Product Acceptance
 
-**Status:** MODULAR PRODUCT ACCEPTANCE PASS — INDEPENDENT REVIEW PENDING
+**Status:** MODULAR GATES PASS — COMBINED LIVE E2E PENDING — INDEPENDENT REVIEW IN PROGRESS
 **Basis:** `aff497b5` (FA02-Closure + FA03 + FA04) · **Version:** 2.13.0 unverändert
 **Zielversion:** 2.14.0 Kandidat, keine Versionsänderung
 
@@ -27,7 +27,7 @@
 | 7. Career Planning / nächste Schritte | FA04 `CareerPlanningPanel` |
 | 8. Erneuter Export + Reload | FA04 Export/Import + Session-Restore |
 
-Die Schritte werden über die vorhandenen FA02-/FA03-/FA04-Gates modular belegt; es wird kein zweiter Testpfad dupliziert. Ein kombinierter Live-RIS-Durchlauf bleibt wegen fehlender Schreibfreigabe ausgeschlossen.
+Die Schritte werden über die vorhandenen FA02-/FA03-/FA04-Gates modular belegt; ein einzelner kombinierter Live-Durchlauf wurde nicht behauptet und bleibt wegen fehlender RIS-Schreibfreigabe ausgeschlossen. Commander: OpenCode DeepSeek V4.1 Flash; Reviewer: Claude Haiku 5.5.
 
 ## 3. Security & Privacy
 
@@ -44,9 +44,9 @@ Die Schritte werden über die vorhandenen FA02-/FA03-/FA04-Gates modular belegt;
 |---|---|
 | FA02 Visual + funktional | 6 Layout-Kombinationen PASS; 4/4 Modi 2/2 |
 | FA03 Dashboard | 180/180 Modultests; visuelle Evidenz |
-| FA04 Exchange/Planning | 6/6 Browser-Kombinationen PASS |
+| FA04 Exchange/Planning | 6/6 Browser-Kombinationen PASS; Reload/Restore, unbestätigter Apply blockiert, Reset geprüft |
 | Build | PASS |
-| Vollsuite | **3157 PASS / 5 skipped** |
+| Vollsuite | **3158 PASS / 5 skipped** |
 | `release:verify` | **6/6 PASS** |
 | Audit / Report-Index | **PASS** |
 

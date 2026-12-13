@@ -48,7 +48,9 @@ try {
       await page.getByRole('button', { name: previewName }).click();
       const previewTitle = lang === 'de' ? 'Vorschau' : 'Preview';
       await page.getByRole('heading', { name: previewTitle }).waitFor({ state: 'visible', timeout: 15000 });
+      if (!(await page.getByRole('button', { name: applyName }).isDisabled())) failures.push(`${lang}@${width}: apply enabled before confirmation`);
       await page.getByRole('checkbox').check();
+      if (await page.getByRole('button', { name: applyName }).isDisabled()) failures.push(`${lang}@${width}: apply disabled after confirmation`);
       await page.getByRole('button', { name: applyName }).click();
       const status = page.getByRole('status').filter({ hasText: /pending_user_review/ });
       await status.waitFor({ state: 'visible', timeout: 15000 });
@@ -61,6 +63,12 @@ try {
       await page.getByRole('button', { name: exportName }).click();
       const restored = await page.getByLabel(/Markdown-Import|Markdown import/).inputValue();
       if (!restored.includes('fact-1')) failures.push(`${lang}@${width}: session reload did not restore context`);
+      await page.getByRole('button', { name: lang === 'de' ? 'Sitzungskontext löschen' : 'Clear session context' }).click();
+      const cleared = await page.evaluate(() => {
+        const raw = sessionStorage.getItem('mays.career-context.session.v1');
+        return !raw || !raw.includes('fact-1');
+      });
+      if (!cleared) failures.push(`${lang}@${width}: reset kept the applied context`);
       const metrics = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         buttons: [...document.querySelectorAll('button')].map((b) => b.textContent?.trim()).filter(Boolean).length,

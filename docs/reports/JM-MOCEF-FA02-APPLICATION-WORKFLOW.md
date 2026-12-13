@@ -36,7 +36,7 @@ Unverändert übernommen und getestet: `start`, `confirmAll`, `confirmCurrent`, 
 | Synthetischer Roundtrip | in `acceptance.test.tsx` abgedeckt |
 | Unautorisierte Schreiboperationen | strukturell blockiert (`storageMode === "remote"` → `blocked`) |
 
-## 5. Offen
+## 5. Offen (historischer Stand — durch §10–12 abgelöst)
 
 1. **Visuelle Abnahme** (Desktop/Tablet/Mobile) des Panels im echten Workspace steht aus.
 2. **Independent Review** noch nicht durchgeführt.

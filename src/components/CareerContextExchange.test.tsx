@@ -5,8 +5,8 @@ import { exportCareerContextMarkdown } from "../lib/career/contextExchange";
 import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
 import { LangProvider } from "../i18n";
 
-function context(): CareerContextV1 {
-  const base = createCareerContext({ documentId: "career-ui-1", asOf: "2026-12-08" });
+function context(language: "de" | "en" = "de"): CareerContextV1 {
+  const base = createCareerContext({ documentId: "career-ui-1", language, asOf: "2026-12-08" });
   return {
     ...base,
     sources: [
@@ -70,10 +70,12 @@ describe("CareerContextExchange", () => {
     let reset = 0;
     render(
       <LangProvider>
-        <CareerContextExchange baseContext={context()} onReset={() => { reset += 1; }} />
+        <CareerContextExchange baseContext={context("en")} onReset={() => { reset += 1; }} />
       </LangProvider>,
     );
     expect(screen.getByRole("heading", { name: "Exchange career context" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Export current context" }));
+    expect((screen.getByLabelText("Markdown import") as HTMLTextAreaElement).value).toContain("Schema version");
     fireEvent.click(screen.getByRole("button", { name: "Clear session context" }));
     expect(reset).toBe(1);
   });
