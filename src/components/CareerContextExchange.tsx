@@ -14,12 +14,23 @@ export interface CareerContextExchangeProps {
 }
 
 export function CareerContextExchange({ baseContext, onApply }: CareerContextExchangeProps) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [markdown, setMarkdown] = useState("");
   const [preview, setPreview] = useState<CareerContextImportPreview | null>(null);
   const [applied, setApplied] = useState<CareerContextApplyResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+
+  // B1: t() returns the key itself when it is missing. Only use a specific
+  // message when it really exists, otherwise fall back to the generic one.
+  const issueLabel = (code: string) => {
+    const key = `career.context.issue.${code}`;
+    const value = t(key);
+    return value === key ? t("career.context.issueGeneric") : value;
+  };
+  // B2: library error texts are German; only show them in the German UI.
+  const describeError = (cause: unknown, key: string) =>
+    (lang === "de" && cause instanceof Error ? cause.message : t(key));
 
   useEffect(() => {
     // F2: a parent update after an apply must not wipe the success status.
@@ -37,7 +48,7 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
       setError(null);
     } catch (cause) {
       setPreview(null);
-      setError(cause instanceof Error ? cause.message : t("career.context.errorRead"));
+      setError(describeError(cause, "career.context.errorRead"));
     }
   };
 
@@ -49,7 +60,7 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
       onApply?.(result.context);
       setError(null);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : t("career.context.errorApply"));
+      setError(describeError(cause, "career.context.errorApply"));
     }
   };
 
@@ -101,7 +112,7 @@ export function CareerContextExchange({ baseContext, onApply }: CareerContextExc
               <ul>
                 {preview.errors.map((issue, index) => (
                   <li key={`${issue.code}-${index}`}>
-                    {t(`career.context.issue.${issue.code}`, { defaultValue: t("career.context.issueGeneric") })}
+                    {issueLabel(issue.code)}
                   </li>
                 ))}
               </ul>

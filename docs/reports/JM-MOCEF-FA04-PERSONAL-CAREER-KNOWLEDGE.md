@@ -13,7 +13,7 @@
 ## Lokalisierung
 
 - Der Exchange nutzt `useLang` mit 22 Schlüsseln je Sprache (`career.context.*`); Parität geprüft, jeder Schlüssel genau 2×.
-- Validierungsfehler werden über ihren **Code** gerendert (`career.context.issue.<code>`) mit lokalisierter Fallback-Meldung, nicht mehr über den deutschen Bibliothekstext.
+- Validierungsfehler werden über ihren **Code** gerendert. Existiert kein sprachspezifischer Schlüssel, greift die generische lokalisierte Meldung; der rohe Key wird nie angezeigt. Bibliotheks-Fehlertexte erscheinen ausschließlich in der deutschen Oberfläche, in EN steht die lokalisierte Meldung.
 - Die Bibliothek selbst (`contextExchange.ts`) enthält weiterhin deutsche Meldungen; sie werden in der Oberfläche nicht mehr direkt angezeigt. Eine vollständige Lokalisierung der Bibliothek bleibt offen.
 
 ## Funktionaler Roundtrip (Gate grün)
@@ -38,9 +38,9 @@ Der bestätigte Kontext lebt ausschließlich im Komponentenzustand. Es existiert
 | Prüfung | Ergebnis |
 |---|---|
 | `npm run build` | OK |
-| Tests (Career-Module, Dashboard, ApplicationsSection) | 126/126 |
+| Tests (Career-Module, Dashboard, ApplicationsSection) | 126/126 in dieser Runde; die Gesamtsuite aus der FA04-Erstrunde umfasste 179 Tests inklusive der damals beteiligten Komponenten |
 | Roundtrip-Gate | PASS (positiv und negativ) |
-| Visuelle Abnahme DE/EN × 1440/768/390 | 6 Kombinationen, Overflow 0 (aus FA04-Runde) |
+| Visuelle Abnahme DE/EN × 1440/768/390 | 6 Kombinationen, Overflow 0 — **aus der FA04-Erstrunde, in dieser Runde nicht erneut ausgeführt** |
 
 ## Offen
 

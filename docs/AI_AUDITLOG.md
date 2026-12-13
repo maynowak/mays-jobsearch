@@ -11932,7 +11932,7 @@ Ergebnis:
 
 2026-12-13 · JM-MOCEF-FA04 — LOKALISIERUNG UND ROUNDTRIP
 - Typ: Fehlerbehebung; Version 2.13.0 unverändert.
-- **Lokalisierung:** `CareerContextExchange` nutzt `useLang` mit 20 Schlüsseln je Sprache; Parität 2× pro Schlüssel.
+- **Lokalisierung:** `CareerContextExchange` nutzt `useLang` mit 22 Schlüsseln je Sprache; Parität 2× pro Schlüssel.
 - **Roundtrip:** Export → Import → Vorschau → Bestätigung → Übernahme → erneuter Export, DE/EN, als Gate mit Exit-Code; Übernahme vor Bestätigung blockiert.
 - **Offen:** kein autorisierter Persistenzmechanismus für den Karriere-Kontext (Reload verliert ihn); Independent Review.
 - Log: docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md

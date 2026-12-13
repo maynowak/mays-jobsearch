@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340231523
+    "bytes": 340231826
   },
   "reconciliation": {
     "auditlog": {
@@ -8419,8 +8419,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
-      "bytes": 2872,
-      "contentHash": "a80eb59015f869af",
+      "bytes": 3175,
+      "contentHash": "095f1e21ac082bbd",
       "title": "JM-MOCEF-FA04 — Personal Career Knowledge",
       "category": "unclassified",
       "classification": "unclassified",
