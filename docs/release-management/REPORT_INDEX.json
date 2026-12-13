@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340218588
+    "bytes": 340218926
   },
   "reconciliation": {
     "auditlog": {
@@ -90,7 +90,8 @@
         131,
         132,
         133,
-        142
+        142,
+        147
       ]
     },
     "missingReports": [
@@ -14742,24 +14743,25 @@
     },
     {
       "path": "docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md",
-      "bytes": 2073,
-      "contentHash": "31bfd636d6ad8869",
+      "bytes": 2411,
+      "contentHash": "3da00a40e958a71b",
       "title": "REL-2026-12-13-2-13-0 — SEO Marketing Orchestra C (MINOR)",
       "category": "release",
       "classification": "auto",
-      "status": "** `OWNER RELEASE APPROVED — VERIFICATION PENDING`",
+      "status": "** `RELEASED — PRODUCTION VERIFIED`",
       "firstDate": "2026-12-13",
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [
-        142
+        142,
+        147
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-13 · rel-2026-12-13-2-13-0"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {

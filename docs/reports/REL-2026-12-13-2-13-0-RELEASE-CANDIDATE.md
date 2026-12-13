@@ -1,6 +1,6 @@
 # REL-2026-12-13-2-13-0 — SEO Marketing Orchestra C (MINOR)
 
-**Status:** `OWNER RELEASE APPROVED — VERIFICATION PENDING`
+**Status:** `RELEASED — PRODUCTION VERIFIED`
 **Version:** 2.13.0 · **Base:** 2.12.5 (`adbc6301`) · **Impact:** MINOR
 **PRs:** #142 MINOR, #145 PATCH, #144 PATCH · **Release PR:** #147 · **Source:** `adbc6301ad6bacb46be0b3f67050725fdefca7b8`
 **Branch:** `release/2.13.0` · **Datum:** 2026-12-13
@@ -39,10 +39,14 @@
 | Schritt | Ergebnis |
 |---|---|
 | Owner-Freigabe | **approved** |
-| Release-PR | vorbereitet |
-| Merge / Tag / GitHub Release | ausstehend |
-| Production-Deployments | ausstehend |
-| Lifecycle-Closure | ausstehend |
+| Release-PR #147 | gemerged; Release-Commit im Ledger gebunden |
+| Production-Deployments | `mays-jobsearch` und `mays-job-matcher`: success |
+| Footer | `Version 2.13.0 · production · main` (Release-Commit im Ledger) |
+| Live-Sitemap | 19/19 URLs HTTP 200; Production-Validator PASS |
+| Tag | `v2.13.0`, SSH-signiert, GitHub `verified=true` |
+| GitHub Release | veröffentlicht |
+| IndexNow | keine geänderten öffentlichen URLs; keine Submission |
+| Lifecycle-Closure | dieser Dokumentations-PR |
 
 ## 5. Trust-Anchor
 

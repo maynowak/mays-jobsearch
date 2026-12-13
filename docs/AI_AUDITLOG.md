@@ -11892,3 +11892,10 @@ Ergebnis:
 - **Freigabe:** Owner-Freigabe approved; Merge, Production-Deployment, Tag und GitHub Release bleiben separate Ausführungsgates.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md
+
+2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-STATUS: released (Tag v2.13.0, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report
+- Typ: Ledger-Reconciliation; Dokumentations-PR; Impact NONE; keine Versionsänderung, kein neues Tag, keine erneute Veröffentlichung.
+- **Evidenz:** Release-PR #147 gemerged; beide Production-Deployments erfolgreich; Footer `Version 2.13.0 · main` (Release-Commit im Ledger); 19/19 Live-URLs und Production-Validator PASS; Tag `v2.13.0` SSH-signiert und GitHub-verified; GitHub Release veröffentlicht; IndexNow ohne geänderte öffentliche URLs.
+- **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md
