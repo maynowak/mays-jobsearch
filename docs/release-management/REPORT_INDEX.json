@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340243732
+    "bytes": 340243766
   },
   "reconciliation": {
     "auditlog": {
@@ -8443,12 +8443,12 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
-      "bytes": 5823,
-      "contentHash": "e1b504018afef92e",
+      "bytes": 5857,
+      "contentHash": "12ec3e86a525668b",
       "title": "JM-MOCEF-FA05 — Product Acceptance",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** COMBINED LIVE E2E PASS — LATEST TRUST/DOUBLE-APPLY REVIEW IN PROGRESS",
+      "status": "** SYNTHETIC COMBINED BROWSER PASS — INDEPENDENT REVIEW PASS",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,

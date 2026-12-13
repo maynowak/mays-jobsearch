@@ -1,6 +1,6 @@
 # JM-MOCEF-FA05 — Product Acceptance
 
-**Status:** COMBINED LIVE E2E PASS — LATEST TRUST/DOUBLE-APPLY REVIEW IN PROGRESS
+**Status:** SYNTHETIC COMBINED BROWSER PASS — INDEPENDENT REVIEW PASS
 **Basis:** `5b53e3d3` (FA02-Closure + FA03 + FA04 + Trust-Hardening) · **Version:** 2.13.0 unverändert
 **Zielversion:** 2.14.0 Kandidat, keine Versionsänderung
 
@@ -28,7 +28,7 @@
 | 6. Persönliches Karrierewissen | FA04 Exchange, explizite Bestätigung |
 | 7. Career Planning / nächste Schritte | FA04 `CareerPlanningPanel` |
 | 8. Erneuter Export + Reload | FA04 Export/Import + Session-Restore |
-| **Kombinierter Browserlauf** | **PASS DE/EN**: Import → Preview → sequenzielle Übernahme 2/2 → Dashboard 2 → Planning → Context → Export/Reload |
+| **Kombinierter Browserlauf (synthetisch)** | **PASS DE/EN**: Import → Preview → sequenzielle Übernahme 2/2 → Dashboard 2 → Planning → Context → Export/Reload |
 
 Die Schritte sind modular **und** in einem kombinierten synthetischen Session-Browserlauf belegt (DE/EN, 1440). Kein Live-RIS-Schreibvorgang. Commander: OpenCode DeepSeek V4.1 Flash; Reviewer: Claude Haiku 5.5.
 
@@ -60,7 +60,7 @@ Die Schritte sind modular **und** in einem kombinierten synthetischen Session-Br
 
 **PASS** durch Claude Haiku 5.5 (`opencode-go/claude-haiku-5-5`, Session `ses_d90500cc3ffeY5p4v74eVLJBN7`).
 
-1. Live-RIS/Cognito-Schreib- und Mehrbenutzer-/Multi-Tab-Abnahme bleiben residual.
+1. Live-RIS/Cognito-Schreib-, Mehrbenutzer-/Multi-Tab- und stille Token-Expiry ohne Remove-Event bleiben residual.
 2. Der kombinierte Lauf nutzt synthetische Session-Daten, keine Live-RIS-Daten.
 3. Die Abnahme ersetzt keinen autorisierten Live-E2E gegen RIS.
 
