@@ -87,7 +87,10 @@ try {
   await negPage.goto(`${BASE}/tests/e2e/career-roundtrip-harness.html?lang=de`, { waitUntil: 'load' });
   await negPage.waitForSelector('textarea', { timeout: 20000 });
   const exportedNeg = await negPage.evaluate(() => window.__career.exported);
-  await negPage.fill('#career-context-markdown', exportedNeg.replace(/"facts": \[/, `"facts": [${added},`));
+  const enrichedNeg = exportedNeg
+    .replace('"sources": []', `"sources": [${source}]`)
+    .replace('"facts": []', `"facts": [${added}]`);
+  await negPage.fill('#career-context-markdown', enrichedNeg);
   await negPage.getByRole('button', { name: /Vorschau erstellen/i }).click();
   await negPage.waitForSelector('h3:text("Vorschau")', { timeout: 15000 });
   const negApply = negPage.getByRole('button', { name: /Import übernehmen/i });
