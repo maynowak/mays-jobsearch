@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340258381
+    "bytes": 340258728
   },
   "reconciliation": {
     "auditlog": {
@@ -14963,8 +14963,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md",
-      "bytes": 1369,
-      "contentHash": "b967aa1ed8519247",
+      "bytes": 1716,
+      "contentHash": "ae3f68a8ead19862",
       "title": "REL-2026-12-13-2-14-1 — Job Detail Completeness (PATCH)",
       "category": "release",
       "classification": "auto",
