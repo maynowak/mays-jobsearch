@@ -1,5 +1,6 @@
 import type { StateStore } from "oidc-client-ts";
 import { oidcConfig } from "./oidcConfig";
+import { clearCareerContextSession, CAREER_CONTEXT_SESSION_KEY } from "./career/contextSession";
 
 /**
  * JM-MULTITAB-SESSION-INTEGRITY-01
@@ -200,6 +201,7 @@ class TabSessionStore implements StateStore {
     const previous = safeSessionGet(key) ?? (legacy ? safeSessionGet(legacy) : null);
     safeSessionRemove(key);
     if (legacy) safeSessionRemove(legacy);
+    if (isUserKey(key)) clearCareerContextSession();
     if (isUserKey(key) && this.remoteApplyDepth === 0) {
       this.post({ kind: "remove", key, source: tabId });
     }
@@ -217,6 +219,7 @@ class TabSessionStore implements StateStore {
   /** Drop every OIDC user copy after a remote logout/erasure. */
   applyRemoteLogout(): void {
     markEnded();
+    clearCareerContextSession();
     this.beginRemoteApply();
     try {
       for (const key of Object.keys(sessionStorage)) {
@@ -257,6 +260,7 @@ class TabSessionStore implements StateStore {
     if (value.kind === "remove") {
       if (!isUserKey(value.key)) return;
       markEnded();
+      clearCareerContextSession();
       safeSessionRemove(value.key);
       this.emit({ type: "logout" });
       return;
@@ -269,6 +273,7 @@ class TabSessionStore implements StateStore {
           detail: { kind: value.detail ?? "unknown" },
         }));
       } else if (value.control === "session-ended") {
+        clearCareerContextSession();
         this.emit({ type: "logout" });
       }
       window.dispatchEvent(new CustomEvent(CROSS_TAB_CONTROL_EVENT, {

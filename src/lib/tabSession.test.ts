@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { isValidTabUserRaw, markLoginIntent, tabSessionStore } from "./tabSession";
+import { CAREER_CONTEXT_SESSION_KEY } from "./career/contextSession";
 
 const AUTHORITY = "https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O";
 const KEY = `user:${AUTHORITY}:5hb3f6dj5ialg77jf4blur9g6g`;
@@ -44,4 +45,16 @@ describe("tab session store guards", () => {
     await tabSessionStore.set(KEY, raw);
     expect(await tabSessionStore.get(KEY)).toBe(raw);
   });
+
+  it("clears the career session context on local and remote logout", async () => {
+    sessionStorage.setItem(CAREER_CONTEXT_SESSION_KEY, "personal-context");
+    await tabSessionStore.set(KEY, raw);
+    await tabSessionStore.remove(KEY);
+    expect(sessionStorage.getItem(CAREER_CONTEXT_SESSION_KEY)).toBeNull();
+
+    sessionStorage.setItem(CAREER_CONTEXT_SESSION_KEY, "personal-context");
+    tabSessionStore.applyRemoteLogout();
+    expect(sessionStorage.getItem(CAREER_CONTEXT_SESSION_KEY)).toBeNull();
+  });
+
 });

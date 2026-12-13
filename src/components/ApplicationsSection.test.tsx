@@ -1222,4 +1222,22 @@ describe("JM-APPLICATION-EDIT-TAB-NAVIGATION-01 own letter", () => {
   });
 });
 
+
+  it("FA04: clears the personal career context when authentication changes", () => {
+    const repository = createSessionApplicationRepository({ initial: [] });
+    const key = "mays.career-context.session.v1";
+    sessionStorage.setItem(key, JSON.stringify({ format: "mays.career-context", facts: [{ id: "personal" }] }));
+    const view = (auth: boolean) => (
+      <LangProvider>
+        <Harness initial={[]} repository={repository} storageMode="session" isAuthenticated={auth} />
+      </LangProvider>
+    );
+    const { rerender } = render(view(true));
+    rerender(view(false));
+    const stored = sessionStorage.getItem(key);
+    const parsed = stored ? JSON.parse(stored) : null;
+    // The personal facts must be gone after the auth change.
+    expect(parsed?.facts?.length ?? 0).toBe(0);
+    cleanup();
+  });
 });
