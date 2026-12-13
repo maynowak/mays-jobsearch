@@ -1,7 +1,7 @@
 # JM-MOCEF-ROADMAP-UPDATE-01 — Roadmap unter der MOCEF-Infografik
 
 **Status:** IMPLEMENTIERT — visuelle Abnahme belegt
-**Branch:** `feature/jm-mocef-roadmap-update-01` · **Basis:** `4f5a26cd` (main, 2.12.5) · **Impact:** PATCH · **Version:** 2.12.5 unverändert
+**Branch:** `feature/jm-mocef-roadmap-update-01` · **Basis:** `90a81b7b` (main, 2.12.5) · **Impact:** PATCH · **Version:** 2.12.5 unverändert
 **Grenzen:** kein Merge, kein Deployment, keine SEO-Änderung, keine Versionsänderung.
 
 ## 1. Ausgangslage
@@ -21,7 +21,7 @@ Die Infografik bleibt unverändert. An ihrer Stelle steht jetzt eine strukturier
 Inhaltlich getrennt:
 
 - **Veröffentlicht:** 2.9.0 MOCEF-Austausch (Markdown-Export/-Import, KI-Chat, Vorschau, Übernahme); 2.12.0–2.12.5 öffentliche Produktseiten, SEO-Grundlage, vollständige Stellenbeschreibungen.
-- **Geplant (unverbindlich):** 2.13.0 Application Workflow, 2.14.0 Career Dashboard, 2.15.0 Personal Career Knowledge.
+- **Geplant (unverbindlich):** 2.13.0 SEO-Pilot, 2.14.0 Sequential Application Workflow, 2.15.0 Career Dashboard Intelligence, 2.16.0 Personal Career Knowledge.
 
 Sachlich unverändert: Workflow, Dashboard und Career Context sind **heute nicht implementiert** — das steht weiterhin ausdrücklich im Disclaimer.
 
@@ -32,6 +32,11 @@ Sachlich unverändert: Workflow, Dashboard und Career Context sind **heute nicht
 | `src/components/MocefHelpDialog.tsx` | einzeiliger Hinweis ersetzt durch strukturierte Blöcke (Labels, Listen, Disclaimer) |
 | `src/i18n.tsx` | 9 neue Schlüssel je Sprache, veralteter `mocef.help.roadmap` entfernt; Parität geprüft |
 | `src/styles.css` | Regeln für Labels, Listen und Disclaimer |
+| `docs/ROADMAP.md` | aktueller Release 2.12.5 und Planung 2.13.0–2.16.0 |
+| `docs/ARCHITECTURE.md`, `docs/API_CONTRACT.md`, `docs/USER_GUIDE.md`, `docs/wiki/User-Guide.md` | Versionsangaben auf 2.13 SEO / 2.14 Workflow / 2.15 Dashboard / 2.16 Knowledge ausgerichtet |
+| `docs/architecture/career-intelligence/*` | Workflow-, Collaboration-, Dependency- und README-Dokumente auf den neuen Plan ausgerichtet |
+| `docs/CHANGELOG.md`, `docs/AI_AUDITLOG.md`, `docs/release-management/REPORT_INDEX.*` | Governance-/Audit-Eintrag und Indizes |
+| `tests/e2e/mocef-help-*`, `docs/evidence/JM-MOCEF-ROADMAP-UPDATE-01/*` | Aufnahme-Harness und visuelle Evidenz |
 
 ## 4. Abnahme
 
@@ -39,7 +44,7 @@ Sachlich unverändert: Workflow, Dashboard und Career Context sind **heute nicht
 |---|---|
 | i18n-Parität | alle `mocef.help.*`-Schlüssel genau 2× (DE/EN) |
 | Build | OK |
-| Tests | 841/842 — ein Fehlschlag: bekannter `CvBuilderEditorPdf`-Umgebungsflake, isoliert grün |
+| Tests | `npx vitest run src/i18n.test.tsx` 17/17 PASS; Build PASS; `release:verify` 6/6; Audit PASS |
 | DE 1440/768/390 | Labels, 5 Einträge, Disclaimer, Infografik geladen, Overflow 0 |
 | EN 1440/768/390 | dito |
 
@@ -59,7 +64,7 @@ Infografik, SEO, Version, Tag, Deployment, MOCEF-Datenformat.
 | LOW | 2.10.0/2.11.0 fehlen in der Ist-Liste | bewusst: der Block nennt die MOCEF- und Produktseiten-Stufen, keine Vollchronik |
 | LOW | Labels sind `<p>`, nicht als Gruppe benannt | **behoben** — `role="group"` + `aria-labelledby` je Block |
 | LOW | Aufnahmeskript nicht im Branch | **behoben** — `tests/e2e/mocef-help-capture.mjs` committet |
-| LOW | Changelog nennt 2.12.6 bei Version 2.12.5 | repo-übliches Muster für Kandidaten, Version unverändert |
+| LOW | Changelog nannte 2.12.6 bei Version 2.12.5 | **behoben** — Eintrag ist jetzt `Unreleased` PATCH-Kandidat ohne Versionszuweisung |
 
 ## 7. FA00 — neue Infografik und Roadmap-Angleichung (13.12.2026)
 
@@ -67,4 +72,4 @@ Infografik, SEO, Version, Tag, Deployment, MOCEF-Datenformat.
 - **Roadmap an das Bild angeglichen:** 2.13.0 SEO-Pilot · 2.14.0 Sequential Application Workflow · 2.15.0 Career Dashboard Intelligence · 2.16.0 Personal Career Knowledge · danach Career XRepo Intelligence ohne Versionsnummer.
 - **Dashboard gekennzeichnet:** Alt-Text, Caption und Disclaimer nennen das gezeigte Dashboard ausdrücklich als illustrative Produktvorschau.
 - **`docs/ROADMAP.md` synchronisiert:** aktueller Release 2.12.5 statt des veralteten 2.12.0-Kandidaten, nächste Stufen gemäß Bild.
-- **Hinweis:** die frühere Annahme „2.13.0 = Application Workflow" stammt aus `MOCEF-APPLICATION-WORKFLOW-V1.md` und `MOCEF-DEPENDENCY-AND-ROADMAP-V1.md`; sie widerspricht dem neuen Bild und bleibt als offener Abstimmungspunkt bestehen.
+- **Dokumentationsabgleich:** Architektur-, API- und Benutzerdokumente wurden auf 2.14.0 Workflow, 2.15.0 Dashboard und 2.16.0 Personal Knowledge ausgerichtet; der frühere 2.13.0-Workflow-Hinweis ist damit geschlossen.

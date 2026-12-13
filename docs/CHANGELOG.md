@@ -1,8 +1,8 @@
-2026-12-12 — Version 2.12.6 (MOCEF Roadmap Clarity PATCH, PR #144) — RELEASE CANDIDATE
+2026-12-12 — Unreleased (MOCEF Roadmap Clarity, PR #144) — PATCH CANDIDATE
 
 - fix: the MOCEF help roadmap separates the released state (2.12.5) from non-binding planned stages (2.13.0–2.16.0) in German and English.
 - fix: an explicit disclaimer states that version numbers and stages are planning, not a commitment.
-- Version 2.12.6 prepared as PATCH candidate; the version stays 2.12.5; Main-Merge, Deployment and Tag remain separate approval gates.
+- Version remains 2.12.5; no version assignment, tag, deployment or main merge.
 
 2026-12-12 — Unreleased (SEO Foundation Consolidation, PR #145) — PATCH CANDIDATE
 

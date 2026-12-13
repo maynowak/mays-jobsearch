@@ -11865,5 +11865,5 @@ Ergebnis:
 - **Infografik:** neue Vorlage übernommen (1672×941, WebP 297 KB), gleiche Maße wie das Vorgängerbild.
 - **Roadmap:** Versionsplan an das Bild angeglichen (2.13.0 SEO-Pilot, 2.14.0 Workflow, 2.15.0 Dashboard, 2.16.0 Personal Knowledge, danach XRepo ohne Nummer); Dashboard als illustrative Produktvorschau gekennzeichnet.
 - **Dokumentation:** `docs/ROADMAP.md` auf Release 2.12.5 und die neuen Stufen aktualisiert.
-- **Offen:** Widerspruch zu `MOCEF-APPLICATION-WORKFLOW-V1.md` (dort 2.13.0 = Workflow) — Owner-Entscheidung nötig.
+- **Behoben:** Architektur-, API- und Benutzerdokumente auf 2.14.0 Workflow, 2.15.0 Dashboard und 2.16.0 Personal Knowledge ausgerichtet; der frühere 2.13.0-Workflow-Hinweis ist geschlossen.
 - Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
