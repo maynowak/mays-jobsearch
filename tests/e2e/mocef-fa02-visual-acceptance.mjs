@@ -62,8 +62,9 @@ try {
       await page.locator('button[aria-controls="mocef-workflow-panel"]').click();
       // 6. Panel abwarten
       await page.locator('#mocef-workflow-panel').waitFor({ state: 'visible', timeout: 20000 });
-      await page.getByRole('button', { name: /Workflow starten|Start workflow/i }).click({ timeout: 5000 }).catch(() => undefined);
-      await page.waitForTimeout(400);
+      // Warten, bis die Engine steht und der Startknopf gerendert ist.
+      await page.getByRole('button', { name: /Workflow starten|Start workflow/i }).waitFor({ state: 'visible', timeout: 15000 });
+      await page.waitForTimeout(200);
 
       const facts = await page.evaluate(() => {
         const panel = document.querySelector('#mocef-workflow-panel');
@@ -91,12 +92,78 @@ try {
   }
 } finally {
   if (browser) await browser.close();
-  server.kill('SIGTERM');
 }
+
+// --- Funktionaler Durchlauf beider Modi (DE und EN, 1440 px) ---
+const functional = [];
+const functionalBrowser = await chromium.launch();
+try {
+  for (const lang of ['de', 'en']) {
+    for (const mode of ['stepwise', 'sequential']) {
+      const ctx = await functionalBrowser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+      const page = await ctx.newPage();
+      await page.goto(`${BASE}/tests/e2e/mocef-workspace-harness.html?lang=${lang}`, { waitUntil: 'load' });
+      await page.locator('button[aria-controls="mocef-workspace-panel"]').click();
+      await page.locator('#mocef-tab-import').click();
+      const sample = await page.evaluate(() => window.__mocefSample || '');
+      await page.locator('#mocef-panel-import textarea').fill(sample);
+      await page.getByRole('button', { name: /Prüfen und Vorschau|Validate and preview/i }).click();
+      await page.locator('.mocef-preview').waitFor({ state: 'visible', timeout: 20000 });
+      await page.locator('button[aria-controls="mocef-workflow-panel"]').click();
+      await page.locator('#mocef-workflow-panel').waitFor({ state: 'visible', timeout: 20000 });
+
+      const radios = page.locator('#mocef-workflow-panel input[type=radio]');
+      if (mode === 'sequential') await radios.nth(1).check();
+      else await radios.nth(0).check();
+
+      if (mode === 'sequential') {
+        const confirmAll = page.locator('#mocef-workflow-panel input[type=checkbox]').first();
+        if (await confirmAll.count()) await confirmAll.check();
+      }
+
+      await page.getByRole('button', { name: /Workflow starten|Start workflow/i }).click();
+      await page.waitForTimeout(300);
+
+      if (mode === 'stepwise') {
+        for (let i = 0; i < 2; i += 1) {
+          await page.getByRole('button', { name: /Bestehendes Formular öffnen|Open existing form/i }).click();
+          const field = page.getByLabel(/Stellenbeschreibung|Job description/i);
+          await field.fill(`Durchlauf ${i + 1}: vollständige Beschreibung für den Abnahmetest.`);
+          const draftBtn = page.getByRole('button', { name: /Entwurf|Draft/i }).first();
+          if (await draftBtn.count()) await draftBtn.click();
+          else {
+            const labels = await page.evaluate(() => [...document.querySelectorAll('.mocef-workflow__form button')].map((b) => b.textContent.trim()));
+            failures.push(`${lang}/${mode}: no draft button, found ${JSON.stringify(labels)}`);
+            break;
+          }
+          await page.waitForTimeout(400);
+        }
+      } else {
+        await page.getByRole('button', { name: /Sequenziell ausführen|Run sequentially/i }).click();
+        await page.waitForTimeout(800);
+      }
+
+      const counter = await page.evaluate(() => {
+        const text = document.querySelector('#mocef-workflow-panel')?.innerText ?? '';
+        return (text.match(/(\d+)\s*\/\s*(\d+)/) ?? []).slice(0, 3).join('/');
+      });
+      const done = /2\s*\/\s*2/.test(counter) || counter.includes('2/2');
+      functional.push(`${lang}/${mode}: ${counter || 'kein Zähler'}${done ? ' OK' : ' UNVOLLSTÄNDIG'}`);
+      if (!done) failures.push(`${lang}/${mode}: workflow did not complete (${counter})`);
+      await page.screenshot({ path: path.join(OUT, `functional-${lang}-${mode}.png`) });
+      await ctx.close();
+    }
+  }
+} finally {
+  await functionalBrowser.close();
+}
+
+server.kill('SIGTERM');
 
 if (failures.length) {
   console.error('VISUAL ACCEPTANCE: FAIL');
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log('VISUAL ACCEPTANCE: PASS — 6 Kombinationen (DE/EN x 1440/768/390)');
+console.log('VISUAL ACCEPTANCE: PASS — 6 Layout-Kombinationen (DE/EN x 1440/768/390)');
+for (const f of functional) console.log(`  funktional ${f}`);

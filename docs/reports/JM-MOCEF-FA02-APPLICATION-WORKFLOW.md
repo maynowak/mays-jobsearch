@@ -125,3 +125,16 @@ Ablauf exakt nach Vorgabe: Workspace öffnen → `#mocef-tab-import` → `#mocef
 `tests/e2e/mocef-fa02-visual-acceptance.mjs` ist ein **Gate mit Assertions** (Exit 1 bei Page-Error, Overflow, fehlenden Vorschau-Einträgen oder leerem Panel). Ergebnis: **VISUAL ACCEPTANCE: PASS**.
 
 Evidenz: `docs/evidence/JM-MOCEF-FA02/{de,en}-{1440,768,390}.png`
+
+## 12. Funktionaler Browser-Durchlauf beider Modi
+
+`tests/e2e/mocef-fa02-visual-acceptance.mjs` führt jetzt zusätzlich einen echten Workflow-Durchlauf im Workspace aus — Session-Modus, synthetisches Dokument mit zwei Anwendungen:
+
+| Sprache | Modus | Ergebnis |
+|---|---|---|
+| DE | `REVIEW_STEP_BY_STEP` | **2/2** abgeschlossen |
+| DE | `CONFIRMED_SEQUENTIAL` | **2/2** abgeschlossen |
+| EN | `REVIEW_STEP_BY_STEP` | **2/2** abgeschlossen |
+| EN | `CONFIRMED_SEQUENTIAL` | **2/2** abgeschlossen |
+
+Im schrittweisen Modus wird je Anwendung das bestehende Formular geöffnet, eine Beschreibung eingegeben und der Entwurf gespeichert; im bestätigten Modus läuft die Sequenz nach Bestätigung durch. Evidenz: `docs/evidence/JM-MOCEF-FA02/functional-{de,en}-{stepwise,sequential}.png`.
