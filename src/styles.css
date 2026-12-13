@@ -19541,8 +19541,6 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .mocef-help-dialog__note-disclaimer { margin: 8px 0 0; font-style: italic; }
 
 /* JM-MOCEF-INTEGRATION-SYNC-01: career dashboard styles preserved from the MOCEF base. */
-}
-
 .career-dashboard { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .career-dashboard__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
 .career-dashboard__head h3 { margin: 0 0 4px; }
