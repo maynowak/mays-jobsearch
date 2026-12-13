@@ -521,6 +521,38 @@
       "tag": "v2.12.5",
       "githubRelease": "v2.12.5",
       "releaseCommit": "c5123c8747242d11c3579561e0f299ccc044e676"
+    },
+    {
+      "releaseId": "rel-2026-12-13-2-13-0",
+      "title": "SEO Marketing Orchestra C",
+      "date": "2026-12-13",
+      "baseVersion": "2.12.5",
+      "version": "2.13.0",
+      "impact": "MINOR",
+      "sourceCommit": "adbc6301ad6bacb46be0b3f67050725fdefca7b8",
+      "prs": [
+        {
+          "pr": 145,
+          "impact": "PATCH"
+        },
+        {
+          "pr": 144,
+          "impact": "PATCH"
+        },
+        {
+          "pr": 142,
+          "impact": "MINOR"
+        }
+      ],
+      "status": "released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-STATUS: released (Tag v2.13.0, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report"
+      },
+      "releaseApproval": "approved",
+      "tag": "v2.13.0",
+      "githubRelease": "v2.13.0",
+      "releaseCommit": "9c82c7c7fa9abc3a8215703920cfed322c90c219"
     }
   ]
 }

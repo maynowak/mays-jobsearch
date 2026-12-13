@@ -1,10 +1,13 @@
-2026-12-12 — Unreleased (SEO Foundation Consolidation, PR #145) — PATCH CANDIDATE
+2026-12-13 — Version 2.13.0 (SEO Marketing Orchestra C, PR #142; SEO Foundation #145, MOCEF Roadmap #144) — RELEASE CANDIDATE
 
-- fix: prerender visible landing main content and an H1 in the initial HTML; the German H1 is text-equal to the React DOM, while `en-US` intentionally switches to English after mount.
-- feat: the build-artifact SEO gate derives every public route from the built sitemap, covering 19 routes automatically after PR #142 without adopting its source files prematurely.
-- feat: permanent PR/Main/Release/Production wiring: release-classification builds before verification, a new main-push `seo-gates` workflow runs the gate, `release:verify` has a sixth fail-closed SEO step, and production validation checks H1/UTF-8/OpenGraph with injectable 19-route contracts.
-- Chore: `node_modules` remains untracked; no version change, no tag, no deployment, no IndexNow.
-- Version 2.12.5 unchanged; target version 2.12.6 is a candidate only.
+- feat: sechs eigenständige Berufsfeldseiten für Softwareentwicklung, Cloud Engineering, IT-Administration, DevOps, IT-Security und IT im öffentlichen Dienst.
+- feat: vier eigenständige Regionsseiten für Frankfurt am Main, Darmstadt, Rhein-Main und Mainz; keine Rolle-Region-Massengenerierung und keine erfundenen Stellen, Gehälter oder Arbeitsmarktzahlen.
+- feat: Sitemap, IndexNow-Routenliste und kanonische Metadaten auf 19 öffentliche URLs erweitert; keine Live-Übermittlung.
+- feat: Marketing-Roadmap mit dem Owner-Plan 2.13 SEO-Pilot / 2.14 Workflow / 2.15 Dashboard / 2.16 Personal Knowledge konsolidiert; zukünftige Versionen bleiben unverbindlich (Issue #146).
+- fix (PR #144): MOCEF-Hilfe trennt veröffentlichten Stand von unverbindlicher Planung; Architektur-, API- und Benutzerdokumente sind angeglichen.
+- fix (PR #145): Startseite liefert sichtbaren statischen H1 und Hauptinhalt; Build-Artefakt-, PR-, Main-, Release- und Production-SEO-Gates sind dauerhaft verdrahtet.
+- Version 2.13.0 prepared as MINOR release candidate; Main-Merge, automatic production deployment and tag remain separate approval gates.
+- Release PR #147: version, lockfile, changelog, prepared ledger and release report only; no additional product change.
 
 2026-12-12 — Version 2.12.5 (Full Job Descriptions PATCH, PR #141) — RELEASE CANDIDATE
 

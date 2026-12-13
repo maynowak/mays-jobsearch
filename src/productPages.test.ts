@@ -228,6 +228,16 @@ describe("B04 public product pages", () => {
       "/datenschutz",
       "/impressum",
       "/datenschutzprinzipien",
+      "/berufsfelder/softwareentwicklung",
+      "/berufsfelder/cloud-engineering",
+      "/berufsfelder/it-administration",
+      "/berufsfelder/devops",
+      "/berufsfelder/it-security",
+      "/berufsfelder/it-oeffentlicher-dienst",
+      "/regionen/frankfurt-am-main",
+      "/regionen/darmstadt",
+      "/regionen/rhein-main",
+      "/regionen/mainz",
     ]);
     for (const route of routes) {
       const html = readFileSync(resolve(root, "public", route.slice(1), "index.html"), "utf8");

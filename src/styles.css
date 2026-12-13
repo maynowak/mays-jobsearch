@@ -19533,6 +19533,16 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   overflow-wrap: anywhere;
 }
 
+/* JM-MOCEF-ROADMAP-UPDATE-01: release state and non-binding plan are separated. */
+.mocef-help-dialog__note-intro { margin: 0 0 6px; font-weight: 700; }
+.mocef-help-dialog__note-label { margin: 10px 0 2px; font-weight: 800; }
+.mocef-help-dialog__roadmap { margin: 0 0 2px; padding-left: 1.1rem; }
+.mocef-help-dialog__roadmap li { margin: 0 0 2px; }
+.mocef-help-dialog__note-disclaimer { margin: 8px 0 0; font-style: italic; }
+
+/* JM-MOCEF-INTEGRATION-SYNC-01: career dashboard styles preserved from the MOCEF base. */
+}
+
 .career-dashboard { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .career-dashboard__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
 .career-dashboard__head h3 { margin: 0 0 4px; }

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1995,
-    "topLevelReports": 724,
+    "reportFilesTotal": 2004,
+    "topLevelReports": 727,
     "nestedReports": 3,
-    "assets": 1268,
+    "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340197027
+    "bytes": 340227787
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 661,
+      "entries": 664,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 713,
+      "reportRefs": 716,
       "prs": [
         1,
         2,
@@ -1134,12 +1134,14 @@
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md",
+      "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
       "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
@@ -1240,9 +1242,9 @@
     ]
   },
   "linkCheck": {
-    "files": 863,
-    "links": 462,
-    "localLinks": 325,
+    "files": 866,
+    "links": 469,
+    "localLinks": 332,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -8394,6 +8396,29 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
+      "bytes": 5370,
+      "contentHash": "58ed1dfe92de9a71",
+      "title": "JM-MOCEF-ROADMAP-UPDATE-01 — Roadmap unter der MOCEF-Infografik",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTIERT — visuelle Abnahme belegt",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-MOCEF-ROADMAP-UPDATE-01",
+        "2026-12-13 · JM-MOCEF-ROADMAP-UPDATE-01 / FA00"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
       "path": "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
       "bytes": 5529,
       "contentHash": "96d9b9f06302861e",
@@ -10995,6 +11020,29 @@
         "2026-12-09 · JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01"
       ],
       "assetRefCount": 7,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
+      "bytes": 10935,
+      "contentHash": "79045e30d2eca42c",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-C — Role and Regional SEO Pilot",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `INTEGRATED ACCEPTANCE PASS — INDEPENDENT REVIEW PASS — 2.13.0 CANDIDATE READY FOR OWNER APPROVAL`",
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        142
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-SEO-MARKETING-ORCHESTRA-C",
+        "2026-12-13 · JM-SEO-MARKETING-ORCHESTRA-C"
+      ],
+      "assetRefCount": 6,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -14728,6 +14776,29 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-12 · rel-2026-12-12-2-12-5"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md",
+      "bytes": 2435,
+      "contentHash": "7a106260c10f1987",
+      "title": "REL-2026-12-13-2-13-0 — SEO Marketing Orchestra C (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASED — PRODUCTION VERIFIED`",
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        142,
+        147
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · rel-2026-12-13-2-13-0"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
@@ -21692,6 +21763,36 @@
     {
       "path": "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/root-cause.txt",
       "bytes": 1054,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/browser-smoke.txt",
+      "bytes": 1510,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/full-suite.txt",
+      "bytes": 2298,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/integration-acceptance.txt",
+      "bytes": 5532,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/page-matrix.txt",
+      "bytes": 1335,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/release-prep.txt",
+      "bytes": 1040,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/test-evidence.txt",
+      "bytes": 305,
       "referenced": true
     },
     {

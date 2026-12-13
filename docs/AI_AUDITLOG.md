@@ -11772,6 +11772,14 @@ Ergebnis:
   präzisiert, Vorher/Nachher-Grenze und Self-Review-Status ergänzt
 - Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md
 
+2026-12-12 · JM-SEO-MARKETING-ORCHESTRA-C — ROLE & REGIONAL SEO PILOT
+- Sechs Berufsfeldseiten und vier Regionsseiten als eigenständige statische Pilotseiten;
+  keine Massenkombination Rolle × Region, keine erfundenen Stellen/Gehälter/Statistiken.
+- Sitemap 19 öffentliche URLs; eindeutige Metadaten, Self-Canonicals und interne Verlinkung.
+- Fokussiert 204/204, Vollsuite serial 2969 PASS/5 skipped, Build PASS, Browser-Smoke 30/30 (historischer Initiallauf; final integriert 130/130 und 2992/5 siehe 2026-12-13-Eintrag).
+- Keine Produkt-/Versions-/Deployment-/IndexNow-Änderung; Indexierung NOT_VERIFIED.
+- Log: docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
+
 2026-12-12 · JM-MARKETING-ANALYTICS-BASELINE-02 — BING LIVE RE-TEST
 - Historische F00-Baseline vom 09.12.2026 und Bericht 01 unverändert erhalten.
 - Bing-Webmaster-Owner-Screenshot 12.12.2026 13:07 CET: Live-Re-Test PASS,
@@ -11852,6 +11860,45 @@ Ergebnis:
 - **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md
+
+2026-12-12 · JM-MOCEF-ROADMAP-UPDATE-01 — ROADMAP UNTER DER INFOGRAFIK AKTUALISIERT
+- Typ: UI-Inhaltsaktualisierung; Branch `feature/jm-mocef-roadmap-update-01`; Version 2.12.5 unverändert.
+- **Befund:** die bisherige Roadmap-Zeile nannte 2.9.0 als Stand und 2.12.0 als Release Candidate; veröffentlicht ist inzwischen 2.12.5, Ist und Planung waren nicht getrennt.
+- **Änderung:** strukturierte Roadmap mit „Veröffentlicht" (2.9.0, 2.12.0–2.12.5) und „Geplant (unverbindlich)" (2.13.0–2.15.0) plus ausdrücklichem Planungsvorbehalt, DE und EN. Infografik unverändert.
+- **Abnahme:** i18n-Parität, Build OK, 841/842 Tests (bekannter CV-PDF-Flake), visuelle Prüfung DE/EN bei 1440/768/390 ohne Overflow.
+- Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
+
+2026-12-13 · JM-MOCEF-ROADMAP-UPDATE-01 / FA00 — NEUE INFOGRAFIK UND VERSIONSANGLEICHUNG
+- Typ: UI-/Dokumentationsabgleich; Branch `feature/jm-mocef-roadmap-update-01`; Version 2.12.5 unverändert.
+- **Infografik:** neue Vorlage übernommen (1672×941, WebP 297 KB), gleiche Maße wie das Vorgängerbild.
+- **Roadmap:** Versionsplan an das Bild angeglichen (2.13.0 SEO-Pilot, 2.14.0 Workflow, 2.15.0 Dashboard, 2.16.0 Personal Knowledge, danach XRepo ohne Nummer); Dashboard als illustrative Produktvorschau gekennzeichnet.
+- **Dokumentation:** `docs/ROADMAP.md` auf Release 2.12.5 und die neuen Stufen aktualisiert.
+- **Behoben:** Architektur-, API- und Benutzerdokumente auf 2.14.0 Workflow, 2.15.0 Dashboard und 2.16.0 Personal Knowledge ausgerichtet; der frühere 2.13.0-Workflow-Hinweis ist geschlossen.
+- Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
+
+2026-12-13 · JM-SEO-MARKETING-ORCHESTRA-C — INTEGRATION, MARKETING-ROADMAP UND RELEASE-PREP
+- Typ: Integrations-/Acceptance- und Release-Vorbereitungsphase; Branch `feature/jm-seo-marketing-orchestra-c`; Version 2.12.5 unverändert.
+- **Integration:** aktueller Main per merge-forward übernommen; SEO-Foundation und MOCEF-FA01-Roadmap erhalten; Audit-/Report-/Changelog-Konflikte semantisch gelöst.
+- **Marketing:** Issue #146 bearbeitet; Roadmap auf 2.13.0 SEO-Pilot, 2.14.0 Workflow, 2.15.0 Dashboard, 2.16.0 Personal Knowledge ausgerichtet, zukünftige Versionen unverbindlich; historische F00-/Analytics-Baseline unverändert.
+- **Changelog:** Unreleased-PATCH-Kandidaten #144/#145 in einem MINOR-Kandidaten für #142 konsolidiert; keine Duplikate, keine Versionszuweisung.
+- **Acceptance:** 19 Sitemap-Routen mit H1/UTF-8/Canonical/Robots geprüft, initial und gerendert; 16/16 Nicht-Legal-Routen mit OpenGraph; Browser-Smoke 30/30; fokussiert 130/130; Vollsuite 2992/5; `release:verify` 6/6; Audit PASS.
+- **Release-Prep:** #145 PATCH, #144 PATCH, #142 MINOR → aggregierter 2.13.0-MINOR-Dry-Run; kein `--write`.
+- **Grenzen:** kein Main-Merge, kein Release, kein Tag, kein Ledger-APPLY, kein Deployment, keine Suchmaschinen-Submission, keine Career-/JSON-LD-Implementierung, keine Encoding-Transformation.
+- Log: docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
+
+2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-KANDIDAT: 2.12.5 → 2.13.0 (MINOR; #145 PATCH, #144 PATCH, #142 MINOR) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `release/2.13.0`; Version 2.13.0.
+- **Artefakte:** `package.json` und beide Lockfile-Felder auf 2.13.0; ein Changelog-Eintrag mit #142/#145/#144; Ledger-Eintrag `rel-2026-12-13-2-13-0` Status `prepared`; Release-Report angelegt.
+- **Freigabe:** Owner-Freigabe approved; Merge, Production-Deployment, Tag und GitHub Release bleiben separate Ausführungsgates.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md
+
+2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-STATUS: released (Tag v2.13.0, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report
+- Typ: Ledger-Reconciliation; Dokumentations-PR; Impact NONE; keine Versionsänderung, kein neues Tag, keine erneute Veröffentlichung.
+- **Evidenz:** Merge nach main, beide Production-Deployments erfolgreich, Footer mit Version 2.13.0, Live-Sitemap mit 19 URLs, Production-Validierung inkl. zweitem Projekt PASS, Tag und GitHub Release vorhanden.
+- **Ledger:** von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md
 
 2026-12-13 · JM-CAREER-CONSOLIDATION-01 — INTEGRATIONSBASIS FÜR FA02–FA05
 - Typ: Branch-Konsolidierung; Branch `feature/jm-mocef-integration-01`; Version 2.12.5 unverändert.

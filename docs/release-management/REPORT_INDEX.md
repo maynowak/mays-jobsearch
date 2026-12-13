@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1995 |
-| Top-level reports (classified) | 724 |
+| Report files (docs/reports, recursive) | 2004 |
+| Top-level reports (classified) | 727 |
 | Nested reports | 3 |
-| Assets | 1268 |
+| Assets | 1274 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 340197027 |
+| Bytes | 340227787 |
 
 ## Classification by category
 
@@ -27,9 +27,9 @@
 | execution | 233 |
 | feature | 119 |
 | privacy-ris | 58 |
-| release | 67 |
+| release | 68 |
 | security | 10 |
-| unclassified | 33 |
+| unclassified | 35 |
 | ux | 143 |
 | verification | 13 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 724 |
-| auto | 80 | | pre-auditlog | 0 |
+| baseline | 611 | | auditlog-era | 727 |
+| auto | 81 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 33 | |  |  |
+| unclassified | 35 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 724 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 727 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 33
+- Unclassified reports (need reliable evidence): 35
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -103,12 +103,14 @@
   - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md
   - docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md
+  - docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md
   - docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md
   - docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md
   - docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md
+  - docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
   - docs/reports/JM-SEO-MARKETING-STRATEGY-01.md
   - docs/reports/JM-SEO-METADATA-QUALITY-01.md
   - docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md
