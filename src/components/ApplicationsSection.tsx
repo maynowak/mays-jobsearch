@@ -8,6 +8,8 @@ import type { ApplicationMigrationPortV1, ApplicationRepository } from "../lib/a
 import type { CvDocument, Job, ModelOption } from "../types";
 import type { PersistentCv } from "../lib/cvStorageApi";
 import type { CvBuilderProfileV1 } from "../lib/cvBuilder/profileTypes";
+import CareerDashboard from "./CareerDashboard";
+import { computeCareerDashboard } from "../lib/career/dashboard";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
 import { ApplicationRepositoryError } from "../lib/applications/repositoryTypes";
 import type {
@@ -156,6 +158,17 @@ export default function ApplicationsSection({
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
+  // FA03: the Career Intelligence dashboard is a pure function of the loaded
+  // applications. The timestamp is fixed per mount so the view is stable.
+  const [careerAsOf] = useState(() => new Date().toISOString());
+  const careerDashboard = useMemo(
+    () => computeCareerDashboard(applications, {
+      asOf: careerAsOf,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
+      population: "authorized-snapshot",
+    }),
+    [applications, careerAsOf],
+  );
   const [migrationOpen, setMigrationOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
@@ -1189,6 +1202,10 @@ export default function ApplicationsSection({
 
       {showData && (
         <div className="applications-cockpit">
+          <section className="applications-career" aria-labelledby="applications-career-title">
+            <h3 id="applications-career-title" className="visually-hidden">Career Intelligence</h3>
+            <CareerDashboard dashboard={careerDashboard} />
+          </section>
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
             <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
             <div className="applications-metrics__grid">
