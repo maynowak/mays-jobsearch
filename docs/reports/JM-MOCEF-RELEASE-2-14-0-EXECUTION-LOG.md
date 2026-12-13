@@ -80,3 +80,12 @@ Neue, eigenständige Testdatei `src/components/ApplicationsSection.identityConte
 | Logout | alle Karriere-Kontexte des Tabs entfernt |
 
 **Dabei zusätzlich behoben:** beim reinen Mount unter einer Identität blieben fremde Karriere-Keys im Tab liegen. `clearOtherCareerContextSessions(profileKey)` räumt sie beim Mount und bei jedem Identitätswechsel.
+
+## Session-API-Closure (führt R01/R02 fort)
+
+| Punkt | Ergebnis |
+|---|---|
+| Aufrufer der Session-API | Harnesses `career-knowledge-harness.tsx` und `mocef-combined-harness.tsx` auf die identitätsgebundene Signatur umgestellt; `authFlow`/`tabSession` rufen bewusst ohne Key und räumen damit alle Karriere-Kontexte des Tabs |
+| R02 mit echtem React-key-Remount | eigener Fall: unterschiedlicher `key` erzwingt Unmount + Fresh-Mount für B; A wird nicht wiederhergestellt |
+| `auth:unverified` | wird gemäß `authIdentity`-Vertrag **nicht persistiert**: kein Lesen, kein Schreiben, Mount räumt alle Karriere-Kontexte |
+| Browser-Gate | `mocef-combined-check.mjs` auf den identitätsgebundenen Key umgestellt, **PASS** |

@@ -70,6 +70,29 @@ describe("R02 — career context is bound to the identity", () => {
     expect(readCareerContextSession(IDENTITY_B)?.facts ?? []).toHaveLength(0);
   });
 
+  it("R02: a real React key remount does not restore identity A", () => {
+    writeCareerContextSession(IDENTITY_A, validContext() as never);
+    const repository = createSessionApplicationRepository({ initial: [] });
+    const mount = (profileKey: string, reactKey: string) => (
+      <LangProvider>
+        <ApplicationsSection
+          key={`REACT KEY REMOUNT-${reactKey}`}
+          repository={repository}
+          storageMode="session"
+          isAuthenticated
+          authProfileKey={profileKey}
+        />
+      </LangProvider>
+    );
+    const { rerender } = render(mount(IDENTITY_A, "a"));
+    expect(readCareerContextSession(IDENTITY_A)?.facts).toHaveLength(1);
+
+    // Different React key => unmount + fresh mount for identity B.
+    rerender(mount(IDENTITY_B, "b"));
+    expect(readCareerContextSession(IDENTITY_A)).toBeNull();
+    expect(readCareerContextSession(IDENTITY_B)?.facts ?? []).toHaveLength(0);
+  });
+
   it("does not restore identity A after a reload of identity B", () => {
     writeCareerContextSession(IDENTITY_A, validContext() as never);
     const { unmount } = render(renderSection(IDENTITY_B));

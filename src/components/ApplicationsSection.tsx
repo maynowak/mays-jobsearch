@@ -15,6 +15,7 @@ import { CareerContextExchange } from "./CareerContextExchange";
 import { buildCareerPlanning } from "../lib/career/planning";
 import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
 import { clearCareerContextSession, clearOtherCareerContextSessions, readCareerContextSession, writeCareerContextSession } from "../lib/career/contextSession";
+import { UNVERIFIED_AUTH_KEY } from "../lib/authIdentity";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
 import { ApplicationRepositoryError } from "../lib/applications/repositoryTypes";
 import type {
@@ -181,19 +182,23 @@ export default function ApplicationsSection({
   // context exchange. The context starts empty and only changes on explicit
   // user confirmation inside the exchange component.
   const careerProfileKey = authProfileKey ?? "anonymous";
+  // authIdentity contract: an unverified identity is never persisted.
+  const careerPersistable = careerProfileKey !== UNVERIFIED_AUTH_KEY;
   const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
-    readCareerContextSession(careerProfileKey) ??
+    (careerPersistable ? readCareerContextSession(careerProfileKey) : null) ??
     createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
   );
   const previousAuth = useRef(isAuthenticated);
   const previousProfileKey = useRef(careerProfileKey);
   useEffect(() => {
     // R01: a fresh mount must not leave another identity's context readable.
+    if (!careerPersistable) { clearCareerContextSession(); return; }
     clearOtherCareerContextSessions(careerProfileKey);
-  }, [careerProfileKey]);
+  }, [careerProfileKey, careerPersistable]);
   useEffect(() => {
+    if (!careerPersistable) return;
     writeCareerContextSession(careerProfileKey, careerContext);
-  }, [careerContext, careerProfileKey]);
+  }, [careerContext, careerProfileKey, careerPersistable]);
   useEffect(() => {
     const previous = previousProfileKey.current;
     if (previous === careerProfileKey && previousAuth.current === isAuthenticated) return;

@@ -42,9 +42,9 @@ function Harness() {
     () => buildCareerPlanning(applications, [], { asOf: '2026-12-13T12:00:00.000Z', timezone: 'Europe/Berlin' }),
     [],
   );
-  const [context, setContext] = useState<CareerContextV1>(() => readCareerContextSession() ?? baseContext());
-  useEffect(() => { writeCareerContextSession(context); }, [context]);
-  const reset = () => { clearCareerContextSession(); setContext(createCareerContext({ documentId: 'career-context-harness', language: lang as 'de' | 'en', asOf: '2026-12-13' })); };
+  const [context, setContext] = useState<CareerContextV1>(() => readCareerContextSession("harness") ?? baseContext());
+  useEffect(() => { writeCareerContextSession("harness", context); }, [context]);
+  const reset = () => { clearCareerContextSession("harness"); setContext(createCareerContext({ documentId: 'career-context-harness', language: lang as 'de' | 'en', asOf: '2026-12-13' })); };
   return (
     <>
       <CareerPlanningPanel planning={planning} />

@@ -9,7 +9,7 @@ import { chromium } from '@playwright/test';
 const ROOT = process.cwd();
 const PORT = 5170;
 const BASE = `http://127.0.0.1:${PORT}`;
-const KEY = 'mays.career-context.session.v1';
+const KEY = 'mays.career-context.session.v1:harness';
 const server = spawn(process.execPath, [path.join(ROOT, 'node_modules/vite/bin/vite.js'), '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' });
 const wait = async () => { for (let i = 0; i < 240; i += 1) { try { if ((await fetch(`${BASE}/tests/e2e/mocef-combined-harness.html`)).ok) return; } catch { /* */ } await new Promise((r) => setTimeout(r, 250)); } throw new Error('vite timeout'); };
 

@@ -46,7 +46,7 @@ const hook: { sample: string; applied: number; context: CareerContextV1 | null }
 function Harness() {
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
   const [context, setContext] = useState<CareerContextV1>(() => {
-    const restored = readCareerContextSession();
+    const restored = readCareerContextSession("harness");
     return restored ?? createCareerContext({ documentId: 'career-context-session', language: lang as 'de' | 'en', asOf: '2026-12-13' });
   });
 
@@ -56,7 +56,7 @@ function Harness() {
   }, []);
 
   // Mirror the cockpit: the context is written to the tab session and restored on reload.
-  useEffect(() => { writeCareerContextSession(context); hook.context = context; }, [context]);
+  useEffect(() => { writeCareerContextSession("harness", context); hook.context = context; }, [context]);
 
   const dashboard = computeCareerDashboard(applications, { asOf: AS_OF, timezone: TIMEZONE, population: 'authorized-snapshot' });
 
@@ -76,7 +76,7 @@ function Harness() {
       <section id="combined-context">
         <CareerContextExchange baseContext={context} onApply={setContext} />
       </section>
-      <button type="button" id="combined-reset-context" onClick={() => { clearCareerContextSession(); setContext(createCareerContext({ documentId: 'career-context-session', language: lang as 'de' | 'en', asOf: '2026-12-13' })); }}>
+      <button type="button" id="combined-reset-context" onClick={() => { clearCareerContextSession("harness"); setContext(createCareerContext({ documentId: 'career-context-session', language: lang as 'de' | 'en', asOf: '2026-12-13' })); }}>
         Reset
       </button>
     </>

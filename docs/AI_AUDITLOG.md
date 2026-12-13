@@ -11973,3 +11973,11 @@ Ergebnis:
 - **Zusatzbefund und Fix:** beim Mount unter einer Identität blieben fremde Karriere-Kontexte im Tab; `clearOtherCareerContextSessions` räumt sie bei Mount und Identitätswechsel.
 - **Verifikation:** Build OK, betroffene Suiten grün, `release:verify` 6/6, `audit:check` PASS.
 - Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — SESSION-API-CLOSURE (R01/R02 FOLGE)
+- Typ: Folgeänderung zur Identitätsbindung; Version 2.14.0 im Branch.
+- **Aufrufer:** beide Browser-Harnesses auf die identitätsgebundene Signatur umgestellt; Logout-/Multitab-Pfade räumen bewusst alle Karriere-Kontexte des Tabs.
+- **auth:unverified:** wird gemäß `authIdentity`-Vertrag nicht persistiert (kein Lesen, kein Schreiben, Mount räumt).
+- **R02:** zusätzlicher Fall mit echtem React-key-Remount; Identität A wird unter B nicht wiederhergestellt.
+- **Verifikation:** Build OK, 197 betroffene Tests, Browser-Gate PASS, `release:verify` 6/6, `audit:check` PASS.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
