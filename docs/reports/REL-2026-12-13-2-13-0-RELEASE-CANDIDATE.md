@@ -1,6 +1,6 @@
 # REL-2026-12-13-2-13-0 — SEO Marketing Orchestra C (MINOR)
 
-**Status:** `OWNER RELEASE APPROVED — VERIFICATION PENDING`
+**Status:** `RELEASED — PRODUCTION VERIFIED`
 **Version:** 2.13.0 · **Base:** 2.12.5 (`adbc6301`) · **Impact:** MINOR
 **PRs:** #142 MINOR, #145 PATCH, #144 PATCH · **Release PR:** #147 · **Source:** `adbc6301ad6bacb46be0b3f67050725fdefca7b8`
 **Branch:** `release/2.13.0` · **Datum:** 2026-12-13
@@ -47,3 +47,15 @@
 ## 5. Trust-Anchor
 
 Unverändert. Der Auditlog-Eintrag nennt keinen rohen Commit-Token.
+
+## Ausführung
+
+| Schritt | Ergebnis |
+|---|---|
+| Merge PR #147 | `9c82c7c7` |
+| Deployments | `mays-jobsearch` und `mays-job-matcher`: success |
+| Footer | `Version 2.13.0 · production · main · 9c82c7c` |
+| Live-Sitemap | 19 URLs |
+| Production-Validierung (inkl. zweitem Projekt) | PASS |
+| Tag | `v2.13.0`, GitHub `verified=true` |
+| GitHub Release | veröffentlicht |
