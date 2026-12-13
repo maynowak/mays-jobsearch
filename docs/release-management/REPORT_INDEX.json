@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2006,
-    "topLevelReports": 729,
+    "reportFilesTotal": 2007,
+    "topLevelReports": 730,
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340236430
+    "bytes": 340240488
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 666,
+      "entries": 667,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 718,
+      "reportRefs": 719,
       "prs": [
         1,
         2,
@@ -1136,6 +1136,7 @@
       "docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md",
       "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
       "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
+      "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -1244,7 +1245,7 @@
     ]
   },
   "linkCheck": {
-    "files": 868,
+    "files": 869,
     "links": 469,
     "localLinks": 332,
     "broken": [
@@ -8419,19 +8420,40 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
-      "bytes": 1286,
-      "contentHash": "55f9714cf380a2d6",
+      "bytes": 2423,
+      "contentHash": "6d439fb4f4e15ae3",
       "title": "JM-MOCEF-FA04 — Personal Career Knowledge",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** IMPLEMENTED — REVIEW PENDING",
+      "status": "** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW PENDING",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-13 · JM-MOCEF-FA04"
+        "2026-12-13 · JM-MOCEF-FA04",
+        "2026-12-13 · JM-MOCEF-FA04-FA05"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
+      "bytes": 2921,
+      "contentHash": "af4b91874b232718",
+      "title": "JM-MOCEF-FA05 — Product Acceptance",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** MODULAR PRODUCT ACCEPTANCE PASS — INDEPENDENT REVIEW PENDING",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-MOCEF-FA04-FA05"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

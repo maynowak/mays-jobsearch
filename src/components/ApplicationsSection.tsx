@@ -14,6 +14,7 @@ import CareerPlanningPanel from "./CareerPlanningPanel";
 import { CareerContextExchange } from "./CareerContextExchange";
 import { buildCareerPlanning } from "../lib/career/planning";
 import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
+import { clearCareerContextSession, readCareerContextSession, writeCareerContextSession } from "../lib/career/contextSession";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
 import { ApplicationRepositoryError } from "../lib/applications/repositoryTypes";
 import type {
@@ -177,8 +178,31 @@ export default function ApplicationsSection({
   // context exchange. The context starts empty and only changes on explicit
   // user confirmation inside the exchange component.
   const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
+    readCareerContextSession() ??
     createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
   );
+  const previousAuth = useRef(isAuthenticated);
+  useEffect(() => {
+    writeCareerContextSession(careerContext);
+  }, [careerContext]);
+  useEffect(() => {
+    if (previousAuth.current === isAuthenticated) return;
+    previousAuth.current = isAuthenticated;
+    clearCareerContextSession();
+    setCareerContext(createCareerContext({
+      documentId: "career-context-session",
+      language: lang === "de" ? "de" : "en",
+      asOf: careerAsOf.slice(0, 10),
+    }));
+  }, [isAuthenticated, lang, careerAsOf]);
+  const resetCareerContext = () => {
+    clearCareerContextSession();
+    setCareerContext(createCareerContext({
+      documentId: "career-context-session",
+      language: lang === "de" ? "de" : "en",
+      asOf: careerAsOf.slice(0, 10),
+    }));
+  };
   const careerPlanning = useMemo(
     () => buildCareerPlanning(applications, [], {
       asOf: careerAsOf,
@@ -1223,7 +1247,7 @@ export default function ApplicationsSection({
             <h3 id="applications-career-title" className="visually-hidden">Career Intelligence</h3>
             <CareerDashboard dashboard={careerDashboard} />
             <CareerPlanningPanel planning={careerPlanning} />
-            <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} />
+            <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} onReset={resetCareerContext} />
           </section>
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
             <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
