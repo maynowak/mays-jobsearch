@@ -17,3 +17,15 @@
 ## Grenzen
 
 Kein Merge, kein Deployment, kein Tag, keine Versionsfreigabe ohne Owner. Keine MOCEF-/SEO-Änderung.
+
+## Release Closure
+
+| Schritt | Ergebnis |
+|---|---|
+| Signierter Tag `v2.14.1` | erstellt, Signatur verifiziert (ED25519, `verified=true`), gepusht |
+| GitHub Release | veröffentlicht (v2.14.1, nicht Draft) |
+| Ledger `rel-2026-12-13-2-14-1` | `released`, `releaseApproval: approved` |
+| Production `mays-jobsearch` | 2.14.1 ausgeliefert |
+| Kanonische Domain (`mays-job-matcher`) | **RATE_LIMITED / PENDING** — 2.14.0 |
+
+**Owner-Entscheidung:** Software-Release und Deployment-Status werden getrennt behandelt. Die Teilauslieferung ist dokumentiert und bleibt offen; kein weiterer Deployment-Versuch in dieser Runde.
