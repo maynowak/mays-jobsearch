@@ -6,8 +6,7 @@ Diese Datei ist das **Log**. Der **Index** steht in `AI_AUDITINDEX.md`. Die Vorl
 liegt zusätzlich maschinenlesbar unter `docs/templates/` — beide tragen dieselben
 16 Pflichtpunkte in derselben Reihenfolge.
 
-===========================================
-## Vorlage
+====================================## Vorlage
 
 Die Vorlage ist **nicht** Teil dieses Logs. Sie liegt unter:
 
@@ -11997,11 +11996,39 @@ Ergebnis:
 - Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md
 
 2026-12-13 · JM-SEO-SECURITY-INDEXNOW-01 — CODEQL ALERT #129 REMEDIATED
-- Typ: Security-Diagnose und gezielte Remediation; Branch `feature/jm-seo-security-indexnow-01`; Version 2.14.0 unverändert.
+- Typ: Security-Diagnose und gezielte Remediation; Branch `feature/jm-seo-security-indexnow-01`; Version 2.14.1 main, Branch unverändert.
 - **Alert:** #129 `js/http-to-file-access` MEDIUM; Taint `fetch response.status` → `result.status` → `writeFileSync`.
 - **Remediation:** numerische Statusvalidierung 100–599, feste Statusklassen und sanitized Result-Schema; root-gebundener symlink-sicherer Result-Pfad (`O_NOFOLLOW`, 0600); Allowlist-Validierung aller expliziten, all-public und gemappten URLs; fail-closed bei unsicheren Changed-File-Pfaden.
-- **Tests:** neue Security-Suite 15/15, fokussiert 77/77, Build PASS, release:verify 6/6, Audit PASS.
+- **Tests:** neue Security-Suite 16/16, fokussiert 78/78, Build PASS, release:verify 6/6, Audit PASS.
 - **CodeQL:** PR #153 PASS, 0 offene PR-Alerts; Main-#129 bleibt bis zum Merge offen, keine Dismissal.
 - **Independent Review:** PASS durch Claude Haiku 5.5; exakt-kanonische URL-Prüfung nachgezogen.
 - **Grenzen:** keine Alert-Unterdrückung, keine Live-Submission, kein Merge/Deploy.
 - Log: docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md
+=======
+2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02 — VOLLSTÄNDIGE STELLENDETAILS
+- Typ: UI-Fehlerbehebung; Branch `feature/jm-ux-job-detail-completeness-02`; Version 2.14.0 unverändert.
+- **Befund:** der Detaildialog zeigte nur die Listen-Payload; Nachladen existierte ausschließlich im ATS-Pfad. Die 200-Zeichen-Kürzungen in zwei Providern betreffen nur Fehlerauszüge für Server-Logs.
+- **Änderung:** Ladeaktion im Dialog über den bestehenden `loadJobDescriptionForAts`; ein effektiver Job für Anzeige, ATS und Anschreiben; unvollständige Beschreibung bleibt gekennzeichnet, ohne erfundene Inhalte.
+- **Verifikation:** 3/3 neue Tests (Erfolg mit Anfang/Mitte/Ende, Quelle ohne Mehrdaten, Fehlerfall), Build OK.
+- Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02.md
+
+2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02 — KÜRZUNGSERKENNUNG UND PROVIDER-FÄHIGKEIT
+- Typ: Fortsetzung derselben Mission; Branch unverändert; Version 2.14.0.
+- **Adzuna-Regression:** Text endet mit „rund um die Uhr …"; die Suffizienzprüfung hielt ihn wegen Aufgaben-/Anforderungswörtern für vollständig. Neu: `looksTruncated` (Ellipse oder fehlendes Satzende) stuft als `limited` ein und setzt den Reason `truncated`.
+- **Provider:** nur `arbeitsagentur` hat einen Detail-Endpoint; `canLoadMoreDescription` verhindert eine wirkungslose Ladeaktion, stattdessen erscheint der Hinweis auf die Originalanzeige.
+- **ATS/Brief:** beide erhalten denselben effektiven Beschreibungstext; Übergabe `reloaded` getestet.
+- **Verifikation:** 5/5 Dialogtests, Build OK, Gates 6/6/PASS.
+- Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — RELEASE-KANDIDAT: 2.14.0 → 2.14.1 (PATCH; #152 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `feature/jm-ux-job-detail-completeness-02`; Version im Branch 2.14.1, Main unverändert.
+- **Artefakte:** Lockfile beide Felder 2.14.1, Changelog-Eintrag, Ledger `prepared`, Release-Report, Execution Log.
+- **Verifikation:** 31 Tests, Build OK, `release:verify` 6/6, `audit:check` PASS, responsive 1440/768/390 PASS.
+- **Independent Review:** Guard-blockiert, nicht als erledigt gemeldet.
+- Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — EXTERNES REVIEW (GPT-6.2): PASS
+- Typ: Review-Dokumentation; Branch `feature/jm-ux-job-detail-completeness-02`; Version im Branch 2.14.1.
+- **Externes Review GPT-6.2:** PASS mit Einschränkungen (Heuristik-basiert; responsive nur über das Gate). Nicht als OpenCode-Subagent-Lauf.
+- **Bestätigt:** Kürzungserkennung, Provider-Gate, Ladeaktion, ATS-/Brief-Übergabe.
+- Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
