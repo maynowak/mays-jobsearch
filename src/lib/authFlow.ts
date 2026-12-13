@@ -1,6 +1,7 @@
 import type { AuthContextProps } from "react-oidc-context";
 import { CLIENT_ID, POST_LOGOUT_REDIRECT_URI } from "./oidcConfig";
 import { markLoginIntent } from "./tabSession";
+import { clearCareerContextSession } from "./career/contextSession";
 
 // JOBMATCHER-OIDC-LOGIN-PARAMETER-FIX-01:
 // Login und Logout strikt trennen. Cognito /logout erwartet client_id +
@@ -32,6 +33,8 @@ export const signIn = async (auth: SigninRedirectOnly): Promise<void> => {
 /** Logout: ausschließlich client_id + logout_uri für Cognito. */
 export const signOut = async (auth: SignoutRedirectOnly): Promise<void> => {
   logoutInProgress = true;
+  // FA04 privacy: never restore another user's career context after a logout.
+  clearCareerContextSession();
   try {
     await auth.signoutRedirect({ extraQueryParams: { ...LOGOUT_QUERY_PARAMS } });
   } catch {

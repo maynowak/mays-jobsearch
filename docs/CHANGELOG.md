@@ -1,3 +1,17 @@
+2026-12-13 — Version 2.14.0 (MOCEF Career Intelligence, PR #150) — RELEASE CANDIDATE
+
+- feat: MOCEF Career Intelligence modules A–G — exchange engine, application import/export with remote-write lock, career dashboard, personal career context, session-only storage with reload restore, application workflow and the combined acceptance gate.
+- fix: imported evidence is capped at `self_reported`; a stale preview can no longer be applied twice; the career context is cleared on an auth change.
+- Version 2.14.0 prepared as MINOR candidate; Main-Merge, Deployment and Tag remain separate approval gates.
+
+2026-12-13 — Unreleased (MOCEF Career Intelligence FA02–FA05, PR #150) — MINOR CANDIDATE
+
+- feat: sequential application workflow closure with remote-write blocking, conflict/fingerprint protection, idempotency and DE/EN browser acceptance.
+- feat: Career Dashboard mounted from the authorized loaded snapshot; no invented metrics.
+- feat: Personal Career Knowledge with full DE/EN localization, controlled Markdown export/import/apply, session-only reload persistence and logout reset.
+- feat: FA05 module matrix A–E and modular product acceptance evidence; combined live E2E remains explicitly pending.
+- Version remains 2.13.0; target version 2.14.0 is a non-binding candidate. No tag, lease, deployment or main merge.
+
 2026-12-13 — Version 2.13.0 (SEO Marketing Orchestra C, PR #142; SEO Foundation #145, MOCEF Roadmap #144) — RELEASE CANDIDATE
 
 - feat: sechs eigenständige Berufsfeldseiten für Softwareentwicklung, Cloud Engineering, IT-Administration, DevOps, IT-Security und IT im öffentlichen Dienst.

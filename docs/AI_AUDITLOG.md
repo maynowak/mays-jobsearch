@@ -11899,3 +11899,92 @@ Ergebnis:
 - **Ledger:** von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md
+
+2026-12-13 · JM-CAREER-CONSOLIDATION-01 — INTEGRATIONSBASIS FÜR FA02–FA05
+- Typ: Branch-Konsolidierung; Branch `feature/jm-mocef-integration-01`; Version 2.12.5 unverändert.
+- **Bestand:** h0p (80 Commits) als reifster Kandidat; kein Integrationsbranch vorhanden, neu angelegt.
+- **Übernommen:** 19 Dateien aus h0p (Career-Module, drei Komponenten, synthetische Beispiele) plus 24 CSS-Zeilen; Konflikt in `styles.css` manuell aufgelöst.
+- **Nicht übernommen:** Application-Workflow-Branch — `previewMocefImport` und `NewApplicationForm` haben sich über 114 Commits strukturell geändert; Anpassung wäre FA02-Implementierung, nicht Integration.
+- **Verifikation:** Build OK, 128/128 Career-Tests, SEO-Gate PASS. Vier Gesamtsuiten-Fehler: zwei Umgebungsflakes (isoliert grün), einer durch den noch nicht erneuerten Index, einer vorbestehend auf main (`ManualSearchProfiles.authRace`, auf reinem main reproduziert).
+- Log: docs/reports/JM-CAREER-CONSOLIDATION-01.md
+
+2026-12-13 · JM-MOCEF-FA02 — APPLICATION WORKFLOW AN DEN AKTUELLEN VERTRAG ANGEPASST
+- Typ: Feature-Integration; Branch `feature/jm-mocef-fa02-application-workflow`; Version 2.12.5 unverändert.
+- **Vertrag:** `previewMocefImport` auf drei Argumente umgestellt; die Remote-Write-Sperre bleibt strukturell in `preview.ts` erhalten (kein Flag, kein Verlust). `NewApplicationForm` erhielt eine optionale `prefill`-Prop; das Panel liefert `onSaveDraft(job, reference)`.
+- **Fachkorrektur:** die Job-Identität stammt jetzt aus dem MOCEF-Dokument (`jobId: source.input.job.jobId`), das Formular darf nur Titel/Firma/Ort/URL beitragen.
+- **Integration:** Workflow-Panel im MOCEF-Workspace unter der Vorschau eingehängt (DE/EN, `aria-expanded`), bestehende Formulare und Repository-Schnittstelle.
+- **Verifikation:** Build OK, 51/51 Workflow-Tests, Gesamtsuite 2273/2275 (verbleibend: vorbestehender `ManualSearchProfiles.authRace`, auf reinem main reproduziert).
+- Log: docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md
+
+2026-12-13 · JM-MOCEF-FA03 — CAREER DASHBOARD IM COCKPIT
+- Typ: Produktintegration; Version 2.13.0 unverändert.
+- **Umsetzung:** `CareerDashboard` + `computeCareerDashboard` in `ApplicationsSection` eingebunden; Zeitstempel pro Mount fixiert, Zeitzone aus dem Browser, keine erfundenen Kennzahlen.
+- **Verifikation:** Build OK, 180 Tests, visuelle Abnahme DE/EN × 1440/768/390 mit 10 Kacheln ohne Overflow.
+- **Nachtrag:** der beim 2.13.0-Sync eingeführte CSS-Fehler wurde im Integrations-Reparatur-Commit behoben.
+- Log: docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md
+
+2026-12-13 · JM-MOCEF-FA04 — PERSONAL CAREER KNOWLEDGE
+- Typ: Produktintegration; Version 2.13.0 unverändert; Status IMPLEMENTED — REVIEW PENDING.
+- **Umsetzung:** `CareerPlanningPanel` mit `buildCareerPlanning` sowie `CareerContextExchange` mit leerem `createCareerContext`-Kontext; Übernahme nur nach ausdrücklicher Bestätigung im Exchange.
+- **Verifikation:** Build OK, 179 Tests, visuelle Abnahme DE/EN × 1440/768/390 ohne Overflow.
+- **Offen:** der Exchange verwendet kein `useLang` und enthält deutsche Literale — DE/EN ist nicht vollständig; Import-/Export-Roundtrip im Browser und Independent Review stehen aus.
+- Log: docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md
+
+2026-12-13 · JM-MOCEF-FA04-FA05 — PERSONAL CAREER KNOWLEDGE UND PRODUKTABNAHME
+- Typ: FA04-Abschluss und modulare FA05-Abnahme; Branch `feature/jm-mocef-integration-01`; Version 2.13.0 unverändert.
+- **FA04:** vollständige DE/EN-Lokalisierung, Export/Import/Apply, Session-only-Reload, Reset, Owner-Bestätigung und Provenienz-Anzeige; keine Remote-/RIS-Writes.
+- **FA05:** Modulmatrix A–G; kombinierter synthetischer Browserlauf DE/EN PASS; Trust-Normalisierung, Doppel-Apply-Schutz und Auth-Logout-/Session-Isolation geprüft; keine erfundenen Daten.
+- **Verifikation:** Build PASS, fokussiert 165/165, Vollsuite 3167/5, `release:verify` 6/6, Audit PASS; FA02- und FA04-Browser-Gates PASS.
+- **Independent Review:** PASS für den Draft-PR durch Claude Haiku 5.5; Finaler Review PASS; Residual: synthetischer Combined-Lauf statt Live-RIS, stille Token-Expiry ohne Remove-Event, Multi-User/Multi-Tab, Live-RIS/Cognito.
+- **Grenzen:** kein Main-Merge, kein Release, kein Deployment, keine neue RIS-API, kein Live-Schreibvorgang.
+- Log: docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md; docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — RELEASE-KANDIDAT: 2.13.0 → 2.14.0 (MINOR; #150 MINOR) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `feature/jm-mocef-integration-01`; Version im Branch 2.14.0, Main unverändert.
+- **Artefakte:** Lockfile beide Felder 2.14.0, Changelog-Eintrag, Ledger `prepared`, Release-Report, Execution Log nach 16-Punkte-Template.
+- **Befunde:** Clean-Build-Blocker behoben; Evidenz-Cap und Doppel-Apply geschlossen; fremde Harness-Dateien dokumentiert.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md, docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — RELEASE-CLOSURE: TESTZAHLEN UND HARNESS-ENTSCHEIDUNG
+- Typ: Release-Abschluss; Version 2.14.0 im Branch, Main 2.13.0 unverändert.
+- **Testzahlen bereinigt:** 3158 (Sammelabnahme) → 3166 (nach sechs Trust- und zwei Auth-/Exchange-Prüfungen) bei 5 skipped; ein bekannter Umgebungsflake, isoliert grün.
+- **Harness-Dateien:** als reine Testwerkzeuge eingestuft und behalten; keine fremde Änderung überschrieben oder gelöscht.
+- **Independent Review:** weiterhin blockiert (Guard-Konkurrenz), nicht als erledigt gemeldet.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — REVIEW-CLOSURE-VERSUCH (BLOCKED)
+- Typ: Review-Closure; Version 2.14.0 im Branch, Main unverändert.
+- **Versuch:** Independent Review der drei letzten Produktänderungen — durch `GUARD_CONCURRENCY: maxConcurrent 2` abgewiesen; genau ein Versuch, keine Schleife.
+- **Status:** Review bleibt offen; kein Review-Ergebnis erfunden. Abdeckung durch sechs Trust-Tests, Doppel-Apply-Test und Auth-Test.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — EXTERNES REVIEW: R01 BEHOBEN, R02 OFFEN
+- Typ: Review-Findings-Closure; Version 2.14.0 im Branch, Main unverändert.
+- **Externes Review:** GPT-6.2, geprüfter Stand vor dieser Runde; bestätigt: Trust-Cap, Provenienz, Doppel-Apply. Findings: R01 (HIGH) Identitätsbindung, R02 (MEDIUM) Auth-Test.
+- **R01 behoben:** Session-Key ist identitätsgebunden; Lesen/Schreiben/Löschen nehmen den Profil-Schlüssel; Logout räumt alle Karriere-Kontexte des Tabs; ein Identitätswechsel löscht den vorherigen Schlüssel vor dem Reset. Kein Kontext der Vorgängeridentität kann überleben.
+- **R02 offen:** der korrigierte Test wurde geschrieben, brach aber 46 Tests im selben File und wurde zurückgesetzt; der bestehende Auth-Test bleibt unverändert.
+- **Verifikation:** Build OK, 193 Tests, release:verify 6/6, audit:check PASS.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — R02 ABGESCHLOSSEN (IDENTITÄTSGEBUNDENER KONTEXT)
+- Typ: Review-Nacharbeit; Version 2.14.0 im Branch, Main unverändert.
+- **Neu:** eigenständige Testdatei `ApplicationsSection.identityContext.test.tsx` (3 Fälle: Identität A behält Fakten, Wechsel zu B stellt nichts wieder her, Reload unter B leer, Logout räumt alle Keys). Bestehendes Testfile unverändert.
+- **Zusatzbefund und Fix:** beim Mount unter einer Identität blieben fremde Karriere-Kontexte im Tab; `clearOtherCareerContextSessions` räumt sie bei Mount und Identitätswechsel.
+- **Verifikation:** Build OK, betroffene Suiten grün, `release:verify` 6/6, `audit:check` PASS.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — SESSION-API-CLOSURE (R01/R02 FOLGE)
+- Typ: Folgeänderung zur Identitätsbindung; Version 2.14.0 im Branch.
+- **Aufrufer:** beide Browser-Harnesses auf die identitätsgebundene Signatur umgestellt; Logout-/Multitab-Pfade räumen bewusst alle Karriere-Kontexte des Tabs.
+- **auth:unverified:** wird gemäß `authIdentity`-Vertrag nicht persistiert (kein Lesen, kein Schreiben, Mount räumt).
+- **R02:** zusätzlicher Fall mit echtem React-key-Remount; Identität A wird unter B nicht wiederhergestellt.
+- **Verifikation:** Build OK, 197 betroffene Tests, Browser-Gate PASS, `release:verify` 6/6, `audit:check` PASS.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — FINAL RESUME: PRODUCT-HARNESS UND GATES
+- Typ: letzter Closure-Restpunkt; Version 2.14.0 im Branch, Main unverändert.
+- **Harness:** `mocef-product-harness.tsx` nutzt die identitätsgebundene Session-API.
+- **Gates:** FA05-Browser-Gate PASS (DE/EN: Workflow 2/2, Dashboard 2, Planning, Context/Reload, Overflow 0), kombiniertes Gate PASS, `release:verify` 6/6, `audit:check` PASS.
+- **CI PR #150:** alle Checks pass, `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`, weiterhin Draft.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md

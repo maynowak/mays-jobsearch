@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2002,
-    "topLevelReports": 725,
+    "reportFilesTotal": 2009,
+    "topLevelReports": 732,
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340218950
+    "bytes": 340251908
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 662,
+      "entries": 667,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 714,
+      "reportRefs": 721,
       "prs": [
         1,
         2,
@@ -90,7 +90,8 @@
         131,
         132,
         133,
-        142
+        142,
+        150
       ]
     },
     "missingReports": [
@@ -1133,6 +1134,10 @@
       "docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md",
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
+      "docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md",
+      "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
+      "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
+      "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -1241,7 +1246,7 @@
     ]
   },
   "linkCheck": {
-    "files": 863,
+    "files": 871,
     "links": 469,
     "localLinks": 332,
     "broken": [
@@ -5985,6 +5990,26 @@
       ]
     },
     {
+      "path": "docs/reports/JM-CAREER-CONSOLIDATION-01.md",
+      "bytes": 4818,
+      "contentHash": "c29cc2cf024a4866",
+      "title": "JM-CAREER-CONSOLIDATION-01 — Integrationsbasis für FA02–FA05",
+      "category": "docs",
+      "classification": "auto",
+      "status": "** INTEGRIERT — Build grün, 128 Career-Tests grün",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-CAREER-CONSOLIDATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "bytes": 6706,
       "contentHash": "2f38cc9cba5fa8b5",
@@ -8353,6 +8378,113 @@
       "assetRefCount": 4,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md",
+      "bytes": 10563,
+      "contentHash": "45b7b8d5bb6b6bba",
+      "title": "JM-MOCEF-FA02 — Application Workflow an den aktuellen Vertrag angepasst",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTIERT — Build grün, 51 Workflow-Tests, Gesamtsuite 2273/2275",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-MOCEF-FA02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
+      "bytes": 864,
+      "contentHash": "55a32cd5effd09b8",
+      "title": "JM-MOCEF-FA03 — Career Dashboard",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTIERT — eingebunden, 180 Tests, visuelle Abnahme belegt",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-MOCEF-FA03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
+      "bytes": 2714,
+      "contentHash": "44b8a81bd05a337e",
+      "title": "JM-MOCEF-FA04 — Personal Career Knowledge",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** FINAL COMPLETION IMPLEMENTED — INDEPENDENT REVIEW PASS",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-MOCEF-FA04",
+        "2026-12-13 · JM-MOCEF-FA04-FA05"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
+      "bytes": 5857,
+      "contentHash": "12ec3e86a525668b",
+      "title": "JM-MOCEF-FA05 — Product Acceptance",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** SYNTHETIC COMBINED BROWSER PASS — INDEPENDENT REVIEW PASS",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-MOCEF-FA04-FA05"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md",
+      "bytes": 7245,
+      "contentHash": "148017e94058cc0a",
+      "title": "JM-MOCEF-RELEASE-2.14.0 — Execution Log",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        150
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · rel-2026-12-13-2-14-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
@@ -14761,6 +14893,26 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md",
+      "bytes": 897,
+      "contentHash": "e268a7d805d792db",
+      "title": "REL-2026-12-13-2-14-0 — MOCEF Career Intelligence (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PREPARED — OWNER APPROVAL PENDING`",
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · rel-2026-12-13-2-14-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {

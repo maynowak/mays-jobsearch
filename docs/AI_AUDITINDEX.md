@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 761 |
-| Einträge mit Report-Verweis | 713 |
-| Verknüpfte Reports | 725 |
+| Log-Einträge | 773 |
+| Einträge mit Report-Verweis | 725 |
+| Verknüpfte Reports | 732 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 441 |
+| Einträge ohne Statusangabe | 453 |
 
 ## Verknüpfte Reports
 
@@ -844,4 +844,18 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-13 | JM-SEO-MARKETING-ORCHESTRA-C | NOT_STATED | docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md |
 | 2026-12-13 | rel-2026-12-13-2-13-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md |
 | 2026-12-13 | rel-2026-12-13-2-13-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md |
+| 2026-12-13 | JM-CAREER-CONSOLIDATION-01 | NOT_STATED | docs/reports/JM-CAREER-CONSOLIDATION-01.md |
+| 2026-12-13 | JM-MOCEF-FA02 | NOT_STATED | docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md |
+| 2026-12-13 | JM-MOCEF-FA03 | NOT_STATED | docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md |
+| 2026-12-13 | JM-MOCEF-FA04 | NOT_STATED | docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md |
+| 2026-12-13 | JM-MOCEF-FA04-FA05 | NOT_STATED | docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md |
+| 2026-12-13 | JM-MOCEF-FA04-FA05 | NOT_STATED | docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
 

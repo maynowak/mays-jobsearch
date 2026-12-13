@@ -553,6 +553,27 @@
       "tag": "v2.13.0",
       "githubRelease": "v2.13.0",
       "releaseCommit": "9c82c7c7fa9abc3a8215703920cfed322c90c219"
+    },
+    {
+      "releaseId": "rel-2026-12-13-2-14-0",
+      "title": "MOCEF Career Intelligence",
+      "date": "2026-12-13",
+      "baseVersion": "2.13.0",
+      "version": "2.14.0",
+      "impact": "MINOR",
+      "sourceCommit": "8707f680f194531f3ee062a1252c6ea926efc5af",
+      "prs": [
+        {
+          "pr": 150,
+          "impact": "MINOR"
+        }
+      ],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-13 · rel-2026-12-13-2-14-0 — RELEASE-KANDIDAT: 2.13.0 → 2.14.0 (MINOR; #150 MINOR) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen"
+      },
+      "releaseApproval": "pending"
     }
   ]
 }

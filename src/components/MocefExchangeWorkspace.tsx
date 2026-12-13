@@ -20,6 +20,7 @@ import {
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
 import { serializeApplicationDocument, nowIso } from "../lib/mocef/serializer";
 import MocefHelpDialog from "./MocefHelpDialog";
+import MocefWorkflowPanel from "./MocefWorkflowPanel";
 
 interface Props {
   repository: ApplicationRepository;
@@ -97,11 +98,13 @@ function Diff({ item }: { item: MocefPreviewItem }) {
 export default function MocefExchangeWorkspace({ repository, applications, storageMode, onChanged }: Props) {
   const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
+  const [workflowDirty, setWorkflowDirty] = useState(false);
   const [tab, setTab] = useState<"export" | "import">("export");
   const [selection, setSelection] = useState<MocefExportSelection>({});
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [importText, setImportText] = useState("");
   const [preview, setPreview] = useState<MocefPreview | null>(null);
+  const [workflowOpen, setWorkflowOpen] = useState(false);
   const [importError, setImportError] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -123,7 +126,17 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     if (previewRunsRef.current === 0) setPreviewBusy(false);
   };
 
-  const invalidatePreview = () => {
+  const confirmDiscardWorkflow = () => {
+    if (!workflowDirty) return true;
+    if (typeof window === "undefined" || typeof window.confirm !== "function") return false;
+    return window.confirm(t("mocef.workflow.discardPrompt"));
+  };
+
+  const invalidatePreview = (confirmDirty = true) => {
+    // Unsaved workflow form input must not be dropped silently for user actions.
+    // Repository/data refreshes invalidate the preview without a blocking prompt;
+    // the apply path still checks the fingerprint and fails stale.
+    if (confirmDirty && !confirmDiscardWorkflow()) return;
     previewEpochRef.current += 1;
     setPreview(null);
     setConfirmed(false);
@@ -133,8 +146,12 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   useEffect(() => {
     // A repository, storage-mode or session/applications change invalidates any
     // preview and confirmation that belongs to the previous state.
-    invalidatePreview();
-  }, [repository, storageMode, applications]);
+    // While the workflow panel is open, its own repository writes update the
+    // application list. Do not invalidate the preview or unmount the panel;
+    // every write is still guarded by the preview fingerprint.
+    if (workflowOpen) return;
+    invalidatePreview(false);
+  }, [repository, storageMode, applications, workflowOpen]);
 
   useEffect(() => {
     importTextRef.current = importText;
@@ -280,7 +297,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
         </div>
         <div className="mocef-workspace__bar-actions">
           <button ref={helpButtonRef} type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
-          <button type="button" className="btn-ghost" aria-expanded={open} aria-controls="mocef-workspace-panel" onClick={() => setOpen((value) => !value)}>
+          <button type="button" className="btn-ghost" aria-expanded={open} aria-controls="mocef-workspace-panel" onClick={() => { if (!confirmDiscardWorkflow()) return; setOpen((value) => !value); }}>
             {open ? t("mocef.close") : t("mocef.open")}
           </button>
         </div>
@@ -386,7 +403,21 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                     {t("mocef.import.confirm")}
                   </label>
                   <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
+                  {storageMode === "session" && (
+                    <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen} aria-controls="mocef-workflow-panel">
+                      {t("mocef.workflow.open")}
+                    </button>
+                  )}
                 </div>
+              )}
+              {preview && workflowOpen && (
+                <MocefWorkflowPanel
+                  preview={preview}
+                  repository={repository}
+                  storageMode={storageMode}
+                  onChanged={onChanged}
+                  onDirtyChange={setWorkflowDirty}
+                />
               )}
             </div>
           )}

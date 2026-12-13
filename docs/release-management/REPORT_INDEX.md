@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2002 |
-| Top-level reports (classified) | 725 |
+| Report files (docs/reports, recursive) | 2009 |
+| Top-level reports (classified) | 732 |
 | Nested reports | 3 |
 | Assets | 1274 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 340218950 |
+| Bytes | 340251908 |
 
 ## Classification by category
 
@@ -23,13 +23,13 @@
 | bugfix | 8 |
 | design | 8 |
 | diagnosis | 12 |
-| docs | 19 |
+| docs | 20 |
 | execution | 233 |
 | feature | 119 |
 | privacy-ris | 58 |
-| release | 68 |
+| release | 70 |
 | security | 10 |
-| unclassified | 34 |
+| unclassified | 38 |
 | ux | 143 |
 | verification | 13 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 725 |
-| auto | 80 | | pre-auditlog | 0 |
+| baseline | 611 | | auditlog-era | 732 |
+| auto | 83 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 34 | |  |  |
+| unclassified | 38 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 725 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 732 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 34
+- Unclassified reports (need reliable evidence): 38
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -102,6 +102,10 @@
   - docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md
   - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md
+  - docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md
+  - docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md
+  - docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md
+  - docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md
   - docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md

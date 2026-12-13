@@ -8,6 +8,14 @@ import type { ApplicationMigrationPortV1, ApplicationRepository } from "../lib/a
 import type { CvDocument, Job, ModelOption } from "../types";
 import type { PersistentCv } from "../lib/cvStorageApi";
 import type { CvBuilderProfileV1 } from "../lib/cvBuilder/profileTypes";
+import CareerDashboard from "./CareerDashboard";
+import { computeCareerDashboard } from "../lib/career/dashboard";
+import CareerPlanningPanel from "./CareerPlanningPanel";
+import { CareerContextExchange } from "./CareerContextExchange";
+import { buildCareerPlanning } from "../lib/career/planning";
+import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
+import { clearCareerContextSession, clearOtherCareerContextSessions, readCareerContextSession, writeCareerContextSession } from "../lib/career/contextSession";
+import { UNVERIFIED_AUTH_KEY } from "../lib/authIdentity";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
 import { ApplicationRepositoryError } from "../lib/applications/repositoryTypes";
 import type {
@@ -46,6 +54,8 @@ interface Props {
   recommendedModel?: string | null;
   onOpenLetter?: (job: Job) => void;
   isAuthenticated?: boolean;
+  /** R01: binds the career-context session to the actual identity. */
+  authProfileKey?: string;
   refreshToken?: number;
   cvDocuments?: CvDocument[];
   cvBuilderProfiles?: CvBuilderProfileV1[];
@@ -152,10 +162,72 @@ export default function ApplicationsSection({
   persistentCvs = [],
   onOpenCvProfile,
   navigationTarget = null,
+  authProfileKey,
 }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
+  // FA03: the Career Intelligence dashboard is a pure function of the loaded
+  // applications. The timestamp is fixed per mount so the view is stable.
+  const [careerAsOf] = useState(() => new Date().toISOString());
+  const careerDashboard = useMemo(
+    () => computeCareerDashboard(applications, {
+      asOf: careerAsOf,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
+      population: "authorized-snapshot",
+    }),
+    [applications, careerAsOf],
+  );
+  // FA04: personal career knowledge — planning and the controlled MOCEF
+  // context exchange. The context starts empty and only changes on explicit
+  // user confirmation inside the exchange component.
+  const careerProfileKey = authProfileKey ?? "anonymous";
+  // authIdentity contract: an unverified identity is never persisted.
+  const careerPersistable = careerProfileKey !== UNVERIFIED_AUTH_KEY;
+  const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
+    (careerPersistable ? readCareerContextSession(careerProfileKey) : null) ??
+    createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
+  );
+  const previousAuth = useRef(isAuthenticated);
+  const previousProfileKey = useRef(careerProfileKey);
+  useEffect(() => {
+    // R01: a fresh mount must not leave another identity's context readable.
+    if (!careerPersistable) { clearCareerContextSession(); return; }
+    clearOtherCareerContextSessions(careerProfileKey);
+  }, [careerProfileKey, careerPersistable]);
+  useEffect(() => {
+    if (!careerPersistable) return;
+    writeCareerContextSession(careerProfileKey, careerContext);
+  }, [careerContext, careerProfileKey, careerPersistable]);
+  useEffect(() => {
+    const previous = previousProfileKey.current;
+    if (previous === careerProfileKey && previousAuth.current === isAuthenticated) return;
+    previousProfileKey.current = careerProfileKey;
+    previousAuth.current = isAuthenticated;
+    // R01: never leave the previous identity's context readable.
+    clearCareerContextSession(previous);
+    if (previous !== careerProfileKey) clearCareerContextSession(careerProfileKey);
+    setCareerContext(createCareerContext({
+      documentId: "career-context-session",
+      language: lang === "de" ? "de" : "en",
+      asOf: careerAsOf.slice(0, 10),
+    }));
+  }, [careerProfileKey, isAuthenticated, lang, careerAsOf]);
+  const resetCareerContext = () => {
+    clearCareerContextSession(careerProfileKey);
+    setCareerContext(createCareerContext({
+      documentId: "career-context-session",
+      language: lang === "de" ? "de" : "en",
+      asOf: careerAsOf.slice(0, 10),
+    }));
+  };
+  const careerPlanning = useMemo(
+    () => buildCareerPlanning(applications, [], {
+      asOf: careerAsOf,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
+    }),
+    [applications, careerAsOf],
+  );
   const [migrationOpen, setMigrationOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
@@ -1189,6 +1261,12 @@ export default function ApplicationsSection({
 
       {showData && (
         <div className="applications-cockpit">
+          <section className="applications-career" aria-labelledby="applications-career-title">
+            <h3 id="applications-career-title" className="visually-hidden">Career Intelligence</h3>
+            <CareerDashboard dashboard={careerDashboard} />
+            <CareerPlanningPanel planning={careerPlanning} />
+            <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} onReset={resetCareerContext} />
+          </section>
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
             <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
             <div className="applications-metrics__grid">

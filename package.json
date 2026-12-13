@@ -2,7 +2,7 @@
   "name": "mays-job-matcher",
   "private": true,
   "license": "AGPL-3.0-only",
-  "version": "2.13.0",
+  "version": "2.14.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -81,7 +81,9 @@
     "seo:pilot-smoke": "node scripts/seo/pilot-browser-smoke.mjs",
     "audit:index": "node scripts/audit-index.mjs",
     "audit:check": "node scripts/audit-index.mjs --check",
-    "seo:build": "node scripts/seo/validate-build-artifacts.mjs"
+    "seo:build": "node scripts/seo/validate-build-artifacts.mjs",
+    "test:e2e:mocef-fa04": "node tests/e2e/mocef-fa04-acceptance.mjs",
+    "test:e2e:mocef-fa05": "node tests/e2e/mocef-fa05-combined.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",
