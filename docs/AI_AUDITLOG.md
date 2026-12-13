@@ -11920,7 +11920,7 @@ Ergebnis:
 - Typ: Produktintegration; Version 2.13.0 unverändert.
 - **Umsetzung:** `CareerDashboard` + `computeCareerDashboard` in `ApplicationsSection` eingebunden; Zeitstempel pro Mount fixiert, Zeitzone aus dem Browser, keine erfundenen Kennzahlen.
 - **Verifikation:** Build OK, 180 Tests, visuelle Abnahme DE/EN × 1440/768/390 mit 10 Kacheln ohne Overflow.
-- **Nachtrag:** der beim 2.13.0-Sync eingeführte CSS-Fehler wurde in `4ed089a8` behoben.
+- **Nachtrag:** der beim 2.13.0-Sync eingeführte CSS-Fehler wurde im Integrations-Reparatur-Commit behoben.
 - Log: docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md
 
 2026-12-13 · JM-MOCEF-FA04 — PERSONAL CAREER KNOWLEDGE

@@ -12,10 +12,10 @@
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 664,
+      "entries": 666,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 716,
+      "reportRefs": 718,
       "prs": [
         1,
         2,
@@ -108,8 +108,6 @@
       "docs/reports/02- JM-SECURITY-CI-AUDIT-01-AUDIT_REPORT.md",
       "docs/reports/23-01-JM-DEMO-01-ANONYMOUS-DEMO-EXECUTION_LOG.md",
       "docs/reports/JM-AI-QUALITY-01.md",
-      "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
-      "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -121,7 +119,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 16,
+    "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 870,
@@ -8411,8 +8409,10 @@
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [],
-      "auditlogReferenced": false,
-      "auditlogEntries": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-MOCEF-FA03"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
@@ -8429,8 +8429,10 @@
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [],
-      "auditlogReferenced": false,
-      "auditlogEntries": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-MOCEF-FA04"
+      ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
