@@ -12023,3 +12023,11 @@ Ergebnis:
 - **Externes Review GPT-6.2:** PASS mit Einschränkungen (Heuristik-basiert; responsive nur über das Gate). Nicht als OpenCode-Subagent-Lauf.
 - **Bestätigt:** Kürzungserkennung, Provider-Gate, Ladeaktion, ATS-/Brief-Übergabe.
 - Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — RELEASE-STATUS: released (Tag + GitHub Release), Production PARTIAL
+- Typ: Release-Abschluss; keine Produktänderung, kein Deployment-Versuch, keine Testwiederholung.
+- **Signierter Tag** `v2.14.1` auf dem Release-Commit erstellt und gepusht; Signatur gültig.
+- **GitHub Release** `v2.14.1` veröffentlicht (nicht Draft), Rollout-Status im Text ausgewiesen.
+- **Ledger** `rel-2026-12-13-2-14-1` → `released`, Freigabe `approved`.
+- **Auslieferung:** ein Host liefert 2.14.1; kanonische Domain bleibt **RATE_LIMITED / PENDING** (Vercel-Deploy-Limit). Teilauslieferung ausdrücklich dokumentiert.
+- Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
