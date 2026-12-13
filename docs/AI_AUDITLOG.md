@@ -12031,3 +12031,11 @@ Ergebnis:
 - **Folge:** **kein Tag, kein GitHub Release, Ledger bleibt `prepared`.** Eine Freigabe wäre sonst eine Behauptung ohne ausgeliefertes Artefakt.
 - **Produktion:** letzte ausgelieferte Version 2.14.0; Code 2.14.1 liegt auf main ohne Deployment.
 - Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — TEIL-DEPLOYMENT: EIN HOST AKTUALISIERT, KANONISCHE DOMAIN BLOCKIERT
+- Typ: Deployment-Resume mit Blocker; Main trägt 2.14.1.
+- **Erfolg:** manuelles Production-Deployment für `mays-jobsearch` aus dem Merge-Commit; Footer `Version 2.14.1 · production · main · 457cc79`.
+- **Blocker:** das zweite Projekt (`mays-job-matcher`, die kanonische Domain) lehnt mit `api-deployments-free-per-day` ab (über 100 Deployments/24 h).
+- **Kanonsequenz:** `www.mays-job-matcher.app` läuft weiter **2.14.0**.
+- **Folge:** **kein Tag, kein GitHub Release**, Ledger bleibt `prepared` — die Veröffentlichung ist auf der Hauptdomain nicht ausgeliefert.
+- Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md

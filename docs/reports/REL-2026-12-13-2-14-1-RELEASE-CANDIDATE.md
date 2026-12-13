@@ -28,3 +28,12 @@ Kein Merge, kein Deployment, kein Tag, keine Versionsfreigabe ohne Owner. Keine 
 | Tag / Release / Ledger | **nicht erstellt** / **nicht erstellt** / `prepared` |
 
 **Entscheidung:** Tag und GitHub Release werden erst nach erfolgreichem Production-Deployment erstellt.
+
+## Teil-Deployment (Resume)
+
+| Host | Version | Build-SHA |
+|---|---|---|
+| `mays-jobsearch.vercel.app` | **2.14.1** | `457cc79` |
+| `www.mays-job-matcher.app` (kanonisch) | **2.14.0** | `39b1335` |
+
+Ursache: `api-deployments-free-per-day` beim zweiten Projekt. Tag, Release und Ledger bleiben offen, bis die kanonische Domain 2.14.1 ausliefert.
