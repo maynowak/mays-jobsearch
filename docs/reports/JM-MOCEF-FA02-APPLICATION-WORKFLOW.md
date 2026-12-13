@@ -86,3 +86,18 @@ Der zweite Reviewer (claude-haiku-5-5; der vorgesehene `gpt-6-luna` ist im Works
 **Nachweis:** neuer Kettentest „a second application in the queue is not blocked by the first write" (2 Anwendungen, beide angelegt), Panel-Suite 5/5.
 
 **Unabhängigkeit:** beide Reviews liefen mit `claude-haiku-5-5`; `gpt-6-luna` ist im Workspace deaktiviert. Eine **modellunabhängige** Bewertung liegt damit nicht vor.
+
+## 9. Closure (JM-MOCEF-FA02-CLOSURE-01)
+
+| Restarbeit | Umsetzung |
+|---|---|
+| Eingabeverlust bei Moduswechsel | Modus-Radios sind bei offenem Formular deaktiviert |
+| Create-Race | Das Session-Repository lehnt einen zweiten Entwurf für dieselbe `jobId` **atomar** ab; das Panel fängt diese Ablehnung und schließt den Vorgang mit dem bereits vorhandenen Datensatz ab, statt einen Fehler zu zeigen |
+| `start()`/`confirmAll()` | `confirmAll()` liegt jetzt im `try` mit sichtbarer Fehlermeldung |
+| Dirty-Erkennung | misst gegen die **initiale Prefill-Baseline**; ein unberührtes vorbelegtes Formular gilt nicht mehr als geändert |
+| Fingerprint-Kette | unverändert seit Runde 2b, Kettentest bleibt grün |
+| Remote-/Konfliktschutz | unverändert, Tests bleiben grün |
+
+**Verifikation:** Build OK, 43 Tests in 5 Dateien.
+
+**Weiterhin offen:** Eingabeverlust beim Schließen des Workspace (das Panel wird mit dem Preview unmountet) und die visuelle Abnahme.

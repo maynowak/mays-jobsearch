@@ -73,9 +73,21 @@ export default function NewApplicationForm({
     () => evaluateDescription(normalized),
     [normalized]
   );
-  const dirty = Boolean(
-    description.trim() || title.trim() || company.trim() || location.trim() || url.trim()
-  );
+  // Dirty is measured against the initial (possibly prefilled) values, so an
+  // untouched prefilled form is not reported as unsaved work.
+  const initial = useRef({
+    description: prefill?.descriptionPlain ?? "",
+    title: prefill?.title ?? "",
+    company: prefill?.companyName ?? "",
+    location: (prefill?.location ?? []).join(", "),
+    url: prefill?.url ?? "",
+  });
+  const dirty =
+    initial.current.description !== description ||
+    initial.current.title !== title ||
+    initial.current.company !== company ||
+    initial.current.location !== location ||
+    initial.current.url !== url;
 
   useEffect(() => { onDirtyChange?.(dirty); }, [dirty, onDirtyChange]);
 

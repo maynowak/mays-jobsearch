@@ -298,7 +298,22 @@ export default function MocefWorkflowPanel({
       await adoptOwnState();
       onChanged?.();
     } catch (cause) {
-      setFormError(cause instanceof Error ? cause.message : copy.error);
+      // The session repository rejects a second draft for the same job
+      // atomically; that race is resolvable, not an error for the user.
+      const message = cause instanceof Error ? cause.message : copy.error;
+      if (/already exists/i.test(message)) {
+        try {
+          const raced = await repository.findByJob(source.input.job.jobId);
+          if (raced) {
+            setSnapshot(await engine.completeCurrentWith(raced));
+            setFormOpen(false);
+            await adoptOwnState();
+            onChanged?.();
+            return;
+          }
+        } catch { /* fall through to the visible error */ }
+      }
+      setFormError(message);
     } finally {
       setFormBusy(false);
     }
@@ -328,7 +343,12 @@ export default function MocefWorkflowPanel({
         setError(copy.confirmAll);
         return;
       }
-      engine.confirmAll();
+      try {
+        engine.confirmAll();
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : copy.error);
+        return;
+      }
     }
     await run(() => engine.start());
   };
@@ -371,8 +391,7 @@ export default function MocefWorkflowPanel({
             type="radio"
             name="mocef-workflow-mode"
             checked={mode === "REVIEW_STEP_BY_STEP"}
-            onChange={() => setMode("REVIEW_STEP_BY_STEP")}
-            disabled={busy}
+            disabled={busy || formOpen} onChange={() => setMode("REVIEW_STEP_BY_STEP")}
           />
           {copy.step}
         </label>
@@ -381,8 +400,7 @@ export default function MocefWorkflowPanel({
             type="radio"
             name="mocef-workflow-mode"
             checked={mode === "CONFIRMED_SEQUENTIAL"}
-            onChange={() => setMode("CONFIRMED_SEQUENTIAL")}
-            disabled={busy}
+            disabled={busy || formOpen} onChange={() => setMode("CONFIRMED_SEQUENTIAL")}
           />
           {copy.sequential}
         </label>
