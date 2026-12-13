@@ -50,10 +50,16 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   const atsRequestRef = useRef(0);
   const atsLoadingRef = useRef(false);
   const [atsLoading, setAtsLoading] = useState(false);
+  // JM-UX-JOB-DETAIL-COMPLETENESS-02: the dialog may load the full description
+  // through the existing detail endpoint and then use it for display, ATS and
+  // the cover letter.
+  const [detailedJob, setDetailedJob] = useState<Job | null>(null);
+  const [detailState, setDetailState] = useState<"idle" | "loading" | "unavailable">("idle");
   const [translation, setTranslation] = useState<TranslationState>({ status: "idle" });
   const translationRequestRef = useRef(0);
   const [showTranslation, setShowTranslation] = useState(false);
-  const originalDescription = job.description || job.descriptionPlain || "";
+  const effectiveJob = detailedJob ?? job;
+  const originalDescription = effectiveJob.description || effectiveJob.descriptionPlain || "";
   const location = formatGermanLocation(job.location ?? []);
   const date = formatJobDate(job.created_at, lang === "de" ? "de-DE" : "en-GB");
   const jobTypes = (job.jobTypes ?? []).map((code) => {
@@ -64,7 +70,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
     ? (contractTypeLabelKey(job.contractType) ? t(contractTypeLabelKey(job.contractType) as string) : prettifyCode(job.contractType))
     : "-";
   const originalUrl = safeUrl(job.url);
-  const descriptionIsIncomplete = originalDescription.trim().length > 0 && !hasSufficientJobDescription(job);
+  const descriptionIsIncomplete = originalDescription.trim().length > 0 && !hasSufficientJobDescription(effectiveJob);
   const canTranslate = Boolean(job.language) && job.language !== lang && originalDescription.trim().length > 0;
   const visibleDescription = showTranslation && translation.status === "ready"
     ? translation.text
@@ -163,10 +169,18 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
     };
   }, []);
 
+  const loadFullDescription = async () => {
+    if (detailState === "loading") return;
+    setDetailState("loading");
+    const loaded = await loadJobDescriptionForAts(job);
+    if (loaded) { setDetailedJob(loaded); setDetailState("idle"); }
+    else setDetailState("unavailable");
+  };
+
   const handleAts = async () => {
     if (!onAtsEvaluate || atsLoadingRef.current) return;
-    if (hasSufficientJobDescription(job)) {
-      onAtsEvaluate(job, "original");
+    if (hasSufficientJobDescription(effectiveJob)) {
+      onAtsEvaluate(effectiveJob, detailedJob ? "reloaded" : "original");
       return;
     }
     const request = atsRequestRef.current + 1;
@@ -177,7 +191,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
     atsLoadingRef.current = false;
     if (request !== atsRequestRef.current) return;
     setAtsLoading(false);
-    onAtsEvaluate(loaded ?? job, loaded ? "reloaded" : "original");
+    onAtsEvaluate(loaded ?? effectiveJob, loaded ? "reloaded" : "original");
   };
 
   return createPortal(
@@ -252,7 +266,24 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
               <p className="job-detail__missing" role="note">{t("jobDetail.noDescription")}</p>
             )}
             {descriptionIsIncomplete && (
-              <p className="job-detail__missing" role="note">{t("jobDetail.partialDescription")}</p>
+              <>
+                <p className="job-detail__missing" role="note">{t("jobDetail.partialDescription")}</p>
+                {detailState === "idle" && !detailedJob && (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => void loadFullDescription()}
+                  >
+                    {t("jobDetail.loadFull")}
+                  </button>
+                )}
+                {detailState === "loading" && (
+                  <p className="job-detail__missing" role="status">{t("jobDetail.loadingFull")}</p>
+                )}
+                {detailState === "unavailable" && (
+                  <p className="job-detail__missing" role="note">{t("jobDetail.loadUnavailable")}</p>
+                )}
+              </>
             )}
           </section>
 
@@ -301,7 +332,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
             </a>
           )}
           {onGenerateLetter && (
-            <button type="button" className="letter-btn" onClick={() => onGenerateLetter(job, match?.prepare || "")}>
+            <button type="button" className="letter-btn" onClick={() => onGenerateLetter(effectiveJob, match?.prepare || "")}>
               {t("match.generateLetter")}
             </button>
           )}

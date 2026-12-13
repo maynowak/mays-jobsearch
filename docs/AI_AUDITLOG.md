@@ -11995,3 +11995,10 @@ Ergebnis:
 - **Ledger:** von `prepared` auf `released` mit Tag, Release und Release-Commit.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md
+
+2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02 — VOLLSTÄNDIGE STELLENDETAILS
+- Typ: UI-Fehlerbehebung; Branch `feature/jm-ux-job-detail-completeness-02`; Version 2.14.0 unverändert.
+- **Befund:** der Detaildialog zeigte nur die Listen-Payload; Nachladen existierte ausschließlich im ATS-Pfad. Die 200-Zeichen-Kürzungen in zwei Providern betreffen nur Fehlerauszüge für Server-Logs.
+- **Änderung:** Ladeaktion im Dialog über den bestehenden `loadJobDescriptionForAts`; ein effektiver Job für Anzeige, ATS und Anschreiben; unvollständige Beschreibung bleibt gekennzeichnet, ohne erfundene Inhalte.
+- **Verifikation:** 3/3 neue Tests (Erfolg mit Anfang/Mitte/Ende, Quelle ohne Mehrdaten, Fehlerfall), Build OK.
+- Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02.md
