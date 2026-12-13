@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 1994 |
-| Top-level reports (classified) | 723 |
+| Report files (docs/reports, recursive) | 1995 |
+| Top-level reports (classified) | 724 |
 | Nested reports | 3 |
 | Assets | 1268 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 340193008 |
+| Bytes | 340196056 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 67 |
 | security | 10 |
-| unclassified | 32 |
+| unclassified | 33 |
 | ux | 143 |
 | verification | 13 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 723 |
+| baseline | 611 | | auditlog-era | 724 |
 | auto | 80 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 32 | |  |  |
+| unclassified | 33 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 723 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 724 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 32
+- Unclassified reports (need reliable evidence): 33
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -102,6 +102,7 @@
   - docs/reports/JM-MEGA-NESTED-ORCHESTRA-01.md
   - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md
+  - docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md

@@ -20,6 +20,7 @@ import {
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
 import { serializeApplicationDocument, nowIso } from "../lib/mocef/serializer";
 import MocefHelpDialog from "./MocefHelpDialog";
+import MocefWorkflowPanel from "./MocefWorkflowPanel";
 
 interface Props {
   repository: ApplicationRepository;
@@ -102,6 +103,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [importText, setImportText] = useState("");
   const [preview, setPreview] = useState<MocefPreview | null>(null);
+  const [workflowOpen, setWorkflowOpen] = useState(false);
   const [importError, setImportError] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -386,7 +388,18 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                     {t("mocef.import.confirm")}
                   </label>
                   <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
+                  <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen}>
+                    {t("mocef.workflow.open")}
+                  </button>
                 </div>
+              )}
+              {preview && workflowOpen && (
+                <MocefWorkflowPanel
+                  preview={preview}
+                  repository={repository}
+                  storageMode={storageMode}
+                  onChanged={onChanged}
+                />
               )}
             </div>
           )}

@@ -19,11 +19,21 @@ import {
   type DescriptionCompleteness,
 } from "../lib/jobDescriptionReview";
 
+export interface ManualJobPrefill {
+  title?: string;
+  companyName?: string;
+  location?: string[];
+  url?: string;
+  descriptionPlain?: string;
+}
+
 interface Props {
   onGenerate: (job: Job) => void;
   onCancel: () => void;
   canSaveDraft?: boolean;
   onSaveDraft?: (job: Job, reference: ApplicationJobReferenceV1) => Promise<void>;
+  /** Optional prefill for a controlled workflow create operation. */
+  prefill?: ManualJobPrefill;
 }
 
 function completenessKey(completeness: DescriptionCompleteness): string {
@@ -35,16 +45,17 @@ export default function NewApplicationForm({
   onCancel,
   canSaveDraft = false,
   onSaveDraft,
+  prefill,
 }: Props) {
   const { t, lang } = useLang();
   const ids = useId();
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const [jobId] = useState(createManualJobId);
-  const [description, setDescription] = useState("");
-  const [title, setTitle] = useState("");
-  const [company, setCompany] = useState("");
-  const [location, setLocation] = useState("");
-  const [url, setUrl] = useState("");
+  const [description, setDescription] = useState(prefill?.descriptionPlain ?? "");
+  const [title, setTitle] = useState(prefill?.title ?? "");
+  const [company, setCompany] = useState(prefill?.companyName ?? "");
+  const [location, setLocation] = useState((prefill?.location ?? []).join(", "));
+  const [url, setUrl] = useState(prefill?.url ?? "");
   const [errors, setErrors] = useState<ManualJobErrors>({});
   const [cancelConfirm, setCancelConfirm] = useState(false);
   const [generated, setGenerated] = useState(false);

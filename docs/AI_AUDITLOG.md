@@ -11860,3 +11860,11 @@ Ergebnis:
 - **Nicht übernommen:** Application-Workflow-Branch — `previewMocefImport` und `NewApplicationForm` haben sich über 114 Commits strukturell geändert; Anpassung wäre FA02-Implementierung, nicht Integration.
 - **Verifikation:** Build OK, 128/128 Career-Tests, SEO-Gate PASS. Vier Gesamtsuiten-Fehler: zwei Umgebungsflakes (isoliert grün), einer durch den noch nicht erneuerten Index, einer vorbestehend auf main (`ManualSearchProfiles.authRace`, auf reinem main reproduziert).
 - Log: docs/reports/JM-CAREER-CONSOLIDATION-01.md
+
+2026-12-13 · JM-MOCEF-FA02 — APPLICATION WORKFLOW AN DEN AKTUELLEN VERTRAG ANGEPASST
+- Typ: Feature-Integration; Branch `feature/jm-mocef-fa02-application-workflow`; Version 2.12.5 unverändert.
+- **Vertrag:** `previewMocefImport` auf drei Argumente umgestellt; die Remote-Write-Sperre bleibt strukturell in `preview.ts` erhalten (kein Flag, kein Verlust). `NewApplicationForm` erhielt eine optionale `prefill`-Prop; das Panel liefert `onSaveDraft(job, reference)`.
+- **Fachkorrektur:** die Job-Identität stammt jetzt aus dem MOCEF-Dokument (`jobId: source.input.job.jobId`), das Formular darf nur Titel/Firma/Ort/URL beitragen.
+- **Integration:** Workflow-Panel im MOCEF-Workspace unter der Vorschau eingehängt (DE/EN, `aria-expanded`), bestehende Formulare und Repository-Schnittstelle.
+- **Verifikation:** Build OK, 51/51 Workflow-Tests, Gesamtsuite 2273/2275 (verbleibend: vorbestehender `ManualSearchProfiles.authRace`, auf reinem main reproduziert).
+- Log: docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md
