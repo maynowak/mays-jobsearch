@@ -11915,3 +11915,17 @@ Ergebnis:
 - **Integration:** Workflow-Panel im MOCEF-Workspace unter der Vorschau eingehängt (DE/EN, `aria-expanded`), bestehende Formulare und Repository-Schnittstelle.
 - **Verifikation:** Build OK, 51/51 Workflow-Tests, Gesamtsuite 2273/2275 (verbleibend: vorbestehender `ManualSearchProfiles.authRace`, auf reinem main reproduziert).
 - Log: docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md
+
+2026-12-13 · JM-MOCEF-FA03 — CAREER DASHBOARD IM COCKPIT
+- Typ: Produktintegration; Version 2.13.0 unverändert.
+- **Umsetzung:** `CareerDashboard` + `computeCareerDashboard` in `ApplicationsSection` eingebunden; Zeitstempel pro Mount fixiert, Zeitzone aus dem Browser, keine erfundenen Kennzahlen.
+- **Verifikation:** Build OK, 180 Tests, visuelle Abnahme DE/EN × 1440/768/390 mit 10 Kacheln ohne Overflow.
+- **Nachtrag:** der beim 2.13.0-Sync eingeführte CSS-Fehler wurde im Integrations-Reparatur-Commit behoben.
+- Log: docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md
+
+2026-12-13 · JM-MOCEF-FA04 — PERSONAL CAREER KNOWLEDGE
+- Typ: Produktintegration; Version 2.13.0 unverändert; Status IMPLEMENTED — REVIEW PENDING.
+- **Umsetzung:** `CareerPlanningPanel` mit `buildCareerPlanning` sowie `CareerContextExchange` mit leerem `createCareerContext`-Kontext; Übernahme nur nach ausdrücklicher Bestätigung im Exchange.
+- **Verifikation:** Build OK, 179 Tests, visuelle Abnahme DE/EN × 1440/768/390 ohne Overflow.
+- **Offen:** der Exchange verwendet kein `useLang` und enthält deutsche Literale — DE/EN ist nicht vollständig; Import-/Export-Roundtrip im Browser und Independent Review stehen aus.
+- Log: docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md
