@@ -6,13 +6,29 @@
 // preview and alternative Vercel hosts are rejected. Submission success is not
 // indexing success: the search engine decides if/when a URL is indexed.
 
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { closeSync, constants, existsSync, lstatSync, openSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const SITE_HOST = "www.mays-job-matcher.app";
 export const SITE_ORIGIN = `https://${SITE_HOST}`;
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+const HTTP_STATUS_MIN = 100;
+const HTTP_STATUS_MAX = 599;
+
+function validateHttpStatus(value) {
+  const status = Number(value);
+  if (!Number.isInteger(status) || status < HTTP_STATUS_MIN || status > HTTP_STATUS_MAX) {
+    throw new Error("IndexNow returned an invalid HTTP status");
+  }
+  return status;
+}
+
+function classifyHttpStatus(status) {
+  if (status === 200) return "accepted";
+  if (status === 202) return "processing";
+  return "not_accepted";
+}
 
 export const PUBLIC_INDEXABLE_ROUTES = [
   "/",
@@ -86,6 +102,11 @@ export function mapChangedFilesToUrls(files) {
   for (const raw of files) {
     const file = String(raw).trim().replace(/^\.\//, "");
     if (!file) continue;
+    // Fail closed on path-like input from a changed-file list. URL
+    // normalization would otherwise turn "a/../b" into an allowlisted route.
+    if (isAbsolute(file) || file.split("/").some((segment) => segment === "" || segment === "." || segment === "..")) {
+      throw new Error(`refusing unsafe changed-file path: ${file}`);
+    }
     if (file === "index.html" || file === "vite.config.ts") {
       urls.add(canonicalUrl("/"));
       continue;
@@ -176,12 +197,62 @@ export function loadIndexNowKey(root = process.cwd()) {
 }
 
 export function buildPayload(keyInfo, urls) {
+  if (!Array.isArray(urls) || urls.some((url) => !isPublicIndexableUrl(url))) {
+    throw new Error("refusing non-canonical or non-public URL in payload");
+  }
   return {
     host: SITE_HOST,
     key: keyInfo.key,
     keyLocation: keyInfo.keyLocation,
     urlList: urls,
   };
+}
+
+/**
+ * Persists only a fixed, non-network-derived result schema. The raw HTTP status
+ * is validated at the network boundary and classified into a fixed status; the
+ * file never receives arbitrary response headers or bodies.
+ */
+export function buildResultFile(result) {
+  const urls = Array.isArray(result.urls) ? result.urls : [];
+  if (urls.some((url) => !isPublicIndexableUrl(url))) {
+    throw new Error("refusing to persist a non-public URL");
+  }
+  const status = result.statusClass === "processing" ? 202 : result.statusClass === "accepted" ? 200 : 0;
+  return {
+    submitted: result.submitted === true,
+    accepted: result.accepted === true,
+    status,
+    urls: [...new Set(urls)].sort(),
+    indexingStatus: "not verified",
+  };
+}
+
+export function writeResultFile(root, resultFile, result) {
+  if (!resultFile) return null;
+  if (typeof resultFile !== "string" || !resultFile.trim() || resultFile.includes("\0") || isAbsolute(resultFile)) {
+    throw new Error("result-file must be a relative path inside the repository root");
+  }
+  const rootReal = realpathSync(root);
+  const candidate = resolve(rootReal, resultFile);
+  if (dirname(candidate) !== rootReal) {
+    throw new Error("result-file must be directly inside the repository root");
+  }
+  const name = candidate.slice(rootReal.length + sep.length);
+  if (!/^[A-Za-z0-9._-]{1,128}$/.test(name)) {
+    throw new Error("result-file name contains unsupported characters");
+  }
+  if (existsSync(candidate) && lstatSync(candidate).isSymbolicLink()) {
+    throw new Error("result-file must not be a symbolic link");
+  }
+  const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | (constants.O_NOFOLLOW ?? 0);
+  const fd = openSync(candidate, flags, 0o600);
+  try {
+    writeFileSync(fd, `${JSON.stringify(buildResultFile(result), null, 2)}\n`, "utf8");
+  } finally {
+    closeSync(fd);
+  }
+  return candidate;
 }
 
 export async function runIndexNow({
@@ -200,7 +271,13 @@ export async function runIndexNow({
     return value;
   });
   const initial = allPublic ? PUBLIC_INDEXABLE_ROUTES.map(canonicalUrl) : [];
-  const all = [...new Set([...explicit, ...initial, ...mapChangedFilesToUrls(changedFiles)])].sort();
+  const mapped = mapChangedFilesToUrls(changedFiles);
+  for (const url of mapped) {
+    if (!isPublicIndexableUrl(url)) {
+      throw new Error(`refusing non-canonical or non-public URL: ${url}`);
+    }
+  }
+  const all = [...new Set([...explicit, ...initial, ...mapped])].sort();
 
   if (all.length === 0) {
     log("IndexNow: no changed public indexable URLs; nothing to submit.");
@@ -223,17 +300,19 @@ export async function runIndexNow({
     headers: { "Content-Type": "application/json; charset=utf-8" },
     body: JSON.stringify(payload),
   });
-  const accepted = response.status === 200 || response.status === 202;
+  const status = validateHttpStatus(response.status);
+  const statusClass = classifyHttpStatus(status);
+  const accepted = statusClass !== "not_accepted";
   const statusLabel =
-    response.status === 200
+    status === 200
       ? "HTTP 200: accepted"
-      : response.status === 202
+      : status === 202
         ? "HTTP 202: accepted for processing"
-        : `HTTP ${response.status}: failed`;
+        : `HTTP ${status}: failed`;
   log(`IndexNow submission: ${statusLabel}`);
   for (const url of all) log(`- ${url}`);
   log("Indexing status: not verified; check Bing Webmaster / Search Console separately.");
-  return { urls: all, submitted: true, status: response.status, accepted, payload };
+  return { urls: all, submitted: true, status, statusClass, accepted, payload };
 }
 
 export function parseArgs(argv) {
@@ -284,19 +363,7 @@ async function main() {
       allPublic: opts.allPublic,
       submit: opts.submit,
     });
-    if (opts.resultFile) {
-      writeFileSync(
-        resolve(process.cwd(), opts.resultFile),
-        JSON.stringify({
-          submitted: result.submitted,
-          accepted: result.accepted,
-          status: result.status,
-          urls: result.urls,
-          indexingStatus: "not verified",
-        }, null, 2) + "\n",
-        "utf8"
-      );
-    }
+    if (opts.resultFile) writeResultFile(process.cwd(), opts.resultFile, result);
     if (opts.json) console.log(JSON.stringify(result, null, 2));
     return result.submitted && !result.accepted ? 1 : 0;
   } catch (error) {

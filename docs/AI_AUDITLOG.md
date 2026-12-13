@@ -11995,3 +11995,11 @@ Ergebnis:
 - **Ledger:** von `prepared` auf `released` mit Tag, Release und Release-Commit.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md
+
+2026-12-13 · JM-SEO-SECURITY-INDEXNOW-01 — CODEQL ALERT #129 REMEDIATED
+- Typ: Security-Diagnose und gezielte Remediation; Branch `feature/jm-seo-security-indexnow-01`; Version 2.14.0 unverändert.
+- **Alert:** #129 `js/http-to-file-access` MEDIUM; Taint `fetch response.status` → `result.status` → `writeFileSync`.
+- **Remediation:** numerische Statusvalidierung 100–599, feste Statusklassen und sanitized Result-Schema; root-gebundener symlink-sicherer Result-Pfad (`O_NOFOLLOW`, 0600); Allowlist-Validierung aller expliziten, all-public und gemappten URLs; fail-closed bei unsicheren Changed-File-Pfaden.
+- **Tests:** neue Security-Suite 15/15, fokussiert 77/77, Build PASS, release:verify 6/6, Audit PASS.
+- **Grenzen:** keine Alert-Unterdrückung, keine Live-Submission, kein Merge/Deploy; CodeQL-Re-Run und Independent Review stehen aus.
+- Log: docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md
