@@ -68,14 +68,15 @@ describe("MOCEF workflow existing-form integration", () => {
       </LangProvider>
     );
     fireEvent.click(screen.getByRole("button", { name: "Workflow starten" }));
-    for (const label of ["Erste", "Zweite"]) {
+    for (const [index, label] of ["Erste", "Zweite"].entries()) {
       const open = await screen.findByRole("button", { name: "Bestehendes Formular öffnen" });
       fireEvent.click(open);
       fireEvent.change(screen.getByLabelText(/Stellenbeschreibung|Job description/i), {
         target: { value: `${label} Beschreibung für den Ketten-Test.` },
       });
       fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
-      await waitFor(() => expect(screen.getByText(/Bewerbungen: [12]\/2/)).toBeInTheDocument());
+      // Wait for the exact queue completion, not a partial 1/2 state.
+      await waitFor(() => expect(screen.getByText(new RegExp(`Bewerbungen: ${index + 1}\\/2`))).toBeInTheDocument());
     }
     expect(await repository.findByJob(JOB.jobId)).not.toBeNull();
     expect(await repository.findByJob(second.jobId)).not.toBeNull();
