@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2004,
-    "topLevelReports": 727,
+    "reportFilesTotal": 2006,
+    "topLevelReports": 729,
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340227787
+    "bytes": 340229937
   },
   "reconciliation": {
     "auditlog": {
@@ -108,6 +108,8 @@
       "docs/reports/02- JM-SECURITY-CI-AUDIT-01-AUDIT_REPORT.md",
       "docs/reports/23-01-JM-DEMO-01-ANONYMOUS-DEMO-EXECUTION_LOG.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
+      "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -119,7 +121,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 14,
+    "unreferencedCount": 16,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 870,
@@ -1134,6 +1136,8 @@
       "docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md",
       "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md",
+      "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
+      "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -1242,7 +1246,7 @@
     ]
   },
   "linkCheck": {
-    "files": 866,
+    "files": 868,
     "links": 469,
     "localLinks": 332,
     "broken": [
@@ -8391,6 +8395,42 @@
       "auditlogEntries": [
         "2026-12-13 · JM-MOCEF-FA02"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
+      "bytes": 864,
+      "contentHash": "55a32cd5effd09b8",
+      "title": "JM-MOCEF-FA03 — Career Dashboard",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTIERT — eingebunden, 180 Tests, visuelle Abnahme belegt",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
+      "bytes": 1286,
+      "contentHash": "55f9714cf380a2d6",
+      "title": "JM-MOCEF-FA04 — Personal Career Knowledge",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** IMPLEMENTED — REVIEW PENDING",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []

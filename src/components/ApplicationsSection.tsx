@@ -10,6 +10,10 @@ import type { PersistentCv } from "../lib/cvStorageApi";
 import type { CvBuilderProfileV1 } from "../lib/cvBuilder/profileTypes";
 import CareerDashboard from "./CareerDashboard";
 import { computeCareerDashboard } from "../lib/career/dashboard";
+import CareerPlanningPanel from "./CareerPlanningPanel";
+import { CareerContextExchange } from "./CareerContextExchange";
+import { buildCareerPlanning } from "../lib/career/planning";
+import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
 import { ApplicationRepositoryError } from "../lib/applications/repositoryTypes";
 import type {
@@ -166,6 +170,19 @@ export default function ApplicationsSection({
       asOf: careerAsOf,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
       population: "authorized-snapshot",
+    }),
+    [applications, careerAsOf],
+  );
+  // FA04: personal career knowledge — planning and the controlled MOCEF
+  // context exchange. The context starts empty and only changes on explicit
+  // user confirmation inside the exchange component.
+  const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
+    createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
+  );
+  const careerPlanning = useMemo(
+    () => buildCareerPlanning(applications, [], {
+      asOf: careerAsOf,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
     }),
     [applications, careerAsOf],
   );
@@ -1205,6 +1222,8 @@ export default function ApplicationsSection({
           <section className="applications-career" aria-labelledby="applications-career-title">
             <h3 id="applications-career-title" className="visually-hidden">Career Intelligence</h3>
             <CareerDashboard dashboard={careerDashboard} />
+            <CareerPlanningPanel planning={careerPlanning} />
+            <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} />
           </section>
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
             <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
