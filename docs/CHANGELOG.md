@@ -1,8 +1,16 @@
 2026-12-12 — Version 2.12.6 (MOCEF Roadmap Clarity PATCH, PR #144) — RELEASE CANDIDATE
 
-- fix: the MOCEF help roadmap separates the released state (2.9.0, 2.12.0–2.12.5) from non-binding planned stages (2.13.0–2.15.0) in German and English.
+- fix: the MOCEF help roadmap separates the released state (2.12.5) from non-binding planned stages (2.13.0–2.16.0) in German and English.
 - fix: an explicit disclaimer states that version numbers and stages are planning, not a commitment.
 - Version 2.12.6 prepared as PATCH candidate; the version stays 2.12.5; Main-Merge, Deployment and Tag remain separate approval gates.
+
+2026-12-12 — Unreleased (SEO Foundation Consolidation, PR #145) — PATCH CANDIDATE
+
+- fix: prerender visible landing main content and an H1 in the initial HTML; the German H1 is text-equal to the React DOM, while `en-US` intentionally switches to English after mount.
+- feat: the build-artifact SEO gate derives every public route from the built sitemap, covering 19 routes automatically after PR #142 without adopting its source files prematurely.
+- feat: permanent PR/Main/Release/Production wiring: release-classification builds before verification, a new main-push `seo-gates` workflow runs the gate, `release:verify` has a sixth fail-closed SEO step, and production validation checks H1/UTF-8/OpenGraph with injectable 19-route contracts.
+- Chore: `node_modules` remains untracked; no version change, no tag, no deployment, no IndexNow.
+- Version 2.12.5 unchanged; target version 2.12.6 is a candidate only.
 
 2026-12-12 — Version 2.12.5 (Full Job Descriptions PATCH, PR #141) — RELEASE CANDIDATE
 

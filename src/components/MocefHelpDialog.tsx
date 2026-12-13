@@ -87,9 +87,11 @@ export default function MocefHelpDialog({ onClose }: Props) {
               </ul>
               <p id="mocef-planned-label" className="mocef-help-dialog__note-label">{t("mocef.help.plannedLabel")}</p>
               <ul className="mocef-help-dialog__roadmap" role="group" aria-labelledby="mocef-planned-label">
+                <li>{t("mocef.help.plannedSeo")}</li>
                 <li>{t("mocef.help.plannedWorkflow")}</li>
                 <li>{t("mocef.help.plannedDashboard")}</li>
                 <li>{t("mocef.help.plannedKnowledge")}</li>
+                <li>{t("mocef.help.plannedXrepo")}</li>
               </ul>
               <p className="mocef-help-dialog__note-disclaimer">{t("mocef.help.planningDisclaimer")}</p>
             </div>

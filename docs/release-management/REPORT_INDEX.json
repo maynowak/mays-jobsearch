@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1992,
-    "topLevelReports": 722,
+    "reportFilesTotal": 1994,
+    "topLevelReports": 723,
     "nestedReports": 3,
-    "assets": 1267,
+    "assets": 1268,
     "orphanedAssets": 870,
-    "bytes": 340182278
+    "bytes": 340192554
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 659,
+      "entries": 660,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 711,
+      "reportRefs": 712,
       "prs": [
         1,
         2,
@@ -89,7 +89,8 @@
         130,
         131,
         132,
-        133
+        133,
+        142
       ]
     },
     "missingReports": [
@@ -1239,9 +1240,9 @@
     ]
   },
   "linkCheck": {
-    "files": 860,
-    "links": 461,
-    "localLinks": 324,
+    "files": 861,
+    "links": 462,
+    "localLinks": 325,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -8354,8 +8355,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
-      "bytes": 3370,
-      "contentHash": "280095e731fd0d1c",
+      "bytes": 4364,
+      "contentHash": "1ad51144658dc278",
       "title": "JM-MOCEF-ROADMAP-UPDATE-01 — Roadmap unter der MOCEF-Infografik",
       "category": "unclassified",
       "classification": "unclassified",
@@ -8366,7 +8367,8 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-12 · JM-MOCEF-ROADMAP-UPDATE-01"
+        "2026-12-12 · JM-MOCEF-ROADMAP-UPDATE-01",
+        "2026-12-13 · JM-MOCEF-ROADMAP-UPDATE-01 / FA00"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
@@ -10903,6 +10905,28 @@
         "2026-11-25 · JM-SECURITY-CODEQL-REMEDIATION-01"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-FOUNDATION-CONSOLIDATION-01.md",
+      "bytes": 7075,
+      "contentHash": "b739e963fa74db79",
+      "title": "JM-SEO-FOUNDATION-CONSOLIDATION-01 — Befund, initiales Rendering und dauerhafte Gates",
+      "category": "docs",
+      "classification": "auto",
+      "status": "** FINAL ACCEPTANCE PASS — DRAFT PR READY FOR OWNER APPROVAL",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        142
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-SEO-FOUNDATION-CONSOLIDATION-01"
+      ],
+      "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -21577,6 +21601,11 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-FOUNDATION-CONSOLIDATION-01/acceptance.txt",
+      "bytes": 2207,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt",

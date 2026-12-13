@@ -39,6 +39,12 @@ jobs:
         with:
           node-version: "22"
 
+      - name: "Install dependencies for the SEO build gate"
+        run: npm ci
+
+      - name: "Build production artifacts for the SEO build gate"
+        run: npm run build
+
       - name: "Extract PR body"
         env:
           GH_TOKEN: ${{ github.token }}

@@ -6,8 +6,7 @@ Diese Datei ist das **Log**. Der **Index** steht in `AI_AUDITINDEX.md`. Die Vorl
 liegt zusätzlich maschinenlesbar unter `docs/templates/` — beide tragen dieselben
 16 Pflichtpunkte in derselben Reihenfolge.
 
-==================================================
-
+===========================================
 ## Vorlage
 
 Die Vorlage ist **nicht** Teil dieses Logs. Sie liegt unter:
@@ -19,8 +18,7 @@ Beide Dateien sind byte-identisch mit `mays-opencode-agents/docs/templates/`.
 Ablage, Index-Pflicht und Statuswerte stehen in der Vorlage selbst.
 
 
-==================================================
-
+===========================================
 ## AGENT & SUBAGENT-REPORT-PFLICHT (verbindlich)
 
 Jeder beauftragte Subagent (Research/Explore/Review/Observer/** — read-only oder
@@ -32,15 +30,13 @@ Der Orchestrator trägt die Subagent-Reports eigenständig nach unter:
 
 Der Chatverlauf ist keine Recovery-Quelle.
 
-==================================================
-
+===========================================
 ## INDEX
 
 Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich in
 `AI_AUDITINDEX.md`; dort steht auch die Namenskonvention.
 
-==================================================
-
+===========================================
 ## EINTRÄGE (chronologisch)
 
 
@@ -11826,6 +11822,16 @@ Ergebnis:
 - **Trust-Anchor:** unverändert; der Eintrag nennt keinen rohen Commit-Token.
 - Log: docs/reports/REL-2026-12-12-2-12-4-RELEASE-CANDIDATE.md
 
+2026-12-12 · JM-SEO-FOUNDATION-CONSOLIDATION-01 — ENCODING OHNE PRODUKTFEHLER, H1-RENDERING GESCHLOSSEN, DAUERHAFTE SEO-GATES
+- Typ: SEO-Konsolidierung und Gate-Ausbau; Branch `feature/jm-seo-foundation-consolidation-01`; Version 2.12.5 unverändert.
+- **Encoding:** NO_PRODUCT_DEFECT. Rohbytes valides UTF-8, `charset=utf-8` auf allen Hosts, `&amp;` korrekt; die Latin-1-Sicht reproduziert Bings Anzeige zeichengenau. Keine Encoding-Transformation vorgenommen.
+- **H1:** EXISTING_RENDERING_GAP geschlossen — die Startseite liefert im initialen HTML sichtbaren Hauptinhalt mit einer H1; für DE sind React und initiales HTML exakt textgleich, kein Duplikat nach dem Mount, kein Cloaking. Bei `en-US` wechselt React nach dem Mount bewusst auf Englisch; ein EN-Prerender ist eine separate Owner-Entscheidung.
+- **JSON-LD:** EXISTING_CAPABILITY_GAP dokumentiert; Typvorschlag ohne erfundene Bewertungen oder Preise, Einführung nur mit separater Freigabe.
+- **Security:** CodeQL-High-Finding `js/double-escaping` durch Single-Pass-Entity-Decoder behoben, inklusive Negativtest für verschachtelte Entities.
+- **Gates:** Build-Artefakt-Validator liest die gebaute Sitemap (aktuell 9 Routen, 19-Routen-kompatibel), Stale-Build-Erkennung, Negativtests, sechster Schritt in `release:verify`; PR-CI baut vor der Verifikation; neuer Main-Push-Workflow `seo-gates.yml`; Production-Validierung mit H1/UTF-8/OG, injizierbaren Routen und `--also`.
+- **Verifikation:** `release:verify` 6/6 PASS, SEO-Gate 9/9 PASS, 85 SEO-Tests und Vollsuite 2937/5 PASS (inkl. EN-Landing-Sprachtest); 19-Routen-Integration mit PR #142 temporär 19/19 PASS und `release:verify` 6/6, ohne PR-#142-Dateien zu übernehmen; Production-Live-Lauf bleibt bis zum Deployment offen.
+- Log: docs/reports/JM-SEO-FOUNDATION-CONSOLIDATION-01.md
+
 2026-12-12 · JM-UX-JOB-DESCRIPTION-COMPLETENESS-01 — VOLLSTÄNDIGE STELLENBESCHREIBUNGEN
 - Typ: UI-Fehlerbehebung; Branch `feature/jm-ux-job-description-01`; Version 2.12.4 unverändert.
 - **Regression:** `RemainingCard` kürzte auf 260 Zeichen mit `expanded=false`; `MatchCard` zeigte gar keine Beschreibung; beide Karten kappten Tags bei 8.
@@ -11852,4 +11858,12 @@ Ergebnis:
 - **Befund:** die bisherige Roadmap-Zeile nannte 2.9.0 als Stand und 2.12.0 als Release Candidate; veröffentlicht ist inzwischen 2.12.5, Ist und Planung waren nicht getrennt.
 - **Änderung:** strukturierte Roadmap mit „Veröffentlicht" (2.9.0, 2.12.0–2.12.5) und „Geplant (unverbindlich)" (2.13.0–2.15.0) plus ausdrücklichem Planungsvorbehalt, DE und EN. Infografik unverändert.
 - **Abnahme:** i18n-Parität, Build OK, 841/842 Tests (bekannter CV-PDF-Flake), visuelle Prüfung DE/EN bei 1440/768/390 ohne Overflow.
+- Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
+
+2026-12-13 · JM-MOCEF-ROADMAP-UPDATE-01 / FA00 — NEUE INFOGRAFIK UND VERSIONSANGLEICHUNG
+- Typ: UI-/Dokumentationsabgleich; Branch `feature/jm-mocef-roadmap-update-01`; Version 2.12.5 unverändert.
+- **Infografik:** neue Vorlage übernommen (1672×941, WebP 297 KB), gleiche Maße wie das Vorgängerbild.
+- **Roadmap:** Versionsplan an das Bild angeglichen (2.13.0 SEO-Pilot, 2.14.0 Workflow, 2.15.0 Dashboard, 2.16.0 Personal Knowledge, danach XRepo ohne Nummer); Dashboard als illustrative Produktvorschau gekennzeichnet.
+- **Dokumentation:** `docs/ROADMAP.md` auf Release 2.12.5 und die neuen Stufen aktualisiert.
+- **Offen:** Widerspruch zu `MOCEF-APPLICATION-WORKFLOW-V1.md` (dort 2.13.0 = Workflow) — Owner-Entscheidung nötig.
 - Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md

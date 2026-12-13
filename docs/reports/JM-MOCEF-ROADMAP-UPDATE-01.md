@@ -60,3 +60,11 @@ Infografik, SEO, Version, Tag, Deployment, MOCEF-Datenformat.
 | LOW | Labels sind `<p>`, nicht als Gruppe benannt | **behoben** — `role="group"` + `aria-labelledby` je Block |
 | LOW | Aufnahmeskript nicht im Branch | **behoben** — `tests/e2e/mocef-help-capture.mjs` committet |
 | LOW | Changelog nennt 2.12.6 bei Version 2.12.5 | repo-übliches Muster für Kandidaten, Version unverändert |
+
+## 7. FA00 — neue Infografik und Roadmap-Angleichung (13.12.2026)
+
+- **Infografik übernommen:** `public/images/mocef/mocef-career-intelligence-overview.webp`, identische Maße 1672×941, 297 KB (aus der gelieferten PNG-Vorlage konvertiert).
+- **Roadmap an das Bild angeglichen:** 2.13.0 SEO-Pilot · 2.14.0 Sequential Application Workflow · 2.15.0 Career Dashboard Intelligence · 2.16.0 Personal Career Knowledge · danach Career XRepo Intelligence ohne Versionsnummer.
+- **Dashboard gekennzeichnet:** Alt-Text, Caption und Disclaimer nennen das gezeigte Dashboard ausdrücklich als illustrative Produktvorschau.
+- **`docs/ROADMAP.md` synchronisiert:** aktueller Release 2.12.5 statt des veralteten 2.12.0-Kandidaten, nächste Stufen gemäß Bild.
+- **Hinweis:** die frühere Annahme „2.13.0 = Application Workflow" stammt aus `MOCEF-APPLICATION-WORKFLOW-V1.md` und `MOCEF-DEPENDENCY-AND-ROADMAP-V1.md`; sie widerspricht dem neuen Bild und bleibt als offener Abstimmungspunkt bestehen.
