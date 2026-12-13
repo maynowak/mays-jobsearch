@@ -1,4 +1,4 @@
-2026-12-13 — Unreleased (SEO Marketing Orchestra C, PR #142; consolidated PR #144 and PR #145) — MINOR CANDIDATE
+2026-12-13 — Version 2.13.0 (SEO Marketing Orchestra C, PR #142; SEO Foundation #145, MOCEF Roadmap #144) — RELEASE CANDIDATE
 
 - feat: sechs eigenständige Berufsfeldseiten für Softwareentwicklung, Cloud Engineering, IT-Administration, DevOps, IT-Security und IT im öffentlichen Dienst.
 - feat: vier eigenständige Regionsseiten für Frankfurt am Main, Darmstadt, Rhein-Main und Mainz; keine Rolle-Region-Massengenerierung und keine erfundenen Stellen, Gehälter oder Arbeitsmarktzahlen.
@@ -6,7 +6,7 @@
 - feat: Marketing-Roadmap mit dem Owner-Plan 2.13 SEO-Pilot / 2.14 Workflow / 2.15 Dashboard / 2.16 Personal Knowledge konsolidiert; zukünftige Versionen bleiben unverbindlich (Issue #146).
 - fix (PR #144): MOCEF-Hilfe trennt veröffentlichten Stand von unverbindlicher Planung; Architektur-, API- und Benutzerdokumente sind angeglichen.
 - fix (PR #145): Startseite liefert sichtbaren statischen H1 und Hauptinhalt; Build-Artefakt-, PR-, Main-, Release- und Production-SEO-Gates sind dauerhaft verdrahtet.
-- Version bleibt 2.12.5; Zielversion 2.13.0 ist ein unverbindlicher Release-Kandidat. Kein Tag, kein Ledger-APPLY, kein Deployment und kein Main-Merge.
+- Version 2.13.0 prepared as MINOR release candidate; Main-Merge, automatic production deployment and tag remain separate approval gates.
 
 2026-12-12 — Version 2.12.5 (Full Job Descriptions PATCH, PR #141) — RELEASE CANDIDATE
 

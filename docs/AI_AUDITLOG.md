@@ -11885,3 +11885,10 @@ Ergebnis:
 - **Release-Prep:** #145 PATCH, #144 PATCH, #142 MINOR → aggregierter 2.13.0-MINOR-Dry-Run; kein `--write`.
 - **Grenzen:** kein Main-Merge, kein Release, kein Tag, kein Ledger-APPLY, kein Deployment, keine Suchmaschinen-Submission, keine Career-/JSON-LD-Implementierung, keine Encoding-Transformation.
 - Log: docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
+
+2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-KANDIDAT: 2.12.5 → 2.13.0 (MINOR; #145 PATCH, #144 PATCH, #142 MINOR) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `release/2.13.0`; Version 2.13.0.
+- **Artefakte:** `package.json` und beide Lockfile-Felder auf 2.13.0; ein Changelog-Eintrag mit #142/#145/#144; Ledger-Eintrag `rel-2026-12-13-2-13-0` Status `prepared`; Release-Report angelegt.
+- **Freigabe:** Owner-Freigabe approved; Merge, Production-Deployment, Tag und GitHub Release bleiben separate Ausführungsgates.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md
