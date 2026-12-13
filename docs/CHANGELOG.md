@@ -1,3 +1,11 @@
+2026-12-13 — Unreleased (IndexNow Security Hardening, PR #153) — PATCH CANDIDATE
+
+- fix: validate IndexNow HTTP status at the network boundary (integer 100–599), classify 200/202 explicitly and persist only a fixed sanitized result schema.
+- fix: constrain the result file to a root-level, realpath-checked, symlink-rejected path written with O_NOFOLLOW and mode 0600.
+- fix: revalidate all explicit, all-public and changed-file-mapped URLs; reject unsafe traversal paths fail-closed.
+- Security regression suite: 15/15 new tests; IndexNow/workflow/validator focused 77/77.
+- Version remains 2.14.0; target 2.14.1 is a candidate only. No alert suppression, live submission, tag, deployment or main merge.
+
 2026-12-13 — Version 2.14.0 (MOCEF Career Intelligence, PR #150) — RELEASE CANDIDATE
 
 - feat: MOCEF Career Intelligence modules A–G — exchange engine, application import/export with remote-write lock, career dashboard, personal career context, session-only storage with reload restore, application workflow and the combined acceptance gate.
