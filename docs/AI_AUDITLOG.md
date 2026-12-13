@@ -11945,3 +11945,10 @@ Ergebnis:
 - **Befunde:** Clean-Build-Blocker behoben; Evidenz-Cap und Doppel-Apply geschlossen; fremde Harness-Dateien dokumentiert.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md, docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — RELEASE-CLOSURE: TESTZAHLEN UND HARNESS-ENTSCHEIDUNG
+- Typ: Release-Abschluss; Version 2.14.0 im Branch, Main 2.13.0 unverändert.
+- **Testzahlen bereinigt:** 3158 (Sammelabnahme) → 3166 (nach sechs Trust- und zwei Auth-/Exchange-Prüfungen) bei 5 skipped; ein bekannter Umgebungsflake, isoliert grün.
+- **Harness-Dateien:** als reine Testwerkzeuge eingestuft und behalten; keine fremde Änderung überschrieben oder gelöscht.
+- **Independent Review:** weiterhin blockiert (Guard-Konkurrenz), nicht als erledigt gemeldet.
+- Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md

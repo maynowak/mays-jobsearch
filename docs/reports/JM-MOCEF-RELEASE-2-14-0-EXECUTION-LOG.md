@@ -32,3 +32,18 @@
 14. **risks:** nicht reviewte Trust-Änderung; bekannter CV-PDF-Umgebungsflake; Session-Storage ist tab-lokal (kein Durable Profile).
 15. **recommended next actions:** (1) Independent Review nachziehen — Owner/Guard-Slot; (2) Owner-Freigabe für 2.14.0; (3) Merge, Tag, Deployment erst danach.
 16. **explicit non-goals honoured:** kein Merge, kein Deployment, kein Tag, keine neue Architektur.
+
+## Testzahlen-Abgleich (Final Closure)
+
+| Quelle | Ergebnis | Zeitpunkt |
+|---|---|---|
+| FA05-Produktabnahme | 3158 pass / 5 skipped | Stand der Sammelabnahme |
+| Lauf vor der Trust-Verschärfung | 3166 pass / 5 skipped / 1 bekannter Flake | Release-Kandidat |
+| Lauf nach der Trust-Verschärfung | 3166 pass / 5 skipped / 1 bekannter Flake | letzter Produktcode-Stand |
+| Betroffene Suiten danach | 193/193 | nach den letzten Änderungen |
+
+**Auflösung:** Die Differenz zwischen 3158 und 3166 sind die sechs Trust-Tests und zwei zusätzliche Auth-/Exchange-Prüfungen, die nach der Sammelabnahme hinzukamen. Der eine Fehlschlag ist der `CvBuilderEditorPdf`-Umgebungsflake (isoliert 2× 4/4 grün). Seit dem letzten Produktcode-Stand sind ausschließlich Dokumente, Versionsfelder und zwei Harness-Dateien hinzugekommen — **keine Suite erneut ausgeführt**, wie beauftragt.
+
+## Owner-Entscheidung: Harness-Dateien
+
+`tests/e2e/mocef-product-harness.{html,tsx}` und `tests/e2e/mocef-combined-*` sind ausschließlich Testwerkzeuge (kein Import aus `src/`, keine Produktpfade). Sie bleiben erhalten. Keine fremde Änderung wurde überschrieben.
