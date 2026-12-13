@@ -54,6 +54,33 @@ describe("MOCEF workflow existing-form integration", () => {
     expect(await repository.findByJob(JOB.jobId)).not.toBeNull();
   });
 
+  it("FA02 review 2 HIGH: a second application in the queue is not blocked by the first write", async () => {
+    const repository = createSessionApplicationRepository({ initial: [] });
+    const second = { ...JOB, jobId: "workflow-job-2", title: "Second Engineer" };
+    const doc = document([
+      { operationId: "create-1", op: "create", input: { job: JOB } },
+      { operationId: "create-2", op: "create", input: { job: second } },
+    ]);
+    const preview = await previewMocefImport(doc, repository, "session");
+    render(
+      <LangProvider>
+        <MocefWorkflowPanel preview={preview} repository={repository} storageMode="session" />
+      </LangProvider>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Workflow starten" }));
+    for (const label of ["Erste", "Zweite"]) {
+      const open = await screen.findByRole("button", { name: "Bestehendes Formular öffnen" });
+      fireEvent.click(open);
+      fireEvent.change(screen.getByLabelText(/Stellenbeschreibung|Job description/i), {
+        target: { value: `${label} Beschreibung für den Ketten-Test.` },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+      await waitFor(() => expect(screen.getByText(/Bewerbungen: [12]\/2/)).toBeInTheDocument());
+    }
+    expect(await repository.findByJob(JOB.jobId)).not.toBeNull();
+    expect(await repository.findByJob(second.jobId)).not.toBeNull();
+  });
+
   it("FA02 review F1: does not offer the existing form for remote storage", async () => {
     const repository = createSessionApplicationRepository({ initial: [] });
     const doc = document([{ operationId: "create-remote", op: "create", input: { job: JOB } }]);

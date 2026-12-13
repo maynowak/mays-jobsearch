@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ApplicationRepository } from "../lib/applications/repositoryTypes";
 import { previewMocefImport } from "../lib/mocef/preview";
 import type { MocefPreview } from "../lib/mocef/preview";
@@ -209,14 +209,18 @@ export default function MocefWorkflowPanel({
   // F4: the preview fingerprint must be recomputed against the current
   // repository state before any write. Passing the stored value to the engine
   // would only compare it with itself.
+  const fingerprintRef = useRef(preview.fingerprint);
+  const currentFingerprint = async () =>
+    (await previewMocefImport(preview.document, repository, preview.storageMode)).fingerprint;
   const ensureFreshPreview = async (): Promise<boolean> => {
-    const fresh = await previewMocefImport(preview.document, repository, preview.storageMode);
-    if (fresh.fingerprint !== preview.fingerprint) {
+    const fresh = await currentFingerprint();
+    if (fresh !== fingerprintRef.current) {
       setFormError(copy.error);
       return false;
     }
     return true;
   };
+  const adoptOwnState = async () => { fingerprintRef.current = await currentFingerprint(); };
 
   const saveEdit = async (changes: SessionApplicationUpdateChanges) => {
     if (storageMode === "remote") { setFormError(copy.error); return; }
@@ -233,6 +237,7 @@ export default function MocefWorkflowPanel({
       if (!verified) throw new Error("Saved application could not be verified");
       setSnapshot(await engine.completeCurrentWith(verified));
       setFormOpen(false);
+      await adoptOwnState();
       onChanged?.();
     } catch (cause) {
       setFormError(cause instanceof Error ? cause.message : copy.error);
@@ -251,7 +256,14 @@ export default function MocefWorkflowPanel({
     try {
       if (!(await ensureFreshPreview())) return;
       const existing = await repository.findByJob(source.input.job.jobId);
-      const created = existing ?? await repository.create({
+      if (existing) {
+        setSnapshot(await engine.completeCurrentWith(existing));
+        setFormOpen(false);
+        await adoptOwnState();
+        onChanged?.();
+        return;
+      }
+      const created = await repository.create({
         // The workflow owns the job identity; the form contributes user edits
         // (title, company, location, url) but must not replace the MOCEF jobId.
         // F7: explicit mapping. The form may refine the visible fields, but the
@@ -283,6 +295,7 @@ export default function MocefWorkflowPanel({
       if (!verified) throw new Error("Created application could not be verified");
       setSnapshot(await engine.completeCurrentWith(verified));
       setFormOpen(false);
+      await adoptOwnState();
       onChanged?.();
     } catch (cause) {
       setFormError(cause instanceof Error ? cause.message : copy.error);

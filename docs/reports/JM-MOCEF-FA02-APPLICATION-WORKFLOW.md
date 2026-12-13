@@ -68,3 +68,21 @@ Der Reviewer meldete **FAIL** mit einem belegten Remote-Bypass: das Panel bot da
 | **F10** A11y | Panel hat `id="mocef-workflow-panel"`; der Trigger bleibt mit `aria-expanded` |
 
 **Nachweis:** Build OK, 42 Tests in 5 Dateien (Workflow, Panel, Workspace, Formular), Gesamtsuite **2275/2276** (verbleibend: bekannter `CvBuilderEditorPdf`-Umgebungsflake, isoliert grün). Beide Modi sind durch Tests abgedeckt.
+
+## 8. Zweiter Review-Durchlauf (Runde 2b)
+
+Der zweite Reviewer (claude-haiku-5-5; der vorgesehene `gpt-6-luna` ist im Workspace gesperrt) bewertete **FAIL** und fand einen echten HIGH-Regress meines eigenen F4-Fixes:
+
+| Befund | Korrektur |
+|---|---|
+| **HIGH:** nach dem ersten Schreibvorgang blockierte der neu berechnete Fingerprint jede weitere Anwendung der Kette (Dead End) | Baseline wird nach jedem eigenen Schreibvorgang fortgeschrieben (`fingerprintRef` + `adoptOwnState`) — Fremdänderungen werden weiter erkannt, eigene nicht mehr als Stale gewertet |
+| **MEDIUM:** vorhandener Datensatz wurde still überschrieben (`existing ?? create` + `update`) | bei bestehendem Datensatz wird der Vorgang mit dem vorhandenen Datensatz abgeschlossen, **ohne** Fremddaten zu mutieren |
+| **LOW:** `aria-controls` fehlte | ergänzt |
+| **MEDIUM:** Moduswechsel/Workspace-Schließen bei offenem Formular | **offen** |
+| **MEDIUM:** kein Idempotenzschlüssel, Race zwischen Lookup und Create | **offen** (Repository bietet `create` ohne Options) |
+| **LOW:** `start()` ruft `confirmAll()` außerhalb des `try` | **offen** |
+| **LOW:** Formular ist durch Prefill sofort „dirty" | **offen**, bewusst: Schließen fragt nach |
+
+**Nachweis:** neuer Kettentest „a second application in the queue is not blocked by the first write" (2 Anwendungen, beide angelegt), Panel-Suite 5/5.
+
+**Unabhängigkeit:** beide Reviews liefen mit `claude-haiku-5-5`; `gpt-6-luna` ist im Workspace deaktiviert. Eine **modellunabhängige** Bewertung liegt damit nicht vor.
