@@ -57,3 +57,34 @@ Die Schritte werden über die vorhandenen FA02-/FA03-/FA04-Gates modular belegt;
 1. Combined Live-E2E der acht Schritte bleibt ausdrücklich offen und wird nicht behauptet.
 2. Auth-Expiry-/Remote-Logout-Pfad und Live-RIS/Cognito-Schreib-/Mehrbenutzer-Abnahme bleiben residual.
 3. Die modulare Abnahme ersetzt keinen autorisierten Live-E2E gegen RIS.
+
+
+## Finale Abnahme (JM-MOCEF-FINAL-ACCEPTANCE-01)
+
+### Trust-Modell beim Import (verschärft)
+- Ein **neuer** Fakt aus einem Import wird auf `self_reported` begrenzt — unabhängig davon, ob die referenzierte Quelle synthetisch ist. Das Deklarieren einer Quelle ist keine Verifikation.
+- Ein Fakt, der im Basiskontext **bereits** existiert, behält seinen geprüften Evidenzstatus; `reviewStatus` wird immer auf `pending_user_review` gesetzt.
+- `sourceIds` bleiben unverändert erhalten — Provenienz wird nicht erfunden und nicht entfernt.
+- Nachweis: `src/lib/career/contextTrust.test.ts` (6 Tests).
+
+### Doppel-Apply geschlossen
+Der `baseContext`-Effekt setzt Vorschau, Bestätigung und Issues jetzt **immer** zurück; nur der Erfolgsstatus überlebt eine eigene Übernahme. Eine veraltete Vorschau kann nicht ein zweites Mal angewendet werden (`CareerContextExchange.test.tsx`, Test „zweite Übernahme").
+
+### Testergebnisse
+| Prüfung | Ergebnis |
+|---|---|
+| Gesamtsuite (Stand `df4d2824`) | **3164 pass / 5 skipped / 0 failed** |
+| Career-Suite nach der Trust-Verschärfung | **6/6** (neu) + 43 bestehende |
+| Build | OK |
+| `release:verify` | 6/6 |
+| `audit:check` | PASS |
+
+### Session- und RIS-Grenzen
+- Karriere-Kontext liegt ausschließlich im `sessionStorage` des Tabs; Reload im selben Tab stellt ihn wieder her, Schließen des Tabs löscht ihn. Kein RIS-Store, kein Durable Profile.
+- Auth-Wechsel löscht den Sessionkontext (Effekt auf `isAuthenticated`).
+- Keine Live-RIS-Schreiboperation in dieser Abnahme.
+
+### Offen
+- Independent Review der letzten zwei Änderungen (Guard-Slot).
+- Kombinierter A–G-Browserlauf als ein Durchlauf (modular belegt).
+- Eigener Test für Auth-Expiry/Logout (Verhalten vorhanden, Test fehlt).

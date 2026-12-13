@@ -54,12 +54,38 @@ describe("FA04 trust model on import", () => {
     expect(fact?.evidenceStatus).toBe("self_reported");
   });
 
-  it("keeps source_supported when a real (non-synthetic) source backs the claim", () => {
+  it("does not treat a non-synthetic source as automatically verified", () => {
     const base = createCareerContext({ documentId: "base", language: "de", asOf: "2026-12-13" });
     const preview = previewCareerContextImport(base, incoming("source_supported", false, realSource));
     const fact = preview.incoming.facts.find((entry) => entry.id === "fact-1");
-    expect(fact?.evidenceStatus).toBe("source_supported");
+    // A new fact is capped: declaring a source is not verification.
+    expect(fact?.evidenceStatus).toBe("self_reported");
     expect(fact?.sourceIds).toEqual([source.id, realSource.id]);
+    expect(fact?.reviewStatus).toBe("pending_user_review");
+  });
+
+  it("keeps the reviewed status of a fact that already exists in the base", () => {
+    const base = {
+      ...createCareerContext({ documentId: "base", language: "de", asOf: "2026-12-13" }),
+      kind: "context" as const,
+      reviewStatus: "accepted" as const,
+      sources: [source],
+      facts: [
+        {
+          id: "fact-1",
+          category: "qualification" as const,
+          statement: "Bereits geprüft",
+          evidenceStatus: "source_supported" as const,
+          sourceIds: [source.id],
+          reviewStatus: "accepted" as const,
+          synthetic: true,
+        },
+      ],
+    } as CareerContextV1;
+    const preview = previewCareerContextImport(base, incoming("source_supported"));
+    const fact = preview.incoming.facts.find((entry) => entry.id === "fact-1");
+    expect(fact?.evidenceStatus).toBe("source_supported");
+    expect(fact?.reviewStatus).toBe("pending_user_review");
   });
 
   it("keeps an unknown evidence status untouched and still requires review", () => {
