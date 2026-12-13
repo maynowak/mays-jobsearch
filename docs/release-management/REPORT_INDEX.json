@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1993,
-    "topLevelReports": 720,
+    "reportFilesTotal": 1997,
+    "topLevelReports": 723,
     "nestedReports": 3,
-    "assets": 1270,
+    "assets": 1271,
     "orphanedAssets": 870,
-    "bytes": 340184839
+    "bytes": 340198788
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 658,
+      "entries": 660,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-12",
-      "reportRefs": 709,
+      "reportRefs": 712,
       "prs": [
         1,
         2,
@@ -89,7 +89,8 @@
         130,
         131,
         132,
-        133
+        133,
+        142
       ]
     },
     "missingReports": [
@@ -1239,9 +1240,9 @@
     ]
   },
   "linkCheck": {
-    "files": 858,
-    "links": 464,
-    "localLinks": 327,
+    "files": 861,
+    "links": 465,
+    "localLinks": 328,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -10885,6 +10886,28 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-SEO-FOUNDATION-CONSOLIDATION-01.md",
+      "bytes": 7075,
+      "contentHash": "b739e963fa74db79",
+      "title": "JM-SEO-FOUNDATION-CONSOLIDATION-01 — Befund, initiales Rendering und dauerhafte Gates",
+      "category": "docs",
+      "classification": "auto",
+      "status": "** FINAL ACCEPTANCE PASS — DRAFT PR READY FOR OWNER APPROVAL",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        142
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-SEO-FOUNDATION-CONSOLIDATION-01"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-SEO-INDEXING-CONSOLIDATION-01.md",
       "bytes": 17092,
       "contentHash": "bf776fd3e8e793aa",
@@ -11372,6 +11395,26 @@
         "2026-11-25 · JM-UX-CONSOLIDATED-RELEASE-01"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DESCRIPTION-COMPLETENESS-01.md",
+      "bytes": 2948,
+      "contentHash": "012bcada9006c4e0",
+      "title": "JM-UX-JOB-DESCRIPTION-COMPLETENESS-01 — Vollständige Stellenbeschreibungen",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** IMPLEMENTIERT — Tests grün, Abnahme belegt",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · JM-UX-JOB-DESCRIPTION-COMPLETENESS-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -14643,6 +14686,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-12 · rel-2026-12-12-2-12-4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md",
+      "bytes": 1719,
+      "contentHash": "5010b7778ed6cc73",
+      "title": "REL-2026-12-12-2-12-5 — Full Job Descriptions (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASED — PRODUCTION VERIFIED`",
+      "firstDate": "2026-12-12",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        141
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-12 · rel-2026-12-12-2-12-5"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
@@ -21533,6 +21598,11 @@
       "path": "docs/reports/assets/JM-SEARCH-UX-03/mobile-390-en.png",
       "bytes": 200338,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-FOUNDATION-CONSOLIDATION-01/acceptance.txt",
+      "bytes": 2207,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-SEO-INDEXING-CONSOLIDATION-01/acceptance.txt",

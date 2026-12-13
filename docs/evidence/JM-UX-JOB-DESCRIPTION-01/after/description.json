@@ -1,0 +1,200 @@
+[
+  {
+    "view": "match-list match-list--grid",
+    "width": 1440,
+    "scored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5898,
+      "tags": 12
+    },
+    "unscored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5898,
+      "tags": 12
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list match-list--grid",
+    "width": 768,
+    "scored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5944,
+      "tags": 12
+    },
+    "unscored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5944,
+      "tags": 12
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list match-list--grid",
+    "width": 390,
+    "scored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5640,
+      "tags": 12
+    },
+    "unscored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5662,
+      "tags": 12
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list",
+    "width": 1440,
+    "scored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 2476,
+      "tags": 12
+    },
+    "unscored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 2476,
+      "tags": 12
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list",
+    "width": 768,
+    "scored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 2933,
+      "tags": 12
+    },
+    "unscored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 2933,
+      "tags": 12
+    },
+    "overflowX": 0
+  },
+  {
+    "view": "match-list",
+    "width": 390,
+    "scored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5640,
+      "tags": 12
+    },
+    "unscored": {
+      "hasDescription": true,
+      "open": true,
+      "textLength": 10169,
+      "hasStart": true,
+      "hasMiddle": true,
+      "hasEnd": true,
+      "hasRequirements": true,
+      "hasEmployer": true,
+      "clamp": "none",
+      "overflowY": "visible",
+      "height": 5662,
+      "tags": 12
+    },
+    "overflowX": 0
+  }
+]
