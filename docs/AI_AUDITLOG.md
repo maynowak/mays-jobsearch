@@ -11988,3 +11988,10 @@ Ergebnis:
 - **Gates:** FA05-Browser-Gate PASS (DE/EN: Workflow 2/2, Dashboard 2, Planning, Context/Reload, Overflow 0), kombiniertes Gate PASS, `release:verify` 6/6, `audit:check` PASS.
 - **CI PR #150:** alle Checks pass, `mergeable=MERGEABLE`, `mergeStateStatus=CLEAN`, weiterhin Draft.
 - Log: docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-0 — RELEASE-STATUS: released (Tag v2.14.0, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report
+- Typ: Ledger-Reconciliation; Dokumentations-PR; Impact NONE.
+- **Evidenz:** Merge nach main, beide Production-Deployments erfolgreich, Footer mit Version 2.14.0, Live-Sitemap 19 URLs, Tag verifiziert, GitHub Release veröffentlicht.
+- **Ledger:** von `prepared` auf `released` mit Tag, Release und Release-Commit.
+- **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
+- Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md
