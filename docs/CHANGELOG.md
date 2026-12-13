@@ -1,3 +1,10 @@
+2026-12-13 — Version 2.14.1 (Job Detail Completeness PATCH, PR #152) — RELEASE CANDIDATE
+
+- fix: the detail dialog loads the full job description through the existing detail endpoint and uses the same text for display, ATS and the cover letter.
+- fix: provider-truncated descriptions (trailing ellipsis or unterminated sentence) are detected even when task and requirement keywords are present; the Adzuna "rund um die Uhr …" case is covered.
+- fix: the load action is only offered for providers with a real detail endpoint; other sources point to the original posting instead of an ineffective action.
+- Version 2.14.1 prepared as PATCH candidate; Main-Merge, Deployment and Tag remain separate approval gates.
+
 2026-12-13 — Version 2.14.0 (MOCEF Career Intelligence, PR #150) — RELEASE CANDIDATE
 
 - feat: MOCEF Career Intelligence modules A–G — exchange engine, application import/export with remote-write lock, career dashboard, personal career context, session-only storage with reload restore, application workflow and the combined acceptance gate.

@@ -12010,3 +12010,10 @@ Ergebnis:
 - **ATS/Brief:** beide erhalten denselben effektiven Beschreibungstext; Übergabe `reloaded` getestet.
 - **Verifikation:** 5/5 Dialogtests, Build OK, Gates 6/6/PASS.
 - Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — RELEASE-KANDIDAT: 2.14.0 → 2.14.1 (PATCH; #152 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen
+- Typ: Release-Vorbereitung; Branch `feature/jm-ux-job-detail-completeness-02`; Version im Branch 2.14.1, Main unverändert.
+- **Artefakte:** Lockfile beide Felder 2.14.1, Changelog-Eintrag, Ledger `prepared`, Release-Report, Execution Log.
+- **Verifikation:** 31 Tests, Build OK, `release:verify` 6/6, `audit:check` PASS, responsive 1440/768/390 PASS.
+- **Independent Review:** Guard-blockiert, nicht als erledigt gemeldet.
+- Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
