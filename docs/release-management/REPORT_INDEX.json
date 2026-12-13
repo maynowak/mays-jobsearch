@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1999,
+    "reportFilesTotal": 2000,
     "topLevelReports": 724,
     "nestedReports": 3,
-    "assets": 1272,
+    "assets": 1273,
     "orphanedAssets": 870,
-    "bytes": 340211872
+    "bytes": 340213352
   },
   "reconciliation": {
     "auditlog": {
@@ -1242,8 +1242,8 @@
   },
   "linkCheck": {
     "files": 862,
-    "links": 466,
-    "localLinks": 329,
+    "links": 467,
+    "localLinks": 330,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -10984,8 +10984,8 @@
     },
     {
       "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
-      "bytes": 9672,
-      "contentHash": "310b8652412869f7",
+      "bytes": 10112,
+      "contentHash": "87ce01653df28afc",
       "title": "JM-SEO-MARKETING-ORCHESTRA-C — Role and Regional SEO Pilot",
       "category": "unclassified",
       "classification": "unclassified",
@@ -11001,7 +11001,7 @@
         "2026-12-12 · JM-SEO-MARKETING-ORCHESTRA-C",
         "2026-12-13 · JM-SEO-MARKETING-ORCHESTRA-C"
       ],
-      "assetRefCount": 4,
+      "assetRefCount": 5,
       "hasDeployEvidence": false,
       "flags": []
     },
@@ -21714,6 +21714,11 @@
     {
       "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/page-matrix.txt",
       "bytes": 1335,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-SEO-MARKETING-ORCHESTRA-C/release-prep.txt",
+      "bytes": 1040,
       "referenced": true
     },
     {

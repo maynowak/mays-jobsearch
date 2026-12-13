@@ -157,7 +157,13 @@ Evidenz:
 | Dry-Run | `prepare-release` read-only, kein `--write` |
 | Unreleased-PATCH-Kandidaten | in **einem** MINOR-Eintrag konsolidiert |
 | Changelog-Duplikate | keine neuen Duplikate; #142/#144/#145 je einmal im konsolidierten Block |
-| Automatische spätere Nebenwirkungen | Beide Vercel-Projects und IndexNow werden separat dokumentiert; kein Merge in diesem Auftrag |
+| Dry-Run-Source | `3732a005ef00e10bc532cabbaec3a2fccc93f377` |
+| Dry-Run-Ergebnis | `2.13.0`, 3 Bullets, keine Datei geschrieben |
+| Späterer Merge: Auto-Deploy | beide Vercel-Projects (`mays-jobsearch`, `mays-job-matcher`) |
+| Späterer Merge: IndexNow | 15 geänderte öffentliche URLs (5 Produktseiten + 10 Pilotseiten), automatisch nach Production-Deployment; kein manueller Submit |
+| Späterer Merge: Scope | kein Main-Merge in diesem Auftrag; keine Version/Tag/Ledger/Deployment-Ausführung |
+
+[release-prep.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/release-prep.txt)
 
 ## RISIKEN / GRENZEN
 
