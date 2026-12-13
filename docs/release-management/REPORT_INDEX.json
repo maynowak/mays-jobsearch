@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340215836
+    "bytes": 340216515
   },
   "reconciliation": {
     "auditlog": {
@@ -10984,12 +10984,12 @@
     },
     {
       "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
-      "bytes": 10256,
-      "contentHash": "e8f27067d15118eb",
+      "bytes": 10935,
+      "contentHash": "79045e30d2eca42c",
       "title": "JM-SEO-MARKETING-ORCHESTRA-C — Role and Regional SEO Pilot",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** `INTEGRATED ACCEPTANCE — PENDING INDEPENDENT REVIEW — NO MAIN MERGE`",
+      "status": "** `INTEGRATED ACCEPTANCE PASS — INDEPENDENT REVIEW PASS — 2.13.0 CANDIDATE READY FOR OWNER APPROVAL`",
       "firstDate": "2026-12-13",
       "era": "auditlog-era",
       "lastCommit": null,
