@@ -10,7 +10,7 @@ import { sourceLabels } from "./SourceBadge";
 import ScoreBadge from "./ScoreBadge";
 import { translateJobDescription } from "../api";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
-import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
+import { canLoadMoreDescription, hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 
 interface Props {
@@ -268,7 +268,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
             {descriptionIsIncomplete && (
               <>
                 <p className="job-detail__missing" role="note">{t("jobDetail.partialDescription")}</p>
-                {detailState === "idle" && !detailedJob && (
+                {detailState === "idle" && !detailedJob && canLoadMoreDescription(job) && (
                   <button
                     type="button"
                     className="btn-ghost"
@@ -276,6 +276,9 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
                   >
                     {t("jobDetail.loadFull")}
                   </button>
+                )}
+                {detailState === "idle" && !detailedJob && !canLoadMoreDescription(job) && (
+                  <p className="job-detail__missing" role="note">{t("jobDetail.loadUnavailable")}</p>
                 )}
                 {detailState === "loading" && (
                   <p className="job-detail__missing" role="status">{t("jobDetail.loadingFull")}</p>

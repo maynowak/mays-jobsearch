@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2010,
-    "topLevelReports": 733,
+    "reportFilesTotal": 2011,
+    "topLevelReports": 734,
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340254561
+    "bytes": 340256608
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 668,
+      "entries": 669,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-13",
-      "reportRefs": 722,
+      "reportRefs": 723,
       "prs": [
         1,
         2,
@@ -1246,7 +1246,7 @@
     ]
   },
   "linkCheck": {
-    "files": 872,
+    "files": 873,
     "links": 469,
     "localLinks": 332,
     "broken": [
@@ -11576,6 +11576,28 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md",
+      "bytes": 2047,
+      "contentHash": "241c97ead9c0cc07",
+      "title": "JM-UX-JOB-DETAIL-COMPLETENESS-02 — Execution Log",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-13",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02.md",

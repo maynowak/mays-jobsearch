@@ -12002,3 +12002,11 @@ Ergebnis:
 - **Änderung:** Ladeaktion im Dialog über den bestehenden `loadJobDescriptionForAts`; ein effektiver Job für Anzeige, ATS und Anschreiben; unvollständige Beschreibung bleibt gekennzeichnet, ohne erfundene Inhalte.
 - **Verifikation:** 3/3 neue Tests (Erfolg mit Anfang/Mitte/Ende, Quelle ohne Mehrdaten, Fehlerfall), Build OK.
 - Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02.md
+
+2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02 — KÜRZUNGSERKENNUNG UND PROVIDER-FÄHIGKEIT
+- Typ: Fortsetzung derselben Mission; Branch unverändert; Version 2.14.0.
+- **Adzuna-Regression:** Text endet mit „rund um die Uhr …"; die Suffizienzprüfung hielt ihn wegen Aufgaben-/Anforderungswörtern für vollständig. Neu: `looksTruncated` (Ellipse oder fehlendes Satzende) stuft als `limited` ein und setzt den Reason `truncated`.
+- **Provider:** nur `arbeitsagentur` hat einen Detail-Endpoint; `canLoadMoreDescription` verhindert eine wirkungslose Ladeaktion, stattdessen erscheint der Hinweis auf die Originalanzeige.
+- **ATS/Brief:** beide erhalten denselben effektiven Beschreibungstext; Übergabe `reloaded` getestet.
+- **Verifikation:** 5/5 Dialogtests, Build OK, Gates 6/6/PASS.
+- Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
