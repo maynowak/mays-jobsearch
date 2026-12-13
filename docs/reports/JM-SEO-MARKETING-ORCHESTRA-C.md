@@ -1,13 +1,13 @@
 # JM-SEO-MARKETING-ORCHESTRA-C — Role and Regional SEO Pilot
 
-**Status:** `ROLE & REGIONAL SEO PILOT READY — LOCAL VERIFIED — NO PRODUCTION ACTIVATION`  
-**Base main:** `86e91a044d18e70c0a1db45356b01480947a8234`  
+**Status:** `INTEGRATED ACCEPTANCE — PENDING INDEPENDENT REVIEW — NO MAIN MERGE`  
+**Base main:** `d0d8a7ffa95076cce1c1f247e0aacabace0547ee`  
 **Branch:** `feature/jm-seo-marketing-orchestra-c`  
 **Implementation commit:** `5560207c4d003f43dbab0441d29a1b39c356ec9a`  
-**Version:** 2.12.4 (current main; unchanged by this task)  
+**Version:** 2.12.5 (current main; unchanged by this task)  
 **Release impact:** `MINOR_CANDIDATE`  
 **Target version (candidate only):** `2.13.0`  
-**Date:** 2026-12-12
+**Date:** 2026-12-13
 
 ## DID / DONE / OPEN / BLOCKED
 
@@ -39,10 +39,10 @@
 | Version / Lockfile / Changelog | 2.12.4 / unverändert / unverändert |
 
 ### OPEN
-- Kein Production-Deployment und keine Live-Indexierung in diesem Auftrag.
+- PR #142 ist nicht gemerged; keine Production-Aktivierung, kein Release, kein Tag, kein Ledger-APPLY.
 - Reguläre Indexierung bleibt `NOT_VERIFIED`, bis eine separat freigegebene Production-Aktivierung erfolgt.
 - Externe Suchperformance-/Keyword-Daten bleiben `ACCESS_BLOCKED`/`NO_DATA`.
-- Draft-PR/Feature-Branch-Push erst nach separat erteilter Freigabe.
+- Independent Review und finale Owner-Freigabe stehen aus.
 
 ### BLOCKED
 Keine technische Blockade. Die Production-Aktivierung ist bewusst nicht autorisiert.
@@ -118,7 +118,46 @@ RMV/Wiesbaden/Offenbach, Rheinland-Pfalz/Ingelheim/Rheinbrücke) sind je Seite v
 Evidenz:
 [page-matrix.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/page-matrix.txt),
 [browser-smoke.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/browser-smoke.txt),
-[test-evidence.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/test-evidence.txt).
+[test-evidence.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/test-evidence.txt),
+[integration-acceptance.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/integration-acceptance.txt).
+
+## INTEGRATION 2026-12-13
+
+- Main `d0d8a7ff` kontrolliert per merge-forward in den Orchestra-C-Branch übernommen.
+- SEO-Foundation (H1, UTF-8/OG, Build-/PR-/Main-/Release-/Production-Gates, 19-Routen-sitemapdynamisch) und MOCEF-FA01-Roadmap vollständig erhalten.
+- Marketing-Roadmap gemäß Issue #146 konsolidiert: 2.13 SEO-Pilot, 2.14 Workflow, 2.15 Dashboard, 2.16 Personal Knowledge; alle zukünftigen Versionen unverbindlich. Die historische F00-/Analytics-Baseline blieb unverändert.
+- Changelog auf **einen** Unreleased-MINOR-Eintrag konsolidiert; die früheren PATCH-Einträge #144/#145 sind darin referenziert, keine Duplikate.
+- Audit-/Report-Index semantisch regeneriert.
+
+## INTEGRATED ACCEPTANCE
+
+| Prüfung | Ergebnis |
+|---|---|
+| 19 Sitemap-Routen, initiales HTML | **19/19 H1**, UTF-8, Self-Canonical, Robots |
+| 19 Sitemap-Routen, gerendertes DOM | **19/19 H1**, initial/gerendert textgleich |
+| OpenGraph | **16/16 Nicht-Legal-Routen** (3 Rechtstexte absichtlich OG-frei) |
+| Interne Verlinkung | **10/10 Pilotseiten** mit Produkt-/Related-/Footer-Links |
+| JSON-LD | 0 implementiert (nur Konzept, kein Auftrag) |
+| Browser-Smoke 320/768/1440 | **30/30 PASS** |
+| Regionale Eigenständigkeit | Overlap-Guard + lokale Marker **PASS** |
+| Fokussierte SEO-Tests | **130/130 PASS** |
+| Vollsuite | **2992 PASS / 5 skipped** (finaler Lauf nach Index-Regeneration) |
+| Build | **PASS** |
+| `release:verify` | **6/6 PASS** |
+| `audit:check` | **PASS** |
+| Report-Index | **drift none** |
+
+## RELEASE PREPARATION
+
+| Element | Ergebnis |
+|---|---|
+| Klassifikationen seit `v2.12.5` | **#145 PATCH**, **#144 PATCH**, **#142 MINOR** |
+| Aggregierter Impact | **MINOR** |
+| Nächste Version im Dry-Run | **2.13.0** |
+| Dry-Run | `prepare-release` read-only, kein `--write` |
+| Unreleased-PATCH-Kandidaten | in **einem** MINOR-Eintrag konsolidiert |
+| Changelog-Duplikate | keine neuen Duplikate; #142/#144/#145 je einmal im konsolidierten Block |
+| Automatische spätere Nebenwirkungen | Beide Vercel-Projects und IndexNow werden separat dokumentiert; kein Merge in diesem Auftrag |
 
 ## RISIKEN / GRENZEN
 
@@ -134,7 +173,7 @@ Evidenz:
 
 - `RELEASE_IMPACT=MINOR_CANDIDATE`
 - `TARGET_VERSION=2.13.0` (nur Kandidat; keine Versionsänderung in diesem Auftrag)
-- Aktueller Main: 2.12.4; dieser Branch ändert die Version nicht
+- Aktueller Main: 2.12.5; dieser Branch ändert die Version nicht
 - Kein Tag, kein Release, kein Ledger-APPLY, kein Production-Deployment, keine IndexNow-Übermittlung.
 
 ## AGENTEN / MODELLE

@@ -5,9 +5,9 @@
 **Grenze:** Keine Produktimplementierung in Orchestra A. Orchestra B ist als
 **2.12.3** produktiv veröffentlicht; F00 ist eine partielle, read-only
 Baseline. Der Bing-Live-Re-Test vom 12.12.2026 ist PASS, die tatsächliche
-Indexierung bleibt jedoch `NOT_VERIFIED`. Roadmap: **2.13.0** Sequential
-Application Workflow, **2.14.0** Career Dashboard, **2.15.0** Personal Career
-Knowledge.
+Indexierung bleibt jedoch `NOT_VERIFIED`. Roadmap (unverbindliche Planung):
+**2.13.0** SEO-Pilot, **2.14.0** Sequential Application Workflow, **2.15.0**
+Career Dashboard, **2.16.0** Personal Career Knowledge.
 
 ---
 
@@ -75,7 +75,7 @@ Fünf öffentliche Produktseiten, die jeweils eine konkrete Suchintention bedien
 - **Sitemap:** neue öffentliche URLs erst nach Freigabe und Implementierung ergänzen.
 - **CTA-Ziele:** `/search` (öffentlich), `/cv-builder/workspace` (öffentlich/session), `/profil` (Login für Bewerbungen).
 - **Keine neuen Tracking-Dienste** ohne separaten Privacy-/Owner-Beschluss.
-- **Keine Versionszuweisung:** Content kann unabhängig von 2.13.0/2.14.0/2.15.0 erscheinen; Produktfunktionen bleiben unverändert.
+- **Keine Versionszuweisung:** Content kann unabhängig von 2.13.0/2.14.0/2.15.0/2.16.0 erscheinen; Produktfunktionen bleiben unverändert und die genannten Versionen sind unverbindliche Planung.
 
 ---
 
