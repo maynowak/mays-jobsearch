@@ -32,11 +32,11 @@
 | JobPosting-Markup | keines |
 | Erfundene Jobs/Gehälter/Statistiken | keine |
 | Massenkombination Rolle × Region | keine |
-| Fokussierte SEO-Tests | **204/204 PASS** |
-| Vollsuite serial | **2969 PASS / 5 skipped** |
+| Fokussierte SEO-Tests | **130/130 PASS** |
+| Vollsuite serial | **2992 PASS / 5 skipped** |
 | Build | **PASS** |
 | Browser-Smoke 320/768/1440 | **30/30 PASS** |
-| Version / Lockfile / Changelog | 2.12.4 / unverändert / unverändert |
+| Version / Lockfile / Changelog | 2.12.5 / unverändert / konsolidiert |
 
 ### OPEN
 - PR #142 ist nicht gemerged; keine Production-Aktivierung, kein Release, kein Tag, kein Ledger-APPLY.
@@ -93,10 +93,10 @@ Keine technische Blockade. Die Production-Aktivierung ist bewusst nicht autorisi
 | Mobile UX | 320/768/1440 ohne horizontalen Overflow |
 | Accessibility | Skip-Link, Main-Landmark, Fokus-`tabindex`, lang=de, Navigation-Labels |
 | Datenschutz/Security | keine PII, keine Tracker, keine privaten App-Links, kein Script |
-| Regression | 2970 PASS / 5 skipped (final serial run) |
+| Regression | 2992 PASS / 5 skipped (final serial run) |
 | Build/TypeScript | PASS |
 | `audit:check` | **PASS**, 0 neue Findings, 0 Orphans |
-| `release:verify` | **5/5 PASS** |
+| `release:verify` | **6/6 PASS** |
 | Report-Index | **drift none**, regressions 0 |
 | SHA-Evidence | **PASS** |
 
@@ -119,7 +119,9 @@ Evidenz:
 [page-matrix.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/page-matrix.txt),
 [browser-smoke.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/browser-smoke.txt),
 [test-evidence.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/test-evidence.txt),
-[integration-acceptance.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/integration-acceptance.txt).
+[integration-acceptance.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/integration-acceptance.txt),
+[full-suite.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/full-suite.txt),
+[release-prep.txt](assets/JM-SEO-MARKETING-ORCHESTRA-C/release-prep.txt).
 
 ## INTEGRATION 2026-12-13
 

@@ -11776,7 +11776,7 @@ Ergebnis:
 - Sechs Berufsfeldseiten und vier Regionsseiten als eigenständige statische Pilotseiten;
   keine Massenkombination Rolle × Region, keine erfundenen Stellen/Gehälter/Statistiken.
 - Sitemap 19 öffentliche URLs; eindeutige Metadaten, Self-Canonicals und interne Verlinkung.
-- Fokussiert 204/204, Vollsuite serial 2969 PASS/5 skipped, Build PASS, Browser-Smoke 30/30.
+- Fokussiert 204/204, Vollsuite serial 2969 PASS/5 skipped, Build PASS, Browser-Smoke 30/30 (historischer Initiallauf; final integriert 130/130 und 2992/5 siehe 2026-12-13-Eintrag).
 - Keine Produkt-/Versions-/Deployment-/IndexNow-Änderung; Indexierung NOT_VERIFIED.
 - Log: docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
 
