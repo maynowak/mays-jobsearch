@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2004 |
-| Top-level reports (classified) | 727 |
+| Report files (docs/reports, recursive) | 2005 |
+| Top-level reports (classified) | 728 |
 | Nested reports | 3 |
 | Assets | 1274 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 340227787 |
+| Bytes | 340235144 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 68 |
 | security | 10 |
-| unclassified | 35 |
+| unclassified | 36 |
 | ux | 143 |
 | verification | 13 |
 
@@ -37,22 +37,22 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 727 |
+| baseline | 611 | | auditlog-era | 728 |
 | auto | 81 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 35 | |  |  |
+| unclassified | 36 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 14 | 317 | delta |
+| Unreferenced reports | 15 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 727 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 728 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 35
+- Unclassified reports (need reliable evidence): 36
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -103,6 +103,7 @@
   - docs/reports/JM-MEGA-ORCHESTRA-UNIFIED-RESULTS-01.md
   - docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md
   - docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md
+  - docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md
   - docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
   - docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md

@@ -32,6 +32,8 @@ interface Props {
   onCancel: () => void;
   canSaveDraft?: boolean;
   onSaveDraft?: (job: Job, reference: ApplicationJobReferenceV1) => Promise<void>;
+  /** Optional dirty notification for embedding workflows. */
+  onDirtyChange?: (dirty: boolean) => void;
   /** Optional prefill for a controlled workflow create operation. */
   prefill?: ManualJobPrefill;
 }
@@ -46,6 +48,7 @@ export default function NewApplicationForm({
   canSaveDraft = false,
   onSaveDraft,
   prefill,
+  onDirtyChange,
 }: Props) {
   const { t, lang } = useLang();
   const ids = useId();
@@ -70,9 +73,23 @@ export default function NewApplicationForm({
     () => evaluateDescription(normalized),
     [normalized]
   );
-  const dirty = Boolean(
-    description.trim() || title.trim() || company.trim() || location.trim() || url.trim()
-  );
+  // Dirty is measured against the initial (possibly prefilled) values, so an
+  // untouched prefilled form is not reported as unsaved work.
+  const initial = useRef({
+    description: prefill?.descriptionPlain ?? "",
+    title: prefill?.title ?? "",
+    company: prefill?.companyName ?? "",
+    location: (prefill?.location ?? []).join(", "),
+    url: prefill?.url ?? "",
+  });
+  const dirty =
+    initial.current.description !== description ||
+    initial.current.title !== title ||
+    initial.current.company !== company ||
+    initial.current.location !== location ||
+    initial.current.url !== url;
+
+  useEffect(() => { onDirtyChange?.(dirty); }, [dirty, onDirtyChange]);
 
   useEffect(() => {
     descriptionRef.current?.focus();

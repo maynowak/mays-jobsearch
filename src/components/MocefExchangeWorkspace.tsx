@@ -98,6 +98,7 @@ function Diff({ item }: { item: MocefPreviewItem }) {
 export default function MocefExchangeWorkspace({ repository, applications, storageMode, onChanged }: Props) {
   const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
+  const [workflowDirty, setWorkflowDirty] = useState(false);
   const [tab, setTab] = useState<"export" | "import">("export");
   const [selection, setSelection] = useState<MocefExportSelection>({});
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -125,7 +126,15 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     if (previewRunsRef.current === 0) setPreviewBusy(false);
   };
 
+  const confirmDiscardWorkflow = () => {
+    if (!workflowDirty) return true;
+    if (typeof window === "undefined" || typeof window.confirm !== "function") return false;
+    return window.confirm(t("mocef.workflow.discardPrompt"));
+  };
+
   const invalidatePreview = () => {
+    // Unsaved workflow form input must not be dropped silently.
+    if (!confirmDiscardWorkflow()) return;
     previewEpochRef.current += 1;
     setPreview(null);
     setConfirmed(false);
@@ -282,7 +291,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
         </div>
         <div className="mocef-workspace__bar-actions">
           <button ref={helpButtonRef} type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
-          <button type="button" className="btn-ghost" aria-expanded={open} aria-controls="mocef-workspace-panel" onClick={() => setOpen((value) => !value)}>
+          <button type="button" className="btn-ghost" aria-expanded={open} aria-controls="mocef-workspace-panel" onClick={() => { if (!confirmDiscardWorkflow()) return; setOpen((value) => !value); }}>
             {open ? t("mocef.close") : t("mocef.open")}
           </button>
         </div>
@@ -389,7 +398,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                   </label>
                   <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
                   {storageMode === "session" && (
-                    <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen}>
+                    <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen} aria-controls="mocef-workflow-panel">
                       {t("mocef.workflow.open")}
                     </button>
                   )}
@@ -401,6 +410,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                   repository={repository}
                   storageMode={storageMode}
                   onChanged={onChanged}
+                  onDirtyChange={setWorkflowDirty}
                 />
               )}
             </div>
