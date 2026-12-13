@@ -1,6 +1,6 @@
 import type { StateStore } from "oidc-client-ts";
 import { oidcConfig } from "./oidcConfig";
-import { clearCareerContextSession, CAREER_CONTEXT_SESSION_KEY } from "./career/contextSession";
+import { clearCareerContextSession } from "./career/contextSession";
 
 /**
  * JM-MULTITAB-SESSION-INTEGRITY-01

@@ -146,8 +146,12 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   useEffect(() => {
     // A repository, storage-mode or session/applications change invalidates any
     // preview and confirmation that belongs to the previous state.
+    // While the workflow panel is open, its own repository writes update the
+    // application list. Do not invalidate the preview or unmount the panel;
+    // every write is still guarded by the preview fingerprint.
+    if (workflowOpen) return;
     invalidatePreview(false);
-  }, [repository, storageMode, applications]);
+  }, [repository, storageMode, applications, workflowOpen]);
 
   useEffect(() => {
     importTextRef.current = importText;
