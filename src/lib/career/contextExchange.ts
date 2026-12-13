@@ -501,7 +501,22 @@ export function previewCareerContextImport(
   normalized.researchFindings = normalized.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
   normalized.kind = "context-draft";
   normalized.reviewStatus = "pending_user_review";
-  normalized.facts = normalized.facts.map((fact) => ({ ...fact, reviewStatus: "pending_user_review" }));
+  normalized.facts = normalized.facts.map((fact) => {
+    // Trust model: an imported source claim must not present itself as
+    // independently verified. If every referenced source is synthetic (or the
+    // fact itself is synthetic), a "source_supported" claim is downgraded to
+    // "self_reported". Provenance (sourceIds) is preserved unchanged.
+    const sources = fact.sourceIds
+      .map((id) => normalized.sources.find((source) => source.id === id))
+      .filter((source): source is NonNullable<typeof source> => Boolean(source));
+    const onlySyntheticSources = sources.length > 0 && sources.every((source) => source.synthetic);
+    const mustDowngrade = (fact.synthetic || onlySyntheticSources) && fact.evidenceStatus === "source_supported";
+    return {
+      ...fact,
+      evidenceStatus: mustDowngrade ? "self_reported" : fact.evidenceStatus,
+      reviewStatus: "pending_user_review",
+    };
+  });
   normalized.recommendations = normalized.recommendations.map((recommendation) => ({
     ...recommendation,
     status: "proposed",
