@@ -47,3 +47,11 @@
 ## Owner-Entscheidung: Harness-Dateien
 
 `tests/e2e/mocef-product-harness.{html,tsx}` und `tests/e2e/mocef-combined-*` sind ausschließlich Testwerkzeuge (kein Import aus `src/`, keine Produktpfade). Sie bleiben erhalten. Keine fremde Änderung wurde überschrieben.
+
+## Review-Closure-Versuch
+
+- **Zeitpunkt:** 2026-12-13, auf dem Release-Stand.
+- **Ergebnis:** `[MAYS-GUARD] GUARD_CONCURRENCY: maxConcurrent 2 reached`.
+- **Reaktion:** genau ein Versuch, keine Retry-Schleife, keine Guard-Manipulation.
+- **Konsequenz:** Die drei letzten Produktänderungen (Evidenz-Cap, Reset-gegen-Doppel-Apply, Build-Fix) bleiben **unreviewt**. Sie sind durch sechs Trust-Tests, den Doppel-Apply-Test und den Auth-Test abgedeckt, aber nicht unabhängig bewertet.
+- **Nicht behauptet:** Es wird kein Review-Ergebnis dokumentiert, das nicht existiert.

@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 768 |
-| Einträge mit Report-Verweis | 720 |
+| Log-Einträge | 769 |
+| Einträge mit Report-Verweis | 721 |
 | Verknüpfte Reports | 732 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 448 |
+| Einträge ohne Statusangabe | 449 |
 
 ## Verknüpfte Reports
 
@@ -851,6 +851,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-13 | JM-MOCEF-FA04-FA05 | NOT_STATED | docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md |
 | 2026-12-13 | JM-MOCEF-FA04-FA05 | NOT_STATED | docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md |
 | 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md |
+| 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
 | 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
 | 2026-12-13 | rel-2026-12-13-2-14-0 | NOT_STATED | docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md |
 
