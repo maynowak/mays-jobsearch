@@ -19524,6 +19524,135 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   white-space: normal;
 }
 
+/* JM-UX-JOB-DETAIL-RECOVERY-03: compact overview. The collapsed summary carries
+   the description label and a short plain-text preview as ONE text node (never
+   HTML); the full sanitized HTML stays in the body and is revealed only when
+   the user expands the native disclosure. Preview/hint are scoped to the result
+   cards — the dialog keeps its own layout untouched. */
+.match-description > summary.match-description__summary,
+.remaining-description-wrap > summary.remaining-description__summary {
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Exactly one hint when a card has no description (empty) or only a shortened
+   source copy (insufficient). role="note" is set in the components. */
+.job-description-hint {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 7%, var(--surface));
+  color: var(--text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* JM-UX-JOB-DETAIL-RECOVERY-03: unified button hierarchy for the result cards
+   and the detail dialog footer — exactly one primary action per action bar.
+   The primary look reuses the existing turquoise tokens already used by
+   .letter-btn (same colours, no new colour system); posting link, letter and
+   ATS stay subordinate. The inert dialog hooks
+   .job-detail__action--primary/--secondary are styled here so both surfaces
+   share one hierarchy. Colour/metric only — no dialog layout rules change. */
+.job-actions .job-action--primary,
+.job-detail__action--primary {
+  color: var(--text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  background:
+    repeating-linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.16) 0 1px,
+      rgba(255, 255, 255, 0.02) 1px 3px,
+      rgba(245, 245, 245, 0.06) 3px 4px,
+      rgba(255, 255, 255, 0) 4px 5px,
+      rgba(245, 245, 245, 0.12) 5px 6px,
+      rgba(255, 255, 255, 0) 6px 8px
+    ),
+    repeating-linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0) 0 14px,
+      rgba(224, 231, 255, 0.05) 14px 15px,
+      rgba(255, 255, 255, 0.02) 15px 30px
+    ),
+    var(--btn-gradient-primary);
+  border: 1px solid rgba(13, 148, 136, 0.4);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -4px 7px rgba(240, 250, 250, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 2px 3px rgba(13, 148, 136, 0.12),
+    0 10px 24px rgba(13, 148, 136, 0.18);
+}
+
+.job-actions .job-action--primary:hover,
+.job-detail__action--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04) contrast(1.02);
+}
+
+.job-actions .job-action--primary:focus-visible,
+.job-detail__action--primary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Secondary actions keep the existing outline/link treatment. The letter
+   action carries the shared turquoise gradient globally, so inside a card it
+   must be demoted explicitly to leave exactly one primary action. */
+.job-actions .job-action--secondary.letter-btn,
+.job-detail__action--secondary.letter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border-primary);
+  color: var(--text-link);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.job-actions .job-action--secondary.letter-btn:hover,
+.job-detail__action--secondary.letter-btn:hover {
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+
+.job-actions .job-action--secondary.letter-btn:active,
+.job-detail__action--secondary.letter-btn:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Subordinate contract for both surfaces: a secondary hook never carries the
+   filled primary treatment or elevation. Hover/focus states of the base
+   classes stay in charge. */
+.job-actions .job-action--secondary:not(.letter-btn):not(:hover),
+.job-detail__action--secondary:not(.letter-btn):not(:hover) {
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* Stable action-bar metrics: the ATS loading label swaps inside the same
+   control, long labels wrap instead of overflowing, and the row height does
+   not jump between idle and loading at 390/768/1440 px. */
+.job-actions > * {
+  min-height: 40px;
+  max-width: 100%;
+}
+
+@media (max-width: 520px) {
+  .job-actions {
+    gap: 8px;
+  }
+  .job-actions .job-action--primary {
+    flex: 1 1 100%;
+  }
+}
+
 /* JM-UX-JOB-DESCRIPTION-COMPLETENESS-01: job tags come from external data and
    are no longer capped, so a single long token must wrap instead of overflowing
    the card at 390 px. */

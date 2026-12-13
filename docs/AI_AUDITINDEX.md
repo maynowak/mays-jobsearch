@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 779 |
-| Einträge mit Report-Verweis | 731 |
-| Verknüpfte Reports | 735 |
-| Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 459 |
+| Log-Einträge | 780 |
+| Einträge mit Report-Verweis | 732 |
+| Verknüpfte Reports | 736 |
+| Reports ohne Log-Eintrag | 1 |
+| Einträge ohne Statusangabe | 460 |
 
 ## Verknüpfte Reports
 
@@ -864,4 +864,14 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-13 | rel-2026-12-13-2-14-1 | NOT_STATED | docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md |
 | 2026-12-13 | rel-2026-12-13-2-14-1 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md |
 | 2026-12-13 | rel-2026-12-13-2-14-1 | NOT_STATED | docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md |
+| 2026-12-13 | JM-UX-JOB-DETAIL-RECOVERY-03 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md |
+
+## Reports ohne Log-Eintrag
+
+Diese 1 Dateien existieren, werden aber von keinem Eintrag genannt.
+Sie sind Altbestand, solange kein Eintrag sie erwähnt — nicht gelöscht, nur benannt.
+
+| Report |
+| --- |
+| docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md |
 

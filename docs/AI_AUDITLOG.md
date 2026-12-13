@@ -12031,3 +12031,12 @@ Ergebnis:
 - **Ledger** `rel-2026-12-13-2-14-1` → `released`, Freigabe `approved`.
 - **Auslieferung:** ein Host liefert 2.14.1; kanonische Domain bleibt **RATE_LIMITED / PENDING** (Vercel-Deploy-Limit). Teilauslieferung ausdrücklich dokumentiert.
 - Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
+
+2026-12-13 · JM-UX-JOB-DETAIL-RECOVERY-03 — KOMPAKTE ÜBERSICHT + AUTO-NACHLADEN (BRANCH)
+- Typ: Produktänderung auf Branch; Basis main; Version **nicht** geändert (2.14.2 nur vorgeschlagen).
+- **P01:** Karten standardmäßig geschlossen, Klartext-Vorschau, genau ein Hinweis, Button-Hierarchie.
+- **P02:** Nachlade-Gate korrigiert (leere Beschreibung zählt als unvollständig), Auto-Load einmalig beim Öffnen, Ladezustand, Fehler/Quote/Nicht-verfügbar getrennt, doppelte Warnungen entfernt.
+- **Tests:** 111/111 über sieben Dateien; `tsc` exit 0. **Acceptance:** exit 0, Overflow 0 px in 12 Kombinationen (DE/EN, Grid/Liste, 1440/768/390).
+- **Review:** unabhängig, PASS-WITH-FINDINGS; zwei MEDIUM-Befunde per Diff als vorbestehend belegt, LOW-Befunde offen.
+- **Guard:** zwei abgeschlossene Slots nach freigegebener Prozedur freigegeben (Backup + Lock).
+- Log: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
