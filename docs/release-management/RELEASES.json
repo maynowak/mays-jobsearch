@@ -544,12 +544,15 @@
           "impact": "MINOR"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-KANDIDAT: 2.12.5 → 2.13.0 (MINOR; #145 PATCH, #144 PATCH, #142 MINOR) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen"
+        "auditlog": "2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-STATUS: released (Tag v2.13.0, GitHub Release, Production verifiziert) — Quelle siehe Ledger und Release-Report"
       },
-      "releaseApproval": "approved"
+      "releaseApproval": "approved",
+      "tag": "v2.13.0",
+      "githubRelease": "v2.13.0",
+      "releaseCommit": "9c82c7c7fa9abc3a8215703920cfed322c90c219"
     }
   ]
 }

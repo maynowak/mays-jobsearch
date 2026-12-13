@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 760 |
-| Einträge mit Report-Verweis | 712 |
+| Log-Einträge | 761 |
+| Einträge mit Report-Verweis | 713 |
 | Verknüpfte Reports | 725 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 440 |
+| Einträge ohne Statusangabe | 441 |
 
 ## Verknüpfte Reports
 
@@ -842,5 +842,6 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | JM-MOCEF-ROADMAP-UPDATE-01 | NOT_STATED | docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md |
 | 2026-12-13 | JM-MOCEF-ROADMAP-UPDATE-01 / FA00 | NOT_STATED | docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md |
 | 2026-12-13 | JM-SEO-MARKETING-ORCHESTRA-C | NOT_STATED | docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md |
+| 2026-12-13 | rel-2026-12-13-2-13-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md |
 | 2026-12-13 | rel-2026-12-13-2-13-0 | NOT_STATED | docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md |
 
