@@ -11852,3 +11852,11 @@ Ergebnis:
 - **Ledger:** Status von `prepared` auf `released` mit Tag, GitHub Release und Release-Commit überführt.
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md
+
+2026-12-13 · JM-CAREER-CONSOLIDATION-01 — INTEGRATIONSBASIS FÜR FA02–FA05
+- Typ: Branch-Konsolidierung; Branch `feature/jm-mocef-integration-01`; Version 2.12.5 unverändert.
+- **Bestand:** h0p (80 Commits) als reifster Kandidat; kein Integrationsbranch vorhanden, neu angelegt.
+- **Übernommen:** 19 Dateien aus h0p (Career-Module, drei Komponenten, synthetische Beispiele) plus 24 CSS-Zeilen; Konflikt in `styles.css` manuell aufgelöst.
+- **Nicht übernommen:** Application-Workflow-Branch — `previewMocefImport` und `NewApplicationForm` haben sich über 114 Commits strukturell geändert; Anpassung wäre FA02-Implementierung, nicht Integration.
+- **Verifikation:** Build OK, 128/128 Career-Tests, SEO-Gate PASS. Vier Gesamtsuiten-Fehler: zwei Umgebungsflakes (isoliert grün), einer durch den noch nicht erneuerten Index, einer vorbestehend auf main (`ManualSearchProfiles.authRace`, auf reinem main reproduziert).
+- Log: docs/reports/JM-CAREER-CONSOLIDATION-01.md

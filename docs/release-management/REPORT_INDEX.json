@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 1993,
-    "topLevelReports": 722,
+    "reportFilesTotal": 1994,
+    "topLevelReports": 723,
     "nestedReports": 3,
     "assets": 1268,
     "orphanedAssets": 870,
-    "bytes": 340188190
+    "bytes": 340193008
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 659,
+      "entries": 660,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-12",
-      "reportRefs": 711,
+      "lastEntry": "2026-12-13",
+      "reportRefs": 712,
       "prs": [
         1,
         2,
@@ -1239,7 +1239,7 @@
     ]
   },
   "linkCheck": {
-    "files": 860,
+    "files": 862,
     "links": 462,
     "localLinks": 325,
     "broken": [
@@ -5981,6 +5981,26 @@
       "flags": [
         "category-preserved-from-index"
       ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-CONSOLIDATION-01.md",
+      "bytes": 4818,
+      "contentHash": "c29cc2cf024a4866",
+      "title": "JM-CAREER-CONSOLIDATION-01 — Integrationsbasis für FA02–FA05",
+      "category": "docs",
+      "classification": "auto",
+      "status": "** INTEGRIERT — Build grün, 128 Career-Tests grün",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-CAREER-CONSOLIDATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
