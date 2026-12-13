@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340257509
+    "bytes": 340257913
   },
   "reconciliation": {
     "auditlog": {
@@ -11579,8 +11579,8 @@
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md",
-      "bytes": 2047,
-      "contentHash": "241c97ead9c0cc07",
+      "bytes": 2451,
+      "contentHash": "f326c874afde4769",
       "title": "JM-UX-JOB-DETAIL-COMPLETENESS-02 — Execution Log",
       "category": "ux",
       "classification": "auto",
@@ -11591,7 +11591,8 @@
       "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02"
+        "2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02",
+        "2026-12-13 · rel-2026-12-13-2-14-1"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

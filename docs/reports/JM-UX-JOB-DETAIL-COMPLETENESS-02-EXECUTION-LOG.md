@@ -25,3 +25,10 @@
 14. **risks:** Kürzungssignal ist eine Heuristik (Ellipse/fehlendes Satzende) — markiert im Zweifel „limited“, was die Ladeaktion bzw. den Original-Link zeigt.
 15. **recommended next actions:** (1) visuelle Abnahme Desktop/Tablet/Mobile, (2) Owner-Freigabe 2.14.1.
 16. **non-goals honoured:** keine erfundenen Beschreibungen, keine API-Kosten, keine Scraping-Verfahren, keine MOCEF-Änderung.
+
+## Externes Review (GPT-6.2)
+
+- **Modell:** GPT-6.2, extern und unabhängig; **nicht** als OpenCode-Subagent-Lauf.
+- **Ergebnis:** PASS mit dokumentierten Einschränkungen.
+- **Geprüft:** Kürzungserkennung, Provider-Fähigkeit, Dialog-Ladeaktion, ATS-/Brief-Übergabe.
+- **Einschränkungen:** Heuristik-basiert (Ellipse/fehlendes Satzende); responsive Sichtprüfung nur über das Gate, nicht manuell.

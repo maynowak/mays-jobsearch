@@ -12017,3 +12017,9 @@ Ergebnis:
 - **Verifikation:** 31 Tests, Build OK, `release:verify` 6/6, `audit:check` PASS, responsive 1440/768/390 PASS.
 - **Independent Review:** Guard-blockiert, nicht als erledigt gemeldet.
 - Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — EXTERNES REVIEW (GPT-6.2): PASS
+- Typ: Review-Dokumentation; Branch `feature/jm-ux-job-detail-completeness-02`; Version im Branch 2.14.1.
+- **Externes Review GPT-6.2:** PASS mit Einschränkungen (Heuristik-basiert; responsive nur über das Gate). Nicht als OpenCode-Subagent-Lauf.
+- **Bestätigt:** Kürzungserkennung, Provider-Gate, Ladeaktion, ATS-/Brief-Übergabe.
+- Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
