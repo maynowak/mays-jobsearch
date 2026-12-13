@@ -36,15 +36,15 @@ function baseContext(): CareerContextV1 {
 
 function Harness() {
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
-  const [context, setContext] = useState<CareerContextV1>(() => readCareerContextSession() ?? baseContext());
+  const [context, setContext] = useState<CareerContextV1>(() => readCareerContextSession("harness") ?? baseContext());
   const refresh = useCallback(async () => {
     const page = await repository.list({ limit: 100 });
     setApplications(page.items);
   }, []);
-  useEffect(() => { writeCareerContextSession(context); }, [context]);
+  useEffect(() => { writeCareerContextSession("harness", context); }, [context]);
   const dashboard = useMemo(() => computeCareerDashboard(applications, { asOf, timezone: 'Europe/Berlin', population: 'authorized-snapshot' }), [applications]);
   const planning = useMemo(() => buildCareerPlanning(applications, [], { asOf, timezone: 'Europe/Berlin' }), [applications]);
-  const reset = () => { clearCareerContextSession(); setContext(baseContext()); };
+  const reset = () => { clearCareerContextSession("harness"); setContext(baseContext()); };
   return (
     <main>
       <MocefExchangeWorkspace repository={repository} applications={applications} storageMode="session" onChanged={() => { void refresh(); }} />

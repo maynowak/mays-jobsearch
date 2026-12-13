@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1274,
     "orphanedAssets": 870,
-    "bytes": 340251314
+    "bytes": 340251908
   },
   "reconciliation": {
     "auditlog": {
@@ -90,7 +90,8 @@
         131,
         132,
         133,
-        142
+        142,
+        150
       ]
     },
     "missingReports": [
@@ -8463,8 +8464,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md",
-      "bytes": 6651,
-      "contentHash": "4250500795873285",
+      "bytes": 7245,
+      "contentHash": "148017e94058cc0a",
       "title": "JM-MOCEF-RELEASE-2.14.0 — Execution Log",
       "category": "release",
       "classification": "auto",
@@ -8472,7 +8473,9 @@
       "firstDate": "2026-12-13",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        150
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-13 · rel-2026-12-13-2-14-0"

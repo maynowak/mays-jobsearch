@@ -89,3 +89,13 @@ Neue, eigenständige Testdatei `src/components/ApplicationsSection.identityConte
 | R02 mit echtem React-key-Remount | eigener Fall: unterschiedlicher `key` erzwingt Unmount + Fresh-Mount für B; A wird nicht wiederhergestellt |
 | `auth:unverified` | wird gemäß `authIdentity`-Vertrag **nicht persistiert**: kein Lesen, kein Schreiben, Mount räumt alle Karriere-Kontexte |
 | Browser-Gate | `mocef-combined-check.mjs` auf den identitätsgebundenen Key umgestellt, **PASS** |
+
+## Final Resume (letzter Restpunkt)
+
+| Punkt | Ergebnis |
+|---|---|
+| `mocef-product-harness.tsx` | auf die identitätsgebundene Session-API umgestellt (`"harness"`) |
+| FA05-Browser-Gate | **PASS** — DE und EN: Workflow 2/2, Dashboard 2, Planning sichtbar, Context/Reload true, Overflow 0 |
+| Kombiniertes Gate | **PASS** — Workspace → Apply → Dashboard → Context → Reload → Reset |
+| Release-Gates | `release:verify` **6/6**, `audit:check` PASS |
+| CI PR #150 | CodeQL, CodeQL Analysis, PR release classification, Vercel (beide Projekte) — **alle pass**; PR `CLEAN`, Draft |
