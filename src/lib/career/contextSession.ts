@@ -5,7 +5,23 @@ import { CAREER_CONTEXT_FORMAT, CAREER_CONTEXT_SCHEMA_VERSION, validateCareerCon
  * this adapter keeps the current tab's state across a reload without creating
  * a RIS/remote store or a durable browser profile. Closing the tab clears it.
  */
-export const CAREER_CONTEXT_SESSION_KEY = "mays.career-context.session.v1";
+const CAREER_CONTEXT_SESSION_BASE = "mays.career-context.session.v1";
+
+/**
+ * R01: the session entry is bound to the actual identity. A different
+ * `authProfileKey` must never restore the previous identity's context, even on
+ * a React remount or a reload in the same tab.
+ */
+export function careerContextSessionKey(profileKey: string): string {
+  return `${CAREER_CONTEXT_SESSION_BASE}:${profileKey || "anonymous"}`;
+}
+
+/** Legacy key from before the identity binding; always removed on access. */
+export const CAREER_CONTEXT_SESSION_KEY = CAREER_CONTEXT_SESSION_BASE;
+
+function dropLegacy(store: Storage): void {
+  try { store.removeItem(CAREER_CONTEXT_SESSION_BASE); } catch { /* noop */ }
+}
 
 function storage(): Storage | null {
   try {
@@ -15,11 +31,12 @@ function storage(): Storage | null {
   }
 }
 
-export function readCareerContextSession(): CareerContextV1 | null {
+export function readCareerContextSession(profileKey: string): CareerContextV1 | null {
   const store = storage();
   if (!store) return null;
+  dropLegacy(store);
   try {
-    const raw = store.getItem(CAREER_CONTEXT_SESSION_KEY);
+    const raw = store.getItem(careerContextSessionKey(profileKey));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CareerContextV1>;
     if (
@@ -27,31 +44,42 @@ export function readCareerContextSession(): CareerContextV1 | null {
       parsed.schemaVersion !== CAREER_CONTEXT_SCHEMA_VERSION ||
       validateCareerContext(parsed as CareerContextV1).length > 0
     ) {
-      store.removeItem(CAREER_CONTEXT_SESSION_KEY);
+      store.removeItem(careerContextSessionKey(profileKey));
       return null;
     }
     return parsed as CareerContextV1;
   } catch {
-    store.removeItem(CAREER_CONTEXT_SESSION_KEY);
+    store.removeItem(careerContextSessionKey(profileKey));
     return null;
   }
 }
 
-export function writeCareerContextSession(context: CareerContextV1): void {
+export function writeCareerContextSession(profileKey: string, context: CareerContextV1): void {
   const store = storage();
   if (!store) return;
   try {
-    store.setItem(CAREER_CONTEXT_SESSION_KEY, JSON.stringify(context));
+    store.setItem(careerContextSessionKey(profileKey), JSON.stringify(context));
   } catch {
     /* quota/private mode: keep the in-memory session state */
   }
 }
 
-export function clearCareerContextSession(): void {
+export function clearCareerContextSession(profileKey?: string): void {
   const store = storage();
   if (!store) return;
   try {
-    store.removeItem(CAREER_CONTEXT_SESSION_KEY);
+    if (profileKey) {
+      store.removeItem(careerContextSessionKey(profileKey));
+      return;
+    }
+    // Logout/identity reset without a known key: drop every career context of
+    // this tab, so no previous identity can be restored.
+    const keys: string[] = [];
+    for (let index = 0; index < store.length; index += 1) {
+      const key = store.key(index);
+      if (key && key.startsWith(CAREER_CONTEXT_SESSION_BASE)) keys.push(key);
+    }
+    for (const key of keys) store.removeItem(key);
   } catch {
     /* noop */
   }

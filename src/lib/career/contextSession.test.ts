@@ -14,17 +14,17 @@ function context() {
 describe("career context session persistence", () => {
   beforeEach(() => sessionStorage.clear());
   it("roundtrips a valid context in the same tab", () => {
-    writeCareerContextSession(context());
-    expect(readCareerContextSession()?.facts[0]?.statement).toBe("TypeScript");
+    writeCareerContextSession("profile-a", context());
+    expect(readCareerContextSession("profile-a")?.facts[0]?.statement).toBe("TypeScript");
   });
   it("clears invalid or version-mismatched data", () => {
     sessionStorage.setItem("mays.career-context.session.v1", JSON.stringify({ format: "mays.career-context", schemaVersion: 999 }));
-    expect(readCareerContextSession()).toBeNull();
+    expect(readCareerContextSession("profile-a")).toBeNull();
     expect(sessionStorage.getItem("mays.career-context.session.v1")).toBeNull();
   });
   it("clears explicitly", () => {
-    writeCareerContextSession(context());
-    clearCareerContextSession();
-    expect(readCareerContextSession()).toBeNull();
+    writeCareerContextSession("profile-a", context());
+    clearCareerContextSession("profile-a");
+    expect(readCareerContextSession("profile-a")).toBeNull();
   });
 });

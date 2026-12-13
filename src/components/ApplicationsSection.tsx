@@ -53,6 +53,8 @@ interface Props {
   recommendedModel?: string | null;
   onOpenLetter?: (job: Job) => void;
   isAuthenticated?: boolean;
+  /** R01: binds the career-context session to the actual identity. */
+  authProfileKey?: string;
   refreshToken?: number;
   cvDocuments?: CvDocument[];
   cvBuilderProfiles?: CvBuilderProfileV1[];
@@ -159,6 +161,7 @@ export default function ApplicationsSection({
   persistentCvs = [],
   onOpenCvProfile,
   navigationTarget = null,
+  authProfileKey,
 }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
@@ -177,26 +180,32 @@ export default function ApplicationsSection({
   // FA04: personal career knowledge — planning and the controlled MOCEF
   // context exchange. The context starts empty and only changes on explicit
   // user confirmation inside the exchange component.
+  const careerProfileKey = authProfileKey ?? "anonymous";
   const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
-    readCareerContextSession() ??
+    readCareerContextSession(careerProfileKey) ??
     createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
   );
   const previousAuth = useRef(isAuthenticated);
+  const previousProfileKey = useRef(careerProfileKey);
   useEffect(() => {
-    writeCareerContextSession(careerContext);
-  }, [careerContext]);
+    writeCareerContextSession(careerProfileKey, careerContext);
+  }, [careerContext, careerProfileKey]);
   useEffect(() => {
-    if (previousAuth.current === isAuthenticated) return;
+    const previous = previousProfileKey.current;
+    if (previous === careerProfileKey && previousAuth.current === isAuthenticated) return;
+    previousProfileKey.current = careerProfileKey;
     previousAuth.current = isAuthenticated;
-    clearCareerContextSession();
+    // R01: never leave the previous identity's context readable.
+    clearCareerContextSession(previous);
+    if (previous !== careerProfileKey) clearCareerContextSession(careerProfileKey);
     setCareerContext(createCareerContext({
       documentId: "career-context-session",
       language: lang === "de" ? "de" : "en",
       asOf: careerAsOf.slice(0, 10),
     }));
-  }, [isAuthenticated, lang, careerAsOf]);
+  }, [careerProfileKey, isAuthenticated, lang, careerAsOf]);
   const resetCareerContext = () => {
-    clearCareerContextSession();
+    clearCareerContextSession(careerProfileKey);
     setCareerContext(createCareerContext({
       documentId: "career-context-session",
       language: lang === "de" ? "de" : "en",

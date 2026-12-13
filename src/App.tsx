@@ -4616,6 +4616,7 @@ const isSearch = window.location.pathname === "/search";
 
   const dashboardApplicationsSection = (
     <ApplicationsSection
+                  authProfileKey={authProfileKey ?? undefined}
       key={authProfileKey ?? "guest"}
       repository={applicationRepository}
       storageMode={applicationStorageMode}
