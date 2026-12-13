@@ -101,3 +101,12 @@ Der zweite Reviewer (claude-haiku-5-5; der vorgesehene `gpt-6-luna` ist im Works
 **Verifikation:** Build OK, 43 Tests in 5 Dateien.
 
 **Weiterhin offen:** Eingabeverlust beim Schließen des Workspace (das Panel wird mit dem Preview unmountet) und die visuelle Abnahme.
+
+## 10. Closure-Nachtrag: Workspace-Schließen
+
+- Das Panel meldet `onDirtyChange(formOpen && formDirty)` an den Workspace.
+- Der Workspace fragt vor dem Schließen und vor jeder Preview-Invalidierung nach (`mocef.workflow.discardPrompt`, DE/EN); ohne Bestätigung bleibt der Zustand erhalten.
+- Ein unberührtes vorbelegtes Formular gilt als **clean** — der Prompt erscheint nur bei tatsächlich geänderten Eingaben.
+- Test: „reports dirty while a form with unsaved input is open" (6/6 Panel-Tests, zweimal stabil).
+
+**Main-Prüfung:** `origin/main` (adbc6301) enthält keine Änderung an `sessionApplications`, `repositoryTypes`, `preview` oder `ApplicationEditForm`; der Diff auf `NewApplicationForm` zeigt ausschließlich **unsere** noch nicht gemergten Ergänzungen (`prefill`, `onDirtyChange`) — kein Vertragsdrift von Main.

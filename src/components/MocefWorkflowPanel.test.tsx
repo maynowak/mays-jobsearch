@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { vi, afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { LangProvider } from "../i18n";
 import { createSessionApplicationRepository } from "../lib/applications/sessionRepository";
@@ -79,6 +79,26 @@ describe("MOCEF workflow existing-form integration", () => {
     }
     expect(await repository.findByJob(JOB.jobId)).not.toBeNull();
     expect(await repository.findByJob(second.jobId)).not.toBeNull();
+  });
+
+  it("FA02 closure: reports dirty while a form with unsaved input is open", async () => {
+    const repository = createSessionApplicationRepository({ initial: [] });
+    const doc = document([{ operationId: "create-dirty", op: "create", input: { job: JOB } }]);
+    const preview = await previewMocefImport(doc, repository, "session");
+    const onDirtyChange = vi.fn();
+    render(
+      <LangProvider>
+        <MocefWorkflowPanel preview={preview} repository={repository} storageMode="session" onDirtyChange={onDirtyChange} />
+      </LangProvider>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Workflow starten" }));
+    expect(onDirtyChange).toHaveBeenLastCalledWith(false);
+    fireEvent.click(await screen.findByRole("button", { name: "Bestehendes Formular öffnen" }));
+    // A prefilled but untouched form is clean; typing makes it dirty.
+    fireEvent.change(await screen.findByLabelText(/Stellenbeschreibung|Job description/i), {
+      target: { value: "Neue Eingabe" },
+    });
+    await waitFor(() => expect(onDirtyChange).toHaveBeenLastCalledWith(true));
   });
 
   it("FA02 review F1: does not offer the existing form for remote storage", async () => {

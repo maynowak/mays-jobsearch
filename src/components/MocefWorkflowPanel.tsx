@@ -19,6 +19,7 @@ interface Props {
   storageMode: "session" | "remote";
   onChanged?: () => void;
   onClose?: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 function labels(lang: "de" | "en") {
@@ -143,6 +144,7 @@ export default function MocefWorkflowPanel({
   storageMode,
   onChanged,
   onClose,
+  onDirtyChange,
 }: Props) {
   const { lang } = useLang();
   const copy = useMemo(() => labels(lang), [lang]);
@@ -369,6 +371,10 @@ export default function MocefWorkflowPanel({
     }
     await run(() => engine.runSequential(), true);
   };
+
+  useEffect(() => {
+    onDirtyChange?.(formOpen && formDirty);
+  }, [formOpen, formDirty, onDirtyChange]);
 
   const canStart = snapshot?.state === "IDLE";
   const canNext = snapshot?.state === "RUNNING" && Boolean(current);
