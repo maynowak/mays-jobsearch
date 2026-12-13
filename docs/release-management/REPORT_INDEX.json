@@ -8,7 +8,7 @@
     "nestedReports": 3,
     "assets": 1268,
     "orphanedAssets": 870,
-    "bytes": 340197027
+    "bytes": 340198496
   },
   "reconciliation": {
     "auditlog": {
@@ -8375,8 +8375,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-FA02-APPLICATION-WORKFLOW.md",
-      "bytes": 4019,
-      "contentHash": "727ac4e743946b1a",
+      "bytes": 5488,
+      "contentHash": "eec1b736250d787a",
       "title": "JM-MOCEF-FA02 — Application Workflow an den aktuellen Vertrag angepasst",
       "category": "unclassified",
       "classification": "unclassified",

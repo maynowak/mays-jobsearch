@@ -32,6 +32,8 @@ interface Props {
   onCancel: () => void;
   canSaveDraft?: boolean;
   onSaveDraft?: (job: Job, reference: ApplicationJobReferenceV1) => Promise<void>;
+  /** Optional dirty notification for embedding workflows. */
+  onDirtyChange?: (dirty: boolean) => void;
   /** Optional prefill for a controlled workflow create operation. */
   prefill?: ManualJobPrefill;
 }
@@ -46,6 +48,7 @@ export default function NewApplicationForm({
   canSaveDraft = false,
   onSaveDraft,
   prefill,
+  onDirtyChange,
 }: Props) {
   const { t, lang } = useLang();
   const ids = useId();
@@ -73,6 +76,8 @@ export default function NewApplicationForm({
   const dirty = Boolean(
     description.trim() || title.trim() || company.trim() || location.trim() || url.trim()
   );
+
+  useEffect(() => { onDirtyChange?.(dirty); }, [dirty, onDirtyChange]);
 
   useEffect(() => {
     descriptionRef.current?.focus();

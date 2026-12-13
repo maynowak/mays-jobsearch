@@ -53,3 +53,18 @@ Der Reviewer meldete **FAIL** mit einem belegten Remote-Bypass: das Panel bot da
 | Regressionstest | „FA02 review F1: does not offer the existing form for remote storage" |
 
 **Weiterhin offen (nicht in Runde 1 behoben, bewusst):** F2 (stale form state bei Skip), F4 (Fingerprint im Workflow-Pfad), F5 (Idempotenz beim Create), F6 (Beschreibung wird verworfen), F7–F10. Diese sind als Restposten dokumentiert und gehören in einen eigenen Korrekturauftrag.
+
+## 7. Korrekturrunde 2 (F2, F4–F10)
+
+| Befund | Korrektur |
+|---|---|
+| **F2** Stale-Formular bei Skip/Wechsel | Formulare mit `key={current.key}` je Vorgang; Skip, Pause und Abbruch sind bei offenem Formular deaktiviert |
+| **F4** Fingerprint ungenutzt | `documentFingerprint` nutzt jetzt `preview.fingerprint`; vor **jedem** Schreibvorgang wird die Vorschau gegen das Repository **neu berechnet** und bei Abweichung abgebrochen. Die frühere Variante (`assertPreviewFingerprint(preview.fingerprint)`) war ein No-op und wurde ersetzt |
+| **F5** Create-Idempotenz | vor dem Anlegen wird `findByJob(jobId)` geprüft; ein vorhandener Datensatz wird wiederverwendet statt ein zweiter erzeugt |
+| **F6** Benutzereingaben | `onSaveDraft` reicht den Formular-Job an `saveCreate` durch; Titel, Firma, Ort und URL aus dem Formular haben Vorrang vor den MOCEF-Werten |
+| **F7** Feld-Override | explizites Mapping statt Spread: jobId, source und jobOrigin stammen immer aus dem MOCEF-Dokument |
+| **F8** Dirty-Guard | `NewApplicationForm` meldet `onDirtyChange` an das Panel |
+| **F9** Ungefangener Throw | `confirmCurrent()` liegt jetzt im `try` |
+| **F10** A11y | Panel hat `id="mocef-workflow-panel"`; der Trigger bleibt mit `aria-expanded` |
+
+**Nachweis:** Build OK, 42 Tests in 5 Dateien (Workflow, Panel, Workspace, Formular), Gesamtsuite **2275/2276** (verbleibend: bekannter `CvBuilderEditorPdf`-Umgebungsflake, isoliert grün). Beide Modi sind durch Tests abgedeckt.

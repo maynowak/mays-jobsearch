@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ApplicationRepository } from "../lib/applications/repositoryTypes";
+import { previewMocefImport } from "../lib/mocef/preview";
 import type { MocefPreview } from "../lib/mocef/preview";
 import { ApplicationWorkflowEngine } from "../lib/applications/workflow/engine";
 import type {
@@ -161,7 +162,7 @@ export default function MocefWorkflowPanel({
     const next = new ApplicationWorkflowEngine(preview, repository, {
       mode,
       documentId: preview.document.documentId,
-      documentFingerprint: preview.document.documentId,
+      documentFingerprint: preview.fingerprint,
       previewFingerprint: preview.fingerprint,
     });
     setEngine(next);
@@ -205,12 +206,25 @@ export default function MocefWorkflowPanel({
     (current.operations[0].op === "create" || current.operations[0].op === "update")
   );
 
+  // F4: the preview fingerprint must be recomputed against the current
+  // repository state before any write. Passing the stored value to the engine
+  // would only compare it with itself.
+  const ensureFreshPreview = async (): Promise<boolean> => {
+    const fresh = await previewMocefImport(preview.document, repository, preview.storageMode);
+    if (fresh.fingerprint !== preview.fingerprint) {
+      setFormError(copy.error);
+      return false;
+    }
+    return true;
+  };
+
   const saveEdit = async (changes: SessionApplicationUpdateChanges) => {
     if (storageMode === "remote") { setFormError(copy.error); return; }
     if (!engine || !current?.before) return;
     setFormBusy(true);
     setFormError("");
     try {
+      if (!(await ensureFreshPreview())) return;
       const updated = await repository.update(current.before.localId, {
         expectedVersion: current.before.version,
         changes,
@@ -227,7 +241,7 @@ export default function MocefWorkflowPanel({
     }
   };
 
-  const saveCreate = async (reference: ApplicationJobReferenceV1) => {
+  const saveCreate = async (reference: ApplicationJobReferenceV1, formJob?: { title?: string; company_name?: string; location?: string[]; url?: string }) => {
     if (storageMode === "remote") { setFormError(copy.error); return; }
     if (!engine || !current) return;
     const source = current.operations[0].source;
@@ -235,10 +249,22 @@ export default function MocefWorkflowPanel({
     setFormBusy(true);
     setFormError("");
     try {
-      const created = await repository.create({
+      if (!(await ensureFreshPreview())) return;
+      const existing = await repository.findByJob(source.input.job.jobId);
+      const created = existing ?? await repository.create({
         // The workflow owns the job identity; the form contributes user edits
         // (title, company, location, url) but must not replace the MOCEF jobId.
-        job: { ...source.input.job, ...reference, jobId: source.input.job.jobId },
+        // F7: explicit mapping. The form may refine the visible fields, but the
+        // MOCEF identity, source and job origin always win.
+        job: {
+          jobId: source.input.job.jobId,
+          title: formJob?.title?.trim() || reference.title || source.input.job.title,
+          companyName: formJob?.company_name?.trim() || reference.companyName || source.input.job.companyName,
+          location: formJob?.location?.length ? formJob.location : source.input.job.location,
+          originalUrl: formJob?.url?.trim() || reference.originalUrl || source.input.job.originalUrl,
+          source: source.input.job.source,
+          ...(source.input.job.jobOrigin ? { jobOrigin: source.input.job.jobOrigin } : {}),
+        },
         coverLetter: source.input.documents?.coverLetterDraft ?? "",
         ...(source.input.documents?.cvReference ? { cvReference: source.input.documents.cvReference } : {}),
       });
@@ -304,7 +330,7 @@ export default function MocefWorkflowPanel({
         setFormOpen(true);
         return;
       }
-      if (current.state === "REVIEW_REQUIRED" || current.state === "PENDING") engine.confirmCurrent();
+      try { if (current.state === "REVIEW_REQUIRED" || current.state === "PENDING") engine.confirmCurrent(); } catch (cause) { setError(cause instanceof Error ? cause.message : copy.error); return; }
       await run(() => engine.processCurrent(), true);
       return;
     }
@@ -317,7 +343,7 @@ export default function MocefWorkflowPanel({
   const canReconcile = Boolean(current?.writeOutcomeUnknown);
 
   return (
-    <section className="mocef-workflow" aria-label={copy.title}>
+    <section className="mocef-workflow" id="mocef-workflow-panel" aria-label={copy.title}>
       <div className="mocef-workflow__head">
         <div>
           <h4>{copy.title}</h4>
@@ -404,6 +430,7 @@ export default function MocefWorkflowPanel({
           {formError && <p className="mocef-error" role="alert">{formError}</p>}
           {current.operations[0]?.op === "update" && current.before && (
             <ApplicationEditForm
+              key={`edit-${current.key}`}
               application={current.before}
               busy={formBusy}
               error={formError}
@@ -414,6 +441,7 @@ export default function MocefWorkflowPanel({
           )}
           {current.operations[0]?.op === "create" && current.operations[0].source.op === "create" && (
             <NewApplicationForm
+              key={`create-${current.key}`}
               prefill={{
                 title: current.operations[0].source.input.job.title,
                 companyName: current.operations[0].source.input.job.companyName,
@@ -421,7 +449,8 @@ export default function MocefWorkflowPanel({
                 url: current.operations[0].source.input.job.originalUrl,
               }}
               canSaveDraft
-              onSaveDraft={(_job, reference) => saveCreate(reference)}
+              onSaveDraft={(job, reference) => saveCreate(reference, job)}
+              onDirtyChange={handleFormDirty}
               onGenerate={() => undefined}
               onCancel={closeForm}
             />
@@ -441,15 +470,15 @@ export default function MocefWorkflowPanel({
       <div className="mocef-workflow__actions">
         {canStart && <button type="button" className="letter-btn" disabled={busy} onClick={() => void start()}>{copy.start}</button>}
         {canNext && !formOpen && <button type="button" className="letter-btn" disabled={busy} onClick={() => void next()}>{mode === "REVIEW_STEP_BY_STEP" ? (canUseExistingForm ? copy.openForm : copy.save) : copy.run}</button>}
-        {snapshot?.state === "RUNNING" && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.pause())}>{copy.pause}</button>}
+        {snapshot?.state === "RUNNING" && <button type="button" className="btn-ghost" disabled={busy || formOpen} onClick={() => void run(() => engine!.pause())}>{copy.pause}</button>}
         {canResume && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.resume())}>{copy.resume}</button>}
-        {canNext && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.skipCurrent())}>{copy.skip}</button>}
+        {canNext && <button type="button" className="btn-ghost" disabled={busy || formOpen} onClick={() => void run(() => engine!.skipCurrent())}>{copy.skip}</button>}
         {canReconcile && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.reconcileCurrent())}>{copy.reconcile}</button>}
         {current?.conflict?.code === "WRITE_OUTCOME_UNKNOWN" && current.targetId && (
           <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.markCurrentCompletedByOwner(), true)}>{copy.markCompleted}</button>
         )}
         {snapshot?.state !== "COMPLETED" && snapshot?.state !== "CANCELLED" && (
-          <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.cancel())}>{copy.cancel}</button>
+          <button type="button" className="btn-ghost" disabled={busy || formOpen} onClick={() => void run(() => engine!.cancel())}>{copy.cancel}</button>
         )}
       </div>
     </section>
