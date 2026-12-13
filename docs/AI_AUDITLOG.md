@@ -11772,6 +11772,14 @@ Ergebnis:
   präzisiert, Vorher/Nachher-Grenze und Self-Review-Status ergänzt
 - Bericht: docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md
 
+2026-12-12 · JM-SEO-MARKETING-ORCHESTRA-C — ROLE & REGIONAL SEO PILOT
+- Sechs Berufsfeldseiten und vier Regionsseiten als eigenständige statische Pilotseiten;
+  keine Massenkombination Rolle × Region, keine erfundenen Stellen/Gehälter/Statistiken.
+- Sitemap 19 öffentliche URLs; eindeutige Metadaten, Self-Canonicals und interne Verlinkung.
+- Fokussiert 204/204, Vollsuite serial 2969 PASS/5 skipped, Build PASS, Browser-Smoke 30/30 (historischer Initiallauf; final integriert 130/130 und 2992/5 siehe 2026-12-13-Eintrag).
+- Keine Produkt-/Versions-/Deployment-/IndexNow-Änderung; Indexierung NOT_VERIFIED.
+- Log: docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md
+
 2026-12-12 · JM-MARKETING-ANALYTICS-BASELINE-02 — BING LIVE RE-TEST
 - Historische F00-Baseline vom 09.12.2026 und Bericht 01 unverändert erhalten.
 - Bing-Webmaster-Owner-Screenshot 12.12.2026 13:07 CET: Live-Re-Test PASS,
@@ -11867,3 +11875,13 @@ Ergebnis:
 - **Dokumentation:** `docs/ROADMAP.md` auf Release 2.12.5 und die neuen Stufen aktualisiert.
 - **Behoben:** Architektur-, API- und Benutzerdokumente auf 2.14.0 Workflow, 2.15.0 Dashboard und 2.16.0 Personal Knowledge ausgerichtet; der frühere 2.13.0-Workflow-Hinweis ist geschlossen.
 - Log: docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md
+
+2026-12-13 · JM-SEO-MARKETING-ORCHESTRA-C — INTEGRATION, MARKETING-ROADMAP UND RELEASE-PREP
+- Typ: Integrations-/Acceptance- und Release-Vorbereitungsphase; Branch `feature/jm-seo-marketing-orchestra-c`; Version 2.12.5 unverändert.
+- **Integration:** aktueller Main per merge-forward übernommen; SEO-Foundation und MOCEF-FA01-Roadmap erhalten; Audit-/Report-/Changelog-Konflikte semantisch gelöst.
+- **Marketing:** Issue #146 bearbeitet; Roadmap auf 2.13.0 SEO-Pilot, 2.14.0 Workflow, 2.15.0 Dashboard, 2.16.0 Personal Knowledge ausgerichtet, zukünftige Versionen unverbindlich; historische F00-/Analytics-Baseline unverändert.
+- **Changelog:** Unreleased-PATCH-Kandidaten #144/#145 in einem MINOR-Kandidaten für #142 konsolidiert; keine Duplikate, keine Versionszuweisung.
+- **Acceptance:** 19 Sitemap-Routen mit H1/UTF-8/Canonical/Robots geprüft, initial und gerendert; 16/16 Nicht-Legal-Routen mit OpenGraph; Browser-Smoke 30/30; fokussiert 130/130; Vollsuite 2992/5; `release:verify` 6/6; Audit PASS.
+- **Release-Prep:** #145 PATCH, #144 PATCH, #142 MINOR → aggregierter 2.13.0-MINOR-Dry-Run; kein `--write`.
+- **Grenzen:** kein Main-Merge, kein Release, kein Tag, kein Ledger-APPLY, kein Deployment, keine Suchmaschinen-Submission, keine Career-/JSON-LD-Implementierung, keine Encoding-Transformation.
+- Log: docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md

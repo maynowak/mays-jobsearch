@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 757 |
-| Einträge mit Report-Verweis | 709 |
-| Verknüpfte Reports | 723 |
+| Log-Einträge | 759 |
+| Einträge mit Report-Verweis | 711 |
+| Verknüpfte Reports | 724 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 437 |
+| Einträge ohne Statusangabe | 439 |
 
 ## Verknüpfte Reports
 
@@ -828,6 +828,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-03 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md |
 | 2026-12-12 | JM-REL-LEDGER-RECONCILIATION-04 | NOT_STATED | docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md |
 | 2026-12-09 | JM-MARKETING-ANALYTICS-BASELINE-01 | NOT_STATED | docs/reports/JM-MARKETING-ANALYTICS-BASELINE-01.md |
+| 2026-12-12 | JM-SEO-MARKETING-ORCHESTRA-C | NOT_STATED | docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md |
 | 2026-12-12 | JM-MARKETING-ANALYTICS-BASELINE-02 | NOT_STATED | docs/reports/JM-MARKETING-ANALYTICS-BASELINE-02.md |
 | 2026-12-12 | JM-UX-RESULTS-RESTORE-01 | NOT_STATED | docs/reports/JM-UX-RESULTS-RESTORE-01.md |
 | 2026-12-12 | JM-UX-RESULTS-RESTORE-01 | NOT_STATED | docs/reports/JM-UX-RESULTS-RESTORE-01.md |
@@ -840,4 +841,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-12 | rel-2026-12-12-2-12-5 | NOT_STATED | docs/reports/REL-2026-12-12-2-12-5-RELEASE-CANDIDATE.md |
 | 2026-12-12 | JM-MOCEF-ROADMAP-UPDATE-01 | NOT_STATED | docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md |
 | 2026-12-13 | JM-MOCEF-ROADMAP-UPDATE-01 / FA00 | NOT_STATED | docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md |
+| 2026-12-13 | JM-SEO-MARKETING-ORCHESTRA-C | NOT_STATED | docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md |
 

@@ -1,0 +1,20 @@
+URL	Type	Intent	Canonical	Sitemap
+/berufsfelder/softwareentwicklung	role	Softwareentwicklung-spezifische Orientierung	self	yes
+/berufsfelder/cloud-engineering	role	Cloud Engineering-spezifische Orientierung	self	yes
+/berufsfelder/it-administration	role	IT-Administration-spezifische Orientierung	self	yes
+/berufsfelder/devops	role	DevOps-spezifische Orientierung	self	yes
+/berufsfelder/it-security	role	IT-Security-spezifische Orientierung	self	yes
+/berufsfelder/it-oeffentlicher-dienst	role	IT im öffentlichen Dienst-spezifische Orientierung	self	yes
+/regionen/frankfurt-am-main	region	Regionale Suche und Arbeitsort Frankfurt am Main	self	yes
+/regionen/darmstadt	region	Regionale Suche und Arbeitsort Darmstadt	self	yes
+/regionen/rhein-main	region	Regionale Suche und Arbeitsort Rhein-Main	self	yes
+/regionen/mainz	region	Regionale Suche und Arbeitsort Mainz	self	yes
+/	home	Existing public page	self	yes
+/ki-jobsuche	product	Existing public page	self	yes
+/job-matching	product	Existing public page	self	yes
+/bewerbungsverwaltung	product	Existing public page	self	yes
+/lebenslauf-analyse	product	Existing public page	self	yes
+/ats-analyse	product	Existing public page	self	yes
+/datenschutz	legal	Existing public page	self	yes
+/impressum	legal	Existing public page	self	yes
+/datenschutzprinzipien	legal	Existing public page	self	yes

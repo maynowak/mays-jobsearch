@@ -201,12 +201,15 @@ Vor der ersten Content-Welle wird ein Baseline-Snapshot mit Datum angelegt. Nach
 
 Die Umsetzung wird in abhängige Phasen geteilt: öffentliche Produktseiten (B), Berufs-/Regionalinhalte (C), ATS/CV/MOCEF (D), KI-Suchmaschinen-Sichtbarkeit (E), Marketing Analytics (F) und Integration/Release (G). Details: `docs/marketing/SEO-MARKETING-ORCHESTRA.md`.
 
-Es werden **keine Versionen** vergeben. Die bestehende Roadmap bleibt:
+Es werden in Orchestra A **keine neuen Produktversionen freigegeben**. Die bestehende Roadmap bleibt unverbindliche Planung:
 
-- **2.12.0** Public Product Pages & SEO (Release Candidate)
-- **2.13.0** Sequential Application Workflow
-- **2.14.0** Career Dashboard
-- **2.15.0** Personal Career Knowledge
+- **2.12.0–2.12.5** veröffentlicht (Produktseiten, SEO-Grundlage, vollständige Stellenbeschreibungen)
+- **2.13.0** SEO-Pilot
+- **2.14.0** Sequential Application Workflow
+- **2.15.0** Career Dashboard
+- **2.16.0** Personal Career Knowledge
+
+Alle zukünftigen Versionen sind Planungskandidaten, keine Zusage. Die historische F00-Marketing-Baseline vom 09.12.2026 bleibt unverändert.
 
 ---
 

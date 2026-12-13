@@ -65,14 +65,16 @@ function deltaFiles() {
 }
 
 describe("JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01 acceptance matrix", () => {
-  it("SEO-P01 historical 2.12.0 release maps exactly six public URLs", () => {
+  it("SEO-P01 historical 2.12.0 release keeps its six URLs and maps shared CSS to current pages", () => {
     const asset = resolve(process.cwd(), "docs/reports/assets/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01/historical-changed.txt");
-    const actual = mapChangedFilesToUrls(readFileSync(asset, "utf8").split("\n").filter(Boolean));
-    const expected = ["/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"]
+    const actual = mapChangedFilesToUrls(readFileSync(asset, "utf8").split("\n").filter(Boolean)).sort();
+    const historical = ["/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"]
       .map(canonicalUrl)
       .sort();
-    expect(actual.sort()).toEqual(expected);
-    expect(mapChangedFilesToUrls(deltaFiles()).sort()).toEqual(expected);
+    expect(actual).toEqual(expect.arrayContaining(historical));
+    // The shared product-pages.css now also affects the ten Orchestra C pilot pages.
+    expect(actual).toHaveLength(16);
+    expect(mapChangedFilesToUrls(deltaFiles()).sort()).toEqual(actual);
   });
 
   it("SEO-P02 finds the predecessor beyond a full page of preview deployments", async () => {
@@ -186,9 +188,14 @@ describe("JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01 acceptance matrix", () => {
     expect(mapChangedFilesToUrls(["public/job-matching/index.html"])).toEqual([canonicalUrl("/job-matching")]);
   });
 
-  it("SEO-P15 shared product CSS maps to all five product pages", () => {
+  it("SEO-P15 shared product CSS maps to all fifteen pages that use it", () => {
     expect(mapChangedFilesToUrls(["public/product-pages.css"]).sort()).toEqual(
-      ["/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"]
+      [
+        "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse",
+        "/berufsfelder/softwareentwicklung", "/berufsfelder/cloud-engineering", "/berufsfelder/it-administration",
+        "/berufsfelder/devops", "/berufsfelder/it-security", "/berufsfelder/it-oeffentlicher-dienst",
+        "/regionen/frankfurt-am-main", "/regionen/darmstadt", "/regionen/rhein-main", "/regionen/mainz",
+      ]
         .map(canonicalUrl)
         .sort()
     );

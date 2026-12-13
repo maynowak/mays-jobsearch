@@ -1,0 +1,17 @@
+release preparation: dry-run (read-only)
+  release: rel-2026-12-13-2-13-0
+  date: 2026-12-13
+  source commit: 3732a005ef00e10bc532cabbaec3a2fccc93f377
+  current version: 2.12.5
+  pr impacts: #145 PATCH, #144 PATCH, #142 MINOR
+  aggregate impact: MINOR
+  next version: 2.13.0
+  package.json: "version": "2.13.0"
+  package-lock.json: "version" and packages[""].version -> 2.13.0
+  changelog: insert line "2026-12-13 — Release 2.13.0" with 3 bullet(s)
+  footer: contract ok; hypothetical "Version 2.13.0 · development · feature/jm-seo-marketing-orchestra-c · 3732a00"
+  trace: report=docs/reports/REL-2026-12-13-2-13-0-RELEASE-CANDIDATE.md
+  trace: auditlog=2026-12-13 · rel-2026-12-13-2-13-0 — RELEASE-KANDIDAT: 2.12.5 → 2.13.0 (MINOR; #145 PATCH, #144 PATCH, #142 MINOR) — Quelle 3732a005ef00e10bc532cabbaec3a2fccc93f377 — Freigabe/Ausführung offen
+  mode: dry-run (no files modified; --write is fixture-only)
+  + Footer.tsx: order version · env · branch · commitSha
+  + impact reason: highest classification among 3 PR(s)

@@ -14,12 +14,17 @@ import {
 } from "../../scripts/seo/indexnow.mjs";
 
 describe("IndexNow URL policy", () => {
-  it("contains exactly the nine public indexable routes", () => {
-    expect(PUBLIC_INDEXABLE_ROUTES).toHaveLength(9);
+  it("contains exactly the nineteen public indexable routes", () => {
+    expect(PUBLIC_INDEXABLE_ROUTES).toHaveLength(19);
     expect(PUBLIC_INDEXABLE_ROUTES).toEqual(expect.arrayContaining([
       "/", "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung",
       "/lebenslauf-analyse", "/ats-analyse", "/datenschutz", "/impressum",
       "/datenschutzprinzipien",
+      "/berufsfelder/softwareentwicklung", "/berufsfelder/cloud-engineering",
+      "/berufsfelder/it-administration", "/berufsfelder/devops",
+      "/berufsfelder/it-security", "/berufsfelder/it-oeffentlicher-dienst",
+      "/regionen/frankfurt-am-main", "/regionen/darmstadt",
+      "/regionen/rhein-main", "/regionen/mainz",
     ]));
   });
 
@@ -76,6 +81,16 @@ describe("changed-file mapping", () => {
         canonicalUrl("/bewerbungsverwaltung"),
         canonicalUrl("/lebenslauf-analyse"),
         canonicalUrl("/ats-analyse"),
+        canonicalUrl("/berufsfelder/softwareentwicklung"),
+        canonicalUrl("/berufsfelder/cloud-engineering"),
+        canonicalUrl("/berufsfelder/it-administration"),
+        canonicalUrl("/berufsfelder/devops"),
+        canonicalUrl("/berufsfelder/it-security"),
+        canonicalUrl("/berufsfelder/it-oeffentlicher-dienst"),
+        canonicalUrl("/regionen/frankfurt-am-main"),
+        canonicalUrl("/regionen/darmstadt"),
+        canonicalUrl("/regionen/rhein-main"),
+        canonicalUrl("/regionen/mainz"),
         canonicalUrl("/datenschutz"),
         canonicalUrl("/impressum"),
         canonicalUrl("/datenschutzprinzipien"),
@@ -91,7 +106,12 @@ describe("changed-file mapping", () => {
       "public/profil/index.html",
     ])).toEqual([canonicalUrl("/job-matching")]);
     expect(mapChangedFilesToUrls(["public/product-pages.css"]).sort()).toEqual(
-      ["/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse"]
+      [
+        "/ki-jobsuche", "/job-matching", "/bewerbungsverwaltung", "/lebenslauf-analyse", "/ats-analyse",
+        "/berufsfelder/softwareentwicklung", "/berufsfelder/cloud-engineering", "/berufsfelder/it-administration",
+        "/berufsfelder/devops", "/berufsfelder/it-security", "/berufsfelder/it-oeffentlicher-dienst",
+        "/regionen/frankfurt-am-main", "/regionen/darmstadt", "/regionen/rhein-main", "/regionen/mainz",
+      ]
         .map(canonicalUrl)
         .sort()
     );
@@ -158,7 +178,7 @@ describe("runIndexNow", () => {
     expect(log.mock.calls.join(" ")).toContain("Indexing status: not verified");
   });
 
-  it("reports HTTP 200 separately and supports the initial nine public URLs", async () => {
+  it("reports HTTP 200 separately and supports the nineteen public URLs", async () => {
     const fetchImpl = vi.fn(async () => ({ status: 200 }));
     const log = vi.fn();
     const result = await runIndexNow({
