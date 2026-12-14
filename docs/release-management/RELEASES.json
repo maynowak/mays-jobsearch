@@ -632,8 +632,8 @@
       "impact": "PATCH",
       "title": "Job Detail Polish Closure",
       "date": "2026-12-14",
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "prs": [
         {
           "pr": 157,
@@ -641,9 +641,12 @@
         }
       ],
       "trace": {
-        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-3 — RELEASE-KANDIDAT: 2.14.2 → 2.14.3 (PATCH) — Freigabe/Ausführung offen",
+        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-3 — RELEASE-STATUS: released (Tag v2.14.3, GitHub Release veröffentlicht, PR #157 gemergt) — Quelle siehe Ledger und Release-Report",
         "report": "docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md"
-      }
+      },
+      "releaseCommit": "fcf4a0a801c39bb831e8e717421dd743b7ad5d42",
+      "tag": "v2.14.3",
+      "githubRelease": "v2.14.3"
     }
   ]
 }

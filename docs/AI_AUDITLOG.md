@@ -12137,3 +12137,9 @@ Ergebnis:
 - **Gates:** nach Rebuild `release:verify` 6/6, SEO-Gate PASS (19 Routen, 2.14.3), `release:check` PASS, `audit:check` PASS.
 - Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
 - Release: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md
+
+2026-12-14 · rel-2026-12-14-2-14-3 — RELEASE-STATUS: released (Tag v2.14.3, GitHub Release, PR #157)
+- Typ: Release-Abschluss; kein neuer Produktcode außer einer Test-Escaping-Korrektur für CodeQL.
+- **PR #157:** Required Checks grün; ein HIGH-CodeQL-Alert (`js/incomplete-string-escaping`) im Harness durch Backslash-Escaping behoben.
+- **Merge** signiert, Tag `v2.14.3` signiert und verifiziert, Release veröffentlicht, Ledger `released`.
+- Log: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md
