@@ -1,3 +1,11 @@
+2026-12-14 — Version 2.14.2 (Compact Job Overview & Auto Enrichment PATCH, JM-UX-JOB-DETAIL-RECOVERY-03) — RELEASE CANDIDATE
+
+- fix: result cards are compact again — a collapsed plain-text preview plus exactly one incomplete-source hint; the full description opens in the detail dialog.
+- fix: Arbeitsagentur descriptions are enriched automatically on dialog open, including jobs whose original description is empty.
+- fix: the detail dialog distinguishes quota, unavailable and error states instead of showing one generic failure.
+- fix: duplicate incompleteness warnings are removed; each state renders exactly one status.
+- Version 2.14.2 prepared as PATCH candidate; Main-Merge, Deployment and Tag remain separate approval gates.
+
 - Release-Abschluss: Ledger auf `released`, Teilauslieferung dokumentiert (Doku-PR #154).
 2026-12-13 — Version 2.14.1 (Job Detail Completeness PATCH, PR #152) — RELEASE CANDIDATE
 

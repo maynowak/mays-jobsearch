@@ -67,3 +67,17 @@ Messwerte und Zusammenfassung: [SUMMARY.md](assets/JM-UX-JOB-DETAIL-RECOVERY-03/
 | Grid DE 1440 (aufgeklappt) | ![grid 1440 expanded](assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440-expanded.png) | — | — |
 
 Rohmessungen des Harness: [checks.txt](assets/JM-UX-JOB-DETAIL-RECOVERY-03/checks.txt) · [description.txt](assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.txt) · [description.json](assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.json).
+
+## Release-Vorbereitung 2.14.2
+
+| Schritt | Ergebnis |
+|---|---|
+| Version | 2.14.2 in `package.json` und Lockfile, `release:check` PASS |
+| Changelog | Abschnitt 2.14.2 (PATCH), Missionsbezug |
+| Ledger | `rel-2026-12-14-2-14-2` = `prepared`, Freigabe `pending`, `prs: []` |
+| Release-Report | `REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md` |
+| Dialog-Completeness-Tests | auf den automatischen Ladevertrag umgestellt: **7 Fälle**, 22/22 gesamt grün, `tsc` exit 0 |
+| Gates | `release:verify` **6/6**, `audit:check` PASS |
+| Backlog | `BACKLOG-JM-UX-JOB-DETAIL-RECOVERY-03.md` (6 Produkt-, 2 Werkstattpositionen) |
+
+Kein Merge, kein Deployment, keine Tag-Erstellung.

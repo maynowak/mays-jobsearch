@@ -601,6 +601,21 @@
       "releaseCommit": "457cc7914512977332c05ac05f788ec389d9388a",
       "tag": "v2.14.1",
       "githubRelease": "v2.14.1"
+    },
+    {
+      "releaseId": "rel-2026-12-14-2-14-2",
+      "title": "Compact Job Overview & Auto Enrichment",
+      "date": "2026-12-14",
+      "baseVersion": "2.14.1",
+      "version": "2.14.2",
+      "impact": "PATCH",
+      "prs": [],
+      "status": "prepared",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-KANDIDAT: 2.14.1 → 2.14.2 (PATCH; JM-UX-JOB-DETAIL-RECOVERY-03, kein PR) — Status prepared, Release-Report dokumentiert — Freigabe/Ausführung offen"
+      },
+      "releaseApproval": "pending"
     }
   ]
 }

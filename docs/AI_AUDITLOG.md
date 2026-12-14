@@ -12042,3 +12042,13 @@ Ergebnis:
 - Log: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
 - Prüfthemen: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md
 - Messwerte: docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/SUMMARY.md
+
+2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-VORBEREITUNG 2.14.2 (PATCH, KANDIDAT)
+- Typ: Release-Vorbereitung auf Branch; Basis main; Version im Branch 2.14.2, **kein** Merge, **kein** Deployment, **kein** Tag.
+- **Inhalt:** kompakte Ergebniskarten (Vorschau, genau ein Hinweis) und automatisches Nachladen vollständiger Arbeitsagentur-Details inklusive leerer Beschreibungen; getrennte Zustände für Quote, Nicht-verfügbar und Fehler; keine doppelten Warnungen.
+- **Tests:** Dialog-Completeness auf den automatischen Ladevertrag umgestellt (7 Fälle), zusammen 22/22 grün; `tsc` exit 0. Frühere Missionssuite unverändert 111/111.
+- **Gates:** `release:check` PASS, `release:verify` 6/6, `audit:check` PASS.
+- **Offen:** Owner-Freigabe; Backlog-Positionen REC-01…REC-06 und REC-W01/REC-W02 dokumentiert.
+- Log: docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md
+- Missionslog: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+- Backlog: docs/reports/BACKLOG-JM-UX-JOB-DETAIL-RECOVERY-03.md
