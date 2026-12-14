@@ -66,3 +66,9 @@ Dieser Log, QA-Plan, Review-Report, Backlog, Auditlog, Indizes — Produkt und W
 | Browser-Interaktion D01–D10 | **NICHT verifiziert** — Harness rot (Selektor auf Karte ohne Indikator), Korrektur durch Guard blockiert |
 | Produktänderungen | **keine** in dieser Runde |
 | Version | unverändert 2.14.2 |
+
+### Anhänge dieses Nachtrags
+
+- [Contract Verification](JM-UX-JOB-DETAIL-POLISH-04-CONTRACT-VERIFICATION.md)
+- [Regression Coverage Matrix](JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md)
+- [Mobile Session Continuity — Backlog](JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md)
