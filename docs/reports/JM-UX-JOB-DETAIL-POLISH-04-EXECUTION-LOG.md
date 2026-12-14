@@ -79,3 +79,15 @@ Der neue D01–D10-Block wurde einmal ausgeführt und **scheiterte** an einem Se
 Rohdaten: [interactions.txt](assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.txt) · [interactions.json](assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.json).
 
 Diese Dateien dokumentieren einen **roten** Lauf; sie sind kein Beleg für bestandene Interaktionstests.
+
+## Nachtrag 2 — Abschlussrunde (Final Regression Closure)
+
+| Punkt | Ergebnis |
+|---|---|
+| BA-10 StrictMode | **neuer Test** (`JobDetailDialog.strictmode.test.tsx`, 2 Fälle) — genau ein Detailabruf, auch im Doppelmount |
+| Backend-Vertrag | `job-details`, `detail-enrich`, `apify-actor`, `apify-client`, `ip-quota` **ausgeführt**: 52/52 |
+| Hauptsuite | **202/202** über 11 Dateien, `tsc` exit 0 |
+| Coverage | **36 COVERED / 8 PARTIAL / 1 MISSING** von 45 |
+| Browser D01–D10 | **nicht grün** — Ursache ist ein echter Produktbefund (**F-02**), nicht der Selektor |
+| F-02 | Karten bewerten HTML statt Klartext → Indikator erscheint bei HTML-Beschreibungen nicht |
+| Korrekturrunden | 1 von 2 verbraucht; Runde 2 durch Guard blockiert (keine Slot-Freigabe) |

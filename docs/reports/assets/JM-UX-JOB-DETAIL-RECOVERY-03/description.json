@@ -1,6 +1,6 @@
 {
   "phase": "after",
-  "head": "07c4c436b7df550b466231e35f5b700633ee9c62",
+  "head": "719de6483b678614ee0c3a6d50f3d5cb0fbe5dac",
   "rows": [
     {
       "lang": "de",
@@ -2887,7 +2887,7 @@
     {
       "id": "D01-D10",
       "ok": false,
-      "detail": "interaction block aborted: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.remaining-card[data-radar-job-id=\"job-11\"] .desc-quality__trigger') to be visible\u001b[22m\n"
+      "detail": "interaction block aborted: no card renders a .desc-quality__trigger (fixture lacks an incomplete description)"
     }
   ]
 }

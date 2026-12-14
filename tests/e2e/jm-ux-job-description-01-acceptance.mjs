@@ -485,7 +485,25 @@ async function runLang(browser, lang, problems, rows, checks) {
  * TOUCH: D03/D04(touch arm)/D09/D10 run in a Playwright context with
  * `hasTouch` + `isMobile`. This is TOUCH EMULATION, NOT PHYSICAL HARDWARE.
  * ========================================================================= */
-const INTERACTION_CARD = '.remaining-card[data-radar-job-id="job-11"]';
+/**
+ * The interaction block must run against a card that really renders a quality
+ * indicator. The indicator only appears for `truncated`/`suspected`, so the
+ * card is resolved from the live DOM instead of being hard-coded to a card that
+ * happens to have a complete description.
+ */
+async function resolveIndicatorCard(page) {
+  const found = await page.evaluate(() => {
+    const trigger = document.querySelector(".desc-quality__trigger");
+    if (!trigger) return null;
+    const card = trigger.closest(".match-card, .remaining-card");
+    if (!card) return null;
+    const slug = card.getAttribute("data-radar-job-id");
+    const cls = ["match-card", "remaining-card"].find((name) => card.classList.contains(name));
+    return slug && cls ? `.${cls}[data-radar-job-id="${slug}"]` : null;
+  });
+  if (!found) throw new Error("no card renders a .desc-quality__trigger (fixture lacks an incomplete description)");
+  return found;
+}
 
 async function installInteractionRoutes(page, detailRequests) {
   // Deliberately duplicated from runLang(): keeping the green acceptance path
@@ -546,9 +564,10 @@ async function runInteractionChecks(browser, problems, checks) {
     await installInteractionRoutes(page, detailRequests);
     await openResults(page);
 
-    const card = page.locator(INTERACTION_CARD);
-    const trigger = page.locator(`${INTERACTION_CARD} .desc-quality__trigger`);
-    const tip = page.locator(`${INTERACTION_CARD} .desc-quality__tip`);
+    const cardSel = await resolveIndicatorCard(page);
+    const card = page.locator(cardSel);
+    const trigger = page.locator(`${cardSel} .desc-quality__trigger`);
+    const tip = page.locator(`${cardSel} .desc-quality__tip`);
     await card.scrollIntoViewIfNeeded();
     await trigger.waitFor({ state: 'visible', timeout: 10_000 });
 
@@ -572,7 +591,7 @@ async function runInteractionChecks(browser, problems, checks) {
       await page.mouse.move(2, 2);
       await tip.waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});
       await page.keyboard.press('Escape');
-      await page.locator(`${INTERACTION_CARD} summary`).first().focus();
+      await page.locator(`${cardSel} summary`).first().focus();
       let reached = false;
       for (let i = 0; i < 3 && !reached; i += 1) {
         await page.keyboard.press('Tab');
@@ -603,7 +622,7 @@ async function runInteractionChecks(browser, problems, checks) {
       await trigger.click();
       await page.waitForTimeout(320);
       if ((await tip.count()) === 0) throw new Error('hover-open tooltip closed on the following click');
-      const detailsOpen = await page.locator(`${INTERACTION_CARD} details`).first().evaluate((el) => el.open);
+      const detailsOpen = await page.locator(`${cardSel} details`).first().evaluate((el) => el.open);
       if (detailsOpen) throw new Error('click on the indicator toggled the description disclosure');
       record('D04', true, 'hover+click keeps the tooltip open (no self-close), disclosure untouched');
       await page.mouse.move(2, 2);
@@ -617,7 +636,7 @@ async function runInteractionChecks(browser, problems, checks) {
       if (!/unvollständig/i.test(name)) throw new Error(`unexpected accessible name "${name}"`);
       const byRole = await card.getByRole('button', { name }).count();
       if (byRole !== 1) throw new Error(`accessible name matches ${byRole} buttons in the card, expected 1`);
-      const glyphHidden = await page.locator(`${INTERACTION_CARD} .desc-quality__glyph`).getAttribute('aria-hidden');
+      const glyphHidden = await page.locator(`${cardSel} .desc-quality__glyph`).getAttribute('aria-hidden');
       if (glyphHidden !== 'true') throw new Error(`glyph aria-hidden=${glyphHidden}, expected true (no colour-only signal)`);
       record('D06', true, `accessible name "${name}", glyph aria-hidden=true`);
     });
@@ -646,7 +665,7 @@ async function runInteractionChecks(browser, problems, checks) {
       const returned = await page.evaluate((selector) => {
         const opener = document.querySelector(`${selector} button[aria-haspopup="dialog"]`);
         return Boolean(opener && document.activeElement === opener);
-      }, INTERACTION_CARD);
+      }, cardSel);
       if (!returned) throw new Error('focus did not return to the card button that opened the dialog');
       record('D08', true, 'Escape closes the dialog and restores focus to its trigger');
     });
@@ -676,9 +695,10 @@ async function runInteractionChecks(browser, problems, checks) {
     await touchPage.setViewportSize({ width: 390, height: 844 });
     await touchPage.waitForTimeout(600);
 
-    const touchCard = touchPage.locator(INTERACTION_CARD);
-    const touchTrigger = touchPage.locator(`${INTERACTION_CARD} .desc-quality__trigger`);
-    const touchTip = touchPage.locator(`${INTERACTION_CARD} .desc-quality__tip`);
+    const touchCardSel = await resolveIndicatorCard(touchPage);
+    const touchCard = touchPage.locator(touchCardSel);
+    const touchTrigger = touchPage.locator(`${touchCardSel} .desc-quality__trigger`);
+    const touchTip = touchPage.locator(`${touchCardSel} .desc-quality__tip`);
     await touchCard.scrollIntoViewIfNeeded();
     await touchTrigger.waitFor({ state: 'visible', timeout: 10_000 });
 
@@ -689,7 +709,7 @@ async function runInteractionChecks(browser, problems, checks) {
       await touchTip.waitFor({ state: 'visible', timeout: 5_000 });
       await touchPage.waitForTimeout(400);
       if ((await touchTip.count()) === 0) throw new Error('tooltip closed immediately after the tap (compatibility mouse events)');
-      const detailsOpen = await touchPage.locator(`${INTERACTION_CARD} details`).first().evaluate((el) => el.open);
+      const detailsOpen = await touchPage.locator(`${cardSel} details`).first().evaluate((el) => el.open);
       if (detailsOpen) throw new Error('tap on the indicator toggled the description disclosure');
       record('D03', true, 'tap opens the tooltip; still open after 400 ms; disclosure untouched [touch emulation (Playwright), not physical hardware]');
     });

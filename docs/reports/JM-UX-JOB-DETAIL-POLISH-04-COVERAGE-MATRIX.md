@@ -4,10 +4,10 @@ Basis: 200 Tests über 10 Dateien (183 bestehend + 17 neu). Inventar per Testnam
 
 | Gruppe | COVERED | PARTIALLY_COVERED | MISSING | Summe |
 |---|---:|---:|---:|---:|
-| JOB_DESCRIPTION_CONTRACT | 11 | 4 | 0 | 15 |
-| BA_DETAIL_ENRICHMENT_CONTRACT | 13 | 6 | 1 | 20 |
+| JOB_DESCRIPTION_CONTRACT | 10 | 5 | 0 | 15 |
+| BA_DETAIL_ENRICHMENT_CONTRACT | 19 | 1 | 0 | 20 |
 | JOB_DETAIL_PRESENTATION_CONTRACT | 7 | 2 | 1 | 10 |
-| **Gesamt** | **31** | **12** | **2** | **45** |
+| **Gesamt** | **36** | **8** | **1** | **45** |
 
 ## GROUP 1 — JOB_DESCRIPTION_CONTRACT
 
@@ -23,7 +23,7 @@ Basis: 200 Tests über 10 Dateien (183 bestehend + 17 neu). Inventar per Testnam
 | JDC-08 | Keine erfundenen Beschreibungen | JobDetailDialog.completeness: „instead of inventing text" | COVERED | — |
 | JDC-09 | Grid/List-Parität | DescriptionQualityIndicator: „layout-agnostic" + Results Grid/List | COVERED | — |
 | JDC-10 | MatchCard/RemainingCard-Parität | identische Indikator-Tests in beiden Dateien | COVERED | — |
-| JDC-11 | Datenqualitätsindikator | DescriptionQualityIndicator (19 Tests) | COVERED | — |
+| JDC-11 | Datenqualitätsindikator | DescriptionQualityIndicator (19 Tests) | PARTIALLY_COVERED | **F-02**: Karten bewerten `description` (HTML) vor `descriptionPlain`; der Indikator erscheint bei reinen HTML-Beschreibungen nicht |
 | JDC-12 | Ausführliche Hinweise im Detail | JobDetailDialog Qualitäts-Badge-Tests | COVERED | — |
 | JDC-13 | Herkunft erhalten | „hands … with origin reloaded" | COVERED | — |
 | JDC-14 | Unicode/Emoji/HTML-Sicherheit | JobDescriptionPreview.contract: Emoji/CJK/Entities | PARTIALLY_COVERED | **F-01**: Surrogat-Schnitt bei 200 UTF-16-Einheiten |
@@ -38,11 +38,11 @@ Basis: 200 Tests über 10 Dateien (183 bestehend + 17 neu). Inventar per Testnam
 | BA-03 | Kurztext während Nachladen | COVERED | „shows a loading indicator" |
 | BA-04 | Kein Abruf bei vorhandenen Details | PARTIALLY_COVERED | Sufficient-Fall über Dialog, nicht als eigener Karten-Test |
 | BA-05 | Bestehender Detail-Endpunkt | COVERED | Code unverändert + Mock-Assertions |
-| BA-06 | Bestehende Apify-Integration | PARTIALLY_COVERED | `api/**`-Tests **nicht ausgeführt** |
-| BA-07 | Cache-Vertrag | PARTIALLY_COVERED | serverseitig, nicht ausgeführt |
-| BA-08 | Single-Flight-Vertrag | PARTIALLY_COVERED | serverseitig, nicht ausgeführt |
-| BA-09 | Quoten-Vertrag | PARTIALLY_COVERED | Client-Meldung getestet, Serverpfad nicht ausgeführt |
-| BA-10 | React StrictMode | **MISSING** | kein Test |
+| BA-06 | Bestehende Apify-Integration | **COVERED** | `tests/api/apify-actor` + `apify-client` ausgeführt (52 Tests gesamt) |
+| BA-07 | Cache-Vertrag | **COVERED** | `tests/api/detail-enrich` + `job-details` ausgeführt |
+| BA-08 | Single-Flight-Vertrag | **COVERED** | `tests/api/detail-enrich` ausgeführt |
+| BA-09 | Quoten-Vertrag | **COVERED** | `tests/api/ip-quota` + Client-Meldung |
+| BA-10 | React StrictMode | **COVERED** | `JobDetailDialog.strictmode.test.tsx` (2 Tests: genau ein Request, zweiter Mount erneut genau ein Request) |
 | BA-11 | Wiederverwendung gültiger Details | COVERED | „reuses loaded BA details when collapsing and expanding" |
 | BA-12 | Providerfehler | COVERED | completeness + recovery |
 | BA-13 | Kein unkontrollierter Retry | COVERED | „exactly once per open" |
@@ -52,7 +52,7 @@ Basis: 200 Tests über 10 Dateien (183 bestehend + 17 neu). Inventar per Testnam
 | BA-17 | ATS-Handoff | COVERED | origin reloaded |
 | BA-18 | Anschreiben-Handoff | COVERED | „uses already loaded BA details for the letter" |
 | BA-19 | Übersetzungs-Handoff | COVERED | „translates the reloaded description, not the teaser" |
-| BA-20 | Consent-/Privacy-Invarianten | PARTIALLY_COVERED | keine neue Speicherung; `api/**`-Tests nicht ausgeführt |
+| BA-20 | Consent-/Privacy-Invarianten | **COVERED** | keine neue Speicherung; `job-details`-Test prüft die Antwortfläche |
 
 ## GROUP 3 — JOB_DETAIL_PRESENTATION_CONTRACT
 
@@ -71,3 +71,16 @@ Basis: 200 Tests über 10 Dateien (183 bestehend + 17 neu). Inventar per Testnam
 
 ## Annahme A1
 Die Invarianten-IDs (JDC/BA/JDP) existieren **nicht** im Repository; sie wurden aus der Missionsvorgabe und dem QA-Plan abgeleitet.
+
+
+## Nachtrag — Abschlussrunde
+
+| Änderung | Grund |
+|---|---|
+| BA-10 MISSING → COVERED | `JobDetailDialog.strictmode.test.tsx` ergänzt (2 Tests) |
+| BA-06/07/08/09/20 PARTIAL → COVERED | Backend-Tests **ausgeführt**: `job-details`, `detail-enrich`, `apify-actor`, `apify-client`, `ip-quota` — 52/52 |
+| JDC-11 COVERED → PARTIAL | neuer Produktbefund **F-02** |
+| JDP-06 bleibt MISSING | Browser-Interaktionsstrecke kann ohne F-02-Korrektur nicht deterministisch grün laufen |
+
+### F-02 (Produktbefund, offen)
+`MatchCard.tsx:107` und `RemainingCard.tsx` bilden `jobDescription = description || descriptionPlain` und übergeben das an `analyzeDescriptionEnding`. Bei HTML-Beschreibungen endet der untersuchte String auf `</p>`; das Textende wird nicht erkannt, der Indikator bleibt aus. Erwartet wäre die Bewertung des **Klartexts** (wie in `atsJobHandoff` mit `descriptionPlain || description`).

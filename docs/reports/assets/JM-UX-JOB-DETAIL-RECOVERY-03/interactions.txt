@@ -2,9 +2,6 @@
 
 | ID | result | evidence |
 |---|---|---|
-| D01-D10 | FAIL | interaction block aborted: locator.waitFor: Timeout 10000ms exceeded.
-Call log:
-[2m  - waiting for locator('.remaining-card[data-radar-job-id="job-11"] .desc-quality__trigger') to be visible[22m
- |
+| D01-D10 | FAIL | interaction block aborted: no card renders a .desc-quality__trigger (fixture lacks an incomplete description) |
 
 Touch rows are Playwright touch emulation (hasTouch + isMobile), not physical hardware.

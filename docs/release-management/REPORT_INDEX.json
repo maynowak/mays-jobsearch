@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379898201
+    "bytes": 379900651
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 672,
+      "entries": 673,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-14",
       "reportRefs": 736,
@@ -11712,8 +11712,8 @@
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md",
-      "bytes": 5476,
-      "contentHash": "98a429183d53138b",
+      "bytes": 6650,
+      "contentHash": "4e51c7f019121b83",
       "title": "JM-UX-JOB-DETAIL-POLISH-04 — Regression Coverage Matrix",
       "category": "docs",
       "classification": "auto",
@@ -11734,8 +11734,8 @@
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md",
-      "bytes": 4664,
-      "contentHash": "5d07507e04822411",
+      "bytes": 5439,
+      "contentHash": "8135fe86049d7f7b",
       "title": "JM-UX-JOB-DETAIL-POLISH-04 — Execution Log",
       "category": "ux",
       "classification": "auto",
@@ -22943,12 +22943,12 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/checks.txt",
-      "bytes": 7680,
+      "bytes": 7592,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.json",
-      "bytes": 100046,
+      "bytes": 99943,
       "referenced": true
     },
     {
@@ -22988,12 +22988,12 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440-expanded.png",
-      "bytes": 3483561,
+      "bytes": 3483220,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440.png",
-      "bytes": 3460744,
+      "bytes": 3461968,
       "referenced": true
     },
     {
@@ -23013,12 +23013,12 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.json",
-      "bytes": 386,
+      "bytes": 283,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.txt",
-      "bytes": 412,
+      "bytes": 324,
       "referenced": true
     },
     {

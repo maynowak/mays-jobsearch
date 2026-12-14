@@ -60,7 +60,4 @@
 [en] list@390 unscoredPartial: details=closed open=false previewLen=141 ellipsis=false hints=1 bodyClosed=true overflowX=0
 [en] list@390 unscoredAdzunaPartial: details=closed open=false previewLen=141 ellipsis=false hints=1 bodyClosed=true overflowX=0
 [en] dialog: sufficientRequests=0 baRequests=1 adzunaRequests=0
-[interaction] ABORTED — interaction block aborted: locator.waitFor: Timeout 10000ms exceeded.
-Call log:
-[2m  - waiting for locator('.remaining-card[data-radar-job-id="job-11"] .desc-quality__trigger') to be visible[22m
-
+[interaction] ABORTED — interaction block aborted: no card renders a .desc-quality__trigger (fixture lacks an incomplete description)

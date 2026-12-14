@@ -12088,3 +12088,14 @@ Ergebnis:
 - Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
 - Vertrag: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-CONTRACT-VERIFICATION.md
 - Session-Backlog: docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — FINAL REGRESSION CLOSURE (LOKAL)
+- Typ: Testabschluss; **keine Produktlogikänderung**; kein Push, keine Version.
+- **BA-10** (StrictMode) neu abgedeckt: genau ein Detailabruf im Doppelmount.
+- **Backend** ausgeführt: `job-details`, `detail-enrich`, `apify-actor`, `apify-client`, `ip-quota` → 52/52.
+- **Hauptsuite:** 202/202 über elf Dateien, `tsc` exit 0.
+- **Coverage:** 36 COVERED / 8 PARTIAL / 1 MISSING von 45.
+- **Produktbefund F-02:** Karten bewerten `description` (HTML) statt Klartext → Indikator bleibt bei HTML-Beschreibungen aus. Deshalb ist der Browser-Interaktionsblock D01–D10 nicht grün fahrbar.
+- **Guard:** zwei belegte Slots, keine Lease, **keine** Slot-Freigabe und keine Umgehung; die Produktkorrektur zu F-02 bleibt dadurch blockiert.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
