@@ -1159,7 +1159,7 @@ async function main() {
     interactionLines.push('| ID | result | evidence |');
     interactionLines.push('|---|---|---|');
     for (const r of interactions) {
-      interactionLines.push(`| ${r.id} | ${r.ok ? 'PASS' : 'FAIL'} | ${String(r.detail).replace(/\|/g, '\\|')} |`);
+      interactionLines.push(`| ${r.id} | ${r.ok ? 'PASS' : 'FAIL'} | ${String(r.detail).replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |`);
     }
     interactionLines.push('', '## Dialog responsive matrix (320/390/430/768/1440)', '');
     interactionLines.push('| width | height | overflowX | panelW | header | footer | noOverlap | actions | minActionH | scrollable | lastReachable | result |');
