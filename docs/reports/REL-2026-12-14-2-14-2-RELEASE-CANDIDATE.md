@@ -35,3 +35,7 @@ Die Befunde blockieren diesen PATCH-Kandidaten nicht und bleiben als Werkstatt-T
 ## Grenzen
 
 Kein Merge, kein Deployment, kein Tag, kein GitHub Release, kein PR und keine Versionsfreigabe ohne Owner. Keine MOCEF-/SEO-Änderung, keine Änderung der Anwendungslogik in diesem Vorbereitungsschritt.
+
+## PR
+
+Release-PR: #155 (Basis `main`).

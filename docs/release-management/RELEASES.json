@@ -609,7 +609,12 @@
       "baseVersion": "2.14.1",
       "version": "2.14.2",
       "impact": "PATCH",
-      "prs": [],
+      "prs": [
+        {
+          "pr": 155,
+          "impact": "PATCH"
+        }
+      ],
       "status": "prepared",
       "trace": {
         "report": "docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md",

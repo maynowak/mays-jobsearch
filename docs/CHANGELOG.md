@@ -1,3 +1,4 @@
+- Release über PR #155.
 2026-12-14 — Version 2.14.2 (Compact Job Overview & Auto Enrichment PATCH, JM-UX-JOB-DETAIL-RECOVERY-03) — RELEASE CANDIDATE
 
 - fix: result cards are compact again — a collapsed plain-text preview plus exactly one incomplete-source hint; the full description opens in the detail dialog.

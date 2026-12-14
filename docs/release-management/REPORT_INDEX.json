@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1291,
     "orphanedAssets": 870,
-    "bytes": 379876119
+    "bytes": 379876160
   },
   "reconciliation": {
     "auditlog": {
@@ -15050,8 +15050,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md",
-      "bytes": 2132,
-      "contentHash": "367e8ae1a7e02f4d",
+      "bytes": 2173,
+      "contentHash": "68e49669a6365219",
       "title": "REL-2026-12-14-2-14-2 — Compact Job Overview & Auto Enrichment (PATCH)",
       "category": "release",
       "classification": "auto",
