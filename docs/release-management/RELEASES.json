@@ -634,7 +634,12 @@
       "date": "2026-12-14",
       "status": "prepared",
       "releaseApproval": "pending",
-      "prs": [],
+      "prs": [
+        {
+          "pr": 157,
+          "impact": "PATCH"
+        }
+      ],
       "trace": {
         "auditlog": "2026-12-14 · rel-2026-12-14-2-14-3 — RELEASE-KANDIDAT: 2.14.2 → 2.14.3 (PATCH) — Freigabe/Ausführung offen",
         "report": "docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md"

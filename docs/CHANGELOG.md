@@ -1,5 +1,7 @@
 ## [2.14.3] — 2026-12-14
 
+Release über PR #157.
+
 PATCH: Job Detail Polish Abschluss (JM-UX-JOB-DETAIL-POLISH-04).
 
 - Vierstufiger Beschreibungsvertrag (complete/truncated/suspected/unknown) mit Klartext-Normalisierung; HTML-Tags beeinflussen das Textende nicht.

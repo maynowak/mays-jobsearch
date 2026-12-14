@@ -18,3 +18,7 @@ Kompakte Qualitätsindikatoren, Klartext-basierter Beschreibungsvertrag, Unicode
 
 ## Offene Randfälle (nicht blockierend)
 Stale Pointer-State nach Touch (LOW), `pointerDownRef` nach abgebrochenem Klick (LOW), Tooltip-Klicks blubbern in die Summary (LOW), `100%` statt `dvh` auf mobilen Browsern mit Toolbar (LOW), physische Touch-Hardware nicht getestet.
+
+## PR
+
+Release-PR: #157 (Basis `main`).
