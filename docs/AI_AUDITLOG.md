@@ -12135,3 +12135,5 @@ Ergebnis:
 - Typ: Nachweis-Korrektur; kein Produktcode, kein Push.
 - **Bilanz:** 3 entfernte `fail`-Zeilen sind Ersetzungen durch strengere Prüfungen (Preview-Text, unerwartete Summary-Kinder, Indikator-Anzahl/-Integrität/-Label) — keine gelöschte Abdeckung.
 - **Gates:** nach Rebuild `release:verify` 6/6, SEO-Gate PASS (19 Routen, 2.14.3), `release:check` PASS, `audit:check` PASS.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Release: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md
