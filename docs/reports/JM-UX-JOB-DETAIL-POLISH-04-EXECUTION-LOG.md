@@ -91,3 +91,15 @@ Diese Dateien dokumentieren einen **roten** Lauf; sie sind kein Beleg für besta
 | Browser D01–D10 | **nicht grün** — Ursache ist ein echter Produktbefund (**F-02**), nicht der Selektor |
 | F-02 | Karten bewerten HTML statt Klartext → Indikator erscheint bei HTML-Beschreibungen nicht |
 | Korrekturrunden | 1 von 2 verbraucht; Runde 2 durch Guard blockiert (keine Slot-Freigabe) |
+
+## Nachtrag 3 — Korrekturrunde 2 (F-01/F-02)
+
+| Punkt | Ergebnis |
+|---|---|
+| F-02 Neurologie | **nicht reproduzierbar**: die Messung lief gegen einen veralteten Vite-Server (Port 5189, fremder Worktree). `analyzeDescriptionEnding` normalisierte bereits. |
+| F-02 dennoch umgesetzt | explizite Klartext-Normalisierung (`descriptionTextForEndingReview`, `<li>`→Bullet) + 10 Regressionen; Karten und Dialog nutzen denselben Pfad |
+| F-01 | behoben: codepoint-sicherer Schnitt; Boundary-Test `'a'.repeat(199)+'🚀 …'` ohne Lone-Surrogat/U+FFFD |
+| Suite | **233/233** über elf Dateien, `tsc` 0, `build` 0 |
+| Browser | D01,D02,D04,D05,D06,D07,D08,D10 **PASS**; **D03 FAIL** (Touch-Tap hält Tooltip nicht), **D09 FAIL** (Panel 388/394 px > 390) |
+| Harness-Altlast | 108 Assertions des Beschreibungsblocks erwarten den alten Vertrag (Plaintext-Summary, sichtbarer Hinweis) |
+| Korrekturrunden | **2 von 2 verbraucht** |

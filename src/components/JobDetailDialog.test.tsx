@@ -192,4 +192,164 @@ describe("JM-UX-48/50 job detail", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  // JM-UX-JOB-DETAIL-POLISH-04 correction 2 (F-02): the dialog reaches the same
+  // verdict as the cards because both evaluate the normalised description text.
+  const BODY =
+    "Du entwickelst React-Anwendungen und betreust unsere Frontend-Plattform. " +
+    "Du hast mindestens 3 Jahre Erfahrung mit TypeScript und React sowie Kenntnisse in CSS.";
+  const CUT_HTML = `<p>${BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`;
+  const COMPLETE_HTML = `<p>${BODY} Bewerbung über unsere Webseite.</p>`;
+
+  const htmlJob = (overrides: Record<string, unknown> = {}) => ({
+    ...job,
+    description: CUT_HTML,
+    descriptionPlain: undefined,
+    ...overrides,
+  });
+
+  it("F-02: evaluates HTML without descriptionPlain on its plain text", () => {
+    render(<LangProvider><JobDetailDialog job={htmlJob() as never} match={null} onClose={() => {}} /></LangProvider>);
+    const badge = document.querySelector(".job-detail__quality");
+    expect(badge).toHaveAttribute("data-description-integrity", "truncated");
+  });
+
+  it("F-02: a natural HTML ending is complete", () => {
+    render(<LangProvider><JobDetailDialog job={htmlJob({ description: COMPLETE_HTML }) as never} match={null} onClose={() => {}} /></LangProvider>);
+    const badge = document.querySelector(".job-detail__quality");
+    expect(badge).toHaveAttribute("data-description-integrity", "complete");
+  });
+
+  it("F-02: divergent HTML/plain representations keep the rendered HTML verdict", () => {
+    render(
+      <LangProvider>
+        <JobDetailDialog
+          job={htmlJob({
+            description: CUT_HTML,
+            descriptionPlain: `${BODY} Bewerbung über unsere Webseite.`,
+          }) as never}
+          match={null}
+          onClose={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    cleanup();
+
+    render(
+      <LangProvider>
+        <JobDetailDialog
+          job={htmlJob({
+            description: COMPLETE_HTML,
+            descriptionPlain: `${BODY} Du arbeitest mit Frameworks und`,
+          }) as never}
+          match={null}
+          onClose={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "complete"
+    );
+  });
+
+  it("F-02: HTML ending in a contact block or complete enumeration is complete", () => {
+    render(
+      <LangProvider>
+        <JobDetailDialog
+          job={htmlJob({
+            description: `<p>${BODY}</p><p>Jetzt bewerben: <a href="mailto:jobs@example.de">jobs@example.de</a></p>`,
+          }) as never}
+          match={null}
+          onClose={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "complete"
+    );
+    cleanup();
+
+    render(
+      <LangProvider>
+        <JobDetailDialog
+          job={htmlJob({
+            description:
+              `<p>${BODY}</p><ul><li>React-Komponenten entwickeln</li>` +
+              "<li>TypeScript-Schnittstellen pflegen</li><li>Code-Reviews durchführen</li></ul>",
+          }) as never}
+          match={null}
+          onClose={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "complete"
+    );
+  });
+
+  it("F-02: explicit provider status wins over the HTML text", () => {
+    render(
+      <LangProvider>
+        <JobDetailDialog
+          job={htmlJob({ description: COMPLETE_HTML, descriptionTruncated: true }) as never}
+          match={null}
+          onClose={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    cleanup();
+
+    render(
+      <LangProvider>
+        <JobDetailDialog
+          job={htmlJob({ description: CUT_HTML, descriptionComplete: true }) as never}
+          match={null}
+          onClose={() => {}}
+        />
+      </LangProvider>
+    );
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "complete"
+    );
+  });
+
+  it("F-02: translated view never mixes translation and original verdict", async () => {
+    vi.mocked(translateJobDescription).mockResolvedValue({
+      translation: `<p>${BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`,
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+    });
+    const translatedJob = htmlJob({
+      language: "en",
+      description: COMPLETE_HTML,
+    });
+    render(
+      <LangProvider>
+        <JobDetailDialog job={translatedJob as never} match={null} onClose={() => {}} />
+      </LangProvider>
+    );
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "complete"
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Deutsch lesen/i }));
+    await screen.findByText(/Außerdem arbeitest du mit modernen Frameworks und/);
+    expect(document.querySelector(".job-detail__quality")).toHaveAttribute(
+      "data-description-integrity",
+      "complete"
+    );
+  });
+
 });

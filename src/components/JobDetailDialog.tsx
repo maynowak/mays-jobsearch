@@ -11,7 +11,7 @@ import ScoreBadge from "./ScoreBadge";
 import { translateJobDescription } from "../api";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { canLoadMoreDescription, hasSufficientJobDescription, loadJobDescriptionOutcome } from "../lib/atsJobHandoff";
-import { evaluateDescription, providerCompletenessFromJob } from "../lib/jobDescriptionReview";
+import { evaluateDescription, descriptionTextForEndingReview, providerCompletenessFromJob } from "../lib/jobDescriptionReview";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 
 interface Props {
@@ -119,8 +119,12 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   // only maps the four-state result onto a compact badge. A truncation is
   // never claimed unless the lib says so, and an undeterminable ending stays
   // neutral.
-  const descriptionQuality = originalDescription.trim()
-    ? evaluateDescription(originalDescription, {
+  const descriptionReviewText = descriptionTextForEndingReview(
+    effectiveJob.description,
+    effectiveJob.descriptionPlain
+  );
+  const descriptionQuality = descriptionReviewText.trim()
+    ? evaluateDescription(descriptionReviewText, {
         providerCompleteness: providerCompletenessFromJob(effectiveJob),
       })
     : null;

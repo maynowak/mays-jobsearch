@@ -396,4 +396,27 @@ describe("JM-UX-JOB-DETAIL-POLISH-04 JDC-14: Unicode and markup safety of the pr
     expect(previewOf(container)).not.toContain("Details in der Jobdetail-Ansicht.");
     expect(previewOf(container)).not.toContain("möglicherweise unvollständig");
   });
+
+  it("F-01: cuts the preview on a code point when the 200-unit boundary falls inside an emoji", () => {
+    // The 200 UTF-16 unit boundary lands between the high and low surrogate of
+    // the rocket emoji (indices 199 and 200).
+    const text = `${"a".repeat(199)}🚀 …`;
+    expect(text.slice(0, 200).endsWith("\ud83d")).toBe(true);
+
+    for (const kind of ["match", "remaining"] as CardKind[]) {
+      const job = makeJob({ description: `<p>${text}</p>`, descriptionPlain: text });
+      const before = job.description;
+      const { container } = renderCard(kind, job);
+      const preview = previewOf(container);
+
+      expect(preview.endsWith("…")).toBe(true);
+      expect(preview.length).toBeLessThanOrEqual(203);
+      expect(hasLoneSurrogate(preview)).toBe(false);
+      expect(preview).not.toContain("\uFFFD");
+      // Original text untouched.
+      expect(job.description).toBe(before);
+      expect(job.descriptionPlain).toBe(text);
+      cleanup();
+    }
+  });
 });

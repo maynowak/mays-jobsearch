@@ -5,6 +5,7 @@ import {
   analyzeDescriptionEnding,
   buildDescriptionReview,
   checkPlausibility,
+  descriptionTextForEndingReview,
   evaluateDescription,
   looksTruncated,
   normalizeDescriptionText,
@@ -512,5 +513,109 @@ describe("JM-UX-JOB-DETAIL-POLISH-04 correction 1: false-complete and single-sig
     expect(structural.integrity).toBe("truncated");
     expect(structural.integritySignals).toContain("dangling_connector");
     expect(structural.integritySignals).toContain("missing_terminal_punctuation");
+  });
+});
+
+// Correction round 2 of JM-UX-JOB-DETAIL-POLISH-04 (F-02 HTML verdict).
+describe("JM-UX-JOB-DETAIL-POLISH-04 correction 2: HTML must not affect the ending verdict", () => {
+  it("F-02: evaluates HTML on its normalised plain text", () => {
+    expect(descriptionTextForEndingReview("<p>Wir suchen einen Mitarbeiter und</p>")).toBe(
+      "Wir suchen einen Mitarbeiter und"
+    );
+    expect(descriptionTextForEndingReview("<p>Hallo &amp; Welt.</p>")).toBe("Hallo & Welt.");
+  });
+
+  it("F-02: a cut statement inside HTML is truncated, never complete", () => {
+    const cut = evaluateDescription("<p>Wir suchen einen Mitarbeiter und</p>");
+    expect(["truncated", "suspected"]).toContain(cut.integrity);
+    expect(cut.integrity).not.toBe("complete");
+
+    const strongCut = evaluateDescription(`<p>${QUALITY_BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`);
+    expect(strongCut.integrity).toBe("truncated");
+    expect(strongCut.integritySignals).toContain("dangling_connector");
+  });
+
+  it("F-02: a natural HTML ending is complete", () => {
+    const natural = evaluateDescription(
+      `<p>${QUALITY_BODY} Bewerbung über unsere Webseite.</p>`
+    );
+    expect(natural.integrity).toBe("complete");
+    expect(natural.integritySignals).toContain("terminal_punctuation");
+  });
+
+  it("F-02: HTML entities do not hide or fake the ending", () => {
+    expect(evaluateDescription(`<p>${QUALITY_BODY} Bewerbung &uuml;ber unsere Webseite.</p>`).integrity).toBe(
+      "complete"
+    );
+    expect(evaluateDescription(`<p>${QUALITY_BODY} Du arbeitest mit Frameworks und&amp;</p>`).integrity).not.toBe(
+      "complete"
+    );
+  });
+
+  it("F-02: HTML ending in a contact block is complete", () => {
+    const contact = evaluateDescription(
+      `<p>${QUALITY_BODY}</p><p>Jetzt bewerben: <a href="mailto:jobs@example.de">jobs@example.de</a></p>`
+    );
+    expect(contact.integrity).toBe("complete");
+    expect(contact.integritySignals).toContain("contact_block");
+  });
+
+  it("F-02: HTML ending in a complete enumeration is complete", () => {
+    const list = evaluateDescription(
+      `<p>${QUALITY_BODY}</p><ul><li>React-Komponenten entwickeln</li>` +
+        "<li>TypeScript-Schnittstellen pflegen</li><li>Code-Reviews durchführen</li></ul>"
+    );
+    expect(list.integrity).toBe("complete");
+    expect(list.integritySignals).toContain("complete_list_item");
+  });
+
+  it("F-02: HTML works without descriptionPlain", () => {
+    const fromHtmlOnly = evaluateDescription("<p>Wir suchen einen Mitarbeiter und</p>");
+    expect(fromHtmlOnly.integrity).toBe("truncated");
+    expect(descriptionTextForEndingReview("<p>Wir suchen einen Mitarbeiter und</p>", undefined)).toBe(
+      "Wir suchen einen Mitarbeiter und"
+    );
+  });
+
+  it("F-02: divergent HTML/plain representations are never mixed", () => {
+    const cutHtml = "<p>Wir suchen einen Mitarbeiter und</p>";
+    const completePlain = `${QUALITY_BODY} Bewerbung über unsere Webseite.`;
+    expect(descriptionTextForEndingReview(cutHtml, completePlain)).toBe("Wir suchen einen Mitarbeiter und");
+
+    const completeHtml = `<p>${QUALITY_BODY} Bewerbung über unsere Webseite.</p>`;
+    const cutPlain = `${QUALITY_BODY} Außerdem arbeitest du mit modernen Frameworks und`;
+    expect(descriptionTextForEndingReview(completeHtml, cutPlain)).toBe(
+      `${QUALITY_BODY} Bewerbung über unsere Webseite.`
+    );
+
+    // A plain fallback is used only when the HTML variant carries no text.
+    expect(descriptionTextForEndingReview("<p> </p>", cutPlain)).toBe(cutPlain);
+  });
+
+  it("F-02: explicit provider status wins over the HTML text", () => {
+    const cutHtml = `<p>${QUALITY_BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`;
+    const providerComplete = evaluateDescription(cutHtml, { providerCompleteness: "complete" });
+    expect(providerComplete.integrity).toBe("complete");
+    expect(providerComplete.integritySignals).toEqual(["provider"]);
+
+    const completeHtml = `<p>${QUALITY_BODY} Bewerbung über unsere Webseite.</p>`;
+    const providerTruncated = evaluateDescription(completeHtml, { providerCompleteness: "truncated" });
+    expect(providerTruncated.integrity).toBe("truncated");
+    expect(providerTruncated.integritySignals).toEqual(["provider"]);
+  });
+
+  it("F-02: keeps the four states for HTML input", () => {
+    expect(evaluateDescription("<p>Kurz.</p>").integrity).toBe("unknown");
+    expect(evaluateDescription(`<p>${QUALITY_BODY} Bewerbung über unsere Webseite.</p>`).integrity).toBe("complete");
+    expect(evaluateDescription(`<p>${QUALITY_BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`).integrity).toBe("truncated");
+    expect(evaluateDescription(`<p>${QUALITY_BODY} Wir freuen uns …</p>`).integrity).toBe("suspected");
+  });
+
+  it("F-02: leaves the original description value untouched", () => {
+    const html = "<p>Wir suchen einen Mitarbeiter und</p>";
+    const jobLike = { description: html, descriptionPlain: `${QUALITY_BODY} Bewerbung über unsere Webseite.` };
+    const before = JSON.stringify(jobLike);
+    descriptionTextForEndingReview(jobLike.description, jobLike.descriptionPlain);
+    expect(JSON.stringify(jobLike)).toBe(before);
   });
 });

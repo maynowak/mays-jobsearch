@@ -511,3 +511,147 @@ describe("MatchCard - compact quality indicator (JM-UX-JOB-DETAIL-POLISH-04)", (
     expect(el?.textContent).not.toContain("…");
   });
 });
+
+describe("MatchCard - correction 2: HTML verdict and preview boundary (F-02/F-01)", () => {
+  afterEach(() => cleanup());
+
+  const BODY =
+    "Du entwickelst React-Anwendungen und betreust unsere Frontend-Plattform. " +
+    "Du hast mindestens 3 Jahre Erfahrung mit TypeScript und React sowie Kenntnisse in CSS.";
+  const CUT_HTML = `<p>${BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`;
+  const COMPLETE_HTML = `<p>${BODY} Bewerbung über unsere Webseite.</p>`;
+
+  const jobWith = (overrides: Record<string, unknown>) =>
+    createTestJob({
+      description: CUT_HTML,
+      descriptionPlain: undefined,
+      ...overrides,
+    });
+
+  function hasLoneSurrogate(value: string): boolean {
+    for (let i = 0; i < value.length; i += 1) {
+      const code = value.charCodeAt(i);
+      if (code >= 0xd800 && code <= 0xdbff) {
+        const next = value.charCodeAt(i + 1);
+        if (!(next >= 0xdc00 && next <= 0xdfff)) return true;
+        i += 1;
+      } else if (code >= 0xdc00 && code <= 0xdfff) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  it("F-02: evaluates HTML without descriptionPlain on its plain text", () => {
+    renderMatchCard({
+      match: createTestMatch({ job: jobWith({}) }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(
+      screen.getByRole("button", { name: "Die Stellenbeschreibung ist unvollständig." })
+    ).toBeInTheDocument();
+  });
+
+  it("F-02: a natural HTML ending is complete", () => {
+    renderMatchCard({
+      match: createTestMatch({ job: jobWith({ description: COMPLETE_HTML }) }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-02: divergent HTML/plain representations keep the rendered HTML verdict", () => {
+    const { container } = renderMatchCard({
+      match: createTestMatch({
+        job: jobWith({ description: CUT_HTML, descriptionPlain: `${BODY} Bewerbung über unsere Webseite.` }),
+      }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(container.querySelector(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    cleanup();
+
+    renderMatchCard({
+      match: createTestMatch({
+        job: jobWith({ description: COMPLETE_HTML, descriptionPlain: `${BODY} Du arbeitest mit Frameworks und` }),
+      }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-02: HTML ending in a contact block or complete enumeration is complete", () => {
+    renderMatchCard({
+      match: createTestMatch({
+        job: jobWith({
+          description: `<p>${BODY}</p><p>Jetzt bewerben: <a href="mailto:jobs@example.de">jobs@example.de</a></p>`,
+        }),
+      }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(document.querySelector(".desc-quality")).toBeNull();
+    cleanup();
+
+    renderMatchCard({
+      match: createTestMatch({
+        job: jobWith({
+          description:
+            `<p>${BODY}</p><ul><li>React-Komponenten entwickeln</li>` +
+            "<li>TypeScript-Schnittstellen pflegen</li><li>Code-Reviews durchführen</li></ul>",
+        }),
+      }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-02: explicit provider status wins over the HTML text", () => {
+    renderMatchCard({
+      match: createTestMatch({ job: jobWith({ description: COMPLETE_HTML, descriptionTruncated: true }) }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(document.querySelector(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    cleanup();
+
+    renderMatchCard({
+      match: createTestMatch({ job: jobWith({ description: CUT_HTML, descriptionComplete: true }) }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-01: the 200-unit preview boundary never splits a surrogate pair", () => {
+    const original = `a${"a".repeat(198)}🚀 weitere Aufgaben und Pflichten im Team.`;
+    const job = jobWith({ description: `<p>${original}</p>` });
+    const { container } = renderMatchCard({
+      match: createTestMatch({ job }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    const summary = container.querySelector("details.match-description summary");
+    const preview = (summary?.childNodes[0]?.textContent ?? "").replace(
+      "Stellenbeschreibung: ",
+      ""
+    );
+    expect(preview).toMatch(/\s…$/);
+    expect(preview.length).toBeLessThanOrEqual(203);
+    expect(hasLoneSurrogate(preview)).toBe(false);
+    expect(preview).not.toContain("\uFFFD");
+    // The original description stays untouched.
+    expect(job.description).toBe(`<p>${original}</p>`);
+  });
+});

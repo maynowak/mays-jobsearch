@@ -11,6 +11,7 @@ import { safeExternalUrl } from "../lib/safeExternalUrl";
 import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
 import {
   analyzeDescriptionEnding,
+  descriptionTextForEndingReview,
   normalizeDescriptionText,
   providerCompletenessFromJob,
 } from "../lib/jobDescriptionReview";
@@ -46,7 +47,16 @@ function buildDescriptionPreview(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
   if (normalized.length <= DESCRIPTION_PREVIEW_MAX) return normalized;
-  const cut = normalized.slice(0, DESCRIPTION_PREVIEW_MAX);
+  // F-01: cut on code points so an emoji at the 200-unit boundary is never
+  // split into a lone surrogate; the preview still ends on a word boundary.
+  let end = 0;
+  let units = 0;
+  for (const char of normalized) {
+    if (units + char.length > DESCRIPTION_PREVIEW_MAX) break;
+    units += char.length;
+    end += char.length;
+  }
+  const cut = normalized.slice(0, end);
   const boundary = cut.lastIndexOf(" ");
   const base = boundary > 0 ? cut.slice(0, boundary) : cut;
   return `${base} …`;
@@ -116,7 +126,8 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   // JM-UX-JOB-DETAIL-POLISH-04 (A): one deterministic ending verdict per card.
   // The lib owns the heuristics (incl. the explicit provider verdict); the card
   // only decides which single compact signal is shown.
-  const descriptionIntegrity = analyzeDescriptionEnding(jobDescription, {
+  const descriptionReviewText = descriptionTextForEndingReview(m.description, m.descriptionPlain);
+  const descriptionIntegrity = analyzeDescriptionEnding(descriptionReviewText, {
     providerCompleteness: providerCompletenessFromJob(m as Job),
   }).integrity;
   const qualityIndicatorPresent =

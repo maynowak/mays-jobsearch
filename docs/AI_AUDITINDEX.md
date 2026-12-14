@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 785 |
-| Einträge mit Report-Verweis | 737 |
+| Log-Einträge | 786 |
+| Einträge mit Report-Verweis | 738 |
 | Verknüpfte Reports | 746 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 465 |
+| Einträge ohne Statusangabe | 466 |
 
 ## Verknüpfte Reports
 
@@ -881,4 +881,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md |
 | 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md |
 | 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md |
 

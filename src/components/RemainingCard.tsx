@@ -14,7 +14,7 @@ import {
 } from "../lib/jobMeta";
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
-import { normalizeDescriptionText, analyzeDescriptionEnding, providerCompletenessFromJob } from "../lib/jobDescriptionReview";
+import { normalizeDescriptionText, descriptionTextForEndingReview, analyzeDescriptionEnding, providerCompletenessFromJob } from "../lib/jobDescriptionReview";
 import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { translationErrorKey } from "../lib/translationError";
@@ -42,7 +42,16 @@ function buildDescriptionPreview(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
   if (normalized.length <= DESCRIPTION_PREVIEW_MAX) return normalized;
-  const cut = normalized.slice(0, DESCRIPTION_PREVIEW_MAX);
+  // F-01: cut on code points so an emoji at the 200-unit boundary is never
+  // split into a lone surrogate; the preview still ends on a word boundary.
+  let end = 0;
+  let units = 0;
+  for (const char of normalized) {
+    if (units + char.length > DESCRIPTION_PREVIEW_MAX) break;
+    units += char.length;
+    end += char.length;
+  }
+  const cut = normalized.slice(0, end);
   const boundary = cut.lastIndexOf(" ");
   const base = boundary > 0 ? cut.slice(0, boundary) : cut;
   return `${base} …`;
@@ -226,7 +235,8 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   // dialog and MatchCard evaluate. Evaluating the translation while passing the
   // original job's provider verdict mixed two different texts; the verdict now
   // never changes just because the translation toggle is on.
-  const descriptionIntegrity = analyzeDescriptionEnding(description || descriptionPlain, {
+  const descriptionReviewText = descriptionTextForEndingReview(description, descriptionPlain);
+  const descriptionIntegrity = analyzeDescriptionEnding(descriptionReviewText, {
     providerCompleteness: providerCompletenessFromJob(displayJob),
   }).integrity;
   const qualityIndicatorPresent =

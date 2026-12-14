@@ -315,7 +315,7 @@ export function analyzeDescriptionEnding(
   const provider = options.providerCompleteness;
   if (provider) return { integrity: provider, source: "provider", signals: ["provider"] };
 
-  const text = normalizeDescriptionText(value);
+  const text = normalizeDescriptionForEnding(value);
   if (!text) return { integrity: "unknown", source: "heuristic", signals: [] };
   if (wordsOf(text).length < 3) {
     return { integrity: "unknown", source: "heuristic", signals: [] };
@@ -498,6 +498,33 @@ export function normalizeDescriptionText(value: string | null | undefined): stri
     .slice(0, MAX_DESCRIPTION_INPUT_LENGTH);
 }
 
+/**
+ * Strips markup like `normalizeDescriptionText`, but keeps HTML list items
+ * visible as bullet lines so a complete enumeration still reaches the ending
+ * heuristics as a complete list item (F-02).
+ */
+function normalizeDescriptionForEnding(value: string | null | undefined): string {
+  const withBullets = String(value ?? "").replace(/<\s*li\b[^>]*>/gi, "\n• ");
+  return normalizeDescriptionText(withBullets);
+}
+
+/**
+ * JM-UX-JOB-DETAIL-POLISH-04 (F-02): the plain text checked for the ending
+ * verdict. The rendered `description` is the primary source; the pre-stripped
+ * `descriptionPlain` is only a fallback when `description` yields no readable
+ * text. The chosen text is normalised (HTML tags and entities removed) before
+ * any heuristic sees it, so a trailing `</p>` never hides the real ending and
+ * divergent representations are never mixed. The source object stays untouched.
+ */
+export function descriptionTextForEndingReview(
+  description: string | null | undefined,
+  descriptionPlain?: string | null
+): string {
+  const fromDescription = normalizeDescriptionForEnding(description);
+  if (fromDescription) return fromDescription;
+  return normalizeDescriptionForEnding(descriptionPlain);
+}
+
 function wordsOf(text: string): string[] {
   return text
     .toLowerCase()
@@ -606,8 +633,8 @@ export function evaluateDescription(
   value: string | null | undefined,
   options: DescriptionEvaluationOptions = {}
 ): DescriptionEvaluation {
-  const text = normalizeDescriptionText(value);
-  const ending = analyzeDescriptionEnding(text, options);
+  const text = normalizeDescriptionForEnding(value);
+  const ending = analyzeDescriptionEnding(value, options);
   if (!text) {
     return {
       completeness: "missing",

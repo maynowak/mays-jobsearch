@@ -12099,3 +12099,13 @@ Ergebnis:
 - **Guard:** zwei belegte Slots, keine Lease, **keine** Slot-Freigabe und keine Umgehung; die Produktkorrektur zu F-02 bleibt dadurch blockiert.
 - Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
 - Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — KORREKTURRUNDE 2 (LOKAL)
+- Typ: Produktkorrektur; kein Push, keine Version.
+- **Guard:** Slots waren bereits frei (`slots: {}`), Freigabe nicht verbraucht; keine State-Manipulation.
+- **F-02:** als Messartefakt entlarvt (veralteter Vite-Server Port 5189), Ursache war ein Fremd-Worktree, nicht der Produktcode. Normalisierung dennoch explizit gemacht + 10 Regressionen.
+- **F-01:** behoben, codepoint-sicherer Preview-Schnitt mit Boundary-Test.
+- **Gates:** 233/233, `tsc` 0, `build` 0.
+- **Browser:** 8 von 10 Interaktionen PASS; **D03 (Touch) und D09 (4 px Überstand bei 390) FAIL**, 108 veraltete Harness-Assertions.
+- **Korrekturrunden:** 2/2 verbraucht — keine dritte Runde.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
