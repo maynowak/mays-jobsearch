@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379897773
+    "bytes": 379898201
   },
   "reconciliation": {
     "auditlog": {
@@ -1248,8 +1248,8 @@
   },
   "linkCheck": {
     "files": 886,
-    "links": 491,
-    "localLinks": 354,
+    "links": 493,
+    "localLinks": 356,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -11734,8 +11734,8 @@
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md",
-      "bytes": 4236,
-      "contentHash": "ce01b510ea0fe774",
+      "bytes": 4664,
+      "contentHash": "5d07507e04822411",
       "title": "JM-UX-JOB-DETAIL-POLISH-04 — Execution Log",
       "category": "ux",
       "classification": "auto",
@@ -11748,7 +11748,7 @@
       "auditlogEntries": [
         "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
       ],
-      "assetRefCount": 0,
+      "assetRefCount": 2,
       "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"

@@ -72,3 +72,10 @@ Dieser Log, QA-Plan, Review-Report, Backlog, Auditlog, Indizes — Produkt und W
 - [Contract Verification](JM-UX-JOB-DETAIL-POLISH-04-CONTRACT-VERIFICATION.md)
 - [Regression Coverage Matrix](JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md)
 - [Mobile Session Continuity — Backlog](JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md)
+
+### Fehlgeschlagener Interaktionslauf (Beweis)
+
+Der neue D01–D10-Block wurde einmal ausgeführt und **scheiterte** an einem Selektor (Karte ohne Indikator).
+Rohdaten: [interactions.txt](assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.txt) · [interactions.json](assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.json).
+
+Diese Dateien dokumentieren einen **roten** Lauf; sie sind kein Beleg für bestandene Interaktionstests.
