@@ -126,3 +126,14 @@ Diese Dateien dokumentieren einen **roten** Lauf; sie sind kein Beleg für besta
 | Suite | **240/240**, `tsc` 0, `build` 0 |
 | Review | PASS-WITH-FINDINGS; 3 LOW im Backlog |
 | Version | **2.14.3** lokal vorbereitet, Ledger `prepared`, kein Push |
+
+### Korrektur zur Legacy-Assertion-Bilanz
+
+`git diff` zeigt 3 entfernte `fail`-Zeilen — sie sind **ersetzt**, nicht gestrichen:
+`summaryText.startsWith` → `summaryPreviewText.startsWith`;
+`summaryChildElements !== 0` → `unexpectedSummaryChildren !== 0` **plus** Indikator-Anzahl, -Integrität und -Label.
+Die Abdeckung ist dadurch strenger, nicht schwächer.
+
+### Gates nach Versionssprung
+
+Erst nach erneutem `npm run build` war das SEO-Artefakt-Gate grün (19 Routen, Version 2.14.3); `release:verify` danach **6/6**.

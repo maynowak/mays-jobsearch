@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 788 |
+| Log-Einträge | 789 |
 | Einträge mit Report-Verweis | 740 |
 | Verknüpfte Reports | 748 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 468 |
+| Einträge ohne Statusangabe | 469 |
 
 ## Verknüpfte Reports
 
