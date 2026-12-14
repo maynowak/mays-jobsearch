@@ -76,7 +76,15 @@ export default function DescriptionQualityIndicator({ integrity }: Props) {
         setOpen(false);
       }}
       onMouseEnter={openForHover}
-      onMouseLeave={() => {
+      onMouseLeave={(event) => {
+        // D03 (measured event order): after a touch tap Chromium dispatches a
+        // compatibility mouseout/mouseleave (pointerType is not provided on
+        // mouse events) a few milliseconds after the click that opened the
+        // tooltip. That synthetic leave must never dismiss a touch-opened
+        // tooltip; a real mouse leave still closes normally.
+        if (isTouchLikePointer(lastPointerTypeRef.current)) return;
+        const nativeType = (event.nativeEvent as MouseEvent & { pointerType?: string }).pointerType;
+        if (isTouchLikePointer(nativeType)) return;
         hoverOpenedRef.current = false;
         setOpen(false);
       }}
@@ -117,9 +125,20 @@ export default function DescriptionQualityIndicator({ integrity }: Props) {
           // toggling the disclosure and switch the popover instead.
           event.preventDefault();
           event.stopPropagation();
+          const pointerActivation = pointerDownRef.current;
           pointerDownRef.current = false;
+          const nativeType = (event.nativeEvent as MouseEvent & { pointerType?: string }).pointerType;
+          if (nativeType) lastPointerTypeRef.current = nativeType;
           const openedByHover = hoverOpenedRef.current;
           hoverOpenedRef.current = false;
+          if (!pointerActivation) {
+            // Keyboard activation (Enter/Space) behaves consistently: focus
+            // already opened the tooltip, so activating the focused trigger
+            // keeps it open instead of toggling it closed. Escape or blur
+            // dismiss it.
+            setOpen(true);
+            return;
+          }
           // HIGH-2: a click that follows a hover-open must keep the popover
           // open instead of toggling it shut.
           setOpen((prev) => (openedByHover ? true : !prev));

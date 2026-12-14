@@ -12117,3 +12117,16 @@ Ergebnis:
 - **Weitere Befunde:** MEDIUM Karte/Dialog-Diskrepanz bei leerem Text + Provider-Urteil; LOW Tastatur-Enter schließt Tooltip, Budget-Ellipse, Whitespace-Ansicht.
 - **Korrekturrunden:** 2/2 verbraucht.
 - Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — ZUSATZRUHE (OWNER-FREIGABE) + 2.14.3-VORBEREITUNG (LOKAL)
+- Typ: gezielte Korrektur + Release-Vorbereitung; kein Push, kein Merge, kein Deployment.
+- **Guard:** zwei abgeschlossene Slots nach Owner-Freigabe freigegeben (Backup + Lock, Caps unverändert).
+- **D03:** Ursache belegt (Kompatibilitäts-`mouseleave` nach Touch); behoben, Escape/Tap/Tastatur konsistent.
+- **D09:** Ursache belegt (`calc(100vw - 8px)` gegen 12 px Padding); containerbasierte Breite, 5 Viewports ohne Overflow.
+- **Quality:** Karte und Dialog nutzen denselben Resolver.
+- **Harness:** Testserver-Isolation (fail-closed), 108 Legacy-Assertions migriert, 0 gelöscht, **exit 0**, D01–D10 PASS.
+- **Gates:** 240/240, `tsc` 0, `build` 0, `release:verify` 6/6, `audit:check` PASS.
+- **Version:** 2.14.3 gesetzt, Changelog, Ledger `prepared`, Release-Candidate-Report.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Legacy-Map: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-LEGACY-ASSERTION-MAP.md
+- Release: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md

@@ -9,6 +9,7 @@ import {
   evaluateDescription,
   looksTruncated,
   normalizeDescriptionText,
+  resolveDescriptionIntegrity,
   type DescriptionIntegrity,
 } from "./jobDescriptionReview";
 
@@ -617,5 +618,26 @@ describe("JM-UX-JOB-DETAIL-POLISH-04 correction 2: HTML must not affect the endi
     const before = JSON.stringify(jobLike);
     descriptionTextForEndingReview(jobLike.description, jobLike.descriptionPlain);
     expect(JSON.stringify(jobLike)).toBe(before);
+  });
+
+  it("final round: shares one integrity resolver and respects an explicit provider verdict on missing text", () => {
+    // Explicit provider verdict is respected even when no text exists …
+    expect(resolveDescriptionIntegrity("", "", "truncated")).toBe("truncated");
+    expect(resolveDescriptionIntegrity("", undefined, "complete")).toBe("complete");
+    // … but missing text is never equated with confirmed completeness.
+    expect(resolveDescriptionIntegrity("", "", null)).toBe("unknown");
+    expect(evaluateDescription("", { providerCompleteness: "truncated" }).integrity).toBe("truncated");
+    expect(evaluateDescription("", { providerCompleteness: "truncated" }).completeness).toBe("missing");
+  });
+
+  it("final round: whitespace-only HTML normalises to missing text", () => {
+    expect(descriptionTextForEndingReview("<p>   \n  </p>", "<div>  </div>")).toBe("");
+    expect(normalizeDescriptionText("<p>  &nbsp;  </p>")).toBe("");
+    expect(resolveDescriptionIntegrity("<p>   </p>", "<div>\n</div>", null)).toBe("unknown");
+    expect(resolveDescriptionIntegrity("<p>   </p>", "<div>\n</div>", "truncated")).toBe("truncated");
+    expect(evaluateDescription("<p>   </p>", { providerCompleteness: "complete" })).toMatchObject({
+      completeness: "missing",
+      integrity: "complete",
+    });
   });
 });

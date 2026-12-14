@@ -3,6 +3,7 @@ import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "../i18n";
 import JobDetailDialog from "./JobDetailDialog";
+import MatchCard from "./MatchCard";
 import { translateJobDescription } from "../api";
 
 vi.mock("../api", () => ({
@@ -322,6 +323,96 @@ describe("JM-UX-48/50 job detail", () => {
       "data-description-integrity",
       "complete"
     );
+  });
+
+  it("final round: card and dialog agree for empty text with an explicit provider verdict", () => {
+    const providerJob = {
+      ...job,
+      source: ["arbeitnow"],
+      description: "",
+      descriptionPlain: "",
+      descriptionTruncated: true,
+    } as never;
+    const providerMatch = { score: 80, why: "", prepare: "", job: providerJob } as never;
+
+    const card = render(
+      <LangProvider>
+        <MatchCard match={providerMatch} index={0} onGenerateLetter={() => undefined} />
+      </LangProvider>,
+    );
+    const cardIndicator = card.container.querySelector(".desc-quality");
+    expect(cardIndicator).toHaveAttribute("data-description-integrity", "truncated");
+    // Missing text is still reported separately; nothing is invented.
+    expect(card.container.querySelector('[role="note"]')).toHaveTextContent(/keine vollständige Beschreibung/i);
+    expect(card.container.querySelector("details")).toBeNull();
+    cleanup();
+
+    render(<LangProvider><JobDetailDialog job={providerJob} match={null} onClose={() => {}} /></LangProvider>);
+    const dialogBadge = document.querySelector(".job-detail__quality");
+    expect(dialogBadge).toHaveAttribute("data-description-integrity", "truncated");
+    expect(document.querySelector('.job-detail__missing[role="note"]')).toHaveTextContent(/keine vollständige Beschreibung/i);
+    expect(document.querySelector(".job-detail__description")).toBeNull();
+    // Same verdict for the same inputs.
+    expect(dialogBadge?.getAttribute("data-description-integrity")).toBe(
+      cardIndicator?.getAttribute("data-description-integrity"),
+    );
+  });
+
+  it("final round: whitespace-only HTML is missing text for card and dialog alike", () => {
+    const whitespaceJob = {
+      ...job,
+      source: ["arbeitnow"],
+      description: "<p>   \n  </p>",
+      descriptionPlain: "<div>   </div>",
+      descriptionTruncated: true,
+    } as never;
+    const whitespaceMatch = { score: 80, why: "", prepare: "", job: whitespaceJob } as never;
+
+    const card = render(
+      <LangProvider>
+        <MatchCard match={whitespaceMatch} index={0} onGenerateLetter={() => undefined} />
+      </LangProvider>,
+    );
+    const cardIndicator = card.container.querySelector(".desc-quality");
+    expect(cardIndicator).toHaveAttribute("data-description-integrity", "truncated");
+    expect(card.container.querySelector('[role="note"]')).toHaveTextContent(/keine vollständige Beschreibung/i);
+    expect(card.container.querySelector("details")).toBeNull();
+    expect(card.container.textContent).not.toContain("<p>");
+    cleanup();
+
+    render(<LangProvider><JobDetailDialog job={whitespaceJob} match={null} onClose={() => {}} /></LangProvider>);
+    const dialogBadge = document.querySelector(".job-detail__quality");
+    expect(dialogBadge).toHaveAttribute("data-description-integrity", "truncated");
+    expect(document.querySelector('.job-detail__missing[role="note"]')).toHaveTextContent(/keine vollständige Beschreibung/i);
+    expect(document.querySelector(".job-detail__description")).toBeNull();
+    expect(dialogBadge?.getAttribute("data-description-integrity")).toBe(
+      cardIndicator?.getAttribute("data-description-integrity"),
+    );
+  });
+
+  it("final round: whitespace-only HTML falls back to the plain description without inventing text", () => {
+    const plain = "Du entwickelst React-Anwendungen und betreust unsere Frontend-Plattform. Du hast mindestens 3 Jahre Erfahrung mit TypeScript und React und kennst dich mit CSS aus.";
+    const fallbackJob = {
+      ...job,
+      source: ["arbeitnow"],
+      description: "<p>   \n </p>",
+      descriptionPlain: plain,
+    } as never;
+    const fallbackMatch = { score: 80, why: "", prepare: "", job: fallbackJob } as never;
+
+    const card = render(
+      <LangProvider>
+        <MatchCard match={fallbackMatch} index={0} onGenerateLetter={() => undefined} />
+      </LangProvider>,
+    );
+    expect(card.container.querySelector("details.match-description")).not.toBeNull();
+    expect(card.container.textContent).toContain(plain);
+    expect(card.container.querySelector('[role="note"]')).toBeNull();
+    cleanup();
+
+    render(<LangProvider><JobDetailDialog job={fallbackJob} match={null} onClose={() => {}} /></LangProvider>);
+    expect(document.querySelector(".job-detail__description")).toHaveTextContent(plain);
+    expect(document.querySelector('.job-detail__missing[role="note"]')).toBeNull();
   });
 
   it("F-02: translated view never mixes translation and original verdict", async () => {

@@ -14,7 +14,7 @@ import {
 } from "../lib/jobMeta";
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
-import { normalizeDescriptionText, descriptionTextForEndingReview, analyzeDescriptionEnding, providerCompletenessFromJob } from "../lib/jobDescriptionReview";
+import { normalizeDescriptionText, providerCompletenessFromJob, resolveDescriptionIntegrity } from "../lib/jobDescriptionReview";
 import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { translationErrorKey } from "../lib/translationError";
@@ -169,8 +169,16 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
     contractLabel = key ? t(key) : prettifyCode(displayJob.contractType);
   }
 
-  const description = displayJob.description ?? "";
+  const rawDescription = displayJob.description ?? "";
   const descriptionPlain = displayJob.descriptionPlain ?? "";
+  // Whitespace-only HTML carries no readable text: use the plain-text variant
+  // as the best available description instead of misreporting the card as empty.
+  const description =
+    normalizeDescriptionText(rawDescription).length > 0
+      ? rawDescription
+      : normalizeDescriptionText(descriptionPlain).length > 0
+        ? descriptionPlain
+        : rawDescription;
   const descriptionLang = displayJob.language ?? job.language;
   const translatedReady = translation.status === "ready";
   const visibleDescription =
@@ -235,10 +243,11 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   // dialog and MatchCard evaluate. Evaluating the translation while passing the
   // original job's provider verdict mixed two different texts; the verdict now
   // never changes just because the translation toggle is on.
-  const descriptionReviewText = descriptionTextForEndingReview(description, descriptionPlain);
-  const descriptionIntegrity = analyzeDescriptionEnding(descriptionReviewText, {
-    providerCompleteness: providerCompletenessFromJob(displayJob),
-  }).integrity;
+  const descriptionIntegrity = resolveDescriptionIntegrity(
+    description,
+    descriptionPlain,
+    providerCompletenessFromJob(displayJob)
+  );
   const qualityIndicatorPresent =
     descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected";
 
@@ -412,9 +421,15 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
 
       {(!isAA || detailJob) &&
         (descriptionMissing ? (
-          <p className="job-description-hint" role="note">
-            {t("jobDetail.noDescription")}
-          </p>
+          <>
+            <p className="job-description-hint" role="note">
+              {t("jobDetail.noDescription")}
+            </p>
+            {/* Missing text and completeness status are separate facts: an
+                explicit provider verdict stays visible without inventing any
+                description text. */}
+            <DescriptionQualityIndicator integrity={descriptionIntegrity} />
+          </>
         ) : (
           <>
             <details className="remaining-description-wrap">

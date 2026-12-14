@@ -10,10 +10,9 @@ import HighlightedText from "./HighlightedText";
 import { safeExternalUrl } from "../lib/safeExternalUrl";
 import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
 import {
-  analyzeDescriptionEnding,
-  descriptionTextForEndingReview,
   normalizeDescriptionText,
   providerCompletenessFromJob,
+  resolveDescriptionIntegrity,
 } from "../lib/jobDescriptionReview";
 import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
 
@@ -114,7 +113,16 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   const radarTitle = m.title ?? t("match.unknownRole");
   const originalUrl = safeExternalUrl(m.url);
   const published = formatJobDate(m.created_at, lang === "de" ? "de-DE" : "en-GB");
-  const jobDescription = (m.description || m.descriptionPlain || "").trim();
+  // Whitespace-only HTML carries no readable text: use the plain-text variant
+  // as the best available description instead of misreporting the card as empty.
+  const primaryDescription = m.description || "";
+  const fallbackDescription = m.descriptionPlain || "";
+  const jobDescription =
+    normalizeDescriptionText(primaryDescription).length > 0
+      ? primaryDescription
+      : normalizeDescriptionText(fallbackDescription).length > 0
+        ? fallbackDescription
+        : (primaryDescription || fallbackDescription).trim();
   // Compact overview: the collapsed summary shows a short plain-text preview;
   // the full sanitized HTML is revealed only when the user expands the
   // disclosure. An empty description and an insufficient (shortened) source
@@ -123,13 +131,15 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   const descriptionMissing = previewSource.length === 0;
   const descriptionPreview = buildDescriptionPreview(previewSource);
   const descriptionSufficient = hasSufficientJobDescription(m as Job);
-  // JM-UX-JOB-DETAIL-POLISH-04 (A): one deterministic ending verdict per card.
-  // The lib owns the heuristics (incl. the explicit provider verdict); the card
-  // only decides which single compact signal is shown.
-  const descriptionReviewText = descriptionTextForEndingReview(m.description, m.descriptionPlain);
-  const descriptionIntegrity = analyzeDescriptionEnding(descriptionReviewText, {
-    providerCompleteness: providerCompletenessFromJob(m as Job),
-  }).integrity;
+  // JM-UX-JOB-DETAIL-POLISH-04 (A): one deterministic ending verdict per card,
+  // shared with JobDetailDialog through resolveDescriptionIntegrity(). The lib
+  // owns the heuristics (incl. the explicit provider verdict) and the whitespace
+  // normalisation; the card only decides which single compact signal is shown.
+  const descriptionIntegrity = resolveDescriptionIntegrity(
+    m.description,
+    m.descriptionPlain,
+    providerCompletenessFromJob(m as Job)
+  );
   const qualityIndicatorPresent =
     descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected";
   // Exactly one primary action per card: the detail/apply action when the
@@ -172,9 +182,15 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
         )}
 
         {descriptionMissing ? (
-          <p className="job-description-hint" role="note">
-            {t("jobDetail.noDescription")}
-          </p>
+          <>
+            <p className="job-description-hint" role="note">
+              {t("jobDetail.noDescription")}
+            </p>
+            {/* Missing text and completeness status are separate facts: an
+                explicit provider verdict stays visible without inventing any
+                description text. */}
+            <DescriptionQualityIndicator integrity={descriptionIntegrity} />
+          </>
         ) : (
           <>
             <details className="match-description">

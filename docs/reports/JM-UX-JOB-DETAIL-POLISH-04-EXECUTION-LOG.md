@@ -112,3 +112,17 @@ Diese Dateien dokumentieren einen **roten** Lauf; sie sind kein Beleg für besta
 | BA Detail Enrichment Contract | unverändert, Backend-Evidenz 52/52 gültig |
 | Browser-Interaktion D01–D10 | **8/10 PASS**, **D03/D09 offen** |
 | Release-Vorbereitung 2.14.3 | **nicht freigegeben** — zwei releasekritische Restbefunde |
+
+## Nachtrag 4 — Owner-autorisierte Zusatzrunde + Release 2.14.3 (lokal)
+
+| Punkt | Ergebnis |
+|---|---|
+| Testserver-Isolation | Harness bricht bei belegtem Port ab (`TEST_SERVER_PORT_IN_USE`), tötet nur den eigenen Kindprozess; fail-closed verifiziert |
+| D03 Root Cause | Chromium sendet nach Touch ein Kompatibilitäts-`mouseleave`; `onMouseLeave` schloss bedingungslos. Behoben; Ereignisreihenfolge protokolliert |
+| D09 | Containerbasierte Breite (`minmax(0,1fr)` + `width:min(960px,100%)`); 320/390/430/768/1440 ohne Overflow |
+| Quality-Konsistenz | gemeinsamer Resolver für Karte und Dialog; leerer Text + Provider-Urteil identisch |
+| Legacy-Assertions | 108 migriert, 0 gelöscht (`git diff` geprüft) |
+| Harness | **exit 0**, D01–D10 PASS |
+| Suite | **240/240**, `tsc` 0, `build` 0 |
+| Review | PASS-WITH-FINDINGS; 3 LOW im Backlog |
+| Version | **2.14.3** lokal vorbereitet, Ledger `prepared`, kein Push |

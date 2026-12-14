@@ -18195,6 +18195,10 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
   inset: 0;
   z-index: 80;
   display: grid;
+  /* The single track is constrained to the padded overlay box, so a 100%
+     panel width can never exceed the visible area or spill into the padding. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   background: rgba(2, 12, 24, 0.62);
@@ -18205,7 +18209,11 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
 .job-detail {
   display: flex;
   flex-direction: column;
-  width: min(960px, 96vw);
+  justify-self: center;
+  align-self: center;
+  width: min(960px, 100%);
+  max-width: 100%;
+  min-width: 0;
   max-height: min(88dvh, 920px);
   overflow: hidden;
   border: 1px solid rgba(103, 232, 249, 0.45);
@@ -18422,10 +18430,13 @@ html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8
 }
 
 @media (max-width: 700px) {
-  /* C06: mobile is near-fullscreen — only a hairline frame stays visible. */
+  /* C06: mobile is near-fullscreen within the padded overlay instead of
+     subtracting padding from the viewport (100vw - 8px was wider than the
+     12 px padded box at 390 px). */
   .job-detail {
-    width: calc(100vw - 8px);
-    max-height: calc(100dvh - 8px);
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
   }
 
   .job-detail__head,
@@ -19103,7 +19114,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 }
 @media (max-width: 520px) {
   .job-detail {
-    max-height: calc(100dvh - 8px);
+    max-height: 100%;
   }
 }
 /* JM-UX-54A: keep the visible search status, dots and spinner on one line. */
@@ -19940,7 +19951,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
    overflow; the facts grid drops to narrower columns first. */
 @media (min-width: 701px) and (max-width: 1024px) {
   .job-detail {
-    width: min(960px, calc(100vw - 24px));
+    width: min(960px, 100%);
   }
 
   .job-detail__head,
@@ -19955,8 +19966,16 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 }
 
 /* C06/C07: mobile keeps the description and the action bar usable inside the
-   near-fullscreen sheet. */
+   near-fullscreen sheet. The panel fills the padded overlay track (100% of
+   the actual available container width) and never exceeds it; height stays
+   inside the same padded container. */
 @media (max-width: 700px) {
+  .job-detail {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
   .job-detail__fact-groups {
     gap: 10px;
   }

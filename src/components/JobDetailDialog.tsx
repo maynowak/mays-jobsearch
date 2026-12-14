@@ -11,7 +11,7 @@ import ScoreBadge from "./ScoreBadge";
 import { translateJobDescription } from "../api";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { canLoadMoreDescription, hasSufficientJobDescription, loadJobDescriptionOutcome } from "../lib/atsJobHandoff";
-import { evaluateDescription, descriptionTextForEndingReview, providerCompletenessFromJob } from "../lib/jobDescriptionReview";
+import { normalizeDescriptionText, providerCompletenessFromJob, resolveDescriptionIntegrity } from "../lib/jobDescriptionReview";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 
 interface Props {
@@ -91,7 +91,19 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   const translationRequestRef = useRef(0);
   const [showTranslation, setShowTranslation] = useState(false);
   const effectiveJob = detailedJob ?? job;
-  const originalDescription = effectiveJob.description || effectiveJob.descriptionPlain || "";
+  // Whitespace-only HTML (`<p>   </p>`) has no readable text: it must not be
+  // treated as a description or block the plain-text fallback. The presence
+  // fact is derived from normalised text; the rendering paths still receive
+  // the original markup unchanged.
+  const primaryDescription = effectiveJob.description || "";
+  const fallbackDescription = effectiveJob.descriptionPlain || "";
+  const originalDescription =
+    normalizeDescriptionText(primaryDescription).length > 0
+      ? primaryDescription
+      : normalizeDescriptionText(fallbackDescription).length > 0
+        ? fallbackDescription
+        : primaryDescription || fallbackDescription;
+  const hasDisplayableDescription = normalizeDescriptionText(originalDescription).length > 0;
   const location = formatGermanLocation(job.location ?? []);
   const date = publicationDate(job.created_at, lang === "de" ? "de-DE" : "en-GB");
   const jobTypes = (job.jobTypes ?? []).map((code) => {
@@ -108,27 +120,29 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   // the teaser is empty.
   const descriptionIsIncomplete =
     !hasSufficientJobDescription(effectiveJob) &&
-    (originalDescription.trim().length > 0 || canLoadMoreDescription(job));
-  const canTranslate = Boolean(job.language) && job.language !== lang && originalDescription.trim().length > 0;
+    (hasDisplayableDescription || canLoadMoreDescription(job));
+  const canTranslate = Boolean(job.language) && job.language !== lang && hasDisplayableDescription;
   const visibleDescription = showTranslation && translation.status === "ready"
     ? translation.text
     : originalDescription;
+  const visibleDescriptionHasText =
+    showTranslation && translation.status === "ready"
+      ? normalizeDescriptionText(translation.text).length > 0
+      : hasDisplayableDescription;
   // JM-UX-JOB-DETAIL-POLISH-04 (C03): exactly one deterministic ending verdict
   // for the description data on screen. `src/lib/jobDescriptionReview.ts`
   // owns every heuristic (including the explicit provider verdict), the dialog
   // only maps the four-state result onto a compact badge. A truncation is
   // never claimed unless the lib says so, and an undeterminable ending stays
   // neutral.
-  const descriptionReviewText = descriptionTextForEndingReview(
+  // The same shared resolver as the result cards: normalises whitespace-only
+  // HTML, keeps missing text separate from the completeness verdict, and
+  // respects an explicit provider verdict even when no text is present.
+  const descriptionIntegrity = resolveDescriptionIntegrity(
     effectiveJob.description,
-    effectiveJob.descriptionPlain
+    effectiveJob.descriptionPlain,
+    providerCompletenessFromJob(effectiveJob)
   );
-  const descriptionQuality = descriptionReviewText.trim()
-    ? evaluateDescription(descriptionReviewText, {
-        providerCompleteness: providerCompletenessFromJob(effectiveJob),
-      })
-    : null;
-  const descriptionIntegrity = descriptionQuality?.integrity ?? "unknown";
   const qualityBadgeKey =
     descriptionIntegrity === "truncated"
       ? "jobDetail.quality.truncated"
@@ -378,23 +392,21 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
             {/* C03: compact data-quality status. The long explanation only
                 appears for the two states that actually say something is
                 wrong; `unknown` and `complete` stay quiet and neutral. */}
-            {descriptionQuality && (
-              <p
-                className={`job-detail__quality job-detail__quality--${descriptionIntegrity}`}
-                data-description-integrity={descriptionIntegrity}
-              >
-                <span className="job-detail__quality-badge">{t(qualityBadgeKey)}</span>
-                {(descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected") && (
-                  <span className="job-detail__quality-note">
-                    {t(
-                      descriptionIntegrity === "truncated"
-                        ? "jobDetail.qualityNote.truncated"
-                        : "jobDetail.qualityNote.suspected"
-                    )}
-                  </span>
-                )}
-              </p>
-            )}
+            <p
+              className={`job-detail__quality job-detail__quality--${descriptionIntegrity}`}
+              data-description-integrity={descriptionIntegrity}
+            >
+              <span className="job-detail__quality-badge">{t(qualityBadgeKey)}</span>
+              {(descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected") && (
+                <span className="job-detail__quality-note">
+                  {t(
+                    descriptionIntegrity === "truncated"
+                      ? "jobDetail.qualityNote.truncated"
+                      : "jobDetail.qualityNote.suspected"
+                  )}
+                </span>
+              )}
+            </p>
             {canTranslate && (
               <div className="job-detail__translation" role="group" aria-label={t("results.translation.label")}>
                 <button type="button" className="btn-ghost" onClick={handleTranslationAction} disabled={translation.status === "loading"}>
@@ -422,7 +434,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
                 {t("results.translation.fallbackNotice")}
               </p>
             )}
-            {visibleDescription.trim() ? (
+            {visibleDescriptionHasText ? (
               <div className="job-detail__description">
                 {renderSanitizedHtml(visibleDescription, showTranslation ? lang : job.language)}
               </div>

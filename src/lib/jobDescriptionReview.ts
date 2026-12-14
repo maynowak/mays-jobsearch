@@ -525,6 +525,29 @@ export function descriptionTextForEndingReview(
   return normalizeDescriptionForEnding(descriptionPlain);
 }
 
+/**
+ * JM-UX-JOB-DETAIL-POLISH-04 (final correction round): single source of truth
+ * for the four-state ending verdict shared by the result cards and the job
+ * detail dialog.
+ *
+ * - Normalises HTML/whitespace-only input to its plain text first, so
+ *   `<p>   </p>` is treated as missing text rather than as a short sentence.
+ * - Respects an explicit provider verdict even when the text is empty; the
+ *   missing text and the completeness status remain separate facts.
+ * - Without text and without a provider verdict the result is `unknown`; empty
+ *   text is never equated with confirmed completeness.
+ */
+export function resolveDescriptionIntegrity(
+  description: string | null | undefined,
+  descriptionPlain: string | null | undefined,
+  providerCompleteness?: DescriptionProviderCompleteness | null
+): DescriptionIntegrity {
+  const text = descriptionTextForEndingReview(description, descriptionPlain);
+  return analyzeDescriptionEnding(text, {
+    providerCompleteness: providerCompleteness ?? null,
+  }).integrity;
+}
+
 function wordsOf(text: string): string[] {
   return text
     .toLowerCase()

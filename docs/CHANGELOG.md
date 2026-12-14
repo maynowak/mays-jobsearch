@@ -1,3 +1,14 @@
+## [2.14.3] — 2026-12-14
+
+PATCH: Job Detail Polish Abschluss (JM-UX-JOB-DETAIL-POLISH-04).
+
+- Vierstufiger Beschreibungsvertrag (complete/truncated/suspected/unknown) mit Klartext-Normalisierung; HTML-Tags beeinflussen das Textende nicht.
+- Kompakte gelbe Qualitätsindikatoren auf Karten; Tooltip per Hover, Fokus, Tastatur (Enter/Space) und Touch-Tap; synthetische Mausereignisse nach Touch schließen ihn nicht mehr.
+- Unicode-sichere Karten-Vorschau (keine zerschnittenen Surrogate).
+- Detail-Cockpit: containerbasierte Breite statt Viewport-Arithmetik, dadurch kein Überstand bei 320/390/430 px.
+- Karten und Dialog liefern dasselbe Vollständigkeitsurteil (inkl. leerer Text mit Provider-Angabe).
+- Browser-Harness mit Testserver-Isolation und aktualisierten Assertions.
+
 - Release über PR #155.
 2026-12-14 — Version 2.14.2 (Compact Job Overview & Auto Enrichment PATCH, JM-UX-JOB-DETAIL-RECOVERY-03) — RELEASE CANDIDATE
 

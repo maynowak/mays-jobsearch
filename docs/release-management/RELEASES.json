@@ -624,6 +624,21 @@
       "releaseCommit": "e2da96cf8aaa586bde201dc3e5ea4c33f4c4c12d",
       "tag": "v2.14.2",
       "githubRelease": "v2.14.2"
+    },
+    {
+      "releaseId": "rel-2026-12-14-2-14-3",
+      "version": "2.14.3",
+      "baseVersion": "2.14.2",
+      "impact": "PATCH",
+      "title": "Job Detail Polish Closure",
+      "date": "2026-12-14",
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "prs": [],
+      "trace": {
+        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-3 — RELEASE-KANDIDAT: 2.14.2 → 2.14.3 (PATCH) — Freigabe/Ausführung offen",
+        "report": "docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md"
+      }
     }
   ]
 }

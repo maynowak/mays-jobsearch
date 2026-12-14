@@ -174,6 +174,55 @@ describe("DescriptionQualityIndicator - popover accessibility", () => {
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 
+  it("D03: compatibility mouseleave after a touch tap does not close the tooltip", () => {
+    renderIndicator("suspected");
+    const wrap = document.querySelector(".desc-quality") as HTMLElement;
+    const trigger = screen.getByRole("button", {
+      name: "Die Stellenbeschreibung ist möglicherweise unvollständig.",
+    });
+
+    // Measured Chromium touch-emulation order: pointerenter(touch),
+    // pointerdown(touch), focus, click(touch), then mouseleave (no pointerType).
+    fireEvent.pointerEnter(wrap, { pointerType: "touch" });
+    fireEvent.pointerDown(trigger, { pointerType: "touch" });
+    fireEvent.mouseDown(trigger);
+    act(() => {
+      trigger.focus();
+    });
+    fireEvent.click(trigger, { pointerType: "touch" });
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    fireEvent.mouseOut(wrap);
+    fireEvent.mouseLeave(wrap);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    // The documented second tap still dismisses it.
+    fireEvent.pointerDown(trigger, { pointerType: "touch" });
+    fireEvent.click(trigger, { pointerType: "touch" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+  });
+
+  it("D03: keyboard focus plus Enter/Space activation keeps the tooltip open", () => {
+    renderIndicator("truncated");
+    const trigger = screen.getByRole("button", {
+      name: "Die Stellenbeschreibung ist unvollständig.",
+    });
+    act(() => {
+      trigger.focus();
+    });
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    // Native Enter/Space activation fires click without a preceding pointerdown.
+    fireEvent.click(trigger);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    fireEvent.click(trigger);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    // Escape remains the keyboard close action.
+    fireEvent.keyDown(trigger, { key: "Escape" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+  });
+
   it("HIGH-2: a hover-open survives the click that follows it", () => {
     renderIndicator("truncated");
     const wrap = document.querySelector(".desc-quality") as HTMLElement;
