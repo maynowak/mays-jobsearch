@@ -5,7 +5,7 @@
 | Version | **2.14.3** (PATCH) |
 | Basis | 2.14.2 (`9dfdaca2`) |
 | Branch | `feature/jm-ux-job-detail-polish-04` |
-| Status | `PREPARED — OWNER APPROVAL PENDING` |
+| Status | `RELEASED` (Tag `v2.14.3`, GitHub Release veröffentlicht) |
 
 ## Inhalt
 Kompakte Qualitätsindikatoren, Klartext-basierter Beschreibungsvertrag, Unicode-sichere Vorschau, containerbasiertes mobiles Detail-Cockpit, konsistentes Urteil Karte/Dialog, gehärteter Browser-Harness.
@@ -22,3 +22,13 @@ Stale Pointer-State nach Touch (LOW), `pointerDownRef` nach abgebrochenem Klick 
 ## PR
 
 Release-PR: #157 (Basis `main`).
+
+## Release Closure
+
+| Schritt | Ergebnis |
+|---|---|
+| PR #157 | gemergt, alle Required Checks grün (CodeQL nach Escaping-Fix) |
+| Merge-Commit | signiert, Signatur gültig |
+| Tag `v2.14.3` | signiert, verifiziert, zeigt auf den Release-Commit |
+| GitHub Release | veröffentlicht (nicht Draft) |
+| Ledger | `released`, Freigabe `approved` |

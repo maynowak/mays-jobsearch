@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379148096
+    "bytes": 379148462
   },
   "reconciliation": {
     "auditlog": {
@@ -92,7 +92,8 @@
         133,
         142,
         150,
-        155
+        155,
+        157
       ]
     },
     "missingReports": [
@@ -15251,8 +15252,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md",
-      "bytes": 1194,
-      "contentHash": "5204b7b7119f3c4f",
+      "bytes": 1560,
+      "contentHash": "c7920ea28c397674",
       "title": "REL-2026-12-14-2-14-3 — Release Candidate",
       "category": "release",
       "classification": "auto",
@@ -15260,7 +15261,9 @@
       "firstDate": "2026-12-14",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        157
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04",
