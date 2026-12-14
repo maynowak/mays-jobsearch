@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 783 |
-| Einträge mit Report-Verweis | 735 |
-| Verknüpfte Reports | 743 |
+| Log-Einträge | 784 |
+| Einträge mit Report-Verweis | 736 |
+| Verknüpfte Reports | 746 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 463 |
+| Einträge ohne Statusangabe | 464 |
 
 ## Verknüpfte Reports
 
@@ -875,4 +875,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-QA-PLAN.md |
 | 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-REVIEW.md |
 | 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/BACKLOG-JM-UX-JOB-DETAIL-POLISH-04.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-CONTRACT-VERIFICATION.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md |
 

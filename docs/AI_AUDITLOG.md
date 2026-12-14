@@ -12075,3 +12075,16 @@ Ergebnis:
 - QA-Plan: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-QA-PLAN.md
 - Review: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-REVIEW.md
 - Backlog: docs/reports/BACKLOG-JM-UX-JOB-DETAIL-POLISH-04.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — CONTRACT VERIFICATION + REGRESSION CONSOLIDATION (LOKAL)
+- Typ: Verifikation und Testkonsolidierung; **keine** Produktlogikänderung; **kein Push**, Version unverändert.
+- **Vertrag:** Preview ist reine Anzeigeableitung, Bewertung auf Originaltext, Dialog nutzt die beste verfügbare Langbeschreibung; `description`/`descriptionPlain` nicht als Short/Long missverstanden.
+- **Neue Tests:** 17 (Preview-/JDC-Vertrag, BA-Detailvertrag) → **200/200** über zehn Dateien, `tsc` exit 0.
+- **Coverage:** 31 COVERED, 12 PARTIALLY, 2 MISSING (BA-10 StrictMode, JDP-06 mobile Aktionen).
+- **Offen:** Browser-Interaktion D01–D10 nicht ausgeführt (Harness-Selektor rot; Korrektur durch belegte Guard-Slots blockiert, keine Umgehung).
+- **Befund F-01:** Preview schneidet auf UTF-16-Einheiten, Emoji an der Grenze kann ein halbes Surrogat ergeben.
+- **Backlog:** JM-MOBILE-SESSION-CONTINUITY-01 (HIGH) dokumentiert, nicht implementiert.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
+- Vertrag: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-CONTRACT-VERIFICATION.md
+- Session-Backlog: docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md

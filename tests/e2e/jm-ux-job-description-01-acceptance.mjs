@@ -1,5 +1,7 @@
 /**
  * JM-UX-JOB-DETAIL-RECOVERY-03 — acceptance for the COMPACT result cards.
+ * JM-UX-JOB-DETAIL-POLISH-04 adds the browser interaction block D01–D10
+ * (indicator tooltip: mouse/keyboard/touch, dialog focus management).
  *
  * Requirement A changed the contract on purpose (supersedes the "details open"
  * expectation of JM-UX-JOB-DESCRIPTION-01):
@@ -473,6 +475,321 @@ async function runLang(browser, lang, problems, rows, checks) {
   }
 }
 
+/* =========================================================================
+ * JM-UX-JOB-DETAIL-POLISH-04 — browser interaction checks D01–D10.
+ *
+ * Deterministic and local: same fixtures, same mocked routes, no network, no
+ * AI call. Only real user interaction paths are exercised (hover, Tab, Escape,
+ * tap, dialog open/close) — never synthetic component calls.
+ *
+ * TOUCH: D03/D04(touch arm)/D09/D10 run in a Playwright context with
+ * `hasTouch` + `isMobile`. This is TOUCH EMULATION, NOT PHYSICAL HARDWARE.
+ * ========================================================================= */
+const INTERACTION_CARD = '.remaining-card[data-radar-job-id="job-11"]';
+
+async function installInteractionRoutes(page, detailRequests) {
+  // Deliberately duplicated from runLang(): keeping the green acceptance path
+  // byte-identical is worth 16 lines of test duplication.
+  await page.route('**/api/jobs*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ jobs: JOBS, meta: {} }) }));
+  await page.route('**/api/match', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ matches: MATCHES, meta: {} }) }));
+  await page.route('**/api/job-details*', async (r) => {
+    let slugs = [];
+    try { slugs = JSON.parse(r.request().postData() || '{}').jobs ?? []; } catch { /* non-JSON body */ }
+    for (const slug of slugs) detailRequests.push(slug);
+    const jobs = {};
+    if (slugs.includes(BA_SLUG)) {
+      jobs[BA_SLUG] = { ...JOBS[13], description: `<p>${BA_ENRICHED_TEXT}</p>`, descriptionPlain: BA_ENRICHED_TEXT };
+    }
+    await r.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ jobs, meta: { enrichedCount: Object.keys(jobs).length } }),
+    });
+  });
+  await page.route('**/api/models*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ models: [], current: null }) }));
+  await page.route('**/api/model*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ model: null }) }));
+}
+
+/** Navigates to a populated result page (DE labels) without any assertion. */
+async function openResults(page) {
+  await page.goto(`${BASE_URL}/`, { waitUntil: 'load' });
+  await page.getByRole('link', { name: /^Suche$/ }).first().click().catch(() => {});
+  await page.waitForSelector('#search-form', { state: 'attached', timeout: 25_000 });
+  await page.fill('#skills', 'React, TypeScript');
+  await page.click('#find-btn');
+  await page.waitForSelector('#matches', { timeout: 25_000 });
+  await page.waitForTimeout(1200);
+  if ((await page.locator('.match-card').count()) === 0) {
+    await page.locator('#match-btn').first().click({ timeout: 15_000 });
+    await page.waitForTimeout(2000);
+  }
+  await page.waitForSelector('.match-card', { timeout: 15_000 });
+  await page.waitForSelector('.remaining-card', { timeout: 15_000 });
+}
+
+async function runInteractionChecks(browser, problems, checks) {
+  const results = [];
+  const msg = (err) => String(err && err.message ? err.message : err).slice(0, 220);
+  const record = (id, ok, detail) => {
+    results.push({ id, ok, detail });
+    if (!ok) problems.push(`[interaction] ${id}: ${detail}`);
+    checks.push(`[interaction] ${id} ${ok ? 'PASS' : 'FAIL'} — ${detail}`);
+  };
+  const run = async (id, fn) => { try { await fn(); } catch (err) { record(id, false, msg(err)); } };
+
+  // ---------- desktop pointer + keyboard ----------
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  await ctx.addInitScript(() => localStorage.setItem('mj-lang', 'de'));
+  const page = await ctx.newPage();
+  const detailRequests = [];
+  try {
+    await installInteractionRoutes(page, detailRequests);
+    await openResults(page);
+
+    const card = page.locator(INTERACTION_CARD);
+    const trigger = page.locator(`${INTERACTION_CARD} .desc-quality__trigger`);
+    const tip = page.locator(`${INTERACTION_CARD} .desc-quality__tip`);
+    await card.scrollIntoViewIfNeeded();
+    await trigger.waitFor({ state: 'visible', timeout: 10_000 });
+
+    // D01 — a mouse hover opens the tooltip and links it to the trigger.
+    await run('D01', async () => {
+      await page.mouse.move(2, 2);
+      await trigger.hover();
+      await tip.waitFor({ state: 'visible', timeout: 3_000 });
+      const described = await trigger.getAttribute('aria-describedby');
+      const tipId = await tip.getAttribute('id');
+      if (!described || !tipId || described !== tipId) {
+        throw new Error(`aria-describedby=${described} does not match tooltip id=${tipId}`);
+      }
+      const text = (await tip.innerText()).replace(/\s+/g, ' ').trim();
+      if (!/unvollständig/i.test(text)) throw new Error(`tooltip text unexpected: "${text}"`);
+      record('D01', true, `hover(mouse) opens tooltip, aria-describedby linked, text="${text}"`);
+    });
+
+    // D02 — keyboard focus reaches the trigger and opens the tooltip.
+    await run('D02', async () => {
+      await page.mouse.move(2, 2);
+      await tip.waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});
+      await page.keyboard.press('Escape');
+      await page.locator(`${INTERACTION_CARD} summary`).first().focus();
+      let reached = false;
+      for (let i = 0; i < 3 && !reached; i += 1) {
+        await page.keyboard.press('Tab');
+        reached = await page.evaluate(() => Boolean(document.activeElement?.classList?.contains('desc-quality__trigger')));
+      }
+      if (!reached) throw new Error('trigger is not reachable with Tab from the card summary');
+      await tip.waitFor({ state: 'visible', timeout: 3_000 });
+      record('D02', true, 'Tab from summary reaches the trigger; focus opens the tooltip');
+    });
+
+    // D05 — Escape dismisses the tooltip without moving focus or opening a dialog.
+    await run('D05', async () => {
+      await page.keyboard.press('Escape');
+      await tip.waitFor({ state: 'detached', timeout: 3_000 });
+      const state = await page.evaluate(() => ({
+        focused: Boolean(document.activeElement?.classList?.contains('desc-quality__trigger')),
+        dialogs: document.querySelectorAll('[role="dialog"]').length,
+      }));
+      if (!state.focused) throw new Error('Escape moved focus away from the trigger');
+      if (state.dialogs !== 0) throw new Error(`Escape opened a dialog (${state.dialogs})`);
+      record('D05', true, 'Escape closes the tooltip, focus stays on the trigger, no dialog');
+    });
+
+    // D04 (desktop arm) — a hover-open survives the click that follows it.
+    await run('D04', async () => {
+      await trigger.hover();
+      await tip.waitFor({ state: 'visible', timeout: 3_000 });
+      await trigger.click();
+      await page.waitForTimeout(320);
+      if ((await tip.count()) === 0) throw new Error('hover-open tooltip closed on the following click');
+      const detailsOpen = await page.locator(`${INTERACTION_CARD} details`).first().evaluate((el) => el.open);
+      if (detailsOpen) throw new Error('click on the indicator toggled the description disclosure');
+      record('D04', true, 'hover+click keeps the tooltip open (no self-close), disclosure untouched');
+      await page.mouse.move(2, 2);
+      await tip.waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});
+    });
+
+    // D06 — the trigger has a real accessible name; the glyph is decoration only.
+    await run('D06', async () => {
+      const name = ((await trigger.getAttribute('aria-label')) ?? '').trim();
+      if (!name) throw new Error('trigger has no accessible name');
+      if (!/unvollständig/i.test(name)) throw new Error(`unexpected accessible name "${name}"`);
+      const byRole = await card.getByRole('button', { name }).count();
+      if (byRole !== 1) throw new Error(`accessible name matches ${byRole} buttons in the card, expected 1`);
+      const glyphHidden = await page.locator(`${INTERACTION_CARD} .desc-quality__glyph`).getAttribute('aria-hidden');
+      if (glyphHidden !== 'true') throw new Error(`glyph aria-hidden=${glyphHidden}, expected true (no colour-only signal)`);
+      record('D06', true, `accessible name "${name}", glyph aria-hidden=true`);
+    });
+
+    // D07 — opening the dialog moves focus into it and keeps Tab inside.
+    const detailButton = card.locator('button[aria-haspopup="dialog"]');
+    await run('D07', async () => {
+      await detailButton.scrollIntoViewIfNeeded();
+      await detailButton.focus();
+      await detailButton.click();
+      await page.waitForSelector('.job-detail-overlay [role="dialog"]', { state: 'visible', timeout: 5_000 });
+      const focusId = await page.evaluate(() => document.activeElement?.id ?? '');
+      if (focusId !== 'job-detail-title') throw new Error(`initial dialog focus is "${focusId}", expected "job-detail-title"`);
+      for (let i = 0; i < 12; i += 1) {
+        await page.keyboard.press('Tab');
+        const inside = await page.evaluate(() => Boolean(document.querySelector('.job-detail')?.contains(document.activeElement)));
+        if (!inside) throw new Error(`Tab ${i + 1} escaped the dialog`);
+      }
+      record('D07', true, 'focus moves to the dialog heading and stays inside for 12 Tab presses');
+    });
+
+    // D08 — closing the dialog returns focus to the button that opened it.
+    await run('D08', async () => {
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.job-detail-overlay', { state: 'detached', timeout: 5_000 });
+      const returned = await page.evaluate((selector) => {
+        const opener = document.querySelector(`${selector} button[aria-haspopup="dialog"]`);
+        return Boolean(opener && document.activeElement === opener);
+      }, INTERACTION_CARD);
+      if (!returned) throw new Error('focus did not return to the card button that opened the dialog');
+      record('D08', true, 'Escape closes the dialog and restores focus to its trigger');
+    });
+
+    if (detailRequests.length !== 0) {
+      problems.push(`[interaction] unexpected /api/job-details call(s): ${detailRequests.join(', ')}`);
+    }
+  } finally {
+    await ctx.close();
+  }
+
+  // ---------- touch emulation (Playwright context, NOT physical hardware) ----------
+  const touchCtx = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    hasTouch: true,
+    isMobile: true,
+    deviceScaleFactor: 2,
+    reducedMotion: 'reduce',
+  });
+  await touchCtx.addInitScript(() => localStorage.setItem('mj-lang', 'de'));
+  const touchPage = await touchCtx.newPage();
+  const touchDetailRequests = [];
+  try {
+    await installInteractionRoutes(touchPage, touchDetailRequests);
+    // Navigate at a wide viewport (stable nav), then switch to the mobile size.
+    await openResults(touchPage);
+    await touchPage.setViewportSize({ width: 390, height: 844 });
+    await touchPage.waitForTimeout(600);
+
+    const touchCard = touchPage.locator(INTERACTION_CARD);
+    const touchTrigger = touchPage.locator(`${INTERACTION_CARD} .desc-quality__trigger`);
+    const touchTip = touchPage.locator(`${INTERACTION_CARD} .desc-quality__tip`);
+    await touchCard.scrollIntoViewIfNeeded();
+    await touchTrigger.waitFor({ state: 'visible', timeout: 10_000 });
+
+    // D03/D04 (touch arm) — a tap opens the tooltip and it does not self-close
+    // from the compatibility mouse events of the same gesture.
+    await run('D03', async () => {
+      await touchTrigger.tap();
+      await touchTip.waitFor({ state: 'visible', timeout: 5_000 });
+      await touchPage.waitForTimeout(400);
+      if ((await touchTip.count()) === 0) throw new Error('tooltip closed immediately after the tap (compatibility mouse events)');
+      const detailsOpen = await touchPage.locator(`${INTERACTION_CARD} details`).first().evaluate((el) => el.open);
+      if (detailsOpen) throw new Error('tap on the indicator toggled the description disclosure');
+      record('D03', true, 'tap opens the tooltip; still open after 400 ms; disclosure untouched [touch emulation (Playwright), not physical hardware]');
+    });
+
+    await run('D04-touch', async () => {
+      await touchTrigger.tap();
+      await touchTip.waitFor({ state: 'detached', timeout: 5_000 });
+      record('D04-touch', true, 'second tap dismisses the tooltip [touch emulation (Playwright), not physical hardware]');
+    });
+
+    // D09/D10 — mobile dialog: action bar reachable, content not clipped.
+    await run('D09', async () => {
+      const longCard = touchPage.locator('.remaining-card[data-radar-job-id="job-10"]');
+      await longCard.scrollIntoViewIfNeeded();
+      await longCard.locator('button[aria-haspopup="dialog"]').tap();
+      await touchPage.waitForSelector('.job-detail-overlay [role="dialog"]', { state: 'visible', timeout: 5_000 });
+      await touchPage.waitForTimeout(250);
+      const box = await touchPage.evaluate(() => {
+        const actions = document.querySelector('.job-detail__actions');
+        const panel = document.querySelector('.job-detail');
+        if (!actions || !panel) return null;
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+        const a = actions.getBoundingClientRect();
+        const p = panel.getBoundingClientRect();
+        const buttons = [...actions.querySelectorAll('button, a')].map((el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return {
+            label: (el.textContent || '').trim().slice(0, 40),
+            height: Math.round(r.height),
+            inViewport: r.top >= -1 && r.bottom <= vh + 1 && r.left >= -1 && r.right <= vw + 1,
+            hitTest: Boolean(hit && (hit === el || el.contains(hit))),
+          };
+        });
+        return {
+          vh, vw,
+          panel: { top: Math.round(p.top), bottom: Math.round(p.bottom), left: Math.round(p.left), right: Math.round(p.right) },
+          actions: { top: Math.round(a.top), bottom: Math.round(a.bottom) },
+          buttons,
+        };
+      });
+      if (!box) throw new Error('dialog action bar or panel missing');
+      if (box.panel.top < -1 || box.panel.bottom > box.vh + 1 || box.panel.left < -1 || box.panel.right > box.vw + 1) {
+        throw new Error(`dialog panel outside the viewport: ${JSON.stringify(box.panel)} (viewport ${box.vw}x${box.vh})`);
+      }
+      if (box.actions.bottom > box.vh + 1) throw new Error(`action bar below the viewport: bottom=${box.actions.bottom} vh=${box.vh}`);
+      if (box.buttons.length === 0) throw new Error('action bar has no buttons');
+      for (const button of box.buttons) {
+        if (!button.inViewport) throw new Error(`action "${button.label}" is outside the viewport`);
+        if (!button.hitTest) throw new Error(`action "${button.label}" is covered by another element`);
+        if (button.height < 40) throw new Error(`action "${button.label}" is only ${button.height}px high (touch target)`);
+      }
+      record('D09', true, `mobile action bar reachable: ${box.buttons.length} actions, min height ${Math.min(...box.buttons.map((b) => b.height))}px, all hit-testable [touch emulation (Playwright), not physical hardware]`);
+    });
+
+    await run('D10', async () => {
+      const state = await touchPage.evaluate(() => {
+        const body = document.querySelector('.job-detail__body');
+        const dialog = document.querySelector('.job-detail');
+        const root = document.scrollingElement || document.documentElement;
+        if (!body || !dialog) return null;
+        body.scrollTop = body.scrollHeight;
+        const bodyRect = body.getBoundingClientRect();
+        const last = dialog.querySelector('.job-detail__body .job-detail__section:last-of-type') ||
+          dialog.querySelector('.job-detail__body .job-detail__section');
+        const lastRect = last ? last.getBoundingClientRect() : null;
+        return {
+          pageOverflowX: root.scrollWidth - root.clientWidth,
+          bodyOverflowX: body.scrollWidth - body.clientWidth,
+          scrolled: body.scrollTop > 0,
+          lastSectionBottom: lastRect ? Math.round(lastRect.bottom) : null,
+          bodyBottom: Math.round(bodyRect.bottom),
+          bodyScrollHeight: body.scrollHeight,
+          bodyClientHeight: body.clientHeight,
+        };
+      });
+      if (!state) throw new Error('dialog body missing');
+      if (state.pageOverflowX > 2) throw new Error(`page horizontal overflow ${state.pageOverflowX}px`);
+      if (state.bodyOverflowX > 2) throw new Error(`dialog body horizontal overflow ${state.bodyOverflowX}px`);
+      if (!state.scrolled) throw new Error('dialog body did not scroll (content not reachable)');
+      if (state.lastSectionBottom === null) throw new Error('no dialog section found');
+      if (state.lastSectionBottom > state.bodyBottom + 2) {
+        throw new Error(`last section clipped: bottom=${state.lastSectionBottom} > body bottom=${state.bodyBottom}`);
+      }
+      record('D10', true, `no clipping: page overflowX=${state.pageOverflowX}, body overflowX=${state.bodyOverflowX}, last section reachable after scrolling [touch emulation (Playwright), not physical hardware]`);
+      await touchPage.keyboard.press('Escape');
+      await touchPage.waitForSelector('.job-detail-overlay', { state: 'detached', timeout: 5_000 }).catch(() => {});
+    });
+
+    if (touchDetailRequests.length !== 0) {
+      problems.push(`[interaction] unexpected /api/job-details call(s) in touch context: ${touchDetailRequests.join(', ')}`);
+    }
+  } finally {
+    await touchCtx.close();
+  }
+
+  return results;
+}
+
 async function main() {
   const head = (() => { try { return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return 'UNKNOWN'; } })();
   if (PHASE === 'before' && BASE_SHA && !head.startsWith(BASE_SHA)) {
@@ -493,8 +810,20 @@ async function main() {
       await runLang(browser, lang, problems, rows, checks);
     }
 
+    // JM-UX-JOB-DETAIL-POLISH-04: browser interaction matrix D01–D10.
+    let interactions = [];
+    try {
+      interactions = await runInteractionChecks(browser, problems, checks);
+    } catch (err) {
+      const detail = `interaction block aborted: ${String(err && err.message ? err.message : err)}`;
+      problems.push(`[interaction] ${detail}`);
+      checks.push(`[interaction] ABORTED — ${detail}`);
+      interactions = [{ id: 'D01-D10', ok: false, detail }];
+    }
+
     // Evidence is written for a red run too — never paper over a defect.
-    await writeFile(path.join(OUT, 'description.json'), JSON.stringify({ phase: PHASE, head, rows }, null, 2));
+    await writeFile(path.join(OUT, 'interactions.json'), JSON.stringify({ phase: PHASE, head, interactions }, null, 2));
+    await writeFile(path.join(OUT, 'description.json'), JSON.stringify({ phase: PHASE, head, rows, interactions }, null, 2));
     const lines = [
       `# JM-UX-JOB-DETAIL-RECOVERY-03 — compact cards (${PHASE})`,
       '',
@@ -515,6 +844,14 @@ async function main() {
       lines.push(`| ${r.lang} | ${r.view} | ${r.width} | ${r.overflowX} | ${expanded.join(', ') || '–'} |`);
     }
     await writeFile(path.join(OUT, 'description.txt'), `${lines.join('\n')}\n`);
+    const interactionLines = ['## Browser interaction D01–D10 (JM-UX-JOB-DETAIL-POLISH-04)', ''];
+    interactionLines.push('| ID | result | evidence |');
+    interactionLines.push('|---|---|---|');
+    for (const r of interactions) {
+      interactionLines.push(`| ${r.id} | ${r.ok ? 'PASS' : 'FAIL'} | ${String(r.detail).replace(/\|/g, '\\|')} |`);
+    }
+    interactionLines.push('', 'Touch rows are Playwright touch emulation (hasTouch + isMobile), not physical hardware.');
+    await writeFile(path.join(OUT, 'interactions.txt'), `${interactionLines.join('\n')}\n`);
     await writeFile(path.join(OUT, 'checks.txt'), `${checks.join('\n')}\n`);
 
     if (PHASE === 'after' && problems.length) {

@@ -1,0 +1,10 @@
+## Browser interaction D01–D10 (JM-UX-JOB-DETAIL-POLISH-04)
+
+| ID | result | evidence |
+|---|---|---|
+| D01-D10 | FAIL | interaction block aborted: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('.remaining-card[data-radar-job-id="job-11"] .desc-quality__trigger') to be visible[22m
+ |
+
+Touch rows are Playwright touch emulation (hasTouch + isMobile), not physical hardware.

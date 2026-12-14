@@ -53,3 +53,16 @@ Dieser Log, QA-Plan, Review-Report, Backlog, Auditlog, Indizes — Produkt und W
 
 ## 16. Ergebnis
 **JOB DETAIL POLISH — IMPLEMENTED — QA VERIFIED (Unit/Browser-Harness) — READY FOR RELEASE PREPARATION.**
+
+## Nachtrag — Contract Verification & Regression Consolidation
+
+| Punkt | Ergebnis |
+|---|---|
+| Short/Long-Vertrag | verifiziert: Preview ist Anzeigeableitung, Bewertung auf Originaltext, Dialog nutzt beste verfügbare Langbeschreibung |
+| BA-Nachladevertrag | verifiziert auf Client-Ebene; `api/**`-Pfad **nicht ausgeführt** |
+| Neue Tests | 17 (12 Preview-/JDC-Vertrag, 5 BA-Vertrag) → **200/200** über 10 Dateien |
+| `tsc` | exit 0 |
+| Coverage | 31 COVERED / 12 PARTIALLY / 2 MISSING von 45 |
+| Browser-Interaktion D01–D10 | **NICHT verifiziert** — Harness rot (Selektor auf Karte ohne Indikator), Korrektur durch Guard blockiert |
+| Produktänderungen | **keine** in dieser Runde |
+| Version | unverändert 2.14.2 |

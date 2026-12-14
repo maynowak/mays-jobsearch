@@ -1,6 +1,6 @@
 {
   "phase": "after",
-  "head": "9dfdaca25cd7aa329bf9f37d01db903ff698f2a1",
+  "head": "07c4c436b7df550b466231e35f5b700633ee9c62",
   "rows": [
     {
       "lang": "de",
@@ -2881,6 +2881,13 @@
       "unscoredFullExpandedOverflowX": 0,
       "unscoredPartialExpandedOverflowX": 0,
       "unscoredAdzunaPartialExpandedOverflowX": 0
+    }
+  ],
+  "interactions": [
+    {
+      "id": "D01-D10",
+      "ok": false,
+      "detail": "interaction block aborted: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.remaining-card[data-radar-job-id=\"job-11\"] .desc-quality__trigger') to be visible\u001b[22m\n"
     }
   ]
 }
