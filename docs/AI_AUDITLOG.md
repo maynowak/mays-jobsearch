@@ -12109,3 +12109,11 @@ Ergebnis:
 - **Browser:** 8 von 10 Interaktionen PASS; **D03 (Touch) und D09 (4 px Überstand bei 390) FAIL**, 108 veraltete Harness-Assertions.
 - **Korrekturrunden:** 2/2 verbraucht — keine dritte Runde.
 - Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — REVIEW-BESTÄTIGUNG RUNDE 2 (LOKAL)
+- Typ: Review-Ergebnis + Matrixfortschreibung; kein Push, keine Version.
+- **Bestätigt:** F-01 behoben, F-02-Normalisierung korrekt, HIGH-1 weiter behoben; Short/Long- und BA-Vertrag unverändert.
+- **Offen (releasekritisch):** D03 Touch-Tooltip (Ursache ungeklärt), D09 4-px-Überstand bei 390 (`calc(100vw - 8px)` gegen 12 px Padding).
+- **Weitere Befunde:** MEDIUM Karte/Dialog-Diskrepanz bei leerem Text + Provider-Urteil; LOW Tastatur-Enter schließt Tooltip, Budget-Ellipse, Whitespace-Ansicht.
+- **Korrekturrunden:** 2/2 verbraucht.
+- Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md

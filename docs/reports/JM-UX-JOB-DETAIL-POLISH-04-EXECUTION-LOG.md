@@ -103,3 +103,12 @@ Diese Dateien dokumentieren einen **roten** Lauf; sie sind kein Beleg für besta
 | Browser | D01,D02,D04,D05,D06,D07,D08,D10 **PASS**; **D03 FAIL** (Touch-Tap hält Tooltip nicht), **D09 FAIL** (Panel 388/394 px > 390) |
 | Harness-Altlast | 108 Assertions des Beschreibungsblocks erwarten den alten Vertrag (Plaintext-Summary, sichtbarer Hinweis) |
 | Korrekturrunden | **2 von 2 verbraucht** |
+
+### Ergebnis Nachtrag 3
+
+| Ziel | Status |
+|---|---|
+| Description Quality Contract | verifiziert (F-02 geklärt, Normalisierung explizit) |
+| BA Detail Enrichment Contract | unverändert, Backend-Evidenz 52/52 gültig |
+| Browser-Interaktion D01–D10 | **8/10 PASS**, **D03/D09 offen** |
+| Release-Vorbereitung 2.14.3 | **nicht freigegeben** — zwei releasekritische Restbefunde |

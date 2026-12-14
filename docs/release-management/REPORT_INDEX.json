@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379901578
+    "bytes": 379902529
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 674,
+      "entries": 675,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-14",
       "reportRefs": 736,
@@ -11712,8 +11712,8 @@
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md",
-      "bytes": 6650,
-      "contentHash": "4e51c7f019121b83",
+      "bytes": 7216,
+      "contentHash": "122d0923e1eafdc6",
       "title": "JM-UX-JOB-DETAIL-POLISH-04 — Regression Coverage Matrix",
       "category": "docs",
       "classification": "auto",
@@ -11734,8 +11734,8 @@
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md",
-      "bytes": 6366,
-      "contentHash": "be6441504dc1fc3f",
+      "bytes": 6751,
+      "contentHash": "371d7a0346e96035",
       "title": "JM-UX-JOB-DETAIL-POLISH-04 — Execution Log",
       "category": "ux",
       "classification": "auto",

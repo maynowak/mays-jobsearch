@@ -4,10 +4,10 @@ Basis: 200 Tests über 10 Dateien (183 bestehend + 17 neu). Inventar per Testnam
 
 | Gruppe | COVERED | PARTIALLY_COVERED | MISSING | Summe |
 |---|---:|---:|---:|---:|
-| JOB_DESCRIPTION_CONTRACT | 10 | 5 | 0 | 15 |
+| JOB_DESCRIPTION_CONTRACT | 11 | 4 | 0 | 15 |
 | BA_DETAIL_ENRICHMENT_CONTRACT | 19 | 1 | 0 | 20 |
 | JOB_DETAIL_PRESENTATION_CONTRACT | 7 | 2 | 1 | 10 |
-| **Gesamt** | **36** | **8** | **1** | **45** |
+| **Gesamt** | **37** | **7** | **1** | **45** |
 
 ## GROUP 1 — JOB_DESCRIPTION_CONTRACT
 
@@ -23,10 +23,10 @@ Basis: 200 Tests über 10 Dateien (183 bestehend + 17 neu). Inventar per Testnam
 | JDC-08 | Keine erfundenen Beschreibungen | JobDetailDialog.completeness: „instead of inventing text" | COVERED | — |
 | JDC-09 | Grid/List-Parität | DescriptionQualityIndicator: „layout-agnostic" + Results Grid/List | COVERED | — |
 | JDC-10 | MatchCard/RemainingCard-Parität | identische Indikator-Tests in beiden Dateien | COVERED | — |
-| JDC-11 | Datenqualitätsindikator | DescriptionQualityIndicator (19 Tests) | PARTIALLY_COVERED | **F-02**: Karten bewerten `description` (HTML) vor `descriptionPlain`; der Indikator erscheint bei reinen HTML-Beschreibungen nicht |
+| JDC-11 | Datenqualitätsindikator | DescriptionQualityIndicator (19 Tests) + F-02-Regressionen | PARTIALLY_COVERED | Randfall: leerer Text + Provider-Urteil → Karte zeigt Indikator, Dialog `unknown` |
 | JDC-12 | Ausführliche Hinweise im Detail | JobDetailDialog Qualitäts-Badge-Tests | COVERED | — |
 | JDC-13 | Herkunft erhalten | „hands … with origin reloaded" | COVERED | — |
-| JDC-14 | Unicode/Emoji/HTML-Sicherheit | JobDescriptionPreview.contract: Emoji/CJK/Entities | PARTIALLY_COVERED | **F-01**: Surrogat-Schnitt bei 200 UTF-16-Einheiten |
+| JDC-14 | Unicode/Emoji/HTML-Sicherheit | JobDescriptionPreview.contract + MatchCard/RemainingCard Boundary-Test | **COVERED** | Rest: ein bereits im Quelltext vorhandenes Lone-Surrogat wird durchgereicht |
 | JDC-15 | Originaldaten bei Übersetzung | RemainingCard: „passes the unchanged original job to ATS after translation" | COVERED | — |
 
 ## GROUP 2 — BA_DETAIL_ENRICHMENT_CONTRACT
@@ -84,3 +84,12 @@ Die Invarianten-IDs (JDC/BA/JDP) existieren **nicht** im Repository; sie wurden 
 
 ### F-02 (Produktbefund, offen)
 `MatchCard.tsx:107` und `RemainingCard.tsx` bilden `jobDescription = description || descriptionPlain` und übergeben das an `analyzeDescriptionEnding`. Bei HTML-Beschreibungen endet der untersuchte String auf `</p>`; das Textende wird nicht erkannt, der Indikator bleibt aus. Erwartet wäre die Bewertung des **Klartexts** (wie in `atsJobHandoff` mit `descriptionPlain || description`).
+
+
+## Nachtrag 3 — Korrekturrunde 2
+
+- **F-02** war ein Messartefakt (veralteter Vite-Server Port 5189). Normalisierung dennoch explizit gemacht, 10 Regressionen.
+- **F-01** behoben (codepoint-sicher), Boundary-Test aktiv.
+- **Produktstand:** 233/233 Tests, `tsc` 0, `build` 0.
+- **Browser:** D01,D02,D04,D05,D06,D07,D08,D10 PASS; **D03 FAIL**, **D09 FAIL** (CSS: `calc(100vw - 8px)` vs. 12 px Padding). **JDP-06 bleibt MISSING.**
+- **Review:** unabhängig bestätigt; 2 MEDIUM (D09-CSS, Karte/Dialog-Diskrepanz bei leerem Text + Provider-Urteil), 4 LOW.
