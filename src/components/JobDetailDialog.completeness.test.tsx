@@ -32,6 +32,7 @@ function job(overrides: Partial<Job> = {}): Job {
 
 interface DialogProps {
   onAtsEvaluate?: (value: Job, origin?: "original" | "reloaded") => void;
+  onGenerateLetter?: (value: Job, prepare: string) => void;
 }
 
 function renderDialog(value: Job, props: DialogProps = {}) {
@@ -166,5 +167,47 @@ describe("JM-UX-JOB-DETAIL-COMPLETENESS-02", () => {
     expect(screen.queryByText(/Anfang der Stellenbeschreibung/)).toBeNull();
     expect(screen.queryAllByRole("button", { name: /Vollständige Stellenbeschreibung laden/i })).toHaveLength(0);
     expect(fetchJobDetails).toHaveBeenCalledTimes(1);
+  });
+
+  // JM-UX-JOB-DETAIL-POLISH-04 (C04/C05)
+  it("groups the 'Auf einen Blick' metadata and labels missing fields", () => {
+    renderDialog(
+      job({
+        company_name: "Internationale Entwicklungs- und Beratungs GmbH & Co. KG",
+        salary: undefined,
+        startDate: undefined,
+      }),
+    );
+
+    expect(screen.getByRole("heading", { name: "Unternehmen & Standort" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Position & Konditionen" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Quelle & Veröffentlichung" })).toBeTruthy();
+    // Long company names are rendered in full — wrapping, never clipped.
+    expect(
+      screen.getAllByText(/Internationale Entwicklungs- und Beratungs GmbH & Co. KG/).length,
+    ).toBeGreaterThan(0);
+    // Missing metadata is explained instead of invented or left blank.
+    expect(screen.getAllByText("Nicht angegeben").length).toBeGreaterThan(0);
+    expect(screen.queryByText("€")).toBeNull();
+  });
+
+  it("keeps the three-action bar rendered next to a long description", async () => {
+    vi.mocked(fetchJobDetails).mockResolvedValue(loadedDetails(LONG));
+    renderDialog(job(), { onAtsEvaluate: vi.fn(), onGenerateLetter: vi.fn() });
+
+    await waitFor(() => expect(screen.getByText(/ENDE der Stellenbeschreibung/)).toBeTruthy());
+
+    const body = document.querySelector(".job-detail__body");
+    const actions = document.querySelector(".job-detail__actions");
+    expect(body).toBeTruthy();
+    expect(actions).toBeTruthy();
+    // The bar lives outside the scrolling body: long content scrolls past it
+    // and can never cover the end of the description.
+    expect(body?.contains(actions)).toBe(false);
+    expect(actions?.parentElement).toBe(body?.parentElement);
+    expect(screen.getByRole("link", { name: /Original-Anzeige ansehen/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Anschreiben erstellen/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Mit ATS bewerten/ })).toBeTruthy();
+    expect(screen.getByText(/ENDE der Stellenbeschreibung/).closest(".job-detail__body")).toBe(body);
   });
 });

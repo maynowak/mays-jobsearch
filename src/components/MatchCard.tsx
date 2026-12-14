@@ -9,7 +9,12 @@ import { renderSanitizedHtml } from "../lib/safeHtml";
 import HighlightedText from "./HighlightedText";
 import { safeExternalUrl } from "../lib/safeExternalUrl";
 import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
-import { normalizeDescriptionText } from "../lib/jobDescriptionReview";
+import {
+  analyzeDescriptionEnding,
+  normalizeDescriptionText,
+  providerCompletenessFromJob,
+} from "../lib/jobDescriptionReview";
+import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
 
 interface Props {
   match: Match;
@@ -47,6 +52,25 @@ function buildDescriptionPreview(text: string): string {
   return `${base} …`;
 }
 
+// JM-UX-JOB-DETAIL-POLISH-04 (D10): display-only normalisation of the shown
+// location. Identical parts are dropped case-insensitively in first-seen
+// order, genuinely different places stay, and the job object is never
+// mutated. Keep in sync with RemainingCard.tsx — this task's file ownership
+// forbids a shared module.
+function dedupeLocationParts(parts: string[]): string[] {
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const part of parts) {
+    const value = String(part ?? "").trim();
+    if (!value) continue;
+    const key = value.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(value);
+  }
+  return unique;
+}
+
 
 export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
   const { t, lang } = useLang();
@@ -74,7 +98,8 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   };
 
   const location =
-    formatGermanLocation(m.location ?? []) || (m.remote ? t("match.remote") : t("match.locationNotStated"));
+    formatGermanLocation(dedupeLocationParts(m.location ?? [])) ||
+    (m.remote ? t("match.remote") : t("match.locationNotStated"));
   const radarId = m.slug ?? `match-${index}`;
   const radarTitle = m.title ?? t("match.unknownRole");
   const originalUrl = safeExternalUrl(m.url);
@@ -88,6 +113,14 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   const descriptionMissing = previewSource.length === 0;
   const descriptionPreview = buildDescriptionPreview(previewSource);
   const descriptionSufficient = hasSufficientJobDescription(m as Job);
+  // JM-UX-JOB-DETAIL-POLISH-04 (A): one deterministic ending verdict per card.
+  // The lib owns the heuristics (incl. the explicit provider verdict); the card
+  // only decides which single compact signal is shown.
+  const descriptionIntegrity = analyzeDescriptionEnding(jobDescription, {
+    providerCompleteness: providerCompletenessFromJob(m as Job),
+  }).integrity;
+  const qualityIndicatorPresent =
+    descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected";
   // Exactly one primary action per card: the detail/apply action when the
   // dialog can be opened, otherwise the letter action.
   const detailActionPresent = Boolean(onOpenDetail);
@@ -136,6 +169,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
             <details className="match-description">
               <summary className="match-description__summary">
                 {`${t("jobDetail.description")}: ${descriptionPreview}`}
+                <DescriptionQualityIndicator integrity={descriptionIntegrity} />
               </summary>
               <div
                 className="match-description__body"
@@ -145,7 +179,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
                 {renderHtmlContent(jobDescription)}
               </div>
             </details>
-            {!descriptionSufficient && (
+            {!descriptionSufficient && !qualityIndicatorPresent && (
               <p className="job-description-hint" role="note">
                 {t("jobDetail.partialDescription")}
               </p>

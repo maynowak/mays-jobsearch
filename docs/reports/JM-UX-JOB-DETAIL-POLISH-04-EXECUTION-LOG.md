@@ -1,0 +1,55 @@
+# JM-UX-JOB-DETAIL-POLISH-04 — Execution Log
+
+Basis `9dfdaca2` (2.14.2) · Branch `feature/jm-ux-job-detail-polish-04` · Impact PATCH · Zielversion 2.14.3 **nicht gesetzt**.
+
+## 1. Kontext
+Release 2.14.2 ist produktiv. Die Ownerin hat im Production-Test gezielte UX-Wünsche festgehalten: große Kürzungswarnungen stören, einzelne Warnungen sind falsch-positiv, der Detaildialog soll moderner werden.
+
+## 2. Auftrag
+Kompakte Qualitätsindikatoren, belastbarerer Beschreibungsvertrag, Detail-Cockpit, Metadaten-Konsistenz — ohne neue Provider, ohne KI-Textanalyse, ohne API-Umbau.
+
+## 3. Scope
+`jobDescriptionReview`, `DescriptionQualityIndicator` (neu), `MatchCard`, `RemainingCard`, `JobDetailDialog`, `styles.css`, `i18n`.
+
+## 4. Nicht-Ziele
+Keine neue Apify-/Provider-Integration, keine MOCEF-, SEO-, RIS- oder Werkstattarbeit, kein Merge, kein Tag, kein Deployment, keine Kosten.
+
+## 5. Ausgangslage
+Heuristik kannte nur `sufficient/limited/missing`; Karten zeigten einen großen Warntext; der Dialog hatte einen schlichten Aufbau ohne Qualitätsstufe und ohne Metadatengruppen.
+
+## 6. Umsetzung
+Vierstufiger Vertrag (`complete/truncated/suspected/unknown`) mit Provider-Vorrang; kompakter Indikator statt Warnblock; Dialog als Cockpit mit Kopfzeile, Qualitäts-Badge, Metadatengruppen und einheitlicher Aktionsleiste; Standort-Deduplizierung.
+
+## 7. Dateien
+`src/lib/jobDescriptionReview.ts`, `src/components/DescriptionQualityIndicator.tsx` (neu), `MatchCard.tsx`, `RemainingCard.tsx`, `JobDetailDialog.tsx`, `src/styles.css`, `src/i18n.tsx` + zugehörige Tests.
+
+## 8. Tests
+183/183 über acht Dateien (Commander-Verifikation), `tsc -b` exit 0, `npm run build` exit 0. Neue Quality-Regressionen B01–B12 plus Korrekturfälle.
+
+## 9. QA
+Bestehender Browser-Harness: **exit 0, 0 Befunde**, 12 Kombinationen (DE/EN × Grid/Liste × 1440/768/390), Overflow 0 px, Karten standardmäßig geschlossen, Vorschau 208/162 Zeichen.
+
+## 10. Kosten
+Keine Live-Provider-Aufrufe, keine KI-Textanalyse. Alle Provider-Fälle gemockt.
+
+## 11. Sicherheit
+Keine neuen Endpoints, keine Secrets, kein API-Vertragswechsel; Adzuna löst weiterhin keinen Detail-Request aus.
+
+## 12. Review
+Unabhängige Review (Modell `opencode-go/claude-haiku-5-5`) ergab **FAIL** mit zwei HIGH-Befunden. Beide wurden vom Commander am Code bestätigt und in **einer** Korrekturrunde behoben; danach 183/183 grün.
+
+## 13. Befunde
+- HIGH-1 behoben: Kontaktblock war unanchored → abgeschnittener Text galt als vollständig.
+- HIGH-2 behoben: Tooltip schloss sich beim Tap sofort.
+- MEDIUM-1 behoben: einzelnes Signal konnte `truncated` auslösen; `open_grouping` nur noch im Textende.
+- MEDIUM-2 behoben: Karte und Dialog bewerten nun denselben Text.
+- Offen: LOW-1 teilweise (Tooltip liegt weiter im `<summary>`, per `aria-hidden` neutralisiert), LOW-2/LOW-3 als Backlog.
+
+## 14. Offene Punkte
+Live-UI-Abnahme mit echter Suchaktion, Screenreader-Durchlauf, Touch-Hardware-Test, Zielversion 2.14.3 (Freigabe fehlt).
+
+## 15. Reporting
+Dieser Log, QA-Plan, Review-Report, Backlog, Auditlog, Indizes — Produkt und Werkstatt.
+
+## 16. Ergebnis
+**JOB DETAIL POLISH — IMPLEMENTED — QA VERIFIED (Unit/Browser-Harness) — READY FOR RELEASE PREPARATION.**

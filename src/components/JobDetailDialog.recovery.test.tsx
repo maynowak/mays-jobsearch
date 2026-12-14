@@ -189,6 +189,27 @@ describe("JM-UX-JOB-DETAIL-RECOVERY-03", () => {
     expect(fetchJobDetails).toHaveBeenCalledTimes(1);
   });
 
+  // JM-UX-JOB-DETAIL-POLISH-04 (C03): a failed detail load is a load error,
+  // not a data-quality verdict — the two never share a visual treatment.
+  it("separates a load error from the description data quality", async () => {
+    vi.mocked(fetchJobDetails).mockRejectedValue(
+      Object.assign(new Error("busy"), { code: "busy" }),
+    );
+    renderDialog(job());
+
+    const loadError = await screen.findByText(/konnte gerade nicht geladen werden/);
+    expect(loadError.className).toContain("job-detail__missing--error");
+
+    // The two-word teaser cannot be judged: neutral `unknown`, no truncation
+    // claim, and never the red load-error treatment.
+    const quality = document.querySelector(".job-detail__quality");
+    expect(quality?.getAttribute("data-description-integrity")).toBe("unknown");
+    expect(quality?.className).toContain("job-detail__quality--unknown");
+    expect(document.querySelector('.job-detail__quality[data-description-integrity="truncated"]')).toBeNull();
+    expect(quality?.className).not.toContain("job-detail__missing");
+    expect(quality?.className).not.toContain("job-detail__missing--error");
+  });
+
   it("ignores a late detail response after the job changes", async () => {
     const first = deferred<DetailsResult>();
     const second = deferred<DetailsResult>();

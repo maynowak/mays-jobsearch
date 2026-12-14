@@ -12062,3 +12062,16 @@ Ergebnis:
 - **Production:** Auslieferung über die reguläre Git-Integration; Status siehe Release-Report (kein manueller Eingriff).
 - Log: docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md
 - Missionslog: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — KOMPAKTE QUALITÄTSINDIKATOREN + DETAIL-COCKPIT (BRANCH, LOKAL)
+- Typ: Produktänderung auf Branch; Basis 2.14.2; Version **nicht** geändert (2.14.3 nur vorgeschlagen); **kein Push** (keine Vercel-Preview-Freigabe).
+- **Quality-Vertrag:** vier Zustände `complete/truncated/suspected/unknown`, Provider-Angabe hat Vorrang, zwei Signale für `truncated`, Postanschrift/Kontaktblock zählen nicht als Kürzung.
+- **Karten:** großer Warntext ersetzt durch kompakten gelben Indikator (Hover/Fokus/Tap), keine zusätzliche Kartenhöhe, Ladefehler getrennt; Standort-Deduplizierung.
+- **Dialog:** Cockpit mit Kopfzeile, Qualitäts-Badge, Metadatengruppen, einheitlicher Aktionsleiste, interner Scrollfläche; Fokusfalle und Escape unverändert.
+- **Review:** unabhängig, **FAIL** (2 HIGH); beide am Code bestätigt und in einer Korrekturrunde behoben.
+- **Tests:** 183/183 über acht Dateien, `tsc` 0, `build` 0. **Browser-Harness:** exit 0, 12 Kombinationen, Overflow 0 px.
+- **Guard:** zwei abgeschlossene Slots nach Owner-Freigabe freigegeben (Backup + Lock, Caps unverändert).
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- QA-Plan: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-QA-PLAN.md
+- Review: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-REVIEW.md
+- Backlog: docs/reports/BACKLOG-JM-UX-JOB-DETAIL-POLISH-04.md

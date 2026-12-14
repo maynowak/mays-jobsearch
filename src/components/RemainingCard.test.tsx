@@ -775,3 +775,200 @@ describe("RemainingCard - compact description overview", () => {
     ).toContain("job-action--secondary");
   });
 });
+
+describe("RemainingCard - compact quality indicator (JM-UX-JOB-DETAIL-POLISH-04)", () => {
+  afterEach(() => {
+    cleanup();
+    try {
+      localStorage.clear();
+    } catch {
+      /* noop */
+    }
+  });
+
+  const TRUNCATED_DESCRIPTION =
+    "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und betreuen die Plattform bei der Weiterentwicklung und";
+  const SUSPECTED_DESCRIPTION =
+    "Wir bieten dir ein attraktives Gehalt, ein modernes Office und viele weitere Extras …";
+  const COMPLETE_DESCRIPTION =
+    "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und suchen Erfahrung mit React.";
+
+  const descriptionJob = (description: string, extra: Record<string, unknown> = {}) =>
+    createTestJob({
+      description: `<p>${description}</p>`,
+      descriptionPlain: description,
+      ...extra,
+    });
+
+  it("shows the same compact indicator inline for a truncated description", () => {
+    const { container } = renderWithProvider(descriptionJob(TRUNCATED_DESCRIPTION));
+
+    const trigger = screen.getByRole("button", {
+      name: "Die Stellenbeschreibung ist unvollständig.",
+    });
+    expect(trigger.closest(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    // Identical to MatchCard: inline in the summary row, no warning block.
+    expect(trigger.closest("summary")).not.toBeNull();
+    expect(container.querySelector(".job-description-hint")).toBeNull();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("says 'possibly incomplete' for an ambiguous (suspected) ending", () => {
+    renderWithProvider(descriptionJob(SUSPECTED_DESCRIPTION));
+
+    expect(
+      screen.getByRole("button", {
+        name: "Die Stellenbeschreibung ist möglicherweise unvollständig.",
+      })
+    ).toBeInTheDocument();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("shows nothing for a complete description", () => {
+    const { container } = renderWithProvider(descriptionJob(COMPLETE_DESCRIPTION));
+
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("shows nothing when the ending is not determinable (unknown)", () => {
+    const { container } = renderWithProvider(
+      createTestJob({ description: "<p>Kurz.</p>", descriptionPlain: "Kurz." })
+    );
+
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+    // The neutral source hint stays; the card never claims completeness.
+    expect(screen.getAllByRole("note")).toHaveLength(1);
+  });
+
+  it("uses the EN accessible label in English", () => {
+    renderWithProvider(descriptionJob(TRUNCATED_DESCRIPTION), "en");
+
+    expect(
+      screen.getByRole("button", { name: "The job description is incomplete." })
+    ).toBeInTheDocument();
+  });
+
+  // MEDIUM-2: the card must judge the original provider text, exactly like the
+  // job detail dialog and MatchCard, no matter which copy is on screen.
+  it("does not invent a verdict from a truncated translation (MEDIUM-2)", async () => {
+    const original =
+      "We develop reliable cloud systems for our product and need experience with React.";
+    const job = createTestJob({
+      language: "en",
+      description: `<p>${original}</p>`,
+      descriptionPlain: original,
+    });
+    vi.mocked(translateJobDescription).mockReset();
+    vi.mocked(translateJobDescription).mockResolvedValueOnce({
+      translation:
+        "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und betreuen die Plattform bei der Weiterentwicklung und",
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+    });
+
+    const { container } = renderWithProvider(job);
+    // The original ending is complete: no indicator.
+    expect(container.querySelector(".desc-quality")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
+    await waitFor(() =>
+      expect(
+        within(container.querySelector(".remaining-description__body") as HTMLElement).getByText(
+          /Wir entwickeln zuverlässige Cloud-Systeme/
+        )
+      ).toBeInTheDocument()
+    );
+
+    // The cut translation never becomes a verdict about the provider text.
+    expect(container.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("keeps the original truncated verdict while a complete translation shows (MEDIUM-2)", async () => {
+    const original =
+      "We develop reliable cloud systems for our product and we support the platform and";
+    const job = createTestJob({
+      language: "en",
+      description: `<p>${original}</p>`,
+      descriptionPlain: original,
+    });
+    vi.mocked(translateJobDescription).mockReset();
+    vi.mocked(translateJobDescription).mockResolvedValueOnce({
+      translation: "Wir entwickeln zuverlässige Cloud-Systeme und betreuen die Plattform.",
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+    });
+
+    renderWithProvider(job);
+    expect(
+      screen.getByRole("button", { name: "Die Stellenbeschreibung ist unvollständig." })
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
+    await screen.findByText("Wir entwickeln zuverlässige Cloud-Systeme und betreuen die Plattform.");
+
+    // A complete translation does not erase the provider text's verdict.
+    expect(
+      screen.getByRole("button", { name: "Die Stellenbeschreibung ist unvollständig." })
+    ).toBeInTheDocument();
+  });
+
+  it("renders a load error as its own state, never mixed with the quality hint (A7)", async () => {
+    const job = createTestJob({
+      source: ["arbeitsagentur"],
+      description: "",
+      descriptionPlain: "",
+    });
+    vi.mocked(fetchJobDetails).mockReset();
+    vi.mocked(fetchJobDetails).mockRejectedValueOnce(new Error("detail down"));
+
+    const { container } = renderWithProvider(job);
+    fireEvent.click(screen.getByRole("button", { name: "Mehr anzeigen" }));
+
+    const error = await screen.findByRole("alert");
+    expect(error).toHaveClass("remaining-detail-error");
+    expect(error).toHaveTextContent(/Details konnten nicht geladen werden/i);
+    expect(error.querySelector(".remaining-detail-error__icon")).not.toBeNull();
+    // A failed fetch is never presented as a data-quality verdict.
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(container.querySelector(".job-description-hint")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+  });
+
+  it("deduplicates identical location parts for display only (D10)", () => {
+    const job = createTestJob({
+      location: ["Hessen", "Deutschland", "Deutschland", "Hessen"],
+    });
+    renderWithProvider(job);
+
+    expect(screen.getByText("Hessen, Deutschland")).toBeInTheDocument();
+    expect(screen.queryByText(/Deutschland, Deutschland/)).not.toBeInTheDocument();
+    expect(job.location).toEqual(["Hessen", "Deutschland", "Deutschland", "Hessen"]);
+  });
+
+  it("keeps genuinely different places in first-seen order (D10)", () => {
+    const job = createTestJob({ location: ["Berlin", "Hamburg", "Köln"] });
+    renderWithProvider(job);
+
+    expect(screen.getByText("Berlin, Hamburg, Köln")).toBeInTheDocument();
+    expect(job.location).toEqual(["Berlin", "Hamburg", "Köln"]);
+  });
+
+  it("keeps a long company name fully visible for wrapping (D11)", () => {
+    const company =
+      "International Business Machines Corporation Deutschland GmbH und Co KG Europa Vertriebsgesellschaft mbH";
+    const { container } = renderWithProvider(createTestJob({ company_name: company }));
+
+    const el = container.querySelector(".remaining-company");
+    expect(el).not.toBeNull();
+    expect(el?.textContent).toBe(company);
+    expect(el?.textContent).not.toContain("…");
+  });
+});

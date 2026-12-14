@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "../i18n";
 import JobDetailDialog from "./JobDetailDialog";
@@ -103,6 +104,92 @@ describe("JM-UX-48/50 job detail", () => {
     deferred.resolve?.({ translation: "Late stale translation.", sourceLanguage: "en", targetLanguage: "de", translated: true });
     await waitFor(() => expect(screen.getByText("Next original description.")).toBeInTheDocument());
     expect(screen.queryByText("Late stale translation.")).toBeNull();
+  });
+
+  // JM-UX-JOB-DETAIL-POLISH-04 (C01/C03/C07)
+  function qualityJob(description: string) {
+    return { ...job, description: `<p>${description}</p>`, descriptionPlain: description };
+  }
+
+  it("shows the source badge and the publication date in the header", () => {
+    render(<LangProvider><JobDetailDialog job={job as never} match={match as never} rank={2} onClose={() => {}} /></LangProvider>);
+    const sourceBadge = document.querySelector(".job-detail__head .job-detail__source-badge");
+    expect(sourceBadge).not.toBeNull();
+    expect(sourceBadge?.textContent).toContain("Arbeitnow");
+    const dateLine = document.querySelector(".job-detail__date");
+    expect(dateLine).not.toBeNull();
+    expect(dateLine?.textContent).toMatch(/Veröffentlicht am \d{2}\.\d{2}\.2026/);
+    expect(screen.getByText(/Veröffentlicht am \d{2}\.\d{2}\.2026/)).toBe(dateLine);
+  });
+
+  it("renders a compact suspected badge without claiming truncation", () => {
+    render(<LangProvider><JobDetailDialog job={qualityJob("Der Betrieb erfolgt rund um die Uhr …") as never} onClose={() => {}} /></LangProvider>);
+    const badge = document.querySelector('.job-detail__quality[data-description-integrity="suspected"]');
+    expect(badge).not.toBeNull();
+    expect(badge?.className).toContain("job-detail__quality--suspected");
+    expect(badge?.textContent).toContain("Möglicherweise unvollständig");
+    expect(badge?.textContent).toContain("Kürzung kann nicht sicher ausgeschlossen werden");
+    expect(document.querySelector('.job-detail__quality[data-description-integrity="truncated"]')).toBeNull();
+  });
+
+  it("claims truncation only for a strong open-ending signal", () => {
+    render(<LangProvider><JobDetailDialog job={qualityJob("Du entwickelst Spring-Services und pflegst die API. Deine Aufgaben umfassen und") as never} onClose={() => {}} /></LangProvider>);
+    const badge = document.querySelector('.job-detail__quality[data-description-integrity="truncated"]');
+    expect(badge).not.toBeNull();
+    expect(badge?.className).toContain("job-detail__quality--truncated");
+    expect(badge?.textContent).toContain("Unvollständig");
+    expect(badge?.textContent).toContain("Textende deutet auf einen Abbruch hin");
+  });
+
+  it("renders an undeterminable ending neutrally, without an explanation", () => {
+    render(<LangProvider><JobDetailDialog job={qualityJob("Hi") as never} onClose={() => {}} /></LangProvider>);
+    const badge = document.querySelector('.job-detail__quality[data-description-integrity="unknown"]');
+    expect(badge).not.toBeNull();
+    expect(badge?.className).toContain("job-detail__quality--unknown");
+    expect(badge?.className).not.toContain("--truncated");
+    expect(badge?.textContent).toContain("Qualität nicht bestimmbar");
+    expect(document.querySelector(".job-detail__quality-note")).toBeNull();
+  });
+
+  it("never claims truncation for a complete description", () => {
+    render(<LangProvider><JobDetailDialog job={job as never} match={null} onClose={() => {}} /></LangProvider>);
+    const badge = document.querySelector(".job-detail__quality");
+    expect(badge?.getAttribute("data-description-integrity")).toBe("complete");
+    expect(document.querySelector('.job-detail__quality[data-description-integrity="truncated"]')).toBeNull();
+  });
+
+  it("closes on Escape and returns focus to the triggering button", () => {
+    const onClose = vi.fn();
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Stelle öffnen</button>
+          {open && (
+            <JobDetailDialog
+              job={job as never}
+              onClose={() => {
+                setOpen(false);
+                onClose();
+              }}
+            />
+          )}
+        </>
+      );
+    }
+    render(<LangProvider><Harness /></LangProvider>);
+    const trigger = screen.getByRole("button", { name: "Stelle öffnen" });
+    trigger.focus();
+    fireEvent.click(trigger);
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Senior Platform Engineer" }));
+
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
   });
 
 });

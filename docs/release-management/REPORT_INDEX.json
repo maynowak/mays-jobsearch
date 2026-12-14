@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2034,
-    "topLevelReports": 739,
+    "reportFilesTotal": 2038,
+    "topLevelReports": 743,
     "nestedReports": 4,
     "assets": 1291,
     "orphanedAssets": 870,
-    "bytes": 379876512
+    "bytes": 379886366
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 670,
+      "entries": 671,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-13",
-      "reportRefs": 729,
+      "lastEntry": "2026-12-14",
+      "reportRefs": 733,
       "prs": [
         1,
         2,
@@ -1247,7 +1247,7 @@
     ]
   },
   "linkCheck": {
-    "files": 879,
+    "files": 883,
     "links": 488,
     "localLinks": 351,
     "broken": [
@@ -3067,6 +3067,28 @@
       "hasDeployEvidence": false,
       "flags": [
         "category-preserved-from-index"
+      ]
+    },
+    {
+      "path": "docs/reports/BACKLOG-JM-UX-JOB-DETAIL-POLISH-04.md",
+      "bytes": 1010,
+      "contentHash": "cd0bb5136208c462",
+      "title": "Backlog — JM-UX-JOB-DETAIL-POLISH-04",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
@@ -11643,6 +11665,72 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md",
+      "bytes": 3228,
+      "contentHash": "c2c9845addcbef63",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — Execution Log",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-QA-PLAN.md",
+      "bytes": 2412,
+      "contentHash": "212d485d3f7900ea",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — QA-Matrix (vor Implementierung festgelegt)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-REVIEW.md",
+      "bytes": 1639,
+      "contentHash": "1e733ee479e0cfbb",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — Independent Review",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md",
@@ -22834,12 +22922,12 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440-expanded.png",
-      "bytes": 3483220,
+      "bytes": 3483561,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440.png",
-      "bytes": 3460744,
+      "bytes": 3461968,
       "referenced": true
     },
     {

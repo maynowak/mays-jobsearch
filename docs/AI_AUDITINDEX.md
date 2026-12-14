@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 782 |
-| Einträge mit Report-Verweis | 734 |
-| Verknüpfte Reports | 739 |
+| Log-Einträge | 783 |
+| Einträge mit Report-Verweis | 735 |
+| Verknüpfte Reports | 743 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 462 |
+| Einträge ohne Statusangabe | 463 |
 
 ## Verknüpfte Reports
 
@@ -871,4 +871,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-14 | rel-2026-12-14-2-14-2 | NOT_STATED | docs/reports/BACKLOG-JM-UX-JOB-DETAIL-RECOVERY-03.md |
 | 2026-12-14 | rel-2026-12-14-2-14-2 | NOT_STATED | docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md |
 | 2026-12-14 | rel-2026-12-14-2-14-2 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-QA-PLAN.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-REVIEW.md |
+| 2026-12-14 | JM-UX-JOB-DETAIL-POLISH-04 | NOT_STATED | docs/reports/BACKLOG-JM-UX-JOB-DETAIL-POLISH-04.md |
 

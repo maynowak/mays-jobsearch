@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach, vi } from "vitest";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
 import MatchCard from "./MatchCard";
 import { LangProvider } from "../i18n";
 import { fetchJobDetails } from "../api";
@@ -312,5 +312,202 @@ describe("MatchCard - compact description overview", () => {
     expect(
       screen.getByRole("link", { name: /Original-Anzeige ansehen/ }).className
     ).toContain("job-action--secondary");
+  });
+});
+
+describe("MatchCard - compact quality indicator (JM-UX-JOB-DETAIL-POLISH-04)", () => {
+  afterEach(() => cleanup());
+
+  const TRUNCATED_DESCRIPTION =
+    "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und betreuen die Plattform bei der Weiterentwicklung und";
+  const SUSPECTED_DESCRIPTION =
+    "Wir bieten dir ein attraktives Gehalt, ein modernes Office und viele weitere Extras …";
+  const COMPLETE_DESCRIPTION =
+    "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und suchen Erfahrung mit React.";
+
+  const descriptionMatch = (description: string, extra: Record<string, unknown> = {}) =>
+    createTestMatch({
+      job: createTestJob({
+        description: `<p>${description}</p>`,
+        descriptionPlain: description,
+        ...extra,
+      }),
+    });
+
+  it("shows a small yellow indicator inline for a truncated description", () => {
+    const { container } = renderMatchCard({
+      match: descriptionMatch(TRUNCATED_DESCRIPTION),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    const trigger = screen.getByRole("button", {
+      name: "Die Stellenbeschreibung ist unvollständig.",
+    });
+    expect(trigger.closest(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    // Inline in the summary row: no extra block, no permanent warning note.
+    expect(trigger.closest("summary")).not.toBeNull();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+    expect(container.querySelector(".job-description-hint")).toBeNull();
+  });
+
+  it("says 'possibly incomplete' for an ambiguous (suspected) ending", () => {
+    renderMatchCard({
+      match: descriptionMatch(SUSPECTED_DESCRIPTION),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    expect(
+      screen.getByRole("button", {
+        name: "Die Stellenbeschreibung ist möglicherweise unvollständig.",
+      })
+    ).toBeInTheDocument();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("shows nothing for a complete description", () => {
+    const { container } = renderMatchCard({
+      match: descriptionMatch(COMPLETE_DESCRIPTION),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("shows nothing when the ending is not determinable (unknown)", () => {
+    const { container } = renderMatchCard({
+      match: descriptionMatch("Kurz."),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+    // The neutral source hint stays; the card never claims completeness.
+    expect(screen.getAllByRole("note")).toHaveLength(1);
+  });
+
+  it("honours an explicit provider completeness verdict over the text", () => {
+    renderMatchCard({
+      match: descriptionMatch(COMPLETE_DESCRIPTION, { descriptionTruncated: true }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    expect(
+      screen.getByRole("button", { name: "Die Stellenbeschreibung ist unvollständig." })
+    ).toBeInTheDocument();
+  });
+
+  it("uses the EN accessible label in English", () => {
+    renderMatchCard(
+      {
+        match: descriptionMatch(TRUNCATED_DESCRIPTION),
+        index: 0,
+        onGenerateLetter: () => {},
+      },
+      "en"
+    );
+
+    expect(
+      screen.getByRole("button", { name: "The job description is incomplete." })
+    ).toBeInTheDocument();
+  });
+
+  it("opens the tooltip on keyboard focus and dismisses it with Escape", () => {
+    renderMatchCard({
+      match: descriptionMatch(TRUNCATED_DESCRIPTION),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    const trigger = screen.getByRole("button", {
+      name: "Die Stellenbeschreibung ist unvollständig.",
+    });
+    act(() => {
+      trigger.focus();
+    });
+    const tip = screen.getByRole("tooltip");
+    expect(trigger).toHaveAttribute("aria-describedby", tip.id);
+    expect(tip).toHaveTextContent("Die Stellenbeschreibung ist unvollständig.");
+
+    fireEvent.keyDown(trigger, { key: "Escape" });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(trigger).toHaveFocus();
+  });
+
+  it("opens the tooltip on tap and dismisses it on the next tap", () => {
+    renderMatchCard({
+      match: descriptionMatch(SUSPECTED_DESCRIPTION),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    const trigger = screen.getByRole("button", {
+      name: "Die Stellenbeschreibung ist möglicherweise unvollständig.",
+    });
+    fireEvent.mouseDown(trigger);
+    act(() => {
+      trigger.focus();
+    });
+    fireEvent.click(trigger);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    fireEvent.mouseDown(trigger);
+    fireEvent.click(trigger);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    // The indicator never becomes the disclosure toggle itself.
+    const details = document.querySelector("details.match-description") as HTMLDetailsElement;
+    expect(details.open).toBe(false);
+  });
+
+  it("deduplicates identical location parts for display only (D10)", () => {
+    const job = createTestJob({
+      location: ["Hessen", "Deutschland", "Deutschland", "Hessen"],
+    });
+    renderMatchCard({
+      match: createTestMatch({ job }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    expect(screen.getByText("Hessen, Deutschland")).toBeInTheDocument();
+    expect(screen.queryByText(/Deutschland, Deutschland/)).not.toBeInTheDocument();
+    // The job object itself stays untouched (display-only normalisation).
+    expect(job.location).toEqual(["Hessen", "Deutschland", "Deutschland", "Hessen"]);
+  });
+
+  it("keeps genuinely different places in first-seen order (D10)", () => {
+    const job = createTestJob({ location: ["Berlin", "Hamburg", "Köln"] });
+    renderMatchCard({
+      match: createTestMatch({ job }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    expect(screen.getByText("Berlin, Hamburg, Köln")).toBeInTheDocument();
+    expect(job.location).toEqual(["Berlin", "Hamburg", "Köln"]);
+  });
+
+  it("keeps a long company name fully visible for wrapping (D11)", () => {
+    const company =
+      "International Business Machines Corporation Deutschland GmbH und Co KG Europa Vertriebsgesellschaft mbH";
+    const { container } = renderMatchCard({
+      match: createTestMatch({ job: createTestJob({ company_name: company }) }),
+      index: 0,
+      onGenerateLetter: () => {},
+    });
+
+    const el = container.querySelector(".match-card .company");
+    expect(el).not.toBeNull();
+    expect(el?.textContent).toBe(company);
+    expect(el?.textContent).not.toContain("…");
   });
 });
