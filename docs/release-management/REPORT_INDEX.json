@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1291,
     "orphanedAssets": 870,
-    "bytes": 379876160
+    "bytes": 379876512
   },
   "reconciliation": {
     "auditlog": {
@@ -91,7 +91,8 @@
         132,
         133,
         142,
-        150
+        150,
+        155
       ]
     },
     "missingReports": [
@@ -15050,16 +15051,18 @@
     },
     {
       "path": "docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md",
-      "bytes": 2173,
-      "contentHash": "68e49669a6365219",
+      "bytes": 2525,
+      "contentHash": "d5482bdc06517dec",
       "title": "REL-2026-12-14-2-14-2 — Compact Job Overview & Auto Enrichment (PATCH)",
       "category": "release",
       "classification": "auto",
-      "status": "** `PREPARED — OWNER APPROVAL PENDING`",
+      "status": "** `RELEASED` (Tag `v2.14.2`, GitHub Release veröffentlicht)",
       "firstDate": "2026-12-14",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        155
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-14 · rel-2026-12-14-2-14-2"
