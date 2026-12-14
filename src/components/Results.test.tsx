@@ -285,10 +285,20 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     ];
     renderResults(matches, jobs);
     fireEvent.click(screen.getAllByRole("button", { name: /Details:/ })[0]);
-    expect(screen.getByText(/keine vollständige Beschreibung/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Stellendetails schließen" }));
+    // The card behind the dialog also carries a hint. Scope to the dialog so
+    // this asserts the dialog's own surface, not "any element on the page".
+    const missingDialog = screen.getByRole("dialog");
+    expect(within(missingDialog).getAllByRole("note")).toHaveLength(1);
+    expect(within(missingDialog).getByText(/keine vollständige Beschreibung/)).toBeInTheDocument();
+    fireEvent.click(within(missingDialog).getByRole("button", { name: "Stellendetails schließen" }));
     fireEvent.click(screen.getAllByRole("button", { name: /Details:/ })[1]);
-    expect(screen.getByText(/nur eine gekürzte Beschreibung/)).toBeInTheDocument();
+    // This source cannot be enriched, so the dialog names its own limitation
+    // instead of repeating the card's "shortened" hint.
+    const shortenedDialog = screen.getByRole("dialog");
+    expect(within(shortenedDialog).getAllByRole("note")).toHaveLength(1);
+    expect(within(shortenedDialog).getByText(/keine weitere Beschreibung/)).toBeInTheDocument();
+    // The shortened hint appears once on the card and never duplicates.
+    expect(screen.getAllByText(/nur eine gekürzte Beschreibung/)).toHaveLength(1);
   });
 
   it("exposes pagination 10/20/50/all and clamps the page after filtering", () => {

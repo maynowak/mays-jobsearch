@@ -1,0 +1,165 @@
+# JM-UX-JOB-DETAIL-RECOVERY-03 — compact cards (after)
+
+| lang | view | width | card | details | open | previewLen | markup | hint# | bodyLen | clamp | overflowX |
+|---|---|---:|---|---:|---:|---:|---|---:|---:|---|---:|
+| de | grid | 1440 | scoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | grid | 1440 | scoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | grid | 1440 | scoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 1440 | scoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 1440 | unscoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | grid | 1440 | unscoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | grid | 1440 | unscoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 1440 | unscoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 1440 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| de | grid | 1440 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| de | grid | 1440 | unscoredAdzunaPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 1440 | unscoredAdzunaPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 768 | scoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | grid | 768 | scoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | grid | 768 | scoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 768 | scoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 768 | unscoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | grid | 768 | unscoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | grid | 768 | unscoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 768 | unscoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 768 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| de | grid | 768 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| de | grid | 768 | unscoredAdzunaPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 768 | unscoredAdzunaPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 390 | scoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | grid | 390 | scoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | grid | 390 | scoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 390 | scoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 390 | unscoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | grid | 390 | unscoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | grid | 390 | unscoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 390 | unscoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | grid | 390 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| de | grid | 390 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| de | grid | 390 | unscoredAdzunaPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | grid | 390 | unscoredAdzunaPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 1440 | scoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | list | 1440 | scoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | list | 1440 | scoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 1440 | scoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 1440 | unscoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | list | 1440 | unscoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | list | 1440 | unscoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 1440 | unscoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 1440 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| de | list | 1440 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| de | list | 1440 | unscoredAdzunaPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 1440 | unscoredAdzunaPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 768 | scoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | list | 768 | scoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | list | 768 | scoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 768 | scoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 768 | unscoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | list | 768 | unscoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | list | 768 | unscoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 768 | unscoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 768 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| de | list | 768 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| de | list | 768 | unscoredAdzunaPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 768 | unscoredAdzunaPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 390 | scoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | list | 390 | scoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | list | 390 | scoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 390 | scoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 390 | unscoredFull | true | false | 208 | false | 0 | 0 | none | 0 |
+| de | list | 390 | unscoredFullExpanded | true | true | 208 | false | 0 | 2126 | none | 0 |
+| de | list | 390 | unscoredPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 390 | unscoredPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| de | list | 390 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| de | list | 390 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| de | list | 390 | unscoredAdzunaPartial | true | false | 162 | false | 1 | 0 | none | 0 |
+| de | list | 390 | unscoredAdzunaPartialExpanded | true | true | 162 | false | 1 | 141 | none | 0 |
+| en | grid | 1440 | scoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | grid | 1440 | scoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | grid | 1440 | scoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 1440 | scoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 1440 | unscoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | grid | 1440 | unscoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | grid | 1440 | unscoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 1440 | unscoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 1440 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| en | grid | 1440 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| en | grid | 1440 | unscoredAdzunaPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 1440 | unscoredAdzunaPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 768 | scoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | grid | 768 | scoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | grid | 768 | scoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 768 | scoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 768 | unscoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | grid | 768 | unscoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | grid | 768 | unscoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 768 | unscoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 768 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| en | grid | 768 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| en | grid | 768 | unscoredAdzunaPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 768 | unscoredAdzunaPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 390 | scoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | grid | 390 | scoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | grid | 390 | scoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 390 | scoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 390 | unscoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | grid | 390 | unscoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | grid | 390 | unscoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 390 | unscoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | grid | 390 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| en | grid | 390 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| en | grid | 390 | unscoredAdzunaPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | grid | 390 | unscoredAdzunaPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 1440 | scoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | list | 1440 | scoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | list | 1440 | scoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 1440 | scoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 1440 | unscoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | list | 1440 | unscoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | list | 1440 | unscoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 1440 | unscoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 1440 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| en | list | 1440 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| en | list | 1440 | unscoredAdzunaPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 1440 | unscoredAdzunaPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 768 | scoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | list | 768 | scoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | list | 768 | scoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 768 | scoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 768 | unscoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | list | 768 | unscoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | list | 768 | unscoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 768 | unscoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 768 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| en | list | 768 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| en | list | 768 | unscoredAdzunaPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 768 | unscoredAdzunaPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 390 | scoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | list | 390 | scoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | list | 390 | scoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 390 | scoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 390 | unscoredFull | true | false | 204 | false | 0 | 0 | none | 0 |
+| en | list | 390 | unscoredFullExpanded | true | true | 204 | false | 0 | 2126 | none | 0 |
+| en | list | 390 | unscoredPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 390 | unscoredPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+| en | list | 390 | unscoredEmpty | false | null | 0 | false | 1 | 0 | null | 0 |
+| en | list | 390 | unscoredBaEmpty | false | null | 0 | false | 0 | 0 | null | 0 |
+| en | list | 390 | unscoredAdzunaPartial | true | false | 158 | false | 1 | 0 | none | 0 |
+| en | list | 390 | unscoredAdzunaPartialExpanded | true | true | 158 | false | 1 | 141 | none | 0 |
+
+## Measured horizontal overflow (scrollWidth - clientWidth, tolerance +2)
+
+| lang | view | width | closed | expanded cards |
+|---|---|---:|---:|---|
+| de | grid | 1440 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| de | grid | 768 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| de | grid | 390 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| de | list | 1440 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| de | list | 768 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| de | list | 390 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| en | grid | 1440 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| en | grid | 768 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| en | grid | 390 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| en | list | 1440 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| en | list | 768 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |
+| en | list | 390 | 0 | scoredFull=0, scoredPartial=0, unscoredFull=0, unscoredPartial=0, unscoredAdzunaPartial=0 |

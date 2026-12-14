@@ -14,6 +14,7 @@ import {
 } from "../lib/jobMeta";
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
+import { normalizeDescriptionText } from "../lib/jobDescriptionReview";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { translationErrorKey } from "../lib/translationError";
 import HighlightedText from "./HighlightedText";
@@ -23,6 +24,27 @@ import { safeExternalUrl } from "../lib/safeExternalUrl";
 
 function renderHtmlContent(html: string, lang?: string) {
   return renderSanitizedHtml(html, lang);
+}
+
+// JM-UX-JOB-DETAIL-RECOVERY-03: compact overview budget for the collapsed
+// summary preview (plain text only, never HTML/markdown markup). Keep in sync
+// with MatchCard.tsx — this task's file ownership forbids a shared module.
+const DESCRIPTION_PREVIEW_MAX = 200;
+
+function buildDescriptionPreview(text: string): string {
+  const normalized = text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1$2")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/(^|\s)#{1,6}\s+/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (normalized.length <= DESCRIPTION_PREVIEW_MAX) return normalized;
+  const cut = normalized.slice(0, DESCRIPTION_PREVIEW_MAX);
+  const boundary = cut.lastIndexOf(" ");
+  const base = boundary > 0 ? cut.slice(0, boundary) : cut;
+  return `${base} …`;
 }
 
 type TranslationState =
@@ -126,6 +148,13 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
     showTranslation && translatedReady ? translation.text : description;
   const visibleDescriptionLang = showTranslation ? lang : descriptionLang;
   const hasDescription = visibleDescription.trim().length > 0;
+  // Compact overview: the collapsed summary shows a short plain-text preview;
+  // the full sanitized HTML is revealed only when the user expands the
+  // disclosure. An empty description and an insufficient (shortened) source
+  // copy each get exactly one hint — never both.
+  const previewSource = normalizeDescriptionText(visibleDescription);
+  const descriptionMissing = !hasDescription || previewSource.length === 0;
+  const descriptionPreview = buildDescriptionPreview(previewSource);
   const canTranslate =
     (!isAA || Boolean(detailJob)) &&
     Boolean(descriptionLang) && descriptionLang !== lang &&
@@ -197,6 +226,9 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   const letterJob: Job = detailJob ? displayJob : job;
   const originalUrl = safeExternalUrl(job.url);
   const postingUrl = safeExternalUrl(displayJob.url) ?? originalUrl;
+  // Exactly one primary action per card: the detail/apply action when the
+  // dialog can be opened, otherwise the letter action.
+  const detailActionPresent = Boolean(onOpenDetail);
 
   return (
     <li
@@ -330,23 +362,37 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         </div>
       )}
 
-      {(!isAA || detailJob) && hasDescription && (
-        <details className="remaining-description-wrap" open>
-          <summary className="remaining-more">{t("jobDetail.description")}</summary>
-          <div
-            className="remaining-description__body"
-            lang={visibleDescriptionLang}
-            translate={visibleDescriptionLang === "en" ? "yes" : undefined}
-          >
-            {renderHtmlContent(visibleDescription, visibleDescriptionLang)}
-          </div>
-        </details>
-      )}
+      {(!isAA || detailJob) &&
+        (descriptionMissing ? (
+          <p className="job-description-hint" role="note">
+            {t("jobDetail.noDescription")}
+          </p>
+        ) : (
+          <>
+            <details className="remaining-description-wrap">
+              <summary className="remaining-description__summary">
+                {`${t("jobDetail.description")}: ${descriptionPreview}`}
+              </summary>
+              <div
+                className="remaining-description__body"
+                lang={visibleDescriptionLang}
+                translate={visibleDescriptionLang === "en" ? "yes" : undefined}
+              >
+                {renderHtmlContent(visibleDescription, visibleDescriptionLang)}
+              </div>
+            </details>
+            {!descriptionIsSufficient && (
+              <p className="job-description-hint" role="note">
+                {t("jobDetail.partialDescription")}
+              </p>
+            )}
+          </>
+        ))}
 
       <div className="job-actions">
         {postingUrl && (
           <a
-            className="remaining-link"
+            className="remaining-link job-action--secondary"
             href={postingUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -358,7 +404,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         {onOpenDetail && (
           <button
             type="button"
-            className="btn-ghost"
+            className="btn-ghost job-action--primary"
             aria-haspopup="dialog"
             aria-label={`${t("jobDetail.open")}: ${displayJob.title || t("match.unknownRole")}`}
             onClick={() => onOpenDetail(displayJob)}
@@ -370,7 +416,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         {onGenerateLetter && (
           <button
             type="button"
-            className="letter-btn"
+            className={`letter-btn ${detailActionPresent ? "job-action--secondary" : "job-action--primary"}`}
             onClick={() => onGenerateLetter(letterJob, "")}
           >
             {t("match.generateLetter")}
@@ -380,7 +426,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         {onAtsEvaluate && (
           <button
             type="button"
-            className="ats-evaluate-btn"
+            className="ats-evaluate-btn job-action--secondary"
             onClick={() => void handleAtsEvaluate()}
             aria-label={atsLoading ? t("match.atsLoadingDescription") : t("match.atsEvaluate")}
             aria-busy={atsLoading}

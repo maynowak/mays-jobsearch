@@ -12031,3 +12031,24 @@ Ergebnis:
 - **Ledger** `rel-2026-12-13-2-14-1` → `released`, Freigabe `approved`.
 - **Auslieferung:** ein Host liefert 2.14.1; kanonische Domain bleibt **RATE_LIMITED / PENDING** (Vercel-Deploy-Limit). Teilauslieferung ausdrücklich dokumentiert.
 - Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
+
+2026-12-13 · JM-UX-JOB-DETAIL-RECOVERY-03 — KOMPAKTE ÜBERSICHT + AUTO-NACHLADEN (BRANCH)
+- Typ: Produktänderung auf Branch; Basis main; Version **nicht** geändert (2.14.2 nur vorgeschlagen).
+- **P01:** Karten standardmäßig geschlossen, Klartext-Vorschau, genau ein Hinweis, Button-Hierarchie.
+- **P02:** Nachlade-Gate korrigiert (leere Beschreibung zählt als unvollständig), Auto-Load einmalig beim Öffnen, Ladezustand, Fehler/Quote/Nicht-verfügbar getrennt, doppelte Warnungen entfernt.
+- **Tests:** 111/111 über sieben Dateien; `tsc` exit 0. **Acceptance:** exit 0, Overflow 0 px in 12 Kombinationen (DE/EN, Grid/Liste, 1440/768/390).
+- **Review:** unabhängig, PASS-WITH-FINDINGS; zwei MEDIUM-Befunde per Diff als vorbestehend belegt, LOW-Befunde offen.
+- **Guard:** zwei abgeschlossene Slots nach freigegebener Prozedur freigegeben (Backup + Lock).
+- Log: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+- Prüfthemen: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md
+- Messwerte: docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/SUMMARY.md
+
+2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-VORBEREITUNG 2.14.2 (PATCH, KANDIDAT)
+- Typ: Release-Vorbereitung auf Branch; Basis main; Version im Branch 2.14.2, **kein** Merge, **kein** Deployment, **kein** Tag.
+- **Inhalt:** kompakte Ergebniskarten (Vorschau, genau ein Hinweis) und automatisches Nachladen vollständiger Arbeitsagentur-Details inklusive leerer Beschreibungen; getrennte Zustände für Quote, Nicht-verfügbar und Fehler; keine doppelten Warnungen.
+- **Tests:** Dialog-Completeness auf den automatischen Ladevertrag umgestellt (7 Fälle), zusammen 22/22 grün; `tsc` exit 0. Frühere Missionssuite unverändert 111/111.
+- **Gates:** `release:check` PASS, `release:verify` 6/6, `audit:check` PASS.
+- **Offen:** Owner-Freigabe; Backlog-Positionen REC-01…REC-06 und REC-W01/REC-W02 dokumentiert.
+- Log: docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md
+- Missionslog: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+- Backlog: docs/reports/BACKLOG-JM-UX-JOB-DETAIL-RECOVERY-03.md
