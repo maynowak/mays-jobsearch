@@ -12052,3 +12052,13 @@ Ergebnis:
 - Log: docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md
 - Missionslog: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
 - Backlog: docs/reports/BACKLOG-JM-UX-JOB-DETAIL-RECOVERY-03.md
+
+2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-STATUS: released (Tag v2.14.2, GitHub Release, PR #155)
+- Typ: Release-Abschluss; keine Produktänderung, kein manueller Deploy, keine kostenpflichtigen Aufrufe.
+- **PR #155:** erforderliche Checks grün (CodeQL, CodeQL Analysis, Release-Klassifikation, beide Vercel-Projekte).
+- **Merge:** signiert, Signatur gültig; Merge-Commit ist Release-Commit.
+- **Tag** `v2.14.2` mit gültiger SSH-Signatur; **GitHub Release** veröffentlicht.
+- **Ledger** auf `released`/`approved` gesetzt.
+- **Production:** Auslieferung über die reguläre Git-Integration; Status siehe Release-Report (kein manueller Eingriff).
+- Log: docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md
+- Missionslog: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md

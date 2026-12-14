@@ -1,6 +1,6 @@
 # REL-2026-12-14-2-14-2 — Compact Job Overview & Auto Enrichment (PATCH)
 
-**Status:** `PREPARED — OWNER APPROVAL PENDING`
+**Status:** `RELEASED` (Tag `v2.14.2`, GitHub Release veröffentlicht)
 **Version:** 2.14.2 · **Base:** 2.14.1 · **Mission:** JM-UX-JOB-DETAIL-RECOVERY-03 · **PR:** noch nicht vorhanden
 **Branch:** `feature/jm-ux-job-detail-recovery-03`
 
@@ -39,3 +39,13 @@ Kein Merge, kein Deployment, kein Tag, kein GitHub Release, kein PR und keine Ve
 ## PR
 
 Release-PR: #155 (Basis `main`).
+
+## Release Closure
+
+| Schritt | Ergebnis |
+|---|---|
+| PR #155 | gemergt, alle Required Checks grün |
+| Merge-Commit | signiert, Signatur gültig |
+| Tag `v2.14.2` | erstellt, SSH-Signatur verifiziert, zeigt auf den Release-Commit |
+| GitHub Release | veröffentlicht (nicht Draft) |
+| Ledger | `released`, Freigabe `approved` |

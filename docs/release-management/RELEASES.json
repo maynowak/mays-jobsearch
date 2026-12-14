@@ -615,12 +615,15 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-KANDIDAT: 2.14.1 → 2.14.2 (PATCH; JM-UX-JOB-DETAIL-RECOVERY-03, kein PR) — Status prepared, Release-Report dokumentiert — Freigabe/Ausführung offen"
+        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-STATUS: released (Tag v2.14.2, GitHub Release veröffentlicht, PR #155 gemergt) — Quelle siehe Ledger und Release-Report"
       },
-      "releaseApproval": "pending"
+      "releaseApproval": "approved",
+      "releaseCommit": "e2da96cf8aaa586bde201dc3e5ea4c33f4c4c12d",
+      "tag": "v2.14.2",
+      "githubRelease": "v2.14.2"
     }
   ]
 }
