@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2034,
-    "topLevelReports": 739,
+    "reportFilesTotal": 2045,
+    "topLevelReports": 748,
     "nestedReports": 4,
-    "assets": 1291,
+    "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379876512
+    "bytes": 379148096
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 670,
+      "entries": 676,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-13",
-      "reportRefs": 729,
+      "lastEntry": "2026-12-14",
+      "reportRefs": 738,
       "prs": [
         1,
         2,
@@ -1247,9 +1247,9 @@
     ]
   },
   "linkCheck": {
-    "files": 879,
-    "links": 488,
-    "localLinks": 351,
+    "files": 888,
+    "links": 493,
+    "localLinks": 356,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -3067,6 +3067,28 @@
       "hasDeployEvidence": false,
       "flags": [
         "category-preserved-from-index"
+      ]
+    },
+    {
+      "path": "docs/reports/BACKLOG-JM-UX-JOB-DETAIL-POLISH-04.md",
+      "bytes": 1010,
+      "contentHash": "cd0bb5136208c462",
+      "title": "Backlog — JM-UX-JOB-DETAIL-POLISH-04",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
@@ -8384,6 +8406,28 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md",
+      "bytes": 1581,
+      "contentHash": "63e70bb73096f2a4",
+      "title": "JM-MOBILE-SESSION-CONTINUITY-01 — Backlog (nur Dokumentation)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "bytes": 8217,
       "contentHash": "11e4027ea9db5552",
@@ -11643,6 +11687,140 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-CONTRACT-VERIFICATION.md",
+      "bytes": 3234,
+      "contentHash": "7566870b115c99ba",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — Contract Verification (read-only)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md",
+      "bytes": 7216,
+      "contentHash": "122d0923e1eafdc6",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — Regression Coverage Matrix",
+      "category": "docs",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md",
+      "bytes": 8205,
+      "contentHash": "35a5d3da782ad20f",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — Execution Log",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04",
+        "2026-12-14 · rel-2026-12-14-2-14-3"
+      ],
+      "assetRefCount": 2,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-LEGACY-ASSERTION-MAP.md",
+      "bytes": 8974,
+      "contentHash": "870e239344ef249e",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — Legacy Assertion Map (Final Correction Round)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker",
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-QA-PLAN.md",
+      "bytes": 2412,
+      "contentHash": "212d485d3f7900ea",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — QA-Matrix (vor Implementierung festgelegt)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-UX-JOB-DETAIL-POLISH-04-REVIEW.md",
+      "bytes": 1639,
+      "contentHash": "1e733ee479e0cfbb",
+      "title": "JM-UX-JOB-DETAIL-POLISH-04 — Independent Review",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md",
@@ -15070,6 +15248,29 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md",
+      "bytes": 1194,
+      "contentHash": "5204b7b7119f3c4f",
+      "title": "REL-2026-12-14-2-14-3 — Release Candidate",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-14",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04",
+        "2026-12-14 · rel-2026-12-14-2-14-3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md",
@@ -22789,87 +22990,97 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/checks.txt",
-      "bytes": 7456,
+      "bytes": 10221,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.json",
-      "bytes": 99736,
+      "bytes": 167797,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.txt",
-      "bytes": 14597,
+      "bytes": 16846,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-1440.png",
-      "bytes": 3340286,
+      "bytes": 3258990,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-390.png",
-      "bytes": 2218073,
+      "bytes": 2189799,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-768.png",
-      "bytes": 2170539,
+      "bytes": 2118789,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-1440.png",
-      "bytes": 3906819,
+      "bytes": 3783332,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-390.png",
-      "bytes": 2225483,
+      "bytes": 2202094,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-768.png",
-      "bytes": 2695514,
+      "bytes": 2681565,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440-expanded.png",
-      "bytes": 3483220,
+      "bytes": 3370661,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440.png",
-      "bytes": 3460744,
+      "bytes": 3354465,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390-expanded.png",
-      "bytes": 2428093,
+      "bytes": 2398739,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390.png",
-      "bytes": 2273582,
+      "bytes": 2243461,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-768.png",
-      "bytes": 2237180,
+      "bytes": 2168097,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.json",
+      "bytes": 5317,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/interactions.txt",
+      "bytes": 2375,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-1440.png",
-      "bytes": 3991489,
+      "bytes": 3861084,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-390.png",
-      "bytes": 2281002,
+      "bytes": 2255273,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-768.png",
-      "bytes": 2769631,
+      "bytes": 2750658,
       "referenced": true
     },
     {

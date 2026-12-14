@@ -9,7 +9,12 @@ import { renderSanitizedHtml } from "../lib/safeHtml";
 import HighlightedText from "./HighlightedText";
 import { safeExternalUrl } from "../lib/safeExternalUrl";
 import { hasSufficientJobDescription, loadJobDescriptionForAts } from "../lib/atsJobHandoff";
-import { normalizeDescriptionText } from "../lib/jobDescriptionReview";
+import {
+  normalizeDescriptionText,
+  providerCompletenessFromJob,
+  resolveDescriptionIntegrity,
+} from "../lib/jobDescriptionReview";
+import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
 
 interface Props {
   match: Match;
@@ -41,10 +46,38 @@ function buildDescriptionPreview(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
   if (normalized.length <= DESCRIPTION_PREVIEW_MAX) return normalized;
-  const cut = normalized.slice(0, DESCRIPTION_PREVIEW_MAX);
+  // F-01: cut on code points so an emoji at the 200-unit boundary is never
+  // split into a lone surrogate; the preview still ends on a word boundary.
+  let end = 0;
+  let units = 0;
+  for (const char of normalized) {
+    if (units + char.length > DESCRIPTION_PREVIEW_MAX) break;
+    units += char.length;
+    end += char.length;
+  }
+  const cut = normalized.slice(0, end);
   const boundary = cut.lastIndexOf(" ");
   const base = boundary > 0 ? cut.slice(0, boundary) : cut;
   return `${base} …`;
+}
+
+// JM-UX-JOB-DETAIL-POLISH-04 (D10): display-only normalisation of the shown
+// location. Identical parts are dropped case-insensitively in first-seen
+// order, genuinely different places stay, and the job object is never
+// mutated. Keep in sync with RemainingCard.tsx — this task's file ownership
+// forbids a shared module.
+function dedupeLocationParts(parts: string[]): string[] {
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const part of parts) {
+    const value = String(part ?? "").trim();
+    if (!value) continue;
+    const key = value.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(value);
+  }
+  return unique;
 }
 
 
@@ -74,12 +107,22 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   };
 
   const location =
-    formatGermanLocation(m.location ?? []) || (m.remote ? t("match.remote") : t("match.locationNotStated"));
+    formatGermanLocation(dedupeLocationParts(m.location ?? [])) ||
+    (m.remote ? t("match.remote") : t("match.locationNotStated"));
   const radarId = m.slug ?? `match-${index}`;
   const radarTitle = m.title ?? t("match.unknownRole");
   const originalUrl = safeExternalUrl(m.url);
   const published = formatJobDate(m.created_at, lang === "de" ? "de-DE" : "en-GB");
-  const jobDescription = (m.description || m.descriptionPlain || "").trim();
+  // Whitespace-only HTML carries no readable text: use the plain-text variant
+  // as the best available description instead of misreporting the card as empty.
+  const primaryDescription = m.description || "";
+  const fallbackDescription = m.descriptionPlain || "";
+  const jobDescription =
+    normalizeDescriptionText(primaryDescription).length > 0
+      ? primaryDescription
+      : normalizeDescriptionText(fallbackDescription).length > 0
+        ? fallbackDescription
+        : (primaryDescription || fallbackDescription).trim();
   // Compact overview: the collapsed summary shows a short plain-text preview;
   // the full sanitized HTML is revealed only when the user expands the
   // disclosure. An empty description and an insufficient (shortened) source
@@ -88,6 +131,17 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
   const descriptionMissing = previewSource.length === 0;
   const descriptionPreview = buildDescriptionPreview(previewSource);
   const descriptionSufficient = hasSufficientJobDescription(m as Job);
+  // JM-UX-JOB-DETAIL-POLISH-04 (A): one deterministic ending verdict per card,
+  // shared with JobDetailDialog through resolveDescriptionIntegrity(). The lib
+  // owns the heuristics (incl. the explicit provider verdict) and the whitespace
+  // normalisation; the card only decides which single compact signal is shown.
+  const descriptionIntegrity = resolveDescriptionIntegrity(
+    m.description,
+    m.descriptionPlain,
+    providerCompletenessFromJob(m as Job)
+  );
+  const qualityIndicatorPresent =
+    descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected";
   // Exactly one primary action per card: the detail/apply action when the
   // dialog can be opened, otherwise the letter action.
   const detailActionPresent = Boolean(onOpenDetail);
@@ -128,14 +182,21 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
         )}
 
         {descriptionMissing ? (
-          <p className="job-description-hint" role="note">
-            {t("jobDetail.noDescription")}
-          </p>
+          <>
+            <p className="job-description-hint" role="note">
+              {t("jobDetail.noDescription")}
+            </p>
+            {/* Missing text and completeness status are separate facts: an
+                explicit provider verdict stays visible without inventing any
+                description text. */}
+            <DescriptionQualityIndicator integrity={descriptionIntegrity} />
+          </>
         ) : (
           <>
             <details className="match-description">
               <summary className="match-description__summary">
                 {`${t("jobDetail.description")}: ${descriptionPreview}`}
+                <DescriptionQualityIndicator integrity={descriptionIntegrity} />
               </summary>
               <div
                 className="match-description__body"
@@ -145,7 +206,7 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
                 {renderHtmlContent(jobDescription)}
               </div>
             </details>
-            {!descriptionSufficient && (
+            {!descriptionSufficient && !qualityIndicatorPresent && (
               <p className="job-description-hint" role="note">
                 {t("jobDetail.partialDescription")}
               </p>

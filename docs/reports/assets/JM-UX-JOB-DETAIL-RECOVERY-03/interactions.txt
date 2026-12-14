@@ -1,0 +1,28 @@
+## Browser interaction D01–D10 (JM-UX-JOB-DETAIL-POLISH-04)
+
+| ID | result | evidence |
+|---|---|---|
+| D01 | PASS | hover(mouse) opens tooltip, aria-describedby linked, text="Die Stellenbeschreibung ist möglicherweise unvollständig. Details in der Jobdetail-Ansicht." |
+| D02 | PASS | Tab from summary reaches the trigger; focus opens the tooltip; Enter/Space keep it open |
+| D05 | PASS | Escape closes the tooltip, focus stays on the trigger, no dialog |
+| D04 | PASS | hover+click keeps the tooltip open (no self-close), disclosure untouched |
+| D06 | PASS | accessible name "Die Stellenbeschreibung ist möglicherweise unvollständig.", glyph aria-hidden=true |
+| D07 | PASS | focus moves to the dialog heading and stays inside for 12 Tab presses |
+| D08 | PASS | Escape closes the dialog and restores focus to its trigger |
+| D03 | PASS | tap opens the tooltip; still open after 400 ms; disclosure untouched [touch emulation (Playwright), not physical hardware] |
+| D04-touch | PASS | second tap dismisses the tooltip [touch emulation (Playwright), not physical hardware] |
+| D09 | PASS | mobile action bar reachable and clickable (dialog closed on action): 3 actions, min height 44px, all hit-testable [touch emulation (Playwright), not physical hardware] |
+| D10 | PASS | no clipping: page overflowX=0, body overflowX=0, last section reachable after scrolling [touch emulation (Playwright), not physical hardware] |
+| D09-responsive | PASS | dialog fits 320/390/430/768/1440: no overflow, panel inside padded viewport, header/footer reachable, actions visible, long description scrollable, no overlap [touch emulation (Playwright), not physical hardware] |
+
+## Dialog responsive matrix (320/390/430/768/1440)
+
+| width | height | overflowX | panelW | header | footer | noOverlap | actions | minActionH | scrollable | lastReachable | result |
+|---:|---:|---:|---:|---|---|---|---:|---:|---|---|---|
+| 320 | 568 | 0 | 296 | true | true | true | 3 | 44 | true | true | PASS |
+| 390 | 844 | 0 | 366 | true | true | true | 3 | 44 | true | true | PASS |
+| 430 | 932 | 0 | 406 | true | true | true | 3 | 44 | true | true | PASS |
+| 768 | 1024 | 0 | 744 | true | true | true | 3 | 44 | true | true | PASS |
+| 1440 | 900 | 0 | 960 | true | true | true | 3 | 44 | true | true | PASS |
+
+Touch rows are Playwright touch emulation (hasTouch + isMobile), not physical hardware.

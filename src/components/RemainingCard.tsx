@@ -14,7 +14,8 @@ import {
 } from "../lib/jobMeta";
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
-import { normalizeDescriptionText } from "../lib/jobDescriptionReview";
+import { normalizeDescriptionText, providerCompletenessFromJob, resolveDescriptionIntegrity } from "../lib/jobDescriptionReview";
+import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { translationErrorKey } from "../lib/translationError";
 import HighlightedText from "./HighlightedText";
@@ -41,10 +42,38 @@ function buildDescriptionPreview(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
   if (normalized.length <= DESCRIPTION_PREVIEW_MAX) return normalized;
-  const cut = normalized.slice(0, DESCRIPTION_PREVIEW_MAX);
+  // F-01: cut on code points so an emoji at the 200-unit boundary is never
+  // split into a lone surrogate; the preview still ends on a word boundary.
+  let end = 0;
+  let units = 0;
+  for (const char of normalized) {
+    if (units + char.length > DESCRIPTION_PREVIEW_MAX) break;
+    units += char.length;
+    end += char.length;
+  }
+  const cut = normalized.slice(0, end);
   const boundary = cut.lastIndexOf(" ");
   const base = boundary > 0 ? cut.slice(0, boundary) : cut;
   return `${base} …`;
+}
+
+// JM-UX-JOB-DETAIL-POLISH-04 (D10): display-only normalisation of the shown
+// location. Identical parts are dropped case-insensitively in first-seen
+// order, genuinely different places stay, and the job object is never
+// mutated. Keep in sync with MatchCard.tsx — this task's file ownership
+// forbids a shared module.
+function dedupeLocationParts(parts: string[]): string[] {
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const part of parts) {
+    const value = String(part ?? "").trim();
+    if (!value) continue;
+    const key = value.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(value);
+  }
+  return unique;
 }
 
 type TranslationState =
@@ -124,7 +153,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
     : job;
 
   const location =
-    formatGermanLocation(displayJob.location ?? []) ||
+    formatGermanLocation(dedupeLocationParts(displayJob.location ?? [])) ||
     (displayJob.remote ? t("match.remote") : t("match.locationNotStated"));
 
   const date = formatJobDate(displayJob.created_at, lang === "de" ? "de-DE" : "en-GB");
@@ -140,8 +169,16 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
     contractLabel = key ? t(key) : prettifyCode(displayJob.contractType);
   }
 
-  const description = displayJob.description ?? "";
+  const rawDescription = displayJob.description ?? "";
   const descriptionPlain = displayJob.descriptionPlain ?? "";
+  // Whitespace-only HTML carries no readable text: use the plain-text variant
+  // as the best available description instead of misreporting the card as empty.
+  const description =
+    normalizeDescriptionText(rawDescription).length > 0
+      ? rawDescription
+      : normalizeDescriptionText(descriptionPlain).length > 0
+        ? descriptionPlain
+        : rawDescription;
   const descriptionLang = displayJob.language ?? job.language;
   const translatedReady = translation.status === "ready";
   const visibleDescription =
@@ -199,6 +236,20 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   };
 
   const descriptionIsSufficient = hasSufficientJobDescription(displayJob);
+  // JM-UX-JOB-DETAIL-POLISH-04 (A): one deterministic ending verdict per card.
+  // The lib owns the heuristics (incl. the explicit provider verdict); the card
+  // only decides which single compact signal is shown.
+  // MEDIUM-2: judge the ORIGINAL provider text — the same source the job detail
+  // dialog and MatchCard evaluate. Evaluating the translation while passing the
+  // original job's provider verdict mixed two different texts; the verdict now
+  // never changes just because the translation toggle is on.
+  const descriptionIntegrity = resolveDescriptionIntegrity(
+    description,
+    descriptionPlain,
+    providerCompletenessFromJob(displayJob)
+  );
+  const qualityIndicatorPresent =
+    descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected";
 
   const handleAtsEvaluate = async () => {
     if (!onAtsEvaluate || atsLoading) return;
@@ -278,7 +329,13 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
           )}
           {detailStatus === "error" && (
             <>
-              <p className="remaining-description remaining-detail-error">{t("results.detailError")}</p>
+              {/* JM-UX-JOB-DETAIL-POLISH-04 (A7): a real load error (fetch
+                  failed) is a different state from the data-quality hint —
+                  own class, own wording, own icon, announced as an alert. */}
+              <p className="remaining-description remaining-detail-error" role="alert">
+                <span className="remaining-detail-error__icon" aria-hidden="true">!</span>
+                {t("results.detailError")}
+              </p>
               {originalUrl && (
                 <a
                   className="remaining-detail-fallback"
@@ -364,14 +421,21 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
 
       {(!isAA || detailJob) &&
         (descriptionMissing ? (
-          <p className="job-description-hint" role="note">
-            {t("jobDetail.noDescription")}
-          </p>
+          <>
+            <p className="job-description-hint" role="note">
+              {t("jobDetail.noDescription")}
+            </p>
+            {/* Missing text and completeness status are separate facts: an
+                explicit provider verdict stays visible without inventing any
+                description text. */}
+            <DescriptionQualityIndicator integrity={descriptionIntegrity} />
+          </>
         ) : (
           <>
             <details className="remaining-description-wrap">
               <summary className="remaining-description__summary">
                 {`${t("jobDetail.description")}: ${descriptionPreview}`}
+                <DescriptionQualityIndicator integrity={descriptionIntegrity} />
               </summary>
               <div
                 className="remaining-description__body"
@@ -381,7 +445,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
                 {renderHtmlContent(visibleDescription, visibleDescriptionLang)}
               </div>
             </details>
-            {!descriptionIsSufficient && (
+            {!descriptionIsSufficient && !qualityIndicatorPresent && (
               <p className="job-description-hint" role="note">
                 {t("jobDetail.partialDescription")}
               </p>

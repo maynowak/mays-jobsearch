@@ -11,6 +11,7 @@ import ScoreBadge from "./ScoreBadge";
 import { translateJobDescription } from "../api";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { canLoadMoreDescription, hasSufficientJobDescription, loadJobDescriptionOutcome } from "../lib/atsJobHandoff";
+import { normalizeDescriptionText, providerCompletenessFromJob, resolveDescriptionIntegrity } from "../lib/jobDescriptionReview";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 
 interface Props {
@@ -46,6 +47,29 @@ function safeUrl(value: string | undefined): string | null {
   }
 }
 
+/**
+ * JM-UX-JOB-DETAIL-POLISH-04 (C01): `formatJobDate` normalizes epoch values,
+ * while a few hand-offs still carry an ISO timestamp. The dialog falls back to
+ * the same locale formatting so the publication date never silently
+ * disappears. An unparseable value stays empty — nothing is invented.
+ */
+function publicationDate(value: number | string | undefined | null, locale: string): string | null {
+  const formatted = formatJobDate(value, locale);
+  if (formatted) return formatted;
+  if (typeof value !== "string" || !value.trim()) return null;
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed)) return null;
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).format(new Date(parsed));
+  } catch {
+    return null;
+  }
+}
+
 export default function JobDetailDialog({ job, match, onClose, onGenerateLetter, onAtsEvaluate, rank, translationModel }: Props) {
   const { t, lang } = useLang();
   const dialogRef = useRef<HTMLElement>(null);
@@ -67,16 +91,28 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   const translationRequestRef = useRef(0);
   const [showTranslation, setShowTranslation] = useState(false);
   const effectiveJob = detailedJob ?? job;
-  const originalDescription = effectiveJob.description || effectiveJob.descriptionPlain || "";
+  // Whitespace-only HTML (`<p>   </p>`) has no readable text: it must not be
+  // treated as a description or block the plain-text fallback. The presence
+  // fact is derived from normalised text; the rendering paths still receive
+  // the original markup unchanged.
+  const primaryDescription = effectiveJob.description || "";
+  const fallbackDescription = effectiveJob.descriptionPlain || "";
+  const originalDescription =
+    normalizeDescriptionText(primaryDescription).length > 0
+      ? primaryDescription
+      : normalizeDescriptionText(fallbackDescription).length > 0
+        ? fallbackDescription
+        : primaryDescription || fallbackDescription;
+  const hasDisplayableDescription = normalizeDescriptionText(originalDescription).length > 0;
   const location = formatGermanLocation(job.location ?? []);
-  const date = formatJobDate(job.created_at, lang === "de" ? "de-DE" : "en-GB");
+  const date = publicationDate(job.created_at, lang === "de" ? "de-DE" : "en-GB");
   const jobTypes = (job.jobTypes ?? []).map((code) => {
     const key = jobTypeLabelKey(code);
     return key ? t(key) : prettifyCode(code);
-  }).join(", ") || "-";
+  }).join(", ") || t("jobDetail.notSpecified");
   const contractLabel = job.contractType && !isContractTypeNoData(job.contractType)
     ? (contractTypeLabelKey(job.contractType) ? t(contractTypeLabelKey(job.contractType) as string) : prettifyCode(job.contractType))
-    : "-";
+    : t("jobDetail.notSpecified");
   const originalUrl = safeUrl(job.url);
   // JM-UX-JOB-DETAIL-RECOVERY-03: an empty description of an enrichable source
   // is incomplete too. `hasSufficientJobDescription` remains the only
@@ -84,11 +120,37 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
   // the teaser is empty.
   const descriptionIsIncomplete =
     !hasSufficientJobDescription(effectiveJob) &&
-    (originalDescription.trim().length > 0 || canLoadMoreDescription(job));
-  const canTranslate = Boolean(job.language) && job.language !== lang && originalDescription.trim().length > 0;
+    (hasDisplayableDescription || canLoadMoreDescription(job));
+  const canTranslate = Boolean(job.language) && job.language !== lang && hasDisplayableDescription;
   const visibleDescription = showTranslation && translation.status === "ready"
     ? translation.text
     : originalDescription;
+  const visibleDescriptionHasText =
+    showTranslation && translation.status === "ready"
+      ? normalizeDescriptionText(translation.text).length > 0
+      : hasDisplayableDescription;
+  // JM-UX-JOB-DETAIL-POLISH-04 (C03): exactly one deterministic ending verdict
+  // for the description data on screen. `src/lib/jobDescriptionReview.ts`
+  // owns every heuristic (including the explicit provider verdict), the dialog
+  // only maps the four-state result onto a compact badge. A truncation is
+  // never claimed unless the lib says so, and an undeterminable ending stays
+  // neutral.
+  // The same shared resolver as the result cards: normalises whitespace-only
+  // HTML, keeps missing text separate from the completeness verdict, and
+  // respects an explicit provider verdict even when no text is present.
+  const descriptionIntegrity = resolveDescriptionIntegrity(
+    effectiveJob.description,
+    effectiveJob.descriptionPlain,
+    providerCompletenessFromJob(effectiveJob)
+  );
+  const qualityBadgeKey =
+    descriptionIntegrity === "truncated"
+      ? "jobDetail.quality.truncated"
+      : descriptionIntegrity === "suspected"
+        ? "jobDetail.quality.suspected"
+        : descriptionIntegrity === "complete"
+          ? "jobDetail.quality.complete"
+          : "jobDetail.quality.unknown";
 
   useEffect(() => {
     translationRequestRef.current += 1;
@@ -297,15 +359,27 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
           <div className="job-detail__head-main">
             <p className="job-detail__eyebrow">{t("jobDetail.eyebrow")}</p>
             <h2 id="job-detail-title" ref={headingRef} tabIndex={-1}>{job.title || t("match.unknownRole")}</h2>
-            <p className="job-detail__company">{job.company_name || "-"}</p>
-            <p className="job-detail__meta">
-              {location || "-"}
-              {job.remote ? ` · ${t("match.remote")}` : ""}
+            {/* C01: one compact company + location line, so the title keeps the
+                visual hierarchy instead of competing with three text rows. */}
+            <p className="job-detail__company-line">
+              <span className="job-detail__company">{job.company_name || t("jobDetail.notSpecified")}</span>
+              {(location || job.remote) && (
+                <>
+                  <span className="job-detail__company-sep" aria-hidden="true">·</span>
+                  <span className="job-detail__meta">
+                    {location}
+                    {location && job.remote ? " · " : ""}
+                    {job.remote ? t("match.remote") : ""}
+                  </span>
+                </>
+              )}
             </p>
             <div className="job-detail__badges">
               {typeof match?.score === "number" && <ScoreBadge score={match.score} />}
               {typeof rank === "number" && <span className="rank">#{rank}</span>}
-              {job.source?.length ? <span className="badge">{sourceLabels(job.source, t).join(" · ")}</span> : null}
+              {job.source?.length ? (
+                <span className="badge job-detail__source-badge">{sourceLabels(job.source, t).join(" · ")}</span>
+              ) : null}
               {date && <span className="job-detail__date">{t("results.published", { date })}</span>}
             </div>
           </div>
@@ -315,6 +389,24 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
         <div className="job-detail__body" tabIndex={0}>
           <section className="job-detail__section" aria-labelledby="job-detail-description-title">
             <h3 id="job-detail-description-title">{t("jobDetail.description")}</h3>
+            {/* C03: compact data-quality status. The long explanation only
+                appears for the two states that actually say something is
+                wrong; `unknown` and `complete` stay quiet and neutral. */}
+            <p
+              className={`job-detail__quality job-detail__quality--${descriptionIntegrity}`}
+              data-description-integrity={descriptionIntegrity}
+            >
+              <span className="job-detail__quality-badge">{t(qualityBadgeKey)}</span>
+              {(descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected") && (
+                <span className="job-detail__quality-note">
+                  {t(
+                    descriptionIntegrity === "truncated"
+                      ? "jobDetail.qualityNote.truncated"
+                      : "jobDetail.qualityNote.suspected"
+                  )}
+                </span>
+              )}
+            </p>
             {canTranslate && (
               <div className="job-detail__translation" role="group" aria-label={t("results.translation.label")}>
                 <button type="button" className="btn-ghost" onClick={handleTranslationAction} disabled={translation.status === "loading"}>
@@ -333,7 +425,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
               </div>
             )}
             {translation.status === "error" && (
-              <p className="job-detail__missing" role="status">
+              <p className="job-detail__missing job-detail__missing--error" role="status">
                 {t(translationErrorKey(translation.code))}
               </p>
             )}
@@ -342,7 +434,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
                 {t("results.translation.fallbackNotice")}
               </p>
             )}
-            {visibleDescription.trim() ? (
+            {visibleDescriptionHasText ? (
               <div className="job-detail__description">
                 {renderSanitizedHtml(visibleDescription, showTranslation ? lang : job.language)}
               </div>
@@ -383,7 +475,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
                   <p className="job-detail__missing" role="note">{t("jobDetail.loadUnavailable")}</p>
                 )}
                 {detailState === "error" && (
-                  <p className="job-detail__missing" role="note">{t("jobDetail.loadError")}</p>
+                  <p className="job-detail__missing job-detail__missing--error" role="note">{t("jobDetail.loadError")}</p>
                 )}
                 {detailState === "loaded" && (
                   <p className="job-detail__missing" role="note">{t("jobDetail.partialDescription")}</p>
@@ -413,16 +505,34 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
 
           <section className="job-detail__section" aria-labelledby="job-detail-facts-title">
             <h3 id="job-detail-facts-title">{t("jobDetail.facts")}</h3>
-            <dl className="job-detail__facts">
-              <div><dt>{t("jobDetail.company")}</dt><dd>{job.company_name || "-"}</dd></div>
-              <div><dt>{t("jobDetail.location")}</dt><dd>{location || "-"}</dd></div>
-              <div><dt>{t("jobDetail.source")}</dt><dd>{job.source?.length ? sourceLabels(job.source, t).join(" · ") : "-"}</dd></div>
-              <div><dt>{t("jobDetail.jobTypes")}</dt><dd>{jobTypes}</dd></div>
-              <div><dt>{t("jobDetail.contract")}</dt><dd>{contractLabel}</dd></div>
-              <div><dt>{t("jobDetail.salary")}</dt><dd>{job.salary || "-"}</dd></div>
-              <div><dt>{t("jobDetail.startDate")}</dt><dd>{job.startDate || "-"}</dd></div>
-              <div><dt>{t("jobDetail.published")}</dt><dd>{date || "-"}</dd></div>
-            </dl>
+            {/* C04: three compact groups instead of one flat list. Every value
+                comes from the job itself — a missing field is labelled, never
+                guessed. */}
+            <div className="job-detail__fact-groups">
+              <div className="job-detail__fact-group">
+                <h4 className="job-detail__fact-group-title">{t("jobDetail.groupEmployer")}</h4>
+                <dl className="job-detail__facts">
+                  <div><dt>{t("jobDetail.company")}</dt><dd>{job.company_name || t("jobDetail.notSpecified")}</dd></div>
+                  <div><dt>{t("jobDetail.location")}</dt><dd>{location || t("jobDetail.notSpecified")}</dd></div>
+                </dl>
+              </div>
+              <div className="job-detail__fact-group">
+                <h4 className="job-detail__fact-group-title">{t("jobDetail.groupPosition")}</h4>
+                <dl className="job-detail__facts">
+                  <div><dt>{t("jobDetail.jobTypes")}</dt><dd>{jobTypes}</dd></div>
+                  <div><dt>{t("jobDetail.contract")}</dt><dd>{contractLabel}</dd></div>
+                  <div><dt>{t("jobDetail.salary")}</dt><dd>{job.salary || t("jobDetail.notSpecified")}</dd></div>
+                  <div><dt>{t("jobDetail.startDate")}</dt><dd>{job.startDate || t("jobDetail.notSpecified")}</dd></div>
+                </dl>
+              </div>
+              <div className="job-detail__fact-group">
+                <h4 className="job-detail__fact-group-title">{t("jobDetail.groupSource")}</h4>
+                <dl className="job-detail__facts">
+                  <div><dt>{t("jobDetail.source")}</dt><dd>{job.source?.length ? sourceLabels(job.source, t).join(" · ") : t("jobDetail.notSpecified")}</dd></div>
+                  <div><dt>{t("jobDetail.published")}</dt><dd>{date || t("jobDetail.notSpecified")}</dd></div>
+                </dl>
+              </div>
+            </div>
           </section>
 
           {(job.tags ?? []).length > 0 && (
@@ -435,7 +545,7 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
           )}
         </div>
 
-        <footer className="job-detail__actions">
+        <footer className="job-detail__actions" role="group" aria-label={t("jobDetail.actions")}>
           {originalUrl && (
             <a
               className="apply-link job-detail__action job-detail__action--secondary"
