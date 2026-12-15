@@ -66,6 +66,8 @@ export interface SessionCreateInput {
   coverLetter: string;
   cvReference?: SessionApplicationV1["documents"]["cvReference"];
   coverLetterVersion?: CoverLetterVersionV1;
+  /** Explicit application date supplied by the user (CreateApplicationDraftInputV1). */
+  applicationDate?: ISODateTime;
   idempotencyKey?: string;
   signal?: AbortSignal;
 }

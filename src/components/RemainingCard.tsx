@@ -20,6 +20,7 @@ import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { translationErrorKey } from "../lib/translationError";
 import HighlightedText from "./HighlightedText";
 import { safeExternalUrl } from "../lib/safeExternalUrl";
+import type { JobApplicationStatusEntry } from "./Results";
 
 
 
@@ -92,9 +93,13 @@ interface Props {
   translationModel?: string | null;
   watchlisted?: boolean;
   onToggleWatchlist?: (job: Job) => void;
+  applicationStatus?: JobApplicationStatusEntry | null;
+  applicationStatusUnknown?: boolean;
+  onOpenApplication?: (jobId: string, localId: string) => void;
+  onApply?: (job: Job) => void;
 }
 
-export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, translationModel: initialTranslationModel = null, watchlisted = false, onToggleWatchlist }: Props) {
+export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, translationModel: initialTranslationModel = null, watchlisted = false, onToggleWatchlist, applicationStatus = null, applicationStatusUnknown = false, onOpenApplication, onApply }: Props) {
   const { t, lang } = useLang();
   const [detailJob, setDetailJob] = useState<Job | null>(null);
   const [detailStatus, setDetailStatus] = useState<"idle" | "loading" | "error">("idle");
@@ -303,6 +308,32 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         {contractLabel && <span className="badge badge-contract">{contractLabel}</span>}
         {analyzing && <span className="badge badge-analyzing" title={t("match.analyzing")}>🔍</span>}
         <SourceBadge sources={displayJob.source} />
+        {applicationStatus ? (
+          onOpenApplication ? (
+            <button
+              type="button"
+              className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}
+              aria-label={t("applications.apply.openAria", {
+                title: displayJob.title || t("match.unknownRole"),
+                status: t(`applications.status.${applicationStatus.status}`),
+              })}
+              onClick={() => onOpenApplication(job.slug, applicationStatus.localId)}
+            >
+              {t(`applications.status.${applicationStatus.status}`)}
+            </button>
+          ) : (
+            <span className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}>
+              {t(`applications.status.${applicationStatus.status}`)}
+            </span>
+          )
+        ) : applicationStatusUnknown ? (
+          <span
+            className="applications-status-pill application-status-badge application-status-badge--unknown"
+            role="status"
+          >
+            {t("applications.apply.statusUnknown")}
+          </span>
+        ) : null}
       </div>
 
       {(displayJob.salary || date) && (
@@ -513,6 +544,16 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
             onClick={() => onToggleWatchlist(displayJob)}
           >
             {watchlisted ? t("watchlist.saved") : t("watchlist.save")}
+          </button>
+        )}
+
+        {onApply && !applicationStatus && (
+          <button
+            type="button"
+            className="application-apply-btn job-action--secondary"
+            onClick={() => onApply(displayJob)}
+          >
+            {t("applications.apply.action")}
           </button>
         )}
       </div>

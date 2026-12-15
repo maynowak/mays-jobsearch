@@ -20352,3 +20352,212 @@ body:has(.mobile-overlay) .back-to-top.back-to-top--results {
     padding: 12px;
   }
 }
+
+/* =====================================================================
+   WG-D D4/D6 / JM-JOB-SEARCH-EXPERIENCE-01 — application handoff.
+   Additive only; reuses status pill tokens and keeps touch targets >= 44px.
+   ===================================================================== */
+body:has(.application-apply-overlay) .back-to-top {
+  display: none;
+}
+
+.application-status-badge {
+  margin: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  min-height: 32px;
+  padding: 4px 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+span.application-status-badge {
+  cursor: default;
+}
+
+button.application-status-badge:hover {
+  border-color: var(--text-link);
+}
+
+button.application-status-badge:focus-visible,
+.application-apply-btn:focus-visible,
+.application-apply-actions button:focus-visible,
+.application-apply-dialog__head button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-status-badge--unknown {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.application-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-link);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.application-apply-btn:hover {
+  border-color: var(--text-link);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.application-apply-notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.application-apply-notice:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-apply-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(2, 12, 24, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.application-apply-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 100%);
+  max-height: 100%;
+  min-width: 0;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-lg, 18px);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(2, 12, 24, 0.35);
+}
+
+.application-apply-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.application-apply-dialog__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.application-apply-dialog__head h2:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-apply-form {
+  display: grid;
+  gap: 10px;
+  padding: 4px 20px 20px;
+  min-width: 0;
+}
+
+.application-apply-intro,
+.application-apply-hint,
+.application-apply-storage {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.application-apply-job {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.application-apply-date input {
+  width: 100%;
+  min-height: 44px;
+}
+
+.application-apply-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.application-apply-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.application-apply-error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #b91c1c;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+.application-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.application-apply-actions button {
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .application-status-badge {
+    min-height: 44px;
+  }
+
+  .application-apply-btn {
+    min-height: 44px;
+    flex: 1 1 100%;
+  }
+
+  .application-apply-actions button {
+    flex: 1 1 100%;
+  }
+
+  .application-apply-dialog__head,
+  .application-apply-form {
+    padding-inline: 14px;
+  }
+}
