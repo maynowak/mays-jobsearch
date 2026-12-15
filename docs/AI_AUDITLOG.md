@@ -12171,3 +12171,14 @@ Ergebnis:
 - **Gates:** Release-Management 253/253, Build PASS, `release:verify` 6/6, Ledger-Integrität 27/27, Audit/Report-Index/Referenzen PASS, Trust-Anchor unverändert.
 - **Offen:** Release-PR, Merge, automatische Production-Deployments, Tag, GitHub Release und Lifecycle-Closure.
 - Log: docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md
+
+2026-12-15 · rel-2026-12-15-2-14-4 — RELEASE-STATUS: released (Tag v2.14.4, GitHub Release, Production verifiziert)
+- Status: **RELEASED — PRODUCTION VERIFIED — LIFECYCLE CLOSED**
+- Typ: Release-Abschluss und Ledger-Closure; Dokumentations-PR, Impact NONE; keine weitere Produkt-/Versionsänderung, kein neues Tag, keine erneute Veröffentlichung.
+- **Aktivierung:** PR #160 regulär gemergt; beide automatischen Production-Deployments erfolgreich; Footer beider Hosts Version 2.14.4; Production-Validator inkl. zweitem Projekt und 19 Sitemap-URLs PASS; Main-CodeQL und SEO-Gates PASS.
+- **Tag/Release:** signierter Tag `v2.14.4` verifiziert; GitHub Release `v2.14.4` veröffentlicht (nicht Draft).
+- **Security/IndexNow:** Alert #129 auf Main weiterhin `fixed`, `dismissed_at=null`, keine Dismissal; IndexNow-Automatik ohne geänderte öffentliche URLs und ohne Submission.
+- **Ledger:** `rel-2026-12-15-2-14-4` von `prepared` auf `released` gesetzt; SourceCommit, ReleaseCommit, Tag und GitHubRelease gebunden; 27/27 Records gültig.
+- **Gates:** Vollsuite 3352 passed / 5 skipped; Release-Management 253/253; `release:verify` 6/6; Audit/Report-Index/Referenzen PASS; Trust-Anchor unverändert.
+- **Quelle:** Ledger und Release-Report.
+- Log: docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md

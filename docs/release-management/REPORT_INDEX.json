@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379165348
+    "bytes": 379167304
   },
   "reconciliation": {
     "auditlog": {
@@ -95,7 +95,8 @@
         153,
         155,
         157,
-        159
+        159,
+        160
       ]
     },
     "missingReports": [
@@ -15321,25 +15322,26 @@
     },
     {
       "path": "docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md",
-      "bytes": 4028,
-      "contentHash": "3a590f9fa80c3b26",
+      "bytes": 5984,
+      "contentHash": "eb651a5ad048dc9b",
       "title": "REL-2026-12-15-2-14-4 — IndexNow Security Remediation (PATCH)",
       "category": "release",
       "classification": "auto",
-      "status": "** `OWNER RELEASE APPROVED — PREPARED — PREPARATION GATES PASS`",
+      "status": "** `RELEASED — PRODUCTION VERIFIED — LIFECYCLE CLOSED`",
       "firstDate": "2026-12-15",
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [
         153,
-        159
+        159,
+        160
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-15 · rel-2026-12-15-2-14-4"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
