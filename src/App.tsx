@@ -4658,6 +4658,47 @@ const isSearch = window.location.pathname === "/search";
           }}
           profile={(cvState.cvProfile ?? cvState.profile)!}
           onClose={() => setCvState((prev) => ({ ...prev, step: "goal-selection", atsResult: null }))}
+          // E03-C: CV-flow mount wires the existing confirm-present skill
+          // routine into the confirmed CV profile (no CV reprocessing).
+          onSkillAdded={async (skill) => {
+            const normalized = skill.trim();
+            if (!normalized) throw new Error(t("cv.errorStoreUpdateFailed"));
+            const baseProfile = cvState.cvProfile ?? cvState.profile;
+            if (!baseProfile) throw new Error(t("cv.errorProfileMissing"));
+            const existing = (baseProfile.skills ?? "")
+              .split(",")
+              .map((entry) => entry.trim())
+              .filter(Boolean);
+            if (existing.some((entry) => entry.toLowerCase() === normalized.toLowerCase())) {
+              return;
+            }
+            setCvState((prev) => {
+              const prevProfile = prev.cvProfile ?? prev.profile;
+              if (!prevProfile) return prev;
+              const prevSkills = (prevProfile.skills ?? "")
+                .split(",")
+                .map((entry) => entry.trim())
+                .filter(Boolean);
+              if (prevSkills.some((entry) => entry.toLowerCase() === normalized.toLowerCase())) {
+                return prev;
+              }
+              const updatedProfile = {
+                ...prevProfile,
+                skills: [...prevSkills, normalized].join(", "),
+              };
+              const nextSelectedSkills =
+                prev.selectedSkills.length === 0 ||
+                prev.selectedSkills.some((entry) => entry.toLowerCase() === normalized.toLowerCase())
+                  ? prev.selectedSkills
+                  : [...prev.selectedSkills, normalized];
+              return {
+                ...prev,
+                cvProfile: prev.cvProfile ? updatedProfile : prev.cvProfile,
+                profile: prev.cvProfile ? prev.profile : updatedProfile,
+                selectedSkills: nextSelectedSkills,
+              };
+            });
+          }}
         />
       )}
 
