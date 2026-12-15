@@ -63,16 +63,28 @@ import CvAnonymizationChoice from "./components/CvAnonymizationChoice";
 import CvProfileResult from "./components/CvProfileResult";
 import ProfileStorageChoice, { type ProfileStorageChoiceValue } from "./components/ProfileStorageChoice";
 import CvProfilesOverlay from "./components/CvProfilesOverlay";
-import { 
+import {
   deleteCvProfileBucket,
   purgeLegacyCvListsFromLocalStorage, 
   readCvProfileLists, 
   resetCvProfileLists, 
+  restoreCvProfileBucket,
+  snapshotCvProfileBuckets,
+  subscribeCvProfileStore,
   findSavedSearchProfile, 
   assignCvAtsProfileToSearchProfile,
   updateCvAtsProfileSkills,
   type CvProfileLists
 } from "./lib/cvProfileStore";
+import {
+  clearOtherSessionRecoveries,
+  clearSessionRecovery,
+  clearSessionRecoveryForPurpose,
+  readSessionRecovery,
+  removeCvFromSessionRecovery,
+  saveSessionRecovery,
+  type SessionRecoveryDataV1,
+} from "./lib/sessionRecovery";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { useAvailableModels } from "./hooks/useAvailableModels";
 import { useRisConsentLive } from "./hooks/useRisConsentLive";
@@ -146,7 +158,7 @@ import { useAuth } from "react-oidc-context";
 import { isLogoutInProgress } from "./lib/authFlow";
 import { clearDemoMode, isDemoMode } from "./lib/demoMode";
 import { CROSS_TAB_DATA_EVENT } from "./lib/tabSession";
-import { deriveAuthProfileKey, isVerifiedAuthProfileKey } from "./lib/authIdentity";
+import { deriveAuthProfileKey, isVerifiedAuthProfileKey, UNVERIFIED_AUTH_KEY } from "./lib/authIdentity";
 import type { ProfileStatusRowId, ProfileStatusSignals } from "./lib/profileStatus";
 
 
@@ -178,37 +190,97 @@ const INITIAL_MANUAL_PROFILE: Profile = {
   employmentTypes: ["full_time"],
 };
 
+function cloneSearchProfile(profile: Profile | null): Profile | null {
+  return profile
+    ? {
+        ...profile,
+        targetRoles: [...(profile.targetRoles ?? [])],
+        workModes: [...(profile.workModes ?? [])],
+        employmentTypes: [...(profile.employmentTypes ?? [])],
+      }
+    : null;
+}
+
 // JM-PROFILE-UI-HARDENING-05: single reset target for auth identity changes.
-const createInitialCvState = (): CvProcessingState => ({
-  step: "idle",
-  documents: [],
-  selectedDocumentIds: [],
-  consentGiven: false,
-  anonymizationMode: "anonymized",
-  processingGoal: "ats",
-  error: null,
-  profile: null,
-  suggestedProfile: null,
-  fallbackNote: false,
-  isProcessing: false,
-  atsResult: null,
-  aiSearchResult: null,
-  improvementRecommendations: null,
-  selectedImprovementIds: [],
-  improvementResult: null,
-  originalProfile: null,
-  beforeAtsResult: null,
-  afterAtsResult: null,
-  reanalysisResult: null,
-  matchImpactBefore: null,
-  matchImpactAfter: null,
-  matchImpactDelta: null,
-  matchImpactChanges: null,
-  matchImpactJob: null,
-  selectedSkills: [],
-  cvProfile: null,
-  inferredSkills: [],
-});
+// JM-MOBILE-SESSION-CONTINUITY-01: optionally seeded from approved tab-local
+// session recovery (derived metadata only; the PDF File is never restored).
+const createInitialCvState = (recovery?: SessionRecoveryDataV1 | null): CvProcessingState => {
+  const base: CvProcessingState = {
+    step: "idle",
+    documents: [],
+    selectedDocumentIds: [],
+    consentGiven: false,
+    anonymizationMode: "anonymized",
+    processingGoal: "ats",
+    error: null,
+    profile: null,
+    suggestedProfile: null,
+    fallbackNote: false,
+    isProcessing: false,
+    atsResult: null,
+    aiSearchResult: null,
+    improvementRecommendations: null,
+    selectedImprovementIds: [],
+    improvementResult: null,
+    originalProfile: null,
+    beforeAtsResult: null,
+    afterAtsResult: null,
+    reanalysisResult: null,
+    matchImpactBefore: null,
+    matchImpactAfter: null,
+    matchImpactDelta: null,
+    matchImpactChanges: null,
+    matchImpactJob: null,
+    selectedSkills: [],
+    cvProfile: null,
+    inferredSkills: [],
+  };
+  if (!recovery || recovery.documents.length === 0) return base;
+  const documents: CvDocument[] = recovery.documents.map((doc) => ({
+    id: doc.id,
+    name: doc.name,
+    size: doc.size,
+    selected: doc.selected,
+    // Metadata-only placeholder: the raw PDF Blob/File is never recovered.
+    file: new File([], doc.name, { type: "application/pdf" }),
+    recovered: true,
+    ...(doc.hash ? { hash: doc.hash } : {}),
+    ...(doc.processedAt === undefined ? {} : { processedAt: doc.processedAt }),
+    ...(doc.risCvId ? { risCvId: doc.risCvId } : {}),
+    ...(doc.skills && doc.skills.length > 0 ? { skills: [...doc.skills] } : {}),
+  }));
+  const selected = recovery.selectedDocumentIds.filter((id) =>
+    documents.some((doc) => doc.id === id)
+  );
+  const selectedDocumentIds = selected.length > 0
+    ? selected
+    : documents[0]
+      ? [documents[0].id]
+      : [];
+  const hasDerivedResult =
+    Boolean(recovery.suggestedProfile) &&
+    documents.some((doc) => Boolean(doc.hash) && typeof doc.processedAt === "number");
+  const suggestedProfile = recovery.suggestedProfile
+    ? {
+        skills: [...recovery.suggestedProfile.skills],
+        experienceLevel: recovery.suggestedProfile.experienceLevel,
+        targetRoles: [...recovery.suggestedProfile.targetRoles],
+        location: recovery.suggestedProfile.location,
+      }
+    : null;
+  return {
+    ...base,
+    documents,
+    selectedDocumentIds,
+    consentGiven: recovery.consentGiven,
+    anonymizationMode: recovery.anonymizationMode,
+    processingGoal: recovery.processingGoal,
+    suggestedProfile,
+    cvProfile: cloneSearchProfile(recovery.cvProfile),
+    selectedSkills: [...recovery.selectedSkills],
+    step: hasDerivedResult ? "profile-ready" : "document-selected",
+  };
+};
 
 interface JobDataset {
   jobs: Job[];
@@ -241,6 +313,28 @@ const isSearch = window.location.pathname === "/search";
   const isDevDashboardV2Auth = isDevOnlyRoute(window.location.pathname, import.meta.env.DEV) && window.location.pathname === "/dev/dashboard-v2-auth";
   const isPrivacy = window.location.pathname === "/datenschutz";
   const isPrinciples = window.location.pathname === "/datenschutzprinzipien";
+
+  // MAYS-SEARCH-UX-02: Auth state for admin visibility control
+  // The production tree supplies AuthProvider. Tests and embedded previews may
+  // render App without it; treat that context as a guest rather than exposing
+  // session profiles.
+  const auth = useAuth() ?? { isAuthenticated: false, user: undefined };
+  const authIsLoading = (auth as { isLoading?: boolean }).isLoading === true;
+  const isAuth = auth.isAuthenticated;
+  // `iss` + `sub` is the stable identity combination. Email is not used as an
+  // identity fallback because identical addresses must not merge users.
+  const authProfileKey = deriveAuthProfileKey(isAuth, auth.user?.profile);
+
+  // JM-MOBILE-SESSION-CONTINUITY-01: recovery bootstrap/identity guards.
+  const recoveryBootstrapDoneRef = useRef(false);
+  const recoverySkipPersistRef = useRef(false);
+  const recoveryStateOwnerRef = useRef<string | null | undefined>(authProfileKey);
+  const initialAuthLoadingRef = useRef(authIsLoading);
+  const consentWithdrawnHandlersRef = useRef<{ cv: () => void; search: () => void }>({
+    cv: () => {},
+    search: () => {},
+  });
+
   const [phase, setPhase] = useState<Phase>("idle");
   const [status, setStatus] = useState<StatusMessage | null>(null);
   const [matches, setMatches] = useState<Match[]>([]);
@@ -310,7 +404,7 @@ const isSearch = window.location.pathname === "/search";
   // CV-UPLOAD-UX-07: aktiv gewaehltes ATS-Profil (Liste des CVs) — wird bei
   // der per-Job-ATS-Analyse (AtsOverlay) als Profil verwendet.
   const [activeAtsEntryId, setActiveAtsEntryId] = useState<string | null>(null);
-  const [, setCvProfileStoreVersion] = useState(0);
+  const [cvProfileStoreVersion, setCvProfileStoreVersion] = useState(0);
   // CV-UPLOAD-UX-08: gewaehltes gespeichertes Suchprofil + Edit-Kontext
   // (prefill Name beim Edit-Sprung; gleicher Name ueberschreibt beim Speichern)
   const [selectedSavedSearchId, setSelectedSavedSearchId] = useState<string | null>(null);
@@ -332,15 +426,6 @@ const isSearch = window.location.pathname === "/search";
   const pendingProfileSearchRef = useRef<Profile | null>(null);
   const [pendingProfileSearchToken, setPendingProfileSearchToken] = useState(0);
 
-  // MAYS-SEARCH-UX-02: Auth state for admin visibility control
-  // The production tree supplies AuthProvider. Tests and embedded previews may
-  // render App without it; treat that context as a guest rather than exposing
-  // session profiles.
-  const auth = useAuth() ?? { isAuthenticated: false, user: undefined };
-  const isAuth = auth.isAuthenticated;
-  // `iss` + `sub` is the stable identity combination. Email is not used as an
-  // identity fallback because identical addresses must not merge users.
-  const authProfileKey = deriveAuthProfileKey(isAuth, auth.user?.profile);
   // Handoff callbacks are created when a tab is opened. The ref always reflects
   // the identity at the moment a return is written to the repository.
   const authProfileKeyRef = useRef(authProfileKey);
@@ -448,7 +533,9 @@ const isSearch = window.location.pathname === "/search";
   const identityVerified = isVerifiedAuthProfileKey(authProfileKey);
   const cvStorageAccessToken = auth.user?.access_token ?? "";
   const cvStorageEnabled = isRisCvStorageEnabled() && identityVerified;
-  const persistentCvStorage = usePersistentCvStorage(cvStorageAccessToken, cvStorageEnabled);
+  const persistentCvStorage = usePersistentCvStorage(cvStorageAccessToken, cvStorageEnabled, {
+    onConsentWithdrawn: () => consentWithdrawnHandlersRef.current.cv(),
+  });
   const pdfRisStorage = useCvBuilderPdfRisStorage(
     persistentCvStorage,
     identityVerified,
@@ -457,7 +544,8 @@ const isSearch = window.location.pathname === "/search";
   const searchProfileStorageEnabled = isRisSearchProfileStorageEnabled() && identityVerified;
   const persistentSearchProfiles = usePersistentSearchProfiles(
     cvStorageAccessToken,
-    searchProfileStorageEnabled
+    searchProfileStorageEnabled,
+    { onConsentWithdrawn: () => consentWithdrawnHandlersRef.current.search() }
   );
   // JM-PROFILE-LOADING-UX-01: serverseitiger Einwilligungs-Status für den
   // Bewerbungs-Speicher — läuft parallel zu den bestehenden Abfragen und wird
@@ -520,6 +608,21 @@ const isSearch = window.location.pathname === "/search";
   useEffect(() => {
     const previous = previousAuthProfileKeyRef.current;
     if (previous !== undefined && previous !== authProfileKey) {
+      // JM-MOBILE-SESSION-CONTINUITY-01: tab-local recovery belongs strictly to
+      // one identity. The initial OIDC loading -> resolved transition is a
+      // bootstrap (restore the resolved identity's own record in the restore
+      // effect); every later identity change and logout drops all recovery.
+      const isBootstrapTransition =
+        initialAuthLoadingRef.current && !recoveryBootstrapDoneRef.current;
+      recoverySkipPersistRef.current = true;
+      recoveryStateOwnerRef.current = authProfileKey;
+      if (authProfileKey === UNVERIFIED_AUTH_KEY) {
+        clearSessionRecovery();
+      } else if (isBootstrapTransition) {
+        clearOtherSessionRecoveries(authProfileKey);
+      } else {
+        clearSessionRecovery();
+      }
       sessionEpochRef.current += 1;
       // A handoff from the previous identity can never return into the new one.
       invalidateWorkspaceHandoffs();
@@ -588,6 +691,60 @@ const isSearch = window.location.pathname === "/search";
     profileStatusOwnerRef.current = authProfileKey;
   }, [authProfileKey]);
 
+  // JM-MOBILE-SESSION-CONTINUITY-01: restore approved derived session data
+  // from this tab's sessionStorage once the identity is resolved. Never reads
+  // cross-tab payloads; corrupt/expired/foreign records are discarded by the
+  // recovery module.
+  useEffect(() => {
+    if (recoveryBootstrapDoneRef.current) return;
+    if (authIsLoading) return;
+    recoveryBootstrapDoneRef.current = true;
+    if (authProfileKey === UNVERIFIED_AUTH_KEY) {
+      clearSessionRecovery();
+      recoveryStateOwnerRef.current = authProfileKey;
+      return;
+    }
+    const record = readSessionRecovery(authProfileKey, Date.now());
+    clearOtherSessionRecoveries(authProfileKey);
+    recoveryStateOwnerRef.current = authProfileKey;
+    if (!record) return;
+    const now = Date.now();
+    for (const [hash, bucket] of Object.entries(record.data.cvBuckets)) {
+      restoreCvProfileBucket(
+        hash,
+        { searchProfiles: bucket.searchProfiles, atsProfiles: bucket.atsProfiles },
+        Math.min(bucket.expiresAt, record.expiresAt),
+        now
+      );
+    }
+    const store = manualProfileStoreRef.current;
+    if (store) {
+      for (const saved of record.data.manualProfiles) store.save(saved);
+      profileRepositoriesRef.current = createSessionProfileRepositories({
+        manualRepository: store,
+      });
+      setManualProfiles(store.list());
+    }
+    setProfile(
+      record.data.selectedProfile
+        ? cloneSearchProfile(record.data.selectedProfile) ?? { ...INITIAL_MANUAL_PROFILE }
+        : { ...INITIAL_MANUAL_PROFILE }
+    );
+    setCvState(createInitialCvState(record.data));
+    setSelectedSavedSearchId(record.data.selectedSavedSearchId);
+    setActiveAtsEntryId(record.data.activeAtsEntryId);
+    setCvProfileStoreVersion((version) => version + 1);
+    // Skip the persistence effect for this commit: it still sees the empty
+    // pre-restore state. The next render writes back the restored state while
+    // preserving the original absolute createdAt/expiresAt.
+    recoverySkipPersistRef.current = true;
+  }, [authIsLoading, authProfileKey]);
+
+  useEffect(
+    () => subscribeCvProfileStore(() => setCvProfileStoreVersion((version) => version + 1)),
+    []
+  );
+
   // Opt-in remote preview: the public flag only enables the capability probe.
   // The BFF decides via auth + its server-side test allowlist; the browser keeps no
   // issuer/sub allowlist. Guests, logged-out users and failed probes stay in
@@ -646,6 +803,120 @@ const isSearch = window.location.pathname === "/search";
   const [profileSaveBusy, setProfileSaveBusy] = useState(false);
   const profileSaveOperationRef = useRef<object | null>(null);
   const profileStorageChoiceTouchedRef = useRef(false);
+
+  // JM-MOBILE-SESSION-CONTINUITY-01: persist the approved derived session
+  // fields into tab-local sessionStorage only. Raw PDF/File, extracted CV
+  // text, letterText and tokens are never part of this object.
+  useEffect(() => {
+    if (authIsLoading) return;
+    if (!recoveryBootstrapDoneRef.current) return;
+    if (recoverySkipPersistRef.current) {
+      recoverySkipPersistRef.current = false;
+      return;
+    }
+    if (recoveryStateOwnerRef.current !== authProfileKey) return;
+    if (authProfileKey === UNVERIFIED_AUTH_KEY) return;
+    const now = Date.now();
+    const snapshot = snapshotCvProfileBuckets(now);
+    const cvBuckets: SessionRecoveryDataV1["cvBuckets"] = {};
+    for (const [hash, bucket] of Object.entries(snapshot)) {
+      cvBuckets[hash] = {
+        expiresAt: bucket.expiresAt,
+        searchProfiles: bucket.searchProfiles.map((entry) => ({
+          id: entry.id,
+          name: entry.name,
+          savedAt: entry.savedAt,
+          profile: cloneSearchProfile(entry.profile) ?? { ...INITIAL_MANUAL_PROFILE },
+          ...(entry.description === undefined ? {} : { description: entry.description }),
+          ...(entry.origin === "session" ? { origin: "session" as const } : {}),
+        })),
+        atsProfiles: bucket.atsProfiles.map((entry) => ({
+          id: entry.id,
+          name: entry.name,
+          savedAt: entry.savedAt,
+          targetRoles: [...entry.targetRoles],
+          skills: [...entry.skills],
+          ...(entry.searchProfileId === undefined
+            ? {}
+            : { searchProfileId: entry.searchProfileId }),
+          ...(entry.criteria
+            ? {
+                criteria: {
+                  schemaVersion: entry.criteria.schemaVersion,
+                  ...(entry.criteria.requiredSkills === undefined
+                    ? {}
+                    : { requiredSkills: [...entry.criteria.requiredSkills] }),
+                  ...(entry.criteria.preferredSkills === undefined
+                    ? {}
+                    : { preferredSkills: [...entry.criteria.preferredSkills] }),
+                  ...(entry.criteria.excludedTerms === undefined
+                    ? {}
+                    : { excludedTerms: [...entry.criteria.excludedTerms] }),
+                },
+              }
+            : {}),
+          ...(entry.origin === "session" ? { origin: "session" as const } : {}),
+        })),
+      };
+    }
+    const data: SessionRecoveryDataV1 = {
+      documents: cvState.documents.map((doc) => ({
+        id: doc.id,
+        name: doc.name,
+        size: doc.size,
+        selected: doc.selected,
+        ...(typeof doc.hash === "string" && doc.hash.length > 0 ? { hash: doc.hash } : {}),
+        ...(typeof doc.processedAt === "number" ? { processedAt: doc.processedAt } : {}),
+        ...(doc.risCvId ? { risCvId: doc.risCvId } : {}),
+        ...(doc.skills && doc.skills.length > 0 ? { skills: [...doc.skills] } : {}),
+      })),
+      selectedDocumentIds: [...cvState.selectedDocumentIds],
+      consentGiven: cvState.consentGiven,
+      anonymizationMode: cvState.anonymizationMode,
+      processingGoal: cvState.processingGoal,
+      selectedSkills: [...cvState.selectedSkills],
+      suggestedProfile: cvState.suggestedProfile
+        ? {
+            skills: [...cvState.suggestedProfile.skills],
+            experienceLevel: cvState.suggestedProfile.experienceLevel,
+            targetRoles: [...cvState.suggestedProfile.targetRoles],
+            location: cvState.suggestedProfile.location,
+          }
+        : null,
+      cvProfile: cloneSearchProfile(cvState.cvProfile),
+      selectedProfile: cloneSearchProfile(profile),
+      selectedSavedSearchId,
+      activeAtsEntryId,
+      cvBuckets,
+      manualProfiles: manualProfiles.map((entry) => ({
+        ...entry,
+        searchConfig: cloneSearchProfile(entry.searchConfig) ?? { ...INITIAL_MANUAL_PROFILE },
+        matchingPreferences: {
+          requiredSkills: [...entry.matchingPreferences.requiredSkills],
+          preferredSkills: [...entry.matchingPreferences.preferredSkills],
+          excludedTerms: [...entry.matchingPreferences.excludedTerms],
+        },
+      })),
+    };
+    saveSessionRecovery(authProfileKey, data, now);
+  }, [
+    authIsLoading,
+    authProfileKey,
+    cvState.documents,
+    cvState.selectedDocumentIds,
+    cvState.consentGiven,
+    cvState.anonymizationMode,
+    cvState.processingGoal,
+    cvState.selectedSkills,
+    cvState.suggestedProfile,
+    cvState.cvProfile,
+    profile,
+    selectedSavedSearchId,
+    activeAtsEntryId,
+    manualProfiles,
+    cvProfileStoreVersion,
+  ]);
+
   const selectedCvDocumentId = cvState.selectedDocumentIds[0] ?? null;
   const activeCvDocument = selectedCvDocumentId
     ? cvState.documents.find((document) => document.id === selectedCvDocumentId) ?? null
@@ -1278,6 +1549,7 @@ const isSearch = window.location.pathname === "/search";
     // this CV hash as well, and clear workflow state derived from the CV.
     const removedHash = cvState.documents.find((doc) => doc.id === id)?.hash ?? null;
     deleteCvProfileBucket(removedHash);
+    removeCvFromSessionRecovery(authProfileKey, { documentId: id, hash: removedHash });
     if (profilesDocId === id) setProfilesDocId(null);
     setAtsProfileName("");
     setEditingSearchName(null);
@@ -1455,6 +1727,7 @@ const isSearch = window.location.pathname === "/search";
       )
     );
     cvOperationRef.current = null;
+    clearSessionRecoveryForPurpose("ai-processing");
     resetCvProfileLists();
     purgeLegacyCvListsFromLocalStorage();
     setProfilesDocId(null);
@@ -1513,6 +1786,114 @@ const isSearch = window.location.pathname === "/search";
       inferredSkills: [],
     });
   };
+
+  // JM-MOBILE-SESSION-CONTINUITY-01 / Decision 3: purpose-scoped consent
+  // withdrawal purges only the affected tab recovery slice and its in-memory
+  // caches. Server-side deletion/retention contracts remain separate.
+  const purgeCvStorageConsentSessionData = () => {
+    cvOperationRef.current = null;
+    profileSaveOperationRef.current = null;
+    setProfileSaveBusy(false);
+    clearSessionRecoveryForPurpose("cv-storage");
+    // Invalidate stale profile operations while keeping the unrelated manual
+    // search-profile workspace.
+    const preservedManualProfiles = manualProfileStoreRef.current?.list() ?? [];
+    beginNewProfileSession();
+    const nextManualStore = createManualSearchProfileRepository();
+    for (const entry of preservedManualProfiles) nextManualStore.save(entry);
+    manualProfileStoreRef.current = nextManualStore;
+    profileRepositoriesRef.current = createSessionProfileRepositories({
+      manualRepository: nextManualStore,
+    });
+    setManualProfiles(nextManualStore.list());
+    resetCvProfileLists();
+    setCvProfileStoreVersion((version) => version + 1);
+    setCvState(createInitialCvState());
+    setProfile({ ...INITIAL_MANUAL_PROFILE });
+    setSelectedDurableCvId(null);
+    setSelectedSavedSearchId(null);
+    setActiveAtsEntryId(null);
+    setProfilesDocId(null);
+    setAtsProfileName("");
+    setEditingSearchName(null);
+    setConsentDismissed(false);
+    setLetterJob(null);
+    setPendingLetterContext(null);
+    setAtsJob(null);
+    setAtsDescriptionOrigin("original");
+    setCvStorageMode("session");
+    setDurableSearchProfileId(null);
+    setDurableSearchProfiles([]);
+    setDurableSearchProfilesError(null);
+    setDurableParentSearchProfileId("");
+    setPersistentProfilesFocusCvId(null);
+    profileStorageChoiceTouchedRef.current = false;
+    setProfileStorageChoice("session");
+    cvStorageAutoSelectedRef.current = false;
+  };
+
+  const purgeSearchProfileConsentSessionData = () => {
+    profileSaveOperationRef.current = null;
+    setProfileSaveBusy(false);
+    clearSessionRecoveryForPurpose("search-profile-storage");
+    beginNewProfileSession();
+    createFreshProfileStores();
+    setManualProfiles([]);
+    resetCvProfileLists();
+    setCvProfileStoreVersion((version) => version + 1);
+    setSelectedSavedSearchId(null);
+    setActiveAtsEntryId(null);
+    setProfilesDocId(null);
+    setEditingSearchName(null);
+    setProfile({ ...INITIAL_MANUAL_PROFILE });
+    setDurableSearchProfileId(null);
+    setDurableSearchProfiles([]);
+    setDurableSearchProfilesError(null);
+    setDurableParentSearchProfileId("");
+    setPersistentProfilesFocusCvId(null);
+    setCvState((prev) => ({
+      ...prev,
+      cvProfile: null,
+      selectedSkills: [],
+      ...(prev.step === "goal-selection" || prev.step === "skill-selection"
+        ? { step: prev.suggestedProfile ? "profile-ready" : "document-selected" }
+        : {}),
+    }));
+  };
+
+  consentWithdrawnHandlersRef.current = {
+    cv: purgeCvStorageConsentSessionData,
+    search: purgeSearchProfileConsentSessionData,
+  };
+
+  // Server-confirmed withdrawal from another tab / reload: purge the matching
+  // tab slice once per transition (never a blanket deletion for other purposes).
+  const previousConsentStatusRef = useRef<{
+    identity: string | null | undefined;
+    cv: string | null;
+    search: string | null;
+  } | null>(null);
+  useEffect(() => {
+    const cvStatus = persistentCvStorage.consent?.consent?.status ?? null;
+    const searchStatus = persistentSearchProfiles.consent?.consent?.status ?? null;
+    const previous = previousConsentStatusRef.current;
+    previousConsentStatusRef.current = {
+      identity: authProfileKey,
+      cv: cvStatus,
+      search: searchStatus,
+    };
+    const sameIdentity = previous?.identity === authProfileKey;
+    if (cvStatus === "WITHDRAWN" && (!sameIdentity || previous?.cv !== "WITHDRAWN")) {
+      purgeCvStorageConsentSessionData();
+    }
+    if (searchStatus === "WITHDRAWN" && (!sameIdentity || previous?.search !== "WITHDRAWN")) {
+      purgeSearchProfileConsentSessionData();
+    }
+  }, [
+    authProfileKey,
+    persistentCvStorage.consent?.consent?.status,
+    persistentSearchProfiles.consent?.consent?.status,
+  ]);
 
   const refreshCvProfiles = (): CvBuilderProfileV1[] => {
     const profiles = cvProfileRepositoryRef.current?.list() ?? [];
@@ -2054,6 +2435,18 @@ const isSearch = window.location.pathname === "/search";
   };
 
   const createProfileFromPdf = async (doc: CvDocument) => {
+    // JM-MOBILE-SESSION-CONTINUITY-01: recovered metadata has no PDF File;
+    // reprocessing requires selecting the PDF again (never fabricates text).
+    if (doc.recovered) {
+      setCvState((prev) => ({
+        ...prev,
+        step: "error",
+        isProcessing: false,
+        error: t("cv.recoveredNeedUpload"),
+        errorBackStep: "document-selected",
+      }));
+      return;
+    }
     // S14: a synchronous in-flight lock prevents a second /api/profile AI
     // call from a double tap, synthetic click or resumed-page trigger while
     // the first processing operation is still running.

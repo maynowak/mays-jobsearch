@@ -15,6 +15,15 @@ import {
 } from "./career/contextSession";
 import { createCareerContext } from "./career/knowledge";
 import { isValidTabUserRaw, markLoginIntent, tabSessionStore } from "./tabSession";
+import {
+  SESSION_RECOVERY_KEY_PREFIX,
+  SESSION_RECOVERY_TTL_MS,
+  clearOtherSessionRecoveries,
+  readSessionRecovery,
+  saveSessionRecovery,
+  sessionRecoveryKey,
+  type SessionRecoveryDataV1,
+} from "./sessionRecovery";
 
 const AUTHORITY = "https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O";
 const CLIENT_ID = "5hb3f6dj5ialg77jf4blur9g6g";
@@ -135,5 +144,59 @@ describe("AUTH_IDENTITY_ISOLATION_CONTRACT", () => {
     clearCareerContextSession();
     expect(sessionStorage.getItem("unrelated")).toBe("keep");
     expect(localStorage.getItem("mj-lang")).toBe("de");
+  });
+
+  it("binds recovery keys to one identity and clears recovery on logout, remote logout and signOut", async () => {
+    const NOW = 4_000_000;
+    const profileKeyA = JSON.stringify(["https://issuer.example.invalid", "user-a"]);
+    const profileKeyB = JSON.stringify(["https://issuer.example.invalid", "user-b"]);
+    const data: SessionRecoveryDataV1 = {
+      documents: [
+        { id: "cv-1", name: "cv.pdf", size: 100, selected: true, hash: "hash-1", processedAt: 3 },
+      ],
+      selectedDocumentIds: ["cv-1"],
+      consentGiven: true,
+      anonymizationMode: "anonymized",
+      processingGoal: "ats",
+      selectedSkills: ["React"],
+      suggestedProfile: null,
+      cvProfile: {
+        skills: "React",
+        targetRoles: ["Frontend"],
+        city: "Berlin",
+        radiusKm: null,
+        workModes: [],
+        employmentTypes: ["full_time"],
+      },
+      selectedProfile: null,
+      selectedSavedSearchId: null,
+      activeAtsEntryId: null,
+      cvBuckets: {},
+      manualProfiles: [],
+    };
+
+    saveSessionRecovery(null, data, NOW);
+    saveSessionRecovery(profileKeyA, data, NOW);
+    // Foreign identity (B) never reads A's or the guest's record.
+    expect(readSessionRecovery(profileKeyB, NOW + 1)).toBeNull();
+    expect(readSessionRecovery(profileKeyA, NOW + 1)?.data.documents).toHaveLength(1);
+    clearOtherSessionRecoveries(profileKeyA);
+    expect(sessionStorage.getItem(sessionRecoveryKey(null) ?? "")).toBeNull();
+    expect(sessionStorage.getItem(sessionRecoveryKey(profileKeyA) ?? "")).not.toBeNull();
+
+    await tabSessionStore.set(USER_KEY, rawUser);
+    saveSessionRecovery(profileKeyA, data, NOW);
+    await tabSessionStore.remove(USER_KEY);
+    expect(Object.keys(sessionStorage).filter((key) => key.startsWith(SESSION_RECOVERY_KEY_PREFIX))).toEqual([]);
+
+    saveSessionRecovery(profileKeyA, data, NOW);
+    tabSessionStore.applyRemoteLogout();
+    expect(readSessionRecovery(profileKeyA, NOW + 1)).toBeNull();
+    expect(readSessionRecovery(null, NOW + 1)).toBeNull();
+
+    saveSessionRecovery(profileKeyA, data, NOW);
+    await signOut({ signoutRedirect: vi.fn(async () => undefined) });
+    expect(Object.keys(sessionStorage).filter((key) => key.startsWith(SESSION_RECOVERY_KEY_PREFIX))).toEqual([]);
+    expect(SESSION_RECOVERY_TTL_MS).toBe(12 * 60 * 60 * 1000);
   });
 });

@@ -60,8 +60,125 @@ interface CvListsBucket extends CvProfileLists {
 
 const buckets = new Map<string, CvListsBucket>();
 
+const changeListeners = new Set<() => void>();
+
+/**
+ * Lets the app persist/recover the session-only profile buckets when they
+ * change. Listeners receive no payload; they only trigger a state revision.
+ */
+export function subscribeCvProfileStore(listener: () => void): () => void {
+  changeListeners.add(listener);
+  return () => {
+    changeListeners.delete(listener);
+  };
+}
+
+function notifyChange(): void {
+  for (const listener of changeListeners) listener();
+}
+
 function emptyLists(): CvProfileLists {
   return { searchProfiles: [], atsProfiles: [] };
+}
+
+function cloneSearchEntry(entry: CvSearchProfileEntry): CvSearchProfileEntry {
+  return {
+    id: entry.id,
+    name: entry.name,
+    savedAt: entry.savedAt,
+    profile: {
+      ...entry.profile,
+      targetRoles: [...(entry.profile.targetRoles ?? [])],
+      workModes: [...(entry.profile.workModes ?? [])],
+      employmentTypes: [...(entry.profile.employmentTypes ?? [])],
+    },
+    ...(entry.description === undefined ? {} : { description: entry.description }),
+    ...(entry.origin === undefined ? {} : { origin: entry.origin }),
+  };
+}
+
+function cloneAtsEntry(entry: CvAtsProfileEntry): CvAtsProfileEntry {
+  return {
+    id: entry.id,
+    name: entry.name,
+    savedAt: entry.savedAt,
+    targetRoles: [...(entry.targetRoles ?? [])],
+    skills: [...(entry.skills ?? [])],
+    ...(entry.searchProfileId !== undefined ? { searchProfileId: entry.searchProfileId } : {}),
+    ...(entry.criteria === undefined
+      ? {}
+      : {
+          criteria: {
+            ...entry.criteria,
+            ...(entry.criteria.requiredSkills === undefined
+              ? {}
+              : { requiredSkills: [...entry.criteria.requiredSkills] }),
+            ...(entry.criteria.preferredSkills === undefined
+              ? {}
+              : { preferredSkills: [...entry.criteria.preferredSkills] }),
+            ...(entry.criteria.excludedTerms === undefined
+              ? {}
+              : { excludedTerms: [...entry.criteria.excludedTerms] }),
+          },
+        }),
+    ...(entry.origin === undefined ? {} : { origin: entry.origin }),
+  };
+}
+
+export interface CvProfileBucketSnapshot extends CvProfileLists {
+  expiresAt: number;
+}
+
+/**
+ * Recovery read: returns deep copies of the non-expired session profile
+ * buckets. Persistent (RIS-hydrated) entries are never written into the
+ * session buckets and are excluded defensively.
+ */
+export function snapshotCvProfileBuckets(
+  now: number = Date.now()
+): Record<string, CvProfileBucketSnapshot> {
+  const result: Record<string, CvProfileBucketSnapshot> = {};
+  for (const [hash, bucket] of [...buckets.entries()]) {
+    if (now > bucket.expiresAt) {
+      buckets.delete(hash);
+      continue;
+    }
+    result[hash] = {
+      expiresAt: bucket.expiresAt,
+      searchProfiles: bucket.searchProfiles
+        .filter((entry) => entry.origin !== "persistent")
+        .map(cloneSearchEntry),
+      atsProfiles: bucket.atsProfiles
+        .filter((entry) => entry.origin !== "persistent")
+        .map(cloneAtsEntry),
+    };
+  }
+  return result;
+}
+
+/**
+ * Recovery hydrate: restores one session bucket with its absolute expiry.
+ * Existing live buckets are never overwritten by a recovered copy.
+ */
+export function restoreCvProfileBucket(
+  hash: string | null | undefined,
+  lists: CvProfileLists,
+  expiresAt: number,
+  now: number = Date.now()
+): boolean {
+  if (!hash || !Number.isFinite(expiresAt) || expiresAt <= now) return false;
+  if (getBucket(hash, now)) return false;
+  buckets.set(hash, {
+    expiresAt,
+    searchProfiles: (lists.searchProfiles ?? [])
+      .filter((entry) => entry.origin !== "persistent")
+      .map(cloneSearchEntry),
+    atsProfiles: (lists.atsProfiles ?? [])
+      .filter((entry) => entry.origin !== "persistent")
+      .map(cloneAtsEntry),
+  });
+  notifyChange();
+  return true;
 }
 
 function generateEntryId(): string {
@@ -130,6 +247,7 @@ export function saveCvSearchProfile(
     ...bucket.searchProfiles.filter((e) => e.id !== entry.id),
   ].slice(0, MAX_ENTRIES_PER_LIST);
   buckets.set(hash, bucket);
+  notifyChange();
   return entry;
 }
 
@@ -176,6 +294,7 @@ export function saveCvAtsProfile(
     ...bucket.atsProfiles.filter((e) => e.id !== entry.id),
   ].slice(0, MAX_ENTRIES_PER_LIST);
   buckets.set(hash, bucket);
+  notifyChange();
   return entry;
 }
 
@@ -194,6 +313,7 @@ export function updateCvSearchProfile(
   const updated = { ...existing, name: name.trim() || existing.name, savedAt: Date.now(), profile, ...(description === undefined ? {} : { description }) };
   bucket.searchProfiles = [updated, ...bucket.searchProfiles.filter((entry) => entry.id !== id)];
   buckets.set(hash, bucket);
+  notifyChange();
   return updated;
 }
 
@@ -206,6 +326,7 @@ export function deleteCvSearchProfile(hash: string | null | undefined, id: strin
     entry.searchProfileId === id ? { ...entry, searchProfileId: null } : entry
   );
   buckets.set(hash, bucket);
+  notifyChange();
   return true;
 }
 
@@ -238,6 +359,7 @@ export function updateCvAtsProfile(
   };
   bucket.atsProfiles = [updated, ...bucket.atsProfiles.filter((entry) => entry.id !== id)];
   buckets.set(hash, bucket);
+  notifyChange();
   return updated;
 }
 
@@ -247,19 +369,23 @@ export function deleteCvAtsProfile(hash: string | null | undefined, id: string):
   if (!bucket || !bucket.atsProfiles.some((entry) => entry.id === id)) return false;
   bucket.atsProfiles = bucket.atsProfiles.filter((entry) => entry.id !== id);
   buckets.set(hash, bucket);
+  notifyChange();
   return true;
 }
 
 // Leert alle Listen sofort (Tests + kuenftiger "Alles löschen"-Button).
 export function resetCvProfileLists(): void {
   buckets.clear();
+  notifyChange();
 }
 
 // Explicit CV deletion: remove the named search/ATS profiles that belong to
 // exactly this CV hash, without touching other CVs in the same tab.
 export function deleteCvProfileBucket(hash: string | null | undefined): boolean {
   if (!hash) return false;
-  return buckets.delete(hash);
+  const removed = buckets.delete(hash);
+  if (removed) notifyChange();
+  return removed;
 }
 
 // Einmalige Bereinigung von Altlasten aus CV-PROFILE-LISTS-01 (v1 speicherte
@@ -306,6 +432,7 @@ export function assignCvAtsProfileToSearchProfile(
 
   entry.searchProfileId = searchProfileId;
   buckets.set(hash, bucket);
+  notifyChange();
   return true;
 }
 
@@ -343,6 +470,7 @@ export function updateCvAtsProfileSkills(
   };
   bucket.atsProfiles[entryIndex] = newEntry;
   buckets.set(hash, bucket);
+  notifyChange();
   return true;
 }
 
