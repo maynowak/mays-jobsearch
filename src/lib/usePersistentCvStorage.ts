@@ -17,6 +17,7 @@ import {
 } from "./cvStorageApi";
 import { useCrossTabRefresh } from "./useCrossTabRefresh";
 import { broadcastConsentChanged, broadcastDataChanged } from "./tabSession";
+import { clearSessionRecoveryForPurpose } from "./sessionRecovery";
 
 export interface PersistentCvStorageState {
   enabled: boolean;
@@ -90,10 +91,21 @@ function messageOf(error: unknown): string {
  * Session-only uploads are never touched; this hook only manages the separate
  * persistent list.
  */
+export interface PersistentCvStorageOptions {
+  /**
+   * Decision 3: called after a confirmed server-side CV storage withdrawal so
+   * the app can purge the affected current-tab recovery data and caches.
+   */
+  onConsentWithdrawn?: () => void;
+}
+
 export function usePersistentCvStorage(
   token: string,
-  enabled: boolean
+  enabled: boolean,
+  options?: PersistentCvStorageOptions
 ): PersistentCvStorageState {
+  const onConsentWithdrawnRef = useRef(options?.onConsentWithdrawn);
+  onConsentWithdrawnRef.current = options?.onConsentWithdrawn;
   const [documents, setDocuments] = useState<PersistentCv[]>([]);
   const [consent, setConsent] = useState<CvConsentState | null>(null);
   const [loading, setLoading] = useState(false);
@@ -265,6 +277,8 @@ export function usePersistentCvStorage(
     setError(null);
     try {
       await withdrawCvConsentApi(token);
+      clearSessionRecoveryForPurpose("cv-storage");
+      onConsentWithdrawnRef.current?.();
       await refresh();
       broadcastConsentChanged();
       broadcastDataChanged("cv-consent");

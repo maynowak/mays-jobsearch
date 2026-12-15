@@ -5,9 +5,18 @@ import {
   deleteCvProfileBucket,
   readCvProfileLists,
   resetCvProfileLists,
+  restoreCvProfileBucket,
   saveCvAtsProfile,
   saveCvSearchProfile,
+  snapshotCvProfileBuckets,
 } from "./cvProfileStore";
+import {
+  SESSION_RECOVERY_TTL_MS,
+  readSessionRecovery,
+  saveSessionRecovery,
+  removeCvFromSessionRecovery,
+  type SessionRecoveryDataV1,
+} from "./sessionRecovery";
 
 const profile: Profile = {
   skills: "React, TypeScript",
@@ -81,5 +90,85 @@ describe("CV_PROFILE_LIFECYCLE_CONTRACT", () => {
     resetCvProfileLists();
     expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
     expect(readCvProfileLists("hash-2").searchProfiles).toEqual([]);
+  });
+
+  it("restores the approved derived profile buckets across a fresh heap with the absolute expiry preserved", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(2_000_000);
+    saveCvSearchProfile("hash-1", "Eins", profile, "desc");
+    saveCvAtsProfile("hash-1", "ATS Eins", ["React"], ["Frontend"], null);
+    const snapshot = snapshotCvProfileBuckets(2_000_000);
+    expect(snapshot["hash-1"].searchProfiles).toHaveLength(1);
+    expect(snapshot["hash-1"].atsProfiles).toHaveLength(1);
+
+    // Fresh heap after reload: memory Map is empty, recovery rehydrates it.
+    resetCvProfileLists();
+    expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
+    expect(
+      restoreCvProfileBucket(
+        "hash-1",
+        snapshot["hash-1"],
+        snapshot["hash-1"].expiresAt,
+        2_000_000 + 1000
+      )
+    ).toBe(true);
+    const restored = readCvProfileLists("hash-1", 2_000_000 + 1000);
+    expect(restored.searchProfiles[0].name).toBe("Eins");
+    expect(restored.searchProfiles[0].description).toBe("desc");
+    expect(restored.atsProfiles[0].skills).toEqual(["React"]);
+
+    // A bucket already past its absolute expiry is never restored.
+    resetCvProfileLists();
+    expect(
+      restoreCvProfileBucket(
+        "hash-1",
+        snapshot["hash-1"],
+        snapshot["hash-1"].expiresAt,
+        2_000_000 + CV_LISTS_TTL_MS + 1
+      )
+    ).toBe(false);
+    expect(readCvProfileLists("hash-1", 2_000_000 + CV_LISTS_TTL_MS + 1).searchProfiles).toEqual([]);
+  });
+
+  it("single-CV deletion also prunes only that CV's recovered session recovery slice", () => {
+    const now = Date.now();
+    const data: SessionRecoveryDataV1 = {
+      documents: [
+        { id: "cv-1", name: "one.pdf", size: 10, selected: true, hash: "hash-1", processedAt: 1 },
+        { id: "cv-2", name: "two.pdf", size: 20, selected: false, hash: "hash-2", processedAt: 2 },
+      ],
+      selectedDocumentIds: ["cv-1"],
+      consentGiven: true,
+      anonymizationMode: "anonymized",
+      processingGoal: "ats",
+      selectedSkills: [],
+      suggestedProfile: null,
+      cvProfile: null,
+      selectedProfile: null,
+      selectedSavedSearchId: "sp-1",
+      activeAtsEntryId: null,
+      cvBuckets: {
+        "hash-1": {
+          expiresAt: now + SESSION_RECOVERY_TTL_MS,
+          searchProfiles: [{ id: "sp-1", name: "One", savedAt: now, profile }],
+          atsProfiles: [],
+        },
+        "hash-2": {
+          expiresAt: now + SESSION_RECOVERY_TTL_MS,
+          searchProfiles: [{ id: "sp-2", name: "Two", savedAt: now, profile }],
+          atsProfiles: [],
+        },
+      },
+      manualProfiles: [],
+    };
+    saveSessionRecovery(null, data, now);
+    removeCvFromSessionRecovery(null, { documentId: "cv-1", hash: "hash-1" });
+    const record = readSessionRecovery(null, now + 1);
+    expect(record?.data.documents.map((doc) => doc.id)).toEqual(["cv-2"]);
+    expect(Object.keys(record?.data.cvBuckets ?? {})).toEqual(["hash-2"]);
+    expect(record?.data.selectedSavedSearchId).toBeNull();
+    expect(record?.createdAt).toBe(now);
+    expect(record?.expiresAt).toBe(now + SESSION_RECOVERY_TTL_MS);
+    expect(deleteCvProfileBucket("hash-2")).toBe(false);
   });
 });

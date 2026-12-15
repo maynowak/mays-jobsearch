@@ -2,6 +2,12 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CvStorageApiError } from "./cvStorageApi";
 import { cvStorageErrorMessage, usePersistentCvStorage } from "./usePersistentCvStorage";
+import {
+  SESSION_RECOVERY_TTL_MS,
+  readSessionRecovery,
+  saveSessionRecovery,
+  type SessionRecoveryDataV1,
+} from "./sessionRecovery";
 
 function jsonResponse(status: number, body: unknown): Response {
   return { ok: status < 400, status, json: async () => body } as unknown as Response;
@@ -225,6 +231,136 @@ describe("usePersistentCvStorage", () => {
       expect.stringContaining("method=DELETE"),
       expect.anything()
     );
+  });
+
+  it("removes the affected recovery slice on CV storage consent withdrawal and keeps manual profiles", async () => {
+    sessionStorage.clear();
+    const now = 5_000_000;
+    const data: SessionRecoveryDataV1 = {
+      documents: [
+        { id: "cv-1", name: "cv.pdf", size: 100, selected: true, hash: "hash-1", processedAt: 1 },
+      ],
+      selectedDocumentIds: ["cv-1"],
+      consentGiven: true,
+      anonymizationMode: "anonymized",
+      processingGoal: "ats",
+      selectedSkills: ["React"],
+      suggestedProfile: null,
+      cvProfile: null,
+      selectedProfile: null,
+      selectedSavedSearchId: "sp-1",
+      activeAtsEntryId: null,
+      cvBuckets: {
+        "hash-1": {
+          expiresAt: now + SESSION_RECOVERY_TTL_MS,
+          searchProfiles: [
+            {
+              id: "sp-1",
+              name: "Frontend",
+              savedAt: now,
+              profile: {
+                skills: "React",
+                targetRoles: ["Frontend"],
+                city: "Berlin",
+                radiusKm: null,
+                workModes: [],
+                employmentTypes: ["full_time"],
+              },
+            },
+          ],
+          atsProfiles: [],
+        },
+      },
+      manualProfiles: [
+        {
+          id: "manual-1",
+          schemaVersion: 1,
+          name: "Manual",
+          origin: "manual",
+          searchConfig: {
+            skills: "React",
+            targetRoles: ["Frontend"],
+            city: "Berlin",
+            radiusKm: null,
+            workModes: [],
+            employmentTypes: ["full_time"],
+          },
+          matchingPreferences: { requiredSkills: [], preferredSkills: [], excludedTerms: [] },
+          createdAt: "2026-12-15T10:00:00.000Z",
+          updatedAt: "2026-12-15T10:00:00.000Z",
+        },
+      ],
+    };
+    expect(saveSessionRecovery(null, data, now)).toBe(true);
+    const onConsentWithdrawn = vi.fn();
+    const { result } = renderHook(() =>
+      usePersistentCvStorage("token", true, { onConsentWithdrawn })
+    );
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    let withdrawn = false;
+    await act(async () => {
+      withdrawn = await result.current.withdrawConsent();
+    });
+    expect(withdrawn).toBe(true);
+    expect(onConsentWithdrawn).toHaveBeenCalledTimes(1);
+    const record = readSessionRecovery(null, now + 1);
+    expect(record?.createdAt).toBe(now);
+    expect(record?.expiresAt).toBe(now + SESSION_RECOVERY_TTL_MS);
+    expect(record?.data.documents).toEqual([]);
+    expect(record?.data.cvBuckets).toEqual({});
+    expect(record?.data.suggestedProfile).toBeNull();
+    expect(record?.data.manualProfiles).toHaveLength(1);
+    expect(record?.data.manualProfiles[0].id).toBe("manual-1");
+    sessionStorage.clear();
+  });
+
+  it("does not purge recovery when the consent withdrawal request fails", async () => {
+    sessionStorage.clear();
+    const now = 5_000_000;
+    saveSessionRecovery(
+      null,
+      {
+        documents: [{ id: "cv-1", name: "cv.pdf", size: 100, selected: true, hash: "hash-1" }],
+        selectedDocumentIds: ["cv-1"],
+        consentGiven: true,
+        anonymizationMode: "anonymized",
+        processingGoal: "ats",
+        selectedSkills: [],
+        suggestedProfile: null,
+        cvProfile: null,
+        selectedProfile: null,
+        selectedSavedSearchId: null,
+        activeAtsEntryId: null,
+        cvBuckets: {},
+        manualProfiles: [],
+      },
+      now
+    );
+    fetchMock.mockImplementation(async (input: RequestInfo | URL, init: RequestInit = {}) => {
+      const url = String(input);
+      const method = String(init.method ?? "GET").toUpperCase();
+      if (url.includes("/api/ris/cv-consents")) {
+        if (url.includes("action=withdraw")) return jsonResponse(500, { error: "failed" });
+        return jsonResponse(200, consentState());
+      }
+      if (url.includes("/api/ris/cvs?") && method === "GET") {
+        return jsonResponse(200, { items: [], nextCursor: null });
+      }
+      throw new Error(`unexpected fetch ${method} ${url}`);
+    });
+    const onConsentWithdrawn = vi.fn();
+    const { result } = renderHook(() =>
+      usePersistentCvStorage("token", true, { onConsentWithdrawn })
+    );
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    let withdrawn = true;
+    await act(async () => {
+      withdrawn = await result.current.withdrawConsent();
+    });
+    expect(withdrawn).toBe(false);
+    expect(onConsentWithdrawn).not.toHaveBeenCalled();
+    expect(readSessionRecovery(null, now + 1)?.data.documents).toHaveLength(1);
+    sessionStorage.clear();
   });
 
   it("formuliert den CV-404-Fehler verständlich", () => {

@@ -1,6 +1,7 @@
 import type { StateStore } from "oidc-client-ts";
 import { oidcConfig } from "./oidcConfig";
 import { clearCareerContextSession } from "./career/contextSession";
+import { clearSessionRecovery } from "./sessionRecovery";
 
 /**
  * JM-MULTITAB-SESSION-INTEGRITY-01
@@ -207,7 +208,10 @@ class TabSessionStore implements StateStore {
     const previous = safeSessionGet(key) ?? (legacy ? safeSessionGet(legacy) : null);
     safeSessionRemove(key);
     if (legacy) safeSessionRemove(legacy);
-    if (isUserKey(key)) clearCareerContextSession();
+    if (isUserKey(key)) {
+      clearCareerContextSession();
+      clearSessionRecovery();
+    }
     if (isUserKey(key) && this.remoteApplyDepth === 0) {
       this.post({ kind: "remove", key, source: tabId });
     }
@@ -226,6 +230,7 @@ class TabSessionStore implements StateStore {
   applyRemoteLogout(): void {
     markEnded();
     clearCareerContextSession();
+    clearSessionRecovery();
     this.beginRemoteApply();
     try {
       for (const key of Object.keys(sessionStorage)) {
@@ -267,6 +272,7 @@ class TabSessionStore implements StateStore {
       if (!isUserKey(value.key)) return;
       markEnded();
       clearCareerContextSession();
+      clearSessionRecovery();
       safeSessionRemove(value.key);
       this.emit({ type: "logout" });
       return;
@@ -280,6 +286,7 @@ class TabSessionStore implements StateStore {
         }));
       } else if (value.control === "session-ended") {
         clearCareerContextSession();
+        clearSessionRecovery();
         this.emit({ type: "logout" });
       }
       window.dispatchEvent(new CustomEvent(CROSS_TAB_CONTROL_EVENT, {

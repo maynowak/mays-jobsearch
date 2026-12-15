@@ -303,6 +303,10 @@ export interface CvDocument {
   // JM-RIS-CV-DERIVED-PROFILE-STORAGE-01: original durable RIS cvId for a
   // session copy downloaded through the BFF. Session-only; never persisted.
   risCvId?: string;
+  // JM-MOBILE-SESSION-CONTINUITY-01: metadata-only placeholder restored from
+  // tab-local session recovery. The original PDF File is never persisted, so
+  // reprocessing requires selecting the PDF again.
+  recovered?: boolean;
 }
 
 export type AnonymizationMode = "anonymized" | "not-anonymized";

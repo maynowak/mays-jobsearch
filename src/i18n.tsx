@@ -84,6 +84,8 @@ const en: Dict = {
     "We couldn't process your CV right now. You can still enter your profile manually.",
   "cv.readError":
     "The file could not be read on this device. Please save the PDF locally (e.g. in the Files app) and select it again.",
+  "cv.recoveredNeedUpload":
+    "This CV was restored as session metadata after a reload; the PDF itself is never stored. Please select the PDF again to reprocess.",
   "cv.resultHeading": "Your suggested search profile",
   "cv.skills": "Skills",
   "cv.experienceLevel": "Experience level",
@@ -2585,6 +2587,8 @@ const de: Dict = {
     "Dein Lebenslauf konnte gerade nicht ausgewertet werden. Du kannst dein Profil weiterhin manuell eingeben.",
   "cv.readError":
     "Die Datei konnte vom Gerät nicht gelesen werden. Bitte speichere die PDF lokal (z. B. in der Dateien-App) und wähle sie erneut aus.",
+  "cv.recoveredNeedUpload":
+    "Dieser Lebenslauf wurde nach dem Neuladen als Sitzungs-Metadaten wiederhergestellt; die PDF selbst wird nie gespeichert. Bitte wähle die PDF erneut aus, um sie neu zu verarbeiten.",
   "cv.resultHeading": "Dein vorgeschlagenes Suchprofil",
   "cv.skills": "Skills",
   "cv.experienceLevel": "Erfahrungslevel",

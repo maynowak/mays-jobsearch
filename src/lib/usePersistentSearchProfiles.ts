@@ -33,6 +33,7 @@ import {
 import type { ManualSearchProfile, ManualSearchProfileDraft } from "./manualSearchProfiles";
 import { useCrossTabRefresh } from "./useCrossTabRefresh";
 import { broadcastConsentChanged, broadcastDataChanged } from "./tabSession";
+import { clearSessionRecoveryForPurpose } from "./sessionRecovery";
 
 function mapManual(profile: ManualSearchProfileV1): ManualSearchProfile {
   return {
@@ -111,10 +112,21 @@ function searchProfilesErrorKey(error: unknown): string {
   return "consentResult.notConfirmed";
 }
 
+export interface PersistentSearchProfilesOptions {
+  /**
+   * Decision 3: called after a confirmed server-side search-profile storage
+   * withdrawal so the app can purge the affected tab recovery and caches.
+   */
+  onConsentWithdrawn?: () => void;
+}
+
 export function usePersistentSearchProfiles(
   token: string,
-  enabled: boolean
+  enabled: boolean,
+  options?: PersistentSearchProfilesOptions
 ): PersistentSearchProfiles {
+  const onConsentWithdrawnRef = useRef(options?.onConsentWithdrawn);
+  onConsentWithdrawnRef.current = options?.onConsentWithdrawn;
   const baseAvailable = enabled && isRisSearchProfileStorageEnabled() && Boolean(token);
   const [denied, setDenied] = useState(false);
   const available = baseAvailable && !denied;
@@ -199,6 +211,8 @@ export function usePersistentSearchProfiles(
     setError(null);
     try {
       const withdrawn = await withdrawSearchProfileConsent(current);
+      clearSessionRecoveryForPurpose("search-profile-storage");
+      onConsentWithdrawnRef.current?.();
       setManualProfiles([]);
       await refresh();
       broadcastConsentChanged();

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Profile } from "../types";
 import {
   CAREER_CONTEXT_SESSION_KEY,
   careerContextSessionKey,
@@ -11,6 +12,23 @@ import {
 import { createCareerContext } from "./career/knowledge";
 import { clearDemoMode, isDemoMode, setDemoMode } from "./demoMode";
 import { isValidTabUserRaw, markLoginIntent, isTabSessionEnded, tabSessionStore } from "./tabSession";
+import { UNVERIFIED_AUTH_KEY } from "./authIdentity";
+import {
+  SESSION_RECOVERY_KEY_PREFIX,
+  SESSION_RECOVERY_TTL_MS,
+  clearOtherSessionRecoveries,
+  clearSessionRecovery,
+  clearSessionRecoveryForProfile,
+  clearSessionRecoveryForPurpose,
+  isSessionRecoveryCopyContext,
+  purgeExpiredSessionRecoveries,
+  readSessionRecovery,
+  removeCvFromSessionRecovery,
+  saveSessionRecovery,
+  sessionRecoveryKey,
+  sessionRecoveryIdentityKey,
+  type SessionRecoveryDataV1,
+} from "./sessionRecovery";
 
 const AUTHORITY = "https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O";
 const CLIENT_ID = "5hb3f6dj5ialg77jf4blur9g6g";
@@ -46,6 +64,87 @@ function dispatchMobileLifecycle() {
   document.dispatchEvent(new Event("visibilitychange"));
 }
 
+const RECOVERY_NOW = Date.now();
+const recoveryProfile: Profile = {
+  skills: "React, TypeScript",
+  targetRoles: ["Frontend"],
+  city: "Berlin",
+  radiusKm: 25,
+  workModes: ["remote"],
+  employmentTypes: ["full_time"],
+};
+
+function recoveryData(overrides: Partial<SessionRecoveryDataV1> = {}): SessionRecoveryDataV1 {
+  return {
+    documents: [
+      {
+        id: "cv-1",
+        name: "cv.pdf",
+        size: 1234,
+        selected: true,
+        hash: "hash-1",
+        processedAt: RECOVERY_NOW - 1000,
+      },
+    ],
+    selectedDocumentIds: ["cv-1"],
+    consentGiven: true,
+    anonymizationMode: "anonymized",
+    processingGoal: "ats",
+    selectedSkills: ["React"],
+    suggestedProfile: {
+      skills: ["React", "TypeScript"],
+      experienceLevel: "Senior",
+      targetRoles: ["Frontend"],
+      location: "Berlin",
+    },
+    cvProfile: recoveryProfile,
+    selectedProfile: recoveryProfile,
+    selectedSavedSearchId: "sp-1",
+    activeAtsEntryId: "ats-1",
+    cvBuckets: {
+      "hash-1": {
+        expiresAt: RECOVERY_NOW + SESSION_RECOVERY_TTL_MS,
+        searchProfiles: [
+          {
+            id: "sp-1",
+            name: "Frontend Berlin",
+            savedAt: RECOVERY_NOW - 500,
+            profile: recoveryProfile,
+          },
+        ],
+        atsProfiles: [
+          {
+            id: "ats-1",
+            name: "Frontend ATS",
+            savedAt: RECOVERY_NOW - 400,
+            targetRoles: ["Frontend"],
+            skills: ["React"],
+            searchProfileId: "sp-1",
+          },
+        ],
+      },
+    },
+    manualProfiles: [
+      {
+        id: "manual-1",
+        schemaVersion: 1,
+        name: "Manual Berlin",
+        origin: "manual",
+        searchConfig: recoveryProfile,
+        matchingPreferences: {
+          requiredSkills: ["React"],
+          preferredSkills: [],
+          excludedTerms: [],
+        },
+        createdAt: "2026-12-15T10:00:00.000Z",
+        updatedAt: "2026-12-15T10:00:00.000Z",
+      },
+    ],
+    watchlist: ["job-1"],
+    ...overrides,
+  };
+}
+
 beforeEach(() => {
   sessionStorage.clear();
   localStorage.clear();
@@ -55,6 +154,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  Object.defineProperty(window, "opener", { configurable: true, value: null });
   sessionStorage.clear();
   localStorage.clear();
 });
@@ -146,5 +248,289 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
     clearOtherCareerContextSessions("identity-a");
     expect(sessionStorage.getItem(careerContextSessionKey("identity-a"))).not.toBeNull();
     expect(sessionStorage.getItem(careerContextSessionKey("identity-b"))).toBeNull();
+  });
+
+  it("round-trips only approved recovery fields in tab-local sessionStorage and never localStorage", () => {
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    expect(localStorage.length).toBe(0);
+    expect(sessionStorage.length).toBe(1);
+    expect(sessionStorage.key(0)).toBe("mays.session-recovery.v1:guest");
+
+    const record = readSessionRecovery(null, RECOVERY_NOW + 1000);
+    expect(record?.data.documents).toHaveLength(1);
+    expect(record?.data.documents[0]).toMatchObject({ id: "cv-1", hash: "hash-1" });
+    expect(record?.data.suggestedProfile?.skills).toEqual(["React", "TypeScript"]);
+    expect(record?.data.cvBuckets["hash-1"].searchProfiles[0].name).toBe("Frontend Berlin");
+    expect(record?.data.cvBuckets["hash-1"].atsProfiles[0].id).toBe("ats-1");
+    expect(record?.data.manualProfiles[0].id).toBe("manual-1");
+    expect(record?.data.watchlist).toEqual(["job-1"]);
+
+    const raw = sessionStorage.getItem(sessionRecoveryKey(null) ?? "") ?? "";
+    const parsed = JSON.parse(raw) as { data: Record<string, unknown> };
+    expect(Object.keys(parsed.data).sort()).toEqual([
+      "activeAtsEntryId",
+      "anonymizationMode",
+      "consentGiven",
+      "cvBuckets",
+      "cvProfile",
+      "documents",
+      "manualProfiles",
+      "processingGoal",
+      "selectedDocumentIds",
+      "selectedProfile",
+      "selectedSavedSearchId",
+      "selectedSkills",
+      "suggestedProfile",
+      "watchlist",
+    ]);
+    expect(raw).not.toContain("letterText");
+    expect(raw).not.toContain("CV full text secret");
+    expect(raw).not.toContain("PDFBYTES");
+    expect(raw).not.toContain("access_token");
+  });
+
+  it("rejects excluded or unknown fields and discards corrupt payloads without partial restore", () => {
+    const excludedTop = {
+      ...recoveryData(),
+      letterText: "CV full text secret",
+      file: "PDFBYTES",
+      token: "secret-token",
+    } as unknown as SessionRecoveryDataV1;
+    expect(saveSessionRecovery(null, excludedTop, RECOVERY_NOW)).toBe(false);
+    expect(sessionStorage.length).toBe(0);
+
+    const excludedNested = recoveryData({
+      documents: [
+        {
+          ...recoveryData().documents[0],
+          file: "PDFBYTES",
+        } as unknown as SessionRecoveryDataV1["documents"][number],
+      ],
+    });
+    expect(saveSessionRecovery(null, excludedNested, RECOVERY_NOW)).toBe(false);
+    expect(sessionStorage.length).toBe(0);
+
+    const key = sessionRecoveryKey(null) ?? "";
+    const validRecord = {
+      schemaVersion: 1,
+      createdAt: RECOVERY_NOW,
+      expiresAt: RECOVERY_NOW + SESSION_RECOVERY_TTL_MS,
+      identityKey: "guest",
+      data: recoveryData(),
+    };
+    const invalidVariants = [
+      "not-json",
+      JSON.stringify({ ...validRecord, schemaVersion: 2 }),
+      JSON.stringify({ ...validRecord, identityKey: "other" }),
+      JSON.stringify({ ...validRecord, expiresAt: RECOVERY_NOW + SESSION_RECOVERY_TTL_MS + 1 }),
+      JSON.stringify({ ...validRecord, createdAt: RECOVERY_NOW + 1000 }),
+      JSON.stringify({
+        ...validRecord,
+        data: { ...validRecord.data, letterText: "CV full text secret" },
+      }),
+      JSON.stringify({
+        ...validRecord,
+        data: { ...validRecord.data, documents: [null] },
+      }),
+    ];
+    for (const raw of invalidVariants) {
+      sessionStorage.setItem(key, raw);
+      expect(readSessionRecovery(null, RECOVERY_NOW + 1000)).toBeNull();
+      expect(sessionStorage.getItem(key)).toBeNull();
+    }
+  });
+
+  it("enforces an absolute 12h TTL without sliding extension and discards expired payloads", () => {
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    const first = readSessionRecovery(null, RECOVERY_NOW + 1);
+    expect(first?.createdAt).toBe(RECOVERY_NOW);
+    expect(first?.expiresAt).toBe(RECOVERY_NOW + SESSION_RECOVERY_TTL_MS);
+
+    // Later updates must keep the original absolute window.
+    const later = RECOVERY_NOW + 11 * 60 * 60 * 1000;
+    expect(
+      saveSessionRecovery(
+        null,
+        recoveryData({ selectedSkills: ["React", "TypeScript"] }),
+        later
+      )
+    ).toBe(true);
+    const updated = readSessionRecovery(null, later + 1);
+    expect(updated?.createdAt).toBe(RECOVERY_NOW);
+    expect(updated?.expiresAt).toBe(RECOVERY_NOW + SESSION_RECOVERY_TTL_MS);
+
+    // Reload read at 11h59m does not reset/expire early; at 12h it is removed.
+    expect(readSessionRecovery(null, RECOVERY_NOW + SESSION_RECOVERY_TTL_MS - 1)).not.toBeNull();
+    expect(readSessionRecovery(null, RECOVERY_NOW + SESSION_RECOVERY_TTL_MS)).toBeNull();
+    expect(sessionStorage.getItem(sessionRecoveryKey(null) ?? "")).toBeNull();
+
+    // New activity after expiry starts a fresh absolute 12h window.
+    const freshNow = RECOVERY_NOW + SESSION_RECOVERY_TTL_MS + 60_000;
+    expect(saveSessionRecovery(null, recoveryData(), freshNow)).toBe(true);
+    expect(readSessionRecovery(null, freshNow + 1)?.createdAt).toBe(freshNow);
+  });
+
+  it("separates guest and authenticated identities and never persists unverifiable auth", () => {
+    const authOnly = JSON.stringify(["https://issuer.example.invalid", "user-a"]);
+    const authOnlyB = JSON.stringify(["https://issuer.example.invalid", "user-b"]);
+    expect(sessionRecoveryIdentityKey(null)).toBe("guest");
+    expect(sessionRecoveryIdentityKey(UNVERIFIED_AUTH_KEY)).toBeNull();
+    expect(sessionRecoveryKey(authOnly)).toBe(`${SESSION_RECOVERY_KEY_PREFIX}:${authOnly}`);
+
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    expect(saveSessionRecovery(authOnly, recoveryData({ selectedSkills: ["Account"] }), RECOVERY_NOW)).toBe(true);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)?.data.selectedSkills).toEqual(["React"]);
+    expect(readSessionRecovery(authOnly, RECOVERY_NOW + 1)?.data.selectedSkills).toEqual(["Account"]);
+    expect(readSessionRecovery(authOnlyB, RECOVERY_NOW + 1)).toBeNull();
+
+    clearOtherSessionRecoveries(authOnly);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
+    expect(readSessionRecovery(authOnly, RECOVERY_NOW + 1)).not.toBeNull();
+
+    expect(saveSessionRecovery(UNVERIFIED_AUTH_KEY, recoveryData(), RECOVERY_NOW)).toBe(false);
+    expect(readSessionRecovery(UNVERIFIED_AUTH_KEY, RECOVERY_NOW + 1)).toBeNull();
+    // Fail safe: an unverifiable identity also removes existing recovery keys.
+    expect(sessionStorage.length).toBe(0);
+  });
+
+  it("discards copied payloads in opener/duplicated-tab navigation contexts", () => {
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+
+    Object.defineProperty(window, "opener", { configurable: true, value: {} });
+    expect(isSessionRecoveryCopyContext()).toBe(true);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
+    expect(sessionStorage.getItem(sessionRecoveryKey(null) ?? "")).toBeNull();
+    Object.defineProperty(window, "opener", { configurable: true, value: null });
+
+    const navSpy = vi
+      .spyOn(performance, "getEntriesByType")
+      .mockReturnValue([{ type: "navigate" } as unknown as PerformanceEntry]);
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    expect(isSessionRecoveryCopyContext()).toBe(true);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
+    expect(sessionStorage.getItem(sessionRecoveryKey(null) ?? "")).toBeNull();
+
+    navSpy.mockReturnValue([{ type: "reload" } as unknown as PerformanceEntry]);
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    expect(isSessionRecoveryCopyContext()).toBe(false);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)).not.toBeNull();
+    vi.restoreAllMocks();
+  });
+
+  it("never sends recovery data to BroadcastChannel, localStorage or IndexedDB and treats HTML as plain text", () => {
+    const postMessage = vi.fn();
+    vi.stubGlobal(
+      "BroadcastChannel",
+      class {
+        postMessage = postMessage;
+        addEventListener() {}
+        close() {}
+      }
+    );
+    const xss = recoveryData({
+      documents: [
+        {
+          ...recoveryData().documents[0],
+          name: "cv\u0000<img src=x onerror=alert(1)>.pdf",
+        },
+      ],
+      selectedProfile: {
+        ...recoveryProfile,
+        skills: "<script>alert(1)</script>",
+      },
+    });
+    expect(saveSessionRecovery(null, xss, RECOVERY_NOW)).toBe(true);
+    const record = readSessionRecovery(null, RECOVERY_NOW + 1);
+    expect(record?.data.documents[0].name).toBe("cv<img src=x onerror=alert(1)>.pdf");
+    expect(record?.data.selectedProfile?.skills).toBe("<script>alert(1)</script>");
+    expect(postMessage).not.toHaveBeenCalled();
+    expect(localStorage.length).toBe(0);
+    expect(document.querySelector("script")).toBeNull();
+  });
+
+  it("degrades gracefully when sessionStorage is unavailable or over quota", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("quota exceeded");
+    });
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("private mode");
+    });
+    expect(() => saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).not.toThrow();
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(false);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
+    expect(() => clearSessionRecovery()).not.toThrow();
+  });
+
+  it("purges consent purposes separately and preserves the absolute TTL envelope", () => {
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+
+    expect(clearSessionRecoveryForPurpose("application-storage")).toBe(0);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)?.data.documents).toHaveLength(1);
+
+    expect(clearSessionRecoveryForPurpose("cv-storage")).toBe(1);
+    const afterCv = readSessionRecovery(null, RECOVERY_NOW + 1);
+    expect(afterCv?.createdAt).toBe(RECOVERY_NOW);
+    expect(afterCv?.expiresAt).toBe(RECOVERY_NOW + SESSION_RECOVERY_TTL_MS);
+    expect(afterCv?.data.documents).toEqual([]);
+    expect(afterCv?.data.cvBuckets).toEqual({});
+    expect(afterCv?.data.cvProfile).toBeNull();
+    expect(afterCv?.data.suggestedProfile).toBeNull();
+    expect(afterCv?.data.manualProfiles).toHaveLength(1);
+    expect(afterCv?.data.watchlist).toEqual(["job-1"]);
+
+    clearSessionRecovery();
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    expect(clearSessionRecoveryForPurpose("search-profile-storage")).toBe(1);
+    const afterSearch = readSessionRecovery(null, RECOVERY_NOW + 1);
+    expect(afterSearch?.data.documents).toHaveLength(1);
+    expect(afterSearch?.data.suggestedProfile).not.toBeNull();
+    expect(afterSearch?.data.cvBuckets).toEqual({});
+    expect(afterSearch?.data.manualProfiles).toEqual([]);
+    expect(afterSearch?.data.cvProfile).toBeNull();
+    expect(afterSearch?.data.selectedSavedSearchId).toBeNull();
+    expect(afterSearch?.data.selectedProfile).toBeNull();
+
+    clearSessionRecovery();
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    expect(clearSessionRecoveryForPurpose("ai-processing")).toBe(1);
+    const afterAi = readSessionRecovery(null, RECOVERY_NOW + 1);
+    expect(afterAi?.data.documents).toEqual([]);
+    expect(afterAi?.data.cvBuckets).toEqual({});
+    expect(afterAi?.data.manualProfiles).toHaveLength(1);
+    expect(afterAi?.data.watchlist).toEqual(["job-1"]);
+  });
+
+  it("removes only the deleted CV slice and keeps any earlier deletion authoritative", () => {
+    const twoCv = recoveryData({
+      documents: [
+        { id: "cv-1", name: "one.pdf", size: 100, selected: true, hash: "hash-1", processedAt: 1 },
+        { id: "cv-2", name: "two.pdf", size: 200, selected: false, hash: "hash-2", processedAt: 2 },
+      ],
+      selectedDocumentIds: ["cv-1"],
+      cvBuckets: {
+        "hash-1": recoveryData().cvBuckets["hash-1"],
+        "hash-2": {
+          expiresAt: RECOVERY_NOW + SESSION_RECOVERY_TTL_MS,
+          searchProfiles: [
+            { id: "sp-2", name: "Second", savedAt: RECOVERY_NOW, profile: recoveryProfile },
+          ],
+          atsProfiles: [],
+        },
+      },
+    });
+    saveSessionRecovery(null, twoCv, RECOVERY_NOW);
+    expect(removeCvFromSessionRecovery(null, { documentId: "cv-1", hash: "hash-1" })).toBe(true);
+    const record = readSessionRecovery(null, RECOVERY_NOW + 1);
+    expect(record?.data.documents.map((doc) => doc.id)).toEqual(["cv-2"]);
+    expect(record?.data.selectedDocumentIds).toEqual([]);
+    expect(Object.keys(record?.data.cvBuckets ?? {})).toEqual(["hash-2"]);
+    expect(record?.data.selectedSavedSearchId).toBeNull();
+
+    clearSessionRecoveryForProfile(null);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
+    // A deleted binding cannot be revived by the old pre-deletion payload.
+    expect(saveSessionRecovery(null, twoCv, RECOVERY_NOW + 1)).toBe(true);
+    expect(purgeExpiredSessionRecoveries(RECOVERY_NOW + SESSION_RECOVERY_TTL_MS + 2)).toBe(1);
+    expect(sessionStorage.length).toBe(0);
   });
 });
