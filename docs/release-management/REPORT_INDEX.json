@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1294,
     "orphanedAssets": 870,
-    "bytes": 381419028
+    "bytes": 381420282
   },
   "reconciliation": {
     "auditlog": {
@@ -15522,8 +15522,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md",
-      "bytes": 9169,
-      "contentHash": "d2931a08dd31ff71",
+      "bytes": 10423,
+      "contentHash": "4982256e02490b2d",
       "title": "REL-2026-12-15-2-15-0 — Product Experience & Application Workflow (MINOR)",
       "category": "release",
       "classification": "auto",

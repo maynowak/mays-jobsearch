@@ -87,3 +87,28 @@ Der Ledger-Validator `scripts/release-management/lib/release-ledger.mjs` fordert
 ## 7. Scope-Grenzen
 
 Kein Push, kein PR, kein Main-Merge, kein Tag, kein GitHub Release, kein Deployment, keine API-/Infrastruktur-/Dependency-Änderung. Release-Klassifikation: **MINOR**, Zielversion **2.15.0**.
+
+## Prepared Ledger Record (to add once the release PR exists)
+
+The repository ledger contract (`scripts/release-management/lib/release-ledger.mjs:157`) requires a non-empty `prs` array for every record. No PR exists yet for 2.15.0 and PR numbers must not be invented, so the record is stored here and not in `RELEASES.json` yet. Once the release PR is created (push/PR require separate Owner authorization), append this record with the real PR number/impact and set `sourceCommit` to the integration source commit:
+
+```json
+{
+  "releaseId": "rel-2026-12-15-2-15-0",
+  "version": "2.15.0",
+  "baseVersion": "2.14.4",
+  "impact": "MINOR",
+  "title": "Product Experience & Application Workflow 2.15.0",
+  "date": "2026-12-15",
+  "sourceCommit": "d1752d89b283ea26387b5b00bec82b9eec7028e1",
+  "prs": [],
+  "status": "prepared",
+  "releaseApproval": "pending",
+  "trace": {
+    "report": "docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md",
+    "auditlog": "2026-12-15 · rel-2026-12-15-2-15-0 — RELEASE-KANDIDAT: 2.14.4 → 2.15.0 (MINOR) — Freigabe/Ausführung offen"
+  }
+}
+```
+
+After the PR exists: `prs: [{"pr": <N>, "impact": "MINOR"}]`, then run `release:index --write` twice, `audit:index`, `release:verify` (6/6) and ledger-integrity tests.
