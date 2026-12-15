@@ -76,6 +76,19 @@ const sampleProfile: Profile = {
   employmentTypes: ["full_time"],
 };
 
+function manualProfileFixture(id = "manual-1") {
+  return {
+    id,
+    schemaVersion: 1 as const,
+    name: "Manual",
+    origin: "manual" as const,
+    searchConfig: sampleProfile,
+    matchingPreferences: { requiredSkills: [], preferredSkills: [], excludedTerms: [] },
+    createdAt: "2026-12-15T10:00:00.000Z",
+    updatedAt: "2026-12-15T10:00:00.000Z",
+  };
+}
+
 function recoveryData(overrides: Partial<SessionRecoveryDataV1> = {}): SessionRecoveryDataV1 {
   return {
     documents: [
@@ -643,6 +656,77 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
     expect(screen.queryByText("cv.pdf")).toBeNull();
     expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
   });
+
+  it("F2: NOT_GRANTED cv-storage consent on restore prunes only the CV slice", async () => {
+    vi.stubEnv("VITE_RIS_CV_STORAGE_ENABLED", "true");
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith("/api/ris/cv-consents")) {
+        return jsonResponse(200, cvConsentState("NOT_GRANTED"));
+      }
+      if (url.includes("/api/ris/cvs?")) {
+        return jsonResponse(200, { items: [], nextCursor: null });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    authState.current = {
+      isAuthenticated: true,
+      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+    };
+    const now = Date.now();
+    saveSessionRecovery(
+      USER_A_KEY,
+      recoveryData({ manualProfiles: [manualProfileFixture()] }),
+      now
+    );
+    renderApp();
+    await waitFor(() =>
+      expect(readSessionRecovery(USER_A_KEY)?.data.documents ?? []).toEqual([])
+    );
+    const record = readSessionRecovery(USER_A_KEY);
+    expect(record?.createdAt).toBe(now);
+    expect(record?.expiresAt).toBe(now + SESSION_RECOVERY_TTL_MS);
+    expect(record?.data.cvBuckets).toEqual({});
+    expect(record?.data.cvProfile).toBeNull();
+    expect(record?.data.suggestedProfile).toBeNull();
+    expect(record?.data.manualProfiles).toHaveLength(1);
+    expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
+    expect(screen.queryByText("cv.pdf")).toBeNull();
+    expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
+  });
+
+  it("F2: NOT_GRANTED search-profile-storage consent on restore prunes only the profile slice", async () => {
+    vi.stubEnv("VITE_RIS_SEARCH_PROFILE_STORAGE_ENABLED", "true");
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith("/api/ris/search-profile-consents")) {
+        return jsonResponse(200, searchConsentState("NOT_GRANTED"));
+      }
+      if (url.startsWith("/api/ris/search-profiles?")) {
+        return jsonResponse(200, { items: [], nextCursor: null });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    authState.current = {
+      isAuthenticated: true,
+      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+    };
+    const now = Date.now();
+    saveSessionRecovery(USER_A_KEY, recoveryData(), now);
+    renderApp();
+    await waitFor(() =>
+      expect(readSessionRecovery(USER_A_KEY)?.data.cvBuckets ?? {}).toEqual({})
+    );
+    const record = readSessionRecovery(USER_A_KEY);
+    expect(record?.createdAt).toBe(now);
+    expect(record?.expiresAt).toBe(now + SESSION_RECOVERY_TTL_MS);
+    expect(record?.data.manualProfiles).toEqual([]);
+    expect(record?.data.cvProfile).toBeNull();
+    expect(record?.data.selectedSavedSearchId).toBeNull();
+    expect(record?.data.documents).toHaveLength(1);
+    expect(record?.data.suggestedProfile).not.toBeNull();
+    expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
+  });
 });
 
 describe("CV_PROFILE_LIFECYCLE_CONTRACT", () => {
@@ -854,6 +938,124 @@ describe("CV_PROFILE_LIFECYCLE_CONTRACT", () => {
     unmount();
     sessionStorage.clear();
   });
+
+  it("F1: cross-tab consent-changed event purges an already-WITHDRAWN cv-storage tab immediately", async () => {
+    vi.stubEnv("VITE_RIS_CV_STORAGE_ENABLED", "true");
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith("/api/ris/cv-consents")) {
+        return jsonResponse(200, cvConsentState("WITHDRAWN"));
+      }
+      if (url.includes("/api/ris/cvs?")) {
+        return jsonResponse(200, { items: [], nextCursor: null });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    authState.current = {
+      isAuthenticated: true,
+      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+    };
+    renderApp();
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    saveSessionRecovery(USER_A_KEY, recoveryData(), Date.now());
+    expect(readSessionRecovery(USER_A_KEY)).not.toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new CustomEvent("mj:consent-changed"));
+    });
+    await waitFor(() => expect(readSessionRecovery(USER_A_KEY)).toBeNull());
+    expect(recoveryKeys()).toEqual([]);
+  });
+
+  it("F1: cross-tab consent-changed event purges an already-WITHDRAWN search-profile-storage tab immediately", async () => {
+    vi.stubEnv("VITE_RIS_SEARCH_PROFILE_STORAGE_ENABLED", "true");
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith("/api/ris/search-profile-consents")) {
+        return jsonResponse(200, searchConsentState("WITHDRAWN"));
+      }
+      if (url.startsWith("/api/ris/search-profiles?")) {
+        return jsonResponse(200, { items: [], nextCursor: null });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    authState.current = {
+      isAuthenticated: true,
+      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+    };
+    saveSessionRecovery(
+      USER_A_KEY,
+      recoveryData({ manualProfiles: [manualProfileFixture()] }),
+      Date.now()
+    );
+    renderApp();
+    await waitFor(() =>
+      expect(document.querySelector(".cv-processing-card .cv-result")).toBeTruthy()
+    );
+    await waitFor(() =>
+      expect(readSessionRecovery(USER_A_KEY)?.data.manualProfiles ?? []).toEqual([])
+    );
+    // Re-inject a profile slice after the initial restore, then prove the
+    // cross-tab event purges that slice immediately while keeping CV metadata.
+    saveSessionRecovery(
+      USER_A_KEY,
+      recoveryData({ manualProfiles: [manualProfileFixture()] }),
+      Date.now()
+    );
+    expect(readSessionRecovery(USER_A_KEY)?.data.manualProfiles).toHaveLength(1);
+
+    act(() => {
+      window.dispatchEvent(new CustomEvent("mj:consent-changed"));
+    });
+    await waitFor(() =>
+      expect(readSessionRecovery(USER_A_KEY)?.data.manualProfiles ?? []).toEqual([])
+    );
+    const record = readSessionRecovery(USER_A_KEY);
+    expect(record?.data.cvBuckets).toEqual({});
+    expect(record?.data.documents).toHaveLength(1);
+  });
+
+  it("F6: restore commit skip does not swallow the next legitimate persistence write", async () => {
+    vi.stubEnv("VITE_RIS_CV_STORAGE_ENABLED", "true");
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith("/api/ris/cv-consents")) {
+        return jsonResponse(200, cvConsentState("GRANTED"));
+      }
+      if (url.includes("/api/ris/cvs?")) {
+        return jsonResponse(200, { items: [], nextCursor: null });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    authState.current = {
+      isAuthenticated: true,
+      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+    };
+    const now = Date.now();
+    const rawRecord = {
+      schemaVersion: 1,
+      createdAt: now,
+      expiresAt: now + SESSION_RECOVERY_TTL_MS,
+      identityKey: USER_A_KEY,
+      data: recoveryData({
+        cvBuckets: {
+          "hash-expired": { expiresAt: now - 1, searchProfiles: [], atsProfiles: [] },
+        },
+      }),
+    };
+    sessionStorage.setItem(sessionRecoveryKey(USER_A_KEY) ?? "", JSON.stringify(rawRecord));
+    renderApp();
+    await waitFor(() =>
+      expect(document.querySelector(".cv-processing-card .cv-result")).toBeTruthy()
+    );
+    await waitFor(() =>
+      expect(readSessionRecovery(USER_A_KEY)?.data.cvBuckets).toEqual({})
+    );
+    expect(readSessionRecovery(USER_A_KEY)?.data.documents).toHaveLength(1);
+  });
 });
 
 describe("AUTH_IDENTITY_ISOLATION_CONTRACT", () => {
@@ -931,6 +1133,39 @@ describe("AUTH_IDENTITY_ISOLATION_CONTRACT", () => {
     window.history.pushState({}, "", "/datenschutz");
     renderApp();
     expect(await screen.findByText(/Sitzungswiederherstellung:/)).toBeInTheDocument();
+  });
+
+  it("F5: verification completing after auth:unverified re-arms restore and revalidates", async () => {
+    authState.current = {
+      isAuthenticated: true,
+      isLoading: false,
+      user: { profile: { iss: AUTH_ISSUER } },
+    };
+    const view = renderApp();
+    await waitFor(() => expect(recoveryKeys()).toEqual([]));
+    saveSessionRecovery(
+      USER_A_KEY,
+      recoveryData({ selectedSavedSearchId: null, activeAtsEntryId: null }),
+      Date.now()
+    );
+    expect(readSessionRecovery(USER_A_KEY)).not.toBeNull();
+
+    authState.current = {
+      isAuthenticated: true,
+      isLoading: false,
+      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+    };
+    view.rerender(
+      <LangProvider>
+        <App />
+      </LangProvider>
+    );
+    await waitFor(() =>
+      expect(document.querySelector(".cv-processing-card .cv-result")).toBeTruthy()
+    );
+    expect(readCvProfileLists("hash-1").searchProfiles).toHaveLength(1);
+    expect(readSessionRecovery(USER_A_KEY)?.data.manualProfiles ?? []).toEqual([]);
+    expect(vi.mocked(createProfile)).not.toHaveBeenCalled();
   });
 
   it("auth:unverified bootstrap clears every recovery key and restores nothing", async () => {

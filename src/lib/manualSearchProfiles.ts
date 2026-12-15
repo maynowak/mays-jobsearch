@@ -24,6 +24,13 @@ import { secureRandomIdSuffix } from "./secureRandomId";
 
 export const MANUAL_SEARCH_PROFILE_SCHEMA_VERSION = 1 as const;
 
+/**
+ * Mirror the session recovery parse cap so in-memory manual profiles can
+ * always be represented in the approved tab-local recovery envelope without
+ * failing closed and wiping the whole record.
+ */
+export const MAX_MANUAL_PROFILES = 50;
+
 export type ManualSearchProfileSchemaVersion = typeof MANUAL_SEARCH_PROFILE_SCHEMA_VERSION;
 
 export interface ManualSearchProfilePreferences {
@@ -304,6 +311,9 @@ export function createManualSearchProfileRepository(
 
     save(profile: ManualSearchProfile): ManualSearchProfile {
       const existing = records.get(profile.id);
+      if (!existing && records.size >= MAX_MANUAL_PROFILES) {
+        throw new Error("manual_profile_limit_reached");
+      }
       const next = cloneManualSearchProfile(profile);
       // `createdAt` und `id` sind unveraenderlich; ein Save darf sie nicht
       // ueberschreiben, auch wenn der Aufrufer andere Werte liefert.

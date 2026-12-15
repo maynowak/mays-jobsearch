@@ -12,7 +12,7 @@ import type {
   CvProfileLists,
   CvSearchProfileEntry,
 } from "./cvProfileStore";
-import type { ManualSearchProfile } from "./manualSearchProfiles";
+import { MAX_MANUAL_PROFILES, type ManualSearchProfile } from "./manualSearchProfiles";
 
 /**
  * JM-MOBILE-SESSION-CONTINUITY-01 / MOBILE-SESSION-RECOVERY-CONTRACT-01.
@@ -390,7 +390,7 @@ function parseData(value: unknown): SessionRecoveryDataV1 {
     "watchlist",
   ]);
   if (!Array.isArray(value.documents) || value.documents.length > 10) invalid();
-  if (!Array.isArray(value.manualProfiles) || value.manualProfiles.length > 50) invalid();
+  if (!Array.isArray(value.manualProfiles) || value.manualProfiles.length > MAX_MANUAL_PROFILES) invalid();
   const data: SessionRecoveryDataV1 = {
     documents: value.documents.map(parseDocument),
     selectedDocumentIds: parseStringArray(value.selectedDocumentIds, 10, 200),
