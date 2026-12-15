@@ -10,7 +10,7 @@
 | 4 | ATS Intelligence Cockpit (required vs optional sections, consent, model start button, non-selectable requirements) | 2.15.0 | UNKNOWN (historical capture) | 1440 (desktop) | EN | JM-SEARCH-RESULTS-MOBILE-UX-04 (AI button states) | Yes — synthetic ATS data only | ATS Intelligence acceptance tests | Shows consent toggle, model start button, explained non-selectable requirements | local browser with mocked APIs |
 | 5 | Existing Application Workflow ("Als beworben eintragen" opens prefilled form, existing validation/save) | 2.15.0 | UNKNOWN (historical capture) | 1440 (desktop) | DE | JM-APPLICATION-MANAGEMENT-02 (overview/detail) | Yes — synthetic application data only | Application workflow acceptance tests | Shows "Als beworben" button and prefilled form state | local browser with mocked APIs |
 | 6 | Cover Letter Integration ("In Bewerbungsverwaltung übernehmen" draft, never auto-applied) | 2.15.0 | UNKNOWN (historical capture) | 1440 (desktop) | EN | JM-COVER-LETTER-01 (cards/letter-generated/intro) | Yes — synthetic cover letter data only | Cover letter acceptance tests | Shows generated draft and "overwrite" action disabled | local browser with mocked APIs |
-| 7 | Saved CV Downloads in same letter popup (logged-in authorized users) | 2.15.0 | UNKNOWN (historical capture) | 390 (mobile) | EN | **MISSING** — no existing screenshot captures authorized CV download in letter popup | N/A | N/A | N/A | — |
+| 7 | Saved CV Downloads (covered) | 2.15.0 | 6c57b204 | 390 (mobile), 1440 (desktop) | DE | see entries 16–17 (cv-downloads) | Yes — synthetic | harness tests/e2e/gallery-capture-2-15-0.mjs | LetterModal with saved CV downloads | local browser with mocked APIs |
 | 8 | MOCEF Exchange (export/import with preview, conflict report, salary opt-in default off) | 2.15.0 | UNKNOWN (historical capture) | 1440 (desktop) | EN | JM-MOCEF-EXCHANGE-01 (workspace+help) | Yes — synthetic MOCEF data only | MOCEF exchange acceptance tests | Shows export preview, conflict report UI, salary opt-in toggle | local browser with mocked APIs |
 | 9 | MOCEF Career Cockpit (navigation, editor, infographic zoom/pan, contrast, discoverability) | 2.15.0 | UNKNOWN (historical capture) | 1440 (desktop) | EN | JM-MOCEF-UX-HOTFIX-01 (firefox/chromium viewport) | Yes — synthetic infographic data only | MOCEF career cockpit acceptance tests | Shows navigation, editor, zoom/pan controls, contrast settings | local browser with mocked APIs |
 | 10 | Contextual User Help ("Ihr Weg zur Bewerbung" main nav, "Von der Stelle zur Bewerbung" above results, DE+EN) | 2.15.0 | UNKNOWN (historical capture) | 1440, 390 | DE/EN | JM-UX-NAV-HELP-01-INTEGRATION (dashboard viewports) | Yes — synthetic help text only | Help acceptance tests | Shows help navigation and "Von der Stelle zur Bewerbung" CTA | local browser with mocked APIs |
@@ -47,7 +47,7 @@
   - Contrast audit NOT_RUN
   - No automatic employer submission ever
 
-- **Screenshot selection rationale:** Selected screenshots directly map to the 2.15.0 user-facing groups. Where a user-facing group has no existing screenshot capture, it is marked **MISSING** (see Deliverable 2 gallery).
+- **Screenshot selection rationale:** Selected screenshots directly map to the 2.15.0 user-facing groups. After the quality review (2026-12-15) no product area is MISSING: 08 and 14 were captured and 02/04/05/09/13 were re-captured; see the Semantic Verification section.
 
 - **Generation:** This inventory was generated from `docs/reports/assets/` directory listing and cross-referenced with the 2.15.0 release facts. Verified against commit `6c57b204` (main after 2.15.0 closure, tag `v2.15.0`, commit `fd99b43b`).
 
@@ -57,3 +57,11 @@
 - Capture commit **6c57b204** applies only to entries 16–19 (new captures from this worktree, harness `tests/e2e/gallery-capture-2-15-0.mjs`).
 - Capture commit for all previously reused acceptance screenshots is **UNKNOWN** (captured in earlier feature worktrees); they are documented under 2.15.0 because the shown features were integrated and accepted for 2.15.0.
 - No entry is production evidence: all are local-browser captures with mocked APIs and synthetic data.
+
+
+## Semantic Verification (2026-12-15)
+
+All 32 gallery images were semantically checked by a vision model (`opencode/nemotron-3.5-super-vl-free`, static inspection) against their documented product area and checked for visible version/stale markers. Result:
+- Re-captured at 2.15.0 code state (6c57b204, harness tests/e2e/gallery-capture-2-15-0.mjs): merkliste desktop/mobile (previous images showed profile/navigation), bewerbungsuebernahme desktop/mobile (previously showed application management), ats-intelligenz-cockpit desktop/mobile (previously generic results), allgemeine-benutzerhilfe desktop/mobile DE/EN (previously German profile page with "HILFE VON MAY" box, EN images were German), profil-und-lebenslauf desktop/mobile (previously old "Version 2.2.0 · development · feature/jm-profile-visual-09" state with dev@example.com).
+- Capture commit 6c57b204 applies to those 16 re-captured/current files; all other historical screenshots keep capture commit UNKNOWN (see Provenance).
+- Remaining visible demo markers are synthetic by design (Demo-Modus, Mock Model, Beispiel GmbH, example.invalid). Workflow help shows duplicated intro text (product finding UX-05).

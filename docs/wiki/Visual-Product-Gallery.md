@@ -22,8 +22,9 @@ Images are organized by product area. Each entry shows the viewport, language, a
 | | 768 × tablet | EN | `mobile-listenansicht-768.webp` | local browser with mocked APIs | Tablet-optimized list view |
 | **07 Anschreiben** (Cover Letter) | 1440 × desktop | EN | `anschreiben-desktop-1440.webp` | local browser with mocked APIs | JM-COVER-LETTER-01: generated letter, cards, intro |
 | | 390 × mobile | EN | `anschreiben-mobile-390.webp` | local browser with mocked APIs | JM-COVER-LETTER-01: mobile card and generated states |
+| **08 Gespeicherte CV-Downloads** | 1440 × desktop | DE | `cv-downloads-desktop-1440.webp` | local browser with mocked APIs | LetterModal mit „Ihre gespeicherten Lebensläufe" + Download-Buttons (Capture 6c57b204) |
 | **08 Gespeicherte CV-Downloads** | 390 × mobile | DE | `cv-downloads-mobile-390.webp` | local browser with mocked APIs | Mobile LetterModal mit gespeicherten CVs (Capture 6c57b204) |
-| | **09 Bewerbungsübernahme** (Application Takeover / "Als beworben eintragen") | 1440 × desktop | DE | `bewerbungsuebernahme-desktop-1440.webp` | local browser with mocked APIs | JM-APPLICATION-MANAGEMENT-02: overview and detail views |
+| **09 Bewerbungsübernahme** (Application Takeover / "Als beworben eintragen") | 1440 × desktop | DE | `bewerbungsuebernahme-desktop-1440.webp` | local browser with mocked APIs | JM-APPLICATION-MANAGEMENT-02: overview and detail views |
 | | 390 × mobile | DE | `bewerbungsuebernahme-mobile-390.webp` | local browser with mocked APIs | Mobile application management |
 | **10 Bewerbungsverwaltung** (Application Management) | 1440 × desktop | DE | `bewerbungsverwaltung-desktop-1440.webp` | local browser with mocked APIs | JM-APPLICATION-MANAGEMENT-UX-04A: edit and updated states |
 | | 390 × mobile | DE | `bewerbungsverwaltung-mobile-390.webp` | local browser with mocked APIs | Mobile application management edit view |
@@ -42,20 +43,13 @@ Images are organized by product area. Each entry shows the viewport, language, a
 
 ## Missing Screenshot Reasons
 
-| Area | Reason MISSING |
-|------|----------------|
-| **08 Gespeicherte CV-Downloads** | No existing screenshot captures the authorized CV download in the same letter popup. This requires logged-in state with RIS authorization, which is NOT_RUN in the current test environment. Capture would require product change or RIS integration. |
-| **14 Visueller Bewerbungsworkflow** | No single existing screenshot covers the full end-to-end workflow from job search through application submission. Would require stitching multiple views or a new capture. |
+None — after the quality review all 15 product areas have current 2.15.0 captures (08 and 14 added; 02, 04, 05, 09 and 13 re-captured).
 
 ## WebP Footprint
 
-All screenshots optimized from original PNG assets to WebP format. Current footprint (approx.):
-
-| Total files | Approx. total size |
-|-------------|--------------------|
-| 32 WebP files (~3.13 MB); areas 08 and 14 captured at commit 6c57b204 (local browser, mocked APIs, synthetic data).
-
-*Exact sizes per file are listed in the `docs/wiki/images/` directory after optimization. Original PNG assets in `docs/reports/assets/` are untouched and serve as the source.*
+| Total files | Total size |
+|---|---|
+| 32 WebP files | 3126568 bytes (~2.98 MB) |
 
 ## Image Optimization Notes
 
@@ -67,7 +61,12 @@ All screenshots optimized from original PNG assets to WebP format. Current footp
 
 ## Provenance note
 
-- Release version documented: 2.15.0 (main 6c57b204; release commit fd99b43b, tag v2.15.0).
-- Capture commit is **6c57b204** only for the four new captures (08 cv-downloads ×2, 14 workflow-help ×2, harness `tests/e2e/gallery-capture-2-15-0.mjs`, worktree markers verified).
-- All other gallery images were captured in earlier feature worktrees during acceptance runs; their exact capture commit is **UNKNOWN**. They are documented as 2.15.0 product state because the shown features were integrated into 2.15.0 and the screenshots are the acceptance evidence for those features.
-- All captures are local-browser-with-mocked-APIs with synthetic data — never production evidence.
+- Release version documented: 2.15.0 (code state main 6c57b204; release commit fd99b43b, tag v2.15.0).
+- Captured from the 2.15.0 code state with harness `tests/e2e/gallery-capture-2-15-0.mjs` (port 5347, worktree markers verified, mocked APIs, synthetic data): cv-downloads (2), workflow-help (2), merkliste (2, re-captured), bewerbungsuebernahme (2, re-captured), ats-intelligenz-cockpit (2, re-captured), allgemeine-benutzerhilfe (4, re-captured DE/EN), profil-und-lebenslauf (2, re-captured) = 16 files.
+- All other images are historical acceptance captures from earlier feature worktrees: capture commit **UNKNOWN**; they are documented under 2.15.0 only because the shown functions were integrated and accepted for 2.15.0, and they are not presented as release-commit captures.
+- All captures are local-browser-with-mocked-APIs with synthetic data (demo markers such as Demo-Modus, Mock Model, Beispiel GmbH, example.invalid are synthetic by design) — never production evidence.
+
+## Semantic verification (2026-12-15)
+
+All 32 gallery images were checked by a vision model (`opencode/nemotron-3.5-super-vl-free`, static image inspection) against the intended product area. Found mismatches were re-captured (see provenance list): watchlist showed profile/navigation, application takeover showed application management, ATS cockpit showed generic results, the EN help images showed German text, and the profile images came from an old 2.2.0 development state. Remaining findings: workflow help shows its intro text twice (product finding UX-05 in UX-POLISH-BACKLOG); demo/synthetic markers are expected in local mock captures.
+

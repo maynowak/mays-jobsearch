@@ -25,3 +25,12 @@ Relevant UI/UX changes (visuals, layout, surface copy that changes the UI, dialo
 
 ## Review
 Revisit this contract after release 2.15.0 gates complete (Main-Merge, Production-Deployment, Tag v2.15.0, GitHub Release at main 6c57b204).
+
+
+## Ergänzung: Semantische Bildprüfung (Vorschlag)
+
+Jedes für Wiki/Galerie ausgewählte Bild muss vor Abnahme semantisch geprüft werden:
+- Inhalt wird gegen den dokumentierten Produktbereich abgeglichen (kein falsch zugeordnetes Bild).
+- Sichtbare Versions-/Branch-/Demo-/Entwicklungsmarker werden geprüft; historische Stände werden nicht als aktueller Release-Stand ausgewiesen.
+- Nicht passende Bilder werden neu aufgenommen oder ausdrücklich als historisch gekennzeichnet.
+- Die Prüfung wird mit Modell und Datum im Screenshot-Inventar vermerkt.

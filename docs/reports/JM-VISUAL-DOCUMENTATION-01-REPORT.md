@@ -56,3 +56,12 @@ docs/wiki/*.md: PASS — all markdown images and relative .md links resolve; mis
 - **Preview:** `docs/wiki/Visual-Product-Gallery-Preview.html` — 15 Bereiche, 31 Bilder, Zoom per Klick, Captions mit Version/Quelle/Klasse, keine externen Dependencies; Bildverzeichnis `docs/wiki/images/`. Linkcheck: 0 fehlende Links.
 - **Visuelles UX-Review:** `docs/reports/JM-VISUAL-DOCUMENTATION-01-UX-POLISH-BACKLOG.md` (UX-03/04/05 bestätigt; UX-01/02 nicht beurteilbar, weil Merkliste-Bilder Profil-/Menüansichten zeigen; weitere Befunde).
 - **Getting-Started.md:** E-Mail-artiges Muster ist `git@github.com:maynowak/mays-jobsearch.git` (öffentliche Git-Remote, keine personenbezogenen Daten) → keine Änderung nötig.
+
+
+## Resume 3 — Visual Documentation Quality Review (2026-12-15)
+
+- **Umfang:** alle 32 Galerie-Bilder per Vision-Modell (`opencode/nemotron-3.5-super-vl-free`, statische Bildprüfung, 4 Batches) gegen Produktbereich + sichtbare Versions-/Stale-Marker geprüft.
+- **Korrigierte Fehlzuordnungen (nachcaptured, 2.15.0-Code-Stand 6c57b204, gleiches Harness):** Merkliste 1440/390 (vorher Profil/Navigation), Bewerbungsübernahme 1440/390 (vorher Bewerbungsverwaltung), ATS-Cockpit 1440/390 (vorher generische Ergebnisse), allgemeine Hilfe DE/EN 1440/390 (vorher deutsche Profilseite mit „HILFE VON MAY", EN-Bilder deutsch), Profil/Lebenslauf 1440/390 (vorher Version 2.2.0/Feature-Branch mit dev@example.com).
+- **Doku-Konsistenz:** 08-Desktop-Zeile ergänzt, fehlerhafte Tabellenzeile 09 korrigiert, MISSING-Abschnitte entfernt, Footprint-Tabelle korrigiert (32 WebP, exakte Bytes), Provenienz präzisiert (16 Captures = 6c57b204, übrige historisch UNKNOWN), Preview-HTML neu generiert.
+- **Verbleibende Befunde:** Workflow-Hilfe zeigt Einleitung doppelt (Produktbefund UX-05 im UX-Backlog); Demo-/Synthetik-Marker (Demo-Modus, Mock Model, Beispiel GmbH, example.invalid) sind gewollt in Mock-Captures.
+- **Privacy:** keine echten Personen-/CV-/Bewerbungsdaten; dev@example.com-Bild durch synthetische Aufnahme ersetzt.
