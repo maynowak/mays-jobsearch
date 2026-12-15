@@ -47,3 +47,12 @@ docs/wiki/*.md: PASS — all markdown images and relative .md links resolve; mis
 - Gallery images re-used as-is; no re-optimization run.
 - No existing governance files edited (contract proposal is additive under docs/reports/).
 - Release gates (Main-Merge, Deployment, Tag v2.15.0, GitHub Release) not triggered; documentation reflects candidate status.
+
+
+## Resume 2 (Gallery Completion & Visual UX Discovery)
+
+- **Galerie 15/15 bebildert:** 4 neue Captures (08 cv-downloads 1440/390, 14 workflow-help 1440/390) aus den echten `/search`-Routen, gemockte APIs, synthetische Daten, Harness `tests/e2e/gallery-capture-2-15-0.mjs` (Port 5347, Worktree-Marker geprüft). Originale: `docs/reports/assets/JM-VISUAL-RELEASE-GALLERY-2-15-0/` (4 PNG); WebP in `docs/wiki/images/` → **32 WebP, ≈3,13 MB**.
+- **Provenienz korrigiert:** `6c57b204` gilt nur für die neuen Captures (Einträge 16–19); historische Screenshots: Capture-Commit **UNKNOWN**, dokumentiert unter 2.15.0, da die gezeigten Funktionen in 2.15.0 integriert/abgenommen sind. Keine Production-Evidenz.
+- **Preview:** `docs/wiki/Visual-Product-Gallery-Preview.html` — 15 Bereiche, 31 Bilder, Zoom per Klick, Captions mit Version/Quelle/Klasse, keine externen Dependencies; Bildverzeichnis `docs/wiki/images/`. Linkcheck: 0 fehlende Links.
+- **Visuelles UX-Review:** `docs/reports/JM-VISUAL-DOCUMENTATION-01-UX-POLISH-BACKLOG.md` (UX-03/04/05 bestätigt; UX-01/02 nicht beurteilbar, weil Merkliste-Bilder Profil-/Menüansichten zeigen; weitere Befunde).
+- **Getting-Started.md:** E-Mail-artiges Muster ist `git@github.com:maynowak/mays-jobsearch.git` (öffentliche Git-Remote, keine personenbezogenen Daten) → keine Änderung nötig.

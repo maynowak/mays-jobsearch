@@ -22,8 +22,8 @@ Images are organized by product area. Each entry shows the viewport, language, a
 | | 768 × tablet | EN | `mobile-listenansicht-768.webp` | local browser with mocked APIs | Tablet-optimized list view |
 | **07 Anschreiben** (Cover Letter) | 1440 × desktop | EN | `anschreiben-desktop-1440.webp` | local browser with mocked APIs | JM-COVER-LETTER-01: generated letter, cards, intro |
 | | 390 × mobile | EN | `anschreiben-mobile-390.webp` | local browser with mocked APIs | JM-COVER-LETTER-01: mobile card and generated states |
-| **08 Gespeicherte CV-Downloads** (Saved CV Downloads in letter popup) | 390 × mobile | EN | **MISSING** | — | No existing capture of authorized CV download in letter popup; see reason below |
-| **09 Bewerbungsübernahme** (Application Takeover / "Als beworben eintragen") | 1440 × desktop | DE | `bewerbungsuebernahme-desktop-1440.webp` | local browser with mocked APIs | JM-APPLICATION-MANAGEMENT-02: overview and detail views |
+| **08 Gespeicherte CV-Downloads** | 390 × mobile | DE | `cv-downloads-mobile-390.webp` | local browser with mocked APIs | Mobile LetterModal mit gespeicherten CVs (Capture 6c57b204) |
+| | **09 Bewerbungsübernahme** (Application Takeover / "Als beworben eintragen") | 1440 × desktop | DE | `bewerbungsuebernahme-desktop-1440.webp` | local browser with mocked APIs | JM-APPLICATION-MANAGEMENT-02: overview and detail views |
 | | 390 × mobile | DE | `bewerbungsuebernahme-mobile-390.webp` | local browser with mocked APIs | Mobile application management |
 | **10 Bewerbungsverwaltung** (Application Management) | 1440 × desktop | DE | `bewerbungsverwaltung-desktop-1440.webp` | local browser with mocked APIs | JM-APPLICATION-MANAGEMENT-UX-04A: edit and updated states |
 | | 390 × mobile | DE | `bewerbungsverwaltung-mobile-390.webp` | local browser with mocked APIs | Mobile application management edit view |
@@ -35,7 +35,8 @@ Images are organized by product area. Each entry shows the viewport, language, a
 | | 390 × mobile | DE | `allgemeine-benutzerhilfe-mobile-390.webp` | local browser with mocked APIs | Mobile help navigation |
 | | 1440 × EN | EN | `allgemeine-benutzerhilfe-desktop-1440-en.webp` | local browser with mocked APIs | English version |
 | | 390 × EN | EN | `allgemeine-benutzerhilfe-mobile-390-en.webp` | local browser with mocked APIs | English mobile version |
-| **14 Visueller Bewerbungsworkflow** (End-to-end application workflow) | 1440 × desktop | EN | **MISSING** | — | No single capture covering full workflow from job search to application submission |
+| **14 Visueller Bewerbungsworkflow** | 1440 × desktop | DE | `workflow-help-desktop-1440.webp` | local browser with mocked APIs | Hilfe „Von der Stelle zur Bewerbung" mit drei Einstiegspfaden (Capture 6c57b204) |
+| **14 Visueller Bewerbungsworkflow** | 390 × mobile | DE | `workflow-help-mobile-390.webp` | local browser with mocked APIs | Gestapelte Lanes auf Mobile (Capture 6c57b204) |
 | **15 Mobile Navigation** | 390 × mobile | DE | `mobile-navigation-390.webp` | local browser with mocked APIs | JM-MOBILE-NAV-UX-01: menu modes (auth/guest) |
 | | 430 × mobile | DE | `mobile-navigation-430.webp` | local browser with mocked APIs | Extended mobile viewport |
 
@@ -52,7 +53,7 @@ All screenshots optimized from original PNG assets to WebP format. Current footp
 
 | Total files | Approx. total size |
 |-------------|--------------------|
-| 28 WebP files | ~2.75 MB |
+| 32 WebP files (~3.13 MB); areas 08 and 14 captured at commit 6c57b204 (local browser, mocked APIs, synthetic data).
 
 *Exact sizes per file are listed in the `docs/wiki/images/` directory after optimization. Original PNG assets in `docs/reports/assets/` are untouched and serve as the source.*
 
@@ -63,3 +64,10 @@ All screenshots optimized from original PNG assets to WebP format. Current footp
 - Images are anonymized: no real CV text, no email addresses, no private application data, no tokens.
 - Synthetic data flag set to `Yes` for all local browser with mocked APIs captures.
 - No production evidence claimed — all images are local browser captures with mocked APIs or illustrative.
+
+## Provenance note
+
+- Release version documented: 2.15.0 (main 6c57b204; release commit fd99b43b, tag v2.15.0).
+- Capture commit is **6c57b204** only for the four new captures (08 cv-downloads ×2, 14 workflow-help ×2, harness `tests/e2e/gallery-capture-2-15-0.mjs`, worktree markers verified).
+- All other gallery images were captured in earlier feature worktrees during acceptance runs; their exact capture commit is **UNKNOWN**. They are documented as 2.15.0 product state because the shown features were integrated into 2.15.0 and the screenshots are the acceptance evidence for those features.
+- All captures are local-browser-with-mocked-APIs with synthetic data — never production evidence.
