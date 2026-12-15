@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2048 |
-| Top-level reports (classified) | 751 |
+| Report files (docs/reports, recursive) | 2055 |
+| Top-level reports (classified) | 758 |
 | Nested reports | 4 |
 | Assets | 1293 |
 | Orphaned assets (referenced by no markdown) | 870 |
-| Bytes | 379167304 |
+| Bytes | 379259209 |
 
 ## Classification by category
 
@@ -23,36 +23,36 @@
 | bugfix | 8 |
 | design | 8 |
 | diagnosis | 12 |
-| docs | 21 |
+| docs | 22 |
 | execution | 233 |
 | feature | 119 |
 | privacy-ris | 58 |
 | release | 75 |
 | security | 11 |
-| unclassified | 38 |
-| ux | 155 |
-| verification | 13 |
+| unclassified | 40 |
+| ux | 158 |
+| verification | 14 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 751 |
-| auto | 102 | | pre-auditlog | 0 |
+| baseline | 611 | | auditlog-era | 758 |
+| auto | 107 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 38 | |  |  |
+| unclassified | 40 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
 | Check | Current | 01A baseline | Result |
 | --- | ---: | ---: | --- |
 | Missing report references | 2 | 2 | historical exception (listed below) |
-| Unreferenced reports | 14 | 317 | delta |
+| Unreferenced reports | 21 | 317 | delta |
 | Orphaned assets | 870 | 840 | delta |
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 751 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 758 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 38
+- Unclassified reports (need reliable evidence): 40
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -92,7 +92,9 @@
   - docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md
   - docs/reports/JM-ACCOUNT-MANAGEMENT-01.md
   - docs/reports/JM-AI-QUALITY-01.md
+  - docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
+  - docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md
   - docs/reports/JM-MAINTENANCE-01.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md

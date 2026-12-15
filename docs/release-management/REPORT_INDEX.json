@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2048,
-    "topLevelReports": 751,
+    "reportFilesTotal": 2055,
+    "topLevelReports": 758,
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379167304
+    "bytes": 379259209
   },
   "reconciliation": {
     "auditlog": {
@@ -114,6 +114,13 @@
       "docs/reports/02- JM-SECURITY-CI-AUDIT-01-AUDIT_REPORT.md",
       "docs/reports/23-01-JM-DEMO-01-ANONYMOUS-DEMO-EXECUTION_LOG.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md",
+      "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
+      "docs/reports/JM-ATS-COCKPIT-UX-01-DISCOVERY.md",
+      "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
+      "docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-ROOTCAUSE.md",
+      "docs/reports/JM-MOCEF-COCKPIT-UX-01-DISCOVERY.md",
+      "docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md",
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -125,7 +132,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 14,
+    "unreferencedCount": 21,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 870,
@@ -1129,7 +1136,9 @@
       "docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md",
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
+      "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
@@ -1251,7 +1260,7 @@
     ]
   },
   "linkCheck": {
-    "files": 891,
+    "files": 899,
     "links": 493,
     "localLinks": 356,
     "broken": [
@@ -5175,6 +5184,42 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md",
+      "bytes": 19506,
+      "contentHash": "750b40a382dec847",
+      "title": "JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01 — Existing Application Flow Verification and D4/D5/D6 Reuse",
+      "category": "verification",
+      "classification": "auto",
+      "status": "** COMPLETE (local only; no push, no deploy, no version bump, no live provider/RIS calls, no `api/**` edits)",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
+      "bytes": 16083,
+      "contentHash": "1c3f516b62994aa2",
+      "title": "D4/D5/D6 Application Handoff — Contract Gap Analysis and Implementation Notes",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** implementation is reuse-only; no new application store, persistence or letter store; no backend/API/RIS changes.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-APPLICATION-LETTER-MAIN-CONSOLIDATION-02.md",
       "bytes": 4485,
       "contentHash": "f361f4d16c4a3075",
@@ -5675,6 +5720,26 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-ATS-COCKPIT-UX-01-DISCOVERY.md",
+      "bytes": 3876,
+      "contentHash": "363b218d75794882",
+      "title": "JM-ATS-COCKPIT-UX-01 — Discovery (read-only)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-ATS-DESCRIPTION-HANDOFF-01.md",
@@ -7991,6 +8056,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
+      "bytes": 3898,
+      "contentHash": "b9eba2d99fbdd70f",
+      "title": "D4/D5/D6 Application Handoff — Read-only Discovery (persistiert vom Commander)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-JOB-TRANSLATION-01.md",
       "bytes": 7663,
       "contentHash": "532a0f168097e599",
@@ -8425,6 +8510,66 @@
       "auditlogEntries": [
         "2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04"
       ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-ROOTCAUSE.md",
+      "bytes": 12215,
+      "contentHash": "950012af7886ed0c",
+      "title": "JM-MOBILE-SESSION-CONTINUITY-01 — Root Cause and Session Contract",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** PARTIAL — in-contract hardening and regression groups implemented; CV mobile recovery needs an owner storage/retentio",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-COCKPIT-UX-01-DISCOVERY.md",
+      "bytes": 3416,
+      "contentHash": "ee207f32ec762f44",
+      "title": "JM-MOCEF-COCKPIT-UX-01 — Discovery (read-only)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md",
+      "bytes": 32911,
+      "contentHash": "9e51129244ce796c",
+      "title": "JM-MOCEF-EXCHANGE-COMPLETENESS-01 — MOCEF Data Completeness Matrix",
+      "category": "docs",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": [

@@ -18,7 +18,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | Log-Einträge | 794 |
 | Einträge mit Report-Verweis | 746 |
 | Verknüpfte Reports | 751 |
-| Reports ohne Log-Eintrag | 0 |
+| Reports ohne Log-Eintrag | 7 |
 | Einträge ohne Statusangabe | 471 |
 
 ## Verknüpfte Reports
@@ -894,4 +894,19 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-15 | JM-RELEASE-LEDGER-INTEGRITY-01 | **DRAFT PR — LEDGER REMEDIATED, PATCH 2.14.4 DRY-RUN PASS, KEIN MERGE/RELEASE/DEPLOY** | docs/reports/JM-RELEASE-LEDGER-INTEGRITY-01.md |
 | 2026-12-15 | rel-2026-12-15-2-14-4 | **OWNER RELEASE APPROVED — PREPARED — KEIN MERGE/TAG/RELEASE/DEPLOY** | docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md |
 | 2026-12-15 | rel-2026-12-15-2-14-4 | **RELEASED — PRODUCTION VERIFIED — LIFECYCLE CLOSED** | docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md |
+
+## Reports ohne Log-Eintrag
+
+Diese 7 Dateien existieren, werden aber von keinem Eintrag genannt.
+Sie sind Altbestand, solange kein Eintrag sie erwähnt — nicht gelöscht, nur benannt.
+
+| Report |
+| --- |
+| docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md |
+| docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md |
+| docs/reports/JM-ATS-COCKPIT-UX-01-DISCOVERY.md |
+| docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md |
+| docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-ROOTCAUSE.md |
+| docs/reports/JM-MOCEF-COCKPIT-UX-01-DISCOVERY.md |
+| docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md |
 
