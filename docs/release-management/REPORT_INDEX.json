@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1294,
     "orphanedAssets": 870,
-    "bytes": 379269896
+    "bytes": 381409859
   },
   "reconciliation": {
     "auditlog": {
@@ -1255,8 +1255,8 @@
   },
   "linkCheck": {
     "files": 900,
-    "links": 494,
-    "localLinks": 357,
+    "links": 495,
+    "localLinks": 358,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -8894,8 +8894,8 @@
     },
     {
       "path": "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
-      "bytes": 1441,
-      "contentHash": "0b3c129f86a6fc8a",
+      "bytes": 6640,
+      "contentHash": "22633e2200063cc9",
       "title": "JM-PRODUCT-ACCEPTANCE-2-15-0 — Browser Acceptance (W11)",
       "category": "unclassified",
       "classification": "unclassified",
@@ -8911,7 +8911,8 @@
       "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": [
-        "no-status-marker"
+        "no-status-marker",
+        "self-declared-superseded-or-historical"
       ]
     },
     {
@@ -21277,7 +21278,7 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json",
-      "bytes": 9246,
+      "bytes": 16604,
       "referenced": true
     },
     {
@@ -23242,12 +23243,12 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/checks.txt",
-      "bytes": 10221,
+      "bytes": 10363,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.json",
-      "bytes": 167797,
+      "bytes": 168877,
       "referenced": true
     },
     {
@@ -23257,57 +23258,57 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-1440.png",
-      "bytes": 3258990,
+      "bytes": 3348123,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-390.png",
-      "bytes": 2189799,
+      "bytes": 2260106,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-768.png",
-      "bytes": 2118789,
+      "bytes": 2747834,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-1440.png",
-      "bytes": 3783332,
+      "bytes": 3831859,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-390.png",
-      "bytes": 2202094,
+      "bytes": 2260106,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-768.png",
-      "bytes": 2681565,
+      "bytes": 2747834,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440-expanded.png",
-      "bytes": 3370661,
+      "bytes": 3551245,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440.png",
-      "bytes": 3354465,
+      "bytes": 3409247,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390-expanded.png",
-      "bytes": 2398739,
+      "bytes": 2465580,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390.png",
-      "bytes": 2243461,
+      "bytes": 2303111,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-768.png",
-      "bytes": 2168097,
+      "bytes": 2812186,
       "referenced": true
     },
     {
@@ -23322,17 +23323,17 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-1440.png",
-      "bytes": 3861084,
+      "bytes": 3910663,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-390.png",
-      "bytes": 2255273,
+      "bytes": 2303111,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-768.png",
-      "bytes": 2750658,
+      "bytes": 2812186,
       "referenced": true
     },
     {
