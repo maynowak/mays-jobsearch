@@ -5,7 +5,7 @@
 **Scope:** PR #153 PATCH (IndexNow Security Remediation), PR #159 NONE (Release Ledger Integrity)
 **Source-Commit:** `a7abee9d82be5097d85b03b9bc553f3b0528e395`
 **Release-ID:** `rel-2026-12-15-2-14-4` · **Datum:** 2026-12-15
-**Branch:** `release/2.14.4` · **Release-PR:** ausstehend
+**Branch:** `release/2.14.4` · **Release-PR:** #160 (offen, Basis `main`)
 
 ## 1. Release-Inhalt
 
@@ -52,7 +52,7 @@
 | Schritt | Ergebnis |
 |---|---|
 | Owner-Release-Freigabe | **GRANTED** (Task JM-RELEASE-2.14.4) |
-| Release-PR | ausstehend |
+| Release-PR | **#160** (Basis `main`) |
 | Merge / Tag / GitHub Release | ausstehend |
 | Production-Deployments | ausstehend |
 | Lifecycle-Closure | ausstehend |

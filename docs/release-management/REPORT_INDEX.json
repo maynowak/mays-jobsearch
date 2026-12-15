@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379165319
+    "bytes": 379165348
   },
   "reconciliation": {
     "auditlog": {
@@ -15321,8 +15321,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md",
-      "bytes": 3999,
-      "contentHash": "787399ed0b121a29",
+      "bytes": 4028,
+      "contentHash": "3a590f9fa80c3b26",
       "title": "REL-2026-12-15-2-14-4 — IndexNow Security Remediation (PATCH)",
       "category": "release",
       "classification": "auto",
