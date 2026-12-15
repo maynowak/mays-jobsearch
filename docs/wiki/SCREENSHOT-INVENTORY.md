@@ -1,0 +1,46 @@
+# Screenshot Inventory + Governance Table — Release 2.15.0
+
+**Purpose:** Catalog all selected screenshots used in wiki documentation and the product gallery for release 2.15.0. Every entry is verified against the code/docs in this worktree. Synthetic/mocked data only; no production evidence claimed.
+
+| # | Product Area | Product Version | Commit SHA | Viewport | Language | Capture Source | Synthetic/Anonymized Data Flag | Related Acceptance Test / Harness | Purpose | CLASS |
+|---|-------------|----------------|-----------|---------|----------|----------------|-------------------------------|----------------------------------|---------|-------|
+| 1 | Mobile Session Continuity (tab-local sessionStorage recovery + watchlist) | 2.15.0 | 6c57b204 | 390 (mobile) | DE | Existing browser capture with mocked APIs (no real CV/letter text) | Yes — synthetic profile data only | Session recovery acceptance tests | Shows watchlist bookmark/remove and count dedupe | local browser with mocked APIs |
+| 2 | Responsive Job Search (grid/list, desktop preference, back-to-top) | 2.15.0 | 6c57b204 | 1440, 768, 390 | EN | JM-UX-JOB-DETAIL-RECOVERY-03 (grid/list) | Yes — synthetic job data only | Job detail acceptance tests | Shows grid/list switching and floating back-to-top button | local browser with mocked APIs |
+| 3 | Session Watchlist (bookmark/remove, central list with count, dedupe) | 2.15.0 | 6c57b204 | 390 (mobile) | DE | JM-MOBILE-NAV-UX-01 (menu) + JM-PROFILE-VISUAL-09 (profile) | Yes — synthetic watchlist items only | Watchlist acceptance tests | Shows bookmark/remove icons and count | local browser with mocked APIs |
+| 4 | ATS Intelligence Cockpit (required vs optional sections, consent, model start button, non-selectable requirements) | 2.15.0 | 6c57b204 | 1440 (desktop) | EN | JM-SEARCH-RESULTS-MOBILE-UX-04 (AI button states) | Yes — synthetic ATS data only | ATS Intelligence acceptance tests | Shows consent toggle, model start button, explained non-selectable requirements | local browser with mocked APIs |
+| 5 | Existing Application Workflow ("Als beworben eintragen" opens prefilled form, existing validation/save) | 2.15.0 | 6c57b204 | 1440 (desktop) | DE | JM-APPLICATION-MANAGEMENT-02 (overview/detail) | Yes — synthetic application data only | Application workflow acceptance tests | Shows "Als beworben" button and prefilled form state | local browser with mocked APIs |
+| 6 | Cover Letter Integration ("In Bewerbungsverwaltung übernehmen" draft, never auto-applied) | 2.15.0 | 6c57b204 | 1440 (desktop) | EN | JM-COVER-LETTER-01 (cards/letter-generated/intro) | Yes — synthetic cover letter data only | Cover letter acceptance tests | Shows generated draft and "overwrite" action disabled | local browser with mocked APIs |
+| 7 | Saved CV Downloads in same letter popup (logged-in authorized users) | 2.15.0 | 6c57b204 | 390 (mobile) | EN | **MISSING** — no existing screenshot captures authorized CV download in letter popup | N/A | N/A | N/A | — |
+| 8 | MOCEF Exchange (export/import with preview, conflict report, salary opt-in default off) | 2.15.0 | 6c57b204 | 1440 (desktop) | EN | JM-MOCEF-EXCHANGE-01 (workspace+help) | Yes — synthetic MOCEF data only | MOCEF exchange acceptance tests | Shows export preview, conflict report UI, salary opt-in toggle | local browser with mocked APIs |
+| 9 | MOCEF Career Cockpit (navigation, editor, infographic zoom/pan, contrast, discoverability) | 2.15.0 | 6c57b204 | 1440 (desktop) | EN | JM-MOCEF-UX-HOTFIX-01 (firefox/chromium viewport) | Yes — synthetic infographic data only | MOCEF career cockpit acceptance tests | Shows navigation, editor, zoom/pan controls, contrast settings | local browser with mocked APIs |
+| 10 | Contextual User Help ("Ihr Weg zur Bewerbung" main nav, "Von der Stelle zur Bewerbung" above results, DE+EN) | 2.15.0 | 6c57b204 | 1440, 390 | DE/EN | JM-UX-NAV-HELP-01-INTEGRATION (dashboard viewports) | Yes — synthetic help text only | Help acceptance tests | Shows help navigation and "Von der Stelle zur Bewerbung" CTA | local browser with mocked APIs |
+| 11 | Mobile Navigation (global nav menu, auth/guest modes) | 2.15.0 | 6c57b204 | 390 (mobile) | DE | JM-MOBILE-NAV-UX-01 (menu modes) | Yes — synthetic navigation data only | Mobile nav acceptance tests | Shows menu in auth/guest modes | local browser with mocked APIs |
+| 12 | Privacy & Consent Center (mobile + desktop) | 2.15.0 | 6c57b204 | 1440, 390 | DE/EN | JM-PRIVACY-CONSENT-CENTER-01 (all states) | Yes — synthetic consent data only | Privacy consent acceptance tests | Shows consent states, AI settings, technical errors | local browser with mocked APIs |
+| 13 | Visual Product Gallery reference screenshots (all 15 areas) | 2.15.0 | 6c57b204 | Mixed | Mixed | See Visual-Product-Gallery.md for per-area sourcing | Mixed (see individual entries) | N/A | Reference gallery thumbnails for all 15 areas | illustrative |
+| 14 | Job Detail — Grid View (1440/768/390 DE/EN) | 2.15.0 | 6c57b204 | 1440/768/390 | DE/EN | JM-UX-JOB-DETAIL-RECOVERY-03 (grid images) | Yes — synthetic job data only | Job detail acceptance tests | Grid layout for job details | local browser with mocked APIs |
+| 15 | Job Detail — List View (1440/768/390 DE/EN) | 2.15.0 | 6c57b204 | 1440/768/390 | DE/EN | JM-UX-JOB-DETAIL-RECOVERY-03 (list images) | Yes — synthetic job data only | Job detail acceptance tests | List layout for job details | local browser with mocked APIs |
+
+## Inventory Governance
+
+- **CLASS definitions:**
+  - `production screenshot` — never used; all entries are local browser captures with mocked APIs or illustrative
+  - `local browser with mocked APIs` — the standard class for all acceptance evidence in this worktree
+  - `illustrative` — generated or reference diagrams (e.g., gallery thumbnails)
+  - `historical` — screenshots from prior development states where commit SHA is unknown
+
+- **Privacy check:** No personal data, no email addresses, no real CVs, no private application data, no tokens. All CV/letter text replaced with synthetic placeholder text. All job data synthetic/ mocked.
+
+- **Known limitations stated transparently:**
+  - Job description is NOT stored as its own durable field
+  - Remote letter-attach to an existing application is limited
+  - Existing RIS mapping limits (one source/one location, builder-CV)
+  - Server-side idempotency UNKNOWN
+  - Session recovery max 12h tab-local and not guaranteed in all browser conditions
+  - RIS live NOT_RUN
+  - Physical devices NOT_RUN
+  - Contrast audit NOT_RUN
+  - No automatic employer submission ever
+
+- **Screenshot selection rationale:** Selected screenshots directly map to the 2.15.0 user-facing groups. Where a user-facing group has no existing screenshot capture, it is marked **MISSING** (see Deliverable 2 gallery).
+
+- **Generation:** This inventory was generated from `docs/reports/assets/` directory listing and cross-referenced with the 2.15.0 release facts. Verified against commit `6c57b204` (main after 2.15.0 closure, tag `v2.15.0`, commit `fd99b43b`).
