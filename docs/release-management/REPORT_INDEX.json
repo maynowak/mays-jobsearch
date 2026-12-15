@@ -12,10 +12,10 @@
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 679,
+      "entries": 680,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-15",
-      "reportRefs": 748,
+      "reportRefs": 749,
       "prs": [
         1,
         2,
@@ -114,7 +114,6 @@
       "docs/reports/02- JM-SECURITY-CI-AUDIT-01-AUDIT_REPORT.md",
       "docs/reports/23-01-JM-DEMO-01-ANONYMOUS-DEMO-EXECUTION_LOG.md",
       "docs/reports/JM-AI-QUALITY-01.md",
-      "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -126,7 +125,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 15,
+    "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 870,
@@ -8905,8 +8904,10 @@
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [],
-      "auditlogReferenced": false,
-      "auditlogEntries": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-ACCEPTANCE-2-15-0"
+      ],
       "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": [

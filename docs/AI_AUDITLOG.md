@@ -12195,3 +12195,8 @@ Ergebnis:
 - docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md
 - Backlog: docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md
 - Finaler Head: der Integrations-Commit des 2.15.0-Kandidaten (Index-Commit danach)
+
+2026-12-15 · JM-PRODUCT-ACCEPTANCE-2-15-0 — BROWSER-ABNAHME (LOKAL)
+- Typ: Prüfbericht; kein Push, keine Version.
+- Ergebnis: 11 Szenarien PASS bei 390 und 1440 px, RESPONSIVE_MATRIX 5/5 Breiten PASS, J08 als Befund dokumentiert, J10 fachlich PASS.
+- docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md
