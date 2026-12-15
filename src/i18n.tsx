@@ -214,7 +214,7 @@ const en: Dict = {
   "cv.detailTitleAts": "ATS matching profile: {name}",
   "cv.sessionProfilesMayHint": "May: These profiles belong only to this browser session and disappear after logout. Durable profiles are found under your stored RIS CVs.",
   "cv.profilesPrivacyNote":
-    "Local only: lists are kept in this session's memory, cleared 12 hours after processing, and removed automatically on reload.",
+    "Local only: lists stay in this session and in a temporary recovery copy in this browser tab's session storage for up to 12 hours. They survive a reload or mobile tab discard only in this tab and are removed on logout, identity change, consent withdrawal, CV deletion or closing the tab. Raw CV text and PDF files are never stored.",
   "cv.removeData": "Remove CV data",
   "cv.removeDataConfirm": "Really remove all CV documents, saved profile lists and CV builder profiles from this session?",
   "cv.removeDataHint": "Note: you will need to upload your CVs again afterwards. Data already sent to an AI provider is not deleted by this action.",
@@ -1522,7 +1522,7 @@ const en: Dict = {
     "Create search profiles from your own details — no CV upload and no AI processing required.",
   "manualProfiles.sessionBadge": "This session only",
   "manualProfiles.sessionNote":
-    "Manual search profiles are kept in this browser session only. They are not stored in an account and are cleared on reload. No CV, no CV hash and no AI model is involved.",
+    "Manual search profiles are kept in this browser session with a temporary recovery copy in this tab's session storage for up to 12 hours. They are not stored in an account; they survive a reload or mobile tab discard only in this tab and are removed on logout, identity change, consent withdrawal or closing the tab. No CV, no CV hash and no AI model is involved.",
   "manualProfiles.persistentBadge": "Stored in your RIS account",
   "manualProfiles.persistentNote":
     "Manual search profiles are stored durably in your RIS account so you can use them after a reload. No CV file, CV hash or AI model is involved.",
@@ -2252,7 +2252,7 @@ const en: Dict = {
   "privacyStorage.notice.active": "Permanent storage of your applications is active via RIS in your account. CVs and search profiles remain session-only for now.",
   "privacyStorage.notice.activeCv": "Permanent storage of your applications and CVs is active via RIS in your account. Search profiles remain session-only for now.",
   "privacyStorage.notice.durableActive": "Stored permanently via RIS: {areas}. Areas not listed remain session-only.",
-  "privacyStorage.sessionText.durableActive": "Session-only: {areas}. These data are discarded on reload.",
+  "privacyStorage.sessionText.durableActive": "Session-only: {areas}. These data stay in this browser tab and may be restored from this tab's session storage for up to 12 hours after a reload; raw CV or cover-letter text is never stored.",
   "privacyStorage.risText.durableActive": "Stored permanently via RIS: {areas}. Each area keeps its own consent and erasure path.",
   "privacyStorage.area.search": "search",
   "privacyStorage.area.cvWorkshop": "CV workshop",
@@ -2281,7 +2281,8 @@ const en: Dict = {
   "privacyStorage.aiTitle": "External AI processing",
   "privacyStorage.aiText": "AI requests have their own consent and privacy boundary. AI consent is not storage consent and does not enable durable application storage.",
   "privacyStorage.sessionTitle": "Session-only browser data",
-  "privacyStorage.sessionText": "Search, CV builder, cover-letter and application data currently remain session-only in this browser. A reload discards them.",
+  "privacyStorage.sessionText": "Search, CV builder, cover-letter and application data currently remain session-only in this browser. Derived CV/search profile data and your selections may be restored from this tab's session storage for up to 12 hours after a reload; raw CV or cover-letter text is never stored.",
+  "privacyStorage.recoveryNotice": "Session recovery: this browser tab keeps a temporary copy in this tab's session storage for up to 12 hours so a reload or mobile tab discard does not force you to redo CV profile extraction. It contains only derived search/ATS profiles, your session manual profiles, the CV content hash, minimal file metadata and your current selections. It never contains the PDF file, extracted CV text, cover-letter text, tokens or application data, never survives logout, identity change, consent withdrawal or CV deletion, is never synchronized to other tabs, and is not stored in localStorage, IndexedDB or the server. You can delete it immediately with “Remove CV data”, by deleting the CV, by withdrawing the relevant consent, or by closing the tab.",
   "privacyStorage.sessionText.active": "Search, the CV workshop and search profiles remain session-only in this browser for now. Applications are stored permanently via RIS with your consent.",
   "privacyStorage.sessionText.activeCv": "Search and search profiles remain session-only in this browser for now. Applications and CVs are stored permanently via RIS with your consent.",
   "privacyStorage.risTitle": "Planned durable RIS storage",
@@ -2717,7 +2718,7 @@ const de: Dict = {
   "cv.detailTitleAts": "ATS-Matching-Profil: {name}",
   "cv.sessionProfilesMayHint": "May: Diese Profile gehören nur zu dieser Browsersitzung und verschwinden nach dem Logout. Dauerhafte Profile findest du bei deinen gespeicherten RIS-CVs.",
   "cv.profilesPrivacyNote":
-    "Nur lokal: Listen bleiben im Speicher dieser Session, werden 12 Stunden nach der Verarbeitung geleert und beim Neuladen automatisch entfernt.",
+    "Nur lokal: Listen bleiben in dieser Sitzung und in einer temporären Wiederherstellungskopie im sessionStorage dieses Browser-Tabs für höchstens 12 Stunden. Sie überstehen ein Neuladen oder eine mobile Tab-Verwerfung nur in diesem Tab und werden bei Logout, Identitätswechsel, Widerruf der Einwilligung, CV-Löschung oder Schließen des Tabs entfernt. Roher CV-Text und PDF-Dateien werden nie gespeichert.",
   "cv.removeData": "CV-Daten entfernen",
   "cv.removeDataConfirm": "Alle CV-Dokumente, gespeicherten Profil-Listen und CV-Builder-Profile aus dieser Sitzung entfernen?",
   "cv.removeDataHint": "Hinweis: Die Lebensläufe müssen danach erneut hochgeladen werden. Bereits an einen KI-Anbieter übermittelte Daten werden dadurch nicht gelöscht.",
@@ -4024,7 +4025,7 @@ const de: Dict = {
     "Suchprofile aus eigenen Angaben erstellen — ohne Lebenslauf-Upload und ohne KI-Verarbeitung.",
   "manualProfiles.sessionBadge": "Nur diese Sitzung",
   "manualProfiles.sessionNote":
-    "Manuelle Suchprofile werden ausschließlich in dieser Browsersitzung gehalten. Sie sind keine dauerhafte Kontospeicherung und werden beim Neuladen verworfen. Es werden kein CV, kein CV-Hash und kein KI-Modell verwendet.",
+    "Manuelle Suchprofile werden in dieser Browsersitzung mit einer temporären Wiederherstellungskopie im sessionStorage dieses Tabs für höchstens 12 Stunden gehalten. Sie sind keine dauerhafte Kontospeicherung; sie überstehen ein Neuladen oder eine mobile Tab-Verwerfung nur in diesem Tab und werden bei Logout, Identitätswechsel, Widerruf der Einwilligung oder Schließen des Tabs entfernt. Es werden kein CV, kein CV-Hash und kein KI-Modell verwendet.",
   "manualProfiles.persistentBadge": "Dauerhaft im RIS-Konto",
   "manualProfiles.persistentNote":
     "Manuelle Suchprofile werden dauerhaft in deinem RIS-Konto gespeichert und bleiben nach einem Neuladen verfügbar. Es werden keine CV-Datei, kein CV-Hash und kein KI-Modell verwendet.",
@@ -4753,7 +4754,7 @@ const de: Dict = {
   "privacyStorage.notice.active": "Die dauerhafte Speicherung deiner Bewerbungen ist über RIS in deinem Konto aktiv. Lebensläufe und Suchprofile bleiben vorerst sitzungsbezogen.",
   "privacyStorage.notice.activeCv": "Die dauerhafte Speicherung deiner Bewerbungen und Lebensläufe ist über RIS in deinem Konto aktiv. Suchprofile bleiben vorerst sitzungsbezogen.",
   "privacyStorage.notice.durableActive": "Dauerhaft über RIS gespeichert: {areas}. Nicht genannte Bereiche bleiben sitzungsbezogen.",
-  "privacyStorage.sessionText.durableActive": "Sitzungsbezogen bleiben: {areas}. Beim Neuladen werden diese Daten verworfen.",
+  "privacyStorage.sessionText.durableActive": "Sitzungsbezogen bleiben: {areas}. Diese Daten bleiben in diesem Browser-Tab und können nach einem Neuladen bis zu 12 Stunden aus dem sessionStorage dieses Tabs wiederhergestellt werden; roher CV- oder Anschreibentext wird nie gespeichert.",
   "privacyStorage.risText.durableActive": "Dauerhaft über RIS gespeichert: {areas}. Jeder Bereich behält seine eigene Einwilligung und seinen Löschweg.",
   "privacyStorage.area.search": "Suche",
   "privacyStorage.area.cvWorkshop": "Lebenslauf-Werkstatt",
@@ -4782,7 +4783,8 @@ const de: Dict = {
   "privacyStorage.aiTitle": "Externe KI-Verarbeitung",
   "privacyStorage.aiText": "KI-Anfragen haben eine eigene Einwilligung und Datenschutzgrenze. Eine KI-Einwilligung ist keine Speichereinwilligung und aktiviert keine dauerhafte Speicherung deiner Bewerbungsunterlagen.",
   "privacyStorage.sessionTitle": "Sitzungsbezogene Browser-Daten",
-  "privacyStorage.sessionText": "Suche, Lebenslauf-Werkstatt, Anschreiben und Bewerbungen bleiben derzeit nur in dieser Browsersitzung. Beim Neuladen werden sie verworfen.",
+  "privacyStorage.sessionText": "Suche, Lebenslauf-Werkstatt, Anschreiben und Bewerbungen bleiben derzeit nur in dieser Browsersitzung. Abgeleitete CV-/Suchprofildaten und deine Auswahl können nach einem Neuladen bis zu 12 Stunden aus dem sessionStorage dieses Tabs wiederhergestellt werden; roher CV- oder Anschreibentext wird nie gespeichert.",
+  "privacyStorage.recoveryNotice": "Sitzungswiederherstellung: Dieser Browser-Tab hält eine temporäre Kopie im sessionStorage dieses Tabs für höchstens 12 Stunden, damit ein Neuladen oder eine mobile Tab-Verwerfung nicht erneut die CV-Profil-Extraktion erfordert. Sie enthält nur abgeleitete Such-/ATS-Profile, deine manuellen Sitzungsprofile, den CV-Inhalts-Hash, minimale Datei-Metadaten und deine aktuelle Auswahl. Sie enthält nie die PDF-Datei, extrahierten CV-Text, Anschreibentext, Tokens oder Bewerbungsdaten, übersteht nie Logout, Identitätswechsel, Widerruf der Einwilligung oder CV-Löschung, wird nie mit anderen Tabs synchronisiert und weder in localStorage, IndexedDB noch auf dem Server gespeichert. Du kannst sie sofort mit „CV-Daten entfernen“, durch Löschen des CV, durch Widerruf der relevanten Einwilligung oder durch Schließen des Tabs löschen.",
   "privacyStorage.sessionText.active": "Suche, Lebenslauf-Werkstatt und Suchprofile bleiben derzeit nur in dieser Browsersitzung. Bewerbungen werden mit deiner Einwilligung dauerhaft über RIS in deinem Konto gespeichert.",
   "privacyStorage.sessionText.activeCv": "Suche und Suchprofile bleiben derzeit nur in dieser Browsersitzung. Bewerbungen und Lebensläufe werden mit deiner Einwilligung dauerhaft über RIS in deinem Konto gespeichert.",
   "privacyStorage.risTitle": "Geplante dauerhafte RIS-Speicherung",

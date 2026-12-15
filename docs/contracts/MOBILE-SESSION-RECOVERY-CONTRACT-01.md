@@ -26,7 +26,7 @@ key:  mays.session-recovery.v1:<identityKey>
 
 - Record envelope schema version: `1` (`SESSION_RECOVERY_SCHEMA_VERSION = 1`).
 - Envelope: `{ schemaVersion, createdAt, expiresAt, identityKey, data }`.
-- Unknown envelope keys, unknown field keys, wrong schema version, mismatched identity or any validation failure discards the **whole** payload (no partial restore) and removes the key.
+- Unknown envelope keys, unknown field keys, wrong schema version, mismatched identity or any validation failure discards the **whole** payload (no partial restore) and removes the key. A failed/invalid write (including over-cap or >512 KB serialized payloads) also removes any existing key (fail closed) instead of leaving a stale record restorable.
 
 ## 3. Field allowlist (v1)
 
@@ -69,7 +69,7 @@ Explicitly excluded and rejected by the allowlist/validation (also rejected if f
 
 - Guest and authenticated identities use different keys. No implicit guest → account carry-over: a guest record is never restored for an authenticated identity and is removed on identity transition.
 - No cross-tab synchronization of the recovery payload. No `BroadcastChannel` message carries recovery data. Each tab only writes/reads its own `sessionStorage`.
-- Tab duplication / opener copies / fresh navigations: a copy context (`window.opener` present, or Navigation Timing type `navigate`) is treated as foreign and its copied recovery payload is discarded without restoring. Reload / back-forward (including mobile tab discard restore) is the only restore path. Browser-restored tabs still must pass identity binding and the absolute TTL check.
+- Tab duplication / opener copies / fresh navigations: a copy context (`window.opener` present, or Navigation Timing type `navigate`) is treated as foreign and its copied recovery payload is discarded without restoring. Any `window.opener` is conservatively treated as a copy context. The `navigate` navigation type intentionally also covers a full-document navigation and an OIDC redirect return to the app: such a return discards a pre-redirect recovery record fail-safe instead of restoring it. Reload / back-forward (including mobile tab discard restore) is the only restore path. Browser-restored tabs still must pass identity binding and the absolute TTL check.
 - Fail safe: unverifiable identity (`auth:unverified`), key/identity mismatch, corrupt JSON or any schema violation discards the whole payload and removes the key; never partially restores.
 - On identity change, logout or erasure, all recovery keys in the tab are removed (also on the existing cross-tab logout/erasure control event).
 
@@ -93,6 +93,8 @@ Explicitly excluded and rejected by the allowlist/validation (also rejected if f
 - Purpose scopes are kept separate: `cv-storage`, `search-profile-storage`, `application-storage` and local CV AI-processing consent / explicit CV data removal only purge their matching recovery slice and matching in-memory caches.
 - Consent withdrawal purges only the tab-local recovery copy and session caches. It **does not** substitute or replace the existing server-side RIS deletion/retention contracts (stored data remains subject to the server consent/erasure path).
 - AI processing consent (`cvState.consentGiven`) still gates every `/api/profile` call; recovery restore never triggers an AI request or a CV reprocess.
+- Restore never bypasses consent revalidation: when a server-side storage consent is required (`cv-storage` / `search-profile-storage` for a verified account with storage enabled), restore waits until that consent fetch has settled. While it is pending nothing consent-gated is applied or shown; on fetch failure/unknown consent or a `WITHDRAWN` status the matching recovery slice is pruned before restore (fail-safe). This tab-local pruning remains separate from the server-side RIS deletion/retention contract.
+- Restored selection IDs (`selectedSavedSearchId`, `activeAtsEntryId`) are validated against the restored unexpired search/ATS lists; dangling IDs are restored as `null`.
 - If a recovery record is missing/invalid/expired, the existing behavior applies (fresh tab state, explicit re-upload/reprocessing).
 
 ## 8. XSS and storage availability

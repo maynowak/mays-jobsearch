@@ -165,3 +165,39 @@ describe("i18n - language switching", () => {
     expect(document.documentElement.lang).toBe("de");
   });
 });
+
+describe("i18n - session recovery transparency notice", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+  });
+
+  it("provides truthful 12h tab-local recovery wording and the §9 notice in DE and EN", async () => {
+    localStorage.setItem("mj-lang", "de");
+    const { result } = renderHook(() => useLang(), { wrapper: LangProvider });
+    const deNotice = result.current.t("privacyStorage.recoveryNotice");
+    expect(deNotice).toMatch(/12 Stunden/);
+    expect(deNotice).toMatch(/sessionStorage/);
+    expect(deNotice).toMatch(/PDF-Datei/);
+    expect(result.current.t("privacyStorage.sessionText")).toMatch(/12 Stunden/);
+    expect(result.current.t("privacyStorage.sessionText")).not.toMatch(/werden sie verworfen/i);
+    expect(result.current.t("manualProfiles.sessionNote")).toMatch(/12 Stunden/);
+    expect(result.current.t("cv.profilesPrivacyNote")).toMatch(/12 Stunden/);
+
+    await act(async () => {
+      result.current.setLang("en");
+    });
+    const enNotice = result.current.t("privacyStorage.recoveryNotice");
+    expect(enNotice).toMatch(/12 hours/);
+    expect(enNotice).toMatch(/session\s?storage/i);
+    expect(enNotice).toMatch(/never contains the PDF/i);
+    expect(result.current.t("privacyStorage.sessionText")).toMatch(/12 hours/);
+    expect(result.current.t("privacyStorage.sessionText")).not.toMatch(/discards them/i);
+    expect(result.current.t("manualProfiles.sessionNote")).toMatch(/12 hours/);
+    expect(result.current.t("cv.profilesPrivacyNote")).toMatch(/12 hours/);
+  });
+});

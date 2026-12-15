@@ -568,6 +568,13 @@ export function sessionRecoveryKey(profileKey: string | null | undefined): strin
  * A duplicated/opened tab or a fresh navigation can inherit a copy of the
  * opener/tab sessionStorage. Restore only in the original tab's reload or
  * history traversal; discard copied payloads instead of restoring them.
+ *
+ * Conservatively any `window.opener` counts as a copy context. The Navigation
+ * Timing check intentionally treats `navigate` as a copy context as well:
+ * full-document navigations (including an OIDC redirect return to the app)
+ * discard a pre-redirect recovery record fail-safe instead of restoring it.
+ * Only reload / back-forward (including mobile tab discard restore) restores;
+ * browser-restored tabs still pass identity binding and the absolute TTL.
  */
 export function isSessionRecoveryCopyContext(): boolean {
   try {
@@ -643,6 +650,9 @@ export function saveSessionRecovery(
     // Re-validate on write: excluded/unknown fields can never enter storage.
     sanitized = parseData(data);
   } catch {
+    // Fail closed: an invalid/over-cap save must not leave a stale record
+    // restorable behind it.
+    safeRemove(store, key);
     return false;
   }
   if (isEmptySessionRecoveryData(sanitized)) {
@@ -684,6 +694,13 @@ export function saveSessionRecovery(
   try {
     serialized = JSON.stringify(record);
   } catch {
+    safeRemove(store, key);
+    return false;
+  }
+  // Write-side size guard symmetric to parseEnvelope: never write a payload
+  // that readSessionRecovery would silently reject later.
+  if (serialized.length > SESSION_RECOVERY_MAX_SERIALIZED_LENGTH) {
+    safeRemove(store, key);
     return false;
   }
   return safeSet(store, key, serialized);
@@ -782,7 +799,12 @@ function mutateRecord(
       ...existing,
       data: clamped,
     };
-    safeSet(store, key, JSON.stringify(record));
+    const serialized = JSON.stringify(record);
+    if (serialized.length > SESSION_RECOVERY_MAX_SERIALIZED_LENGTH) {
+      safeRemove(store, key);
+      return false;
+    }
+    safeSet(store, key, serialized);
     return true;
   } catch {
     safeRemove(store, key);

@@ -11,7 +11,8 @@ import { secureRandomIdSuffix } from "./secureRandomId";
 // Ein manuelles Suchprofil ...
 //  - braucht keinen CV und keinen CV-Hash (es entsteht kein kuenstlicher CV),
 //  - wird ausschliesslich fuer die laufende Sitzung gehalten (kein
-//    localStorage, keine Kontopersistenz),
+//    localStorage, keine Kontopersistenz; optional tab-lokale
+//    Wiederherstellungskopie max. 12h im sessionStorage),
 //  - loest durch Erstellen/Bearbeiten/Speichern/Auswaehlen/Duplizieren/Loeschen
 //    keinerlei Modellaufruf aus,
 //  - verwendet den bestehenden Suchvertrag (`Profile`) weiter, statt eine
@@ -71,14 +72,49 @@ export interface ManualSearchProfileRepositoryOptions {
   createId?: () => string;
 }
 
+// Mirror the session recovery parse caps so in-memory manual profiles remain
+// representable in the approved tab-local recovery envelope.
+const MAX_PROFILE_ID_LENGTH = 200;
+const MAX_PROFILE_NAME_LENGTH = 200;
+const MAX_PROFILE_DESCRIPTION_LENGTH = 1000;
+const MAX_PROFILE_SKILLS_TEXT_LENGTH = 4000;
+const MAX_PROFILE_CITY_LENGTH = 200;
+const MAX_PROFILE_ROLE_ITEMS = 50;
+const MAX_PROFILE_TERM_ITEMS = 100;
+const MAX_PROFILE_TERM_LENGTH = 200;
+const MAX_PROFILE_MODES = 20;
+const MAX_PROFILE_TIMESTAMP_LENGTH = 64;
+
+function capText(value: string | undefined, maxLength: number): string {
+  return String(value ?? "").slice(0, maxLength);
+}
+
+function capTextList(
+  values: string[] | undefined,
+  maxItems: number,
+  maxLength: number
+): string[] {
+  return (values ?? []).slice(0, maxItems).map((value) => capText(value, maxLength));
+}
+
 function cloneProfile(profile: Profile): Profile {
   return {
-    skills: profile.skills ?? "",
-    targetRoles: [...(profile.targetRoles ?? [])],
-    city: profile.city ?? "",
-    radiusKm: profile.radiusKm ?? null,
-    workModes: [...(profile.workModes ?? [])],
-    employmentTypes: [...(profile.employmentTypes ?? [])],
+    skills: capText(profile.skills, MAX_PROFILE_SKILLS_TEXT_LENGTH),
+    targetRoles: capTextList(
+      profile.targetRoles,
+      MAX_PROFILE_ROLE_ITEMS,
+      MAX_PROFILE_TERM_LENGTH
+    ),
+    city: capText(profile.city, MAX_PROFILE_CITY_LENGTH),
+    radiusKm:
+      typeof profile.radiusKm === "number" &&
+      Number.isFinite(profile.radiusKm) &&
+      profile.radiusKm >= 0 &&
+      profile.radiusKm <= 100000
+        ? profile.radiusKm
+        : null,
+    workModes: [...(profile.workModes ?? [])].slice(0, MAX_PROFILE_MODES),
+    employmentTypes: [...(profile.employmentTypes ?? [])].slice(0, MAX_PROFILE_MODES),
   };
 }
 
@@ -86,24 +122,39 @@ function clonePreferences(
   preferences: ManualSearchProfilePreferences | undefined
 ): ManualSearchProfilePreferences {
   return {
-    requiredSkills: [...(preferences?.requiredSkills ?? [])],
-    preferredSkills: [...(preferences?.preferredSkills ?? [])],
-    excludedTerms: [...(preferences?.excludedTerms ?? [])],
+    requiredSkills: capTextList(
+      preferences?.requiredSkills,
+      MAX_PROFILE_TERM_ITEMS,
+      MAX_PROFILE_TERM_LENGTH
+    ),
+    preferredSkills: capTextList(
+      preferences?.preferredSkills,
+      MAX_PROFILE_TERM_ITEMS,
+      MAX_PROFILE_TERM_LENGTH
+    ),
+    excludedTerms: capTextList(
+      preferences?.excludedTerms,
+      MAX_PROFILE_TERM_ITEMS,
+      MAX_PROFILE_TERM_LENGTH
+    ),
   };
 }
 
 /** Defensive Kopie — kein Aufrufer kann den gespeicherten Datensatz mutieren. */
 export function cloneManualSearchProfile(profile: ManualSearchProfile): ManualSearchProfile {
+  const description = profile.description;
   return {
-    id: profile.id,
+    id: capText(profile.id, MAX_PROFILE_ID_LENGTH),
     schemaVersion: MANUAL_SEARCH_PROFILE_SCHEMA_VERSION,
-    name: profile.name,
-    ...(profile.description === undefined ? {} : { description: profile.description }),
+    name: capText(profile.name, MAX_PROFILE_NAME_LENGTH),
+    ...(description === undefined
+      ? {}
+      : { description: capText(description, MAX_PROFILE_DESCRIPTION_LENGTH) }),
     origin: "manual",
     searchConfig: cloneProfile(profile.searchConfig),
     matchingPreferences: clonePreferences(profile.matchingPreferences),
-    createdAt: profile.createdAt,
-    updatedAt: profile.updatedAt,
+    createdAt: capText(profile.createdAt, MAX_PROFILE_TIMESTAMP_LENGTH),
+    updatedAt: capText(profile.updatedAt, MAX_PROFILE_TIMESTAMP_LENGTH),
   };
 }
 
@@ -165,12 +216,16 @@ export function createManualSearchProfile(
   options: ManualSearchProfileRepositoryOptions = {}
 ): ManualSearchProfile {
   const nowIso = new Date(options.now?.() ?? Date.now()).toISOString();
-  const id = (options.createId ?? defaultCreateId)();
+  const id = capText((options.createId ?? defaultCreateId)(), MAX_PROFILE_ID_LENGTH);
+  const name = capText(draft.name.trim(), MAX_PROFILE_NAME_LENGTH);
+  const description = draft.description.trim();
   return {
     id,
     schemaVersion: MANUAL_SEARCH_PROFILE_SCHEMA_VERSION,
-    name: draft.name.trim(),
-    ...(draft.description.trim() ? { description: draft.description.trim() } : {}),
+    name,
+    ...(description
+      ? { description: capText(description, MAX_PROFILE_DESCRIPTION_LENGTH) }
+      : {}),
     origin: "manual",
     searchConfig: cloneProfile(draft.searchConfig),
     matchingPreferences: clonePreferences(draft.matchingPreferences),
@@ -188,10 +243,13 @@ export function applyManualSearchProfileDraft(
   draft: ManualSearchProfileDraft,
   now: number = Date.now()
 ): ManualSearchProfile {
+  const description = draft.description.trim();
   return {
     ...cloneManualSearchProfile(existing),
-    name: draft.name.trim(),
-    ...(draft.description.trim() ? { description: draft.description.trim() } : { description: undefined }),
+    name: capText(draft.name.trim(), MAX_PROFILE_NAME_LENGTH),
+    ...(description
+      ? { description: capText(description, MAX_PROFILE_DESCRIPTION_LENGTH) }
+      : { description: undefined }),
     searchConfig: cloneProfile(draft.searchConfig),
     matchingPreferences: clonePreferences(draft.matchingPreferences),
     updatedAt: new Date(now).toISOString(),
@@ -205,11 +263,14 @@ export function duplicateManualSearchProfile(
   options: ManualSearchProfileRepositoryOptions = {}
 ): ManualSearchProfile {
   const nowIso = new Date(options.now?.() ?? Date.now()).toISOString();
-  const id = (options.createId ?? defaultCreateId)();
+  const id = capText((options.createId ?? defaultCreateId)(), MAX_PROFILE_ID_LENGTH);
   return {
     ...cloneManualSearchProfile(source),
     id,
-    name: (name ?? source.name).trim() || source.name,
+    name: capText(
+      (name ?? source.name).trim() || source.name,
+      MAX_PROFILE_NAME_LENGTH
+    ),
     createdAt: nowIso,
     updatedAt: nowIso,
   };
@@ -218,7 +279,9 @@ export function duplicateManualSearchProfile(
 /**
  * In-Memory-Repository fuer die laufende Sitzung.
  *
- * Bewusst kein localStorage/kein Backend: ein Reload beendet die Sammlung.
+ * Bewusst kein localStorage/kein Backend: ein Reload beendet die Sammlung;
+ * dieselbe Tab-Sitzung kann manuelle Profile bis zu 12 Stunden tab-lokal aus
+ * dem sessionStorage wiederherstellen (JM-MOBILE-SESSION-CONTINUITY-01).
  * Die UI muss deshalb eindeutig "Fuer diese Sitzung speichern" kommunizieren.
  */
 export function createManualSearchProfileRepository(
