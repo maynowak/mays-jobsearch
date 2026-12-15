@@ -1,4 +1,5 @@
 import { CAREER_CONTEXT_FORMAT, CAREER_CONTEXT_SCHEMA_VERSION, validateCareerContext, type CareerContextV1 } from "./knowledge";
+import { UNVERIFIED_AUTH_KEY } from "../authIdentity";
 
 /**
  * FA04 session-only persistence. The career context is a draft file exchange;
@@ -35,6 +36,10 @@ export function readCareerContextSession(profileKey: string): CareerContextV1 | 
   const store = storage();
   if (!store) return null;
   dropLegacy(store);
+  if (profileKey === UNVERIFIED_AUTH_KEY) {
+    store.removeItem(careerContextSessionKey(profileKey));
+    return null;
+  }
   try {
     const raw = store.getItem(careerContextSessionKey(profileKey));
     if (!raw) return null;
@@ -57,6 +62,11 @@ export function readCareerContextSession(profileKey: string): CareerContextV1 | 
 export function writeCareerContextSession(profileKey: string, context: CareerContextV1): void {
   const store = storage();
   if (!store) return;
+  // authIdentity contract: an unverified identity is never persisted.
+  if (profileKey === UNVERIFIED_AUTH_KEY) {
+    try { store.removeItem(careerContextSessionKey(profileKey)); } catch { /* noop */ }
+    return;
+  }
   try {
     store.setItem(careerContextSessionKey(profileKey), JSON.stringify(context));
   } catch {

@@ -255,6 +255,13 @@ export function resetCvProfileLists(): void {
   buckets.clear();
 }
 
+// Explicit CV deletion: remove the named search/ATS profiles that belong to
+// exactly this CV hash, without touching other CVs in the same tab.
+export function deleteCvProfileBucket(hash: string | null | undefined): boolean {
+  if (!hash) return false;
+  return buckets.delete(hash);
+}
+
 // Einmalige Bereinigung von Altlasten aus CV-PROFILE-LISTS-01 (v1 speicherte
 // in localStorage). Laeuft beim App-Start; entfernt alle mj-cv-lists:*-Keys.
 export function purgeLegacyCvListsFromLocalStorage(): number {

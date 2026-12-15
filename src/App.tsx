@@ -64,6 +64,7 @@ import CvProfileResult from "./components/CvProfileResult";
 import ProfileStorageChoice, { type ProfileStorageChoiceValue } from "./components/ProfileStorageChoice";
 import CvProfilesOverlay from "./components/CvProfilesOverlay";
 import { 
+  deleteCvProfileBucket,
   purgeLegacyCvListsFromLocalStorage, 
   readCvProfileLists, 
   resetCvProfileLists, 
@@ -1273,6 +1274,15 @@ const isSearch = window.location.pathname === "/search";
 
   const handleRemoveCvDocument = (id: string) => {
     cvOperationRef.current = null;
+    // Explicit single-CV deletion: remove the named profiles that belong to
+    // this CV hash as well, and clear workflow state derived from the CV.
+    const removedHash = cvState.documents.find((doc) => doc.id === id)?.hash ?? null;
+    deleteCvProfileBucket(removedHash);
+    if (profilesDocId === id) setProfilesDocId(null);
+    setAtsProfileName("");
+    setEditingSearchName(null);
+    setSelectedSavedSearchId(null);
+    setActiveAtsEntryId(null);
     setCvState((prev) => {
       const remaining = prev.documents.filter((doc) => doc.id !== id);
       const wasSelected = prev.selectedDocumentIds.includes(id);
@@ -1282,7 +1292,11 @@ const isSearch = window.location.pathname === "/search";
           ? [remaining[0].id]
           : remainingSelectedIds;
       return {
-        ...prev,
+        ...createInitialCvState(),
+        // Session-level consent/options stay valid for remaining documents.
+        consentGiven: prev.consentGiven,
+        anonymizationMode: prev.anonymizationMode,
+        processingGoal: prev.processingGoal,
         documents: remaining.map((doc) => ({ ...doc, selected: selectedDocumentIds.includes(doc.id) })),
         selectedDocumentIds,
         step: remaining.length > 0 ? "document-selected" : "idle",
@@ -1440,6 +1454,7 @@ const isSearch = window.location.pathname === "/search";
         profilesEqual(entry.profile, profile)
       )
     );
+    cvOperationRef.current = null;
     resetCvProfileLists();
     purgeLegacyCvListsFromLocalStorage();
     setProfilesDocId(null);
@@ -1448,6 +1463,8 @@ const isSearch = window.location.pathname === "/search";
     setSelectedSavedSearchId(null);
     setActiveAtsEntryId(null);
     setEditingSearchName(null);
+    setAtsJob(null);
+    setAtsDescriptionOrigin("original");
     setCvProfileStoreVersion((version) => version + 1);
     setConsentDismissed(false);
     setLetterJob(null);
@@ -2037,6 +2054,10 @@ const isSearch = window.location.pathname === "/search";
   };
 
   const createProfileFromPdf = async (doc: CvDocument) => {
+    // S14: a synchronous in-flight lock prevents a second /api/profile AI
+    // call from a double tap, synthetic click or resumed-page trigger while
+    // the first processing operation is still running.
+    if (cvOperationRef.current) return;
     // Snapshot the selected mode before any asynchronous extraction work. The
     // model-bound text must follow the choice made in the options step, never
     // a later/default state value.
@@ -2143,6 +2164,8 @@ const isSearch = window.location.pathname === "/search";
             : t("cv.processError"),
         errorBackStep: modelError ? "model-selection" : null,
       }));
+    } finally {
+      if (cvOperationRef.current === operationToken) cvOperationRef.current = null;
     }
   };
 
