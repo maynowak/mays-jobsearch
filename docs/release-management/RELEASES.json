@@ -609,6 +609,7 @@
       "baseVersion": "2.14.1",
       "version": "2.14.2",
       "impact": "PATCH",
+      "sourceCommit": "c4d9ff23083c18a5c273645a80e52c38d37ec6a2",
       "prs": [
         {
           "pr": 155,
@@ -630,6 +631,7 @@
       "version": "2.14.3",
       "baseVersion": "2.14.2",
       "impact": "PATCH",
+      "sourceCommit": "79a7a967f76a86a67212813a83af48e5d67b482a",
       "title": "Job Detail Polish Closure",
       "date": "2026-12-14",
       "status": "released",

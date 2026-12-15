@@ -112,6 +112,11 @@ Geprüfte Regeln (eine Implementierung in `lib/release-consistency.mjs`, von bei
   Abdeckung ist ein Finding — nie stillschweigend akzeptiert.
 - Release-Impact wird nur aus **ausstehenden** `Unreleased`-Abschnitten **oberhalb** des neuesten
   Release-Eintrags abgeleitet (Heuristik, informativ); der Vorschlag ist nie eine Freigabe.
+- Der Ledger `docs/release-management/RELEASES.json` wird mit demselben Vertrag wie in
+  `prepare-release.mjs` geprüft (`lib/release-ledger.mjs`): Schema, Pflicht-`sourceCommit`,
+  auflösbare `sourceCommit`-/`releaseCommit`-Bindungen im Git-Checkout, eindeutige PRs und
+  reproduzierbare Impact-/Versionsableitung. Fehlende oder nicht nachvollziehbare Bindungen
+  blockieren `release:readiness` und damit `release:verify` fail-closed.
 
 ## Release-Policy und Version-Automation (01G)
 
@@ -143,7 +148,7 @@ npm run release:references   # Link-/Referenz-Integrität
 npm run release:metadata     # Build-Metadaten (dynamisch verpflichtend; --fixture nur in Fixtures)
 npm run release:readiness    # Release-Readiness
 npm run release:prepare -- --release <id> --pr <N>:<IMPACT>   # Vorbereitung (read-only)
-npm run release:verify       # alle fünf Read-only-Gates in einem Lauf
+npm run release:verify       # alle sechs Read-only-Gates in einem Lauf
 ```
 
 PR-Klassifikation: [`PR-CLASSIFICATION-TEMPLATE.md`](PR-CLASSIFICATION-TEMPLATE.md) und

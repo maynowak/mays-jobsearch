@@ -12150,3 +12150,15 @@ Ergebnis:
 - **PR #157:** Required Checks grün; ein HIGH-CodeQL-Alert (`js/incomplete-string-escaping`) im Harness durch Backslash-Escaping behoben.
 - **Merge** signiert, Tag `v2.14.3` signiert und verifiziert, Release veröffentlicht, Ledger `released`.
 - Log: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md
+
+2026-12-15 · JM-RELEASE-LEDGER-INTEGRITY-01 — RELEASE-LEDGER INTEGRITY VERIFIED
+- Status: **DRAFT PR — LEDGER REMEDIATED, PATCH 2.14.4 DRY-RUN PASS, KEIN MERGE/RELEASE/DEPLOY**
+- Typ: Root-Cause-Analyse und gezielte Ledger-Remediation; Branch `feature/jm-release-ledger-integrity-01`; Basis main 2.14.3, Version unverändert.
+- **Root Cause:** Records 2.14.2/2.14.3 manuell ohne Pflichtfeld `sourceCommit` angelegt; Closure füllte es nicht nach; `release:verify` hatte kein Ledger-Gate, nur `prepare-release` validierte den Ledger.
+- **Evidenz:** 2.14.2 `sourceCommit` = Parent des Prep-Commits „chore(release): prepare 2.14.2“; 2.14.3 `sourceCommit` = Parent des Commits „fix(ux): close the mobile tooltip, dialog width and quality consistency“ („Prepares 2.14.3 locally“, 2.14.2→2.14.3). Exakte SHAs und Belege stehen in Report Abschnitt 3. Alle 26 Records geprüft; keine weiteren fehlenden/ungültigen `sourceCommit`-Bindungen.
+- **Remediation:** Gemeinsames Modul `lib/release-ledger.mjs` für `prepare-release` und `release:verify`/`release:readiness`; Pflicht-`sourceCommit`, auflösbare Source-/Release-Commits in Git-Checkouts, Impact-/Versionskonsistenz fail-closed; `fixture` nur außerhalb Git.
+- **Tests:** neue Ledger-Integritätssuite 11/11; Release-Management 253/253; Build PASS; `release:verify` 6/6 PASS; 2.14.4-Dry-Run PASS (integrierter Main als Source, Ziel 2.14.4, read-only); Audit/Report-Index/Referenzen PASS.
+- **Security-Report:** `JM-SEO-SECURITY-INDEXNOW-01.md` um Post-Merge-Addendum „Alert #129 AUTO-FIXED“ ergänzt; historische Evidenz unverändert.
+- **Independent Review:** Claude Haiku 5.5, **PASS-WITH-NOTES** ohne blockierende Findings; initialer Report-Index-Drift behoben und nachgeprüft.
+- **Grenzen:** keine Produkt-/Versionsänderung, kein Tag/Release/Main-Merge/Deployment/IndexNow.
+- Log: docs/reports/JM-RELEASE-LEDGER-INTEGRITY-01.md

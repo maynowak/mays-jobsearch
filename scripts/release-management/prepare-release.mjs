@@ -28,39 +28,21 @@ import {
 } from "./lib/changelog.mjs";
 import { inspectFooter } from "./lib/release-consistency.mjs";
 import { runBuildInfo, renderIdentity, parseIdentityText } from "./lib/build-metadata.mjs";
-import { checkReportPath } from "./lib/safe-path.mjs";
+import {
+  IMPACTS,
+  RANK,
+  RELEASE_ID_RE,
+  SOURCE_COMMIT_RE,
+  LEDGER_REL,
+  LEDGER_SCHEMA,
+  aggregateImpact,
+  isProvablyUnreleasedSuperseded,
+  loadLedger,
+  validateRecord,
+} from "./lib/release-ledger.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(HERE, "..", "..");
-
-const LEDGER_REL = join("docs", "release-management", "RELEASES.json");
-const LEDGER_SCHEMA = 1;
-const STATUSES = ["prepared", "applied", "released"];
-// Historical ledger records retain their original, read-only lifecycle labels.
-const LEGACY_LEDGER_STATUSES = new Set([
-  "superseded-acceptance-failed",
-  "superseded-never-released",
-  "superseded-by-2.8.0-pending-provider-acceptance",
-  "owner-approved",
-]);
-
-const IMPACTS = ["NONE", "PATCH", "MINOR", "MAJOR", "UNCLASSIFIED"];
-// A candidate may be reused by a later release only when it is provably
-// unreleased: superseded status, no tag, no GitHub release and no production deploy.
-const isProvablyUnreleasedSuperseded = (record) =>
-  record?.status === "superseded-never-released" &&
-  Array.isArray(record.prs) && record.prs.length === 1 &&
-  record.tag == null &&
-  record.githubRelease == null &&
-  (!Array.isArray(record.productionDeployments) || record.productionDeployments.length === 0);
-const RANK = { NONE: 0, PATCH: 1, MINOR: 2, MAJOR: 3 };
-const RELEASE_ID_RE = /^[a-z0-9][a-z0-9-]{2,63}$/;
-// Historical ledger records predate the strict slug rule and use a numeric
-// x.y.z suffix. Read compatibility is intentionally limited to that shape;
-// new --release IDs still use RELEASE_ID_RE only.
-const LEGACY_RELEASE_ID_RE = /^[a-z0-9][a-z0-9-]{2,50}(?:\.[0-9]+){2}$/;
-const isLedgerReleaseId = (value) => value.length <= 64 && (RELEASE_ID_RE.test(value) || LEGACY_RELEASE_ID_RE.test(value));
-const SOURCE_COMMIT_RE = /^([0-9a-f]{7,40}|fixture)$/;
 
 const USAGE = `Usage: node scripts/release-management/prepare-release.mjs --release <id> --pr <N>:<IMPACT> [--pr ...] [options]
 
@@ -197,18 +179,6 @@ function readJson(root, relativePath, { optional = false } = {}) {
   }
 }
 
-function aggregateImpact(prs) {
-  let best = "NONE";
-  for (const { impact } of prs) {
-    if (impact === "UNCLASSIFIED") {
-      const offender = prs.find((entry) => entry.impact === "UNCLASSIFIED");
-      return { category: "UNCLASSIFIED", reason: `PR #${offender.pr} is unclassified` };
-    }
-    if (RANK[impact] > RANK[best]) best = impact;
-  }
-  return { category: best, reason: `highest classification among ${prs.length} PR(s)` };
-}
-
 // Candidate identity: complete release content — date, exact source commit,
 // title (changelog heading) and the classified PR set with notes (REL-F19).
 function candidateSignature({ date, sourceCommit, title, prs }) {
@@ -229,77 +199,6 @@ function recordSignature(record) {
     title: record.title,
     prs: record.prs,
   });
-}
-
-// Strict ledger schema: structural corruption fails closed (exit 2), because a
-// damaged ledger cannot be used for release decisions.
-function loadLedger(root) {
-  const ledger = readJson(root, LEDGER_REL, { optional: true });
-  if (ledger === null) return { schemaVersion: LEDGER_SCHEMA, releases: [] };
-
-  if (!ledger || typeof ledger !== "object" || !Array.isArray(ledger.releases)) {
-    throw new MalformedError(`${LEDGER_REL} must be an object with a "releases" array`);
-  }
-  if (ledger.schemaVersion !== LEDGER_SCHEMA) {
-    throw new MalformedError(`${LEDGER_REL} uses schemaVersion ${JSON.stringify(ledger.schemaVersion)}, expected ${LEDGER_SCHEMA}`);
-  }
-
-  const ids = new Set();
-  const coveredPrs = new Map();
-  for (const [index, record] of ledger.releases.entries()) {
-    const where = `${LEDGER_REL} releases[${index}]`;
-    if (!record || typeof record !== "object") throw new MalformedError(`${where} is not an object`);
-    if (!isLedgerReleaseId(String(record.releaseId))) throw new MalformedError(`${where}: invalid releaseId ${JSON.stringify(record.releaseId)}`);
-    if (ids.has(record.releaseId)) throw new MalformedError(`${where}: duplicate releaseId ${record.releaseId}`);
-    ids.add(record.releaseId);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(record.date))) throw new MalformedError(`${where}: invalid date ${JSON.stringify(record.date)}`);
-    for (const field of ["baseVersion", "version"]) {
-      if (!isValidSemver(String(record[field]))) throw new MalformedError(`${where}: ${field} ${JSON.stringify(record[field])} is not strict SemVer`);
-    }
-    if (!IMPACTS.includes(record.impact) || record.impact === "UNCLASSIFIED") {
-      throw new MalformedError(`${where}: invalid recorded impact ${JSON.stringify(record.impact)}`);
-    }
-    if (typeof record.title !== "string" || record.title.trim() === "") {
-      throw new MalformedError(`${where}: title is required (complete candidate identity)`);
-    }
-    if (!STATUSES.includes(record.status) && !LEGACY_LEDGER_STATUSES.has(record.status)) {
-      throw new MalformedError(`${where}: invalid status ${JSON.stringify(record.status)}`);
-    }
-    if (!SOURCE_COMMIT_RE.test(String(record.sourceCommit))) throw new MalformedError(`${where}: invalid sourceCommit ${JSON.stringify(record.sourceCommit)}`);
-    if (!Array.isArray(record.prs) || record.prs.length === 0) throw new MalformedError(`${where}: prs must be a non-empty array`);
-    for (const entry of record.prs) {
-      if (!Number.isInteger(entry.pr) || entry.pr <= 0) throw new MalformedError(`${where}: invalid PR number ${JSON.stringify(entry.pr)}`);
-      if (!IMPACTS.includes(entry.impact)) throw new MalformedError(`${where}: invalid PR impact ${JSON.stringify(entry.impact)}`);
-      if (isProvablyUnreleasedSuperseded(record)) continue;
-      if (coveredPrs.has(entry.pr)) {
-        throw new MalformedError(`${where}: PR #${entry.pr} already belongs to release ${coveredPrs.get(entry.pr)} (duplicate protection)`);
-      }
-      coveredPrs.set(entry.pr, record.releaseId);
-    }
-    if (!record.trace || typeof record.trace.report !== "string" || record.trace.report === "" || typeof record.trace.auditlog !== "string" || record.trace.auditlog === "") {
-      throw new MalformedError(`${where}: trace.report and trace.auditlog are required`);
-    }
-    const tracePath = checkReportPath(root, record.trace.report, { requireExists: false });
-    if (!tracePath.ok) {
-      throw new MalformedError(`${where}: trace.report ${JSON.stringify(record.trace.report)} ${tracePath.reason}`);
-    }
-  }
-  return ledger;
-}
-
-// Internal consistency of a stored candidate: impact aggregation and version
-// derivation must still reproduce the recorded values.
-function validateRecord(record) {
-  const problems = [];
-  const aggregation = aggregateImpact(record.prs);
-  if (aggregation.category !== record.impact) {
-    problems.push(`recorded impact ${record.impact} does not equal the aggregation of its PRs (${aggregation.category})`);
-  }
-  const expected = bumpVersion(record.baseVersion, record.impact);
-  if (expected !== record.version) {
-    problems.push(`recorded version ${record.version} does not match ${record.baseVersion} + ${record.impact} (expected ${expected})`);
-  }
-  return problems;
 }
 
 function gitHead(root) {
@@ -389,9 +288,15 @@ function main() {
   const findings = [];
   const info = [];
 
-  // --- ledger (schema is validated fail-closed) ---
+  // --- ledger (schema and commit bindings are validated fail-closed) ---
   const ledger = loadLedger(opts.root);
   const existing = ledger.releases.find((entry) => entry.releaseId === opts.release) || null;
+  for (const record of ledger.releases) {
+    if (record === existing) continue;
+    for (const problem of validateRecord(record)) {
+      findings.push(`ledger record ${record.releaseId}: ${problem}`);
+    }
+  }
 
   // --- authoritative version source + lock ---
   const pkg = readJson(opts.root, "package.json");

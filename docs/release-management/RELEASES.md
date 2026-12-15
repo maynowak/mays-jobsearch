@@ -133,6 +133,16 @@ Jede Kandidatur ist an ihren **exakten Quell-Commit** und ihre **klassifizierte 
 Strukturell defekte Ledger (falsches `schemaVersion`, ungültige Werte, doppelte Release-IDs, doppelte
 PRs, fehlender Trace) werden **fail-closed** mit Exit 2 abgewiesen.
 
+`sourceCommit` ist der Repository-HEAD vor dem Version-Bump-/Release-Prep-Commit. Derselbe
+Ledger-Validierungsvertrag (`lib/release-ledger.mjs`) wird von `prepare-release.mjs` und
+`release:verify` (über `check-release-readiness.mjs`) verwendet. `sourceCommit` ist Pflicht;
+`sourceCommit` und ein vorhandenes `releaseCommit` müssen syntaktisch gültig und in einem
+Git-Checkout als Commit auflösbar sein (`fixture` ist nur außerhalb eines Git-Checkouts zulässig).
+Fehlende, ungültige oder nicht nachvollziehbare Commit-Bindungen sowie inkonsistente
+Impact-/Versionsangaben blockieren fail-closed. In `prepare-release.mjs` führen strukturelle
+Ledger-Fehler zu Exit 2; in `release:readiness`/`release:verify` werden dieselben Ledger-Befunde
+als blockierende Findings mit Exit 1 gemeldet.
+
 ## 10. Kommandos
 
 ```bash

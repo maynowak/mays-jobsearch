@@ -57,6 +57,7 @@ repository (used by `tests/release-management/`).
 | `lib/changelog.mjs` | Strict SemVer, release-entry ordering, auditlog PR coverage detection, exception hygiene |
 | `lib/changelog-exceptions.mjs` | Explicit, evidence-backed changelog coverage exceptions |
 | `lib/release-consistency.mjs` | Single consistency routine shared by the 01D/01E CLIs + impact classification |
+| `lib/release-ledger.mjs` | Shared ledger schema, commit-binding and record-consistency contract for `prepare-release` and `release:verify`/`release:readiness` |
 | `lib/build-metadata.mjs` | Build-identity contract: `buildInfo.ts` static checks, dynamic `buildInfo()` run, identity rendering/parsing |
 | `build-report-index.mjs` | Index generator / drift detector (`--write` to persist) |
 | `validate-report-index.mjs` | Read-only validator with fail-closed exit codes |
@@ -79,6 +80,10 @@ repository (used by `tests/release-management/`).
 - Every auditlog record `PR [#N]` (not marked `OPEN`/`DRAFT`) must be covered by the
   changelog (`#N`) or an explicit exception in `lib/changelog-exceptions.mjs`. Unresolved
   coverage is an actionable finding, never silently accepted.
+- The release ledger (`docs/release-management/RELEASES.json`) is validated by `lib/release-ledger.mjs`
+  in both `prepare-release` and `release:readiness`/`release:verify`: strict schema, mandatory
+  `sourceCommit`, resolvable source/release commit bindings in git checkouts, duplicate protection
+  and reproducible record impact/version derivation. Missing or unresolvable bindings fail closed.
 - Malformed input (missing/unreadable file, invalid JSON, unknown argument) exits `2`.
 - Pending changes without an explicit impact classification are `UNCLASSIFIED` and **block** the
   readiness gate — never silently `NONE`.

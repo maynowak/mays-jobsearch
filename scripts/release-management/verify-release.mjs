@@ -31,7 +31,7 @@ const USAGE = `Usage: node scripts/release-management/verify-release.mjs [--root
 Unified read-only release verification (spawns the existing validators):
   - version consistency (strict SemVer, both lock fields, footer order, changelog ordering/coverage)
   - build metadata (package/lock/footer/buildInfo static + dynamic)
-  - release readiness (impact classification, blocking findings, report index presence)
+  - release readiness (impact classification, blocking findings, report index presence, ledger schema and commit bindings)
   - report index (read-only drift check)
   - reference and link integrity
 

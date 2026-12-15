@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 791 |
-| Einträge mit Report-Verweis | 743 |
-| Verknüpfte Reports | 749 |
+| Log-Einträge | 792 |
+| Einträge mit Report-Verweis | 744 |
+| Verknüpfte Reports | 750 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 471 |
 
@@ -890,4 +890,6 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-14 | rel-2026-12-14-2-14-3 | NOT_STATED | docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md |
 | 2026-12-14 | rel-2026-12-14-2-14-3 | NOT_STATED | docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md |
 | 2026-12-14 | rel-2026-12-14-2-14-3 | NOT_STATED | docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md |
+| 2026-12-15 | JM-RELEASE-LEDGER-INTEGRITY-01 | **DRAFT PR — LEDGER REMEDIATED, PATCH 2.14.4 DRY-RUN PASS, KEIN MERGE/RELEASE/DEPLOY** | docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md |
+| 2026-12-15 | JM-RELEASE-LEDGER-INTEGRITY-01 | **DRAFT PR — LEDGER REMEDIATED, PATCH 2.14.4 DRY-RUN PASS, KEIN MERGE/RELEASE/DEPLOY** | docs/reports/JM-RELEASE-LEDGER-INTEGRITY-01.md |
 
