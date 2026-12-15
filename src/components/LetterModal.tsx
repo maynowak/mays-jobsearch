@@ -109,6 +109,8 @@ interface Props {
   }) => Promise<LetterApplicationAdoptionResult>;
   hasApplicationDraft?: boolean;
   adoptionLocked?: boolean;
+  /** Keeps the in-memory letter state mounted while another dialog is open. */
+  suspended?: boolean;
   onOpenApplicationDocuments?: () => void;
   onClose: () => void;
 }
@@ -191,6 +193,7 @@ export default function LetterModal({
   onAdoptAsApplication,
   hasApplicationDraft = false,
   adoptionLocked = false,
+  suspended = false,
   onOpenApplicationDocuments,
   onClose,
 }: Props) {
@@ -321,6 +324,7 @@ export default function LetterModal({
   });
   latestSavedCvAuthRef.current = { token: savedCvToken, identity: savedCvIdentity };
   const savedCvListEnabled =
+    !suspended &&
     phase === "done" &&
     isRisCvStorageEnabled() &&
     Boolean(savedCvToken) &&
@@ -538,12 +542,12 @@ export default function LetterModal({
   }, []);
 
   useEffect(() => {
-    if (adoptionResult) adoptionStatusRef.current?.focus();
-  }, [adoptionResult]);
+    if (!suspended && adoptionResult) adoptionStatusRef.current?.focus();
+  }, [adoptionResult, suspended]);
 
   useEffect(() => {
-    if (adoptionError) adoptionErrorRef.current?.focus();
-  }, [adoptionError]);
+    if (!suspended && adoptionError) adoptionErrorRef.current?.focus();
+  }, [adoptionError, suspended]);
 
   useEffect(() => {
     if (loginConfirm) {
@@ -566,12 +570,21 @@ export default function LetterModal({
   // Keep the generated letter fully visible. A fixed-height textarea hides the
   // lower part of long letters behind its internal scrollbar.
   useEffect(() => {
-    if (phase !== "done") return;
+    if (suspended || phase !== "done") return;
     const editor = editorRef.current;
     if (!editor) return;
     editor.style.height = "auto";
     editor.style.height = `${editor.scrollHeight}px`;
-  }, [letter, phase]);
+  }, [letter, phase, suspended]);
+
+  // Returning from a suspended handoff restores focus to the letter dialog.
+  const wasSuspendedRef = useRef(suspended);
+  useEffect(() => {
+    const wasSuspended = wasSuspendedRef.current;
+    wasSuspendedRef.current = suspended;
+    if (suspended || !wasSuspended) return;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [suspended]);
 
   // Dialog focus, background scroll lock and focus restoration.
   // The heading is focused with preventScroll; focusing the generate button
@@ -613,6 +626,7 @@ export default function LetterModal({
   };
 
   useEffect(() => {
+    if (suspended) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -638,7 +652,7 @@ export default function LetterModal({
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, suspended]);
 
   const splitManualList = (value: string): string[] =>
     value
@@ -1084,8 +1098,10 @@ export default function LetterModal({
         model: activeModel,
       });
       setAdoptionResult(result === "updated" ? "updated" : "created");
-    } catch {
-      setAdoptionError(t("letter.handoff.failed"));
+    } catch (err) {
+      if ((err as { code?: string } | null)?.code !== "aborted") {
+        setAdoptionError(t("letter.handoff.failed"));
+      }
     } finally {
       adoptingRef.current = false;
       setAdopting(false);
@@ -1128,6 +1144,8 @@ export default function LetterModal({
   const location =
     formatGermanLocation(job.location ?? []) ||
     (job.remote ? t("match.remote") : t("match.locationNotStated"));
+
+  if (suspended) return null;
 
   return (
     <div className="modal" onClick={(event) => event.target === event.currentTarget && handleClose()}>

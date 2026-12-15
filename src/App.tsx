@@ -1914,7 +1914,8 @@ const isSearch = window.location.pathname === "/search";
     const pending = new Promise<"created" | "updated">((resolve, reject) => {
       pendingLetterHandoffRef.current = { resolve, reject };
     });
-    setLetterJob(null);
+    // Keep the letter modal mounted+suspended so cancelling the handoff
+    // returns to the same in-memory letter without regeneration.
     setStatus(null);
     setApplicationHandoff({ job: payload.job, source: "letter", letter });
     return pending;
@@ -1934,6 +1935,7 @@ const isSearch = window.location.pathname === "/search";
     recordConfirmedApplication(application);
     setApplicationRefreshToken((current) => current + 1);
     setApplicationHandoff(null);
+    setLetterJob(null);
     setStatus({
       type: "info",
       message: t(
@@ -5427,6 +5429,7 @@ const isSearch = window.location.pathname === "/search";
         jobApplicationStatusView.entries[letterJob.job.slug] ||
         sessionApplicationForJob(sessionApplications, letterJob.job.slug)
       )}
+      suspended={applicationHandoff !== null}
       onClose={() => setLetterJob(null)}
     />
   ) : null;

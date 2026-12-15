@@ -54,7 +54,7 @@ vi.mock("./lib/pdf", async () => {
   };
 });
 
-import { fetchJobs, fetchModels } from "./api";
+import { fetchJobs, fetchModels, generateCoverLetter, withModelFallback } from "./api";
 import { __resetModelsCacheForTests } from "./hooks/useAvailableModels";
 import { resetCvProfileLists } from "./lib/cvProfileStore";
 
@@ -768,5 +768,315 @@ describe("JOB_APPLICATION_HANDOFF_CONTRACT — existing application form reuse",
         })
       ).toBeInTheDocument()
     );
+  });
+});
+
+describe("JM-JOB-SEARCH-EXPERIENCE-01 correction regressions", () => {
+  it("JAH-19: partial letter adoption keeps the authoritative version, shows partial success and retries without re-adopting", async () => {
+    const inner = createSessionApplicationRepository();
+    const seeded = await seedApplication(inner);
+    const adoptSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["adoptCoverLetter"]>[1]) =>
+      inner.adoptCoverLetter(localId, input)
+    );
+    let failUpdate = true;
+    const updateSpy = vi.fn(async (localId: string, input: Parameters<ApplicationRepository["update"]>[1]) => {
+      if (failUpdate) {
+        failUpdate = false;
+        throw new ApplicationRepositoryError("update failed", "unavailable");
+      }
+      return inner.update(localId, input);
+    });
+    const onSaved = vi.fn();
+    renderDialog({
+      repository: wrapRepository(inner, { adoptCoverLetter: adoptSpy, update: updateSpy }),
+      onSaved,
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: { content: "Anschreiben F1", versionSource: "generated", language: "de" },
+      },
+    });
+
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Persönliche Notizen"), {
+      target: { value: "Notiz F1" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+
+    expect(await screen.findByText(/Anschreiben wurde übernommen/)).toBeInTheDocument();
+    expect(
+      await screen.findByText("Die Bewerbungsaktion konnte nicht abgeschlossen werden. Bitte erneut versuchen.")
+    ).toBeInTheDocument();
+    expect(onSaved).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Persönliche Notizen")).toHaveValue("Notiz F1");
+
+    const afterPartial = await inner.get(seeded.localId);
+    expect(afterPartial?.documents.coverLetterDraft).toBe("Anschreiben F1");
+    expect(afterPartial?.documents.coverLetterVersions).toHaveLength(1);
+    expect(afterPartial?.notes).not.toBe("Notiz F1");
+    expect(afterPartial?.status).toBe("draft");
+    expect(afterPartial?.statusHistory.map((entry) => entry.to)).toEqual(["draft"]);
+    expect(adoptSpy).toHaveBeenCalledTimes(1);
+    expect(updateSpy).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(adoptSpy).toHaveBeenCalledTimes(1);
+    expect(updateSpy).toHaveBeenCalledTimes(2);
+    expect(updateSpy.mock.calls[1][1].expectedVersion).toBe(afterPartial?.version);
+
+    const final = await inner.get(seeded.localId);
+    expect(final?.documents.coverLetterVersions).toHaveLength(1);
+    expect(final?.notes).toBe("Notiz F1");
+    expect(final?.status).toBe("draft");
+    expect(final?.statusHistory.map((entry) => entry.to)).toEqual(["draft"]);
+    expect(final?.version).toBe((afterPartial?.version ?? 0) + 1);
+  });
+
+  it("JAH-20: a version conflict after letter adoption is shown controllably without re-adoption or false success", async () => {
+    const inner = createSessionApplicationRepository();
+    const seeded = await seedApplication(inner);
+    const adoptSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["adoptCoverLetter"]>[1]) =>
+      inner.adoptCoverLetter(localId, input)
+    );
+    let failUpdate = true;
+    const updateSpy = vi.fn(async (localId: string, input: Parameters<ApplicationRepository["update"]>[1]) => {
+      if (failUpdate) {
+        failUpdate = false;
+        throw new ApplicationRepositoryError("version conflict", "version_conflict");
+      }
+      return inner.update(localId, input);
+    });
+    const onSaved = vi.fn();
+    renderDialog({
+      repository: wrapRepository(inner, { adoptCoverLetter: adoptSpy, update: updateSpy }),
+      onSaved,
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: { content: "Konflikt Anschreiben", versionSource: "manual", language: "de" },
+      },
+    });
+
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    expect(
+      await screen.findByText("Die Bewerbung wurde zwischenzeitlich geändert. Bitte öffne sie erneut.")
+    ).toBeInTheDocument();
+    expect(await screen.findByText(/Anschreiben wurde übernommen/)).toBeInTheDocument();
+    expect(onSaved).not.toHaveBeenCalled();
+    const afterConflict = await inner.get(seeded.localId);
+    expect(afterConflict?.documents.coverLetterVersions).toHaveLength(1);
+    expect(afterConflict?.status).toBe("draft");
+    expect(adoptSpy).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(adoptSpy).toHaveBeenCalledTimes(1);
+    const final = await inner.get(seeded.localId);
+    expect(final?.documents.coverLetterVersions).toHaveLength(1);
+    expect(final?.status).toBe("draft");
+  });
+
+  it("JAH-21: cancelling the application handoff returns to the existing letter without regeneration or persistence", async () => {
+    vi.mocked(generateCoverLetter).mockResolvedValue({ letter: "Gespeicherter Brieftext" });
+    vi.mocked(withModelFallback).mockImplementation(async ({ initialModel, request }) => ({
+      data: await request(initialModel ?? "model-x", 1),
+      usedFallback: false,
+      attempts: [],
+    }));
+    signIn();
+    renderApp();
+    await modelReady();
+    await runSearch("react", [jobA, jobB]);
+    fireEvent.click(
+      within(resultCard(jobA.title)).getByRole("button", { name: "Anschreiben erstellen" })
+    );
+    expect(
+      await screen.findByRole("dialog", { name: "Bewerbungsschreiben" })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
+    const editor = await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
+    expect(editor).toHaveValue("Gespeicherter Brieftext");
+    fireEvent.change(editor, { target: { value: "Bearbeiteter Brieftext" } });
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" })
+    );
+    const handoff = await screen.findByRole("dialog", {
+      name: "In Bewerbungsverwaltung übernehmen",
+    });
+    fireEvent.click(within(handoff).getAllByRole("button", { name: "Abbrechen" })[0]);
+
+    const restoredEditor = await screen.findByRole("textbox", {
+      name: "Bearbeitbares Anschreiben",
+    });
+    expect(restoredEditor).toHaveValue("Bearbeiteter Brieftext");
+    fireEvent.change(restoredEditor, { target: { value: "Nach Abbruch bearbeitet" } });
+    expect(restoredEditor).toHaveValue("Nach Abbruch bearbeitet");
+    expect(screen.getByRole("heading", { name: "Bewerbungsschreiben" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Download .txt" })).toBeInTheDocument();
+    expect(withModelFallback).toHaveBeenCalledTimes(1);
+    expect(generateCoverLetter).toHaveBeenCalledTimes(1);
+    expect(
+      screen.queryByText("Die Übernahme als Bewerbungsentwurf ist fehlgeschlagen. Dein Anschreiben bleibt unverändert.")
+    ).toBeNull();
+    expect(Object.values(sessionStorage).join(" ")).not.toContain("Bearbeiteter Brieftext");
+  });
+
+  it("JAH-22: generating a letter from the dirty create form requires a discard guard", async () => {
+    const onOpenLetter = vi.fn();
+    renderDialog({ onOpenLetter });
+    const title = await screen.findByLabelText(/Stellenbezeichnung/);
+    fireEvent.change(title, { target: { value: "Geänderter Titel" } });
+    fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
+    expect(onOpenLetter).not.toHaveBeenCalled();
+    expect(screen.getByText("Diese ungespeicherte Stellenanzeige verwerfen?")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Weiter bearbeiten" }));
+    expect(title).toHaveValue("Geänderter Titel");
+    expect(onOpenLetter).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
+    fireEvent.click(screen.getByRole("button", { name: "Verwerfen" }));
+    await waitFor(() => expect(onOpenLetter).toHaveBeenCalledTimes(1));
+    expect(onOpenLetter.mock.calls[0][0].title).toBe("Geänderter Titel");
+  });
+
+  it("JAH-23: idempotency_conflict race shows the letter-aware notice and attaches the letter on existing save", async () => {
+    const inner = createSessionApplicationRepository();
+    const seeded = await seedApplication(inner);
+    let findCount = 0;
+    const findByJob = vi.fn(async (jobId: string) => {
+      findCount += 1;
+      if (findCount === 1) return null;
+      return inner.findByJob(jobId);
+    });
+    const createSpy = vi.fn(async (_input: SessionCreateInput) => {
+      throw new ApplicationRepositoryError("already exists", "idempotency_conflict");
+    });
+    const adoptSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["adoptCoverLetter"]>[1]) =>
+      inner.adoptCoverLetter(localId, input)
+    );
+    const updateSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["update"]>[1]) =>
+      inner.update(localId, input)
+    );
+    const onSaved = vi.fn();
+    renderDialog({
+      repository: wrapRepository(inner, {
+        findByJob,
+        create: createSpy,
+        adoptCoverLetter: adoptSpy,
+        update: updateSpy,
+      }),
+      onSaved,
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: { content: "Race Brief", versionSource: "generated", language: "de" },
+      },
+    });
+
+    expect(await screen.findByLabelText(/Stellenbezeichnung/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Für diese Stelle gibt es bereits eine Bewerbung. Das Anschreiben wird beim Speichern im bestehenden Formular übernommen."
+      )
+    ).toBeInTheDocument();
+    expect(createSpy).toHaveBeenCalledTimes(1);
+    expect(adoptSpy).not.toHaveBeenCalled();
+    expect(onSaved).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(adoptSpy).toHaveBeenCalledTimes(1);
+    const stored = await inner.get(seeded.localId);
+    expect(stored?.documents.coverLetterDraft).toBe("Race Brief");
+    expect(stored?.documents.coverLetterVersions).toHaveLength(1);
+  });
+
+  it("JAH-24: double-clicking an in-flight draft save creates only one application", async () => {
+    const inner = createSessionApplicationRepository();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const createSpy = vi.fn(async (input: SessionCreateInput) => {
+      await gate;
+      return inner.create(input);
+    });
+    const onSaved = vi.fn();
+    renderDialog({ repository: wrapRepository(inner, { create: createSpy }), onSaved });
+    await screen.findByLabelText(/Stellenbezeichnung/);
+    const button = screen.getByRole("button", { name: "Als Entwurf anlegen" });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    await waitFor(() => expect(createSpy).toHaveBeenCalledTimes(1));
+    fireEvent.click(button);
+    expect(createSpy).toHaveBeenCalledTimes(1);
+    expect(onSaved).not.toHaveBeenCalled();
+    release();
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect((await inner.list()).items).toHaveLength(1);
+  });
+
+  it("JAH-25: remote builder_cv_unsupported is rejected before create and before existing letter adoption", async () => {
+    const builderReference = { cvId: "cvb-1", label: "Builder CV", cvSource: "builder" as const };
+    const createInner = createSessionApplicationRepository();
+    const createSpy = vi.fn((input: SessionCreateInput) => createInner.create(input));
+    const first = renderDialog({
+      repository: wrapRepository(createInner, { create: createSpy }),
+      storageMode: "remote",
+      remoteWriteAllowed: true,
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: {
+          content: "Builder Brief",
+          cvReference: builderReference,
+          versionSource: "generated",
+        },
+      },
+    });
+    await screen.findByLabelText(/Stellenbezeichnung/);
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    expect(
+      await screen.findByText("Builder-CV-Referenzen können noch nicht remote gespeichert werden.")
+    ).toBeInTheDocument();
+    expect(createSpy).not.toHaveBeenCalled();
+    expect(first.onSaved).not.toHaveBeenCalled();
+    cleanup();
+
+    const existingInner = createSessionApplicationRepository();
+    const seeded = await seedApplication(existingInner);
+    const adoptSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["adoptCoverLetter"]>[1]) =>
+      existingInner.adoptCoverLetter(localId, input)
+    );
+    const updateSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["update"]>[1]) =>
+      existingInner.update(localId, input)
+    );
+    renderDialog({
+      repository: wrapRepository(existingInner, { adoptCoverLetter: adoptSpy, update: updateSpy }),
+      storageMode: "remote",
+      remoteWriteAllowed: true,
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: {
+          content: "Builder Brief",
+          cvReference: builderReference,
+          versionSource: "generated",
+        },
+      },
+    });
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    expect(
+      await screen.findByText("Builder-CV-Referenzen können noch nicht remote gespeichert werden.")
+    ).toBeInTheDocument();
+    expect(adoptSpy).not.toHaveBeenCalled();
+    expect(updateSpy).not.toHaveBeenCalled();
+    expect((await existingInner.get(seeded.localId))?.documents.coverLetterVersions).toHaveLength(0);
   });
 });

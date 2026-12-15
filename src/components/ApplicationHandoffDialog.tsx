@@ -91,7 +91,7 @@ export default function ApplicationHandoffDialog({
   onCancel,
   onOpenLetter,
 }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const titleId = useId();
   const dialogRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -104,7 +104,25 @@ export default function ApplicationHandoffDialog({
   const [notice, setNotice] = useState("");
   const [dirty, setDirty] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
+  const [pendingGeneratedJob, setPendingGeneratedJob] = useState<Job | null>(null);
+  // The separate repository operations are not atomic: after a successful
+  // adoptCoverLetter the returned record is authoritative even if the
+  // following update fails, so a retry must not re-adopt or reuse an old
+  // expectedVersion from the initial component state.
+  const authoritativeExistingRef = useRef<SessionApplicationV1 | null>(null);
+  const attachedVersionIdRef = useRef<string | null>(null);
   const { job, letter, source } = request;
+
+  const partialLetterMessage =
+    lang === "de"
+      ? "Das Anschreiben wurde übernommen, aber die übrigen Änderungen konnten nicht gespeichert werden. Bitte speichere erneut."
+      : "The cover letter was attached, but the other changes could not be saved. Please save again.";
+  const raceNotice =
+    source === "letter"
+      ? lang === "de"
+        ? "Für diese Stelle gibt es bereits eine Bewerbung. Das Anschreiben wird beim Speichern im bestehenden Formular übernommen."
+        : "An application already exists for this job. The cover letter will be attached when you save in the existing form."
+      : t("applications.apply.existing");
 
   const errorText = useCallback((err: unknown): string => {
     if (err instanceof HandoffPreflightError) return t(err.key);
@@ -120,13 +138,18 @@ export default function ApplicationHandoffDialog({
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
+    authoritativeExistingRef.current = null;
+    attachedVersionIdRef.current = null;
     setLoading(true);
     setLoadError("");
     setExisting(null);
+    setNotice("");
     repository
       .findByJob(job.slug, controller.signal)
       .then((found) => {
         if (!active) return;
+        authoritativeExistingRef.current = found;
+        attachedVersionIdRef.current = null;
         setExisting(found);
         setLoading(false);
       })
@@ -145,6 +168,7 @@ export default function ApplicationHandoffDialog({
   const requestClose = useCallback(() => {
     if (busyRef.current) return;
     if (dirty && !confirmClose) {
+      setPendingGeneratedJob(null);
       setConfirmClose(true);
       return;
     }
@@ -233,8 +257,10 @@ export default function ApplicationHandoffDialog({
       if (err instanceof ApplicationRepositoryError && err.code === "idempotency_conflict") {
         const raced = await repository.findByJob(job.slug);
         if (raced) {
+          authoritativeExistingRef.current = raced;
+          attachedVersionIdRef.current = null;
           setExisting(raced);
-          setNotice(t("applications.apply.existing"));
+          setNotice(raceNotice);
           setSaveError("");
           return;
         }
@@ -251,19 +277,59 @@ export default function ApplicationHandoffDialog({
     if (storageMode === "remote" && letter?.cvReference?.cvSource === "builder") {
       throw new HandoffPreflightError("applications.migration.reasons.builder_cv_unsupported");
     }
-    let updated = existing;
-    if (letter) {
-      const version = buildLetterVersion(existing.job.jobId, letter);
-      updated = await repository.adoptCoverLetter(existing.localId, {
-        expectedVersion: existing.version,
+    let working = authoritativeExistingRef.current ?? existing;
+    const latestVersion = working.documents.coverLetterVersions[working.documents.coverLetterVersions.length - 1];
+    let letterAttached = Boolean(
+      letter &&
+        ((attachedVersionIdRef.current &&
+          working.documents.coverLetterVersions.some(
+            (version) => version.versionId === attachedVersionIdRef.current
+          )) ||
+          (latestVersion &&
+            latestVersion.content === letter.content &&
+            working.documents.coverLetterDraft === letter.content &&
+            latestVersion.source === (letter.versionSource ?? "manual") &&
+            (latestVersion.language ?? undefined) === (letter.language ?? undefined) &&
+            (latestVersion.model ?? undefined) === (letter.model ?? undefined)))
+    );
+    if (letterAttached && latestVersion) {
+      attachedVersionIdRef.current = latestVersion.versionId;
+    }
+    if (letter && !letterAttached) {
+      const version = buildLetterVersion(working.job.jobId, letter);
+      working = await repository.adoptCoverLetter(working.localId, {
+        expectedVersion: working.version,
         version,
         ...(letter.cvReference ? { cvReference: letter.cvReference } : {}),
       });
+      authoritativeExistingRef.current = working;
+      attachedVersionIdRef.current = version.versionId;
+      letterAttached = true;
     }
-    updated = await repository.update(updated.localId, {
-      expectedVersion: updated.version,
-      changes,
-    });
+    let updated: SessionApplicationV1;
+    try {
+      updated = await repository.update(working.localId, {
+        expectedVersion: working.version,
+        changes,
+      });
+    } catch (err) {
+      if (letterAttached) {
+        try {
+          const fresh = await repository.get(working.localId);
+          if (fresh) {
+            authoritativeExistingRef.current = fresh;
+          }
+        } catch {
+          // Keep the authoritative adopt result for the retry.
+        }
+        setNotice(partialLetterMessage);
+        setSaveError(errorText(err));
+        return;
+      }
+      throw err;
+    }
+    authoritativeExistingRef.current = updated;
+    attachedVersionIdRef.current = null;
     onSaved(updated, "updated");
   };
 
@@ -285,7 +351,31 @@ export default function ApplicationHandoffDialog({
 
   const handleEditSave = (changes: SessionApplicationUpdateChanges) => {
     setSaveError("");
+    setNotice("");
     void runSave(() => saveExisting(changes)).catch(() => undefined);
+  };
+
+  const handleOpenLetterRequest = (builtJob: Job) => {
+    if (busyRef.current) return;
+    if (dirty && !confirmClose) {
+      setPendingGeneratedJob(builtJob);
+      setConfirmClose(true);
+      return;
+    }
+    setPendingGeneratedJob(null);
+    setConfirmClose(false);
+    onOpenLetter?.(builtJob);
+  };
+
+  const handleConfirmDiscard = () => {
+    if (pendingGeneratedJob) {
+      const target = pendingGeneratedJob;
+      setPendingGeneratedJob(null);
+      setConfirmClose(false);
+      onOpenLetter?.(target);
+      return;
+    }
+    onCancel();
   };
 
   const handleDraftSave = async (
@@ -298,7 +388,10 @@ export default function ApplicationHandoffDialog({
 
   const formDirtyChange = useCallback((next: boolean) => {
     setDirty(next);
-    if (!next) setConfirmClose(false);
+    if (!next) {
+      setConfirmClose(false);
+      setPendingGeneratedJob(null);
+    }
   }, []);
 
   const identity = jobFormIdentity(job);
@@ -400,9 +493,7 @@ export default function ApplicationHandoffDialog({
                   onSaveDraft={handleDraftSave}
                   resolveDraftError={errorText}
                   onDirtyChange={formDirtyChange}
-                  onGenerate={(builtJob) => {
-                    onOpenLetter?.(builtJob);
-                  }}
+                  onGenerate={handleOpenLetterRequest}
                   onCancel={onCancel}
                 />
               )}
@@ -412,10 +503,17 @@ export default function ApplicationHandoffDialog({
           {confirmClose && (
             <div className="applications-confirm" role="alert">
               <p>{t("applications.new.discardConfirm")}</p>
-              <button type="button" className="letter-btn" onClick={onCancel}>
+              <button type="button" className="letter-btn" onClick={handleConfirmDiscard}>
                 {t("applications.new.discard")}
               </button>
-              <button type="button" className="btn-ghost" onClick={() => setConfirmClose(false)}>
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => {
+                  setConfirmClose(false);
+                  setPendingGeneratedJob(null);
+                }}
+              >
                 {t("applications.new.continueEditing")}
               </button>
             </div>
