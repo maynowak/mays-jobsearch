@@ -112,3 +112,7 @@ The repository ledger contract (`scripts/release-management/lib/release-ledger.m
 ```
 
 After the PR exists: `prs: [{"pr": <N>, "impact": "MINOR"}]`, then run `release:index --write` twice, `audit:index`, `release:verify` (6/6) and ledger-integrity tests.
+
+## Release-PR
+
+Release-PR: #162 (Basis `main`, Draft; Ledger-Kandidat enthält `prs: [{pr: 162, impact: MINOR}]`, `status: prepared`, Freigabe `pending`).

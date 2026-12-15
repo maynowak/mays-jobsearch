@@ -12211,3 +12211,9 @@ Ergebnis:
 - **Offen:** Owner-Freigabe, Push/PR-Erstellung, PR-Referenz im Ledger, Merge, Tag, GitHub Release, Deployment und Lifecycle-Closure.
 - Log: docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md
 - Changelog: docs/CHANGELOG.md
+
+2026-12-15 · rel-2026-12-15-2-15-0 — RELEASE-PR #162 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (LOKAL)
+- Typ: Release-Vorbereitung; kein Merge, kein Tag, kein Deployment.
+- **Release-Branch `release/2.15.0`** gepusht (Remote-HEAD verifiziert), **Draft-PR #162** (Basis main, Klassifikation MINOR) angelegt.
+- **Ledger:** Kandidat `rel-2026-12-15-2-15-0` in `RELEASES.json` mit `prs: [{pr: 162, impact: MINOR}]`, `status: prepared`, `releaseApproval: pending`, `sourceCommit` gebunden.
+- Release-Report: docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md

@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 797 |
-| Einträge mit Report-Verweis | 749 |
+| Log-Einträge | 798 |
+| Einträge mit Report-Verweis | 750 |
 | Verknüpfte Reports | 760 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 473 |
+| Einträge ohne Statusangabe | 474 |
 
 ## Verknüpfte Reports
 
@@ -903,4 +903,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-15 | JM-PRODUCT-INTEGRATION-2-15-0-01 | NOT_STATED | docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md |
 | 2026-12-15 | JM-PRODUCT-ACCEPTANCE-2-15-0 | NOT_STATED | docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md |
 | 2026-12-15 | rel-2026-12-15-2-15-0 | **PREPARED — OWNER PUSH/PR AUTHORIZATION PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY** | docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md |
+| 2026-12-15 | rel-2026-12-15-2-15-0 | NOT_STATED | docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md |
 

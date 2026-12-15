@@ -1,3 +1,5 @@
+
+Release über PR #162.
 2026-12-15 — Version 2.15.0 (Product Experience & Application Workflow, MINOR) — RELEASE CANDIDATE
 
 - **Mobile Session Continuity:** Zulässige Arbeitsdaten desselben Browser-Tabs (abgeleitete Such-/ATS-Profile, manuelle Sitzungsprofile, Merkliste und Auswahlzustände) können nach einem Reload oder mobilem Tab-Discard bis zu 12 Stunden lang tab-lokal wiederhergestellt werden. Die Wiederherstellung ist nicht unter allen Browserbedingungen garantiert; PDF-Datei, extrahierter CV-Text, Anschreibentext, Tokens und Bewerbungsdaten werden nie wiederhergestellt. Abmeldung, Identitätswechsel, Ablauf sowie Widerruf oder Löschung entfernen die Wiederherstellung sofort; eine erneute Verarbeitung des Lebenslaufs wird nicht ausgelöst.
