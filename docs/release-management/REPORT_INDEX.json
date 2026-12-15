@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2048,
-    "topLevelReports": 751,
+    "reportFilesTotal": 2058,
+    "topLevelReports": 760,
     "nestedReports": 4,
-    "assets": 1293,
+    "assets": 1294,
     "orphanedAssets": 870,
-    "bytes": 379167304
+    "bytes": 381420438
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 678,
+      "entries": 680,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-15",
-      "reportRefs": 741,
+      "reportRefs": 750,
       "prs": [
         1,
         2,
@@ -96,7 +96,8 @@
         155,
         157,
         159,
-        160
+        160,
+        162
       ]
     },
     "missingReports": [
@@ -1129,7 +1130,9 @@
       "docs/reports/28-05-OC-NATIVE-CONFIG-03-V2-GUARD-COMPATIBILITY.md",
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
+      "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02C-PUSH-PREFLIGHT-BLOCKED.md",
@@ -1145,6 +1148,7 @@
       "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
+      "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
@@ -1251,9 +1255,9 @@
     ]
   },
   "linkCheck": {
-    "files": 891,
-    "links": 493,
-    "localLinks": 356,
+    "files": 901,
+    "links": 495,
+    "localLinks": 358,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -5175,6 +5179,46 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md",
+      "bytes": 19506,
+      "contentHash": "750b40a382dec847",
+      "title": "JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01 — Existing Application Flow Verification and D4/D5/D6 Reuse",
+      "category": "verification",
+      "classification": "auto",
+      "status": "** COMPLETE (local only; no push, no deploy, no version bump, no live provider/RIS calls, no `api/**` edits)",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
+      "bytes": 16083,
+      "contentHash": "1c3f516b62994aa2",
+      "title": "D4/D5/D6 Application Handoff — Contract Gap Analysis and Implementation Notes",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** implementation is reuse-only; no new application store, persistence or letter store; no backend/API/RIS changes.",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-APPLICATION-LETTER-MAIN-CONSOLIDATION-02.md",
       "bytes": 4485,
       "contentHash": "f361f4d16c4a3075",
@@ -5675,6 +5719,28 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-ATS-COCKPIT-UX-01-DISCOVERY.md",
+      "bytes": 3876,
+      "contentHash": "363b218d75794882",
+      "title": "JM-ATS-COCKPIT-UX-01 — Discovery (read-only)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-ATS-DESCRIPTION-HANDOFF-01.md",
@@ -7991,6 +8057,28 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
+      "bytes": 3898,
+      "contentHash": "b9eba2d99fbdd70f",
+      "title": "D4/D5/D6 Application Handoff — Read-only Discovery (persistiert vom Commander)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-JOB-TRANSLATION-01.md",
       "bytes": 7663,
       "contentHash": "532a0f168097e599",
@@ -8432,6 +8520,72 @@
       ]
     },
     {
+      "path": "docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-ROOTCAUSE.md",
+      "bytes": 12215,
+      "contentHash": "950012af7886ed0c",
+      "title": "JM-MOBILE-SESSION-CONTINUITY-01 — Root Cause and Session Contract",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** PARTIAL — in-contract hardening and regression groups implemented; CV mobile recovery needs an owner storage/retentio",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-COCKPIT-UX-01-DISCOVERY.md",
+      "bytes": 3416,
+      "contentHash": "ee207f32ec762f44",
+      "title": "JM-MOCEF-COCKPIT-UX-01 — Discovery (read-only)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md",
+      "bytes": 32911,
+      "contentHash": "9e51129244ce796c",
+      "title": "JM-MOCEF-EXCHANGE-COMPLETENESS-01 — MOCEF Data Completeness Matrix",
+      "category": "docs",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md",
       "bytes": 8217,
       "contentHash": "11e4027ea9db5552",
@@ -8738,6 +8892,29 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
+      "bytes": 6640,
+      "contentHash": "22633e2200063cc9",
+      "title": "JM-PRODUCT-ACCEPTANCE-2-15-0 — Browser Acceptance (W11)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · JM-PRODUCT-ACCEPTANCE-2-15-0"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker",
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
@@ -15345,6 +15522,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md",
+      "bytes": 10579,
+      "contentHash": "467144cb43070ae1",
+      "title": "REL-2026-12-15-2-15-0 — Product Experience & Application Workflow (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PREPARED — OWNER PUSH/PR AUTHORIZATION PENDING`",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · rel-2026-12-15-2-15-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md",
       "bytes": 4464,
       "contentHash": "ca0f99fd742683a9",
@@ -21101,6 +21298,11 @@
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json",
+      "bytes": 16604,
+      "referenced": true
+    },
+    {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loaded-1440.webp",
       "bytes": 169074,
       "referenced": true
@@ -23062,12 +23264,12 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/checks.txt",
-      "bytes": 10221,
+      "bytes": 10363,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/description.json",
-      "bytes": 167797,
+      "bytes": 168877,
       "referenced": true
     },
     {
@@ -23077,57 +23279,57 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-1440.png",
-      "bytes": 3258990,
+      "bytes": 3348123,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-390.png",
-      "bytes": 2189799,
+      "bytes": 2260106,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-grid-768.png",
-      "bytes": 2118789,
+      "bytes": 2747834,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-1440.png",
-      "bytes": 3783332,
+      "bytes": 3831859,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-390.png",
-      "bytes": 2202094,
+      "bytes": 2260106,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/en-list-768.png",
-      "bytes": 2681565,
+      "bytes": 2747834,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440-expanded.png",
-      "bytes": 3370661,
+      "bytes": 3551245,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-1440.png",
-      "bytes": 3354465,
+      "bytes": 3409247,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390-expanded.png",
-      "bytes": 2398739,
+      "bytes": 2465580,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-390.png",
-      "bytes": 2243461,
+      "bytes": 2303111,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/grid-768.png",
-      "bytes": 2168097,
+      "bytes": 2812186,
       "referenced": true
     },
     {
@@ -23142,17 +23344,17 @@
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-1440.png",
-      "bytes": 3861084,
+      "bytes": 3910663,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-390.png",
-      "bytes": 2255273,
+      "bytes": 2303111,
       "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/list-768.png",
-      "bytes": 2750658,
+      "bytes": 2812186,
       "referenced": true
     },
     {

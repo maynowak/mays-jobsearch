@@ -1,0 +1,493 @@
+{
+  "results": [
+    {
+      "scenario": "D9_HELP_COPY",
+      "width": 320,
+      "status": "PASS",
+      "detail": "DE+EN general/workflow/MOCEF copy"
+    },
+    {
+      "scenario": "D9_HELP_COPY",
+      "width": 390,
+      "status": "PASS",
+      "detail": "DE+EN general/workflow/MOCEF copy"
+    },
+    {
+      "scenario": "D9_HELP_COPY",
+      "width": 430,
+      "status": "PASS",
+      "detail": "DE+EN general/workflow/MOCEF copy"
+    },
+    {
+      "scenario": "D9_HELP_COPY",
+      "width": 768,
+      "status": "PASS",
+      "detail": "DE+EN general/workflow/MOCEF copy"
+    },
+    {
+      "scenario": "D9_HELP_COPY",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "DE+EN general/workflow/MOCEF copy"
+    },
+    {
+      "scenario": "J01_SESSION_RECOVERY",
+      "width": 320,
+      "status": "PASS",
+      "detail": "profileCalls=1 afterReload=1"
+    },
+    {
+      "scenario": "J01_SESSION_RECOVERY",
+      "width": 390,
+      "status": "PASS",
+      "detail": "profileCalls=1 afterReload=1"
+    },
+    {
+      "scenario": "J01_SESSION_RECOVERY",
+      "width": 430,
+      "status": "PASS",
+      "detail": "profileCalls=1 afterReload=1"
+    },
+    {
+      "scenario": "J01_SESSION_RECOVERY",
+      "width": 768,
+      "status": "PASS",
+      "detail": "profileCalls=1 afterReload=1"
+    },
+    {
+      "scenario": "J01_SESSION_RECOVERY",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "profileCalls=1 afterReload=1"
+    },
+    {
+      "scenario": "J02_WATCHLIST",
+      "width": 320,
+      "status": "PASS",
+      "detail": "jobsCalls=2 noAI=true"
+    },
+    {
+      "scenario": "J02_WATCHLIST",
+      "width": 390,
+      "status": "PASS",
+      "detail": "jobsCalls=2 noAI=true"
+    },
+    {
+      "scenario": "J02_WATCHLIST",
+      "width": 430,
+      "status": "PASS",
+      "detail": "jobsCalls=2 noAI=true"
+    },
+    {
+      "scenario": "J02_WATCHLIST",
+      "width": 768,
+      "status": "PASS",
+      "detail": "jobsCalls=2 noAI=true"
+    },
+    {
+      "scenario": "J02_WATCHLIST",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "jobsCalls=2 noAI=true"
+    },
+    {
+      "scenario": "J03_ATS_COCKPIT",
+      "width": 320,
+      "status": "PASS",
+      "detail": "sections=ok consent=ok modelStart=ok skillConfirm=3->4"
+    },
+    {
+      "scenario": "J03_ATS_COCKPIT",
+      "width": 390,
+      "status": "PASS",
+      "detail": "sections=ok consent=ok modelStart=ok skillConfirm=3->4"
+    },
+    {
+      "scenario": "J03_ATS_COCKPIT",
+      "width": 430,
+      "status": "PASS",
+      "detail": "sections=ok consent=ok modelStart=ok skillConfirm=3->4"
+    },
+    {
+      "scenario": "J03_ATS_COCKPIT",
+      "width": 768,
+      "status": "PASS",
+      "detail": "sections=ok consent=ok modelStart=ok skillConfirm=3->4"
+    },
+    {
+      "scenario": "J03_ATS_COCKPIT",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "sections=ok consent=ok modelStart=ok skillConfirm=3->4"
+    },
+    {
+      "scenario": "J04_APPLICATION_HANDOFF",
+      "width": 320,
+      "status": "PASS",
+      "detail": "prefill→edit→draft→submitted→status in results"
+    },
+    {
+      "scenario": "J04_APPLICATION_HANDOFF",
+      "width": 390,
+      "status": "PASS",
+      "detail": "prefill→edit→draft→submitted→status in results"
+    },
+    {
+      "scenario": "J04_APPLICATION_HANDOFF",
+      "width": 430,
+      "status": "PASS",
+      "detail": "prefill→edit→draft→submitted→status in results"
+    },
+    {
+      "scenario": "J04_APPLICATION_HANDOFF",
+      "width": 768,
+      "status": "PASS",
+      "detail": "prefill→edit→draft→submitted→status in results"
+    },
+    {
+      "scenario": "J04_APPLICATION_HANDOFF",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "prefill→edit→draft→submitted→status in results"
+    },
+    {
+      "scenario": "J05_LETTER_INTEGRATION",
+      "width": 320,
+      "status": "PASS",
+      "detail": "existing app adopt + 1 version + status draft"
+    },
+    {
+      "scenario": "J05_LETTER_INTEGRATION",
+      "width": 390,
+      "status": "PASS",
+      "detail": "existing app adopt + 1 version + status draft"
+    },
+    {
+      "scenario": "J05_LETTER_INTEGRATION",
+      "width": 430,
+      "status": "PASS",
+      "detail": "existing app adopt + 1 version + status draft"
+    },
+    {
+      "scenario": "J05_LETTER_INTEGRATION",
+      "width": 768,
+      "status": "PASS",
+      "detail": "existing app adopt + 1 version + status draft"
+    },
+    {
+      "scenario": "J05_LETTER_INTEGRATION",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "existing app adopt + 1 version + status draft"
+    },
+    {
+      "scenario": "J06_CV_DOWNLOAD",
+      "width": 320,
+      "status": "PASS",
+      "detail": "bytesEqual=true modalOpen=true size=75"
+    },
+    {
+      "scenario": "J06_CV_DOWNLOAD",
+      "width": 390,
+      "status": "PASS",
+      "detail": "bytesEqual=true modalOpen=true size=75"
+    },
+    {
+      "scenario": "J06_CV_DOWNLOAD",
+      "width": 430,
+      "status": "PASS",
+      "detail": "bytesEqual=true modalOpen=true size=75"
+    },
+    {
+      "scenario": "J06_CV_DOWNLOAD",
+      "width": 768,
+      "status": "PASS",
+      "detail": "bytesEqual=true modalOpen=true size=75"
+    },
+    {
+      "scenario": "J06_CV_DOWNLOAD",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "bytesEqual=true modalOpen=true size=75"
+    },
+    {
+      "scenario": "J07_MOCEF_EXCHANGE",
+      "width": 320,
+      "status": "PASS",
+      "detail": "export salary opt-in preview conflict report roundtrip"
+    },
+    {
+      "scenario": "J07_MOCEF_EXCHANGE",
+      "width": 390,
+      "status": "PASS",
+      "detail": "export salary opt-in preview conflict report roundtrip"
+    },
+    {
+      "scenario": "J07_MOCEF_EXCHANGE",
+      "width": 430,
+      "status": "PASS",
+      "detail": "export salary opt-in preview conflict report roundtrip"
+    },
+    {
+      "scenario": "J07_MOCEF_EXCHANGE",
+      "width": 768,
+      "status": "PASS",
+      "detail": "export salary opt-in preview conflict report roundtrip"
+    },
+    {
+      "scenario": "J07_MOCEF_EXCHANGE",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "export salary opt-in preview conflict report roundtrip"
+    },
+    {
+      "scenario": "J08_J16_HISTORY",
+      "width": 320,
+      "status": "PASS",
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=28ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+    },
+    {
+      "scenario": "J08_J16_HISTORY",
+      "width": 390,
+      "status": "PASS",
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=28ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+    },
+    {
+      "scenario": "J08_J16_HISTORY",
+      "width": 430,
+      "status": "PASS",
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=28ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+    },
+    {
+      "scenario": "J08_J16_HISTORY",
+      "width": 768,
+      "status": "PASS",
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=29ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+    },
+    {
+      "scenario": "J08_J16_HISTORY",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=31ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+    },
+    {
+      "scenario": "J09_PRIVACY",
+      "width": 320,
+      "status": "PASS",
+      "detail": "TTL/identity/consent-withdraw/logout no foreign data"
+    },
+    {
+      "scenario": "J09_PRIVACY",
+      "width": 390,
+      "status": "PASS",
+      "detail": "TTL/identity/consent-withdraw/logout no foreign data"
+    },
+    {
+      "scenario": "J09_PRIVACY",
+      "width": 430,
+      "status": "PASS",
+      "detail": "TTL/identity/consent-withdraw/logout no foreign data"
+    },
+    {
+      "scenario": "J09_PRIVACY",
+      "width": 768,
+      "status": "PASS",
+      "detail": "TTL/identity/consent-withdraw/logout no foreign data"
+    },
+    {
+      "scenario": "J09_PRIVACY",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "TTL/identity/consent-withdraw/logout no foreign data"
+    },
+    {
+      "scenario": "J13_LETTER_CANCEL",
+      "width": 320,
+      "status": "PASS",
+      "detail": "letter preserved, no regeneration, no persistence"
+    },
+    {
+      "scenario": "J13_LETTER_CANCEL",
+      "width": 390,
+      "status": "PASS",
+      "detail": "letter preserved, no regeneration, no persistence"
+    },
+    {
+      "scenario": "J13_LETTER_CANCEL",
+      "width": 430,
+      "status": "PASS",
+      "detail": "letter preserved, no regeneration, no persistence"
+    },
+    {
+      "scenario": "J13_LETTER_CANCEL",
+      "width": 768,
+      "status": "PASS",
+      "detail": "letter preserved, no regeneration, no persistence"
+    },
+    {
+      "scenario": "J13_LETTER_CANCEL",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "letter preserved, no regeneration, no persistence"
+    },
+    {
+      "scenario": "J14_RETRY",
+      "width": 320,
+      "status": "PASS",
+      "detail": "conflict partial success retry, version count stays 1"
+    },
+    {
+      "scenario": "J14_RETRY",
+      "width": 390,
+      "status": "PASS",
+      "detail": "conflict partial success retry, version count stays 1"
+    },
+    {
+      "scenario": "J14_RETRY",
+      "width": 430,
+      "status": "PASS",
+      "detail": "conflict partial success retry, version count stays 1"
+    },
+    {
+      "scenario": "J14_RETRY",
+      "width": 768,
+      "status": "PASS",
+      "detail": "conflict partial success retry, version count stays 1"
+    },
+    {
+      "scenario": "J14_RETRY",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "conflict partial success retry, version count stays 1"
+    },
+    {
+      "scenario": "J14_RETRY_UNAVAILABLE",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "partial success retry, version count stays 1"
+    },
+    {
+      "scenario": "RESPONSIVE_MATRIX",
+      "width": 320,
+      "status": "PASS",
+      "detail": "search+applications+MOCEF no overflow, touch>=44"
+    },
+    {
+      "scenario": "RESPONSIVE_MATRIX",
+      "width": 390,
+      "status": "PASS",
+      "detail": "search+applications+MOCEF no overflow, touch>=44"
+    },
+    {
+      "scenario": "RESPONSIVE_MATRIX",
+      "width": 430,
+      "status": "PASS",
+      "detail": "search+applications+MOCEF no overflow, touch>=44"
+    },
+    {
+      "scenario": "RESPONSIVE_MATRIX",
+      "width": 768,
+      "status": "PASS",
+      "detail": "search+applications+MOCEF no overflow, touch>=44"
+    },
+    {
+      "scenario": "RESPONSIVE_MATRIX",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "search+applications+MOCEF no overflow, touch>=44"
+    }
+  ],
+  "matrix": {
+    "D9_HELP_COPY": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J01_SESSION_RECOVERY": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J02_WATCHLIST": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J03_ATS_COCKPIT": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J04_APPLICATION_HANDOFF": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J05_LETTER_INTEGRATION": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J06_CV_DOWNLOAD": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J07_MOCEF_EXCHANGE": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J08_J16_HISTORY": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J09_PRIVACY": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J13_LETTER_CANCEL": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "J14_RETRY": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "RESPONSIVE_MATRIX": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    }
+  }
+}

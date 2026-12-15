@@ -243,9 +243,12 @@ describe("ATS-UI-IMPROVEMENT-01: AtsOverlay user-facing presentation", () => {
       </LangProvider>
     );
     await screen.findByText("ATS-Bewertung");
+    fireEvent.click(
+      screen.getByRole("button", { name: "Ein-/ausblenden: KI-formulierte Erläuterung" })
+    );
     fireEvent.click(screen.getByRole("button", { name: "Mit KI bewerten" }));
-    fireEvent.click(screen.getByRole("checkbox", { name: /I consent to AI processing/i }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /Ich stimme der KI-Verarbeitung zu/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
 
     await waitFor(() => expect(analyzeATS).toHaveBeenCalledTimes(2));
     expect(vi.mocked(analyzeATS).mock.calls.at(-1)?.[2]).toMatchObject({
@@ -481,6 +484,15 @@ describe("ATS-TABLE-LAYOUT-01: Anforderungs-Tabellen trennen Text und Status", (
       </LangProvider>
     );
     await screen.findByText("ATS-Bewertung");
+
+    // Missing required data stays open and is not collapsible.
+    const manualSection = document.querySelector(
+      '[aria-labelledby="ats.section.manual.title-title"]'
+    ) as HTMLElement;
+    expect(manualSection).not.toBeNull();
+    expect(manualSection.classList.contains("ats-section--required")).toBe(true);
+    expect(manualSection.querySelector(".ats-section-toggle")).toBeNull();
+    expect(manualSection.querySelector(".ats-section-content")?.hasAttribute("hidden")).toBe(false);
 
     fireEvent.click(screen.getByRole("button", { name: "Stellenbeschreibung manuell einfügen" }));
     const textarea = screen.getByLabelText("Stellenbeschreibung");

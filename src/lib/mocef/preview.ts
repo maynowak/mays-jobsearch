@@ -154,6 +154,16 @@ export async function previewMocefImport(
   const items: MocefPreviewItem[] = [];
   const warnings: string[] = [];
   const pendingCreateJobs = new Set<string>();
+  // Example 07 carries the proposed external deadline at document level as
+  // extensions.mays.planning. v1 never persists it, but must not drop it
+  // silently either.
+  const planningExtension = document.extensions?.["mays.planning"];
+  if (planningExtension && typeof planningExtension === "object" && !Array.isArray(planningExtension)) {
+    const deadline = (planningExtension as Record<string, unknown>).applicationDeadline;
+    if (typeof deadline === "string" && deadline) {
+      warnings.push("Application deadline is planning-only and will not be persisted.");
+    }
+  }
   for (const operation of document.operations) {
     const target = targetFor(operation);
     if (target && !storageMatches(storageMode, target)) {
@@ -240,6 +250,8 @@ export async function previewMocefImport(
     if (operation.op === "append_history") {
       if (application.status === "draft") {
         items.push(item(operation, "unsupported", ["History cannot be added to a draft"], application));
+      } else if (application.history.some((entry) => entry.id === operation.event.id)) {
+        items.push(item(operation, "unsupported", ["History event ID already exists"], application));
       } else {
         try {
           const event = operation.event;
@@ -276,6 +288,8 @@ export async function previewMocefImport(
     if (operation.op === "add_cover_letter_version") {
       if (operation.version.jobId !== application.job.jobId) {
         items.push(item(operation, "unsupported", ["Cover-letter version belongs to another job"], application));
+      } else if (!Number.isFinite(Date.parse(operation.version.createdAt))) {
+        items.push(item(operation, "unsupported", ["Invalid cover-letter version timestamp"], application));
       } else {
         try {
           const after = addSessionCoverLetterVersion(application, {

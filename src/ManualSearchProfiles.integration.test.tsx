@@ -6,7 +6,7 @@ import type { JobsResponse, ModelsResponse } from "./types";
 //  - manuelle Suchprofile im Dashboard ("Job-Praferenzen"),
 //  - Uebergabe an den BESTEHENDEN Suchpfad (/api/jobs),
 //  - Modellfreiheit der Profilaktionen,
-//  - Session-Speicherung (Reload beendet die Sammlung),
+//  - Tab-lokale Session-Speicherung (Wiederherstellung innerhalb derselben Sitzung, frische Sitzung ohne Speicher leer),
 //  - Ablehnung leerer PDFs im Mehrfach-Upload.
 
 vi.mock("./api", async () => {
@@ -231,13 +231,23 @@ describe("MAYS-SEARCH-PROFILE-MANUAL-01: Dashboard und Suchintegration", () => {
     });
   });
 
-  it("drops the in-memory profiles on a fresh session (reload)", async () => {
+  it("restores manual profiles within the tab session and drops them in a fresh session", async () => {
     const first = await renderAt("/profil");
     openPreferences();
     await fillAndSaveProfile();
     expect(document.querySelectorAll(".dashboard-v2__manual-item")).toHaveLength(1);
 
+    // Genehmigter Session-Recovery-Vertrag: ein Reload in derselben Tab-Sitzung stellt manuelle Profile wieder her.
     first.unmount();
+    await renderAt("/profil");
+    openPreferences();
+    await waitFor(() => {
+      expect(document.querySelectorAll(".dashboard-v2__manual-item")).toHaveLength(1);
+    });
+
+    // Frische Sitzung ohne Tab-Speicher startet ohne manuelle Profile.
+    cleanup();
+    sessionStorage.clear();
     await renderAt("/profil");
     openPreferences();
     expect(document.querySelectorAll(".dashboard-v2__manual-item")).toHaveLength(0);

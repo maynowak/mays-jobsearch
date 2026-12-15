@@ -2,6 +2,7 @@ import type { AuthContextProps } from "react-oidc-context";
 import { CLIENT_ID, POST_LOGOUT_REDIRECT_URI } from "./oidcConfig";
 import { markLoginIntent } from "./tabSession";
 import { clearCareerContextSession } from "./career/contextSession";
+import { clearSessionRecovery } from "./sessionRecovery";
 
 // JOBMATCHER-OIDC-LOGIN-PARAMETER-FIX-01:
 // Login und Logout strikt trennen. Cognito /logout erwartet client_id +
@@ -35,6 +36,8 @@ export const signOut = async (auth: SignoutRedirectOnly): Promise<void> => {
   logoutInProgress = true;
   // FA04 privacy: never restore another user's career context after a logout.
   clearCareerContextSession();
+  // Mobile session recovery is tab-local but must not survive logout either.
+  clearSessionRecovery();
   try {
     await auth.signoutRedirect({ extraQueryParams: { ...LOGOUT_QUERY_PARAMS } });
   } catch {

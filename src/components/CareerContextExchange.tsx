@@ -142,12 +142,13 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
 
   return (
     <section aria-labelledby="career-context-exchange-title">
-      <h2 id="career-context-exchange-title">{t("career.context.title")}</h2>
+      <h4 id="career-context-exchange-title">{t("career.context.title")}</h4>
       <p>{t("career.context.intro")}</p>
       <p className="career-context-exchange__session-note">{t("career.context.sessionOnly")}</p>
       <label htmlFor="career-context-markdown">{t("career.context.importLabel")}</label>
       <textarea
         id="career-context-markdown"
+        className="jm-cockpit-markdown-editor"
         value={markdown}
         onChange={(event) => {
           setMarkdown(event.target.value);
@@ -192,7 +193,7 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
       ) : null}
       {preview ? (
         <div aria-label={t("career.context.previewLabel")}>
-          <h3>{t("career.context.previewTitle")}</h3>
+          <h5>{t("career.context.previewTitle")}</h5>
           <p>
             {t("career.context.additions", {
               sources: preview.additions.sources ?? 0,
@@ -233,7 +234,7 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
             {t("career.context.confirm")}
           </label>
           <div>
-            <button type="button" onClick={apply} disabled={blocked}>
+            <button type="button" onClick={apply} disabled={blocked || applied !== null}>
               {t("career.context.apply")}
             </button>
           </div>

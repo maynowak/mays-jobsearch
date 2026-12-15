@@ -17,11 +17,18 @@ import {
 } from "./cvStorageApi";
 import { useCrossTabRefresh } from "./useCrossTabRefresh";
 import { broadcastConsentChanged, broadcastDataChanged } from "./tabSession";
+import { clearSessionRecoveryForPurpose } from "./sessionRecovery";
 
 export interface PersistentCvStorageState {
   enabled: boolean;
   loading: boolean;
   consentLoading: boolean;
+  /**
+   * True once the latest enabled consent fetch attempt has settled (resolved
+   * or failed). Session recovery must not finalise consent-gated data while
+   * this is false; a settled but missing consent means "unknown/failed".
+   */
+  consentSettled?: boolean;
   busy: boolean;
   documents: PersistentCv[];
   consent: CvConsentState | null;
@@ -90,14 +97,26 @@ function messageOf(error: unknown): string {
  * Session-only uploads are never touched; this hook only manages the separate
  * persistent list.
  */
+export interface PersistentCvStorageOptions {
+  /**
+   * Decision 3: called after a confirmed server-side CV storage withdrawal so
+   * the app can purge the affected current-tab recovery data and caches.
+   */
+  onConsentWithdrawn?: () => void;
+}
+
 export function usePersistentCvStorage(
   token: string,
-  enabled: boolean
+  enabled: boolean,
+  options?: PersistentCvStorageOptions
 ): PersistentCvStorageState {
+  const onConsentWithdrawnRef = useRef(options?.onConsentWithdrawn);
+  onConsentWithdrawnRef.current = options?.onConsentWithdrawn;
   const [documents, setDocuments] = useState<PersistentCv[]>([]);
   const [consent, setConsent] = useState<CvConsentState | null>(null);
   const [loading, setLoading] = useState(false);
   const [consentLoading, setConsentLoading] = useState(false);
+  const [consentSettled, setConsentSettled] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -108,6 +127,7 @@ export function usePersistentCvStorage(
     if (!enabled || !token) {
       setDocuments([]);
       setConsent(null);
+      setConsentSettled(true);
       return;
     }
     const generation = generationRef.current;
@@ -134,6 +154,7 @@ export function usePersistentCvStorage(
       if (generation === generationRef.current) {
         setLoading(false);
         setConsentLoading(false);
+        setConsentSettled(true);
       }
     }
   }, [enabled, token]);
@@ -146,10 +167,12 @@ export function usePersistentCvStorage(
       setConsent(null);
       setLoading(false);
       setConsentLoading(false);
+      setConsentSettled(true);
       setError(null);
       return;
     }
     generationRef.current += 1;
+    setConsentSettled(false);
     void refresh();
     return () => {
       generationRef.current += 1;
@@ -265,6 +288,8 @@ export function usePersistentCvStorage(
     setError(null);
     try {
       await withdrawCvConsentApi(token);
+      clearSessionRecoveryForPurpose("cv-storage");
+      onConsentWithdrawnRef.current?.();
       await refresh();
       broadcastConsentChanged();
       broadcastDataChanged("cv-consent");
@@ -282,6 +307,7 @@ export function usePersistentCvStorage(
     enabled,
     loading,
     consentLoading,
+    consentSettled,
     busy,
     documents,
     consent,

@@ -1,5 +1,5 @@
 import { cleanup, render } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "../i18n";
 import ApplicationsSection from "./ApplicationsSection";
 import { createSessionApplicationRepository } from "../lib/applications/sessionRepository";
@@ -110,5 +110,28 @@ describe("R02 — career context is bound to the identity", () => {
     clearCareerContextSession();
     expect(sessionStorage.getItem(careerContextSessionKey(IDENTITY_A))).toBeNull();
     expect(sessionStorage.getItem(careerContextSessionKey(IDENTITY_B))).toBeNull();
+  });
+});
+
+describe("AUTH_IDENTITY_ISOLATION_CONTRACT", () => {
+  beforeEach(() => { sessionStorage.clear(); localStorage.setItem("mj-lang", "de"); });
+  afterEach(() => { cleanup(); sessionStorage.clear(); localStorage.clear(); vi.restoreAllMocks(); });
+
+  it("never writes the previous identity's career context under the new identity key during an identity switch", () => {
+    writeCareerContextSession(IDENTITY_A, validContext() as never);
+    const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
+    const { rerender } = render(renderSection(IDENTITY_A));
+    setItemSpy.mockClear();
+
+    rerender(renderSection(IDENTITY_B));
+
+    const keyB = careerContextSessionKey(IDENTITY_B);
+    for (const [key, value] of setItemSpy.mock.calls) {
+      if (key === keyB) {
+        expect(String(value)).not.toContain("Persönliche Qualifikation");
+      }
+    }
+    expect(readCareerContextSession(IDENTITY_A)).toBeNull();
+    expect(readCareerContextSession(IDENTITY_B)?.facts ?? []).toHaveLength(0);
   });
 });

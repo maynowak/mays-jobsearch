@@ -5,9 +5,11 @@ import { useLang } from "../i18n";
 import { parseMocefMarkdown } from "../lib/mocef/parser";
 import {
   buildChangesTemplate,
+  buildConflictReport,
   buildPortfolioFiles,
   buildTemplate,
   collectAllApplications,
+  type MocefConflictReportInput,
   type MocefExportSelection,
 } from "../lib/mocef/export";
 import {
@@ -19,6 +21,11 @@ import {
 } from "../lib/mocef/preview";
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
 import { serializeApplicationDocument, nowIso } from "../lib/mocef/serializer";
+import {
+  parseProfileRouteState,
+  writeProfileRouteState,
+  type ProfileMocefTab,
+} from "../lib/profileRoute";
 import MocefHelpDialog from "./MocefHelpDialog";
 import MocefWorkflowPanel from "./MocefWorkflowPanel";
 
@@ -76,6 +83,89 @@ function statusLabel(t: (key: string) => string, status: MocefPreviewItem["statu
   return t(`mocef.preview.status.${status}`);
 }
 
+const CONFLICT_EXPLANATION_KEYS: Record<string, string> = {
+  duplicate: "mocef.conflict.explain.duplicate",
+  version_conflict: "mocef.conflict.explain.version_conflict",
+  unknown_target: "mocef.conflict.explain.unknown_target",
+  storage_conflict: "mocef.conflict.explain.storage_conflict",
+  unsupported: "mocef.conflict.explain.unsupported",
+  blocked: "mocef.conflict.explain.blocked",
+};
+
+function errorCode(error: unknown): string {
+  if (error && typeof error === "object" && "code" in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === "string" ? code : "";
+  }
+  return "";
+}
+
+function friendlyImportError(error: unknown, t: (key: string) => string): string {
+  switch (errorCode(error)) {
+    case "mocef_too_large":
+      return t("mocef.import.tooLarge");
+    case "mocef_block_missing":
+      return t("mocef.import.error.missingBlock");
+    case "mocef_block_ambiguous":
+      return t("mocef.import.error.ambiguousBlock");
+    case "mocef_json_invalid":
+      return t("mocef.import.error.json");
+    case "mocef_schema_unsupported":
+      return t("mocef.import.error.unsupported");
+    default:
+      return t("mocef.import.invalid");
+  }
+}
+
+function understandableWarning(warning: string, t: (key: string) => string): string {
+  if (/deadline/i.test(warning) && /planning-only/i.test(warning)) {
+    return t("mocef.import.warning.planningDeadline");
+  }
+  return warning;
+}
+
+function exportSelectionFrom(selection: MocefExportSelection, summaryOnly: boolean): MocefExportSelection {
+  const { includeSalary, ...rest } = selection;
+  return {
+    ...rest,
+    // Salary is personal data: only an explicitly ticked box turns it into an
+    // explicit `true`; unchecked/undefined never carries salary implicitly.
+    ...(includeSalary === true && !summaryOnly ? { includeSalary: true } : {}),
+    includeDocuments:
+      selection.includeCoverLetters === true ||
+      selection.includeCvReference === true ||
+      selection.includeDocuments === true,
+    ...(summaryOnly ? { summaryOnly: true } : {}),
+  };
+}
+
+function conflictReportInputFor(
+  document: MocefApplicationDocument,
+  item: MocefPreviewItem,
+  fallbackStorage: MocefStorage,
+): MocefConflictReportInput | null {
+  const operation = document.operations.find((entry) => entry.operationId === item.operationId);
+  if (!operation) return null;
+  if (operation.op === "create") {
+    return {
+      storage: fallbackStorage,
+      targetId: operation.input.job.jobId,
+      operationId: operation.operationId,
+      safeReason: `Import blocked (${item.status})`,
+    };
+  }
+  const expectedVersion = Number.isInteger(operation.expectedVersion) ? operation.expectedVersion : undefined;
+  const actualVersion = item.before && Number.isInteger(item.before.version) ? item.before.version : undefined;
+  return {
+    storage: operation.target.storage,
+    targetId: operation.target.id,
+    ...(expectedVersion !== undefined ? { expectedVersion } : {}),
+    ...(actualVersion !== undefined ? { actualVersion } : {}),
+    operationId: operation.operationId,
+    safeReason: `Import blocked (${item.status})`,
+  };
+}
+
 function Diff({ item }: { item: MocefPreviewItem }) {
   const { t } = useLang();
   return (
@@ -97,13 +187,21 @@ function Diff({ item }: { item: MocefPreviewItem }) {
 
 export default function MocefExchangeWorkspace({ repository, applications, storageMode, onChanged }: Props) {
   const { t, lang } = useLang();
-  const [open, setOpen] = useState(false);
+  // C13: restore the workspace open/tab/selection from the profile history
+  // entry when mounted on /profil. Standalone component usage is untouched.
+  const routeEnabled =
+    typeof window !== "undefined" && window.location.pathname === "/profil";
+  const initialRouteRef = useRef(routeEnabled ? parseProfileRouteState() : null);
+  const [open, setOpen] = useState(() => Boolean(initialRouteRef.current?.mocefTab));
   const [workflowDirty, setWorkflowDirty] = useState(false);
-  const [tab, setTab] = useState<"export" | "import">("export");
+  const [tab, setTab] = useState<ProfileMocefTab>(() => initialRouteRef.current?.mocefTab ?? "export");
   const [selection, setSelection] = useState<MocefExportSelection>({});
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(
+    () => new Set(initialRouteRef.current?.mocefSelectedIds ?? [])
+  );
   const [importText, setImportText] = useState("");
   const [preview, setPreview] = useState<MocefPreview | null>(null);
+  const [readOnlyConflict, setReadOnlyConflict] = useState<MocefApplicationDocument | null>(null);
   const [workflowOpen, setWorkflowOpen] = useState(false);
   const [importError, setImportError] = useState("");
   const [message, setMessage] = useState("");
@@ -116,6 +214,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const previewEpochRef = useRef(0);
   const previewRunsRef = useRef(0);
   const helpButtonRef = useRef<HTMLButtonElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
 
   const beginPreviewRun = () => {
     previewRunsRef.current += 1;
@@ -139,8 +238,15 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     if (confirmDirty && !confirmDiscardWorkflow()) return;
     previewEpochRef.current += 1;
     setPreview(null);
+    setReadOnlyConflict(null);
     setConfirmed(false);
     setImportError("");
+  };
+
+  const closeWorkspace = () => {
+    if (!confirmDiscardWorkflow()) return;
+    setOpen(false);
+    openButtonRef.current?.focus();
   };
 
   useEffect(() => {
@@ -157,15 +263,49 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     importTextRef.current = importText;
   }, [importText]);
 
+  // C13: keep the profile route entry in sync with the workspace state using
+  // the URL/history only (never web storage). Browser back/forward restores it.
+  useEffect(() => {
+    if (!routeEnabled) return;
+    writeProfileRouteState(
+      {
+        mocefTab: open ? tab : null,
+        mocefSelectedIds: open ? [...selectedIds] : [],
+      },
+      "replace",
+      { preserveHash: true }
+    );
+  }, [routeEnabled, open, tab, selectedIds]);
+
+  useEffect(() => {
+    if (!routeEnabled) return;
+    const onPopState = () => {
+      if (window.location.pathname !== "/profil") return;
+      const next = parseProfileRouteState();
+      setOpen(next.mocefTab !== null);
+      setTab(next.mocefTab ?? "export");
+      setSelectedIds(new Set(next.mocefSelectedIds));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [routeEnabled]);
+
   const selected = useMemo(
     () => applications.filter((application) => selectedIds.has(application.localId)),
     [applications, selectedIds]
   );
   const storage: MocefStorage = storageMode === "remote" ? "ris" : "session";
-  const exportSelection: MocefExportSelection = {
-    ...selection,
-    includeDocuments: selection.includeCoverLetters || selection.includeCvReference || selection.includeDocuments,
-  };
+  const exportSelection: MocefExportSelection = exportSelectionFrom(selection, false);
+  const activeOptionalLabels: string[] = [];
+  if (selection.includeContact === true) activeOptionalLabels.push(t("mocef.export.contact"));
+  if (selection.includeNotes === true) activeOptionalLabels.push(t("mocef.export.notes"));
+  if (selection.includeCoverLetters === true) activeOptionalLabels.push(t("mocef.export.coverLetters"));
+  if (selection.includeHistory === true) activeOptionalLabels.push(t("mocef.export.history"));
+  if (selection.includeCvReference === true) activeOptionalLabels.push(t("mocef.export.cvReference"));
+  if (selection.includeSalary === true) activeOptionalLabels.push(t("mocef.export.salary"));
+  const activeCategoriesText = activeOptionalLabels.length
+    ? t("mocef.export.activeCategories", { categories: activeOptionalLabels.join(", ") })
+    : t("mocef.export.activeCategoriesNone");
 
   const download = (files: ReturnType<typeof buildPortfolioFiles>) => {
     for (const file of files) downloadFile(file.fileName, file.markdown);
@@ -190,7 +330,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
 
   const exportSummary = () => {
     const apps = selected.length ? selected : applications;
-    download(buildPortfolioFiles(apps, storage, "selected_fields", { ...exportSelection, summaryOnly: true }));
+    download(buildPortfolioFiles(apps, storage, "selected_fields", exportSelectionFrom(selection, true)));
   };
 
   const exportChangesTemplate = () => {
@@ -216,12 +356,22 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     const epoch = ++previewEpochRef.current;
     setImportError("");
     setPreview(null);
+    setReadOnlyConflict(null);
     setConfirmed(false);
+    if (!markdown.trim()) {
+      setImportError(t("mocef.import.emptyFile"));
+      return;
+    }
     beginPreviewRun();
     try {
       const parsed = parseMocefMarkdown(markdown);
       if (epoch !== previewEpochRef.current) return;
-      if (parsed.kind === "career-context" || parsed.kind === "portfolio" || parsed.kind === "template") {
+      if (parsed.kind === "conflict") {
+        // Conflict reports are read-only and never an apply input.
+        setReadOnlyConflict(parsed.document as MocefApplicationDocument);
+        return;
+      }
+      if (parsed.kind !== "changes") {
         setImportError(t("mocef.import.onlyChanges"));
         return;
       }
@@ -229,29 +379,53 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
       if (epoch !== previewEpochRef.current || markdown !== importTextRef.current) return;
       setPreview(result);
     } catch (error) {
-      if (epoch === previewEpochRef.current) setImportError(error instanceof Error ? error.message : t("mocef.import.invalid"));
+      if (epoch === previewEpochRef.current) setImportError(friendlyImportError(error, t));
     } finally {
       endPreviewRun();
     }
   };
 
   const readFile = async (file: File | undefined) => {
-    if (!file) return;
+    if (!file) {
+      setImportError(t("mocef.import.noFile"));
+      return;
+    }
     if (!/\.md$/i.test(file.name) && file.type !== "text/markdown" && file.type !== "text/plain") {
       setImportError(t("mocef.import.fileType"));
       return;
     }
     if (file.size > 1024 * 1024) { setImportError(t("mocef.import.tooLarge")); return; }
     setBusy(true);
+    setImportError("");
     try {
       const text = await file.text();
       setImportText(text);
       importTextRef.current = text;
+      if (!text.trim()) {
+        setPreview(null);
+        setReadOnlyConflict(null);
+        setConfirmed(false);
+        setImportError(t("mocef.import.emptyFile"));
+        return;
+      }
       await parseAndPreview(text);
     } catch {
-      setImportError(t("mocef.import.invalid"));
+      setImportError(t("mocef.import.readFailed"));
     } finally {
       setBusy(false);
+    }
+  };
+
+  const downloadConflictReport = (item: MocefPreviewItem) => {
+    if (!preview) return;
+    const input = conflictReportInputFor(preview.document, item, storage);
+    if (!input) return;
+    try {
+      const file = buildConflictReport(input);
+      downloadFile(file.fileName, file.markdown);
+      setMessage(t("mocef.conflict.reportDone"));
+    } catch {
+      setImportError(t("mocef.conflict.reportFailed"));
     }
   };
 
@@ -287,9 +461,14 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     for (const item of preview?.items ?? []) out[item.status] = (out[item.status] ?? 0) + 1;
     return out;
   }, [preview]);
+  const conflictItems = useMemo(
+    () => (preview?.items ?? []).filter((item) => isBlockingPreview(item)),
+    [preview]
+  );
+  const readOnlyConflictBody = readOnlyConflict?.conflict ?? null;
 
   return (
-    <section className="mocef-workspace" aria-labelledby="mocef-workspace-title">
+    <section id="mocef-workspace" className="mocef-workspace" aria-labelledby="mocef-workspace-title" tabIndex={-1}>
       <div className="mocef-workspace__bar">
         <div>
           <h3 id="mocef-workspace-title">{t("mocef.title")}</h3>
@@ -297,7 +476,20 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
         </div>
         <div className="mocef-workspace__bar-actions">
           <button ref={helpButtonRef} type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
-          <button type="button" className="btn-ghost" aria-expanded={open} aria-controls="mocef-workspace-panel" onClick={() => { if (!confirmDiscardWorkflow()) return; setOpen((value) => !value); }}>
+          <button
+            ref={openButtonRef}
+            type="button"
+            className="btn-ghost"
+            aria-expanded={open}
+            aria-controls="mocef-workspace-panel"
+            onClick={() => {
+              if (open) {
+                closeWorkspace();
+                return;
+              }
+              setOpen(true);
+            }}
+          >
             {open ? t("mocef.close") : t("mocef.open")}
           </button>
         </div>
@@ -305,6 +497,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
 
       {open && (
         <div id="mocef-workspace-panel" className="mocef-workspace__panel">
+          <button type="button" className="btn-ghost" onClick={closeWorkspace}>{t("mocef.back")}</button>
           <div className="mocef-tabs" role="tablist" aria-label={t("mocef.title")}>
             <button id="mocef-tab-export" type="button" role="tab" aria-selected={tab === "export"} aria-controls="mocef-panel-export" onClick={() => setTab("export")}>{t("mocef.tab.export")}</button>
             <button id="mocef-tab-import" type="button" role="tab" aria-selected={tab === "import"} aria-controls="mocef-panel-import" onClick={() => setTab("import")}>{t("mocef.tab.import")}</button>
@@ -342,13 +535,30 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
                   ["includeCoverLetters", "mocef.export.coverLetters"],
                   ["includeHistory", "mocef.export.history"],
                   ["includeCvReference", "mocef.export.cvReference"],
+                  ["includeSalary", "mocef.export.salary"],
                 ] as const).map(([key, label]) => (
                   <label key={key}><input type="checkbox" checked={selection[key] === true} onChange={(event) => {
                     const checked = event.currentTarget.checked;
                     setSelection((previous) => ({ ...previous, [key]: checked }));
                   }} /> {t(label)}</label>
                 ))}
+                <p className="mocef-hint">{t("mocef.export.salaryHint")}</p>
+                <p className="mocef-hint">{t("mocef.export.documentsHint")}</p>
                 <p className="mocef-privacy__default">{t("mocef.export.defaultExcluded")}</p>
+                <p className="mocef-hint">{activeCategoriesText}</p>
+              </fieldset>
+              <fieldset className="mocef-privacy mocef-scope">
+                <legend>{t("mocef.export.scopeTitle")}</legend>
+                <p><strong>{t("mocef.export.scopeAlwaysTitle")}</strong> {t("mocef.export.scopeAlways")}</p>
+                <p><strong>{t("mocef.export.scopeOptionalTitle")}</strong> {t("mocef.export.scopeOptional")}</p>
+                <p><strong>{t("mocef.export.scopeNeverTitle")}</strong> {t("mocef.export.scopeNever")}</p>
+                <p className="mocef-hint">{t("mocef.export.scopeSummary")}</p>
+                <ul>
+                  <li>{t("mocef.export.scopeActionSelected")}</li>
+                  <li>{t("mocef.export.scopeActionSummary")}</li>
+                  <li>{t("mocef.export.scopeActionAll")}</li>
+                  <li>{t("mocef.export.scopeActionTemplate")}</li>
+                </ul>
               </fieldset>
               <div className="mocef-export__actions">
                 <button type="button" className="btn-ghost" onClick={exportTemplate}>{t("mocef.export.template")}</button>
@@ -372,7 +582,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
               </div>
               <label className="mocef-import__paste">
                 <span>{t("mocef.import.paste")}</span>
-                <textarea value={importText} onChange={(event) => {
+                <textarea className="jm-cockpit-markdown-editor" value={importText} onChange={(event) => {
                   const value = event.currentTarget.value;
                   setImportText(value);
                   importTextRef.current = value;
@@ -382,12 +592,69 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
               <button type="button" className="letter-btn" disabled={busy || previewBusy || !importText.trim()} onClick={() => void parseAndPreview(importText)}>{t("mocef.import.preview")}</button>
               {(busy || previewBusy) && <p role="status">{t("mocef.loading")}</p>}
               {importError && <p className="mocef-error" role="alert">{importError}</p>}
+              {readOnlyConflictBody && (
+                <section className="mocef-privacy mocef-conflict-report" aria-label={t("mocef.conflict.reportTitle")}>
+                  <strong>{t("mocef.conflict.reportTitle")}</strong>
+                  <p className="mocef-warning" role="status">{t("mocef.conflict.readOnlyHint")}</p>
+                  <p><strong>{t("mocef.conflict.target")}:</strong> {readOnlyConflictBody.target.storage}: {readOnlyConflictBody.target.id}</p>
+                  {readOnlyConflictBody.expectedVersion !== undefined && (
+                    <p><strong>{t("mocef.conflict.expectedVersion")}:</strong> {readOnlyConflictBody.expectedVersion}</p>
+                  )}
+                  {readOnlyConflictBody.actualVersion !== undefined && (
+                    <p><strong>{t("mocef.conflict.actualVersion")}:</strong> {readOnlyConflictBody.actualVersion}</p>
+                  )}
+                  {readOnlyConflictBody.operationId && (
+                    <p><strong>{t("mocef.conflict.operationId")}:</strong> {readOnlyConflictBody.operationId}</p>
+                  )}
+                  {readOnlyConflictBody.safeReason && (
+                    <p><strong>{t("mocef.conflict.safeReason")}:</strong> {readOnlyConflictBody.safeReason}</p>
+                  )}
+                  <p className="mocef-hint">{t("mocef.conflict.reportNoApply")}</p>
+                </section>
+              )}
               {preview && (
                 <div className="mocef-preview">
                   <div className="mocef-preview__summary">
                     {Object.entries(counts).map(([status, count]) => <span key={status} className={`mocef-pill is-${status}`}>{statusLabel(t, status as MocefPreviewItem["status"])}: {count}</span>)}
                   </div>
-                  {preview.warnings.map((warning) => <p className="mocef-warning" key={warning}>{warning}</p>)}
+                  {preview.warnings.length > 0 && (
+                    <section className="mocef-privacy mocef-preview__warnings" aria-label={t("mocef.import.warningsTitle")}>
+                      <strong>{t("mocef.import.warningsTitle")}</strong>
+                      {preview.warnings.map((warning) => (
+                        <p className="mocef-warning" key={warning}>{understandableWarning(warning, t)}</p>
+                      ))}
+                    </section>
+                  )}
+                  {conflictItems.length > 0 && (
+                    <section className="mocef-privacy mocef-conflicts" aria-label={t("mocef.conflict.title")}>
+                      <strong>{t("mocef.conflict.title")}</strong>
+                      <p className="mocef-warning" role="alert">{t("mocef.conflict.blockedHint")}</p>
+                      <ul>
+                        {conflictItems.map((item) => {
+                          const operation = preview.document.operations.find((entry) => entry.operationId === item.operationId);
+                          const target = operation && "target" in operation ? operation.target : null;
+                          const reportable = conflictReportInputFor(preview.document, item, storage) !== null;
+                          return (
+                            <li key={item.operationId}>
+                              <div className="mocef-preview__line">
+                                <strong>{statusLabel(t, item.status)}</strong>
+                                <span>{item.op}</span>
+                                <span>{item.title}</span>
+                                {target && <span>{target.storage}: {target.id}</span>}
+                              </div>
+                              {item.reasons.map((reason) => <p key={reason}>{reason}</p>)}
+                              <p className="mocef-hint">{t(CONFLICT_EXPLANATION_KEYS[item.status] ?? "mocef.conflict.explain.generic")}</p>
+                              {reportable && (
+                                <button type="button" className="btn-ghost" onClick={() => downloadConflictReport(item)}>
+                                  {t("mocef.conflict.download")}
+                                </button>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  )}
                   {storageMode === "remote" && <p className="mocef-warning" role="alert">{t("mocef.import.risBlocked")}</p>}
                   <ul className="mocef-preview__list">
                     {preview.items.map((item) => (

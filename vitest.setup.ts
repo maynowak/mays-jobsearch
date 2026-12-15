@@ -1,6 +1,17 @@
-import { expect, vi } from "vitest";
+import { afterEach, expect, vi } from "vitest";
 globalThis.expect = expect;
 globalThis.vi = vi;
+
+// JM-MOBILE-SESSION-CONTINUITY-01: approved tab-local sessionStorage recovery
+// survives reloads within a tab, so tests must not leak recovery/auth keys
+// between independent test tabs.
+afterEach(() => {
+  try {
+    sessionStorage.clear();
+  } catch {
+    /* storage unavailable */
+  }
+});
 
 // Polyfill for DOMMatrix (used by pdfjs-dist)
 if (typeof globalThis.DOMMatrix === "undefined") {

@@ -10,6 +10,7 @@ export interface MocefExportSelection {
   includeHistory?: boolean;
   includeDocuments?: boolean;
   includeCvReference?: boolean;
+  includeSalary?: boolean;
   summaryOnly?: boolean;
 }
 
@@ -30,10 +31,14 @@ function cleanObject<T extends Record<string, unknown>>(value: T): T {
 
 export function toMocefSnapshot(application: SessionApplicationV1, selection: MocefExportSelection = {}): MocefSnapshot {
   const documents = application.documents;
-  const includeDocuments = selection.includeDocuments === true && selection.summaryOnly !== true;
   const includeCoverLetters = selection.includeCoverLetters === true;
   const includeHistory = selection.includeHistory === true;
   const includeCv = selection.includeCvReference === true;
+  // A direct caller selecting cover letters or the CV reference has selected
+  // the documents block implicitly; the workspace already passes both flags.
+  const includeDocuments = selection.summaryOnly !== true && (
+    selection.includeDocuments === true || includeCoverLetters || includeCv
+  );
   const snapshot: MocefSnapshot = cleanObject({
     applicationId: application.localId,
     version: application.version,
@@ -56,7 +61,9 @@ export function toMocefSnapshot(application: SessionApplicationV1, selection: Mo
     ...(selection.summaryOnly === true
       ? {}
       : {
-          salary: application.salary,
+          // Salary expectation/offer is personal data and is redacted unless
+          // explicitly selected by the owner.
+          salary: selection.includeSalary === true ? application.salary : undefined,
           followUp: application.followUp
             ? cleanObject({
                 ...application.followUp,
@@ -189,4 +196,74 @@ export function buildChangesTemplate(applications: SessionApplicationV1[], stora
     extensions: { "mays.targets": targets },
   };
   return { fileName: "mocef-changes-template.md", markdown: serializeApplicationDocument(document, "MOCEF — Changes-Vorlage"), document, part: 1, totalParts: 1 };
+}
+
+export interface MocefConflictReportInput {
+  storage: MocefStorage;
+  targetId: string;
+  expectedVersion?: number;
+  actualVersion?: number;
+  operationId?: string;
+  safeReason?: string;
+}
+
+const CONFLICT_SAFE_REASON_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 .,;()_-]{0,499}$/;
+
+/**
+ * Builds the contract-defined read-only conflict report (`kind: "conflict"`,
+ * `exportScope: "conflict_report"`). It carries only safe metadata: no notes,
+ * contact data, CV content or free-form application text.
+ */
+export function buildConflictReport(input: MocefConflictReportInput): MocefExportedFile {
+  const targetId = String(input.targetId ?? "").trim();
+  if (!targetId) throw new MocefError("mocef_schema_invalid", "Conflict target id is required", "$.conflict.target.id");
+  let safeReason: string | undefined;
+  if (input.safeReason !== undefined) {
+    if (typeof input.safeReason !== "string") {
+      throw new MocefError("mocef_schema_invalid", "Conflict safe reason must be a string", "$.conflict.safeReason");
+    }
+    const trimmed = input.safeReason.trim();
+    if (trimmed) {
+      if (!CONFLICT_SAFE_REASON_PATTERN.test(trimmed)) {
+        throw new MocefError(
+          "mocef_schema_invalid",
+          "Conflict safe reason contains unsupported characters or exceeds 500 characters",
+          "$.conflict.safeReason",
+        );
+      }
+      safeReason = trimmed;
+    }
+  }
+  const conflict: NonNullable<MocefApplicationDocument["conflict"]> = {
+    target: { storage: input.storage, id: targetId },
+    ...(Number.isInteger(input.expectedVersion) && (input.expectedVersion as number) >= 1
+      ? { expectedVersion: input.expectedVersion }
+      : {}),
+    ...(Number.isInteger(input.actualVersion) && (input.actualVersion as number) >= 1
+      ? { actualVersion: input.actualVersion }
+      : {}),
+    ...(input.operationId ? { operationId: input.operationId.slice(0, 200) } : {}),
+    ...(safeReason ? { safeReason } : {}),
+  };
+  const document: MocefApplicationDocument = {
+    format: MOCEF_APPLICATION_FORMAT,
+    schemaVersion: MOCEF_SCHEMA_VERSION,
+    kind: "conflict",
+    documentId: documentId("mocef-conflict"),
+    generatedAt: nowIso(),
+    language: "de",
+    producer: { kind: "jobsearch", name: "mays-job-matcher" },
+    exportScope: "conflict_report",
+    snapshot: [],
+    operations: [],
+    conflict,
+    extensions: {},
+  };
+  return {
+    fileName: `mocef-${input.storage}-conflict.md`,
+    markdown: serializeApplicationDocument(document, "MOCEF — Konfliktbericht"),
+    document,
+    part: 1,
+    totalParts: 1,
+  };
 }

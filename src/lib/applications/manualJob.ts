@@ -74,10 +74,16 @@ function normalizedUrl(value: string | undefined): { url?: string; invalid?: boo
   }
 }
 
+export interface ManualJobIdentity {
+  source?: string[];
+  jobOrigin?: ApplicationJobOrigin;
+}
+
 export function buildManualJob(
   input: ManualJobInput,
   jobId: string = createManualJobId(),
-  fallbacks: { title?: string; company?: string } = {}
+  fallbacks: { title?: string; company?: string } = {},
+  identity?: ManualJobIdentity
 ): ManualJobResult {
   const rawDescription = String(input.description ?? "");
   const errors: ManualJobErrors = {};
@@ -106,8 +112,8 @@ export function buildManualJob(
     fallbacks.company || MANUAL_COMPANY_FALLBACK;
   const location = locationList(input.location);
   const url = urlResult.url ?? "";
-  const jobOrigin: ApplicationJobOrigin = "manual";
-  const source = [MANUAL_JOB_SOURCE];
+  const jobOrigin: ApplicationJobOrigin | undefined = identity ? identity.jobOrigin : "manual";
+  const source = identity?.source?.length ? identity.source : [MANUAL_JOB_SOURCE];
 
   if (errors.description || errors.url) {
     return {
@@ -138,7 +144,7 @@ export function buildManualJob(
     location,
     source,
     ...(url ? { originalUrl: url } : {}),
-    jobOrigin,
+    ...(jobOrigin === "manual" ? { jobOrigin } : {}),
   };
 
   return {

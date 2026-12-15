@@ -228,7 +228,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     fireEvent.click(screen.getByLabelText(/AWS Cloud Engineer/));
     fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
     await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
-    fireEvent.click(screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" }));
+    fireEvent.click(screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" }));
 
     expect(onAdoptAsApplication).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -610,7 +610,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
     expect(withModelFallback).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" }));
+    fireEvent.click(screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" }));
 
     expect(onAdoptAsApplication).toHaveBeenCalledTimes(1);
     expect(onAdoptAsApplication).toHaveBeenCalledWith(
@@ -644,7 +644,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
     await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
-    fireEvent.click(screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" }));
+    fireEvent.click(screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" }));
 
     expect(onAdoptAsApplication).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -666,7 +666,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     fireEvent.click(screen.getByLabelText(/selected\.pdf/));
     fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
     await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
-    fireEvent.click(screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" }));
+    fireEvent.click(screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" }));
 
     expect(onAdoptAsApplication).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -685,7 +685,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
       screen.getByText("Für diese Stelle ist bereits ein Anschreiben gespeichert.")
     ).toBeInTheDocument();
     const button = screen.getByRole("button", {
-      name: "Anschreiben im Bewerbungsentwurf aktualisieren",
+      name: "Anschreiben in Bewerbungsverwaltung übernehmen",
     });
     expect(button).toBeEnabled();
     expect(button.closest(".letter-application-adopt--existing")).not.toBeNull();
@@ -745,7 +745,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     fireEvent.change(editor, { target: { value: "Edited letter" } });
     expect(screen.getByText("Anschreiben bearbeitet.")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" }));
+    fireEvent.click(screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" }));
     const ready = await screen.findByRole("heading", { name: "Dein Bewerbungsentwurf ist bereit." });
     await waitFor(() => expect(ready).toHaveFocus());
     expect(screen.getByText("Bewerbungsentwurf erfolgreich übernommen.")).toBeInTheDocument();
@@ -764,7 +764,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
     await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
-    fireEvent.click(screen.getByRole("button", { name: "Anschreiben im Bewerbungsentwurf aktualisieren" }));
+    fireEvent.click(screen.getByRole("button", { name: "Anschreiben in Bewerbungsverwaltung übernehmen" }));
     expect(await screen.findByText("Bestehender Bewerbungsentwurf aktualisiert.")).toBeInTheDocument();
   });
 
@@ -773,12 +773,12 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     renderModal({ isAuthenticated: true, onAdoptAsApplication });
     fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
     const editor = await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
-    fireEvent.click(screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" }));
+    fireEvent.click(screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/Übernahme als Bewerbungsentwurf ist fehlgeschlagen/);
     expect(editor).toHaveValue("Dear hiring team,");
     expect(screen.queryByText("Dein Bewerbungsentwurf ist bereit.")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" })).toBeEnabled();
   });
 
   it("does not create a second application draft on double-click", async () => {
@@ -791,7 +791,7 @@ describe("CL-01 LetterModal: explicit start, no automatic AI call", () => {
     renderModal({ isAuthenticated: true, onAdoptAsApplication });
     fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
     await screen.findByRole("textbox", { name: "Bearbeitbares Anschreiben" });
-    const adopt = screen.getByRole("button", { name: "Als Bewerbungsentwurf übernehmen" });
+    const adopt = screen.getByRole("button", { name: "In Bewerbungsverwaltung übernehmen" });
     fireEvent.click(adopt);
     fireEvent.click(adopt);
     expect(onAdoptAsApplication).toHaveBeenCalledTimes(1);
@@ -1164,6 +1164,44 @@ describe("JM-COVER-LETTER-UX-01: local model choice and guided revision", () => 
     ).toBeInTheDocument();
   });
 
+  it("blocks recovered metadata-only CVs in the cover-letter picker and asks for re-upload", () => {
+    const recoveredCv = makeCv({
+      recovered: true,
+      processedAt: Date.now(),
+      hash: "a".repeat(64),
+    });
+    renderModal({ cvDocuments: [recoveredCv], onAddCv: vi.fn() });
+
+    expect(screen.getByLabelText(/my-cv\.pdf/)).toBeDisabled();
+    expect(screen.getAllByText(/PDF selbst wird nie gespeichert/).length).toBeGreaterThan(0);
+    expect(withModelFallback).not.toHaveBeenCalled();
+  });
+
+  it("shows cv.recoveredNeedUpload instead of a generic error for a restored recovered-CV context", async () => {
+    const recoveredCv = makeCv({
+      recovered: true,
+      processedAt: Date.now(),
+      hash: "a".repeat(64),
+    });
+    renderModal({
+      cvDocuments: [recoveredCv],
+      initialContext: {
+        jobSlug: job.slug,
+        descriptionInput: "",
+        review: null,
+        cvChoice: "existing",
+        selectedCvId: recoveredCv.id,
+      },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
+    const alerts = await screen.findAllByRole("alert");
+    expect(alerts.some((element) => /PDF selbst wird nie gespeichert/.test(element.textContent ?? ""))).toBe(true);
+    expect(extractPdfText).not.toHaveBeenCalled();
+    expect(withModelFallback).not.toHaveBeenCalled();
+    expect(generateCoverLetter).not.toHaveBeenCalled();
+  });
+
   it("uses a complete manual description and locks Phase B adoption clearly", async () => {
     const manualJob: Job = {
       ...job,
@@ -1188,6 +1226,6 @@ describe("JM-COVER-LETTER-UX-01: local model choice and guided revision", () => 
     expect(request.job.source).toEqual(["manual"]);
     expect(request.job.url).toBe("");
     expect(screen.getByText("Übernahme noch nicht verfügbar")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Als Bewerbungsentwurf übernehmen/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /In Bewerbungsverwaltung übernehmen/ })).toBeNull();
   });
 });

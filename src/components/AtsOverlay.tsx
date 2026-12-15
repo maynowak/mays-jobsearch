@@ -6,10 +6,15 @@ import { useLang } from "../i18n";
 import { evaluateDescription } from "../lib/jobDescriptionReview";
 import { ConsentGate } from "./ConsentGate";
 import { PrivacyNotice } from "./PrivacyNotice";
+import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 
 type Requirement = AtsAnalysisResponse["analysis"]["requirements"][0];
 type Match = AtsAnalysisResponse["analysis"]["matches"][0];
 type AIFormulation = NonNullable<AtsAnalysisResponse["ai"]["formulations"]>[0];
+type Recommendation = AtsAnalysisResponse["recommendations"][0];
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 interface Props {
   job: Job;
@@ -76,6 +81,12 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
   const [manualDraft, setManualDraft] = useState("");
   const [manualDescription, setManualDescription] = useState<string | null>(null);
   const [manualError, setManualError] = useState("");
+  const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>({});
+  const [confirmedSkills, setConfirmedSkills] = useState<string[]>([]);
+  const [retryNonce, setRetryNonce] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   // Effektive Skill-Liste für API-Aufrufe: beginnt mit dem Prop-Wert und wird
   // durch bestätigte Skills lokal erweitert (der Parent rendert erst beim
   // Schließen des Overlays neu — der Ref verhindert veraltete Payloads).
@@ -100,6 +111,11 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
   );
   const descriptionSufficient = descriptionQuality.completeness === "sufficient";
   const effectiveDescriptionOrigin = manualDescription ? "manual" : descriptionOrigin;
+  const noProfile = !skillsForAts.trim();
+  const analysisJobPayload = useMemo(() => atsJobPayload(jobForAnalysis), [jobForAnalysis]);
+  const analysisJobKey = useMemo(() => JSON.stringify(analysisJobPayload), [analysisJobPayload]);
+  const targetRolesKey = JSON.stringify(profile?.targetRoles ?? []);
+  const criteriaKey = JSON.stringify(criteria ?? null);
 
   useEffect(() => {
     setManualOpen(false);
@@ -108,9 +124,31 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     setManualError("");
   }, [job]);
 
+  // ATS_COCKPIT_CONTRACT: body scroll lock, focus into the dialog and focus
+  // restore on close. The dialog stays mounted across loading/error/result.
+  useEffect(() => {
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    acquireBodyScrollLock();
+    const focusTimer = window.setTimeout(() => {
+      (closeButtonRef.current ?? dialogRef.current)?.focus({ preventScroll: true });
+    }, 0);
+    return () => {
+      window.clearTimeout(focusTimer);
+      releaseBodyScrollLock();
+      const previous = previousFocusRef.current;
+      window.setTimeout(() => {
+        if (previous && document.contains(previous)) {
+          previous.focus({ preventScroll: true });
+        }
+      }, 0);
+    };
+  }, []);
+
   useEffect(() => {
     // Neuer Job-/Profil-Kontext: Reconciliation-State zurücksetzen.
     setAddedSkillKeys(new Set());
+    setConfirmedSkills([]);
     setRecError("");
     setRecNotice("");
     setPreviousScore(null);
@@ -119,7 +157,8 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
 
     if (!skillsForAts.trim()) {
       setLoading(false);
-      setError(t("match.noProfile"));
+      setError("");
+      setAnalysis(null);
       return;
     }
 
@@ -127,7 +166,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     setLoading(true);
     setError("");
     analyzeATS(
-      atsJobPayload(jobForAnalysis),
+      analysisJobPayload,
       { skills: skillsForAts, targetRoles: profile?.targetRoles ?? [], criteria: criteria ?? undefined },
       { enabled: false }
     )
@@ -149,15 +188,21 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     };
   // Language is an output/UI choice, not an analysis input. Switching the UI
   // language must not re-run the deterministic request or reset reconciliation.
-  }, [jobForAnalysis, profile?.targetRoles, criteria, onAtsAnalyzed]);
+  // Depend on serialized job/role/criteria content so a parent re-render with
+  // identical values (e.g. after onSkillAdded) does not reset reconciliation.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [analysisJobKey, targetRolesKey, criteriaKey, onAtsAnalyzed, retryNonce]);
 
   useEffect(() => {
     const loadModels = async () => {
       try {
         const modelsData = await fetchModels();
-        setModels(modelsData.models || []);
-        if (modelsData.recommendedModel) {
+        const loadedModels = modelsData?.models || [];
+        setModels(loadedModels);
+        if (modelsData?.recommendedModel) {
           setSelectedModel(modelsData.recommendedModel);
+        } else if (loadedModels.length > 0) {
+          setSelectedModel(loadedModels[0].id);
         }
       } catch {
         // Keep default model selection
@@ -180,7 +225,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
         criteria: criteria ?? undefined,
       };
       const refreshed = await analyzeATS(
-        atsJobPayload(jobForAnalysis),
+        analysisJobPayload,
         profileForAts,
         { enabled: true, consent: true, ...(selectedModel ? { model: selectedModel } : {}), language: lang }
       );
@@ -222,6 +267,9 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     }
 
     setAddedSkillKeys((prev) => new Set(prev).add(key));
+    setConfirmedSkills((prev) =>
+      prev.some((existing) => existing.toLowerCase() === skill.toLowerCase()) ? prev : [...prev, skill]
+    );
     setRecError("");
     await runReevaluation(skill);
   };
@@ -245,7 +293,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     setPreviousScore(analysis?.analysis?.score ?? null);
     try {
       const result = await analyzeATS(
-        atsJobPayload(jobForAnalysis),
+        analysisJobPayload,
         {
           skills: mergedSkills,
           targetRoles: profile?.targetRoles ?? [],
@@ -281,23 +329,84 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         if (showAI) {
           setShowAI(false);
         } else {
           handleClose();
         }
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) =>
+          el.getAttribute("aria-hidden") !== "true" &&
+          !el.hasAttribute("hidden") &&
+          !el.closest("[hidden]")
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!dialog.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+        return;
+      }
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose, showAI]);
 
+  // When the AI consent panel opens, move focus to its checkbox so keyboard
+  // users land directly on the required confirmation.
+  useEffect(() => {
+    if (!showAI) return;
+    const focusTimer = window.setTimeout(() => {
+      const checkbox = dialogRef.current?.querySelector<HTMLElement>(
+        ".consent-gate input[type='checkbox']"
+      );
+      if (!checkbox) return;
+      checkbox.scrollIntoView?.({ block: "center", inline: "nearest" });
+      checkbox.focus({ preventScroll: true });
+    }, 0);
+    return () => window.clearTimeout(focusTimer);
+  }, [showAI]);
+
   // Derived data for structured UI
   const requirements = useMemo(() => analysis?.analysis?.requirements ?? [], [analysis]);
   const matches = useMemo(() => analysis?.analysis?.matches ?? [], [analysis]);
   const criticalGaps = useMemo(() => analysis?.analysis?.criticalGaps ?? [], [analysis]);
+  const recommendations = useMemo((): Recommendation[] => analysis?.recommendations ?? [], [analysis]);
   const metadata = analysis?.analysis?.metadata;
   const ai = analysis?.ai;
+  const profileSkills = useMemo(
+    () =>
+      (profile?.skills ?? "")
+        .split(",")
+        .map((skill) => skill.trim())
+        .filter(Boolean),
+    [profile?.skills]
+  );
+  const displaySkills = useMemo(() => {
+    const seen = new Set(profileSkills.map((skill) => skill.toLowerCase()));
+    const merged = [...profileSkills];
+    for (const skill of confirmedSkills) {
+      if (!seen.has(skill.toLowerCase())) {
+        seen.add(skill.toLowerCase());
+        merged.push(skill);
+      }
+    }
+    return merged;
+  }, [profileSkills, confirmedSkills]);
 
   // Group requirements by match status for thematic sections
   const matchedRequirements = useMemo((): Requirement[] =>
@@ -368,16 +477,73 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     titleKey: string,
     annotationKey: string,
     children: React.ReactNode,
-    showWhen: boolean = true
+    showWhen: boolean = true,
+    options: {
+      required?: boolean;
+      collapsible?: boolean;
+      defaultCollapsed?: boolean;
+      forceOpen?: boolean;
+      summary?: string;
+      headerExtra?: React.ReactNode;
+    } = {}
   ) => {
     if (!showWhen) return null;
+    const required = options.required === true;
+    const collapsible = options.collapsible !== false && !required;
+    const forceOpen = collapsible && options.forceOpen === true;
+    const defaultCollapsed = collapsible && options.defaultCollapsed === true;
+    const hasExplicitState = Object.prototype.hasOwnProperty.call(collapsedSections, titleKey);
+    // Required data is always open; defaultCollapsed controls optional sections
+    // until the user toggles them; forceOpen never allows hiding active flows.
+    const collapsed =
+      collapsible && !forceOpen && (hasExplicitState ? Boolean(collapsedSections[titleKey]) : defaultCollapsed);
+    const expanded = !collapsed;
+    const contentId = `${titleKey}-content`;
+    const titleId = `${titleKey}-title`;
+    const toggle = () =>
+      setCollapsedSections((prev) => ({ ...prev, [titleKey]: !collapsed }));
+
     return (
-      <section className="ats-section" aria-labelledby={`${titleKey}-title`}>
+      <section
+        className={`ats-section ${required ? "ats-section--required" : "ats-section--optional"}`}
+        aria-labelledby={titleId}
+      >
         <header className="ats-section-header">
-          <h3 id={`${titleKey}-title`} className="ats-section-title">{t(titleKey)}</h3>
+          <div className="ats-section-heading-row">
+            {collapsible ? (
+              <h3 id={titleId} className="ats-section-title">
+                <button
+                  type="button"
+                  className="ats-section-toggle"
+                  aria-expanded={expanded}
+                  aria-controls={contentId}
+                  aria-label={t("ats.section.toggle", { title: t(titleKey) })}
+                  onClick={toggle}
+                >
+                  <span>{t(titleKey)}</span>
+                  <span className="ats-section-chevron" aria-hidden="true">
+                    {expanded ? "▾" : "▸"}
+                  </span>
+                </button>
+              </h3>
+            ) : (
+              <h3 id={titleId} className="ats-section-title">{t(titleKey)}</h3>
+            )}
+            <span className="ats-section-header-meta">
+              {options.summary && (
+                <span className="ats-section-summary">{options.summary}</span>
+              )}
+              <span className="ats-section-kind">
+                {t(required ? "ats.section.required" : "ats.section.optional")}
+              </span>
+            </span>
+          </div>
           <p className="ats-section-annotation">{t(annotationKey)}</p>
+          {options.headerExtra}
         </header>
-        <div className="ats-section-content">{children}</div>
+        <div id={contentId} className="ats-section-content" hidden={!expanded}>
+          {children}
+        </div>
       </section>
     );
   };
@@ -402,7 +568,8 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
             </div>
           </div>
         ),
-        true
+        true,
+        { required: true }
       );
     }
     const result = analysis.analysis;
@@ -455,16 +622,59 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
           </div>
         </div>
       ),
-      !!analysis
+      !!analysis,
+      { required: true }
     );
   };
 
-  // ATS-RECONCILIATION-UI-POLISH-01: Hilfsfunktion für die Aktionsschaltfläche
-  // nur für technische Skills (keine Erfahrung, Rollen, Metadaten)
+  // Profile/CV basis summary: transparent about which inputs drive the ATS
+  // request, without triggering any CV reprocessing. Complete profile data is
+  // compact/collapsed by default and summarised with counts.
+  const renderProfileBasis = () => {
+    const roles = profile?.targetRoles ?? [];
+    return renderSection(
+      "ats.profileBasis.title",
+      "ats.profileBasis.note",
+      (
+        <dl className="ats-profile-basis-grid">
+          <div>
+            <dt>{t("ats.profileBasis.skills")}</dt>
+            <dd>
+              {displaySkills.length > 0 ? (
+                <span className="ats-profile-basis-chips">
+                  {displaySkills.map((skill) => (
+                    <span key={skill} className="ats-profile-basis-chip">{skill}</span>
+                  ))}
+                </span>
+              ) : (
+                t("ats.profileBasis.none")
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>{t("ats.profileBasis.roles")}</dt>
+            <dd>
+              {roles.length > 0 ? roles.join(", ") : t("ats.profileBasis.none")}
+            </dd>
+          </div>
+        </dl>
+      ),
+      true,
+      {
+        defaultCollapsed: true,
+        summary: t("ats.profileBasis.summary", {
+          skills: displaySkills.length,
+          roles: roles.length,
+        }),
+      }
+    );
+  };
+
+  // ATS-RECONCILIATION-UI-POLISH-01 + ATS_COCKPIT_CONTRACT: never return an
+  // empty action container. Non-selectable requirements (experience,
+  // education, certification, ...) get an explanatory note instead of an
+  // invented qualification or a dead button.
   const renderGapAction = (req: Requirement, key: string, isAlreadyAdded: boolean = false) => {
-    // Culling: Action nur für eigentliche Skills anbieten
-    if (!["skill", "keyword"].includes(req.category) || !onSkillAdded) return null;
-    
     // Ensure we don't add the same skill twice - check both state and already-added flag
     if (addedSkillKeys.has(key) || isAlreadyAdded) {
       return (
@@ -473,15 +683,25 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
         </span>
       );
     }
+
+    const isSelectableCategory = ["skill", "keyword"].includes(req.category);
+    if (isSelectableCategory && onSkillAdded) {
+      return (
+        <button
+          type="button"
+          className="ats-skill-add"
+          disabled={reanalyzing}
+          onClick={() => void handleSkillConfirm(req, key)}
+        >
+          <span aria-hidden="true">+</span> {t("ats.skill.confirmPresent")}
+        </button>
+      );
+    }
+
     return (
-      <button
-        type="button"
-        className="ats-skill-add"
-        disabled={reanalyzing}
-        onClick={() => void handleSkillConfirm(req, key)}
-      >
-        <span aria-hidden="true">+</span> {t("ats.skill.confirmPresent")}
-      </button>
+      <span className="ats-skill-note" role="note">
+        {t(isSelectableCategory ? "ats.skill.addUnavailable" : "ats.skill.notSkillRequirement")}
+      </span>
     );
   };
 
@@ -544,7 +764,8 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
           ))}
         </ul>
       ),
-      true
+      true,
+      { defaultCollapsed: true }
     );
   };
 
@@ -631,7 +852,8 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
           )}
         </div>
       ),
-      true
+      true,
+      { required: true }
     );
   };
 
@@ -648,6 +870,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
             const userStatus = t(getUserFacingStatus(status));
             const key = req.id || `requirement_${idx}`;
             const showAction = status === "UNKNOWN" || status === "GAP";
+            const recommendation = recommendations.find((item) => item.requirementId === req.id);
 
             return (
               <div
@@ -665,12 +888,23 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
                     {renderGapAction(req, key, addedSkillKeys.has(key))}
                   </div>
                 )}
+                {showAction && recommendation && (recommendation.proposedChange || recommendation.rationale) && (
+                  <div className="ats-recommendation-card">
+                    {recommendation.proposedChange && (
+                      <p className="ats-recommendation-text">{recommendation.proposedChange}</p>
+                    )}
+                    {recommendation.rationale && (
+                      <p className="ats-recommendation-rationale">{recommendation.rationale}</p>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
       ),
-      true
+      true,
+      { required: true }
     );
   };
 
@@ -746,101 +980,117 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
           ))}
         </div>
       ),
-      true
+      true,
+      { defaultCollapsed: true }
     );
   };
 
   const renderAI = () => {
-    if (!ai?.requested) {
-      return (
-        <section className="ats-section" aria-labelledby="ats-ai-action-title">
-          <header className="ats-section-header">
-            <h3 id="ats-ai-action-title" className="ats-section-title">{t("ats.label.ai")}</h3>
-          </header>
-          <div className="ats-section-content">
-            <p className="ats-section-annotation">{t("ats.aiPrompt")}</p>
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={() => setShowAI(true)}
-            >
-              {t("ats.aiAction")}
-            </button>
-          </div>
-        </section>
-      );
-    }
+    const requested = Boolean(ai?.requested);
+    const showConsentGate =
+      !consentGiven && (showAI || (requested && ai?.consentRequired === false));
+    // E03-B: once consent is given, model selection and the evaluation start
+    // must be reachable regardless of whether the API marks consent as required.
+    const canEvaluateWithModel = consentGiven;
+    const forceOpenAI = showAI || consentGiven || aiLoading || Boolean(aiError);
 
-    return (
-      <section className="ats-section" aria-labelledby="ats-ai-title">
-        <header className="ats-section-header">
-          <h3 id="ats-ai-title" className="ats-section-title">{t("ats.label.ai")}</h3>
-          {ai.executed && !consentGiven && (
-            <p className="ats-section-annotation" style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-              {t("ats.aiNotice")}
-            </p>
-          )}
-        </header>
-        <div className="ats-section-content">
-          {!consentGiven && ai.requested && (
-            <PrivacyNotice
-              provider={ai?.provider}
-              privacyStatus={ai?.privacyStatus}
-            />
-          )}
-          {!consentGiven && !showAI && (
-            <button type="button" className="btn-ghost" onClick={() => setShowAI(true)}>
-              {t("ats.aiAction")}
-            </button>
+    return renderSection(
+      "ats.label.ai",
+      "ats.section.ai.annotation",
+      (
+        <>
+          {!requested && !consentGiven && !showAI && (
+            <>
+              <p className="ats-section-annotation">{t("ats.aiPrompt")}</p>
+              <button
+                type="button"
+                className="btn-ghost ats-ai-open"
+                onClick={() => setShowAI(true)}
+              >
+                {t("ats.aiAction")}
+              </button>
+            </>
           )}
 
-          {!consentGiven && (showAI || (!ai?.consentRequired && ai?.requested)) && (
-            <ConsentGate
-              onAccept={handleConsent}
-              provider={ai?.provider || "OpenRouter"}
-              privacyStatus={ai?.privacyStatus || "Unknown"}
-            />
+          {requested && !consentGiven && !showAI && ai?.consentRequired !== false && (
+            <>
+              <PrivacyNotice
+                provider={ai?.provider}
+                privacyStatus={ai?.privacyStatus}
+              />
+              <button type="button" className="btn-ghost ats-ai-open" onClick={() => setShowAI(true)}>
+                {t("ats.aiAction")}
+              </button>
+            </>
           )}
 
-          {models.length > 0 && consentGiven && ai?.consentRequired !== false && (
-            <div style={{ marginTop: '16px' }}>
-              <label className="block text-sm font-medium mb-2" style={{ display: 'block', marginBottom: '8px' }}>
-                {t("model.label")}
-              </label>
-              <div className="space-y-2" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {models.map((model) => (
-                  <label key={model.id} className="flex items-center gap-2" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <input
-                      type="radio"
-                      name="ai-model"
-                      checked={selectedModel === model.id}
-                      onChange={() => setSelectedModel(model.id)}
-                      className="rounded border-gray-300"
-                      style={{ accentColor: 'var(--brand)' }}
-                    />
-                    <span>{model.name}</span>
-                  </label>
-                ))}
-              </div>
+          {showConsentGate && (
+            <div className="ats-consent-panel">
+              {!requested && (
+                <p className="ats-section-annotation">{t("ats.aiPrompt")}</p>
+              )}
+              {(showAI || (requested && ai?.consentRequired === false)) && (
+                <PrivacyNotice
+                  provider={ai?.provider}
+                  privacyStatus={ai?.privacyStatus}
+                />
+              )}
+              <ConsentGate
+                onAccept={handleConsent}
+                provider={ai?.provider || "OpenRouter"}
+                privacyStatus={ai?.privacyStatus || "Unknown"}
+              />
+            </div>
+          )}
+
+          {canEvaluateWithModel && (
+            <div className="ats-ai-eval-controls">
+              {models.length > 0 && (
+                <fieldset className="ats-model-fieldset">
+                  <legend className="ats-model-legend">{t("model.label")}</legend>
+                  <div className="ats-model-list">
+                    {models.map((model) => (
+                      <label key={model.id} className="ats-model-option">
+                        <input
+                          type="radio"
+                          name="ai-model"
+                          checked={selectedModel === model.id}
+                          onChange={() => setSelectedModel(model.id)}
+                          style={{ accentColor: 'var(--brand)' }}
+                        />
+                        <span>{model.name}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+              <button
+                type="button"
+                className="btn-ghost ats-ai-evaluate"
+                disabled={aiLoading}
+                onClick={() => void performAIAnalysis()}
+              >
+                {t("ats.aiEvaluateModel")}
+              </button>
             </div>
           )}
 
           {aiLoading && (
-            <div className="ats-loading">
-              <div className="ats-spinner" />
+            <div className="ats-loading" role="status" aria-live="polite">
+              <div className="ats-spinner" aria-hidden="true" />
               <span>{t("ats.aiLoading")}</span>
             </div>
           )}
 
           {aiError && (
-            <div className="ats-section" style={{ marginTop: '16px' }}>
-              <p style={{ color: 'var(--red)', fontSize: '0.9rem' }}>
+            <div className="ats-inline-error" role="alert">
+              <p>
                 {t("ats.aiError")}: {aiError}
               </p>
             </div>
           )}
 
-          {ai.executed && ai.formulations?.length && (
+          {ai?.executed && ai.formulations?.length ? (
             <div style={{ marginTop: '16px' }}>
               <h4 style={{ fontSize: '0.9rem', marginBottom: '8px' }}>
                 {t("ats.label.ai")}
@@ -856,104 +1106,158 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
                 </div>
               ))}
             </div>
-          )}
-        </div>
-      </section>
+          ) : null}
+        </>
+      ),
+      true,
+      {
+        defaultCollapsed: true,
+        forceOpen: forceOpenAI,
+        headerExtra:
+          requested && ai?.executed && !consentGiven ? (
+            <p className="ats-section-annotation" style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
+              {t("ats.aiNotice")}
+            </p>
+          ) : null,
+      }
     );
   };
 
-  if (loading) {
-    return (
-      <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={t("ats.overlayTitle")}>
-        <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-          <div className="modal-head">
-            <h3>{t("ats.loading")}</h3>
-            <button
-              type="button"
-              className="modal-close"
-              onClick={onClose}
-              aria-label={t("modal.close")}
-            >
-              &times;
+  const renderCloseButton = () => (
+    <button
+      ref={closeButtonRef}
+      type="button"
+      className="modal-close ats-modal-close"
+      onClick={handleClose}
+      aria-label={t("modal.close")}
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  );
+
+  const renderDialogShell = (children: React.ReactNode) => (
+    <div
+      className="modal-backdrop ats-modal-backdrop"
+      onClick={handleClose}
+    >
+      <div
+        ref={dialogRef}
+        className="modal-box ats-modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("ats.overlayTitle")}
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {children}
+      </div>
+    </div>
+  );
+
+  if (noProfile) {
+    return renderDialogShell(
+      <>
+        <div className="modal-head">
+          <div>
+            <h3>{t("ats.noProfile.title")}</h3>
+            <p className="modal-sub">{job.title}</p>
+          </div>
+          {renderCloseButton()}
+        </div>
+        <div className="ats-state-body">
+          <p className="ats-state-text">{t("match.noProfile")}</p>
+          <p className="ats-state-hint">{t("ats.noProfile.hint")}</p>
+          <div className="ats-state-actions">
+            <a className="btn-ghost ats-state-link" href="/profil">
+              {t("ats.noProfile.openProfile")}
+            </a>
+            <button type="button" className="btn-ghost" onClick={handleClose}>
+              {t("ats.action.close")}
             </button>
           </div>
         </div>
-      </div>
+      </>
+    );
+  }
+
+  if (loading) {
+    return renderDialogShell(
+      <>
+        <div className="modal-head">
+          <h3>{t("ats.loading")}</h3>
+          {renderCloseButton()}
+        </div>
+        <div className="ats-loading" role="status" aria-live="polite">
+          <div className="ats-spinner" aria-hidden="true" />
+          <span>{t("ats.loading")}</span>
+        </div>
+      </>
     );
   }
 
   if (error || !analysis) {
-    return (
-      <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={t("ats.overlayTitle")}>
-        <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-          <div className="modal-head">
-            <h3>{t("ats.error")}</h3>
+    return renderDialogShell(
+      <>
+        <div className="modal-head">
+          <h3>{t("ats.error")}</h3>
+          {renderCloseButton()}
+        </div>
+        <div className="ats-state-body">
+          <div className="modal-text" role="alert">{error || t("match.analysisError")}</div>
+          <p className="ats-state-hint">{t("ats.errorHint")}</p>
+          <div className="ats-state-actions">
             <button
               type="button"
-              className="modal-close"
-              onClick={onClose}
-              aria-label={t("modal.close")}
+              className="btn-ghost"
+              onClick={() => {
+                setError("");
+                setLoading(true);
+                setRetryNonce((value) => value + 1);
+              }}
             >
-              &times;
+              {t("ats.action.retry")}
+            </button>
+            <button type="button" className="btn-ghost" onClick={handleClose}>
+              {t("ats.action.close")}
             </button>
           </div>
-          <div className="modal-text">{error}</div>
         </div>
-      </div>
+      </>
     );
   }
 
-  return (
+  return renderDialogShell(
     <>
-      <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={t("ats.overlayTitle")}>
-        <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-          <div className="modal-head">
-            <div>
-              <h3>{t("ats.overlayTitle")}</h3>
-              <p className="modal-sub">
-                {job.title}
-                {job.company_name && ` @ ${job.company_name}`}
-              </p>
-            </div>
-            <button
-              type="button"
-              className="modal-close"
-              onClick={handleClose}
-              aria-label={t("modal.close")}
-            >
-              &times;
-            </button>
-          </div>
-
-          <div className="ats-module">
-            {renderDeterministicLabel()}
-            {renderScore()}
-            {renderManualDescription()}
-            {renderReconcileStatus()}
-            {renderMetadata()}
-            {renderRequirements()}
-            {renderMatches()}
-            {renderGaps()}
-            {renderTips()}
-            {renderAI()}
-          </div>
+      <div className="modal-head">
+        <div>
+          <h3>{t("ats.overlayTitle")}</h3>
+          <p className="modal-sub">
+            {job.title}
+            {job.company_name && ` @ ${job.company_name}`}
+          </p>
         </div>
+        {renderCloseButton()}
       </div>
 
-      {showAI && analysis && !consentGiven && (
-        <PrivacyNotice
-          provider={analysis.ai?.provider}
-          privacyStatus={analysis.ai?.privacyStatus}
-        />
-      )}
+      <div className="ats-module">
+        {renderDeterministicLabel()}
+        {renderProfileBasis()}
+        {renderScore()}
+        {renderManualDescription()}
+        {renderReconcileStatus()}
+        {renderMetadata()}
+        {renderRequirements()}
+        {renderMatches()}
+        {renderGaps()}
+        {renderTips()}
+        {renderAI()}
+      </div>
 
-      {showAI && analysis && !consentGiven && analysis.ai?.consentRequired !== false && (
-        <ConsentGate
-          onAccept={handleConsent}
-          provider={analysis.ai?.provider || "OpenRouter"}
-          privacyStatus={analysis.ai?.privacyStatus || "Unknown"}
-        />
-      )}
+      <div className="ats-action-bar">
+        <button type="button" className="btn-ghost" onClick={handleClose}>
+          {t("ats.action.close")}
+        </button>
+      </div>
     </>
   );
 }

@@ -10204,6 +10204,79 @@ body {
   }
 }
 
+/* JM-APPLICATION-DOCUMENT-HANDOFF-01: compact saved-CV downloads below the
+   cover-letter actions inside the same letter dialog. */
+.letter-saved-cvs {
+  margin: 0 20px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+
+.letter-saved-cvs h5 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.letter-saved-cvs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letter-saved-cvs__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-saved-cvs__name {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.letter-saved-cvs .btn-ghost {
+  min-height: 44px;
+}
+
+.letter-saved-cvs__error {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-saved-cvs__error p {
+  margin: 0;
+  color: var(--danger-text, #9b1c1c);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .letter-saved-cvs {
+    margin: 0 12px 12px;
+    padding: 10px 12px;
+  }
+
+  .letter-saved-cvs__item {
+    align-items: stretch;
+  }
+
+  .letter-saved-cvs .btn-ghost {
+    width: 100%;
+  }
+}
+
 /* UX-04A: inline application-detail editing */
 .applications-detail__actions {
   display: flex;
@@ -19462,7 +19535,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .mocef-workspace__bar p { margin: 0; color: var(--muted); }
 .mocef-workspace__panel { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
 .mocef-tabs { justify-content: flex-start; border-bottom: 1px solid var(--border); }
-.mocef-tabs button { border: 0; background: transparent; padding: 10px 12px; color: var(--muted); cursor: pointer; }
+.mocef-tabs button { border: 0; background: transparent; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); cursor: pointer; }
 .mocef-tabs button[aria-selected="true"] { color: var(--text); border-bottom: 2px solid var(--accent); font-weight: 700; }
 .mocef-export, .mocef-import { display: grid; gap: 14px; margin-top: 14px; }
 .mocef-callout, .mocef-hint, .mocef-privacy__default { margin: 0; color: var(--muted); font-size: var(--text-sm); }
@@ -20015,5 +20088,1836 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   .job-detail__action--primary:hover {
     transform: none;
     filter: none;
+  }
+}
+
+/* JM-ATS-COCKPIT-UX-01: ATS-scoped modal chrome, sections, actions, mobile. */
+.ats-modal-backdrop {
+  padding: 20px;
+}
+
+.ats-modal-box {
+  width: 100%;
+  max-width: 720px;
+  max-height: min(86vh, calc(100dvh - 32px));
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.ats-modal-box .modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--surface);
+  align-items: center;
+}
+
+.ats-modal-box .modal-head > div {
+  min-width: 0;
+}
+
+.ats-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ats-modal-close:hover {
+  background: var(--border);
+}
+
+.ats-modal-close:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ats-section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ats-section-header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ats-section-summary {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ats-section-kind {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ats-section--required {
+  border-left: 3px solid rgba(13, 148, 136, 0.45);
+}
+
+.ats-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ats-section-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.ats-section-chevron {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.ats-section-title .ats-section-toggle {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.ats-section-content[hidden] {
+  display: none;
+}
+
+.ats-profile-basis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.ats-profile-basis-grid > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.ats-profile-basis-grid dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ats-profile-basis-grid dd {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+  min-width: 0;
+}
+
+.ats-profile-basis-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ats-profile-basis-chip {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.ats-skill-note {
+  display: inline-block;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.ats-recommendation-card {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(13, 148, 136, 0.04);
+}
+
+.ats-recommendation-card .ats-recommendation-text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.ats-recommendation-rationale {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.ats-consent-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ats-consent-panel .privacy-notice,
+.ats-consent-panel .consent-gate {
+  margin-bottom: 0;
+}
+
+.ats-consent-panel .consent-gate__checkbox {
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.ats-consent-panel .consent-gate__checkbox:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ats-consent-panel .consent-gate__consent {
+  min-height: 44px;
+}
+
+.ats-consent-panel .consent-gate__action {
+  min-height: 44px;
+}
+
+.ats-ai-open,
+.ats-ai-evaluate,
+.ats-state-actions .btn-ghost,
+.ats-action-bar .btn-ghost {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ats-ai-open:focus-visible,
+.ats-ai-evaluate:focus-visible,
+.ats-state-actions .btn-ghost:focus-visible,
+.ats-action-bar .btn-ghost:focus-visible,
+.ats-state-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ats-ai-eval-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ats-model-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.ats-model-legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ats-model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ats-model-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ats-inline-error {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: var(--radius);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.ats-inline-error p {
+  margin: 0;
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+.ats-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.ats-state-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ats-state-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.ats-state-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ats-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ats-state-link {
+  text-decoration: none;
+}
+
+.ats-requirement-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .ats-modal-backdrop {
+    padding: 12px;
+  }
+  .ats-modal-box {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+@media (max-width: 480px) {
+  .ats-modal-backdrop {
+    padding: 8px;
+  }
+  .ats-modal-box {
+    max-height: calc(100dvh - 16px);
+    border-radius: 18px;
+  }
+  .ats-modal-box .modal-head {
+    padding: 12px 14px;
+  }
+  .ats-modal-box .modal-sub {
+    font-size: 0.8rem;
+  }
+  .ats-action-bar {
+    padding: 10px 14px;
+  }
+  .ats-profile-basis-grid > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .ats-state-body {
+    padding: 14px;
+  }
+  .ats-model-option {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 340px) {
+  .ats-modal-backdrop {
+    padding: 4px;
+  }
+  .ats-modal-box {
+    max-height: calc(100dvh - 8px);
+    border-width: 1px;
+  }
+  .ats-modal-box .modal-head {
+    padding: 10px;
+    gap: 8px;
+  }
+  .ats-section-header,
+  .ats-section-content {
+    padding: 10px;
+  }
+  .ats-action-bar {
+    padding: 8px 10px;
+  }
+}
+
+/* =====================================================================
+   WG-D D2/D3 — results responsive layout + results-scoped floating
+   back-to-top. Additive only: the older Navbar control is suppressed on
+   result pages so there is exactly one floating action, and the results
+   button stays available on narrow viewports where the container cannot
+   render a two-column grid.
+   ===================================================================== */
+body:has(.results) .back-to-top:not(.back-to-top--results) {
+  display: none;
+}
+
+body:has(.results) .back-to-top.back-to-top--results {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  z-index: 31;
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 86%, var(--accent));
+  color: var(--text);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+body:has(.results) .back-to-top.back-to-top--results .back-to-top__label {
+  display: none;
+}
+
+body:has(.results) .back-to-top.back-to-top--results:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+body:has(.results) .back-to-top.back-to-top--results:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Keep the last results controls scrollable above the floating action. */
+body:has(.results) .results {
+  padding-bottom: 72px;
+  scroll-padding-bottom: 72px;
+}
+
+@media (max-width: 430px) {
+  body:has(.results) .back-to-top.back-to-top--results {
+    right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px));
+    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  }
+}
+
+/* Clear the demo controls / mobile navigation area. */
+body:has(.demo-banner) .back-to-top.back-to-top--results {
+  bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 86px);
+}
+
+/* Hidden while any modal/dialog is open (JS also removes it from the DOM). */
+body:has(.job-detail-overlay) .back-to-top.back-to-top--results,
+body:has(.cv-workflow-overlay) .back-to-top.back-to-top--results,
+body:has(.cv-import-modal) .back-to-top.back-to-top--results,
+body:has(.modal-backdrop) .back-to-top.back-to-top--results,
+body:has(.mobile-overlay) .back-to-top.back-to-top--results {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.results) .back-to-top.back-to-top--results,
+  body:has(.results) .back-to-top.back-to-top--results:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   WG-D1 / JM-JOB-SEARCH-EXPERIENCE-01 — session watchlist.
+   Additive only; preserves D2/D3 container layout and floating back-to-top.
+   Touch targets stay >= 44px on touch/mobile viewports.
+   ===================================================================== */
+.job-watchlist {
+  min-width: 0;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.job-watchlist__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.job-watchlist__header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.watchlist-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.job-watchlist__empty {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.job-watchlist__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .job-watchlist__list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+}
+
+.watchlist-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.watchlist-card__head h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.watchlist-card__head .company {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.watchlist-card .meta {
+  margin-top: 6px;
+  gap: 6px 10px;
+}
+
+.watchlist-card__description {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.watchlist-card .job-actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.watchlist-card .job-actions .apply-link {
+  margin: 0;
+  padding: 6px 2px;
+}
+
+.watchlist-toggle,
+.watchlist-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.watchlist-toggle:hover,
+.watchlist-remove:hover {
+  border-color: var(--text-link);
+}
+
+.watchlist-toggle:focus-visible,
+.watchlist-remove:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.watchlist-toggle.is-active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: var(--accent);
+}
+
+.job-watchlist .job-actions > button,
+.job-watchlist .job-actions > a {
+  min-height: 44px;
+}
+
+.job-watchlist .letter-btn,
+.job-watchlist .ats-evaluate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 16px;
+}
+
+@media (max-width: 800px) {
+  .watchlist-card .job-actions > * {
+    flex: 1 1 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .job-watchlist {
+    padding: 12px;
+  }
+
+  .watchlist-card {
+    padding: 12px;
+  }
+}
+
+/* =====================================================================
+   WG-D D4/D6 / JM-JOB-SEARCH-EXPERIENCE-01 — application handoff.
+   Additive only; reuses status pill tokens and keeps touch targets >= 44px.
+   ===================================================================== */
+body:has(.application-apply-overlay) .back-to-top,
+body:has(.application-handoff-overlay) .back-to-top {
+  display: none;
+}
+
+.application-status-badge {
+  margin: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  min-height: 32px;
+  padding: 4px 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+span.application-status-badge {
+  cursor: default;
+}
+
+button.application-status-badge:hover {
+  border-color: var(--text-link);
+}
+
+button.application-status-badge:focus-visible,
+.application-apply-btn:focus-visible,
+.application-apply-actions button:focus-visible,
+.application-apply-dialog__head button:focus-visible,
+.application-handoff-dialog__head button:focus-visible,
+.application-handoff-dialog button:focus-visible,
+.application-handoff-dialog input:focus-visible,
+.application-handoff-dialog textarea:focus-visible,
+.application-handoff-dialog select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-status-badge--unknown {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.application-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-link);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.application-apply-btn:hover {
+  border-color: var(--text-link);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.application-apply-notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.application-apply-notice:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-apply-overlay,
+.application-handoff-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(2, 12, 24, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.application-apply-dialog,
+.application-handoff-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 100%);
+  max-height: 100%;
+  min-width: 0;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-lg, 18px);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(2, 12, 24, 0.35);
+}
+
+.application-handoff-dialog {
+  width: min(720px, 100%);
+}
+
+.application-handoff-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.application-handoff-dialog__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.application-handoff-dialog__head h2:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-handoff-dialog__note,
+.application-handoff-dialog__status {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.application-handoff-dialog__body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 20px 20px;
+  min-width: 0;
+}
+
+.application-handoff-dialog__error {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #b91c1c;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+.application-apply-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.application-apply-dialog__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.application-apply-dialog__head h2:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-apply-form {
+  display: grid;
+  gap: 10px;
+  padding: 4px 20px 20px;
+  min-width: 0;
+}
+
+.application-apply-intro,
+.application-apply-hint,
+.application-apply-storage {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.application-apply-job {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.application-apply-date input {
+  width: 100%;
+  min-height: 44px;
+}
+
+.application-apply-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.application-apply-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.application-apply-error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #b91c1c;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+.application-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.application-apply-actions button {
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .application-status-badge {
+    min-height: 44px;
+  }
+
+  .application-apply-btn {
+    min-height: 44px;
+    flex: 1 1 100%;
+  }
+
+  .application-apply-actions button {
+    flex: 1 1 100%;
+  }
+
+  .application-apply-dialog__head,
+  .application-apply-form,
+  .application-handoff-dialog__head,
+  .application-handoff-dialog__body {
+    padding-inline: 14px;
+  }
+}
+
+/* =======================================================================
+   JM-MOCEF-COCKPIT-UX-01 — MOCEF cockpit accessibility & UX packages.
+   Additive and scoped. Explicit contrast colours (>= 4.5:1) for the mobile
+   section switcher, its options and the mobile menu links.
+   ======================================================================= */
+.dashboard-section-switcher__label {
+  color: #1b2333;
+}
+
+.dashboard-section-switcher select {
+  color: #1b2333;
+  background-color: #ffffff;
+}
+
+.dashboard-section-switcher select option,
+.layout-profile-command .dashboard-section-switcher select option {
+  color: #1b2333;
+  background-color: #ffffff;
+}
+
+.layout-profile-command .dashboard-section-switcher select {
+  color: #1b2333;
+}
+
+.mobile-menu {
+  color: #1b2333;
+  background-color: #ffffff;
+}
+
+.mobile-link {
+  color: #1b2333;
+}
+
+.mobile-link:hover,
+.mobile-link:focus-visible {
+  color: #0f766e;
+}
+
+.mobile-link.nav-link-active,
+.mobile-link[aria-current="page"] {
+  color: #0f766e;
+}
+
+.mobile-link:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* Editor minimum height (>= 220px) with vertical resize for both markdown editors. */
+.mocef-import__paste textarea,
+.jm-cockpit-markdown-editor {
+  min-height: 220px;
+  resize: vertical;
+}
+
+/* Heading hierarchy, section position indicator and KPI regrouping. */
+.jm-cockpit-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.jm-cockpit-section-position {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: #1b2333;
+  background: #ffffff;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.jm-cockpit-group-title {
+  margin: 0 0 6px;
+  font-size: var(--text-sm);
+  color: #1b2333;
+}
+
+.jm-cockpit-kpi-group {
+  margin-top: 10px;
+}
+
+.applications-operation-status {
+  margin: 8px 0 0;
+  color: #0f766e;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* Infographic zoom/pan stage. */
+.mocef-help-dialog__zoom-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.mocef-help-dialog__zoom-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mocef-help-dialog__zoom-status {
+  color: #1b2333;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.mocef-help-dialog__stage {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-form);
+  cursor: grab;
+  touch-action: none;
+}
+
+.mocef-help-dialog__stage:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mocef-help-dialog__stage img {
+  transform-origin: center center;
+  transition: transform 160ms ease;
+  will-change: transform;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mocef-help-dialog__stage img {
+    transition: none;
+  }
+}
+
+/* MOCEF entry link in the dashboard navigation (visible on desktop and mobile). */
+.dashboard-v2__mocef-nav {
+  margin: 0 0 var(--space-4);
+}
+
+.dashboard-v2__mocef-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: #1b2333;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dashboard-v2__mocef-link:hover,
+.dashboard-v2__mocef-link:focus-visible {
+  color: #0f766e;
+  border-color: #0f766e;
+}
+
+.dashboard-v2__mocef-link:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* JM-MOCEF-COCKPIT-UX-01: heading style parity for regrouped cockpit panels. */
+.career-dashboard__head h4 {
+  margin: 0 0 4px;
+}
+
+.career-planning__head h4 {
+  margin: 0;
+}
+
+/* =======================================================================
+   JM-CONTEXTUAL-USER-HELP-01
+   General user help (main navigation) and contextual workflow help (above
+   the search results). Pure CSS flow diagram; no external assets/library.
+   ======================================================================= */
+
+/* Shared help dialog shell (HelpDialogFrame) — works for MOCEF help and user help. */
+.help-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 92;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(2, 12, 24, 0.72);
+}
+
+.help-dialog {
+  width: min(1100px, calc(100vw - 24px));
+  max-width: 100%;
+  max-height: 92vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.help-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.help-dialog__head h2,
+.help-dialog__title {
+  margin: 0 0 4px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.help-dialog__intro,
+.help-dialog__head p {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.help-dialog__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-dialog__close:hover {
+  color: var(--brand-dark);
+}
+
+.help-dialog__close:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.user-help-dialog {
+  width: min(1040px, calc(100vw - 24px));
+}
+
+.user-help-dialog__body {
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.user-help-dialog__body *,
+.user-help-dialog__body *::before,
+.user-help-dialog__body *::after {
+  box-sizing: border-box;
+}
+
+.user-help-header {
+  margin: 0 0 4px;
+  min-width: 0;
+}
+
+.user-help-brand {
+  margin: 0 0 4px;
+  color: var(--brand-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.user-help-lede {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.user-help-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-focus);
+  border-radius: 10px;
+  background: #fff9e8;
+  color: var(--amber-strong);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.user-help-section-title {
+  margin: 20px 0 10px;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.user-help-section-title--in-panel {
+  margin-top: 0;
+}
+
+.user-help-muted {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+/* General help: six steps */
+.user-help-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  counter-reset: user-help-step;
+}
+
+.user-help-step {
+  counter-increment: user-help-step;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-form);
+}
+
+.user-help-step::before {
+  content: counter(user-help-step, decimal-leading-zero);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--tag-bg);
+  color: var(--brand-dark);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.user-help-step h4 {
+  margin: 10px 0 4px;
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.user-help-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.user-help-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--tag-bg);
+  color: var(--brand-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Panels, document example and important note */
+.user-help-panel {
+  margin-top: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.user-help-panel > p {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.user-help-doc {
+  margin: 10px 0 0;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--page-bg);
+}
+
+.user-help-doc__hint {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.user-help-doc__title {
+  margin: 8px 0 0;
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+}
+
+.user-help-doc__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.user-help-doc__row:last-of-type {
+  border-bottom: 0;
+}
+
+.user-help-doc__badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--brand-dark);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.user-help-doc__example-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.user-help-important {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand-dark);
+  border-radius: 8px;
+  background: var(--page-bg);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+/* FAQ */
+.user-help-faq {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.user-help-faq details {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.user-help-faq summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.user-help-faq summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.user-help-faq details[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.user-help-faq details p {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+
+.user-help-footer {
+  margin: 18px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+/* Workflow help: branching flow diagram */
+.user-help-flow {
+  margin: 12px 0 0;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page-bg);
+}
+
+.user-help-flow__root,
+.user-help-flow__join {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--brand-dark);
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.user-help-flow__root span,
+.user-help-flow__join span {
+  display: block;
+  margin-top: 4px;
+  color: #e6f6f3;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.user-help-flow__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  color: var(--brand-dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.user-help-flow__lanes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 22px;
+}
+
+.user-help-flow__lanes::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 16.667%;
+  right: 16.667%;
+  border-top: 2px solid var(--border-focus);
+}
+
+.user-help-flow__lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.user-help-flow__lane::before {
+  content: "↓";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--brand-dark);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.user-help-flow__badge {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--tag-bg);
+  color: var(--brand-dark);
+  font-weight: 800;
+}
+
+.user-help-flow__lane h4 {
+  margin: 4px 0 2px;
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.user-help-flow__lane p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.user-help-flow__node {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--page-bg);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.user-help-flow__node small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.user-help-flow__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.user-help-flow__lead {
+  margin: 8px auto 6px;
+  max-width: 560px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.user-help-flow__savepath {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.user-help-flow__end {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--brand-dark);
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.user-help-flow__end small {
+  display: block;
+  margin-top: 3px;
+  color: #e6f6f3;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.user-help-how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.user-help-how article {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.user-help-how h4 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.user-help-how p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+/* Main navigation help entry (shared desktop/glass + mobile menu). */
+.nav-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-help:hover {
+  color: var(--brand);
+}
+
+.nav-help:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mobile-link--help {
+  width: 100%;
+  justify-content: flex-start;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--border);
+  background: transparent;
+  color: #1b2333;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-link--help:hover {
+  color: var(--brand);
+}
+
+.mobile-link--help:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Contextual workflow help entry above the results list (not in the toolbar). */
+.results-help-entry {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 4px;
+  min-width: 0;
+}
+
+.results-help-entry__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.results-help-entry__button:hover {
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
+}
+
+.results-help-entry__button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.results-help-entry__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand-dark);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (max-width: 767px) {
+  .help-dialog {
+    padding: 12px;
+  }
+
+  .user-help-dialog {
+    width: calc(100vw - 24px);
+    padding: 12px;
+  }
+
+  .user-help-steps,
+  .user-help-how,
+  .user-help-flow__lanes,
+  .user-help-flow__savepath,
+  .user-help-flow__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-help-flow__lanes {
+    padding-top: 0;
+  }
+
+  .user-help-flow__lanes::before,
+  .user-help-flow__lane::before {
+    display: none;
+  }
+
+  .user-help-doc__row {
+    align-items: flex-start;
+  }
+
+  .results-help-entry {
+    justify-content: stretch;
+  }
+
+  .results-help-entry__button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .user-help-dialog,
+  .help-dialog {
+    width: calc(100vw - 16px);
+  }
+
+  .user-help-step,
+  .user-help-panel,
+  .user-help-flow,
+  .user-help-how article {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-help-dialog *,
+  .help-dialog__close,
+  .nav-help,
+  .mobile-link--help,
+  .results-help-entry__button {
+    transition: none !important;
+    animation: none !important;
   }
 }

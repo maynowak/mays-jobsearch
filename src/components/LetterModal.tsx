@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useAuth } from "react-oidc-context";
 import type { CvDocument, Job, ModelOption, Profile } from "../types";
 import type {
   ApplicationCvReferenceV1,
@@ -20,6 +21,14 @@ import {
   type ReviewReason,
 } from "../lib/jobDescriptionReview";
 import { readCvProfileLists } from "../lib/cvProfileStore";
+import {
+  CvStorageApiError,
+  downloadCvFile,
+  isRisCvStorageEnabled,
+  listCvDocuments,
+  type PersistentCv,
+} from "../lib/cvStorageApi";
+import { deriveAuthProfileKey, isVerifiedAuthProfileKey } from "../lib/authIdentity";
 import { validateCvFile } from "../lib/cvFileValidation";
 import { extractPdfText } from "../lib/pdf";
 import { anonymizeText } from "../lib/anonymize";
@@ -100,6 +109,8 @@ interface Props {
   }) => Promise<LetterApplicationAdoptionResult>;
   hasApplicationDraft?: boolean;
   adoptionLocked?: boolean;
+  /** Keeps the in-memory letter state mounted while another dialog is open. */
+  suspended?: boolean;
   onOpenApplicationDocuments?: () => void;
   onClose: () => void;
 }
@@ -109,6 +120,55 @@ type LetterTextStatus = "created" | "revised" | "edited";
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+interface LetterAuthSnapshot {
+  isAuthenticated?: boolean;
+  user?: {
+    access_token?: unknown;
+    expired?: unknown;
+    profile?: { sub?: unknown; iss?: unknown } | null;
+  } | null;
+}
+
+interface SavedCvDownloadError {
+  cvId: string;
+  messageKey: string;
+  retryable: boolean;
+}
+
+function savedCvDownloadErrorKey(error: unknown): string {
+  if (error instanceof CvStorageApiError) {
+    if (error.status === 401) return "letter.savedCvs.errorAuth";
+    if (error.status === 403) return "letter.savedCvs.errorForbidden";
+    if (error.status === 404) return "letter.savedCvs.errorMissing";
+    if (
+      error.code === "download_empty" ||
+      error.code === "invalid_download" ||
+      error.status === 502 ||
+      error.status === 503
+    ) {
+      return "letter.savedCvs.errorUnavailable";
+    }
+  }
+  return "letter.savedCvs.errorDownload";
+}
+
+/** Save the unchanged File returned by the existing authorized download routine
+ * without navigating or opening another window/popup. */
+function saveDownloadedCvFile(file: File): void {
+  const url = URL.createObjectURL(file);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = file.name;
+  anchor.rel = "noopener";
+  document.body.appendChild(anchor);
+  try {
+    anchor.click();
+  } finally {
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  }
+}
 
 export default function LetterModal({
   job,
@@ -133,15 +193,31 @@ export default function LetterModal({
   onAdoptAsApplication,
   hasApplicationDraft = false,
   adoptionLocked = false,
+  suspended = false,
   onOpenApplicationDocuments,
   onClose,
 }: Props) {
   const { t, lang } = useLang();
   void prepare; // CL-01 compatibility; interview prompts are no longer part of the letter.
   const authenticated = isAuthenticated ?? Boolean(onAdoptAsApplication);
+  const auth = useAuth() as unknown as LetterAuthSnapshot | undefined;
+  const savedCvAuth = (() => {
+    if (!authenticated) return { token: "", identity: null as string | null };
+    if (!auth || auth.isAuthenticated === false) return { token: "", identity: null as string | null };
+    const user = auth.user;
+    if (!user || user.expired === true) return { token: "", identity: null as string | null };
+    const identity = deriveAuthProfileKey(true, user.profile ?? null);
+    if (!isVerifiedAuthProfileKey(identity)) return { token: "", identity: null as string | null };
+    const token = typeof user.access_token === "string" ? user.access_token : "";
+    if (!token) return { token: "", identity: null as string | null };
+    return { token, identity };
+  })();
+  const savedCvToken = savedCvAuth.token;
+  const savedCvIdentity = savedCvAuth.identity;
   const headingId = useId();
   const helpId = useId();
   const cvGroupId = useId();
+  const savedCvsHeadingId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -232,6 +308,34 @@ export default function LetterModal({
   const [adoptionError, setAdoptionError] = useState("");
   const [adopting, setAdopting] = useState(false);
   const [loginConfirm, setLoginConfirm] = useState(false);
+  const [savedCvState, setSavedCvState] = useState<{
+    identity: string | null;
+    items: PersistentCv[];
+    loading: boolean;
+  }>({ identity: null, items: [], loading: false });
+  const [downloadingCvId, setDownloadingCvId] = useState<string | null>(null);
+  const [cvDownloadError, setCvDownloadError] = useState<SavedCvDownloadError | null>(null);
+  const [cvAuthBlockedToken, setCvAuthBlockedToken] = useState<string | null>(null);
+  const savedCvRequestRef = useRef(0);
+  const cvDownloadRequestRef = useRef(0);
+  const latestSavedCvAuthRef = useRef<{ token: string; identity: string | null }>({
+    token: savedCvToken,
+    identity: savedCvIdentity,
+  });
+  latestSavedCvAuthRef.current = { token: savedCvToken, identity: savedCvIdentity };
+  const savedCvListEnabled =
+    !suspended &&
+    phase === "done" &&
+    isRisCvStorageEnabled() &&
+    Boolean(savedCvToken) &&
+    savedCvIdentity !== null;
+  const visibleSavedCvs =
+    savedCvIdentity !== null &&
+    savedCvState.identity === savedCvIdentity &&
+    !savedCvState.loading
+      ? savedCvState.items
+      : [];
+  const savedCvSectionVisible = savedCvListEnabled && visibleSavedCvs.length > 0;
   const adoptingRef = useRef(false);
   const adoptionStatusRef = useRef<HTMLHeadingElement>(null);
   const adoptionErrorRef = useRef<HTMLParagraphElement>(null);
@@ -390,12 +494,60 @@ export default function LetterModal({
   }, [cvBuilderProfiles, selectedBuilderCvId]);
 
   useEffect(() => {
-    if (adoptionResult) adoptionStatusRef.current?.focus();
-  }, [adoptionResult]);
+    if (savedCvIdentity === null) {
+      savedCvRequestRef.current += 1;
+      setSavedCvState({ identity: null, items: [], loading: false });
+    }
+  }, [savedCvIdentity]);
 
   useEffect(() => {
-    if (adoptionError) adoptionErrorRef.current?.focus();
-  }, [adoptionError]);
+    cvDownloadRequestRef.current += 1;
+    setDownloadingCvId(null);
+    setCvDownloadError(null);
+    setCvAuthBlockedToken(null);
+  }, [savedCvIdentity, savedCvToken]);
+
+  useEffect(() => {
+    if (!savedCvListEnabled || !savedCvIdentity) return;
+    const requestId = ++savedCvRequestRef.current;
+    setSavedCvState((previous) => ({
+      identity: savedCvIdentity,
+      items: previous.identity === savedCvIdentity ? previous.items : [],
+      loading: true,
+    }));
+    void listCvDocuments(savedCvToken).then(
+      (result) => {
+        if (requestId !== savedCvRequestRef.current) return;
+        setSavedCvState({
+          identity: savedCvIdentity,
+          items: Array.isArray(result.items) ? result.items : [],
+          loading: false,
+        });
+      },
+      () => {
+        if (requestId !== savedCvRequestRef.current) return;
+        setSavedCvState({ identity: savedCvIdentity, items: [], loading: false });
+      }
+    );
+    return () => {
+      savedCvRequestRef.current += 1;
+    };
+  }, [savedCvListEnabled, savedCvToken, savedCvIdentity]);
+
+  useEffect(() => {
+    return () => {
+      savedCvRequestRef.current += 1;
+      cvDownloadRequestRef.current += 1;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!suspended && adoptionResult) adoptionStatusRef.current?.focus();
+  }, [adoptionResult, suspended]);
+
+  useEffect(() => {
+    if (!suspended && adoptionError) adoptionErrorRef.current?.focus();
+  }, [adoptionError, suspended]);
 
   useEffect(() => {
     if (loginConfirm) {
@@ -418,12 +570,21 @@ export default function LetterModal({
   // Keep the generated letter fully visible. A fixed-height textarea hides the
   // lower part of long letters behind its internal scrollbar.
   useEffect(() => {
-    if (phase !== "done") return;
+    if (suspended || phase !== "done") return;
     const editor = editorRef.current;
     if (!editor) return;
     editor.style.height = "auto";
     editor.style.height = `${editor.scrollHeight}px`;
-  }, [letter, phase]);
+  }, [letter, phase, suspended]);
+
+  // Returning from a suspended handoff restores focus to the letter dialog.
+  const wasSuspendedRef = useRef(suspended);
+  useEffect(() => {
+    const wasSuspended = wasSuspendedRef.current;
+    wasSuspendedRef.current = suspended;
+    if (suspended || !wasSuspended) return;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [suspended]);
 
   // Dialog focus, background scroll lock and focus restoration.
   // The heading is focused with preventScroll; focusing the generate button
@@ -465,6 +626,7 @@ export default function LetterModal({
   };
 
   useEffect(() => {
+    if (suspended) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -490,7 +652,7 @@ export default function LetterModal({
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, suspended]);
 
   const splitManualList = (value: string): string[] =>
     value
@@ -517,6 +679,12 @@ export default function LetterModal({
     }
     if (cvChoice === "existing" && !selectedCv) {
       setGenerationError(t("letter.cvNeedsProcessing"));
+      return;
+    }
+    // A recovered metadata placeholder has no PDF File (empty placeholder);
+    // never feed it into PDF extraction. Ask for an explicit re-upload.
+    if (selectedCv?.recovered) {
+      setGenerationError(t("cv.recoveredNeedUpload"));
       return;
     }
     if (selectedCv && !selectedCvReady) {
@@ -749,6 +917,11 @@ export default function LetterModal({
   };
 
   const handleSelectCv = (id: string) => {
+    const target = cvDocuments.find((document) => document.id === id);
+    if (target?.recovered) {
+      setCvError(t("cv.recoveredNeedUpload"));
+      return;
+    }
     setCvChoice("existing");
     setSelectedCvId(id);
     setSelectedBuilderCvId(null);
@@ -838,6 +1011,46 @@ export default function LetterModal({
     URL.revokeObjectURL(url);
   };
 
+  const handleDownloadSavedCv = async (cv: PersistentCv) => {
+    if (downloadingCvId !== null) return;
+    if (cv.processingStatus !== "ready") return;
+    if (!savedCvListEnabled || !savedCvToken || !savedCvIdentity) {
+      setCvDownloadError({
+        cvId: cv.cvId,
+        messageKey: "letter.savedCvs.errorAuth",
+        retryable: false,
+      });
+      return;
+    }
+    if (cvAuthBlockedToken === savedCvToken) return;
+    const requestId = ++cvDownloadRequestRef.current;
+    const startedIdentity = savedCvIdentity;
+    const startedToken = savedCvToken;
+    setDownloadingCvId(cv.cvId);
+    setCvDownloadError(null);
+    try {
+      // Reuse the existing authorized BFF/presigned download routine; the
+      // returned File carries the original bytes unchanged.
+      const file = await downloadCvFile(startedToken, cv.cvId, cv.filename);
+      if (requestId !== cvDownloadRequestRef.current) return;
+      const latest = latestSavedCvAuthRef.current;
+      if (latest.identity !== startedIdentity || latest.token !== startedToken) return;
+      saveDownloadedCvFile(file);
+    } catch (err) {
+      if (requestId !== cvDownloadRequestRef.current) return;
+      const status = err instanceof CvStorageApiError ? err.status : undefined;
+      const authFailure = status === 401 || status === 403;
+      if (authFailure) setCvAuthBlockedToken(startedToken);
+      setCvDownloadError({
+        cvId: cv.cvId,
+        messageKey: savedCvDownloadErrorKey(err),
+        retryable: !authFailure,
+      });
+    } finally {
+      if (requestId === cvDownloadRequestRef.current) setDownloadingCvId(null);
+    }
+  };
+
   const handleAdoptAsApplication = async () => {
     if (!onAdoptAsApplication || adoptingRef.current || !letter.trim() || adoptionResult) return;
     const builderAtAdoption =
@@ -885,8 +1098,10 @@ export default function LetterModal({
         model: activeModel,
       });
       setAdoptionResult(result === "updated" ? "updated" : "created");
-    } catch {
-      setAdoptionError(t("letter.handoff.failed"));
+    } catch (err) {
+      if ((err as { code?: string } | null)?.code !== "aborted") {
+        setAdoptionError(t("letter.handoff.failed"));
+      }
     } finally {
       adoptingRef.current = false;
       setAdopting(false);
@@ -929,6 +1144,8 @@ export default function LetterModal({
   const location =
     formatGermanLocation(job.location ?? []) ||
     (job.remote ? t("match.remote") : t("match.locationNotStated"));
+
+  if (suspended) return null;
 
   return (
     <div className="modal" onClick={(event) => event.target === event.currentTarget && handleClose()}>
@@ -1005,6 +1222,7 @@ export default function LetterModal({
                 <p className="letter-hint">{t("letter.cvNoDocuments")}</p>
               ) : (
                 cvDocuments.map((document) => {
+                  const recovered = document.recovered === true;
                   const processed = Boolean(document.processedAt && document.hash);
                   const lists = document.hash ? readCvProfileLists(document.hash) : null;
                   const searchCount = lists?.searchProfiles.length ?? 0;
@@ -1019,16 +1237,19 @@ export default function LetterModal({
                         name={cvGroupId}
                         checked={selectedCvId === document.id}
                         onChange={() => handleSelectCv(document.id)}
+                        disabled={recovered}
                       />
                       <span className="letter-cv-name">{document.name}</span>
-                      <span className={`letter-cv-status${processed ? " letter-cv-status--processed" : ""}`}>
-                        {processed
-                          ? searchCount > 0 || atsCount > 0
-                            ? t("letter.cvProcessed")
-                            : t("letter.cvProcessedNoProfile")
-                          : t("letter.cvNotProcessed")}
+                      <span className={`letter-cv-status${processed && !recovered ? " letter-cv-status--processed" : ""}`}>
+                        {recovered
+                          ? t("cv.recoveredNeedUpload")
+                          : processed
+                            ? searchCount > 0 || atsCount > 0
+                              ? t("letter.cvProcessed")
+                              : t("letter.cvProcessedNoProfile")
+                            : t("letter.cvNotProcessed")}
                       </span>
-                      {processed && searchCount + atsCount > 0 && (
+                      {!recovered && processed && searchCount + atsCount > 0 && (
                         <span className="letter-cv-profiles">
                           {t("letter.cvProfileCounts", { search: searchCount, ats: atsCount })}
                         </span>
@@ -1085,7 +1306,12 @@ export default function LetterModal({
                   onChange={handleCvFileChange}
                 />
               </div>
-              {selectedCv && !selectedCvReady && (
+              {selectedCv?.recovered && (
+                <div className="letter-cv-privacy">
+                  <p className="letter-review-warning" role="alert">{t("cv.recoveredNeedUpload")}</p>
+                </div>
+              )}
+              {selectedCv && !selectedCvReady && !selectedCv.recovered && (
                 <div className="letter-cv-privacy">
                   <p className="letter-review-warning">{t("letter.cvNeedsProcessing")}</p>
                   <button
@@ -1098,7 +1324,7 @@ export default function LetterModal({
                   </button>
                 </div>
               )}
-              {selectedCv && selectedCvReady && (
+              {selectedCv && selectedCvReady && !selectedCv.recovered && (
                 <div className="letter-cv-privacy">
                   <p className="letter-hint">
                     <strong>{t("letter.cvAnonymize")}</strong>
@@ -1634,6 +1860,56 @@ export default function LetterModal({
               {regenerateWarning ? t("letter.confirmRegenerate") : t("letter.regenerate")}
             </button>
           </div>
+        )}
+
+        {phase === "done" && savedCvSectionVisible && (
+          <section className="letter-saved-cvs" aria-labelledby={savedCvsHeadingId}>
+            <h5 id={savedCvsHeadingId}>{t("letter.savedCvs.title")}</h5>
+            <ul className="letter-saved-cvs__list">
+              {visibleSavedCvs.map((cv, index) => {
+                const filenameId = `${savedCvsHeadingId}-file-${index}`;
+                const itemError = cvDownloadError?.cvId === cv.cvId ? cvDownloadError : null;
+                const isDownloading = downloadingCvId === cv.cvId;
+                return (
+                  <li key={cv.cvId} className="letter-saved-cvs__item">
+                    <span id={filenameId} className="letter-saved-cvs__name">
+                      {cv.filename}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      disabled={
+                        downloadingCvId !== null ||
+                        cvAuthBlockedToken === savedCvToken ||
+                        cv.processingStatus !== "ready"
+                      }
+                      aria-busy={isDownloading || undefined}
+                      aria-describedby={filenameId}
+                      onClick={() => void handleDownloadSavedCv(cv)}
+                    >
+                      {t("letter.savedCvs.download")}
+                    </button>
+                    {itemError && (
+                      <div className="letter-saved-cvs__error" role="alert">
+                        <p>{t(itemError.messageKey)}</p>
+                        {itemError.retryable && (
+                          <button
+                            type="button"
+                            className="btn-ghost"
+                            disabled={downloadingCvId !== null}
+                            aria-describedby={filenameId}
+                            onClick={() => void handleDownloadSavedCv(cv)}
+                          >
+                            {t("letter.savedCvs.retry")}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         )}
       </div>
     </div>

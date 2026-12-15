@@ -15,6 +15,7 @@ import {
   resolveDescriptionIntegrity,
 } from "../lib/jobDescriptionReview";
 import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
+import type { JobApplicationStatusEntry } from "./Results";
 
 interface Props {
   match: Match;
@@ -25,6 +26,12 @@ interface Props {
   onOpenDetail?: (job: Job, match: Match) => void;
   highlightTerms?: string[];
   analyzing?: boolean;
+  watchlisted?: boolean;
+  onToggleWatchlist?: (job: Job) => void;
+  applicationStatus?: JobApplicationStatusEntry | null;
+  applicationStatusUnknown?: boolean;
+  onOpenApplication?: (jobId: string, localId: string) => void;
+  onApply?: (job: Job) => void;
 }
 
 function renderHtmlContent(html: string) {
@@ -81,7 +88,7 @@ function dedupeLocationParts(parts: string[]): string[] {
 }
 
 
-export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
+export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, watchlisted = false, onToggleWatchlist, applicationStatus = null, applicationStatusUnknown = false, onOpenApplication, onApply }: Props) {
   const { t, lang } = useLang();
   const [atsLoading, setAtsLoading] = useState(false);
   const atsLoadingRef = useRef(false);
@@ -169,6 +176,32 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
           {m.remote && <span className="badge badge-remote">{t("match.remote")}</span>}
           <SourceBadge sources={m.source} />
           {published && <span className="match-date">{published}</span>}
+          {applicationStatus ? (
+            onOpenApplication ? (
+              <button
+                type="button"
+                className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}
+                aria-label={t("applications.apply.openAria", {
+                  title: m.title ?? t("match.unknownRole"),
+                  status: t(`applications.status.${applicationStatus.status}`),
+                })}
+                onClick={() => onOpenApplication(m.slug ?? "", applicationStatus.localId)}
+              >
+                {t(`applications.status.${applicationStatus.status}`)}
+              </button>
+            ) : (
+              <span className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}>
+                {t(`applications.status.${applicationStatus.status}`)}
+              </span>
+            )
+          ) : applicationStatusUnknown ? (
+            <span
+              className="applications-status-pill application-status-badge application-status-badge--unknown"
+              role="status"
+            >
+              {t("applications.apply.statusUnknown")}
+            </span>
+          ) : null}
         </div>
 
         {(m.tags ?? []).length > 0 && (
@@ -265,6 +298,30 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
               disabled={atsLoading}
             >
               {atsLoading ? t("match.atsLoadingDescription") : t("match.atsEvaluate")}
+            </button>
+          )}
+
+          {onToggleWatchlist && (
+            <button
+              type="button"
+              className={`watchlist-toggle${watchlisted ? " is-active" : ""}`}
+              aria-pressed={Boolean(watchlisted)}
+              aria-label={t(watchlisted ? "watchlist.removeAria" : "watchlist.addAria", {
+                title: m.title ?? t("match.unknownRole"),
+              })}
+              onClick={() => onToggleWatchlist(m as Job)}
+            >
+              {watchlisted ? t("watchlist.saved") : t("watchlist.save")}
+            </button>
+          )}
+
+          {onApply && !applicationStatus && (
+            <button
+              type="button"
+              className="application-apply-btn job-action--secondary"
+              onClick={() => onApply(m as Job)}
+            >
+              {t("applications.apply.action")}
             </button>
           )}
         </div>
