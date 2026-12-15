@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useAuth } from "react-oidc-context";
 import {
   CROSS_TAB_SESSION_EVENT,
+  isTabSessionEnded,
   tabSessionStore,
 } from "../lib/tabSession";
 
@@ -21,6 +22,29 @@ export default function TabSessionSync() {
 
   useEffect(() => {
     void authRef.current.clearStaleState?.().catch(() => undefined);
+
+    const unloadEndedSession = () => {
+      const current = authRef.current;
+      if (!current.user) return;
+      tabSessionStore.beginRemoteApply();
+      void current.events?.unload?.().finally(() => tabSessionStore.endRemoteApply());
+    };
+
+    const revalidate = () => {
+      const current = authRef.current;
+      if (isTabSessionEnded()) {
+        // A logout/erasure tombstone can survive a reload or bfcache restore.
+        // Never keep an in-memory identity alive on top of it.
+        unloadEndedSession();
+        return;
+      }
+      if (current.user?.expired && !renewAttemptRef.current) {
+        renewAttemptRef.current = true;
+        void current.signinSilent()
+          .then(() => { renewAttemptRef.current = false; })
+          .catch(() => { renewAttemptRef.current = false; });
+      }
+    };
 
     const unsubscribe = tabSessionStore.subscribe((event) => {
       if (event.type === "session") {
@@ -57,15 +81,13 @@ export default function TabSessionSync() {
 
     const onVisibility = () => {
       if (document.visibilityState !== "visible") return;
-      const current = authRef.current;
-      if (current.user?.expired && !renewAttemptRef.current) {
-        renewAttemptRef.current = true;
-        void current.signinSilent()
-          .then(() => { renewAttemptRef.current = false; })
-          .catch(() => { renewAttemptRef.current = false; });
-      }
+      revalidate();
     };
-    const onPageShow = () => onVisibility();
+    const onPageShow = () => {
+      // pageshow also fires after a reload or bfcache restore, when the
+      // visibilitychange event may already have been missed.
+      revalidate();
+    };
     const onControl = (event: Event) => {
       const detail = (event as CustomEvent<{ control?: string }>).detail;
       if (detail?.control === "session-ended") endRemoteSession();
@@ -77,6 +99,11 @@ export default function TabSessionSync() {
     window.addEventListener("focus", onVisibility);
     window.addEventListener("mj:cross-tab-control", onControl);
     window.addEventListener(CROSS_TAB_SESSION_EVENT, onLocalSessionEnded);
+
+    // Mobile reloads can restore an expired user without emitting a later
+    // visibilitychange; revalidate once on mount as well.
+    if (isTabSessionEnded()) unloadEndedSession();
+    else if (authRef.current.user?.expired) revalidate();
 
     return () => {
       unsubscribe();

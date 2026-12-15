@@ -184,42 +184,49 @@ export default function ApplicationsSection({
   const careerProfileKey = authProfileKey ?? "anonymous";
   // authIdentity contract: an unverified identity is never persisted.
   const careerPersistable = careerProfileKey !== UNVERIFIED_AUTH_KEY;
+  const careerIdentityScope = `${isAuthenticated ? "auth" : "guest"}:${careerProfileKey}`;
+  const freshCareerContext = () => createCareerContext({
+    documentId: "career-context-session",
+    language: lang === "de" ? "de" : "en",
+    asOf: careerAsOf.slice(0, 10),
+  });
+  const [careerScope, setCareerScope] = useState(careerIdentityScope);
   const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
     (careerPersistable ? readCareerContextSession(careerProfileKey) : null) ??
     createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
   );
-  const previousAuth = useRef(isAuthenticated);
-  const previousProfileKey = useRef(careerProfileKey);
+  // Reset the state during render (before effects run) on an identity change
+  // so the previous identity's context can never be written under the new
+  // identity's session key, even transiently.
+  if (careerScope !== careerIdentityScope) {
+    setCareerScope(careerIdentityScope);
+    setCareerContext(freshCareerContext());
+  }
+  const previousCareerIdentity = useRef({
+    key: careerProfileKey,
+    auth: isAuthenticated,
+  });
   useEffect(() => {
-    // R01: a fresh mount must not leave another identity's context readable.
-    if (!careerPersistable) { clearCareerContextSession(); return; }
+    const previous = previousCareerIdentity.current;
+    previousCareerIdentity.current = { key: careerProfileKey, auth: isAuthenticated };
+    // R01: never leave another identity's context readable.
+    if (!careerPersistable) {
+      clearCareerContextSession();
+      return;
+    }
     clearOtherCareerContextSessions(careerProfileKey);
-  }, [careerProfileKey, careerPersistable]);
+    if (previous.key !== careerProfileKey || previous.auth !== isAuthenticated) {
+      clearCareerContextSession(previous.key);
+      clearCareerContextSession(careerProfileKey);
+    }
+  }, [careerProfileKey, careerPersistable, isAuthenticated]);
   useEffect(() => {
     if (!careerPersistable) return;
     writeCareerContextSession(careerProfileKey, careerContext);
   }, [careerContext, careerProfileKey, careerPersistable]);
-  useEffect(() => {
-    const previous = previousProfileKey.current;
-    if (previous === careerProfileKey && previousAuth.current === isAuthenticated) return;
-    previousProfileKey.current = careerProfileKey;
-    previousAuth.current = isAuthenticated;
-    // R01: never leave the previous identity's context readable.
-    clearCareerContextSession(previous);
-    if (previous !== careerProfileKey) clearCareerContextSession(careerProfileKey);
-    setCareerContext(createCareerContext({
-      documentId: "career-context-session",
-      language: lang === "de" ? "de" : "en",
-      asOf: careerAsOf.slice(0, 10),
-    }));
-  }, [careerProfileKey, isAuthenticated, lang, careerAsOf]);
   const resetCareerContext = () => {
     clearCareerContextSession(careerProfileKey);
-    setCareerContext(createCareerContext({
-      documentId: "career-context-session",
-      language: lang === "de" ? "de" : "en",
-      asOf: careerAsOf.slice(0, 10),
-    }));
+    setCareerContext(freshCareerContext());
   };
   const careerPlanning = useMemo(
     () => buildCareerPlanning(applications, [], {

@@ -81,6 +81,7 @@ export function isValidTabUserRaw(raw: string): boolean {
       && typeof parsed.token_type === "string"
       && parsed.profile?.iss === oidcConfig.authority
       && typeof parsed.profile?.sub === "string"
+      && parsed.profile.sub.trim().length > 0
       && typeof parsed.expires_at === "number";
   } catch {
     return false;
@@ -89,6 +90,11 @@ export function isValidTabUserRaw(raw: string): boolean {
 
 function isEnded(): boolean {
   return safeSessionGet(ENDED_MARKER) !== null;
+}
+
+/** True after a local/remote logout until an explicit new login starts. */
+export function isTabSessionEnded(): boolean {
+  return isEnded();
 }
 
 function markEnded(): void {
