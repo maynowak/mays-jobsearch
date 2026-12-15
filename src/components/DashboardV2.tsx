@@ -22,6 +22,10 @@ import {
   privacySectionHref,
   type PrivacySectionId,
 } from '../lib/privacyNavigation';
+import {
+  parseProfileRouteState,
+  writeProfileRouteState,
+} from '../lib/profileRoute';
 
 export interface DashboardUser {
   sub?: string;
@@ -81,8 +85,8 @@ const DASHBOARD_TABS = [
 function initialDashboardTab(): string {
   if (typeof window === 'undefined') return 'overview';
   if (privacySectionFromHash()) return 'settings';
-  const requested = new URLSearchParams(window.location.search).get('tab');
-  return requested && DASHBOARD_TABS.includes(requested as (typeof DASHBOARD_TABS)[number])
+  const requested = parseProfileRouteState().tab;
+  return DASHBOARD_TABS.includes(requested)
     ? requested
     : 'overview';
 }
@@ -128,6 +132,40 @@ const DashboardV2 = ({
       window.history.replaceState(null, '', privacySectionHref(section));
     }
   };
+
+  // C13: dashboard section changes are navigable history entries so browser
+  // back/forward restores the actual workspace instead of leaving the app.
+  const selectSection = (nextId: string) => {
+    if (!DASHBOARD_TABS.includes(nextId as (typeof DASHBOARD_TABS)[number])) return;
+    const next = nextId as (typeof DASHBOARD_TABS)[number];
+    if (next === activeId) return;
+    setActiveId(next);
+    writeProfileRouteState(
+      {
+        tab: next,
+        applicationId: null,
+        applicationView: 'overview',
+        mocefTab: null,
+        mocefSelectedIds: [],
+      },
+      'push'
+    );
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      if (window.location.pathname !== '/profil') return;
+      const next = parseProfileRouteState();
+      setActiveId(next.tab);
+      if (next.tab === 'settings') {
+        const section = privacySectionFromHash();
+        if (section) setPendingPrivacySection(section);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Scroll/focus only after React rendered the settings area.
   useEffect(() => {
@@ -295,6 +333,11 @@ const DashboardV2 = ({
               event.preventDefault();
               setActiveId('applications');
               setPendingMocefFocus(true);
+              writeProfileRouteState(
+                { tab: 'applications' },
+                'push',
+                { hash: '#mocef-workspace' }
+              );
             }}
           >
             {t('dashboard.nav.mocef')}
@@ -333,7 +376,7 @@ const DashboardV2 = ({
           items={navigationItems}
           activeId={activeId}
           ariaLabel={t('dashboard.mobileNavLabel')}
-          onSelect={setActiveId}
+          onSelect={selectSection}
         />
       </div>
 
@@ -356,7 +399,7 @@ const DashboardV2 = ({
             items={navigationItems}
             activeId={activeId}
             ariaLabel={t('dashboard.sidebarTitle')}
-            onSelect={setActiveId}
+            onSelect={selectSection}
           />
         </Card>
 

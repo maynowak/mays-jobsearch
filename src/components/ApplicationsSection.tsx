@@ -35,6 +35,11 @@ import ApplicationLetterComparison from "./ApplicationLetterComparison";
 import NewApplicationForm from "./NewApplicationForm";
 import ManualJobDescriptionPrompt from "./ManualJobDescriptionPrompt";
 import MocefExchangeWorkspace from "./MocefExchangeWorkspace";
+import {
+  parseProfileRouteState,
+  writeProfileRouteState,
+  type ProfileRouteState,
+} from "../lib/profileRoute";
 import { getManualJobSession } from "../lib/applications/manualJobSession";
 import { sourceLabels } from "./SourceBadge";
 import {
@@ -166,6 +171,15 @@ export default function ApplicationsSection({
 }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
+  // C13: workspace tab/selection restoration from the profile URL entry.
+  const routeEnabled =
+    typeof window !== "undefined" && window.location.pathname === "/profil";
+  const initialRouteRef = useRef<ProfileRouteState | null>(
+    routeEnabled ? parseProfileRouteState() : null
+  );
+  const routeInitialApplicationIdRef = useRef<string | null>(
+    initialRouteRef.current?.applicationId ?? null
+  );
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
   // FA03: the Career Intelligence dashboard is a pure function of the loaded
   // applications. The timestamp is fixed per mount so the view is stable.
@@ -262,7 +276,9 @@ export default function ApplicationsSection({
   const [ownLetterDirty, setOwnLetterDirty] = useState(false);
   const [editError, setEditError] = useState("");
   const [pendingNavigation, setPendingNavigation] = useState<PendingNavigation | null>(null);
-  const [activeTab, setActiveTab] = useState<ApplicationTab>("overview");
+  const [activeTab, setActiveTab] = useState<ApplicationTab>(
+    () => initialRouteRef.current?.applicationView ?? "overview"
+  );
   const [followUpDue, setFollowUpDue] = useState("");
   const [followUpNote, setFollowUpNote] = useState("");
   const [followUpError, setFollowUpError] = useState("");
@@ -375,6 +391,16 @@ export default function ApplicationsSection({
   }, [selectedId, repository]);
 
   useEffect(() => {
+    const requested = routeInitialApplicationIdRef.current;
+    if (requested) {
+      if (applications.some((application) => application.localId === requested)) {
+        routeInitialApplicationIdRef.current = null;
+        setSelectedId(requested);
+        return;
+      }
+      if (applications.length === 0) return;
+      routeInitialApplicationIdRef.current = null;
+    }
     setSelectedId((current) => {
       if (!current && applications[0]) return applications[0].localId;
       if (current && !applications.some((application) => application.localId === current)) {
@@ -398,7 +424,44 @@ export default function ApplicationsSection({
     appliedNavigationRef.current = navigationTarget;
     if (navigationTarget.tab) setActiveTab(navigationTarget.tab);
     if (navigationTarget.localId) setSelectedId(navigationTarget.localId);
-  }, [navigationTarget, applications]);
+    if (routeEnabled) {
+      writeProfileRouteState(
+        {
+          tab: "applications",
+          ...(navigationTarget.localId
+            ? { applicationId: navigationTarget.localId }
+            : {}),
+          ...(navigationTarget.tab
+            ? { applicationView: navigationTarget.tab }
+            : {}),
+        },
+        "replace",
+        { preserveHash: true }
+      );
+    }
+  }, [navigationTarget, applications, routeEnabled]);
+
+  // C13: browser back/forward restores the application sub-tab and selection.
+  useEffect(() => {
+    if (!routeEnabled) return;
+    const onPopState = () => {
+      if (window.location.pathname !== "/profil") return;
+      const next = parseProfileRouteState();
+      if (next.tab !== "applications") return;
+      setActiveTab(next.applicationView);
+      if (next.applicationId) {
+        const exists = applicationsRef.current.some(
+          (application) => application.localId === next.applicationId
+        );
+        if (exists) setSelectedId(next.applicationId);
+        else routeInitialApplicationIdRef.current = next.applicationId;
+      } else {
+        setSelectedId(applicationsRef.current[0]?.localId ?? null);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [routeEnabled]);
 
   const metrics = useMemo(() => ({
     total: applications.length,
@@ -545,6 +608,13 @@ export default function ApplicationsSection({
     if (target.kind === "tab") {
       setActiveTab(target.tab);
       setError("");
+      if (routeEnabled) {
+        writeProfileRouteState(
+          { tab: "applications", applicationView: target.tab },
+          "push",
+          { preserveHash: true }
+        );
+      }
       requestAnimationFrame(() => tabRefs.current[target.tab]?.focus());
       return;
     }
@@ -557,6 +627,17 @@ export default function ApplicationsSection({
     setError("");
     setPendingSubmit(false);
     setDeleteConfirmId(null);
+    if (routeEnabled) {
+      writeProfileRouteState(
+        {
+          tab: "applications",
+          applicationId: target.localId,
+          applicationView: "overview",
+        },
+        "push",
+        { preserveHash: true }
+      );
+    }
     requestAnimationFrame(() => overviewHeadingRef.current?.focus({ preventScroll: true }));
   };
 
@@ -649,6 +730,13 @@ export default function ApplicationsSection({
     setDeleteConfirmId(null);
     setError("");
     setOperationNotice("");
+    if (routeEnabled) {
+      writeProfileRouteState(
+        { tab: "applications", applicationId: id, applicationView: "overview" },
+        "push",
+        { preserveHash: true }
+      );
+    }
     return true;
   };
 
@@ -657,6 +745,13 @@ export default function ApplicationsSection({
     if (!guardNavigation({ kind: "tab", tab })) return false;
     setActiveTab(tab);
     setError("");
+    if (routeEnabled) {
+      writeProfileRouteState(
+        { tab: "applications", applicationView: tab },
+        "push",
+        { preserveHash: true }
+      );
+    }
     return true;
   };
 
@@ -1358,7 +1453,15 @@ export default function ApplicationsSection({
                               type="button"
                               className="applications-action-item"
                               onClick={() => {
-                                if (selectApplication(application.localId)) setActiveTab("communication");
+                                if (!selectApplication(application.localId)) return;
+                                setActiveTab("communication");
+                                if (routeEnabled) {
+                                  writeProfileRouteState(
+                                    { tab: "applications", applicationView: "communication" },
+                                    "replace",
+                                    { preserveHash: true }
+                                  );
+                                }
                               }}
                             >
                               <strong>{application.job.title}</strong>

@@ -21,6 +21,11 @@ import {
 } from "../lib/mocef/preview";
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
 import { serializeApplicationDocument, nowIso } from "../lib/mocef/serializer";
+import {
+  parseProfileRouteState,
+  writeProfileRouteState,
+  type ProfileMocefTab,
+} from "../lib/profileRoute";
 import MocefHelpDialog from "./MocefHelpDialog";
 import MocefWorkflowPanel from "./MocefWorkflowPanel";
 
@@ -182,11 +187,18 @@ function Diff({ item }: { item: MocefPreviewItem }) {
 
 export default function MocefExchangeWorkspace({ repository, applications, storageMode, onChanged }: Props) {
   const { t, lang } = useLang();
-  const [open, setOpen] = useState(false);
+  // C13: restore the workspace open/tab/selection from the profile history
+  // entry when mounted on /profil. Standalone component usage is untouched.
+  const routeEnabled =
+    typeof window !== "undefined" && window.location.pathname === "/profil";
+  const initialRouteRef = useRef(routeEnabled ? parseProfileRouteState() : null);
+  const [open, setOpen] = useState(() => Boolean(initialRouteRef.current?.mocefTab));
   const [workflowDirty, setWorkflowDirty] = useState(false);
-  const [tab, setTab] = useState<"export" | "import">("export");
+  const [tab, setTab] = useState<ProfileMocefTab>(() => initialRouteRef.current?.mocefTab ?? "export");
   const [selection, setSelection] = useState<MocefExportSelection>({});
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(
+    () => new Set(initialRouteRef.current?.mocefSelectedIds ?? [])
+  );
   const [importText, setImportText] = useState("");
   const [preview, setPreview] = useState<MocefPreview | null>(null);
   const [readOnlyConflict, setReadOnlyConflict] = useState<MocefApplicationDocument | null>(null);
@@ -250,6 +262,33 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   useEffect(() => {
     importTextRef.current = importText;
   }, [importText]);
+
+  // C13: keep the profile route entry in sync with the workspace state using
+  // the URL/history only (never web storage). Browser back/forward restores it.
+  useEffect(() => {
+    if (!routeEnabled) return;
+    writeProfileRouteState(
+      {
+        mocefTab: open ? tab : null,
+        mocefSelectedIds: open ? [...selectedIds] : [],
+      },
+      "replace",
+      { preserveHash: true }
+    );
+  }, [routeEnabled, open, tab, selectedIds]);
+
+  useEffect(() => {
+    if (!routeEnabled) return;
+    const onPopState = () => {
+      if (window.location.pathname !== "/profil") return;
+      const next = parseProfileRouteState();
+      setOpen(next.mocefTab !== null);
+      setTab(next.mocefTab ?? "export");
+      setSelectedIds(new Set(next.mocefSelectedIds));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [routeEnabled]);
 
   const selected = useMemo(
     () => applications.filter((application) => selectedIds.has(application.localId)),
