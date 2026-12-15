@@ -1,6 +1,6 @@
 # REL-2026-12-15-2-15-0 — Product Experience & Application Workflow (MINOR)
 
-**Status:** `PREPARED — OWNER PUSH/PR AUTHORIZATION PENDING`
+**Status:** `RELEASED` (Tag `v2.15.0`, GitHub Release veröffentlicht, Production auf beiden Hosts verifiziert)
 **Version:** 2.15.0 · **Base:** 2.14.4 · **Impact:** MINOR
 **Scope:** Fünf Workstreams WG-A..WG-E + D9 (Kontextuelle Benutzerhilfe) inkl. F1/F2-Fixes
 **Source-Commit:** `d1752d89b283ea26387b5b00bec82b9eec7028e1`
@@ -116,3 +116,17 @@ After the PR exists: `prs: [{"pr": <N>, "impact": "MINOR"}]`, then run `release:
 ## Release-PR
 
 Release-PR: #162 (Basis `main`, Draft; Ledger-Kandidat enthält `prs: [{pr: 162, impact: MINOR}]`, `status: prepared`, Freigabe `pending`).
+
+
+## Release Closure
+
+| Schritt | Ergebnis |
+|---|---|
+| PR #162 | regulär gemergt (`merge`, kein Squash/Rebase), Pflicht-Checks grün |
+| Merge-Commit | `fd99b43b` — Signatur verified/valid, Parents main-4fb2484f + PR-Head 5a2f13f8, Tree identisch mit freigegebenem PR |
+| Tag `v2.15.0` | annotiert/signiert (ED25519), GitHub verified, zeigt auf Merge-Commit |
+| GitHub Release | veröffentlicht (nicht Draft/Pre-Release) |
+| Production | 2 automatische Production-Deployments (mays-jobsearch 8579516477, mays-job-matcher 8579542331) |
+| Production-Hosts | `www.mays-job-matcher.app` und `mays-jobsearch.vercel.app`: HTTP 200, Footer `Version 2.15.0 · production · main · fd99b43` |
+| SEO | robots.txt 200, sitemap.xml 200, IndexNow-Linie unverändert |
+| Ledger | `status: released`, `releaseApproval: approved`, releaseCommit/tag/githubRelease gesetzt |
