@@ -10204,6 +10204,79 @@ body {
   }
 }
 
+/* JM-APPLICATION-DOCUMENT-HANDOFF-01: compact saved-CV downloads below the
+   cover-letter actions inside the same letter dialog. */
+.letter-saved-cvs {
+  margin: 0 20px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+
+.letter-saved-cvs h5 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.letter-saved-cvs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letter-saved-cvs__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-saved-cvs__name {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.letter-saved-cvs .btn-ghost {
+  min-height: 44px;
+}
+
+.letter-saved-cvs__error {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-saved-cvs__error p {
+  margin: 0;
+  color: var(--danger-text, #9b1c1c);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .letter-saved-cvs {
+    margin: 0 12px 12px;
+    padding: 10px 12px;
+  }
+
+  .letter-saved-cvs__item {
+    align-items: stretch;
+  }
+
+  .letter-saved-cvs .btn-ghost {
+    width: 100%;
+  }
+}
+
 /* UX-04A: inline application-detail editing */
 .applications-detail__actions {
   display: flex;

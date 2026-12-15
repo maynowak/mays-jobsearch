@@ -1455,6 +1455,14 @@ const en: Dict = {
   "letter.handoff.adopting": "Adopting…",
   "letter.handoff.phaseCLockedTitle": "Application adoption not yet available",
   "letter.handoff.phaseCLocked": "Adopting a manually entered job posting into an application will be enabled in Phase C. You can still edit, copy or download the cover letter.",
+  "letter.savedCvs.title": "Your saved CVs",
+  "letter.savedCvs.download": "Download",
+  "letter.savedCvs.retry": "Try again",
+  "letter.savedCvs.errorAuth": "Your session has expired. Please sign in again to download the CV.",
+  "letter.savedCvs.errorForbidden": "This account is not authorized to download the saved CV.",
+  "letter.savedCvs.errorMissing": "The saved CV is no longer available.",
+  "letter.savedCvs.errorUnavailable": "The CV download is currently unavailable. Please try again later.",
+  "letter.savedCvs.errorDownload": "The CV could not be downloaded. Please try again.",
 
   "manualProfiles.title": "My search profiles",
   "manualProfiles.description":
@@ -3897,6 +3905,14 @@ const de: Dict = {
   "letter.handoff.adopting": "Wird übernommen…",
   "letter.handoff.phaseCLockedTitle": "Übernahme noch nicht verfügbar",
   "letter.handoff.phaseCLocked": "Die Übernahme einer manuell eingefügten Stellenanzeige in eine Bewerbung wird in Phase C freigeschaltet. Du kannst das Anschreiben weiterhin bearbeiten, kopieren oder herunterladen.",
+  "letter.savedCvs.title": "Ihre gespeicherten Lebensläufe",
+  "letter.savedCvs.download": "Herunterladen",
+  "letter.savedCvs.retry": "Erneut versuchen",
+  "letter.savedCvs.errorAuth": "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an, um den Lebenslauf herunterzuladen.",
+  "letter.savedCvs.errorForbidden": "Dieses Konto ist nicht berechtigt, den gespeicherten Lebenslauf herunterzuladen.",
+  "letter.savedCvs.errorMissing": "Der gespeicherte Lebenslauf ist nicht mehr verfügbar.",
+  "letter.savedCvs.errorUnavailable": "Der Download des Lebenslaufs ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
+  "letter.savedCvs.errorDownload": "Der Lebenslauf konnte nicht heruntergeladen werden. Bitte versuchen Sie es erneut.",
 
   "manualProfiles.title": "Meine Suchprofile",
   "manualProfiles.description":
