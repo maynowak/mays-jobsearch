@@ -25,6 +25,8 @@ interface Props {
   onOpenDetail?: (job: Job, match: Match) => void;
   highlightTerms?: string[];
   analyzing?: boolean;
+  watchlisted?: boolean;
+  onToggleWatchlist?: (job: Job) => void;
 }
 
 function renderHtmlContent(html: string) {
@@ -81,7 +83,7 @@ function dedupeLocationParts(parts: string[]): string[] {
 }
 
 
-export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing }: Props) {
+export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, watchlisted = false, onToggleWatchlist }: Props) {
   const { t, lang } = useLang();
   const [atsLoading, setAtsLoading] = useState(false);
   const atsLoadingRef = useRef(false);
@@ -265,6 +267,20 @@ export default function MatchCard({ match, index, rank, onGenerateLetter, onAtsE
               disabled={atsLoading}
             >
               {atsLoading ? t("match.atsLoadingDescription") : t("match.atsEvaluate")}
+            </button>
+          )}
+
+          {onToggleWatchlist && (
+            <button
+              type="button"
+              className={`watchlist-toggle${watchlisted ? " is-active" : ""}`}
+              aria-pressed={Boolean(watchlisted)}
+              aria-label={t(watchlisted ? "watchlist.removeAria" : "watchlist.addAria", {
+                title: m.title ?? t("match.unknownRole"),
+              })}
+              onClick={() => onToggleWatchlist(m as Job)}
+            >
+              {watchlisted ? t("watchlist.saved") : t("watchlist.save")}
             </button>
           )}
         </div>

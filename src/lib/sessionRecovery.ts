@@ -13,6 +13,7 @@ import type {
   CvSearchProfileEntry,
 } from "./cvProfileStore";
 import { MAX_MANUAL_PROFILES, type ManualSearchProfile } from "./manualSearchProfiles";
+import { JOB_WATCHLIST_ENTRY_MAX_LENGTH } from "./jobWatchlist";
 
 /**
  * JM-MOBILE-SESSION-CONTINUITY-01 / MOBILE-SESSION-RECOVERY-CONTRACT-01.
@@ -407,7 +408,9 @@ function parseData(value: unknown): SessionRecoveryDataV1 {
     manualProfiles: value.manualProfiles.map(parseManualProfile),
   };
   if (value.watchlist !== undefined && value.watchlist !== null) {
-    data.watchlist = parseStringArray(value.watchlist, 200, 500);
+    // WG-D1: watchlist entries remain bounded strings; the per-entry bound
+    // holds one minimal JSON job snapshot for display without a new API call.
+    data.watchlist = parseStringArray(value.watchlist, 200, JOB_WATCHLIST_ENTRY_MAX_LENGTH);
   }
   return data;
 }

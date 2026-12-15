@@ -20103,3 +20103,179 @@ body:has(.mobile-overlay) .back-to-top.back-to-top--results {
     transform: none;
   }
 }
+
+/* =====================================================================
+   WG-D1 / JM-JOB-SEARCH-EXPERIENCE-01 — session watchlist.
+   Additive only; preserves D2/D3 container layout and floating back-to-top.
+   Touch targets stay >= 44px on touch/mobile viewports.
+   ===================================================================== */
+.job-watchlist {
+  min-width: 0;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.job-watchlist__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.job-watchlist__header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.watchlist-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.job-watchlist__empty {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.job-watchlist__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .job-watchlist__list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+}
+
+.watchlist-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.watchlist-card__head h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.watchlist-card__head .company {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.watchlist-card .meta {
+  margin-top: 6px;
+  gap: 6px 10px;
+}
+
+.watchlist-card__description {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.watchlist-card .job-actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.watchlist-card .job-actions .apply-link {
+  margin: 0;
+  padding: 6px 2px;
+}
+
+.watchlist-toggle,
+.watchlist-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.watchlist-toggle:hover,
+.watchlist-remove:hover {
+  border-color: var(--text-link);
+}
+
+.watchlist-toggle:focus-visible,
+.watchlist-remove:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.watchlist-toggle.is-active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: var(--accent);
+}
+
+.job-watchlist .job-actions > button,
+.job-watchlist .job-actions > a {
+  min-height: 44px;
+}
+
+.job-watchlist .letter-btn,
+.job-watchlist .ats-evaluate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 16px;
+}
+
+@media (max-width: 800px) {
+  .watchlist-card .job-actions > * {
+    flex: 1 1 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .job-watchlist {
+    padding: 12px;
+  }
+
+  .watchlist-card {
+    padding: 12px;
+  }
+}

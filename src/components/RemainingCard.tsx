@@ -90,9 +90,11 @@ interface Props {
   highlightTerms?: string[];
   analyzing?: boolean;
   translationModel?: string | null;
+  watchlisted?: boolean;
+  onToggleWatchlist?: (job: Job) => void;
 }
 
-export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, translationModel: initialTranslationModel = null }: Props) {
+export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, onOpenDetail, highlightTerms = [], analyzing, translationModel: initialTranslationModel = null, watchlisted = false, onToggleWatchlist }: Props) {
   const { t, lang } = useLang();
   const [detailJob, setDetailJob] = useState<Job | null>(null);
   const [detailStatus, setDetailStatus] = useState<"idle" | "loading" | "error">("idle");
@@ -497,6 +499,20 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
             disabled={atsLoading}
           >
             {atsLoading ? t("match.atsLoadingDescription") : t("match.atsEvaluate")}
+          </button>
+        )}
+
+        {onToggleWatchlist && (
+          <button
+            type="button"
+            className={`watchlist-toggle${watchlisted ? " is-active" : ""}`}
+            aria-pressed={Boolean(watchlisted)}
+            aria-label={t(watchlisted ? "watchlist.removeAria" : "watchlist.addAria", {
+              title: displayJob.title || t("match.unknownRole"),
+            })}
+            onClick={() => onToggleWatchlist(displayJob)}
+          >
+            {watchlisted ? t("watchlist.saved") : t("watchlist.save")}
           </button>
         )}
       </div>

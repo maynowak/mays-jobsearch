@@ -18,6 +18,7 @@ import JobSources from "./components/JobSources";
 import ModelSelector from "./components/ModelSelector";
 import Status from "./components/Status";
 import Results from "./components/Results";
+import JobWatchlist from "./components/JobWatchlist";
 import SearchResultsSummary from "./components/SearchResultsSummary";
 import SearchIntelligence from "./components/SearchIntelligence";
 import AlertCard from "./components/AlertCard";
@@ -85,6 +86,13 @@ import {
   saveSessionRecovery,
   type SessionRecoveryDataV1,
 } from "./lib/sessionRecovery";
+import {
+  decodeWatchlist,
+  encodeWatchlist,
+  removeWatchlistEntry,
+  toggleWatchlistEntry,
+  type WatchlistJobSnapshot,
+} from "./lib/jobWatchlist";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { useAvailableModels } from "./hooks/useAvailableModels";
 import { useRisConsentLive } from "./hooks/useRisConsentLive";
@@ -341,7 +349,17 @@ const isSearch = window.location.pathname === "/search";
   const [status, setStatus] = useState<StatusMessage | null>(null);
   const [matches, setMatches] = useState<Match[]>([]);
   const [foundJobs, setFoundJobs] = useState<Job[]>([]);
+  // WG-D1: session watchlist of bookmarked job snapshots. Lives in App state so
+  // it survives new searches, and persists only through the existing approved
+  // session recovery envelope (watchlist field, absolute 12h TTL).
+  const [watchlist, setWatchlist] = useState<WatchlistJobSnapshot[]>([]);
   const [resultsExpandAllSignal, setResultsExpandAllSignal] = useState(0);
+  const handleToggleWatchlist = (job: Job) => {
+    setWatchlist((current) => toggleWatchlistEntry(current, job));
+  };
+  const handleRemoveFromWatchlist = (slug: string) => {
+    setWatchlist((current) => removeWatchlistEntry(current, slug));
+  };
   const previousFoundJobsRef = useRef(false);
   const [profile, setProfile] = useState<Profile>({ ...INITIAL_MANUAL_PROFILE });
   const [letterJob, setLetterJob] = useState<{
@@ -696,6 +714,7 @@ const isSearch = window.location.pathname === "/search";
       setDataset(null);
       setMatches([]);
       setFoundJobs([]);
+      setWatchlist([]);
       setPhase("idle");
     }
     previousAuthProfileKeyRef.current = authProfileKey;
@@ -774,6 +793,7 @@ const isSearch = window.location.pathname === "/search";
         : { ...INITIAL_MANUAL_PROFILE }
     );
     setCvState(createInitialCvState(record.data));
+    setWatchlist(decodeWatchlist(record.data.watchlist));
     // Only restore selection IDs that exist in the restored, unexpired lists.
     setSelectedSavedSearchId(
       record.data.selectedSavedSearchId && searchIds.has(record.data.selectedSavedSearchId)
@@ -958,6 +978,7 @@ const isSearch = window.location.pathname === "/search";
           excludedTerms: [...entry.matchingPreferences.excludedTerms],
         },
       })),
+      ...(watchlist.length > 0 ? { watchlist: encodeWatchlist(watchlist) } : {}),
     };
     saveSessionRecovery(authProfileKey, data, now);
   }, [
@@ -976,6 +997,7 @@ const isSearch = window.location.pathname === "/search";
     activeAtsEntryId,
     manualProfiles,
     cvProfileStoreVersion,
+    watchlist,
   ]);
 
   // F6: the one-commit restore skip must never leak into a later render where
@@ -5533,6 +5555,15 @@ const isSearch = window.location.pathname === "/search";
                         onMatch={() => void handleMatchWithAI()}
                       />
                     )}
+                    <JobWatchlist
+                      entries={watchlist}
+                      onRemove={handleRemoveFromWatchlist}
+                      onGenerateLetter={(job, prepare) => setLetterJob({ job, prepare })}
+                      onAtsEvaluate={(job, descriptionOrigin) => {
+                        setAtsJob(job);
+                        setAtsDescriptionOrigin(descriptionOrigin ?? "original");
+                      }}
+                    />
                     <Results
                       matches={matches}
                       foundJobs={foundJobs}
@@ -5543,10 +5574,21 @@ const isSearch = window.location.pathname === "/search";
                       }}
                       analyzingJobSlug={atsJob?.slug ?? null}
                       expandAllSignal={resultsExpandAllSignal}
+                      watchlist={watchlist}
+                      onToggleWatchlist={handleToggleWatchlist}
                     />
                   </section>
                 ) : (
                   <section className="alerts-section">
+                    <JobWatchlist
+                      entries={watchlist}
+                      onRemove={handleRemoveFromWatchlist}
+                      onGenerateLetter={(job, prepare) => setLetterJob({ job, prepare })}
+                      onAtsEvaluate={(job, descriptionOrigin) => {
+                        setAtsJob(job);
+                        setAtsDescriptionOrigin(descriptionOrigin ?? "original");
+                      }}
+                    />
                     <SearchIntelligence
                       phase={intelligencePhase}
                       variant={isSearching || isMatching ? "core" : "hero"}

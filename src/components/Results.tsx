@@ -8,6 +8,7 @@ import ResultsPagination, { type ResultsPageSize } from "./ResultsPagination";
 import BackToTopButton from "./BackToTopButton";
 import { useLang } from "../i18n";
 import { compareAlphaTitles, parseAlphaRange, alphaSortKey } from "../lib/alphabeticalSort";
+import type { WatchlistJobSnapshot } from "../lib/jobWatchlist";
 
 // WG-D D2: the grid needs two card columns (2 × 340px) plus the 14px gutter
 // and breathing room. The decision uses the measured results container width,
@@ -26,6 +27,8 @@ interface Props {
   analyzingJobSlug?: string | null;
   expandAllSignal?: number;
   translationModel?: string | null;
+  watchlist?: WatchlistJobSnapshot[];
+  onToggleWatchlist?: (job: Job) => void;
 }
 
 type SortMode = "score" | "title" | "title-desc";
@@ -91,6 +94,8 @@ export default function Results({
   analyzingJobSlug,
   expandAllSignal = 0,
   translationModel = null,
+  watchlist,
+  onToggleWatchlist,
 }: Props) {
   const { t } = useLang();
   // The stored choice is the user's explicit preference. The effective layout
@@ -118,6 +123,10 @@ export default function Results({
 
   const entries = useMemo(() => buildEntries(foundJobs, matches), [foundJobs, matches]);
   const hasEntries = entries.length > 0;
+  const watchlistedSlugs = useMemo(
+    () => new Set((watchlist ?? []).map((entry) => entry.slug)),
+    [watchlist]
+  );
 
   useLayoutEffect(() => {
     if (!hasEntries) return;
@@ -497,6 +506,8 @@ export default function Results({
                     onOpenDetail={(job, selectedMatch) => setDetail({ job, match: selectedMatch, rank: scoredOrder.get(selectedMatch.job?.slug ?? job.slug) ?? null })}
                     highlightTerms={terms}
                     analyzing={isAnalyzing}
+                    watchlisted={watchlistedSlugs.has(entry.job.slug)}
+                    onToggleWatchlist={onToggleWatchlist}
                   />
                 );
               }
@@ -510,6 +521,8 @@ export default function Results({
                   onOpenDetail={(job) => setDetail({ job })}
                   highlightTerms={terms}
                   analyzing={isAnalyzing}
+                  watchlisted={watchlistedSlugs.has(entry.job.slug)}
+                  onToggleWatchlist={onToggleWatchlist}
                 />
               );
             })}
