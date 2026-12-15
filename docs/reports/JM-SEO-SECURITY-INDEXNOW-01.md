@@ -51,3 +51,26 @@
 - Alert #129 auf `main` bleibt offen, bis der Fix separat gemerged ist; der PR-Branch ist analyze-seitig ohne neue Alerts bestätigt. Keine Dismissal.
 - Der persistierte Status für nicht akzeptierte Antworten ist bewusst `0` statt des rohen HTTP-Codes.
 - Kein Main-Merge, Release, Tag oder Deployment.
+
+## 5. Post-Merge Addendum — 2026-12-15 (historische Evidenz unverändert)
+
+Der oben dokumentierte Stand („MAIN ALERT OPEN PENDING MERGE“, keine Dismissal) bleibt als
+historische Evidenz erhalten. Nach regulärem Merge von PR #153 auf Owner-Freigabe:
+
+| Prüfung | Ergebnis |
+|---|---|
+| PR #153 | **MERGED** regulär (kein Squash/Rebase) |
+| Merge-Commit / Main | `24c2cd3c31ef564eb77da3493d2b5e7167ba2fb0` (Eltern `12bd42bb` + `5df18499`) |
+| Merge-Signatur | **verified** |
+| Main-CodeQL | **PASS** |
+| Alert #129 auf Main | **`state=fixed`**, **`dismissed_at=null`** — automatische CodeQL-Closure, **keine** manuelle Dismissal/Unterdrückung |
+| Main-Build / Regressionstests | Build **PASS**, `tests/seo` **101/101**, Security-Suite **16/16** |
+| Main `release:verify` / Audit | **6/6 PASS**, `audit:check` **PASS** |
+| Production Jobsearch + Matcher | **2.14.3**, Footer `main · 24c2cd3`, beide automatischen Deployments erfolgreich |
+| Production-SEO-Gates | **19/19 PASS** |
+| IndexNow-Automatik | **0 geänderte öffentliche URLs → 0 Submissions**; keine manuelle Live-Submission |
+| Version / Tag | **2.14.3 / unverändert** (2.14.4 nur Kandidat) |
+
+Quelle: read-only GitHub-/Production-Verifikation vom 2026-12-15 (Merge-Commit-API, CodeQL-Main-Lauf,
+Alert-API, beide Production-Deployments, Production-SEO-Validator, IndexNow-Workflow-Log). Die
+ursprüngliche Evidenz in Abschnitt 1–4 bleibt unverändert.
