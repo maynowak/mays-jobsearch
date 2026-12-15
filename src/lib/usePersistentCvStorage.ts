@@ -23,6 +23,12 @@ export interface PersistentCvStorageState {
   enabled: boolean;
   loading: boolean;
   consentLoading: boolean;
+  /**
+   * True once the latest enabled consent fetch attempt has settled (resolved
+   * or failed). Session recovery must not finalise consent-gated data while
+   * this is false; a settled but missing consent means "unknown/failed".
+   */
+  consentSettled?: boolean;
   busy: boolean;
   documents: PersistentCv[];
   consent: CvConsentState | null;
@@ -110,6 +116,7 @@ export function usePersistentCvStorage(
   const [consent, setConsent] = useState<CvConsentState | null>(null);
   const [loading, setLoading] = useState(false);
   const [consentLoading, setConsentLoading] = useState(false);
+  const [consentSettled, setConsentSettled] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -120,6 +127,7 @@ export function usePersistentCvStorage(
     if (!enabled || !token) {
       setDocuments([]);
       setConsent(null);
+      setConsentSettled(true);
       return;
     }
     const generation = generationRef.current;
@@ -146,6 +154,7 @@ export function usePersistentCvStorage(
       if (generation === generationRef.current) {
         setLoading(false);
         setConsentLoading(false);
+        setConsentSettled(true);
       }
     }
   }, [enabled, token]);
@@ -158,10 +167,12 @@ export function usePersistentCvStorage(
       setConsent(null);
       setLoading(false);
       setConsentLoading(false);
+      setConsentSettled(true);
       setError(null);
       return;
     }
     generationRef.current += 1;
+    setConsentSettled(false);
     void refresh();
     return () => {
       generationRef.current += 1;
@@ -296,6 +307,7 @@ export function usePersistentCvStorage(
     enabled,
     loading,
     consentLoading,
+    consentSettled,
     busy,
     documents,
     consent,

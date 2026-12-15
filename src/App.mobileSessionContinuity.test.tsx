@@ -181,6 +181,10 @@ function recoveryKeys(): string[] {
   return Object.keys(sessionStorage).filter((key) => key.startsWith(SESSION_RECOVERY_KEY_PREFIX));
 }
 
+function localStorageKeys(): string[] {
+  return Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index) ?? "");
+}
+
 const singleModel: ModelsResponse = {
   models: [{ id: "model-x", name: "Model X" }],
   defaultModel: "model-x",
@@ -281,6 +285,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
   Object.defineProperty(window, "opener", { configurable: true, value: null });
@@ -300,7 +305,7 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
 
     const sessionSnapshot = JSON.stringify(Object.entries(sessionStorage));
     expect(sessionSnapshot).not.toContain(CV_TEXT);
-    expect(localStorage.getItem("mj-cv-lists:" + "x")).toBeNull();
+    expect(localStorageKeys().filter((key) => key.startsWith("mj-cv-lists:"))).toEqual([]);
     expect(JSON.stringify(Object.entries(localStorage))).not.toContain(CV_TEXT);
 
     act(() => dispatchMobileLifecycle());
@@ -352,7 +357,7 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
     expect(rawRecovery).not.toContain('"letterText"');
     expect(rawRecovery).not.toContain('"file"');
     expect(rawRecovery).not.toContain('"access_token"');
-    expect(localStorage.getItem("mj-cv-lists:x")).toBeNull();
+    expect(localStorageKeys().filter((key) => key.startsWith("mj-cv-lists:"))).toEqual([]);
     expect(JSON.stringify(Object.entries(localStorage))).not.toContain(CV_TEXT);
     first.unmount();
 
@@ -426,6 +431,217 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
     await waitFor(() => expect(sessionStorage.getItem(sessionRecoveryKey(null) ?? "")).toBeNull());
     expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
     expect(vi.mocked(createProfile)).not.toHaveBeenCalled();
+  });
+
+  it("restored recovery buckets never outlive the record expiry (min-expiry cap)", async () => {
+    const base = Date.now();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(base);
+    const data = recoveryData({
+      cvBuckets: {
+        "hash-1": {
+          ...recoveryData().cvBuckets["hash-1"],
+          expiresAt: base + SESSION_RECOVERY_TTL_MS * 2,
+        },
+      },
+    });
+    sessionStorage.setItem(
+      sessionRecoveryKey(null) ?? "",
+      JSON.stringify({
+        schemaVersion: 1,
+        createdAt: base,
+        expiresAt: base + SESSION_RECOVERY_TTL_MS,
+        identityKey: "guest",
+        data,
+      })
+    );
+    renderApp();
+    await waitFor(() => expect(readCvProfileLists("hash-1").searchProfiles).toHaveLength(1));
+    vi.setSystemTime(base + SESSION_RECOVERY_TTL_MS + 1);
+    expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
+  });
+
+  it("M6: filters restored selection IDs against the restored search/ATS lists", async () => {
+    const now = Date.now();
+    const buckets = {
+      "hash-1": {
+        expiresAt: now + SESSION_RECOVERY_TTL_MS,
+        searchProfiles: [
+          { id: "sp-1", name: "Frontend", savedAt: 1000, profile: sampleProfile },
+        ],
+        atsProfiles: [
+          {
+            id: "ats-1",
+            name: "ATS",
+            savedAt: 1000,
+            targetRoles: ["Frontend"],
+            skills: ["React"],
+            searchProfileId: "sp-1",
+          },
+        ],
+      },
+    };
+    saveSessionRecovery(
+      null,
+      recoveryData({
+        suggestedProfile: null,
+        selectedSavedSearchId: "dangling-search",
+        activeAtsEntryId: "dangling-ats",
+        cvBuckets: buckets,
+      }),
+      now
+    );
+    const first = renderApp();
+    await waitFor(() => expect(readCvProfileLists("hash-1").searchProfiles).toHaveLength(1));
+    const searchSelect = document.getElementById("cv-saved-search-profile") as HTMLSelectElement | null;
+    expect(searchSelect).not.toBeNull();
+    expect(searchSelect?.value).toBe("");
+    expect(document.getElementById("cv-saved-ats-profile")).toBeNull();
+    first.unmount();
+
+    resetCvProfileLists();
+    sessionStorage.clear();
+    saveSessionRecovery(
+      null,
+      recoveryData({
+        suggestedProfile: null,
+        selectedSavedSearchId: "sp-1",
+        activeAtsEntryId: "ats-1",
+        cvBuckets: buckets,
+      }),
+      Date.now()
+    );
+    renderApp();
+    await waitFor(() => expect(document.getElementById("cv-saved-search-profile")).not.toBeNull());
+    expect((document.getElementById("cv-saved-search-profile") as HTMLSelectElement).value).toBe("sp-1");
+    await waitFor(() => expect(document.getElementById("cv-saved-ats-profile")).not.toBeNull());
+    expect((document.getElementById("cv-saved-ats-profile") as HTMLSelectElement).value).toBe("ats-1");
+    cleanup();
+
+    // A selection pointing into an expired bucket is dropped as well.
+    resetCvProfileLists();
+    sessionStorage.clear();
+    const expiredNow = Date.now();
+    sessionStorage.setItem(
+      sessionRecoveryKey(null) ?? "",
+      JSON.stringify({
+        schemaVersion: 1,
+        createdAt: expiredNow,
+        expiresAt: expiredNow + SESSION_RECOVERY_TTL_MS,
+        identityKey: "guest",
+        data: recoveryData({
+          suggestedProfile: null,
+          selectedSavedSearchId: "sp-1",
+          activeAtsEntryId: "ats-1",
+          cvBuckets: {
+            "hash-1": {
+              ...buckets["hash-1"],
+              expiresAt: expiredNow - 1,
+            },
+          },
+        }),
+      })
+    );
+    renderApp();
+    await waitFor(() => expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]));
+    expect(document.getElementById("cv-saved-search-profile")).toBeNull();
+    expect(document.getElementById("cv-saved-ats-profile")).toBeNull();
+  });
+
+  it("recovered CV metadata cannot be reprocessed without re-uploading the PDF", async () => {
+    saveSessionRecovery(
+      null,
+      recoveryData({
+        suggestedProfile: null,
+        cvBuckets: {},
+      }),
+      Date.now()
+    );
+    renderApp();
+    await screen.findByText("cv.pdf");
+    fireEvent.click(screen.getByRole("button", { name: "Ausgewählte CVs verarbeiten" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
+    await waitFor(() => expect(document.getElementById("cv-model-selection-title")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Verarbeiten" }));
+    expect(await screen.findAllByText(/PDF selbst wird nie gespeichert/)).not.toHaveLength(0);
+    expect(vi.mocked(createProfile)).not.toHaveBeenCalled();
+  });
+
+  it("revalidates server consent before restoring or displaying consent-gated recovery data", async () => {
+    vi.stubEnv("VITE_RIS_CV_STORAGE_ENABLED", "true");
+    authState.current = {
+      isAuthenticated: true,
+      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+    };
+
+    // Pending consent fetch: nothing consent-gated is restored or displayed,
+    // and the stored record is not overwritten/removed while undecided.
+    globalThis.fetch = vi.fn(() => new Promise<Response>(() => undefined));
+    saveSessionRecovery(USER_A_KEY, recoveryData(), Date.now());
+    const pending = renderApp();
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
+    expect(screen.queryByText("cv.pdf")).toBeNull();
+    expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
+    expect(sessionStorage.getItem(sessionRecoveryKey(USER_A_KEY) ?? "")).not.toBeNull();
+    pending.unmount();
+    cleanup();
+    resetCvProfileLists();
+    sessionStorage.clear();
+
+    // Consent fetch failure: unknown consent prunes the CV slice fail-safe.
+    globalThis.fetch = vi.fn(async () => {
+      throw new Error("consent endpoint unavailable");
+    });
+    saveSessionRecovery(
+      USER_A_KEY,
+      recoveryData({
+        manualProfiles: [
+          {
+            id: "manual-1",
+            schemaVersion: 1,
+            name: "Manual",
+            origin: "manual",
+            searchConfig: sampleProfile,
+            matchingPreferences: { requiredSkills: [], preferredSkills: [], excludedTerms: [] },
+            createdAt: "2026-12-15T10:00:00.000Z",
+            updatedAt: "2026-12-15T10:00:00.000Z",
+          },
+        ],
+      }),
+      Date.now()
+    );
+    renderApp();
+    await waitFor(() =>
+      expect(readSessionRecovery(USER_A_KEY)?.data.documents ?? []).toEqual([])
+    );
+    expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
+    expect(screen.queryByText("cv.pdf")).toBeNull();
+    expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
+    expect(readSessionRecovery(USER_A_KEY)?.data.manualProfiles).toHaveLength(1);
+    cleanup();
+    resetCvProfileLists();
+    sessionStorage.clear();
+
+    // Already withdrawn consent at reload: matching slice is purged, not restored.
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith("/api/ris/cv-consents")) {
+        return jsonResponse(200, cvConsentState("WITHDRAWN"));
+      }
+      if (url.includes("/api/ris/cvs?")) {
+        return jsonResponse(200, { items: [], nextCursor: null });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    saveSessionRecovery(USER_A_KEY, recoveryData(), Date.now());
+    renderApp();
+    await waitFor(() => expect(readSessionRecovery(USER_A_KEY)).toBeNull());
+    expect(readCvProfileLists("hash-1").searchProfiles).toEqual([]);
+    expect(screen.queryByText("cv.pdf")).toBeNull();
+    expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
   });
 });
 
@@ -708,6 +924,26 @@ describe("AUTH_IDENTITY_ISOLATION_CONTRACT", () => {
       expect(sessionStorage.getItem(sessionRecoveryKey(USER_A_KEY) ?? "")).toBeNull()
     );
     expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
+    expect(vi.mocked(createProfile)).not.toHaveBeenCalled();
+  });
+
+  it("renders the session recovery transparency notice on the privacy route", async () => {
+    window.history.pushState({}, "", "/datenschutz");
+    renderApp();
+    expect(await screen.findByText(/Sitzungswiederherstellung:/)).toBeInTheDocument();
+  });
+
+  it("auth:unverified bootstrap clears every recovery key and restores nothing", async () => {
+    saveSessionRecovery(null, recoveryData(), Date.now());
+    saveSessionRecovery(USER_A_KEY, recoveryData(), Date.now());
+    authState.current = {
+      isAuthenticated: true,
+      user: { access_token: "token", profile: { iss: AUTH_ISSUER } },
+    };
+    renderApp();
+    await waitFor(() => expect(recoveryKeys()).toEqual([]));
+    expect(document.querySelector(".cv-processing-card .cv-result")).toBeNull();
+    expect(screen.queryByText("cv.pdf")).toBeNull();
     expect(vi.mocked(createProfile)).not.toHaveBeenCalled();
   });
 });

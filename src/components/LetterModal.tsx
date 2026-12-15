@@ -519,6 +519,12 @@ export default function LetterModal({
       setGenerationError(t("letter.cvNeedsProcessing"));
       return;
     }
+    // A recovered metadata placeholder has no PDF File (empty placeholder);
+    // never feed it into PDF extraction. Ask for an explicit re-upload.
+    if (selectedCv?.recovered) {
+      setGenerationError(t("cv.recoveredNeedUpload"));
+      return;
+    }
     if (selectedCv && !selectedCvReady) {
       setGenerationError(t("letter.cvNeedsProcessing"));
       return;
@@ -749,6 +755,11 @@ export default function LetterModal({
   };
 
   const handleSelectCv = (id: string) => {
+    const target = cvDocuments.find((document) => document.id === id);
+    if (target?.recovered) {
+      setCvError(t("cv.recoveredNeedUpload"));
+      return;
+    }
     setCvChoice("existing");
     setSelectedCvId(id);
     setSelectedBuilderCvId(null);
@@ -1005,6 +1016,7 @@ export default function LetterModal({
                 <p className="letter-hint">{t("letter.cvNoDocuments")}</p>
               ) : (
                 cvDocuments.map((document) => {
+                  const recovered = document.recovered === true;
                   const processed = Boolean(document.processedAt && document.hash);
                   const lists = document.hash ? readCvProfileLists(document.hash) : null;
                   const searchCount = lists?.searchProfiles.length ?? 0;
@@ -1019,16 +1031,19 @@ export default function LetterModal({
                         name={cvGroupId}
                         checked={selectedCvId === document.id}
                         onChange={() => handleSelectCv(document.id)}
+                        disabled={recovered}
                       />
                       <span className="letter-cv-name">{document.name}</span>
-                      <span className={`letter-cv-status${processed ? " letter-cv-status--processed" : ""}`}>
-                        {processed
-                          ? searchCount > 0 || atsCount > 0
-                            ? t("letter.cvProcessed")
-                            : t("letter.cvProcessedNoProfile")
-                          : t("letter.cvNotProcessed")}
+                      <span className={`letter-cv-status${processed && !recovered ? " letter-cv-status--processed" : ""}`}>
+                        {recovered
+                          ? t("cv.recoveredNeedUpload")
+                          : processed
+                            ? searchCount > 0 || atsCount > 0
+                              ? t("letter.cvProcessed")
+                              : t("letter.cvProcessedNoProfile")
+                            : t("letter.cvNotProcessed")}
                       </span>
-                      {processed && searchCount + atsCount > 0 && (
+                      {!recovered && processed && searchCount + atsCount > 0 && (
                         <span className="letter-cv-profiles">
                           {t("letter.cvProfileCounts", { search: searchCount, ats: atsCount })}
                         </span>
@@ -1085,7 +1100,12 @@ export default function LetterModal({
                   onChange={handleCvFileChange}
                 />
               </div>
-              {selectedCv && !selectedCvReady && (
+              {selectedCv?.recovered && (
+                <div className="letter-cv-privacy">
+                  <p className="letter-review-warning" role="alert">{t("cv.recoveredNeedUpload")}</p>
+                </div>
+              )}
+              {selectedCv && !selectedCvReady && !selectedCv.recovered && (
                 <div className="letter-cv-privacy">
                   <p className="letter-review-warning">{t("letter.cvNeedsProcessing")}</p>
                   <button
@@ -1098,7 +1118,7 @@ export default function LetterModal({
                   </button>
                 </div>
               )}
-              {selectedCv && selectedCvReady && (
+              {selectedCv && selectedCvReady && !selectedCv.recovered && (
                 <div className="letter-cv-privacy">
                   <p className="letter-hint">
                     <strong>{t("letter.cvAnonymize")}</strong>
