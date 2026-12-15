@@ -22,6 +22,9 @@ const PORT = 5337;
 const BASE = `http://127.0.0.1:${PORT}`;
 const EVIDENCE_DIR = path.join(ROOT, 'docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0');
 const WORKTREE_MARKER = 'mocef.help.releasedDashboard';
+// Consolidated functional coverage matrix: every functional scenario runs at
+// all five acceptance widths (lowest to highest, serialized).
+const WIDTHS = [320, 390, 430, 768, 1440];
 
 const AUTHORITY = 'https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O';
 const CLIENT_ID = '5hb3f6dj5ialg77jf4blur9g6g';
@@ -201,6 +204,7 @@ async function installRoutes(page, options = {}) {
     coverLetterCalls: 0,
     jobsCalls: 0,
     api: [],
+    apiEvents: [],
     cvConsent: options.cvConsent ?? 'GRANTED',
     searchConsent: options.searchConsent ?? 'GRANTED',
     savedCvs: options.savedCvs ?? [SAVED_CV],
@@ -213,6 +217,31 @@ async function installRoutes(page, options = {}) {
       if (!url.pathname.startsWith('/api/')) return route.continue();
       if (url.pathname.startsWith('/api/_lib/')) return route.continue();
       state.api.push(`${request.method()} ${url.pathname}`);
+      const apiEvent = {
+        method: request.method(),
+        pathname: url.pathname,
+        search: url.search,
+        at: Date.now(),
+        pageUrl: page.url(),
+        dom: null,
+      };
+      state.apiEvents.push(apiEvent);
+      if (url.pathname === '/api/ris/consents') {
+        // Trigger evidence: snapshot the mounted DOM at request time so the
+        // acceptance can prove the consent read belongs to the overview
+        // widget mount and not to a history/popstate handler.
+        try {
+          apiEvent.dom = await page.evaluate(() => ({
+            pathname: window.location.pathname,
+            search: window.location.search,
+            storageNotice: Boolean(document.querySelector('.dashboard-v2__storage-notice')),
+            applicationsActive: Boolean(document.querySelector('.dashboard-v2--applications')),
+            overviewCard: Boolean(document.querySelector('.dashboard-v2__profile-card')),
+          }));
+        } catch {
+          apiEvent.dom = null;
+        }
+      }
       const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
       if (url.pathname === '/api/models') {
         return json(200, {
@@ -446,7 +475,7 @@ async function checkOverflowAndTouch(page, label, selectors = []) {
 // D9 help smoke + copy fix check (DE + EN)
 // ---------------------------------------------------------------------------
 async function scenarioHelp(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     let ok = false;
     try {
       for (const lang of ['de', 'en']) {
@@ -512,7 +541,7 @@ async function scenarioHelp(browser) {
 // J01 session recovery
 // ---------------------------------------------------------------------------
 async function scenarioJ01(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width });
     try {
       const page = await context.newPage();
@@ -559,7 +588,7 @@ async function scenarioJ01(browser) {
 // J02 watchlist
 // ---------------------------------------------------------------------------
 async function scenarioJ02(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width });
     try {
       const page = await context.newPage();
@@ -605,7 +634,7 @@ async function scenarioJ02(browser) {
 // J03 ATS cockpit
 // ---------------------------------------------------------------------------
 async function scenarioJ03(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width, height: 1000 });
     try {
       const page = await context.newPage();
@@ -689,7 +718,7 @@ async function createDraftFromSearch(page) {
 }
 
 async function scenarioJ04(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width, auth: userFor('acc-user-a', 'token-a', 'Acceptance A') });
     try {
       const page = await context.newPage();
@@ -721,7 +750,7 @@ async function scenarioJ04(browser) {
 // J05 letter integration into existing application
 // ---------------------------------------------------------------------------
 async function scenarioJ05(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width, auth: userFor('acc-user-a', 'token-a', 'Acceptance A') });
     try {
       const page = await context.newPage();
@@ -784,7 +813,7 @@ async function scenarioJ05(browser) {
 // J06 saved CV download in LetterModal
 // ---------------------------------------------------------------------------
 async function scenarioJ06(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width, auth: userFor('acc-user-a', 'token-a', 'Acceptance A') });
     try {
       const page = await context.newPage();
@@ -831,7 +860,7 @@ async function downloadTextFromClick(page, click) {
 }
 
 async function scenarioJ07(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width, height: 1100 });
     try {
       const page = await context.newPage();
@@ -900,22 +929,42 @@ async function scenarioJ07(browser) {
 // J08/J16 browser history
 // ---------------------------------------------------------------------------
 async function scenarioJ08(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width, auth: userFor('acc-user-a', 'token-a', 'Acceptance A') });
     try {
       const page = await context.newPage();
       const state = await installRoutes(page);
       const stepLog = [];
       const navLog = [];
+      const navSteps = [];
+      const historySteps = [];
       let apiCursor = 0;
       page.on('framenavigated', (frame) => {
         if (frame === page.mainFrame()) navLog.push(frame.url());
       });
       const mark = (label) => {
         const added = state.api.slice(apiCursor);
+        const events = state.apiEvents.slice(apiCursor);
         apiCursor = state.api.length;
-        const current = new URL(page.url());
+        const url = page.url();
+        const current = new URL(url);
         stepLog.push(`${label}:${added.length ? added.join('+') : 'none'}@${current.pathname}${current.search}${current.hash}`);
+        navSteps.push({ label, events, url, endedAt: Date.now() });
+      };
+      const captureHistoryStep = async (label, action, options = {}) => {
+        const startedAt = Date.now();
+        await action();
+        if (options.waitForSelector) {
+          await page.locator(options.waitForSelector).first().waitFor({ state: 'visible', timeout: 15000 });
+        }
+        await page.waitForTimeout(options.settle ?? 350);
+        const added = state.api.slice(apiCursor);
+        const events = state.apiEvents.slice(apiCursor);
+        apiCursor = state.api.length;
+        const url = page.url();
+        const parsed = new URL(url);
+        stepLog.push(`${label}:${added.length ? added.join('+') : 'none'}@${parsed.pathname}${parsed.search}${parsed.hash}`);
+        historySteps.push({ label, startedAt, endedAt: Date.now(), added, events, url });
       };
       await search(page, 'React');
       // Wait for the OIDC auth state + its initial profile consent probe to settle before
@@ -929,8 +978,14 @@ async function scenarioJ08(browser) {
       await clickNavProfile(page, width);
       await page.waitForURL(/\/profil/, { timeout: 10000 });
       await page.getByRole('heading', { name: 'Profil' }).first().waitFor({ state: 'visible', timeout: 15000 });
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       mark('after-nav-profile');
+      const profileQuietCursor = apiCursor;
+      await page.waitForTimeout(350);
+      const profileQuietCalls = state.api.slice(profileQuietCursor);
+      if (profileQuietCalls.length > 0) {
+        throw new Error(`render loop / repeated API call after profile overview open: ${profileQuietCalls.join(',')} | steps=${stepLog.join(' ; ')}`);
+      }
       await openProfileApplications(page, width);
       await page.waitForURL(/\/profil\?tab=applications/, { timeout: 10000 });
       await page.waitForTimeout(200);
@@ -947,30 +1002,122 @@ async function scenarioJ08(browser) {
       mark('baseline-before-history');
       const apiCountBeforeNav = state.api.length;
 
-      await page.goBack();
-      await page.waitForTimeout(300);
-      mark('after-goBack-1');
-      if (new URL(page.url()).pathname !== '/profil' || new URL(page.url()).hash.includes('mocef')) {
-        // Back returns to the previous applications entry (no mocef open).
+      await captureHistoryStep('after-goBack-1', () => page.goBack(), { settle: 400 });
+      // Browser back returns to the profile overview: this is the one allowed
+      // trigger for the documented consent-status read of the overview widget.
+      await captureHistoryStep('after-goBack-2', () => page.goBack(), {
+        waitForSelector: '.dashboard-v2__profile-card',
+        settle: 650,
+      });
+      // Render-loop guard: after the overview has settled, no repeated consent
+      // read (or any other API call) may follow for the same overview open.
+      const quietCursor = apiCursor;
+      await page.waitForTimeout(700);
+      const quietCalls = state.api.slice(quietCursor);
+      if (quietCalls.length > 0) {
+        throw new Error(`render loop / repeated API call after overview open: ${quietCalls.join(',')} | steps=${stepLog.join(' ; ')}`);
       }
-      await page.goBack();
-      await page.waitForTimeout(300);
-      mark('after-goBack-2');
-      await page.goForward();
-      await page.waitForTimeout(300);
-      mark('after-goForward-1');
+      await captureHistoryStep('after-goForward-1', () => page.goForward(), { settle: 400 });
+      await captureHistoryStep('after-goForward-2', () => page.goForward(), { settle: 550 });
       const afterForward = page.url();
       if (new URL(afterForward).pathname !== '/profil') throw new Error(`history left profile route: ${afterForward}`);
       if (await page.locator('.landing-hero, .lp2-hero-content').count()) throw new Error('landing page rendered during history navigation');
-      await page.goForward();
-      await page.waitForTimeout(300);
-      mark('after-goForward-2');
       await page.getByRole('button', { name: /MOCEF-Arbeitsbereich/ }).first().waitFor({ state: 'visible', timeout: 10000 });
-      if (state.api.length !== apiCountBeforeNav) {
-        throw new Error(`navigation triggered API calls: ${state.api.slice(apiCountBeforeNav).join(',')} | steps=${stepLog.join(' ; ')} | documentNavigations=${navLog.join(' ; ')}`);
+      await page.waitForTimeout(400);
+
+      // CONTRACT (owner decision):
+      // A single GET /api/ris/consents is allowed ONLY when the profile
+      // overview opens (mounted StorageConsentOverview widget). There is no
+      // blanket API exception: every other /api/** call in the history steps
+      // fails, a consent read on any non-overview step fails, more than one
+      // consent read for one overview open fails, and the read must be proven
+      // to happen while the overview widget is mounted (trigger + timing).
+      const isOverviewUrl = (rawUrl) => {
+        const parsed = new URL(rawUrl);
+        return parsed.pathname === '/profil' && (parsed.search === '' || parsed.search === '?tab=overview');
+      };
+      const historyEvents = state.apiEvents.slice(apiCountBeforeNav);
+      const consentEvents = historyEvents.filter((event) => event.method === 'GET' && event.pathname === '/api/ris/consents');
+      const forbiddenHistoryEvents = historyEvents.filter((event) => !(event.method === 'GET' && event.pathname === '/api/ris/consents'));
+      if (forbiddenHistoryEvents.length > 0) {
+        throw new Error(`history triggered forbidden API calls: ${forbiddenHistoryEvents.map((e) => `${e.method} ${e.pathname}`).join(',')} | steps=${stepLog.join(' ; ')} | documentNavigations=${navLog.join(' ; ')}`);
+      }
+      if (state.api.length !== apiCursor) {
+        throw new Error(`unexpected late API traffic after history steps: ${state.api.slice(apiCursor).join(',')} | steps=${stepLog.join(' ; ')}`);
+      }
+      const overviewSteps = historySteps.filter((step) => isOverviewUrl(step.url));
+      if (overviewSteps.length !== 1) {
+        throw new Error(`history sequence expected exactly one profile overview open, got ${overviewSteps.length} (${overviewSteps.map((step) => step.url).join(', ')}) | steps=${stepLog.join(' ; ')}`);
+      }
+      const overviewStep = overviewSteps[0];
+      if (overviewStep.events.length !== 1
+        || overviewStep.events[0].method !== 'GET'
+        || overviewStep.events[0].pathname !== '/api/ris/consents') {
+        throw new Error(`profile overview open must trigger exactly 1 GET /api/ris/consents, got [${overviewStep.events.map((e) => `${e.method} ${e.pathname}`).join(', ')}] | steps=${stepLog.join(' ; ')}`);
+      }
+      if (consentEvents.length !== 1) {
+        throw new Error(`expected exactly one consent status read across history, got ${consentEvents.length} | steps=${stepLog.join(' ; ')}`);
+      }
+      const consent = consentEvents[0];
+      if (consent.at < overviewStep.startedAt || consent.at > overviewStep.endedAt) {
+        throw new Error(`consent read timing outside the overview-open step window (delta=${consent.at - overviewStep.startedAt}ms) | steps=${stepLog.join(' ; ')}`);
+      }
+      if (!consent.pageUrl) throw new Error('consent read missing recorded page URL');
+      const requestUrl = new URL(consent.pageUrl);
+      if (requestUrl.pathname !== '/profil' || !(requestUrl.search === '' || requestUrl.search === '?tab=overview')) {
+        throw new Error(`consent read occurred while page URL was ${consent.pageUrl}, not the profile overview`);
+      }
+      const dom = consent.dom;
+      if (!dom
+        || dom.pathname !== '/profil'
+        || !(dom.search === '' || dom.search === '?tab=overview')
+        || dom.storageNotice !== true
+        || dom.applicationsActive !== false
+        || dom.overviewCard !== true) {
+        throw new Error(`consent read not proven to be triggered by the overview mount (dom=${JSON.stringify(dom)})`);
+      }
+      for (const step of historySteps) {
+        if (step === overviewStep) continue;
+        if (step.events.length !== 0) {
+          throw new Error(`history step ${step.label} (${step.url}) triggered API calls: ${step.events.map((e) => `${e.method} ${e.pathname}`).join(',')}`);
+        }
+      }
+      // Apply the same contract to the earlier navigation steps after the
+      // startup settle: only opening the profile overview may read consent.
+      for (const step of navSteps) {
+        if (step.label === 'after-initial-settle') continue;
+        const stepConsent = step.events.filter((event) => event.method === 'GET' && event.pathname === '/api/ris/consents');
+        const stepOther = step.events.filter((event) => !(event.method === 'GET' && event.pathname === '/api/ris/consents'));
+        if (stepOther.length > 0) {
+          throw new Error(`navigation step ${step.label} triggered forbidden API calls: ${stepOther.map((e) => `${e.method} ${e.pathname}`).join(',')} | steps=${stepLog.join(' ; ')}`);
+        }
+        if (isOverviewUrl(step.url)) {
+          if (stepConsent.length !== 1) {
+            throw new Error(`overview open ${step.label} triggered ${stepConsent.length} consent reads, expected exactly 1 | steps=${stepLog.join(' ; ')}`);
+          }
+          const event = stepConsent[0];
+          const stepDom = event.dom;
+          if (event.at > step.endedAt
+            || !event.pageUrl
+            || !stepDom
+            || stepDom.pathname !== '/profil'
+            || !(stepDom.search === '' || stepDom.search === '?tab=overview')
+            || stepDom.storageNotice !== true
+            || stepDom.applicationsActive !== false
+            || stepDom.overviewCard !== true) {
+            throw new Error(`overview step ${step.label} consent read not proven to be triggered by the overview mount (dom=${JSON.stringify(stepDom)})`);
+          }
+        } else if (stepConsent.length > 0) {
+          throw new Error(`navigation step ${step.label} (${step.url}) triggered consent read outside the overview`);
+        }
       }
       if (!page.url().includes('/profil')) throw new Error(`unexpected route after history: ${page.url()}`);
-      record('J08_J16_HISTORY', width, 'PASS', `search→applications→MOCEF goBack/goForward, no landing, no nav API | steps=${stepLog.join(' ; ')}`);
+      record(
+        'J08_J16_HISTORY',
+        width,
+        'PASS',
+        `search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=${consentEvents.length}/1 (step=${overviewStep.label}, delta=${consent.at - overviewStep.startedAt}ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=${stepLog.join(' ; ')}`,
+      );
     } catch (error) {
       record('J08_J16_HISTORY', width, 'FAIL', String(error?.message ?? error));
     } finally {
@@ -1037,7 +1184,7 @@ function careerContextRecord(factStatement) {
 }
 
 async function scenarioJ09(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     // 1) expired TTL is discarded fail-safe
     let context = await newContext(browser, { width });
     try {
@@ -1186,7 +1333,7 @@ async function scenarioJ09(browser) {
 // J13 letter cancel
 // ---------------------------------------------------------------------------
 async function scenarioJ13(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width, auth: userFor('acc-user-a', 'token-a', 'Acceptance A') });
     try {
       const page = await context.newPage();
@@ -1229,7 +1376,7 @@ async function scenarioJ13(browser) {
 // J14 retry (partial success + conflict, no extra cover-letter version)
 // ---------------------------------------------------------------------------
 async function scenarioJ14(browser) {
-  for (const width of [1440, 390]) {
+  for (const width of WIDTHS) {
     const context = await newContext(browser, { width });
     try {
       const page = await context.newPage();
@@ -1287,7 +1434,7 @@ async function scenarioJ14(browser) {
 // Responsive matrix 320/390/430/768/1440 (no overflow, touch targets)
 // ---------------------------------------------------------------------------
 async function scenarioResponsive(browser) {
-  for (const width of [320, 390, 430, 768, 1440]) {
+  for (const width of WIDTHS) {
     let context;
     try {
       context = await newContext(browser, { width, height: 1000, auth: userFor('acc-user-a', 'token-a', 'Acceptance A') });
@@ -1346,7 +1493,7 @@ async function main() {
       'J07_MOCEF_EXCHANGE', 'J08_J16_HISTORY', 'J09_PRIVACY', 'J13_LETTER_CANCEL',
       'J14_RETRY', 'RESPONSIVE_MATRIX',
     ];
-    const widths = [320, 390, 430, 768, 1440];
+    const widths = WIDTHS;
     const matrix = {};
     for (const scenario of knownScenarios) {
       matrix[scenario] = {};

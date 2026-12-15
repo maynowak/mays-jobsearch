@@ -280,12 +280,16 @@ const measure = ({ targets, expected }) => {
   const root = document.scrollingElement || document.documentElement;
   const cards = {};
   for (const [name, selector] of Object.entries(targets)) cards[name] = cardInfo(document.querySelector(selector));
+  const resultsSection = document.querySelector('#matches');
   return {
     cards,
     overflowX: root.scrollWidth - root.clientWidth,
     scrollWidth: root.scrollWidth,
     clientWidth: root.clientWidth,
     viewClass: document.querySelector('.match-list')?.className ?? null,
+    effectiveView: resultsSection?.getAttribute('data-effective-view') ?? null,
+    gridAvailable: resultsSection?.getAttribute('data-grid-available') ?? null,
+    containerWidth: resultsSection ? Math.round(resultsSection.getBoundingClientRect().width) : null,
     dialogCount: document.querySelectorAll('[role="dialog"]').length,
   };
 };
@@ -355,6 +359,10 @@ async function runLang(browser, lang, problems, rows, checks) {
     if (detailRequests.length !== 0) fail(`/api/job-details called before any dialog open (${detailRequests.join(', ')})`);
 
     for (const view of ['grid', 'list']) {
+      // Start every preference run at the wide viewport so the desktop view
+      // toggle (and the grid option) is available for the stored preference.
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.waitForTimeout(300);
       await page.getByRole('button', { name: VIEW_LABEL[lang][view], exact: true }).first().click().catch(() => {});
       await page.waitForTimeout(600);
       for (const width of [1440, 768, 390]) {
@@ -367,15 +375,62 @@ async function runLang(browser, lang, problems, rows, checks) {
           targets: SELECTORS,
           expected: { anfang: ANFANG, mitte: MITTE, ende: ENDE },
         });
+        // WG-D D2 contract: the effective layout follows the measured results
+        // container width, not the window width. A container below 760 px
+        // forces the list and hides/disables the grid option; a wide container
+        // keeps the stored desktop preference.
+        const containerWidth = closed.containerWidth;
+        const containerWide = typeof containerWidth === 'number' && containerWidth >= 760;
+        if (width === 1440 && !containerWide) {
+          fail(`${where}: expected a wide results container (>=760px), measured ${containerWidth}px`);
+        }
+        if ((width === 768 || width === 390) && containerWide) {
+          fail(`${where}: expected a narrow results container (<760px), measured ${containerWidth}px`);
+        }
+        const expectedView = view === 'grid' && containerWide ? 'grid' : 'list';
         const viewClass = closed.viewClass ?? '';
-        const viewOk = view === 'grid' ? viewClass.includes('match-list--grid') : !viewClass.includes('match-list--grid');
-        if (!viewOk) fail(`${where}: view toggle did not apply (class="${viewClass}")`);
+        const viewOk = expectedView === 'grid'
+          ? viewClass.includes('match-list--grid')
+          : !viewClass.includes('match-list--grid');
+        if (!viewOk) {
+          fail(`${where}: view toggle did not apply (preference=${view}, expected=${expectedView}, container=${containerWidth}px, class="${viewClass}")`);
+        }
+        if (closed.effectiveView !== expectedView) {
+          fail(`${where}: effective view attribute "${closed.effectiveView}", expected "${expectedView}"`);
+        }
+        if (closed.gridAvailable !== (containerWide ? 'true' : 'false')) {
+          fail(`${where}: grid availability "${closed.gridAvailable}", expected "${containerWide}" for container ${containerWidth}px`);
+        }
+        const gridToggle = page.getByRole('button', { name: VIEW_LABEL[lang].grid, exact: true });
+        const gridToggleCount = await gridToggle.count();
+        const gridToggleVisible = gridToggleCount > 0 && await gridToggle.first().isVisible();
+        const gridToggleDisabled = gridToggleCount > 0 ? await gridToggle.first().isDisabled() : false;
+        if (containerWide) {
+          if (!gridToggleVisible || gridToggleDisabled) {
+            fail(`${where}: grid option missing or disabled at wide container (${containerWidth}px)`);
+          }
+        } else {
+          if (gridToggleVisible && !gridToggleDisabled) {
+            fail(`${where}: grid option still operable at narrow container (${containerWidth}px)`);
+          }
+          const layoutHintCount = await page.locator('#results-layout-hint').count();
+          if (layoutHintCount !== 1) {
+            fail(`${where}: grid-unavailable hint count ${layoutHintCount}, expected 1`);
+          }
+        }
+        const activePressed = await page.getByRole('button', { name: VIEW_LABEL[lang][expectedView], exact: true })
+          .first()
+          .getAttribute('aria-pressed')
+          .catch(() => null);
+        if (activePressed !== 'true') {
+          fail(`${where}: active view toggle "${expectedView}" aria-pressed=${activePressed}`);
+        }
         if (closed.overflowX < 0 || closed.overflowX > OVERFLOW_TOLERANCE) {
           fail(`${where}: horizontal overflow ${closed.overflowX}px (scrollWidth ${closed.scrollWidth} > clientWidth ${closed.clientWidth})`);
         }
         if (closed.dialogCount !== 0) fail(`${where}: dialog present before any button click (${closed.dialogCount})`);
 
-        const row = { lang, view, width, overflowX: closed.overflowX, clientWidth: closed.clientWidth, scrollWidth: closed.scrollWidth, cards: {} };
+        const row = { lang, view, width, containerWidth, gridAvailable: closed.gridAvailable, expectedView, overflowX: closed.overflowX, clientWidth: closed.clientWidth, scrollWidth: closed.scrollWidth, cards: {} };
 
         for (const [name, target] of Object.entries(CARD_TARGETS)) {
           const c = closed.cards[name];
@@ -499,6 +554,24 @@ async function runLang(browser, lang, problems, rows, checks) {
         }
 
         rows.push(row);
+      }
+      if (view === 'grid') {
+        // Narrow containers must not overwrite the stored desktop preference:
+        // widening the container back to 1440 restores the grid.
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await page.waitForTimeout(400);
+        const restored = await page.evaluate(() => {
+          const section = document.querySelector('#matches');
+          return {
+            viewClass: document.querySelector('.match-list')?.className ?? '',
+            effectiveView: section?.getAttribute('data-effective-view') ?? null,
+            containerWidth: section ? Math.round(section.getBoundingClientRect().width) : null,
+          };
+        });
+        if (!restored.viewClass.includes('match-list--grid') || restored.effectiveView !== 'grid') {
+          fail(`[${lang}] stored grid preference was not restored when container widened to 1440 (container=${restored.containerWidth}px, class="${restored.viewClass}")`);
+        }
+        checks.push(`[${lang}] desktop grid preference restored after widening (container=${restored.containerWidth}px)`);
       }
     }
 
