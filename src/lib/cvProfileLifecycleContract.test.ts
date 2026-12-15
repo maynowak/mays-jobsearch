@@ -130,6 +130,49 @@ describe("CV_PROFILE_LIFECYCLE_CONTRACT", () => {
     expect(readCvProfileLists("hash-1", 2_000_000 + CV_LISTS_TTL_MS + 1).searchProfiles).toEqual([]);
   });
 
+  it("M4: in-memory profile caps stay representable in the recovery parse allowlist", () => {
+    const now = Date.now();
+    for (let index = 0; index < 10; index += 1) {
+      expect(saveCvSearchProfile(`hash-${index}`, `P${index}`, profile)).not.toBeNull();
+    }
+    expect(saveCvSearchProfile("hash-10", "P10", profile)).toBeNull();
+
+    resetCvProfileLists();
+    const longDescription = "d".repeat(1500);
+    saveCvSearchProfile("hash-1", "One", profile, longDescription);
+    expect(readCvProfileLists("hash-1").searchProfiles[0].description).toHaveLength(1000);
+    const manySkills = Array.from({ length: 150 }, (_, index) => `skill-${index}`);
+    const ats = saveCvAtsProfile("hash-1", "ATS", manySkills, ["Frontend"], null, {
+      schemaVersion: 1,
+      requiredSkills: manySkills,
+    });
+    expect(ats?.skills).toHaveLength(100);
+    expect(ats?.criteria?.requiredSkills).toHaveLength(100);
+
+    const snapshot = snapshotCvProfileBuckets(now);
+    expect(
+      saveSessionRecovery(
+        null,
+        {
+          documents: [],
+          selectedDocumentIds: [],
+          consentGiven: false,
+          anonymizationMode: "anonymized",
+          processingGoal: "ats",
+          selectedSkills: [],
+          suggestedProfile: null,
+          cvProfile: null,
+          selectedProfile: null,
+          selectedSavedSearchId: null,
+          activeAtsEntryId: null,
+          cvBuckets: snapshot,
+          manualProfiles: [],
+        },
+        now
+      )
+    ).toBe(true);
+  });
+
   it("single-CV deletion also prunes only that CV's recovered session recovery slice", () => {
     const now = Date.now();
     const data: SessionRecoveryDataV1 = {

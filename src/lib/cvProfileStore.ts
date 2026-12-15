@@ -5,7 +5,9 @@ import type { ATSCriteriaV1 } from "./profiles/contractTypes";
 // CV-PROFILE-LISTS-01 + CV-PROFILE-LISTS-02 (Privacy):
 // Benannte Profil-Listen pro CV (Suchprofile/ATS-Profile) — jetzt NUR im
 // Speicher der laufenden Session (kein localStorage):
-//  - Reload leert die Listen automatisch (kein Fremdnutzer-/Fehler-Fall).
+//  - Ein Reload leert den JS-Speicher; dieselbe Session kann die Listen bis
+//    zu 12 Stunden tab-lokal aus dem sessionStorage wiederherstellen
+//    (JM-MOBILE-SESSION-CONTINUITY-01, kein Fremdnutzer-/Fehler-Fall).
 //  - 12 Stunden nach der Verarbeitung eines CVs wird dessen Liste von selbst
 //    geleert (Lazy-Purge bei jedem Zugriff) — auch bei offenem Browser.
 // Schluessel weiterhin der Inhalts-Hash des anonymisierten CV-Textes.
@@ -15,6 +17,95 @@ export const CV_LISTS_TTL_MS = 12 * 60 * 60 * 1000; // 12 Stunden
 
 const LEGACY_STORE_PREFIX = "mj-cv-lists:"; // v1: localStorage (wird bereinigt)
 const MAX_ENTRIES_PER_LIST = 50;
+// In-memory caps mirror the sessionRecovery parse allowlist so an in-memory
+// session state stays representable in the tab-local recovery envelope.
+const MAX_RECOVERY_BUCKETS = 10;
+const MAX_RECOVERY_NAME_LENGTH = 200;
+const MAX_RECOVERY_DESCRIPTION_LENGTH = 1000;
+const MAX_RECOVERY_SKILLS_TEXT_LENGTH = 4000;
+const MAX_RECOVERY_CITY_LENGTH = 200;
+const MAX_RECOVERY_ROLE_ITEMS = 50;
+const MAX_RECOVERY_TERM_ITEMS = 100;
+const MAX_RECOVERY_TERM_LENGTH = 200;
+const MAX_RECOVERY_MODES = 20;
+
+function capText(value: string | undefined, maxLength: number): string {
+  return String(value ?? "").slice(0, maxLength);
+}
+
+function capTextList(
+  values: string[] | undefined,
+  maxItems: number,
+  maxLength: number
+): string[] {
+  return (values ?? []).slice(0, maxItems).map((value) => capText(value, maxLength));
+}
+
+function capRecoveryProfile(profile: Profile): Profile {
+  return {
+    skills: capText(profile.skills, MAX_RECOVERY_SKILLS_TEXT_LENGTH),
+    targetRoles: capTextList(
+      profile.targetRoles,
+      MAX_RECOVERY_ROLE_ITEMS,
+      MAX_RECOVERY_TERM_LENGTH
+    ),
+    city: capText(profile.city, MAX_RECOVERY_CITY_LENGTH),
+    radiusKm:
+      typeof profile.radiusKm === "number" &&
+      Number.isFinite(profile.radiusKm) &&
+      profile.radiusKm >= 0 &&
+      profile.radiusKm <= 100000
+        ? profile.radiusKm
+        : null,
+    workModes: [...(profile.workModes ?? [])].slice(0, MAX_RECOVERY_MODES),
+    employmentTypes: [...(profile.employmentTypes ?? [])].slice(0, MAX_RECOVERY_MODES),
+  };
+}
+
+function capRecoveryCriteria(criteria: ATSCriteriaV1 | undefined): ATSCriteriaV1 | undefined {
+  if (!criteria) return undefined;
+  return {
+    schemaVersion: 1,
+    ...(criteria.requiredSkills === undefined
+      ? {}
+      : {
+          requiredSkills: capTextList(
+            criteria.requiredSkills,
+            MAX_RECOVERY_TERM_ITEMS,
+            MAX_RECOVERY_TERM_LENGTH
+          ),
+        }),
+    ...(criteria.preferredSkills === undefined
+      ? {}
+      : {
+          preferredSkills: capTextList(
+            criteria.preferredSkills,
+            MAX_RECOVERY_TERM_ITEMS,
+            MAX_RECOVERY_TERM_LENGTH
+          ),
+        }),
+    ...(criteria.excludedTerms === undefined
+      ? {}
+      : {
+          excludedTerms: capTextList(
+            criteria.excludedTerms,
+            MAX_RECOVERY_TERM_ITEMS,
+            MAX_RECOVERY_TERM_LENGTH
+          ),
+        }),
+  };
+}
+
+function pruneExpiredBuckets(now: number): void {
+  for (const [hash, bucket] of [...buckets.entries()]) {
+    if (now > bucket.expiresAt) buckets.delete(hash);
+  }
+}
+
+function canCreateBucket(hash: string, now: number): boolean {
+  pruneExpiredBuckets(now);
+  return buckets.has(hash) || buckets.size < MAX_RECOVERY_BUCKETS;
+}
 
 // JM-PROFILE-CAPACITY-02-LIMIT: product limit for CV search profiles.
 // ATS entries keep their separate per-parent limit (5) and list cap (50).
@@ -168,6 +259,8 @@ export function restoreCvProfileBucket(
 ): boolean {
   if (!hash || !Number.isFinite(expiresAt) || expiresAt <= now) return false;
   if (getBucket(hash, now)) return false;
+  pruneExpiredBuckets(now);
+  if (buckets.size >= MAX_RECOVERY_BUCKETS) return false;
   buckets.set(hash, {
     expiresAt,
     searchProfiles: (lists.searchProfiles ?? [])
@@ -231,8 +324,17 @@ export function saveCvSearchProfile(
 ): CvSearchProfileEntry | null {
   if (!hash) return null;
   const now = Date.now();
+  if (!canCreateBucket(hash, now)) return null;
   const bucket = getOrCreateBucket(hash, now);
-  const finalName = name.trim() || profile.targetRoles?.[0] || "Suchprofil";
+  const finalName = capText(
+    name.trim() || profile.targetRoles?.[0] || "Suchprofil",
+    MAX_RECOVERY_NAME_LENGTH
+  );
+  const cappedProfile = capRecoveryProfile(profile);
+  const cappedDescription =
+    description === undefined
+      ? undefined
+      : capText(description, MAX_RECOVERY_DESCRIPTION_LENGTH);
   // CV-UPLOAD-UX-08: gleicher Name -> vorhandener Eintrag wird ueberschrieben
   // (ID bleibt stabil; der Eintrag wandert nach vorn).
   const existing = bucket.searchProfiles.find((e) => e.name === finalName);
@@ -240,8 +342,19 @@ export function saveCvSearchProfile(
   // entries remain editable and are never auto-trimmed.
   if (!canCreateCvSearchProfile(bucket.searchProfiles.length, Boolean(existing))) return null;
   const entry: CvSearchProfileEntry = existing
-    ? { ...existing, savedAt: now, profile, ...(description === undefined ? {} : { description }) }
-    : { id: generateEntryId(), name: finalName, savedAt: now, profile, ...(description === undefined ? {} : { description }) };
+    ? {
+        ...existing,
+        savedAt: now,
+        profile: cappedProfile,
+        ...(cappedDescription === undefined ? {} : { description: cappedDescription }),
+      }
+    : {
+        id: generateEntryId(),
+        name: finalName,
+        savedAt: now,
+        profile: cappedProfile,
+        ...(cappedDescription === undefined ? {} : { description: cappedDescription }),
+      };
   bucket.searchProfiles = [
     entry,
     ...bucket.searchProfiles.filter((e) => e.id !== entry.id),
@@ -261,8 +374,23 @@ export function saveCvAtsProfile(
 ): CvAtsProfileEntry | null {
   if (!hash) return null;
   const now = Date.now();
+  if (!canCreateBucket(hash, now)) return null;
   const bucket = getOrCreateBucket(hash, now);
-  const finalName = name.trim() || targetRoles[0] || skills[0] || "ATS-Profil";
+  const finalName = capText(
+    name.trim() || targetRoles[0] || skills[0] || "ATS-Profil",
+    MAX_RECOVERY_NAME_LENGTH
+  );
+  const cappedSkills = capTextList(
+    skills,
+    MAX_RECOVERY_TERM_ITEMS,
+    MAX_RECOVERY_TERM_LENGTH
+  );
+  const cappedRoles = capTextList(
+    targetRoles,
+    MAX_RECOVERY_ROLE_ITEMS,
+    MAX_RECOVERY_TERM_LENGTH
+  );
+  const cappedCriteria = capRecoveryCriteria(criteria);
 
   // Rule: Prevent accidental re-assignment of an already assigned profile
   const existing = bucket.atsProfiles.find((e) => e.name === finalName);
@@ -287,8 +415,23 @@ export function saveCvAtsProfile(
   }
 
   const entry: CvAtsProfileEntry = existing
-    ? { ...existing, savedAt: now, skills, targetRoles, searchProfileId, ...(criteria ? { criteria } : {}) }
-    : { id: generateEntryId(), name: finalName, savedAt: now, targetRoles, skills, searchProfileId, ...(criteria ? { criteria } : {}) };
+    ? {
+        ...existing,
+        savedAt: now,
+        skills: cappedSkills,
+        targetRoles: cappedRoles,
+        searchProfileId,
+        ...(cappedCriteria ? { criteria: cappedCriteria } : {}),
+      }
+    : {
+        id: generateEntryId(),
+        name: finalName,
+        savedAt: now,
+        targetRoles: cappedRoles,
+        skills: cappedSkills,
+        searchProfileId,
+        ...(cappedCriteria ? { criteria: cappedCriteria } : {}),
+      };
   bucket.atsProfiles = [
     entry,
     ...bucket.atsProfiles.filter((e) => e.id !== entry.id),
@@ -310,7 +453,15 @@ export function updateCvSearchProfile(
   const bucket = getBucket(hash, Date.now());
   const existing = bucket?.searchProfiles.find((entry) => entry.id === id);
   if (!bucket || !existing) return null;
-  const updated = { ...existing, name: name.trim() || existing.name, savedAt: Date.now(), profile, ...(description === undefined ? {} : { description }) };
+  const updated = {
+    ...existing,
+    name: capText(name.trim() || existing.name, MAX_RECOVERY_NAME_LENGTH),
+    savedAt: Date.now(),
+    profile: capRecoveryProfile(profile),
+    ...(description === undefined
+      ? {}
+      : { description: capText(description, MAX_RECOVERY_DESCRIPTION_LENGTH) }),
+  };
   bucket.searchProfiles = [updated, ...bucket.searchProfiles.filter((entry) => entry.id !== id)];
   buckets.set(hash, bucket);
   notifyChange();
@@ -348,13 +499,14 @@ export function updateCvAtsProfile(
     const assignedCount = bucket.atsProfiles.filter((entry) => entry.searchProfileId === searchProfileId).length;
     if (assignedCount >= 5) return null;
   }
+  const cappedCriteria = capRecoveryCriteria(criteria);
   const updated = {
     ...existing,
-    name: name.trim() || existing.name,
-    skills: [...skills],
-    targetRoles: [...targetRoles],
+    name: capText(name.trim() || existing.name, MAX_RECOVERY_NAME_LENGTH),
+    skills: capTextList(skills, MAX_RECOVERY_TERM_ITEMS, MAX_RECOVERY_TERM_LENGTH),
+    targetRoles: capTextList(targetRoles, MAX_RECOVERY_ROLE_ITEMS, MAX_RECOVERY_TERM_LENGTH),
     searchProfileId,
-    ...(criteria ? { criteria } : {}),
+    ...(cappedCriteria ? { criteria: cappedCriteria } : {}),
     savedAt: Date.now(),
   };
   bucket.atsProfiles = [updated, ...bucket.atsProfiles.filter((entry) => entry.id !== id)];
@@ -465,7 +617,7 @@ export function updateCvAtsProfileSkills(
   // Create new entry to preserve reference semantics (avoid React re-render issues)
   const newEntry: CvAtsProfileEntry = {
     ...existingEntry,
-    skills: [...newSkills],
+    skills: capTextList(newSkills, MAX_RECOVERY_TERM_ITEMS, MAX_RECOVERY_TERM_LENGTH),
     savedAt: now,
   };
   bucket.atsProfiles[entryIndex] = newEntry;

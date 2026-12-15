@@ -495,8 +495,9 @@ const isSearch = window.location.pathname === "/search";
   };
 
   // MAYS-SEARCH-PROFILE-MANUAL-01: unabhaengige manuelle Suchprofile.
-  // In-Memory-Repository nur fuer die laufende Sitzung (kein localStorage,
-  // kein Backend, kein CV-Bezug). Ein Reload beendet die Sammlung.
+  // In-Memory-Repository fuer die laufende Sitzung (kein localStorage, kein
+  // Backend, kein CV-Bezug). Die Sitzung kann eine temporaere tab-lokale
+  // Wiederherstellungskopie (max. 12h) im sessionStorage halten.
   const manualProfileStoreRef = useRef<ManualSearchProfileRepository | null>(null);
   if (!manualProfileStoreRef.current) {
     manualProfileStoreRef.current = createManualSearchProfileRepository();
@@ -692,30 +693,58 @@ const isSearch = window.location.pathname === "/search";
   }, [authProfileKey]);
 
   // JM-MOBILE-SESSION-CONTINUITY-01: restore approved derived session data
-  // from this tab's sessionStorage once the identity is resolved. Never reads
-  // cross-tab payloads; corrupt/expired/foreign records are discarded by the
-  // recovery module.
+  // from this tab's sessionStorage once identity AND any required server
+  // consent state are resolved. Restore must never bypass consent
+  // revalidation: while a consent fetch is pending nothing is applied; a
+  // withdrawn or unknown/failed consent prunes the matching slice fail-safe.
+  // Never reads cross-tab payloads; corrupt/expired/foreign records are
+  // discarded by the recovery module.
   useEffect(() => {
     if (recoveryBootstrapDoneRef.current) return;
     if (authIsLoading) return;
-    recoveryBootstrapDoneRef.current = true;
     if (authProfileKey === UNVERIFIED_AUTH_KEY) {
+      recoveryBootstrapDoneRef.current = true;
       clearSessionRecovery();
       recoveryStateOwnerRef.current = authProfileKey;
       return;
     }
-    const record = readSessionRecovery(authProfileKey, Date.now());
+    const cvConsentRequired = cvStorageEnabled;
+    const searchConsentRequired = searchProfileStorageEnabled;
+    if (cvConsentRequired && persistentCvStorage.consentSettled !== true) return;
+    if (searchConsentRequired && persistentSearchProfiles.consentSettled !== true) return;
+    recoveryBootstrapDoneRef.current = true;
     clearOtherSessionRecoveries(authProfileKey);
+    // Consent revalidation fail-safe: withdrawn or unresolved/failed consent
+    // removes the matching recovery slice before anything can be restored.
+    if (cvConsentRequired) {
+      const status = persistentCvStorage.consent?.consent?.status ?? null;
+      if (status === "WITHDRAWN" || status === null) {
+        clearSessionRecoveryForPurpose("cv-storage");
+      }
+    }
+    if (searchConsentRequired) {
+      const status = persistentSearchProfiles.consent?.consent?.status ?? null;
+      if (status === "WITHDRAWN" || status === null) {
+        clearSessionRecoveryForPurpose("search-profile-storage");
+      }
+    }
     recoveryStateOwnerRef.current = authProfileKey;
+    const record = readSessionRecovery(authProfileKey, Date.now());
     if (!record) return;
     const now = Date.now();
+    const searchIds = new Set<string>();
+    const atsIds = new Set<string>();
     for (const [hash, bucket] of Object.entries(record.data.cvBuckets)) {
+      const expiresAt = Math.min(bucket.expiresAt, record.expiresAt);
+      if (expiresAt <= now) continue;
       restoreCvProfileBucket(
         hash,
         { searchProfiles: bucket.searchProfiles, atsProfiles: bucket.atsProfiles },
-        Math.min(bucket.expiresAt, record.expiresAt),
+        expiresAt,
         now
       );
+      for (const entry of bucket.searchProfiles) searchIds.add(entry.id);
+      for (const entry of bucket.atsProfiles) atsIds.add(entry.id);
     }
     const store = manualProfileStoreRef.current;
     if (store) {
@@ -731,14 +760,32 @@ const isSearch = window.location.pathname === "/search";
         : { ...INITIAL_MANUAL_PROFILE }
     );
     setCvState(createInitialCvState(record.data));
-    setSelectedSavedSearchId(record.data.selectedSavedSearchId);
-    setActiveAtsEntryId(record.data.activeAtsEntryId);
+    // Only restore selection IDs that exist in the restored, unexpired lists.
+    setSelectedSavedSearchId(
+      record.data.selectedSavedSearchId && searchIds.has(record.data.selectedSavedSearchId)
+        ? record.data.selectedSavedSearchId
+        : null
+    );
+    setActiveAtsEntryId(
+      record.data.activeAtsEntryId && atsIds.has(record.data.activeAtsEntryId)
+        ? record.data.activeAtsEntryId
+        : null
+    );
     setCvProfileStoreVersion((version) => version + 1);
     // Skip the persistence effect for this commit: it still sees the empty
     // pre-restore state. The next render writes back the restored state while
     // preserving the original absolute createdAt/expiresAt.
     recoverySkipPersistRef.current = true;
-  }, [authIsLoading, authProfileKey]);
+  }, [
+    authIsLoading,
+    authProfileKey,
+    cvStorageEnabled,
+    searchProfileStorageEnabled,
+    persistentCvStorage.consentSettled,
+    persistentCvStorage.consent?.consent?.status,
+    persistentSearchProfiles.consentSettled,
+    persistentSearchProfiles.consent?.consent?.status,
+  ]);
 
   useEffect(
     () => subscribeCvProfileStore(() => setCvProfileStoreVersion((version) => version + 1)),
@@ -5357,6 +5404,9 @@ const isSearch = window.location.pathname === "/search";
       ) : isPrivacy ? (
         <main className="container legal-main">
           <Privacy />
+          <section className="card legal-main__recovery-note" role="note" aria-label={t("privacyStorage.sessionTitle")}>
+            <p className="field-hint">{t("privacyStorage.recoveryNotice")}</p>
+          </section>
         </main>
       ) : route === "impressum" ? (
         <main className="container legal-main">

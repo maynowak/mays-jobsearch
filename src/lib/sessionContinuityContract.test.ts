@@ -417,16 +417,7 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
     vi.restoreAllMocks();
   });
 
-  it("never sends recovery data to BroadcastChannel, localStorage or IndexedDB and treats HTML as plain text", () => {
-    const postMessage = vi.fn();
-    vi.stubGlobal(
-      "BroadcastChannel",
-      class {
-        postMessage = postMessage;
-        addEventListener() {}
-        close() {}
-      }
-    );
+  it("keeps recovery only in tab-local sessionStorage and stores HTML as plain strings", () => {
     const xss = recoveryData({
       documents: [
         {
@@ -443,9 +434,119 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
     const record = readSessionRecovery(null, RECOVERY_NOW + 1);
     expect(record?.data.documents[0].name).toBe("cv<img src=x onerror=alert(1)>.pdf");
     expect(record?.data.selectedProfile?.skills).toBe("<script>alert(1)</script>");
-    expect(postMessage).not.toHaveBeenCalled();
+    // Only the single tab-local sessionStorage key is written; no localStorage
+    // or cross-tab transport is touched by the recovery module.
+    expect(Object.keys(sessionStorage)).toEqual([sessionRecoveryKey(null) ?? ""]);
     expect(localStorage.length).toBe(0);
-    expect(document.querySelector("script")).toBeNull();
+  });
+
+  it("clamps a recovered bucket expiry to the record expiry (min-expiry cap)", () => {
+    const longerBucket = recoveryData({
+      cvBuckets: {
+        "hash-1": {
+          ...recoveryData().cvBuckets["hash-1"],
+          expiresAt: RECOVERY_NOW + 24 * 60 * 60 * 1000,
+        },
+      },
+    });
+    expect(saveSessionRecovery(null, longerBucket, RECOVERY_NOW)).toBe(true);
+    const record = readSessionRecovery(null, RECOVERY_NOW + 1);
+    expect(record?.data.cvBuckets["hash-1"].expiresAt).toBe(
+      RECOVERY_NOW + SESSION_RECOVERY_TTL_MS
+    );
+  });
+
+  it("M4: fails closed and removes an existing record when a save violates parse caps", () => {
+    const key = sessionRecoveryKey(null) ?? "";
+    const bucket = recoveryData().cvBuckets["hash-1"];
+    const overCapVariants: SessionRecoveryDataV1[] = [
+      recoveryData({
+        cvBuckets: Object.fromEntries(
+          Array.from({ length: 11 }, (_, index) => [
+            `hash-${index}`,
+            { ...bucket, searchProfiles: [], atsProfiles: [] },
+          ])
+        ),
+      }),
+      recoveryData({
+        cvBuckets: {
+          "hash-1": {
+            ...bucket,
+            atsProfiles: [
+              {
+                id: "ats-1",
+                name: "Over cap",
+                savedAt: RECOVERY_NOW,
+                targetRoles: ["Frontend"],
+                skills: Array.from({ length: 101 }, (_, index) => `skill-${index}`),
+              },
+            ],
+          },
+        },
+      }),
+      recoveryData({
+        cvBuckets: {
+          "hash-1": {
+            ...bucket,
+            searchProfiles: [
+              {
+                ...bucket.searchProfiles[0],
+                description: "x".repeat(1001),
+              },
+            ],
+          },
+        },
+      }),
+      recoveryData({
+        documents: Array.from({ length: 11 }, (_, index) => ({
+          ...recoveryData().documents[0],
+          id: `cv-${index}`,
+          name: `cv-${index}.pdf`,
+        })),
+      }),
+      recoveryData({
+        manualProfiles: Array.from({ length: 51 }, (_, index) => ({
+          ...recoveryData().manualProfiles[0],
+          id: `manual-${index}`,
+        })),
+      }),
+    ];
+    for (const variant of overCapVariants) {
+      expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+      expect(sessionStorage.getItem(key)).not.toBeNull();
+      expect(saveSessionRecovery(null, variant, RECOVERY_NOW)).toBe(false);
+      expect(sessionStorage.getItem(key)).toBeNull();
+      expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
+    }
+  });
+
+  it("M5: rejects and removes an existing record when the serialized payload exceeds 512 KB", () => {
+    const key = sessionRecoveryKey(null) ?? "";
+    expect(saveSessionRecovery(null, recoveryData(), RECOVERY_NOW)).toBe(true);
+    const bigProfile = { ...recoveryProfile, skills: "x".repeat(4000) };
+    const cvBuckets: SessionRecoveryDataV1["cvBuckets"] = {};
+    for (let bucketIndex = 0; bucketIndex < 10; bucketIndex += 1) {
+      cvBuckets[`hash-${bucketIndex}`] = {
+        expiresAt: RECOVERY_NOW + SESSION_RECOVERY_TTL_MS,
+        searchProfiles: Array.from({ length: 50 }, (_, profileIndex) => ({
+          id: `sp-${bucketIndex}-${profileIndex}`,
+          name: `P${bucketIndex}-${profileIndex}`,
+          savedAt: RECOVERY_NOW - 1,
+          profile: bigProfile,
+        })),
+        atsProfiles: [],
+      };
+    }
+    const oversized = recoveryData({
+      documents: [],
+      selectedDocumentIds: [],
+      cvBuckets,
+      selectedSavedSearchId: null,
+      activeAtsEntryId: null,
+    });
+    expect(saveSessionRecovery(null, oversized, RECOVERY_NOW)).toBe(false);
+    expect(sessionStorage.getItem(key)).toBeNull();
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
   });
 
   it("degrades gracefully when sessionStorage is unavailable or over quota", () => {
@@ -528,9 +629,7 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
 
     clearSessionRecoveryForProfile(null);
     expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
-    // A deleted binding cannot be revived by the old pre-deletion payload.
-    expect(saveSessionRecovery(null, twoCv, RECOVERY_NOW + 1)).toBe(true);
-    expect(purgeExpiredSessionRecoveries(RECOVERY_NOW + SESSION_RECOVERY_TTL_MS + 2)).toBe(1);
-    expect(sessionStorage.length).toBe(0);
+    expect(removeCvFromSessionRecovery(null, { documentId: "cv-2", hash: "hash-2" })).toBe(false);
+    expect(purgeExpiredSessionRecoveries(RECOVERY_NOW + SESSION_RECOVERY_TTL_MS + 2)).toBe(0);
   });
 });

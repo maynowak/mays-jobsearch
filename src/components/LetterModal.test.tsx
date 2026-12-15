@@ -1164,6 +1164,44 @@ describe("JM-COVER-LETTER-UX-01: local model choice and guided revision", () => 
     ).toBeInTheDocument();
   });
 
+  it("blocks recovered metadata-only CVs in the cover-letter picker and asks for re-upload", () => {
+    const recoveredCv = makeCv({
+      recovered: true,
+      processedAt: Date.now(),
+      hash: "a".repeat(64),
+    });
+    renderModal({ cvDocuments: [recoveredCv], onAddCv: vi.fn() });
+
+    expect(screen.getByLabelText(/my-cv\.pdf/)).toBeDisabled();
+    expect(screen.getAllByText(/PDF selbst wird nie gespeichert/).length).toBeGreaterThan(0);
+    expect(withModelFallback).not.toHaveBeenCalled();
+  });
+
+  it("shows cv.recoveredNeedUpload instead of a generic error for a restored recovered-CV context", async () => {
+    const recoveredCv = makeCv({
+      recovered: true,
+      processedAt: Date.now(),
+      hash: "a".repeat(64),
+    });
+    renderModal({
+      cvDocuments: [recoveredCv],
+      initialContext: {
+        jobSlug: job.slug,
+        descriptionInput: "",
+        review: null,
+        cvChoice: "existing",
+        selectedCvId: recoveredCv.id,
+      },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Anschreiben generieren" }));
+    const alerts = await screen.findAllByRole("alert");
+    expect(alerts.some((element) => /PDF selbst wird nie gespeichert/.test(element.textContent ?? ""))).toBe(true);
+    expect(extractPdfText).not.toHaveBeenCalled();
+    expect(withModelFallback).not.toHaveBeenCalled();
+    expect(generateCoverLetter).not.toHaveBeenCalled();
+  });
+
   it("uses a complete manual description and locks Phase B adoption clearly", async () => {
     const manualJob: Job = {
       ...job,

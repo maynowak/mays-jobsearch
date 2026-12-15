@@ -76,6 +76,8 @@ export interface PersistentSearchProfiles {
   active: boolean;
   persistentView: boolean;
   loading: boolean;
+  /** True once the latest enabled consent fetch attempt has settled. */
+  consentSettled?: boolean;
   error: string | null;
   consent: SearchProfileConsentState | null;
   manualProfiles: ManualSearchProfile[];
@@ -133,6 +135,7 @@ export function usePersistentSearchProfiles(
   const [consent, setConsent] = useState<SearchProfileConsentState | null>(null);
   const [manualProfiles, setManualProfiles] = useState<ManualSearchProfile[]>([]);
   const [loading, setLoading] = useState(false);
+  const [consentSettled, setConsentSettled] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const tokenRef = useRef(token);
   tokenRef.current = token;
@@ -145,6 +148,7 @@ export function usePersistentSearchProfiles(
     if (!baseAvailable) {
       setConsent(null);
       setManualProfiles([]);
+      setConsentSettled(true);
       return;
     }
     const current = tokenRef.current;
@@ -170,6 +174,7 @@ export function usePersistentSearchProfiles(
       setManualProfiles([]);
     } finally {
       setLoading(false);
+      setConsentSettled(true);
     }
   }, [baseAvailable]);
 
@@ -177,6 +182,7 @@ export function usePersistentSearchProfiles(
 
   useEffect(() => {
     setDenied(false);
+    setConsentSettled(false);
     void refresh();
   }, [refresh, token]);
 
@@ -329,6 +335,7 @@ export function usePersistentSearchProfiles(
     active,
     persistentView,
     loading,
+    consentSettled,
     error,
     consent,
     manualProfiles,
