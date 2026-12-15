@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState } from "react";
 import { useLang } from "../i18n";
+import HelpDialogFrame from "./HelpDialogFrame";
 
 interface Props {
   onClose: () => void;
@@ -17,44 +17,10 @@ function clampZoom(value: number): number {
 
 export default function MocefHelpDialog({ onClose }: Props) {
   const { t } = useLang();
-  const closeRef = useRef<HTMLButtonElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
-  const dialogRef = useRef<HTMLElement>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragRef = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
-
-  useEffect(() => {
-    const previousFocus = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onCloseRef.current();
-        return;
-      }
-      if (event.key !== "Tab" || !dialogRef.current) return;
-      const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      )].filter((element) => !element.hasAttribute("disabled"));
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      previousFocus?.focus();
-    };
-  }, []);
 
   const fullscreen = () => {
     const image = imageRef.current;
@@ -121,21 +87,20 @@ export default function MocefHelpDialog({ onClose }: Props) {
     dragRef.current = null;
   };
 
-  const dialog = (
-    <div className="mocef-help-backdrop" role="presentation" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <section ref={dialogRef} className="mocef-help-dialog" role="dialog" aria-modal="true" aria-labelledby="mocef-help-title" aria-describedby="mocef-help-intro">
-        <header className="mocef-help-dialog__head">
-          <div>
-            <h2 id="mocef-help-title">{t("mocef.help.title")}</h2>
-            <p id="mocef-help-intro">{t("mocef.help.intro")}</p>
-          </div>
-          <button ref={closeRef} type="button" className="mocef-help-dialog__close" onClick={onClose} aria-label={t("mocef.help.close")}>
-            ×
-          </button>
-        </header>
-        <div className="mocef-help-dialog__body">
+  return (
+    <HelpDialogFrame
+      title={t("mocef.help.title")}
+      intro={t("mocef.help.intro")}
+      titleId="mocef-help-title"
+      introId="mocef-help-intro"
+      closeLabel={t("mocef.help.close")}
+      onClose={onClose}
+      backdropClassName="mocef-help-backdrop"
+      dialogClassName="mocef-help-dialog"
+      headClassName="mocef-help-dialog__head"
+      closeButtonClassName="mocef-help-dialog__close"
+    >
+      <div className="mocef-help-dialog__body">
           <figure className="mocef-help-dialog__figure">
             <div className="mocef-help-dialog__zoom-toolbar" role="group" aria-label={t("mocef.help.zoomControls")}>
               <button type="button" className="btn-ghost" onClick={zoomIn} aria-label={t("mocef.help.zoomIn")}>+</button>
@@ -198,9 +163,7 @@ export default function MocefHelpDialog({ onClose }: Props) {
             </ol>
             <p>{t("mocef.help.privacy")}</p>
           </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </HelpDialogFrame>
   );
-  return typeof document === "undefined" ? dialog : createPortal(dialog, document.body);
 }

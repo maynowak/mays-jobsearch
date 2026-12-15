@@ -8,6 +8,7 @@ import type { NavRoute } from "../navLinks";
 import { useAuth } from "react-oidc-context";
 import { signOut } from "../lib/authFlow";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
+import UserHelpDialog from "./UserHelpDialog";
 
 function useMobileNav() {
   const query = "(max-width: 900px)";
@@ -74,8 +75,10 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
+  const helpButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const brandRef = useRef<HTMLAnchorElement>(null);
   const previousAuthRef = useRef(auth?.isAuthenticated);
@@ -107,6 +110,22 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
       return false;
     });
   }, []);
+
+  // CONTEXTUAL-USER-HELP-01: general user help opens from the main navigation
+  // without changing route or search state. On mobile the navigation menu is
+  // closed first so only one modal dialog (and one focus trap) is active.
+  const openHelp = () => {
+    if (isMobile) setIsOpen(false);
+    setHelpOpen(true);
+  };
+
+  const closeHelp = useCallback(() => {
+    setHelpOpen(false);
+    window.requestAnimationFrame(() => {
+      if (isMobile) burgerRef.current?.focus();
+      else helpButtonRef.current?.focus();
+    });
+  }, [isMobile]);
 
   useEffect(() => {
     if (!isMobile) {
@@ -336,6 +355,15 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
                     {t("profile.title")}
                   </a>
                 )}
+                <button
+                  ref={helpButtonRef}
+                  type="button"
+                  className="nav-help"
+                  aria-haspopup="dialog"
+                  onClick={openHelp}
+                >
+                  {t("nav.help")}
+                </button>
               </div>
               {auth?.isLoading ? (
                 <span className="nav-login" aria-busy="true">
@@ -378,6 +406,15 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
                   {t("profile.title")}
                 </a>
               )}
+              <button
+                ref={helpButtonRef}
+                type="button"
+                className="nav-help"
+                aria-haspopup="dialog"
+                onClick={openHelp}
+              >
+                {t("nav.help")}
+              </button>
               {auth?.isLoading ? (
                 <span className="nav-login" aria-busy="true">
                   {t("nav.signingIn")}
@@ -442,6 +479,14 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
                         {t(link.labelKey)}
                       </a>
                     ))}
+                    <button
+                      type="button"
+                      className="mobile-link mobile-link--help"
+                      aria-haspopup="dialog"
+                      onClick={openHelp}
+                    >
+                      {t("nav.help")}
+                    </button>
                     <div className="mobile-lang">
                       <LangToggle />
                     </div>
@@ -482,6 +527,13 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
         <span>{t("nav.backToTop")}</span>
       </button>,
       document.body
+    )}
+    {helpOpen && (
+      <UserHelpDialog
+        variant="general"
+        onClose={closeHelp}
+        returnFocusRef={isMobile ? burgerRef : helpButtonRef}
+      />
     )}
     </>
   );

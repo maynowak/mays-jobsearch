@@ -6,6 +6,7 @@ import RemainingCard from "./RemainingCard";
 import MatchRadar from "./MatchRadar";
 import ResultsPagination, { type ResultsPageSize } from "./ResultsPagination";
 import BackToTopButton from "./BackToTopButton";
+import UserHelpDialog from "./UserHelpDialog";
 import { useLang } from "../i18n";
 import { compareAlphaTitles, parseAlphaRange, alphaSortKey } from "../lib/alphabeticalSort";
 import type { WatchlistJobSnapshot } from "../lib/jobWatchlist";
@@ -135,6 +136,8 @@ export default function Results({
   const [pageSize, setPageSize] = useState<ResultsPageSize>(20);
   const [scoreFilter, setScoreFilter] = useState<"all" | "scored" | "unscored">("all");
   const [detail, setDetail] = useState<{ job: Job; match?: Match; rank?: number | null } | null>(null);
+  const [workflowHelpOpen, setWorkflowHelpOpen] = useState(false);
+  const workflowHelpButtonRef = useRef<HTMLButtonElement>(null);
   const keywordInputRef = useRef<HTMLInputElement>(null);
   const scrollFrameRef = useRef<number | null>(null);
   const focusFrameRef = useRef<number | null>(null);
@@ -301,6 +304,13 @@ export default function Results({
     : null;
 
   const resetPage = () => setPage(1);
+
+  // CONTEXTUAL-USER-HELP-01: closes only the help dialog; filters, pagination,
+  // view and the loaded result set stay untouched.
+  const closeWorkflowHelp = () => {
+    setWorkflowHelpOpen(false);
+    window.requestAnimationFrame(() => workflowHelpButtonRef.current?.focus());
+  };
 
   const handlePageChange = (next: number) => {
     setPage(Math.min(Math.max(1, next), pageCount));
@@ -495,6 +505,19 @@ export default function Results({
         )}
       </div>
 
+      <div className="results-help-entry">
+        <button
+          ref={workflowHelpButtonRef}
+          type="button"
+          className="results-help-entry__button"
+          aria-haspopup="dialog"
+          onClick={() => setWorkflowHelpOpen(true)}
+        >
+          <span className="results-help-entry__icon" aria-hidden="true">?</span>
+          <span>{t("results.workflowHelp.label")}</span>
+        </button>
+      </div>
+
       <MatchRadar
           radarKey={[
             pageEntries.map((entry) => entry.key).join("|"),
@@ -621,6 +644,14 @@ export default function Results({
             setDetail(null);
             onAtsEvaluate?.(job, origin);
           }}
+        />
+      )}
+
+      {workflowHelpOpen && (
+        <UserHelpDialog
+          variant="workflow"
+          onClose={closeWorkflowHelp}
+          returnFocusRef={workflowHelpButtonRef}
         />
       )}
 
