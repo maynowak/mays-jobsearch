@@ -49,6 +49,16 @@ export interface CareerContextApplyResult {
   conflicts: CareerContextMergeConflict[];
 }
 
+interface ParsedCareerContextDrops {
+  extensions: boolean;
+  locators: boolean;
+  strengthReset: boolean;
+}
+
+// Parser-scoped dropped-field facts, so preview warnings also fire on the real
+// Markdown/JSON import path after the parser has already stripped these fields.
+const parsedCareerContextDrops = new WeakMap<CareerContextV1, ParsedCareerContextDrops>();
+
 function byteLength(value: string): number {
   return new TextEncoder().encode(value).length;
 }
@@ -381,10 +391,12 @@ export function parseCareerContextJson(input: string): CareerContextV1 {
   }
   // Imported extensions are untrusted and unused by this exchange; do not merge
   // opaque consumer payloads into the target context.
+  const droppedExtensions = isRecord(candidate.extensions) && Object.keys(candidate.extensions).length > 0;
   delete candidate.extensions;
   const issues = shapeIssues(candidate);
   if (issues.length > 0) throw new CareerContextExchangeError("Karriere-Kontext abgelehnt.", issues);
   assertValid(candidate);
+  const droppedLocators = candidate.sources.some((source) => isRecord(source) && source.locator !== undefined);
   candidate.sources = candidate.sources.map((source) => {
     const next = { ...source };
     delete next.locator;
@@ -395,7 +407,15 @@ export function parseCareerContextJson(input: string): CareerContextV1 {
     throw new CareerContextExchangeError("Karriere-Kontext enthält unsichere Referenz-URLs.", sanitizedReferences.errors);
   }
   candidate.researchReferences = sanitizedReferences.references;
+  const droppedStrength = candidate.researchFindings.some(
+    (finding) => isRecord(finding) && finding.strength !== undefined && finding.strength !== "unknown",
+  );
   candidate.researchFindings = candidate.researchFindings.map((finding) => ({ ...finding, strength: "unknown" }));
+  parsedCareerContextDrops.set(candidate, {
+    extensions: droppedExtensions,
+    locators: droppedLocators,
+    strengthReset: droppedStrength,
+  });
   return candidate;
 }
 
@@ -544,14 +564,24 @@ export function previewCareerContextImport(
     normalized.researchFindings.some((finding) => finding.synthetic) ||
     normalized.recommendations.some((recommendation) => recommendation.synthetic);
   const warnings: string[] = [];
+  const parsedDrops = parsedCareerContextDrops.get(incoming);
   if (merged.conflicts.length > 0) warnings.push("Konflikte erfordern eine explizite Prüfung.");
-  if (isRecord(incoming.extensions) && Object.keys(incoming.extensions).length > 0) {
+  if (
+    parsedDrops?.extensions === true ||
+    (isRecord(incoming.extensions) && Object.keys(incoming.extensions).length > 0)
+  ) {
     warnings.push("Extensions are not imported.");
   }
-  if (incoming.sources.some((source) => isRecord(source) && source.locator !== undefined)) {
+  if (
+    parsedDrops?.locators === true ||
+    incoming.sources.some((source) => isRecord(source) && source.locator !== undefined)
+  ) {
     warnings.push("Source locators are removed on import.");
   }
-  if (incoming.researchFindings.some((finding) => isRecord(finding) && finding.strength !== undefined && finding.strength !== "unknown")) {
+  if (
+    parsedDrops?.strengthReset === true ||
+    incoming.researchFindings.some((finding) => isRecord(finding) && finding.strength !== undefined && finding.strength !== "unknown")
+  ) {
     warnings.push("Research finding strength is reset to unknown.");
   }
   if (
