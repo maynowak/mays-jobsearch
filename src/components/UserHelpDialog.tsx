@@ -9,7 +9,8 @@ import type { RefObject } from "react";
  *  - "workflow": "Von der Stelle zur Bewerbung" (entry above the search results)
  *
  * The content mirrors only features that exist in this integration HEAD.
- * Draft notes from the templates are intentionally kept and marked as drafts.
+ * Draft notes from the source templates are historical and are not shown in
+ * the published help.
  */
 
 export type UserHelpVariant = "general" | "workflow";
@@ -61,10 +62,6 @@ function GeneralHelpContent() {
         <p className="user-help-brand">{t("help.general.brand")}</p>
         <p className="user-help-lede">{t("help.general.intro")}</p>
       </header>
-
-      <aside className="user-help-note" role="note" aria-label={t("help.draft.aria")}>
-        <strong>{t("help.general.draftStrong")}</strong> {t("help.general.draftNote")}
-      </aside>
 
       <h3 className="user-help-section-title">{t("help.general.stepsTitle")}</h3>
       <ol className="user-help-steps">
@@ -127,10 +124,6 @@ function WorkflowHelpContent() {
         <p className="user-help-brand">{t("help.workflow.brand")}</p>
         <p className="user-help-lede">{t("help.workflow.intro")}</p>
       </header>
-
-      <aside className="user-help-note user-help-note--draft" role="note" aria-label={t("help.draft.aria")}>
-        <strong>{t("help.workflow.draftStrong")}</strong> {t("help.workflow.draftNote")}
-      </aside>
 
       <section className="user-help-panel" aria-labelledby="flow">
         <h3 id="flow" className="user-help-section-title user-help-section-title--in-panel">

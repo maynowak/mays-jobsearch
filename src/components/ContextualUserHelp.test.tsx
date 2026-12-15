@@ -115,7 +115,7 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — general help via main navigation", (
 
     const dialog = screen.getByRole("dialog", { name: "Ihr Weg zur Bewerbung" });
     expect(within(dialog).getByRole("heading", { level: 3, name: "In sechs Schritten zur Bewerbung" })).toBeInTheDocument();
-    expect(within(dialog).getByText("Entwurf für Version 2.15.0:")).toBeInTheDocument();
+    expect(dialog.querySelector('[role="note"]')).toBeNull();
     expect(within(dialog).getByRole("heading", { level: 3, name: "Beide Unterlagen in einem Fenster" })).toBeInTheDocument();
     expect(within(dialog).getByText("Ihre gespeicherten Lebensläufe")).toBeInTheDocument();
     expect(within(dialog).getByRole("heading", { level: 3, name: "Häufige Fragen" })).toBeInTheDocument();
@@ -218,7 +218,7 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — contextual workflow help above resul
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: "Von der Stelle zur Bewerbung" });
     expect(within(dialog).getByRole("heading", { level: 3, name: "Ihr Bewerbungsablauf auf einen Blick" })).toBeInTheDocument();
-    expect(within(dialog).getByText("Entwurf – interner Vorschlag für die Produktintegration:")).toBeInTheDocument();
+    expect(within(dialog).queryByRole("note")).toBeNull();
     expect(dialog.querySelector(".user-help-flow")).toBeTruthy();
     expect(dialog.querySelectorAll(".user-help-flow__lane")).toHaveLength(3);
     expect(within(dialog).getByRole("group", { name: "Drei mögliche Wege aus der Stellensuche" })).toBeInTheDocument();
@@ -247,7 +247,7 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — contextual workflow help above resul
     expect(within(enWorkflow).getByRole("heading", { level: 4, name: "Bookmark" })).toBeInTheDocument();
     expect(within(enWorkflow).getByRole("heading", { level: 4, name: "Generate a cover letter" })).toBeInTheDocument();
     expect(within(enWorkflow).getByRole("heading", { level: 4, name: "Mark as applied" })).toBeInTheDocument();
-    expect(within(enWorkflow).getByText("Draft – internal proposal for product integration:")).toBeInTheDocument();
+    expect(within(enWorkflow).queryByRole("note")).toBeNull();
     expect(enWorkflow.textContent).not.toMatch(/help\.(general|workflow)\./);
     cleanup();
 
@@ -259,7 +259,7 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — contextual workflow help above resul
     fireEvent.click(screen.getByRole("button", { name: "Help" }));
     const enGeneral = screen.getByRole("dialog", { name: "Your path to applying" });
     expect(within(enGeneral).getByRole("heading", { level: 3, name: "Six steps to your application" })).toBeInTheDocument();
-    expect(within(enGeneral).getByText("Draft for version 2.15.0:")).toBeInTheDocument();
+    expect(within(enGeneral).queryByRole("note")).toBeNull();
     expect(enGeneral.textContent).not.toMatch(/help\.(general|workflow)\./);
     cleanup();
 
@@ -320,10 +320,49 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — content matches the real integrated 
     expect(text).not.toContain("Bewerbungsdatum und Status prüfen");
     expect(text).not.toContain("Status bestätigen");
     expect(text).not.toMatch(/Beschreibung[^.]*gespeichert/i);
-    expect(text).toContain("Entwurf – interner Vorschlag für die Produktintegration:");
+    expect(text).not.toMatch(/Vorschlag für die Produktintegration|fachlicher Abnahme/);
   });
 
-  it("documents only existing capabilities in the general help and keeps the draft notes", () => {
+  it("CUH-10 publishes no draft, concept, version or acceptance notes in DE and EN", () => {
+    const forbidden = [
+      /Entwurf für Version/i,
+      /Draft for version/i,
+      /Konzept für eine integrierte Hilfe/i,
+      /Concept for an integrated help/i,
+      /interner Vorschlag/i,
+      /internal proposal/i,
+      /fachlicher Abnahme/i,
+      /specialist acceptance/i,
+      /vor Veröffentlichung/i,
+      /before publication/i,
+      /Schematische Darstellung/i,
+      /Schematic illustration/i,
+      /2\.15\.0/,
+      /role=["']note["']/i,
+      /user-help-note/,
+    ];
+    for (const lang of ["de", "en"] as const) {
+      localStorage.setItem("mj-lang", lang);
+      for (const variant of ["general", "workflow"] as const) {
+        render(
+          <LangProvider>
+            <UserHelpDialog variant={variant} onClose={() => undefined} />
+          </LangProvider>
+        );
+        const dialog = screen.getByRole("dialog");
+        const html = dialog.outerHTML;
+        const text = dialog.textContent ?? "";
+        for (const pattern of forbidden) {
+          expect(text).not.toMatch(pattern);
+          expect(html).not.toMatch(pattern);
+        }
+        expect(dialog.querySelector(".user-help-note")).toBeNull();
+        cleanup();
+      }
+    }
+  });
+
+  it("documents only existing capabilities in the general help", () => {
     render(
       <LangProvider>
         <UserHelpDialog variant="general" onClose={() => undefined} />
@@ -331,14 +370,13 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — content matches the real integrated 
     );
     const dialog = screen.getByRole("dialog", { name: "Ihr Weg zur Bewerbung" });
     const text = dialog.textContent ?? "";
-    expect(text).toContain("Entwurf für Version 2.15.0:");
     expect(text).toContain("Beide Unterlagen in einem Fenster");
     expect(text).toContain("Als beworben eintragen");
     expect(text).toContain("Als Entwurf anlegen");
     expect(text).toContain("MOCEF-Arbeitsbereich öffnen");
     expect(text).toContain("bis zu zwölf Stunden");
     expect(text).toContain("nicht aber die PDF-Datei");
-    expect(text).toContain("Konzept für eine integrierte Hilfe");
+    expect(text).not.toMatch(/Entwurf für Version|Konzept für eine integrierte Hilfe|vor Veröffentlichung/);
     expect(text).not.toContain("Karriere- und Bewerbungsinformationen");
     expect(text).not.toMatch(/Beschreibung[^.]*gespeichert/i);
   });
