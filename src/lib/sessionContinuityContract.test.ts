@@ -14,6 +14,10 @@ import { clearDemoMode, isDemoMode, setDemoMode } from "./demoMode";
 import { isValidTabUserRaw, markLoginIntent, isTabSessionEnded, tabSessionStore } from "./tabSession";
 import { UNVERIFIED_AUTH_KEY } from "./authIdentity";
 import {
+  MAX_MANUAL_PROFILES,
+  createManualSearchProfileRepository,
+} from "./manualSearchProfiles";
+import {
   SESSION_RECOVERY_KEY_PREFIX,
   SESSION_RECOVERY_TTL_MS,
   clearOtherSessionRecoveries,
@@ -518,6 +522,32 @@ describe("SESSION_CONTINUITY_CONTRACT", () => {
       expect(sessionStorage.getItem(key)).toBeNull();
       expect(readSessionRecovery(null, RECOVERY_NOW + 1)).toBeNull();
     }
+  });
+
+  it("F3: manual repository cap matches the recovery parser so the 51st save never wipes the record", () => {
+    const key = sessionRecoveryKey(null) ?? "";
+    const base = recoveryData().manualProfiles[0];
+    const store = createManualSearchProfileRepository({ now: () => RECOVERY_NOW });
+    for (let index = 0; index < MAX_MANUAL_PROFILES; index += 1) {
+      store.save({ ...base, id: `manual-${index}`, name: `Manual ${index}` });
+    }
+    expect(store.list()).toHaveLength(MAX_MANUAL_PROFILES);
+    expect(
+      saveSessionRecovery(null, recoveryData({ manualProfiles: store.list() }), RECOVERY_NOW)
+    ).toBe(true);
+    expect(sessionStorage.getItem(key)).not.toBeNull();
+
+    expect(() => store.save({ ...base, id: "manual-overflow", name: "Overflow" })).toThrow(
+      /manual_profile_limit_reached/
+    );
+    expect(store.list()).toHaveLength(MAX_MANUAL_PROFILES);
+    // The existing record and the 50 representable profiles stay intact.
+    expect(
+      saveSessionRecovery(null, recoveryData({ manualProfiles: store.list() }), RECOVERY_NOW)
+    ).toBe(true);
+    expect(readSessionRecovery(null, RECOVERY_NOW + 1)?.data.manualProfiles).toHaveLength(
+      MAX_MANUAL_PROFILES
+    );
   });
 
   it("M5: rejects and removes an existing record when the serialized payload exceeds 512 KB", () => {

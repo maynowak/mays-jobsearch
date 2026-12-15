@@ -157,7 +157,7 @@ import { defaultProfileStorageChoice, isDurableAtsParentValid, profileStorageUna
 import { useAuth } from "react-oidc-context";
 import { isLogoutInProgress } from "./lib/authFlow";
 import { clearDemoMode, isDemoMode } from "./lib/demoMode";
-import { CROSS_TAB_DATA_EVENT } from "./lib/tabSession";
+import { CROSS_TAB_CONSENT_EVENT, CROSS_TAB_DATA_EVENT } from "./lib/tabSession";
 import { deriveAuthProfileKey, isVerifiedAuthProfileKey, UNVERIFIED_AUTH_KEY } from "./lib/authIdentity";
 import type { ProfileStatusRowId, ProfileStatusSignals } from "./lib/profileStatus";
 
@@ -334,6 +334,8 @@ const isSearch = window.location.pathname === "/search";
     cv: () => {},
     search: () => {},
   });
+  const cvConsentStatusRef = useRef<string | null>(null);
+  const searchConsentStatusRef = useRef<string | null>(null);
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [status, setStatus] = useState<StatusMessage | null>(null);
@@ -548,6 +550,8 @@ const isSearch = window.location.pathname === "/search";
     searchProfileStorageEnabled,
     { onConsentWithdrawn: () => consentWithdrawnHandlersRef.current.search() }
   );
+  cvConsentStatusRef.current = persistentCvStorage.consent?.consent?.status ?? null;
+  searchConsentStatusRef.current = persistentSearchProfiles.consent?.consent?.status ?? null;
   // JM-PROFILE-LOADING-UX-01: serverseitiger Einwilligungs-Status für den
   // Bewerbungs-Speicher — läuft parallel zu den bestehenden Abfragen und wird
   // nie geraten (Fehler = "unbekannt", nie "nicht eingewilligt").
@@ -613,11 +617,18 @@ const isSearch = window.location.pathname === "/search";
       // one identity. The initial OIDC loading -> resolved transition is a
       // bootstrap (restore the resolved identity's own record in the restore
       // effect); every later identity change and logout drops all recovery.
+      // F5: an unverified -> verified transition is verification completion,
+      // not an identity switch, and re-arms the bootstrap restore.
+      const wasUnverified = previous === UNVERIFIED_AUTH_KEY;
       const isBootstrapTransition =
-        initialAuthLoadingRef.current && !recoveryBootstrapDoneRef.current;
+        !recoveryBootstrapDoneRef.current &&
+        (wasUnverified
+          ? isVerifiedAuthProfileKey(authProfileKey)
+          : initialAuthLoadingRef.current);
       recoverySkipPersistRef.current = true;
       recoveryStateOwnerRef.current = authProfileKey;
       if (authProfileKey === UNVERIFIED_AUTH_KEY) {
+        recoveryBootstrapDoneRef.current = false;
         clearSessionRecovery();
       } else if (isBootstrapTransition) {
         clearOtherSessionRecoveries(authProfileKey);
@@ -703,7 +714,9 @@ const isSearch = window.location.pathname === "/search";
     if (recoveryBootstrapDoneRef.current) return;
     if (authIsLoading) return;
     if (authProfileKey === UNVERIFIED_AUTH_KEY) {
-      recoveryBootstrapDoneRef.current = true;
+      // F5: do not mark the bootstrap done while identity is unverified; a
+      // later verification in the same tab must still revalidate consent and
+      // restore. Nothing is persisted while unverified (persist effect guard).
       clearSessionRecovery();
       recoveryStateOwnerRef.current = authProfileKey;
       return;
@@ -714,17 +727,18 @@ const isSearch = window.location.pathname === "/search";
     if (searchConsentRequired && persistentSearchProfiles.consentSettled !== true) return;
     recoveryBootstrapDoneRef.current = true;
     clearOtherSessionRecoveries(authProfileKey);
-    // Consent revalidation fail-safe: withdrawn or unresolved/failed consent
-    // removes the matching recovery slice before anything can be restored.
+    // Consent revalidation fail-safe: withdrawn, not-granted or unknown/failed
+    // consent removes the matching recovery slice before anything is restored.
+    // NOT_GRANTED means "consent required and absent" (see consentStatus.ts).
     if (cvConsentRequired) {
       const status = persistentCvStorage.consent?.consent?.status ?? null;
-      if (status === "WITHDRAWN" || status === null) {
+      if (status === "WITHDRAWN" || status === "NOT_GRANTED" || status === null) {
         clearSessionRecoveryForPurpose("cv-storage");
       }
     }
     if (searchConsentRequired) {
       const status = persistentSearchProfiles.consent?.consent?.status ?? null;
-      if (status === "WITHDRAWN" || status === null) {
+      if (status === "WITHDRAWN" || status === "NOT_GRANTED" || status === null) {
         clearSessionRecoveryForPurpose("search-profile-storage");
       }
     }
@@ -963,6 +977,14 @@ const isSearch = window.location.pathname === "/search";
     manualProfiles,
     cvProfileStoreVersion,
   ]);
+
+  // F6: the one-commit restore skip must never leak into a later render where
+  // the persistence effect did not run (e.g. restore triggered by consent
+  // settlement, which is not a persistence dependency). Clear it after every
+  // commit so the next legitimate state change is always persisted.
+  useEffect(() => {
+    recoverySkipPersistRef.current = false;
+  });
 
   const selectedCvDocumentId = cvState.selectedDocumentIds[0] ?? null;
   const activeCvDocument = selectedCvDocumentId
@@ -1931,16 +1953,38 @@ const isSearch = window.location.pathname === "/search";
     };
     const sameIdentity = previous?.identity === authProfileKey;
     if (cvStatus === "WITHDRAWN" && (!sameIdentity || previous?.cv !== "WITHDRAWN")) {
-      purgeCvStorageConsentSessionData();
+      clearSessionRecoveryForPurpose("cv-storage");
+      consentWithdrawnHandlersRef.current.cv();
     }
     if (searchStatus === "WITHDRAWN" && (!sameIdentity || previous?.search !== "WITHDRAWN")) {
-      purgeSearchProfileConsentSessionData();
+      clearSessionRecoveryForPurpose("search-profile-storage");
+      consentWithdrawnHandlersRef.current.search();
     }
   }, [
     authProfileKey,
     persistentCvStorage.consent?.consent?.status,
     persistentSearchProfiles.consent?.consent?.status,
   ]);
+
+  // F1: a cross-tab consent withdrawal must purge this tab immediately once
+  // the refreshed consent for the purpose is WITHDRAWN, without waiting for a
+  // reload. The hooks refresh on the same event; the status effect above also
+  // covers the asynchronous transition, while this handler covers an already
+  // refreshed WITHDRAWN status by purging the slice and in-memory caches.
+  useEffect(() => {
+    const onCrossTabConsent = () => {
+      if (cvConsentStatusRef.current === "WITHDRAWN") {
+        clearSessionRecoveryForPurpose("cv-storage");
+        consentWithdrawnHandlersRef.current.cv();
+      }
+      if (searchConsentStatusRef.current === "WITHDRAWN") {
+        clearSessionRecoveryForPurpose("search-profile-storage");
+        consentWithdrawnHandlersRef.current.search();
+      }
+    };
+    window.addEventListener(CROSS_TAB_CONSENT_EVENT, onCrossTabConsent);
+    return () => window.removeEventListener(CROSS_TAB_CONSENT_EVENT, onCrossTabConsent);
+  }, []);
 
   const refreshCvProfiles = (): CvBuilderProfileV1[] => {
     const profiles = cvProfileRepositoryRef.current?.list() ?? [];
