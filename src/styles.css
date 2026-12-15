@@ -20357,7 +20357,8 @@ body:has(.mobile-overlay) .back-to-top.back-to-top--results {
    WG-D D4/D6 / JM-JOB-SEARCH-EXPERIENCE-01 — application handoff.
    Additive only; reuses status pill tokens and keeps touch targets >= 44px.
    ===================================================================== */
-body:has(.application-apply-overlay) .back-to-top {
+body:has(.application-apply-overlay) .back-to-top,
+body:has(.application-handoff-overlay) .back-to-top {
   display: none;
 }
 
@@ -20383,7 +20384,12 @@ button.application-status-badge:hover {
 button.application-status-badge:focus-visible,
 .application-apply-btn:focus-visible,
 .application-apply-actions button:focus-visible,
-.application-apply-dialog__head button:focus-visible {
+.application-apply-dialog__head button:focus-visible,
+.application-handoff-dialog__head button:focus-visible,
+.application-handoff-dialog button:focus-visible,
+.application-handoff-dialog input:focus-visible,
+.application-handoff-dialog textarea:focus-visible,
+.application-handoff-dialog select:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
@@ -20432,7 +20438,8 @@ button.application-status-badge:focus-visible,
   outline-offset: 2px;
 }
 
-.application-apply-overlay {
+.application-apply-overlay,
+.application-handoff-overlay {
   position: fixed;
   inset: 0;
   z-index: 90;
@@ -20447,7 +20454,8 @@ button.application-status-badge:focus-visible,
   backdrop-filter: blur(6px);
 }
 
-.application-apply-dialog {
+.application-apply-dialog,
+.application-handoff-dialog {
   display: flex;
   flex-direction: column;
   width: min(520px, 100%);
@@ -20459,6 +20467,55 @@ button.application-status-badge:focus-visible,
   border-radius: var(--radius-lg, 18px);
   border: 1px solid var(--border);
   box-shadow: 0 24px 60px rgba(2, 12, 24, 0.35);
+}
+
+.application-handoff-dialog {
+  width: min(720px, 100%);
+}
+
+.application-handoff-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.application-handoff-dialog__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.application-handoff-dialog__head h2:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-handoff-dialog__note,
+.application-handoff-dialog__status {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.application-handoff-dialog__body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 20px 20px;
+  min-width: 0;
+}
+
+.application-handoff-dialog__error {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #b91c1c;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 600;
 }
 
 .application-apply-dialog__head {
@@ -20557,7 +20614,9 @@ button.application-status-badge:focus-visible,
   }
 
   .application-apply-dialog__head,
-  .application-apply-form {
+  .application-apply-form,
+  .application-handoff-dialog__head,
+  .application-handoff-dialog__body {
     padding-inline: 14px;
   }
 }

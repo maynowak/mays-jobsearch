@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import type { Job, Match } from "../types";
 import MatchCard from "./MatchCard";
 import JobDetailDialog from "./JobDetailDialog";
@@ -11,8 +10,6 @@ import { useLang } from "../i18n";
 import { compareAlphaTitles, parseAlphaRange, alphaSortKey } from "../lib/alphabeticalSort";
 import type { WatchlistJobSnapshot } from "../lib/jobWatchlist";
 import type { ApplicationStatus } from "../lib/applications/contractTypes";
-import type { SessionApplicationV1 } from "../lib/applications/sessionApplications";
-import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
 
 // WG-D D2: the grid needs two card columns (2 × 340px) plus the 14px gutter
 // and breathing room. The decision uses the measured results container width,
@@ -31,22 +28,6 @@ export interface JobApplicationStatusEntry {
   version: number;
 }
 
-export interface JobApplyInput {
-  /** Calendar date from the explicit confirmation dialog (YYYY-MM-DD). */
-  applicationDate: string;
-  /** Explicit user confirmation for draft -> submitted. */
-  markSubmitted: boolean;
-}
-
-export type JobApplyResult =
-  | {
-      ok: true;
-      outcome: "created" | "existing";
-      application: SessionApplicationV1;
-      jobId: string;
-    }
-  | { ok: false; errorKey: string };
-
 interface Props {
   matches: Match[];
   foundJobs: Job[];
@@ -58,28 +39,13 @@ interface Props {
   watchlist?: WatchlistJobSnapshot[];
   onToggleWatchlist?: (job: Job) => void;
   isAuthenticated?: boolean;
-  applicationStorageMode?: "session" | "remote";
   applicationStatuses?: Record<string, JobApplicationStatusEntry>;
   applicationStatusReadState?: JobApplicationStatusReadState;
-  onApplyJob?: (job: Job, input: JobApplyInput) => Promise<JobApplyResult>;
+  onApplyJob?: (job: Job) => void;
   onOpenApplication?: (jobId: string, localId: string) => void;
 }
 
 type SortMode = "score" | "title" | "title-desc";
-
-function localDateInputValue(date: Date = new Date()): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function isValidDateInput(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-}
-
 
 interface ResultEntry {
   key: string;
@@ -144,7 +110,6 @@ export default function Results({
   watchlist,
   onToggleWatchlist,
   isAuthenticated = false,
-  applicationStorageMode = "session",
   applicationStatuses = {},
   applicationStatusReadState = "idle",
   onApplyJob,
@@ -173,122 +138,7 @@ export default function Results({
   const keywordInputRef = useRef<HTMLInputElement>(null);
   const scrollFrameRef = useRef<number | null>(null);
   const focusFrameRef = useRef<number | null>(null);
-  const [applyJob, setApplyJob] = useState<Job | null>(null);
-  const [applyDate, setApplyDate] = useState<string>(() => localDateInputValue());
-  const [applyMarkSubmitted, setApplyMarkSubmitted] = useState(false);
-  const [applyBusy, setApplyBusy] = useState(false);
-  const applyBusyRef = useRef(false);
-  const [applyError, setApplyError] = useState("");
-  const [applyNotice, setApplyNotice] = useState<string | null>(null);
-  const applyDialogRef = useRef<HTMLElement>(null);
-  const applyHeadingRef = useRef<HTMLHeadingElement>(null);
-  const applyNoticeRef = useRef<HTMLParagraphElement>(null);
   const canApply = Boolean(isAuthenticated && onApplyJob);
-
-  const openApplyDialog = (job: Job) => {
-    if (!canApply || !onApplyJob) return;
-    setApplyJob(job);
-    setApplyDate(localDateInputValue());
-    setApplyMarkSubmitted(false);
-    setApplyError("");
-    setApplyNotice(null);
-    applyBusyRef.current = false;
-    setApplyBusy(false);
-  };
-
-  const closeApplyDialog = () => {
-    if (applyBusyRef.current) return;
-    setApplyJob(null);
-    setApplyError("");
-  };
-
-  const applyDialogOpen = Boolean(applyJob);
-
-  useEffect(() => {
-    if (!applyDialogOpen) return;
-    const previous = document.activeElement as HTMLElement | null;
-    acquireBodyScrollLock();
-    const frame = window.requestAnimationFrame(() => {
-      applyHeadingRef.current?.focus({ preventScroll: true });
-    });
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        if (!applyBusyRef.current) setApplyJob(null);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const panel = applyDialogRef.current;
-      if (!panel) return;
-      const focusable = Array.from(
-        panel.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      );
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!panel.contains(document.activeElement)) {
-        event.preventDefault();
-        first.focus();
-        return;
-      }
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === applyHeadingRef.current)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      document.removeEventListener("keydown", onKeyDown);
-      releaseBodyScrollLock();
-      if (previous?.isConnected) previous.focus({ preventScroll: true });
-    };
-  }, [applyDialogOpen]);
-
-  useEffect(() => {
-    if (applyNotice) applyNoticeRef.current?.focus({ preventScroll: true });
-  }, [applyNotice]);
-
-  const handleApplySubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!applyJob || !onApplyJob || applyBusyRef.current) return;
-    if (!isValidDateInput(applyDate)) {
-      setApplyError("applications.apply.invalidDate");
-      return;
-    }
-    applyBusyRef.current = true;
-    setApplyBusy(true);
-    setApplyError("");
-    setApplyNotice(null);
-    const job = applyJob;
-    const markSubmitted = applyMarkSubmitted;
-    try {
-      const result = await onApplyJob(job, { applicationDate: applyDate, markSubmitted });
-      if (result.ok) {
-        setApplyJob(null);
-        if (result.outcome === "existing") {
-          setApplyNotice("applications.apply.existing");
-          onOpenApplication?.(result.jobId || job.slug, result.application.localId);
-        } else {
-          setApplyNotice(
-            markSubmitted ? "applications.apply.createdSubmitted" : "applications.apply.created"
-          );
-        }
-      } else {
-        setApplyError(result.errorKey);
-      }
-    } catch {
-      setApplyError("applications.actionError");
-    } finally {
-      applyBusyRef.current = false;
-      setApplyBusy(false);
-    }
-  };
 
   const entries = useMemo(() => buildEntries(foundJobs, matches), [foundJobs, matches]);
   const hasEntries = entries.length > 0;
@@ -482,11 +332,6 @@ export default function Results({
       data-effective-view={effectiveView}
       data-grid-available={gridAvailable ? "true" : "false"}
     >
-      {applyNotice && (
-        <p ref={applyNoticeRef} className="application-apply-notice" role="status" tabIndex={-1}>
-          {t(applyNotice)}
-        </p>
-      )}
       <div className="results-header">
         <div className="results-header__main">
           <div>
@@ -688,7 +533,7 @@ export default function Results({
                     applicationStatus={applicationStatus}
                     applicationStatusUnknown={applicationStatusUnknown}
                     onOpenApplication={onOpenApplication}
-                    onApply={canApply ? openApplyDialog : undefined}
+                    onApply={canApply ? onApplyJob : undefined}
                   />
                 );
               }
@@ -707,7 +552,7 @@ export default function Results({
                   applicationStatus={applicationStatus}
                   applicationStatusUnknown={applicationStatusUnknown}
                   onOpenApplication={onOpenApplication}
-                  onApply={canApply ? openApplyDialog : undefined}
+                  onApply={canApply ? onApplyJob : undefined}
                 />
               );
             })}
@@ -761,6 +606,12 @@ export default function Results({
           match={detail.match}
           rank={detail.rank}
           translationModel={translationModel}
+          applicationStatus={applicationStatuses[detail.job.slug] ?? null}
+          applicationStatusUnknown={
+            !applicationStatuses[detail.job.slug] && applicationStatusReadState === "unavailable"
+          }
+          onOpenApplication={onOpenApplication}
+          onApply={canApply ? onApplyJob : undefined}
           onClose={() => setDetail(null)}
           onGenerateLetter={(job, prepare) => {
             setDetail(null);
@@ -774,96 +625,6 @@ export default function Results({
       )}
 
       <BackToTopButton />
-
-      {applyJob && createPortal(
-        <div
-          className="application-apply-overlay"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeApplyDialog();
-          }}
-        >
-          <section
-            ref={applyDialogRef}
-            className="application-apply-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="application-apply-title"
-          >
-            <header className="application-apply-dialog__head">
-              <h2 id="application-apply-title" ref={applyHeadingRef} tabIndex={-1}>
-                {t("applications.apply.dialogTitle")}
-              </h2>
-              <button
-                type="button"
-                className="job-detail__close"
-                onClick={closeApplyDialog}
-                aria-label={t("applications.cancel")}
-                disabled={applyBusy}
-              >
-                ×
-              </button>
-            </header>
-            <form className="application-apply-form" onSubmit={handleApplySubmit} noValidate>
-              <p className="application-apply-intro">{t("applications.apply.dialogIntro")}</p>
-              <p className="application-apply-job">
-                <strong>{applyJob.title || t("match.unknownRole")}</strong>
-                {applyJob.company_name && <span> · {applyJob.company_name}</span>}
-              </p>
-              <p className="application-apply-storage">
-                {t(
-                  applicationStorageMode === "remote"
-                    ? "applications.apply.storageRemote"
-                    : "applications.apply.storageSession"
-                )}
-              </p>
-              <label className="letter-field application-apply-date">
-                <span>{t("applications.apply.dateLabel")} *</span>
-                <input
-                  type="date"
-                  value={applyDate}
-                  required
-                  disabled={applyBusy}
-                  aria-invalid={applyError === "applications.apply.invalidDate"}
-                  onChange={(event) => {
-                    setApplyDate(event.target.value);
-                    setApplyError("");
-                  }}
-                />
-              </label>
-              <label className="application-apply-check">
-                <input
-                  type="checkbox"
-                  checked={applyMarkSubmitted}
-                  disabled={applyBusy}
-                  onChange={(event) => setApplyMarkSubmitted(event.target.checked)}
-                />
-                <span>{t("applications.apply.markSubmitted")}</span>
-              </label>
-              <p className="application-apply-hint">{t("applications.apply.markSubmittedHint")}</p>
-              {applyError && (
-                <p className="application-apply-error" role="alert">
-                  {t(applyError)}
-                </p>
-              )}
-              <div className="application-apply-actions">
-                <button type="submit" className="letter-btn" disabled={applyBusy} aria-busy={applyBusy}>
-                  {applyBusy ? t("applications.apply.busy") : t("applications.apply.confirm")}
-                </button>
-                <button
-                  type="button"
-                  className="btn-ghost"
-                  onClick={closeApplyDialog}
-                  disabled={applyBusy}
-                >
-                  {t("applications.cancel")}
-                </button>
-              </div>
-            </form>
-          </section>
-        </div>,
-        document.body
-      )}
     </section>
   );
 }

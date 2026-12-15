@@ -2,18 +2,17 @@ import type { ComponentProps } from "react";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LangProvider } from "./i18n";
-import Results, { type JobApplyResult } from "./components/Results";
-import App, {
-  applyJobToApplicationRepository,
-  buildApplicationJobReference,
-  normalizeApplicationDateInput,
-  remoteJobReferenceCompatibilityProblem,
-} from "./App";
+import Results from "./components/Results";
+import App from "./App";
+import ApplicationHandoffDialog, {
+  type ApplicationHandoffRequest,
+} from "./components/ApplicationHandoffDialog";
 import type { Job, ModelsResponse } from "./types";
 import type { ApplicationRepository, SessionCreateInput } from "./lib/applications/repositoryTypes";
 import { ApplicationRepositoryError } from "./lib/applications/repositoryTypes";
 import { createSessionApplicationRepository } from "./lib/applications/sessionRepository";
-import { createSessionApplication, type SessionApplicationV1 } from "./lib/applications/sessionApplications";
+import type { SessionApplicationV1 } from "./lib/applications/sessionApplications";
+import { buildApplicationJobReference } from "./lib/applications/jobHandoff";
 
 const authState = vi.hoisted(() => ({
   current: {
@@ -40,6 +39,10 @@ vi.mock("./api", async (importOriginal) => {
     fetchModel: vi.fn(),
     createProfile: vi.fn(),
     analyzeATS: vi.fn(),
+    generateCoverLetter: vi.fn(),
+    withModelFallback: vi.fn(),
+    isFreeQuotaExceeded: vi.fn(() => false),
+    isModelUnavailable: vi.fn(() => false),
   };
 });
 
@@ -64,6 +67,12 @@ const singleModel: ModelsResponse = {
   recommendedModel: null,
 };
 
+const longDescription =
+  "Du entwickelst React-Anwendungen und betreust unsere Frontend-Plattform. " +
+  "Du hast mindestens 3 Jahre Erfahrung mit TypeScript und React. " +
+  "Kenntnisse in CSS und barrierefreiem Webdesign sind erforderlich. " +
+  "Gemeinsam mit Product und Design verbesserst du die Nutzererfahrung und schreibst Tests.";
+
 const jobA: Job = {
   slug: "handoff-job-a",
   title: "Frontend Engineer",
@@ -73,7 +82,8 @@ const jobA: Job = {
   tags: ["react"],
   url: "https://example.invalid/jobs/handoff-job-a",
   source: ["arbeitnow"],
-  descriptionPlain: "Frontend role description",
+  description: `<p>${longDescription}</p>`,
+  descriptionPlain: longDescription,
 };
 
 const jobB: Job = {
@@ -85,11 +95,8 @@ const jobB: Job = {
   tags: ["java"],
   url: "https://example.invalid/jobs/handoff-job-b",
   source: ["arbeitnow"],
+  descriptionPlain: longDescription,
 };
-
-function localJobReference(job: Job = jobA) {
-  return buildApplicationJobReference(job);
-}
 
 function wrapRepository(
   inner: ApplicationRepository,
@@ -112,17 +119,14 @@ function wrapRepository(
   };
 }
 
-function makeSessionApplication(
-  job: Job = jobA,
-  overrides: Partial<SessionApplicationV1> = {}
-): SessionApplicationV1 {
-  const base = createSessionApplication({
-    localId: `local-${job.slug}`,
-    now: "2026-12-15T10:00:00.000Z",
-    job: localJobReference(job),
+function seedApplication(
+  repository: ApplicationRepository,
+  job: Job = jobA
+): Promise<SessionApplicationV1> {
+  return repository.create({
+    job: buildApplicationJobReference(job),
     coverLetter: "",
   });
-  return { ...base, ...overrides };
 }
 
 function renderResults(props: Partial<ComponentProps<typeof Results>> = {}) {
@@ -148,6 +152,28 @@ function renderApp() {
   );
 }
 
+function renderDialog(overrides: Partial<ComponentProps<typeof ApplicationHandoffDialog>> = {}) {
+  const repository = overrides.repository ?? createSessionApplicationRepository();
+  const onSaved = vi.fn();
+  const onCancel = vi.fn();
+  const request: ApplicationHandoffRequest = overrides.request ?? { job: jobA, source: "apply" };
+  render(
+    <LangProvider>
+      <ApplicationHandoffDialog
+        request={request}
+        repository={repository}
+        storageMode="session"
+        remoteWriteAllowed
+        isAuthenticated
+        onSaved={onSaved}
+        onCancel={onCancel}
+        {...overrides}
+      />
+    </LangProvider>
+  );
+  return { repository, onSaved, onCancel, request };
+}
+
 async function modelReady() {
   await waitFor(() => {
     const trigger = document.querySelector(".model-trigger") as HTMLButtonElement | null;
@@ -169,6 +195,13 @@ function resultCard(title: string): HTMLElement {
   const card = cards.find((element) => element.textContent?.includes(title));
   if (!card) throw new Error(`result card not found: ${title}`);
   return card;
+}
+
+function signIn() {
+  authState.current = {
+    isAuthenticated: true,
+    user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
+  };
 }
 
 beforeEach(() => {
@@ -197,379 +230,466 @@ afterEach(() => {
   window.history.pushState({}, "", "/");
 });
 
-describe("JOB_APPLICATION_HANDOFF_CONTRACT — D4 create / confirm / duplicate / conflict / guest", () => {
-  it("builds ApplicationJobReferenceV1 from the found job without inventing manual IDs", () => {
-    const reference = buildApplicationJobReference(jobA);
-    expect(reference).toEqual({
-      jobId: "handoff-job-a",
-      title: "Frontend Engineer",
-      companyName: "Handoff GmbH",
+describe("JOB_APPLICATION_HANDOFF_CONTRACT — existing application form reuse", () => {
+  it("JAH-01: shows 'Als beworben eintragen' only for logged-in users on match and remaining cards", () => {
+    const view = renderResults({ isAuthenticated: false, onApplyJob: vi.fn() });
+    expect(screen.queryByRole("button", { name: "Als beworben eintragen" })).toBeNull();
+    view.rerender(
+      <LangProvider>
+        <Results
+          matches={[{ score: 88, why: "a.", prepare: "", job: jobA }]}
+          foundJobs={[jobA, jobB]}
+          onGenerateLetter={() => {}}
+          isAuthenticated
+          onApplyJob={vi.fn()}
+        />
+      </LangProvider>
+    );
+    expect(within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })).toBeInTheDocument();
+    expect(within(resultCard(jobB.title)).getByRole("button", { name: "Als beworben eintragen" })).toBeInTheDocument();
+  });
+
+  it("JAH-02: clicking the action opens the existing create form prefilled with title and company", async () => {
+    signIn();
+    renderApp();
+    await modelReady();
+    await runSearch("react", [jobA, jobB]);
+    fireEvent.click(
+      within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })
+    );
+    const dialog = await screen.findByRole("dialog", { name: "Als beworben eintragen" });
+    expect(await within(dialog).findByLabelText(/Stellenbezeichnung/)).toHaveValue(jobA.title);
+    expect(within(dialog).getByLabelText(/Unternehmen/)).toHaveValue(jobA.company_name);
+    // Existing form controls are reused; no duplicate custom confirmation form.
+    expect(within(dialog).getByLabelText(/Stellenbeschreibung/)).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Als Entwurf anlegen" })).toBeInTheDocument();
+    expect(within(dialog).queryByLabelText(/Bereits abgeschickt/)).toBeNull();
+    expect(within(dialog).queryByLabelText(/Bewerbungsdatum/)).toBeNull();
+  });
+
+  it("JAH-03: prefills all supported fields and prefers the full long description over the card preview", async () => {
+    const { repository } = renderDialog();
+    const description = await screen.findByLabelText(/Stellenbeschreibung/);
+    expect(screen.getByLabelText(/Stellenbezeichnung/)).toHaveValue(jobA.title);
+    expect(screen.getByLabelText(/Unternehmen/)).toHaveValue(jobA.company_name);
+    expect(screen.getByLabelText(/Standort/)).toHaveValue("Berlin");
+    expect(screen.getByLabelText(/Original-URL/)).toHaveValue(jobA.url);
+    expect(description).toHaveValue(longDescription);
+    expect((description as HTMLTextAreaElement).value.length).toBeGreaterThan(200);
+    expect((description as HTMLTextAreaElement).value).not.toContain("<p>");
+    expect((await repository.list()).items).toHaveLength(0);
+  });
+
+  it("JAH-04: fields remain editable and the existing form validation is active before save", async () => {
+    const inner = createSessionApplicationRepository();
+    const createSpy = vi.fn((input: SessionCreateInput) => inner.create(input));
+    renderDialog({ repository: wrapRepository(inner, { create: createSpy }) });
+    const title = await screen.findByLabelText(/Stellenbezeichnung/);
+    const description = screen.getByLabelText(/Stellenbeschreibung/);
+    fireEvent.change(title, { target: { value: "Edited Frontend Engineer" } });
+    fireEvent.change(description, { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    expect(await screen.findByText("Bitte gib eine Stellenbeschreibung ein.")).toBeInTheDocument();
+    expect(createSpy).not.toHaveBeenCalled();
+    expect(title).toHaveValue("Edited Frontend Engineer");
+
+    fireEvent.change(description, { target: { value: longDescription } });
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    await waitFor(() => expect(createSpy).toHaveBeenCalledTimes(1));
+    expect(createSpy.mock.calls[0][0].job).toMatchObject({
+      jobId: jobA.slug,
+      title: "Edited Frontend Engineer",
+      companyName: jobA.company_name,
       location: ["Berlin"],
       source: ["arbeitnow"],
-      originalUrl: "https://example.invalid/jobs/handoff-job-a",
+      originalUrl: jobA.url,
     });
-    expect(reference.jobId).not.toMatch(/^manual:/);
-    expect(reference.jobOrigin).toBeUndefined();
   });
 
-  it("creates a draft through the existing repository with apply:<jobId> and explicit application date", async () => {
+  it("JAH-05: calls the existing repository.create routine and reports success only after it confirms", async () => {
     const inner = createSessionApplicationRepository({ now: () => "2026-12-15T10:00:00.000Z" });
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    const createSpy = vi.fn(async (input: SessionCreateInput) => {
+      await gate;
+      return inner.create(input);
+    });
+    const repository = wrapRepository(inner, { create: createSpy });
+    const onSaved = vi.fn();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    renderDialog({ repository, onSaved });
+
+    await screen.findByLabelText(/Stellenbeschreibung/);
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    await waitFor(() => expect(createSpy).toHaveBeenCalledTimes(1));
+    expect(onSaved).not.toHaveBeenCalled();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(createSpy.mock.calls[0][0]).toMatchObject({
+      coverLetter: "",
+      idempotencyKey: `apply:${jobA.slug}`,
+    });
+    expect(createSpy.mock.calls[0][0].job.jobId).toBe(jobA.slug);
+    expect(createSpy.mock.calls[0][0].job.source).toEqual(["arbeitnow"]);
+
+    release();
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(onSaved.mock.calls[0][0].status).toBe("draft");
+    expect(onSaved.mock.calls[0][1]).toBe("created");
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("JAH-06: opens the existing edit form instead of creating a duplicate and preserves status", async () => {
+    const inner = createSessionApplicationRepository();
+    const seeded = await seedApplication(inner);
+    const submitted = await inner.transitionStatus(seeded.localId, {
+      expectedVersion: seeded.version,
+      to: "submitted",
+      at: "2026-12-15T10:00:00.000Z",
+      confirmed: true,
+    });
     const createSpy = vi.fn((input: SessionCreateInput) => inner.create(input));
-    const repo = wrapRepository(inner, { create: createSpy });
-    const confirmed = vi.fn();
-
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: false },
-      {
-        repository: repo,
-        isAuthenticated: true,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-        onConfirmed: confirmed,
-      }
+    const updateSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["update"]>[1]) =>
+      inner.update(localId, input)
     );
+    renderDialog({
+      repository: wrapRepository(inner, { create: createSpy, update: updateSpy }),
+    });
 
-    expect(result.ok).toBe(true);
-    if (!result.ok) throw new Error("expected ok result");
-    expect(result.outcome).toBe("created");
-    expect(result.application.status).toBe("draft");
-    expect(result.application.applicationDate).toBe("2026-12-01T00:00:00.000Z");
-    expect(result.application.job.jobId).toBe(jobA.slug);
-    expect(result.application.job.source).toEqual(["arbeitnow"]);
-    expect(result.application.job.originalUrl).toBe(jobA.url);
-    expect(createSpy).toHaveBeenCalledTimes(1);
-    expect(createSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        idempotencyKey: "apply:handoff-job-a",
-        applicationDate: "2026-12-01T00:00:00.000Z",
-        coverLetter: "",
-      })
-    );
-    expect(confirmed).toHaveBeenCalledTimes(1);
-    expect(confirmed).toHaveBeenCalledWith(expect.objectContaining({ status: "draft" }));
-
-    const stored = await inner.findByJob(jobA.slug);
-    expect(stored?.status).toBe("draft");
-    expect(stored?.applicationDate).toBe("2026-12-01T00:00:00.000Z");
-    expect(stored?.statusHistory).toEqual([
-      { at: "2026-12-15T10:00:00.000Z", from: null, to: "draft" },
-    ]);
+    expect(await screen.findByText(/Für diese Stelle gibt es bereits eine Bewerbung/)).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Stellenbeschreibung/)).toBeNull();
+    fireEvent.change(screen.getByLabelText("Persönliche Notizen"), {
+      target: { value: "Existing application edited" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    await waitFor(() => expect(updateSpy).toHaveBeenCalledTimes(1));
+    expect(createSpy).not.toHaveBeenCalled();
+    const saved = await inner.get(submitted.localId);
+    expect(saved?.notes).toBe("Existing application edited");
+    expect(saved?.status).toBe("submitted");
+    expect(saved?.statusHistory).toEqual(submitted.statusHistory);
   });
 
-  it("runs transitionStatus(to: submitted, confirmed: true) only on explicit confirmation and keeps the application date", async () => {
-    const inner = createSessionApplicationRepository({ now: () => "2026-12-15T10:00:00.000Z" });
+  it("JAH-07: repeated actions do not create a second application for the same job", async () => {
+    const inner = createSessionApplicationRepository();
+    const createSpy = vi.fn((input: SessionCreateInput) => inner.create(input));
+    const repository = wrapRepository(inner, { create: createSpy });
+    const first = renderDialog({ repository });
+    await screen.findByLabelText(/Stellenbeschreibung/);
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    await waitFor(() => expect(first.onSaved).toHaveBeenCalledTimes(1));
+    cleanup();
+
+    renderDialog({ repository });
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Als Entwurf anlegen" })).toBeNull();
+    expect(screen.getByText(/Für diese Stelle gibt es bereits eine Bewerbung/)).toBeInTheDocument();
+    expect(createSpy).toHaveBeenCalledTimes(1);
+    expect((await inner.list()).items).toHaveLength(1);
+  });
+
+  it("JAH-08: letter handoff opens the same form prefilled and attaches the letter through repository.create", async () => {
+    const inner = createSessionApplicationRepository();
+    const createSpy = vi.fn((input: SessionCreateInput) => inner.create(input));
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const { onSaved } = renderDialog({
+      repository: wrapRepository(inner, { create: createSpy }),
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: {
+          content: "Generiertes Anschreiben",
+          versionSource: "generated",
+          language: "de",
+          model: "model-x",
+        },
+      },
+    });
+    expect(await screen.findByRole("dialog", { name: "In Bewerbungsverwaltung übernehmen" })).toBeInTheDocument();
+    expect(await screen.findByLabelText(/Stellenbezeichnung/)).toHaveValue(jobA.title);
+    expect(screen.getByText(/Das generierte Anschreiben wird beim Speichern übernommen/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(createSpy).toHaveBeenCalledTimes(1);
+    expect(createSpy.mock.calls[0][0]).toMatchObject({
+      coverLetter: "Generiertes Anschreiben",
+      idempotencyKey: `adopt:${jobA.slug}`,
+      coverLetterVersion: expect.objectContaining({
+        jobId: jobA.slug,
+        content: "Generiertes Anschreiben",
+        source: "generated",
+        language: "de",
+        model: "model-x",
+      }),
+    });
+    const stored = await inner.findByJob(jobA.slug);
+    expect(stored?.documents.coverLetterDraft).toBe("Generiertes Anschreiben");
+    expect(stored?.documents.coverLetterVersions).toHaveLength(1);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("JAH-09: adopts a letter into an existing application through repository.adoptCoverLetter", async () => {
+    const inner = createSessionApplicationRepository();
+    const seeded = await seedApplication(inner);
+    const createSpy = vi.fn((input: SessionCreateInput) => inner.create(input));
+    const adoptSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["adoptCoverLetter"]>[1]) =>
+      inner.adoptCoverLetter(localId, input)
+    );
     const transitionSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["transitionStatus"]>[1]) =>
       inner.transitionStatus(localId, input)
     );
-    const repo = wrapRepository(inner, { transitionStatus: transitionSpy });
-    const confirmed = vi.fn();
-
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: true },
-      {
-        repository: repo,
-        isAuthenticated: true,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-        now: () => "2026-12-15T12:00:00.000Z",
-        onConfirmed: confirmed,
-      }
-    );
-
-    expect(result.ok).toBe(true);
-    if (!result.ok) throw new Error("expected ok result");
-    expect(result.application.status).toBe("submitted");
-    expect(result.application.applicationDate).toBe("2026-12-01T00:00:00.000Z");
-    expect(transitionSpy).toHaveBeenCalledWith(
-      expect.any(String),
-      expect.objectContaining({
-        to: "submitted",
-        confirmed: true,
-        at: "2026-12-15T12:00:00.000Z",
-      })
-    );
-    expect(result.application.statusHistory.map((entry) => entry.to)).toEqual(["draft", "submitted"]);
-    expect(confirmed).toHaveBeenLastCalledWith(expect.objectContaining({ status: "submitted" }));
-  });
-
-  it("returns the existing application without creating when findByJob already finds the job", async () => {
-    const inner = createSessionApplicationRepository();
-    const existing = await inner.create({
-      job: localJobReference(jobA),
-      coverLetter: "",
+    const { onSaved } = renderDialog({
+      repository: wrapRepository(inner, {
+        create: createSpy,
+        adoptCoverLetter: adoptSpy,
+        transitionStatus: transitionSpy,
+      }),
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: { content: "Zweite Fassung", versionSource: "manual", language: "de" },
+      },
     });
-    const createSpy = vi.fn((input: SessionCreateInput) => inner.create(input));
-    const repo = wrapRepository(inner, { create: createSpy });
-    const confirmed = vi.fn();
-
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: true },
-      {
-        repository: repo,
-        isAuthenticated: true,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-        onConfirmed: confirmed,
-      }
-    );
-
-    expect(result).toMatchObject({ ok: true, outcome: "existing" });
-    if (!result.ok) throw new Error("expected ok result");
-    expect(result.application.localId).toBe(existing.localId);
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
     expect(createSpy).not.toHaveBeenCalled();
-    expect(confirmed).toHaveBeenCalledWith(expect.objectContaining({ localId: existing.localId }));
-  });
-
-  it("re-reads and opens the existing application on idempotency_conflict", async () => {
-    const inner = createSessionApplicationRepository();
-    const existing = await inner.create({
-      job: localJobReference(jobA),
-      coverLetter: "",
-    });
-    let lookups = 0;
-    const repo = wrapRepository(inner, {
-      findByJob: async (jobId, signal) => {
-        lookups += 1;
-        if (lookups === 1) return null;
-        return inner.findByJob(jobId, signal);
-      },
-      create: async () => {
-        throw new ApplicationRepositoryError("Idempotency key was reused", "idempotency_conflict");
-      },
-    });
-    const confirmed = vi.fn();
-
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: false },
-      {
-        repository: repo,
-        isAuthenticated: true,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-        onConfirmed: confirmed,
-      }
-    );
-
-    expect(result).toMatchObject({ ok: true, outcome: "existing" });
-    if (!result.ok) throw new Error("expected ok result");
-    expect(result.application.localId).toBe(existing.localId);
-    expect(lookups).toBe(2);
-    expect(confirmed).toHaveBeenCalledWith(expect.objectContaining({ localId: existing.localId }));
-  });
-
-  it("fails closed when the duplicate check is unavailable and performs no create", async () => {
-    const createSpy = vi.fn(async (_input: SessionCreateInput) => {
-      throw new Error("create must not be called");
-    });
-    const repo = wrapRepository(createSessionApplicationRepository(), {
-      findByJob: async () => {
-        throw new ApplicationRepositoryError("RIS is unavailable", "unavailable");
-      },
-      create: createSpy,
-    });
-    const confirmed = vi.fn();
-
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: false },
-      {
-        repository: repo,
-        isAuthenticated: true,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-        onConfirmed: confirmed,
-      }
-    );
-
-    expect(result).toEqual({ ok: false, errorKey: "applications.error.unavailable" });
-    expect(createSpy).not.toHaveBeenCalled();
-    expect(confirmed).not.toHaveBeenCalled();
-  });
-
-  it("does nothing for guests (no duplicate lookup, no create)", async () => {
-    const findSpy = vi.fn(async () => null);
-    const createSpy = vi.fn(async (_input: SessionCreateInput) => {
-      throw new Error("create must not be called");
-    });
-    const repo = wrapRepository(createSessionApplicationRepository(), {
-      findByJob: findSpy,
-      create: createSpy,
-    });
-
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: true },
-      {
-        repository: repo,
-        isAuthenticated: false,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-      }
-    );
-
-    expect(result).toEqual({ ok: false, errorKey: "applications.new.authRequired" });
-    expect(findSpy).not.toHaveBeenCalled();
-    expect(createSpy).not.toHaveBeenCalled();
-  });
-
-  it("rejects invalid application dates before any repository access", async () => {
-    const findSpy = vi.fn(async () => null);
-    const repo = wrapRepository(createSessionApplicationRepository(), { findByJob: findSpy });
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-02-30", markSubmitted: false },
-      {
-        repository: repo,
-        isAuthenticated: true,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-      }
-    );
-    expect(result).toEqual({ ok: false, errorKey: "applications.apply.invalidDate" });
-    expect(findSpy).not.toHaveBeenCalled();
-    expect(normalizeApplicationDateInput("2026-02-30")).toBeNull();
-    expect(normalizeApplicationDateInput("2026-12-01")).toBe("2026-12-01T00:00:00.000Z");
-  });
-
-  it("blocks RIS-unsupported combinations clearly before any remote write", async () => {
-    const findSpy = vi.fn(async () => null);
-    const createSpy = vi.fn(async (_input: SessionCreateInput) => {
-      throw new Error("create must not be called");
-    });
-    const repo = wrapRepository(createSessionApplicationRepository(), {
-      findByJob: findSpy,
-      create: createSpy,
-    });
-    const base = {
-      repository: repo,
-      isAuthenticated: true,
-      storageMode: "remote" as const,
-      remoteWriteAllowed: true,
-    };
-    const cases: Array<[Job, string]> = [
-      [{ ...jobA, location: ["Berlin", "Hamburg"] }, "applications.migration.reasons.location_not_single"],
-      [{ ...jobA, location: [] }, "applications.migration.reasons.location_empty"],
-      [{ ...jobA, source: ["arbeitnow", "arbeitsagentur"] }, "applications.migration.reasons.source_not_single"],
-      [{ ...jobA, source: ["manual"] }, "applications.migration.reasons.manual_job_unsupported"],
-      [{ ...jobA, url: "" }, "applications.migration.reasons.missing_original_url"],
-    ];
-    for (const [job, errorKey] of cases) {
-      const result = await applyJobToApplicationRepository(
-        job,
-        { applicationDate: "2026-12-01", markSubmitted: false },
-        base
-      );
-      expect(result).toEqual({ ok: false, errorKey });
-    }
-    expect(remoteJobReferenceCompatibilityProblem({ ...jobA, location: ["Berlin"] })).toBeNull();
-    expect(findSpy).not.toHaveBeenCalled();
-    expect(createSpy).not.toHaveBeenCalled();
-
-    const consent = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: false },
-      { ...base, remoteWriteAllowed: false }
-    );
-    expect(consent).toEqual({ ok: false, errorKey: "applications.error.storage_consent_required" });
-    expect(createSpy).not.toHaveBeenCalled();
-  });
-
-  it("keeps the confirmed draft state when the optional submitted transition fails", async () => {
-    const inner = createSessionApplicationRepository();
-    const repo = wrapRepository(inner, {
-      transitionStatus: async () => {
-        throw new ApplicationRepositoryError("Application version conflict", "version_conflict");
-      },
-    });
-    const confirmed = vi.fn();
-    const result = await applyJobToApplicationRepository(
-      jobA,
-      { applicationDate: "2026-12-01", markSubmitted: true },
-      {
-        repository: repo,
-        isAuthenticated: true,
-        storageMode: "session",
-        remoteWriteAllowed: true,
-        onConfirmed: confirmed,
-      }
-    );
-    expect(result).toEqual({ ok: false, errorKey: "applications.error.version_conflict" });
-    expect(confirmed).toHaveBeenCalledTimes(1);
-    expect(confirmed.mock.calls[0][0].status).toBe("draft");
-    expect((await inner.findByJob(jobA.slug))?.status).toBe("draft");
-  });
-});
-
-describe("JOB_APPLICATION_HANDOFF_CONTRACT — D5 adoption never marks applied", () => {
-  it("attaches a new cover-letter version only on exact jobId match, keeps status draft and preserves history", async () => {
-    const repo = createSessionApplicationRepository({ now: () => "2026-12-15T10:00:00.000Z" });
-    const created = await repo.create({
-      job: localJobReference(jobA),
-      coverLetter: "Erste Fassung",
-      coverLetterVersion: {
-        versionId: "letter-v1",
-        jobId: jobA.slug,
-        createdAt: "2026-12-15T10:00:00.000Z",
-        content: "Erste Fassung",
-        source: "generated",
-        language: "de",
-      },
-    });
-    expect(created.status).toBe("draft");
-    expect(created.statusHistory).toHaveLength(1);
-
-    const updated = await repo.adoptCoverLetter(created.localId, {
-      expectedVersion: created.version,
-      version: {
-        versionId: "letter-v2",
-        jobId: jobA.slug,
-        createdAt: "2026-12-15T11:00:00.000Z",
-        content: "Zweite Fassung",
-        source: "revised",
-        language: "de",
-      },
-    });
-
-    expect(updated.status).toBe("draft");
-    expect(updated.statusHistory).toEqual(created.statusHistory);
-    expect(updated.documents.coverLetterVersions).toHaveLength(2);
-    expect(updated.documents.coverLetterVersions[0]).toMatchObject({
-      versionId: "letter-v1",
-      content: "Erste Fassung",
-    });
-    expect(updated.documents.coverLetterVersions[1]).toMatchObject({
-      versionId: "letter-v2",
+    expect(adoptSpy).toHaveBeenCalledTimes(1);
+    expect(adoptSpy.mock.calls[0][1].version).toMatchObject({
+      jobId: jobA.slug,
       content: "Zweite Fassung",
+      source: "manual",
     });
-    expect(updated.documents.coverLetterDraft).toBe("Zweite Fassung");
-
-    await expect(
-      repo.adoptCoverLetter(updated.localId, {
-        expectedVersion: updated.version,
-        version: {
-          versionId: "letter-foreign",
-          jobId: jobB.slug,
-          createdAt: "2026-12-15T12:00:00.000Z",
-          content: "Falsche Stelle",
-          source: "manual",
-        },
-      })
-    ).rejects.toMatchObject({ code: "validation_error" });
-
-    const afterRejectedAdoption = await repo.get(updated.localId);
-    expect(afterRejectedAdoption?.status).toBe("draft");
-    expect(afterRejectedAdoption?.documents.coverLetterVersions).toHaveLength(2);
+    expect(transitionSpy).not.toHaveBeenCalled();
+    const stored = await inner.get(seeded.localId);
+    expect(stored?.status).toBe("draft");
+    expect(stored?.documents.coverLetterDraft).toBe("Zweite Fassung");
+    expect(stored?.documents.coverLetterVersions).toHaveLength(1);
   });
-});
 
-describe("JOB_APPLICATION_HANDOFF_CONTRACT — D6 badge / open / refresh / after-failure", () => {
-  it("shows status badges from repository state and opens the existing application from both card types", () => {
+  it("JAH-10: letter adoption never marks an application as submitted and keeps draft/submitted distinct", async () => {
+    const inner = createSessionApplicationRepository();
+    const onSaved = vi.fn();
+    renderDialog({
+      repository: inner,
+      onSaved,
+      request: {
+        job: jobB,
+        source: "letter",
+        letter: { content: "Anschreiben Entwurf", versionSource: "generated", language: "de" },
+      },
+    });
+    await screen.findByLabelText(/Stellenbeschreibung/);
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    const created = onSaved.mock.calls[0][0] as SessionApplicationV1;
+    expect(created.status).toBe("draft");
+    expect(created.statusHistory.map((entry) => entry.to)).toEqual(["draft"]);
+
+    // An already submitted application keeps its status when a letter is added.
+    const seededInner = createSessionApplicationRepository();
+    const seeded = await seedApplication(seededInner);
+    const submitted = await seededInner.transitionStatus(seeded.localId, {
+      expectedVersion: seeded.version,
+      to: "submitted",
+      at: "2026-12-15T10:00:00.000Z",
+      confirmed: true,
+    });
+    cleanup();
+    const existingSaved = vi.fn();
+    renderDialog({
+      repository: seededInner,
+      onSaved: existingSaved,
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: { content: "Anschreiben zu bestehend", versionSource: "manual", language: "de" },
+      },
+    });
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    await waitFor(() => expect(existingSaved).toHaveBeenCalledTimes(1));
+    expect(existingSaved.mock.calls[0][0].status).toBe("submitted");
+    expect((await seededInner.get(submitted.localId))?.statusHistory).toEqual(submitted.statusHistory);
+  });
+
+  it("JAH-11: a confirmed save updates the visible status badge in job search", async () => {
+    signIn();
+    renderApp();
+    await modelReady();
+    await runSearch("react", [jobA, jobB]);
+    fireEvent.click(
+      within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })
+    );
+    const dialog = await screen.findByRole("dialog", { name: "Als beworben eintragen" });
+    await within(dialog).findByLabelText(/Stellenbeschreibung/);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Als Entwurf anlegen" }));
+    const badge = await within(resultCard(jobA.title)).findByRole("button", {
+      name: "Bewerbung öffnen: Frontend Engineer (Entwurf)",
+    });
+    expect(badge).toBeInTheDocument();
+    expect(within(resultCard(jobA.title)).queryByRole("button", { name: "Als beworben eintragen" })).toBeNull();
+    expect(within(resultCard(jobB.title)).getByRole("button", { name: "Als beworben eintragen" })).toBeInTheDocument();
+    expect(await screen.findByText("Bewerbung in der Bewerbungsverwaltung als Entwurf gespeichert.")).toBeInTheDocument();
+  });
+
+  it("JAH-12: a save error keeps the form data, shows a clear message and never shows false success", async () => {
+    const repository = wrapRepository(createSessionApplicationRepository(), {
+      create: async () => {
+        throw new ApplicationRepositoryError("remote failure", "unavailable");
+      },
+    });
+    const { onSaved } = renderDialog({ repository });
+    const title = await screen.findByLabelText(/Stellenbezeichnung/);
+    fireEvent.change(title, { target: { value: "Kept Title" } });
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    expect(
+      await screen.findByText("Die Bewerbungsaktion konnte nicht abgeschlossen werden. Bitte erneut versuchen.")
+    ).toBeInTheDocument();
+    expect(title).toHaveValue("Kept Title");
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(onSaved).not.toHaveBeenCalled();
+    expect(screen.queryByText("Bewerbung in der Bewerbungsverwaltung als Entwurf gespeichert.")).toBeNull();
+
+    // Failed duplicate lookup fails closed: no form and no write.
+    cleanup();
+    const findSpy = vi.fn(async () => {
+      throw new ApplicationRepositoryError("RIS unavailable", "unavailable");
+    });
+    const createSpy = vi.fn(async (_input: SessionCreateInput) => {
+      throw new Error("create must not be called");
+    });
+    renderDialog({
+      repository: wrapRepository(createSessionApplicationRepository(), {
+        findByJob: findSpy,
+        create: createSpy,
+      }),
+    });
+    expect(
+      await screen.findByText("Die Bewerbungsaktion konnte nicht abgeschlossen werden. Bitte erneut versuchen.")
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Als Entwurf anlegen" })).toBeNull();
+    expect(createSpy).not.toHaveBeenCalled();
+  });
+
+  it("JAH-13: enforces identity and existing consent/remote boundaries before writes", async () => {
+    // Guest cannot create.
+    const guestInner = createSessionApplicationRepository();
+    const guestCreate = vi.fn((input: SessionCreateInput) => guestInner.create(input));
+    renderDialog({
+      repository: wrapRepository(guestInner, { create: guestCreate }),
+      isAuthenticated: false,
+    });
+    await screen.findByLabelText(/Stellenbeschreibung/);
+    expect(screen.queryByRole("button", { name: "Als Entwurf anlegen" })).toBeNull();
+    cleanup();
+
+    // Remote storage without consent fails closed.
+    const noConsentInner = createSessionApplicationRepository();
+    const noConsentCreate = vi.fn((input: SessionCreateInput) => noConsentInner.create(input));
+    const noConsent = renderDialog({
+      repository: wrapRepository(noConsentInner, { create: noConsentCreate }),
+      storageMode: "remote",
+      remoteWriteAllowed: false,
+    });
+    await screen.findByLabelText(/Stellenbeschreibung/);
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    expect(await screen.findByText(/Speicherfreigabe liegt noch nicht vor/)).toBeInTheDocument();
+    expect(noConsentCreate).not.toHaveBeenCalled();
+    expect(noConsent.onSaved).not.toHaveBeenCalled();
+    cleanup();
+
+    // Remote mapping limits stay fail-closed (multiple locations not supported).
+    const multiInner = createSessionApplicationRepository();
+    const multiCreate = vi.fn((input: SessionCreateInput) => multiInner.create(input));
+    renderDialog({
+      repository: wrapRepository(multiInner, { create: multiCreate }),
+      storageMode: "remote",
+      remoteWriteAllowed: true,
+      request: {
+        job: { ...jobA, location: ["Berlin", "Hamburg"] },
+        source: "apply",
+      },
+    });
+    await screen.findByLabelText(/Stellenbeschreibung/);
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    expect(await screen.findByText(/Mehrere Standorte werden nicht unterstützt/)).toBeInTheDocument();
+    expect(multiCreate).not.toHaveBeenCalled();
+    cleanup();
+
+    // Existing remote application + letter adopts only through the supported
+    // adapter; not_supported is surfaced without a partial update.
+    const existingInner = createSessionApplicationRepository();
+    const existing = await seedApplication(existingInner);
+    const adoptSpy = vi.fn(async () => {
+      throw new ApplicationRepositoryError("not supported", "not_supported");
+    });
+    const updateSpy = vi.fn((localId: string, input: Parameters<ApplicationRepository["update"]>[1]) =>
+      existingInner.update(localId, input)
+    );
+    renderDialog({
+      repository: wrapRepository(existingInner, { adoptCoverLetter: adoptSpy, update: updateSpy }),
+      storageMode: "remote",
+      remoteWriteAllowed: true,
+      request: {
+        job: jobA,
+        source: "letter",
+        letter: { content: "Remote letter", versionSource: "manual" },
+      },
+    });
+    expect(await screen.findByRole("button", { name: "Änderungen speichern" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen speichern" }));
+    expect(await screen.findByText("Diese Funktion ist im Remote-Modus noch nicht verfügbar.")).toBeInTheDocument();
+    expect(adoptSpy).toHaveBeenCalledTimes(1);
+    expect(updateSpy).not.toHaveBeenCalled();
+    expect((await existingInner.get(existing.localId))?.documents.coverLetterVersions).toHaveLength(0);
+  });
+
+  it("JAH-14: uses only the existing repository — no new endpoint, storage key or AI call", async () => {
+    const inner = createSessionApplicationRepository();
+    const createSpy = vi.fn((input: SessionCreateInput) => inner.create(input));
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
+    const { onSaved } = renderDialog({
+      repository: wrapRepository(inner, { create: createSpy }),
+    });
+    await screen.findByLabelText(/Stellenbeschreibung/);
+    const setItemCallsBeforeSave = setItemSpy.mock.calls.length;
+    fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    expect(createSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(setItemSpy.mock.calls.length).toBe(setItemCallsBeforeSave);
+    expect((await inner.list()).items).toHaveLength(1);
+  });
+
+  it("JAH-15: guest mode remains unchanged (no apply action, no handoff form)", async () => {
+    renderApp();
+    await modelReady();
+    await runSearch("react", [jobA]);
+    expect(screen.queryByRole("button", { name: "Als beworben eintragen" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Als beworben eintragen" })).toBeNull();
+  });
+
+  it("JAH-16: the existing form opens in an accessible, keyboard-safe dialog with dirty guard", async () => {
+    const { onCancel } = renderDialog();
+    const dialog = await screen.findByRole("dialog", { name: "Als beworben eintragen" });
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    const form = await within(dialog).findByLabelText(/Stellenbeschreibung/);
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    fireEvent.change(form, { target: { value: "Geänderte Beschreibung" } });
+    fireEvent.keyDown(form, { key: "Escape" });
+    expect(screen.getByText("Diese ungespeicherte Stellenanzeige verwerfen?")).toBeInTheDocument();
+    expect(onCancel).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Weiter bearbeiten" }));
+    expect(screen.getByRole("button", { name: "Als Entwurf anlegen" })).toBeInTheDocument();
+    expect(document.querySelector(".applications-new__grid")).not.toBeNull();
+    expect(document.querySelector(".application-handoff-dialog")).not.toBeNull();
+  });
+
+  it("JAH-17: D6 badges come from existing application statuses, show unknown when unavailable and make no per-card calls", () => {
     const onOpenApplication = vi.fn();
-    renderResults({
+    const view = renderResults({
       applicationStatuses: {
         [jobA.slug]: { localId: "local-a", status: "draft", version: 1 },
         [jobB.slug]: { localId: "local-b", status: "submitted", version: 2 },
@@ -579,7 +699,6 @@ describe("JOB_APPLICATION_HANDOFF_CONTRACT — D6 badge / open / refresh / after
       isAuthenticated: true,
       onApplyJob: vi.fn(),
     });
-
     const cardA = resultCard(jobA.title);
     const badgeA = within(cardA).getByRole("button", {
       name: "Bewerbung öffnen: Frontend Engineer (Entwurf)",
@@ -588,187 +707,41 @@ describe("JOB_APPLICATION_HANDOFF_CONTRACT — D6 badge / open / refresh / after
     expect(within(cardA).queryByRole("button", { name: "Als beworben eintragen" })).toBeNull();
     fireEvent.click(badgeA);
     expect(onOpenApplication).toHaveBeenCalledWith(jobA.slug, "local-a");
-
     const cardB = resultCard(jobB.title);
-    const badgeB = within(cardB).getByRole("button", {
-      name: "Bewerbung öffnen: Backend Engineer (Beworben / Antwort ausstehend)",
-    });
-    fireEvent.click(badgeB);
-    expect(onOpenApplication).toHaveBeenCalledWith(jobB.slug, "local-b");
-  });
+    expect(within(cardB).getByText("Beworben / Antwort ausstehend")).toBeInTheDocument();
 
-  it("shows unknown status instead of 'not applied' when the repository read is unavailable", () => {
-    renderResults({
-      applicationStatuses: {},
-      applicationStatusReadState: "unavailable",
-      isAuthenticated: true,
-      onApplyJob: vi.fn(),
-    });
-    const cardA = resultCard(jobA.title);
-    expect(within(cardA).getByText("Bewerbungsstatus unbekannt")).toBeInTheDocument();
-    expect(within(cardA).queryByText("Beworben / Antwort ausstehend")).toBeNull();
-    // The action stays available; the explicit confirmation fails closed in the handler.
-    expect(within(cardA).getByRole("button", { name: "Als beworben eintragen" })).toBeInTheDocument();
-  });
-
-  it("renders no apply action for guests", () => {
-    renderResults({
-      isAuthenticated: false,
-      onApplyJob: vi.fn(),
-      applicationStatusReadState: "ready",
-    });
-    expect(screen.queryByRole("button", { name: "Als beworben eintragen" })).toBeNull();
-  });
-
-  it("confirms explicitly with date and optional submitted flag, and shows success only after the repository result", async () => {
-    let resolveApply!: (result: JobApplyResult) => void;
-    const onApplyJob = vi.fn(
-      () =>
-        new Promise<JobApplyResult>((resolve) => {
-          resolveApply = resolve;
-        })
+    view.rerender(
+      <LangProvider>
+        <Results
+          matches={[{ score: 88, why: "a.", prepare: "", job: jobA }]}
+          foundJobs={[jobA, jobB]}
+          onGenerateLetter={() => {}}
+          applicationStatuses={{}}
+          applicationStatusReadState="unavailable"
+          isAuthenticated
+          onApplyJob={vi.fn()}
+        />
+      </LangProvider>
     );
-    renderResults({
-      isAuthenticated: true,
-      onApplyJob,
-      applicationStatusReadState: "ready",
-    });
-
-    fireEvent.click(
-      within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })
-    );
-    const dialog = screen.getByRole("dialog", { name: "Als beworben eintragen" });
-    expect(within(dialog).getByText("Wird nur für diese Sitzung gespeichert.")).toBeInTheDocument();
-    fireEvent.change(within(dialog).getByLabelText(/Bewerbungsdatum/), {
-      target: { value: "2026-12-01" },
-    });
-    fireEvent.click(within(dialog).getByLabelText(/Bereits abgeschickt/));
-    fireEvent.click(within(dialog).getByRole("button", { name: "Eintragen" }));
-
-    expect(onApplyJob).toHaveBeenCalledWith(jobA, {
-      applicationDate: "2026-12-01",
-      markSubmitted: true,
-    });
-    expect(within(dialog).getByRole("button", { name: "Wird eingetragen…" })).toBeDisabled();
-    expect(screen.queryByText("Bewerbung gespeichert und als beworben markiert.")).toBeNull();
-
-    resolveApply({
-      ok: true,
-      outcome: "created",
-      jobId: jobA.slug,
-      application: makeSessionApplication(jobA, { status: "submitted" }),
-    });
-
-    await waitFor(() =>
-      expect(screen.getByText("Bewerbung gespeichert und als beworben markiert.")).toBeInTheDocument()
-    );
-    expect(screen.queryByRole("dialog", { name: "Als beworben eintragen" })).toBeNull();
-  });
-
-  it("rejects an invalid date without calling the repository handler", async () => {
-    const onApplyJob = vi.fn();
-    renderResults({ isAuthenticated: true, onApplyJob, applicationStatusReadState: "ready" });
-    fireEvent.click(
-      within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })
-    );
-    const dialog = screen.getByRole("dialog", { name: "Als beworben eintragen" });
-    fireEvent.change(within(dialog).getByLabelText(/Bewerbungsdatum/), { target: { value: "" } });
-    fireEvent.click(within(dialog).getByRole("button", { name: "Eintragen" }));
-    expect(within(dialog).getByRole("alert")).toHaveTextContent(
-      "Bitte ein gültiges Bewerbungsdatum angeben."
-    );
-    expect(onApplyJob).not.toHaveBeenCalled();
-    expect(screen.queryByText("Bewerbung als Entwurf gespeichert.")).toBeNull();
-  });
-
-  it("keeps the old status and shows an error when the save fails", async () => {
-    const onApplyJob = vi.fn().mockResolvedValue({
-      ok: false,
-      errorKey: "applications.error.unavailable",
-    });
-    renderResults({
-      isAuthenticated: true,
-      onApplyJob,
-      applicationStatusReadState: "ready",
-      applicationStatuses: {
-        [jobB.slug]: { localId: "local-b", status: "draft", version: 1 },
-      },
-    });
-    fireEvent.click(
-      within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })
-    );
-    const dialog = screen.getByRole("dialog", { name: "Als beworben eintragen" });
-    fireEvent.click(within(dialog).getByRole("button", { name: "Eintragen" }));
-
-    expect(await within(dialog).findByRole("alert")).toHaveTextContent(
-      "Die Bewerbungsaktion konnte nicht abgeschlossen werden. Bitte erneut versuchen."
-    );
-    expect(screen.getByRole("dialog", { name: "Als beworben eintragen" })).toBeInTheDocument();
+    expect(within(resultCard(jobA.title)).getByText("Bewerbungsstatus unbekannt")).toBeInTheDocument();
     expect(within(resultCard(jobA.title)).queryByText("Entwurf")).toBeNull();
-    expect(within(resultCard(jobB.title)).getByText("Entwurf")).toBeInTheDocument();
-    expect(screen.queryByText("Bewerbung als Entwurf gespeichert.")).toBeNull();
+    expect(within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })).toBeInTheDocument();
   });
 
-  it("refreshes the visible badge when the derived status changes", () => {
-    const matches = [{ score: 88, why: "a.", prepare: "", job: jobA }];
-    const first = render(
-      <LangProvider>
-        <Results
-          matches={matches}
-          foundJobs={[jobA, jobB]}
-          onGenerateLetter={() => {}}
-          applicationStatuses={{
-            [jobA.slug]: { localId: "local-a", status: "draft", version: 1 },
-          }}
-          applicationStatusReadState="ready"
-        />
-      </LangProvider>
-    );
-    expect(within(resultCard(jobA.title)).getByText("Entwurf")).toBeInTheDocument();
-    first.rerender(
-      <LangProvider>
-        <Results
-          matches={matches}
-          foundJobs={[jobA, jobB]}
-          onGenerateLetter={() => {}}
-          applicationStatuses={{
-            [jobA.slug]: { localId: "local-a", status: "submitted", version: 2 },
-          }}
-          applicationStatusReadState="ready"
-        />
-      </LangProvider>
-    );
-    expect(
-      within(resultCard(jobA.title)).getByText("Beworben / Antwort ausstehend")
-    ).toBeInTheDocument();
-  });
-});
-
-describe("JOB_APPLICATION_HANDOFF_CONTRACT — App integration", () => {
-  it("D4/D6: logged-in user adds a found job, sees the badge, opens it, and status refreshes from applications", async () => {
-    authState.current = {
-      isAuthenticated: true,
-      user: { access_token: "token", profile: { sub: "user-a", iss: AUTH_ISSUER } },
-    };
+  it("JAH-18: opens the existing application via applicationNavigation and refreshes the badge after the management save", async () => {
+    signIn();
     renderApp();
     await modelReady();
     await runSearch("react", [jobA, jobB]);
-
-    // Guest-only sign-in path does not apply: logged-in user has the action.
-    const card = resultCard(jobA.title);
-    fireEvent.click(within(card).getByRole("button", { name: "Als beworben eintragen" }));
+    fireEvent.click(
+      within(resultCard(jobA.title)).getByRole("button", { name: "Als beworben eintragen" })
+    );
     const dialog = await screen.findByRole("dialog", { name: "Als beworben eintragen" });
-    fireEvent.change(within(dialog).getByLabelText(/Bewerbungsdatum/), {
-      target: { value: "2026-12-01" },
-    });
-    fireEvent.click(within(dialog).getByRole("button", { name: "Eintragen" }));
-
-    expect(await screen.findByText("Bewerbung als Entwurf gespeichert.")).toBeInTheDocument();
+    await within(dialog).findByLabelText(/Stellenbeschreibung/);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Als Entwurf anlegen" }));
     const badge = await within(resultCard(jobA.title)).findByRole("button", {
       name: "Bewerbung öffnen: Frontend Engineer (Entwurf)",
     });
-    expect(within(resultCard(jobA.title)).queryByRole("button", { name: "Als beworben eintragen" })).toBeNull();
-
     fireEvent.click(badge);
     await waitFor(() => expect(window.location.pathname).toBe("/profil"));
     expect(window.location.search).toBe("?tab=applications");
@@ -776,7 +749,6 @@ describe("JOB_APPLICATION_HANDOFF_CONTRACT — App integration", () => {
       expect(screen.getByRole("heading", { name: "Frontend Engineer" })).toBeInTheDocument()
     );
 
-    // Existing ApplicationsSection transition updates the shared search badge.
     const statusSection = screen.getByRole("heading", { name: "Statusverwaltung" }).closest("section");
     if (!statusSection) throw new Error("status section not found");
     fireEvent.click(
@@ -796,12 +768,5 @@ describe("JOB_APPLICATION_HANDOFF_CONTRACT — App integration", () => {
         })
       ).toBeInTheDocument()
     );
-  });
-
-  it("D4: guest sees no apply action in live search results", async () => {
-    renderApp();
-    await modelReady();
-    await runSearch("react", [jobA]);
-    expect(screen.queryByRole("button", { name: "Als beworben eintragen" })).toBeNull();
   });
 });

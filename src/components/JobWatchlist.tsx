@@ -9,6 +9,10 @@ import {
 } from "../lib/jobWatchlist";
 import SourceBadge from "./SourceBadge";
 import JobDetailDialog from "./JobDetailDialog";
+import type {
+  JobApplicationStatusEntry,
+  JobApplicationStatusReadState,
+} from "./Results";
 
 interface Props {
   entries: WatchlistJobSnapshot[];
@@ -16,6 +20,10 @@ interface Props {
   onGenerateLetter?: (job: Job, prepare: string) => void;
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
   translationModel?: string | null;
+  applicationStatuses?: Record<string, JobApplicationStatusEntry>;
+  applicationStatusReadState?: JobApplicationStatusReadState;
+  onApply?: (job: Job) => void;
+  onOpenApplication?: (jobId: string, localId: string) => void;
 }
 
 const PREVIEW_MAX = 200;
@@ -37,6 +45,10 @@ export default function JobWatchlist({
   onGenerateLetter,
   onAtsEvaluate,
   translationModel = null,
+  applicationStatuses = {},
+  applicationStatusReadState = "idle",
+  onApply,
+  onOpenApplication,
 }: Props) {
   const { t } = useLang();
   const [detailJob, setDetailJob] = useState<Job | null>(null);
@@ -65,6 +77,9 @@ export default function JobWatchlist({
             const location = formatGermanLocation(job.location) || t("match.locationNotStated");
             const postingUrl = safeExternalUrl(job.url);
             const preview = buildPlainPreview(entry);
+            const applicationStatus = applicationStatuses[entry.slug] ?? null;
+            const applicationStatusUnknown =
+              !applicationStatus && applicationStatusReadState === "unavailable";
             return (
               <li key={entry.slug} className="watchlist-card" data-watchlist-slug={entry.slug}>
                 <div className="watchlist-card__head">
@@ -74,6 +89,32 @@ export default function JobWatchlist({
                 <div className="meta">
                   <span>{location}</span>
                   <SourceBadge sources={job.source} />
+                  {applicationStatus ? (
+                    onOpenApplication ? (
+                      <button
+                        type="button"
+                        className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}
+                        aria-label={t("applications.apply.openAria", {
+                          title,
+                          status: t(`applications.status.${applicationStatus.status}`),
+                        })}
+                        onClick={() => onOpenApplication(entry.slug, applicationStatus.localId)}
+                      >
+                        {t(`applications.status.${applicationStatus.status}`)}
+                      </button>
+                    ) : (
+                      <span className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}>
+                        {t(`applications.status.${applicationStatus.status}`)}
+                      </span>
+                    )
+                  ) : applicationStatusUnknown ? (
+                    <span
+                      className="applications-status-pill application-status-badge application-status-badge--unknown"
+                      role="status"
+                    >
+                      {t("applications.apply.statusUnknown")}
+                    </span>
+                  ) : null}
                 </div>
                 {preview && <p className="watchlist-card__description">{preview}</p>}
                 <div className="job-actions">
@@ -114,6 +155,15 @@ export default function JobWatchlist({
                       {t("match.atsEvaluate")}
                     </button>
                   )}
+                  {onApply && !applicationStatus && (
+                    <button
+                      type="button"
+                      className="application-apply-btn job-action--secondary"
+                      onClick={() => onApply(job)}
+                    >
+                      {t("applications.apply.action")}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="watchlist-remove job-action--secondary"
@@ -133,6 +183,12 @@ export default function JobWatchlist({
         <JobDetailDialog
           job={detailJob}
           translationModel={translationModel}
+          applicationStatus={applicationStatuses[detailJob.slug] ?? null}
+          applicationStatusUnknown={
+            !applicationStatuses[detailJob.slug] && applicationStatusReadState === "unavailable"
+          }
+          onOpenApplication={onOpenApplication}
+          onApply={onApply}
           onClose={() => setDetailJob(null)}
           onGenerateLetter={(job, prepare) => {
             setDetailJob(null);

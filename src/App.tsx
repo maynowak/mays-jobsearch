@@ -18,11 +18,13 @@ import JobSources from "./components/JobSources";
 import ModelSelector from "./components/ModelSelector";
 import Status from "./components/Status";
 import Results, {
-  type JobApplyInput,
-  type JobApplyResult,
   type JobApplicationStatusEntry,
   type JobApplicationStatusReadState,
 } from "./components/Results";
+import ApplicationHandoffDialog, {
+  type ApplicationHandoffRequest,
+  type PendingLetterHandoff,
+} from "./components/ApplicationHandoffDialog";
 import JobWatchlist from "./components/JobWatchlist";
 import SearchResultsSummary from "./components/SearchResultsSummary";
 import SearchIntelligence from "./components/SearchIntelligence";
@@ -122,14 +124,15 @@ import {
   type RisRemoteCapability,
 } from "./lib/applications/remoteCapability";
 import { beginNewManualJobSession } from "./lib/applications/manualJobSession";
-import { isManualJob } from "./lib/applications/manualJob";
 import { ApplicationRepositoryError } from "./lib/applications/repositoryTypes";
 import type { ApplicationRepository } from "./lib/applications/repositoryTypes";
-import type {
-  ApplicationCvReferenceV1,
-  ApplicationJobReferenceV1,
-  CoverLetterVersionV1,
-} from "./lib/applications/contractTypes";
+import type { ApplicationCvReferenceV1, CoverLetterVersionSource } from "./lib/applications/contractTypes";
+export {
+  buildApplicationJobReference,
+  normalizeApplicationDateInput,
+  remoteJobReferenceCompatibilityProblem,
+  remoteReferenceCompatibilityProblem,
+} from "./lib/applications/jobHandoff";
 import {
   createEmptyCvBuilderDraft,
   hasCvBuilderContent,
@@ -302,158 +305,6 @@ interface JobDataset {
   profile: Profile;
 }
 
-export function buildApplicationJobReference(job: Job): ApplicationJobReferenceV1 {
-  const manual = isManualJob(job);
-  const source = job.source?.length ? job.source : manual ? ["manual"] : [];
-  return {
-    jobId: job.slug,
-    title: job.title,
-    companyName: job.company_name,
-    location: job.location ?? [],
-    source,
-    ...(job.url ? { originalUrl: job.url } : {}),
-    ...(manual ? { jobOrigin: "manual" as const } : {}),
-  };
-}
-
-export function remoteReferenceCompatibilityProblem(
-  reference: ApplicationJobReferenceV1
-): string | null {
-  if (reference.jobOrigin === "manual" || reference.source.includes("manual")) {
-    return "manual_job_unsupported";
-  }
-  if (reference.source.length !== 1) return "source_not_single";
-  if (reference.location.length === 0) return "location_empty";
-  if (reference.location.length !== 1) return "location_not_single";
-  if (!reference.originalUrl) return "missing_original_url";
-  return null;
-}
-
-export function remoteJobReferenceCompatibilityProblem(job: Job): string | null {
-  return remoteReferenceCompatibilityProblem(buildApplicationJobReference(job));
-}
-
-export function normalizeApplicationDateInput(value: string): string | null {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) return null;
-  return parsed.toISOString();
-}
-
-export interface JobApplicationHandoffDeps {
-  repository: ApplicationRepository;
-  isAuthenticated: boolean;
-  storageMode: "session" | "remote";
-  remoteWriteAllowed: boolean;
-  isCurrent?: () => boolean;
-  now?: () => string;
-  onConfirmed?: (application: SessionApplicationV1) => void;
-}
-
-export async function applyJobToApplicationRepository(
-  job: Job,
-  input: JobApplyInput,
-  deps: JobApplicationHandoffDeps
-): Promise<JobApplyResult> {
-  const isCurrent = deps.isCurrent ?? (() => true);
-  const errorKeyFor = (err: unknown): string =>
-    err instanceof ApplicationRepositoryError
-      ? `applications.error.${err.code}`
-      : "applications.actionError";
-  const fail = (errorKey: string): JobApplyResult => ({ ok: false, errorKey });
-  if (!deps.isAuthenticated) return fail("applications.new.authRequired");
-  if (!isCurrent()) return fail("applications.error.session_ended");
-  if (!job || typeof job.slug !== "string" || !job.slug.trim()) {
-    return fail("applications.error.validation_error");
-  }
-  const applicationDate = normalizeApplicationDateInput(input.applicationDate);
-  if (!applicationDate) return fail("applications.apply.invalidDate");
-  const reference = buildApplicationJobReference(job);
-  if (deps.storageMode === "remote") {
-    const problem = remoteReferenceCompatibilityProblem(reference);
-    if (problem) return fail(`applications.migration.reasons.${problem}`);
-    if (!deps.remoteWriteAllowed) return fail("applications.error.storage_consent_required");
-  }
-  const repository = deps.repository;
-  const confirmed = (
-    application: SessionApplicationV1,
-    next: JobApplyResult
-  ): JobApplyResult => {
-    if (isCurrent()) deps.onConfirmed?.(application);
-    return next;
-  };
-
-  // Fail closed when the duplicate check cannot be verified.
-  let existing: SessionApplicationV1 | null;
-  try {
-    existing = await repository.findByJob(job.slug);
-  } catch (err) {
-    return fail(errorKeyFor(err));
-  }
-  if (!isCurrent()) return fail("applications.error.session_ended");
-  if (existing) {
-    return confirmed(existing, {
-      ok: true,
-      outcome: "existing",
-      application: existing,
-      jobId: job.slug,
-    });
-  }
-
-  let application: SessionApplicationV1;
-  try {
-    application = await repository.create({
-      job: reference,
-      coverLetter: "",
-      idempotencyKey: `apply:${job.slug}`,
-      applicationDate,
-    });
-  } catch (err) {
-    if (err instanceof ApplicationRepositoryError && err.code === "idempotency_conflict") {
-      let raced: SessionApplicationV1 | null;
-      try {
-        raced = await repository.findByJob(job.slug);
-      } catch (rerr) {
-        return fail(errorKeyFor(rerr));
-      }
-      if (!isCurrent()) return fail("applications.error.session_ended");
-      if (raced) {
-        return confirmed(raced, {
-          ok: true,
-          outcome: "existing",
-          application: raced,
-          jobId: job.slug,
-        });
-      }
-      return fail("applications.error.idempotency_conflict");
-    }
-    return fail(errorKeyFor(err));
-  }
-  if (!isCurrent()) return fail("applications.error.session_ended");
-
-  let finalApplication = application;
-  if (input.markSubmitted) {
-    try {
-      finalApplication = await repository.transitionStatus(application.localId, {
-        expectedVersion: application.version,
-        to: "submitted",
-        at: (deps.now ?? (() => new Date().toISOString()))(),
-        confirmed: true,
-      });
-    } catch (err) {
-      if (isCurrent()) deps.onConfirmed?.(application);
-      return fail(errorKeyFor(err));
-    }
-    if (!isCurrent()) return fail("applications.error.session_ended");
-  }
-  return confirmed(finalApplication, {
-    ok: true,
-    outcome: "created",
-    application: finalApplication,
-    jobId: job.slug,
-  });
-}
-
 export default function App() {
   const { t, lang } = useLang();
   // Route aus URL ableiten (reaktiv bei Navigation)
@@ -536,6 +387,11 @@ const isSearch = window.location.pathname === "/search";
     tab?: "overview" | "communication" | "documents" | "history";
   } | null>(null);
   const lastAdoptedApplicationIdRef = useRef<string | null>(null);
+  const [applicationHandoff, setApplicationHandoff] = useState<ApplicationHandoffRequest | null>(null);
+  const pendingLetterHandoffRef = useRef<{
+    resolve: (result: "created" | "updated") => void;
+    reject: (error: unknown) => void;
+  } | null>(null);
   const applicationStatusScope = authProfileKey ?? "guest";
   const applicationStatusScopeRef = useRef(applicationStatusScope);
   applicationStatusScopeRef.current = applicationStatusScope;
@@ -986,6 +842,12 @@ const isSearch = window.location.pathname === "/search";
       setConsentDismissed(false);
       setLetterJob(null);
       setPendingLetterContext(null);
+      setApplicationHandoff(null);
+      if (pendingLetterHandoffRef.current) {
+        const pending = pendingLetterHandoffRef.current;
+        pendingLetterHandoffRef.current = null;
+        pending.reject(new ApplicationRepositoryError("Session ended", "session_ended"));
+      }
       applicationRepository.invalidate();
       beginNewApplicationSession();
       beginNewManualJobSession();
@@ -2018,127 +1880,80 @@ const isSearch = window.location.pathname === "/search";
     handleCvProcess(id);
   };
 
+  const settlePendingLetterHandoff = (result: "created" | "updated" | null) => {
+    const pending = pendingLetterHandoffRef.current;
+    pendingLetterHandoffRef.current = null;
+    if (!pending) return;
+    if (result) pending.resolve(result);
+    else pending.reject(new ApplicationRepositoryError("Application adoption was cancelled", "aborted"));
+  };
+
   const handleAdoptLetterAsApplication = async (payload: {
     job: Job;
     letter: string;
     cvReference?: ApplicationCvReferenceV1;
-    versionSource?: "generated" | "revised" | "manual";
+    versionSource?: CoverLetterVersionSource;
     language?: "de" | "en";
     model?: string | null;
   }): Promise<"created" | "updated"> => {
-    const epoch = sessionEpochRef.current;
-    const createdAt = new Date().toISOString();
-    const versionId =
-      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-        ? `letter-${crypto.randomUUID()}`
-        : `letter-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const version: CoverLetterVersionV1 = {
-      versionId,
-      jobId: payload.job.slug,
-      createdAt,
+    if (!isAuth) {
+      const message = t("applications.new.authRequired");
+      setStatus({ type: "error", message });
+      throw new ApplicationRepositoryError(message, "unauthorized");
+    }
+    if (pendingLetterHandoffRef.current) {
+      throw new ApplicationRepositoryError("Application handoff already active", "conflict");
+    }
+    const letter: PendingLetterHandoff = {
       content: payload.letter,
-      source: payload.versionSource ?? "manual",
+      ...(payload.cvReference ? { cvReference: payload.cvReference } : {}),
+      ...(payload.versionSource ? { versionSource: payload.versionSource } : {}),
       ...(payload.language ? { language: payload.language } : {}),
       ...(payload.model ? { model: payload.model } : {}),
     };
-    const jobReference = buildApplicationJobReference(payload.job);
-
-    const apply = (application: SessionApplicationV1) => {
-      lastAdoptedApplicationIdRef.current = application.localId;
-      recordConfirmedApplication(application);
-      setApplicationRefreshToken((current) => current + 1);
-      setStatus({ type: "info", message: t("applications.adoptedNotice") });
-    };
-
-    const adoptExisting = async (existing: SessionApplicationV1) => {
-      const updated = await applicationRepository.adoptCoverLetter(existing.localId, {
-        expectedVersion: existing.version,
-        version,
-        ...(payload.cvReference ? { cvReference: payload.cvReference } : {}),
-      });
-      if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-      apply(updated);
-      return "updated" as const;
-    };
-
-    try {
-      if (applicationStorageMode === "remote") {
-        if (remoteCapabilityRef.current?.writeAllowed !== true) {
-          const message = t("applications.error.storage_consent_required");
-          setStatus({ type: "error", message });
-          throw new ApplicationRepositoryError(message, "storage_consent_required");
-        }
-        if (payload.cvReference?.cvSource === "builder") {
-          const message = t("applications.migration.reasons.builder_cv_unsupported");
-          setStatus({ type: "error", message });
-          throw new ApplicationRepositoryError(message, "not_supported");
-        }
-      }
-      const existing = await applicationRepository.findByJob(payload.job.slug);
-      if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-      if (existing) return await adoptExisting(existing);
-
-      if (applicationStorageMode === "remote") {
-        const problem = remoteReferenceCompatibilityProblem(jobReference);
-        if (problem) {
-          const message = t(`applications.migration.reasons.${problem}`);
-          setStatus({ type: "error", message });
-          throw new ApplicationRepositoryError(message, "not_supported");
-        }
-      }
-
-      try {
-        const application = await applicationRepository.create({
-          idempotencyKey: `adopt:${payload.job.slug}`,
-          coverLetter: payload.letter,
-          cvReference: payload.cvReference,
-          coverLetterVersion: version,
-          job: jobReference,
-        });
-        if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-        apply(application);
-        return "created";
-      } catch (err) {
-        if (err instanceof ApplicationRepositoryError && err.code === "idempotency_conflict") {
-          const current = await applicationRepository.findByJob(payload.job.slug);
-          if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-          if (current) return await adoptExisting(current);
-        }
-        throw err;
-      }
-    } catch (err) {
-      if (sessionEpochRef.current === epoch) {
-        setStatus({
-          type: "error",
-          message:
-            err instanceof ApplicationRepositoryError
-              ? t(`applications.error.${err.code}`)
-              : t("applications.actionError"),
-        });
-      }
-      throw err;
-    }
+    const pending = new Promise<"created" | "updated">((resolve, reject) => {
+      pendingLetterHandoffRef.current = { resolve, reject };
+    });
+    setLetterJob(null);
+    setStatus(null);
+    setApplicationHandoff({ job: payload.job, source: "letter", letter });
+    return pending;
   };
 
-  const handleApplyJob = (job: Job, input: JobApplyInput): Promise<JobApplyResult> => {
-    const epoch = sessionEpochRef.current;
-    const repository = applicationRepository;
-    const scope = applicationStatusScope;
-    const isCurrent = () =>
-      sessionEpochRef.current === epoch &&
-      applicationRepositoryRef.current === repository &&
-      applicationStatusScopeRef.current === scope;
-    return applyJobToApplicationRepository(job, input, {
-      repository,
-      isAuthenticated: isAuth,
-      storageMode: applicationStorageMode,
-      remoteWriteAllowed: remoteCapabilityRef.current?.writeAllowed === true,
-      isCurrent,
-      onConfirmed: (application) => {
-        if (!isCurrent()) return;
-        recordConfirmedApplication(application);
-      },
+  const handleApplyJob = (job: Job) => {
+    if (!isAuth) return;
+    setStatus(null);
+    setApplicationHandoff({ job, source: "apply" });
+  };
+
+  const handleApplicationHandoffSaved = (
+    application: SessionApplicationV1,
+    outcome: "created" | "updated"
+  ) => {
+    lastAdoptedApplicationIdRef.current = application.localId;
+    recordConfirmedApplication(application);
+    setApplicationRefreshToken((current) => current + 1);
+    setApplicationHandoff(null);
+    setStatus({
+      type: "info",
+      message: t(
+        outcome === "updated"
+          ? "applications.handoff.updated"
+          : "applications.handoff.savedDraft"
+      ),
     });
+    settlePendingLetterHandoff(outcome);
+  };
+
+  const handleApplicationHandoffCancel = () => {
+    setApplicationHandoff(null);
+    settlePendingLetterHandoff(null);
+  };
+
+  const handleApplicationHandoffOpenLetter = (job: Job) => {
+    setApplicationHandoff(null);
+    settlePendingLetterHandoff(null);
+    setLetterJob({ job, prepare: "" });
   };
 
   const handleOpenApplication = (_jobId: string, localId: string) => {
@@ -5510,6 +5325,20 @@ const isSearch = window.location.pathname === "/search";
     />
   );
 
+  const applicationHandoffNode = applicationHandoff ? (
+    <ApplicationHandoffDialog
+      key={`${applicationHandoff.job.slug}-${applicationHandoff.source}`}
+      request={applicationHandoff}
+      repository={applicationRepository}
+      storageMode={applicationStorageMode}
+      remoteWriteAllowed={remoteCapabilityRef.current?.writeAllowed === true}
+      isAuthenticated={isAuth}
+      onSaved={handleApplicationHandoffSaved}
+      onCancel={handleApplicationHandoffCancel}
+      onOpenLetter={handleApplicationHandoffOpenLetter}
+    />
+  ) : null;
+
   const letterModalNode = letterJob ? (
     <LetterModal
       key={letterJob.job.slug}
@@ -5633,6 +5462,7 @@ const isSearch = window.location.pathname === "/search";
         {cvProcessingUI}
         {cvBuilderUi}
         {letterModalNode}
+        {applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5661,6 +5491,7 @@ const isSearch = window.location.pathname === "/search";
         {cvProcessingUI}
         {cvBuilderUi}
         {letterModalNode}
+        {applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5797,6 +5628,7 @@ const isSearch = window.location.pathname === "/search";
         {cvProcessingUI}
         {cvBuilderUi}
         {letterModalNode}
+        {applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5909,6 +5741,10 @@ const isSearch = window.location.pathname === "/search";
                         setAtsJob(job);
                         setAtsDescriptionOrigin(descriptionOrigin ?? "original");
                       }}
+                      applicationStatuses={jobApplicationStatusView.entries}
+                      applicationStatusReadState={jobApplicationStatusView.readState}
+                      onApply={isAuth ? handleApplyJob : undefined}
+                      onOpenApplication={handleOpenApplication}
                     />
                     <Results
                       matches={matches}
@@ -5923,7 +5759,6 @@ const isSearch = window.location.pathname === "/search";
                       watchlist={watchlist}
                       onToggleWatchlist={handleToggleWatchlist}
                       isAuthenticated={isAuth}
-                      applicationStorageMode={applicationStorageMode}
                       applicationStatuses={jobApplicationStatusView.entries}
                       applicationStatusReadState={jobApplicationStatusView.readState}
                       onApplyJob={handleApplyJob}
@@ -5940,6 +5775,10 @@ const isSearch = window.location.pathname === "/search";
                         setAtsJob(job);
                         setAtsDescriptionOrigin(descriptionOrigin ?? "original");
                       }}
+                      applicationStatuses={jobApplicationStatusView.entries}
+                      applicationStatusReadState={jobApplicationStatusView.readState}
+                      onApply={isAuth ? handleApplyJob : undefined}
+                      onOpenApplication={handleOpenApplication}
                     />
                     <SearchIntelligence
                       phase={intelligencePhase}
@@ -5986,6 +5825,7 @@ const isSearch = window.location.pathname === "/search";
       {route !== "impressum" && (
         <>
           {letterModalNode}
+          {applicationHandoffNode}
 
           {atsJob && (activeAtsEntry || profile) && (
             <ATSModal
