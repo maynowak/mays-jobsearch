@@ -543,10 +543,28 @@ export function previewCareerContextImport(
     normalized.researchReferences.some((reference) => reference.synthetic) ||
     normalized.researchFindings.some((finding) => finding.synthetic) ||
     normalized.recommendations.some((recommendation) => recommendation.synthetic);
+  const warnings: string[] = [];
+  if (merged.conflicts.length > 0) warnings.push("Konflikte erfordern eine explizite Prüfung.");
+  if (isRecord(incoming.extensions) && Object.keys(incoming.extensions).length > 0) {
+    warnings.push("Extensions are not imported.");
+  }
+  if (incoming.sources.some((source) => isRecord(source) && source.locator !== undefined)) {
+    warnings.push("Source locators are removed on import.");
+  }
+  if (incoming.researchFindings.some((finding) => isRecord(finding) && finding.strength !== undefined && finding.strength !== "unknown")) {
+    warnings.push("Research finding strength is reset to unknown.");
+  }
+  if (
+    incoming.reviewStatus !== "pending_user_review" ||
+    incoming.facts.some((fact) => isRecord(fact) && fact.reviewStatus !== "pending_user_review") ||
+    incoming.recommendations.some((recommendation) => isRecord(recommendation) && recommendation.status !== "proposed")
+  ) {
+    warnings.push("Review status is reset to pending_user_review/proposed on import.");
+  }
   return {
     incoming: normalized,
     errors,
-    warnings: merged.conflicts.length > 0 ? ["Konflikte erfordern eine explizite Prüfung."] : [],
+    warnings,
     additions: additions(base, normalized),
     conflicts: merged.conflicts,
     duplicateIds: duplicates,
