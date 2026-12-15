@@ -12194,4 +12194,4 @@ Ergebnis:
 - docs/reports/JM-MOCEF-COCKPIT-UX-01-DISCOVERY.md
 - docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md
 - Backlog: docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md
-- Finaler Head: dffb8ad8 (Index-Commit danach)
+- Finaler Head: der Integrations-Commit des 2.15.0-Kandidaten (Index-Commit danach)
