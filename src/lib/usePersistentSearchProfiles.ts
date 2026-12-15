@@ -33,6 +33,7 @@ import {
 import type { ManualSearchProfile, ManualSearchProfileDraft } from "./manualSearchProfiles";
 import { useCrossTabRefresh } from "./useCrossTabRefresh";
 import { broadcastConsentChanged, broadcastDataChanged } from "./tabSession";
+import { clearSessionRecoveryForPurpose } from "./sessionRecovery";
 
 function mapManual(profile: ManualSearchProfileV1): ManualSearchProfile {
   return {
@@ -75,6 +76,8 @@ export interface PersistentSearchProfiles {
   active: boolean;
   persistentView: boolean;
   loading: boolean;
+  /** True once the latest enabled consent fetch attempt has settled. */
+  consentSettled?: boolean;
   error: string | null;
   consent: SearchProfileConsentState | null;
   manualProfiles: ManualSearchProfile[];
@@ -111,16 +114,28 @@ function searchProfilesErrorKey(error: unknown): string {
   return "consentResult.notConfirmed";
 }
 
+export interface PersistentSearchProfilesOptions {
+  /**
+   * Decision 3: called after a confirmed server-side search-profile storage
+   * withdrawal so the app can purge the affected tab recovery and caches.
+   */
+  onConsentWithdrawn?: () => void;
+}
+
 export function usePersistentSearchProfiles(
   token: string,
-  enabled: boolean
+  enabled: boolean,
+  options?: PersistentSearchProfilesOptions
 ): PersistentSearchProfiles {
+  const onConsentWithdrawnRef = useRef(options?.onConsentWithdrawn);
+  onConsentWithdrawnRef.current = options?.onConsentWithdrawn;
   const baseAvailable = enabled && isRisSearchProfileStorageEnabled() && Boolean(token);
   const [denied, setDenied] = useState(false);
   const available = baseAvailable && !denied;
   const [consent, setConsent] = useState<SearchProfileConsentState | null>(null);
   const [manualProfiles, setManualProfiles] = useState<ManualSearchProfile[]>([]);
   const [loading, setLoading] = useState(false);
+  const [consentSettled, setConsentSettled] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const tokenRef = useRef(token);
   tokenRef.current = token;
@@ -133,6 +148,7 @@ export function usePersistentSearchProfiles(
     if (!baseAvailable) {
       setConsent(null);
       setManualProfiles([]);
+      setConsentSettled(true);
       return;
     }
     const current = tokenRef.current;
@@ -158,6 +174,7 @@ export function usePersistentSearchProfiles(
       setManualProfiles([]);
     } finally {
       setLoading(false);
+      setConsentSettled(true);
     }
   }, [baseAvailable]);
 
@@ -165,6 +182,7 @@ export function usePersistentSearchProfiles(
 
   useEffect(() => {
     setDenied(false);
+    setConsentSettled(false);
     void refresh();
   }, [refresh, token]);
 
@@ -199,6 +217,8 @@ export function usePersistentSearchProfiles(
     setError(null);
     try {
       const withdrawn = await withdrawSearchProfileConsent(current);
+      clearSessionRecoveryForPurpose("search-profile-storage");
+      onConsentWithdrawnRef.current?.();
       setManualProfiles([]);
       await refresh();
       broadcastConsentChanged();
@@ -315,6 +335,7 @@ export function usePersistentSearchProfiles(
     active,
     persistentView,
     loading,
+    consentSettled,
     error,
     consent,
     manualProfiles,

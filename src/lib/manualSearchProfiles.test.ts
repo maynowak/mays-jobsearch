@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Job, Profile } from "../types";
 import {
   MANUAL_SEARCH_PROFILE_SCHEMA_VERSION,
+  MAX_MANUAL_PROFILES,
   applyManualSearchProfileDraft,
   containsJobTerm,
   createManualSearchProfile,
@@ -218,6 +219,23 @@ describe("MAYS-SEARCH-PROFILE-MANUAL-01: session repository", () => {
     // Ein Reload erzeugt eine neue In-Memory-Sammlung.
     const afterReload = createManualSearchProfileRepository(fixedOptions());
     expect(afterReload.list()).toHaveLength(0);
+  });
+
+  it("enforces the recovery-aligned cap of 50 manual profiles without dropping existing ones", () => {
+    const store = createManualSearchProfileRepository(fixedOptions());
+    const base = createManualSearchProfile(draft(), fixedOptions());
+    for (let index = 0; index < MAX_MANUAL_PROFILES; index += 1) {
+      store.save({ ...base, id: `manual-cap-${index}`, name: `Profile ${index}` });
+    }
+    expect(store.list()).toHaveLength(MAX_MANUAL_PROFILES);
+
+    expect(() =>
+      store.save({ ...base, id: "manual-cap-overflow", name: "Overflow" })
+    ).toThrow(/manual_profile_limit_reached/);
+    expect(store.list()).toHaveLength(MAX_MANUAL_PROFILES);
+    expect(store.get("manual-cap-overflow")).toBeNull();
+    // Existing profile updates remain allowed at the cap.
+    expect(store.save({ ...base, id: "manual-cap-0", name: "Updated" }).name).toBe("Updated");
   });
 
   it("keeps manual profiles fully separate from the CV profile store", () => {
