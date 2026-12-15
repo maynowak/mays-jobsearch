@@ -786,7 +786,7 @@ const en: Dict = {
     "Only professional sections are prepared. Name, contact details, address, links and unknown fields are excluded; free text is checked by the existing anonymizer.",
   "letter.builderCvPreview": "Preview of the CV text intended for generation",
   "letter.cvNotUsedYet":
-    "The selected CV is used for this generation. The data remains in this session and is not stored.",
+    "The selected CV is used for this generation. The data remains in this session and is not stored permanently.",
   "letter.existingDescription": "Existing job description",
   "letter.noDescription": "No usable description available.",
   "letter.enrichLabel": "Add more information about the job posting",
@@ -3289,7 +3289,7 @@ const de: Dict = {
     "Es werden nur berufliche Abschnitte vorbereitet. Name, Kontaktdaten, Anschrift, Links und unbekannte Felder sind ausgeschlossen; Freitexte werden durch die bestehende Anonymisierung geprüft.",
   "letter.builderCvPreview": "Vorschau des für die Generierung vorgesehenen Lebenslauftexts",
   "letter.cvNotUsedYet":
-    "Der gewählte CV wird für diese Generierung verwendet. Die Daten bleiben in dieser Sitzung und werden nicht gespeichert.",
+    "Der gewählte CV wird für diese Generierung verwendet. Die Daten bleiben in dieser Sitzung und werden nicht dauerhaft gespeichert.",
   "letter.existingDescription": "Vorhandene Stellenbeschreibung",
   "letter.noDescription": "Keine verwertbare Beschreibung vorhanden.",
   "letter.enrichLabel": "Weitere Informationen zur Stellenanzeige einfügen",
