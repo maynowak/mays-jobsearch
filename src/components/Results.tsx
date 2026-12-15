@@ -1,12 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Job, Match } from "../types";
 import MatchCard from "./MatchCard";
 import JobDetailDialog from "./JobDetailDialog";
 import RemainingCard from "./RemainingCard";
 import MatchRadar from "./MatchRadar";
 import ResultsPagination, { type ResultsPageSize } from "./ResultsPagination";
+import BackToTopButton from "./BackToTopButton";
 import { useLang } from "../i18n";
 import { compareAlphaTitles, parseAlphaRange, alphaSortKey } from "../lib/alphabeticalSort";
+
+// WG-D D2: the grid needs two card columns (2 × 340px) plus the 14px gutter
+// and breathing room. The decision uses the measured results container width,
+// never the window width, because the sidebar and the radar gutter change how
+// much space the results actually have.
+export const RESULTS_GRID_MIN_WIDTH = 760;
+
+const RESULTS_VIEW_STORAGE_KEY = "mj-results-view";
+type ResultsView = "list" | "grid";
 
 interface Props {
   matches: Match[];
@@ -83,13 +93,18 @@ export default function Results({
   translationModel = null,
 }: Props) {
   const { t } = useLang();
-  const [view, setView] = useState<"list" | "grid">(() => {
+  // The stored choice is the user's explicit preference. The effective layout
+  // may temporarily fall back to list for a narrow container without touching
+  // that preference, so widening the container restores the chosen grid.
+  const [viewPreference, setViewPreference] = useState<ResultsView>(() => {
     try {
-      return localStorage.getItem("mj-results-view") === "list" ? "list" : "grid";
+      return localStorage.getItem(RESULTS_VIEW_STORAGE_KEY) === "list" ? "list" : "grid";
     } catch {
       return "grid";
     }
   });
+  const [containerWidth, setContainerWidth] = useState<number | null>(null);
+  const resultsRef = useRef<HTMLElement>(null);
   const [sort, setSort] = useState<SortMode | "auto">("auto");
   const [query, setQuery] = useState("");
   const [alphaInput, setAlphaInput] = useState("");
@@ -102,6 +117,43 @@ export default function Results({
   const focusFrameRef = useRef<number | null>(null);
 
   const entries = useMemo(() => buildEntries(foundJobs, matches), [foundJobs, matches]);
+  const hasEntries = entries.length > 0;
+
+  useLayoutEffect(() => {
+    if (!hasEntries) return;
+    const element = resultsRef.current;
+    if (!element) return;
+    const commitWidth = (width: number) => {
+      if (!Number.isFinite(width) || width <= 0) return;
+      setContainerWidth((current) =>
+        current !== null && Math.abs(current - width) < 0.5 ? current : width
+      );
+    };
+    const readWidth = () => commitWidth(element.getBoundingClientRect().width);
+    readWidth();
+    if (typeof ResizeObserver === "undefined") {
+      const onResize = () => readWidth();
+      window.addEventListener("resize", onResize);
+      return () => window.removeEventListener("resize", onResize);
+    }
+    const observer = new ResizeObserver((observerEntries) => {
+      const entry = observerEntries[0];
+      if (!entry) return;
+      const inlineSize = entry.borderBoxSize?.[0]?.inlineSize;
+      const nextWidth = entry.contentRect?.width ?? inlineSize ?? element.getBoundingClientRect().width;
+      commitWidth(nextWidth);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [hasEntries]);
+
+  const gridAvailable = containerWidth === null || containerWidth >= RESULTS_GRID_MIN_WIDTH;
+  const effectiveView: ResultsView = viewPreference === "grid" && gridAvailable ? "grid" : "list";
+  const chooseView = (next: ResultsView) => {
+    setViewPreference(next);
+    try { localStorage.setItem(RESULTS_VIEW_STORAGE_KEY, next); } catch { /* preference only */ }
+  };
+
   const hasScores = entries.some((entry) => entry.score !== null);
   const effectiveSort: SortMode = sort === "auto"
     ? hasScores ? "score" : "title"
@@ -244,7 +296,14 @@ export default function Results({
   };
 
   return (
-    <section id="matches" className="results" aria-label={t("results.aria")}>
+    <section
+      id="matches"
+      ref={resultsRef}
+      className="results"
+      aria-label={t("results.aria")}
+      data-effective-view={effectiveView}
+      data-grid-available={gridAvailable ? "true" : "false"}
+    >
       <div className="results-header">
         <div className="results-header__main">
           <div>
@@ -361,29 +420,35 @@ export default function Results({
                 <option value="title-desc">{t("results.sortTitleDesc")}</option>
               </select>
             </label>
-            <div className="results-view-toggle" role="group" aria-label={t("results.viewAria")}>
+            <div
+              className="results-view-toggle"
+              role="group"
+              aria-label={t("results.viewAria")}
+              aria-describedby={!gridAvailable ? "results-layout-hint" : undefined}
+            >
               <button
                 type="button"
-                className={view === "list" ? "is-active" : ""}
-                aria-pressed={view === "list"}
-                onClick={() => {
-                  setView("list");
-                  try { localStorage.setItem("mj-results-view", "list"); } catch { /* preference only */ }
-                }}
+                className={effectiveView === "list" ? "is-active" : ""}
+                aria-pressed={effectiveView === "list"}
+                onClick={() => chooseView("list")}
               >
                 {t("results.viewList")}
               </button>
-              <button
-                type="button"
-                className={view === "grid" ? "is-active" : ""}
-                aria-pressed={view === "grid"}
-                onClick={() => {
-                  setView("grid");
-                  try { localStorage.setItem("mj-results-view", "grid"); } catch { /* preference only */ }
-                }}
-              >
-                {t("results.viewGrid")}
-              </button>
+              {gridAvailable && (
+                <button
+                  type="button"
+                  className={effectiveView === "grid" ? "is-active" : ""}
+                  aria-pressed={effectiveView === "grid"}
+                  onClick={() => chooseView("grid")}
+                >
+                  {t("results.viewGrid")}
+                </button>
+              )}
+              {!gridAvailable && (
+                <span id="results-layout-hint" className="visually-hidden">
+                  {t("results.gridUnavailable")}
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -410,14 +475,14 @@ export default function Results({
             effectiveSort,
             String(safePage),
             String(pageSize),
-            view,
+            effectiveView,
           ].join("::")}
           onActivate={() => undefined}
       />
 
       {filteredEntries.length > 0 && (
         <>
-          <ol className={`match-list${view === "grid" ? " match-list--grid" : ""}`}>
+          <ol className={`match-list${effectiveView === "grid" ? " match-list--grid" : ""}`}>
             {pageEntries.map((entry) => {
               const isAnalyzing = entry.job.slug === analyzingJobSlug;
               if (entry.match) {
@@ -509,6 +574,8 @@ export default function Results({
           }}
         />
       )}
+
+      <BackToTopButton />
     </section>
   );
 }

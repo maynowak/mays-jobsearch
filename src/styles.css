@@ -20017,3 +20017,89 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
     filter: none;
   }
 }
+
+/* =====================================================================
+   WG-D D2/D3 — results responsive layout + results-scoped floating
+   back-to-top. Additive only: the older Navbar control is suppressed on
+   result pages so there is exactly one floating action, and the results
+   button stays available on narrow viewports where the container cannot
+   render a two-column grid.
+   ===================================================================== */
+body:has(.results) .back-to-top:not(.back-to-top--results) {
+  display: none;
+}
+
+body:has(.results) .back-to-top.back-to-top--results {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  z-index: 31;
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 86%, var(--accent));
+  color: var(--text);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+body:has(.results) .back-to-top.back-to-top--results .back-to-top__label {
+  display: none;
+}
+
+body:has(.results) .back-to-top.back-to-top--results:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+body:has(.results) .back-to-top.back-to-top--results:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Keep the last results controls scrollable above the floating action. */
+body:has(.results) .results {
+  padding-bottom: 72px;
+  scroll-padding-bottom: 72px;
+}
+
+@media (max-width: 430px) {
+  body:has(.results) .back-to-top.back-to-top--results {
+    right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px));
+    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  }
+}
+
+/* Clear the demo controls / mobile navigation area. */
+body:has(.demo-banner) .back-to-top.back-to-top--results {
+  bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 86px);
+}
+
+/* Hidden while any modal/dialog is open (JS also removes it from the DOM). */
+body:has(.job-detail-overlay) .back-to-top.back-to-top--results,
+body:has(.cv-workflow-overlay) .back-to-top.back-to-top--results,
+body:has(.cv-import-modal) .back-to-top.back-to-top--results,
+body:has(.modal-backdrop) .back-to-top.back-to-top--results,
+body:has(.mobile-overlay) .back-to-top.back-to-top--results {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.results) .back-to-top.back-to-top--results,
+  body:has(.results) .back-to-top.back-to-top--results:hover {
+    transition: none;
+    transform: none;
+  }
+}
