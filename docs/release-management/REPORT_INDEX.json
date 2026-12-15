@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2045,
-    "topLevelReports": 748,
+    "reportFilesTotal": 2046,
+    "topLevelReports": 749,
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379148462
+    "bytes": 379151821
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 676,
+      "entries": 677,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-14",
-      "reportRefs": 738,
+      "reportRefs": 739,
       "prs": [
         1,
         2,
@@ -92,6 +92,7 @@
         133,
         142,
         150,
+        153,
         155,
         157
       ]
@@ -1248,7 +1249,7 @@
     ]
   },
   "linkCheck": {
-    "files": 888,
+    "files": 889,
     "links": 493,
     "localLinks": 356,
     "broken": [
@@ -11412,6 +11413,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-03 · JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md",
+      "bytes": 3359,
+      "contentHash": "d2a226cba1559da0",
+      "title": "JM-SEO-SECURITY-INDEXNOW-01 — CodeQL Alert #129",
+      "category": "security",
+      "classification": "auto",
+      "status": "** REMEDIATED — CODEQL PR CLEAN — MAIN ALERT OPEN PENDING MERGE — INDEPENDENT REVIEW PASS",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        153
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-13 · JM-SEO-SECURITY-INDEXNOW-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

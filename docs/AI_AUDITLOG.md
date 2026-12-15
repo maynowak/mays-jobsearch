@@ -6,8 +6,7 @@ Diese Datei ist das **Log**. Der **Index** steht in `AI_AUDITINDEX.md`. Die Vorl
 liegt zusätzlich maschinenlesbar unter `docs/templates/` — beide tragen dieselben
 16 Pflichtpunkte in derselben Reihenfolge.
 
-===========================================
-## Vorlage
+====================================## Vorlage
 
 Die Vorlage ist **nicht** Teil dieses Logs. Sie liegt unter:
 
@@ -18,8 +17,7 @@ Beide Dateien sind byte-identisch mit `mays-opencode-agents/docs/templates/`.
 Ablage, Index-Pflicht und Statuswerte stehen in der Vorlage selbst.
 
 
-===========================================
-## AGENT & SUBAGENT-REPORT-PFLICHT (verbindlich)
+====================================## AGENT & SUBAGENT-REPORT-PFLICHT (verbindlich)
 
 Jeder beauftragte Subagent (Research/Explore/Review/Observer/** — read-only oder
 schreibend) liefert sein Ergebnis als strukturierten Report nach den 16 Pflichtpunkten.
@@ -11996,6 +11994,15 @@ Ergebnis:
 - **Trust-Anchor:** unverändert; kein roher Commit-Token im Log.
 - Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md
 
+2026-12-13 · JM-SEO-SECURITY-INDEXNOW-01 — CODEQL ALERT #129 REMEDIATED
+- Typ: Security-Diagnose und gezielte Remediation; Branch `feature/jm-seo-security-indexnow-01`; Version 2.14.3 main, Branch unverändert.
+- **Alert:** #129 `js/http-to-file-access` MEDIUM; Taint `fetch response.status` → `result.status` → `writeFileSync`.
+- **Remediation:** numerische Statusvalidierung 100–599, feste Statusklassen und sanitized Result-Schema; root-gebundener symlink-sicherer Result-Pfad (`O_NOFOLLOW`, 0600); Allowlist-Validierung aller expliziten, all-public und gemappten URLs; fail-closed bei unsicheren Changed-File-Pfaden.
+- **Tests:** neue Security-Suite 16/16, fokussiert 78/78, Build PASS, release:verify 6/6, Audit PASS.
+- **CodeQL:** PR #153 PASS, 0 offene PR-Alerts; Main-#129 bleibt bis zum Merge offen, keine Dismissal.
+- **Independent Review:** PASS durch Claude Haiku 5.5; exakt-kanonische URL-Prüfung nachgezogen.
+- **Grenzen:** keine Alert-Unterdrückung, keine Live-Submission, kein Merge/Deploy.
+- Log: docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md
 2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02 — VOLLSTÄNDIGE STELLENDETAILS
 - Typ: UI-Fehlerbehebung; Branch `feature/jm-ux-job-detail-completeness-02`; Version 2.14.0 unverändert.
 - **Befund:** der Detaildialog zeigte nur die Listen-Payload; Nachladen existierte ausschließlich im ATS-Pfad. Die 200-Zeichen-Kürzungen in zwei Providern betreffen nur Fehlerauszüge für Server-Logs.

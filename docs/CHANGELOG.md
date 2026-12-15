@@ -1,3 +1,10 @@
+2026-12-15 — Unreleased (IndexNow Security Hardening, PR #153) — PATCH CANDIDATE
+
+- fix: validate IndexNow HTTP status at the network boundary (integer 100–599), classify 200/202 explicitly and persist only a fixed sanitized result schema.
+- fix: constrain the result file to a root-level, realpath-checked, symlink-rejected path written with O_NOFOLLOW and mode 0600.
+- fix: revalidate all explicit, all-public and changed-file-mapped URLs; reject unsafe traversal paths fail-closed.
+- Security regression suite: 16/16 new tests; IndexNow/workflow/validator focused 78/78.
+- Version remains 2.14.3 (current main); target 2.14.4 is a candidate only. No alert suppression, live submission, tag, deployment or main merge.
 ## [2.14.3] — 2026-12-14
 
 Release über PR #157.
