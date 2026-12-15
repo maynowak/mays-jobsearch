@@ -4,7 +4,7 @@ Task: finish visual documentation for release 2.15.0 in the docs worktree (branc
 
 ## Release facts used
 - Release 2.15.0, MINOR, 2026-12-15; release commit fd99b43b; tag v2.15.0; PR #162; main 6c57b204.
-- Changelog status at 6c57b204: 2.15.0 is a RELEASE CANDIDATE; Main-Merge, automatic Production-Deployment, Tag, and GitHub Release remain separate, not-yet-released steps. Prior entries: 2.14.0 MINOR (2026-12-13, PR #150); 2.14.1 PATCH (2026-12-13, PR #152); 2.14.2 PATCH (2026-12-13); 2.14.3 PATCH (2026-12-14, PR #157); 2.14.4 PATCH (2026-12-15, PR #153; release PR #160). Production at time of writing: Version 2.2.0 · main · df1fe01.
+- Release status: 2.15.0 (MINOR) is released — release commit fd99b43b, tag v2.15.0, GitHub Release published, PR #162 merged, Production verified on both hosts (Version 2.15.0); main after docs closure 6c57b204.
 
 ## Files updated (3)
 - docs/wiki/Visual-Product-Gallery.md — WebP footprint text patched: "42 WebP files, ~3.8 MB" → "28 WebP files, ~2.75 MB". All 27 gallery image refs under `docs/wiki/images/` verified present; no dangling refs. Areas 08 and 14 remain intentionally MISSING with reasons.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Production-Basis: `df1fe01983487b6badcc29653a3f8474f10a5938`
+Production-Basis: `6c57b204` (Version 2.15.0)
 
 ## Abgeschlossen / production-verifiziert
 

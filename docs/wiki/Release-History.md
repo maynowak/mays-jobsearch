@@ -18,7 +18,7 @@
 ## How to Read
 
 - Entries newest first; "candidate" means Main-Merge, Production-Deployment, Tag, and GitHub Release remain separate approval gates (not yet performed at main 6c57b204).
-- Production at time of writing: `Version 2.2.0 · production · main · df1fe01`; 2.15.0 is not yet the production version.
+- Production: Version 2.15.0 · production · main (release commit fd99b43b, tag v2.15.0; main after docs closure 6c57b204).
 - Full details: docs/CHANGELOG.md in the repository.
 
 ## Screenshot

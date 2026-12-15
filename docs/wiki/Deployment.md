@@ -4,7 +4,7 @@
 
 - https://www.mays-job-matcher.app/
 - https://mays-jobsearch.vercel.app/
-- Aktueller Build: `df1fe01` · Version 2.2.0 · `production · main`
+- Aktueller Build: Version 2.15.0 · `main` `6c57b204` (Release-Commit `fd99b43b`, Tag `v2.15.0`)
 
 ## Automatisierung
 

@@ -5,7 +5,7 @@ CV-Workspace in einer Anwendung.
 
 - **Production:** https://www.mays-job-matcher.app/
 - **Zweite Domain:** https://mays-jobsearch.vercel.app/
-- **Aktueller Stand:** `df1fe01` · Version 2.2.0 · `production · main`
+- **Aktueller Stand:** Version 2.15.0 · `main` `6c57b204` · Release-Commit `fd99b43b` (Tag `v2.15.0`)
 - **Repository:** https://github.com/maynowak/mays-jobsearch
 
 ## Schnelleinstieg
