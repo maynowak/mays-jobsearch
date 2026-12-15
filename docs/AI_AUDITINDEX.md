@@ -18,7 +18,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | Log-Einträge | 795 |
 | Einträge mit Report-Verweis | 747 |
 | Verknüpfte Reports | 758 |
-| Reports ohne Log-Eintrag | 0 |
+| Reports ohne Log-Eintrag | 1 |
 | Einträge ohne Statusangabe | 472 |
 
 ## Verknüpfte Reports
@@ -901,4 +901,13 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-15 | JM-PRODUCT-INTEGRATION-2-15-0-01 | NOT_STATED | docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-ROOTCAUSE.md |
 | 2026-12-15 | JM-PRODUCT-INTEGRATION-2-15-0-01 | NOT_STATED | docs/reports/JM-MOCEF-COCKPIT-UX-01-DISCOVERY.md |
 | 2026-12-15 | JM-PRODUCT-INTEGRATION-2-15-0-01 | NOT_STATED | docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md |
+
+## Reports ohne Log-Eintrag
+
+Diese 1 Dateien existieren, werden aber von keinem Eintrag genannt.
+Sie sind Altbestand, solange kein Eintrag sie erwähnt — nicht gelöscht, nur benannt.
+
+| Report |
+| --- |
+| docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md |
 

@@ -3,12 +3,12 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2055,
-    "topLevelReports": 758,
+    "reportFilesTotal": 2057,
+    "topLevelReports": 759,
     "nestedReports": 4,
-    "assets": 1293,
+    "assets": 1294,
     "orphanedAssets": 870,
-    "bytes": 379259209
+    "bytes": 379269896
   },
   "reconciliation": {
     "auditlog": {
@@ -114,6 +114,7 @@
       "docs/reports/02- JM-SECURITY-CI-AUDIT-01-AUDIT_REPORT.md",
       "docs/reports/23-01-JM-DEMO-01-ANONYMOUS-DEMO-EXECUTION_LOG.md",
       "docs/reports/JM-AI-QUALITY-01.md",
+      "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-ARCHITECTURE-GATE.md",
       "docs/reports/JM-QSI-AUTH-CONSENT-RIS-ACCEPTANCE.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -125,7 +126,7 @@
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-01.md",
       "docs/reports/XREPO-RIS-CONSENT-RECOVERY-03.md"
     ],
-    "unreferencedCount": 14,
+    "unreferencedCount": 15,
     "duplicates": [],
     "shaTokenClasses": {
       "tokens": 870,
@@ -1147,6 +1148,7 @@
       "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
+      "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
@@ -1253,9 +1255,9 @@
     ]
   },
   "linkCheck": {
-    "files": 899,
-    "links": 493,
-    "localLinks": 356,
+    "files": 900,
+    "links": 494,
+    "localLinks": 357,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -8890,6 +8892,26 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
+      "bytes": 1441,
+      "contentHash": "0b3c129f86a6fc8a",
+      "title": "JM-PRODUCT-ACCEPTANCE-2-15-0 — Browser Acceptance (W11)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": false,
+      "auditlogEntries": [],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-PRODUCTION-UX-ACCEPTANCE-01.md",
@@ -21250,6 +21272,11 @@
     {
       "path": "docs/reports/assets/JM-PRIVACY-CONSENT-CENTER-01/settings-privacy-center-768.png",
       "bytes": 477403,
+      "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json",
+      "bytes": 9246,
       "referenced": true
     },
     {
