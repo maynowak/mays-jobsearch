@@ -62,6 +62,7 @@ function labels(lang: "de" | "en") {
         formHint: "Werte prüfen und im bestehenden Formular ausdrücklich speichern; danach wird die nächste Bewerbung angeboten.",
         formCancel: "Formular schließen",
         formSave: "Speichern und zur nächsten Bewerbung",
+        formSaved: "Bewerbung gespeichert.",
         markCompleted: "Als gespeichert markieren",
       }
     : {
@@ -102,6 +103,7 @@ function labels(lang: "de" | "en") {
         formHint: "Review and explicitly save in the existing form; the next application is offered afterwards.",
         formCancel: "Close form",
         formSave: "Save and continue to next application",
+        formSaved: "Application saved.",
         markCompleted: "Mark as saved",
       };
 }
@@ -157,6 +159,7 @@ export default function MocefWorkflowPanel({
   const [formOpen, setFormOpen] = useState(false);
   const [formBusy, setFormBusy] = useState(false);
   const [formError, setFormError] = useState("");
+  const [formNotice, setFormNotice] = useState("");
   const [formDirty, setFormDirty] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
 
@@ -171,6 +174,7 @@ export default function MocefWorkflowPanel({
     setSnapshot(next.snapshot());
     setConfirmedAll(false);
     setError("");
+    setFormNotice("");
   }, [preview, repository, mode]);
 
   const current = snapshot?.applications[snapshot.currentIndex] ?? null;
@@ -240,6 +244,7 @@ export default function MocefWorkflowPanel({
       setSnapshot(await engine.completeCurrentWith(verified));
       setFormOpen(false);
       await adoptOwnState();
+      setFormNotice(copy.formSaved);
       onChanged?.();
     } catch (cause) {
       setFormError(cause instanceof Error ? cause.message : copy.error);
@@ -262,6 +267,7 @@ export default function MocefWorkflowPanel({
         setSnapshot(await engine.completeCurrentWith(existing));
         setFormOpen(false);
         await adoptOwnState();
+        setFormNotice(copy.formSaved);
         onChanged?.();
         return;
       }
@@ -298,6 +304,7 @@ export default function MocefWorkflowPanel({
       setSnapshot(await engine.completeCurrentWith(verified));
       setFormOpen(false);
       await adoptOwnState();
+      setFormNotice(copy.formSaved);
       onChanged?.();
     } catch (cause) {
       // The session repository rejects a second draft for the same job
@@ -310,6 +317,7 @@ export default function MocefWorkflowPanel({
             setSnapshot(await engine.completeCurrentWith(raced));
             setFormOpen(false);
             await adoptOwnState();
+            setFormNotice(copy.formSaved);
             onChanged?.();
             return;
           }
@@ -360,6 +368,7 @@ export default function MocefWorkflowPanel({
     if (mode === "REVIEW_STEP_BY_STEP") {
       if (canUseExistingForm) {
         setFormError("");
+        setFormNotice("");
         setFormDirty(false);
         setConfirmClose(false);
         setFormOpen(true);
@@ -382,7 +391,7 @@ export default function MocefWorkflowPanel({
   const canReconcile = Boolean(current?.writeOutcomeUnknown);
 
   return (
-    <section className="mocef-workflow" id="mocef-workflow-panel" aria-label={copy.title}>
+    <section className="mocef-workflow" id="mocef-workflow-panel" aria-label={copy.title} aria-busy={busy || formBusy}>
       <div className="mocef-workflow__head">
         <div>
           <h4>{copy.title}</h4>
@@ -460,6 +469,7 @@ export default function MocefWorkflowPanel({
       )}
 
       {error && <p className="mocef-error" role="alert">{error}</p>}
+      {formNotice && <p className="mocef-ok" role="status">{formNotice}</p>}
 
       {formOpen && current && (
         <div className="mocef-workflow__form">

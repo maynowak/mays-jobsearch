@@ -79,3 +79,53 @@ describe("MOCEF preview invalidation", () => {
     expect(screen.queryByRole("button", { name: "Bestätigten Import anwenden" })).toBeNull();
   });
 });
+
+describe("MOCEF workspace C13 — back keeps current work state", () => {
+  beforeEach(() => localStorage.setItem("mj-lang", "de"));
+  afterEach(() => { cleanup(); localStorage.removeItem("mj-lang"); });
+
+  it("returns to applications without redirecting and keeps selection and draft state on reopen", async () => {
+    const app = {
+      schemaVersion: 1 as const,
+      localId: "back-local-1",
+      job: {
+        jobId: "back-job-1", title: "Back Engineer", companyName: "Back GmbH",
+        location: ["Berlin"], source: ["manual"], jobOrigin: "manual" as const,
+      },
+      documents: { coverLetterDraft: "", coverLetterVersions: [], documentStatus: "missing" as const },
+      createdAt: "2026-12-08T09:00:00Z",
+      updatedAt: "2026-12-08T09:00:00Z",
+      status: "draft" as const,
+      statusHistory: [{ at: "2026-12-08T09:00:00Z", from: null, to: "draft" as const }],
+      history: [],
+      version: 1,
+    };
+    const repository = createSessionApplicationRepository({ initial: [app] });
+    const hrefBefore = window.location.href;
+    render(
+      <LangProvider>
+        <MocefExchangeWorkspace repository={repository} applications={[app]} storageMode="session" />
+      </LangProvider>
+    );
+    const openButton = screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" });
+    fireEvent.click(openButton);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Back Engineer" }));
+    fireEvent.click(screen.getByLabelText("Kontaktdaten"));
+    fireEvent.click(screen.getByLabelText("Gehaltsvorstellung und -angebot"));
+    fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
+    const draft = "Entwurf bleibt erhalten";
+    fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), { target: { value: draft } });
+
+    fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
+    expect(screen.queryByRole("tab", { name: "Import-Vorschau" })).toBeNull();
+    expect(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" })).toHaveFocus();
+    expect(window.location.href).toBe(hrefBefore);
+
+    fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(draft);
+    fireEvent.click(screen.getByRole("tab", { name: "Export" }));
+    expect((screen.getByRole("checkbox", { name: "Back Engineer" }) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByLabelText("Gehaltsvorstellung und -angebot") as HTMLInputElement).checked).toBe(true);
+    expect(window.location.href).toBe(hrefBefore);
+  });
+});
