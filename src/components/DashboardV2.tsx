@@ -109,6 +109,7 @@ const DashboardV2 = ({
   const [mayOpen, setMayOpen] = useState(initialMayOpen);
   const [pendingPrivacySection, setPendingPrivacySection] =
     useState<PrivacySectionId | null>(() => privacySectionFromHash());
+  const [pendingMocefFocus, setPendingMocefFocus] = useState(false);
   // JM-ACCOUNT-MANAGEMENT-01 / JM-22: Live-Status der Bewerbungsspeicherung
   // für die Zusammenfassung in „Mein Konto“ (keine zweite Abfrage).
   const [applicationConsent, setApplicationConsent] =
@@ -146,6 +147,26 @@ const DashboardV2 = ({
     }, 0);
     return () => window.clearTimeout(timeout);
   }, [activeId, pendingPrivacySection]);
+
+  // JM-MOCEF-COCKPIT-UX-01: dashboard navigation jumps to the existing MOCEF
+  // workspace entry inside Applications without removing its own button.
+  useEffect(() => {
+    if (activeId !== 'applications' || !pendingMocefFocus) return;
+    const timeout = window.setTimeout(() => {
+      const element = document.getElementById('mocef-workspace');
+      if (!element) return;
+      const reducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element.scrollIntoView?.({
+        block: 'start',
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+      element.focus({ preventScroll: true });
+      setPendingMocefFocus(false);
+    }, 0);
+    return () => window.clearTimeout(timeout);
+  }, [activeId, pendingMocefFocus]);
 
   // Deep links and cross-component hints.
   useEffect(() => {
@@ -264,6 +285,22 @@ const DashboardV2 = ({
           ) : null}
         </div>
       </header>
+
+      {applicationsSection ? (
+        <nav className="dashboard-v2__mocef-nav" aria-label={t('dashboard.mocefNavLabel')}>
+          <a
+            href="/profil?tab=applications#mocef-workspace"
+            className="dashboard-v2__mocef-link"
+            onClick={(event) => {
+              event.preventDefault();
+              setActiveId('applications');
+              setPendingMocefFocus(true);
+            }}
+          >
+            {t('dashboard.nav.mocef')}
+          </a>
+        </nav>
+      ) : null}
 
       <div className="may-help-control">
         <button

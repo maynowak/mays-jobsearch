@@ -9,7 +9,7 @@ export default function CareerPlanningPanel({ planning }: { planning: CareerPlan
   return (
     <section className="career-planning" aria-labelledby="career-planning-title">
       <div className="career-planning__head">
-        <h3 id="career-planning-title">{copy.title}</h3>
+        <h4 id="career-planning-title">{copy.title}</h4>
         <span>{planning.asOf} · {planning.timezone}</span>
       </div>
       <div className="career-planning__counts">

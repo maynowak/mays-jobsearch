@@ -259,6 +259,7 @@ export default function ApplicationsSection({
   const [followUpDue, setFollowUpDue] = useState("");
   const [followUpNote, setFollowUpNote] = useState("");
   const [followUpError, setFollowUpError] = useState("");
+  const [operationNotice, setOperationNotice] = useState("");
   const tabBaseId = useId();
   const tabRefs = useRef<Record<ApplicationTab, HTMLButtonElement | null>>({
     overview: null,
@@ -505,6 +506,7 @@ export default function ApplicationsSection({
       !controller.signal.aborted;
     operationsRef.current.add(controller);
     setError("");
+    setOperationNotice("");
     try {
       await action(controller.signal, current);
     } catch (err) {
@@ -639,6 +641,7 @@ export default function ApplicationsSection({
     setPendingSubmit(false);
     setDeleteConfirmId(null);
     setError("");
+    setOperationNotice("");
     return true;
   };
 
@@ -715,6 +718,7 @@ export default function ApplicationsSection({
       if (!current()) return;
       replace(updated);
       setPendingSubmit(false);
+      setOperationNotice(t("applications.notice.statusSaved"));
     });
   };
 
@@ -734,6 +738,7 @@ export default function ApplicationsSection({
       });
       if (!current()) return;
       replace(updated);
+      setOperationNotice(t("applications.notice.versionSaved"));
     });
   };
 
@@ -771,6 +776,7 @@ export default function ApplicationsSection({
       });
       if (!current()) return;
       replace(updated);
+      setOperationNotice(t("applications.notice.cvReferenceSaved"));
     });
   };
 
@@ -788,6 +794,7 @@ export default function ApplicationsSection({
       if (!current()) return;
       replace(updated);
       setFeedback("");
+      setOperationNotice(t("applications.notice.feedbackSaved"));
     });
   };
 
@@ -807,6 +814,7 @@ export default function ApplicationsSection({
       replace(updated);
       setInterviewAt("");
       setInterviewNote("");
+      setOperationNotice(t("applications.notice.interviewSaved"));
     });
   };
 
@@ -824,6 +832,7 @@ export default function ApplicationsSection({
       if (!current()) return;
       replace(updated);
       setNote("");
+      setOperationNotice(t("applications.notice.noteSaved"));
     });
   };
 
@@ -841,6 +850,7 @@ export default function ApplicationsSection({
         replace(updated);
         setFollowUpDue(updated.followUp?.dueOn ?? "");
         setFollowUpNote(updated.followUp?.note ?? "");
+        setOperationNotice(t("applications.notice.followUpSaved"));
       },
       (message) => setFollowUpError(message)
     );
@@ -893,6 +903,7 @@ export default function ApplicationsSection({
         replace(updated);
         setFollowUpDue("");
         setFollowUpNote("");
+        setOperationNotice(t("applications.notice.followUpRemoved"));
       },
       (message) => setFollowUpError(message)
     );
@@ -948,6 +959,7 @@ export default function ApplicationsSection({
         replace(updated);
         setEditing(false);
         setEditDirty(false);
+        setOperationNotice(t("applications.notice.saved"));
         if (pending?.source === "edit") {
           pendingNavigationRef.current = null;
           setPendingNavigation(null);
@@ -957,6 +969,7 @@ export default function ApplicationsSection({
       (message, err) => {
         setEditError(message);
         if (err instanceof ApplicationRepositoryError && err.code === "session_ended") {
+          setError(message);
           setEditing(false);
           setEditDirty(false);
           pendingNavigationRef.current = null;
@@ -1005,6 +1018,7 @@ export default function ApplicationsSection({
       link.download = `bewerbung-${application.localId}.json`;
       link.click();
       URL.revokeObjectURL(url);
+      setOperationNotice(t("applications.notice.exported"));
     });
   };
 
@@ -1019,6 +1033,7 @@ export default function ApplicationsSection({
       setEditing(false);
       setEditError("");
       setSelectedId(null);
+      setOperationNotice(t("applications.notice.deleted"));
     });
   };
 
@@ -1262,31 +1277,61 @@ export default function ApplicationsSection({
       {showData && (
         <div className="applications-cockpit">
           <section className="applications-career" aria-labelledby="applications-career-title">
-            <h3 id="applications-career-title" className="visually-hidden">Career Intelligence</h3>
-            <CareerDashboard dashboard={careerDashboard} />
+            <div className="jm-cockpit-section-head">
+              <span className="jm-cockpit-section-position">
+                {t("applications.cockpit.position", { index: 1, total: 3 })}
+              </span>
+              <h3 id="applications-career-title">{t("applications.cockpit.careerTitle")}</h3>
+            </div>
+            <CareerDashboard dashboard={careerDashboard} hiddenMetrics={["totalApplications", "drafts"]} />
             <CareerPlanningPanel planning={careerPlanning} />
             <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} onReset={resetCareerContext} />
           </section>
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
-            <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
-            <div className="applications-metrics__grid">
-              {[
-                ["total", metrics.total, "applications.cockpit.total"],
-                ["draft", metrics.draft, "applications.cockpit.draft"],
-                ["submitted", metrics.submitted, "applications.cockpit.submitted"],
-                ["interview", metrics.interview, "applications.cockpit.interview"],
-                ["followUpOpen", metrics.openFollowUps, "applications.cockpit.openFollowUps"],
-              ].map(([key, count, labelKey]) => (
-                <div className="applications-metric-card" key={String(key)}>
-                  <strong>{String(count)}</strong>
-                  <span>{t(String(labelKey))}</span>
-                </div>
-              ))}
+            <div className="jm-cockpit-section-head">
+              <span className="jm-cockpit-section-position">
+                {t("applications.cockpit.position", { index: 2, total: 3 })}
+              </span>
+              <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
+            </div>
+            <div className="jm-cockpit-kpi-group" data-kpi-group="status">
+              <h4 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupStatus")}</h4>
+              <div className="applications-metrics__grid">
+                {[
+                  ["total", metrics.total, "applications.cockpit.total"],
+                  ["draft", metrics.draft, "applications.cockpit.draft"],
+                  ["submitted", metrics.submitted, "applications.cockpit.submitted"],
+                  ["interview", metrics.interview, "applications.cockpit.interview"],
+                ].map(([key, count, labelKey]) => (
+                  <div className="applications-metric-card" key={String(key)}>
+                    <strong>{String(count)}</strong>
+                    <span>{t(String(labelKey))}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="jm-cockpit-kpi-group" data-kpi-group="follow-ups">
+              <h4 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupFollowUps")}</h4>
+              <div className="applications-metrics__grid">
+                {[
+                  ["followUpOpen", metrics.openFollowUps, "applications.cockpit.openFollowUps"],
+                ].map(([key, count, labelKey]) => (
+                  <div className="applications-metric-card" key={String(key)}>
+                    <strong>{String(count)}</strong>
+                    <span>{t(String(labelKey))}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
           <section className="applications-action-needed" aria-labelledby="applications-action-title">
-            <h3 id="applications-action-title">{t("applications.cockpit.actionNeeded")}</h3>
+            <div className="jm-cockpit-section-head">
+              <span className="jm-cockpit-section-position">
+                {t("applications.cockpit.position", { index: 3, total: 3 })}
+              </span>
+              <h3 id="applications-action-title">{t("applications.cockpit.actionNeeded")}</h3>
+            </div>
             {actionItems.overdue.length + actionItems.today.length + actionItems.soon.length === 0 ? (
               <p className="applications-cockpit__empty">{t("applications.cockpit.noActions")}</p>
             ) : (
@@ -1387,7 +1432,7 @@ export default function ApplicationsSection({
           </ul>
 
           {selected ? (
-            <article className="applications-detail" aria-label={t("applications.detailAria")}>
+            <article className="applications-detail" aria-label={t("applications.detailAria")} aria-busy={busy}>
               <div className="applications-detail__head">
                 <div>
                   <h3 ref={overviewHeadingRef} tabIndex={-1}>{selected.job.title}</h3>
@@ -1487,6 +1532,11 @@ export default function ApplicationsSection({
               )}
 
               {error && <p className="letter-review-warning" role="alert">{error}</p>}
+              {(busy || operationNotice) && (
+                <p className="applications-operation-status" role="status" aria-live="polite">
+                  {busy ? t("applications.notice.saving") : operationNotice}
+                </p>
+              )}
 
               {activeTab === "overview" && (
                 <div

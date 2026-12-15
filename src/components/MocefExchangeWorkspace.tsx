@@ -289,7 +289,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   }, [preview]);
 
   return (
-    <section className="mocef-workspace" aria-labelledby="mocef-workspace-title">
+    <section id="mocef-workspace" className="mocef-workspace" aria-labelledby="mocef-workspace-title" tabIndex={-1}>
       <div className="mocef-workspace__bar">
         <div>
           <h3 id="mocef-workspace-title">{t("mocef.title")}</h3>
@@ -372,7 +372,7 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
               </div>
               <label className="mocef-import__paste">
                 <span>{t("mocef.import.paste")}</span>
-                <textarea value={importText} onChange={(event) => {
+                <textarea className="jm-cockpit-markdown-editor" value={importText} onChange={(event) => {
                   const value = event.currentTarget.value;
                   setImportText(value);
                   importTextRef.current = value;

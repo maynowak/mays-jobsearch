@@ -20017,3 +20017,179 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
     filter: none;
   }
 }
+
+/* =======================================================================
+   JM-MOCEF-COCKPIT-UX-01 — MOCEF cockpit accessibility & UX packages.
+   Additive and scoped. Explicit contrast colours (>= 4.5:1) for the mobile
+   section switcher, its options and the mobile menu links.
+   ======================================================================= */
+.dashboard-section-switcher__label {
+  color: #1b2333;
+}
+
+.dashboard-section-switcher select {
+  color: #1b2333;
+  background-color: #ffffff;
+}
+
+.dashboard-section-switcher select option,
+.layout-profile-command .dashboard-section-switcher select option {
+  color: #1b2333;
+  background-color: #ffffff;
+}
+
+.layout-profile-command .dashboard-section-switcher select {
+  color: #1b2333;
+}
+
+.mobile-menu {
+  color: #1b2333;
+  background-color: #ffffff;
+}
+
+.mobile-link {
+  color: #1b2333;
+}
+
+.mobile-link:hover,
+.mobile-link:focus-visible {
+  color: #0f766e;
+}
+
+.mobile-link.nav-link-active,
+.mobile-link[aria-current="page"] {
+  color: #0f766e;
+}
+
+.mobile-link:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* Editor minimum height (>= 220px) with vertical resize for both markdown editors. */
+.mocef-import__paste textarea,
+.jm-cockpit-markdown-editor {
+  min-height: 220px;
+  resize: vertical;
+}
+
+/* Heading hierarchy, section position indicator and KPI regrouping. */
+.jm-cockpit-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.jm-cockpit-section-position {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: #1b2333;
+  background: #ffffff;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.jm-cockpit-group-title {
+  margin: 0 0 6px;
+  font-size: var(--text-sm);
+  color: #1b2333;
+}
+
+.jm-cockpit-kpi-group {
+  margin-top: 10px;
+}
+
+.applications-operation-status {
+  margin: 8px 0 0;
+  color: #0f766e;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* Infographic zoom/pan stage. */
+.mocef-help-dialog__zoom-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.mocef-help-dialog__zoom-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mocef-help-dialog__zoom-status {
+  color: #1b2333;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.mocef-help-dialog__stage {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-form);
+  cursor: grab;
+  touch-action: none;
+}
+
+.mocef-help-dialog__stage:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mocef-help-dialog__stage img {
+  transform-origin: center center;
+  transition: transform 160ms ease;
+  will-change: transform;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mocef-help-dialog__stage img {
+    transition: none;
+  }
+}
+
+/* MOCEF entry link in the dashboard navigation (visible on desktop and mobile). */
+.dashboard-v2__mocef-nav {
+  margin: 0 0 var(--space-4);
+}
+
+.dashboard-v2__mocef-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: #1b2333;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dashboard-v2__mocef-link:hover,
+.dashboard-v2__mocef-link:focus-visible {
+  color: #0f766e;
+  border-color: #0f766e;
+}
+
+.dashboard-v2__mocef-link:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* JM-MOCEF-COCKPIT-UX-01: heading style parity for regrouped cockpit panels. */
+.career-dashboard__head h4 {
+  margin: 0 0 4px;
+}
+
+.career-planning__head h4 {
+  margin: 0;
+}
