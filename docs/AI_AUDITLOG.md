@@ -12217,3 +12217,9 @@ Ergebnis:
 - **Release-Branch `release/2.15.0`** gepusht (Remote-HEAD verifiziert), **Draft-PR #162** (Basis main, Klassifikation MINOR) angelegt.
 - **Ledger:** Kandidat `rel-2026-12-15-2-15-0` in `RELEASES.json` mit `prs: [{pr: 162, impact: MINOR}]`, `status: prepared`, `releaseApproval: pending`, `sourceCommit` gebunden.
 - Release-Report: docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md
+
+2026-12-15 · rel-2026-12-15-2-15-0 — RELEASE-STATUS: released (Tag v2.15.0, GitHub Release, PR #162 gemergt)
+- Typ: Release-Abschluss; kein neuer Produktcode, keine Versionsänderung.
+- **Merge:** PR #162 regulär gemergt, Merge-Signatur verified/valid; Tag `v2.15.0` signiert/verifiziert auf dem Merge-Commit; GitHub Release veröffentlicht; Ledger `released`/`approved`.
+- **Production:** beide Hosts liefern Version 2.15.0 vom Release-Commit; robots.txt/sitemap.xml 200.
+- Log: docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md

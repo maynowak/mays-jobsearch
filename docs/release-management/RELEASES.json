@@ -687,8 +687,8 @@
       "impact": "MINOR",
       "title": "Product Experience & Application Workflow 2.15.0",
       "date": "2026-12-15",
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "prs": [
         {
           "pr": 162,
@@ -697,9 +697,12 @@
       ],
       "sourceCommit": "d1752d89b283ea26387b5b00bec82b9eec7028e1",
       "trace": {
-        "auditlog": "2026-12-15 · rel-2026-12-15-2-15-0 — RELEASE-KANDIDAT: 2.14.4 → 2.15.0 (MINOR; PR #162) — Freigabe/Ausführung offen",
+        "auditlog": "2026-12-15 · rel-2026-12-15-2-15-0 — RELEASE-STATUS: released (Tag v2.15.0, GitHub Release veröffentlicht, PR #162 gemergt) — Quelle siehe Ledger und Release-Report",
         "report": "docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md"
-      }
+      },
+      "releaseCommit": "fd99b43bdb10ca489712929007669d22ffe320db",
+      "tag": "v2.15.0",
+      "githubRelease": "v2.15.0"
     }
   ]
 }

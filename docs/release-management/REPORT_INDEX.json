@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1294,
     "orphanedAssets": 870,
-    "bytes": 381420438
+    "bytes": 381421350
   },
   "reconciliation": {
     "auditlog": {
@@ -15523,16 +15523,18 @@
     },
     {
       "path": "docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md",
-      "bytes": 10579,
-      "contentHash": "467144cb43070ae1",
+      "bytes": 11491,
+      "contentHash": "9f15af7f93f30e4e",
       "title": "REL-2026-12-15-2-15-0 — Product Experience & Application Workflow (MINOR)",
       "category": "release",
       "classification": "auto",
-      "status": "** `PREPARED — OWNER PUSH/PR AUTHORIZATION PENDING`",
+      "status": "** `RELEASED` (Tag `v2.15.0`, GitHub Release veröffentlicht, Production auf beiden Hosts verifiziert)",
       "firstDate": "2026-12-15",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        162
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-15 · rel-2026-12-15-2-15-0"
