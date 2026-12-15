@@ -12182,3 +12182,16 @@ Ergebnis:
 - **Gates:** Vollsuite 3352 passed / 5 skipped; Release-Management 253/253; `release:verify` 6/6; Audit/Report-Index/Referenzen PASS; Trust-Anchor unverändert.
 - **Quelle:** Ledger und Release-Report.
 - Log: docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md
+
+2026-12-15 · JM-PRODUCT-INTEGRATION-2-15-0-01 — INTEGRATIONSBERICHTE (2.15.0-KANDIDAT, LOKAL)
+- Typ: Integrationsdokumentation; lokal, kein Push, keine Version.
+- Referenzen der in die Integration übernommenen Workstream-Berichte:
+- docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md
+- docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md
+- docs/reports/JM-ATS-COCKPIT-UX-01-DISCOVERY.md
+- docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md
+- docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-ROOTCAUSE.md
+- docs/reports/JM-MOCEF-COCKPIT-UX-01-DISCOVERY.md
+- docs/reports/JM-MOCEF-EXCHANGE-COMPLETENESS-01-DATA-COMPLETENESS-MATRIX.md
+- Backlog: docs/reports/JM-APPLICATION-EXISTING-FLOW-VERIFICATION-01.md
+- Finaler Head: dffb8ad8 (Index-Commit danach)
