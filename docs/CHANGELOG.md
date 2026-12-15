@@ -1,10 +1,33 @@
-2026-12-13 — Unreleased (IndexNow Security Hardening, PR #153) — PATCH CANDIDATE
+2026-12-15 — Unreleased (IndexNow Security Hardening, PR #153) — PATCH CANDIDATE
 
 - fix: validate IndexNow HTTP status at the network boundary (integer 100–599), classify 200/202 explicitly and persist only a fixed sanitized result schema.
 - fix: constrain the result file to a root-level, realpath-checked, symlink-rejected path written with O_NOFOLLOW and mode 0600.
 - fix: revalidate all explicit, all-public and changed-file-mapped URLs; reject unsafe traversal paths fail-closed.
 - Security regression suite: 16/16 new tests; IndexNow/workflow/validator focused 78/78.
-- Version remains 2.14.1 (current main); target 2.14.2 is a candidate only. No alert suppression, live submission, tag, deployment or main merge.
+- Version remains 2.14.3 (current main); target 2.14.4 is a candidate only. No alert suppression, live submission, tag, deployment or main merge.
+## [2.14.3] — 2026-12-14
+
+Release über PR #157.
+
+PATCH: Job Detail Polish Abschluss (JM-UX-JOB-DETAIL-POLISH-04).
+
+- Vierstufiger Beschreibungsvertrag (complete/truncated/suspected/unknown) mit Klartext-Normalisierung; HTML-Tags beeinflussen das Textende nicht.
+- Kompakte gelbe Qualitätsindikatoren auf Karten; Tooltip per Hover, Fokus, Tastatur (Enter/Space) und Touch-Tap; synthetische Mausereignisse nach Touch schließen ihn nicht mehr.
+- Unicode-sichere Karten-Vorschau (keine zerschnittenen Surrogate).
+- Detail-Cockpit: containerbasierte Breite statt Viewport-Arithmetik, dadurch kein Überstand bei 320/390/430 px.
+- Karten und Dialog liefern dasselbe Vollständigkeitsurteil (inkl. leerer Text mit Provider-Angabe).
+- Browser-Harness mit Testserver-Isolation und aktualisierten Assertions.
+
+- Release über PR #155.
+2026-12-14 — Version 2.14.2 (Compact Job Overview & Auto Enrichment PATCH, JM-UX-JOB-DETAIL-RECOVERY-03) — RELEASE CANDIDATE
+
+- fix: result cards are compact again — a collapsed plain-text preview plus exactly one incomplete-source hint; the full description opens in the detail dialog.
+- fix: Arbeitsagentur descriptions are enriched automatically on dialog open, including jobs whose original description is empty.
+- fix: the detail dialog distinguishes quota, unavailable and error states instead of showing one generic failure.
+- fix: duplicate incompleteness warnings are removed; each state renders exactly one status.
+- Version 2.14.2 prepared as PATCH candidate; Main-Merge, Deployment and Tag remain separate approval gates.
+
+- Release-Abschluss: Ledger auf `released`, Teilauslieferung dokumentiert (Doku-PR #154).
 2026-12-13 — Version 2.14.1 (Job Detail Completeness PATCH, PR #152) — RELEASE CANDIDATE
 
 - fix: the detail dialog loads the full job description through the existing detail endpoint and uses the same text for display, ATS and the cover letter.

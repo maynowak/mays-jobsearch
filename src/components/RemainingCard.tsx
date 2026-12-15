@@ -14,6 +14,8 @@ import {
 } from "../lib/jobMeta";
 import { formatGermanLocation } from "../lib/location";
 import { renderSanitizedHtml } from "../lib/safeHtml";
+import { normalizeDescriptionText, providerCompletenessFromJob, resolveDescriptionIntegrity } from "../lib/jobDescriptionReview";
+import DescriptionQualityIndicator from "./DescriptionQualityIndicator";
 import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { translationErrorKey } from "../lib/translationError";
 import HighlightedText from "./HighlightedText";
@@ -23,6 +25,55 @@ import { safeExternalUrl } from "../lib/safeExternalUrl";
 
 function renderHtmlContent(html: string, lang?: string) {
   return renderSanitizedHtml(html, lang);
+}
+
+// JM-UX-JOB-DETAIL-RECOVERY-03: compact overview budget for the collapsed
+// summary preview (plain text only, never HTML/markdown markup). Keep in sync
+// with MatchCard.tsx — this task's file ownership forbids a shared module.
+const DESCRIPTION_PREVIEW_MAX = 200;
+
+function buildDescriptionPreview(text: string): string {
+  const normalized = text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1$2")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/(^|\s)#{1,6}\s+/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (normalized.length <= DESCRIPTION_PREVIEW_MAX) return normalized;
+  // F-01: cut on code points so an emoji at the 200-unit boundary is never
+  // split into a lone surrogate; the preview still ends on a word boundary.
+  let end = 0;
+  let units = 0;
+  for (const char of normalized) {
+    if (units + char.length > DESCRIPTION_PREVIEW_MAX) break;
+    units += char.length;
+    end += char.length;
+  }
+  const cut = normalized.slice(0, end);
+  const boundary = cut.lastIndexOf(" ");
+  const base = boundary > 0 ? cut.slice(0, boundary) : cut;
+  return `${base} …`;
+}
+
+// JM-UX-JOB-DETAIL-POLISH-04 (D10): display-only normalisation of the shown
+// location. Identical parts are dropped case-insensitively in first-seen
+// order, genuinely different places stay, and the job object is never
+// mutated. Keep in sync with MatchCard.tsx — this task's file ownership
+// forbids a shared module.
+function dedupeLocationParts(parts: string[]): string[] {
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const part of parts) {
+    const value = String(part ?? "").trim();
+    if (!value) continue;
+    const key = value.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(value);
+  }
+  return unique;
 }
 
 type TranslationState =
@@ -102,7 +153,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
     : job;
 
   const location =
-    formatGermanLocation(displayJob.location ?? []) ||
+    formatGermanLocation(dedupeLocationParts(displayJob.location ?? [])) ||
     (displayJob.remote ? t("match.remote") : t("match.locationNotStated"));
 
   const date = formatJobDate(displayJob.created_at, lang === "de" ? "de-DE" : "en-GB");
@@ -118,14 +169,29 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
     contractLabel = key ? t(key) : prettifyCode(displayJob.contractType);
   }
 
-  const description = displayJob.description ?? "";
+  const rawDescription = displayJob.description ?? "";
   const descriptionPlain = displayJob.descriptionPlain ?? "";
+  // Whitespace-only HTML carries no readable text: use the plain-text variant
+  // as the best available description instead of misreporting the card as empty.
+  const description =
+    normalizeDescriptionText(rawDescription).length > 0
+      ? rawDescription
+      : normalizeDescriptionText(descriptionPlain).length > 0
+        ? descriptionPlain
+        : rawDescription;
   const descriptionLang = displayJob.language ?? job.language;
   const translatedReady = translation.status === "ready";
   const visibleDescription =
     showTranslation && translatedReady ? translation.text : description;
   const visibleDescriptionLang = showTranslation ? lang : descriptionLang;
   const hasDescription = visibleDescription.trim().length > 0;
+  // Compact overview: the collapsed summary shows a short plain-text preview;
+  // the full sanitized HTML is revealed only when the user expands the
+  // disclosure. An empty description and an insufficient (shortened) source
+  // copy each get exactly one hint — never both.
+  const previewSource = normalizeDescriptionText(visibleDescription);
+  const descriptionMissing = !hasDescription || previewSource.length === 0;
+  const descriptionPreview = buildDescriptionPreview(previewSource);
   const canTranslate =
     (!isAA || Boolean(detailJob)) &&
     Boolean(descriptionLang) && descriptionLang !== lang &&
@@ -170,6 +236,20 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   };
 
   const descriptionIsSufficient = hasSufficientJobDescription(displayJob);
+  // JM-UX-JOB-DETAIL-POLISH-04 (A): one deterministic ending verdict per card.
+  // The lib owns the heuristics (incl. the explicit provider verdict); the card
+  // only decides which single compact signal is shown.
+  // MEDIUM-2: judge the ORIGINAL provider text — the same source the job detail
+  // dialog and MatchCard evaluate. Evaluating the translation while passing the
+  // original job's provider verdict mixed two different texts; the verdict now
+  // never changes just because the translation toggle is on.
+  const descriptionIntegrity = resolveDescriptionIntegrity(
+    description,
+    descriptionPlain,
+    providerCompletenessFromJob(displayJob)
+  );
+  const qualityIndicatorPresent =
+    descriptionIntegrity === "truncated" || descriptionIntegrity === "suspected";
 
   const handleAtsEvaluate = async () => {
     if (!onAtsEvaluate || atsLoading) return;
@@ -197,6 +277,9 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
   const letterJob: Job = detailJob ? displayJob : job;
   const originalUrl = safeExternalUrl(job.url);
   const postingUrl = safeExternalUrl(displayJob.url) ?? originalUrl;
+  // Exactly one primary action per card: the detail/apply action when the
+  // dialog can be opened, otherwise the letter action.
+  const detailActionPresent = Boolean(onOpenDetail);
 
   return (
     <li
@@ -246,7 +329,13 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
           )}
           {detailStatus === "error" && (
             <>
-              <p className="remaining-description remaining-detail-error">{t("results.detailError")}</p>
+              {/* JM-UX-JOB-DETAIL-POLISH-04 (A7): a real load error (fetch
+                  failed) is a different state from the data-quality hint —
+                  own class, own wording, own icon, announced as an alert. */}
+              <p className="remaining-description remaining-detail-error" role="alert">
+                <span className="remaining-detail-error__icon" aria-hidden="true">!</span>
+                {t("results.detailError")}
+              </p>
               {originalUrl && (
                 <a
                   className="remaining-detail-fallback"
@@ -330,23 +419,44 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         </div>
       )}
 
-      {(!isAA || detailJob) && hasDescription && (
-        <details className="remaining-description-wrap" open>
-          <summary className="remaining-more">{t("jobDetail.description")}</summary>
-          <div
-            className="remaining-description__body"
-            lang={visibleDescriptionLang}
-            translate={visibleDescriptionLang === "en" ? "yes" : undefined}
-          >
-            {renderHtmlContent(visibleDescription, visibleDescriptionLang)}
-          </div>
-        </details>
-      )}
+      {(!isAA || detailJob) &&
+        (descriptionMissing ? (
+          <>
+            <p className="job-description-hint" role="note">
+              {t("jobDetail.noDescription")}
+            </p>
+            {/* Missing text and completeness status are separate facts: an
+                explicit provider verdict stays visible without inventing any
+                description text. */}
+            <DescriptionQualityIndicator integrity={descriptionIntegrity} />
+          </>
+        ) : (
+          <>
+            <details className="remaining-description-wrap">
+              <summary className="remaining-description__summary">
+                {`${t("jobDetail.description")}: ${descriptionPreview}`}
+                <DescriptionQualityIndicator integrity={descriptionIntegrity} />
+              </summary>
+              <div
+                className="remaining-description__body"
+                lang={visibleDescriptionLang}
+                translate={visibleDescriptionLang === "en" ? "yes" : undefined}
+              >
+                {renderHtmlContent(visibleDescription, visibleDescriptionLang)}
+              </div>
+            </details>
+            {!descriptionIsSufficient && !qualityIndicatorPresent && (
+              <p className="job-description-hint" role="note">
+                {t("jobDetail.partialDescription")}
+              </p>
+            )}
+          </>
+        ))}
 
       <div className="job-actions">
         {postingUrl && (
           <a
-            className="remaining-link"
+            className="remaining-link job-action--secondary"
             href={postingUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -358,7 +468,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         {onOpenDetail && (
           <button
             type="button"
-            className="btn-ghost"
+            className="btn-ghost job-action--primary"
             aria-haspopup="dialog"
             aria-label={`${t("jobDetail.open")}: ${displayJob.title || t("match.unknownRole")}`}
             onClick={() => onOpenDetail(displayJob)}
@@ -370,7 +480,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         {onGenerateLetter && (
           <button
             type="button"
-            className="letter-btn"
+            className={`letter-btn ${detailActionPresent ? "job-action--secondary" : "job-action--primary"}`}
             onClick={() => onGenerateLetter(letterJob, "")}
           >
             {t("match.generateLetter")}
@@ -380,7 +490,7 @@ export default function RemainingCard({ job, onGenerateLetter, onAtsEvaluate, on
         {onAtsEvaluate && (
           <button
             type="button"
-            className="ats-evaluate-btn"
+            className="ats-evaluate-btn job-action--secondary"
             onClick={() => void handleAtsEvaluate()}
             aria-label={atsLoading ? t("match.atsLoadingDescription") : t("match.atsEvaluate")}
             aria-busy={atsLoading}

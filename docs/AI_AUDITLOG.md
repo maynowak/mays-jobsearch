@@ -17,8 +17,7 @@ Beide Dateien sind byte-identisch mit `mays-opencode-agents/docs/templates/`.
 Ablage, Index-Pflicht und Statuswerte stehen in der Vorlage selbst.
 
 
-===========================================
-## AGENT & SUBAGENT-REPORT-PFLICHT (verbindlich)
+====================================## AGENT & SUBAGENT-REPORT-PFLICHT (verbindlich)
 
 Jeder beauftragte Subagent (Research/Explore/Review/Observer/** — read-only oder
 schreibend) liefert sein Ergebnis als strukturierten Report nach den 16 Pflichtpunkten.
@@ -11996,7 +11995,7 @@ Ergebnis:
 - Log: docs/reports/REL-2026-12-13-2-14-0-RELEASE-CANDIDATE.md
 
 2026-12-13 · JM-SEO-SECURITY-INDEXNOW-01 — CODEQL ALERT #129 REMEDIATED
-- Typ: Security-Diagnose und gezielte Remediation; Branch `feature/jm-seo-security-indexnow-01`; Version 2.14.1 main, Branch unverändert.
+- Typ: Security-Diagnose und gezielte Remediation; Branch `feature/jm-seo-security-indexnow-01`; Version 2.14.3 main, Branch unverändert.
 - **Alert:** #129 `js/http-to-file-access` MEDIUM; Taint `fetch response.status` → `result.status` → `writeFileSync`.
 - **Remediation:** numerische Statusvalidierung 100–599, feste Statusklassen und sanitized Result-Schema; root-gebundener symlink-sicherer Result-Pfad (`O_NOFOLLOW`, 0600); Allowlist-Validierung aller expliziten, all-public und gemappten URLs; fail-closed bei unsicheren Changed-File-Pfaden.
 - **Tests:** neue Security-Suite 16/16, fokussiert 78/78, Build PASS, release:verify 6/6, Audit PASS.
@@ -12004,7 +12003,6 @@ Ergebnis:
 - **Independent Review:** PASS durch Claude Haiku 5.5; exakt-kanonische URL-Prüfung nachgezogen.
 - **Grenzen:** keine Alert-Unterdrückung, keine Live-Submission, kein Merge/Deploy.
 - Log: docs/reports/JM-SEO-SECURITY-INDEXNOW-01.md
-=======
 2026-12-13 · JM-UX-JOB-DETAIL-COMPLETENESS-02 — VOLLSTÄNDIGE STELLENDETAILS
 - Typ: UI-Fehlerbehebung; Branch `feature/jm-ux-job-detail-completeness-02`; Version 2.14.0 unverändert.
 - **Befund:** der Detaildialog zeigte nur die Listen-Payload; Nachladen existierte ausschließlich im ATS-Pfad. Die 200-Zeichen-Kürzungen in zwei Providern betreffen nur Fehlerauszüge für Server-Logs.
@@ -12032,3 +12030,123 @@ Ergebnis:
 - **Externes Review GPT-6.2:** PASS mit Einschränkungen (Heuristik-basiert; responsive nur über das Gate). Nicht als OpenCode-Subagent-Lauf.
 - **Bestätigt:** Kürzungserkennung, Provider-Gate, Ladeaktion, ATS-/Brief-Übergabe.
 - Log: docs/reports/JM-UX-JOB-DETAIL-COMPLETENESS-02-EXECUTION-LOG.md
+
+2026-12-13 · rel-2026-12-13-2-14-1 — RELEASE-STATUS: released (Tag + GitHub Release), Production PARTIAL
+- Typ: Release-Abschluss; keine Produktänderung, kein Deployment-Versuch, keine Testwiederholung.
+- **Signierter Tag** `v2.14.1` auf dem Release-Commit erstellt und gepusht; Signatur gültig.
+- **GitHub Release** `v2.14.1` veröffentlicht (nicht Draft), Rollout-Status im Text ausgewiesen.
+- **Ledger** `rel-2026-12-13-2-14-1` → `released`, Freigabe `approved`.
+- **Auslieferung:** ein Host liefert 2.14.1; kanonische Domain bleibt **RATE_LIMITED / PENDING** (Vercel-Deploy-Limit). Teilauslieferung ausdrücklich dokumentiert.
+- Log: docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md
+
+2026-12-13 · JM-UX-JOB-DETAIL-RECOVERY-03 — KOMPAKTE ÜBERSICHT + AUTO-NACHLADEN (BRANCH)
+- Typ: Produktänderung auf Branch; Basis main; Version **nicht** geändert (2.14.2 nur vorgeschlagen).
+- **P01:** Karten standardmäßig geschlossen, Klartext-Vorschau, genau ein Hinweis, Button-Hierarchie.
+- **P02:** Nachlade-Gate korrigiert (leere Beschreibung zählt als unvollständig), Auto-Load einmalig beim Öffnen, Ladezustand, Fehler/Quote/Nicht-verfügbar getrennt, doppelte Warnungen entfernt.
+- **Tests:** 111/111 über sieben Dateien; `tsc` exit 0. **Acceptance:** exit 0, Overflow 0 px in 12 Kombinationen (DE/EN, Grid/Liste, 1440/768/390).
+- **Review:** unabhängig, PASS-WITH-FINDINGS; zwei MEDIUM-Befunde per Diff als vorbestehend belegt, LOW-Befunde offen.
+- **Guard:** zwei abgeschlossene Slots nach freigegebener Prozedur freigegeben (Backup + Lock).
+- Log: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+- Prüfthemen: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-QA-PLAN.md
+- Messwerte: docs/reports/assets/JM-UX-JOB-DETAIL-RECOVERY-03/SUMMARY.md
+
+2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-VORBEREITUNG 2.14.2 (PATCH, KANDIDAT)
+- Typ: Release-Vorbereitung auf Branch; Basis main; Version im Branch 2.14.2, **kein** Merge, **kein** Deployment, **kein** Tag.
+- **Inhalt:** kompakte Ergebniskarten (Vorschau, genau ein Hinweis) und automatisches Nachladen vollständiger Arbeitsagentur-Details inklusive leerer Beschreibungen; getrennte Zustände für Quote, Nicht-verfügbar und Fehler; keine doppelten Warnungen.
+- **Tests:** Dialog-Completeness auf den automatischen Ladevertrag umgestellt (7 Fälle), zusammen 22/22 grün; `tsc` exit 0. Frühere Missionssuite unverändert 111/111.
+- **Gates:** `release:check` PASS, `release:verify` 6/6, `audit:check` PASS.
+- **Offen:** Owner-Freigabe; Backlog-Positionen REC-01…REC-06 und REC-W01/REC-W02 dokumentiert.
+- Log: docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md
+- Missionslog: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+- Backlog: docs/reports/BACKLOG-JM-UX-JOB-DETAIL-RECOVERY-03.md
+
+2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-STATUS: released (Tag v2.14.2, GitHub Release, PR #155)
+- Typ: Release-Abschluss; keine Produktänderung, kein manueller Deploy, keine kostenpflichtigen Aufrufe.
+- **PR #155:** erforderliche Checks grün (CodeQL, CodeQL Analysis, Release-Klassifikation, beide Vercel-Projekte).
+- **Merge:** signiert, Signatur gültig; Merge-Commit ist Release-Commit.
+- **Tag** `v2.14.2` mit gültiger SSH-Signatur; **GitHub Release** veröffentlicht.
+- **Ledger** auf `released`/`approved` gesetzt.
+- **Production:** Auslieferung über die reguläre Git-Integration; Status siehe Release-Report (kein manueller Eingriff).
+- Log: docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md
+- Missionslog: docs/reports/JM-UX-JOB-DETAIL-RECOVERY-03-EXECUTION-LOG.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — KOMPAKTE QUALITÄTSINDIKATOREN + DETAIL-COCKPIT (BRANCH, LOKAL)
+- Typ: Produktänderung auf Branch; Basis 2.14.2; Version **nicht** geändert (2.14.3 nur vorgeschlagen); **kein Push** (keine Vercel-Preview-Freigabe).
+- **Quality-Vertrag:** vier Zustände `complete/truncated/suspected/unknown`, Provider-Angabe hat Vorrang, zwei Signale für `truncated`, Postanschrift/Kontaktblock zählen nicht als Kürzung.
+- **Karten:** großer Warntext ersetzt durch kompakten gelben Indikator (Hover/Fokus/Tap), keine zusätzliche Kartenhöhe, Ladefehler getrennt; Standort-Deduplizierung.
+- **Dialog:** Cockpit mit Kopfzeile, Qualitäts-Badge, Metadatengruppen, einheitlicher Aktionsleiste, interner Scrollfläche; Fokusfalle und Escape unverändert.
+- **Review:** unabhängig, **FAIL** (2 HIGH); beide am Code bestätigt und in einer Korrekturrunde behoben.
+- **Tests:** 183/183 über acht Dateien, `tsc` 0, `build` 0. **Browser-Harness:** exit 0, 12 Kombinationen, Overflow 0 px.
+- **Guard:** zwei abgeschlossene Slots nach Owner-Freigabe freigegeben (Backup + Lock, Caps unverändert).
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- QA-Plan: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-QA-PLAN.md
+- Review: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-REVIEW.md
+- Backlog: docs/reports/BACKLOG-JM-UX-JOB-DETAIL-POLISH-04.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — CONTRACT VERIFICATION + REGRESSION CONSOLIDATION (LOKAL)
+- Typ: Verifikation und Testkonsolidierung; **keine** Produktlogikänderung; **kein Push**, Version unverändert.
+- **Vertrag:** Preview ist reine Anzeigeableitung, Bewertung auf Originaltext, Dialog nutzt die beste verfügbare Langbeschreibung; `description`/`descriptionPlain` nicht als Short/Long missverstanden.
+- **Neue Tests:** 17 (Preview-/JDC-Vertrag, BA-Detailvertrag) → **200/200** über zehn Dateien, `tsc` exit 0.
+- **Coverage:** 31 COVERED, 12 PARTIALLY, 2 MISSING (BA-10 StrictMode, JDP-06 mobile Aktionen).
+- **Offen:** Browser-Interaktion D01–D10 nicht ausgeführt (Harness-Selektor rot; Korrektur durch belegte Guard-Slots blockiert, keine Umgehung).
+- **Befund F-01:** Preview schneidet auf UTF-16-Einheiten, Emoji an der Grenze kann ein halbes Surrogat ergeben.
+- **Backlog:** JM-MOBILE-SESSION-CONTINUITY-01 (HIGH) dokumentiert, nicht implementiert.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
+- Vertrag: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-CONTRACT-VERIFICATION.md
+- Session-Backlog: docs/reports/JM-MOBILE-SESSION-CONTINUITY-01-BACKLOG.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — FINAL REGRESSION CLOSURE (LOKAL)
+- Typ: Testabschluss; **keine Produktlogikänderung**; kein Push, keine Version.
+- **BA-10** (StrictMode) neu abgedeckt: genau ein Detailabruf im Doppelmount.
+- **Backend** ausgeführt: `job-details`, `detail-enrich`, `apify-actor`, `apify-client`, `ip-quota` → 52/52.
+- **Hauptsuite:** 202/202 über elf Dateien, `tsc` exit 0.
+- **Coverage:** 36 COVERED / 8 PARTIAL / 1 MISSING von 45.
+- **Produktbefund F-02:** Karten bewerten `description` (HTML) statt Klartext → Indikator bleibt bei HTML-Beschreibungen aus. Deshalb ist der Browser-Interaktionsblock D01–D10 nicht grün fahrbar.
+- **Guard:** zwei belegte Slots, keine Lease, **keine** Slot-Freigabe und keine Umgehung; die Produktkorrektur zu F-02 bleibt dadurch blockiert.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — KORREKTURRUNDE 2 (LOKAL)
+- Typ: Produktkorrektur; kein Push, keine Version.
+- **Guard:** Slots waren bereits frei (`slots: {}`), Freigabe nicht verbraucht; keine State-Manipulation.
+- **F-02:** als Messartefakt entlarvt (veralteter Vite-Server Port 5189), Ursache war ein Fremd-Worktree, nicht der Produktcode. Normalisierung dennoch explizit gemacht + 10 Regressionen.
+- **F-01:** behoben, codepoint-sicherer Preview-Schnitt mit Boundary-Test.
+- **Gates:** 233/233, `tsc` 0, `build` 0.
+- **Browser:** 8 von 10 Interaktionen PASS; **D03 (Touch) und D09 (4 px Überstand bei 390) FAIL**, 108 veraltete Harness-Assertions.
+- **Korrekturrunden:** 2/2 verbraucht — keine dritte Runde.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — REVIEW-BESTÄTIGUNG RUNDE 2 (LOKAL)
+- Typ: Review-Ergebnis + Matrixfortschreibung; kein Push, keine Version.
+- **Bestätigt:** F-01 behoben, F-02-Normalisierung korrekt, HIGH-1 weiter behoben; Short/Long- und BA-Vertrag unverändert.
+- **Offen (releasekritisch):** D03 Touch-Tooltip (Ursache ungeklärt), D09 4-px-Überstand bei 390 (`calc(100vw - 8px)` gegen 12 px Padding).
+- **Weitere Befunde:** MEDIUM Karte/Dialog-Diskrepanz bei leerem Text + Provider-Urteil; LOW Tastatur-Enter schließt Tooltip, Budget-Ellipse, Whitespace-Ansicht.
+- **Korrekturrunden:** 2/2 verbraucht.
+- Matrix: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-COVERAGE-MATRIX.md
+
+2026-12-14 · JM-UX-JOB-DETAIL-POLISH-04 — ZUSATZRUHE (OWNER-FREIGABE) + 2.14.3-VORBEREITUNG (LOKAL)
+- Typ: gezielte Korrektur + Release-Vorbereitung; kein Push, kein Merge, kein Deployment.
+- **Guard:** zwei abgeschlossene Slots nach Owner-Freigabe freigegeben (Backup + Lock, Caps unverändert).
+- **D03:** Ursache belegt (Kompatibilitäts-`mouseleave` nach Touch); behoben, Escape/Tap/Tastatur konsistent.
+- **D09:** Ursache belegt (`calc(100vw - 8px)` gegen 12 px Padding); containerbasierte Breite, 5 Viewports ohne Overflow.
+- **Quality:** Karte und Dialog nutzen denselben Resolver.
+- **Harness:** Testserver-Isolation (fail-closed), 108 Legacy-Assertions migriert, 0 gelöscht, **exit 0**, D01–D10 PASS.
+- **Gates:** 240/240, `tsc` 0, `build` 0, `release:verify` 6/6, `audit:check` PASS.
+- **Version:** 2.14.3 gesetzt, Changelog, Ledger `prepared`, Release-Candidate-Report.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Legacy-Map: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-LEGACY-ASSERTION-MAP.md
+- Release: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md
+
+2026-12-14 · rel-2026-12-14-2-14-3 — KORREKTUR ZUR LEGACY-BILANZ + GATES (LOKAL)
+- Typ: Nachweis-Korrektur; kein Produktcode, kein Push.
+- **Bilanz:** 3 entfernte `fail`-Zeilen sind Ersetzungen durch strengere Prüfungen (Preview-Text, unerwartete Summary-Kinder, Indikator-Anzahl/-Integrität/-Label) — keine gelöschte Abdeckung.
+- **Gates:** nach Rebuild `release:verify` 6/6, SEO-Gate PASS (19 Routen, 2.14.3), `release:check` PASS, `audit:check` PASS.
+- Log: docs/reports/JM-UX-JOB-DETAIL-POLISH-04-EXECUTION-LOG.md
+- Release: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md
+
+2026-12-14 · rel-2026-12-14-2-14-3 — RELEASE-STATUS: released (Tag v2.14.3, GitHub Release, PR #157)
+- Typ: Release-Abschluss; kein neuer Produktcode außer einer Test-Escaping-Korrektur für CodeQL.
+- **PR #157:** Required Checks grün; ein HIGH-CodeQL-Alert (`js/incomplete-string-escaping`) im Harness durch Backslash-Escaping behoben.
+- **Merge** signiert, Tag `v2.14.3` signiert und verifiziert, Release veröffentlicht, Ledger `released`.
+- Log: docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md

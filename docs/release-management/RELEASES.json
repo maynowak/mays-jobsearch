@@ -592,12 +592,61 @@
           "impact": "PATCH"
         }
       ],
-      "status": "prepared",
+      "status": "released",
       "trace": {
         "report": "docs/reports/REL-2026-12-13-2-14-1-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-13 · rel-2026-12-13-2-14-1 — RELEASE-KANDIDAT: 2.14.0 → 2.14.1 (PATCH; #152 PATCH) — Quelle siehe Ledger und Release-Report — Freigabe/Ausführung offen"
+        "auditlog": "2026-12-13 · rel-2026-12-13-2-14-1 — RELEASE-STATUS: released (Tag v2.14.1, GitHub Release veröffentlicht; Production-Auslieferung PARTIAL, kanonische Domain RATE_LIMITED) — Quelle siehe Ledger und Release-Report"
       },
-      "releaseApproval": "pending"
+      "releaseApproval": "approved",
+      "releaseCommit": "457cc7914512977332c05ac05f788ec389d9388a",
+      "tag": "v2.14.1",
+      "githubRelease": "v2.14.1"
+    },
+    {
+      "releaseId": "rel-2026-12-14-2-14-2",
+      "title": "Compact Job Overview & Auto Enrichment",
+      "date": "2026-12-14",
+      "baseVersion": "2.14.1",
+      "version": "2.14.2",
+      "impact": "PATCH",
+      "prs": [
+        {
+          "pr": 155,
+          "impact": "PATCH"
+        }
+      ],
+      "status": "released",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-14-2-14-2-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-2 — RELEASE-STATUS: released (Tag v2.14.2, GitHub Release veröffentlicht, PR #155 gemergt) — Quelle siehe Ledger und Release-Report"
+      },
+      "releaseApproval": "approved",
+      "releaseCommit": "e2da96cf8aaa586bde201dc3e5ea4c33f4c4c12d",
+      "tag": "v2.14.2",
+      "githubRelease": "v2.14.2"
+    },
+    {
+      "releaseId": "rel-2026-12-14-2-14-3",
+      "version": "2.14.3",
+      "baseVersion": "2.14.2",
+      "impact": "PATCH",
+      "title": "Job Detail Polish Closure",
+      "date": "2026-12-14",
+      "status": "released",
+      "releaseApproval": "approved",
+      "prs": [
+        {
+          "pr": 157,
+          "impact": "PATCH"
+        }
+      ],
+      "trace": {
+        "auditlog": "2026-12-14 · rel-2026-12-14-2-14-3 — RELEASE-STATUS: released (Tag v2.14.3, GitHub Release veröffentlicht, PR #157 gemergt) — Quelle siehe Ledger und Release-Report",
+        "report": "docs/reports/REL-2026-12-14-2-14-3-RELEASE-CANDIDATE.md"
+      },
+      "releaseCommit": "fcf4a0a801c39bb831e8e717421dd743b7ad5d42",
+      "tag": "v2.14.3",
+      "githubRelease": "v2.14.3"
     }
   ]
 }

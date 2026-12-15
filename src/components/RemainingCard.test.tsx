@@ -1,4 +1,4 @@
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, afterEach, vi } from "vitest";
 import type { ComponentProps } from "react";
 import RemainingCard from "./RemainingCard";
@@ -65,22 +65,28 @@ describe("RemainingCard - canonical HTML rendering", () => {
   });
 
   it("renders collapsed preview as plain text (no HTML tags visible)", () => {
-    renderWithProvider(createTestJob());
-    // Should show plain text preview, not HTML tags
-    expect(screen.getByText(/About Sony Music Entertainment/i)).toBeInTheDocument();
-    expect(screen.getByText(/fuel the creative journey/i)).toBeInTheDocument();
+    const { container } = renderWithProvider(createTestJob());
+    // JM-UX-JOB-DETAIL-RECOVERY-03: the summary carries label + plain-text
+    // preview as one text node; the full HTML body stays collapsed below it.
+    const summary = container.querySelector("details.remaining-description-wrap summary");
+    expect(summary).not.toBeNull();
+    expect(summary?.textContent).toContain("About Sony Music Entertainment");
+    expect(summary?.textContent).toContain("fuel the creative journey");
     // Should NOT contain literal HTML tags as text
     expect(screen.queryByText(/<p>/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/<strong>/i)).not.toBeInTheDocument();
   });
 
-it("renders expanded description as actual HTML (DOM elements) when expanded", async () => {
+it("renders expanded description as actual HTML (DOM elements) when expanded", () => {
     const { container } = renderWithProvider(createTestJob());
 
-    // JM-UX-JOB-DESCRIPTION-COMPLETENESS-01: the description is rendered open by default.
-    await screen.findByText(/About Sony Music Entertainment/i);
+    // JM-UX-JOB-DETAIL-RECOVERY-03: collapsed by default, expanded on click.
+    const details = container.querySelector("details.remaining-description-wrap") as HTMLDetailsElement;
+    expect(details.open).toBe(false);
+    fireEvent.click(details.querySelector("summary") as HTMLElement);
+    expect(details.open).toBe(true);
 
-    // Should render actual HTML elements via dangerouslySetInnerHTML
+    // Should render actual HTML elements via renderSanitizedHtml
     const strongElement = container.querySelector("strong");
     expect(strongElement).toBeInTheDocument();
     expect(strongElement?.tagName).toBe("STRONG");
@@ -91,31 +97,38 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
     expect(screen.queryByText(/<strong>/i)).not.toBeInTheDocument();
   });
 
-  it("renders expanded view directly when description is short (no toggle)", () => {
-    // Short description - should render expanded directly
+  it("keeps a short description collapsed behind the preview", () => {
+    // Short description — still collapsed by default with a plain preview.
     const shortJob = createTestJob({
+      description: "<p>Short description</p>",
       descriptionPlain: "Short description",
     });
-    renderWithProvider(shortJob);
-    
-    // Should render expanded view directly (no toggle button)
+    const { container } = renderWithProvider(shortJob);
+
+    // No extra "show more" button — the preview disclosure is native.
     expect(screen.queryByRole("button", { name: /mehr anzeigen/i })).not.toBeInTheDocument();
-    
-    // Should have actual HTML elements
-    const strongElements = document.querySelectorAll("strong");
-    expect(strongElements.length).toBeGreaterThan(0);
-    expect(strongElements[0]?.textContent).toContain("About Sony Music Entertainment");
+
+    const details = container.querySelector("details.remaining-description-wrap") as HTMLDetailsElement;
+    expect(details.open).toBe(false);
+    expect(details.querySelector("summary")?.textContent).toBe(
+      "Stellenbeschreibung: Short description"
+    );
+
+    fireEvent.click(details.querySelector("summary") as HTMLElement);
+    expect(details.open).toBe(true);
+    expect(details.querySelector(".html-content")).toHaveTextContent("Short description");
   });
 
   it("removes dangerous markup in expanded view", () => {
     const maliciousJob = createTestJob({
       description: '<p>Hello</p><img src=x onerror="alert(1)"><script>alert(1)</script>',
-      descriptionPlain: "Hello ".repeat(50), // Long enough for toggle
+      descriptionPlain: "Hello ".repeat(50), // Long enough for a preview
     });
     const { unmount } = renderWithProvider(maliciousJob);
 
-    // The description renders open by default; DOMPurify must strip the payload.
-    expect(document.querySelector("details.remaining-description-wrap")?.hasAttribute("open")).toBe(true);
+    // JM-UX-JOB-DETAIL-RECOVERY-03: collapsed by default; DOMPurify must strip
+    // the payload from the rendered body regardless of the open state.
+    expect(document.querySelector("details.remaining-description-wrap")?.hasAttribute("open")).toBe(false);
     expect(document.querySelector("img")).toBeNull();
     expect(document.querySelector("script")).toBeNull();
     expect(screen.queryByText(/onerror/i)).not.toBeInTheDocument();
@@ -398,9 +411,11 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
       translated: true,
     });
 
-    renderWithProvider(job);
+    const { container } = renderWithProvider(job);
+    const descriptionBody = () =>
+      container.querySelector(".remaining-description__body") as HTMLElement;
 
-    expect(screen.getByText(/English job description/i)).toBeInTheDocument();
+    expect(within(descriptionBody()).getByText(/English job description/i)).toBeInTheDocument();
     expect(translateJobDescription).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
 
@@ -409,7 +424,7 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
     expect(translateJobDescription).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Original anzeigen" }));
-    expect(screen.getByText(/English job description/i)).toBeInTheDocument();
+    expect(within(descriptionBody()).getByText(/English job description/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
 
     expect(screen.getByText("Deutsche Übersetzung mit AWS und TypeScript.")).toBeInTheDocument();
@@ -484,11 +499,15 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
     vi.mocked(translateJobDescription).mockReset();
     vi.mocked(translateJobDescription).mockRejectedValueOnce(new Error("provider down"));
 
-    renderWithProvider(job);
+    const { container } = renderWithProvider(job);
     fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/Übersetzung ist derzeit nicht verfügbar/i);
-    expect(screen.getByText(/English original description/i)).toBeInTheDocument();
+    expect(
+      within(container.querySelector(".remaining-description__body") as HTMLElement).getByText(
+        /English original description/i
+      )
+    ).toBeInTheDocument();
   });
 
   it("rejects an unprocessed translation wrapper and keeps the original", async () => {
@@ -505,11 +524,15 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
       translated: true,
     });
 
-    renderWithProvider(job);
+    const { container } = renderWithProvider(job);
     fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/Übersetzung ist derzeit nicht verfügbar/i);
-    expect(screen.getByText(/English original description/i)).toBeInTheDocument();
+    expect(
+      within(container.querySelector(".remaining-description__body") as HTMLElement).getByText(
+        /English original description/i
+      )
+    ).toBeInTheDocument();
     expect(screen.queryByText(/\{"translation"/i)).not.toBeInTheDocument();
   });
 
@@ -530,7 +553,11 @@ it("renders expanded description as actual HTML (DOM elements) when expanded", a
     const { container } = renderWithProvider(job);
     fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
 
-    expect(await screen.findByText(/Deutsche Fassung mit/i)).toBeInTheDocument();
+    expect(
+      await within(container.querySelector(".remaining-description__body") as HTMLElement).findByText(
+        /Deutsche Fassung mit/i
+      )
+    ).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
     expect(container.querySelector("script")).toBeNull();
     expect(container.innerHTML).not.toContain("window.__xss");
@@ -634,5 +661,482 @@ describe("RemainingCard - Match Radar identity", () => {
     const card = container.querySelector("[data-radar-job-id]");
     expect(card).toHaveAttribute("data-radar-job-id", "test-job");
     expect(card).toHaveAttribute("data-radar-job-title", "Software Engineer");
+  });
+});
+
+describe("RemainingCard - compact description overview", () => {
+  afterEach(() => {
+    cleanup();
+    try { localStorage.clear(); } catch {}
+  });
+
+  const LONG_DESCRIPTION =
+    "Wir entwickeln und betreuen zuverlässige Cloud-Systeme für unser Produkt. " +
+    "Du bringst Erfahrung mit TypeScript, React und Node.js mit und unterstützt unser Team bei der Weiterentwicklung der Plattform. " +
+    "Wir bieten abwechslungsreiche Aufgaben, moderne Technologien und die Möglichkeit, die Architektur selbst mitzugestalten.";
+
+  const longDescriptionJob = () =>
+    createTestJob({
+      description: `<p>${LONG_DESCRIPTION}</p>`,
+      descriptionPlain: LONG_DESCRIPTION,
+    });
+
+  it("shows a short plain-text preview collapsed by default for a full description", () => {
+    const { container } = renderWithProvider(longDescriptionJob());
+
+    const details = container.querySelector(
+      "details.remaining-description-wrap"
+    ) as HTMLDetailsElement | null;
+    expect(details).not.toBeNull();
+    expect(details?.open).toBe(false);
+
+    const summaryText = details?.querySelector("summary")?.textContent ?? "";
+    expect(summaryText.startsWith("Stellenbeschreibung: ")).toBe(true);
+    const preview = summaryText.slice("Stellenbeschreibung: ".length);
+    expect(preview.length).toBeLessThanOrEqual(240);
+    expect(preview.endsWith("…")).toBe(true);
+    expect(preview).toMatch(/\s…$/);
+    expect(preview).not.toContain("Architektur selbst mitzugestalten");
+    // Plain text only — the summary never contains markup.
+    expect(summaryText).not.toContain("<");
+    // A sufficient description shows no hint.
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+    // The full sanitized HTML is already rendered in the body.
+    expect(details?.querySelector(".html-content")).toHaveTextContent(
+      "Architektur selbst mitzugestalten"
+    );
+  });
+
+  it("reveals the full rendered HTML after expanding the summary", () => {
+    const { container } = renderWithProvider(longDescriptionJob());
+
+    const details = container.querySelector(
+      "details.remaining-description-wrap"
+    ) as HTMLDetailsElement;
+    const summary = details.querySelector("summary") as HTMLElement;
+
+    expect(details.open).toBe(false);
+    fireEvent.click(summary);
+    expect(details.open).toBe(true);
+    expect(details.querySelector(".html-content p")).toHaveTextContent(
+      "Wir entwickeln und betreuen"
+    );
+  });
+
+  it("shows exactly one no-description hint and no preview when the description is empty", () => {
+    const job = createTestJob({ description: "", descriptionPlain: "" });
+    const { container } = renderWithProvider(job);
+
+    const hints = screen.getAllByRole("note");
+    expect(hints).toHaveLength(1);
+    expect(hints[0]).toHaveTextContent(
+      "Von dieser Quelle ist keine vollständige Beschreibung verfügbar."
+    );
+    expect(container.querySelector("details.remaining-description-wrap")).toBeNull();
+    expect(screen.queryByText(/nur eine gekürzte Beschreibung/)).not.toBeInTheDocument();
+  });
+
+  it("shows exactly one partial-description hint for a shortened source copy", () => {
+    const job = createTestJob({ description: "<p>Kurz.</p>", descriptionPlain: "Kurz." });
+    const { container } = renderWithProvider(job);
+
+    const hints = screen.getAllByRole("note");
+    expect(hints).toHaveLength(1);
+    expect(hints[0]).toHaveTextContent("Diese Quelle liefert nur eine gekürzte Beschreibung.");
+    expect(screen.queryByText(/keine vollständige Beschreibung/)).not.toBeInTheDocument();
+    const details = container.querySelector(
+      "details.remaining-description-wrap"
+    ) as HTMLDetailsElement;
+    expect(details).not.toBeNull();
+    expect(details.open).toBe(false);
+    expect(details.querySelector("summary")?.textContent).toBe("Stellenbeschreibung: Kurz.");
+  });
+
+  it("keeps exactly one primary action and subordinate secondary actions", () => {
+    renderWithProvider(createTestJob(), "de", {
+      onOpenDetail: () => {},
+      onGenerateLetter: () => {},
+      onAtsEvaluate: () => {},
+    });
+
+    const bar = document.querySelector(".job-actions");
+    expect(bar).not.toBeNull();
+    expect(bar?.querySelectorAll(".job-action--primary")).toHaveLength(1);
+    expect(bar?.querySelectorAll(".job-action--secondary")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: /Details:/ }).className).toContain(
+      "job-action--primary"
+    );
+    expect(screen.getByText("Anschreiben erstellen").className).toContain(
+      "job-action--secondary"
+    );
+    expect(screen.getByText("Mit ATS bewerten").className).toContain("job-action--secondary");
+    expect(
+      screen.getByRole("link", { name: /Original-Anzeige ansehen/ }).className
+    ).toContain("job-action--secondary");
+  });
+});
+
+describe("RemainingCard - compact quality indicator (JM-UX-JOB-DETAIL-POLISH-04)", () => {
+  afterEach(() => {
+    cleanup();
+    try {
+      localStorage.clear();
+    } catch {
+      /* noop */
+    }
+  });
+
+  const TRUNCATED_DESCRIPTION =
+    "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und betreuen die Plattform bei der Weiterentwicklung und";
+  const SUSPECTED_DESCRIPTION =
+    "Wir bieten dir ein attraktives Gehalt, ein modernes Office und viele weitere Extras …";
+  const COMPLETE_DESCRIPTION =
+    "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und suchen Erfahrung mit React.";
+
+  const descriptionJob = (description: string, extra: Record<string, unknown> = {}) =>
+    createTestJob({
+      description: `<p>${description}</p>`,
+      descriptionPlain: description,
+      ...extra,
+    });
+
+  it("shows the same compact indicator inline for a truncated description", () => {
+    const { container } = renderWithProvider(descriptionJob(TRUNCATED_DESCRIPTION));
+
+    const trigger = screen.getByRole("button", {
+      name: "Die Stellenbeschreibung ist unvollständig.",
+    });
+    expect(trigger.closest(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    // Identical to MatchCard: inline in the summary row, no warning block.
+    expect(trigger.closest("summary")).not.toBeNull();
+    expect(container.querySelector(".job-description-hint")).toBeNull();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("says 'possibly incomplete' for an ambiguous (suspected) ending", () => {
+    renderWithProvider(descriptionJob(SUSPECTED_DESCRIPTION));
+
+    expect(
+      screen.getByRole("button", {
+        name: "Die Stellenbeschreibung ist möglicherweise unvollständig.",
+      })
+    ).toBeInTheDocument();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("shows nothing for a complete description", () => {
+    const { container } = renderWithProvider(descriptionJob(COMPLETE_DESCRIPTION));
+
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+    expect(screen.queryAllByRole("note")).toHaveLength(0);
+  });
+
+  it("shows nothing when the ending is not determinable (unknown)", () => {
+    const { container } = renderWithProvider(
+      createTestJob({ description: "<p>Kurz.</p>", descriptionPlain: "Kurz." })
+    );
+
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+    // The neutral source hint stays; the card never claims completeness.
+    expect(screen.getAllByRole("note")).toHaveLength(1);
+  });
+
+  it("uses the EN accessible label in English", () => {
+    renderWithProvider(descriptionJob(TRUNCATED_DESCRIPTION), "en");
+
+    expect(
+      screen.getByRole("button", { name: "The job description is incomplete." })
+    ).toBeInTheDocument();
+  });
+
+  // MEDIUM-2: the card must judge the original provider text, exactly like the
+  // job detail dialog and MatchCard, no matter which copy is on screen.
+  it("does not invent a verdict from a truncated translation (MEDIUM-2)", async () => {
+    const original =
+      "We develop reliable cloud systems for our product and need experience with React.";
+    const job = createTestJob({
+      language: "en",
+      description: `<p>${original}</p>`,
+      descriptionPlain: original,
+    });
+    vi.mocked(translateJobDescription).mockReset();
+    vi.mocked(translateJobDescription).mockResolvedValueOnce({
+      translation:
+        "Wir entwickeln zuverlässige Cloud-Systeme für unser Produkt und betreuen die Plattform bei der Weiterentwicklung und",
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+    });
+
+    const { container } = renderWithProvider(job);
+    // The original ending is complete: no indicator.
+    expect(container.querySelector(".desc-quality")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
+    await waitFor(() =>
+      expect(
+        within(container.querySelector(".remaining-description__body") as HTMLElement).getByText(
+          /Wir entwickeln zuverlässige Cloud-Systeme/
+        )
+      ).toBeInTheDocument()
+    );
+
+    // The cut translation never becomes a verdict about the provider text.
+    expect(container.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("keeps the original truncated verdict while a complete translation shows (MEDIUM-2)", async () => {
+    const original =
+      "We develop reliable cloud systems for our product and we support the platform and";
+    const job = createTestJob({
+      language: "en",
+      description: `<p>${original}</p>`,
+      descriptionPlain: original,
+    });
+    vi.mocked(translateJobDescription).mockReset();
+    vi.mocked(translateJobDescription).mockResolvedValueOnce({
+      translation: "Wir entwickeln zuverlässige Cloud-Systeme und betreuen die Plattform.",
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+    });
+
+    renderWithProvider(job);
+    expect(
+      screen.getByRole("button", { name: "Die Stellenbeschreibung ist unvollständig." })
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
+    await screen.findByText("Wir entwickeln zuverlässige Cloud-Systeme und betreuen die Plattform.");
+
+    // A complete translation does not erase the provider text's verdict.
+    expect(
+      screen.getByRole("button", { name: "Die Stellenbeschreibung ist unvollständig." })
+    ).toBeInTheDocument();
+  });
+
+  it("renders a load error as its own state, never mixed with the quality hint (A7)", async () => {
+    const job = createTestJob({
+      source: ["arbeitsagentur"],
+      description: "",
+      descriptionPlain: "",
+    });
+    vi.mocked(fetchJobDetails).mockReset();
+    vi.mocked(fetchJobDetails).mockRejectedValueOnce(new Error("detail down"));
+
+    const { container } = renderWithProvider(job);
+    fireEvent.click(screen.getByRole("button", { name: "Mehr anzeigen" }));
+
+    const error = await screen.findByRole("alert");
+    expect(error).toHaveClass("remaining-detail-error");
+    expect(error).toHaveTextContent(/Details konnten nicht geladen werden/i);
+    expect(error.querySelector(".remaining-detail-error__icon")).not.toBeNull();
+    // A failed fetch is never presented as a data-quality verdict.
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    expect(container.querySelector(".job-description-hint")).toBeNull();
+    expect(screen.queryByRole("button", { name: /unvollständig/ })).toBeNull();
+  });
+
+  it("deduplicates identical location parts for display only (D10)", () => {
+    const job = createTestJob({
+      location: ["Hessen", "Deutschland", "Deutschland", "Hessen"],
+    });
+    renderWithProvider(job);
+
+    expect(screen.getByText("Hessen, Deutschland")).toBeInTheDocument();
+    expect(screen.queryByText(/Deutschland, Deutschland/)).not.toBeInTheDocument();
+    expect(job.location).toEqual(["Hessen", "Deutschland", "Deutschland", "Hessen"]);
+  });
+
+  it("keeps genuinely different places in first-seen order (D10)", () => {
+    const job = createTestJob({ location: ["Berlin", "Hamburg", "Köln"] });
+    renderWithProvider(job);
+
+    expect(screen.getByText("Berlin, Hamburg, Köln")).toBeInTheDocument();
+    expect(job.location).toEqual(["Berlin", "Hamburg", "Köln"]);
+  });
+
+  it("keeps a long company name fully visible for wrapping (D11)", () => {
+    const company =
+      "International Business Machines Corporation Deutschland GmbH und Co KG Europa Vertriebsgesellschaft mbH";
+    const { container } = renderWithProvider(createTestJob({ company_name: company }));
+
+    const el = container.querySelector(".remaining-company");
+    expect(el).not.toBeNull();
+    expect(el?.textContent).toBe(company);
+    expect(el?.textContent).not.toContain("…");
+  });
+});
+
+describe("RemainingCard - correction 2: HTML verdict, translation and preview boundary (F-02/F-01)", () => {
+  afterEach(() => {
+    cleanup();
+    try { localStorage.clear(); } catch {}
+  });
+
+  const BODY =
+    "Du entwickelst React-Anwendungen und betreust unsere Frontend-Plattform. " +
+    "Du hast mindestens 3 Jahre Erfahrung mit TypeScript und React sowie Kenntnisse in CSS.";
+  const CUT_HTML = `<p>${BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`;
+  const COMPLETE_HTML = `<p>${BODY} Bewerbung über unsere Webseite.</p>`;
+
+  function hasLoneSurrogate(value: string): boolean {
+    for (let i = 0; i < value.length; i += 1) {
+      const code = value.charCodeAt(i);
+      if (code >= 0xd800 && code <= 0xdbff) {
+        const next = value.charCodeAt(i + 1);
+        if (!(next >= 0xdc00 && next <= 0xdfff)) return true;
+        i += 1;
+      } else if (code >= 0xdc00 && code <= 0xdfff) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  it("F-02: evaluates HTML without descriptionPlain on its plain text", () => {
+    renderWithProvider(
+      createTestJob({ description: CUT_HTML, descriptionPlain: undefined }) as any
+    );
+    expect(
+      screen.getByRole("button", { name: "Die Stellenbeschreibung ist unvollständig." })
+    ).toBeInTheDocument();
+  });
+
+  it("F-02: a natural HTML ending is complete", () => {
+    renderWithProvider(
+      createTestJob({ description: COMPLETE_HTML, descriptionPlain: undefined }) as any
+    );
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-02: divergent HTML/plain representations keep the rendered HTML verdict", () => {
+    renderWithProvider(
+      createTestJob({
+        description: CUT_HTML,
+        descriptionPlain: `${BODY} Bewerbung über unsere Webseite.`,
+      }) as any
+    );
+    expect(document.querySelector(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    cleanup();
+
+    renderWithProvider(
+      createTestJob({
+        description: COMPLETE_HTML,
+        descriptionPlain: `${BODY} Du arbeitest mit Frameworks und`,
+      }) as any
+    );
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-02: HTML ending in a contact block or complete enumeration is complete", () => {
+    renderWithProvider(
+      createTestJob({
+        description: `<p>${BODY}</p><p>Jetzt bewerben: <a href="mailto:jobs@example.de">jobs@example.de</a></p>`,
+        descriptionPlain: undefined,
+      }) as any
+    );
+    expect(document.querySelector(".desc-quality")).toBeNull();
+    cleanup();
+
+    renderWithProvider(
+      createTestJob({
+        description:
+          `<p>${BODY}</p><ul><li>React-Komponenten entwickeln</li>` +
+          "<li>TypeScript-Schnittstellen pflegen</li><li>Code-Reviews durchführen</li></ul>",
+        descriptionPlain: undefined,
+      }) as any
+    );
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-02: explicit provider status wins over the HTML text", () => {
+    renderWithProvider(
+      createTestJob({ description: COMPLETE_HTML, descriptionPlain: undefined, descriptionTruncated: true }) as any
+    );
+    expect(document.querySelector(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+    cleanup();
+
+    renderWithProvider(
+      createTestJob({ description: CUT_HTML, descriptionPlain: undefined, descriptionComplete: true }) as any
+    );
+    expect(document.querySelector(".desc-quality")).toBeNull();
+  });
+
+  it("F-02: translated view never mixes translation and original verdict", async () => {
+    const originalJob = createTestJob({
+      language: "en",
+      description: COMPLETE_HTML,
+      descriptionPlain: undefined,
+    });
+    vi.mocked(translateJobDescription).mockReset();
+    vi.mocked(translateJobDescription).mockResolvedValue({
+      translation: `<p>${BODY} Außerdem arbeitest du mit modernen Frameworks und</p>`,
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+    });
+
+    const { container } = renderWithProvider(originalJob as any);
+    expect(document.querySelector(".desc-quality")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
+    await waitFor(() =>
+      expect(container.querySelector(".remaining-description__body")).toHaveTextContent(
+        "Außerdem arbeitest du mit modernen Frameworks und"
+      )
+    );
+    // The provider original is complete; showing the translation must not
+    // invent a truncation claim for the original posting.
+    expect(container.querySelector(".desc-quality")).toBeNull();
+    cleanup();
+
+    vi.mocked(translateJobDescription).mockReset();
+    vi.mocked(translateJobDescription).mockResolvedValue({
+      translation: `<p>${BODY} Bewerbung über unsere Webseite.</p>`,
+      sourceLanguage: "en",
+      targetLanguage: "de",
+      translated: true,
+    });
+    renderWithProvider(
+      createTestJob({ language: "en", description: CUT_HTML, descriptionPlain: undefined }) as any
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Deutsch lesen" }));
+    await waitFor(() =>
+      expect(document.querySelector(".remaining-description__body")).toHaveTextContent(
+        "Bewerbung über unsere Webseite."
+      )
+    );
+    expect(document.querySelector(".desc-quality")).toHaveAttribute(
+      "data-description-integrity",
+      "truncated"
+    );
+  });
+
+  it("F-01: the 200-unit preview boundary never splits a surrogate pair", () => {
+    const original = `a${"a".repeat(198)}🚀 weitere Aufgaben und Pflichten im Team.`;
+    const job = createTestJob({ description: `<p>${original}</p>`, descriptionPlain: undefined });
+    const { container } = renderWithProvider(job as any);
+
+    const summary = container.querySelector("details.remaining-description-wrap summary");
+    const preview = (summary?.childNodes[0]?.textContent ?? "").replace(
+      "Stellenbeschreibung: ",
+      ""
+    );
+    expect(preview).toMatch(/\s…$/);
+    expect(preview.length).toBeLessThanOrEqual(203);
+    expect(hasLoneSurrogate(preview)).toBe(false);
+    expect(preview).not.toContain("\uFFFD");
+    expect(job.description).toBe(`<p>${original}</p>`);
   });
 });

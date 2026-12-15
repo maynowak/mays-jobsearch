@@ -2,8 +2,8 @@
 
 **Status:** REMEDIATED — CODEQL PR CLEAN — MAIN ALERT OPEN PENDING MERGE — INDEPENDENT REVIEW PASS
 **Alert:** #129 · `js/http-to-file-access` · MEDIUM · `scripts/seo/indexnow.mjs`
-**Branch:** `feature/jm-seo-security-indexnow-01` · **Basis:** main `457cc791` (2.14.1)
-**Release impact:** PATCH candidate; target `2.14.2` (not applied)
+**Branch:** `feature/jm-seo-security-indexnow-01` · **Basis:** main `12bd42bb` (2.14.3)
+**Release impact:** PATCH candidate; target `2.14.4` (not applied)
 
 ## 1. Taint-Trace
 
