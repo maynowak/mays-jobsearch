@@ -679,6 +679,22 @@
       "releaseCommit": "29dfbb968fdf07b8d78104e40f44e287bf83c305",
       "tag": "v2.14.4",
       "githubRelease": "v2.14.4"
+    },
+    {
+      "releaseId": "rel-2026-12-15-2-15-0",
+      "version": "2.15.0",
+      "baseVersion": "2.14.4",
+      "impact": "MINOR",
+      "title": "Product Experience & Application Workflow 2.15.0",
+      "date": "2026-12-15",
+      "sourceCommit": "d1752d89b283ea26387b5b00bec82b9eec7028e1",
+      "prs": [],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-15 · rel-2026-12-15-2-15-0 — RELEASE-KANDIDAT: 2.14.4 → 2.15.0 (MINOR) — Freigabe/Ausführung offen"
+      }
     }
   ]
 }

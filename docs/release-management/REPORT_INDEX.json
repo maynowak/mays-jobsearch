@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2057,
-    "topLevelReports": 759,
+    "reportFilesTotal": 2058,
+    "topLevelReports": 760,
     "nestedReports": 4,
     "assets": 1294,
     "orphanedAssets": 870,
-    "bytes": 381409859
+    "bytes": 381419028
   },
   "reconciliation": {
     "auditlog": {
       "entries": 680,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-15",
-      "reportRefs": 749,
+      "reportRefs": 750,
       "prs": [
         1,
         2,
@@ -1254,7 +1254,7 @@
     ]
   },
   "linkCheck": {
-    "files": 900,
+    "files": 901,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -15518,6 +15518,26 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md",
+      "bytes": 9169,
+      "contentHash": "d2931a08dd31ff71",
+      "title": "REL-2026-12-15-2-15-0 — Product Experience & Application Workflow (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PREPARED — OWNER PUSH/PR AUTHORIZATION PENDING`",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · rel-2026-12-15-2-15-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": []
     },
     {

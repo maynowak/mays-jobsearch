@@ -12200,3 +12200,14 @@ Ergebnis:
 - Typ: Prüfbericht; kein Push, keine Version.
 - Ergebnis: 11 Szenarien PASS bei 390 und 1440 px, RESPONSIVE_MATRIX 5/5 Breiten PASS, J08 als Befund dokumentiert, J10 fachlich PASS.
 - docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md
+
+2026-12-15 · rel-2026-12-15-2-15-0 — RELEASE-VORBEREITUNG 2.15.0 (MINOR, KANDIDAT)
+- Status: **PREPARED — OWNER PUSH/PR AUTHORIZATION PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY**
+- Typ: Release-Vorbereitung auf Branch `release/2.15.0`; Basis main 2.14.4; Version im Branch 2.15.0; Integrations-Source-Commit im Ledger gebunden (vollständiger Wert im Release-Report und Ledger).
+- **Scope:** Fünf Workstreams WG-A..WG-E + D9 (Kontextuelle Benutzerhilfe) inkl. F1/F2-Fixes: Mobile Session Continuity, Responsive Job Search, Session Watchlist, bestehende Bewerbungsverwaltung mit Suche-Übernahme, Anschreiben-Integration, gespeicherte CV-Downloads, ATS Intelligence Cockpit, MOCEF Exchange, MOCEF Career Cockpit und kontextuelle Benutzerhilfe.
+- **Artefakte:** `package.json` und beide Lockfile-Felder 2.15.0; 2.15.0-Changelog-Eintrag in `docs/CHANGELOG.md`; Ledger `rel-2026-12-15-2-15-0` `prepared`, `releaseApproval` `pending`, `prs: []` (manuelle lokale Vorbereitung ohne erfundene PR-Nummer; PR-Referenz folgt nach PR-Erstellung); Release-Report und dieser Auditlog-Eintrag.
+- **Evidenz:** Frontend 742/742 über 49 Dateien; Backend/BFF 163/163 über 8 Dateien; W12 31/31; `tsc` 0; Build 0; Browser-Matrix 13/13 Szenarien plus `RESPONSIVE_MATRIX` bei 320/390/430/768/1440 PASS; J10 Exit 0; J08/J16-Präzisionsvertrag mit genau 1 Consent-Read pro Übersicht-Öffnung; `J14_RETRY_UNAVAILABLE` nur bei 1440 ausgeführt.
+- **Grenzen:** Stellenbeschreibung nicht als separates Feld gespeichert; Remote-Anschreiben-Anhang an bestehende Bewerbung eingeschränkt/nicht unterstützt; RIS-Mapping-Grenzen; serverseitige Idempotenz `UNKNOWN`; RIS live `NOT_RUN`; physische Geräte `NOT_RUN`; automatisiertes Kontrast-Audit `NOT_RUN`; Sitzungswiederherstellung maximal 12 Stunden tab-lokal und nicht unter allen Browserbedingungen garantiert.
+- **Offen:** Owner-Freigabe, Push/PR-Erstellung, PR-Referenz im Ledger, Merge, Tag, GitHub Release, Deployment und Lifecycle-Closure.
+- Log: docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md
+- Changelog: docs/CHANGELOG.md
