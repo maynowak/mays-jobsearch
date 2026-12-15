@@ -12162,3 +12162,12 @@ Ergebnis:
 - **Independent Review:** Claude Haiku 5.5, **PASS-WITH-NOTES** ohne blockierende Findings; initialer Report-Index-Drift behoben und nachgeprüft.
 - **Grenzen:** keine Produkt-/Versionsänderung, kein Tag/Release/Main-Merge/Deployment/IndexNow.
 - Log: docs/reports/JM-RELEASE-LEDGER-INTEGRITY-01.md
+
+2026-12-15 · rel-2026-12-15-2-14-4 — RELEASE-VORBEREITUNG 2.14.4 (PATCH, KANDIDAT)
+- Status: **OWNER RELEASE APPROVED — PREPARED — KEIN MERGE/TAG/RELEASE/DEPLOY**
+- Typ: Release-Vorbereitung auf Branch `release/2.14.4`; Basis main 2.14.3; Version im Branch 2.14.4; Source-Commit siehe Ledger und Release-Report.
+- **Scope:** PR #153 PATCH (IndexNow Security Remediation, CodeQL Alert #129) und PR #159 NONE (Release Ledger Integrity); keine zusätzliche Produktentwicklung, keine Änderung der historischen Marketing-Baseline.
+- **Artefakte:** `package.json` und beide Lockfile-Felder 2.14.4; ein 2.14.4-Changelog-Eintrag ohne #153-Duplikat; Ledger `rel-2026-12-15-2-14-4` `prepared` mit vollständiger `sourceCommit`-Bindung, erzeugt über den bestehenden `prepare-release --write`-Pfad; Release-Report und Auditlog.
+- **Gates:** Release-Management 253/253, Build PASS, `release:verify` 6/6, Ledger-Integrität 27/27, Audit/Report-Index/Referenzen PASS, Trust-Anchor unverändert.
+- **Offen:** Release-PR, Merge, automatische Production-Deployments, Tag, GitHub Release und Lifecycle-Closure.
+- Log: docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md

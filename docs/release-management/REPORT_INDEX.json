@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2047,
-    "topLevelReports": 750,
+    "reportFilesTotal": 2048,
+    "topLevelReports": 751,
     "nestedReports": 4,
     "assets": 1293,
     "orphanedAssets": 870,
-    "bytes": 379161320
+    "bytes": 379165319
   },
   "reconciliation": {
     "auditlog": {
       "entries": 678,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-15",
-      "reportRefs": 740,
+      "reportRefs": 741,
       "prs": [
         1,
         2,
@@ -94,7 +94,8 @@
         150,
         153,
         155,
-        157
+        157,
+        159
       ]
     },
     "missingReports": [
@@ -1249,7 +1250,7 @@
     ]
   },
   "linkCheck": {
-    "files": 890,
+    "files": 891,
     "links": 493,
     "localLinks": 356,
     "broken": [
@@ -15317,6 +15318,29 @@
       "flags": [
         "no-status-marker"
       ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-15-2-14-4-RELEASE-CANDIDATE.md",
+      "bytes": 3999,
+      "contentHash": "787399ed0b121a29",
+      "title": "REL-2026-12-15-2-14-4 — IndexNow Security Remediation (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `OWNER RELEASE APPROVED — PREPARED — PREPARATION GATES PASS`",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        153,
+        159
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-15 · rel-2026-12-15-2-14-4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md",

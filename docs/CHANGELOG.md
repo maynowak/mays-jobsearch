@@ -1,10 +1,11 @@
-2026-12-15 — Unreleased (IndexNow Security Hardening, PR #153) — PATCH CANDIDATE
+2026-12-15 — Version 2.14.4 (IndexNow Security Remediation PATCH, PR #153; Release Ledger Integrity PR #159 NONE) — RELEASE CANDIDATE
 
-- fix: validate IndexNow HTTP status at the network boundary (integer 100–599), classify 200/202 explicitly and persist only a fixed sanitized result schema.
-- fix: constrain the result file to a root-level, realpath-checked, symlink-rejected path written with O_NOFOLLOW and mode 0600.
-- fix: revalidate all explicit, all-public and changed-file-mapped URLs; reject unsafe traversal paths fail-closed.
-- Security regression suite: 16/16 new tests; IndexNow/workflow/validator focused 78/78.
-- Version remains 2.14.3 (current main); target 2.14.4 is a candidate only. No alert suppression, live submission, tag, deployment or main merge.
+- fix (PR #153 PATCH): validate IndexNow HTTP status at the network boundary (integer 100–599), classify 200/202 explicitly and persist only a fixed sanitized result schema.
+- fix (PR #153 PATCH): constrain the result file to a root-level, realpath-checked, symlink-rejected path written with O_NOFOLLOW and mode 0600.
+- fix (PR #153 PATCH): revalidate all explicit, all-public and changed-file-mapped URLs; reject unsafe traversal paths fail-closed.
+- Security regression suite: 16/16 new tests; IndexNow/workflow/validator focused 78/78; CodeQL Alert #129 fixed on main without dismissal.
+- fix (PR #159 NONE): reconstruct the 2.14.2/2.14.3 `sourceCommit` bindings and enforce one shared ledger validation contract in `prepare-release` and `release:verify`; all 27 ledger records valid.
+- Version 2.14.4 prepared as PATCH candidate from source commit `a7abee9d`; Main-Merge, automatic production deployment, tag and GitHub Release remain separate approval gates.
 ## [2.14.3] — 2026-12-14
 
 Release über PR #157.
