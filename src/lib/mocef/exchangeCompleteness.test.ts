@@ -9,6 +9,7 @@ import { MocefError, type MocefApplicationDocument, type MocefOperation } from "
 import {
   applyCareerContextImport,
   exportCareerContextMarkdown,
+  parseAndPreviewCareerContextMarkdown,
   parseCareerContextMarkdown,
   previewCareerContextImport,
 } from "../career/contextExchange";
@@ -283,6 +284,26 @@ describe("MOCEF_EXPORT_CONTRACT", () => {
     expect(parsed.kind).toBe("conflict");
     expect(() => buildConflictReport({ storage: "session", targetId: "  " })).toThrowError(MocefError);
   });
+
+  it("validates conflict report safe reasons against hostile input", () => {
+    for (const safeReason of [
+      "https://user:pass@example.test/x",
+      "Application changed since export\n<script>alert(1)</script>",
+      "secret: token=abc123",
+      "x".repeat(501),
+    ]) {
+      expectMocefError(
+        () => buildConflictReport({ storage: "session", targetId: "local-1", safeReason }),
+        "mocef_schema_invalid",
+      );
+    }
+    const file = buildConflictReport({
+      storage: "session",
+      targetId: "local-1",
+      safeReason: "  Version conflict (retry)  ",
+    });
+    expect(file.document.conflict?.safeReason).toBe("Version conflict (retry)");
+  });
 });
 
 describe("MOCEF_IMPORT_CONTRACT", () => {
@@ -460,6 +481,20 @@ describe("MOCEF_IMPORT_CONTRACT", () => {
       conflict: { target: { storage: "session", id: "local-1" }, expectedVersion: 0 },
     });
     expectMocefError(() => validateApplicationDocument(badConflict), "mocef_schema_invalid");
+
+    const conflictWrongScope = applicationDocument([], {
+      kind: "conflict",
+      exportScope: "changes_only",
+      conflict: { target: { storage: "session", id: "local-1" } },
+    });
+    expectMocefError(() => validateApplicationDocument(conflictWrongScope), "mocef_schema_invalid");
+
+    const templateWrongScope = applicationDocument([], {
+      kind: "template",
+      exportScope: "changes_only",
+      operations: [],
+    });
+    expectMocefError(() => validateApplicationDocument(templateWrongScope), "mocef_schema_invalid");
   });
 
   it("applies all-or-nothing in preview and rejects conflict documents", async () => {
@@ -710,6 +745,35 @@ describe("MOCEF_PRIVACY_CONTRACT", () => {
       sensitivity: "secret",
     });
     expect(() => exportCareerContextMarkdown(secret)).toThrowError();
+  });
+
+  it("emits career-context normalization warnings on the real Markdown import path", () => {
+    const context = fullCareerContext();
+    const sensitive = {
+      ...context,
+      reviewStatus: "accepted" as const,
+      extensions: { "mays.local": { localId: "local-only-id" } },
+      sources: context.sources.map((source, index) =>
+        index === 0 ? { ...source, locator: "private-local-locator" } : source,
+      ),
+      researchFindings: context.researchFindings.map((finding) => ({ ...finding, strength: "strong" as const })),
+      recommendations: context.recommendations.map((recommendation) => ({ ...recommendation, status: "accepted" as const })),
+    };
+    const markdown = `\`\`\`json\n${JSON.stringify(sensitive)}\n\`\`\``;
+    const parsed = parseCareerContextMarkdown(markdown);
+    expect(parsed.extensions).toBeUndefined();
+    expect(parsed.sources[0].locator).toBeUndefined();
+    expect(parsed.researchFindings[0].strength).toBe("unknown");
+    const preview = parseAndPreviewCareerContextMarkdown(
+      createCareerContext({ documentId: "career-base", language: "en", asOf: "2026-12-08" }),
+      markdown,
+    );
+    expect(preview.errors).toEqual([]);
+    const warnings = preview.warnings.join(" ");
+    expect(warnings).toMatch(/Extensions are not imported/);
+    expect(warnings).toMatch(/locators are removed/);
+    expect(warnings).toMatch(/strength is reset/);
+    expect(warnings).toMatch(/Review status is reset/);
   });
 
   it("binds career-context session storage to the active identity", () => {

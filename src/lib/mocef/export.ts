@@ -207,6 +207,8 @@ export interface MocefConflictReportInput {
   safeReason?: string;
 }
 
+const CONFLICT_SAFE_REASON_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 .,;()_-]{0,499}$/;
+
 /**
  * Builds the contract-defined read-only conflict report (`kind: "conflict"`,
  * `exportScope: "conflict_report"`). It carries only safe metadata: no notes,
@@ -215,6 +217,23 @@ export interface MocefConflictReportInput {
 export function buildConflictReport(input: MocefConflictReportInput): MocefExportedFile {
   const targetId = String(input.targetId ?? "").trim();
   if (!targetId) throw new MocefError("mocef_schema_invalid", "Conflict target id is required", "$.conflict.target.id");
+  let safeReason: string | undefined;
+  if (input.safeReason !== undefined) {
+    if (typeof input.safeReason !== "string") {
+      throw new MocefError("mocef_schema_invalid", "Conflict safe reason must be a string", "$.conflict.safeReason");
+    }
+    const trimmed = input.safeReason.trim();
+    if (trimmed) {
+      if (!CONFLICT_SAFE_REASON_PATTERN.test(trimmed)) {
+        throw new MocefError(
+          "mocef_schema_invalid",
+          "Conflict safe reason contains unsupported characters or exceeds 500 characters",
+          "$.conflict.safeReason",
+        );
+      }
+      safeReason = trimmed;
+    }
+  }
   const conflict: NonNullable<MocefApplicationDocument["conflict"]> = {
     target: { storage: input.storage, id: targetId },
     ...(Number.isInteger(input.expectedVersion) && (input.expectedVersion as number) >= 1
@@ -224,7 +243,7 @@ export function buildConflictReport(input: MocefConflictReportInput): MocefExpor
       ? { actualVersion: input.actualVersion }
       : {}),
     ...(input.operationId ? { operationId: input.operationId.slice(0, 200) } : {}),
-    ...(input.safeReason ? { safeReason: input.safeReason.slice(0, 500) } : {}),
+    ...(safeReason ? { safeReason } : {}),
   };
   const document: MocefApplicationDocument = {
     format: MOCEF_APPLICATION_FORMAT,

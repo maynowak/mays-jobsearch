@@ -369,7 +369,10 @@ export function validateApplicationDocument(value: unknown): MocefApplicationDoc
   const snapshot = array(doc.snapshot, "$.snapshot", MOCEF_MAX_SNAPSHOT);
   const operations = array(doc.operations, "$.operations", MOCEF_MAX_OPERATIONS);
   checkExtensions(doc.extensions);
-  if (doc.kind === "template" && (snapshot.length || operations.length)) fail("mocef_schema_invalid", "Template must be empty", "$.kind");
+  if (doc.kind === "template") {
+    if (snapshot.length || operations.length) fail("mocef_schema_invalid", "Template must be empty", "$.kind");
+    if (doc.exportScope !== "template") fail("mocef_schema_invalid", "Template exportScope is invalid", "$.exportScope");
+  }
   if (doc.kind === "portfolio") {
     if (operations.length) fail("mocef_schema_invalid", "Portfolio is read-only", "$.operations");
     if (doc.exportScope !== "selected_fields" && doc.exportScope !== "full_authorized") {
@@ -385,6 +388,7 @@ export function validateApplicationDocument(value: unknown): MocefApplicationDoc
   if (doc.kind === "conflict") {
     if (!doc.conflict) fail("mocef_schema_invalid", "Conflict report requires conflict", "$.conflict");
     if (operations.length) fail("mocef_schema_invalid", "Conflict report is read-only", "$.operations");
+    if (doc.exportScope !== "conflict_report") fail("mocef_schema_invalid", "Conflict report exportScope is invalid", "$.exportScope");
     const conflict = record(doc.conflict, "$.conflict");
     checkKeys(conflict, ["target", "expectedVersion", "actualVersion", "operationId", "safeReason"], "$.conflict");
     if (conflict.target !== undefined) checkTarget(conflict.target);
