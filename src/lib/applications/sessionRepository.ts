@@ -176,6 +176,7 @@ export function createSessionApplicationRepository(
           coverLetter: input.coverLetter,
           cvReference: input.cvReference,
           coverLetterVersion: input.coverLetterVersion,
+          ...(input.applicationDate === undefined ? {} : { applicationDate: input.applicationDate }),
         });
         applications = [...applications, created];
         if (input.idempotencyKey) idempotency.set(input.idempotencyKey, created.localId);

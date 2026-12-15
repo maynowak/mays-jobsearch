@@ -13,6 +13,7 @@ import { normalizeTranslationForDisplay } from "../lib/translationEnvelope";
 import { canLoadMoreDescription, hasSufficientJobDescription, loadJobDescriptionOutcome } from "../lib/atsJobHandoff";
 import { normalizeDescriptionText, providerCompletenessFromJob, resolveDescriptionIntegrity } from "../lib/jobDescriptionReview";
 import { acquireBodyScrollLock, releaseBodyScrollLock } from "../lib/scrollLock";
+import type { JobApplicationStatusEntry } from "./Results";
 
 interface Props {
   job: Job;
@@ -22,6 +23,10 @@ interface Props {
   onAtsEvaluate?: (job: Job, descriptionOrigin?: "original" | "reloaded") => void;
   rank?: number | null;
   translationModel?: string | null;
+  applicationStatus?: JobApplicationStatusEntry | null;
+  applicationStatusUnknown?: boolean;
+  onOpenApplication?: (jobId: string, localId: string) => void;
+  onApply?: (job: Job) => void;
 }
 
 type TranslationState =
@@ -70,7 +75,7 @@ function publicationDate(value: number | string | undefined | null, locale: stri
   }
 }
 
-export default function JobDetailDialog({ job, match, onClose, onGenerateLetter, onAtsEvaluate, rank, translationModel }: Props) {
+export default function JobDetailDialog({ job, match, onClose, onGenerateLetter, onAtsEvaluate, rank, translationModel, applicationStatus = null, applicationStatusUnknown = false, onOpenApplication, onApply }: Props) {
   const { t, lang } = useLang();
   const dialogRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -381,6 +386,32 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
                 <span className="badge job-detail__source-badge">{sourceLabels(job.source, t).join(" · ")}</span>
               ) : null}
               {date && <span className="job-detail__date">{t("results.published", { date })}</span>}
+              {applicationStatus ? (
+                onOpenApplication ? (
+                  <button
+                    type="button"
+                    className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}
+                    aria-label={t("applications.apply.openAria", {
+                      title: job.title || t("match.unknownRole"),
+                      status: t(`applications.status.${applicationStatus.status}`),
+                    })}
+                    onClick={() => onOpenApplication(job.slug, applicationStatus.localId)}
+                  >
+                    {t(`applications.status.${applicationStatus.status}`)}
+                  </button>
+                ) : (
+                  <span className={`applications-status-pill applications-status-pill--${applicationStatus.status} application-status-badge`}>
+                    {t(`applications.status.${applicationStatus.status}`)}
+                  </span>
+                )
+              ) : applicationStatusUnknown ? (
+                <span
+                  className="applications-status-pill application-status-badge application-status-badge--unknown"
+                  role="status"
+                >
+                  {t("applications.apply.statusUnknown")}
+                </span>
+              ) : null}
             </div>
           </div>
           <button type="button" className="job-detail__close" onClick={onClose} aria-label={t("jobDetail.close")}>×</button>
@@ -574,6 +605,15 @@ export default function JobDetailDialog({ job, match, onClose, onGenerateLetter,
               aria-busy={atsLoading}
             >
               {atsLoading ? t("results.detailLoading") : t("match.atsEvaluate")}
+            </button>
+          )}
+          {onApply && !applicationStatus && (
+            <button
+              type="button"
+              className="application-apply-btn job-detail__action job-detail__action--secondary"
+              onClick={() => onApply(effectiveJob)}
+            >
+              {t("applications.apply.action")}
             </button>
           )}
         </footer>

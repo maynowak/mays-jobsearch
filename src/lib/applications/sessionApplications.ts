@@ -61,6 +61,7 @@ export interface CreateSessionApplicationInput {
   cvReference?: ApplicationDocumentsV1["cvReference"];
   /** Optional first version, written in the same local create operation. */
   coverLetterVersion?: CoverLetterVersionV1;
+  applicationDate?: ISODateTime;
   now: ISODateTime;
   localId: string;
 }
@@ -136,6 +137,7 @@ export function createSessionApplication(input: CreateSessionApplicationInput): 
       documentStatus: input.coverLetter.trim() ? "draft" : "missing",
       ...(input.cvReference ? { cvReference: clone(input.cvReference) } : {}),
     },
+    ...(input.applicationDate === undefined ? {} : { applicationDate: input.applicationDate }),
   };
   validateCreateApplicationDraftInput(draftInput);
   if (!Number.isFinite(Date.parse(input.now))) {
@@ -153,6 +155,7 @@ export function createSessionApplication(input: CreateSessionApplicationInput): 
     },
     createdAt: input.now,
     updatedAt: input.now,
+    ...(input.applicationDate === undefined ? {} : { applicationDate: input.applicationDate }),
     status: "draft",
     statusHistory: [{ at: input.now, from: null, to: "draft" }],
     history: [],

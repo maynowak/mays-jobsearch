@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Job } from "../types";
-import type { ApplicationJobReferenceV1 } from "../lib/applications/contractTypes";
+import type { ApplicationJobOrigin, ApplicationJobReferenceV1 } from "../lib/applications/contractTypes";
 import { useLang } from "../i18n";
 import {
   MAX_MANUAL_DESCRIPTION_LENGTH,
@@ -27,6 +27,14 @@ export interface ManualJobPrefill {
   descriptionPlain?: string;
 }
 
+export interface NewApplicationJobIdentity {
+  jobId: string;
+  source: string[];
+  jobOrigin?: ApplicationJobOrigin;
+  fallbackTitle?: string;
+  fallbackCompany?: string;
+}
+
 interface Props {
   onGenerate: (job: Job) => void;
   onCancel: () => void;
@@ -36,6 +44,10 @@ interface Props {
   onDirtyChange?: (dirty: boolean) => void;
   /** Optional prefill for a controlled workflow create operation. */
   prefill?: ManualJobPrefill;
+  /** Preserves an existing job's identity when the form edits a found job. */
+  jobIdentity?: NewApplicationJobIdentity;
+  /** Optional mapper for save errors shown inside the form. */
+  resolveDraftError?: (error: unknown) => string;
 }
 
 function completenessKey(completeness: DescriptionCompleteness): string {
@@ -49,11 +61,13 @@ export default function NewApplicationForm({
   onSaveDraft,
   prefill,
   onDirtyChange,
+  jobIdentity,
+  resolveDraftError,
 }: Props) {
   const { t, lang } = useLang();
   const ids = useId();
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
-  const [jobId] = useState(createManualJobId);
+  const [jobId] = useState(() => jobIdentity?.jobId || createManualJobId());
   const [description, setDescription] = useState(prefill?.descriptionPlain ?? "");
   const [title, setTitle] = useState(prefill?.title ?? "");
   const [company, setCompany] = useState(prefill?.companyName ?? "");
@@ -106,9 +120,16 @@ export default function NewApplicationForm({
     { description, title, company, location, url },
     jobId,
     {
-      title: lang === "de" ? MANUAL_TITLE_FALLBACK : MANUAL_TITLE_FALLBACK_EN,
-      company: lang === "de" ? MANUAL_COMPANY_FALLBACK : MANUAL_COMPANY_FALLBACK_EN,
-    }
+      title:
+        jobIdentity?.fallbackTitle ||
+        (lang === "de" ? MANUAL_TITLE_FALLBACK : MANUAL_TITLE_FALLBACK_EN),
+      company:
+        jobIdentity?.fallbackCompany ||
+        (lang === "de" ? MANUAL_COMPANY_FALLBACK : MANUAL_COMPANY_FALLBACK_EN),
+    },
+    jobIdentity
+      ? { source: jobIdentity.source, jobOrigin: jobIdentity.jobOrigin }
+      : undefined
   );
 
   const handleCancel = () => {
@@ -152,8 +173,8 @@ export default function NewApplicationForm({
     setDraftBusy(true);
     try {
       await onSaveDraft(result.job, result.reference);
-    } catch {
-      setDraftError(t("applications.new.draftError"));
+    } catch (error) {
+      setDraftError(resolveDraftError?.(error) ?? t("applications.new.draftError"));
     } finally {
       setDraftBusy(false);
     }

@@ -71,6 +71,7 @@ function toCreateInput(input: SessionCreateInput): CreateApplicationDraftInputV1
       ...(input.cvReference ? { cvReference: input.cvReference } : {}),
       documentStatus: input.coverLetterVersion ? "ready" : "draft",
     },
+    ...(input.applicationDate === undefined ? {} : { applicationDate: input.applicationDate }),
   };
 }
 

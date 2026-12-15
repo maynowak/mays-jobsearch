@@ -44,7 +44,7 @@ Only these fields may enter `data`:
 | `selectedSavedSearchId`, `activeAtsEntryId` | selected profile IDs (validated against restored lists) |
 | `cvBuckets{}` | derived named search/ATS profile lists keyed by CV hash (`searchProfiles`, `atsProfiles`, each bucket `expiresAt`); `origin: "persistent"` entries are rejected |
 | `manualProfiles[]` | session manual search profiles (schema v1) |
-| `watchlist[]` | optional session watchlist entries reserved for WG-D1 (`string[]`, bounded) |
+| `watchlist[]` | optional session watchlist entries (WG-D1): `string[]`, each entry a minimal job snapshot limited to 4000 characters; the existing 512 KB envelope limit is unchanged |
 
 Explicitly excluded and rejected by the allowlist/validation (also rejected if found as nested keys in a stored payload):
 

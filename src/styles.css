@@ -10204,6 +10204,79 @@ body {
   }
 }
 
+/* JM-APPLICATION-DOCUMENT-HANDOFF-01: compact saved-CV downloads below the
+   cover-letter actions inside the same letter dialog. */
+.letter-saved-cvs {
+  margin: 0 20px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+
+.letter-saved-cvs h5 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.letter-saved-cvs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letter-saved-cvs__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-saved-cvs__name {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.letter-saved-cvs .btn-ghost {
+  min-height: 44px;
+}
+
+.letter-saved-cvs__error {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-saved-cvs__error p {
+  margin: 0;
+  color: var(--danger-text, #9b1c1c);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .letter-saved-cvs {
+    margin: 0 12px 12px;
+    padding: 10px 12px;
+  }
+
+  .letter-saved-cvs__item {
+    align-items: stretch;
+  }
+
+  .letter-saved-cvs .btn-ghost {
+    width: 100%;
+  }
+}
+
 /* UX-04A: inline application-detail editing */
 .applications-detail__actions {
   display: flex;
@@ -20422,5 +20495,535 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   }
   .ats-action-bar {
     padding: 8px 10px;
+  }
+}
+
+/* =====================================================================
+   WG-D D2/D3 — results responsive layout + results-scoped floating
+   back-to-top. Additive only: the older Navbar control is suppressed on
+   result pages so there is exactly one floating action, and the results
+   button stays available on narrow viewports where the container cannot
+   render a two-column grid.
+   ===================================================================== */
+body:has(.results) .back-to-top:not(.back-to-top--results) {
+  display: none;
+}
+
+body:has(.results) .back-to-top.back-to-top--results {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  z-index: 31;
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 86%, var(--accent));
+  color: var(--text);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+body:has(.results) .back-to-top.back-to-top--results .back-to-top__label {
+  display: none;
+}
+
+body:has(.results) .back-to-top.back-to-top--results:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+body:has(.results) .back-to-top.back-to-top--results:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Keep the last results controls scrollable above the floating action. */
+body:has(.results) .results {
+  padding-bottom: 72px;
+  scroll-padding-bottom: 72px;
+}
+
+@media (max-width: 430px) {
+  body:has(.results) .back-to-top.back-to-top--results {
+    right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px));
+    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  }
+}
+
+/* Clear the demo controls / mobile navigation area. */
+body:has(.demo-banner) .back-to-top.back-to-top--results {
+  bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 86px);
+}
+
+/* Hidden while any modal/dialog is open (JS also removes it from the DOM). */
+body:has(.job-detail-overlay) .back-to-top.back-to-top--results,
+body:has(.cv-workflow-overlay) .back-to-top.back-to-top--results,
+body:has(.cv-import-modal) .back-to-top.back-to-top--results,
+body:has(.modal-backdrop) .back-to-top.back-to-top--results,
+body:has(.mobile-overlay) .back-to-top.back-to-top--results {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.results) .back-to-top.back-to-top--results,
+  body:has(.results) .back-to-top.back-to-top--results:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   WG-D1 / JM-JOB-SEARCH-EXPERIENCE-01 — session watchlist.
+   Additive only; preserves D2/D3 container layout and floating back-to-top.
+   Touch targets stay >= 44px on touch/mobile viewports.
+   ===================================================================== */
+.job-watchlist {
+  min-width: 0;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.job-watchlist__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.job-watchlist__header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.watchlist-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.job-watchlist__empty {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.job-watchlist__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .job-watchlist__list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+}
+
+.watchlist-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.watchlist-card__head h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.watchlist-card__head .company {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.watchlist-card .meta {
+  margin-top: 6px;
+  gap: 6px 10px;
+}
+
+.watchlist-card__description {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.watchlist-card .job-actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.watchlist-card .job-actions .apply-link {
+  margin: 0;
+  padding: 6px 2px;
+}
+
+.watchlist-toggle,
+.watchlist-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.watchlist-toggle:hover,
+.watchlist-remove:hover {
+  border-color: var(--text-link);
+}
+
+.watchlist-toggle:focus-visible,
+.watchlist-remove:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.watchlist-toggle.is-active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: var(--accent);
+}
+
+.job-watchlist .job-actions > button,
+.job-watchlist .job-actions > a {
+  min-height: 44px;
+}
+
+.job-watchlist .letter-btn,
+.job-watchlist .ats-evaluate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 16px;
+}
+
+@media (max-width: 800px) {
+  .watchlist-card .job-actions > * {
+    flex: 1 1 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .job-watchlist {
+    padding: 12px;
+  }
+
+  .watchlist-card {
+    padding: 12px;
+  }
+}
+
+/* =====================================================================
+   WG-D D4/D6 / JM-JOB-SEARCH-EXPERIENCE-01 — application handoff.
+   Additive only; reuses status pill tokens and keeps touch targets >= 44px.
+   ===================================================================== */
+body:has(.application-apply-overlay) .back-to-top,
+body:has(.application-handoff-overlay) .back-to-top {
+  display: none;
+}
+
+.application-status-badge {
+  margin: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  min-height: 32px;
+  padding: 4px 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+span.application-status-badge {
+  cursor: default;
+}
+
+button.application-status-badge:hover {
+  border-color: var(--text-link);
+}
+
+button.application-status-badge:focus-visible,
+.application-apply-btn:focus-visible,
+.application-apply-actions button:focus-visible,
+.application-apply-dialog__head button:focus-visible,
+.application-handoff-dialog__head button:focus-visible,
+.application-handoff-dialog button:focus-visible,
+.application-handoff-dialog input:focus-visible,
+.application-handoff-dialog textarea:focus-visible,
+.application-handoff-dialog select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-status-badge--unknown {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.application-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-link);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.application-apply-btn:hover {
+  border-color: var(--text-link);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.application-apply-notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.application-apply-notice:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-apply-overlay,
+.application-handoff-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(2, 12, 24, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.application-apply-dialog,
+.application-handoff-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 100%);
+  max-height: 100%;
+  min-width: 0;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-lg, 18px);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(2, 12, 24, 0.35);
+}
+
+.application-handoff-dialog {
+  width: min(720px, 100%);
+}
+
+.application-handoff-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.application-handoff-dialog__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.application-handoff-dialog__head h2:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-handoff-dialog__note,
+.application-handoff-dialog__status {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.application-handoff-dialog__body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 20px 20px;
+  min-width: 0;
+}
+
+.application-handoff-dialog__error {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #b91c1c;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+.application-apply-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.application-apply-dialog__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.application-apply-dialog__head h2:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application-apply-form {
+  display: grid;
+  gap: 10px;
+  padding: 4px 20px 20px;
+  min-width: 0;
+}
+
+.application-apply-intro,
+.application-apply-hint,
+.application-apply-storage {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.application-apply-job {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.application-apply-date input {
+  width: 100%;
+  min-height: 44px;
+}
+
+.application-apply-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.application-apply-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.application-apply-error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #b91c1c;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 600;
+}
+
+.application-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.application-apply-actions button {
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .application-status-badge {
+    min-height: 44px;
+  }
+
+  .application-apply-btn {
+    min-height: 44px;
+    flex: 1 1 100%;
+  }
+
+  .application-apply-actions button {
+    flex: 1 1 100%;
+  }
+
+  .application-apply-dialog__head,
+  .application-apply-form,
+  .application-handoff-dialog__head,
+  .application-handoff-dialog__body {
+    padding-inline: 14px;
   }
 }

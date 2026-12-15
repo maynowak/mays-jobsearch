@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Job, Match } from "../types";
 import { LangProvider } from "../i18n";
-import Results from "./Results";
+import Results, { RESULTS_GRID_MIN_WIDTH } from "./Results";
 
 beforeEach(() => {
   localStorage.setItem("mj-lang", "de");
@@ -12,7 +12,47 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   localStorage.removeItem("mj-results-view");
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
+
+function mockResultsContainerWidth(initialWidth: number) {
+  let width = initialWidth;
+  const callbacks = new Set<ResizeObserverCallback>();
+  const rectFor = (w: number) => ({
+    x: 0, y: 0, top: 0, left: 0, right: w, bottom: 0, width: w, height: 0,
+    toJSON: () => ({}),
+  }) as DOMRect;
+  class MockResizeObserver {
+    private readonly callback: ResizeObserverCallback;
+    constructor(callback: ResizeObserverCallback) {
+      this.callback = callback;
+      callbacks.add(callback);
+    }
+    observe() { /* measured explicitly by the test */ }
+    unobserve() { /* noop */ }
+    disconnect() { callbacks.delete(this.callback); }
+  }
+  vi.stubGlobal("ResizeObserver", MockResizeObserver);
+  const originalRect = HTMLElement.prototype.getBoundingClientRect;
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+    if (this.classList.contains("results")) return rectFor(width);
+    return originalRect.call(this);
+  });
+  return {
+    setWidth(nextWidth: number) {
+      width = nextWidth;
+      act(() => {
+        callbacks.forEach((callback) => {
+          callback(
+            [{ target: document.querySelector(".results") as Element, contentRect: { width: nextWidth } } as ResizeObserverEntry],
+            {} as ResizeObserver
+          );
+        });
+      });
+    },
+  };
+}
 
 function makeJobs(n: number): Job[] {
   return Array.from({ length: n }, (_, i) => ({
@@ -357,6 +397,79 @@ describe("Results: gefunden / bewertet / angezeigt", () => {
     expect(screen.getByLabelText("Geladene Treffer durchsuchen")).toHaveValue("job");
     expect(screen.getByRole("button", { name: "Liste" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("results-range-top")).toHaveTextContent("11–20 von 25");
+  });
+
+  it("WG-D D2: container-width boundary, hidden grid choice and automatic restore", () => {
+    const container = mockResultsContainerWidth(RESULTS_GRID_MIN_WIDTH - 1);
+    const jobs = makeJobs(3);
+    renderResults([], jobs);
+
+    expect(document.querySelector(".results")).toHaveAttribute("data-effective-view", "list");
+    expect(document.querySelector(".results")).toHaveAttribute("data-grid-available", "false");
+    expect(screen.getByRole("button", { name: "Liste" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: "Raster" })).toBeNull();
+    expect(document.querySelector(".match-list")).not.toHaveClass("match-list--grid");
+    expect(screen.getByText("Die Rasteransicht benötigt mehr Breite. Die Listenansicht wird angezeigt.")).toBeInTheDocument();
+
+    container.setWidth(RESULTS_GRID_MIN_WIDTH);
+    expect(document.querySelector(".results")).toHaveAttribute("data-grid-available", "true");
+    expect(screen.getByRole("button", { name: "Raster" })).toHaveAttribute("aria-pressed", "true");
+    expect(document.querySelector(".match-list")).toHaveClass("match-list--grid");
+
+    container.setWidth(RESULTS_GRID_MIN_WIDTH - 1);
+    expect(document.querySelector(".match-list")).not.toHaveClass("match-list--grid");
+    expect(screen.queryByRole("button", { name: "Raster" })).toBeNull();
+  });
+
+  it("WG-D D2: preserves the stored grid preference across narrow fallback and restores it on widen", () => {
+    localStorage.setItem("mj-results-view", "grid");
+    const container = mockResultsContainerWidth(420);
+    const jobs = makeJobs(2);
+    renderResults([], jobs);
+
+    expect(document.querySelector(".match-list")).not.toHaveClass("match-list--grid");
+    expect(localStorage.getItem("mj-results-view")).toBe("grid");
+
+    container.setWidth(1000);
+    expect(document.querySelector(".match-list")).toHaveClass("match-list--grid");
+    expect(screen.getByRole("button", { name: "Raster" })).toHaveAttribute("aria-pressed", "true");
+    expect(localStorage.getItem("mj-results-view")).toBe("grid");
+  });
+
+  it("WG-D D2: explicit list preference survives a wide-narrow-wide cycle", () => {
+    const container = mockResultsContainerWidth(1000);
+    const jobs = makeJobs(2);
+    renderResults([], jobs);
+    fireEvent.click(screen.getByRole("button", { name: "Liste" }));
+    expect(localStorage.getItem("mj-results-view")).toBe("list");
+
+    container.setWidth(400);
+    container.setWidth(1100);
+    expect(document.querySelector(".match-list")).not.toHaveClass("match-list--grid");
+    expect(screen.getByRole("button", { name: "Liste" })).toHaveAttribute("aria-pressed", "true");
+    expect(localStorage.getItem("mj-results-view")).toBe("list");
+  });
+
+  it("WG-D D2: layout switches and container resizes do not trigger search/API calls or lose toolbar state", () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    const container = mockResultsContainerWidth(1000);
+    const jobs = makeJobs(25);
+    renderResults([], jobs);
+
+    fireEvent.change(screen.getByLabelText("Geladene Treffer durchsuchen"), { target: { value: "job" } });
+    fireEvent.change(within(screen.getByTestId("results-pagination-top")).getByLabelText("Pro Seite"), { target: { value: "10" } });
+    fireEvent.click(within(screen.getByTestId("results-pagination-top")).getByRole("button", { name: "Nächste Seite" }));
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("11–20 von 25");
+
+    container.setWidth(500);
+    expect(screen.getByLabelText("Geladene Treffer durchsuchen")).toHaveValue("job");
+    expect(screen.getByTestId("results-range-top")).toHaveTextContent("11–20 von 25");
+    fireEvent.click(screen.getByRole("button", { name: "Liste" }));
+    container.setWidth(1000);
+    fireEvent.click(screen.getByRole("button", { name: "Raster" }));
+    fireEvent.click(screen.getByRole("button", { name: "Liste" }));
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("gibt die Anschreiben-Aktion an RemainingCards weiter", () => {

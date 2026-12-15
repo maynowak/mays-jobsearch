@@ -17,7 +17,15 @@ import SearchForm from "./components/SearchForm";
 import JobSources from "./components/JobSources";
 import ModelSelector from "./components/ModelSelector";
 import Status from "./components/Status";
-import Results from "./components/Results";
+import Results, {
+  type JobApplicationStatusEntry,
+  type JobApplicationStatusReadState,
+} from "./components/Results";
+import ApplicationHandoffDialog, {
+  type ApplicationHandoffRequest,
+  type PendingLetterHandoff,
+} from "./components/ApplicationHandoffDialog";
+import JobWatchlist from "./components/JobWatchlist";
 import SearchResultsSummary from "./components/SearchResultsSummary";
 import SearchIntelligence from "./components/SearchIntelligence";
 import AlertCard from "./components/AlertCard";
@@ -85,6 +93,13 @@ import {
   saveSessionRecovery,
   type SessionRecoveryDataV1,
 } from "./lib/sessionRecovery";
+import {
+  decodeWatchlist,
+  encodeWatchlist,
+  removeWatchlistEntry,
+  toggleWatchlistEntry,
+  type WatchlistJobSnapshot,
+} from "./lib/jobWatchlist";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { useAvailableModels } from "./hooks/useAvailableModels";
 import { useRisConsentLive } from "./hooks/useRisConsentLive";
@@ -109,12 +124,15 @@ import {
   type RisRemoteCapability,
 } from "./lib/applications/remoteCapability";
 import { beginNewManualJobSession } from "./lib/applications/manualJobSession";
-import { isManualJob } from "./lib/applications/manualJob";
 import { ApplicationRepositoryError } from "./lib/applications/repositoryTypes";
-import type {
-  ApplicationCvReferenceV1,
-  CoverLetterVersionV1,
-} from "./lib/applications/contractTypes";
+import type { ApplicationRepository } from "./lib/applications/repositoryTypes";
+import type { ApplicationCvReferenceV1, CoverLetterVersionSource } from "./lib/applications/contractTypes";
+export {
+  buildApplicationJobReference,
+  normalizeApplicationDateInput,
+  remoteJobReferenceCompatibilityProblem,
+  remoteReferenceCompatibilityProblem,
+} from "./lib/applications/jobHandoff";
 import {
   createEmptyCvBuilderDraft,
   hasCvBuilderContent,
@@ -341,7 +359,17 @@ const isSearch = window.location.pathname === "/search";
   const [status, setStatus] = useState<StatusMessage | null>(null);
   const [matches, setMatches] = useState<Match[]>([]);
   const [foundJobs, setFoundJobs] = useState<Job[]>([]);
+  // WG-D1: session watchlist of bookmarked job snapshots. Lives in App state so
+  // it survives new searches, and persists only through the existing approved
+  // session recovery envelope (watchlist field, absolute 12h TTL).
+  const [watchlist, setWatchlist] = useState<WatchlistJobSnapshot[]>([]);
   const [resultsExpandAllSignal, setResultsExpandAllSignal] = useState(0);
+  const handleToggleWatchlist = (job: Job) => {
+    setWatchlist((current) => toggleWatchlistEntry(current, job));
+  };
+  const handleRemoveFromWatchlist = (slug: string) => {
+    setWatchlist((current) => removeWatchlistEntry(current, slug));
+  };
   const previousFoundJobsRef = useRef(false);
   const [profile, setProfile] = useState<Profile>({ ...INITIAL_MANUAL_PROFILE });
   const [letterJob, setLetterJob] = useState<{
@@ -359,6 +387,163 @@ const isSearch = window.location.pathname === "/search";
     tab?: "overview" | "communication" | "documents" | "history";
   } | null>(null);
   const lastAdoptedApplicationIdRef = useRef<string | null>(null);
+  const [applicationHandoff, setApplicationHandoff] = useState<ApplicationHandoffRequest | null>(null);
+  const pendingLetterHandoffRef = useRef<{
+    resolve: (result: "created" | "updated") => void;
+    reject: (error: unknown) => void;
+  } | null>(null);
+  const applicationStatusScope = authProfileKey ?? "guest";
+  const applicationStatusScopeRef = useRef(applicationStatusScope);
+  applicationStatusScopeRef.current = applicationStatusScope;
+  const applicationRepositoryRef = useRef(applicationRepository);
+  applicationRepositoryRef.current = applicationRepository;
+  const [jobApplicationStatuses, setJobApplicationStatuses] = useState<{
+    scope: string;
+    source: ApplicationRepository;
+    entries: Record<string, JobApplicationStatusEntry>;
+    readState: JobApplicationStatusReadState;
+  }>(() => ({
+    scope: applicationStatusScope,
+    source: applicationRepository,
+    entries: {},
+    readState: "idle",
+  }));
+  const jobApplicationStatusView =
+    jobApplicationStatuses.scope === applicationStatusScope &&
+    jobApplicationStatuses.source === applicationRepository
+      ? jobApplicationStatuses
+      : {
+          scope: applicationStatusScope,
+          source: applicationRepository,
+          entries: {} as Record<string, JobApplicationStatusEntry>,
+          readState: "loading" as JobApplicationStatusReadState,
+        };
+
+  const recordConfirmedApplication = (application: SessionApplicationV1) => {
+    setSessionApplications((current) =>
+      current.some((item) => item.localId === application.localId)
+        ? current.map((item) => (item.localId === application.localId ? application : item))
+        : [...current, application]
+    );
+    const scope = applicationStatusScopeRef.current;
+    const repository = applicationRepositoryRef.current;
+    setJobApplicationStatuses((previous) => {
+      const base =
+        previous.scope === scope && previous.source === repository
+          ? previous
+          : {
+              scope,
+              source: repository,
+              entries: {} as Record<string, JobApplicationStatusEntry>,
+              readState: "loading" as JobApplicationStatusReadState,
+            };
+      return {
+        ...base,
+        entries: {
+          ...base.entries,
+          [application.job.jobId]: {
+            localId: application.localId,
+            status: application.status,
+            version: application.version,
+          },
+        },
+      };
+    });
+  };
+
+  const handleApplicationsChanged = (items: SessionApplicationV1[]) => {
+    setSessionApplications(items);
+    const scope = applicationStatusScopeRef.current;
+    const repository = applicationRepositoryRef.current;
+    setJobApplicationStatuses((previous) => {
+      if (previous.scope !== scope || previous.source !== repository) return previous;
+      const entries = { ...previous.entries };
+      for (const application of items) {
+        entries[application.job.jobId] = {
+          localId: application.localId,
+          status: application.status,
+          version: application.version,
+        };
+      }
+      return { ...previous, entries };
+    });
+  };
+
+  // WG-D D6: derive application statuses for job search from the repository,
+  // never from sessionApplications (which is empty when only /search is
+  // mounted). A failed or incomplete read is "unknown", not "not applied".
+  useEffect(() => {
+    const scope = applicationStatusScope;
+    const repository = applicationRepository;
+    let active = true;
+    const controller = new AbortController();
+    setJobApplicationStatuses((previous) => {
+      if (previous.scope !== scope || previous.source !== repository) {
+        return {
+          scope,
+          source: repository,
+          entries: {},
+          readState: "loading",
+        };
+      }
+      return previous.readState === "idle" ? { ...previous, readState: "loading" } : previous;
+    });
+    (async () => {
+      try {
+        const entries: Record<string, JobApplicationStatusEntry> = {};
+        let cursor: string | undefined;
+        const seenCursors = new Set<string>();
+        let complete = false;
+        for (let pageIndex = 0; pageIndex < 10; pageIndex += 1) {
+          const page = await repository.list({
+            limit: 100,
+            cursor,
+            signal: controller.signal,
+          });
+          for (const application of page.items) {
+            if (!entries[application.job.jobId]) {
+              entries[application.job.jobId] = {
+                localId: application.localId,
+                status: application.status,
+                version: application.version,
+              };
+            }
+          }
+          if (!page.nextCursor) {
+            complete = true;
+            break;
+          }
+          if (seenCursors.has(page.nextCursor)) break;
+          seenCursors.add(page.nextCursor);
+          cursor = page.nextCursor;
+        }
+        if (!active) return;
+        setJobApplicationStatuses({
+          scope,
+          source: repository,
+          entries,
+          readState: complete ? "ready" : "unavailable",
+        });
+      } catch (err) {
+        if (!active) return;
+        if (
+          err instanceof ApplicationRepositoryError &&
+          (err.code === "aborted" || err.code === "session_ended")
+        ) {
+          return;
+        }
+        setJobApplicationStatuses((previous) =>
+          previous.scope === scope && previous.source === repository
+            ? { ...previous, readState: "unavailable" }
+            : { scope, source: repository, entries: {}, readState: "unavailable" }
+        );
+      }
+    })();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [applicationRepository, applicationRefreshToken, isAuth, applicationStatusScope]);
   // CV-BUILDER-02B: structured CV profiles are session-only. The editor uses
   // a working draft; repository updates happen on explicit save.
   const cvProfileRepositoryRef = useRef<ReturnType<typeof createCvBuilderProfileRepository> | null>(null);
@@ -657,6 +842,12 @@ const isSearch = window.location.pathname === "/search";
       setConsentDismissed(false);
       setLetterJob(null);
       setPendingLetterContext(null);
+      setApplicationHandoff(null);
+      if (pendingLetterHandoffRef.current) {
+        const pending = pendingLetterHandoffRef.current;
+        pendingLetterHandoffRef.current = null;
+        pending.reject(new ApplicationRepositoryError("Session ended", "session_ended"));
+      }
       applicationRepository.invalidate();
       beginNewApplicationSession();
       beginNewManualJobSession();
@@ -696,6 +887,7 @@ const isSearch = window.location.pathname === "/search";
       setDataset(null);
       setMatches([]);
       setFoundJobs([]);
+      setWatchlist([]);
       setPhase("idle");
     }
     previousAuthProfileKeyRef.current = authProfileKey;
@@ -774,6 +966,7 @@ const isSearch = window.location.pathname === "/search";
         : { ...INITIAL_MANUAL_PROFILE }
     );
     setCvState(createInitialCvState(record.data));
+    setWatchlist(decodeWatchlist(record.data.watchlist));
     // Only restore selection IDs that exist in the restored, unexpired lists.
     setSelectedSavedSearchId(
       record.data.selectedSavedSearchId && searchIds.has(record.data.selectedSavedSearchId)
@@ -958,6 +1151,7 @@ const isSearch = window.location.pathname === "/search";
           excludedTerms: [...entry.matchingPreferences.excludedTerms],
         },
       })),
+      ...(watchlist.length > 0 ? { watchlist: encodeWatchlist(watchlist) } : {}),
     };
     saveSessionRecovery(authProfileKey, data, now);
   }, [
@@ -976,6 +1170,7 @@ const isSearch = window.location.pathname === "/search";
     activeAtsEntryId,
     manualProfiles,
     cvProfileStoreVersion,
+    watchlist,
   ]);
 
   // F6: the one-commit restore skip must never leak into a later render where
@@ -1685,99 +1880,86 @@ const isSearch = window.location.pathname === "/search";
     handleCvProcess(id);
   };
 
+  const settlePendingLetterHandoff = (result: "created" | "updated" | null) => {
+    const pending = pendingLetterHandoffRef.current;
+    pendingLetterHandoffRef.current = null;
+    if (!pending) return;
+    if (result) pending.resolve(result);
+    else pending.reject(new ApplicationRepositoryError("Application adoption was cancelled", "aborted"));
+  };
+
   const handleAdoptLetterAsApplication = async (payload: {
     job: Job;
     letter: string;
     cvReference?: ApplicationCvReferenceV1;
-    versionSource?: "generated" | "revised" | "manual";
+    versionSource?: CoverLetterVersionSource;
     language?: "de" | "en";
     model?: string | null;
   }): Promise<"created" | "updated"> => {
-    const epoch = sessionEpochRef.current;
-    const createdAt = new Date().toISOString();
-    const versionId =
-      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-        ? `letter-${crypto.randomUUID()}`
-        : `letter-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const version: CoverLetterVersionV1 = {
-      versionId,
-      jobId: payload.job.slug,
-      createdAt,
+    if (!isAuth) {
+      const message = t("applications.new.authRequired");
+      setStatus({ type: "error", message });
+      throw new ApplicationRepositoryError(message, "unauthorized");
+    }
+    if (pendingLetterHandoffRef.current) {
+      throw new ApplicationRepositoryError("Application handoff already active", "conflict");
+    }
+    const letter: PendingLetterHandoff = {
       content: payload.letter,
-      source: payload.versionSource ?? "manual",
+      ...(payload.cvReference ? { cvReference: payload.cvReference } : {}),
+      ...(payload.versionSource ? { versionSource: payload.versionSource } : {}),
       ...(payload.language ? { language: payload.language } : {}),
       ...(payload.model ? { model: payload.model } : {}),
     };
-    const manual = isManualJob(payload.job);
-    const source = payload.job.source?.length
-      ? payload.job.source
-      : manual
-        ? ["manual"]
-        : [];
-    const jobReference = {
-      jobId: payload.job.slug,
-      title: payload.job.title,
-      companyName: payload.job.company_name,
-      location: payload.job.location ?? [],
-      source,
-      ...(payload.job.url ? { originalUrl: payload.job.url } : {}),
-      ...(manual ? { jobOrigin: "manual" as const } : {}),
-    };
+    const pending = new Promise<"created" | "updated">((resolve, reject) => {
+      pendingLetterHandoffRef.current = { resolve, reject };
+    });
+    setLetterJob(null);
+    setStatus(null);
+    setApplicationHandoff({ job: payload.job, source: "letter", letter });
+    return pending;
+  };
 
-    const apply = (application: SessionApplicationV1) => {
-      lastAdoptedApplicationIdRef.current = application.localId;
-      setSessionApplications((current) =>
-        current.some((item) => item.localId === application.localId)
-          ? current.map((item) =>
-              item.localId === application.localId ? application : item
-            )
-          : [...current, application]
-      );
-      setApplicationRefreshToken((current) => current + 1);
-      setStatus({ type: "info", message: t("applications.adoptedNotice") });
-    };
+  const handleApplyJob = (job: Job) => {
+    if (!isAuth) return;
+    setStatus(null);
+    setApplicationHandoff({ job, source: "apply" });
+  };
 
-    const adoptExisting = async (existing: SessionApplicationV1) => {
-      const updated = await applicationRepository.adoptCoverLetter(existing.localId, {
-        expectedVersion: existing.version,
-        version,
-        ...(payload.cvReference ? { cvReference: payload.cvReference } : {}),
-      });
-      if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-      apply(updated);
-      return "updated" as const;
-    };
+  const handleApplicationHandoffSaved = (
+    application: SessionApplicationV1,
+    outcome: "created" | "updated"
+  ) => {
+    lastAdoptedApplicationIdRef.current = application.localId;
+    recordConfirmedApplication(application);
+    setApplicationRefreshToken((current) => current + 1);
+    setApplicationHandoff(null);
+    setStatus({
+      type: "info",
+      message: t(
+        outcome === "updated"
+          ? "applications.handoff.updated"
+          : "applications.handoff.savedDraft"
+      ),
+    });
+    settlePendingLetterHandoff(outcome);
+  };
 
-    try {
-      const existing = await applicationRepository.findByJob(payload.job.slug);
-      if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-      if (existing) return await adoptExisting(existing);
+  const handleApplicationHandoffCancel = () => {
+    setApplicationHandoff(null);
+    settlePendingLetterHandoff(null);
+  };
 
-      try {
-        const application = await applicationRepository.create({
-          idempotencyKey: `adopt:${payload.job.slug}`,
-          coverLetter: payload.letter,
-          cvReference: payload.cvReference,
-          coverLetterVersion: version,
-          job: jobReference,
-        });
-        if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-        apply(application);
-        return "created";
-      } catch (err) {
-        if (err instanceof ApplicationRepositoryError && err.code === "idempotency_conflict") {
-          const current = await applicationRepository.findByJob(payload.job.slug);
-          if (sessionEpochRef.current !== epoch) throw new Error("Session ended");
-          if (current) return await adoptExisting(current);
-        }
-        throw err;
-      }
-    } catch (err) {
-      if (sessionEpochRef.current === epoch) {
-        setStatus({ type: "error", message: t("applications.actionError") });
-      }
-      throw err;
-    }
+  const handleApplicationHandoffOpenLetter = (job: Job) => {
+    setApplicationHandoff(null);
+    settlePendingLetterHandoff(null);
+    setLetterJob({ job, prepare: "" });
+  };
+
+  const handleOpenApplication = (_jobId: string, localId: string) => {
+    lastAdoptedApplicationIdRef.current = localId;
+    setApplicationNavigation({ localId, tab: "overview" });
+    navigateInApp("/profil?tab=applications");
   };
 
   // CV-PROFILE-LISTS-04 (Privacy): Alle CV-Daten entfernen — Session-Listen
@@ -5169,7 +5351,7 @@ const isSearch = window.location.pathname === "/search";
       repository={applicationRepository}
       storageMode={applicationStorageMode}
       migration={applicationMigration ?? undefined}
-      onChanged={setSessionApplications}
+      onChanged={handleApplicationsChanged}
       models={models}
       defaultModel={defaultModel}
       recommendedModel={recommendedModel}
@@ -5183,6 +5365,20 @@ const isSearch = window.location.pathname === "/search";
       navigationTarget={applicationNavigation}
     />
   );
+
+  const applicationHandoffNode = applicationHandoff ? (
+    <ApplicationHandoffDialog
+      key={`${applicationHandoff.job.slug}-${applicationHandoff.source}`}
+      request={applicationHandoff}
+      repository={applicationRepository}
+      storageMode={applicationStorageMode}
+      remoteWriteAllowed={remoteCapabilityRef.current?.writeAllowed === true}
+      isAuthenticated={isAuth}
+      onSaved={handleApplicationHandoffSaved}
+      onCancel={handleApplicationHandoffCancel}
+      onOpenLetter={handleApplicationHandoffOpenLetter}
+    />
+  ) : null;
 
   const letterModalNode = letterJob ? (
     <LetterModal
@@ -5228,6 +5424,7 @@ const isSearch = window.location.pathname === "/search";
       }}
       onAdoptAsApplication={isAuth ? handleAdoptLetterAsApplication : undefined}
       hasApplicationDraft={Boolean(
+        jobApplicationStatusView.entries[letterJob.job.slug] ||
         sessionApplicationForJob(sessionApplications, letterJob.job.slug)
       )}
       onClose={() => setLetterJob(null)}
@@ -5306,6 +5503,7 @@ const isSearch = window.location.pathname === "/search";
         {cvProcessingUI}
         {cvBuilderUi}
         {letterModalNode}
+        {applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5334,6 +5532,7 @@ const isSearch = window.location.pathname === "/search";
         {cvProcessingUI}
         {cvBuilderUi}
         {letterModalNode}
+        {applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5470,6 +5669,7 @@ const isSearch = window.location.pathname === "/search";
         {cvProcessingUI}
         {cvBuilderUi}
         {letterModalNode}
+        {applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5574,6 +5774,19 @@ const isSearch = window.location.pathname === "/search";
                         onMatch={() => void handleMatchWithAI()}
                       />
                     )}
+                    <JobWatchlist
+                      entries={watchlist}
+                      onRemove={handleRemoveFromWatchlist}
+                      onGenerateLetter={(job, prepare) => setLetterJob({ job, prepare })}
+                      onAtsEvaluate={(job, descriptionOrigin) => {
+                        setAtsJob(job);
+                        setAtsDescriptionOrigin(descriptionOrigin ?? "original");
+                      }}
+                      applicationStatuses={jobApplicationStatusView.entries}
+                      applicationStatusReadState={jobApplicationStatusView.readState}
+                      onApply={isAuth ? handleApplyJob : undefined}
+                      onOpenApplication={handleOpenApplication}
+                    />
                     <Results
                       matches={matches}
                       foundJobs={foundJobs}
@@ -5584,10 +5797,30 @@ const isSearch = window.location.pathname === "/search";
                       }}
                       analyzingJobSlug={atsJob?.slug ?? null}
                       expandAllSignal={resultsExpandAllSignal}
+                      watchlist={watchlist}
+                      onToggleWatchlist={handleToggleWatchlist}
+                      isAuthenticated={isAuth}
+                      applicationStatuses={jobApplicationStatusView.entries}
+                      applicationStatusReadState={jobApplicationStatusView.readState}
+                      onApplyJob={handleApplyJob}
+                      onOpenApplication={handleOpenApplication}
                     />
                   </section>
                 ) : (
                   <section className="alerts-section">
+                    <JobWatchlist
+                      entries={watchlist}
+                      onRemove={handleRemoveFromWatchlist}
+                      onGenerateLetter={(job, prepare) => setLetterJob({ job, prepare })}
+                      onAtsEvaluate={(job, descriptionOrigin) => {
+                        setAtsJob(job);
+                        setAtsDescriptionOrigin(descriptionOrigin ?? "original");
+                      }}
+                      applicationStatuses={jobApplicationStatusView.entries}
+                      applicationStatusReadState={jobApplicationStatusView.readState}
+                      onApply={isAuth ? handleApplyJob : undefined}
+                      onOpenApplication={handleOpenApplication}
+                    />
                     <SearchIntelligence
                       phase={intelligencePhase}
                       variant={isSearching || isMatching ? "core" : "hero"}
@@ -5633,6 +5866,7 @@ const isSearch = window.location.pathname === "/search";
       {route !== "impressum" && (
         <>
           {letterModalNode}
+          {applicationHandoffNode}
 
           {atsJob && (activeAtsEntry || profile) && (
             <ATSModal
