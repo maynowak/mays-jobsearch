@@ -219,26 +219,39 @@ try {
       failures.push(`close X missing focus-visible outline: ${JSON.stringify(closeFocus)}`);
     }
 
-    // Sections: default expanded, collapse and expand via aria-expanded.
+    // Sections: optional sections are collapsed by default, expand/collapse via aria-expanded.
     const tipsToggle = page.getByRole('button', { name: 'Ein-/ausblenden: Bewerbungshinweise' });
-    if ((await tipsToggle.getAttribute('aria-expanded')) !== 'true') {
-      failures.push('tips section not expanded by default');
+    if ((await tipsToggle.getAttribute('aria-expanded')) !== 'false') {
+      failures.push('tips section not collapsed by default');
     }
     const tipsContentId = await tipsToggle.getAttribute('aria-controls');
     const tipsContent = page.locator(`[id="${tipsContentId}"]`);
+    if (await tipsContent.isVisible()) {
+      failures.push('tips content visible by default');
+    }
+    await tipsToggle.click();
+    if ((await tipsToggle.getAttribute('aria-expanded')) !== 'true') {
+      failures.push('tips aria-expanded did not switch to true');
+    }
+    if (!(await tipsContent.isVisible())) {
+      failures.push('tips content not visible after expand');
+    }
     await tipsToggle.click();
     if ((await tipsToggle.getAttribute('aria-expanded')) !== 'false') {
-      failures.push('tips aria-expanded did not switch to false');
+      failures.push('tips aria-expanded did not return to false');
     }
     if (await tipsContent.isVisible()) {
       failures.push('tips content still visible after collapse');
     }
-    await tipsToggle.click();
-    if ((await tipsToggle.getAttribute('aria-expanded')) !== 'true') {
-      failures.push('tips aria-expanded did not return to true');
+
+    // AI section is collapsed by default; expand it before starting the flow.
+    const aiToggle = page.getByRole('button', { name: 'Ein-/ausblenden: KI-formulierte Erläuterung' });
+    if ((await aiToggle.getAttribute('aria-expanded')) !== 'false') {
+      failures.push('AI section not collapsed by default');
     }
-    if (!(await tipsContent.isVisible())) {
-      failures.push('tips content not visible after expand');
+    await aiToggle.click();
+    if ((await aiToggle.getAttribute('aria-expanded')) !== 'true') {
+      failures.push('AI section did not expand');
     }
 
     // Consent flow inside dialog, above backdrop, hit-testable.
@@ -279,7 +292,7 @@ try {
     if (!hitTest.ok) failures.push(`consent checkbox obscured by backdrop: ${JSON.stringify(hitTest)}`);
 
     await checkbox.click();
-    const continueButton = page.getByRole('button', { name: 'Continue' });
+    const continueButton = page.getByRole('button', { name: 'Weiter' });
     if (await continueButton.isDisabled()) failures.push('Continue still disabled after checking consent');
     await continueButton.click();
 
@@ -318,6 +331,7 @@ try {
       failures.push(`width ${width}: close X not reachable inside viewport: ${JSON.stringify(closeBox)}`);
     }
     // Open consent on mobile and verify no overflow there either.
+    await page.getByRole('button', { name: 'Ein-/ausblenden: KI-formulierte Erläuterung' }).click();
     await page.getByRole('button', { name: 'Mit KI bewerten' }).click();
     const consentMetrics = await page.evaluate(() => ({
       docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,

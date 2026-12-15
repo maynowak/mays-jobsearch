@@ -20079,6 +20079,19 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   flex-wrap: wrap;
 }
 
+.ats-section-header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ats-section-summary {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .ats-section-kind {
   display: inline-flex;
   align-items: center;

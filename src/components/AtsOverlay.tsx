@@ -478,17 +478,30 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
     annotationKey: string,
     children: React.ReactNode,
     showWhen: boolean = true,
-    options: { required?: boolean; collapsible?: boolean } = {}
+    options: {
+      required?: boolean;
+      collapsible?: boolean;
+      defaultCollapsed?: boolean;
+      forceOpen?: boolean;
+      summary?: string;
+      headerExtra?: React.ReactNode;
+    } = {}
   ) => {
     if (!showWhen) return null;
     const required = options.required === true;
     const collapsible = options.collapsible !== false && !required;
-    const collapsed = collapsible && Boolean(collapsedSections[titleKey]);
+    const forceOpen = collapsible && options.forceOpen === true;
+    const defaultCollapsed = collapsible && options.defaultCollapsed === true;
+    const hasExplicitState = Object.prototype.hasOwnProperty.call(collapsedSections, titleKey);
+    // Required data is always open; defaultCollapsed controls optional sections
+    // until the user toggles them; forceOpen never allows hiding active flows.
+    const collapsed =
+      collapsible && !forceOpen && (hasExplicitState ? Boolean(collapsedSections[titleKey]) : defaultCollapsed);
     const expanded = !collapsed;
     const contentId = `${titleKey}-content`;
     const titleId = `${titleKey}-title`;
     const toggle = () =>
-      setCollapsedSections((prev) => ({ ...prev, [titleKey]: !prev[titleKey] }));
+      setCollapsedSections((prev) => ({ ...prev, [titleKey]: !collapsed }));
 
     return (
       <section
@@ -516,11 +529,17 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
             ) : (
               <h3 id={titleId} className="ats-section-title">{t(titleKey)}</h3>
             )}
-            <span className="ats-section-kind">
-              {t(required ? "ats.section.required" : "ats.section.optional")}
+            <span className="ats-section-header-meta">
+              {options.summary && (
+                <span className="ats-section-summary">{options.summary}</span>
+              )}
+              <span className="ats-section-kind">
+                {t(required ? "ats.section.required" : "ats.section.optional")}
+              </span>
             </span>
           </div>
           <p className="ats-section-annotation">{t(annotationKey)}</p>
+          {options.headerExtra}
         </header>
         <div id={contentId} className="ats-section-content" hidden={!expanded}>
           {children}
@@ -609,45 +628,45 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
   };
 
   // Profile/CV basis summary: transparent about which inputs drive the ATS
-  // request, without triggering any CV reprocessing.
+  // request, without triggering any CV reprocessing. Complete profile data is
+  // compact/collapsed by default and summarised with counts.
   const renderProfileBasis = () => {
     const roles = profile?.targetRoles ?? [];
-    return (
-      <section className="ats-section ats-profile-basis" aria-labelledby="ats-profile-basis-title">
-        <header className="ats-section-header">
-          <div className="ats-section-heading-row">
-            <h3 id="ats-profile-basis-title" className="ats-section-title">
-              {t("ats.profileBasis.title")}
-            </h3>
-            <span className="ats-section-kind">{t("ats.section.required")}</span>
+    return renderSection(
+      "ats.profileBasis.title",
+      "ats.profileBasis.note",
+      (
+        <dl className="ats-profile-basis-grid">
+          <div>
+            <dt>{t("ats.profileBasis.skills")}</dt>
+            <dd>
+              {displaySkills.length > 0 ? (
+                <span className="ats-profile-basis-chips">
+                  {displaySkills.map((skill) => (
+                    <span key={skill} className="ats-profile-basis-chip">{skill}</span>
+                  ))}
+                </span>
+              ) : (
+                t("ats.profileBasis.none")
+              )}
+            </dd>
           </div>
-          <p className="ats-section-annotation">{t("ats.profileBasis.note")}</p>
-        </header>
-        <div className="ats-section-content">
-          <dl className="ats-profile-basis-grid">
-            <div>
-              <dt>{t("ats.profileBasis.skills")}</dt>
-              <dd>
-                {displaySkills.length > 0 ? (
-                  <span className="ats-profile-basis-chips">
-                    {displaySkills.map((skill) => (
-                      <span key={skill} className="ats-profile-basis-chip">{skill}</span>
-                    ))}
-                  </span>
-                ) : (
-                  t("ats.profileBasis.none")
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>{t("ats.profileBasis.roles")}</dt>
-              <dd>
-                {roles.length > 0 ? roles.join(", ") : t("ats.profileBasis.none")}
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
+          <div>
+            <dt>{t("ats.profileBasis.roles")}</dt>
+            <dd>
+              {roles.length > 0 ? roles.join(", ") : t("ats.profileBasis.none")}
+            </dd>
+          </div>
+        </dl>
+      ),
+      true,
+      {
+        defaultCollapsed: true,
+        summary: t("ats.profileBasis.summary", {
+          skills: displaySkills.length,
+          roles: roles.length,
+        }),
+      }
     );
   };
 
@@ -681,7 +700,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
 
     return (
       <span className="ats-skill-note" role="note">
-        {t(isSelectableCategory ? "ats.skill.addUnavailable" : "ats.skill.notSelectable")}
+        {t(isSelectableCategory ? "ats.skill.addUnavailable" : "ats.skill.notSkillRequirement")}
       </span>
     );
   };
@@ -745,7 +764,8 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
           ))}
         </ul>
       ),
-      true
+      true,
+      { defaultCollapsed: true }
     );
   };
 
@@ -832,7 +852,8 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
           )}
         </div>
       ),
-      true
+      true,
+      { required: true }
     );
   };
 
@@ -959,31 +980,25 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
           ))}
         </div>
       ),
-      true
+      true,
+      { defaultCollapsed: true }
     );
   };
 
   const renderAI = () => {
     const requested = Boolean(ai?.requested);
-    const consentRequired = ai?.consentRequired !== false;
     const showConsentGate =
       !consentGiven && (showAI || (requested && ai?.consentRequired === false));
-    const canEvaluateWithModel = consentGiven && consentRequired;
+    // E03-B: once consent is given, model selection and the evaluation start
+    // must be reachable regardless of whether the API marks consent as required.
+    const canEvaluateWithModel = consentGiven;
+    const forceOpenAI = showAI || consentGiven || aiLoading || Boolean(aiError);
 
-    return (
-      <section className="ats-section ats-section--optional" aria-labelledby="ats-ai-title">
-        <header className="ats-section-header">
-          <div className="ats-section-heading-row">
-            <h3 id="ats-ai-title" className="ats-section-title">{t("ats.label.ai")}</h3>
-            <span className="ats-section-kind">{t("ats.section.optional")}</span>
-          </div>
-          {requested && ai?.executed && !consentGiven && (
-            <p className="ats-section-annotation" style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-              {t("ats.aiNotice")}
-            </p>
-          )}
-        </header>
-        <div className="ats-section-content">
+    return renderSection(
+      "ats.label.ai",
+      "ats.section.ai.annotation",
+      (
+        <>
           {!requested && !consentGiven && !showAI && (
             <>
               <p className="ats-section-annotation">{t("ats.aiPrompt")}</p>
@@ -997,7 +1012,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
             </>
           )}
 
-          {requested && !consentGiven && !showAI && (
+          {requested && !consentGiven && !showAI && ai?.consentRequired !== false && (
             <>
               <PrivacyNotice
                 provider={ai?.provider}
@@ -1014,7 +1029,7 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
               {!requested && (
                 <p className="ats-section-annotation">{t("ats.aiPrompt")}</p>
               )}
-              {showAI && (
+              {(showAI || (requested && ai?.consentRequired === false)) && (
                 <PrivacyNotice
                   provider={ai?.provider}
                   privacyStatus={ai?.privacyStatus}
@@ -1092,8 +1107,19 @@ export default function AtsOverlay({ job, profile, onClose, onAtsAnalyzed, crite
               ))}
             </div>
           ) : null}
-        </div>
-      </section>
+        </>
+      ),
+      true,
+      {
+        defaultCollapsed: true,
+        forceOpen: forceOpenAI,
+        headerExtra:
+          requested && ai?.executed && !consentGiven ? (
+            <p className="ats-section-annotation" style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
+              {t("ats.aiNotice")}
+            </p>
+          ) : null,
+      }
     );
   };
 
