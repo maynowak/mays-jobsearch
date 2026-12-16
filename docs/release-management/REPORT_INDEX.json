@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2104,
-    "topLevelReports": 765,
+    "reportFilesTotal": 2105,
+    "topLevelReports": 766,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396682302
+    "bytes": 396700148
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 686,
+      "entries": 687,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
-      "reportRefs": 755,
+      "reportRefs": 756,
       "prs": [
         1,
         2,
@@ -1255,7 +1255,7 @@
     ]
   },
   "linkCheck": {
-    "files": 906,
+    "files": 907,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -9019,6 +9019,28 @@
         "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-RESUME-QUALITY-REPORT.md",
+      "bytes": 17846,
+      "contentHash": "d7f5cb934872b02a",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — Resume: Final Quality & Owner Acceptance Report",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-16",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
+      ],
+      "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"

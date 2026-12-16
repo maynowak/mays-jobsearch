@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 805 |
-| Einträge mit Report-Verweis | 757 |
-| Verknüpfte Reports | 765 |
+| Log-Einträge | 806 |
+| Einträge mit Report-Verweis | 758 |
+| Verknüpfte Reports | 766 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 475 |
 
@@ -912,4 +912,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | ABGESCHLOSSEN — 245 Messungen: 243 PASS, 2 FAIL (beide als dekorative, nicht-informative Container-Ränder klassifiziert), 0 MISSING; zuvor 207 PASS / 38 FAIL (36 korrigiert). Alle Text-, Fokus-, Control-Boundary- und State-Indikator-Messungen PASS. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | ABGESCHLOSSEN — beide Befunde behoben und numerisch belegt. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | CLOSED — LOCAL ONLY; finale kombinierte Produktabnahme 126/126 PASS (apiCalls=877, external=0, consoleErrors=0, pageErrors=0); Kontrast 245 Messungen: 243 PASS / 2 als dekorative KPI-Kartenränder klassifiziert; fokussierte Vitest-Suiten 146 bzw. 83 Tests PASS; Vollsuite am finalen Integrations-HEAD nicht wiederholt (UNKNOWN, zuletzt 308 Testdateien / 3596 Tests PASS auf dem Integrationsstand nach Wave 6). | docs/reports/JM-PRODUCT-UX-FINETUNING-01-FINAL-REPORT.md |
+| 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | FINAL REGRESSION VERIFIED; ACCEPTANCE ACCOUNTING CONSISTENT; VISUAL OWNER PREVIEW READY. Vollsuite am finalen Produktcode-Stand: 308 Dateien / 3596 Tests PASS, 0 FAIL, 3 Dateien / 5 Tests (LIVE opt-in) skipped; Lauf 1 hatte 1 Report-Index-Drift nach Finalreport-Amendment (behoben durch Index-Resync, Checkpoint; release:verify danach 6/6 PASS). tsc/Build/SEO/Scope/Security/Audit/Release-Gates PASS. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-RESUME-QUALITY-REPORT.md |
 
