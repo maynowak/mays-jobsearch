@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 808 |
-| Einträge mit Report-Verweis | 760 |
-| Verknüpfte Reports | 768 |
+| Log-Einträge | 809 |
+| Einträge mit Report-Verweis | 761 |
+| Verknüpfte Reports | 769 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 475 |
 
@@ -915,4 +915,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | FINAL REGRESSION VERIFIED; ACCEPTANCE ACCOUNTING CONSISTENT; VISUAL OWNER PREVIEW READY. Vollsuite am finalen Produktcode-Stand: 308 Dateien / 3596 Tests PASS, 0 FAIL, 3 Dateien / 5 Tests (LIVE opt-in) skipped; Lauf 1 hatte 1 Report-Index-Drift nach Finalreport-Amendment (behoben durch Index-Resync, Checkpoint; release:verify danach 6/6 PASS). tsc/Build/SEO/Scope/Security/Audit/Release-Gates PASS. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-RESUME-QUALITY-REPORT.md |
 | 2026-12-16 | JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02 | **ARCHIVED — HISTORICAL COMMITS PRESERVED — NO UNIQUE CONTENT LOST — GOVERNANCE CLOSED** | docs/reports/JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | OWNER_VISUAL_ACCEPTANCE=APPROVED · CHATGPT_VISUAL_REVIEW=PASS (17-seitiger Abnahmekatalog, PDF-Hash im Register/Reconciliation-Report); keine visuellen Release-Blocker, keine weitere UX-Korrekturrunde, LOW-Restbefunde erhalten. Remote-main (PR-Nachtrag Audit-Reporting) verifiziert und lokal signiert integriert; Audit-/Reporting-Governance vollstaendig erhalten; Indizes regeneriert; abgenommener Produktcode unveraendert (seit Abnahmecode ausschliesslich docs/-Dateien geaendert). | docs/reports/JM-PRODUCT-UX-FINETUNING-01-MAIN-RECONCILIATION.md |
+| 2026-12-16 | rel-2026-12-16-2-15-1 | **PREPARED — OWNER RELEASE APPROVAL PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY** | docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md |
 

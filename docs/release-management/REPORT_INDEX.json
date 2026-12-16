@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2107,
-    "topLevelReports": 768,
+    "reportFilesTotal": 2108,
+    "topLevelReports": 769,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396715657
+    "bytes": 396733086
   },
   "reconciliation": {
     "auditlog": {
       "entries": 689,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
-      "reportRefs": 758,
+      "reportRefs": 759,
       "prs": [
         1,
         2,
@@ -1257,7 +1257,7 @@
     ]
   },
   "linkCheck": {
-    "files": 909,
+    "files": 910,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -15721,6 +15721,26 @@
         "2026-12-15 · rel-2026-12-15-2-15-0"
       ],
       "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md",
+      "bytes": 17429,
+      "contentHash": "4d9d5dbb17950568",
+      "title": "REL-2026-12-16-2-15-1 — Product Experience, Mobile Usability & Visual Quality Finetuning (PATCH)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PREPARED — OWNER RELEASE APPROVAL PENDING — KEIN PUSH / PR / MERGE / TAG / RELEASE / DEPLOY`",
+      "firstDate": "2026-12-16",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · rel-2026-12-16-2-15-1"
+      ],
+      "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
     },

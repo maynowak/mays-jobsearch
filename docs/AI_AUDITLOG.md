@@ -12290,3 +12290,14 @@ Ergebnis:
 - Finale Qualitaet am reconcilierten Stand: Vollsuite 308 Dateien / 3596 Tests PASS (0 FAIL; 3 Dateien/5 Tests LIVE-opt-in skipped); tsc 0; Build PASS; SEO-Build PASS (19 Routen, 2.15.0); Security/Scope PASS; audit:check PASS; release:verify 6/6 PASS; Report-Index drift none. Nach diesem Report: Meta-Tests 2 Dateien/33 Tests PASS, audit:check PASS, release:verify 6/6 PASS.
 - Doku-Linkfix (Doku-Branch, lokal, nicht gepusht): 42 Bildpfade + fehlende BEFORE-Referenz + .md-Endungen + Prosa-Pfade korrigiert; release:references PASS; Doku-Remote unveraendert.
 - Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-MAIN-RECONCILIATION.md
+
+2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-VORBEREITUNG 2.15.1 (PATCH, KANDIDAT)
+- Status: **PREPARED — OWNER RELEASE APPROVAL PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY**
+- Typ: Release-Vorbereitung auf Branch `release/2.15.1` (isolierter Release-Worktree); Basis = Integrations-/Reconciliation-HEAD (vollstaendiger Hash im Release-Report); Version im Branch 2.15.1; abgenommener Produktcode unveraendert (Produktcode-Diff seit Abnahme nur docs-Dateien).
+- **Scope:** UX-Finetuning (UX-01..UX-19, OBS-01): kompakte einklappbare Merkliste, mobile Profilnavigation, MOCEF-Arbeitsbereich/Export, Career Dashboard, Markdown-Editor, Benutzerhilfen, Scroll-Verhalten, Textkontraste, praezisere Begrenzung des MOCEF-Kompaktexports; keine neue Funktionalitaet, keine api-/Dependency-/Infra-Aenderung.
+- **Artefakte:** package.json und beide Lockfile-Felder 2.15.1; Changelog-Eintrag; deutsch- und englischsprachige Release Notes im Release-Report; Report-/Audit-Index aktualisiert; kein ungueltiger Ledger-Eintrag (vorbereiteter Ledger-Record im Release-Report dokumentiert; PR-Nummer und Freigabe werden nicht erfunden; Eintrag folgt nach PR-Erstellung).
+- **Evidenz:** Owner Visual Acceptance APPROVED / ChatGPT PASS (17-seitiger Katalog, PDF-Hash im Abnahme-Datensatz); finale Gate-Ergebnisse am Release-Stand im Release-Report dokumentiert.
+- **Grenzen:** lokale Pruefung mit synthetischen Daten/gemockten APIs (Chromium-Emulation, keine physischen Geraete); RIS-Live/separates Kontrast-Audit nicht Teil der lokalen Pruefung; bekannte Vertragsgrenzen unveraendert.
+- **Offen:** Owner-Release-Freigabe, Push/PR, PR-Referenz im Ledger, Merge, Tag, GitHub Release, Deployment, Lifecycle-Closure.
+- Log: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md
+- Changelog: docs/CHANGELOG.md
