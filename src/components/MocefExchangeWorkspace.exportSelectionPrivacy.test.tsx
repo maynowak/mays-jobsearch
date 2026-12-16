@@ -223,7 +223,8 @@ describe("MOCEF export selection vs full export and optional data defaults (UX-1
     expect(snapshotIds(afterTabSwitch.document)).toEqual(selectedIds);
 
     // E12: closing and reopening the workspace keeps the selection but never widens scope.
-    fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich schließen" }));
+    // UX-14 unified the workspace close action into "Zurück zu den Bewerbungen".
+    fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
     fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
     expect(screen.getByRole("checkbox", { name: "Synthetic Job 01" })).toBeChecked();
     expect(screen.getByRole("checkbox", { name: "Synthetic Job 02" })).not.toBeChecked();
