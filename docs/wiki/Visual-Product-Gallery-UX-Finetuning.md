@@ -1,6 +1,6 @@
 # Visual Product Gallery — UX Finetuning Candidate (Proposed 2.15.1)
 
-**Local documentation candidate for the UX-finetuning mission** (proposed release 2.15.1, **NOT** released or published; product version remains **2.15.0**; documentation not merged or published).
+**Local documentation candidate for the UX-finetuning mission** — UX finetuning shipped in **release 2.15.1** (tag `v2.15.1`, 2026-12-16, PR #165; accepted product code `8750052c`). This wiki documentation branch remains separate from `main` and is **not merged, published or wiki-activated**. Owner visual acceptance: `APPROVED` / ChatGPT visual review `PASS`; acceptance catalog `JM-PRODUCT-UX-FINETUNING-01-VISUAL-ACCEPTANCE-2.15.1.pdf`, SHA-256 `fcd714f1a3313a4e409a2ddad25c9db6a77bb19e539fa887ea8a289a3f439543`.
 
 **Purpose:** Paired BEFORE → AFTER gallery of 40 captures documenting UX finetuning changes across WG-A through WG-D, based on product commit `6c57b204` (2.15.0 base) and integration HEAD `8750052c` (Wave 6 + Wave 7b merge). All images are local browser captures with mocked APIs and synthetic data — no production evidence claimed.
 

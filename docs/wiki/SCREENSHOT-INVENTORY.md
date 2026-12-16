@@ -60,7 +60,7 @@
 
 ## JM-PRODUCT-UX-FINETUNING-01 — 40 BEFORE/AFTER Captures (DOC-02)
 
-- **Mission:** Local documentation candidate for UX-finetuning; proposed release 2.15.1, NOT released/published; product version 2.15.0.
+- **Mission:** UX finetuning shipped in release **2.15.1** (tag `v2.15.1`, 2026-12-16, PR #165; accepted product code `8750052c`); this documentation branch remains separate, not merged/published/wiki-activated. Owner visual acceptance `APPROVED` / ChatGPT `PASS`; acceptance catalog `JM-PRODUCT-UX-FINETUNING-01-VISUAL-ACCEPTANCE-2.15.1.pdf`, SHA-256 `fcd714f1a3313a4e409a2ddad25c9db6a77bb19e539fa887ea8a289a3f439543`.
 - **Source PNGs:** 18 BEFORE from the product repository's report assets (`JM-PRODUCT-UX-FINETUNING-01/before/`, product branch `integration/jm-product-ux-finetuning-01`) (base 6c57b204); 22 AFTER from integration HEAD `8750052c` (Wave 6 + Wave 7b merges).
 - **WebP wiki copies:** 40 files (`b-*.webp` / `a-*.webp`) in `docs/wiki/images/ux-finetuning/`, total size 2,171,450 bytes (~2.07 MB), generated via `sharp` (quality 78, effort 6) from the original PNGs; original PNGs remain untouched.
 - **Capture harness:** `tests/e2e/jm-product-ux-finetuning-captures.mjs` — phase=before for BEFORE captures, phase=after for AFTER captures.
