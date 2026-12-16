@@ -58,6 +58,16 @@
 - Capture commit for all previously reused acceptance screenshots is **UNKNOWN** (captured in earlier feature worktrees); they are documented under 2.15.0 because the shown features were integrated and accepted for 2.15.0.
 - No entry is production evidence: all are local-browser captures with mocked APIs and synthetic data.
 
+## JM-PRODUCT-UX-FINETUNING-01 — 40 BEFORE/AFTER Captures (DOC-02)
+
+- **Mission:** Local documentation candidate for UX-finetuning; proposed release 2.15.1, NOT released/published; product version 2.15.0.
+- **Source PNGs:** 18 BEFORE from `jm-product-ux-finetuning-integration-01/docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/` (base 6c57b204); 22 AFTER from integration HEAD `8750052c` (Wave 6 + Wave 7b merges).
+- **WebP wiki copies:** 40 files (`b-*.webp` / `a-*.webp`) in `docs/wiki/images/ux-finetuning/`, total size 2,171,450 bytes (~2.07 MB), generated via `sharp` (quality 78, effort 6) from the original PNGs; original PNGs remain untouched.
+- **Capture harness:** `tests/e2e/jm-product-ux-finetuning-captures.mjs` — phase=before for BEFORE captures, phase=after for AFTER captures.
+- **Provenance:** 16 gallery captures were re-taken at product commit 6c57b204 (2.15.0 code state); remaining images are historical with provenance UNKNOWN unless documented; all 15 areas covered.
+- **Link:** this mission's detailed paired BEFORE→AFTER gallery is in `docs/wiki/Visual-Product-Gallery-UX-Finetuning.md`, grouped by workgroup (WG-A Watchlist, WG-B Mobile Profilnavigation, WG-C MOCEF/Career, WG-D Help dialogs).
+- **Limitations:** Chromium emulation, not physical devices; mocked APIs; `env(safe-area-inset)=0` in emulation; static vision review (Nemotron VL batches 1–5 + 3b) ≠ functional browser test; contrast measured separately (245 rows: 243 PASS / 2 decorative FAIL, KPI card borders intentionally preserved).
+
 
 ## Semantic Verification (2026-12-15)
 

@@ -66,6 +66,8 @@ Images are organized by product area. Each entry shows the viewport, language, a
 - All other images are historical acceptance captures from earlier feature worktrees: capture commit **UNKNOWN**; they are documented under 2.15.0 only because the shown functions were integrated and accepted for 2.15.0, and they are not presented as release-commit captures.
 - All captures are local-browser-with-mocked-APIs with synthetic data (demo markers such as Demo-Modus, Mock Model, Beispiel GmbH, example.invalid are synthetic by design) — never production evidence.
 
+**Related documentation candidate:** [Visual Product Gallery — UX Finetuning](Visual-Product-Gallery-UX-Finetuning.md) — paired BEFORE/AFTER captures for JM-PRODUCT-UX-FINETUNING-01 (proposed 2.15.1, not released; product version 2.15.0).
+
 ## Semantic verification (2026-12-15)
 
 All 32 gallery images were checked by a vision model (`opencode/nemotron-3.5-super-vl-free`, static image inspection) against the intended product area. Found mismatches were re-captured (see provenance list): watchlist showed profile/navigation, application takeover showed application management, ATS cockpit showed generic results, the EN help images showed German text, and the profile images came from an old 2.2.0 development state. Remaining findings: workflow help shows its intro text twice (product finding UX-05 in UX-POLISH-BACKLOG); demo/synthetic markers are expected in local mock captures.
