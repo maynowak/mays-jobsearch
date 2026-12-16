@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 804 |
-| Einträge mit Report-Verweis | 756 |
-| Verknüpfte Reports | 764 |
+| Log-Einträge | 805 |
+| Einträge mit Report-Verweis | 757 |
+| Verknüpfte Reports | 765 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 475 |
 
@@ -911,4 +911,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | ACCEPTANCE PASS — 126/126 Einzelresultate PASS, Coverage-Matrix 125 PASS / 30 NOT_RUN / 0 FAIL, Exit 0. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-ACCEPTANCE.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | ABGESCHLOSSEN — 245 Messungen: 243 PASS, 2 FAIL (beide als dekorative, nicht-informative Container-Ränder klassifiziert), 0 MISSING; zuvor 207 PASS / 38 FAIL (36 korrigiert). Alle Text-, Fokus-, Control-Boundary- und State-Indikator-Messungen PASS. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | ABGESCHLOSSEN — beide Befunde behoben und numerisch belegt. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md |
+| 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | CLOSED — LOCAL ONLY; finale kombinierte Produktabnahme 126/126 PASS (apiCalls=877, external=0, consoleErrors=0, pageErrors=0); Kontrast 245 Messungen: 243 PASS / 2 als dekorative KPI-Kartenränder klassifiziert; fokussierte Vitest-Suiten 146 bzw. 83 Tests PASS; Vollsuite am finalen Integrations-HEAD nicht wiederholt (UNKNOWN, zuletzt 308 Testdateien / 3596 Tests PASS auf dem Integrationsstand nach Wave 6). | docs/reports/JM-PRODUCT-UX-FINETUNING-01-FINAL-REPORT.md |
 

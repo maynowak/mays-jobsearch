@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2103,
-    "topLevelReports": 764,
+    "reportFilesTotal": 2104,
+    "topLevelReports": 765,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396657940
+    "bytes": 396682122
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 685,
+      "entries": 686,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
-      "reportRefs": 754,
+      "reportRefs": 755,
       "prs": [
         1,
         2,
@@ -1255,7 +1255,7 @@
     ]
   },
   "linkCheck": {
-    "files": 905,
+    "files": 906,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -8981,6 +8981,26 @@
       "flags": [
         "no-status-marker"
       ]
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-FINAL-REPORT.md",
+      "bytes": 24182,
+      "contentHash": "070ed19321d5301b",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — Finaler Abschlussbericht (Wave 8)",
+      "category": "ux",
+      "classification": "auto",
+      "status": "** CLOSED — LOCAL ONLY (kein Push, kein PR, kein Merge nach `main`, kein Tag, kein Release, kein Deployment)",
+      "firstDate": "2026-12-16",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
+      ],
+      "assetRefCount": 3,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md",

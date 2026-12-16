@@ -12262,3 +12262,9 @@ Ergebnis:
 - Messung 1440x1000: „Immer enthalten“-Absatz (Details geöffnet) von y 968.2–1064.2 auf y 660.2–756.2 (vollständig im Viewport); Scope-Essential von 823.2–907.2 auf 517.2–601.2; Details-Summary von 918.2–962.2 auf 610.2–654.2; Export-Aktionen (geschlossen) von 981.2 auf 825.2.
 - Verifikation: fokussierte Vitest-Suite 6 Dateien 83 Tests PASS; tsc 0; Build PASS; seo:build PASS; Akzeptanz-Harness ACCEPTANCE PASS 126/126 (0 FAIL, external=0, consoleErrors=0); Captures external=0/consoleErrors=0; Kontrast 245 Messungen 243 PASS / 2 klassifizierte dekorative FAIL / 0 missing.
 - Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — WAVE 8 ABSCHLUSSBERICHT UND ACCOUNTING (LOKAL)
+- Typ: Abschlussbericht, Audit-/Report-Index-Accounting der UX-Finetuning-Mission; lokal, kein Push, kein PR, kein Main-Merge, kein Tag, kein Release, kein Deployment, keine Versionsänderung (Version bleibt 2.15.0).
+- Status: CLOSED — LOCAL ONLY; finale kombinierte Produktabnahme 126/126 PASS (apiCalls=877, external=0, consoleErrors=0, pageErrors=0); Kontrast 245 Messungen: 243 PASS / 2 als dekorative KPI-Kartenränder klassifiziert; fokussierte Vitest-Suiten 146 bzw. 83 Tests PASS; Vollsuite am finalen Integrations-HEAD nicht wiederholt (UNKNOWN, zuletzt 308 Testdateien / 3596 Tests PASS auf dem Integrationsstand nach Wave 6).
+- Umfang: Produkt-Finalreport und Report-Index; UX-01…UX-19, OBS-01, DOC-01/02 klassifiziert. Doku-Kandidat getrennt auf dem Doku-Branch (DOC-01-Wortlautkorrektur, 40 BEFORE/AFTER-WebP-Kopien, Galerieseite, Screenshot-Inventar; nicht gepusht/veröffentlicht); Werkstatt-Register-Closure und Programmbericht separat im Werkstatt-Repository.
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-FINAL-REPORT.md
