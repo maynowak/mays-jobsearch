@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2073,
-    "topLevelReports": 762,
+    "reportFilesTotal": 2102,
+    "topLevelReports": 763,
     "nestedReports": 4,
-    "assets": 1307,
-    "orphanedAssets": 883,
-    "bytes": 387115545
+    "assets": 1335,
+    "orphanedAssets": 910,
+    "bytes": 396554211
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 681,
+      "entries": 682,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
-      "reportRefs": 752,
+      "reportRefs": 753,
       "prs": [
         1,
         2,
@@ -1255,7 +1255,7 @@
     ]
   },
   "linkCheck": {
-    "files": 903,
+    "files": 904,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -8914,6 +8914,28 @@
       "flags": [
         "no-status-marker",
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md",
+      "bytes": 63965,
+      "contentHash": "cc9769199309f90d",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — Numeric Contrast Evidence (AFTER)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-16",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
@@ -21349,18 +21371,113 @@
       "referenced": true
     },
     {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-context-1440.png",
+      "bytes": 812849,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-context-390.png",
+      "bytes": 109533,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-dashboard-1440.png",
+      "bytes": 785947,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-dashboard-390.png",
+      "bytes": 102004,
+      "referenced": false
+    },
+    {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-general-1440.png",
-      "bytes": 394638,
+      "bytes": 397386,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-general-390.png",
-      "bytes": 94150,
+      "bytes": 94187,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-workflow-1440.png",
-      "bytes": 462046,
+      "bytes": 461888,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-workflow-390.png",
+      "bytes": 73939,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mobile-drawer-320.png",
+      "bytes": 53966,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mobile-drawer-390.png",
+      "bytes": 63929,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mobile-drawer-430.png",
+      "bytes": 81117,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-export-1440.png",
+      "bytes": 824708,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-workspace-1440.png",
+      "bytes": 810280,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-workspace-390.png",
+      "bytes": 106979,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-desktop-1440.png",
+      "bytes": 1570878,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-switcher-320.png",
+      "bytes": 230634,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-switcher-390.png",
+      "bytes": 279370,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-switcher-430.png",
+      "bytes": 304373,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-collapsed-1440.png",
+      "bytes": 936585,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-collapsed-390.png",
+      "bytes": 92570,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-expanded-1440.png",
+      "bytes": 780561,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-expanded-390.png",
+      "bytes": 100921,
       "referenced": false
     },
     {
@@ -21369,8 +21486,18 @@
       "referenced": false
     },
     {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-career-context-390.png",
+      "bytes": 122096,
+      "referenced": false
+    },
+    {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-career-dashboard-1440.png",
       "bytes": 806229,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-career-dashboard-390.png",
+      "bytes": 80036,
       "referenced": false
     },
     {
@@ -21379,13 +21506,33 @@
       "referenced": false
     },
     {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-help-general-390.png",
+      "bytes": 89979,
+      "referenced": false
+    },
+    {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-help-workflow-1440.png",
       "bytes": 466316,
       "referenced": false
     },
     {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-help-workflow-390.png",
+      "bytes": 80680,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mobile-drawer-320.png",
+      "bytes": 52747,
+      "referenced": false
+    },
+    {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mobile-drawer-390.png",
       "bytes": 62284,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mobile-drawer-430.png",
+      "bytes": 80931,
       "referenced": false
     },
     {
@@ -21399,8 +21546,18 @@
       "referenced": false
     },
     {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-profile-switcher-320.png",
+      "bytes": 259686,
+      "referenced": false
+    },
+    {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-profile-switcher-390.png",
       "bytes": 309412,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-profile-switcher-430.png",
+      "bytes": 334791,
       "referenced": false
     },
     {
@@ -21412,6 +21569,11 @@
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-watchlist-390.png",
       "bytes": 89495,
       "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/contrast-results.json",
+      "bytes": 149985,
+      "referenced": true
     },
     {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loaded-1440.webp",

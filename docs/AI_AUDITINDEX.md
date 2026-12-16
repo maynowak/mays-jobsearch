@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 800 |
-| Einträge mit Report-Verweis | 752 |
-| Verknüpfte Reports | 762 |
+| Log-Einträge | 801 |
+| Einträge mit Report-Verweis | 753 |
+| Verknüpfte Reports | 763 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 475 |
 
@@ -907,4 +907,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-15 | rel-2026-12-15-2-15-0 | NOT_STATED | docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | MERGES ABGESCHLOSSEN — GATES laut Bericht. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | MERGES ABGESCHLOSSEN — GATES laut Bericht. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-DISCOVERY.md |
+| 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | AFTER-CAPTURES UND KONTRAST-MESSUNG ABGESCHLOSSEN — 38 UI-BOUNDARY/FOCUS-BEFUNDE laut Bericht. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md |
 

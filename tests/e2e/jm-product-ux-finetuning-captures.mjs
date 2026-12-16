@@ -8,6 +8,13 @@
  * Usage:
  *   node tests/e2e/jm-product-ux-finetuning-captures.mjs --phase=before
  *   node tests/e2e/jm-product-ux-finetuning-captures.mjs --phase=after
+ *
+ * Viewports/states are parameterized so BEFORE and AFTER evidence is captured
+ * with identical viewports, routing, mocked /api/** and synthetic data:
+ * - Watchlist: 1440/390 (BEFORE always-open; AFTER collapsed + expanded).
+ * - Mobile profile navigation: 320/390/430 switcher + drawer; 1440 desktop sidebar.
+ * - MOCEF/Career: 1440/390 workspace, career dashboard, career context.
+ * - Help dialogs: 1440 and 390 (mobile help opened through the drawer).
  */
 import { spawn } from 'node:child_process';
 import net from 'node:net';
@@ -31,6 +38,7 @@ if (PHASE !== 'before' && PHASE !== 'after') {
 }
 const OUT_DIR = path.join(ROOT, `docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/${PHASE}`);
 fs.mkdirSync(OUT_DIR, { recursive: true });
+const SHOT_PREFIX = PHASE === 'before' ? 'b' : 'a';
 
 const AUTHORITY = 'https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_ZURSMpD2O';
 const CLIENT_ID = '5hb3f6dj5ialg77jf4blur9g6g';
@@ -364,7 +372,12 @@ async function bookmarkAllResults(page, expected = JOBS.length) {
     }
   }
   await page.getByText(`${expected} gemerkt`, { exact: false }).first().waitFor({ state: 'visible', timeout: 10000 });
-  await page.locator('.watchlist-card').nth(expected - 1).waitFor({ state: 'visible', timeout: 10000 });
+  // WG-A: AFTER defaults to the collapsed watchlist, so cards exist in the
+  // controlled panel but are hidden until the user expands it.
+  await page.locator('.watchlist-card').nth(expected - 1).waitFor({
+    state: PHASE === 'before' ? 'visible' : 'attached',
+    timeout: 10000,
+  });
 }
 
 async function createDraftAndOpenApplications(page) {
@@ -681,21 +694,33 @@ async function checkDialog(page, dialogSelector, label) {
   return { ...info, bottomOverlap, backToTop };
 }
 
-async function scenarioWatchlist(browser) {
-  for (const [width, height, filename] of [[1440, 1000, 'b-watchlist-1440.png'], [390, 844, 'b-watchlist-390.png']]) {
-    const context = await newContext(browser, { width, height });
-    try {
-      const page = await context.newPage();
-      const state = await installRoutes(page, `watchlist@${width}`);
-      await gotoSearchAndRun(page);
-      await bookmarkAllResults(page, JOBS.length);
-      await page.locator('.job-watchlist').scrollIntoViewIfNeeded();
-      await page.evaluate(() => {
-        const el = document.querySelector('.job-watchlist');
-        if (el) el.scrollIntoView({ block: 'start' });
-      });
-      await settle(page);
-      await takeShot(page, filename);
+async function openWatchlistDialogProbe(page, label) {
+  const detailsBtn = page.locator('.watchlist-card').first().getByRole('button', { name: /Details:/ });
+  await detailsBtn.click();
+  await page.locator('.job-detail-overlay').waitFor({ state: 'visible', timeout: 10000 });
+  await page.locator('.job-detail').waitFor({ state: 'visible', timeout: 10000 });
+  await settle(page, 200);
+  await checkDialog(page, '.job-detail', label);
+  await page.keyboard.press('Escape');
+  await page.locator('.job-detail-overlay').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
+}
+
+async function scenarioWatchlist(browser, width, height) {
+  const context = await newContext(browser, { width, height });
+  try {
+    const page = await context.newPage();
+    const state = await installRoutes(page, `watchlist@${width}`);
+    await gotoSearchAndRun(page);
+    await bookmarkAllResults(page, JOBS.length);
+    await page.locator('.job-watchlist').scrollIntoViewIfNeeded();
+    await page.evaluate(() => {
+      const el = document.querySelector('.job-watchlist');
+      if (el) el.scrollIntoView({ block: 'start' });
+    });
+    await settle(page);
+
+    if (PHASE === 'before') {
+      await takeShot(page, `b-watchlist-${width}.png`);
       const styles = await collectComputedStyles(page, [
         '.job-watchlist',
         '.watchlist-card',
@@ -706,34 +731,65 @@ async function scenarioWatchlist(browser) {
         '.job-watchlist__header h2',
       ]);
       console.log(`STYLES watchlist@${width} ${JSON.stringify(styles)}`);
+      await openWatchlistDialogProbe(page, `job-detail@${width}`);
+    } else {
+      const section = page.locator('.job-watchlist');
+      const expandedState = await section.getAttribute('data-watchlist-expanded');
+      if (expandedState !== 'false') {
+        throw new Error(`watchlist expected default collapsed state, got data-watchlist-expanded=${expandedState}`);
+      }
+      await page.locator('.job-watchlist__toggle').waitFor({ state: 'visible', timeout: 10000 });
+      await takeShot(page, `a-watchlist-collapsed-${width}.png`);
+      const collapsedStyles = await collectComputedStyles(page, [
+        '.job-watchlist',
+        '.job-watchlist__header h2',
+        '.watchlist-count',
+        '.job-watchlist__toggle',
+        '.job-watchlist__panel',
+        '.watchlist-toggle.is-active',
+      ]);
+      console.log(`STYLES watchlist-collapsed@${width} ${JSON.stringify(collapsedStyles)}`);
 
-      // UX-13 dialog probe: job detail dialog from the watchlist card.
-      const detailsBtn = page.locator('.watchlist-card').first().getByRole('button', { name: /Details:/ });
-      await detailsBtn.click();
-      await page.locator('.job-detail-overlay').waitFor({ state: 'visible', timeout: 10000 });
-      await page.locator('.job-detail').waitFor({ state: 'visible', timeout: 10000 });
-      await settle(page, 200);
-      await checkDialog(page, '.job-detail', `job-detail@${width}`);
-      await page.keyboard.press('Escape');
-      await page.locator('.job-detail-overlay').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
-      console.log(`OK watchlist@${width} api=${state.api.length}`);
-    } finally {
-      await context.close();
+      await page.locator('.job-watchlist__toggle').click();
+      await page.locator('.job-watchlist').waitFor({ state: 'visible' });
+      await page.waitForFunction(() => document.querySelector('.job-watchlist')?.getAttribute('data-watchlist-expanded') === 'true');
+      await page.locator('.watchlist-card').first().waitFor({ state: 'visible', timeout: 10000 });
+      await page.evaluate(() => {
+        const el = document.querySelector('.job-watchlist');
+        if (el) el.scrollIntoView({ block: 'start' });
+      });
+      await settle(page, 250);
+      await takeShot(page, `a-watchlist-expanded-${width}.png`);
+      const expandedStyles = await collectComputedStyles(page, [
+        '.job-watchlist',
+        '.watchlist-card',
+        '.watchlist-card__head h3',
+        '.watchlist-card__head .company',
+        '.watchlist-card .meta',
+        '.job-watchlist__toggle',
+        '.watchlist-count',
+        '.watchlist-remove',
+      ]);
+      console.log(`STYLES watchlist-expanded@${width} ${JSON.stringify(expandedStyles)}`);
+      await openWatchlistDialogProbe(page, `job-detail@${width}`);
     }
+    console.log(`OK watchlist@${width} api=${state.api.length}`);
+  } finally {
+    await context.close();
   }
 }
 
-async function scenarioProfileMobile(browser) {
-  const context = await newContext(browser, { width: 390, height: 844, auth: userFor() });
+async function scenarioProfileMobile(browser, width = 390, height = 844) {
+  const context = await newContext(browser, { width, height, auth: userFor() });
   try {
     const page = await context.newPage();
-    await installRoutes(page, 'profile-mobile');
+    await installRoutes(page, `profile-mobile@${width}`);
     await page.goto(`${BASE}/profil`, { waitUntil: 'domcontentloaded' });
     await page.locator('#dashboard-v2-title').waitFor({ state: 'visible', timeout: 20000 });
     await page.locator('#dashboard-section-select').waitFor({ state: 'visible', timeout: 15000 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await settle(page, 250);
-    await takeShot(page, 'b-profile-switcher-390.png');
+    await takeShot(page, `${SHOT_PREFIX}-profile-switcher-${width}.png`);
     const switcherStyles = await collectComputedStyles(page, [
       '.dashboard-section-switcher',
       '.dashboard-section-switcher__label',
@@ -741,25 +797,26 @@ async function scenarioProfileMobile(browser) {
       '.dashboard-v2__header',
       '.dashboard-v2__header h1',
     ]);
-    console.log(`STYLES profile-switcher@390 ${JSON.stringify(switcherStyles)}`);
+    console.log(`STYLES profile-switcher@${width} ${JSON.stringify(switcherStyles)}`);
 
     await page.getByRole('button', { name: 'Menü öffnen' }).click();
     await page.locator('#mobile-navigation').waitFor({ state: 'visible', timeout: 10000 });
     await settle(page, 250);
-    await takeShot(page, 'b-mobile-drawer-390.png');
+    await takeShot(page, `${SHOT_PREFIX}-mobile-drawer-${width}.png`);
     const drawerStyles = await collectComputedStyles(page, [
       '.mobile-menu',
       '.mobile-link',
       '.mobile-link.nav-link-active',
+      '.mobile-link__active-marker',
       '.burger',
       '.navbar-mini-menu',
     ]);
-    console.log(`STYLES mobile-drawer@390 ${JSON.stringify(drawerStyles)}`);
+    console.log(`STYLES mobile-drawer@${width} ${JSON.stringify(drawerStyles)}`);
     await page.keyboard.press('Escape');
     await page.locator('#mobile-navigation').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
     await settle(page, 200);
 
-    await sampleScrollPositions(page, 'profile-mobile-390');
+    await sampleScrollPositions(page, `profile-mobile-${width}`);
   } finally {
     await context.close();
   }
@@ -773,11 +830,17 @@ async function scenarioProfileDesktop(browser) {
     await page.goto(`${BASE}/profil`, { waitUntil: 'domcontentloaded' });
     await page.locator('#dashboard-v2-title').waitFor({ state: 'visible', timeout: 20000 });
     await page.locator('.dashboard-v2__navigation-card').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('.aurora-sidebar-active').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+    await page.evaluate(() => window.scrollTo(0, 0));
     await settle(page, 300);
+    if (PHASE === 'after') {
+      await takeShot(page, 'a-profile-desktop-1440.png');
+    }
     const styles = await collectComputedStyles(page, [
       '.dashboard-v2__navigation-card',
       '.aurora-sidebar-item.aurora-sidebar-active',
       '.ui-dashboard-navigation__button',
+      '.ui-dashboard-navigation__active-marker',
       '.dashboard-v2__navigation-card h2',
     ]);
     console.log(`STYLES profile-desktop ${JSON.stringify(styles)}`);
@@ -820,7 +883,7 @@ async function scenarioProfileDesktop(browser) {
   }
 }
 
-async function scenarioMocefCareer(browser, width, height, shotMocef, shotCareer = false) {
+async function scenarioMocefCareer(browser, width, height, shotCareer = false, captureExportDetails = false) {
   const context = await newContext(browser, { width, height, auth: userFor() });
   try {
     const page = await context.newPage();
@@ -832,62 +895,89 @@ async function scenarioMocefCareer(browser, width, height, shotMocef, shotCareer
       if (el) el.scrollIntoView({ block: 'start' });
     });
     await settle(page, 250);
-    await takeShot(page, shotMocef);
+    await takeShot(page, `${SHOT_PREFIX}-mocef-workspace-${width}.png`);
     const mocefStyles = await collectComputedStyles(page, [
       '.mocef-workspace',
       '.mocef-tabs button[aria-selected="true"]',
       '.mocef-tabs button',
       '.mocef-export__actions .letter-btn',
       '.mocef-export__actions .btn-ghost',
+      '.mocef-selection__count',
+      '.mocef-callout',
     ]);
     console.log(`STYLES mocef@${width} ${JSON.stringify(mocefStyles)}`);
 
+    if (captureExportDetails) {
+      const details = page.locator('.mocef-privacy-details').first();
+      await details.scrollIntoViewIfNeeded();
+      const summary = details.locator('summary').first();
+      if ((await summary.getAttribute('aria-expanded')) !== 'true' && !(await details.evaluate((el) => el.open))) {
+        await summary.click();
+      }
+      await details.evaluate((el) => { el.open = true; });
+      await settle(page, 200);
+      await page.evaluate(() => {
+        const el = document.querySelector('#mocef-workspace');
+        if (el) el.scrollIntoView({ block: 'start' });
+      });
+      await settle(page, 200);
+      await takeShot(page, 'a-mocef-export-1440.png');
+    }
+
     if (shotCareer) {
       const career = page.locator('.career-dashboard');
-      await career.waitFor({ state: 'visible', timeout: 15000 });
-      await career.scrollIntoViewIfNeeded();
+      await career.waitFor({ state: 'attached', timeout: 15000 });
       await page.evaluate(() => {
         const el = document.querySelector('.career-dashboard');
         if (el) el.scrollIntoView({ block: 'start' });
       });
-      await settle(page, 200);
-      await takeShot(page, 'b-career-dashboard-1440.png');
+      await settle(page, 250);
+      await takeShot(page, `${SHOT_PREFIX}-career-dashboard-${width}.png`);
       const careerStyles = await collectComputedStyles(page, [
         '.applications-career',
         '.career-dashboard',
         '.career-dashboard__card',
         '.career-dashboard__value',
+        '.career-dashboard__label',
         '.career-planning',
       ]);
-      console.log(`STYLES career-dashboard ${JSON.stringify(careerStyles)}`);
+      console.log(`STYLES career-dashboard@${width} ${JSON.stringify(careerStyles)}`);
 
       const contextSection = page.locator('section', { has: page.locator('#career-context-exchange-title') }).first();
-      await contextSection.waitFor({ state: 'visible', timeout: 10000 });
+      await contextSection.waitFor({ state: 'attached', timeout: 10000 });
       await page.evaluate(() => {
         const el = document.querySelector('#career-context-exchange-title')?.closest('section');
         if (el) el.scrollIntoView({ block: 'start' });
       });
-      await settle(page, 200);
-      await takeShot(page, 'b-career-context-1440.png');
+      await settle(page, 250);
+      await takeShot(page, `${SHOT_PREFIX}-career-context-${width}.png`);
       const contextStyles = await collectComputedStyles(page, [
         '#career-context-markdown',
         '.career-context-exchange__actions button',
         '.career-context-exchange__session-note',
+        '.career-context-exchange__intro',
       ]);
-      console.log(`STYLES career-context ${JSON.stringify(contextStyles)}`);
+      console.log(`STYLES career-context@${width} ${JSON.stringify(contextStyles)}`);
     }
 
     // UX-13 scroll probe with the MOCEF workspace open on the applications tab.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await settle(page, 150);
-    await sampleScrollPositions(page, `mocef-${width}`);
+    if (!shotCareer) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await settle(page, 150);
+      await sampleScrollPositions(page, `mocef-${width}`);
+    } else {
+      // Restore the workspace top and keep the scroll probe on the same state.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await settle(page, 150);
+      await sampleScrollPositions(page, `mocef-${width}`);
+    }
     console.log(`OK mocef@${width} api=${state.api.length}`);
   } finally {
     await context.close();
   }
 }
 
-async function scenarioHelp(browser) {
+async function scenarioHelpDesktop(browser) {
   const context = await newContext(browser, { width: 1440, height: 1000 });
   try {
     const page = await context.newPage();
@@ -899,7 +989,7 @@ async function scenarioHelp(browser) {
     await helpBtn.click();
     await page.locator('.help-dialog').waitFor({ state: 'visible', timeout: 10000 });
     await settle(page, 250);
-    await takeShot(page, 'b-help-general-1440.png');
+    await takeShot(page, `${SHOT_PREFIX}-help-general-1440.png`);
     const generalText = await page.locator('.help-dialog').innerText();
     const generalHead = await page.locator('.help-dialog').locator('.help-dialog__head').innerText();
     const helpStyles = await collectComputedStyles(page, [
@@ -924,7 +1014,7 @@ async function scenarioHelp(browser) {
     await page.locator('.results-help-entry__button').click();
     await page.locator('.help-dialog').waitFor({ state: 'visible', timeout: 10000 });
     await settle(page, 250);
-    await takeShot(page, 'b-help-workflow-1440.png');
+    await takeShot(page, `${SHOT_PREFIX}-help-workflow-1440.png`);
     const workflowHead = await page.locator('.help-dialog').locator('.help-dialog__head').innerText();
     const workflowText = await page.locator('.help-dialog').innerText();
     console.log(`HELP workflow head=${JSON.stringify(workflowHead)} textSample=${JSON.stringify(workflowText.slice(0, 220))}`);
@@ -956,6 +1046,57 @@ async function scenarioHelp(browser) {
   }
 }
 
+async function scenarioHelpMobile(browser) {
+  const context = await newContext(browser, { width: 390, height: 844 });
+  try {
+    const page = await context.newPage();
+    await installRoutes(page, 'help-mobile-390');
+    await page.goto(`${BASE}/search`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#search-form').waitFor({ state: 'attached', timeout: 30000 });
+    // Mobile navigation hides the desktop .nav-help button; open help through the drawer.
+    const burger = page.getByRole('button', { name: 'Menü öffnen' });
+    await burger.waitFor({ state: 'visible', timeout: 10000 });
+    await burger.click();
+    await page.locator('#mobile-navigation').waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('.mobile-link--help').click();
+    await page.locator('#mobile-navigation').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
+    await page.locator('.help-dialog').waitFor({ state: 'visible', timeout: 10000 });
+    await settle(page, 250);
+    await takeShot(page, `${SHOT_PREFIX}-help-general-390.png`);
+    console.log(`HELP general@390 head=${JSON.stringify(await page.locator('.help-dialog').locator('.help-dialog__head').innerText())}`);
+    const mobileGeneralStyles = await collectComputedStyles(page, [
+      '.help-dialog-backdrop',
+      '.help-dialog',
+      '.help-dialog__head',
+      '.help-dialog__title',
+      '.help-dialog__intro',
+      '.help-dialog__close',
+      '.user-help-section-title',
+      '.user-help-footer',
+    ]);
+    console.log(`STYLES help-general@390 ${JSON.stringify(mobileGeneralStyles)}`);
+    await checkDialog(page, '.help-dialog', 'help-general@390');
+    await page.keyboard.press('Escape');
+    await page.locator('.help-dialog').waitFor({ state: 'hidden', timeout: 5000 });
+
+    await page.fill('#skills', 'React');
+    await page.locator('#find-btn').click();
+    await page.locator('.results-help-entry__button').waitFor({ state: 'visible', timeout: 20000 });
+    await page.locator('.results-help-entry__button').click();
+    await page.locator('.help-dialog').waitFor({ state: 'visible', timeout: 10000 });
+    await settle(page, 250);
+    await takeShot(page, `${SHOT_PREFIX}-help-workflow-390.png`);
+    console.log(`HELP workflow@390 head=${JSON.stringify(await page.locator('.help-dialog').locator('.help-dialog__head').innerText())}`);
+    const mobileWorkflowStyles = await collectComputedStyles(page, ['.help-dialog', '.user-help-flow__lane', '.user-help-flow__arrow', '.user-help-flow__badge']);
+    console.log(`STYLES help-workflow@390 ${JSON.stringify(mobileWorkflowStyles)}`);
+    await checkDialog(page, '.help-dialog', 'help-workflow@390');
+    await page.keyboard.press('Escape');
+    await page.locator('.help-dialog').waitFor({ state: 'hidden', timeout: 5000 });
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   await assertPortFree(PORT);
   const vite = startVite();
@@ -965,12 +1106,33 @@ async function main() {
     console.log(`worktree verified on ${BASE}: ${WORKTREE_MARKER} served from ${ROOT}`);
     browser = await chromium.launch();
 
-    await scenarioWatchlist(browser);
-    await scenarioProfileMobile(browser);
-    await scenarioProfileDesktop(browser);
-    await scenarioMocefCareer(browser, 1440, 1000, 'b-mocef-workspace-1440.png', true);
-    await scenarioMocefCareer(browser, 390, 844, 'b-mocef-workspace-390.png', false);
-    await scenarioHelp(browser);
+    if (PHASE === 'before') {
+      await scenarioWatchlist(browser, 1440, 1000);
+      await scenarioWatchlist(browser, 390, 844);
+      await scenarioProfileMobile(browser, 320, 844);
+      await scenarioProfileMobile(browser, 390, 844);
+      await scenarioProfileMobile(browser, 430, 844);
+      await scenarioProfileDesktop(browser);
+      await scenarioMocefCareer(browser, 1440, 1000, true);
+      await scenarioMocefCareer(browser, 390, 844, true);
+      await scenarioHelpDesktop(browser);
+      await scenarioHelpMobile(browser);
+    } else {
+      // WG-A watchlist: collapsed + expanded at 1440 and 390.
+      await scenarioWatchlist(browser, 1440, 1000);
+      await scenarioWatchlist(browser, 390, 844);
+      // WG-B mobile profile navigation: 320/390/430 switcher + drawer, 1440 desktop reference.
+      await scenarioProfileMobile(browser, 320, 844);
+      await scenarioProfileMobile(browser, 390, 844);
+      await scenarioProfileMobile(browser, 430, 844);
+      await scenarioProfileDesktop(browser);
+      // WG-C MOCEF/Career: workspace, privacy details, career dashboard and context at 1440 and 390.
+      await scenarioMocefCareer(browser, 1440, 1000, true, true);
+      await scenarioMocefCareer(browser, 390, 844, true, false);
+      // WG-D help dialogs at 1440 and 390 (general + workflow).
+      await scenarioHelpDesktop(browser);
+      await scenarioHelpMobile(browser);
+    }
 
     if (globalStats.externalRequests.length) {
       throw new Error(`external requests were attempted: ${JSON.stringify(globalStats.externalRequests.slice(0, 10))}`);

@@ -12230,3 +12230,11 @@ Ergebnis:
 - Merges: WG-E, WG-A, WG-B, WG-C, WG-D als signierte --no-ff-Merge-Commits auf `integration/jm-product-ux-finetuning-01`.
 - Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md
 - Discovery: docs/reports/JM-PRODUCT-UX-FINETUNING-01-DISCOVERY.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — WAVE 7 AFTER-CAPTURES UND KONTRAST-EVIDENZ (LOKAL)
+- Typ: Visuelle Dokumentations- und Kontrast-Evidenz; lokal, kein Push, keine Version, keine Dependency, kein Deploy.
+- Status: AFTER-CAPTURES UND KONTRAST-MESSUNG ABGESCHLOSSEN — 38 UI-BOUNDARY/FOCUS-BEFUNDE laut Bericht.
+- Evidenz: 18 BEFORE-PNGs, 22 AFTER-PNGs, 245 Kontrastmessungen (207 PASS, 38 FAIL, 0 MISSING), external=0, consoleErrors=0, pageErrors=0.
+- Harness: tests/e2e/jm-product-ux-finetuning-captures.mjs
+- Contrast: tests/e2e/jm-product-ux-finetuning-contrast.mjs
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md
