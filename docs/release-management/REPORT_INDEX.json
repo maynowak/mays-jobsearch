@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396733951
+    "bytes": 396736116
   },
   "reconciliation": {
     "auditlog": {
@@ -15727,12 +15727,12 @@
     },
     {
       "path": "docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md",
-      "bytes": 18294,
-      "contentHash": "aa10363bf6c282fa",
+      "bytes": 20459,
+      "contentHash": "48204b01220eda1c",
       "title": "REL-2026-12-16-2-15-1 — Product Experience, Mobile Usability & Visual Quality Finetuning (PATCH)",
       "category": "release",
       "classification": "auto",
-      "status": "** `PREPARED — DRAFT RELEASE PR #165 OPEN — OWNER RELEASE APPROVAL PENDING — KEIN MERGE / TAG / RELEASE / DEPLOY`",
+      "status": "** `RELEASED` (PR #165 regulär gemergt, Merge-Commit `50ba7518`, Tag `v2.15.1` verified, GitHub Release veröffentlicht, ",
       "firstDate": "2026-12-16",
       "era": "auditlog-era",
       "lastCommit": null,

@@ -1,10 +1,10 @@
 # REL-2026-12-16-2-15-1 — Product Experience, Mobile Usability & Visual Quality Finetuning (PATCH)
 
-- **Status:** `PREPARED — DRAFT RELEASE PR #165 OPEN — OWNER RELEASE APPROVAL PENDING — KEIN MERGE / TAG / RELEASE / DEPLOY`
+- **Status:** `RELEASED` (PR #165 regulär gemergt, Merge-Commit `50ba7518`, Tag `v2.15.1` verified, GitHub Release veröffentlicht, Production auf beiden Hosts verifiziert)
 - **Version:** `2.15.1` · **Base:** `2.15.0` · **Impact:** `PATCH`
 - **Release-ID:** `rel-2026-12-16-2-15-1` · **Datum:** `2026-12-16`
 - **Branch:** `release/2.15.1` (isoliert über Workspace-Manager, Worktree `worktrees/mays-jobsearch/2.15.1`)
-- **Release-PR:** [#165](https://github.com/maynowak/mays-jobsearch/pull/165) (Draft; Basis `main` `35a4a27a`; Klassifikation PATCH; Owner-Freigabe ausstehend)
+- **Release-PR:** [#165](https://github.com/maynowak/mays-jobsearch/pull/165) (regulär als Merge-Commit gemergt; Basis `main` `35a4a27a`; Klassifikation PATCH; Owner-Freigabe `approved`)
 - **Basis / Source-Commit:** `a90d31427a3f60acb5e5b79ab20f145b13a2064a` (Integrations-/Reconciliation-HEAD; Basis `origin/main` `35a4a27a`)
 - **Abgenommener Produktcode (unverändert):** `8750052c` — seit `8750052c` ausschließlich `docs/**`-Änderungen; `src/`, `api/`, `tests/`, Config/Dependencies/scripts unverändert
 - **Owner Visual Acceptance:** `OWNER_VISUAL_ACCEPTANCE=APPROVED` · `CHATGPT_VISUAL_REVIEW=PASS` (Abnahmekatalog `JM-PRODUCT-UX-FINETUNING-01-VISUAL-ACCEPTANCE-2.15.1.pdf`, 17 Seiten A4 quer, SHA-256 `fcd714f1a3313a4e409a2ddad25c9db6a77bb19e539fa887ea8a289a3f439543` siehe Abnahme-Datensatz; keine weitere UX-Korrekturrunde)
@@ -58,7 +58,7 @@ This release improves the usability and visual quality of May’s Job Matcher wi
 - `package.json`: **2.15.1**; `package-lock.json`: `version` **2.15.1** und `packages[""].version` **2.15.1**.
 - `docs/CHANGELOG.md`: neuer 2.15.1-PATCH-Kandidat (2026-12-16) oberhalb von 2.15.0; Release Notes auf Deutsch; vollständige DE/EN-Release-Notes in diesem Report.
 - Release-Report: dieser Report (`docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md`); AI-Auditlog-Eintrag ohne rohe Commit-Token; Report-/Audit-Indizes regeneriert.
-- **Release-Ledger `docs/release-management/RELEASES.json`:** Kandidat `rel-2026-12-16-2-15-1` mit **realer PR-Referenz #165** eingetragen: `status: prepared`, `releaseApproval: pending`, `prs: [{pr: 165, impact: PATCH}]`, `sourceCommit` gebunden (`a90d3142…`). Keine PR-Nummer erfunden, keine Freigabe vorgetäuscht; `status: released`/`releaseApproval: approved` erst nach Merge/Tag/GitHub Release/Production gemäß Lebenszyklus. Ledger-Integrität/Report-/Audit-Index regeneriert und verifiziert.
+- **Release-Ledger `docs/release-management/RELEASES.json`:** Record `rel-2026-12-16-2-15-1` nach bestätigtem Production-Release abgeschlossen: `status: released`, `releaseApproval: approved`, `releaseCommit: 50ba751823e80b5ff5a78b29e392d397e89afa94`, `tag: v2.15.1`, `githubRelease: v2.15.1`, `prs: [{pr: 165, impact: PATCH}]`, `sourceCommit` gebunden (`a90d3142…`). Ledger-Integrität/Report-/Audit-Index regeneriert und verifiziert.
 - **Push/PR:** Release-Branch `release/2.15.1` kontrolliert gepusht (2 geplante Pushes: Vorbereitungs-Commit + PR-/Ledger-Referenz-Commit); **Draft-PR #165** erstellt. **Kein Main-Merge, kein Tag, kein GitHub Release, kein Deployment.**
 
 ### Release Ledger Record (persisted in RELEASES.json)
@@ -133,12 +133,27 @@ Die vollständige Regression lief vor dem Eintragen dieser Ergebnisse in diesen 
 | Schritt | Ergebnis |
 |---|---|
 | Owner Visual Acceptance | **APPROVED** / ChatGPT PASS |
-| Owner Release-Freigabe 2.15.1 | **ausstehend** — nicht vorweggenommen |
-| Push / PR-Erstellung | Release-Branch `release/2.15.1` gepusht; **Draft-PR #165** erstellt (https://github.com/maynowak/mays-jobsearch/pull/165) |
-| Release-PR-Referenz im Ledger | **PR #165 eingetragen** (`prs: [{pr: 165, impact: PATCH}]`, `status: prepared`, `releaseApproval: pending`) |
-| Merge / Tag / GitHub Release / Deployment | ausstehend — **nicht ausgeführt** |
-| Lifecycle-Closure | ausstehend |
+| Owner Release-Freigabe 2.15.1 | **approved** (Owner-Freigabe erteilt) |
+| Push / PR-Erstellung | Release-Branch `release/2.15.1` gepusht (2 Pushes); **PR #165** erstellt und regulär als Merge-Commit gemergt |
+| Release-PR-Referenz im Ledger | **PR #165 eingetragen** (`prs: [{pr: 165, impact: PATCH}]`, `status: released`, `releaseApproval: approved`) |
+| Merge / Tag / GitHub Release / Deployment | Merge-Commit `50ba7518`; Tag `v2.15.1`; GitHub Release veröffentlicht; 2 Production-Deployments; beide Hosts verifiziert |
+| Lifecycle-Closure | **abgeschlossen** (Docs-Closure-PR, Impact NONE) |
 
 ## 9. Scope-Grenzen
 
-Kontrollierter Push des Release-Branches und Draft-PR #165 sind ausgeführt (innerhalb Preview-Budget und ohne Force); **kein Main-Merge, kein Tag, kein GitHub Release, kein Deployment**; keine Produkt-/API-/Infrastruktur-/Dependency-Änderung; ausschließlich notwendige Release-Metadaten (Version 2.15.1, Lockfile-Felder, Changelog, Release-Report, Ledger-Kandidat, Audit-/Report-Index). Release-Klassifikation: **PATCH**, Zielversion **2.15.1**.
+Release 2.15.1 wurde über PR #165 regulär als Merge-Commit auf `main` gemergt; Tag `v2.15.1` und GitHub Release sind veröffentlicht; zwei automatische Production-Deployments wurden verifiziert. Keine Produkt-/API-/Infrastruktur-/Dependency-Änderung; ausschließlich notwendige Release-Metadaten (Version 2.15.1, Lockfile-Felder, Changelog, Release-Report, Ledger, Audit-/Report-Index). Release-Klassifikation: **PATCH**, Zielversion **2.15.1**.
+
+## Release Closure
+
+| Schritt | Ergebnis |
+|---|---|
+| PR #165 | regulär gemergt (`merge`, kein Squash/Rebase), Required Checks (`CodeQL`, `CodeQL Analysis`, `PR release classification`) grün, Draft vor Merge regulär entfernt |
+| Merge-Commit | `50ba751823e80b5ff5a78b29e392d397e89afa94` — Merge-Signatur verified/valid, Parents `main` `35a4a27a210079f841d23ce6ba8adc209aa21e2c` + PR-Head `34518d068bfeb2a5bd459778a0c644c4e407f9f5`; Tree identisch mit freigegebenem PR-Head; abgenommener Produktcode `8750052c` unverändert |
+| Tag `v2.15.1` | annotiert/signiert (SSH ED25519), GitHub verified/valid, zeigt auf Merge-Commit `50ba7518` |
+| GitHub Release | veröffentlicht (nicht Draft/Pre-Release), deutsche und englische Release Notes aus diesem Report, https://github.com/maynowak/mays-jobsearch/releases/tag/v2.15.1 |
+| Production | 2 automatische Production-Deployments: mays-jobsearch `8600974225` (success), mays-job-matcher `8601001392` (success) |
+| Production-Hosts | `www.mays-job-matcher.app` und `mays-jobsearch.vercel.app`: HTTP 200; Build-Info `version 2.15.1 · env production · branch main · commitSha 50ba751`; JS/CSS-Assets 200; robots.txt 200; sitemap.xml 200 (19 URLs); öffentliche Routen `/search`, `/profil`, `/cv-builder/workspace`, `/registrieren`, `/anmelden` 200; bestehende API-Validierungsverträge `POST /api/cover-letter` und `POST /api/match` mit leerem Body liefern HTTP 400 mit freundlicher Fehlermeldung ohne Provider-/KI-Aufruf |
+| Ledger | `status: released`, `releaseApproval: approved`, `releaseCommit`/`tag`/`githubRelease` gesetzt; Release-ID `rel-2026-12-16-2-15-1` |
+| Preview-Accounting | 2 Release-Branch-Pushes → 4 Vercel-Preview-Deployments (Budget 4 eingehalten): `8599919335`/`8599919758` (Push 1, `b34478bf`) und `8599980350`/`8600002697` (Push 2, `34518d06`), alle Status success; Docs-/Closure-Branch `docs/**` löst keine automatischen Vercel-Deployments aus; keine Vercel-Konfigurationsänderung |
+| Scope | keine weitere Produkt-/UX-Änderung; Version 2.15.1 bleibt unverändert |
+
