@@ -512,6 +512,10 @@ const en: Dict = {
   "watchlist.removeAria": "Remove bookmark: {title}",
   "watchlist.remove": "Remove",
   "watchlist.empty": "No bookmarked jobs yet. Use “Bookmark” on a result to keep it here.",
+  "watchlist.show": "Show",
+  "watchlist.hide": "Collapse",
+  "watchlist.showMore": "Show {count} more",
+  "watchlist.showLess": "Show fewer",
   "results.evaluatedUnavailable":
     "These jobs were found but could not be AI-evaluated right now. You can still browse them below.",
   "results.showMore": "Show more",
@@ -3196,6 +3200,10 @@ const de: Dict = {
   "watchlist.removeAria": "Stelle von der Merkliste entfernen: {title}",
   "watchlist.remove": "Entfernen",
   "watchlist.empty": "Noch keine Stellen gemerkt. Nutze „Merken“ bei einem Treffer, um ihn hier zu behalten.",
+  "watchlist.show": "Anzeigen",
+  "watchlist.hide": "Einklappen",
+  "watchlist.showMore": "Weitere {count} anzeigen",
+  "watchlist.showLess": "Weniger anzeigen",
   "results.evaluatedUnavailable":
     "Diese Jobs wurden gefunden, konnten aber gerade nicht per KI bewertet werden. Du kannst sie unten trotzdem durchstöbern.",
   "results.showMore": "Mehr anzeigen",

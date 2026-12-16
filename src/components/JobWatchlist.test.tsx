@@ -61,6 +61,11 @@ describe("JOB_WATCHLIST_CONTRACT — component", () => {
     const section = screen.getByRole("region", { name: "Gemerkte Stellen" });
     expect(within(section).getByText("Merkliste")).toBeInTheDocument();
     expect(within(section).getByText("1 gemerkt")).toBeInTheDocument();
+    // UX-01: the list starts collapsed; opening it reveals the entries.
+    const toggle = within(section).getByRole("button", { name: "Anzeigen" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
     const card = section.querySelector(".watchlist-card") as HTMLElement;
     expect(within(card).getByText("Frontend Engineer")).toBeInTheDocument();
     expect(within(card).getByText("Watchlist GmbH")).toBeInTheDocument();
