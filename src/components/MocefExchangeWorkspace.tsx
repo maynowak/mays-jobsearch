@@ -610,6 +610,27 @@ export default function MocefExchangeWorkspace({
                       </>
                     )}
                   </div>
+                  {/* Round 2: essential scope/privacy notes sit under the compact
+                      selection list so they are fully visible above the fold on
+                      desktop without scrolling, before any export action. */}
+                  <div className="mocef-export__notes">
+                    <p className="mocef-hint mocef-export__scope-essential">{t("mocef.export.scopeEssential")}</p>
+                    <details className="mocef-privacy mocef-scope mocef-privacy-details">
+                      <summary>{t("mocef.export.scopeTitle")}</summary>
+                      <div className="mocef-privacy-details__body">
+                        <p><strong>{t("mocef.export.scopeAlwaysTitle")}</strong> {t("mocef.export.scopeAlways")}</p>
+                        <p><strong>{t("mocef.export.scopeOptionalTitle")}</strong> {t("mocef.export.scopeOptional")}</p>
+                        <p><strong>{t("mocef.export.scopeNeverTitle")}</strong> {t("mocef.export.scopeNever")}</p>
+                        <p className="mocef-hint">{t("mocef.export.scopeSummary")}</p>
+                        <ul>
+                          <li>{t("mocef.export.scopeActionSelected")}</li>
+                          <li>{t("mocef.export.scopeActionSummary")}</li>
+                          <li>{t("mocef.export.scopeActionAll")}</li>
+                          <li>{t("mocef.export.scopeActionTemplate")}</li>
+                        </ul>
+                      </div>
+                    </details>
+                  </div>
                 </div>
                 <div className="mocef-export__column mocef-export__column--scope">
                   <fieldset className="mocef-privacy mocef-privacy--options">
@@ -632,22 +653,6 @@ export default function MocefExchangeWorkspace({
                     <p className="mocef-privacy__default">{t("mocef.export.defaultExcluded")}</p>
                     <p className="mocef-hint mocef-export__active-categories">{activeCategoriesText}</p>
                   </fieldset>
-                  <p className="mocef-hint mocef-export__scope-essential">{t("mocef.export.scopeEssential")}</p>
-                  <details className="mocef-privacy mocef-scope mocef-privacy-details">
-                    <summary>{t("mocef.export.scopeTitle")}</summary>
-                    <div className="mocef-privacy-details__body">
-                      <p><strong>{t("mocef.export.scopeAlwaysTitle")}</strong> {t("mocef.export.scopeAlways")}</p>
-                      <p><strong>{t("mocef.export.scopeOptionalTitle")}</strong> {t("mocef.export.scopeOptional")}</p>
-                      <p><strong>{t("mocef.export.scopeNeverTitle")}</strong> {t("mocef.export.scopeNever")}</p>
-                      <p className="mocef-hint">{t("mocef.export.scopeSummary")}</p>
-                      <ul>
-                        <li>{t("mocef.export.scopeActionSelected")}</li>
-                        <li>{t("mocef.export.scopeActionSummary")}</li>
-                        <li>{t("mocef.export.scopeActionAll")}</li>
-                        <li>{t("mocef.export.scopeActionTemplate")}</li>
-                      </ul>
-                    </div>
-                  </details>
                 </div>
               </div>
               <div className="mocef-export__actions">

@@ -1,6 +1,6 @@
 {
   "task": "JM-PRODUCT-UX-FINETUNING-01",
-  "generatedAt": "2026-12-16T08:34:30.531Z",
+  "generatedAt": "2026-12-16T09:04:44.263Z",
   "environment": {
     "browser": "Chromium via Playwright (headless)",
     "emulation": true,
@@ -1079,9 +1079,9 @@
       "declaredBackground": "rgb(15, 118, 110)",
       "backgroundImage": false,
       "backgroundCandidates": 1,
-      "fg": "rgb(243, 248, 248)",
+      "fg": "rgb(237, 245, 244)",
       "bg": "rgb(15, 118, 110)",
-      "ratio": 5.11,
+      "ratio": 4.93,
       "threshold": 4.5,
       "status": "PASS"
     },
@@ -1701,7 +1701,7 @@
       "backgroundCandidates": 1,
       "fg": "rgb(44, 52, 66)",
       "bg": "rgb(255, 255, 255)",
-      "ratio": 12.58,
+      "ratio": 12.57,
       "threshold": 4.5,
       "status": "PASS"
     },

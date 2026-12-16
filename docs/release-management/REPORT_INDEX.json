@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396591183
+    "bytes": 396657940
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 684,
+      "entries": 685,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
       "reportRefs": 754,
@@ -8984,8 +8984,8 @@
     },
     {
       "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md",
-      "bytes": 8025,
-      "contentHash": "7e4bf77d7d309688",
+      "bytes": 11857,
+      "contentHash": "78339a0a8f0eddf4",
       "title": "JM-PRODUCT-UX-FINETUNING-01 — Wave 6 Lokale Integration",
       "category": "ux",
       "classification": "auto",
@@ -21394,22 +21394,22 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-context-1440.png",
-      "bytes": 811285,
+      "bytes": 807296,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-context-390.png",
-      "bytes": 109620,
+      "bytes": 110034,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-dashboard-1440.png",
-      "bytes": 785003,
+      "bytes": 778890,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-dashboard-390.png",
-      "bytes": 102177,
+      "bytes": 102136,
       "referenced": false
     },
     {
@@ -21449,17 +21449,17 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-export-1440.png",
-      "bytes": 823579,
+      "bytes": 875918,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-workspace-1440.png",
-      "bytes": 808844,
+      "bytes": 824176,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-workspace-390.png",
-      "bytes": 107074,
+      "bytes": 112057,
       "referenced": false
     },
     {

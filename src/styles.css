@@ -22473,6 +22473,12 @@ button.application-status-badge:focus-visible,
   padding-left: 1.1rem;
 }
 
+.mocef-export__notes {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
 .mocef-export__scope-essential {
   margin: 0;
 }
@@ -22556,6 +22562,37 @@ button.application-status-badge:focus-visible,
 
   .mocef-selection ul {
     max-height: 180px;
+  }
+
+  /* Round 2: compact mobile selection row — title on its own full-width
+     line(s), employer stacked underneath; keeps all info and >=44px touch row. */
+  .mocef-selection__item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0 8px;
+    padding: 4px 8px;
+  }
+
+  .mocef-selection__item label {
+    flex: 1 1 100%;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .mocef-selection__item input[type="checkbox"] {
+    margin-top: 3px;
+  }
+
+  .mocef-selection__title {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .mocef-selection__meta {
+    flex: 1 1 100%;
+    width: 100%;
+    padding-left: 26px;
+    text-align: left;
   }
 }
 

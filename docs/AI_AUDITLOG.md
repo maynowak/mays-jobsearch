@@ -12253,3 +12253,12 @@ Ergebnis:
 - Umfang: src/styles.css (nur Farb-/Border-/Outline-/Shadow-Deklarationen mit bestehenden Tokens), zwei Contract-Test-Erwartungen an neue Kontrast-Tokens angepasst, Klassifikations-Notiz in tests/e2e/jm-product-ux-finetuning-contrast.mjs; AFTER-Screenshots neu erfasst (22 PNGs, external=0, consoleErrors=0, pageErrors=0).
 - Verifikation: fokussierte Vitest-Suite 9 Dateien 146 Tests PASS; tsc 0; Build PASS; seo:build PASS; Akzeptanz-Harness erneut ACCEPTANCE PASS (126/126, Coverage-Matrix 125 PASS / 30 NOT_RUN / 0 FAIL).
 - Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — KORREKTURRUNDE 2 VISUAL MEDIUM (LOKAL)
+- Typ: Frontend-Layoutkorrektur für zwei visuelle MEDIUM-Befunde (mobile MOCEF-Auswahlzeile, Export-Scope-Hinweise an der 1440x1000-Falz); lokal, kein Push, keine Version, keine Dependency, kein Deploy, keine Backend-/Infra-Änderung, bestehende Design-Tokens und Kontrastkorrekturen unverändert.
+- Status: ABGESCHLOSSEN — beide Befunde behoben und numerisch belegt.
+- Umfang: src/components/MocefExchangeWorkspace.tsx (Scope-Hinweise unter die Auswahlspalte verschoben, Inhalte unverändert), src/styles.css (Mobile-Selection-Zeile gestapelt, Notizen-Container), neues Probe-Skript tests/e2e/jm-product-ux-finetuning-round2-probe.mjs; AFTER-Screenshots neu erfasst (22 PNGs), BEFORE unverändert.
+- Messung 390px: Selection-Zeile 86px auf 72px, Titel 3 auf 1 Zeile, Label/Touch-Ziel 44px, Overflow 0.
+- Messung 1440x1000: „Immer enthalten“-Absatz (Details geöffnet) von y 968.2–1064.2 auf y 660.2–756.2 (vollständig im Viewport); Scope-Essential von 823.2–907.2 auf 517.2–601.2; Details-Summary von 918.2–962.2 auf 610.2–654.2; Export-Aktionen (geschlossen) von 981.2 auf 825.2.
+- Verifikation: fokussierte Vitest-Suite 6 Dateien 83 Tests PASS; tsc 0; Build PASS; seo:build PASS; Akzeptanz-Harness ACCEPTANCE PASS 126/126 (0 FAIL, external=0, consoleErrors=0); Captures external=0/consoleErrors=0; Kontrast 245 Messungen 243 PASS / 2 klassifizierte dekorative FAIL / 0 missing.
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md

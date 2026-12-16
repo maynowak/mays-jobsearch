@@ -67,3 +67,36 @@
 - Kein Browser-/Vite-Lauf in dieser Integration (bewusst, weil paralleler Screenshot-Agent auf Port 5342); visuelle Evidenz stammt aus den WG-D-Captures/Berichten, nicht aus einem neuen Lauf.
 - Report-Index/Auditlog-Accounting für die neuen Wave-6-Dokumente wurde ergänzt; künftige weitere Reports unter `docs/reports/` benötigen wieder Accounting/Index-Update.
 - Kein Push, kein PR, kein Deploy, keine Veröffentlichung; Signatur- und CI-Status außerhalb des lokalen Worktrees nicht geprüft.
+
+## 7. Correction round 2 — Visual MEDIUM findings (MOCEF workspace/export)
+
+Beide Befunde der visuellen Batch-3-Review (MEDIUM) wurden lokal im Frontend behoben; Design-Tokens, Nicht-Farb-Zustände, Kontrastkorrekturen und alle Inhalte/Texte/Labels blieben unverändert.
+
+1. **Mobile Selection-Zeile (390px, `a-mocef-workspace-390.png`)**
+   - Änderung: `src/styles.css` (`@media (max-width: 700px)`): `.mocef-selection__item` umbricht (`flex-wrap: wrap`), `label` nutzt die volle Breite, Titel steht auf eigener Zeile, `.mocef-selection__meta` (Arbeitgeber) darunter mit `padding-left: 26px`; Checkbox bleibt 18px, Touch-Ziel `label` weiterhin `min-height: 44px`.
+   - Messung (`tests/e2e/jm-product-ux-finetuning-round2-probe.mjs`, 390x844, realer Profil-Flow, `Frontend Engineer (React)` / `Nordlicht Systems GmbH`):
+     - Zeilenhöhe der Selection-Zeile: **86px → 72px**
+     - Zeilen des Titels: **3 → 1** (`Frontend Engineer (React)`)
+     - Titelbreite: **116.5px → 219px** (volle Breite der Zeile)
+     - Label/Touch-Ziel: **72px → 44px** (≥44px erhalten)
+     - Arbeitgeber: **2 Zeilen neben dem Titel → 1 Zeile unter dem Titel** (`metaBelowTitle=true`)
+     - Horizontaler Overflow: **0 → 0**
+
+2. **Desktop Export-Scope-Hinweise an/unter der Falz (1440x1000, `a-mocef-workspace-1440.png`, `a-mocef-export-1440.png`)**
+   - Änderung: `src/components/MocefExchangeWorkspace.tsx`: die wesentlichen Scope-/Privacy-Hinweise (`.mocef-export__scope-essential` und der aufklappbare Block `Exportumfang und Datenkategorien`) stehen jetzt in einem `.mocef-export__notes`-Container unter der kompakten Auswahl im linken Grid-Bereich (Desktop) statt unter dem langen Optional-Daten-Feldset. `src/styles.css`: `.mocef-export__notes { display: grid; gap: 8px; min-width: 0; }`. Kein Text, keine Option, kein Label und keine Privacy-Aussage entfernt/gekürzt; `details` bleibt standardmäßig geschlossen; alle Hinweise stehen weiterhin vor den Export-Aktionen.
+   - Messung (`#mocef-workspace` per `scrollIntoView({block:'start'})` wie in den Captures, Viewport-Höhe 1000px):
+     | Element | Vorher (y-Bereich) | Nachher (y-Bereich) | Status |
+     |---|---|---|---|
+     | `.mocef-export__scope-essential` | 823.2 – 907.2 | **517.2 – 601.2** | vollständig sichtbar |
+     | `details`-Summary „Exportumfang und Datenkategorien“ | 918.2 – 962.2 | **610.2 – 654.2** | vollständig sichtbar |
+     | „Immer enthalten“-Absatz (Details geöffnet) | 968.2 – 1064.2 (**64.2px unter Falz**) | **660.2 – 756.2** | vollständig sichtbar (243.8px Abstand zur Falz) |
+     | Export-Aktionen (Top, Details geschlossen) | 981.2 | **825.2** | früher sichtbar |
+   - Im geöffneten Details-Zustand sind auch die übrigen Scope-Absätze („Nur nach ausdrücklicher Auswahl“, „Nie exportiert“) im 1000px-Viewport sichtbar.
+
+- **Verifikation Correction Round 2:**
+  - Gezielte Vitest-Suite: **6 Dateien, 83 Tests PASS** (`MocefWorkspacePresentationContract`, `MocefExchangeWorkspace`, `.exchange`, `.privacy`, `.exportSelectionPrivacy`, `ApplicationsSection`, `--maxWorkers=1`).
+  - `npx tsc -b --pretty false` → Exit 0.
+  - `npm run build` → PASS; `npm run seo:build` → `SEO build gate: PASS — 19 sitemap routes, version 2.15.0`.
+  - `node tests/e2e/jm-product-acceptance-2-15-0.mjs` → **ACCEPTANCE PASS**, **126/126 PASS, 0 FAIL**, `GLOBAL_STATS apiCalls=877 external=0 consoleErrors=0 pageErrors=0`.
+  - `node tests/e2e/jm-product-ux-finetuning-captures.mjs --phase=after` → 22 AFTER-PNGs neu erfasst, BEFORE 18 unverändert, `GLOBAL_STATS apiCalls=50 external=0 consoleErrors=0 pageErrors=0 warnings=0`.
+  - `node tests/e2e/jm-product-ux-finetuning-contrast.mjs` → **245 Messungen: 243 PASS / 2 klassifizierte dekorative FAIL / 0 missing** (unverändert zu Round 1; keine neuen Fails).
