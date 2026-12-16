@@ -12309,3 +12309,10 @@ Ergebnis:
 - Release-Report: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md
 - Changelog: docs/CHANGELOG.md (PR #165 referenziert)
 - Keine PR-Nummer erfunden; keine Freigabe vorweggenommen.
+
+2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-STATUS: released (Tag v2.15.1, GitHub Release veröffentlicht, PR #165 gemergt)
+- Typ: Release-Abschluss; kein neuer Produktcode, keine Versionsänderung.
+- **Merge:** PR #165 regulär als Merge-Commit gemergt, Merge-Signatur verified/valid, Required Checks grün; Tree identisch mit freigegebenem PR-Head; Tag `v2.15.1` signiert/verifiziert auf dem Merge-Commit; GitHub Release veröffentlicht (nicht Draft/Pre-Release, DE/EN-Release-Notes); Ledger `released`/`approved` mit releaseCommit/tag/githubRelease.
+- **Production:** zwei automatische Production-Deployments erfolgreich (mays-jobsearch, mays-job-matcher; IDs im Release-Report); beide Hosts liefern Version 2.15.1 mit Build-Info `production`/`main`/erwartetem Build-SHA; Assets, robots.txt und sitemap.xml (19 URLs) sowie Routen-/API-Validierungsvertraege geprueft; keine kostenpflichtigen Provider-/KI-Aufrufe.
+- **Closure:** reiner Docs-Closure-PR (Impact NONE), keine Produkt-/API-/Dependency-/Versionsaenderung; Preview-Budget eingehalten (4 Previews aus 2 Release-Pushes; Docs-Branch preview-neutral).
+- Log: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md

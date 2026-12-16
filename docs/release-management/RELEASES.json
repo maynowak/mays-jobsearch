@@ -719,12 +719,15 @@
           "note": "Draft release PR for 2.15.1; owner release approval and merge gates pending."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-PR #165 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (LOKAL)"
-      }
+        "auditlog": "2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-STATUS: released (Tag v2.15.1, GitHub Release veröffentlicht, PR #165 gemergt) — Quelle siehe Ledger und Release-Report"
+      },
+      "releaseCommit": "50ba751823e80b5ff5a78b29e392d397e89afa94",
+      "tag": "v2.15.1",
+      "githubRelease": "v2.15.1"
     }
   ]
 }
