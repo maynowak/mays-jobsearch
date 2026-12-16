@@ -43,7 +43,7 @@ Images are organized by product area. Each entry shows the viewport, language, a
 
 ## Missing Screenshot Reasons
 
-None — after the quality review all 15 product areas have current 2.15.0 captures (08 and 14 added; 02, 04, 05, 09 and 13 re-captured).
+16 gallery captures were re-taken at product commit 6c57b204 (2.15.0 code state), the remaining gallery images are historical with provenance UNKNOWN unless documented; all 15 areas covered. Do not invent capture commits for historical images; keep honest UNKNOWN.
 
 ## WebP Footprint
 
