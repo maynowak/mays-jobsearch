@@ -254,6 +254,19 @@ export const ACCOUNTED_ASSETS = Object.freeze([
   "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-landing.png",
   "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-privacy.png",
   "docs/reports/assets/JM-RELEASE-CONSOLIDATION-01/mobile-390-search.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-career-context-1440.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-career-dashboard-1440.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-help-general-1440.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-help-workflow-1440.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mobile-drawer-390.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mocef-workspace-1440.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mocef-workspace-390.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-profile-switcher-390.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-watchlist-1440.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-watchlist-390.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-general-1440.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-general-390.png",
+  "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-workflow-1440.png",
 ]);
 
 // Reports added to this branch by MAYS-AUDIT-REPORTING-RELEASE-01. Each entry names the

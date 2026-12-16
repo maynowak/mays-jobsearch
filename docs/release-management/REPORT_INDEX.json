@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2058,
-    "topLevelReports": 760,
+    "reportFilesTotal": 2073,
+    "topLevelReports": 762,
     "nestedReports": 4,
-    "assets": 1294,
-    "orphanedAssets": 870,
-    "bytes": 381421350
+    "assets": 1307,
+    "orphanedAssets": 883,
+    "bytes": 387115545
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 680,
+      "entries": 681,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-15",
-      "reportRefs": 750,
+      "lastEntry": "2026-12-16",
+      "reportRefs": 752,
       "prs": [
         1,
         2,
@@ -1255,7 +1255,7 @@
     ]
   },
   "linkCheck": {
-    "files": 901,
+    "files": 903,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -8914,6 +8914,50 @@
       "flags": [
         "no-status-marker",
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-DISCOVERY.md",
+      "bytes": 24497,
+      "contentHash": "5beaa0c301c766d2",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — UI Discovery (BEFORE captures + UX-13)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
+      ],
+      "assetRefCount": 3,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md",
+      "bytes": 8025,
+      "contentHash": "7e4bf77d7d309688",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — Wave 6 Lokale Integration",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
@@ -21303,6 +21347,71 @@
       "path": "docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json",
       "bytes": 16604,
       "referenced": true
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-general-1440.png",
+      "bytes": 394638,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-general-390.png",
+      "bytes": 94150,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-help-workflow-1440.png",
+      "bytes": 462046,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-career-context-1440.png",
+      "bytes": 851217,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-career-dashboard-1440.png",
+      "bytes": 806229,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-help-general-1440.png",
+      "bytes": 398660,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-help-workflow-1440.png",
+      "bytes": 466316,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mobile-drawer-390.png",
+      "bytes": 62284,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mocef-workspace-1440.png",
+      "bytes": 873498,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-mocef-workspace-390.png",
+      "bytes": 110201,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-profile-switcher-390.png",
+      "bytes": 309412,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-watchlist-1440.png",
+      "bytes": 743527,
+      "referenced": false
+    },
+    {
+      "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/b-watchlist-390.png",
+      "bytes": 89495,
+      "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCTION-UX-ACCEPTANCE-01/after/after-applications-loaded-1440.webp",
