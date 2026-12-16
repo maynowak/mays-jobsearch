@@ -61,7 +61,7 @@
 ## JM-PRODUCT-UX-FINETUNING-01 — 40 BEFORE/AFTER Captures (DOC-02)
 
 - **Mission:** Local documentation candidate for UX-finetuning; proposed release 2.15.1, NOT released/published; product version 2.15.0.
-- **Source PNGs:** 18 BEFORE from `jm-product-ux-finetuning-integration-01/docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/before/` (base 6c57b204); 22 AFTER from integration HEAD `8750052c` (Wave 6 + Wave 7b merges).
+- **Source PNGs:** 18 BEFORE from the product repository's report assets (`JM-PRODUCT-UX-FINETUNING-01/before/`, product branch `integration/jm-product-ux-finetuning-01`) (base 6c57b204); 22 AFTER from integration HEAD `8750052c` (Wave 6 + Wave 7b merges).
 - **WebP wiki copies:** 40 files (`b-*.webp` / `a-*.webp`) in `docs/wiki/images/ux-finetuning/`, total size 2,171,450 bytes (~2.07 MB), generated via `sharp` (quality 78, effort 6) from the original PNGs; original PNGs remain untouched.
 - **Capture harness:** `tests/e2e/jm-product-ux-finetuning-captures.mjs` — phase=before for BEFORE captures, phase=after for AFTER captures.
 - **Provenance:** 16 gallery captures were re-taken at product commit 6c57b204 (2.15.0 code state); remaining images are historical with provenance UNKNOWN unless documented; all 15 areas covered.
