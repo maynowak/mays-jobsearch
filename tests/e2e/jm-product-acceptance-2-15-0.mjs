@@ -1124,7 +1124,11 @@ async function scenarioJ08(browser) {
       const afterForward = page.url();
       if (new URL(afterForward).pathname !== '/profil') throw new Error(`history left profile route: ${afterForward}`);
       if (await page.locator('.landing-hero, .lp2-hero-content').count()) throw new Error('landing page rendered during history navigation');
-      await page.getByRole('button', { name: /MOCEF-Arbeitsbereich/ }).first().waitFor({ state: 'visible', timeout: 10000 });
+      // UX-14: while the restored workspace is open, the single unified return
+      // action ("Zurück zu den Bewerbungen") replaces the open button; the
+      // overview phase must prove the workspace panel and return action are restored.
+      await page.locator('#mocef-workspace-panel').waitFor({ state: 'visible', timeout: 10000 });
+      await page.getByRole('button', { name: 'Zurück zu den Bewerbungen' }).waitFor({ state: 'visible', timeout: 10000 });
       await page.waitForTimeout(400);
 
       // CONTRACT (owner decision):
@@ -3279,7 +3283,8 @@ async function scenarioUXA17(browser) {
       if (!detailText.includes('React-Anwendungen')) throw new Error('job detail full description missing');
       const close = detailDialog.getByRole('button', { name: 'Stellendetails schließen' });
       const closeBox = await close.boundingBox();
-      if (!closeBox || closeBox.width < 44 || closeBox.height < 44) throw new Error(`job detail close below 44px ${JSON.stringify(closeBox)}`);
+      // Allow subpixel layout rounding (e.g. 43.999996 for a CSS 44px box).
+      if (!closeBox || closeBox.width < 43.99 || closeBox.height < 43.99) throw new Error(`job detail close below 44px ${JSON.stringify(closeBox)}`);
       const focusInside = await page.evaluate(() => {
         const dialog = document.querySelector('.job-detail');
         return Boolean(dialog && dialog.contains(document.activeElement));
