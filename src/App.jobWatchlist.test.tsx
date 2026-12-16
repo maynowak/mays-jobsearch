@@ -150,6 +150,21 @@ function watchlistCard(title: string): HTMLElement {
   return card;
 }
 
+function expandWatchlist(): HTMLElement {
+  const section = screen.getByRole("region", { name: "Gemerkte Stellen" });
+  const toggle = within(section).getByRole("button", { name: "Anzeigen" });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute("aria-expanded", "true");
+  return section;
+}
+
+function watchlistToggleLabel(): string {
+  const section = screen.getByRole("region", { name: "Gemerkte Stellen" });
+  const toggle = section.querySelector(".job-watchlist__toggle") as HTMLButtonElement;
+  return toggle ? toggle.textContent?.trim() ?? "" : "";
+}
+
 function jsonResponse(status: number, body: unknown): Response {
   return { ok: status < 400, status, json: async () => body } as unknown as Response;
 }
@@ -232,6 +247,9 @@ describe("JOB_WATCHLIST_CONTRACT — App integration", () => {
 
     fireEvent.click(bookmark);
     expect(screen.getByText("1 gemerkt")).toBeInTheDocument();
+    // UX-01: bookmarking updates the count without auto-expanding the list.
+    expect(watchlistToggleLabel()).toBe("Anzeigen");
+    expandWatchlist();
     const card = watchlistCard("Frontend Engineer");
     expect(within(card).getByText("Watchlist GmbH")).toBeInTheDocument();
     expect(within(card).getByText("Berlin")).toBeInTheDocument();
@@ -288,6 +306,9 @@ describe("JOB_WATCHLIST_CONTRACT — App integration", () => {
     await runSearch("java", [jobB]);
     await waitFor(() => expect(within(document.querySelector(".results") as HTMLElement).queryByText("Frontend Engineer")).toBeNull());
     expect(screen.getByText("1 gemerkt")).toBeInTheDocument();
+    // UX-01: a genuinely new search collapses the list again.
+    expect(watchlistToggleLabel()).toBe("Anzeigen");
+    expandWatchlist();
     const survived = watchlistCard("Frontend Engineer");
     expect(within(survived).getByText("Watchlist GmbH")).toBeInTheDocument();
     expect(vi.mocked(fetchJobs)).toHaveBeenCalledTimes(2);
@@ -319,6 +340,7 @@ describe("JOB_WATCHLIST_CONTRACT — App integration", () => {
     renderApp();
     await waitFor(() => expect(document.querySelectorAll(".watchlist-card")).toHaveLength(1));
     expect(screen.getByText("1 gemerkt")).toBeInTheDocument();
+    expandWatchlist();
     const card = watchlistCard("Frontend Engineer");
     expect(within(card).getByText("Watchlist GmbH")).toBeInTheDocument();
     expect(within(card).getByText("Berlin")).toBeInTheDocument();

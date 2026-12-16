@@ -244,31 +244,31 @@
       "scenario": "J08_J16_HISTORY",
       "width": 320,
       "status": "PASS",
-      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=28ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=26ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
     },
     {
       "scenario": "J08_J16_HISTORY",
       "width": 390,
       "status": "PASS",
-      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=28ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=25ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
     },
     {
       "scenario": "J08_J16_HISTORY",
       "width": 430,
       "status": "PASS",
-      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=28ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=30ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
     },
     {
       "scenario": "J08_J16_HISTORY",
       "width": 768,
       "status": "PASS",
-      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=29ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=30ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
     },
     {
       "scenario": "J08_J16_HISTORY",
       "width": 1440,
       "status": "PASS",
-      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=31ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
+      "detail": "search→applications→MOCEF goBack/goForward, no landing, no forbidden API; overview-mount consent reads=1/1 (step=after-goBack-2, delta=28ms, storageNotice=true, applicationsActive=false, quietLoop=ok) | steps=after-initial-settle:GET /api/models+GET /api/ris/cvs+GET /api/ris/cv-consents+GET /api/ris/search-profile-consents+GET /api/ris/consents+GET /api/ris/search-profiles+GET /api/ris/search-profiles+GET /api/jobs@/search ; after-nav-profile:GET /api/ris/consents@/profil ; after-open-applications:none@/profil?tab=applications ; after-mocef-link:none@/profil?tab=applications#mocef-workspace ; baseline-before-history:none@/profil?tab=applications&mocef=import#mocef-workspace ; after-goBack-1:none@/profil?tab=applications ; after-goBack-2:GET /api/ris/consents@/profil ; after-goForward-1:none@/profil?tab=applications ; after-goForward-2:none@/profil?tab=applications&mocef=import#mocef-workspace"
     },
     {
       "scenario": "J09_PRIVACY",
@@ -395,6 +395,366 @@
       "width": 1440,
       "status": "PASS",
       "detail": "search+applications+MOCEF no overflow, touch>=44"
+    },
+    {
+      "scenario": "UXA01_WATCHLIST_COLLAPSE",
+      "width": 320,
+      "status": "PASS",
+      "detail": "entries=3 default=collapsed expanded=ok re-collapsed=ok api=0"
+    },
+    {
+      "scenario": "UXA01_WATCHLIST_COLLAPSE",
+      "width": 390,
+      "status": "PASS",
+      "detail": "entries=3 default=collapsed expanded=ok re-collapsed=ok api=0"
+    },
+    {
+      "scenario": "UXA01_WATCHLIST_COLLAPSE",
+      "width": 430,
+      "status": "PASS",
+      "detail": "entries=3 default=collapsed expanded=ok re-collapsed=ok api=0"
+    },
+    {
+      "scenario": "UXA01_WATCHLIST_COLLAPSE",
+      "width": 768,
+      "status": "PASS",
+      "detail": "entries=3 default=collapsed expanded=ok re-collapsed=ok api=0"
+    },
+    {
+      "scenario": "UXA01_WATCHLIST_COLLAPSE",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "entries=3 default=collapsed expanded=ok re-collapsed=ok api=0"
+    },
+    {
+      "scenario": "UXA02_WATCHLIST_NEW_SEARCH",
+      "width": 320,
+      "status": "PASS",
+      "detail": "reRender=expanded newSearch=collapsed survived=ok calls=GET /api/jobs"
+    },
+    {
+      "scenario": "UXA02_WATCHLIST_NEW_SEARCH",
+      "width": 390,
+      "status": "PASS",
+      "detail": "reRender=expanded newSearch=collapsed survived=ok calls=GET /api/jobs"
+    },
+    {
+      "scenario": "UXA02_WATCHLIST_NEW_SEARCH",
+      "width": 430,
+      "status": "PASS",
+      "detail": "reRender=expanded newSearch=collapsed survived=ok calls=GET /api/jobs"
+    },
+    {
+      "scenario": "UXA02_WATCHLIST_NEW_SEARCH",
+      "width": 768,
+      "status": "PASS",
+      "detail": "reRender=expanded newSearch=collapsed survived=ok calls=GET /api/jobs"
+    },
+    {
+      "scenario": "UXA02_WATCHLIST_NEW_SEARCH",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "reRender=expanded newSearch=collapsed survived=ok calls=GET /api/jobs"
+    },
+    {
+      "scenario": "UXA03_WATCHLIST_COMPACT",
+      "width": 320,
+      "status": "PASS",
+      "detail": "collapsedH=92px contrastMin=5.99 noNestedScroll=true actions=ok"
+    },
+    {
+      "scenario": "UXA03_WATCHLIST_COMPACT",
+      "width": 390,
+      "status": "PASS",
+      "detail": "collapsedH=62px contrastMin=5.99 noNestedScroll=true actions=ok"
+    },
+    {
+      "scenario": "UXA03_WATCHLIST_COMPACT",
+      "width": 430,
+      "status": "PASS",
+      "detail": "collapsedH=62px contrastMin=5.99 noNestedScroll=true actions=ok"
+    },
+    {
+      "scenario": "UXA03_WATCHLIST_COMPACT",
+      "width": 768,
+      "status": "PASS",
+      "detail": "collapsedH=66px contrastMin=5.99 noNestedScroll=true actions=ok"
+    },
+    {
+      "scenario": "UXA03_WATCHLIST_COMPACT",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "collapsedH=66px contrastMin=5.99 noNestedScroll=true actions=ok"
+    },
+    {
+      "scenario": "UXA04_PROFILE_NAV",
+      "width": 320,
+      "status": "PASS",
+      "detail": "switcher=select sections=profile>cv>applications>preferences>settings>overview drawerCurrent=ok"
+    },
+    {
+      "scenario": "UXA04_PROFILE_NAV",
+      "width": 390,
+      "status": "PASS",
+      "detail": "switcher=select sections=profile>cv>applications>preferences>settings>overview drawerCurrent=ok"
+    },
+    {
+      "scenario": "UXA04_PROFILE_NAV",
+      "width": 430,
+      "status": "PASS",
+      "detail": "switcher=select sections=profile>cv>applications>preferences>settings>overview drawerCurrent=ok"
+    },
+    {
+      "scenario": "UXA04_PROFILE_NAV",
+      "width": 768,
+      "status": "PASS",
+      "detail": "switcher=sidebar sections=profile>cv>applications>preferences>settings>overview drawerCurrent=ok"
+    },
+    {
+      "scenario": "UXA04_PROFILE_NAV",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "switcher=sidebar sections=profile>cv>applications>preferences>settings>overview drawerCurrent=desktop-link"
+    },
+    {
+      "scenario": "UXA05_ACTIVE_MARKER",
+      "width": 320,
+      "status": "PASS",
+      "detail": "mode=mobile-select marker=text+aria"
+    },
+    {
+      "scenario": "UXA05_ACTIVE_MARKER",
+      "width": 390,
+      "status": "PASS",
+      "detail": "mode=mobile-select marker=text+aria"
+    },
+    {
+      "scenario": "UXA05_ACTIVE_MARKER",
+      "width": 430,
+      "status": "PASS",
+      "detail": "mode=mobile-select marker=text+aria"
+    },
+    {
+      "scenario": "UXA05_ACTIVE_MARKER",
+      "width": 768,
+      "status": "PASS",
+      "detail": "mode=desktop-sidebar marker=text+aria"
+    },
+    {
+      "scenario": "UXA05_ACTIVE_MARKER",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "mode=desktop-sidebar marker=text+aria"
+    },
+    {
+      "scenario": "UXA06_MOCEF_REACHABLE",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "areas=3 domOrder=layout+careerBeforeWorkspace direct=ok"
+    },
+    {
+      "scenario": "UXA06_MOCEF_REACHABLE",
+      "width": 390,
+      "status": "PASS",
+      "detail": "areas=3 domOrder=layout+careerBeforeWorkspace direct=ok"
+    },
+    {
+      "scenario": "UXA07_EXPORT_LAYOUT",
+      "width": 320,
+      "status": "PASS",
+      "detail": "layout=stacked overflow=0 columns=270px"
+    },
+    {
+      "scenario": "UXA07_EXPORT_LAYOUT",
+      "width": 390,
+      "status": "PASS",
+      "detail": "layout=stacked overflow=0 columns=340px"
+    },
+    {
+      "scenario": "UXA07_EXPORT_LAYOUT",
+      "width": 430,
+      "status": "PASS",
+      "detail": "layout=stacked overflow=0 columns=380px"
+    },
+    {
+      "scenario": "UXA07_EXPORT_LAYOUT",
+      "width": 768,
+      "status": "PASS",
+      "detail": "layout=stacked overflow=0 columns=710px"
+    },
+    {
+      "scenario": "UXA07_EXPORT_LAYOUT",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "layout=side-by-side overflow=0 columns=684px 684px"
+    },
+    {
+      "scenario": "UXA08_EXPORT_SCOPES",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "labelsDistinct=true selected=[acc-mocef-local-2] full=[acc-mocef-local-1,acc-mocef-local-2,acc-mocef-local-3]"
+    },
+    {
+      "scenario": "UXA08_EXPORT_SCOPES",
+      "width": 390,
+      "status": "PASS",
+      "detail": "labelsDistinct=true selected=[acc-mocef-local-2] full=[acc-mocef-local-1,acc-mocef-local-2,acc-mocef-local-3]"
+    },
+    {
+      "scenario": "UXA09_OPTIONAL_DATA",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "defaults=excluded contact=only+off salary=only+off"
+    },
+    {
+      "scenario": "UXA09_OPTIONAL_DATA",
+      "width": 390,
+      "status": "PASS",
+      "detail": "defaults=excluded contact=only+off salary=only+off"
+    },
+    {
+      "scenario": "UXA10_MARKDOWN_EDITOR",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "minH=320px h=320px resize=vertical actions=3 >=44px"
+    },
+    {
+      "scenario": "UXA10_MARKDOWN_EDITOR",
+      "width": 390,
+      "status": "PASS",
+      "detail": "minH=260px h=290px resize=vertical actions=3 >=44px"
+    },
+    {
+      "scenario": "UXA11_CAREER_KPIS",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "groups=stock+results+due+cockpit status/follow-ups cards=8 allLabels=present infographicZoomPan=preserved"
+    },
+    {
+      "scenario": "UXA11_CAREER_KPIS",
+      "width": 390,
+      "status": "PASS",
+      "detail": "groups=stock+results+due+cockpit status/follow-ups cards=8 allLabels=present infographicZoomPan=preserved"
+    },
+    {
+      "scenario": "UXA12_HELP",
+      "width": 320,
+      "status": "PASS",
+      "detail": "de faq=11 introOnce=true flow=3lanes close44=true escape=true focusReturn=true"
+    },
+    {
+      "scenario": "UXA12_HELP",
+      "width": 390,
+      "status": "PASS",
+      "detail": "de faq=11 introOnce=true flow=3lanes close44=true escape=true focusReturn=true"
+    },
+    {
+      "scenario": "UXA12_HELP",
+      "width": 430,
+      "status": "PASS",
+      "detail": "de faq=11 introOnce=true flow=3lanes close44=true escape=true focusReturn=true"
+    },
+    {
+      "scenario": "UXA12_HELP",
+      "width": 768,
+      "status": "PASS",
+      "detail": "de faq=11 introOnce=true flow=3lanes close44=true escape=true focusReturn=true"
+    },
+    {
+      "scenario": "UXA12_HELP",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "de faq=11 introOnce=true flow=3lanes close44=true escape=true focusReturn=true en faq=11"
+    },
+    {
+      "scenario": "UXA13_STICKY_SCROLL",
+      "width": 320,
+      "status": "PASS",
+      "detail": "samples=top-0:0,down-25:1,down-50:0,down-75:1,down-100:0 residualEdge=2 stickyNavScrollUpCenter=0 fixedCenter=0 anchorClear=true focusClear=true backToTop44=true bottomControlsClear=true"
+    },
+    {
+      "scenario": "UXA13_STICKY_SCROLL",
+      "width": 390,
+      "status": "PASS",
+      "detail": "samples=top-0:0,down-25:1,down-50:0,down-75:0,down-100:0 residualEdge=1 stickyNavScrollUpCenter=0 fixedCenter=0 anchorClear=true focusClear=true backToTop44=true bottomControlsClear=true"
+    },
+    {
+      "scenario": "UXA13_STICKY_SCROLL",
+      "width": 430,
+      "status": "PASS",
+      "detail": "samples=top-0:0,down-25:0,down-50:0,down-75:0,down-100:0 residualEdge=0 stickyNavScrollUpCenter=0 fixedCenter=0 anchorClear=true focusClear=true backToTop44=true bottomControlsClear=true"
+    },
+    {
+      "scenario": "UXA13_STICKY_SCROLL",
+      "width": 768,
+      "status": "PASS",
+      "detail": "samples=top-0:0,down-25:2,down-50:0,down-75:0,down-100:0 residualEdge=2 stickyNavScrollUpCenter=0 fixedCenter=0 anchorClear=true focusClear=true backToTop44=true bottomControlsClear=true"
+    },
+    {
+      "scenario": "UXA13_STICKY_SCROLL",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "samples=top-0:0,down-25:0,down-50:0,down-75:0,down-100:0 residualEdge=0 stickyNavScrollUpCenter=0 fixedCenter=0 anchorClear=true focusClear=true backToTop44=true bottomControlsClear=true"
+    },
+    {
+      "scenario": "UXA14_BACK_FORWARD",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "back=cv<applications+mocefImport forward=cv>applications+mocefImport noAI=true"
+    },
+    {
+      "scenario": "UXA14_BACK_FORWARD",
+      "width": 390,
+      "status": "PASS",
+      "detail": "back=cv<applications+mocefImport forward=cv>applications+mocefImport noAI=true"
+    },
+    {
+      "scenario": "UXA15_CONSENT_IDENTITY_TTL",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "overviewConsent=1 navExtra=0 logoutClearsIdentity+Recovery expiredTTL=discarded"
+    },
+    {
+      "scenario": "UXA15_CONSENT_IDENTITY_TTL",
+      "width": 390,
+      "status": "PASS",
+      "detail": "overviewConsent=1 navExtra=0 logoutClearsIdentity+Recovery expiredTTL=discarded"
+    },
+    {
+      "scenario": "UXA16_EXISTING_FLOWS",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "draftHandover=ok letter=generated+txt cvBytes=75 adopt=ok coverLetterCalls=1"
+    },
+    {
+      "scenario": "UXA16_EXISTING_FLOWS",
+      "width": 390,
+      "status": "PASS",
+      "detail": "draftHandover=ok letter=generated+txt cvBytes=75 adopt=ok coverLetterCalls=1"
+    },
+    {
+      "scenario": "UXA17_ATS_JOB_DETAIL",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "jobDetail=title+description+escape+focusReturn ats=sections+consentInDialog+modelStart+proposals"
+    },
+    {
+      "scenario": "UXA17_ATS_JOB_DETAIL",
+      "width": 390,
+      "status": "PASS",
+      "detail": "jobDetail=title+description+escape+focusReturn ats=sections+consentInDialog+modelStart+proposals"
+    },
+    {
+      "scenario": "UXA18_NO_EXTRA_CALLS",
+      "width": 1440,
+      "status": "PASS",
+      "detail": "totalApi=9 search=[GET /api/jobs] toggles=0 overviewConsent=1 appsMOCEF=0 external=0 consoleErrors=0"
+    },
+    {
+      "scenario": "UXA18_NO_EXTRA_CALLS",
+      "width": 390,
+      "status": "PASS",
+      "detail": "totalApi=9 search=[GET /api/jobs] toggles=0 overviewConsent=1 appsMOCEF=0 external=0 consoleErrors=0"
     }
   ],
   "matrix": {
@@ -488,6 +848,138 @@
       "430": "PASS",
       "768": "PASS",
       "1440": "PASS"
+    },
+    "UXA01_WATCHLIST_COLLAPSE": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA02_WATCHLIST_NEW_SEARCH": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA03_WATCHLIST_COMPACT": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA04_PROFILE_NAV": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA05_ACTIVE_MARKER": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA06_MOCEF_REACHABLE": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA07_EXPORT_LAYOUT": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA08_EXPORT_SCOPES": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA09_OPTIONAL_DATA": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA10_MARKDOWN_EDITOR": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA11_CAREER_KPIS": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA12_HELP": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA13_STICKY_SCROLL": {
+      "320": "PASS",
+      "390": "PASS",
+      "430": "PASS",
+      "768": "PASS",
+      "1440": "PASS"
+    },
+    "UXA14_BACK_FORWARD": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA15_CONSENT_IDENTITY_TTL": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA16_EXISTING_FLOWS": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA17_ATS_JOB_DETAIL": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
+    },
+    "UXA18_NO_EXTRA_CALLS": {
+      "320": "NOT_RUN",
+      "390": "PASS",
+      "430": "NOT_RUN",
+      "768": "NOT_RUN",
+      "1440": "PASS"
     }
+  },
+  "globalStats": {
+    "apiCalls": 876,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0
   }
 }

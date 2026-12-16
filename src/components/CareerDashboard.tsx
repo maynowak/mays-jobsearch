@@ -135,26 +135,28 @@ export default function CareerDashboard({ dashboard, hiddenMetrics = [] }: Props
         </div>
         <span className="career-dashboard__scope">{copy.asOf}: {dashboard.scope.asOf} · {dashboard.scope.timezone}</span>
       </header>
-      {groups.map((group) => {
-        const metrics = group.metrics.filter((entry) => !hidden.has(entry.key));
-        if (metrics.length === 0) return null;
-        return (
-          <div className="jm-cockpit-kpi-group" key={group.id} data-kpi-group={group.id}>
-            <h5 className="jm-cockpit-group-title">{group.title}</h5>
-            <div className="career-dashboard__grid">
-              {metrics.map((entry) => (
-                <Metric
-                  key={entry.key}
-                  label={entry.label}
-                  metric={entry.metric}
-                  unit={metricUnit(entry.metric, copy)}
-                  naLabel={copy.na}
-                />
-              ))}
+      <div className="career-dashboard__groups">
+        {groups.map((group) => {
+          const metrics = group.metrics.filter((entry) => !hidden.has(entry.key));
+          if (metrics.length === 0) return null;
+          return (
+            <div className="jm-cockpit-kpi-group career-dashboard__group" key={group.id} data-kpi-group={group.id}>
+              <h5 className="jm-cockpit-group-title">{group.title}</h5>
+              <div className="career-dashboard__grid">
+                {metrics.map((entry) => (
+                  <Metric
+                    key={entry.key}
+                    label={entry.label}
+                    metric={entry.metric}
+                    unit={metricUnit(entry.metric, copy)}
+                    naLabel={copy.na}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
       <div className="career-dashboard__sources">
         <strong>{copy.source}</strong>
         {sourceEntries.length === 0 ? <span>{copy.noData}</span> : sourceEntries.map(([source, count]) => (

@@ -1,3 +1,18 @@
+2026-12-16 — Version 2.15.1 (Product Experience, Mobile Usability & Visual Quality Finetuning, PATCH) — RELEASE CANDIDATE
+
+Release über PR #165 (Draft; Owner-Freigabe ausstehend).
+
+- **Kompakte, einklappbare Merkliste:** Die Merkliste startet standardmäßig eingeklappt, zeigt die Anzahl gemerkter Stellen und lässt sich per Klick oder Tastatur öffnen. Gemerkte Stellen erscheinen kompakt auf neutralen Karten mit Türkis als Akzent; Status, Details und alle bisherigen Aktionen bleiben erhalten.
+- **Verbesserte mobile Profilnavigation:** Ein klar beschriftetes Panel „Profilnavigation“ zeigt den aktuellen Bereich und „Profilbereich wechseln“; der aktive Bereich ist nicht nur farblich markiert. Die Navigation steht direkt nach dem Profilbanner, die Desktop-Navigation bleibt unverändert.
+- **Übersichtlicher MOCEF-Arbeitsbereich:** Eigener Bereichskopf und Bereichsnavigation; Bewerbungsauswahl und optionale Daten stehen auf dem Desktop nebeneinander und mobil kompakt untereinander. Datenschutzhinweise bleiben vor dem Export sichtbar, ausführliche Details sind einklappbar; Exportaktionen sind klarer gruppiert, Auswahl- und Gesamtexport eindeutig benannt, die Rückkehr zu den Bewerbungen vereinheitlicht.
+- **Kompakteres Career Dashboard:** Kennzahlen sind kompakter und in logischen Gruppen angeordnet; alle Kennzahlen und die Infografik-Steuerung bleiben erhalten.
+- **Komfortablerer Markdown-Editor:** Der Karriere-Kontext bietet ein größeres, responsives Eingabefeld mit Resize und sichtbarerem Fokus; Import/Export, Format und Logik bleiben unverändert.
+- **Verbesserte Benutzerhilfen:** Allgemeine Hilfe und Workflow-Hilfe zeigen die Einleitung nur noch einmal; Dialoge sind stärker am Inhalt ausgerichtet, Schritte, Workflow-Diagramm und FAQ bleiben erhalten.
+- **Korrekturen am Scroll-Verhalten:** Sticky-Navigation, „Nach oben“-Schaltfläche und mobile Overlays verdecken keine Überschriften- oder Aktionszentren mehr; „Nach oben“ bleibt erhalten. Vereinzelte LOW-Randtangierungen sind dokumentiert und beeinträchtigen keine Aktion.
+- **Verbesserte Textkontraste:** Fokus-, Zustands- und Bedienelement-Grenzen erreichen mindestens 3:1; Textkontraste erfüllen die Qualitätsziele. Zwei rein dekorative KPI-Kartenränder sind als nicht anwendbar dokumentiert.
+- **Präzisere Begrenzung des MOCEF-Kompaktexports (Datenschutz):** Die kompakte Überblick-Funktion ist jetzt strikt auf Kernfelder begrenzt. Optionale Datenkategorien (u. a. Kontakt, Notizen, Anschreiben, Statusverlauf, CV-Referenz und Gehalt) werden auch dann nicht exportiert, wenn optionale Schalter gesetzt sind. Standardmäßig bleiben optionale Daten ausgeschlossen; Gehaltsinformationen werden nur auf ausdrückliche Auswahl exportiert. Format und Schema bleiben unverändert.
+- Version 2.15.1 als PATCH-Kandidat auf Basis 2.15.0 vorbereitet; Push, PR, Main-Merge, automatische Production-Deployments, Tag und GitHub Release bleiben separate, noch nicht freigegebene Schritte.
+
 
 Release über PR #162.
 2026-12-15 — Version 2.15.0 (Product Experience & Application Workflow, MINOR) — RELEASE CANDIDATE

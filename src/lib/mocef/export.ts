@@ -31,12 +31,13 @@ function cleanObject<T extends Record<string, unknown>>(value: T): T {
 
 export function toMocefSnapshot(application: SessionApplicationV1, selection: MocefExportSelection = {}): MocefSnapshot {
   const documents = application.documents;
+  const summaryOnly = selection.summaryOnly === true;
   const includeCoverLetters = selection.includeCoverLetters === true;
   const includeHistory = selection.includeHistory === true;
   const includeCv = selection.includeCvReference === true;
   // A direct caller selecting cover letters or the CV reference has selected
   // the documents block implicitly; the workspace already passes both flags.
-  const includeDocuments = selection.summaryOnly !== true && (
+  const includeDocuments = !summaryOnly && (
     selection.includeDocuments === true || includeCoverLetters || includeCv
   );
   const snapshot: MocefSnapshot = cleanObject({
@@ -56,9 +57,11 @@ export function toMocefSnapshot(application: SessionApplicationV1, selection: Mo
           }),
         }
       : {}),
-    contact: selection.includeContact === true ? application.contact : undefined,
-    notes: selection.includeNotes === true ? application.notes : undefined,
-    ...(selection.summaryOnly === true
+    // Compact overview (summaryOnly) promises core fields only: no optional
+    // category may widen it, even when a caller passes optional flags.
+    contact: !summaryOnly && selection.includeContact === true ? application.contact : undefined,
+    notes: !summaryOnly && selection.includeNotes === true ? application.notes : undefined,
+    ...(summaryOnly
       ? {}
       : {
           // Salary expectation/offer is personal data and is redacted unless
@@ -72,7 +75,7 @@ export function toMocefSnapshot(application: SessionApplicationV1, selection: Mo
               })
             : undefined,
         }),
-    ...(includeHistory ? { statusHistory: application.statusHistory, history: application.history } : {}),
+    ...(includeHistory && !summaryOnly ? { statusHistory: application.statusHistory, history: application.history } : {}),
     createdAt: application.createdAt,
     updatedAt: application.updatedAt,
   });

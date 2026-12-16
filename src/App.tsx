@@ -363,6 +363,9 @@ const isSearch = window.location.pathname === "/search";
   // it survives new searches, and persists only through the existing approved
   // session recovery envelope (watchlist field, absolute 12h TTL).
   const [watchlist, setWatchlist] = useState<WatchlistJobSnapshot[]>([]);
+  // UX-01: local UI signal only (not persisted). A genuinely new search
+  // collapses the Merkliste again without changing the recovery payload.
+  const [watchlistCollapseSignal, setWatchlistCollapseSignal] = useState(0);
   const [resultsExpandAllSignal, setResultsExpandAllSignal] = useState(0);
   const handleToggleWatchlist = (job: Job) => {
     setWatchlist((current) => toggleWatchlistEntry(current, job));
@@ -1442,6 +1445,7 @@ const isSearch = window.location.pathname === "/search";
       return;
     }
 
+    setWatchlistCollapseSignal((value) => value + 1);
     setPhase("searching");
     try {
       const board = await fetchJobs(submitted);
@@ -1491,6 +1495,7 @@ const isSearch = window.location.pathname === "/search";
     setFoundJobs([]);
     setMatches([]);
 
+    setWatchlistCollapseSignal((value) => value + 1);
     setPhase("searching");
     try {
       const board = await fetchJobs(submitted);
@@ -5779,6 +5784,7 @@ const isSearch = window.location.pathname === "/search";
                     )}
                     <JobWatchlist
                       entries={watchlist}
+                      collapseSignal={watchlistCollapseSignal}
                       onRemove={handleRemoveFromWatchlist}
                       onGenerateLetter={(job, prepare) => setLetterJob({ job, prepare })}
                       onAtsEvaluate={(job, descriptionOrigin) => {
@@ -5813,6 +5819,7 @@ const isSearch = window.location.pathname === "/search";
                   <section className="alerts-section">
                     <JobWatchlist
                       entries={watchlist}
+                      collapseSignal={watchlistCollapseSignal}
                       onRemove={handleRemoveFromWatchlist}
                       onGenerateLetter={(job, prepare) => setLetterJob({ job, prepare })}
                       onAtsEvaluate={(job, descriptionOrigin) => {

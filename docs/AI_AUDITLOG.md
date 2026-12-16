@@ -12224,6 +12224,57 @@ Ergebnis:
 - **Production:** beide Hosts liefern Version 2.15.0 vom Release-Commit; robots.txt/sitemap.xml 200.
 - Log: docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md
 
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — WAVE 6 INTEGRATION (LOKAL)
+- Typ: Integrationsbericht; lokal, kein Push, keine Version, keine Dependency, kein Deploy.
+- Status: MERGES ABGESCHLOSSEN — GATES laut Bericht.
+- Merges: WG-E, WG-A, WG-B, WG-C, WG-D als signierte --no-ff-Merge-Commits auf `integration/jm-product-ux-finetuning-01`.
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md
+- Discovery: docs/reports/JM-PRODUCT-UX-FINETUNING-01-DISCOVERY.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — WAVE 7 AFTER-CAPTURES UND KONTRAST-EVIDENZ (LOKAL)
+- Typ: Visuelle Dokumentations- und Kontrast-Evidenz; lokal, kein Push, keine Version, keine Dependency, kein Deploy.
+- Status: AFTER-CAPTURES UND KONTRAST-MESSUNG ABGESCHLOSSEN — 38 UI-BOUNDARY/FOCUS-BEFUNDE laut Bericht.
+- Evidenz: 18 BEFORE-PNGs, 22 AFTER-PNGs, 245 Kontrastmessungen (207 PASS, 38 FAIL, 0 MISSING), external=0, consoleErrors=0, pageErrors=0.
+- Harness: tests/e2e/jm-product-ux-finetuning-captures.mjs
+- Contrast: tests/e2e/jm-product-ux-finetuning-contrast.mjs
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — WAVE 7B KOMBINIERTE PRODUKTABNAHME (LOKAL)
+- Typ: Browser-Akzeptanzabnahme am Integrations-HEAD; lokal, kein Push, keine Version, keine Dependency, kein Deploy, kein Produktcode geändert.
+- Status: ACCEPTANCE PASS — 126/126 Einzelresultate PASS, Coverage-Matrix 125 PASS / 30 NOT_RUN / 0 FAIL, Exit 0.
+- Merge: Acceptance-Extension-Branch konfliktfrei als signierter --no-ff-Merge integriert; Harness-Korrekturen nur für UX-14-Rückkehrlabel und Subpixel-Rundung.
+- GLOBAL_STATS: apiCalls=876, external=0, consoleErrors=0, pageErrors=0; Port fail-closed, Vite/Chromium serialisiert.
+- Evidenz: docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-ACCEPTANCE.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — KONTRAST-KORREKTURRUNDE (LOKAL)
+- Typ: Gezielte CSS-Kontrastkorrektur für Control-Boundaries, State- und Fokusindikatoren auf Basis der gemessenen AFTER-Evidenz; lokal, kein Push, keine Version, keine Dependency, keine neue Designsprache, keine Backend-/Infra-Änderung.
+- Status: ABGESCHLOSSEN — 245 Messungen: 243 PASS, 2 FAIL (beide als dekorative, nicht-informative Container-Ränder klassifiziert), 0 MISSING; zuvor 207 PASS / 38 FAIL (36 korrigiert). Alle Text-, Fokus-, Control-Boundary- und State-Indikator-Messungen PASS.
+- Umfang: src/styles.css (nur Farb-/Border-/Outline-/Shadow-Deklarationen mit bestehenden Tokens), zwei Contract-Test-Erwartungen an neue Kontrast-Tokens angepasst, Klassifikations-Notiz in tests/e2e/jm-product-ux-finetuning-contrast.mjs; AFTER-Screenshots neu erfasst (22 PNGs, external=0, consoleErrors=0, pageErrors=0).
+- Verifikation: fokussierte Vitest-Suite 9 Dateien 146 Tests PASS; tsc 0; Build PASS; seo:build PASS; Akzeptanz-Harness erneut ACCEPTANCE PASS (126/126, Coverage-Matrix 125 PASS / 30 NOT_RUN / 0 FAIL).
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — KORREKTURRUNDE 2 VISUAL MEDIUM (LOKAL)
+- Typ: Frontend-Layoutkorrektur für zwei visuelle MEDIUM-Befunde (mobile MOCEF-Auswahlzeile, Export-Scope-Hinweise an der 1440x1000-Falz); lokal, kein Push, keine Version, keine Dependency, kein Deploy, keine Backend-/Infra-Änderung, bestehende Design-Tokens und Kontrastkorrekturen unverändert.
+- Status: ABGESCHLOSSEN — beide Befunde behoben und numerisch belegt.
+- Umfang: src/components/MocefExchangeWorkspace.tsx (Scope-Hinweise unter die Auswahlspalte verschoben, Inhalte unverändert), src/styles.css (Mobile-Selection-Zeile gestapelt, Notizen-Container), neues Probe-Skript tests/e2e/jm-product-ux-finetuning-round2-probe.mjs; AFTER-Screenshots neu erfasst (22 PNGs), BEFORE unverändert.
+- Messung 390px: Selection-Zeile 86px auf 72px, Titel 3 auf 1 Zeile, Label/Touch-Ziel 44px, Overflow 0.
+- Messung 1440x1000: „Immer enthalten“-Absatz (Details geöffnet) von y 968.2–1064.2 auf y 660.2–756.2 (vollständig im Viewport); Scope-Essential von 823.2–907.2 auf 517.2–601.2; Details-Summary von 918.2–962.2 auf 610.2–654.2; Export-Aktionen (geschlossen) von 981.2 auf 825.2.
+- Verifikation: fokussierte Vitest-Suite 6 Dateien 83 Tests PASS; tsc 0; Build PASS; seo:build PASS; Akzeptanz-Harness ACCEPTANCE PASS 126/126 (0 FAIL, external=0, consoleErrors=0); Captures external=0/consoleErrors=0; Kontrast 245 Messungen 243 PASS / 2 klassifizierte dekorative FAIL / 0 missing.
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-INTEGRATION.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — WAVE 8 ABSCHLUSSBERICHT UND ACCOUNTING (LOKAL)
+- Typ: Abschlussbericht, Audit-/Report-Index-Accounting der UX-Finetuning-Mission; lokal, kein Push, kein PR, kein Main-Merge, kein Tag, kein Release, kein Deployment, keine Versionsänderung (Version bleibt 2.15.0).
+- Status: CLOSED — LOCAL ONLY; finale kombinierte Produktabnahme 126/126 PASS (apiCalls=877, external=0, consoleErrors=0, pageErrors=0); Kontrast 245 Messungen: 243 PASS / 2 als dekorative KPI-Kartenränder klassifiziert; fokussierte Vitest-Suiten 146 bzw. 83 Tests PASS; Vollsuite am finalen Integrations-HEAD nicht wiederholt (UNKNOWN, zuletzt 308 Testdateien / 3596 Tests PASS auf dem Integrationsstand nach Wave 6).
+- Umfang: Produkt-Finalreport und Report-Index; UX-01…UX-19, OBS-01, DOC-01/02 klassifiziert. Doku-Kandidat getrennt auf dem Doku-Branch (DOC-01-Wortlautkorrektur, 40 BEFORE/AFTER-WebP-Kopien, Galerieseite, Screenshot-Inventar; nicht gepusht/veröffentlicht); Werkstatt-Register-Closure und Programmbericht separat im Werkstatt-Repository.
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-FINAL-REPORT.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — RESUME: FINAL QUALITY UND OWNER ACCEPTANCE (LOKAL)
+- Typ: Abschließende Qualitätsrunde (Reports/Accounting); lokal, kein Push, kein PR, kein Merge, kein Tag, kein Release, kein Deployment, keine Produkt-/Versionsänderung (Version bleibt 2.15.0).
+- Status: FINAL REGRESSION VERIFIED; ACCEPTANCE ACCOUNTING CONSISTENT; VISUAL OWNER PREVIEW READY. Vollsuite am finalen Produktcode-Stand: 308 Dateien / 3596 Tests PASS, 0 FAIL, 3 Dateien / 5 Tests (LIVE opt-in) skipped; Lauf 1 hatte 1 Report-Index-Drift nach Finalreport-Amendment (behoben durch Index-Resync, Checkpoint; release:verify danach 6/6 PASS). tsc/Build/SEO/Scope/Security/Audit/Release-Gates PASS.
+- Umfang: Resume-Quality-Report, Report-Index-Resync, Audit-/Report-Index; 126/126 Acceptance PASS erklaert (125 Matrix-PASS + 1 ausserhalb; 30 NOT_RUN einzeln klassifiziert: 15 ausserhalb genehmigten WG-C-Scopes, 15 optional, keine verpflichtende Evidenz fehlend); UXA13-LOW-Restbefunde konkret zugeordnet (nur Rand-/Ecktangierungen, Zentren/Aktionen frei); Kontrast-Closure 2 dekorative KPI-Raender NOT_APPLICABLE (Originalwerte 1,24 erhalten); Korrekturbudget WG-C 2/2, missionsweite Kontrast-Gate-Runde separat; Owner-Preview-HTML lokal auf Doku-Branch.
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-RESUME-QUALITY-REPORT.md
+
 2026-12-16 · JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02 — CONTROLLED ARCHIVAL & GOVERNANCE CLOSURE
 - Status: **ARCHIVED — HISTORICAL COMMITS PRESERVED — NO UNIQUE CONTENT LOST — GOVERNANCE CLOSED**
 - Typ: Kontrollierte Archivierung und Governance-Closure; Impact NONE; kein Produktcode, keine Versionsänderung, kein Merge der Reporting-Branches, kein History-Rewrite, kein Force-Push, keine Ruleset-Änderung, kein Deployment, keine IndexNow-Submission.
@@ -12232,3 +12283,29 @@ Ergebnis:
 - **Sicherheit:** Keine Worktrees auf den Zielbranches, alle Worktrees tracked-clean, keine Stashes, keine Automations-Referenzen; kein Tag-Workflow-/Release-/Deployment-Trigger; Historical Reports unverändert; Trust-Anchor unverändert.
 - **Gates:** Report-Index/Referenzintegrität PASS, Audit-Index PASS, `release:verify` 6/6 PASS.
 - Log: docs/reports/JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — OWNER VISUAL ACCEPTANCE & MAIN-RECONCILIATION (LOKAL)
+- Typ: Owner-Abnahme-Datensatz und lokale Main-Reconciliation; lokal, kein Push, kein PR, kein Merge nach main, keine Versionsaenderung (2.15.0), kein Deployment.
+- Status: OWNER_VISUAL_ACCEPTANCE=APPROVED · CHATGPT_VISUAL_REVIEW=PASS (17-seitiger Abnahmekatalog, PDF-Hash im Register/Reconciliation-Report); keine visuellen Release-Blocker, keine weitere UX-Korrekturrunde, LOW-Restbefunde erhalten. Remote-main (PR-Nachtrag Audit-Reporting) verifiziert und lokal signiert integriert; Audit-/Reporting-Governance vollstaendig erhalten; Indizes regeneriert; abgenommener Produktcode unveraendert (seit Abnahmecode ausschliesslich docs/-Dateien geaendert).
+- Finale Qualitaet am reconcilierten Stand: Vollsuite 308 Dateien / 3596 Tests PASS (0 FAIL; 3 Dateien/5 Tests LIVE-opt-in skipped); tsc 0; Build PASS; SEO-Build PASS (19 Routen, 2.15.0); Security/Scope PASS; audit:check PASS; release:verify 6/6 PASS; Report-Index drift none. Nach diesem Report: Meta-Tests 2 Dateien/33 Tests PASS, audit:check PASS, release:verify 6/6 PASS.
+- Doku-Linkfix (Doku-Branch, lokal, nicht gepusht): 42 Bildpfade + fehlende BEFORE-Referenz + .md-Endungen + Prosa-Pfade korrigiert; release:references PASS; Doku-Remote unveraendert.
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-MAIN-RECONCILIATION.md
+
+2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-VORBEREITUNG 2.15.1 (PATCH, KANDIDAT)
+- Status: **PREPARED — OWNER RELEASE APPROVAL PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY**
+- Typ: Release-Vorbereitung auf Branch `release/2.15.1` (isolierter Release-Worktree); Basis = Integrations-/Reconciliation-HEAD (vollstaendiger Hash im Release-Report); Version im Branch 2.15.1; abgenommener Produktcode unveraendert (Produktcode-Diff seit Abnahme nur docs-Dateien).
+- **Scope:** UX-Finetuning (UX-01..UX-19, OBS-01): kompakte einklappbare Merkliste, mobile Profilnavigation, MOCEF-Arbeitsbereich/Export, Career Dashboard, Markdown-Editor, Benutzerhilfen, Scroll-Verhalten, Textkontraste, praezisere Begrenzung des MOCEF-Kompaktexports; keine neue Funktionalitaet, keine api-/Dependency-/Infra-Aenderung.
+- **Artefakte:** package.json und beide Lockfile-Felder 2.15.1; Changelog-Eintrag; deutsch- und englischsprachige Release Notes im Release-Report; Report-/Audit-Index aktualisiert; kein ungueltiger Ledger-Eintrag (vorbereiteter Ledger-Record im Release-Report dokumentiert; PR-Nummer und Freigabe werden nicht erfunden; Eintrag folgt nach PR-Erstellung).
+- **Evidenz:** Owner Visual Acceptance APPROVED / ChatGPT PASS (17-seitiger Katalog, PDF-Hash im Abnahme-Datensatz); finale Gate-Ergebnisse am Release-Stand im Release-Report dokumentiert.
+- **Grenzen:** lokale Pruefung mit synthetischen Daten/gemockten APIs (Chromium-Emulation, keine physischen Geraete); RIS-Live/separates Kontrast-Audit nicht Teil der lokalen Pruefung; bekannte Vertragsgrenzen unveraendert.
+- **Offen:** Owner-Release-Freigabe, Push/PR, PR-Referenz im Ledger, Merge, Tag, GitHub Release, Deployment, Lifecycle-Closure.
+- Log: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md
+- Changelog: docs/CHANGELOG.md
+
+2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-PR #165 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (LOKAL)
+- Typ: Release-Vorbereitung / PR-Accounting; kein Merge, kein Tag, kein Deployment.
+- **Release-Branch `release/2.15.1`** gepusht (Remote-HEAD verifiziert; Push 1/2), **Draft-PR #165** (Basis main, Klassifikation PATCH) angelegt; **Follow-up-Push 2/2** nach Ledger-/PR-Referenz-Update.
+- **Ledger:** Kandidat `rel-2026-12-16-2-15-1` in `RELEASES.json` mit `prs: [{pr: 165, impact: PATCH}]`, `status: prepared`, `releaseApproval: pending`, `sourceCommit` gebunden.
+- Release-Report: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md
+- Changelog: docs/CHANGELOG.md (PR #165 referenziert)
+- Keine PR-Nummer erfunden; keine Freigabe vorweggenommen.

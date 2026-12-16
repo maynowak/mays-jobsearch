@@ -60,7 +60,6 @@ function GeneralHelpContent() {
     <div className="user-help-dialog__body">
       <header className="user-help-header">
         <p className="user-help-brand">{t("help.general.brand")}</p>
-        <p className="user-help-lede">{t("help.general.intro")}</p>
       </header>
 
       <h3 className="user-help-section-title">{t("help.general.stepsTitle")}</h3>
@@ -122,7 +121,6 @@ function WorkflowHelpContent() {
     <div className="user-help-dialog__body">
       <header className="user-help-header">
         <p className="user-help-brand">{t("help.workflow.brand")}</p>
-        <p className="user-help-lede">{t("help.workflow.intro")}</p>
       </header>
 
       <section className="user-help-panel" aria-labelledby="flow">
@@ -248,6 +246,11 @@ function WorkflowHelpContent() {
   );
 }
 
+/**
+ * UX-05: the intro is rendered exactly once, in the shared HelpDialogFrame
+ * header (`.help-dialog__intro`, referenced by aria-describedby). The content
+ * bodies only contribute their brand eyebrow + document sections.
+ */
 export default function UserHelpDialog({ variant, onClose, returnFocusRef }: Props) {
   const { t } = useLang();
   const titleKey = variant === "general" ? "help.general.title" : "help.workflow.title";

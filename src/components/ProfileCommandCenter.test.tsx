@@ -94,7 +94,7 @@ describe('JM-PROFILE-UX-01: Profile Command Center shell', () => {
     for (const button of within(navigation).getAllByRole('button')) {
       expect(button).toHaveProperty('tabIndex', 0);
     }
-    const switcher = screen.getByLabelText('Dashboard-Bereich wählen') as HTMLSelectElement;
+    const switcher = screen.getByLabelText('Profilbereich wechseln') as HTMLSelectElement;
     expect(switcher).toBeInTheDocument();
     fireEvent.change(switcher, { target: { value: 'preferences' } });
     expect(screen.getByRole('region', { name: 'Suchprofil-Inhalt' })).toBeInTheDocument();
