@@ -324,6 +324,22 @@ const DashboardV2 = ({
         </div>
       </header>
 
+      {/* UX-19: auf Mobil liegt die Profilnavigation direkt unter dem
+          Profilbanner (vor MOCEF-Einstieg und Hilfe), damit der Bereichs-
+          wechsel sofort sichtbar ist. Auf Desktop bleibt der Block
+          ausgeblendet und die Sidebar daneben bestehen. */}
+      <div className="dashboard-v2__mobile-nav">
+        <DashboardSectionSwitcher
+          items={navigationItems}
+          activeId={activeId}
+          title={t('dashboard.mobileNavTitle')}
+          currentLabel={t('dashboard.mobileNavCurrent')}
+          activeLabel={t('dashboard.mobileNavActive')}
+          ariaLabel={t('dashboard.mobileNavLabel')}
+          onSelect={selectSection}
+        />
+      </div>
+
       {applicationsSection ? (
         <nav className="dashboard-v2__mocef-nav" aria-label={t('dashboard.mocefNavLabel')}>
           <a
@@ -369,15 +385,6 @@ const DashboardV2 = ({
             <MayHelp context={mayContext} className="dashboard-v2__may" />
           </div>
         )}
-      </div>
-
-      <div className="dashboard-v2__mobile-nav">
-        <DashboardSectionSwitcher
-          items={navigationItems}
-          activeId={activeId}
-          ariaLabel={t('dashboard.mobileNavLabel')}
-          onSelect={selectSection}
-        />
       </div>
 
       {(activeId === 'overview' || activeId === 'profile') &&

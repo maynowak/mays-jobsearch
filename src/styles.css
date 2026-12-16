@@ -21995,3 +21995,180 @@ button.application-status-badge:focus-visible,
     animation: none !important;
   }
 }
+
+/* =======================================================================
+   JM-PRODUCT-UX-FINETUNING-01 (WG-B) — UX-17/UX-18: mobile profile
+   navigation clearly interactive + active section marked beyond colour.
+   Explicit high-contrast tokens (AA >= 4.5:1), 44px+ touch targets.
+   ======================================================================= */
+.dashboard-section-switcher {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  border: 2px solid #0e7490;
+  border-radius: 16px;
+  background: #f0fdfa;
+  color: #164e63;
+  box-shadow: 0 10px 24px rgba(8, 47, 73, 0.12);
+}
+
+.dashboard-section-switcher__title {
+  margin: 0;
+  color: #083344;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.dashboard-section-switcher__current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #164e63;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dashboard-section-switcher__current-marker {
+  display: inline-flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dashboard-section-switcher__current-value {
+  color: #083344;
+  font-weight: 800;
+}
+
+.dashboard-section-switcher .dashboard-section-switcher__label {
+  color: #1b2333;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.dashboard-section-switcher select {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 2px solid #0e7490;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #1b2333;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.dashboard-section-switcher select:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher {
+  border-color: #0e7490;
+  background: #f0fdfa;
+  box-shadow: 0 12px 26px rgba(8, 47, 73, 0.18);
+}
+
+.layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher .dashboard-section-switcher__title {
+  color: #083344;
+}
+
+.layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher .dashboard-section-switcher__current {
+  color: #164e63;
+}
+
+.layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher .dashboard-section-switcher__current-value {
+  color: #083344;
+}
+
+.layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher .dashboard-section-switcher__label {
+  color: #1b2333;
+  text-shadow: none;
+}
+
+.layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher select {
+  border-color: #0e7490;
+  background-color: #ffffff;
+  color: #1b2333;
+}
+
+.layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher select:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* Active marker glyph in the persistent desktop sidebar (UX-18). */
+.ui-dashboard-navigation__active-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Active destination in the mobile drawer: bold, accent bar, tinted
+   surface and glyph — never colour alone (UX-18). */
+.mobile-menu .mobile-link[aria-current="page"],
+.mobile-menu .mobile-link.nav-link-active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 0.5rem 0.75rem 12px;
+  border-left: 4px solid #0f766e;
+  border-bottom-color: #0f766e;
+  background: #ecfdf5;
+  color: #0f766e;
+  font-weight: 800;
+}
+
+.mobile-link__active-marker {
+  display: inline-flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (max-width: 430px) {
+  .dashboard-section-switcher {
+    padding: 12px;
+  }
+
+  .dashboard-section-switcher select {
+    min-height: 56px;
+    padding: 12px;
+    font-size: 1rem;
+  }
+}
