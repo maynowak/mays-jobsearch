@@ -34,6 +34,14 @@ interface Props {
   applications: SessionApplicationV1[];
   storageMode: "session" | "remote";
   onChanged?: () => void;
+  /** Optional: lets the surrounding area follow the workspace open/closed state. */
+  onOpenChange?: (open: boolean) => void;
+  /** Optional: incrementing value requests opening the workspace (area navigation). */
+  openRequest?: number;
+  /** Optional: incrementing value requests closing the workspace (area navigation). */
+  closeRequest?: number;
+  /** Optional: reports whether a parent close request actually closed the workspace. */
+  onCloseResult?: (closed: boolean) => void;
 }
 
 function downloadFile(fileName: string, markdown: string) {
@@ -185,7 +193,16 @@ function Diff({ item }: { item: MocefPreviewItem }) {
   );
 }
 
-export default function MocefExchangeWorkspace({ repository, applications, storageMode, onChanged }: Props) {
+export default function MocefExchangeWorkspace({
+  repository,
+  applications,
+  storageMode,
+  onChanged,
+  onOpenChange,
+  openRequest,
+  closeRequest,
+  onCloseResult,
+}: Props) {
   const { t, lang } = useLang();
   // C13: restore the workspace open/tab/selection from the profile history
   // entry when mounted on /profil. Standalone component usage is untouched.
@@ -215,6 +232,12 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const previewRunsRef = useRef(0);
   const helpButtonRef = useRef<HTMLButtonElement>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
+  const focusOpenOnCloseRef = useRef(false);
+  const onOpenChangeRef = useRef(onOpenChange);
+  const onCloseResultRef = useRef(onCloseResult);
+  const previousOpenRequestRef = useRef(openRequest);
+  const previousCloseRequestRef = useRef(closeRequest);
+  const selectAllRef = useRef<HTMLInputElement>(null);
 
   const beginPreviewRun = () => {
     previewRunsRef.current += 1;
@@ -244,10 +267,37 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   };
 
   const closeWorkspace = () => {
-    if (!confirmDiscardWorkflow()) return;
+    if (!confirmDiscardWorkflow()) return false;
+    focusOpenOnCloseRef.current = true;
     setOpen(false);
-    openButtonRef.current?.focus();
+    return true;
   };
+
+  useEffect(() => {
+    onOpenChangeRef.current = onOpenChange;
+    onCloseResultRef.current = onCloseResult;
+  });
+  useEffect(() => {
+    onOpenChangeRef.current?.(open);
+  }, [open]);
+  useEffect(() => {
+    // The open button only exists while closed, so move focus after the
+    // workspace area re-renders with the single unified return control gone.
+    if (open || !focusOpenOnCloseRef.current) return;
+    focusOpenOnCloseRef.current = false;
+    openButtonRef.current?.focus();
+  }, [open]);
+  useEffect(() => {
+    if (previousOpenRequestRef.current === openRequest) return;
+    previousOpenRequestRef.current = openRequest;
+    setOpen(true);
+  }, [openRequest]);
+  useEffect(() => {
+    if (previousCloseRequestRef.current === closeRequest) return;
+    previousCloseRequestRef.current = closeRequest;
+    const closed = closeWorkspace();
+    onCloseResultRef.current?.(closed);
+  }, [closeRequest]);
 
   useEffect(() => {
     // A repository, storage-mode or session/applications change invalidates any
@@ -294,6 +344,11 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
     () => applications.filter((application) => selectedIds.has(application.localId)),
     [applications, selectedIds]
   );
+  const allSelected = applications.length > 0 && selected.length === applications.length;
+  const someSelected = selected.length > 0 && !allSelected;
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = someSelected;
+  }, [someSelected]);
   const storage: MocefStorage = storageMode === "remote" ? "ris" : "session";
   const exportSelection: MocefExportSelection = exportSelectionFrom(selection, false);
   const activeOptionalLabels: string[] = [];
@@ -468,36 +523,42 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
   const readOnlyConflictBody = readOnlyConflict?.conflict ?? null;
 
   return (
-    <section id="mocef-workspace" className="mocef-workspace" aria-labelledby="mocef-workspace-title" tabIndex={-1}>
+    <section
+      id="mocef-workspace"
+      className={`mocef-workspace${open ? " mocef-workspace--open" : ""}`}
+      aria-labelledby="mocef-workspace-title"
+      tabIndex={-1}
+    >
       <div className="mocef-workspace__bar">
-        <div>
-          <h3 id="mocef-workspace-title">{t("mocef.title")}</h3>
+        <div className="mocef-workspace__heading">
+          <p className="mocef-workspace__eyebrow">{t("applications.areas.mocef")}</p>
+          <h3 id="mocef-workspace-title" className="mocef-workspace__title">{t("mocef.title")}</h3>
           <p>{t("mocef.subtitle")}</p>
         </div>
         <div className="mocef-workspace__bar-actions">
           <button ref={helpButtonRef} type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
-          <button
-            ref={openButtonRef}
-            type="button"
-            className="btn-ghost"
-            aria-expanded={open}
-            aria-controls="mocef-workspace-panel"
-            onClick={() => {
-              if (open) {
-                closeWorkspace();
-                return;
-              }
-              setOpen(true);
-            }}
-          >
-            {open ? t("mocef.close") : t("mocef.open")}
-          </button>
+          {/* UX-14: one unified return action; no parallel close button in the workspace. */}
+          {open ? (
+            <button type="button" className="btn-ghost mocef-workspace__return" onClick={() => { closeWorkspace(); }}>
+              {t("mocef.back")}
+            </button>
+          ) : (
+            <button
+              ref={openButtonRef}
+              type="button"
+              className="btn-ghost"
+              aria-expanded={false}
+              aria-controls="mocef-workspace-panel"
+              onClick={() => setOpen(true)}
+            >
+              {t("mocef.open")}
+            </button>
+          )}
         </div>
       </div>
 
       {open && (
         <div id="mocef-workspace-panel" className="mocef-workspace__panel">
-          <button type="button" className="btn-ghost" onClick={closeWorkspace}>{t("mocef.back")}</button>
           <div className="mocef-tabs" role="tablist" aria-label={t("mocef.title")}>
             <button id="mocef-tab-export" type="button" role="tab" aria-selected={tab === "export"} aria-controls="mocef-panel-export" onClick={() => setTab("export")}>{t("mocef.tab.export")}</button>
             <button id="mocef-tab-import" type="button" role="tab" aria-selected={tab === "import"} aria-controls="mocef-panel-import" onClick={() => setTab("import")}>{t("mocef.tab.import")}</button>
@@ -506,67 +567,117 @@ export default function MocefExchangeWorkspace({ repository, applications, stora
           {tab === "export" && (
             <div id="mocef-panel-export" role="tabpanel" aria-labelledby="mocef-tab-export" className="mocef-export">
               <p className="mocef-callout">{t("mocef.export.privacyHint")}</p>
-              <div className="mocef-selection">
-                <strong>{t("mocef.export.selected")}</strong>
-                {applications.length === 0 ? <p>{t("mocef.export.none")}</p> : (
-                  <ul>
-                    {applications.map((application) => (
-                      <li key={application.localId}>
-                        <label>
-                          <input type="checkbox" checked={selectedIds.has(application.localId)} onChange={() => {
-                            setSelectedIds((previous) => {
-                              const next = new Set(previous);
-                              if (next.has(application.localId)) next.delete(application.localId); else next.add(application.localId);
-                              return next;
-                            });
-                          }} />
-                          {application.job.title}
+              <div className="mocef-export__grid">
+                <div className="mocef-export__column mocef-export__column--selection">
+                  <div className="mocef-selection">
+                    <div className="mocef-selection__head">
+                      <strong>{t("mocef.export.selected")}</strong>
+                      <span className="mocef-selection__count" aria-live="polite">
+                        {t("mocef.export.selectedCount", { selected: selected.length, total: applications.length })}
+                      </span>
+                    </div>
+                    {applications.length === 0 ? <p>{t("mocef.export.none")}</p> : (
+                      <>
+                        <label className="mocef-selection__all">
+                          <input
+                            ref={selectAllRef}
+                            type="checkbox"
+                            checked={allSelected}
+                            onChange={(event) => {
+                              const checked = event.currentTarget.checked;
+                              setSelectedIds(checked ? new Set(applications.map((application) => application.localId)) : new Set());
+                            }}
+                          />
+                          <span>{t("mocef.export.selectAll")}</span>
                         </label>
-                      </li>
+                        <ul>
+                          {applications.map((application) => (
+                            <li key={application.localId} className="mocef-selection__item">
+                              <label>
+                                <input type="checkbox" checked={selectedIds.has(application.localId)} onChange={() => {
+                                  setSelectedIds((previous) => {
+                                    const next = new Set(previous);
+                                    if (next.has(application.localId)) next.delete(application.localId); else next.add(application.localId);
+                                    return next;
+                                  });
+                                }} />
+                                <span className="mocef-selection__title">{application.job.title}</span>
+                              </label>
+                              <span className="mocef-selection__meta">{application.job.companyName}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                </div>
+                <div className="mocef-export__column mocef-export__column--scope">
+                  <fieldset className="mocef-privacy mocef-privacy--options">
+                    <legend>{t("mocef.export.include")}</legend>
+                    {([
+                      ["includeContact", "mocef.export.contact"],
+                      ["includeNotes", "mocef.export.notes"],
+                      ["includeCoverLetters", "mocef.export.coverLetters"],
+                      ["includeHistory", "mocef.export.history"],
+                      ["includeCvReference", "mocef.export.cvReference"],
+                      ["includeSalary", "mocef.export.salary"],
+                    ] as const).map(([key, label]) => (
+                      <label key={key}><input type="checkbox" checked={selection[key] === true} onChange={(event) => {
+                        const checked = event.currentTarget.checked;
+                        setSelection((previous) => ({ ...previous, [key]: checked }));
+                      }} /> {t(label)}</label>
                     ))}
-                  </ul>
-                )}
+                    <p className="mocef-hint">{t("mocef.export.salaryHint")}</p>
+                    <p className="mocef-hint">{t("mocef.export.documentsHint")}</p>
+                    <p className="mocef-privacy__default">{t("mocef.export.defaultExcluded")}</p>
+                    <p className="mocef-hint mocef-export__active-categories">{activeCategoriesText}</p>
+                  </fieldset>
+                  <p className="mocef-hint mocef-export__scope-essential">{t("mocef.export.scopeEssential")}</p>
+                  <details className="mocef-privacy mocef-scope mocef-privacy-details">
+                    <summary>{t("mocef.export.scopeTitle")}</summary>
+                    <div className="mocef-privacy-details__body">
+                      <p><strong>{t("mocef.export.scopeAlwaysTitle")}</strong> {t("mocef.export.scopeAlways")}</p>
+                      <p><strong>{t("mocef.export.scopeOptionalTitle")}</strong> {t("mocef.export.scopeOptional")}</p>
+                      <p><strong>{t("mocef.export.scopeNeverTitle")}</strong> {t("mocef.export.scopeNever")}</p>
+                      <p className="mocef-hint">{t("mocef.export.scopeSummary")}</p>
+                      <ul>
+                        <li>{t("mocef.export.scopeActionSelected")}</li>
+                        <li>{t("mocef.export.scopeActionSummary")}</li>
+                        <li>{t("mocef.export.scopeActionAll")}</li>
+                        <li>{t("mocef.export.scopeActionTemplate")}</li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
               </div>
-              <fieldset className="mocef-privacy">
-                <legend>{t("mocef.export.include")}</legend>
-                {([
-                  ["includeContact", "mocef.export.contact"],
-                  ["includeNotes", "mocef.export.notes"],
-                  ["includeCoverLetters", "mocef.export.coverLetters"],
-                  ["includeHistory", "mocef.export.history"],
-                  ["includeCvReference", "mocef.export.cvReference"],
-                  ["includeSalary", "mocef.export.salary"],
-                ] as const).map(([key, label]) => (
-                  <label key={key}><input type="checkbox" checked={selection[key] === true} onChange={(event) => {
-                    const checked = event.currentTarget.checked;
-                    setSelection((previous) => ({ ...previous, [key]: checked }));
-                  }} /> {t(label)}</label>
-                ))}
-                <p className="mocef-hint">{t("mocef.export.salaryHint")}</p>
-                <p className="mocef-hint">{t("mocef.export.documentsHint")}</p>
-                <p className="mocef-privacy__default">{t("mocef.export.defaultExcluded")}</p>
-                <p className="mocef-hint">{activeCategoriesText}</p>
-              </fieldset>
-              <fieldset className="mocef-privacy mocef-scope">
-                <legend>{t("mocef.export.scopeTitle")}</legend>
-                <p><strong>{t("mocef.export.scopeAlwaysTitle")}</strong> {t("mocef.export.scopeAlways")}</p>
-                <p><strong>{t("mocef.export.scopeOptionalTitle")}</strong> {t("mocef.export.scopeOptional")}</p>
-                <p><strong>{t("mocef.export.scopeNeverTitle")}</strong> {t("mocef.export.scopeNever")}</p>
-                <p className="mocef-hint">{t("mocef.export.scopeSummary")}</p>
-                <ul>
-                  <li>{t("mocef.export.scopeActionSelected")}</li>
-                  <li>{t("mocef.export.scopeActionSummary")}</li>
-                  <li>{t("mocef.export.scopeActionAll")}</li>
-                  <li>{t("mocef.export.scopeActionTemplate")}</li>
-                </ul>
-              </fieldset>
               <div className="mocef-export__actions">
-                <button type="button" className="btn-ghost" onClick={exportTemplate}>{t("mocef.export.template")}</button>
-                <button type="button" className="btn-ghost" onClick={exportSynthetic}>{t("mocef.export.synthetic")}</button>
-                <button type="button" className="btn-ghost" onClick={exportSelected} disabled={!selected.length}>{t("mocef.export.selectedAction")}</button>
-                <button type="button" className="btn-ghost" onClick={exportSummary} disabled={!applications.length}>{t("mocef.export.summary")}</button>
-                <button type="button" className="btn-ghost" onClick={exportChangesTemplate} disabled={!applications.length}>{t("mocef.export.changesTemplate")}</button>
-                <button type="button" className="letter-btn" onClick={() => void exportAll()} disabled={busy}>{t("mocef.export.all")}</button>
+                <div
+                  className="mocef-export__action-group mocef-export__action-group--primary"
+                  role="group"
+                  aria-label={t("mocef.export.groupPrimary")}
+                  data-export-group="primary"
+                >
+                  <button type="button" className="letter-btn" onClick={exportSelected} disabled={!selected.length}>{t("mocef.export.selectedAction")}</button>
+                  <button type="button" className="btn-ghost" onClick={exportSummary} disabled={!applications.length}>{t("mocef.export.summary")}</button>
+                </div>
+                <div
+                  className="mocef-export__action-group mocef-export__action-group--all"
+                  role="group"
+                  aria-label={t("mocef.export.groupAll")}
+                  data-export-group="all"
+                >
+                  <button type="button" className="btn-ghost mocef-export__all" onClick={() => void exportAll()} disabled={busy}>{t("mocef.export.all")}</button>
+                </div>
+                <div
+                  className="mocef-export__action-group mocef-export__action-group--templates"
+                  role="group"
+                  aria-label={t("mocef.export.groupTemplates")}
+                  data-export-group="templates"
+                >
+                  <button type="button" className="btn-ghost" onClick={exportTemplate}>{t("mocef.export.template")}</button>
+                  <button type="button" className="btn-ghost" onClick={exportSynthetic}>{t("mocef.export.synthetic")}</button>
+                  <button type="button" className="btn-ghost" onClick={exportChangesTemplate} disabled={!applications.length}>{t("mocef.export.changesTemplate")}</button>
+                </div>
               </div>
               <p className="mocef-hint">{t("mocef.export.noUpload")}</p>
             </div>
