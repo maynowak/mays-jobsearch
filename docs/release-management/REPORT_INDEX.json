@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2106,
-    "topLevelReports": 767,
+    "reportFilesTotal": 2107,
+    "topLevelReports": 768,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396708464
+    "bytes": 396715657
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 688,
+      "entries": 689,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
-      "reportRefs": 757,
+      "reportRefs": 758,
       "prs": [
         1,
         2,
@@ -1257,7 +1257,7 @@
     ]
   },
   "linkCheck": {
-    "files": 908,
+    "files": 909,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -9041,6 +9041,30 @@
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-MAIN-RECONCILIATION.md",
+      "bytes": 7193,
+      "contentHash": "949517f49906d302",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — Owner Visual Acceptance & Main-Reconciliation Report",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-16",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        164
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
