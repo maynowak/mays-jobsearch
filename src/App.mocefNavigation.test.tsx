@@ -202,7 +202,7 @@ describe("C13 — navigation/back and route restoration in App", () => {
     );
 
     const first = renderApp();
-    expect(await screen.findByRole("button", { name: "MOCEF-Arbeitsbereich schließen" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Zurück zu den Bewerbungen" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Export" })).toBeInTheDocument();
     await waitFor(() => expect(readCvProfileLists("hash-1").searchProfiles).toHaveLength(1));
     const stored = readSessionRecovery(USER_KEY);
@@ -213,7 +213,7 @@ describe("C13 — navigation/back and route restoration in App", () => {
     resetCvProfileLists();
     __resetModelsCacheForTests();
     renderApp();
-    expect(await screen.findByRole("button", { name: "MOCEF-Arbeitsbereich schließen" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Zurück zu den Bewerbungen" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Export" })).toBeInTheDocument();
     await waitFor(() => expect(readCvProfileLists("hash-1").searchProfiles).toHaveLength(1));
     expect(readSessionRecovery(USER_KEY)?.createdAt).toBe(now);
