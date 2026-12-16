@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Owner Preview — JM-PRODUCT-UX-FINETUNING-01 · BEFORE/AFTER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#0d1117;color:#e6edf3;line-height:1.45}
+header{padding:24px 32px;border-bottom:1px solid #30363d;background:#161b22}
+h1{margin:0 0 10px;font-size:1.5rem;letter-spacing:.01em}
+.note{background:#1f2937;border:1px solid #3b4a5e;border-left:4px solid #f0b429;border-radius:6px;padding:10px 14px;margin:0 0 12px;font-size:.9rem}
+.sub{color:#9da7b3;font-size:.86rem;margin:4px 0}
+.sub strong{color:#e6edf3}
+.limits{margin:10px 0 0;padding-left:18px;color:#9da7b3;font-size:.84rem}
+.limits li{margin:2px 0}
+main{padding:24px 32px;display:flex;flex-direction:column;gap:28px;max-width:1600px;margin:0 auto}
+section{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 20px}
+h2{font-size:1.15rem;margin:0 0 8px}
+.improvement{margin:0 0 16px;padding:8px 12px;background:#12261f;border:1px solid #2a5a44;border-left:4px solid #3fb950;border-radius:6px;font-size:.88rem;color:#c9e8d4}
+.improvement strong{color:#7ee2a8}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.subhead{font-size:.92rem;color:#9da7b3;margin:18px 0 8px;font-weight:600;border-top:1px solid #30363d;padding-top:14px}
+.subhead:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+.card{display:flex;flex-direction:column;gap:8px;text-align:left;width:100%;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:inherit;font:inherit;cursor:zoom-in;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#58a6ff}
+.card:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}
+.thumb{display:block;background:#010409;border-radius:5px;overflow:hidden;border:1px solid #21262d}
+.thumb img{display:block;width:100%;height:auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+.badge.before{background:#3d1d1d;color:#ffb4b4;border-color:#7a3b3b}
+.badge.after{background:#123524;color:#8ce99a;border-color:#2f6b4a}
+.badge.state{background:#1f2d3d;color:#a9c7e8;border-color:#3b5670}
+.badge.vp{background:#2b2340;color:#d2c2f5;border-color:#574a7a}
+.badge.commit{background:#22272e;color:#adbac7;border-color:#3d444d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.caption{display:block;font-size:.82rem;color:#adbac7}
+footer{padding:18px 32px 32px;color:#8b949e;font-size:.8rem;text-align:center}
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}
+.lb-inner{position:relative;display:flex;flex-direction:column;gap:10px;max-width:96vw;max-height:94vh;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px}
+.lb-img{display:block;max-width:calc(96vw - 30px);max-height:calc(94vh - 150px);width:auto;height:auto;object-fit:contain;background:#010409;border-radius:5px;margin:0 auto}
+.lb-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:900px}
+.lb-title{font-size:.9rem;color:#e6edf3;font-weight:600;margin:0;padding-right:48px}
+.lb-close{position:absolute;top:8px;right:8px;width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:1.4rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-close:hover{border-color:#58a6ff}
+.lb-close:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}
+.lb-caption{font-size:.82rem;color:#adbac7;margin:0}
+@media (max-width:640px){
+  header{padding:16px}
+  main{padding:14px 12px;gap:18px}
+  section{padding:12px}
+  footer{padding:14px 12px 24px}
+  .grid,.grid.wide{grid-template-columns:1fr}
+  h1{font-size:1.2rem}
+  .lb{padding:8px}
+  .lb-inner{padding:10px;max-width:98vw;max-height:98vh}
+  .lb-img{max-width:calc(98vw - 22px);max-height:calc(98vh - 160px)}
+  .lb-close{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Owner Preview — JM-PRODUCT-UX-FINETUNING-01 · BEFORE/AFTER</h1>
+  <p class="note" role="note"><strong>Lokale Vorschau nur:</strong> Diese Seite ist ausschließlich lokal — nicht gepusht, nicht veröffentlicht. Keine Release-Veröffentlichung.</p>
+  <p class="sub"><strong>Produktversion:</strong> 2.15.0 · <strong>Vorgeschlagener PATCH-Release-Kandidat:</strong> 2.15.1 (nicht veröffentlicht)</p>
+  <p class="sub"><strong>BEFORE-Capture-Commit:</strong> <code>6c57b204</code> (Release 2.15.0) · <strong>AFTER-Capture-Commit:</strong> <code>8750052c</code> (Produktcode-Integrations-Head nach Korrekturrunde 2; Branch-HEAD <code>81b1ea82</code> ist report-only)</p>
+  <p class="sub"><strong>Capture-Harness:</strong> <code>tests/e2e/jm-product-ux-finetuning-captures.mjs</code></p>
+  <ul class="limits">
+    <li>Grenzen: gemockte <code>/api/**</code>-Endpunkte, synthetische Daten</li>
+    <li>Chromium-Viewport-Emulation (keine physischen Geräte)</li>
+    <li>Statisches Vision-Review ≠ funktionaler Browsertest</li>
+    <li>Kontrast separat gemessen: 243/245 PASS, 2 dekorative KPI-Rahmen klassifiziert</li>
+  </ul>
+</header>
+<main>
+
+<section id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h">1. Merkliste Desktop</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> Default eingeklappt, kompakte neutrale Karten, Türkis nur als Akzent, Zähler sichtbar, Aktionen erhalten.</p>
+  <div class="grid wide">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-watchlist-1440.webp" data-viewport="1440×1000" data-phase="BEFORE" data-commit="6c57b204" data-caption="Merkliste Desktop vor der Feinabstimmung: aufgeklappte Karten mit großflächigem Türkis." data-alt="BEFORE Merkliste Desktop 1440×1000 bei Commit 6c57b204: aufgeklappte Merklisten-Karten mit dominanter türkiser Fläche">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-watchlist-1440.webp" alt="BEFORE Merkliste Desktop 1440×1000 bei Commit 6c57b204: aufgeklappte Merklisten-Karten mit dominanter türkiser Fläche" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Standard, aufgeklappt</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Merkliste Desktop (1440×1000) vor der Feinabstimmung: aufgeklappte Karten mit großflächigem Türkis.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-watchlist-collapsed-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="Merkliste Desktop nach der Feinabstimmung: eingeklappter Standardzustand mit kompakten neutralen Karten, Türkis nur als Akzent und sichtbarem Zähler." data-alt="AFTER Merkliste Desktop 1440×1000 bei Commit 8750052c: eingeklappter Standardzustand mit kompakten neutralen Karten und sichtbarem Zähler">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-watchlist-collapsed-1440.webp" alt="AFTER Merkliste Desktop 1440×1000 bei Commit 8750052c: eingeklappter Standardzustand mit kompakten neutralen Karten und sichtbarem Zähler" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Eingeklappt (Standard)</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Merkliste Desktop (1440×1000) nach der Feinabstimmung: eingeklappter Standardzustand, kompakte neutrale Karten, Türkis nur als Akzent, Zähler sichtbar.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-watchlist-expanded-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="Merkliste Desktop nach der Feinabstimmung: aufgeklappter Zustand mit erhaltenen Aktionen." data-alt="AFTER Merkliste Desktop 1440×1000 bei Commit 8750052c: aufgeklappte Merklisten-Karten mit erhaltenen Aktionen">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-watchlist-expanded-1440.webp" alt="AFTER Merkliste Desktop 1440×1000 bei Commit 8750052c: aufgeklappte Merklisten-Karten mit erhaltenen Aktionen" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Aufgeklappt</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Merkliste Desktop (1440×1000) nach der Feinabstimmung: aufgeklappter Zustand, Aktionen erhalten.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h">2. Merkliste Mobil</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> Default eingeklappt, kompakte neutrale Karten, Türkis nur als Akzent, Zähler sichtbar, Aktionen erhalten.</p>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-watchlist-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Merkliste Mobil vor der Feinabstimmung: aufgeklappte Karten mit großflächigem Türkis." data-alt="BEFORE Merkliste Mobil 390×844 bei Commit 6c57b204: aufgeklappte Merklisten-Karten mit dominanter türkiser Fläche">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-watchlist-390.webp" alt="BEFORE Merkliste Mobil 390×844 bei Commit 6c57b204: aufgeklappte Merklisten-Karten mit dominanter türkiser Fläche" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Standard, aufgeklappt</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Merkliste Mobil (390×844) vor der Feinabstimmung: aufgeklappte Karten mit großflächigem Türkis.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-watchlist-collapsed-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Merkliste Mobil nach der Feinabstimmung: eingeklappter Standardzustand mit kompakten neutralen Karten und sichtbarem Zähler." data-alt="AFTER Merkliste Mobil 390×844 bei Commit 8750052c: eingeklappter Standardzustand mit kompakten neutralen Karten und sichtbarem Zähler">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-watchlist-collapsed-390.webp" alt="AFTER Merkliste Mobil 390×844 bei Commit 8750052c: eingeklappter Standardzustand mit kompakten neutralen Karten und sichtbarem Zähler" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Eingeklappt (Standard)</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Merkliste Mobil (390×844) nach der Feinabstimmung: eingeklappter Standardzustand, kompakte neutrale Karten, Türkis nur als Akzent, Zähler sichtbar.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-watchlist-expanded-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Merkliste Mobil nach der Feinabstimmung: aufgeklappter Zustand mit erhaltenen Aktionen." data-alt="AFTER Merkliste Mobil 390×844 bei Commit 8750052c: aufgeklappte Merklisten-Karten mit erhaltenen Aktionen">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-watchlist-expanded-390.webp" alt="AFTER Merkliste Mobil 390×844 bei Commit 8750052c: aufgeklappte Merklisten-Karten mit erhaltenen Aktionen" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Aufgeklappt</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Merkliste Mobil (390×844) nach der Feinabstimmung: aufgeklappter Zustand, Aktionen erhalten.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h">3. Mobile Profilnavigation</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> „Profilnavigation“, „Aktueller Bereich“ und „Profilbereich wechseln“; nicht-nur-Farbe-Markierung; Reihenfolge Banner → Nav → MOCEF/Hilfe; Desktop-Sidebar unverändert.</p>
+
+  <h3 class="subhead">Breite 320 px — Profil-Switcher</h3>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-profile-switcher-320.webp" data-viewport="320×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Profil-Switcher 320×844 vor der Feinabstimmung mit alten Beschriftungen und reiner Farbmarkierung." data-alt="BEFORE Profil-Switcher 320×844 bei Commit 6c57b204: alte Beschriftungen und reine Farbmarkierung des aktiven Bereichs">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-profile-switcher-320.webp" alt="BEFORE Profil-Switcher 320×844 bei Commit 6c57b204: alte Beschriftungen und reine Farbmarkierung des aktiven Bereichs" width="320" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Profil-Switcher</span><span class="badge vp">320×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Profil-Switcher (320×844) vor der Feinabstimmung: alte Beschriftungen, reine Farbmarkierung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-profile-switcher-320.webp" data-viewport="320×844" data-phase="AFTER" data-commit="8750052c" data-caption="Profil-Switcher 320×844 nach der Feinabstimmung mit den Beschriftungen „Profilnavigation“, „Aktueller Bereich“ und „Profilbereich wechseln“ sowie Nicht-nur-Farbe-Markierung." data-alt="AFTER Profil-Switcher 320×844 bei Commit 8750052c: Beschriftungen Profilnavigation, Aktueller Bereich und Profilbereich wechseln mit Nicht-nur-Farbe-Markierung">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-profile-switcher-320.webp" alt="AFTER Profil-Switcher 320×844 bei Commit 8750052c: Beschriftungen Profilnavigation, Aktueller Bereich und Profilbereich wechseln mit Nicht-nur-Farbe-Markierung" width="320" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Profil-Switcher</span><span class="badge vp">320×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Profil-Switcher (320×844) nach der Feinabstimmung: „Profilnavigation“, „Aktueller Bereich“, „Profilbereich wechseln“, nicht-nur-Farbe-Markierung.</span>
+    </button>
+  </div>
+
+  <h3 class="subhead">Breite 320 px — Mobile Drawer</h3>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-mobile-drawer-320.webp" data-viewport="320×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Mobiler Drawer 320×844 vor der Feinabstimmung." data-alt="BEFORE Mobiler Drawer 320×844 bei Commit 6c57b204: bisherige Reihenfolge und Navigation im Drawer">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-mobile-drawer-320.webp" alt="BEFORE Mobiler Drawer 320×844 bei Commit 6c57b204: bisherige Reihenfolge und Navigation im Drawer" width="320" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Mobile Drawer</span><span class="badge vp">320×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Mobiler Drawer (320×844) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-mobile-drawer-320.webp" data-viewport="320×844" data-phase="AFTER" data-commit="8750052c" data-caption="Mobiler Drawer 320×844 nach der Feinabstimmung mit Reihenfolge Banner → Nav → MOCEF/Hilfe." data-alt="AFTER Mobiler Drawer 320×844 bei Commit 8750052c: Reihenfolge Banner, Navigation, MOCEF/Hilfe">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-mobile-drawer-320.webp" alt="AFTER Mobiler Drawer 320×844 bei Commit 8750052c: Reihenfolge Banner, Navigation, MOCEF/Hilfe" width="320" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Mobile Drawer</span><span class="badge vp">320×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Mobiler Drawer (320×844) nach der Feinabstimmung: Reihenfolge Banner → Nav → MOCEF/Hilfe.</span>
+    </button>
+  </div>
+
+  <h3 class="subhead">Breite 390 px — Profil-Switcher</h3>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-profile-switcher-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Profil-Switcher 390×844 vor der Feinabstimmung mit alten Beschriftungen und reiner Farbmarkierung." data-alt="BEFORE Profil-Switcher 390×844 bei Commit 6c57b204: alte Beschriftungen und reine Farbmarkierung des aktiven Bereichs">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-profile-switcher-390.webp" alt="BEFORE Profil-Switcher 390×844 bei Commit 6c57b204: alte Beschriftungen und reine Farbmarkierung des aktiven Bereichs" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Profil-Switcher</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Profil-Switcher (390×844) vor der Feinabstimmung: alte Beschriftungen, reine Farbmarkierung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-profile-switcher-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Profil-Switcher 390×844 nach der Feinabstimmung mit den Beschriftungen „Profilnavigation“, „Aktueller Bereich“ und „Profilbereich wechseln“ sowie Nicht-nur-Farbe-Markierung." data-alt="AFTER Profil-Switcher 390×844 bei Commit 8750052c: Beschriftungen Profilnavigation, Aktueller Bereich und Profilbereich wechseln mit Nicht-nur-Farbe-Markierung">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-profile-switcher-390.webp" alt="AFTER Profil-Switcher 390×844 bei Commit 8750052c: Beschriftungen Profilnavigation, Aktueller Bereich und Profilbereich wechseln mit Nicht-nur-Farbe-Markierung" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Profil-Switcher</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Profil-Switcher (390×844) nach der Feinabstimmung: „Profilnavigation“, „Aktueller Bereich“, „Profilbereich wechseln“, nicht-nur-Farbe-Markierung.</span>
+    </button>
+  </div>
+
+  <h3 class="subhead">Breite 390 px — Mobile Drawer</h3>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-mobile-drawer-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Mobiler Drawer 390×844 vor der Feinabstimmung." data-alt="BEFORE Mobiler Drawer 390×844 bei Commit 6c57b204: bisherige Reihenfolge und Navigation im Drawer">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-mobile-drawer-390.webp" alt="BEFORE Mobiler Drawer 390×844 bei Commit 6c57b204: bisherige Reihenfolge und Navigation im Drawer" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Mobile Drawer</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Mobiler Drawer (390×844) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-mobile-drawer-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Mobiler Drawer 390×844 nach der Feinabstimmung mit Reihenfolge Banner → Nav → MOCEF/Hilfe." data-alt="AFTER Mobiler Drawer 390×844 bei Commit 8750052c: Reihenfolge Banner, Navigation, MOCEF/Hilfe">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-mobile-drawer-390.webp" alt="AFTER Mobiler Drawer 390×844 bei Commit 8750052c: Reihenfolge Banner, Navigation, MOCEF/Hilfe" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Mobile Drawer</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Mobiler Drawer (390×844) nach der Feinabstimmung: Reihenfolge Banner → Nav → MOCEF/Hilfe.</span>
+    </button>
+  </div>
+
+  <h3 class="subhead">Breite 430 px — Profil-Switcher</h3>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-profile-switcher-430.webp" data-viewport="430×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Profil-Switcher 430×844 vor der Feinabstimmung mit alten Beschriftungen und reiner Farbmarkierung." data-alt="BEFORE Profil-Switcher 430×844 bei Commit 6c57b204: alte Beschriftungen und reine Farbmarkierung des aktiven Bereichs">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-profile-switcher-430.webp" alt="BEFORE Profil-Switcher 430×844 bei Commit 6c57b204: alte Beschriftungen und reine Farbmarkierung des aktiven Bereichs" width="430" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Profil-Switcher</span><span class="badge vp">430×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Profil-Switcher (430×844) vor der Feinabstimmung: alte Beschriftungen, reine Farbmarkierung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-profile-switcher-430.webp" data-viewport="430×844" data-phase="AFTER" data-commit="8750052c" data-caption="Profil-Switcher 430×844 nach der Feinabstimmung mit den Beschriftungen „Profilnavigation“, „Aktueller Bereich“ und „Profilbereich wechseln“ sowie Nicht-nur-Farbe-Markierung." data-alt="AFTER Profil-Switcher 430×844 bei Commit 8750052c: Beschriftungen Profilnavigation, Aktueller Bereich und Profilbereich wechseln mit Nicht-nur-Farbe-Markierung">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-profile-switcher-430.webp" alt="AFTER Profil-Switcher 430×844 bei Commit 8750052c: Beschriftungen Profilnavigation, Aktueller Bereich und Profilbereich wechseln mit Nicht-nur-Farbe-Markierung" width="430" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Profil-Switcher</span><span class="badge vp">430×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Profil-Switcher (430×844) nach der Feinabstimmung: „Profilnavigation“, „Aktueller Bereich“, „Profilbereich wechseln“, nicht-nur-Farbe-Markierung.</span>
+    </button>
+  </div>
+
+  <h3 class="subhead">Breite 430 px — Mobile Drawer</h3>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-mobile-drawer-430.webp" data-viewport="430×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Mobiler Drawer 430×844 vor der Feinabstimmung." data-alt="BEFORE Mobiler Drawer 430×844 bei Commit 6c57b204: bisherige Reihenfolge und Navigation im Drawer">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-mobile-drawer-430.webp" alt="BEFORE Mobiler Drawer 430×844 bei Commit 6c57b204: bisherige Reihenfolge und Navigation im Drawer" width="430" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Mobile Drawer</span><span class="badge vp">430×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Mobiler Drawer (430×844) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-mobile-drawer-430.webp" data-viewport="430×844" data-phase="AFTER" data-commit="8750052c" data-caption="Mobiler Drawer 430×844 nach der Feinabstimmung mit Reihenfolge Banner → Nav → MOCEF/Hilfe." data-alt="AFTER Mobiler Drawer 430×844 bei Commit 8750052c: Reihenfolge Banner, Navigation, MOCEF/Hilfe">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-mobile-drawer-430.webp" alt="AFTER Mobiler Drawer 430×844 bei Commit 8750052c: Reihenfolge Banner, Navigation, MOCEF/Hilfe" width="430" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Mobile Drawer</span><span class="badge vp">430×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Mobiler Drawer (430×844) nach der Feinabstimmung: Reihenfolge Banner → Nav → MOCEF/Hilfe.</span>
+    </button>
+  </div>
+
+  <h3 class="subhead">Desktop-Referenz (unveränderte Sidebar)</h3>
+  <div class="grid wide">
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-profile-desktop-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="Desktop-Referenz 1440×1000: Desktop-Sidebar unverändert, Profilnavigation nur mobil angepasst." data-alt="AFTER Desktop-Referenz 1440×1000 bei Commit 8750052c: unveränderte Desktop-Sidebar als Referenz zur mobilen Profilnavigation">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-profile-desktop-1440.webp" alt="AFTER Desktop-Referenz 1440×1000 bei Commit 8750052c: unveränderte Desktop-Sidebar als Referenz zur mobilen Profilnavigation" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Desktop-Referenz</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Desktop-Referenz (1440×1000): Desktop-Sidebar unverändert.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h">4. MOCEF Desktop</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> Eigener Bereichskopf, Bereichsnavigation, nebeneinander auf Desktop / gestapelt mobil, einklappbare Privacy-Details mit sichtbaren Kernhinweisen, Auswahlzähler und Sammelauswahl; Korrekturrunde 2 (mobile Zeile kompakt 72 px, Scope-Hinweise über dem Falz).</p>
+  <div class="grid wide">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-mocef-workspace-1440.webp" data-viewport="1440×1000" data-phase="BEFORE" data-commit="6c57b204" data-caption="MOCEF Workspace Desktop vor der Feinabstimmung." data-alt="BEFORE MOCEF Workspace Desktop 1440×1000 bei Commit 6c57b204: bisherige Anordnung ohne eigenen Bereichskopf">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-mocef-workspace-1440.webp" alt="BEFORE MOCEF Workspace Desktop 1440×1000 bei Commit 6c57b204: bisherige Anordnung ohne eigenen Bereichskopf" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Workspace</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">MOCEF Workspace Desktop (1440×1000) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-mocef-workspace-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="MOCEF Workspace Desktop nach der Feinabstimmung: eigener Bereichskopf, Bereichsnavigation, einklappbare Privacy-Details, Auswahlzähler und Sammelauswahl." data-alt="AFTER MOCEF Workspace Desktop 1440×1000 bei Commit 8750052c: eigener Bereichskopf, Bereichsnavigation, einklappbare Privacy-Details und Auswahlzähler">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-mocef-workspace-1440.webp" alt="AFTER MOCEF Workspace Desktop 1440×1000 bei Commit 8750052c: eigener Bereichskopf, Bereichsnavigation, einklappbare Privacy-Details und Auswahlzähler" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Workspace</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">MOCEF Workspace Desktop (1440×1000) nach der Feinabstimmung: eigener Bereichskopf, Bereichsnavigation, einklappbare Privacy-Details, Auswahlzähler/Sammelauswahl.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-mocef-export-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="MOCEF Export Desktop nach der Feinabstimmung: Privacy-Details geöffnet mit sichtbaren Kernhinweisen." data-alt="AFTER MOCEF Export Desktop 1440×1000 bei Commit 8750052c: geöffnete Privacy-Details mit sichtbaren Kernhinweisen">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-mocef-export-1440.webp" alt="AFTER MOCEF Export Desktop 1440×1000 bei Commit 8750052c: geöffnete Privacy-Details mit sichtbaren Kernhinweisen" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Privacy-Details geöffnet</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">MOCEF Export Desktop (1440×1000) nach der Feinabstimmung: Privacy-Details geöffnet, Kernhinweise sichtbar.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h">5. MOCEF Mobil</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> Eigener Bereichskopf, Bereichsnavigation, gestapelte Anordnung auf Mobil, einklappbare Privacy-Details mit sichtbaren Kernhinweisen, Auswahlzähler/Sammelauswahl; Korrekturrunde 2: mobile Zeile kompakt 72 px, Scope-Hinweise über dem Falz.</p>
+  <div class="grid">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-mocef-workspace-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="MOCEF Workspace Mobil vor der Feinabstimmung." data-alt="BEFORE MOCEF Workspace Mobil 390×844 bei Commit 6c57b204: bisherige Anordnung ohne eigenen Bereichskopf">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-mocef-workspace-390.webp" alt="BEFORE MOCEF Workspace Mobil 390×844 bei Commit 6c57b204: bisherige Anordnung ohne eigenen Bereichskopf" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Workspace</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">MOCEF Workspace Mobil (390×844) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-mocef-workspace-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="MOCEF Workspace Mobil nach der Feinabstimmung: gestapeltes Layout, kompakte Zeile 72 px, Scope-Hinweise über dem Falz." data-alt="AFTER MOCEF Workspace Mobil 390×844 bei Commit 8750052c: gestapelte Bereichsnavigation, kompakte mobile Zeile und Scope-Hinweise über dem Falz">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-mocef-workspace-390.webp" alt="AFTER MOCEF Workspace Mobil 390×844 bei Commit 8750052c: gestapelte Bereichsnavigation, kompakte mobile Zeile und Scope-Hinweise über dem Falz" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Workspace</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">MOCEF Workspace Mobil (390×844) nach der Feinabstimmung: gestapelt, mobile Zeile kompakt 72 px, Scope-Hinweise über dem Falz.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s6" aria-labelledby="s6-h">
+  <h2 id="s6-h">6. Career Dashboard</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> KPI kompakt gruppiert, alle Kennzahlen erhalten, Infografik erhalten.</p>
+  <div class="grid wide">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-career-dashboard-1440.webp" data-viewport="1440×1000" data-phase="BEFORE" data-commit="6c57b204" data-caption="Career Dashboard 1440×1000 vor der Feinabstimmung: locker verteilte KPI." data-alt="BEFORE Career Dashboard 1440×1000 bei Commit 6c57b204: locker verteilte KPI-Kacheln und Infografik">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-career-dashboard-1440.webp" alt="BEFORE Career Dashboard 1440×1000 bei Commit 6c57b204: locker verteilte KPI-Kacheln und Infografik" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Dashboard</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Career Dashboard (1440×1000) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-career-dashboard-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="Career Dashboard 1440×1000 nach der Feinabstimmung: KPI kompakt gruppiert, alle Kennzahlen und Infografik erhalten." data-alt="AFTER Career Dashboard 1440×1000 bei Commit 8750052c: kompakt gruppierte KPI, alle Kennzahlen und Infografik erhalten">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-career-dashboard-1440.webp" alt="AFTER Career Dashboard 1440×1000 bei Commit 8750052c: kompakt gruppierte KPI, alle Kennzahlen und Infografik erhalten" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Dashboard</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Career Dashboard (1440×1000) nach der Feinabstimmung: KPI kompakt gruppiert, alle Kennzahlen erhalten, Infografik erhalten.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-career-dashboard-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Career Dashboard 390×844 vor der Feinabstimmung: locker verteilte KPI." data-alt="BEFORE Career Dashboard 390×844 bei Commit 6c57b204: locker verteilte KPI-Kacheln und Infografik">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-career-dashboard-390.webp" alt="BEFORE Career Dashboard 390×844 bei Commit 6c57b204: locker verteilte KPI-Kacheln und Infografik" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Dashboard</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Career Dashboard (390×844) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-career-dashboard-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Career Dashboard 390×844 nach der Feinabstimmung: KPI kompakt gruppiert, alle Kennzahlen und Infografik erhalten." data-alt="AFTER Career Dashboard 390×844 bei Commit 8750052c: kompakt gruppierte KPI, alle Kennzahlen und Infografik erhalten">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-career-dashboard-390.webp" alt="AFTER Career Dashboard 390×844 bei Commit 8750052c: kompakt gruppierte KPI, alle Kennzahlen und Infografik erhalten" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Dashboard</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Career Dashboard (390×844) nach der Feinabstimmung: KPI kompakt gruppiert, alle Kennzahlen erhalten, Infografik erhalten.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s7" aria-labelledby="s7-h">
+  <h2 id="s7-h">7. Markdown-Editor</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> Gestylter, größerer Editor, resize, Aktionen ≥ 44 px, Fokus sichtbar.</p>
+  <div class="grid wide">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-career-context-1440.webp" data-viewport="1440×1000" data-phase="BEFORE" data-commit="6c57b204" data-caption="Markdown-Editor 1440×1000 vor der Feinabstimmung: kleiner, ungestylter Editor." data-alt="BEFORE Markdown-Editor 1440×1000 bei Commit 6c57b204: kleiner ungestylter Editor mit knappen Aktionen">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-career-context-1440.webp" alt="BEFORE Markdown-Editor 1440×1000 bei Commit 6c57b204: kleiner ungestylter Editor mit knappen Aktionen" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Karrierekontext</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Markdown-Editor (1440×1000) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-career-context-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="Markdown-Editor 1440×1000 nach der Feinabstimmung: gestylt, größer, resize, Aktionen ≥ 44 px, Fokus sichtbar." data-alt="AFTER Markdown-Editor 1440×1000 bei Commit 8750052c: gestylter größerer Editor mit resize, mindestens 44 Pixel großen Aktionen und sichtbarem Fokus">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-career-context-1440.webp" alt="AFTER Markdown-Editor 1440×1000 bei Commit 8750052c: gestylter größerer Editor mit resize, mindestens 44 Pixel großen Aktionen und sichtbarem Fokus" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Karrierekontext</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Markdown-Editor (1440×1000) nach der Feinabstimmung: gestylter größerer Editor, resize, Aktionen ≥ 44 px, Fokus sichtbar.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-career-context-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Markdown-Editor 390×844 vor der Feinabstimmung: kleiner, ungestylter Editor." data-alt="BEFORE Markdown-Editor 390×844 bei Commit 6c57b204: kleiner ungestylter Editor mit knappen Aktionen">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-career-context-390.webp" alt="BEFORE Markdown-Editor 390×844 bei Commit 6c57b204: kleiner ungestylter Editor mit knappen Aktionen" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Karrierekontext</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Markdown-Editor (390×844) vor der Feinabstimmung.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-career-context-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Markdown-Editor 390×844 nach der Feinabstimmung: gestylt, größer, resize, Aktionen ≥ 44 px, Fokus sichtbar." data-alt="AFTER Markdown-Editor 390×844 bei Commit 8750052c: gestylter größerer Editor mit resize, mindestens 44 Pixel großen Aktionen und sichtbarem Fokus">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-career-context-390.webp" alt="AFTER Markdown-Editor 390×844 bei Commit 8750052c: gestylter größerer Editor mit resize, mindestens 44 Pixel großen Aktionen und sichtbarem Fokus" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Karrierekontext</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Markdown-Editor (390×844) nach der Feinabstimmung: gestylter größerer Editor, resize, Aktionen ≥ 44 px, Fokus sichtbar.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s8" aria-labelledby="s8-h">
+  <h2 id="s8-h">8. Allgemeine Hilfe</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> Intro nur noch einmal (UX-05), Dialog am Inhalt; mobil deutlich weniger Clipping.</p>
+  <div class="grid wide">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-help-general-1440.webp" data-viewport="1440×1000" data-phase="BEFORE" data-commit="6c57b204" data-caption="Allgemeine Hilfe 1440×1000 vor der Feinabstimmung: doppeltes Intro." data-alt="BEFORE Allgemeine Hilfe 1440×1000 bei Commit 6c57b204: Seite mit doppeltem Intro">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-help-general-1440.webp" alt="BEFORE Allgemeine Hilfe 1440×1000 bei Commit 6c57b204: Seite mit doppeltem Intro" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Hilfe allgemein</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Allgemeine Hilfe (1440×1000) vor der Feinabstimmung: doppeltes Intro.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-help-general-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="Allgemeine Hilfe 1440×1000 nach der Feinabstimmung: Intro nur noch einmal, Dialog am Inhalt." data-alt="AFTER Allgemeine Hilfe 1440×1000 bei Commit 8750052c: einmaliges Intro und Dialog am Inhalt">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-help-general-1440.webp" alt="AFTER Allgemeine Hilfe 1440×1000 bei Commit 8750052c: einmaliges Intro und Dialog am Inhalt" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Hilfe allgemein</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Allgemeine Hilfe (1440×1000) nach der Feinabstimmung: Intro nur noch einmal (UX-05), Dialog am Inhalt.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-help-general-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Allgemeine Hilfe mobil 390×844 vor der Feinabstimmung: doppeltes Intro, stärkeres Clipping." data-alt="BEFORE Allgemeine Hilfe 390×844 bei Commit 6c57b204: doppeltes Intro und sichtbares Clipping">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-help-general-390.webp" alt="BEFORE Allgemeine Hilfe 390×844 bei Commit 6c57b204: doppeltes Intro und sichtbares Clipping" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Hilfe allgemein</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Allgemeine Hilfe mobil (390×844) vor der Feinabstimmung: doppeltes Intro, stärkeres Clipping.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-help-general-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Allgemeine Hilfe mobil 390×844 nach der Feinabstimmung: Intro nur noch einmal, Dialog am Inhalt, deutlich weniger Clipping." data-alt="AFTER Allgemeine Hilfe 390×844 bei Commit 8750052c: einmaliges Intro, Dialog am Inhalt, deutlich weniger Clipping">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-help-general-390.webp" alt="AFTER Allgemeine Hilfe 390×844 bei Commit 8750052c: einmaliges Intro, Dialog am Inhalt, deutlich weniger Clipping" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Hilfe allgemein</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Allgemeine Hilfe mobil (390×844) nach der Feinabstimmung: Intro nur noch einmal (UX-05), Dialog am Inhalt, deutlich weniger Clipping.</span>
+    </button>
+  </div>
+</section>
+
+<section id="s9" aria-labelledby="s9-h">
+  <h2 id="s9-h">9. Workflow-Hilfe</h2>
+  <p class="improvement"><strong>Verbesserung:</strong> Intro nur noch einmal (UX-05), Dialog am Inhalt; mobil deutlich weniger Clipping.</p>
+  <div class="grid wide">
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-help-workflow-1440.webp" data-viewport="1440×1000" data-phase="BEFORE" data-commit="6c57b204" data-caption="Workflow-Hilfe 1440×1000 vor der Feinabstimmung: doppeltes Intro." data-alt="BEFORE Workflow-Hilfe 1440×1000 bei Commit 6c57b204: Seite mit doppeltem Intro">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-help-workflow-1440.webp" alt="BEFORE Workflow-Hilfe 1440×1000 bei Commit 6c57b204: Seite mit doppeltem Intro" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Workflow-Hilfe</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Workflow-Hilfe (1440×1000) vor der Feinabstimmung: doppeltes Intro.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-help-workflow-1440.webp" data-viewport="1440×1000" data-phase="AFTER" data-commit="8750052c" data-caption="Workflow-Hilfe 1440×1000 nach der Feinabstimmung: Intro nur noch einmal, Dialog am Inhalt." data-alt="AFTER Workflow-Hilfe 1440×1000 bei Commit 8750052c: einmaliges Intro und Dialog am Inhalt">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-help-workflow-1440.webp" alt="AFTER Workflow-Hilfe 1440×1000 bei Commit 8750052c: einmaliges Intro und Dialog am Inhalt" width="1440" height="1000"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Workflow-Hilfe</span><span class="badge vp">1440×1000</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Workflow-Hilfe (1440×1000) nach der Feinabstimmung: Intro nur noch einmal (UX-05), Dialog am Inhalt.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/b-b-help-workflow-390.webp" data-viewport="390×844" data-phase="BEFORE" data-commit="6c57b204" data-caption="Workflow-Hilfe mobil 390×844 vor der Feinabstimmung: doppeltes Intro, stärkeres Clipping." data-alt="BEFORE Workflow-Hilfe 390×844 bei Commit 6c57b204: doppeltes Intro und sichtbares Clipping">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/b-b-help-workflow-390.webp" alt="BEFORE Workflow-Hilfe 390×844 bei Commit 6c57b204: doppeltes Intro und sichtbares Clipping" width="390" height="844"></span>
+      <span class="meta"><span class="badge before">BEFORE</span><span class="badge state">Workflow-Hilfe</span><span class="badge vp">390×844</span><span class="badge commit">Commit 6c57b204</span></span>
+      <span class="caption">Workflow-Hilfe mobil (390×844) vor der Feinabstimmung: doppeltes Intro, stärkeres Clipping.</span>
+    </button>
+    <button type="button" class="card" data-src="images/ux-finetuning/a-a-help-workflow-390.webp" data-viewport="390×844" data-phase="AFTER" data-commit="8750052c" data-caption="Workflow-Hilfe mobil 390×844 nach der Feinabstimmung: Intro nur noch einmal, Dialog am Inhalt, deutlich weniger Clipping." data-alt="AFTER Workflow-Hilfe 390×844 bei Commit 8750052c: einmaliges Intro, Dialog am Inhalt, deutlich weniger Clipping">
+      <span class="thumb"><img loading="lazy" src="images/ux-finetuning/a-a-help-workflow-390.webp" alt="AFTER Workflow-Hilfe 390×844 bei Commit 8750052c: einmaliges Intro, Dialog am Inhalt, deutlich weniger Clipping" width="390" height="844"></span>
+      <span class="meta"><span class="badge after">AFTER</span><span class="badge state">Workflow-Hilfe</span><span class="badge vp">390×844</span><span class="badge commit">Commit 8750052c</span></span>
+      <span class="caption">Workflow-Hilfe mobil (390×844) nach der Feinabstimmung: Intro nur noch einmal (UX-05), Dialog am Inhalt, deutlich weniger Clipping.</span>
+    </button>
+  </div>
+</section>
+
+</main>
+<footer>
+  Owner Preview · JM-PRODUCT-UX-FINETUNING-01 · 40 bestehende WebP-Captures (18 BEFORE, 22 AFTER) · lokale Datei, keine externen Ressourcen · Klick auf ein Bild öffnet die Vollbildansicht (Esc oder Klick außerhalb schließt).
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-inner">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Vollbildansicht schließen">×</button>
+    <h2 class="lb-title" id="lb-title">Bildvorschau</h2>
+    <img class="lb-img" id="lb-img" alt="">
+    <div class="lb-bar" id="lb-bar"></div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  var lbBar = document.getElementById('lb-bar');
+  var lbCaption = document.getElementById('lb-caption');
+  var closeBtn = document.getElementById('lb-close');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var lastTrigger = null;
+
+  function badge(text, cls) {
+    var span = document.createElement('span');
+    span.className = 'badge ' + cls;
+    span.textContent = text;
+    return span;
+  }
+
+  function openLightbox(card) {
+    var src = card.getAttribute('data-src');
+    var phase = card.getAttribute('data-phase');
+    var viewport = card.getAttribute('data-viewport');
+    var commit = card.getAttribute('data-commit');
+    var caption = card.getAttribute('data-caption');
+    var alt = card.getAttribute('data-alt');
+
+    lastTrigger = card;
+    lbImg.src = src;
+    lbImg.alt = alt || caption || '';
+    lbTitle.textContent = 'Vollbildansicht — ' + (caption || '');
+    lbCaption.textContent = caption || '';
+
+    while (lbBar.firstChild) {
+      lbBar.removeChild(lbBar.firstChild);
+    }
+    lbBar.appendChild(badge(phase, phase === 'BEFORE' ? 'before' : 'after'));
+    lbBar.appendChild(badge(viewport, 'vp'));
+    lbBar.appendChild(badge('Commit ' + commit, 'commit'));
+
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (lightbox.hidden) {
+      return;
+    }
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+    lbImg.alt = '';
+    if (lastTrigger) {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      openLightbox(card);
+    });
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', function (event) {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (lightbox.hidden) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLightbox();
+      return;
+    }
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      closeBtn.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
