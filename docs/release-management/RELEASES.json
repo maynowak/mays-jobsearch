@@ -703,6 +703,28 @@
       "releaseCommit": "fd99b43bdb10ca489712929007669d22ffe320db",
       "tag": "v2.15.0",
       "githubRelease": "v2.15.0"
+    },
+    {
+      "releaseId": "rel-2026-12-16-2-15-1",
+      "title": "Product Experience, Mobile Usability & Visual Quality Finetuning 2.15.1",
+      "date": "2026-12-16",
+      "baseVersion": "2.15.0",
+      "version": "2.15.1",
+      "impact": "PATCH",
+      "sourceCommit": "a90d31427a3f60acb5e5b79ab20f145b13a2064a",
+      "prs": [
+        {
+          "pr": 165,
+          "impact": "PATCH",
+          "note": "Draft release PR for 2.15.1; owner release approval and merge gates pending."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-PR #165 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (LOKAL)"
+      }
     }
   ]
 }

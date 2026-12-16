@@ -12301,3 +12301,11 @@ Ergebnis:
 - **Offen:** Owner-Release-Freigabe, Push/PR, PR-Referenz im Ledger, Merge, Tag, GitHub Release, Deployment, Lifecycle-Closure.
 - Log: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md
 - Changelog: docs/CHANGELOG.md
+
+2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-PR #165 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (LOKAL)
+- Typ: Release-Vorbereitung / PR-Accounting; kein Merge, kein Tag, kein Deployment.
+- **Release-Branch `release/2.15.1`** gepusht (Remote-HEAD verifiziert; Push 1/2), **Draft-PR #165** (Basis main, Klassifikation PATCH) angelegt; **Follow-up-Push 2/2** nach Ledger-/PR-Referenz-Update.
+- **Ledger:** Kandidat `rel-2026-12-16-2-15-1` in `RELEASES.json` mit `prs: [{pr: 165, impact: PATCH}]`, `status: prepared`, `releaseApproval: pending`, `sourceCommit` gebunden.
+- Release-Report: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md
+- Changelog: docs/CHANGELOG.md (PR #165 referenziert)
+- Keine PR-Nummer erfunden; keine Freigabe vorweggenommen.

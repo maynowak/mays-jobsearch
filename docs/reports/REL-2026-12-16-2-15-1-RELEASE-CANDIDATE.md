@@ -1,9 +1,10 @@
 # REL-2026-12-16-2-15-1 — Product Experience, Mobile Usability & Visual Quality Finetuning (PATCH)
 
-- **Status:** `PREPARED — OWNER RELEASE APPROVAL PENDING — KEIN PUSH / PR / MERGE / TAG / RELEASE / DEPLOY`
+- **Status:** `PREPARED — DRAFT RELEASE PR #165 OPEN — OWNER RELEASE APPROVAL PENDING — KEIN MERGE / TAG / RELEASE / DEPLOY`
 - **Version:** `2.15.1` · **Base:** `2.15.0` · **Impact:** `PATCH`
 - **Release-ID:** `rel-2026-12-16-2-15-1` · **Datum:** `2026-12-16`
 - **Branch:** `release/2.15.1` (isoliert über Workspace-Manager, Worktree `worktrees/mays-jobsearch/2.15.1`)
+- **Release-PR:** [#165](https://github.com/maynowak/mays-jobsearch/pull/165) (Draft; Basis `main` `35a4a27a`; Klassifikation PATCH; Owner-Freigabe ausstehend)
 - **Basis / Source-Commit:** `a90d31427a3f60acb5e5b79ab20f145b13a2064a` (Integrations-/Reconciliation-HEAD; Basis `origin/main` `35a4a27a`)
 - **Abgenommener Produktcode (unverändert):** `8750052c` — seit `8750052c` ausschließlich `docs/**`-Änderungen; `src/`, `api/`, `tests/`, Config/Dependencies/scripts unverändert
 - **Owner Visual Acceptance:** `OWNER_VISUAL_ACCEPTANCE=APPROVED` · `CHATGPT_VISUAL_REVIEW=PASS` (Abnahmekatalog `JM-PRODUCT-UX-FINETUNING-01-VISUAL-ACCEPTANCE-2.15.1.pdf`, 17 Seiten A4 quer, SHA-256 `fcd714f1a3313a4e409a2ddad25c9db6a77bb19e539fa887ea8a289a3f439543` siehe Abnahme-Datensatz; keine weitere UX-Korrekturrunde)
@@ -57,10 +58,10 @@ This release improves the usability and visual quality of May’s Job Matcher wi
 - `package.json`: **2.15.1**; `package-lock.json`: `version` **2.15.1** und `packages[""].version` **2.15.1**.
 - `docs/CHANGELOG.md`: neuer 2.15.1-PATCH-Kandidat (2026-12-16) oberhalb von 2.15.0; Release Notes auf Deutsch; vollständige DE/EN-Release-Notes in diesem Report.
 - Release-Report: dieser Report (`docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md`); AI-Auditlog-Eintrag ohne rohe Commit-Token; Report-/Audit-Indizes regeneriert.
-- **Release-Ledger `docs/release-management/RELEASES.json`:** unverändert gültig; **kein Kandidateneintrag mit leerer `prs`-Liste** (der bestehende Ledger-Vertrag verlangt eine nicht-leere PR-Liste und eine reale PR-Referenz). Keine PR-Nummer erfunden, keine Freigabe vorgetäuscht. Der vorbereitete Record ist unten dokumentiert und wird nach Erstellung des Release-PR mit echter PR-Nummer/Impact eingetragen; danach `audit:index`, `release:index --write`, `release:verify` und Ledger-Tests erneut.
-- **Kein Push, kein PR, kein Main-Merge, kein Tag, kein GitHub Release, kein Deployment.**
+- **Release-Ledger `docs/release-management/RELEASES.json`:** Kandidat `rel-2026-12-16-2-15-1` mit **realer PR-Referenz #165** eingetragen: `status: prepared`, `releaseApproval: pending`, `prs: [{pr: 165, impact: PATCH}]`, `sourceCommit` gebunden (`a90d3142…`). Keine PR-Nummer erfunden, keine Freigabe vorgetäuscht; `status: released`/`releaseApproval: approved` erst nach Merge/Tag/GitHub Release/Production gemäß Lebenszyklus. Ledger-Integrität/Report-/Audit-Index regeneriert und verifiziert.
+- **Push/PR:** Release-Branch `release/2.15.1` kontrolliert gepusht (2 geplante Pushes: Vorbereitungs-Commit + PR-/Ledger-Referenz-Commit); **Draft-PR #165** erstellt. **Kein Main-Merge, kein Tag, kein GitHub Release, kein Deployment.**
 
-### Prepared Ledger Record (to add once the release PR exists)
+### Release Ledger Record (persisted in RELEASES.json)
 
 ```json
 {
@@ -71,17 +72,23 @@ This release improves the usability and visual quality of May’s Job Matcher wi
   "version": "2.15.1",
   "impact": "PATCH",
   "sourceCommit": "a90d31427a3f60acb5e5b79ab20f145b13a2064a",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 165,
+      "impact": "PATCH",
+      "note": "Draft release PR for 2.15.1; owner release approval and merge gates pending."
+    }
+  ],
   "status": "prepared",
   "releaseApproval": "pending",
   "trace": {
     "report": "docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md",
-    "auditlog": "2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-VORBEREITUNG 2.15.1 (PATCH, KANDIDAT)"
+    "auditlog": "2026-12-16 · rel-2026-12-16-2-15-1 — RELEASE-PR #165 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (LOKAL)"
   }
 }
 ```
 
-Nach PR-Erstellung: `prs: [{"pr": <N>, "impact": "PATCH"}]` mit der realen PR-Nummer ergänzen; `releaseApproval` erst nach Owner-Freigabe auf `approved` setzen. Keine Freigabe wird hier vorweggenommen.
+Der Record ist mit der realen PR **#165** in `docs/release-management/RELEASES.json` eingetragen (`status: prepared`, `releaseApproval: pending`). `releaseApproval` wird erst nach Owner-Freigabe auf `approved` gesetzt; `/released` erst nach Merge, Tag, GitHub Release und Production gemäß Lebenszyklus. Keine Freigabe wird vorweggenommen.
 
 ## 5. Acceptance-Referenz & Evidenz
 
@@ -127,11 +134,11 @@ Die vollständige Regression lief vor dem Eintragen dieser Ergebnisse in diesen 
 |---|---|
 | Owner Visual Acceptance | **APPROVED** / ChatGPT PASS |
 | Owner Release-Freigabe 2.15.1 | **ausstehend** — nicht vorweggenommen |
-| Push / PR-Erstellung | ausstehend — **nicht ausgeführt** |
-| Release-PR-Referenz im Ledger | ausstehend — nach PR-Erstellung echte PR-Nummer/Impact eintragen |
+| Push / PR-Erstellung | Release-Branch `release/2.15.1` gepusht; **Draft-PR #165** erstellt (https://github.com/maynowak/mays-jobsearch/pull/165) |
+| Release-PR-Referenz im Ledger | **PR #165 eingetragen** (`prs: [{pr: 165, impact: PATCH}]`, `status: prepared`, `releaseApproval: pending`) |
 | Merge / Tag / GitHub Release / Deployment | ausstehend — **nicht ausgeführt** |
 | Lifecycle-Closure | ausstehend |
 
 ## 9. Scope-Grenzen
 
-Kein Push, kein PR, kein Main-Merge, kein Tag, kein GitHub Release, kein Deployment; keine Produkt-/API-/Infrastruktur-/Dependency-Änderung; ausschließlich notwendige Release-Metadaten (Version 2.15.1, Lockfile-Felder, Changelog, Release-Report, Audit-/Report-Index). Release-Klassifikation: **PATCH**, Zielversion **2.15.1**.
+Kontrollierter Push des Release-Branches und Draft-PR #165 sind ausgeführt (innerhalb Preview-Budget und ohne Force); **kein Main-Merge, kein Tag, kein GitHub Release, kein Deployment**; keine Produkt-/API-/Infrastruktur-/Dependency-Änderung; ausschließlich notwendige Release-Metadaten (Version 2.15.1, Lockfile-Felder, Changelog, Release-Report, Ledger-Kandidat, Audit-/Report-Index). Release-Klassifikation: **PATCH**, Zielversion **2.15.1**.

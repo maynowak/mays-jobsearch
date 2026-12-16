@@ -15,11 +15,11 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 809 |
-| Einträge mit Report-Verweis | 761 |
+| Log-Einträge | 810 |
+| Einträge mit Report-Verweis | 762 |
 | Verknüpfte Reports | 769 |
 | Reports ohne Log-Eintrag | 0 |
-| Einträge ohne Statusangabe | 475 |
+| Einträge ohne Statusangabe | 476 |
 
 ## Verknüpfte Reports
 
@@ -916,4 +916,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-16 | JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02 | **ARCHIVED — HISTORICAL COMMITS PRESERVED — NO UNIQUE CONTENT LOST — GOVERNANCE CLOSED** | docs/reports/JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | OWNER_VISUAL_ACCEPTANCE=APPROVED · CHATGPT_VISUAL_REVIEW=PASS (17-seitiger Abnahmekatalog, PDF-Hash im Register/Reconciliation-Report); keine visuellen Release-Blocker, keine weitere UX-Korrekturrunde, LOW-Restbefunde erhalten. Remote-main (PR-Nachtrag Audit-Reporting) verifiziert und lokal signiert integriert; Audit-/Reporting-Governance vollstaendig erhalten; Indizes regeneriert; abgenommener Produktcode unveraendert (seit Abnahmecode ausschliesslich docs/-Dateien geaendert). | docs/reports/JM-PRODUCT-UX-FINETUNING-01-MAIN-RECONCILIATION.md |
 | 2026-12-16 | rel-2026-12-16-2-15-1 | **PREPARED — OWNER RELEASE APPROVAL PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY** | docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md |
+| 2026-12-16 | rel-2026-12-16-2-15-1 | NOT_STATED | docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md |
 

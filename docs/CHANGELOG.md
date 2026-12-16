@@ -1,6 +1,6 @@
 2026-12-16 — Version 2.15.1 (Product Experience, Mobile Usability & Visual Quality Finetuning, PATCH) — RELEASE CANDIDATE
 
-Release über PR (PR-Nummer und Owner-Freigabe ausstehend).
+Release über PR #165 (Draft; Owner-Freigabe ausstehend).
 
 - **Kompakte, einklappbare Merkliste:** Die Merkliste startet standardmäßig eingeklappt, zeigt die Anzahl gemerkter Stellen und lässt sich per Klick oder Tastatur öffnen. Gemerkte Stellen erscheinen kompakt auf neutralen Karten mit Türkis als Akzent; Status, Details und alle bisherigen Aktionen bleiben erhalten.
 - **Verbesserte mobile Profilnavigation:** Ein klar beschriftetes Panel „Profilnavigation“ zeigt den aktuellen Bereich und „Profilbereich wechseln“; der aktive Bereich ist nicht nur farblich markiert. Die Navigation steht direkt nach dem Profilbanner, die Desktop-Navigation bleibt unverändert.
