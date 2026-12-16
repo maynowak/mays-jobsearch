@@ -97,6 +97,33 @@ function syntheticApp(): SessionApplicationV1 {
   };
 }
 
+function syntheticExtraApp(index: 2 | 3): SessionApplicationV1 {
+  const localId = `acc-mocef-local-${index}`;
+  const jobId = `acc-mocef-job-${index}`;
+  const title = index === 2 ? "Second Synthetic Role" : "Third Synthetic Role";
+  const companyName = index === 2 ? "Second GmbH" : "Third GmbH";
+  const base = createSessionApplication({
+    localId,
+    now: "2026-12-08T09:00:00Z",
+    job: {
+      jobId,
+      title,
+      companyName,
+      location: ["Potsdam"],
+      source: ["manual"],
+      jobOrigin: "manual" as const,
+    },
+    coverLetter: `Synthetic cover letter draft ${index}`,
+  });
+  return {
+    ...base,
+    applicationDate: "2026-12-08T10:00:00Z",
+    applicationChannel: "portal",
+    notes: `Synthetic note ${index}`,
+    salary: { expectation: { amount: 60000 + index, currency: "EUR", period: "year" } },
+  };
+}
+
 function changesDocument(
   app: SessionApplicationV1
 ): MocefApplicationDocument {
@@ -164,14 +191,27 @@ function conflictChangesDocument(
 }
 
 function MocefHarness() {
-  const initialApp = useRef(syntheticApp());
+  const initialAppsRef = useRef<SessionApplicationV1[] | null>(null);
+  if (!initialAppsRef.current) {
+    const apps = [syntheticApp()];
+    if (params.get("apps") === "multi") {
+      apps.push(syntheticExtraApp(2), syntheticExtraApp(3));
+    }
+    initialAppsRef.current = apps;
+  }
+  const initialApps = initialAppsRef.current!;
+  const initialApp = initialApps[0];
   const repositoryRef = useRef<ApplicationRepository | null>(null);
   if (!repositoryRef.current) {
-    repositoryRef.current = createSessionApplicationRepository({ initial: [initialApp.current] });
+    repositoryRef.current = createSessionApplicationRepository({ initial: initialApps });
   }
   const repository = repositoryRef.current;
-  const [applications, setApplications] = useState<SessionApplicationV1[]>([initialApp.current]);
-  const [snapshot, setSnapshot] = useState({ count: 1, notes: initialApp.current.notes, titles: [MOCEF_JOB.title] });
+  const [applications, setApplications] = useState<SessionApplicationV1[]>(initialApps);
+  const [snapshot, setSnapshot] = useState({
+    count: initialApps.length,
+    notes: initialApp.notes,
+    titles: initialApps.map((item) => item.job.title),
+  });
 
   const reload = useCallback(async () => {
     const page = await repository.list({} as never).catch(() => null);
@@ -179,19 +219,19 @@ function MocefHarness() {
     setApplications(items);
     setSnapshot({
       count: items.length,
-      notes: items.find((item) => item.localId === initialApp.current.localId)?.notes ?? "",
+      notes: items.find((item) => item.localId === initialApp.localId)?.notes ?? "",
       titles: items.map((item) => item.job.title),
     });
-  }, [repository]);
+  }, [repository, initialApp]);
 
   useEffect(() => {
     const hook = {
-      changes: serializeApplicationDocument(changesDocument(initialApp.current) as never),
-      conflict: serializeApplicationDocument(conflictChangesDocument(initialApp.current) as never),
+      changes: serializeApplicationDocument(changesDocument(initialApp) as never),
+      conflict: serializeApplicationDocument(conflictChangesDocument(initialApp) as never),
       exportUrl: null as string | null,
     };
     (window as unknown as { __accMocef: typeof hook }).__accMocef = hook;
-  }, []);
+  }, [initialApp]);
 
   return (
     <main style={{ padding: 12 }}>
