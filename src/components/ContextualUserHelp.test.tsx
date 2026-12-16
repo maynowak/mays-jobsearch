@@ -303,6 +303,78 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — contextual workflow help above resul
   });
 });
 
+describe("CONTEXTUAL_USER_HELP_CONTRACT — UX-05 intro appears exactly once", () => {
+  const cases = [
+    {
+      lang: "de",
+      variant: "general",
+      title: "Ihr Weg zur Bewerbung",
+      intro:
+        "Passende Stellen finden, Ihre Unterlagen vorbereiten und den Überblick über Ihre Bewerbungen behalten.",
+      heading: "In sechs Schritten zur Bewerbung",
+      faqQuestion: "Wie übernehme ich eine Stelle in meine Bewerbungsverwaltung?",
+    },
+    {
+      lang: "de",
+      variant: "workflow",
+      title: "Von der Stelle zur Bewerbung",
+      intro:
+        "Merken Sie interessante Angebote, bereiten Sie Ihre Unterlagen vor oder erfassen Sie eine bereits abgeschickte Bewerbung – direkt aus Ihrer Stellensuche.",
+      heading: "Ihr Bewerbungsablauf auf einen Blick",
+      faqQuestion: "Muss ich eine Bewerbung speichern, um meinen Lebenslauf herunterzuladen?",
+    },
+    {
+      lang: "en",
+      variant: "general",
+      title: "Your path to applying",
+      intro: "Find suitable jobs, prepare your documents and keep track of your applications.",
+      heading: "Six steps to your application",
+      faqQuestion: "How do I add a job to my application management?",
+    },
+    {
+      lang: "en",
+      variant: "workflow",
+      title: "From job posting to application",
+      intro:
+        "Bookmark interesting offers, prepare your documents or record an application you have already sent – directly from your job search.",
+      heading: "Your application flow at a glance",
+      faqQuestion: "Do I have to save an application to download my CV?",
+    },
+  ] as const;
+
+  it("renders the intro once in the dialog header (DE+EN, both variants) and keeps sections", () => {
+    for (const entry of cases) {
+      localStorage.setItem("mj-lang", entry.lang);
+      render(
+        <LangProvider>
+          <UserHelpDialog variant={entry.variant} onClose={() => undefined} />
+        </LangProvider>
+      );
+      const dialog = screen.getByRole("dialog", { name: entry.title });
+      const introNodes = dialog.querySelectorAll(".help-dialog__intro");
+      expect(introNodes).toHaveLength(1);
+      expect(introNodes[0]).toHaveAttribute("id", `user-help-${entry.variant}-intro`);
+      expect(introNodes[0]).toHaveTextContent(entry.intro);
+      expect(dialog).toHaveAttribute("aria-describedby", `user-help-${entry.variant}-intro`);
+      expect(dialog.querySelector(".user-help-lede")).toBeNull();
+      const text = dialog.textContent ?? "";
+      expect(text.split(entry.intro).length - 1).toBe(1);
+
+      // Content stays complete after removing the body duplicate.
+      expect(within(dialog).getByRole("heading", { level: 3, name: entry.heading })).toBeInTheDocument();
+      expect(dialog.querySelectorAll(".user-help-faq details").length).toBeGreaterThanOrEqual(5);
+      expect(within(dialog).getByText(entry.faqQuestion)).toBeInTheDocument();
+      if (entry.variant === "general") {
+        expect(dialog.querySelectorAll(".user-help-step")).toHaveLength(6);
+      } else {
+        expect(dialog.querySelector(".user-help-flow")).toBeTruthy();
+        expect(dialog.querySelectorAll(".user-help-flow__lane")).toHaveLength(3);
+      }
+      cleanup();
+    }
+  });
+});
+
 describe("CONTEXTUAL_USER_HELP_CONTRACT — content matches the real integrated features", () => {
   it("describes the existing-form apply flow and omits fields the form does not have", () => {
     render(
@@ -413,5 +485,22 @@ describe("CONTEXTUAL_USER_HELP_CONTRACT — responsive and touch styles", () => 
     expect(userHelpMobile).toMatch(/\.user-help-dialog\s*\{\s*width:\s*calc\(100vw - 24px\)/);
     expect(css).toMatch(/@media \(max-width: 420px\)\s*\{/);
     expect(css).toMatch(/overflow-wrap:\s*anywhere/);
+  });
+
+  it("sizes help dialogs to content and applies safe-area insets", () => {
+    const dialogBlock = css.match(/\.help-dialog\s*\{([^}]*)\}/);
+    expect(dialogBlock?.[1]).toMatch(/height:\s*auto/);
+    expect(dialogBlock?.[1]).toMatch(/min-height:\s*0/);
+    expect(dialogBlock?.[1]).not.toMatch(/min-height:\s*[1-9]/);
+    expect(dialogBlock?.[1]).toMatch(/overflow:\s*auto/);
+    const backdropBlock = css.match(/\.help-dialog-backdrop\s*\{([^}]*)\}/);
+    expect(backdropBlock?.[1]).toMatch(/env\(safe-area-inset-top/);
+    expect(backdropBlock?.[1]).toMatch(/env\(safe-area-inset-bottom/);
+    const mocefBlock = css.match(/\.mocef-help-backdrop\s*\{([^}]*)\}/);
+    expect(mocefBlock?.[1]).toMatch(/env\(safe-area-inset-top/);
+    expect(mocefBlock?.[1]).toMatch(/env\(safe-area-inset-left/);
+    const menuBlock = css.match(/\.mobile-menu\s*\{([^}]*)\}/);
+    expect(menuBlock?.[1]).toMatch(/env\(safe-area-inset-top/);
+    expect(menuBlock?.[1]).toMatch(/env\(safe-area-inset-bottom/);
   });
 });
