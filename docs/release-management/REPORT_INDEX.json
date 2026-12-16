@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2102,
-    "topLevelReports": 763,
+    "reportFilesTotal": 2103,
+    "topLevelReports": 764,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396554211
+    "bytes": 396601604
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 682,
+      "entries": 683,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
-      "reportRefs": 753,
+      "reportRefs": 754,
       "prs": [
         1,
         2,
@@ -1255,7 +1255,7 @@
     ]
   },
   "linkCheck": {
-    "files": 904,
+    "files": 905,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -8914,6 +8914,28 @@
       "flags": [
         "no-status-marker",
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-ACCEPTANCE.md",
+      "bytes": 32783,
+      "contentHash": "a49307939f8cf6d0",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — Wave 7b Kombinierte Produktabnahme (Akzeptanz)",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-16",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-PRODUCT-UX-FINETUNING-01"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
@@ -21367,7 +21389,7 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json",
-      "bytes": 16604,
+      "bytes": 31214,
       "referenced": true
     },
     {

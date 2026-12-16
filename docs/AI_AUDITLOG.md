@@ -12238,3 +12238,11 @@ Ergebnis:
 - Harness: tests/e2e/jm-product-ux-finetuning-captures.mjs
 - Contrast: tests/e2e/jm-product-ux-finetuning-contrast.mjs
 - Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — WAVE 7B KOMBINIERTE PRODUKTABNAHME (LOKAL)
+- Typ: Browser-Akzeptanzabnahme am Integrations-HEAD; lokal, kein Push, keine Version, keine Dependency, kein Deploy, kein Produktcode geändert.
+- Status: ACCEPTANCE PASS — 126/126 Einzelresultate PASS, Coverage-Matrix 125 PASS / 30 NOT_RUN / 0 FAIL, Exit 0.
+- Merge: Acceptance-Extension-Branch konfliktfrei als signierter --no-ff-Merge integriert; Harness-Korrekturen nur für UX-14-Rückkehrlabel und Subpixel-Rundung.
+- GLOBAL_STATS: apiCalls=876, external=0, consoleErrors=0, pageErrors=0; Port fail-closed, Vite/Chromium serialisiert.
+- Evidenz: docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-ACCEPTANCE.md
