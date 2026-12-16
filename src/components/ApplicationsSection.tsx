@@ -79,6 +79,7 @@ type PendingNavigation = {
 };
 type ApplicationFilter = "all" | ApplicationStatus | "followUpOpen" | "followUpOverdue";
 type ApplicationSort = "newest" | "oldest" | "followUp";
+type WorkspaceArea = "applications" | "career" | "mocef";
 
 const QUICK_FILTERS: readonly { id: ApplicationFilter; labelKey: string }[] = [
   { id: "all", labelKey: "applications.cockpit.all" },
@@ -181,6 +182,14 @@ export default function ApplicationsSection({
     initialRouteRef.current?.applicationId ?? null
   );
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
+  // UX-06: compact area navigation for the applications workspace. MOCEF no
+  // longer sits above the cockpit/list, so opening it cannot push application
+  // management or the career dashboard down. No routing change is introduced.
+  const initialMocefOpen = Boolean(routeEnabled && initialRouteRef.current?.mocefTab);
+  const [activeArea, setActiveArea] = useState<WorkspaceArea>(initialMocefOpen ? "mocef" : "applications");
+  const [workspaceOpen, setWorkspaceOpen] = useState(initialMocefOpen);
+  const [mocefOpenRequest, setMocefOpenRequest] = useState(0);
+  const [mocefCloseRequest, setMocefCloseRequest] = useState(0);
   // FA03: the Career Intelligence dashboard is a pure function of the loaded
   // applications. The timestamp is fixed per mount so the view is stable.
   const [careerAsOf] = useState(() => new Date().toISOString());
@@ -1238,6 +1247,48 @@ export default function ApplicationsSection({
     if (onOpenLetter) onOpenLetter(job);
   };
 
+  const focusAreaTarget = (targetId: "applications-title" | "applications-career-title" | "mocef-workspace") => {
+    if (typeof window === "undefined") return;
+    window.setTimeout(() => {
+      const element = document.getElementById(targetId);
+      if (!element) return;
+      const reducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      element.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+      element.focus?.({ preventScroll: true });
+    }, 0);
+  };
+
+  const selectWorkspaceArea = (next: WorkspaceArea) => {
+    if (next === activeArea && (next !== "mocef" || workspaceOpen)) {
+      focusAreaTarget(next === "applications" ? "applications-title" : next === "career" ? "applications-career-title" : "mocef-workspace");
+      return;
+    }
+    setActiveArea(next);
+    if (next === "mocef") {
+      if (!workspaceOpen) setMocefOpenRequest((value) => value + 1);
+      focusAreaTarget("mocef-workspace");
+      return;
+    }
+    if (workspaceOpen) setMocefCloseRequest((value) => value + 1);
+    focusAreaTarget(next === "applications" ? "applications-title" : "applications-career-title");
+  };
+
+  const handleMocefOpenChange = (nextOpen: boolean) => {
+    setWorkspaceOpen(nextOpen);
+    setActiveArea((current) => {
+      if (nextOpen) return "mocef";
+      return current === "mocef" ? "applications" : current;
+    });
+  };
+
+  const handleMocefCloseResult = (closed: boolean) => {
+    // Switching to another area while the workspace has unsaved workflow input
+    // can be cancelled by the discard prompt; keep the MOCEF area selected then.
+    if (!closed) setActiveArea("mocef");
+  };
+
   const selectedCvReference = selected?.documents.cvReference ?? null;
   const selectedCvSource = selectedCvReference?.cvSource ?? "uploaded";
   const selectedBuilderCv =
@@ -1269,7 +1320,7 @@ export default function ApplicationsSection({
     <section className="applications-section" aria-labelledby="applications-title">
       <div className="applications-section__head">
         <div>
-          <h2 id="applications-title">{t("dashboard.nav.applications")}</h2>
+          <h2 id="applications-title" tabIndex={-1}>{t("dashboard.nav.applications")}</h2>
           <p className="applications-session-note" role="note">
             {storageMode === "remote" ? t("applications.remoteNotice") : t("applications.sessionOnly")}
             {migration && storageMode !== "remote" && applications.length ? (
@@ -1298,12 +1349,26 @@ export default function ApplicationsSection({
         </button>
       </div>
 
-      <MocefExchangeWorkspace
-        repository={repository}
-        applications={applications}
-        storageMode={storageMode}
-        onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
-      />
+      <nav className="applications-areas" aria-label={t("applications.areas.aria")}>
+        <div className="applications-areas__list" role="group">
+          {([
+            ["applications", "applications.areas.applications"],
+            ["career", "applications.areas.career"],
+            ["mocef", "applications.areas.mocef"],
+          ] as const).map(([id, labelKey]) => (
+            <button
+              key={id}
+              type="button"
+              data-area={id}
+              className={`applications-area-button${activeArea === id ? " applications-area-button--active" : ""}`}
+              aria-current={activeArea === id ? "page" : undefined}
+              onClick={() => selectWorkspaceArea(id)}
+            >
+              {t(labelKey)}
+            </button>
+          ))}
+        </div>
+      </nav>
 
       {newApplicationOpen && (
         <div id="applications-new-form">
@@ -1383,7 +1448,7 @@ export default function ApplicationsSection({
               <span className="jm-cockpit-section-position">
                 {t("applications.cockpit.position", { index: 1, total: 3 })}
               </span>
-              <h3 id="applications-career-title">{t("applications.cockpit.careerTitle")}</h3>
+              <h3 id="applications-career-title" tabIndex={-1}>{t("applications.cockpit.careerTitle")}</h3>
             </div>
             <CareerDashboard dashboard={careerDashboard} hiddenMetrics={["totalApplications", "drafts"]} />
             <CareerPlanningPanel planning={careerPlanning} />
@@ -2076,6 +2141,16 @@ export default function ApplicationsSection({
           ) : null}
         </div>
       )}
+      <MocefExchangeWorkspace
+        repository={repository}
+        applications={applications}
+        storageMode={storageMode}
+        onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
+        onOpenChange={handleMocefOpenChange}
+        openRequest={mocefOpenRequest}
+        closeRequest={mocefCloseRequest}
+        onCloseResult={handleMocefCloseResult}
+      />
       {migration ? (
         <ApplicationMigrationDialog
           open={migrationOpen}

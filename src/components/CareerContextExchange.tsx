@@ -141,39 +141,41 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     !confirmed;
 
   return (
-    <section aria-labelledby="career-context-exchange-title">
-      <h4 id="career-context-exchange-title">{t("career.context.title")}</h4>
-      <p>{t("career.context.intro")}</p>
+    <section className="career-context-exchange" aria-labelledby="career-context-exchange-title">
+      <h4 id="career-context-exchange-title" className="career-context-exchange__title">{t("career.context.title")}</h4>
+      <p className="career-context-exchange__intro">{t("career.context.intro")}</p>
       <p className="career-context-exchange__session-note">{t("career.context.sessionOnly")}</p>
-      <label htmlFor="career-context-markdown">{t("career.context.importLabel")}</label>
-      <textarea
-        id="career-context-markdown"
-        className="jm-cockpit-markdown-editor"
-        value={markdown}
-        onChange={(event) => {
-          setMarkdown(event.target.value);
-          setPreview(null);
-          setApplied(null);
-          setConfirmed(false);
-          setError(null);
-          setIssues([]);
-          setExported(false);
-        }}
-        rows={10}
-        placeholder={t("career.context.placeholder")}
-      />
+      <div className="career-context-exchange__editor">
+        <label className="career-context-exchange__label" htmlFor="career-context-markdown">{t("career.context.importLabel")}</label>
+        <textarea
+          id="career-context-markdown"
+          className="jm-cockpit-markdown-editor career-context-exchange__textarea"
+          value={markdown}
+          onChange={(event) => {
+            setMarkdown(event.target.value);
+            setPreview(null);
+            setApplied(null);
+            setConfirmed(false);
+            setError(null);
+            setIssues([]);
+            setExported(false);
+          }}
+          rows={12}
+          placeholder={t("career.context.placeholder")}
+        />
+      </div>
       <div className="career-context-exchange__actions">
-        <button type="button" onClick={exportContext}>
+        <button type="button" className="letter-btn" onClick={exportContext}>
           {t("career.context.export")}
         </button>
-        <button type="button" onClick={prepare} disabled={!markdown.trim()}>
+        <button type="button" className="btn-ghost" onClick={prepare} disabled={!markdown.trim()}>
           {t("career.context.previewAction")}
         </button>
-        <button type="button" onClick={reset}>
+        <button type="button" className="btn-ghost" onClick={reset}>
           {t("career.context.reset")}
         </button>
         {downloadUrl ? (
-          <a href={downloadUrl} download="career-context.md">
+          <a className="btn-ghost career-context-exchange__download" href={downloadUrl} download="career-context.md">
             {t("career.context.download")}
           </a>
         ) : null}
@@ -192,7 +194,7 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
         </div>
       ) : null}
       {preview ? (
-        <div aria-label={t("career.context.previewLabel")}>
+        <div className="career-context-exchange__preview" aria-label={t("career.context.previewLabel")}>
           <h5>{t("career.context.previewTitle")}</h5>
           <p>
             {t("career.context.additions", {
@@ -233,8 +235,8 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
             />
             {t("career.context.confirm")}
           </label>
-          <div>
-            <button type="button" onClick={apply} disabled={blocked || applied !== null}>
+          <div className="career-context-exchange__apply">
+            <button type="button" className="letter-btn" onClick={apply} disabled={blocked || applied !== null}>
               {t("career.context.apply")}
             </button>
           </div>
