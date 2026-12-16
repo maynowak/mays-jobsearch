@@ -12246,3 +12246,10 @@ Ergebnis:
 - GLOBAL_STATS: apiCalls=876, external=0, consoleErrors=0, pageErrors=0; Port fail-closed, Vite/Chromium serialisiert.
 - Evidenz: docs/reports/assets/JM-PRODUCT-ACCEPTANCE-2-15-0/coverage.json
 - Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-ACCEPTANCE.md
+
+2026-12-16 · JM-PRODUCT-UX-FINETUNING-01 — KONTRAST-KORREKTURRUNDE (LOKAL)
+- Typ: Gezielte CSS-Kontrastkorrektur für Control-Boundaries, State- und Fokusindikatoren auf Basis der gemessenen AFTER-Evidenz; lokal, kein Push, keine Version, keine Dependency, keine neue Designsprache, keine Backend-/Infra-Änderung.
+- Status: ABGESCHLOSSEN — 245 Messungen: 243 PASS, 2 FAIL (beide als dekorative, nicht-informative Container-Ränder klassifiziert), 0 MISSING; zuvor 207 PASS / 38 FAIL (36 korrigiert). Alle Text-, Fokus-, Control-Boundary- und State-Indikator-Messungen PASS.
+- Umfang: src/styles.css (nur Farb-/Border-/Outline-/Shadow-Deklarationen mit bestehenden Tokens), zwei Contract-Test-Erwartungen an neue Kontrast-Tokens angepasst, Klassifikations-Notiz in tests/e2e/jm-product-ux-finetuning-contrast.mjs; AFTER-Screenshots neu erfasst (22 PNGs, external=0, consoleErrors=0, pageErrors=0).
+- Verifikation: fokussierte Vitest-Suite 9 Dateien 146 Tests PASS; tsc 0; Build PASS; seo:build PASS; Akzeptanz-Harness erneut ACCEPTANCE PASS (126/126, Coverage-Matrix 125 PASS / 30 NOT_RUN / 0 FAIL).
+- Log: docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md

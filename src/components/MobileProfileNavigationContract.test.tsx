@@ -297,7 +297,7 @@ describe('MOBILE_PROFILE_NAVIGATION_CONTRACT', () => {
       expect(navigation.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
 
       expect(css).toMatch(
-        /\.dashboard-section-switcher\s*\{[^}]*border:\s*2px solid #0e7490;[^}]*background:\s*#f0fdfa;/
+        /\.dashboard-section-switcher\s*\{[^}]*border:\s*2px solid #ffffff;[^}]*background:\s*#f0fdfa;/
       );
       expect(css).toMatch(
         /\.dashboard-section-switcher__current-value\s*\{[^}]*font-weight:\s*800;/
@@ -306,7 +306,7 @@ describe('MOBILE_PROFILE_NAVIGATION_CONTRACT', () => {
         /\.aurora-sidebar-item\.aurora-sidebar-active\s*\{[^}]*font-weight:\s*700;[^}]*\}/
       );
       expect(css).toMatch(
-        /\.aurora-sidebar-item\.aurora-sidebar-active\s*\{[^}]*box-shadow:\s*inset 3px 0 0 var\(--accent\);/
+        /\.aurora-sidebar-item\.aurora-sidebar-active\s*\{[^}]*box-shadow:\s*inset 3px 0 0 color-mix\(in srgb, var\(--brand-dark\) 75%, var\(--text\)\);/
       );
       expect(css).toMatch(
         /\.ui-dashboard-navigation__active-marker\s*\{[^}]*background:\s*#0f766e;[^}]*color:\s*#ffffff;/

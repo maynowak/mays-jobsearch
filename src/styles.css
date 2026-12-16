@@ -7391,7 +7391,7 @@ body {
   font-size: var(--text-sm);
   color: var(--text-link);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--muted) 70%, var(--border));
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
@@ -12835,14 +12835,14 @@ body {
 }
 
 .aurora-sidebar-item.aurora-sidebar-active {
-  border-color: color-mix(in srgb, var(--accent) 44%, var(--border));
+  border-color: color-mix(in srgb, var(--brand-dark) 75%, var(--text));
   background: color-mix(in srgb, var(--accent) 16%, var(--surface));
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--brand-dark) 75%, var(--text));
   font-weight: 700;
 }
 
 .aurora-sidebar-item:focus-within {
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--brand-dark) 75%, var(--text));
 }
 
 .ui-dashboard-navigation__button {
@@ -15812,12 +15812,12 @@ body.may-help-open .navbar-mini-menu {
 }
 
 .layout-profile-command .aurora-sidebar-item.aurora-sidebar-active {
-  border-color: rgba(14, 165, 233, 0.72);
+  border-color: color-mix(in srgb, var(--brand-dark) 75%, var(--text));
   background:
     linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(224, 249, 255, 0.52)),
     rgba(255, 255, 255, 0.48);
   box-shadow:
-    inset 3px 0 0 #22d3ee,
+    inset 3px 0 0 color-mix(in srgb, var(--brand-dark) 75%, var(--text)),
     0 6px 18px rgba(14, 165, 233, 0.13);
 }
 
@@ -15827,7 +15827,7 @@ body.may-help-open .navbar-mini-menu {
 }
 
 .layout-profile-command .ui-dashboard-navigation__button:focus-visible {
-  outline: 3px solid #06b6d4;
+  outline: 3px solid color-mix(in srgb, var(--brand-dark) 75%, var(--text));
   outline-offset: 2px;
 }
 
@@ -15993,7 +15993,7 @@ body.may-help-open .navbar-mini-menu {
 
 .layout-profile-command .dashboard-v2 button:focus-visible,
 .layout-profile-command .dashboard-v2 a:focus-visible {
-  outline: 3px solid #0891b2;
+  outline: 3px solid color-mix(in srgb, var(--brand-dark) 75%, var(--text));
   outline-offset: 3px;
 }
 
@@ -19559,7 +19559,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .mocef-workspace__panel { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
 .mocef-tabs { justify-content: flex-start; border-bottom: 1px solid var(--border); }
 .mocef-tabs button { border: 0; background: transparent; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); cursor: pointer; }
-.mocef-tabs button[aria-selected="true"] { color: var(--text); border-bottom: 2px solid var(--accent); font-weight: 700; }
+.mocef-tabs button[aria-selected="true"] { color: var(--text); border-bottom: 2px solid var(--brand-dark); font-weight: 700; }
 .mocef-export, .mocef-import { display: grid; gap: 14px; margin-top: 14px; }
 .mocef-callout, .mocef-hint, .mocef-privacy__default { margin: 0; color: var(--muted); font-size: var(--text-sm); }
 .mocef-selection ul { display: grid; gap: 6px; max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 0; list-style: none; }
@@ -20666,7 +20666,7 @@ body:has(.mobile-overlay) .back-to-top.back-to-top--results {
   gap: 6px;
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--brand);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
@@ -20680,12 +20680,12 @@ body:has(.mobile-overlay) .back-to-top.back-to-top--results {
 
 .job-watchlist__toggle:hover,
 .job-watchlist__more:hover {
-  border-color: var(--brand);
+  border-color: var(--brand-dark);
 }
 
 .job-watchlist__toggle:focus-visible,
 .job-watchlist__more:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
@@ -20795,7 +20795,7 @@ body:has(.mobile-overlay) .back-to-top.back-to-top--results {
   justify-content: center;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid var(--border-primary);
+  border: 1px solid var(--brand);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
@@ -20814,13 +20814,13 @@ body:has(.mobile-overlay) .back-to-top.back-to-top--results {
 
 .watchlist-toggle:focus-visible,
 .watchlist-remove:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
 .watchlist-toggle.is-active {
   background: color-mix(in srgb, var(--accent) 18%, var(--surface));
-  border-color: var(--accent);
+  border-color: var(--brand-dark);
 }
 
 .job-watchlist .job-actions > button,
@@ -21384,7 +21384,7 @@ button.application-status-badge:focus-visible,
 }
 
 .help-dialog__close:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
@@ -21626,7 +21626,7 @@ button.application-status-badge:focus-visible,
 }
 
 .user-help-faq summary:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
@@ -21885,7 +21885,7 @@ button.application-status-badge:focus-visible,
 }
 
 .nav-help:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
@@ -21909,7 +21909,7 @@ button.application-status-badge:focus-visible,
 }
 
 .mobile-link--help:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
@@ -21947,7 +21947,7 @@ button.application-status-badge:focus-visible,
 }
 
 .results-help-entry__button:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
@@ -22042,7 +22042,7 @@ button.application-status-badge:focus-visible,
   gap: 10px;
   margin: 0;
   padding: 16px;
-  border: 2px solid #0e7490;
+  border: 2px solid #ffffff;
   border-radius: 16px;
   background: #f0fdfa;
   color: #164e63;
@@ -22117,7 +22117,7 @@ button.application-status-badge:focus-visible,
 }
 
 .layout-profile-command .dashboard-v2__mobile-nav .dashboard-section-switcher {
-  border-color: #0e7490;
+  border-color: #ffffff;
   background: #f0fdfa;
   box-shadow: 0 12px 26px rgba(8, 47, 73, 0.18);
 }
@@ -22232,7 +22232,7 @@ button.application-status-badge:focus-visible,
   justify-content: center;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--brand);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
@@ -22243,11 +22243,11 @@ button.application-status-badge:focus-visible,
 }
 
 .applications-area-button:hover {
-  border-color: var(--accent);
+  border-color: var(--brand-dark);
 }
 
 .applications-area-button:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 
@@ -22301,7 +22301,7 @@ button.application-status-badge:focus-visible,
 }
 
 .mocef-workspace__return {
-  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  border-color: var(--brand-dark);
 }
 
 .mocef-workspace__panel {
@@ -22363,7 +22363,7 @@ button.application-status-badge:focus-visible,
 
 .mocef-selection__count {
   padding: 2px 8px;
-  border: 1px solid color-mix(in srgb, var(--brand) 34%, var(--border));
+  border: 1px solid var(--brand-dark);
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
   color: var(--text);
@@ -22450,7 +22450,7 @@ button.application-status-badge:focus-visible,
 }
 
 .mocef-privacy-details > summary:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -22513,6 +22513,10 @@ button.application-status-badge:focus-visible,
   min-height: 44px;
   white-space: normal;
   text-align: center;
+}
+
+.mocef-export__action-group--primary .letter-btn {
+  border-color: var(--brand-dark);
 }
 
 .mocef-export__all {
@@ -22581,7 +22585,7 @@ button.application-status-badge:focus-visible,
 .career-context-exchange__session-note {
   margin: 0;
   padding: 8px 10px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--brand);
   border-radius: var(--radius-xs);
   background: color-mix(in srgb, var(--accent) 6%, var(--surface));
   color: var(--muted);
@@ -22604,7 +22608,7 @@ button.application-status-badge:focus-visible,
   max-width: 100%;
   min-height: 320px;
   padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--brand) 26%, var(--border));
+  border: 1px solid var(--brand);
   border-radius: var(--radius-md);
   background: var(--surface-form);
   color: var(--text);
@@ -22616,9 +22620,9 @@ button.application-status-badge:focus-visible,
 }
 
 .career-context-exchange #career-context-markdown:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
-  border-color: var(--brand);
+  border-color: var(--brand-dark);
 }
 
 .career-context-exchange__actions {
@@ -22647,7 +22651,7 @@ button.application-status-badge:focus-visible,
 
 .career-context-exchange__actions button:focus-visible,
 .career-context-exchange__actions a:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 

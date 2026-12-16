@@ -282,10 +282,11 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-11 career context editor"
     expect(minHeight).toBeGreaterThanOrEqual(300);
     expect(editor?.[1]).toMatch(/width:\s*100%/);
     expect(editor?.[1]).toMatch(/resize:\s*vertical/);
-    expect(css).toMatch(/\.career-context-exchange #career-context-markdown:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--accent\)/);
+    expect(editor?.[1]).toMatch(/border:\s*1px solid var\(--brand\)/);
+    expect(css).toMatch(/\.career-context-exchange #career-context-markdown:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--brand-dark\)/);
     const actions = css.match(/\.career-context-exchange__actions button,\s*\.career-context-exchange__actions a\s*\{([^}]*)\}/);
     expect(actions?.[1]).toMatch(/min-height:\s*44px/);
-    expect(css).toMatch(/\.career-context-exchange__actions button:focus-visible,\s*\.career-context-exchange__actions a:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--accent\)/);
+    expect(css).toMatch(/\.career-context-exchange__actions button:focus-visible,\s*\.career-context-exchange__actions a:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--brand-dark\)/);
     expect(css).toMatch(/@media \(max-width: 640px\)\s*\{[^@]*\.career-context-exchange #career-context-markdown\s*\{[^}]*min-height:\s*(2[6-9]\d|[3-9]\d\d)px/);
   });
 });

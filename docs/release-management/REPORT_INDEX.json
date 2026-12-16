@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396601604
+    "bytes": 396591183
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 683,
+      "entries": 684,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-16",
       "reportRefs": 754,
@@ -8940,9 +8940,9 @@
     },
     {
       "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md",
-      "bytes": 63965,
-      "contentHash": "cc9769199309f90d",
-      "title": "JM-PRODUCT-UX-FINETUNING-01 — Numeric Contrast Evidence (AFTER)",
+      "bytes": 58760,
+      "contentHash": "38b9e8cfca8f5a62",
+      "title": "JM-PRODUCT-UX-FINETUNING-01 — Numeric Contrast Evidence (AFTER, Contrast Correction Round)",
       "category": "ux",
       "classification": "auto",
       "status": null,
@@ -21394,22 +21394,22 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-context-1440.png",
-      "bytes": 812849,
+      "bytes": 811285,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-context-390.png",
-      "bytes": 109533,
+      "bytes": 109620,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-dashboard-1440.png",
-      "bytes": 785947,
+      "bytes": 785003,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-career-dashboard-390.png",
-      "bytes": 102004,
+      "bytes": 102177,
       "referenced": false
     },
     {
@@ -21434,72 +21434,72 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mobile-drawer-320.png",
-      "bytes": 53966,
+      "bytes": 54000,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mobile-drawer-390.png",
-      "bytes": 63929,
+      "bytes": 63965,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mobile-drawer-430.png",
-      "bytes": 81117,
+      "bytes": 81242,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-export-1440.png",
-      "bytes": 824708,
+      "bytes": 823579,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-workspace-1440.png",
-      "bytes": 810280,
+      "bytes": 808844,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-mocef-workspace-390.png",
-      "bytes": 106979,
+      "bytes": 107074,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-desktop-1440.png",
-      "bytes": 1570878,
+      "bytes": 1569807,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-switcher-320.png",
-      "bytes": 230634,
+      "bytes": 230484,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-switcher-390.png",
-      "bytes": 279370,
+      "bytes": 279192,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-profile-switcher-430.png",
-      "bytes": 304373,
+      "bytes": 304240,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-collapsed-1440.png",
-      "bytes": 936585,
+      "bytes": 936614,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-collapsed-390.png",
-      "bytes": 92570,
+      "bytes": 92578,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-expanded-1440.png",
-      "bytes": 780561,
+      "bytes": 780854,
       "referenced": false
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/after/a-watchlist-expanded-390.png",
-      "bytes": 100921,
+      "bytes": 101248,
       "referenced": false
     },
     {
@@ -21594,7 +21594,7 @@
     },
     {
       "path": "docs/reports/assets/JM-PRODUCT-UX-FINETUNING-01/contrast-results.json",
-      "bytes": 149985,
+      "bytes": 150167,
       "referenced": true
     },
     {

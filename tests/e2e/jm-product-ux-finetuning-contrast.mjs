@@ -830,7 +830,7 @@ async function contrastMocefCareer(browser, width, height) {
       { label: 'Career KPI value', selector: '.career-dashboard__value', kind: 'text' },
       { label: 'Career KPI card scope', selector: '.career-dashboard__card .career-dashboard__scope', kind: 'text' },
       { label: 'Career source badge', selector: '.career-dashboard__source', kind: 'text' },
-      { label: 'Career KPI card border', selector: '.career-dashboard__card', kind: 'ui', property: 'border-top' },
+      { label: 'Career KPI card border', selector: '.career-dashboard__card', kind: 'ui', property: 'border-top', note: 'decorative container border; non-interactive KPI card identified by heading/label text' },
     ];
     await measure(page, { ...metaBase, state: 'career-dashboard' }, career);
 

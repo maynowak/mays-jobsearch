@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 802 |
-| Einträge mit Report-Verweis | 754 |
+| Log-Einträge | 803 |
+| Einträge mit Report-Verweis | 755 |
 | Verknüpfte Reports | 764 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 475 |
@@ -909,4 +909,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | MERGES ABGESCHLOSSEN — GATES laut Bericht. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-DISCOVERY.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | AFTER-CAPTURES UND KONTRAST-MESSUNG ABGESCHLOSSEN — 38 UI-BOUNDARY/FOCUS-BEFUNDE laut Bericht. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md |
 | 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | ACCEPTANCE PASS — 126/126 Einzelresultate PASS, Coverage-Matrix 125 PASS / 30 NOT_RUN / 0 FAIL, Exit 0. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-ACCEPTANCE.md |
+| 2026-12-16 | JM-PRODUCT-UX-FINETUNING-01 | ABGESCHLOSSEN — 245 Messungen: 243 PASS, 2 FAIL (beide als dekorative, nicht-informative Container-Ränder klassifiziert), 0 MISSING; zuvor 207 PASS / 38 FAIL (36 korrigiert). Alle Text-, Fokus-, Control-Boundary- und State-Indikator-Messungen PASS. | docs/reports/JM-PRODUCT-UX-FINETUNING-01-CONTRAST.md |
 
