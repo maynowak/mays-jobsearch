@@ -237,6 +237,7 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
   // die dort freigegebenen Links sichtbar (Landingpage z.B. ohne Alerts).
   const links = navLinksFor(route);
   const activeHref = route === "matcher" ? "/search" : route === "profil" ? "/profil" : null;
+  const profileActive = activeHref === "/profil";
 
   const scrollToTopSmooth = () => {
     const start = window.scrollY;
@@ -467,18 +468,24 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
                     onClick={(e) => e.stopPropagation()}
                     onKeyDown={handleMenuKeyDown}
                   >
-                    {links.map((link, i) => (
-                      <a
-                        key={link.id}
-                        href={link.href}
-                        className={`mobile-link${activeHref === link.href ? " nav-link-active" : ""}`}
-                        aria-current={activeHref === link.href ? "page" : undefined}
-                        style={{ animationDelay: `${i * 50}ms` }}
-                        onClick={(e) => handleClick(e, link.href, link.inPage)}
-                      >
-                        {t(link.labelKey)}
-                      </a>
-                    ))}
+                    {links.map((link, i) => {
+                      const isActive = activeHref === link.href;
+                      return (
+                        <a
+                          key={link.id}
+                          href={link.href}
+                          className={`mobile-link${isActive ? " nav-link-active" : ""}`}
+                          aria-current={isActive ? "page" : undefined}
+                          style={{ animationDelay: `${i * 50}ms` }}
+                          onClick={(e) => handleClick(e, link.href, link.inPage)}
+                        >
+                          {isActive ? (
+                            <span className="mobile-link__active-marker" aria-hidden="true">✓</span>
+                          ) : null}
+                          {t(link.labelKey)}
+                        </a>
+                      );
+                    })}
                     <button
                       type="button"
                       className="mobile-link mobile-link--help"
@@ -491,7 +498,10 @@ export default function Navbar({ route, glass = false, hideOnScroll = true, onNa
                       <LangToggle />
                     </div>
                     {auth?.isAuthenticated && (
-                      <a href="/profil" className={`mobile-link${activeHref === "/profil" ? " nav-link-active" : ""}`} aria-current={activeHref === "/profil" ? "page" : undefined} onClick={(event) => handleClick(event, "/profil")}>
+                      <a href="/profil" className={`mobile-link${profileActive ? " nav-link-active" : ""}`} aria-current={profileActive ? "page" : undefined} onClick={(event) => handleClick(event, "/profil")}>
+                        {profileActive ? (
+                          <span className="mobile-link__active-marker" aria-hidden="true">✓</span>
+                        ) : null}
                         {t("profile.title")}
                       </a>
                     )}

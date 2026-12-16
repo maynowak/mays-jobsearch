@@ -203,7 +203,7 @@ describe('MAYS-UI-S2: Aurora dashboard preview', () => {
       </LangProvider>
     );
 
-    const switcher = screen.getByLabelText('Dashboard-Bereich wählen') as HTMLSelectElement;
+    const switcher = screen.getByLabelText('Profilbereich wechseln') as HTMLSelectElement;
     expect(switcher.value).toBe('overview');
     fireEvent.change(switcher, { target: { value: 'cv' } });
     expect(switcher.value).toBe('cv');
