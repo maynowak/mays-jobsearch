@@ -217,10 +217,14 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 0;
+  /* WG-D UX-13: compact 44x44 floating target on every viewport so it covers
+     the minimal content area; the accessible name remains via aria-label. */
+  width: 44px;
+  height: 44px;
   min-width: 44px;
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 10px;
   border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 92%, var(--accent));
@@ -246,6 +250,10 @@ body {
 .back-to-top > span[aria-hidden="true"] {
   font-size: 1.15em;
   line-height: 1;
+}
+
+.back-to-top span:not([aria-hidden="true"]) {
+  display: none;
 }
 
 @media (max-width: 430px) {
@@ -1792,7 +1800,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 5rem 2rem 2rem;
+  /* WG-D UX-13: keep the drawer content clear of notches / home indicators. */
+  padding:
+    calc(5rem + env(safe-area-inset-top, 0px))
+    calc(2rem + env(safe-area-inset-right, 0px))
+    calc(2rem + env(safe-area-inset-bottom, 0px))
+    calc(2rem + env(safe-area-inset-left, 0px));
   background: var(--surface);
   box-shadow: -20px 0 50px rgba(15, 23, 42, 0.2);
   animation: menu-in 0.25s ease;
@@ -7391,7 +7404,9 @@ body {
   text-align: center;
   color: var(--muted);
   font-size: 0.88rem;
-  padding: 24px 20px 40px;
+  /* WG-D UX-13: reserve bottom clearance so the floating back-to-top control
+     never rests on top of the last footer links at the end of the page. */
+  padding: 24px 20px calc(100px + env(safe-area-inset-bottom, 0px));
   /* SEARCH-WORLD-09: Der Footer liegt VOR dem Podium und wird von diesem
      nicht verdraengt: eigener Stacking-Kontext mit z-index 1 ueber dem
      Podium (z-index 0). Inhalt, Links, Typografie und Navigation bleiben
@@ -17591,7 +17606,15 @@ body.may-help-open .navbar-mini-menu {
    Root-Scrollers; die dynamische Höhe liefert die Navbar (ResizeObserver).
    ===================================================================== */
 html {
-  scroll-padding-top: calc(var(--navbar-height, 74px) + 8px);
+  scroll-padding-top: calc(var(--navbar-height, 74px) + max(8px, env(safe-area-inset-top, 0px)));
+  scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+/* WG-D UX-13: headings and focusable controls never land under the sticky
+   navbar / tucked mobile mini-menu when scrolled via anchor, focus or
+   scrollIntoView. Zero-specificity so existing targeted offsets still win. */
+:where(main) :where(h1, h2, h3, h4, h5, h6, [role="heading"], a[href], button, select, input, textarea, summary, [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])) {
+  scroll-margin-top: calc(var(--navbar-height, 74px) + max(12px, env(safe-area-inset-top, 0px)));
 }
 
 /* JM-MOBILE-RESPONSIVE-01/JM-30: der Demo-Hinweis pinnt unter dem Header —
@@ -19562,8 +19585,8 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .mocef-preview__diff summary { cursor: pointer; color: var(--accent); }
 .mocef-preview__diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mocef-preview__diff pre { max-height: 240px; overflow: auto; font-size: var(--text-xs); background: var(--surface-form); padding: 8px; border-radius: var(--radius-sm); }
-.mocef-help-backdrop { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(2, 12, 24, 0.72); }
-.mocef-help-dialog { width: min(1100px, 96vw); max-height: 92vh; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.mocef-help-backdrop { position: fixed; inset: 0; z-index: 90; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(2, 12, 24, 0.72); }
+.mocef-help-dialog { width: min(1100px, 96vw); height: auto; min-height: 0; max-height: min(92vh, 100%); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
 .mocef-help-dialog__head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
 .mocef-help-dialog__head h3 { margin: 0 0 4px; }
 .mocef-help-dialog__head p { margin: 0; color: var(--muted); }
@@ -21216,15 +21239,23 @@ button.application-status-badge:focus-visible,
   inset: 0;
   z-index: 92;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  padding: 12px;
+  /* WG-D UX-13: respect notch / home-indicator insets like the other overlays. */
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
   background: rgba(2, 12, 24, 0.72);
 }
 
 .help-dialog {
   width: min(1100px, calc(100vw - 24px));
   max-width: 100%;
+  /* WG-D UX-04: size the dialog to its content (height auto), cap only at the
+     viewport and keep the existing inner scroll for long help documents. */
+  height: auto;
+  min-height: 0;
   max-height: 92vh;
+  max-height: min(92vh, 100%);
   overflow: auto;
   overscroll-behavior: contain;
   padding: 18px;
@@ -21285,6 +21316,8 @@ button.application-status-badge:focus-visible,
 
 .user-help-dialog {
   width: min(1040px, calc(100vw - 24px));
+  height: auto;
+  min-height: 0;
 }
 
 .user-help-dialog__body {
@@ -21591,6 +21624,9 @@ button.application-status-badge:focus-visible,
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* WG-D UX-04: lanes keep their content height instead of stretching,
+     avoiding large empty blocks inside the shorter flow columns. */
+  align-items: start;
   gap: 12px;
   padding-top: 22px;
 }
