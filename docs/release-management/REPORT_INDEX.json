@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396682122
+    "bytes": 396682302
   },
   "reconciliation": {
     "auditlog": {
@@ -8984,8 +8984,8 @@
     },
     {
       "path": "docs/reports/JM-PRODUCT-UX-FINETUNING-01-FINAL-REPORT.md",
-      "bytes": 24182,
-      "contentHash": "070ed19321d5301b",
+      "bytes": 24362,
+      "contentHash": "3123d12b5e7d2abb",
       "title": "JM-PRODUCT-UX-FINETUNING-01 — Finaler Abschlussbericht (Wave 8)",
       "category": "ux",
       "classification": "auto",
