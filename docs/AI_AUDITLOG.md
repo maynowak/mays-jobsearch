@@ -12223,3 +12223,12 @@ Ergebnis:
 - **Merge:** PR #162 regulär gemergt, Merge-Signatur verified/valid; Tag `v2.15.0` signiert/verifiziert auf dem Merge-Commit; GitHub Release veröffentlicht; Ledger `released`/`approved`.
 - **Production:** beide Hosts liefern Version 2.15.0 vom Release-Commit; robots.txt/sitemap.xml 200.
 - Log: docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md
+
+2026-12-16 · JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02 — CONTROLLED ARCHIVAL & GOVERNANCE CLOSURE
+- Status: **ARCHIVED — HISTORICAL COMMITS PRESERVED — NO UNIQUE CONTENT LOST — GOVERNANCE CLOSED**
+- Typ: Kontrollierte Archivierung und Governance-Closure; Impact NONE; kein Produktcode, keine Versionsänderung, kein Merge der Reporting-Branches, kein History-Rewrite, kein Force-Push, keine Ruleset-Änderung, kein Deployment, keine IndexNow-Submission.
+- **Discovery:** 20 Reporting-01-Commits geprüft; 31/39 Dateien byte-identisch in Main; 20 historische Reports unverändert erhalten; 8 abweichende Dateien als SUPERSEDED oder OBSOLETE erklärt; UNIQUE_RELEVANT=0, CONFLICTING=0; PR #135 CLOSED, PR #137 MERGED.
+- **Archivierung:** Signierte annotierte Tags `archive/release/audit-reporting-01` und `archive/release/audit-reporting-02` auf den exakten historischen Branch-Heads erstellt, Signaturen sowie Remote-Tag-/Commit-/Tree-Bindungen verifiziert und Wiederherstellbarkeit nachgewiesen; danach ausschließlich die beiden Original-Branch-Referenzen remote und lokal entfernt. Keine anderen Branches verändert.
+- **Sicherheit:** Keine Worktrees auf den Zielbranches, alle Worktrees tracked-clean, keine Stashes, keine Automations-Referenzen; kein Tag-Workflow-/Release-/Deployment-Trigger; Historical Reports unverändert; Trust-Anchor unverändert.
+- **Gates:** Report-Index/Referenzintegrität PASS, Audit-Index PASS, `release:verify` 6/6 PASS.
+- Log: docs/reports/JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02.md

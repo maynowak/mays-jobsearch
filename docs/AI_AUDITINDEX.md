@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 799 |
-| Einträge mit Report-Verweis | 751 |
-| Verknüpfte Reports | 760 |
+| Log-Einträge | 800 |
+| Einträge mit Report-Verweis | 752 |
+| Verknüpfte Reports | 761 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 475 |
 
@@ -905,4 +905,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-15 | rel-2026-12-15-2-15-0 | **PREPARED — OWNER PUSH/PR AUTHORIZATION PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY** | docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md |
 | 2026-12-15 | rel-2026-12-15-2-15-0 | NOT_STATED | docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md |
 | 2026-12-15 | rel-2026-12-15-2-15-0 | NOT_STATED | docs/reports/REL-2026-12-15-2-15-0-RELEASE-CANDIDATE.md |
+| 2026-12-16 | JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02 | **ARCHIVED — HISTORICAL COMMITS PRESERVED — NO UNIQUE CONTENT LOST — GOVERNANCE CLOSED** | docs/reports/JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02.md |
 

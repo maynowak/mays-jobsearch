@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2058,
-    "topLevelReports": 760,
+    "reportFilesTotal": 2059,
+    "topLevelReports": 761,
     "nestedReports": 4,
     "assets": 1294,
     "orphanedAssets": 870,
-    "bytes": 381421350
+    "bytes": 381429666
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 680,
+      "entries": 681,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-15",
-      "reportRefs": 750,
+      "lastEntry": "2026-12-16",
+      "reportRefs": 751,
       "prs": [
         1,
         2,
@@ -90,6 +90,8 @@
         131,
         132,
         133,
+        135,
+        137,
         142,
         150,
         153,
@@ -1255,7 +1257,7 @@
     ]
   },
   "linkCheck": {
-    "files": 901,
+    "files": 902,
     "links": 495,
     "localLinks": 358,
     "broken": [
@@ -5899,6 +5901,31 @@
       "flags": [
         "no-status-marker",
         "category-preserved-from-index"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02.md",
+      "bytes": 8316,
+      "contentHash": "fbb13189919caca2",
+      "title": "JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02 — Controlled Archival & Governance Closure",
+      "category": "docs",
+      "classification": "auto",
+      "status": "** `ARCHIVED — HISTORICAL COMMITS PRESERVED — NO UNIQUE CONTENT LOST — GOVERNANCE CLOSED`",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        137,
+        135
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-16 · JM-AUDIT-REPORTING-BRANCH-CONSOLIDATION-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
       ]
     },
     {
