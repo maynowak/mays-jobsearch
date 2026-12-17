@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2123,
-    "topLevelReports": 784,
+    "reportFilesTotal": 2124,
+    "topLevelReports": 785,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396918982
+    "bytes": 396935980
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 704,
+      "entries": 705,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
-      "reportRefs": 774,
+      "reportRefs": 775,
       "prs": [
         1,
         2,
@@ -133,10 +133,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 872,
+      "tokens": 876,
       "verified": true,
       "numericRunOrDeploymentIds": 46,
-      "uuidFragments": 25,
+      "uuidFragments": 27,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -676,6 +676,7 @@
       "8dacb93": "verified",
       "8dd5651": "verified",
       "8e55ebd": "verified",
+      "8e987cff": "uuidFragments",
       "8ea71d2": "verified",
       "8edcd85a": "verified",
       "8f04af8": "verified",
@@ -747,6 +748,7 @@
       "a1d2626": "verified",
       "a2225c4": "verified",
       "a359907": "verified",
+      "a39111df": "verified",
       "a3b8f6e": "verified",
       "a3c9a04": "verified",
       "a3e9609": "verified",
@@ -968,6 +970,7 @@
       "e79f517": "verified",
       "e7c69bbe": "verified",
       "e843ed8": "verified",
+      "e84eaf40": "uuidFragments",
       "e894229": "verified",
       "e92d78b": "verified",
       "e9a4116": "verified",
@@ -1015,6 +1018,7 @@
       "f6f954c6": "verified",
       "f716cf7": "verified",
       "f7ed970": "verified",
+      "f8a8852e": "verified",
       "f908f41": "verified",
       "f962ef8": "verified",
       "f9994d1": "verified",
@@ -1139,6 +1143,7 @@
       "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -1270,7 +1275,7 @@
     ]
   },
   "linkCheck": {
-    "files": 925,
+    "files": 926,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6203,6 +6208,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01H"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
+      "bytes": 16998,
+      "contentHash": "f4996e79c1592a9b",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01I — Vercel Owner Preview Preparation & Final Local QA",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-17",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01I"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

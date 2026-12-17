@@ -63,25 +63,119 @@ export interface CareerTooltipController {
   dismiss: () => void;
 }
 
-const TOOLTIP_MAX_WIDTH = 280;
+const TOOLTIP_ESTIMATE_WIDTH = 264;
 const TOOLTIP_ESTIMATE_HEIGHT = 196;
 const EDGE = 8;
+const TOOLTIP_AVOID_SELECTOR =
+  ".career-dashboard__timeline-foot, .career-dashboard__data-quality";
+
+interface TooltipRect {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+function overlapArea(a: TooltipRect, b: TooltipRect): number {
+  const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  if (width <= 0 || height <= 0) return 0;
+  return width * height;
+}
 
 function place(anchor: Element): { left: number; top: number } {
   if (typeof window === "undefined") return { left: EDGE, top: EDGE };
   const rect = anchor.getBoundingClientRect();
-  const maxLeft = Math.max(EDGE, window.innerWidth - TOOLTIP_MAX_WIDTH - EDGE);
-  const left = Math.min(Math.max(EDGE, rect.left), maxLeft);
-  const below = rect.bottom + EDGE;
-  const above = rect.top - TOOLTIP_ESTIMATE_HEIGHT - EDGE;
-  const fitsBelow = below + TOOLTIP_ESTIMATE_HEIGHT <= window.innerHeight - EDGE;
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  const width = Math.min(TOOLTIP_ESTIMATE_WIDTH, Math.max(0, viewportWidth - EDGE * 2));
+  const height = TOOLTIP_ESTIMATE_HEIGHT;
+  const maxLeft = Math.max(EDGE, viewportWidth - width - EDGE);
+  const maxTop = Math.max(EDGE, viewportHeight - height - EDGE);
+  const alignedLeft = clamp(rect.left, EDGE, maxLeft);
+  const centeredTop = clamp(rect.top + (rect.height - height) / 2, EDGE, maxTop);
+  const aboveTop = rect.top - height - EDGE;
+  const belowTop = rect.bottom + EDGE;
   const inRejectionPanel =
     typeof anchor.closest === "function" && anchor.closest(".career-dashboard__rejection-panel") !== null;
-  if (inRejectionPanel && above >= EDGE) {
-    return { left, top: above };
+
+  const rawCandidates: TooltipRect[] = inRejectionPanel
+    ? [
+        // Keep the compact rejection panel preference: above the anchor first.
+        { left: alignedLeft, top: aboveTop, right: alignedLeft + width, bottom: aboveTop + height },
+        {
+          left: rect.left - width - EDGE,
+          top: centeredTop,
+          right: rect.left - EDGE,
+          bottom: centeredTop + height,
+        },
+        {
+          left: rect.right + EDGE,
+          top: centeredTop,
+          right: rect.right + EDGE + width,
+          bottom: centeredTop + height,
+        },
+        { left: alignedLeft, top: belowTop, right: alignedLeft + width, bottom: belowTop + height },
+      ]
+    : [
+        { left: alignedLeft, top: belowTop, right: alignedLeft + width, bottom: belowTop + height },
+        { left: alignedLeft, top: aboveTop, right: alignedLeft + width, bottom: aboveTop + height },
+        {
+          left: rect.right + EDGE,
+          top: centeredTop,
+          right: rect.right + EDGE + width,
+          bottom: centeredTop + height,
+        },
+        {
+          left: rect.left - width - EDGE,
+          top: centeredTop,
+          right: rect.left - EDGE,
+          bottom: centeredTop + height,
+        },
+      ];
+
+  const candidates = rawCandidates.map((candidate) => {
+    const left = clamp(candidate.left, EDGE, maxLeft);
+    const top = clamp(candidate.top, EDGE, maxTop);
+    return { left, top, right: left + width, bottom: top + height };
+  });
+
+  const forbidden: TooltipRect[] = [];
+  if (typeof document !== "undefined") {
+    for (const element of Array.from(document.querySelectorAll(TOOLTIP_AVOID_SELECTOR))) {
+      const box = element.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) {
+        forbidden.push({ left: box.left, top: box.top, right: box.right, bottom: box.bottom });
+      }
+    }
   }
-  const top = fitsBelow || above < EDGE ? below : above;
-  return { left, top: Math.max(EDGE, top) };
+  const anchorBox: TooltipRect = {
+    left: rect.left,
+    top: rect.top,
+    right: rect.right,
+    bottom: rect.bottom,
+  };
+
+  let best = candidates[0];
+  let bestAvoidOverlap = Number.POSITIVE_INFINITY;
+  let bestAnchorOverlap = Number.POSITIVE_INFINITY;
+  for (const candidate of candidates) {
+    const avoidOverlap = forbidden.reduce((sum, box) => sum + overlapArea(candidate, box), 0);
+    const anchorOverlap = overlapArea(candidate, anchorBox);
+    if (
+      avoidOverlap < bestAvoidOverlap ||
+      (avoidOverlap === bestAvoidOverlap && anchorOverlap < bestAnchorOverlap)
+    ) {
+      best = candidate;
+      bestAvoidOverlap = avoidOverlap;
+      bestAnchorOverlap = anchorOverlap;
+    }
+  }
+  return { left: best.left, top: best.top };
 }
 
 export function useCareerTooltip(): CareerTooltipController {

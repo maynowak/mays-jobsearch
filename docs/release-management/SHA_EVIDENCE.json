@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "edda6cf4e25839ed742059e8ed2a12aca00efddc65b854ef381668ed5ef54ecf",
-  "reviewReason": "JM-CAREER-DASHBOARD-ANALYTICS-01H local acceptance report/audit and reviewed SHA evidence; synthetic QA only"
+  "shaTokenEvidenceSha256": "afde10d1a574f47696893dafef88215d10b28f1fd25a522eaa9e7c912473569f",
+  "reviewReason": "Add JM-CAREER-DASHBOARD-ANALYTICS-01I execution report, demo acceptance and final local QA evidence; reviewed 2026-12-17"
 }

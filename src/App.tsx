@@ -175,6 +175,7 @@ import { defaultProfileStorageChoice, isDurableAtsParentValid, profileStorageUna
 import { useAuth } from "react-oidc-context";
 import { isLogoutInProgress } from "./lib/authFlow";
 import { clearDemoMode, isDemoMode } from "./lib/demoMode";
+import { createDemoDashboardApplications } from "./lib/demoData";
 import { CROSS_TAB_CONSENT_EVENT, CROSS_TAB_DATA_EVENT } from "./lib/tabSession";
 import { deriveAuthProfileKey, isVerifiedAuthProfileKey, UNVERIFIED_AUTH_KEY } from "./lib/authIdentity";
 import type { ProfileStatusRowId, ProfileStatusSignals } from "./lib/profileStatus";
@@ -384,6 +385,9 @@ const isSearch = window.location.pathname === "/search";
   const sessionApplicationsRef = useRef(sessionApplications);
   sessionApplicationsRef.current = sessionApplications;
   const [applicationRepository, setApplicationRepository] = useState(() => createSessionApplicationRepository());
+  // JM-CAREER-DASHBOARD-ANALYTICS-01I: dedicated in-memory repository for the
+  // public demo mode only. Never shared with guest or authenticated sessions.
+  const demoApplicationRepositoryRef = useRef<ApplicationRepository | null>(null);
   const [applicationRefreshToken, setApplicationRefreshToken] = useState(0);
   const [applicationNavigation, setApplicationNavigation] = useState<{
     localId?: string | null;
@@ -5607,6 +5611,33 @@ const isSearch = window.location.pathname === "/search";
       },
     };
 
+    // Demo mode gets its own stable in-memory repository seeded with the
+    // deterministic synthetic dataset; it never mixes into app state.
+    const demoActive = !isAuth && demoMode;
+    if (demoActive && !demoApplicationRepositoryRef.current) {
+      demoApplicationRepositoryRef.current = createSessionApplicationRepository({
+        initial: createDemoDashboardApplications(),
+      });
+    }
+    const demoApplicationRepository = demoActive ? demoApplicationRepositoryRef.current : null;
+    const demoDashboardApplicationsSection = demoApplicationRepository ? (
+      <ApplicationsSection
+        key="demo"
+        synthetic
+        repository={demoApplicationRepository}
+        storageMode="session"
+        models={models}
+        defaultModel={defaultModel}
+        recommendedModel={recommendedModel}
+        onOpenLetter={(job) => setLetterJob({ job, prepare: "" })}
+        isAuthenticated={false}
+        cvDocuments={cvState.documents}
+        cvBuilderProfiles={cvProfiles}
+        persistentCvs={persistentCvStorage.documents}
+        onOpenCvProfile={handleEditCvProfile}
+      />
+    ) : null;
+
     const profileDashboard = !isAuth && demoMode ? (
       // Anonymer Benutzer mit aktivem Demo-Modus → synthetisches Demo-Profil
       <DashboardV2
@@ -5620,7 +5651,7 @@ const isSearch = window.location.pathname === "/search";
           window.location.replace("/");
         }}
         cvSection={dashboardCvSection}
-        applicationsSection={dashboardApplicationsSection}
+        applicationsSection={demoDashboardApplicationsSection}
         preferencesSection={dashboardPreferencesSection}
       />
     ) : (

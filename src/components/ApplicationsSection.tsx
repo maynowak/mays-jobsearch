@@ -14,6 +14,7 @@ import CareerPlanningPanel from "./CareerPlanningPanel";
 import { CareerContextExchange } from "./CareerContextExchange";
 import { buildCareerPlanning } from "../lib/career/planning";
 import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
+import { createDemoCareerContext } from "../lib/demoData";
 import { clearCareerContextSession, clearOtherCareerContextSessions, readCareerContextSession, writeCareerContextSession } from "../lib/career/contextSession";
 import { UNVERIFIED_AUTH_KEY } from "../lib/authIdentity";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
@@ -70,6 +71,8 @@ interface Props {
     localId?: string | null;
     tab?: ApplicationTab;
   } | null;
+  /** JM-CAREER-DASHBOARD-ANALYTICS-01I: demo-only synthetic data mode. */
+  synthetic?: boolean;
 }
 
 type ApplicationTab = "overview" | "communication" | "documents" | "history";
@@ -169,6 +172,7 @@ export default function ApplicationsSection({
   onOpenCvProfile,
   navigationTarget = null,
   authProfileKey,
+  synthetic = false,
 }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
@@ -198,25 +202,33 @@ export default function ApplicationsSection({
       asOf: careerAsOf,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
       population: "authorized-snapshot",
+      ...(synthetic ? { synthetic: true } : {}),
     }),
-    [applications, careerAsOf],
+    [applications, careerAsOf, synthetic],
   );
   // FA04: personal career knowledge — planning and the controlled MOCEF
   // context exchange. The context starts empty and only changes on explicit
   // user confirmation inside the exchange component.
   const careerProfileKey = authProfileKey ?? "anonymous";
   // authIdentity contract: an unverified identity is never persisted.
-  const careerPersistable = careerProfileKey !== UNVERIFIED_AUTH_KEY;
-  const careerIdentityScope = `${isAuthenticated ? "auth" : "guest"}:${careerProfileKey}`;
-  const freshCareerContext = () => createCareerContext({
-    documentId: "career-context-session",
-    language: lang === "de" ? "de" : "en",
-    asOf: careerAsOf.slice(0, 10),
-  });
+  // Synthetic demo data never touches the real anonymous/identity storage.
+  const careerPersistable = !synthetic && careerProfileKey !== UNVERIFIED_AUTH_KEY;
+  const careerIdentityScope = synthetic
+    ? "demo:synthetic"
+    : `${isAuthenticated ? "auth" : "guest"}:${careerProfileKey}`;
+  const freshCareerContext = () => synthetic
+    ? createDemoCareerContext(new Date(careerAsOf), lang === "de" ? "de" : "en")
+    : createCareerContext({
+        documentId: "career-context-session",
+        language: lang === "de" ? "de" : "en",
+        asOf: careerAsOf.slice(0, 10),
+      });
   const [careerScope, setCareerScope] = useState(careerIdentityScope);
   const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
-    (careerPersistable ? readCareerContextSession(careerProfileKey) : null) ??
-    createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
+    synthetic
+      ? freshCareerContext()
+      : (careerPersistable ? readCareerContextSession(careerProfileKey) : null) ??
+        createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
   );
   // Reset the state during render (before effects run) on an identity change
   // so the previous identity's context can never be written under the new
@@ -230,6 +242,9 @@ export default function ApplicationsSection({
     auth: isAuthenticated,
   });
   useEffect(() => {
+    // Demo mode: synthetic context stays purely in memory, never reading,
+    // writing or clearing the real anonymous/identity career-context storage.
+    if (synthetic) return;
     const previous = previousCareerIdentity.current;
     previousCareerIdentity.current = { key: careerProfileKey, auth: isAuthenticated };
     // R01: never leave another identity's context readable.
@@ -242,13 +257,13 @@ export default function ApplicationsSection({
       clearCareerContextSession(previous.key);
       clearCareerContextSession(careerProfileKey);
     }
-  }, [careerProfileKey, careerPersistable, isAuthenticated]);
+  }, [careerProfileKey, careerPersistable, isAuthenticated, synthetic]);
   useEffect(() => {
-    if (!careerPersistable) return;
+    if (synthetic || !careerPersistable) return;
     writeCareerContextSession(careerProfileKey, careerContext);
-  }, [careerContext, careerProfileKey, careerPersistable]);
+  }, [careerContext, careerProfileKey, careerPersistable, synthetic]);
   const resetCareerContext = () => {
-    clearCareerContextSession(careerProfileKey);
+    if (!synthetic) clearCareerContextSession(careerProfileKey);
     setCareerContext(freshCareerContext());
   };
   const careerPlanning = useMemo(

@@ -126,6 +126,7 @@ export function CareerDashboardThemeSwitcher({
   const { lang } = useLang();
   const copy = COPY[lang];
   const labelId = useId();
+  const valueId = useId();
   const listId = useId();
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -280,7 +281,7 @@ export function CareerDashboardThemeSwitcher({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-controls={listId}
-        aria-labelledby={labelId}
+        aria-labelledby={`${labelId} ${valueId}`}
         aria-activedescendant={open && activeOption ? `${listId}-option-${activeIndex}` : undefined}
         className="career-dashboard-theme-switcher__trigger"
         onClick={() => (open ? close(false) : openList())}
@@ -299,6 +300,9 @@ export function CareerDashboardThemeSwitcher({
       </button>
       <span id={labelId} className="career-dashboard-theme-switcher__visually-hidden">
         {copy.triggerLabel}
+      </span>
+      <span id={valueId} className="career-dashboard-theme-switcher__visually-hidden">
+        {triggerLabel}
       </span>
       <ul
         id={listId}

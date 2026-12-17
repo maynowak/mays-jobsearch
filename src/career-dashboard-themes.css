@@ -1898,6 +1898,21 @@
    8) TIMELINE CHART (svg / legend / footer)
    ========================================================================== */
 
+/* Horizontal scroll wrapper for dense chart series so each SVG touch mark can
+   keep a >= 24 px rendered hit box without page-level horizontal overflow. */
+:where(.career-dashboard[data-career-theme="premium-light"],
+  .career-dashboard[data-career-theme="premium-indigo"],
+  .career-dashboard[data-career-theme="premium-light-2.5d"],
+  .career-dashboard[data-career-theme="premium-dark"]) .career-dashboard__chart-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
 :where(.career-dashboard[data-career-theme="premium-light"],
   .career-dashboard[data-career-theme="premium-indigo"],
   .career-dashboard[data-career-theme="premium-light-2.5d"],

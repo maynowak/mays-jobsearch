@@ -319,6 +319,11 @@ describe("CareerDashboard — theme selection and persistence", () => {
     const { root } = renderFixture();
     const heading = screen.getByRole("heading", { name: "Career Intelligence" });
     const trigger = screen.getByRole("combobox");
+    expect(
+      screen.getByRole("combobox", {
+        name: "Design-Thema des Career Dashboards Auto · Premium Light",
+      }),
+    ).toBe(trigger);
     const manualThemes = [
       "premium-light",
       "premium-indigo",
@@ -337,6 +342,12 @@ describe("CareerDashboard — theme selection and persistence", () => {
       expect(window.localStorage.getItem(CAREER_DASHBOARD_THEME_STORAGE_KEY)).toBe(theme);
       expect(screen.getByRole("heading", { name: "Career Intelligence" })).toBe(heading);
     }
+
+    expect(
+      screen.getByRole("combobox", {
+        name: "Design-Thema des Career Dashboards Premium Dark",
+      }),
+    ).toBe(trigger);
 
     // Manual selection beats OS scheme changes.
     act(() => media.emit(true));
@@ -579,6 +590,71 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
     expect(container.querySelector(".career-dashboard__panel--bars .career-dashboard__pill")?.textContent).toBe(
       "Summe 33",
     );
+  });
+
+  it("wraps charts in horizontal scroll containers and keeps SVG touch marks >= 24px", () => {
+    const { container } = renderFixture();
+    const timelineSvg = container.querySelector<SVGSVGElement>(".career-dashboard__timeline-chart");
+    const barsSvg = container.querySelector<SVGSVGElement>(".career-dashboard__bars-chart");
+    expect(timelineSvg).not.toBeNull();
+    expect(barsSvg).not.toBeNull();
+    expect(timelineSvg?.parentElement?.className).toContain("career-dashboard__chart-scroll");
+    expect(barsSvg?.parentElement?.className).toContain("career-dashboard__chart-scroll");
+
+    // 12 monthly buckets: timeline max(288, 12*24) and bars max(326, 12*27).
+    expect(timelineSvg?.style.minWidth).toBe("288px");
+    expect(barsSvg?.style.minWidth).toBe("326px");
+
+    const timelineScale = 288 / 640;
+    const points = Array.from(
+      container.querySelectorAll<SVGGElement>(".career-dashboard__timeline-chart [data-point-index]"),
+    );
+    expect(points).toHaveLength(12);
+    for (const point of points) {
+      const hit = point.querySelector<SVGCircleElement>('circle[fill="transparent"]');
+      expect(hit).not.toBeNull();
+      expect(hit?.getAttribute("pointer-events")).toBe("all");
+      const radius = Number(hit?.getAttribute("r"));
+      expect(radius * 2 * timelineScale).toBeGreaterThanOrEqual(24);
+    }
+
+    const barsScale = 326 / 420;
+    const slot = (404 - 25) / 12;
+    const bars = Array.from(
+      container.querySelectorAll<SVGGElement>(".career-dashboard__bars-chart [data-bar-index]"),
+    );
+    expect(bars).toHaveLength(12);
+    for (const bar of bars) {
+      const hit = bar.querySelector<SVGRectElement>('rect[fill="transparent"]');
+      expect(hit).not.toBeNull();
+      expect(hit?.getAttribute("pointer-events")).toBe("all");
+      expect(Number(hit?.getAttribute("height")) * barsScale).toBeGreaterThanOrEqual(24);
+      expect(Number(hit?.getAttribute("width"))).toBeGreaterThanOrEqual(slot);
+      expect(Number(hit?.getAttribute("width")) * barsScale).toBeGreaterThanOrEqual(24);
+    }
+
+    // Dense series scale their min-width with the bucket count via the scroll wrapper.
+    const bucketGroup = screen.getByRole("group", { name: "Auflösung" });
+    fireEvent.click(within(bucketGroup).getByRole("button", { name: "Tag" }));
+    const denseCount = container.querySelectorAll(
+      ".career-dashboard__timeline-chart [data-point-index]",
+    ).length;
+    expect(denseCount).toBeGreaterThan(12);
+    expect(
+      container.querySelector<SVGSVGElement>(".career-dashboard__timeline-chart")?.style.minWidth,
+    ).toBe(`${Math.max(288, denseCount * 24)}px`);
+    expect(
+      container.querySelector<SVGSVGElement>(".career-dashboard__bars-chart")?.style.minWidth,
+    ).toBe(`${Math.max(326, denseCount * 27)}px`);
+    const denseBars = Array.from(
+      container.querySelectorAll<SVGGElement>(".career-dashboard__bars-chart [data-bar-index]"),
+    );
+    expect(denseBars).toHaveLength(denseCount);
+    for (const bar of denseBars) {
+      const hit = bar.querySelector<SVGRectElement>('rect[fill="transparent"]');
+      expect(Number(hit?.getAttribute("width"))).toBeGreaterThanOrEqual(28);
+      expect(Number(hit?.getAttribute("height"))).toBe(142);
+    }
   });
 
   it("renders exact source rows, shares, unknown source row and known total note", () => {

@@ -70,9 +70,20 @@ describe("CareerDashboardThemeSwitcher — structure and labels (DE)", () => {
 
     const labelledBy = trigger.getAttribute("aria-labelledby");
     expect(labelledBy).toBeTruthy();
-    const hiddenLabel = document.getElementById(labelledBy as string);
-    expect(hiddenLabel).toHaveTextContent("Design-Thema des Career Dashboards");
-    expect(list).toHaveAttribute("aria-labelledby", labelledBy);
+    const labelledByIds = (labelledBy as string).split(/\s+/).filter(Boolean);
+    expect(labelledByIds).toHaveLength(2);
+    const [labelId, valueId] = labelledByIds;
+    const hiddenLabel = document.getElementById(labelId);
+    const hiddenValue = document.getElementById(valueId);
+    expect(hiddenLabel?.textContent).toBe("Design-Thema des Career Dashboards");
+    expect(hiddenValue?.textContent).toBe("Auto · Premium Light 2.5D");
+    expect(hiddenValue?.className).toContain("career-dashboard-theme-switcher__visually-hidden");
+    expect(list).toHaveAttribute("aria-labelledby", labelId);
+    expect(
+      screen.getByRole("combobox", {
+        name: "Design-Thema des Career Dashboards Auto · Premium Light 2.5D",
+      }),
+    ).toBe(trigger);
 
     const options = list.querySelectorAll<HTMLElement>('[role="option"]');
     expect(options).toHaveLength(5);
@@ -129,6 +140,11 @@ describe("CareerDashboardThemeSwitcher — structure and labels (DE)", () => {
   it("shows the effective theme in the Auto trigger label and swatch", () => {
     const { trigger } = renderSwitcher({ initialSelection: "auto", effectiveTheme: "premium-light-2.5d" });
     expect(trigger).toHaveTextContent("Auto · Premium Light 2.5D");
+    expect(
+      screen.getByRole("combobox", {
+        name: "Design-Thema des Career Dashboards Auto · Premium Light 2.5D",
+      }),
+    ).toBe(trigger);
     const swatch = trigger.querySelector(".career-dashboard-theme-switcher__swatch--trigger");
     expect(swatch?.className).toContain("career-dashboard-theme-switcher__swatch--premium-light-2.5d");
   });
@@ -139,6 +155,13 @@ describe("CareerDashboardThemeSwitcher — structure and labels (DE)", () => {
       effectiveTheme: "premium-indigo",
     });
     expect(trigger).toHaveTextContent("Premium Indigo");
+    expect(
+      screen.getByRole("combobox", {
+        name: "Design-Thema des Career Dashboards Premium Indigo",
+      }),
+    ).toBe(trigger);
+    const labelledByIds = (trigger.getAttribute("aria-labelledby") ?? "").split(/\s+/).filter(Boolean);
+    expect(document.getElementById(labelledByIds[1])?.textContent).toBe("Premium Indigo");
     const options = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
     expect(options.map((option) => option.getAttribute("aria-selected"))).toEqual([
       "false",
@@ -175,6 +198,11 @@ describe("CareerDashboardThemeSwitcher — pointer and keyboard interaction", ()
     expect(list.hidden).toBe(true);
     expect(document.activeElement).toBe(trigger);
     expect(trigger).toHaveTextContent("Premium Dark");
+    expect(
+      screen.getByRole("combobox", {
+        name: "Design-Thema des Career Dashboards Premium Dark",
+      }),
+    ).toBe(trigger);
   });
 
   it("can reach all four themes through the switcher", () => {
@@ -260,10 +288,17 @@ describe("CareerDashboardThemeSwitcher — English labels", () => {
   it("renders EN copy, descriptions and page abbreviations", () => {
     localStorage.setItem("mj-lang", "en");
     const { trigger, list } = renderSwitcher({ effectiveTheme: "premium-light" });
-    const labelledBy = trigger.getAttribute("aria-labelledby");
-    expect(document.getElementById(labelledBy as string)).toHaveTextContent(
+    const labelledByIds = (trigger.getAttribute("aria-labelledby") ?? "").split(/\s+/).filter(Boolean);
+    expect(labelledByIds).toHaveLength(2);
+    expect(document.getElementById(labelledByIds[0])?.textContent).toBe(
       "Career Dashboard design theme",
     );
+    expect(document.getElementById(labelledByIds[1])?.textContent).toBe("Auto · Premium Light");
+    expect(
+      screen.getByRole("combobox", {
+        name: "Career Dashboard design theme Auto · Premium Light",
+      }),
+    ).toBe(trigger);
     expect(trigger).toHaveTextContent("Auto · Premium Light");
     expect(optionFor(list, "auto")).toHaveTextContent("Follows the system · Premium Light");
     expect(optionFor(list, "premium-light")).toHaveTextContent("Bright, luminous premium surface");

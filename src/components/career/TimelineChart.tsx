@@ -39,6 +39,8 @@ const RIGHT = 570;
 const TOP = 34;
 const BOTTOM = 190;
 const LABEL_Y = 244;
+const MIN_CHART_WIDTH = 288;
+const MIN_WIDTH_PER_BUCKET = 24;
 
 function focusPoint(container: SVGSVGElement | null, index: number): void {
   const element = container?.querySelector<SVGGElement>(`[data-point-index="${index}"]`);
@@ -75,6 +77,7 @@ export default function TimelineChart({
   }
 
   const count = timeline.length;
+  const chartMinWidth = Math.max(MIN_CHART_WIDTH, count * MIN_WIDTH_PER_BUCKET);
   const effectiveActive = Math.min(activeIndex, count - 1);
   // Dense series (>6 buckets): omit all in-chart value/cumulative text so
   // markers, dashed cumulative line and axis ticks cannot collide with labels.
@@ -134,13 +137,15 @@ export default function TimelineChart({
 
   return (
     <>
-      <svg
-        ref={svgRef}
-        className="career-dashboard__timeline-chart"
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        role="group"
-        aria-label={summary}
-      >
+      <div className="career-dashboard__chart-scroll">
+        <svg
+          ref={svgRef}
+          className="career-dashboard__timeline-chart"
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          role="group"
+          aria-label={summary}
+          style={{ minWidth: `${chartMinWidth}px` }}
+        >
         <defs>
           <linearGradient id={areaId} x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" style={{ stopColor: "var(--cd-status-applied)", stopOpacity: 0.36 }} />
@@ -276,7 +281,8 @@ export default function TimelineChart({
             </g>
           );
         })}
-      </svg>
+        </svg>
+      </div>
       <div className="career-dashboard__timeline-foot">
         <span>
           {copy.totalLabel} <strong>{total}</strong> {copy.unit} {copy.timeframeSuffix} ·{" "}

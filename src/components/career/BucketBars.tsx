@@ -31,6 +31,9 @@ const TOP = 20;
 const BOTTOM = 107;
 const LABEL_Y = 128;
 const MIN_SLOT_FOR_VALUE_LABELS = 24;
+const MIN_CHART_WIDTH = 326;
+const MIN_WIDTH_PER_BUCKET = 27;
+const MIN_HIT_WIDTH = 28;
 
 function focusBar(container: SVGSVGElement | null, index: number): void {
   const element = container?.querySelector<SVGGElement>(`[data-bar-index="${index}"]`);
@@ -55,10 +58,12 @@ export default function BucketBars({
   }
 
   const count = timeline.length;
+  const chartMinWidth = Math.max(MIN_CHART_WIDTH, count * MIN_WIDTH_PER_BUCKET);
   const effectiveActive = Math.min(activeIndex, count - 1);
   const max = Math.max(...timeline.map((datum) => datum.applications), 1);
   const available = RIGHT - LEFT;
   const slot = available / count;
+  const hitWidth = Math.max(slot, MIN_HIT_WIDTH);
   const barWidth = Math.max(2, Math.min(36, slot - 6));
   const showValueLabels = slot >= MIN_SLOT_FOR_VALUE_LABELS;
   const labelStep = Math.max(1, Math.ceil(count / 5));
@@ -87,13 +92,15 @@ export default function BucketBars({
   };
 
   return (
-    <svg
-      ref={svgRef}
-      className="career-dashboard__bars-chart"
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      role="group"
-      aria-label={summary}
-    >
+    <div className="career-dashboard__chart-scroll">
+      <svg
+        ref={svgRef}
+        className="career-dashboard__bars-chart"
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        role="group"
+        aria-label={summary}
+        style={{ minWidth: `${chartMinWidth}px` }}
+      >
       <defs>
         <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" style={{ stopColor: "var(--cd-status-applied)" }} />
@@ -119,6 +126,10 @@ export default function BucketBars({
         const model = tooltipFor(datum);
         const fullLabel = formatBucketFullLabel(datum.key, bucket, lang);
         const showAxisLabel = index % labelStep === 0;
+        const hitX = Math.max(
+          0,
+          Math.min(WIDTH - hitWidth, LEFT + slot * index + (slot - hitWidth) / 2),
+        );
         return (
           <g
             key={datum.key}
@@ -134,6 +145,15 @@ export default function BucketBars({
             onClick={(event) => interactions.activate(model, undefined, event)}
             onKeyDown={(event) => onBarKeyDown(event, index)}
           >
+            <rect
+              x={hitX}
+              y={0}
+              width={hitWidth}
+              height={HEIGHT}
+              fill="transparent"
+              pointerEvents="all"
+              aria-hidden="true"
+            />
             <rect
               x={x + 2}
               y={y + 3}
@@ -180,6 +200,7 @@ export default function BucketBars({
           </g>
         );
       })}
-    </svg>
+      </svg>
+    </div>
   );
 }
