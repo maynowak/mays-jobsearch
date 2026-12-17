@@ -1,0 +1,83 @@
+# Workstream C prepared secure publisher workflow.
+# Live publication is DISABLED by default in Workstream C:
+# - PR_ARTIFACTS_LIVE_PUBLICATION_ENABLED must be explicitly configured.
+# - Trusted default-branch workflow code only; no PR checkout; no untrusted
+#   PR-code execution in the privileged context; no PAT/GitHub App/secret credentials.
+# - Publisher permissions are contents:read, pull-requests:write, actions:read
+#   (no contents:write), scoped only to the gated publish job.
+name: "PR Artifacts Publish"
+
+on:
+  workflow_run:
+    workflows: ["PR Artifacts Evidence"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-artifacts-publish-${{ github.repository }}-${{ github.event.workflow_run.pull_requests[0].number }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: "Publish allowlisted PR artifact (live disabled in Workstream C)"
+    if: >-
+      vars.PR_ARTIFACTS_LIVE_PUBLICATION_ENABLED == 'true' &&
+      github.repository == 'maynowak/mays-jobsearch' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.status == 'completed' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].number > 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
+    steps:
+      - name: "Checkout trusted default-branch publisher code"
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "Install trusted publisher dependencies"
+        run: npm ci
+
+      - name: "Download only allowlisted evidence package and extract within limits"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          EXPECTED_NAME="pr-artifact-evidence-${PR_NUMBER}-${HEAD_SHA}-${RUN_ID}-${RUN_ATTEMPT}"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.name == \"${EXPECTED_NAME}\" and .expired == false) | .id" > "$RUNNER_TEMP/artifact-ids.txt"
+          test "$(wc -l < "$RUNNER_TEMP/artifact-ids.txt")" -eq 1
+          ARTIFACT_ID="$(cat "$RUNNER_TEMP/artifact-ids.txt")"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > "$RUNNER_TEMP/evidence-package.zip"
+          rm -rf "$RUNNER_TEMP/pr-artifact-package"
+          node scripts/pr-artifacts/extract-package.mjs \
+            --zip "$RUNNER_TEMP/evidence-package.zip" \
+            --out "$RUNNER_TEMP/pr-artifact-package"
+
+      - name: "Run fail-closed mock/dry-run validation (live mode remains denied in Workstream C)"
+        run: |
+          node scripts/pr-artifacts/publish.mjs --help >/dev/null
+          echo "Workstream C workflow is prepared but live publication code path is disabled."
+
+      - name: "Publish allowlisted Markdown PR artifact (denied in Workstream C)"
+        if: vars.PR_ARTIFACTS_LIVE_PUBLICATION_ENABLED == 'true'
+        run: |
+          echo "LIVE PUBLICATION DISABLED IN WORKSTREAM C — requires Workstream D authorization and code gate change" >&2
+          exit 1

@@ -12328,3 +12328,15 @@ Ergebnis:
 - **Lokale Proben:** A01 4035 Bytes / 59 ms; A02 4859 Bytes / 56 ms; byte-identisch reproduzierbar; Hashes/Größen siehe Execution Report.
 - **Grenzen:** kein Live-Publisher, kein GitHub-API-Aufruf, kein Push/PR; Workstream C/D bleiben geplant.
 - Log: docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md
+
+2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01C — AUTOMATIC EVIDENCE COLLECTION + SECURE PR ARTIFACT PUBLISHER (LOCAL/MOCK)
+- Status: **LOCAL COLLECTOR + PUBLISHER VERIFIED (SYNTHETIC/MOCK) — SECURITY REVIEW PASS-WITH-NOTES (LOCAL SCOPE) — CONTROLLED WORKSTREAM D PILOT GATES PREPARED — NO LIVE PUBLICATION**
+- Typ: Implementierung auf Branch `feature/jm-pr-artifact-markdown-01`; Basis Main 2.15.1; Release Impact NONE; kein Push/PR/Merge/Release/Tag/Deployment/IndexNow, keine Live-Publikation, keine echten Tokens oder Netzwerk-Writes, keine Trust-Anchor-/Historienänderung.
+- **Collector/Adapter:** neun Adapter (PR-Klassifikation, Workflow-Run, Vitest, Playwright, CodeQL, Task-Reports, Review-Lifecycle, Release-Readiness, SEO-Validator) mit striktem Manifest, Provenance-/SHA-Bindung, Statusmapping, Missing-Data-Verhalten und Paketgrenzen; keine freie Narrative->PASS.
+- **Contract-Erweiterung:** Review-Lifecycle erhält historische FAIL-Runden, Findings, Korrekturrunden, Restrisiken und Owner-Entscheidung getrennt von aktueller Acceptance; Trusted Links nur als validierte strukturierte same-repo PR/Commit/Workflow-Run/Report-Path-Referenzen; freie URLs weiter verboten; Body kennzeichnet PR-self-reported und synthetische Evidence.
+- **Publisher/Workflows:** Default DRY_RUN, Live-Modus fail-closed verweigert; Provenance gegen Trusted-Metadaten; semantischer Hash/contentHash-Dedup, neuer HEAD nie unchanged, Remote-Association/Conflict-Prüfung, Retry/Ambiguity-Reconciliation, Read-back, sanitized Fallback-Summary; Package-/ZIP-Schutz mit harten Limits; dedizierte read-only Evidence- und default-branch Publisher-Workflows mit minimalen Rechten, ohne Secrets/PAT/App, ohne PR-Checkout, standardmäßig deaktiviert.
+- **Review:** unabhängige Review durch Claude Haiku 5.5; zwei Korrekturrunden; final **PASS-WITH-NOTES** für lokalen/synthetischen Mock-Scope; Restgates (Live-Trust-Pfad, Feature-Preview/PUT-Verifikation, Self-Report-/Check-Run-Attestierung, Public-Repo-Freigabe) dokumentiert.
+- **Tests/Gates:** PR-Artifacts 142/142; Release-Management 253/253; kombiniert 395/395; Build PASS; `release:verify` 6/6; Audit/Report-Index/Referenzen PASS; Trust-Anchor unverändert.
+- **Lokaler Mock-Pilot:** A01/A02 synthetische Pakete unter `/tmp/opencode/pr-artifact-c-acceptance/`; Collection/Render/Dry-Run/Mock-Create/Unchanged/Update/Stale-Readback/Fallback demonstriert; keine Live-Acceptance; Messwerte siehe Execution Report.
+- **Grenzen:** PR-kontrollierte Evidence ist selbstberichtet/untrusted; Live-Endpoint-PUT/PATCH nicht ausgeführt; Workstream D bleibt separat freigabepflichtig.
+- Log: docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md

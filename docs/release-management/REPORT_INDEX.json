@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2109,
-    "topLevelReports": 770,
+    "reportFilesTotal": 2110,
+    "topLevelReports": 771,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396748636
+    "bytes": 396763804
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 690,
+      "entries": 691,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
-      "reportRefs": 760,
+      "reportRefs": 761,
       "prs": [
         1,
         2,
@@ -1152,6 +1152,7 @@
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md",
+      "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md",
       "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
@@ -1259,7 +1260,7 @@
     ]
   },
   "linkCheck": {
-    "files": 911,
+    "files": 912,
     "links": 496,
     "localLinks": 358,
     "broken": [
@@ -8848,6 +8849,26 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md",
+      "bytes": 15168,
+      "contentHash": "7c51e379d3ade2b8",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01C — Execution Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `LOCAL COLLECTOR + PUBLISHER VERIFIED (SYNTHETIC/MOCK) — SECURITY REVIEW PASS-WITH-NOTES (LOCAL SCOPE) — CONTROLLED W",
+      "firstDate": "2026-03-10",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01C"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

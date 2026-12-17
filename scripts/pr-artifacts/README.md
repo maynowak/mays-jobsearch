@@ -83,3 +83,77 @@ summary with profile, artifact name, bytes, `contentHash`, `semanticHash`, and o
 `scripts/pr-artifacts/index.mjs` exports `generateArtifact`, `renderMarkdown`, `validateEvidence`,
 `computeSemanticHash`, `computeContentHash`, `PROFILE_CONTRACTS`, `STATES`, and
 `MAX_BODY_BYTES_DEFAULT` for a future trusted publisher. Workstream C must not execute rendered content.
+
+## Workstream C — collector, provenance, trusted links and publisher
+
+### Collector and adapters
+
+`collect-evidence.mjs` collects deterministic evidence from explicit local source files listed in a
+strict collector manifest (`sources` array, adapter id + relative path). Adapters: `pr-classification`,
+`workflow-run`, `vitest`, `playwright`, `codeql`, `task-reports`, `review-lifecycle`,
+`release-readiness`, `seo-validator`. Each adapter exports metadata for source format, required
+provenance, tested SHA policy, freshness, trust classification, status mapping, unsupported categories
+and missing-data behavior. Missing/zero evidence maps to `NO_DATA`/`NOT_RUN`/`BLOCKED`; malformed or
+provenance-mismatched input fails closed. No network calls and no raw CI/audit logs are accepted.
+
+```bash
+node scripts/pr-artifacts/collect-evidence.mjs --list-adapters
+node scripts/pr-artifacts/collect-evidence.mjs \
+  --manifest /tmp/package-sources/manifest.json \
+  --out /tmp/evidence.json \
+  --package-manifest-out /tmp/package-manifest.json
+```
+
+### Review lifecycle and trusted links
+
+`reviewLifecycle` preserves numbered review rounds, findings by severity/status/blocking, correction
+rounds, final result, residual risks and owner decision separately from current acceptance. Historical
+`FAIL` rounds remain visible in rendered Markdown.
+
+`evidenceReferences[].link` allows renderer-generated same-repository clickable references only from
+validated structured data: `pr`, `commit`, `workflow-run`, `report-path` (allowlisted `docs/reports/*.md`
+bound to the tested commit). Free-text URLs remain rejected. No attachments or external assets are
+published.
+
+### Publisher (default DRY_RUN; live disabled in Workstream C)
+
+- `preparePublication` validates evidence + package manifest + trusted provenance and returns
+  `PREPARED`/request. `publishArtifact` defaults to `DRY_RUN`; `mock` uses injected local mock client;
+  `live` is denied fail-closed (`NOT_PUBLISHED`, `LIVE_PUBLICATION_DISABLED_IN_WORKSTREAM_C`).
+- Provenance cross-checks trusted PR/workflow-run metadata: repository, same-repo (fork rejected), PR
+  number, base/head/tested SHA, workflow name+path allowlist, `pull_request` event, completion/success,
+  run id/attempt, PR association/head SHA.
+- Dedup identity: repository + PR + artifact name/profile + tested SHA + semantic hash. Full rendered
+  body hash is tracked separately. Unchanged semantics skip version creation even if volatile
+  run/timestamp metadata changed; a new tested HEAD is never treated as unchanged from narrative alone.
+  Existing remote association is checked before skipping; remote identity conflicts fail closed.
+- Bounded retries for 429 (`Retry-After` cap)/5xx; ambiguous network writes are reconciled via GET before
+  any retry and never blindly retried; read-back GET verifies name, commit, body hash and semantic
+  identity; PR HEAD is rechecked before and after publication. API failures return explicit states
+  (`ACCESS_BLOCKED`, `THROTTLED`, `FAILED`, `STALE`, etc.) with a sanitized fallback job summary.
+- `evidence-package.mjs` validates bounded package directories and safely extracts untrusted ZIP
+  artifacts (`extract-package.mjs`) with file/size/total limits, CRC32 checks, no symlinks, no traversal,
+  no encryption/ZIP64, no nested archives and no path escapes.
+- Prepared workflows: `.github/workflows/pr-artifacts-evidence.yml` (read-only, disabled by default) and
+  `.github/workflows/pr-artifacts-publish.yml` (`workflow_run` on default branch, live disabled by
+  `PR_ARTIFACTS_LIVE_PUBLICATION_ENABLED`, permissions `contents: read`, `pull-requests: write`,
+  `actions: read`, no PAT/App/secrets, no PR checkout).
+
+### Trust boundary and limitations (Workstream C)
+
+- Evidence collection runs with a read-only token in the PR context. PR-controlled source files,
+  collector output and any test-result claims are **untrusted, self-reported evidence**, not independent
+  attestation. The privileged publisher runs trusted default-branch code, never checks out PR code,
+  never executes artifact content, validates schema/sanitization with trusted code, and cross-checks
+  repository/PR/workflow/event/run/attempt/head SHA metadata against trusted GitHub API/event metadata.
+  Independent check-run/test attestation and live production verification remain Workstream D gates.
+- Mock mode uses an explicitly supplied trusted fixture/API state (CLI `--mode mock` requires `--trusted`);
+  mocks validate local behavior and must not be described as live GitHub acceptance. The Preview REST
+  path (`GET/PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts...`, API version `2026-03-10`) was
+  verified in Discovery A against official docs and authenticated read-only GET; live writes remain
+  disabled in Workstream C.
+- Semantic dedup intentionally keeps older volatile metadata (run ID/timestamp) in the remote body when
+  skipping `UNCHANGED`; `bodyHashMatches:false` is expected and documented rather than creating a new
+  version solely for volatile metadata.
+- `extract-package.mjs` enforces hard ceilings in addition to configurable smaller limits; intermediate
+  directory checks are local-only TOCTOU-minimized. No attachments or external assets are published.

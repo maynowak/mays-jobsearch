@@ -1,0 +1,67 @@
+# Workstream C prepared read-only evidence collection workflow.
+# PR-context output is untrusted, self-reported evidence; the publisher
+# revalidates it with trusted default-branch code and never executes it.
+# Live execution is disabled by default (PR_ARTIFACTS_EVIDENCE_ENABLED must be
+# explicitly set for a separately approved pilot). No write permissions.
+name: "PR Artifacts Evidence"
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-artifacts-evidence-${{ github.repository }}-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: "Collect deterministic PR artifact evidence"
+    if: >-
+      vars.PR_ARTIFACTS_EVIDENCE_ENABLED == 'true' &&
+      github.repository == 'maynowak/mays-jobsearch' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    steps:
+      - name: "Checkout PR head (read-only, untrusted code)"
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "Install dependencies and build existing evidence"
+        run: |
+          npm ci
+          npm run build
+
+      - name: "Collect allowlisted structured evidence package"
+        env:
+          PR_ARTIFACTS_SOURCE_MANIFEST: pr-artifacts-sources/manifest.json
+        run: |
+          mkdir -p "$RUNNER_TEMP/pr-artifact-package"
+          node scripts/pr-artifacts/collect-evidence.mjs \
+            --manifest "$PR_ARTIFACTS_SOURCE_MANIFEST" \
+            --out "$RUNNER_TEMP/pr-artifact-package/evidence.json" \
+            --package-manifest-out "$RUNNER_TEMP/pr-artifact-package/package-manifest.json"
+
+      - name: "Upload untrusted evidence package (bounded retention)"
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-artifact-evidence-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pr-artifact-package
+          retention-days: 1
+          if-no-files-found: error

@@ -10,6 +10,7 @@ import {
 } from "./constants.mjs";
 import { EvidenceValidationError, assertValidEvidence, validateEvidence } from "./validate.mjs";
 import { escapeMarkdownText, isPlainObject } from "./sanitize.mjs";
+import { buildTrustedLink } from "./trusted.mjs";
 
 function canonicalize(value) {
   if (Array.isArray(value)) return value.map(canonicalize);
@@ -56,9 +57,25 @@ function table(headers, rows) {
     `| ${headers.map(() => "---").join(" | ")} |`,
   ];
   for (const row of rows) {
-    lines.push(`| ${row.map((cell) => text(cell)).join(" | ")} |`);
+    lines.push(
+      `| ${row
+        .map((cell) => (cell && typeof cell === "object" && typeof cell.markdown === "string" ? cell.markdown : text(cell)))
+        .join(" | ")} |`
+    );
   }
   return lines;
+}
+
+function referenceLabel(reference, normalized) {
+  if (!reference.link) return reference.label;
+  const url = buildTrustedLink(reference.link, {
+    repository: normalized.repository,
+    pullRequestNumber: normalized.pullRequestNumber,
+    testedSha: normalized.testedSha,
+    workflowRunId: normalized.workflowRunId,
+    workflowRunAttempt: normalized.workflowRunAttempt,
+  });
+  return { markdown: `[${escapeMarkdownText(reference.label)}](${url})` };
 }
 
 function renderValidated(normalized, semanticHash) {
@@ -75,6 +92,12 @@ function renderValidated(normalized, semanticHash) {
   lines.push(
     "> **Derived PR evidence presentation.** Canonical repository reports and validation evidence remain the source of truth. This document is a deterministic local rendering from validated evidence; no live GitHub publication is implied."
   );
+  lines.push(
+    "> **Trust boundary:** Evidence content is PR self-reported unless independently attested; publication is not release authorization."
+  );
+  if (normalized.evidenceSource === "local-synthetic") {
+    lines.push("> **Synthetic evidence:** local synthetic input — not real project acceptance and not published.");
+  }
   lines.push("");
 
   lines.push("## Metadata");
@@ -142,6 +165,55 @@ function renderValidated(normalized, semanticHash) {
   lines.push(...listBlock(normalized.blocked));
   lines.push("");
 
+  if (normalized.reviewLifecycle) {
+    const review = normalized.reviewLifecycle;
+    lines.push("## Review Lifecycle");
+    lines.push("");
+    lines.push("### Current Acceptance");
+    lines.push("");
+    lines.push(
+      ...table(
+        ["Field", "Value"],
+        [
+          ["Final review result", review.finalResult],
+          ["Owner decision", review.ownerDecision],
+          ["Correction rounds", String(review.correctionRounds)],
+          ["Reviewer identity", review.reviewerIdentity],
+          ["Reviewer model", review.reviewerModel],
+          ["Source review reference", review.sourceReferenceId],
+          ["Residual risks", String(review.residualRisks.length)],
+        ]
+      )
+    );
+    lines.push("");
+    lines.push("### Historical Review Rounds");
+    lines.push("");
+    const findingRows = [];
+    for (const round of review.rounds) {
+      if (round.findings.length === 0) {
+        findingRows.push([String(round.round), round.verdict, "NOT_APPLICABLE", "NOT_APPLICABLE", "NOT_APPLICABLE", "NOT_APPLICABLE", "NOT_APPLICABLE"]);
+      } else {
+        for (const finding of round.findings) {
+          findingRows.push([
+            String(round.round),
+            round.verdict,
+            finding.id ?? "NOT_APPLICABLE",
+            finding.severity,
+            finding.blocking ? "YES" : "NO",
+            finding.status,
+            finding.summary,
+          ]);
+        }
+      }
+    }
+    lines.push(...table(["Round", "Verdict", "Finding ID", "Severity", "Blocking", "Status", "Summary"], findingRows));
+    lines.push("");
+    lines.push("### Residual Risks");
+    lines.push("");
+    lines.push(...listBlock(review.residualRisks));
+    lines.push("");
+  }
+
   lines.push("## Metrics");
   lines.push("");
   if (normalized.metrics.length === 0) {
@@ -199,7 +271,7 @@ function renderValidated(normalized, semanticHash) {
         ["ID", "Label", "Reference", "Commit SHA"],
         normalized.evidenceReferences.map((reference) => [
           reference.id,
-          reference.label,
+          referenceLabel(reference, normalized),
           reference.reference,
           reference.commitSha ?? "NOT_APPLICABLE",
         ])

@@ -25,6 +25,66 @@ export const STATES = Object.freeze({
   BLOCKED: "BLOCKED",
 });
 
+export const PUBLISHER_STATES = Object.freeze([
+  "PREPARED",
+  "DRY_RUN",
+  "PUBLISHED",
+  "UNCHANGED",
+  "STALE",
+  "ACCESS_BLOCKED",
+  "THROTTLED",
+  "FAILED",
+  "NOT_PUBLISHED",
+]);
+
+export const REVIEW_VERDICT_VALUES = Object.freeze([
+  "PASS",
+  "PASS_WITH_NOTES",
+  "FAIL",
+  "BLOCKED",
+  "NOT_RUN",
+]);
+export const REVIEW_VERDICT_SET = new Set(REVIEW_VERDICT_VALUES);
+
+export const FINDING_SEVERITIES = Object.freeze(["LOW", "MEDIUM", "HIGH", "CRITICAL"]);
+export const FINDING_SEVERITY_SET = new Set(FINDING_SEVERITIES);
+export const FINDING_STATUSES = Object.freeze(["OPEN", "FIXED", "ACCEPTED", "DEFERRED"]);
+export const FINDING_STATUS_SET = new Set(FINDING_STATUSES);
+
+export const TRUSTED_LINK_KINDS = Object.freeze(["pr", "commit", "workflow-run", "report-path"]);
+export const TRUSTED_LINK_KIND_SET = new Set(TRUSTED_LINK_KINDS);
+
+export const COLLECTOR_ADAPTER_IDS = Object.freeze([
+  "pr-classification",
+  "workflow-run",
+  "vitest",
+  "playwright",
+  "codeql",
+  "task-reports",
+  "review-lifecycle",
+  "release-readiness",
+  "seo-validator",
+]);
+export const COLLECTOR_ADAPTER_SET = new Set(COLLECTOR_ADAPTER_IDS);
+
+export const DEFAULT_ALLOWED_EVIDENCE_WORKFLOWS = Object.freeze([
+  "PR Artifacts Evidence",
+  ".github/workflows/pr-artifacts-evidence.yml",
+]);
+
+export const ALLOWED_REVIEW_LIFECYCLE_FIELDS = Object.freeze([
+  "reviewerIdentity",
+  "reviewerModel",
+  "sourceReferenceId",
+  "rounds",
+  "correctionRounds",
+  "finalResult",
+  "residualRisks",
+  "ownerDecision",
+]);
+export const ALLOWED_REVIEW_ROUND_FIELDS = Object.freeze(["round", "verdict", "findings"]);
+export const ALLOWED_REVIEW_FINDING_FIELDS = Object.freeze(["id", "severity", "blocking", "summary", "status"]);
+
 export const STATE_VALUES = Object.freeze(Object.values(STATES));
 export const STATE_SET = new Set(STATE_VALUES);
 
@@ -144,9 +204,11 @@ export const ALLOWED_TOP_LEVEL_FIELDS = Object.freeze([
   "blocked",
   "checks",
   "metrics",
+  "reviewLifecycle",
 ]);
 
-export const ALLOWED_REFERENCE_FIELDS = Object.freeze(["id", "label", "reference", "commitSha"]);
+export const ALLOWED_REFERENCE_FIELDS = Object.freeze(["id", "label", "reference", "commitSha", "link"]);
+export const ALLOWED_REFERENCE_LINK_FIELDS = Object.freeze(["kind", "path"]);
 export const ALLOWED_CHECK_FIELDS = Object.freeze([
   "id",
   "name",

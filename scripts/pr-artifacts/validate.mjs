@@ -6,10 +6,17 @@ import {
   ALLOWED_CHECK_FIELDS,
   ALLOWED_METRIC_FIELDS,
   ALLOWED_REFERENCE_FIELDS,
+  ALLOWED_REVIEW_FINDING_FIELDS,
+  ALLOWED_REVIEW_LIFECYCLE_FIELDS,
+  ALLOWED_REVIEW_ROUND_FIELDS,
   ALLOWED_TOP_LEVEL_FIELDS,
   CATEGORY_SET,
   EVIDENCE_SCHEMA_VERSION,
   EVIDENCE_SOURCE_SET,
+  FINDING_SEVERITIES,
+  FINDING_SEVERITY_SET,
+  FINDING_STATUSES,
+  FINDING_STATUS_SET,
   MAX_CHECKS,
   MAX_LIST_ITEMS,
   MAX_METRICS,
@@ -19,13 +26,16 @@ import {
   MAX_TEXT_LENGTH,
   OWNER_AUTHORIZATION_SET,
   PROFILE_CONTRACTS,
+  REVIEW_VERDICT_SET,
+  REVIEW_VERDICT_VALUES,
   STATE_SET,
 } from "./constants.mjs";
 import { checkSafeString, isPlainObject } from "./sanitize.mjs";
+import { validateTrustedLink } from "./trusted.mjs";
 
 const SHA_RE = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
 const TASK_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{2,64}$/;
-const REPOSITORY_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const REPOSITORY_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/;
 const REFERENCE_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,31}$/;
 const CHECK_ID_RE = /^[a-z0-9][a-z0-9._-]{1,63}$/;
 const TIMESTAMP_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?Z$/;
@@ -149,7 +159,8 @@ function validateStringList(errors, value, field) {
     .filter((item) => item !== null);
 }
 
-function validateReferences(errors, value, { testedSha }) {
+function validateReferences(errors, value, context) {
+  const { testedSha, repository, pullRequestNumber, workflowRunId, workflowRunAttempt } = context;
   if (value === undefined) {
     addError(errors, "MISSING_FIELD", "evidenceReferences", "Required field is missing");
     return [];
@@ -192,15 +203,35 @@ function validateReferences(errors, value, { testedSha }) {
     if (commitSha && testedSha && commitSha !== testedSha) {
       addError(errors, "REFERENCE_SHA_MISMATCH", `${field}.commitSha`, "Evidence reference commitSha must equal testedSha");
     }
+    let link;
+    let linkValid = true;
+    if (entry.link !== undefined) {
+      const linkResult = validateTrustedLink(entry.link, {
+        repository,
+        pullRequestNumber,
+        testedSha,
+        workflowRunId,
+        workflowRunAttempt,
+      });
+      if (!linkResult.ok) {
+        linkValid = false;
+        for (const issue of linkResult.errors) {
+          addError(errors, issue.code, `${field}.link`, issue.message);
+        }
+      } else {
+        link = entry.link.kind === "report-path" ? { kind: "report-path", path: entry.link.path } : { kind: entry.link.kind };
+      }
+    }
     if (
       !Object.keys(entry).some((key) => !ALLOWED_REFERENCE_SET.has(key)) &&
       id &&
       label !== null &&
       reference !== null &&
       commitSha !== null &&
+      linkValid &&
       (!testedSha || commitSha === testedSha)
     ) {
-      normalized.push({ id, label, reference, commitSha });
+      normalized.push({ id, label, reference, commitSha, ...(link !== undefined ? { link } : {}) });
     }
   });
   return normalized;
@@ -345,6 +376,175 @@ function validateMetrics(errors, value) {
   return normalized;
 }
 
+function validateReviewLifecycle(errors, value, { referenceIds }) {
+  if (value === undefined) return undefined;
+  if (!isPlainObject(value)) {
+    addError(errors, "INVALID_TYPE", "reviewLifecycle", "Expected an object");
+    return null;
+  }
+  const allowed = new Set(ALLOWED_REVIEW_LIFECYCLE_FIELDS);
+  const unknown = Object.keys(value).some((key) => !allowed.has(key));
+  checkUnknownKeys(errors, value, allowed, "reviewLifecycle");
+  for (const field of ALLOWED_REVIEW_LIFECYCLE_FIELDS) {
+    if (!Object.prototype.hasOwnProperty.call(value, field)) {
+      addError(errors, "MISSING_FIELD", `reviewLifecycle.${field}`, "Required field is missing");
+    }
+  }
+  const reviewerIdentity = validateSafeText(errors, value.reviewerIdentity, "reviewLifecycle.reviewerIdentity", {
+    maxLength: MAX_SHORT_TEXT_LENGTH,
+  });
+  const reviewerModel = validateSafeText(errors, value.reviewerModel, "reviewLifecycle.reviewerModel", {
+    maxLength: MAX_SHORT_TEXT_LENGTH,
+  });
+  let sourceReferenceId = null;
+  if (typeof value.sourceReferenceId !== "string" || !REFERENCE_ID_RE.test(value.sourceReferenceId)) {
+    addError(errors, "INVALID_REFERENCE_ID", "reviewLifecycle.sourceReferenceId", "Source report reference id is invalid");
+  } else if (!referenceIds.has(value.sourceReferenceId)) {
+    addError(errors, "UNKNOWN_EVIDENCE_REFERENCE", "reviewLifecycle.sourceReferenceId", "Source report reference id is not declared");
+  } else {
+    sourceReferenceId = value.sourceReferenceId;
+  }
+
+  let roundsValid = true;
+  let normalizedRounds = [];
+  if (!Array.isArray(value.rounds) || value.rounds.length === 0 || value.rounds.length > 20) {
+    addError(errors, "INVALID_TYPE", "reviewLifecycle.rounds", "Rounds must be a non-empty array of at most 20 entries");
+    roundsValid = false;
+  } else {
+    value.rounds.forEach((round, index) => {
+      const field = `reviewLifecycle.rounds[${index}]`;
+      if (!isPlainObject(round)) {
+        addError(errors, "INVALID_TYPE", field, "Expected an object");
+        roundsValid = false;
+        return;
+      }
+      const roundAllowed = new Set(ALLOWED_REVIEW_ROUND_FIELDS);
+      if (Object.keys(round).some((key) => !roundAllowed.has(key))) {
+        addError(errors, "UNKNOWN_FIELD", field, "Unknown review round field is not allowed");
+        roundsValid = false;
+      }
+      if (!Number.isInteger(round.round) || round.round !== index + 1) {
+        addError(errors, "INVALID_REVIEW_ROUND", `${field}.round`, "Review rounds must be consecutively numbered from 1");
+        roundsValid = false;
+      }
+      if (!REVIEW_VERDICT_SET.has(round.verdict)) {
+        addError(errors, "INVALID_REVIEW_VERDICT", `${field}.verdict`, "Unsupported review verdict");
+        roundsValid = false;
+      }
+      const findings = [];
+      if (!Array.isArray(round.findings) || round.findings.length > 100) {
+        addError(errors, "INVALID_TYPE", `${field}.findings`, "Findings must be an array of at most 100 entries");
+        roundsValid = false;
+      } else {
+        round.findings.forEach((finding, findingIndex) => {
+          const ffield = `${field}.findings[${findingIndex}]`;
+          if (!isPlainObject(finding)) {
+            addError(errors, "INVALID_TYPE", ffield, "Expected an object");
+            roundsValid = false;
+            return;
+          }
+          const findingAllowed = new Set(ALLOWED_REVIEW_FINDING_FIELDS);
+          if (Object.keys(finding).some((key) => !findingAllowed.has(key))) {
+            addError(errors, "UNKNOWN_FIELD", ffield, "Unknown review finding field is not allowed");
+            roundsValid = false;
+          }
+          let id;
+          if (finding.id !== undefined) {
+            if (typeof finding.id !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$/.test(finding.id)) {
+              addError(errors, "INVALID_FINDING_ID", `${ffield}.id`, "Finding id is invalid");
+              roundsValid = false;
+            } else {
+              id = finding.id;
+            }
+          }
+          if (!FINDING_SEVERITY_SET.has(finding.severity)) {
+            addError(errors, "INVALID_FINDING_SEVERITY", `${ffield}.severity`, "Unsupported finding severity");
+            roundsValid = false;
+          }
+          if (typeof finding.blocking !== "boolean") {
+            addError(errors, "INVALID_TYPE", `${ffield}.blocking`, "Blocking must be a boolean");
+            roundsValid = false;
+          }
+          if (!FINDING_STATUS_SET.has(finding.status)) {
+            addError(errors, "INVALID_FINDING_STATUS", `${ffield}.status`, "Unsupported finding status");
+            roundsValid = false;
+          }
+          const summary = validateSafeText(errors, finding.summary, `${ffield}.summary`, { maxLength: 2000 });
+          if (summary === null) roundsValid = false;
+          if (FINDING_SEVERITY_SET.has(finding.severity) && typeof finding.blocking === "boolean" && FINDING_STATUS_SET.has(finding.status) && summary !== null) {
+            findings.push({
+              ...(id !== undefined ? { id } : {}),
+              severity: finding.severity,
+              blocking: finding.blocking,
+              summary,
+              status: finding.status,
+            });
+          }
+        });
+      }
+      if (Number.isInteger(round.round) && REVIEW_VERDICT_SET.has(round.verdict)) {
+        normalizedRounds.push({ round: round.round, verdict: round.verdict, findings });
+      }
+    });
+  }
+
+  let correctionRounds = null;
+  if (!Number.isInteger(value.correctionRounds) || value.correctionRounds < 0 || value.correctionRounds > 20) {
+    addError(errors, "INVALID_CORRECTION_ROUNDS", "reviewLifecycle.correctionRounds", "Correction rounds must be an integer from 0 to 20");
+    roundsValid = false;
+  } else if (Array.isArray(value.rounds) && value.correctionRounds > value.rounds.length - 1) {
+    addError(errors, "INVALID_CORRECTION_ROUNDS", "reviewLifecycle.correctionRounds", "Correction rounds cannot exceed review rounds minus one");
+    roundsValid = false;
+  } else {
+    correctionRounds = value.correctionRounds;
+  }
+
+  if (!REVIEW_VERDICT_SET.has(value.finalResult)) {
+    addError(errors, "INVALID_REVIEW_VERDICT", "reviewLifecycle.finalResult", "Unsupported final review result");
+    roundsValid = false;
+  } else if (Array.isArray(value.rounds) && value.rounds.length > 0) {
+    const last = value.rounds[value.rounds.length - 1];
+    if (isPlainObject(last) && REVIEW_VERDICT_SET.has(last.verdict) && value.finalResult !== last.verdict) {
+      addError(errors, "FINAL_REVIEW_RESULT_CONFLICT", "reviewLifecycle.finalResult", "Final result must match the latest review round; historical rounds remain preserved");
+      roundsValid = false;
+    }
+  }
+
+  const residualRisks = validateStringList(errors, value.residualRisks, "reviewLifecycle.residualRisks");
+  if (value.residualRisks === undefined) {
+    addError(errors, "MISSING_FIELD", "reviewLifecycle.residualRisks", "Required field is missing");
+  }
+  let ownerDecision = null;
+  if (!OWNER_AUTHORIZATION_SET.has(value.ownerDecision)) {
+    addError(errors, "INVALID_OWNER_AUTHORIZATION", "reviewLifecycle.ownerDecision", "Unsupported owner decision");
+  } else {
+    ownerDecision = value.ownerDecision;
+  }
+
+  if (
+    unknown ||
+    reviewerIdentity === null ||
+    reviewerModel === null ||
+    sourceReferenceId === null ||
+    !roundsValid ||
+    correctionRounds === null ||
+    !REVIEW_VERDICT_SET.has(value.finalResult) ||
+    ownerDecision === null
+  ) {
+    return null;
+  }
+  return {
+    reviewerIdentity,
+    reviewerModel,
+    sourceReferenceId,
+    rounds: normalizedRounds,
+    correctionRounds,
+    finalResult: value.finalResult,
+    residualRisks,
+    ownerDecision,
+  };
+}
+
 export function validateEvidence(input) {
   const errors = [];
   if (!isPlainObject(input)) {
@@ -433,7 +633,13 @@ export function validateEvidence(input) {
     artifactProfile = input.artifactProfile;
   }
 
-  const evidenceReferences = validateReferences(errors, input.evidenceReferences, { testedSha });
+  const evidenceReferences = validateReferences(errors, input.evidenceReferences, {
+    testedSha,
+    repository: repository ?? input.repository,
+    pullRequestNumber,
+    workflowRunId,
+    workflowRunAttempt,
+  });
   const referenceIds = new Set(evidenceReferences.map((entry) => entry.id));
 
   const verificationStatus = validateState(errors, input.verificationStatus, "verificationStatus");
@@ -454,6 +660,7 @@ export function validateEvidence(input) {
   const blocked = validateStringList(errors, input.blocked, "blocked");
   const checks = validateChecks(errors, input.checks, { testedSha, referenceIds });
   const metrics = validateMetrics(errors, input.metrics);
+  const reviewLifecycle = validateReviewLifecycle(errors, input.reviewLifecycle, { referenceIds });
 
   if (artifactProfile && !PROFILE_CONTRACTS[artifactProfile].complete) {
     const supportedCategories = new Set(PROFILE_CONTRACTS[artifactProfile].categories);
@@ -593,6 +800,7 @@ export function validateEvidence(input) {
     blocked,
     checks,
     metrics,
+    ...(reviewLifecycle ? { reviewLifecycle } : {}),
   };
   return { ok: true, errors: [], value: normalized };
 }
