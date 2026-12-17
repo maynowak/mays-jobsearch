@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2108,
-    "topLevelReports": 769,
+    "reportFilesTotal": 2110,
+    "topLevelReports": 771,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396736116
+    "bytes": 396760062
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 689,
+      "entries": 691,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-16",
-      "reportRefs": 759,
+      "lastEntry": "2026-12-17",
+      "reportRefs": 761,
       "prs": [
         1,
         2,
@@ -132,10 +132,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 870,
+      "tokens": 872,
       "verified": true,
       "numericRunOrDeploymentIds": 46,
-      "uuidFragments": 24,
+      "uuidFragments": 25,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -267,6 +267,7 @@
       "138297e": "verified",
       "13e035f": "verified",
       "1484c29": "verified",
+      "14acb53d": "uuidFragments",
       "14d24d2": "verified",
       "14dd3230": "verified",
       "154c698": "verified",
@@ -1009,6 +1010,7 @@
       "f5dd90a": "verified",
       "f6067c3": "verified",
       "f64f9276": "verified",
+      "f6af82d3": "verified",
       "f6f954c6": "verified",
       "f716cf7": "verified",
       "f7ed970": "verified",
@@ -1134,6 +1136,8 @@
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -1258,7 +1262,7 @@
     ]
   },
   "linkCheck": {
-    "files": 910,
+    "files": 912,
     "links": 496,
     "localLinks": 358,
     "broken": [
@@ -6152,6 +6156,51 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md",
+      "bytes": 11529,
+      "contentHash": "34cfb4b2e44d091d",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01 — Execution Log",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-17",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01",
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01H"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md",
+      "bytes": 12417,
+      "contentHash": "21e13d075713c7d4",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01H — Local Product Acceptance & Release Readiness",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-17",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01H"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

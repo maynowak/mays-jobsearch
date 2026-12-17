@@ -13,7 +13,8 @@ export interface TimelineCopy {
   readonly unit: string;
   readonly averagePrefix: string;
   readonly averageSuffix: string;
-  readonly dated: string;
+  readonly timeframeSuffix: string;
+  readonly stockLabel: string;
   readonly undated: string;
   readonly confirmed: string;
   readonly note: string;
@@ -74,6 +75,7 @@ export default function TimelineChart({
   }
 
   const count = timeline.length;
+  const effectiveActive = Math.min(activeIndex, count - 1);
   // Dense series (>6 buckets): omit all in-chart value/cumulative text so
   // markers, dashed cumulative line and axis ticks cannot collide with labels.
   const showPointValues = count <= 6;
@@ -136,7 +138,7 @@ export default function TimelineChart({
         ref={svgRef}
         className="career-dashboard__timeline-chart"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        role="img"
+        role="group"
         aria-label={summary}
       >
         <defs>
@@ -199,7 +201,7 @@ export default function TimelineChart({
             <g
               key={point.datum.key}
               data-point-index={point.index}
-              tabIndex={point.index === activeIndex ? 0 : -1}
+              tabIndex={point.index === effectiveActive ? 0 : -1}
               role="button"
               aria-label={ariaLabel}
               style={{ cursor: "pointer" }}
@@ -210,6 +212,14 @@ export default function TimelineChart({
               onClick={(event) => interactions.activate(model, undefined, event)}
               onKeyDown={(event) => onPointKeyDown(event, point.index)}
             >
+              <circle
+                cx={point.x}
+                cy={point.y}
+                r={28}
+                fill="transparent"
+                pointerEvents="all"
+                aria-hidden="true"
+              />
               <circle
                 cx={point.x}
                 cy={point.cy}
@@ -269,8 +279,9 @@ export default function TimelineChart({
       </svg>
       <div className="career-dashboard__timeline-foot">
         <span>
-          {copy.totalLabel} <strong>{total}</strong> {copy.unit} {copy.dated} ·{" "}
-          {unknownDateApplications} {copy.undated} · {confirmedApplications} {copy.confirmed}
+          {copy.totalLabel} <strong>{total}</strong> {copy.unit} {copy.timeframeSuffix} ·{" "}
+          {copy.stockLabel} {unknownDateApplications} {copy.undated} · {confirmedApplications}{" "}
+          {copy.confirmed}
         </span>
         <span>
           {copy.averagePrefix} <strong>{average(total, count, lang)}</strong> {copy.averageSuffix}

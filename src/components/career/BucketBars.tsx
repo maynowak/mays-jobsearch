@@ -55,6 +55,7 @@ export default function BucketBars({
   }
 
   const count = timeline.length;
+  const effectiveActive = Math.min(activeIndex, count - 1);
   const max = Math.max(...timeline.map((datum) => datum.applications), 1);
   const available = RIGHT - LEFT;
   const slot = available / count;
@@ -90,7 +91,7 @@ export default function BucketBars({
       ref={svgRef}
       className="career-dashboard__bars-chart"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      role="img"
+      role="group"
       aria-label={summary}
     >
       <defs>
@@ -122,7 +123,7 @@ export default function BucketBars({
           <g
             key={datum.key}
             data-bar-index={index}
-            tabIndex={index === activeIndex ? 0 : -1}
+            tabIndex={index === effectiveActive ? 0 : -1}
             role="button"
             aria-label={`${fullLabel}: ${datum.applications} ${copy.unit}`}
             style={{ cursor: "pointer" }}

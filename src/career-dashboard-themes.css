@@ -27,6 +27,11 @@
  * uses per-theme `--cd-status-*-text` / `--cd-panel-status-*-text` variants
  * that keep >= 4.5:1 on the surface they render on (large display numbers use
  * the identity colors, which pass the 3:1 large-text threshold where needed).
+ * Verification scope: the identity palette, the AA text variant tokens and
+ * the hero white/muted text against every hero gradient stop are measured
+ * (token contrast and rendered-pixel checks). Gradient surfaces outside that
+ * measured scope (KPI status tints, metallic gold, rejection gradient) are
+ * not claimed as verified AA by this stylesheet comment.
  */
 
 @keyframes cd-rise {
@@ -67,10 +72,10 @@
   --cd-shadow-hover: 0 22px 44px rgba(28, 75, 190, 0.22), 0 0 0 1px rgba(0, 132, 255, 0.3);
   --cd-glow: 0 0 24px rgba(10, 132, 255, 0.3);
   /* hero / opportunity (Electric Blue foreground) */
-  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 42%, #0a84ff 78%, #38a9ff 100%);
+  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 45%, #0a6adf 78%, #0062d6 100%);
   --cd-hero-border: rgba(144, 220, 255, 0.9);
   --cd-hero-text: #ffffff;
-  --cd-hero-muted: #e8f5ff;
+  --cd-hero-muted: #ffffff;
   --cd-hero-shadow: 0 18px 34px rgba(0, 79, 235, 0.42), 0 1px 0 rgba(255, 255, 255, 0.35) inset,
     0 0 28px rgba(26, 154, 255, 0.32);
   --cd-hero-shadow-hover: 0 25px 44px rgba(0, 75, 240, 0.54), 0 0 0 1px rgba(159, 233, 255, 0.55),
@@ -179,10 +184,10 @@
   --cd-shadow-hover: 0 26px 52px rgba(0, 5, 39, 0.68), 0 0 0 1px rgba(92, 186, 255, 0.5),
     0 0 34px rgba(43, 122, 255, 0.34);
   --cd-glow: 0 0 26px rgba(43, 122, 255, 0.42);
-  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 42%, #0a84ff 78%, #38a9ff 100%);
+  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 45%, #0a6adf 78%, #0062d6 100%);
   --cd-hero-border: rgba(144, 220, 255, 0.9);
   --cd-hero-text: #ffffff;
-  --cd-hero-muted: #e8f5ff;
+  --cd-hero-muted: #ffffff;
   --cd-hero-shadow: 0 18px 34px rgba(0, 40, 160, 0.5), 0 1px 0 rgba(255, 255, 255, 0.35) inset,
     0 0 32px rgba(26, 154, 255, 0.38);
   --cd-hero-shadow-hover: 0 25px 44px rgba(0, 35, 150, 0.6), 0 0 0 1px rgba(159, 233, 255, 0.55),
@@ -285,10 +290,10 @@
   --cd-shadow-hover: 0 22px 44px rgba(28, 75, 190, 0.25), 0 0 0 1px rgba(0, 132, 255, 0.32),
     0 0 28px rgba(72, 113, 255, 0.22);
   --cd-glow: 0 0 26px rgba(72, 113, 255, 0.32);
-  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 42%, #0a84ff 78%, #38a9ff 100%);
+  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 45%, #0a6adf 78%, #0062d6 100%);
   --cd-hero-border: rgba(144, 220, 255, 0.92);
   --cd-hero-text: #ffffff;
-  --cd-hero-muted: #e8f5ff;
+  --cd-hero-muted: #ffffff;
   --cd-hero-shadow: 0 18px 34px rgba(0, 79, 235, 0.44), 0 1px 0 rgba(255, 255, 255, 0.35) inset,
     0 0 30px rgba(26, 154, 255, 0.34);
   --cd-hero-shadow-hover: 0 25px 44px rgba(0, 75, 240, 0.56), 0 0 0 1px rgba(159, 233, 255, 0.55),
@@ -389,10 +394,10 @@
   --cd-shadow-hover: 0 28px 50px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(103, 186, 255, 0.45),
     0 0 26px rgba(48, 114, 255, 0.3);
   --cd-glow: 0 0 26px rgba(48, 114, 255, 0.36);
-  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 42%, #0a84ff 78%, #38a9ff 100%);
+  --cd-hero-bg: linear-gradient(135deg, #003fb8 0%, #0a63e8 45%, #0a6adf 78%, #0062d6 100%);
   --cd-hero-border: rgba(144, 220, 255, 0.85);
   --cd-hero-text: #ffffff;
-  --cd-hero-muted: #e8f5ff;
+  --cd-hero-muted: #ffffff;
   --cd-hero-shadow: 0 18px 34px rgba(0, 30, 120, 0.55), 0 1px 0 rgba(255, 255, 255, 0.3) inset,
     0 0 30px rgba(26, 154, 255, 0.34);
   --cd-hero-shadow-hover: 0 25px 44px rgba(0, 25, 110, 0.65), 0 0 0 1px rgba(159, 233, 255, 0.5),
@@ -1450,7 +1455,7 @@
   .career-dashboard[data-career-theme="premium-indigo"],
   .career-dashboard[data-career-theme="premium-light-2.5d"],
   .career-dashboard[data-career-theme="premium-dark"]) .career-dashboard__eyebrow--light {
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
 }
 
 :where(.career-dashboard[data-career-theme="premium-light"],
@@ -1948,7 +1953,7 @@
   .career-dashboard[data-career-theme="premium-indigo"],
   .career-dashboard[data-career-theme="premium-light-2.5d"],
   .career-dashboard[data-career-theme="premium-dark"]) .timeline-foot .highlight-blue {
-  color: var(--cd-opportunity-text);
+  color: var(--cd-panel-opportunity-text);
   font-weight: 800;
 }
 

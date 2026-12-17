@@ -120,9 +120,8 @@ export function computeCareerDashboard(
   const sourceDistribution: Record<string, number> = {};
   const channelDistribution: Record<string, number> = {};
   for (const application of apps) {
-    for (const source of application.job.source.length ? application.job.source : ["unknown"]) {
-      sourceDistribution[source] = (sourceDistribution[source] ?? 0) + 1;
-    }
+    const source = application.job.source.map((value) => value.trim()).find((value) => value.length > 0) ?? "unknown";
+    sourceDistribution[source] = (sourceDistribution[source] ?? 0) + 1;
     const channel = application.applicationChannel ?? "unknown";
     channelDistribution[channel] = (channelDistribution[channel] ?? 0) + 1;
   }

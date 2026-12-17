@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "5faefb1df9c21c874cba353c7f96edbf70d0f03449c0a7ca68d8739353c12a9d",
-  "reviewReason": "Reviewed marketing baseline auditlog consolidation and Bing evidence"
+  "shaTokenEvidenceSha256": "edda6cf4e25839ed742059e8ed2a12aca00efddc65b854ef381668ed5ef54ecf",
+  "reviewReason": "JM-CAREER-DASHBOARD-ANALYTICS-01H local acceptance report/audit and reviewed SHA evidence; synthetic QA only"
 }

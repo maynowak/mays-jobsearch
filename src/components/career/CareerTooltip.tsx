@@ -75,6 +75,11 @@ function place(anchor: Element): { left: number; top: number } {
   const below = rect.bottom + EDGE;
   const above = rect.top - TOOLTIP_ESTIMATE_HEIGHT - EDGE;
   const fitsBelow = below + TOOLTIP_ESTIMATE_HEIGHT <= window.innerHeight - EDGE;
+  const inRejectionPanel =
+    typeof anchor.closest === "function" && anchor.closest(".career-dashboard__rejection-panel") !== null;
+  if (inRejectionPanel && above >= EDGE) {
+    return { left, top: above };
+  }
   const top = fitsBelow || above < EDGE ? below : above;
   return { left, top: Math.max(EDGE, top) };
 }

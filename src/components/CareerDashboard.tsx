@@ -119,7 +119,8 @@ interface Copy {
   readonly timelineTotalLabel: string;
   readonly timelineAveragePrefix: string;
   readonly timelineAverageSuffix: string;
-  readonly timelineDated: string;
+  readonly timelineTimeframeSuffix: string;
+  readonly timelineStockLabel: string;
   readonly timelineUndated: string;
   readonly timelineConfirmed: string;
   readonly timelineNote: string;
@@ -279,7 +280,8 @@ export default function CareerDashboard({
         timelineTotalLabel: "Gesamt",
         timelineAveragePrefix: "Ø",
         timelineAverageSuffix: "je Auflösung",
-        timelineDated: "mit Datum",
+        timelineTimeframeSuffix: "in der Zeitachse",
+        timelineStockLabel: "Bestand:",
         timelineUndated: "ohne Datum",
         timelineConfirmed: "bestätigt",
         timelineNote: "Bestätigter Bestand · keine Vorschläge eingemischt",
@@ -371,7 +373,8 @@ export default function CareerDashboard({
         timelineTotalLabel: "Total",
         timelineAveragePrefix: "avg",
         timelineAverageSuffix: "per bucket",
-        timelineDated: "dated",
+        timelineTimeframeSuffix: "in timeframe",
+        timelineStockLabel: "stock:",
         timelineUndated: "unknown date",
         timelineConfirmed: "confirmed",
         timelineNote: "Confirmed stock · no proposals mixed in",
@@ -766,7 +769,8 @@ export default function CareerDashboard({
                     unit: copy.unitPlural,
                     averagePrefix: copy.timelineAveragePrefix,
                     averageSuffix: copy.timelineAverageSuffix,
-                    dated: copy.timelineDated,
+                    timeframeSuffix: copy.timelineTimeframeSuffix,
+                    stockLabel: copy.timelineStockLabel,
                     undated: copy.timelineUndated,
                     confirmed: copy.timelineConfirmed,
                     note: copy.timelineNote,

@@ -139,7 +139,7 @@ export default function StatusDonut({
             <svg
               className="career-dashboard__donut-svg"
               viewBox="0 0 260 260"
-              role="img"
+              role="group"
               aria-label={ariaSummary}
             >
               <defs>
