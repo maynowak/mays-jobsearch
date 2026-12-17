@@ -4,8 +4,7 @@
 // No real GitHub API write occurs in Workstream C.
 
 import { createHash } from "node:crypto";
-import { readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   DEFAULT_ALLOWED_EVIDENCE_WORKFLOWS,
@@ -19,11 +18,10 @@ import { validatePackageManifest } from "./manifest.mjs";
 import { createMockGitHubFetch } from "./mock-github.mjs";
 import { validateOwnerPilotProvenance, validateProvenance } from "./provenance.mjs";
 import { generateArtifact } from "./render.mjs";
-import { escapeMarkdownText, isPlainObject } from "./sanitize.mjs";
+import { SafeReadError, assertSupportedFilesystemSecurity, readBoundedRegularFile } from "./safe-io.mjs";
+import { escapeMarkdownText } from "./sanitize.mjs";
 import { assertValidEvidence, EvidenceValidationError } from "./validate.mjs";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT_REAL = realpathSync(resolve(HERE, "..", ".."));
 const REPO_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/;
 
 export { PUBLISHER_STATES };
@@ -123,6 +121,14 @@ function mapApiError(error) {
 }
 
 export function preparePublication({ evidence, packageManifest, trusted, allowedWorkflows = DEFAULT_ALLOWED_EVIDENCE_WORKFLOWS, maxBytes, requireTrusted = true, requireWorkflowMetadata = true } = {}) {
+  try {
+    assertSupportedFilesystemSecurity();
+  } catch (error) {
+    if (error instanceof SafeReadError) {
+      return failureResult("FAILED", "UNSUPPORTED_PLATFORM_SECURITY", { detail: error.kind });
+    }
+    throw error;
+  }
   let normalized;
   try {
     normalized = assertValidEvidence(evidence);
@@ -303,6 +309,14 @@ export async function publishArtifact({
   authorizedHeadSha,
 } = {}) {
   const opts = validatePublisherOptions({ mode, maxRetries, retryAfterCapSeconds, retryBaseDelayMs });
+  try {
+    assertSupportedFilesystemSecurity();
+  } catch (error) {
+    if (error instanceof SafeReadError) {
+      return failureResult("FAILED", "UNSUPPORTED_PLATFORM_SECURITY", { detail: error.kind });
+    }
+    throw error;
+  }
   if (opts.mode === "live") {
     return failureResult("NOT_PUBLISHED", "LIVE_PUBLICATION_DISABLED_IN_WORKSTREAM_C");
   }
@@ -601,6 +615,15 @@ async function main() {
     console.log(USAGE);
     return 0;
   }
+  try {
+    assertSupportedFilesystemSecurity();
+  } catch (error) {
+    if (error instanceof SafeReadError) {
+      console.error("malformed: filesystem security primitives are unsupported on this platform");
+      return 2;
+    }
+    throw error;
+  }
   if (!opts.evidence || !opts.packageManifest) {
     console.error("malformed: --evidence and --package-manifest are required");
     return 2;
@@ -609,9 +632,13 @@ async function main() {
   let packageManifest;
   let trusted;
   try {
-    evidence = JSON.parse(readFileSync(resolve(opts.evidence), "utf8"));
-    packageManifest = JSON.parse(readFileSync(resolve(opts.packageManifest), "utf8"));
-    if (opts.trusted) trusted = JSON.parse(readFileSync(resolve(opts.trusted), "utf8"));
+    const readJson = (filePath) => {
+      const buffer = readBoundedRegularFile(resolve(filePath), { maxBytes: 1024 * 1024 });
+      return JSON.parse(buffer.toString("utf8"));
+    };
+    evidence = readJson(opts.evidence);
+    packageManifest = readJson(opts.packageManifest);
+    if (opts.trusted) trusted = readJson(opts.trusted);
   } catch {
     console.error("malformed: input files must be valid JSON");
     return 2;

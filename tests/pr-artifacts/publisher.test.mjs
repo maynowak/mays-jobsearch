@@ -1,7 +1,6 @@
 // Workstream C — secure publisher, provenance, dedupe, retries and mock acceptance tests.
 import { describe, expect, it } from "vitest";
 import {
-  COLLECTOR_ADAPTER_IDS,
   GitHubArtifactClient,
   buildFallbackJobSummary,
   createPackageManifest,
@@ -14,8 +13,6 @@ import {
   OTHER_SHA,
   PR_NUMBER,
   REPO,
-  RUN_ATTEMPT,
-  RUN_ID,
   createMockClient,
   createMockClientFromTrusted,
   publisherEvidence,

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2112,
-    "topLevelReports": 773,
+    "reportFilesTotal": 2115,
+    "topLevelReports": 776,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396791593
+    "bytes": 396828426
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 693,
+      "entries": 696,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
-      "reportRefs": 763,
+      "reportRefs": 766,
       "prs": [
         1,
         2,
@@ -1154,6 +1154,8 @@
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-EXECUTION-REPORT.md",
+      "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-FINAL-FILESYSTEM-HARDENING.md",
+      "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-LIVE-PILOT-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md",
       "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
@@ -1262,8 +1264,8 @@
     ]
   },
   "linkCheck": {
-    "files": 914,
-    "links": 496,
+    "files": 917,
+    "links": 497,
     "localLinks": 358,
     "broken": [
       {
@@ -8899,6 +8901,50 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-FINAL-FILESYSTEM-HARDENING.md",
+      "bytes": 12687,
+      "contentHash": "1dd7e1ab942762c2",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01 — Final Filesystem Hardening Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `FINAL FILESYSTEM HARDENING VERIFIED — SIGNED REMEDIATION CHECKPOINT READY — AWAITING SINGLE CONTROLLED PUSH AUTHORIZ",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-FINAL"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-LIVE-PILOT-REPORT.md",
+      "bytes": 14857,
+      "contentHash": "b63a9c5d31615827",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01D — Controlled Live Pilot Closure Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `CONTROLLED SYNTHETIC PR ARTIFACT PILOT VERIFIED — UI ACCEPTANCE EXPLICITLY BLOCKED (ACCESS_BLOCKED) — MAIN UNCHANGED",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md",
       "bytes": 8023,
       "contentHash": "062e3b6281cd49ae",
@@ -8917,6 +8963,30 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-REMEDIATION.md",
+      "bytes": 9289,
+      "contentHash": "0d32f3e8cbe884ec",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01 — Local Security Remediation Report",
+      "category": "security",
+      "classification": "auto",
+      "status": "** `LOCAL SECURITY REMEDIATION — FIRST STAGE (SUPERSEDED BY FINAL FILESYSTEM HARDENING REPORT)`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-PR95-RECONCILIATION-01-EXECUTION_LOG.md",

@@ -1,12 +1,11 @@
 // Workstream C — bounded package/archive safety and secure workflow static checks.
 import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateRawSync } from "node:zlib";
-import { PACKAGE_LIMITS } from "../../scripts/pr-artifacts/index.mjs";
 import { PackageError } from "../../scripts/pr-artifacts/errors.mjs";
 import {
   extractZipSafely,
@@ -169,6 +168,66 @@ describe("package directory and safe archive extraction", () => {
     }
   });
 
+  it("rejects pre-existing symlink targets and symlink intermediate directories during extraction", () => {
+    const dir = tempDir("pr-artifacts-extract-target-symlink-");
+    try {
+      const outsideFile = join(dir, "outside.json");
+      writeFileSync(outsideFile, "OUTSIDE_ORIGINAL", "utf8");
+      const out1 = join(dir, "out1");
+      mkdirSync(out1, { mode: 0o700 });
+      symlinkSync(outsideFile, join(out1, "evidence.json"));
+      const zip1 = makeZip([{ name: "evidence.json", data: "{}" }]);
+      expectPackageError(() => extractZipSafely(zip1, out1), "UNSAFE_ARCHIVE_PATH");
+      expect(readFileSync(outsideFile, "utf8")).toBe("OUTSIDE_ORIGINAL");
+
+      const outsideDir = join(dir, "outside-dir");
+      mkdirSync(outsideDir);
+      const out2 = join(dir, "out2");
+      mkdirSync(out2, { mode: 0o700 });
+      symlinkSync(outsideDir, join(out2, "inputs"));
+      const zip2 = makeZip([{ name: "inputs/source.json", data: "{}" }]);
+      expectPackageError(() => extractZipSafely(zip2, out2), "UNSAFE_PACKAGE_PATH");
+      expect(existsSync(join(outsideDir, "source.json"))).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects group/world-writable extraction roots and existing target overwrite", () => {
+    const dir = tempDir("pr-artifacts-extract-root-mode-");
+    try {
+      const zip = makeZip([{ name: "evidence.json", data: "{}" }]);
+      const writable = join(dir, "writable");
+      mkdirSync(writable, { mode: 0o700 });
+      chmodSync(writable, 0o777);
+      expectPackageError(() => extractZipSafely(zip, writable), "UNSAFE_PACKAGE_PATH");
+
+      const out = join(dir, "out");
+      mkdirSync(out, { mode: 0o700 });
+      writeFileSync(join(out, "evidence.json"), "EXISTING_UNCHANGED", "utf8");
+      expectPackageError(() => extractZipSafely(zip, out), "UNSAFE_ARCHIVE_PATH");
+      expect(readFileSync(join(out, "evidence.json"), "utf8")).toBe("EXISTING_UNCHANGED");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects existing hardlinked extraction targets without modifying the outside inode", () => {
+    const dir = tempDir("pr-artifacts-extract-hardlink-");
+    try {
+      const outsideFile = join(dir, "outside-hardlink.json");
+      writeFileSync(outsideFile, "HARDLINK_ORIGINAL", "utf8");
+      const out = join(dir, "out");
+      mkdirSync(out, { mode: 0o700 });
+      linkSync(outsideFile, join(out, "evidence.json"));
+      const zip = makeZip([{ name: "evidence.json", data: "REPLACED" }]);
+      expectPackageError(() => extractZipSafely(zip, out), "UNSAFE_ARCHIVE_PATH");
+      expect(readFileSync(outsideFile, "utf8")).toBe("HARDLINK_ORIGINAL");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("extracts via the bounded CLI and rejects unsafe archives with exit code", () => {
     const dir = tempDir("pr-artifacts-extract-cli-");
     try {
@@ -182,6 +241,8 @@ describe("package directory and safe archive extraction", () => {
       });
       expect(ok.status, ok.stderr).toBe(0);
       expect(JSON.parse(ok.stdout).files[0].path).toBe("evidence.json");
+      expect(statSync(out).mode & 0o777).toBe(0o700);
+      expect(readdirSync(dir).filter((name) => name.startsWith(".pr-artifact-extract-"))).toEqual([]);
 
       const badZip = join(dir, "bad.zip");
       writeFileSync(badZip, makeZip([{ name: "../evil.json", data: "{}" }]));
@@ -215,6 +276,48 @@ describe("package directory and safe archive extraction", () => {
   ])("rejects unsafe archive path %s", (name) => {
     const zip = makeZip([{ name, data: "{}" }]);
     expectPackageError(() => readZipEntries(zip), "UNSAFE_ARCHIVE_PATH");
+  });
+
+  it("cleans its private extraction temp directory when the final output target cannot be replaced", () => {
+    const dir = tempDir("pr-artifacts-extract-cleanup-");
+    try {
+      const zipPath = join(dir, "ok.zip");
+      writeFileSync(zipPath, makeZip([{ name: "evidence.json", data: "{}" }]));
+      const existingOut = join(dir, "existing-out");
+      mkdirSync(existingOut, { mode: 0o700 });
+      writeFileSync(join(existingOut, "keep.txt"), "KEEP", "utf8");
+      const cli = join(REPO_ROOT, "scripts", "pr-artifacts", "extract-package.mjs");
+      const failed = spawnSync(process.execPath, [cli, "--zip", zipPath, "--out", existingOut], {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      });
+      expect(failed.status).toBe(1);
+      expect(readFileSync(join(existingOut, "keep.txt"), "utf8")).toBe("KEEP");
+      expect(readdirSync(dir).filter((name) => name.startsWith(".pr-artifact-extract-"))).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects an existing empty extraction output directory and cleans temp paths", () => {
+    const dir = tempDir("pr-artifacts-extract-out-exists-");
+    try {
+      const zipPath = join(dir, "ok.zip");
+      writeFileSync(zipPath, makeZip([{ name: "evidence.json", data: "{}" }]));
+      const emptyOut = join(dir, "empty-out");
+      mkdirSync(emptyOut, { mode: 0o700 });
+      const cli = join(REPO_ROOT, "scripts", "pr-artifacts", "extract-package.mjs");
+      const failed = spawnSync(process.execPath, [cli, "--zip", zipPath, "--out", emptyOut], {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      });
+      expect(failed.status).toBe(1);
+      expect(failed.stderr).toContain("OUTPUT_EXISTS");
+      expect(existsSync(join(emptyOut, "evidence.json"))).toBe(false);
+      expect(readdirSync(dir).filter((name) => name.startsWith(".pr-artifact-extract-"))).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it("rejects symlink entries, nested archives, duplicate and malformed entries", () => {

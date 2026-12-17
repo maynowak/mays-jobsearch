@@ -88,7 +88,7 @@ export function collect(payload, context) {
   }
   ensurePullRequestNumber(matches[0].number, context, "pull_requests.number");
 
-  let status = "NO_DATA";
+  let status;
   if (payload.status !== "completed") {
     status = "NOT_RUN";
   } else if (payload.conclusion === "success") {

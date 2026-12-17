@@ -5,19 +5,18 @@
 import {
   closeSync,
   constants as fsConstants,
-  existsSync,
+  fstatSync,
   lstatSync,
   mkdirSync,
   openSync,
-  readFileSync,
   readdirSync,
   realpathSync,
-  statSync,
   writeSync,
 } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { PackageError } from "./errors.mjs";
+import { SafeReadError, readBoundedRegularFile, verifyOpenedPath } from "./safe-io.mjs";
 
 export const PACKAGE_LIMITS = Object.freeze({
   maxFiles: 32,
@@ -137,23 +136,24 @@ export function readPackageFile(root, relativePath, limits = PACKAGE_LIMITS) {
   if (rel === "" || rel.startsWith("..") || isAbsolute(rel)) {
     throw new PackageError("UNSAFE_PACKAGE_PATH", "Package file escapes package root");
   }
-  let stat;
   try {
-    stat = lstatSync(absolute);
+    return readBoundedRegularFile(absolute, {
+      maxBytes: limitsWithDefaults.maxFileBytes,
+      rootReal: realRoot,
+    });
   } catch (error) {
-    throw new PackageError("PACKAGE_FILE_MISSING", `Package file is missing (${error.code || "error"}): ${relativePath}`);
+    if (!(error instanceof SafeReadError)) throw error;
+    if (error.kind === "too_large") {
+      throw new PackageError("PACKAGE_FILE_TOO_LARGE", `Package file exceeds ${limitsWithDefaults.maxFileBytes} bytes: ${relativePath}`);
+    }
+    if (error.kind === "symlink") {
+      throw new PackageError("PACKAGE_SYMLINK", "Package file must resolve directly within the package root without symlinks");
+    }
+    if (error.kind === "not_file") {
+      throw new PackageError("PACKAGE_SYMLINK", `Package file must be a regular non-symlink file: ${relativePath}`);
+    }
+    throw new PackageError("PACKAGE_FILE_MISSING", `Package file is missing or unreadable (${error.errno || "error"}): ${relativePath}`);
   }
-  if (stat.isSymbolicLink() || !stat.isFile()) {
-    throw new PackageError("PACKAGE_SYMLINK", `Package file must be a regular non-symlink file: ${relativePath}`);
-  }
-  if (stat.size > limitsWithDefaults.maxFileBytes) {
-    throw new PackageError("PACKAGE_FILE_TOO_LARGE", `Package file exceeds ${limitsWithDefaults.maxFileBytes} bytes: ${relativePath}`);
-  }
-  const realFile = realpathSync(absolute);
-  if (realFile !== absolute) {
-    throw new PackageError("PACKAGE_SYMLINK", "Package file resolves through a symlink");
-  }
-  return readFileSync(absolute);
 }
 
 export function readPackageJson(root, relativePath, limits = PACKAGE_LIMITS) {
@@ -312,12 +312,17 @@ export function readZipEntries(zipBuffer, limits = PACKAGE_LIMITS) {
 export function extractZipSafely(zipBuffer, outDir, limits = PACKAGE_LIMITS) {
   const files = readZipEntries(zipBuffer, limits);
   const resolvedOut = resolve(outDir);
-  if (existsSync(resolvedOut)) {
-    if (lstatSync(resolvedOut).isSymbolicLink() || !lstatSync(resolvedOut).isDirectory()) {
-      throw new PackageError("UNSAFE_PACKAGE_PATH", "Extraction target must be a real directory");
-    }
-  } else {
-    mkdirSync(resolvedOut, { recursive: true });
+  try {
+    mkdirSync(resolvedOut, { recursive: true, mode: 0o700 });
+  } catch (error) {
+    throw new PackageError("PACKAGE_WRITE_FAILED", `Could not create extraction directory (${error?.code || "error"})`);
+  }
+  const rootStat = lstatSync(resolvedOut);
+  if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) {
+    throw new PackageError("UNSAFE_PACKAGE_PATH", "Extraction target must be a real directory");
+  }
+  if ((rootStat.mode & 0o022) !== 0) {
+    throw new PackageError("UNSAFE_PACKAGE_PATH", "Extraction directory must not be group/other writable");
   }
   const realOut = realpathSync(resolvedOut);
   for (const entry of files) {
@@ -326,13 +331,19 @@ export function extractZipSafely(zipBuffer, outDir, limits = PACKAGE_LIMITS) {
     let cursor = realOut;
     for (let i = 0; i < segments.length - 1; i += 1) {
       cursor = join(cursor, segments[i]);
-      if (existsSync(cursor)) {
-        const stat = lstatSync(cursor);
-        if (stat.isSymbolicLink() || !stat.isDirectory()) {
-          throw new PackageError("UNSAFE_PACKAGE_PATH", "Extraction directory traverses a symlink or non-directory");
+      try {
+        mkdirSync(cursor, { mode: 0o700 });
+      } catch (error) {
+        if (!error || error.code !== "EEXIST") {
+          throw new PackageError("PACKAGE_WRITE_FAILED", `Could not create extraction directory (${error?.code || "error"})`);
         }
-      } else {
-        mkdirSync(cursor);
+      }
+      const stat = lstatSync(cursor);
+      if (stat.isSymbolicLink() || !stat.isDirectory()) {
+        throw new PackageError("UNSAFE_PACKAGE_PATH", "Extraction directory traverses a symlink or non-directory");
+      }
+      if ((stat.mode & 0o022) !== 0) {
+        throw new PackageError("UNSAFE_PACKAGE_PATH", "Extraction subdirectory must not be group/other writable");
       }
     }
     const target = join(cursor, segments[segments.length - 1]);
@@ -340,16 +351,26 @@ export function extractZipSafely(zipBuffer, outDir, limits = PACKAGE_LIMITS) {
     if (rel === "" || rel.startsWith("..") || isAbsolute(rel)) {
       throw new PackageError("UNSAFE_ARCHIVE_PATH", "Archive entry escapes extraction root");
     }
-    if (existsSync(target)) {
-      const stat = lstatSync(target);
-      if (stat.isSymbolicLink() || !stat.isFile()) {
-        throw new PackageError("UNSAFE_ARCHIVE_PATH", "Extraction target is a symlink or non-file");
-      }
-    }
-    const flags = fsConstants.O_WRONLY | fsConstants.O_CREAT | fsConstants.O_TRUNC | (fsConstants.O_NOFOLLOW ?? 0);
+    const flags = fsConstants.O_WRONLY | fsConstants.O_CREAT | fsConstants.O_EXCL | fsConstants.O_NOFOLLOW;
     let fd;
     try {
-      fd = openSync(target, flags, 0o600);
+      try {
+        fd = openSync(target, flags, 0o600);
+      } catch (error) {
+        if (error && (error.code === "EEXIST" || error.code === "ELOOP" || error.code === "EISDIR")) {
+          throw new PackageError("UNSAFE_ARCHIVE_PATH", "Extraction target must be a new regular non-symlink file");
+        }
+        throw new PackageError("PACKAGE_WRITE_FAILED", `Could not create extraction target (${error?.code || "error"})`);
+      }
+      try {
+        verifyOpenedPath(fd, target, realOut);
+      } catch {
+        throw new PackageError("UNSAFE_ARCHIVE_PATH", "Extraction target resolved outside extraction root or via a symlink");
+      }
+      const opened = fstatSync(fd);
+      if (!opened.isFile() || opened.nlink !== 1) {
+        throw new PackageError("UNSAFE_ARCHIVE_PATH", "Extraction target must be an exclusive regular file");
+      }
       let offset = 0;
       while (offset < entry.data.length) {
         const written = writeSync(fd, entry.data, offset, entry.data.length - offset);

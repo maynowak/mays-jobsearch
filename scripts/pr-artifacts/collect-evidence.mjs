@@ -2,16 +2,7 @@
 // Deterministic evidence collector (Workstream C). Reads only explicit
 // allowlisted structured sources, never follows symlinks, never publishes.
 
-import {
-  closeSync,
-  constants as fsConstants,
-  lstatSync,
-  openSync,
-  readFileSync,
-  realpathSync,
-  statSync,
-  writeSync,
-} from "node:fs";
+import { realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ADAPTERS, listAdapterMetadata } from "./adapters/index.mjs";
@@ -19,6 +10,7 @@ import { COLLECTOR_ADAPTER_IDS, DEFAULT_ALLOWED_EVIDENCE_WORKFLOWS } from "./con
 import { CollectorError, PackageError } from "./errors.mjs";
 import { assertSafeRelativePath, readPackageFile } from "./evidence-package.mjs";
 import { createPackageManifest } from "./manifest.mjs";
+import { SafeReadError, readBoundedRegularFile, writeOutputFileSafely } from "./safe-io.mjs";
 import { assertValidEvidence } from "./validate.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -107,22 +99,23 @@ function assertSafeOutputPath(outputPath, flag) {
   }
   const candidate = join(realParent, basename(out));
   if (isInsideRepository(candidate, REPO_ROOT_REAL)) fail(`${flag} must resolve outside the repository-indexed tree`);
-  try {
-    if (lstatSync(out).isSymbolicLink()) fail(`${flag} must not be a symbolic link`);
-  } catch (error) {
-    if (error.code !== "ENOENT") fail(`cannot inspect ${flag}`);
-  }
   return candidate;
 }
 
 function writeLocalFile(out, text) {
-  let flags = fsConstants.O_WRONLY | fsConstants.O_CREAT | fsConstants.O_TRUNC;
-  if (fsConstants.O_NOFOLLOW !== undefined) flags |= fsConstants.O_NOFOLLOW;
-  const fd = openSync(out, flags, 0o600);
   try {
-    writeSync(fd, text, null, "utf8");
-  } finally {
-    closeSync(fd);
+    writeOutputFileSafely(out, text);
+  } catch (error) {
+    if (error instanceof SafeReadError) {
+      if (error.kind === "symlink") throw new CollectorError("OUTPUT_SYMLINK", "output path must not be a symbolic link");
+      if (error.kind === "hardlink") throw new CollectorError("OUTPUT_HARDLINK", "output path must not be a hardlinked file");
+      if (error.kind === "not_file") throw new CollectorError("OUTPUT_OPEN_FAILED", "output path must be a regular file");
+      if (error.kind === "unsupported_platform" || error.kind === "unsupported_platform_primitive") {
+        throw new CollectorError("UNSUPPORTED_PLATFORM_SECURITY", "filesystem security primitives are unsupported on this platform");
+      }
+      throw new CollectorError("OUTPUT_OPEN_FAILED", `cannot write output file (${error.errno || error.kind || "write error"})`);
+    }
+    throw error;
   }
 }
 
@@ -306,17 +299,21 @@ export function collectEvidenceFromManifest(manifest, { manifestDir, repoRoot = 
 
 export function collectEvidenceFromManifestFile(manifestPath, options = {}) {
   const resolved = resolve(manifestPath);
-  let stat;
+  let buffer;
   try {
-    stat = statSync(resolved);
+    buffer = readBoundedRegularFile(resolved, { maxBytes: MAX_MANIFEST_BYTES });
   } catch (error) {
-    throw new PackageError("MANIFEST_NOT_FOUND", `Collector manifest is missing (${error.code || "error"})`);
+    if (error instanceof SafeReadError) {
+      if (error.kind === "too_large") throw new PackageError("MANIFEST_TOO_LARGE", "Collector manifest exceeds 64 KiB");
+      if (error.kind === "symlink") throw new PackageError("PACKAGE_SYMLINK", "Collector manifest must not be a symbolic link");
+      if (error.kind === "not_file") throw new PackageError("MANIFEST_NOT_FOUND", "Collector manifest must be a regular file");
+      throw new PackageError("MANIFEST_NOT_FOUND", `Collector manifest is missing (${error.errno || "error"})`);
+    }
+    throw error;
   }
-  if (!stat.isFile()) throw new PackageError("MANIFEST_NOT_FOUND", "Collector manifest must be a regular file");
-  if (stat.size > MAX_MANIFEST_BYTES) throw new PackageError("MANIFEST_TOO_LARGE", "Collector manifest exceeds 64 KiB");
   let manifest;
   try {
-    manifest = JSON.parse(readFileSync(resolved, "utf8"));
+    manifest = JSON.parse(buffer.toString("utf8"));
   } catch {
     throw new PackageError("MANIFEST_MALFORMED_JSON", "Collector manifest is not valid JSON");
   }

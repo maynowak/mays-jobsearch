@@ -2,9 +2,10 @@
 // Bounded safe extraction for untrusted Actions evidence-package archives.
 // No shell unzip, no symlinks, no traversal, strict archive/entry/total limits.
 
-import { readFileSync, statSync } from "node:fs";
-import { resolve } from "node:path";
+import { closeSync, constants as fsConstants, mkdtempSync, openSync, realpathSync, renameSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { HARD_PACKAGE_LIMITS, PACKAGE_LIMITS, extractZipSafely } from "./evidence-package.mjs";
+import { SafeReadError, cleanupPrivateDirectory, readBoundedRegularFile } from "./safe-io.mjs";
 
 const USAGE = `Usage: node scripts/pr-artifacts/extract-package.mjs --zip <package.zip> --out <dir> [--max-files n] [--max-entry-bytes n] [--max-total-bytes n] [--max-archive-bytes n]
 
@@ -50,20 +51,71 @@ function main() {
   }
   try {
     const zipPath = resolve(opts.zip);
-    const stat = statSync(zipPath);
-    if (!stat.isFile()) throw new Error("archive must be a regular file");
-    if (stat.size > opts.maxArchiveBytes) throw new Error("archive exceeds max-archive-bytes");
-    const buffer = readFileSync(zipPath);
-    const result = extractZipSafely(buffer, resolve(opts.out), {
-      maxFiles: opts.maxFiles,
-      maxFileBytes: opts.maxEntryBytes,
-      maxTotalBytes: opts.maxTotalBytes,
-      maxArchiveBytes: opts.maxArchiveBytes,
-    });
-    console.log(JSON.stringify({ status: "OK", root: result.root, files: result.files }, null, 2));
+    let buffer;
+    try {
+      buffer = readBoundedRegularFile(zipPath, { maxBytes: opts.maxArchiveBytes });
+    } catch (error) {
+      if (error instanceof SafeReadError) {
+        const makeError = (code, message) => {
+          const err = new Error(message);
+          err.code = code;
+          return err;
+        };
+        if (error.kind === "too_large") throw makeError("ARCHIVE_TOO_LARGE", "archive exceeds max-archive-bytes");
+        if (error.kind === "symlink") throw makeError("ARCHIVE_SYMLINK", "archive must not be a symbolic link");
+        if (error.kind === "not_file") throw makeError("ARCHIVE_NOT_REGULAR", "archive must be a regular file");
+        throw makeError("ARCHIVE_READ_FAILED", "cannot read archive");
+      }
+      throw error;
+    }
+    const out = resolve(opts.out);
+    const parentReal = realpathSync(dirname(out));
+    let existingOutFd;
+    try {
+      existingOutFd = openSync(out, fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW | fsConstants.O_NONBLOCK);
+      closeSync(existingOutFd);
+      existingOutFd = undefined;
+      const err = new Error("extraction output path already exists");
+      err.code = "OUTPUT_EXISTS";
+      throw err;
+    } catch (error) {
+      if (existingOutFd !== undefined) closeSync(existingOutFd);
+      if (error && error.code === "ENOENT") {
+        // expected: atomic rename will create the output path once
+      } else if (error && (error.code === "OUTPUT_EXISTS" || error.code === "ELOOP")) {
+        const err = new Error("extraction output path already exists");
+        err.code = "OUTPUT_EXISTS";
+        throw err;
+      } else {
+        throw error;
+      }
+    }
+    let tempDir = null;
+    let result;
+    try {
+      tempDir = mkdtempSync(join(parentReal, ".pr-artifact-extract-"));
+      result = extractZipSafely(buffer, tempDir, {
+        maxFiles: opts.maxFiles,
+        maxFileBytes: opts.maxEntryBytes,
+        maxTotalBytes: opts.maxTotalBytes,
+        maxArchiveBytes: opts.maxArchiveBytes,
+      });
+      renameSync(tempDir, out);
+      tempDir = null;
+    } catch (error) {
+      if (tempDir) {
+        try {
+          cleanupPrivateDirectory(tempDir);
+        } catch (cleanupError) {
+          console.error(`extract cleanup failed: ${cleanupError.code || cleanupError.name}: ${cleanupError.message}`);
+        }
+      }
+      throw error;
+    }
+    console.log(JSON.stringify({ status: "OK", root: out, files: result.files }, null, 2));
     return 0;
   } catch (error) {
-    console.error(`extract failed: ${error.code || error.name}: ${error.message}`);
+    console.error(`extract failed: ${error.code || error.name}`);
     return 1;
   }
 }

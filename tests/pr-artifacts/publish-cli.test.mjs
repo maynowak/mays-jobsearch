@@ -1,7 +1,7 @@
 // Workstream C — local publisher CLI dry-run/mock/live-denial tests.
 import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,6 +70,25 @@ describe("publish CLI", () => {
       expect(mockJson.state).toBe("PUBLISHED");
       expect(mockJson.reason).toBe("CREATED");
       expect(mockJson.httpStatus).toBe(201);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects symlink JSON input paths for privileged CLI reads without following them", () => {
+    const dir = mkdtempSync(join(tmpdir(), "pr-artifact-publish-cli-symlink-"));
+    try {
+      const { evidencePath, manifestPath } = writeInputs(dir);
+      const link = join(dir, "evidence-link.json");
+      symlinkSync(evidencePath, link);
+      const result = spawnSync(
+        process.execPath,
+        [CLI, "--evidence", link, "--package-manifest", manifestPath],
+        { cwd: REPO_ROOT, encoding: "utf8", timeout: 1500 }
+      );
+      expect(result.error).toBeUndefined();
+      expect(result.status).toBe(2);
+      expect(result.stderr).toContain("malformed: input files must be valid JSON");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

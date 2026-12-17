@@ -4,21 +4,13 @@
 // repository-indexed tree. It never publishes to GitHub and never performs
 // network requests.
 
-import {
-  closeSync,
-  constants as fsConstants,
-  lstatSync,
-  openSync,
-  readFileSync,
-  realpathSync,
-  statSync,
-  writeSync,
-} from "node:fs";
+import { realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MAX_BODY_BYTES_DEFAULT } from "./constants.mjs";
 import { EvidenceValidationError } from "./validate.mjs";
 import { generateArtifact } from "./render.mjs";
+import { SafeReadError, readBoundedRegularFile, writeOutputFileSafely } from "./safe-io.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "..", "..");
@@ -86,30 +78,23 @@ function assertSafeOutputPath(outputPath) {
   if (isInsideRepository(candidate, REPO_ROOT_REAL)) {
     fail("--out must resolve outside the repository-indexed tree (realpath blocked)");
   }
-  try {
-    if (lstatSync(out).isSymbolicLink()) fail("--out must not be a symbolic link");
-  } catch (error) {
-    if (error.code !== "ENOENT") fail(`cannot inspect output path (${error.code || "inspect error"})`);
-  }
   return candidate;
 }
 
 function writeOutput(out, markdown) {
-  let flags = fsConstants.O_WRONLY | fsConstants.O_CREAT | fsConstants.O_TRUNC;
-  if (fsConstants.O_NOFOLLOW !== undefined) flags |= fsConstants.O_NOFOLLOW;
-  let fd;
   try {
-    fd = openSync(out, flags, 0o600);
+    writeOutputFileSafely(out, markdown);
   } catch (error) {
-    if (error.code === "ELOOP") fail("--out must not be a symbolic link");
-    fail(`cannot open output file (${error.code || "open error"})`);
-  }
-  try {
-    writeSync(fd, markdown, null, "utf8");
-  } catch (error) {
-    fail(`cannot write output file (${error.code || "write error"})`);
-  } finally {
-    closeSync(fd);
+    if (error instanceof SafeReadError) {
+      if (error.kind === "symlink") fail("--out must not be a symbolic link");
+      if (error.kind === "hardlink") fail("--out must not be a hardlinked file");
+      if (error.kind === "not_file") fail("--out must be a regular file");
+      if (error.kind === "unsupported_platform" || error.kind === "unsupported_platform_primitive") {
+        fail("filesystem security primitives are unsupported on this platform");
+      }
+      fail(`cannot write output file (${error.errno || error.kind || "write error"})`);
+    }
+    throw error;
   }
 }
 
@@ -121,20 +106,19 @@ function main() {
   }
   const out = assertSafeOutputPath(opts.out);
   const inputPath = resolve(opts.input);
-  let inputStat;
+  let buffer;
   try {
-    inputStat = statSync(inputPath);
+    buffer = readBoundedRegularFile(inputPath, { maxBytes: MAX_INPUT_BYTES });
   } catch (error) {
-    fail(`cannot read input evidence file (${error.code || "read error"})`);
+    if (error instanceof SafeReadError) {
+      if (error.kind === "too_large") fail("input evidence exceeds 1048576-byte limit");
+      if (error.kind === "symlink") fail("input evidence must not be a symbolic link");
+      if (error.kind === "not_file") fail("input evidence must be a regular file");
+      fail(`cannot read input evidence file (${error.errno || "read error"})`);
+    }
+    throw error;
   }
-  if (!inputStat.isFile()) fail("input evidence must be a regular file");
-  if (inputStat.size > MAX_INPUT_BYTES) fail("input evidence exceeds 1048576-byte limit");
-  let text;
-  try {
-    text = readFileSync(inputPath, "utf8");
-  } catch (error) {
-    fail(`cannot read input evidence file (${error.code || "read error"})`);
-  }
+  const text = buffer.toString("utf8");
   if (Buffer.byteLength(text, "utf8") > MAX_INPUT_BYTES) {
     fail("input evidence exceeds 1048576-byte limit");
   }

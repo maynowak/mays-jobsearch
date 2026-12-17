@@ -28,7 +28,6 @@ import {
   publisherEvidence,
   sourcePayloads,
   writeCollectorManifest,
-  writeSourceFiles,
 } from "./c-fixtures.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
