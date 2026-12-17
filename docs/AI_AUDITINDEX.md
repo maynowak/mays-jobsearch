@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 813 |
-| Einträge mit Report-Verweis | 765 |
-| Verknüpfte Reports | 771 |
+| Log-Einträge | 814 |
+| Einträge mit Report-Verweis | 766 |
+| Verknüpfte Reports | 772 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -920,4 +920,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-16 | rel-2026-12-16-2-15-1 | NOT_STATED | docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md |
 | 2026-12-17 | JM-PR-ARTIFACT-MARKDOWN-01B | **LOCAL VERIFIED — SECURITY REVIEW PASSED (LOCAL/SYNTHETIC) — LOCAL PUBLISHER INTEGRATION READY (NO LIVE PUBLICATION IMPLEMENTED)** | docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md |
 | 2026-12-17 | JM-PR-ARTIFACT-MARKDOWN-01C | **LOCAL COLLECTOR + PUBLISHER VERIFIED (SYNTHETIC/MOCK) — SECURITY REVIEW PASS-WITH-NOTES (LOCAL SCOPE) — CONTROLLED WORKSTREAM D PILOT GATES PREPARED — NO LIVE PUBLICATION** | docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md |
+| 2026-12-17 | JM-PR-ARTIFACT-MARKDOWN-01D | **CONTROLLED LIVE PILOT PREFLIGHT COMPLETE — SECURITY AND AUTHORIZATION BOUNDARIES VERIFIED — AWAITING OWNER APPROVAL** | docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-EXECUTION-REPORT.md |
 

@@ -98,6 +98,14 @@ function renderValidated(normalized, semanticHash) {
   if (normalized.evidenceSource === "local-synthetic") {
     lines.push("> **Synthetic evidence:** local synthetic input — not real project acceptance and not published.");
   }
+  if (normalized.attestations?.evidenceOrigin === "SYNTHETIC") {
+    lines.push(">");
+    lines.push("> **SYNTHETIC PILOT**");
+    lines.push(">");
+    lines.push("> **NOT PRODUCT ACCEPTANCE**");
+    lines.push(">");
+    lines.push("> **NOT RELEASE AUTHORIZATION**");
+  }
   lines.push("");
 
   lines.push("## Metadata");
@@ -117,7 +125,7 @@ function renderValidated(normalized, semanticHash) {
         ["Workflow run attempt", runAttempt],
         ["Evidence timestamp", normalized.evidenceTimestamp],
         ["Artifact profile", `${profile.id} — ${profile.title}`],
-        ["Artifact name", profile.artifactName],
+        ["Artifact name", normalized.artifactName ?? profile.artifactName],
         ["Evidence references", String(normalized.evidenceReferences.length)],
         ["Semantic evidence hash", semanticHash],
         ["Verification status", normalized.verificationStatus],
@@ -147,6 +155,29 @@ function renderValidated(normalized, semanticHash) {
     )
   );
   lines.push("");
+
+  if (normalized.attestations) {
+    lines.push("## Evidence Attestations");
+    lines.push("");
+    lines.push(
+      "MISSING means no attestation was supplied; it is not inferred from workflow success or publication."
+    );
+    lines.push("");
+    lines.push(
+      ...table(
+        ["Attestation domain", "Class"],
+        [
+          ["Evidence origin", normalized.attestations.evidenceOrigin],
+          ["QA", normalized.attestations.qa],
+          ["Security", normalized.attestations.security],
+          ["Platform workflow", normalized.attestations.platformWorkflow],
+          ["Independent review", normalized.attestations.independentReview],
+          ["Owner approval", normalized.attestations.ownerApproval],
+        ]
+      )
+    );
+    lines.push("");
+  }
 
   lines.push("## DID");
   lines.push("");
@@ -330,7 +361,7 @@ export function generateArtifact(input, options = {}) {
     schemaVersion: normalized.schemaVersion,
     artifactProfile: profile.id,
     profileTitle: profile.title,
-    artifactName: profile.artifactName,
+    artifactName: normalized.artifactName ?? profile.artifactName,
     markdown,
     bytes,
     contentHash: computeContentHash(markdown),
@@ -351,7 +382,7 @@ export function validateAndSummarize(input) {
     ok: true,
     errors: [],
     value: result.value,
-    artifactName: profile.artifactName,
+    artifactName: result.value.artifactName ?? profile.artifactName,
     profileTitle: profile.title,
   };
 }

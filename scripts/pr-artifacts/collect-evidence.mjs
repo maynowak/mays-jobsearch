@@ -51,6 +51,8 @@ const ALLOWED_MANIFEST_FIELDS = new Set([
   "done",
   "open",
   "blocked",
+  "artifactName",
+  "attestations",
 ]);
 
 const USAGE = `Usage:
@@ -295,6 +297,8 @@ export function collectEvidenceFromManifest(manifest, { manifestDir, repoRoot = 
     checks,
     metrics,
     ...(reviewLifecycle !== undefined ? { reviewLifecycle } : {}),
+    ...(manifest.attestations !== undefined ? { attestations: manifest.attestations } : {}),
+    ...(manifest.artifactName !== undefined ? { artifactName: manifest.artifactName } : {}),
   };
   const validation = assertValidEvidence(evidence);
   return { evidence: validation, sourceAdapters: usedAdapters.sort(), totalBytes };

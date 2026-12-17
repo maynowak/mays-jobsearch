@@ -16,7 +16,7 @@ import { CollectorError } from "./errors.mjs";
 import { GitHubApiError, GitHubArtifactClient } from "./github-client.mjs";
 import { validatePackageManifest } from "./manifest.mjs";
 import { createMockGitHubFetch } from "./mock-github.mjs";
-import { validateProvenance } from "./provenance.mjs";
+import { validateOwnerPilotProvenance, validateProvenance } from "./provenance.mjs";
 import { generateArtifact } from "./render.mjs";
 import { escapeMarkdownText, isPlainObject } from "./sanitize.mjs";
 import { assertValidEvidence, EvidenceValidationError } from "./validate.mjs";
@@ -92,7 +92,7 @@ export function buildFallbackJobSummary({ evidence, result }) {
 
 function validatePublisherOptions(options) {
   const mode = options.mode ?? "dry-run";
-  if (!["dry-run", "mock", "live"].includes(mode)) throw new TypeError("mode must be dry-run, mock or live");
+  if (!["dry-run", "mock", "live", "owner-pilot"].includes(mode)) throw new TypeError("mode must be dry-run, mock, live or owner-pilot");
   const maxRetries = options.maxRetries ?? 2;
   if (!Number.isInteger(maxRetries) || maxRetries < 0 || maxRetries > 5) throw new TypeError("maxRetries must be 0..5");
   const retryAfterCapSeconds = options.retryAfterCapSeconds ?? 60;
@@ -121,7 +121,7 @@ function mapApiError(error) {
   return failureResult("FAILED", "API_SERVER_ERROR", { status: error.status });
 }
 
-export function preparePublication({ evidence, packageManifest, trusted, allowedWorkflows = DEFAULT_ALLOWED_EVIDENCE_WORKFLOWS, maxBytes, requireTrusted = true } = {}) {
+export function preparePublication({ evidence, packageManifest, trusted, allowedWorkflows = DEFAULT_ALLOWED_EVIDENCE_WORKFLOWS, maxBytes, requireTrusted = true, requireWorkflowMetadata = true } = {}) {
   let normalized;
   try {
     normalized = assertValidEvidence(evidence);
@@ -134,7 +134,7 @@ export function preparePublication({ evidence, packageManifest, trusted, allowed
   if (!REPO_RE.test(normalized.repository) || !Number.isInteger(normalized.pullRequestNumber) || normalized.pullRequestNumber < 1) {
     return failureResult("FAILED", "PROVENANCE_INVALID", { errors: [{ code: "INVALID_REPOSITORY_OR_PR", field: "repository" }] });
   }
-  if (!normalized.workflowRunId || !normalized.workflowRunAttempt) {
+  if (requireWorkflowMetadata && (!normalized.workflowRunId || !normalized.workflowRunAttempt)) {
     return failureResult("FAILED", "PROVENANCE_MISSING", { errors: [{ code: "MISSING_WORKFLOW_METADATA", field: "workflowRunId" }] });
   }
   const manifestCheck = validatePackageManifest(packageManifest, normalized);
@@ -164,12 +164,13 @@ export function preparePublication({ evidence, packageManifest, trusted, allowed
     }
   }
   const profile = PROFILE_CONTRACTS[normalized.artifactProfile];
+  const artifactName = normalized.artifactName ?? profile.artifactName;
   const [owner, repo] = normalized.repository.split("/");
   const identity = {
     repository: normalized.repository,
     pullRequestNumber: normalized.pullRequestNumber,
     artifactProfile: normalized.artifactProfile,
-    artifactName: profile.artifactName,
+    artifactName,
     testedSha: normalized.testedSha,
     semanticHash: rendered.semanticHash,
     contentHash: rendered.contentHash,
@@ -177,7 +178,7 @@ export function preparePublication({ evidence, packageManifest, trusted, allowed
   };
   const request = {
     method: "PUT",
-    path: `/repos/${owner}/${repo}/pulls/${normalized.pullRequestNumber}/artifacts/${encodeURIComponent(profile.artifactName)}`,
+    path: `/repos/${owner}/${repo}/pulls/${normalized.pullRequestNumber}/artifacts/${encodeURIComponent(artifactName)}`,
     headers: {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2026-03-10",
@@ -296,10 +297,14 @@ export async function publishArtifact({
   retryBaseDelayMs,
   sleepImpl = (ms) => new Promise((resolveSleep) => setTimeout(resolveSleep, ms)),
   maxBytes,
+  ownerPilotAuthorized = false,
 } = {}) {
   const opts = validatePublisherOptions({ mode, maxRetries, retryAfterCapSeconds, retryBaseDelayMs });
   if (opts.mode === "live") {
     return failureResult("NOT_PUBLISHED", "LIVE_PUBLICATION_DISABLED_IN_WORKSTREAM_C");
+  }
+  if (opts.mode === "owner-pilot" && ownerPilotAuthorized !== true) {
+    return failureResult("NOT_PUBLISHED", "OWNER_PILOT_AUTHORIZATION_REQUIRED");
   }
   const useTrustedInPrepare = opts.mode === "dry-run" || (opts.mode === "mock" && trusted !== undefined && trusted !== null);
   const prepared = preparePublication({
@@ -309,6 +314,7 @@ export async function publishArtifact({
     allowedWorkflows,
     maxBytes,
     requireTrusted: useTrustedInPrepare,
+    requireWorkflowMetadata: opts.mode !== "owner-pilot",
   });
   if (prepared.state !== "PREPARED") return prepared;
   const normalized = prepared.evidence;
@@ -327,21 +333,51 @@ export async function publishArtifact({
     return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
   }
   if (!client) return failureResult("FAILED", "CLIENT_REQUIRED_FOR_MOCK_MODE");
-  let trustedMetadata;
-  try {
-    const pullRequest = await client.getPullRequest(owner, repo, normalized.pullRequestNumber);
-    const workflowRun = await client.getWorkflowRun(
-      owner,
-      repo,
-      normalized.workflowRunId,
-      normalized.workflowRunAttempt
-    );
-    trustedMetadata = { pullRequest, workflowRun };
-  } catch (error) {
-    const result = mapApiError(error);
-    return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
+  let trustedCheck;
+  if (opts.mode === "owner-pilot") {
+    const a = normalized.attestations;
+    const scopeOk =
+      normalized.evidenceSource === "local-synthetic" &&
+      a &&
+      a.evidenceOrigin === "SYNTHETIC" &&
+      a.qa === "SYNTHETIC" &&
+      a.security === "SYNTHETIC" &&
+      ["MISSING", "SYNTHETIC"].includes(a.platformWorkflow) &&
+      ["MISSING", "SYNTHETIC"].includes(a.ownerApproval) &&
+      ["MISSING", "SYNTHETIC"].includes(a.independentReview) &&
+      typeof normalized.artifactName === "string" &&
+      normalized.artifactName.startsWith("jm-pilot-") &&
+      normalized.pullRequestNumber >= 1 &&
+      !normalized.workflowRunId &&
+      !normalized.workflowRunAttempt;
+    if (!scopeOk) {
+      const result = failureResult("FAILED", "OWNER_PILOT_SCOPE_MISMATCH");
+      return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
+    }
+    try {
+      const pullRequest = await client.getPullRequest(owner, repo, normalized.pullRequestNumber);
+      trustedCheck = validateOwnerPilotProvenance(normalized, pullRequest);
+    } catch (error) {
+      const result = mapApiError(error);
+      return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
+    }
+  } else {
+    let trustedMetadata;
+    try {
+      const pullRequest = await client.getPullRequest(owner, repo, normalized.pullRequestNumber);
+      const workflowRun = await client.getWorkflowRun(
+        owner,
+        repo,
+        normalized.workflowRunId,
+        normalized.workflowRunAttempt
+      );
+      trustedMetadata = { pullRequest, workflowRun };
+    } catch (error) {
+      const result = mapApiError(error);
+      return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
+    }
+    trustedCheck = validateProvenance(normalized, trustedMetadata, { allowedWorkflows });
   }
-  const trustedCheck = validateProvenance(normalized, trustedMetadata, { allowedWorkflows });
   if (!trustedCheck.ok) {
     const result = failureResult(provenanceFailureState(trustedCheck), trustedCheck.codes[0] ?? "PROVENANCE_INVALID", {
       errors: trustedCheck.errors,
@@ -491,6 +527,7 @@ export async function publishArtifact({
       identity,
       semanticHash: prepared.semanticHash,
       contentHash: prepared.contentHash,
+      ...(opts.mode === "owner-pilot" ? { publicationMechanism: "OWNER_AUTHENTICATED_LOCAL_PILOT" } : {}),
     };
     return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
   } catch (error) {
@@ -499,14 +536,17 @@ export async function publishArtifact({
   }
 }
 
-const USAGE = `Usage: node scripts/pr-artifacts/publish.mjs --evidence <evidence.json> --package-manifest <manifest.json> --trusted <trusted.json> [--mode dry-run|mock|live]
+const USAGE = `Usage: node scripts/pr-artifacts/publish.mjs --evidence <evidence.json> --package-manifest <manifest.json> [--trusted <trusted.json>] [--mode dry-run|mock|live|owner-pilot] [--owner-authorized-pilot]
 
-Default mode is dry-run (no network). Live writes are disabled in Workstream C.
-Mock mode uses an in-memory GitHub mock; no real token or network is used.
+Default mode is dry-run (no network). Workstream C live mode is denied fail-closed.
+Mock mode uses an in-memory GitHub mock and requires explicit --trusted fixture.
+Owner-pilot mode is a Workstream D local owner-authenticated pilot gate: it requires
+both --mode owner-pilot and --owner-authorized-pilot plus GH_TOKEN from existing gh auth;
+no workflow/default-branch change is implied.
 `;
 
 function parseCliArgs(argv) {
-  const opts = { evidence: null, packageManifest: null, trusted: null, mode: "dry-run", help: false };
+  const opts = { evidence: null, packageManifest: null, trusted: null, mode: "dry-run", ownerAuthorizedPilot: false, help: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") opts.help = true;
@@ -514,6 +554,7 @@ function parseCliArgs(argv) {
     else if (arg === "--package-manifest") opts.packageManifest = argv[++i];
     else if (arg === "--trusted") opts.trusted = argv[++i];
     else if (arg === "--mode") opts.mode = argv[++i];
+    else if (arg === "--owner-authorized-pilot") opts.ownerAuthorizedPilot = true;
     else throw new CollectorError("INVALID_ARGUMENT", `Unknown argument: ${arg}`);
   }
   return opts;
@@ -545,6 +586,29 @@ async function main() {
   } catch {
     console.error("malformed: input files must be valid JSON");
     return 2;
+  }
+  if (opts.mode === "owner-pilot") {
+    if (!opts.ownerAuthorizedPilot) {
+      const result = await publishArtifact({ evidence, packageManifest, trusted, mode: "owner-pilot", ownerPilotAuthorized: false });
+      console.log(JSON.stringify(result, null, 2));
+      return 1;
+    }
+    const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+    if (!token) {
+      console.error("malformed: GH_TOKEN is required for owner-pilot mode");
+      return 2;
+    }
+    const client = new GitHubArtifactClient({ token });
+    const result = await publishArtifact({
+      evidence,
+      packageManifest,
+      trusted,
+      client,
+      mode: "owner-pilot",
+      ownerPilotAuthorized: true,
+    });
+    console.log(JSON.stringify(result, null, 2));
+    return result.state === "PUBLISHED" || result.state === "UNCHANGED" ? 0 : 1;
   }
   if (opts.mode === "live") {
     const result = await publishArtifact({ evidence, packageManifest, trusted, mode: "live" });
@@ -589,7 +653,7 @@ async function main() {
     return result.state === "PUBLISHED" || result.state === "UNCHANGED" ? 0 : 1;
   }
   if (opts.mode !== "dry-run") {
-    console.error("malformed: mode must be dry-run, mock or live");
+    console.error("malformed: mode must be dry-run, mock, live or owner-pilot");
     return 2;
   }
   const result = await publishArtifact({ evidence, packageManifest, trusted, mode: "dry-run" });

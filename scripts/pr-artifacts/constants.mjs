@@ -51,6 +51,27 @@ export const FINDING_SEVERITY_SET = new Set(FINDING_SEVERITIES);
 export const FINDING_STATUSES = Object.freeze(["OPEN", "FIXED", "ACCEPTED", "DEFERRED"]);
 export const FINDING_STATUS_SET = new Set(FINDING_STATUSES);
 
+
+export const ATTESTATION_VALUES = Object.freeze([
+  "SELF_REPORTED",
+  "PLATFORM_REPORTED",
+  "INDEPENDENTLY_VERIFIED",
+  "REVIEWER_REPORTED",
+  "SYNTHETIC",
+  "OWNER_AUTHORIZED",
+  "MISSING",
+]);
+export const ATTESTATION_SET = new Set(ATTESTATION_VALUES);
+
+export const ALLOWED_ATTESTATION_FIELDS = Object.freeze([
+  "evidenceOrigin",
+  "qa",
+  "security",
+  "platformWorkflow",
+  "independentReview",
+  "ownerApproval",
+]);
+
 export const TRUSTED_LINK_KINDS = Object.freeze(["pr", "commit", "workflow-run", "report-path"]);
 export const TRUSTED_LINK_KIND_SET = new Set(TRUSTED_LINK_KINDS);
 
@@ -205,6 +226,8 @@ export const ALLOWED_TOP_LEVEL_FIELDS = Object.freeze([
   "checks",
   "metrics",
   "reviewLifecycle",
+  "artifactName",
+  "attestations",
 ]);
 
 export const ALLOWED_REFERENCE_FIELDS = Object.freeze(["id", "label", "reference", "commitSha", "link"]);

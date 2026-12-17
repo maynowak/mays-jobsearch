@@ -157,3 +157,23 @@ published.
   version solely for volatile metadata.
 - `extract-package.mjs` enforces hard ceilings in addition to configurable smaller limits; intermediate
   directory checks are local-only TOCTOU-minimized. No attachments or external assets are published.
+
+## Workstream D1 — attestation contract and gated owner-authenticated pilot mode
+
+- Optional top-level `attestations` distinguishes `SELF_REPORTED`, `PLATFORM_REPORTED`,
+  `INDEPENDENTLY_VERIFIED`, `REVIEWER_REPORTED`, `SYNTHETIC`, `OWNER_AUTHORIZED` and explicit `MISSING`.
+  Validation prevents self-reported/synthetic evidence from claiming independent verification,
+  requires GitHub Actions workflow provenance for `platformWorkflow: PLATFORM_REPORTED`, requires a
+  review lifecycle for reviewer claims, and requires top-level owner approval for `OWNER_AUTHORIZED`.
+  Rendered reports show the attestation table and explicit `MISSING` values.
+- Synthetic-origin reports visibly carry `SYNTHETIC PILOT`, `NOT PRODUCT ACCEPTANCE` and
+  `NOT RELEASE AUTHORIZATION` labels. Dedicated pilot artifact names must match `jm-pilot-*` and are
+  restricted to SYNTHETIC attestation origin.
+- `publish.mjs --mode owner-pilot` is a separately gated local owner-authenticated pilot mechanism:
+  it requires both `--mode owner-pilot` and `--owner-authorized-pilot`, synthetic pilot scope
+  (`local-synthetic`, dedicated pilot artifact name, SYNTHETIC attestations, no workflow provenance,
+  positive PR number), and `GH_TOKEN` from existing local `gh` authentication. It validates actual PR
+  metadata/head/base via GET, dedup/association, bounded PUT retry, read-back and head recheck; it never
+  deletes, never calls PATCH, and does not enable the workflow/default-branch publisher path.
+  Without the explicit flag it returns `NOT_PUBLISHED` / `OWNER_PILOT_AUTHORIZATION_REQUIRED` before any
+  network call. Default mode remains `DRY_RUN`; Workstream C `live` mode remains denied.

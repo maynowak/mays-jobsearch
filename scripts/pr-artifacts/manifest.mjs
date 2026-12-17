@@ -64,7 +64,7 @@ export function createPackageManifest(evidence, { sourceAdapters = [] } = {}) {
     headSha: evidence.headSha,
     testedSha: evidence.testedSha,
     artifactProfile: evidence.artifactProfile,
-    artifactName: profile.artifactName,
+    artifactName: evidence.artifactName ?? profile.artifactName,
     evidenceSha256: digest.sha256,
     evidenceBytes: digest.bytes,
     sourceAdapters: adapters,
@@ -94,7 +94,7 @@ export function validatePackageManifest(manifest, evidence) {
     add("INVALID_PACKAGE_TYPE", "manifest.packageType", "Unexpected package type");
   }
   const profile = PROFILE_CONTRACTS[evidence?.artifactProfile];
-  const expectedName = profile?.artifactName;
+  const expectedName = evidence?.artifactName ?? profile?.artifactName;
   for (const field of ["taskId", "repository", "pullRequestNumber", "baseSha", "headSha", "testedSha", "artifactProfile"]) {
     if (manifest[field] !== evidence?.[field]) {
       add("PACKAGE_IDENTITY_MISMATCH", `manifest.${field}`, "Package manifest identity does not match evidence");

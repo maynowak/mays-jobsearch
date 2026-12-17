@@ -3,6 +3,7 @@
 // evidence for PASS all fail closed.
 
 import {
+  ALLOWED_ATTESTATION_FIELDS,
   ALLOWED_CHECK_FIELDS,
   ALLOWED_METRIC_FIELDS,
   ALLOWED_REFERENCE_FIELDS,
@@ -10,6 +11,7 @@ import {
   ALLOWED_REVIEW_LIFECYCLE_FIELDS,
   ALLOWED_REVIEW_ROUND_FIELDS,
   ALLOWED_TOP_LEVEL_FIELDS,
+  ATTESTATION_SET,
   CATEGORY_SET,
   EVIDENCE_SCHEMA_VERSION,
   EVIDENCE_SOURCE_SET,
@@ -545,6 +547,124 @@ function validateReviewLifecycle(errors, value, { referenceIds }) {
   };
 }
 
+
+const ATTESTATION_FIELD_ALLOWED = Object.freeze({
+  evidenceOrigin: new Set(["SELF_REPORTED", "PLATFORM_REPORTED", "SYNTHETIC", "MISSING"]),
+  qa: new Set(["SELF_REPORTED", "PLATFORM_REPORTED", "INDEPENDENTLY_VERIFIED", "SYNTHETIC", "MISSING"]),
+  security: new Set(["SELF_REPORTED", "PLATFORM_REPORTED", "INDEPENDENTLY_VERIFIED", "SYNTHETIC", "MISSING"]),
+  platformWorkflow: new Set(["SELF_REPORTED", "PLATFORM_REPORTED", "SYNTHETIC", "MISSING"]),
+  independentReview: new Set(["SELF_REPORTED", "REVIEWER_REPORTED", "INDEPENDENTLY_VERIFIED", "SYNTHETIC", "MISSING"]),
+  ownerApproval: new Set(["SELF_REPORTED", "OWNER_AUTHORIZED", "SYNTHETIC", "MISSING"]),
+});
+const PILOT_ARTIFACT_NAME_RE = /^jm-pilot-[a-z0-9][a-z0-9-]{0,60}[a-z0-9]$/;
+
+function validateAttestations(errors, value, context) {
+  if (value === undefined) return undefined;
+  if (!isPlainObject(value)) {
+    addError(errors, "INVALID_TYPE", "attestations", "Expected an object");
+    return null;
+  }
+  const allowed = new Set(ALLOWED_ATTESTATION_FIELDS);
+  let unknown = false;
+  for (const key of Object.keys(value)) {
+    if (!allowed.has(key)) {
+      unknown = true;
+      addError(errors, "UNKNOWN_FIELD", "attestations", "Unknown attestation field is not allowed");
+    }
+  }
+  const normalized = {};
+  let valid = !unknown;
+  for (const field of ALLOWED_ATTESTATION_FIELDS) {
+    if (!Object.prototype.hasOwnProperty.call(value, field)) {
+      addError(errors, "MISSING_FIELD", `attestations.${field}`, "Required attestation field is missing");
+      valid = false;
+      continue;
+    }
+    const candidate = value[field];
+    if (typeof candidate !== "string" || !ATTESTATION_SET.has(candidate) || !ATTESTATION_FIELD_ALLOWED[field].has(candidate)) {
+      addError(errors, "INVALID_ATTESTATION", `attestations.${field}`, "Unsupported attestation class for this field");
+      valid = false;
+      continue;
+    }
+    normalized[field] = candidate;
+  }
+  if (!valid) return null;
+
+  if (
+    normalized.platformWorkflow === "PLATFORM_REPORTED" &&
+    !(context.evidenceSource === "github-actions" && context.workflowRunId && context.workflowRunAttempt)
+  ) {
+    addError(
+      errors,
+      "PLATFORM_ATTESTATION_WITHOUT_PROVENANCE",
+      "attestations.platformWorkflow",
+      "PLATFORM_REPORTED requires github-actions evidence with workflow run id and attempt"
+    );
+    valid = false;
+  }
+  if (normalized.evidenceOrigin === "SELF_REPORTED") {
+    for (const field of ["qa", "security", "independentReview"]) {
+      if (normalized[field] === "INDEPENDENTLY_VERIFIED") {
+        addError(
+          errors,
+          "SELF_REPORTED_CANNOT_SELF_VERIFY",
+          `attestations.${field}`,
+          "PR-authored or self-reported evidence cannot establish independent verification by itself"
+        );
+        valid = false;
+      }
+    }
+  }
+  if (normalized.evidenceOrigin === "SYNTHETIC") {
+    for (const field of ALLOWED_ATTESTATION_FIELDS) {
+      if (field === "evidenceOrigin") continue;
+      if (!["SYNTHETIC", "MISSING"].includes(normalized[field])) {
+        addError(
+          errors,
+          "SYNTHETIC_ATTESTATION_CONFLICT",
+          `attestations.${field}`,
+          "Synthetic evidence cannot claim real product acceptance, platform verification or owner release authorization"
+        );
+        valid = false;
+      }
+    }
+  }
+  if (normalized.ownerApproval === "OWNER_AUTHORIZED" && context.ownerAuthorization !== "APPROVED") {
+    addError(
+      errors,
+      "OWNER_AUTHORIZATION_CONFLICT",
+      "attestations.ownerApproval",
+      "OWNER_AUTHORIZED requires top-level ownerAuthorization APPROVED; workflow success does not imply owner approval"
+    );
+    valid = false;
+  }
+  if (normalized.independentReview === "REVIEWER_REPORTED" && !context.reviewLifecycle) {
+    addError(
+      errors,
+      "REVIEWER_ATTESTATION_WITHOUT_LIFECYCLE",
+      "attestations.independentReview",
+      "REVIEWER_REPORTED requires a review lifecycle source reference"
+    );
+    valid = false;
+  }
+  if (normalized.independentReview === "INDEPENDENTLY_VERIFIED") {
+    if (
+      !context.reviewLifecycle ||
+      !["PASS", "PASS_WITH_NOTES"].includes(context.reviewLifecycle.finalResult) ||
+      ["SELF_REPORTED", "SYNTHETIC"].includes(normalized.evidenceOrigin)
+    ) {
+      addError(
+        errors,
+        "REVIEWER_ATTESTATION_INVALID",
+        "attestations.independentReview",
+        "INDEPENDENTLY_VERIFIED requires an independent review lifecycle and non-self-reported/non-synthetic origin"
+      );
+      valid = false;
+    }
+  }
+  return valid ? normalized : null;
+}
+
 export function validateEvidence(input) {
   const errors = [];
   if (!isPlainObject(input)) {
@@ -661,6 +781,34 @@ export function validateEvidence(input) {
   const checks = validateChecks(errors, input.checks, { testedSha, referenceIds });
   const metrics = validateMetrics(errors, input.metrics);
   const reviewLifecycle = validateReviewLifecycle(errors, input.reviewLifecycle, { referenceIds });
+  const attestations = validateAttestations(errors, input.attestations, {
+    evidenceSource,
+    workflowRunId,
+    workflowRunAttempt,
+    ownerAuthorization,
+    reviewLifecycle,
+  });
+  let artifactName;
+  if (input.artifactName !== undefined) {
+    if (typeof input.artifactName !== "string" || !PILOT_ARTIFACT_NAME_RE.test(input.artifactName)) {
+      addError(
+        errors,
+        "INVALID_ARTIFACT_NAME",
+        "artifactName",
+        "Custom artifact names are restricted to dedicated jm-pilot-* synthetic pilot names"
+      );
+    } else {
+      artifactName = input.artifactName;
+      if (!attestations || attestations.evidenceOrigin !== "SYNTHETIC") {
+        addError(
+          errors,
+          "PILOT_ARTIFACT_NAME_REQUIRES_SYNTHETIC",
+          "artifactName",
+          "Dedicated pilot artifact names require SYNTHETIC attestation origin"
+        );
+      }
+    }
+  }
 
   if (artifactProfile && !PROFILE_CONTRACTS[artifactProfile].complete) {
     const supportedCategories = new Set(PROFILE_CONTRACTS[artifactProfile].categories);
@@ -801,6 +949,8 @@ export function validateEvidence(input) {
     checks,
     metrics,
     ...(reviewLifecycle ? { reviewLifecycle } : {}),
+    ...(attestations ? { attestations } : {}),
+    ...(artifactName ? { artifactName } : {}),
   };
   return { ok: true, errors: [], value: normalized };
 }

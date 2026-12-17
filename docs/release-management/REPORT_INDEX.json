@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2110,
-    "topLevelReports": 771,
+    "reportFilesTotal": 2111,
+    "topLevelReports": 772,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396763804
+    "bytes": 396783570
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 691,
+      "entries": 692,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
-      "reportRefs": 761,
+      "reportRefs": 762,
       "prs": [
         1,
         2,
@@ -1153,6 +1153,7 @@
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md",
+      "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-EXECUTION-REPORT.md",
       "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
@@ -1260,7 +1261,7 @@
     ]
   },
   "linkCheck": {
-    "files": 912,
+    "files": 913,
     "links": 496,
     "localLinks": 358,
     "broken": [
@@ -8869,6 +8870,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-EXECUTION-REPORT.md",
+      "bytes": 19766,
+      "contentHash": "7af7c582bf873695",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01D — Workstream D1 Preflight and Pilot Preparation Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `CONTROLLED LIVE PILOT PREFLIGHT COMPLETE — SECURITY AND AUTHORIZATION BOUNDARIES VERIFIED — AWAITING OWNER APPROVAL`",
+      "firstDate": "2026-12-16",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        1
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

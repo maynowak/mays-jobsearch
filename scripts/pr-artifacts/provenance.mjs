@@ -121,3 +121,39 @@ export function validateProvenance(evidence, trusted, { allowedWorkflows = DEFAU
   const stale = codes.some((code) => STALE_CODES.has(code));
   return { ok: errors.length === 0, stale, codes, errors };
 }
+
+export function validateOwnerPilotProvenance(evidence, pullRequest) {
+  const errors = [];
+  if (!isPlainObject(pullRequest)) {
+    add(errors, "OWNER_PILOT_PR_METADATA_MISSING", "pullRequest", "Trusted pull request metadata is required for owner-authenticated pilot publication");
+    return { ok: false, stale: false, codes: errors.map((issue) => issue.code), errors };
+  }
+  const repository = evidence.repository;
+  const prBaseRepo = repoName(pullRequest.base && pullRequest.base.repo);
+  const prHeadRepo = repoName(pullRequest.head && pullRequest.head.repo);
+  if (prBaseRepo !== repository) {
+    add(errors, "PROVENANCE_REPOSITORY_MISMATCH", "pullRequest.base.repo.full_name", "PR base repository does not match evidence repository");
+  }
+  if (prHeadRepo !== repository) {
+    add(errors, "FORK_EVIDENCE_REJECTED", "pullRequest.head.repo.full_name", "External fork or mismatched head repository is not allowed");
+  }
+  if (pullRequest.number !== evidence.pullRequestNumber) {
+    add(errors, "PROVENANCE_PR_MISMATCH", "pullRequest.number", "PR number does not match evidence");
+  }
+  if (pullRequest.state !== "open") {
+    add(errors, "PR_NOT_OPEN", "pullRequest.state", "Pull request is not open");
+  }
+  const currentHead = pullRequest.head && pullRequest.head.sha;
+  const baseSha = pullRequest.base && pullRequest.base.sha;
+  if (currentHead !== evidence.testedSha) {
+    add(errors, "CURRENT_HEAD_DRIFT", "pullRequest.head.sha", "Actually tested SHA does not match the current PR head");
+  }
+  if (currentHead !== evidence.headSha) {
+    add(errors, "HEAD_SHA_DRIFT", "pullRequest.head.sha", "PR head SHA does not match the current trusted PR head");
+  }
+  if (baseSha !== evidence.baseSha) {
+    add(errors, "BASE_SHA_DRIFT", "pullRequest.base.sha", "PR base SHA does not match the trusted base");
+  }
+  const codes = errors.map((issue) => issue.code);
+  return { ok: errors.length === 0, stale: codes.some((code) => STALE_CODES.has(code)), codes, errors };
+}
