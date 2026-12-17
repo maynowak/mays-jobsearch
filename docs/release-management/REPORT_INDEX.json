@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2119,
-    "topLevelReports": 780,
+    "reportFilesTotal": 2121,
+    "topLevelReports": 782,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396868299
+    "bytes": 396895036
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 700,
+      "entries": 702,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
-      "reportRefs": 770,
+      "reportRefs": 772,
       "prs": [
         1,
         2,
@@ -1152,6 +1152,7 @@
       "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
+      "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01-INTEGRATION-REVIEW-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-EXECUTION-REPORT.md",
@@ -1265,7 +1266,7 @@
     ]
   },
   "linkCheck": {
-    "files": 921,
+    "files": 923,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -8840,6 +8841,28 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01-INTEGRATION-REVIEW-REPORT.md",
+      "bytes": 17000,
+      "contentHash": "c7c3e408cfd8f926",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01 — Final Integration Readiness Review Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `PR ARTIFACT INFRASTRUCTURE — SECURITY ACCEPTED — INTEGRATION REVIEW COMPLETE — AUTOMATIC PUBLICATION DISABLED — AWAI",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01-INTEGRATION-REVIEW"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md",
       "bytes": 12520,
       "contentHash": "1c0321e1ff451ea3",
@@ -9046,6 +9069,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN-03.md",
+      "bytes": 9737,
+      "contentHash": "e81fd0731fa6c271",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN-03 — Closure Evidence",
+      "category": "security",
+      "classification": "auto",
+      "status": "** `CORRECTION-03 PUSHED — ALL 20 KNOWN GHAS ALERTS REMEDIATED_VERIFIED — ZERO NEW FINDINGS — EXISTING SECURITY GATES PR",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN-03"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
