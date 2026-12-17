@@ -178,7 +178,6 @@ export function writeOutputFileSafely(outPath, data) {
     closeSync(fd);
     fd = undefined;
     renameSync(tempPath, out);
-    tempCreated = false;
   } catch (error) {
     if (fd !== undefined) closeSync(fd);
     if (tempCreated) {

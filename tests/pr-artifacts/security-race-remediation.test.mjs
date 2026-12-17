@@ -243,7 +243,12 @@ describe("final filesystem hardening", () => {
       } finally {
         closeSync(oldFd);
       }
-      expect(readFileSync(out, "utf8")).toBe("NEW_CONTENT");
+      const newFd = openSync(out, "r");
+      try {
+        expect(readFileSync(newFd, "utf8")).toBe("NEW_CONTENT");
+      } finally {
+        closeSync(newFd);
+      }
 
       const target = join(dir, "hardlink-target.md");
       writeFileSync(target, "HARDLINK_ORIGINAL", "utf8");
