@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2117,
-    "topLevelReports": 778,
+    "reportFilesTotal": 2119,
+    "topLevelReports": 780,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396848246
+    "bytes": 396868299
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 698,
+      "entries": 700,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
-      "reportRefs": 768,
+      "reportRefs": 770,
       "prs": [
         1,
         2,
@@ -1265,7 +1265,7 @@
     ]
   },
   "linkCheck": {
-    "files": 919,
+    "files": 921,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -8986,6 +8986,26 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-CORRECTION-03.md",
+      "bytes": 9733,
+      "contentHash": "6f9c69d86fdb863b",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-CORRECTION-03",
+      "category": "security",
+      "classification": "auto",
+      "status": "** `FILESYSTEM TEST ROOT CAUSE CORRECTED — ORIGINAL SECURITY ASSERTIONS PRESERVED — LOCAL SCANNER EVIDENCE DOCUMENTED — ",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-CORRECTION-03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-REMEDIATION.md",
       "bytes": 9289,
       "contentHash": "0d32f3e8cbe884ec",
@@ -9008,6 +9028,28 @@
       "flags": [
         "self-declared-superseded-or-historical"
       ]
+    },
+    {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN-02.md",
+      "bytes": 10320,
+      "contentHash": "c5464de12317ff51",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN-02 — Closure Evidence",
+      "category": "security",
+      "classification": "auto",
+      "status": "** `CORRECTION-02 PUSHED — GHAS RESCAN EXECUTED — 19 KNOWN ALERTS REMEDIATED_VERIFIED — 1 NEW OPEN HIGH ALERT (173) — AC",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-SECURITY-RESCAN.md",

@@ -1,7 +1,7 @@
 // Local security remediation regression tests for the CodeQL file-system race findings.
 import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { closeSync, linkSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { closeSync, linkSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -231,8 +231,8 @@ describe("final filesystem hardening", () => {
     }
   });
 
-  it("writes existing regular outputs without truncating the old inode and rejects hardlinked outputs", () => {
-    const dir = tempDir("pr-artifacts-output-hardening-");
+  it("preserves old inode content after atomic output replacement", () => {
+    const dir = tempDir("pr-artifacts-output-old-inode-");
     try {
       const out = join(dir, "report.md");
       writeFileSync(out, "OLD_CONTENT", "utf8");
@@ -243,13 +243,26 @@ describe("final filesystem hardening", () => {
       } finally {
         closeSync(oldFd);
       }
-      const newFd = openSync(out, "r");
-      try {
-        expect(readFileSync(newFd, "utf8")).toBe("NEW_CONTENT");
-      } finally {
-        closeSync(newFd);
-      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 
+  it("writes replaced content to the destination path after atomic output replacement", () => {
+    const dir = tempDir("pr-artifacts-output-new-path-");
+    try {
+      const out = join(dir, "report.md");
+      writeFileSync(out, "OLD_CONTENT", "utf8");
+      writeOutputFileSafely(out, "NEW_CONTENT");
+      expect(readFileSync(out, "utf8")).toBe("NEW_CONTENT");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects hardlinked output paths without modifying either link", () => {
+    const dir = tempDir("pr-artifacts-output-hardlink-");
+    try {
       const target = join(dir, "hardlink-target.md");
       writeFileSync(target, "HARDLINK_ORIGINAL", "utf8");
       const hardlinkOut = join(dir, "hardlink-out.md");
@@ -369,7 +382,7 @@ describe("final filesystem hardening", () => {
       symlinkSync(outside, join(temp, "link-to-outside"));
       cleanupPrivateDirectory(temp);
       expect(readFileSync(outsideFile, "utf8")).toBe("KEEP");
-      expect(() => statSync(temp)).toThrow();
+      expect(() => statSync(temp)).toThrow(/ENOENT/);
 
       const linkRoot = join(dir, "link-root");
       symlinkSync(outside, linkRoot);
