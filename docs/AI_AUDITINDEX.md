@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 811 |
-| Einträge mit Report-Verweis | 763 |
-| Verknüpfte Reports | 769 |
+| Log-Einträge | 812 |
+| Einträge mit Report-Verweis | 764 |
+| Verknüpfte Reports | 770 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -918,4 +918,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-16 | rel-2026-12-16-2-15-1 | **PREPARED — OWNER RELEASE APPROVAL PENDING — KEIN PUSH/PR/MERGE/TAG/RELEASE/DEPLOY** | docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md |
 | 2026-12-16 | rel-2026-12-16-2-15-1 | NOT_STATED | docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md |
 | 2026-12-16 | rel-2026-12-16-2-15-1 | NOT_STATED | docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md |
+| 2026-12-17 | JM-CAREER-DASHBOARD-ANALYTICS-01 | **COMPLETE — LOCAL PRODUCT CANDIDATE READY — KEIN PUSH/PR/PREVIEW/DEPLOY — VERSION 2.15.1 UNVERÄNDERT** | docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md |
 

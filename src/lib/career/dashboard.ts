@@ -45,7 +45,8 @@ const ACTIVE: ApplicationStatus[] = ["submitted", "feedback", "interview", "offe
 const RESPONSE: ApplicationStatus[] = ["feedback", "interview", "offer", "rejected"];
 const SUBMITTED_OR_LATER: ApplicationStatus[] = ["submitted", "feedback", "interview", "offer", "rejected"];
 
-function uniqueApplications(applications: SessionApplicationV1[]): SessionApplicationV1[] {
+/** Shared dedup: highest version, then latest updatedAt, per localId. */
+export function uniqueApplications(applications: SessionApplicationV1[]): SessionApplicationV1[] {
   const unique = new Map<string, SessionApplicationV1>();
   for (const application of applications) {
     const current = unique.get(application.localId);

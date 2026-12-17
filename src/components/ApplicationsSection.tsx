@@ -8,7 +8,7 @@ import type { ApplicationMigrationPortV1, ApplicationRepository } from "../lib/a
 import type { CvDocument, Job, ModelOption } from "../types";
 import type { PersistentCv } from "../lib/cvStorageApi";
 import type { CvBuilderProfileV1 } from "../lib/cvBuilder/profileTypes";
-import CareerDashboard from "./CareerDashboard";
+import CareerDashboard, { type CareerDashboardDrillDown } from "./CareerDashboard";
 import { computeCareerDashboard } from "../lib/career/dashboard";
 import CareerPlanningPanel from "./CareerPlanningPanel";
 import { CareerContextExchange } from "./CareerContextExchange";
@@ -799,6 +799,13 @@ export default function ApplicationsSection({
     });
   };
 
+  // JM-CAREER-DASHBOARD-ANALYTICS-01: dashboard drill-down. Maps onto the
+  // existing filter state only — no routing, no API call, no reload.
+  const handleCareerDrillDown = (target: CareerDashboardDrillDown) => {
+    setFilter(target.kind === "status" ? target.status : "all");
+    focusAreaTarget("applications-title");
+  };
+
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, tab: ApplicationTab) => {
     const index = APPLICATION_TABS.indexOf(tab);
     let nextIndex: number;
@@ -1450,7 +1457,13 @@ export default function ApplicationsSection({
               </span>
               <h3 id="applications-career-title" tabIndex={-1}>{t("applications.cockpit.careerTitle")}</h3>
             </div>
-            <CareerDashboard dashboard={careerDashboard} hiddenMetrics={["totalApplications", "drafts"]} />
+            <CareerDashboard
+              dashboard={careerDashboard}
+              hiddenMetrics={["totalApplications", "drafts"]}
+              applications={applications}
+              careerContext={careerContext}
+              onDrillDown={handleCareerDrillDown}
+            />
             <CareerPlanningPanel planning={careerPlanning} />
             <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} onReset={resetCareerContext} />
           </section>

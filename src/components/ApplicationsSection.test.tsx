@@ -842,6 +842,54 @@ describe("APP-02 ApplicationsSection", () => {
     expect(document.querySelectorAll(".applications-list__item")).toHaveLength(3);
   });
 
+  it("drills down from the career dashboard charts into the existing application filter", async () => {
+    const draftApp = draft({
+      localId: "local-draft",
+      job: { ...job, jobId: "job-draft", title: "Draft Job", companyName: "Draft Co" },
+    });
+    const submittedApp: SessionApplicationV1 = {
+      ...draft({
+        localId: "local-submitted",
+        job: { ...job, jobId: "job-submitted", title: "Submitted Job", companyName: "Sub Co" },
+      }),
+      status: "submitted",
+    };
+    const rejectedApp: SessionApplicationV1 = {
+      ...draft({
+        localId: "local-rejected",
+        job: { ...job, jobId: "job-rejected", title: "Rejected Job", companyName: "Rej Co" },
+      }),
+      status: "rejected",
+    };
+    renderSection([draftApp, submittedApp, rejectedApp]);
+    await screen.findByText("Submitted Job");
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(3);
+
+    const rejectionPanel = document.querySelector<HTMLElement>(".career-dashboard__rejection-panel");
+    expect(rejectionPanel).not.toBeNull();
+    expect(rejectionPanel?.getAttribute("aria-label")).toBe(
+      "Absagen · kompakt: 1 · 33,3 % · von 3",
+    );
+    fireEvent.click(rejectionPanel as HTMLElement);
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("rejected");
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(1);
+    expect(document.querySelector(".applications-list")?.textContent).toContain("Rejected Job");
+    await waitFor(() => expect(document.getElementById("applications-title")).toHaveFocus());
+
+    const submittedKpi = document.querySelector<HTMLElement>(
+      '.career-dashboard__kpi[data-status="applied"]',
+    );
+    expect(submittedKpi?.getAttribute("aria-label")).toBe("Beworben: 1 · 33,3 % von 3");
+    fireEvent.click(submittedKpi as HTMLElement);
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("submitted");
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(1);
+    expect(document.querySelector(".applications-list")?.textContent).toContain("Submitted Job");
+
+    fireEvent.click(screen.getByRole("button", { name: "Alle" }));
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("all");
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(3);
+  });
+
   it("sorts open follow-ups before applications without a due action", async () => {
     const future = {
       ...draft({ localId: "future", job: { ...job, jobId: "future", title: "Future Job" } }),
