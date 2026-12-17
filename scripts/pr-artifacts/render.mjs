@@ -98,6 +98,11 @@ function renderValidated(normalized, semanticHash) {
   if (normalized.evidenceSource === "local-synthetic") {
     lines.push("> **Synthetic evidence:** local synthetic input — not real project acceptance and not published.");
   }
+  if (normalized.pullRequestNumber === 0 && normalized.evidenceSource === "local-synthetic") {
+    lines.push(
+      "> **Local template only:** PR number 0 and placeholder SHA — not publishable; bind to an authorized draft PR and verified HEAD before publication."
+    );
+  }
   if (normalized.attestations?.evidenceOrigin === "SYNTHETIC") {
     lines.push(">");
     lines.push("> **SYNTHETIC PILOT**");
@@ -200,7 +205,7 @@ function renderValidated(normalized, semanticHash) {
     const review = normalized.reviewLifecycle;
     lines.push("## Review Lifecycle");
     lines.push("");
-    lines.push("### Current Acceptance");
+    lines.push(normalized.attestations?.evidenceOrigin === "SYNTHETIC" ? "### Synthetic Review State (not product acceptance)" : "### Current Acceptance");
     lines.push("");
     lines.push(
       ...table(

@@ -122,11 +122,33 @@ export function validateProvenance(evidence, trusted, { allowedWorkflows = DEFAU
   return { ok: errors.length === 0, stale, codes, errors };
 }
 
-export function validateOwnerPilotProvenance(evidence, pullRequest) {
+export function validateOwnerPilotProvenance(
+  evidence,
+  pullRequest,
+  { authorizedPullRequestNumber, authorizedHeadSha } = {}
+) {
   const errors = [];
   if (!isPlainObject(pullRequest)) {
     add(errors, "OWNER_PILOT_PR_METADATA_MISSING", "pullRequest", "Trusted pull request metadata is required for owner-authenticated pilot publication");
     return { ok: false, stale: false, codes: errors.map((issue) => issue.code), errors };
+  }
+  if (!Number.isInteger(authorizedPullRequestNumber) || authorizedPullRequestNumber < 1) {
+    add(errors, "OWNER_PILOT_AUTHORIZATION_SCOPE_MISMATCH", "authorizedPullRequestNumber", "Explicit authorized pilot PR number is required");
+  } else if (evidence.pullRequestNumber !== authorizedPullRequestNumber) {
+    add(errors, "OWNER_PILOT_UNAUTHORIZED_PR", "evidence.pullRequestNumber", "Evidence PR number does not match the explicitly authorized pilot PR");
+  }
+  if (typeof authorizedHeadSha !== "string" || !/^[0-9a-f]{40}$/.test(authorizedHeadSha)) {
+    add(errors, "OWNER_PILOT_AUTHORIZATION_SCOPE_MISMATCH", "authorizedHeadSha", "Explicit authorized pilot HEAD SHA is required");
+  } else {
+    if (evidence.headSha !== authorizedHeadSha || evidence.testedSha !== authorizedHeadSha) {
+      add(errors, "OWNER_PILOT_UNAUTHORIZED_HEAD", "evidence.headSha", "Evidence head/tested SHA does not match the explicitly authorized pilot HEAD");
+    }
+    if (pullRequest.head && pullRequest.head.sha !== authorizedHeadSha) {
+      add(errors, "OWNER_PILOT_UNAUTHORIZED_HEAD", "pullRequest.head.sha", "Current PR head does not match the explicitly authorized pilot HEAD");
+    }
+  }
+  if (pullRequest.draft !== true) {
+    add(errors, "OWNER_PILOT_PR_NOT_DRAFT", "pullRequest.draft", "Owner pilot publication is restricted to an explicitly authorized draft PR");
   }
   const repository = evidence.repository;
   const prBaseRepo = repoName(pullRequest.base && pullRequest.base.repo);

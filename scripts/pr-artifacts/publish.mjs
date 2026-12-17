@@ -9,6 +9,7 @@ import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   DEFAULT_ALLOWED_EVIDENCE_WORKFLOWS,
+  PILOT_ARTIFACT_NAMES,
   PROFILE_CONTRACTS,
   PUBLISHER_STATES,
 } from "./constants.mjs";
@@ -298,6 +299,8 @@ export async function publishArtifact({
   sleepImpl = (ms) => new Promise((resolveSleep) => setTimeout(resolveSleep, ms)),
   maxBytes,
   ownerPilotAuthorized = false,
+  authorizedPullRequestNumber,
+  authorizedHeadSha,
 } = {}) {
   const opts = validatePublisherOptions({ mode, maxRetries, retryAfterCapSeconds, retryBaseDelayMs });
   if (opts.mode === "live") {
@@ -336,6 +339,7 @@ export async function publishArtifact({
   let trustedCheck;
   if (opts.mode === "owner-pilot") {
     const a = normalized.attestations;
+    const expectedPilotName = PILOT_ARTIFACT_NAMES[normalized.artifactProfile];
     const scopeOk =
       normalized.evidenceSource === "local-synthetic" &&
       a &&
@@ -345,18 +349,30 @@ export async function publishArtifact({
       ["MISSING", "SYNTHETIC"].includes(a.platformWorkflow) &&
       ["MISSING", "SYNTHETIC"].includes(a.ownerApproval) &&
       ["MISSING", "SYNTHETIC"].includes(a.independentReview) &&
+      normalized.evidenceSource === "local-synthetic" &&
+      ["PENDING", "NOT_APPLICABLE", "NOT_REQUIRED"].includes(normalized.ownerAuthorization) &&
       typeof normalized.artifactName === "string" &&
-      normalized.artifactName.startsWith("jm-pilot-") &&
-      normalized.pullRequestNumber >= 1 &&
+      expectedPilotName !== undefined &&
+      normalized.artifactName === expectedPilotName &&
+      Number.isInteger(authorizedPullRequestNumber) &&
+      authorizedPullRequestNumber >= 1 &&
+      normalized.pullRequestNumber === authorizedPullRequestNumber &&
+      typeof authorizedHeadSha === "string" &&
+      /^[0-9a-f]{40}$/.test(authorizedHeadSha) &&
+      normalized.headSha === authorizedHeadSha &&
+      normalized.testedSha === authorizedHeadSha &&
       !normalized.workflowRunId &&
       !normalized.workflowRunAttempt;
     if (!scopeOk) {
-      const result = failureResult("FAILED", "OWNER_PILOT_SCOPE_MISMATCH");
+      const result = failureResult("FAILED", "OWNER_PILOT_AUTHORIZATION_SCOPE_MISMATCH");
       return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
     }
     try {
       const pullRequest = await client.getPullRequest(owner, repo, normalized.pullRequestNumber);
-      trustedCheck = validateOwnerPilotProvenance(normalized, pullRequest);
+      trustedCheck = validateOwnerPilotProvenance(normalized, pullRequest, {
+        authorizedPullRequestNumber,
+        authorizedHeadSha,
+      });
     } catch (error) {
       const result = mapApiError(error);
       return { ...result, jobSummary: buildFallbackJobSummary({ evidence: normalized, result }) };
@@ -536,17 +552,27 @@ export async function publishArtifact({
   }
 }
 
-const USAGE = `Usage: node scripts/pr-artifacts/publish.mjs --evidence <evidence.json> --package-manifest <manifest.json> [--trusted <trusted.json>] [--mode dry-run|mock|live|owner-pilot] [--owner-authorized-pilot]
+const USAGE = `Usage: node scripts/pr-artifacts/publish.mjs --evidence <evidence.json> --package-manifest <manifest.json> [--trusted <trusted.json>] [--mode dry-run|mock|live|owner-pilot] [--owner-authorized-pilot --authorized-pr-number <n> --authorized-head-sha <40-hex>] [--max-retries <0..5>]
 
 Default mode is dry-run (no network). Workstream C live mode is denied fail-closed.
 Mock mode uses an in-memory GitHub mock and requires explicit --trusted fixture.
 Owner-pilot mode is a Workstream D local owner-authenticated pilot gate: it requires
-both --mode owner-pilot and --owner-authorized-pilot plus GH_TOKEN from existing gh auth;
-no workflow/default-branch change is implied.
+--mode owner-pilot, --owner-authorized-pilot, --authorized-pr-number, --authorized-head-sha
+and GH_TOKEN from existing local gh auth; no workflow/default-branch change is implied.
 `;
 
 function parseCliArgs(argv) {
-  const opts = { evidence: null, packageManifest: null, trusted: null, mode: "dry-run", ownerAuthorizedPilot: false, help: false };
+  const opts = {
+    evidence: null,
+    packageManifest: null,
+    trusted: null,
+    mode: "dry-run",
+    ownerAuthorizedPilot: false,
+    authorizedPrNumber: null,
+    authorizedHeadSha: null,
+    maxRetries: null,
+    help: false,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") opts.help = true;
@@ -555,6 +581,9 @@ function parseCliArgs(argv) {
     else if (arg === "--trusted") opts.trusted = argv[++i];
     else if (arg === "--mode") opts.mode = argv[++i];
     else if (arg === "--owner-authorized-pilot") opts.ownerAuthorizedPilot = true;
+    else if (arg === "--authorized-pr-number") opts.authorizedPrNumber = argv[++i];
+    else if (arg === "--authorized-head-sha") opts.authorizedHeadSha = argv[++i];
+    else if (arg === "--max-retries") opts.maxRetries = argv[++i];
     else throw new CollectorError("INVALID_ARGUMENT", `Unknown argument: ${arg}`);
   }
   return opts;
@@ -593,6 +622,25 @@ async function main() {
       console.log(JSON.stringify(result, null, 2));
       return 1;
     }
+    const authorizedPullRequestNumber = Number(opts.authorizedPrNumber);
+    if (
+      !opts.authorizedPrNumber ||
+      !Number.isInteger(authorizedPullRequestNumber) ||
+      authorizedPullRequestNumber < 1 ||
+      typeof opts.authorizedHeadSha !== "string" ||
+      !/^[0-9a-f]{40}$/.test(opts.authorizedHeadSha)
+    ) {
+      console.error("malformed: --authorized-pr-number and full 40-hex --authorized-head-sha are required for owner-pilot mode");
+      return 2;
+    }
+    let maxRetries = 0;
+    if (opts.maxRetries !== null) {
+      maxRetries = Number(opts.maxRetries);
+      if (!Number.isInteger(maxRetries) || maxRetries < 0 || maxRetries > 5) {
+        console.error("malformed: --max-retries must be an integer 0..5");
+        return 2;
+      }
+    }
     const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
     if (!token) {
       console.error("malformed: GH_TOKEN is required for owner-pilot mode");
@@ -606,6 +654,9 @@ async function main() {
       client,
       mode: "owner-pilot",
       ownerPilotAuthorized: true,
+      authorizedPullRequestNumber,
+      authorizedHeadSha: opts.authorizedHeadSha,
+      maxRetries,
     });
     console.log(JSON.stringify(result, null, 2));
     return result.state === "PUBLISHED" || result.state === "UNCHANGED" ? 0 : 1;

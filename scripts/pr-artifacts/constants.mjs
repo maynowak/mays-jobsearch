@@ -191,6 +191,11 @@ export const PROFILE_CONTRACTS = Object.freeze({
   }),
 });
 
+export const PILOT_ARTIFACT_NAMES = Object.freeze({
+  A01: "jm-pilot-a01-engineering-summary",
+  A02: "jm-pilot-a02-quality-acceptance",
+});
+
 // Volatile execution metadata is excluded from semantic duplicate detection.
 export const VOLATILE_SEMANTIC_FIELDS = Object.freeze([
   "workflowRunId",

@@ -28,6 +28,33 @@ function pilotEvidence(overrides = {}) {
     artifactProfile: "A01",
     artifactName: "jm-pilot-a01-engineering-summary",
     evidenceReferences: base.evidenceReferences.filter((reference) => reference.id !== "REF-WORKFLOW"),
+    verificationStatus: "NOT_APPLICABLE",
+    engineeringStatus: "NOT_APPLICABLE",
+    qaResult: "NOT_APPLICABLE",
+    securityStatus: "NOT_APPLICABLE",
+    checks: base.checks.map((check) => ({ ...check, status: "NOT_APPLICABLE" })),
+    reviewLifecycle: {
+      ...base.reviewLifecycle,
+      rounds: [
+        {
+          round: 1,
+          verdict: "FAIL",
+          findings: [
+            {
+              id: "H1",
+              severity: "HIGH",
+              blocking: true,
+              summary: "Synthetic historical finding retained for pilot usability display.",
+              status: "FIXED",
+            },
+          ],
+        },
+        { round: 2, verdict: "NOT_RUN", findings: [] },
+      ],
+      correctionRounds: 1,
+      finalResult: "NOT_RUN",
+      ownerDecision: "PENDING",
+    },
     attestations: {
       evidenceOrigin: "SYNTHETIC",
       qa: "SYNTHETIC",
@@ -79,7 +106,10 @@ describe("evidence attestation contract (Workstream D1)", () => {
     expect(rendered.markdown).toContain("| Platform workflow | MISSING |");
     expect(rendered.markdown).toContain("| Owner approval | MISSING |");
     expect(rendered.markdown).toContain("| 1 | FAIL | H1 | HIGH | YES | FIXED |");
-    expect(rendered.markdown).not.toContain("## Evidence Attestations\n\n| Attestation domain | Class |\n| --- | --- |\n| Evidence origin | SELF_REPORTED |");
+    expect(rendered.markdown).toContain("### Synthetic Review State (not product acceptance)");
+    expect(rendered.markdown).not.toContain("### Current Acceptance");
+    expect(rendered.markdown).toContain("| Verification status | NOT_APPLICABLE |");
+    expect(rendered.markdown).not.toContain("| 2 | PASS_WITH_NOTES |");
     const manifest = createPackageManifest(evidence, { sourceAdapters: ["vitest"] });
     expect(manifest.artifactName).toBe("jm-pilot-a01-engineering-summary");
     expect(validatePackageManifest(manifest, evidence).ok).toBe(true);
@@ -152,6 +182,29 @@ describe("evidence attestation contract (Workstream D1)", () => {
     expectInvalid(missingField, "MISSING_FIELD");
   });
 
+  it("rejects synthetic owner approval and synthetic PASS/review acceptance claims", () => {
+    const approved = pilotEvidence({ ownerAuthorization: "APPROVED" });
+    expectInvalid(approved, "SYNTHETIC_OWNER_AUTHORIZATION_CONFLICT");
+
+    const passStatus = pilotEvidence({ verificationStatus: "PASS" });
+    expectInvalid(passStatus, "SYNTHETIC_STATUS_CONFLICT");
+
+    const passCheck = pilotEvidence();
+    passCheck.checks[0] = { ...passCheck.checks[0], status: "PASS" };
+    expectInvalid(passCheck, "SYNTHETIC_STATUS_CONFLICT");
+
+    const passedReview = pilotEvidence();
+    passedReview.reviewLifecycle = {
+      ...passedReview.reviewLifecycle,
+      rounds: [
+        passedReview.reviewLifecycle.rounds[0],
+        { round: 2, verdict: "PASS_WITH_NOTES", findings: [] },
+      ],
+      finalResult: "PASS_WITH_NOTES",
+    };
+    expectInvalid(passedReview, "SYNTHETIC_ACCEPTANCE_CONFLICT");
+  });
+
   it("rejects dedicated pilot artifactName for non-synthetic evidence or invalid names", () => {
     const selfReported = publisherEvidence({
       artifactName: "jm-pilot-a01-engineering-summary",
@@ -168,6 +221,10 @@ describe("evidence attestation contract (Workstream D1)", () => {
     expectInvalid(selfReported, "PILOT_ARTIFACT_NAME_REQUIRES_SYNTHETIC");
     const badName = pilotEvidence({ artifactName: "jm-a01-engineering-summary" });
     expectInvalid(badName, "INVALID_ARTIFACT_NAME");
+    const unauthorizedName = pilotEvidence({ artifactName: "jm-pilot-zzz-unauthorized" });
+    expectInvalid(unauthorizedName, "INVALID_ARTIFACT_NAME");
+    const wrongProfileName = pilotEvidence({ artifactName: "jm-pilot-a02-quality-acceptance" });
+    expectInvalid(wrongProfileName, "PILOT_ARTIFACT_PROFILE_MISMATCH");
   });
 });
 
@@ -190,7 +247,7 @@ describe("gated owner-pilot publisher mode (Workstream D1 preparation only)", ()
   });
 
   it("rejects non-pilot scope even when flag is set", async () => {
-    const standard = publisherEvidence({ artifactName: "jm-pilot-a01-engineering-summary" });
+    const standard = publisherEvidence();
     const mock = createMockClient(pilotEvidence());
     const result = await publishArtifact({
       evidence: standard,
@@ -198,8 +255,11 @@ describe("gated owner-pilot publisher mode (Workstream D1 preparation only)", ()
       client: mock.client,
       mode: "owner-pilot",
       ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: standard.pullRequestNumber,
+      authorizedHeadSha: standard.headSha,
     });
     expect(result.state).toBe("FAILED");
+    expect(result.reason).toBe("OWNER_PILOT_AUTHORIZATION_SCOPE_MISMATCH");
     expect(result.published).toBe(false);
   });
 
@@ -213,6 +273,8 @@ describe("gated owner-pilot publisher mode (Workstream D1 preparation only)", ()
       client: mock.client,
       mode: "owner-pilot",
       ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: evidence.pullRequestNumber,
+      authorizedHeadSha: evidence.headSha,
       sleepImpl: async () => {},
     });
     expect(created.state).toBe("PUBLISHED");
@@ -230,6 +292,8 @@ describe("gated owner-pilot publisher mode (Workstream D1 preparation only)", ()
       client: mock.client,
       mode: "owner-pilot",
       ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: evidence.pullRequestNumber,
+      authorizedHeadSha: evidence.headSha,
       sleepImpl: async () => {},
     });
     expect(unchanged.state).toBe("UNCHANGED");
@@ -243,6 +307,8 @@ describe("gated owner-pilot publisher mode (Workstream D1 preparation only)", ()
       client: mock.client,
       mode: "owner-pilot",
       ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: evidence.pullRequestNumber,
+      authorizedHeadSha: evidence.headSha,
       sleepImpl: async () => {},
     });
     expect(updated.state).toBe("PUBLISHED");
@@ -257,11 +323,77 @@ describe("gated owner-pilot publisher mode (Workstream D1 preparation only)", ()
       client: staleMock.client,
       mode: "owner-pilot",
       ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: evidence.pullRequestNumber,
+      authorizedHeadSha: evidence.headSha,
       sleepImpl: async () => {},
     });
     expect(stale.state).toBe("STALE");
     expect(stale.published).toBe(false);
     expect(staleMock.state.artifacts).toHaveLength(0);
+  });
+
+  it("enforces exact authorized PR/head, draft PR and profile-bound artifact names before publication", async () => {
+    const evidence = pilotEvidence();
+    const packageManifest = createPackageManifest(evidence, { sourceAdapters: ["vitest"] });
+
+    const missingAuth = await publishArtifact({
+      evidence,
+      packageManifest,
+      client: createMockClient(evidence).client,
+      mode: "owner-pilot",
+      ownerPilotAuthorized: true,
+      sleepImpl: async () => {},
+    });
+    expect(missingAuth.state).toBe("FAILED");
+    expect(missingAuth.reason).toBe("OWNER_PILOT_AUTHORIZATION_SCOPE_MISMATCH");
+
+    const wrongPr = await publishArtifact({
+      evidence,
+      packageManifest,
+      client: createMockClient(evidence).client,
+      mode: "owner-pilot",
+      ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: 99,
+      authorizedHeadSha: evidence.headSha,
+      sleepImpl: async () => {},
+    });
+    expect(wrongPr.state).toBe("FAILED");
+
+    const wrongHead = await publishArtifact({
+      evidence,
+      packageManifest,
+      client: createMockClient(evidence).client,
+      mode: "owner-pilot",
+      ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: evidence.pullRequestNumber,
+      authorizedHeadSha: "4".repeat(40),
+      sleepImpl: async () => {},
+    });
+    expect(wrongHead.state).toBe("FAILED");
+
+    const notDraftMock = createMockClient(evidence);
+    notDraftMock.state.pullRequest.draft = false;
+    const notDraft = await publishArtifact({
+      evidence,
+      packageManifest,
+      client: notDraftMock.client,
+      mode: "owner-pilot",
+      ownerPilotAuthorized: true,
+      authorizedPullRequestNumber: evidence.pullRequestNumber,
+      authorizedHeadSha: evidence.headSha,
+      sleepImpl: async () => {},
+    });
+    expect(notDraft.state).toBe("FAILED");
+    expect(notDraft.reason).toBe("OWNER_PILOT_PR_NOT_DRAFT");
+    expect(notDraftMock.state.artifacts).toHaveLength(0);
+
+    const wrongProfileName = pilotEvidence({
+      artifactProfile: "A01",
+      artifactName: "jm-pilot-a02-quality-acceptance",
+    });
+    const wrongProfileResult = validateEvidence(wrongProfileName);
+    expect(wrongProfileResult.ok).toBe(false);
+    expect(codes(wrongProfileResult)).toContain("PILOT_ARTIFACT_PROFILE_MISMATCH");
   });
 
   it("denies owner-pilot CLI without the explicit authorization flag before network use", () => {
@@ -280,6 +412,18 @@ describe("gated owner-pilot publisher mode (Workstream D1 preparation only)", ()
       expect(denied.status).toBe(1);
       expect(JSON.parse(denied.stdout).state).toBe("NOT_PUBLISHED");
       expect(JSON.parse(denied.stdout).reason).toBe("OWNER_PILOT_AUTHORIZATION_REQUIRED");
+
+      const missingBinding = spawnSync(
+        process.execPath,
+        [PUBLISH_CLI, "--evidence", evidencePath, "--package-manifest", manifestPath, "--mode", "owner-pilot", "--owner-authorized-pilot"],
+        {
+          cwd: REPO_ROOT,
+          encoding: "utf8",
+          env: { ...process.env, GH_TOKEN: "", GITHUB_TOKEN: "" },
+        }
+      );
+      expect(missingBinding.status).toBe(2);
+      expect(missingBinding.stderr).toContain("--authorized-pr-number");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

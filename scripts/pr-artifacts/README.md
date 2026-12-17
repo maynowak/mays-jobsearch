@@ -177,3 +177,17 @@ published.
   deletes, never calls PATCH, and does not enable the workflow/default-branch publisher path.
   Without the explicit flag it returns `NOT_PUBLISHED` / `OWNER_PILOT_AUTHORIZATION_REQUIRED` before any
   network call. Default mode remains `DRY_RUN`; Workstream C `live` mode remains denied.
+
+### D2 pre-live review hardening (local fix checkpoint, not pushed)
+
+- Custom pilot names are restricted to the exact profile-bound allowlist:
+  `A01 → jm-pilot-a01-engineering-summary`, `A02 → jm-pilot-a02-quality-acceptance`.
+  Any other `jm-pilot-*` name or profile mismatch fails closed.
+- SYNTHETIC-origin evidence cannot claim `PASS` statuses, `PASS` checks, successful review acceptance
+  (`PASS`/`PASS_WITH_NOTES`) or top-level `ownerAuthorization: APPROVED`; synthetic statuses use neutral
+  states and `reviewLifecycle` renders `### Synthetic Review State (not product acceptance)`.
+- Owner-pilot mode additionally requires `--authorized-pr-number` and full `--authorized-head-sha`
+  (library: `authorizedPullRequestNumber`, `authorizedHeadSha`), matching evidence PR/head/tested SHA,
+  and the trusted PR metadata must explicitly have `draft: true`. Any other open PR/head fails closed.
+- D1 local pilot fixtures were regenerated with neutral statuses and are still templates; live binding
+  to the actual draft PR number and verified HEAD is required after authorization.

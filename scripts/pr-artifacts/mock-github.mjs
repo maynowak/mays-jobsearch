@@ -30,6 +30,7 @@ export function createMockGitHubFetch({
     pullRequest: {
       number: pullRequestNumber,
       state: "open",
+      draft: true,
       base: { sha: baseSha, repo: { full_name: repository } },
       head: { sha: headSha, repo: { full_name: repository } },
     },

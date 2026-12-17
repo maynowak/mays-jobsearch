@@ -12351,3 +12351,13 @@ Ergebnis:
 - **Authorization Gate:** Explizite Freigabe für Push, Draft-PR, Owner-Pilot-Aktivierung, synthetische API-Writes und ggf. automatisch triggernde bestehende Actions angefordert; D2/D3 gestoppt. Keine Delete-Freigabe angefragt/angenommen.
 - **Tests:** PR-Artifacts inkl. D1-Attestierungs-/Pilot-Tests und Release-Management kombiniert **407/407 PASS** (19 Dateien); D1-Gates/Indizes im lokalen Checkpoint dokumentiert.
 - Log: docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-EXECUTION-REPORT.md
+
+2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D — PRE-LIVE SECURITY REVIEW AND LOCAL REMEDIATION (D2/D3 STOP)
+- Status: **D2/D3 NOT EXECUTED — PRE-LIVE REVIEW FAIL — FIXES LOCAL VERIFIED — RE-REVIEW PASS-WITH-NOTES — REVISED PUSH AUTHORIZATION REQUIRED**
+- Typ: Read-only Pre-Live-Review durch Claude Haiku 5.5 und lokale Korrektur auf Branch `feature/jm-pr-artifact-markdown-01`; kein Push, kein Draft-PR, kein Live-Write, kein Actions-Live-Gate, keine Vercel-/AWS-/IndexNow-Aktion, keine Löschung, kein Main-Merge, keine Trust-Anchor-/Historienänderung.
+- **Blocking Findings:** zu breite `jm-pilot-*`-Namen; fehlende Draft-PR-/explizite PR-/HEAD-Bindung; SYNTHETIC mit Owner-Approval/PASS-/Review-Acceptance-Behauptungen möglich; D1-Templates mit PASS/PR0 nicht veröffentlichbar.
+- **Fixes:** exakte profilgebundene Pilotnamen-Allowlist (A01/A02); Owner-Pilot verlangt explizite `--authorized-pr-number` + `--authorized-head-sha` und `draft: true`; SYNTHETIC nur neutrale Status, kein Owner-Approval/PASS/successful Review; Renderer zeigt `Synthetic Review State (not product acceptance)`; Fixtures mit `NOT_APPLICABLE`, historischem FAIL, `NOT_RUN` und Local-Template-Banner neu erzeugt; CLI `--max-retries` mit Owner-Pilot-Default 0.
+- **Re-Review:** PASS-WITH-NOTES, keine blockierenden Code-Findings; Restrisiken dokumentiert (breite vorhandene Owner-OAuth-Scopes, Env-Token-Sichtbarkeit, TOCTOU vor PUT, 404-Diagnose).
+- **Gates:** PR-Artifacts 156/156, Release-Management 253/253, kombiniert 409/409 PASS; Build/Release-Verify/Audit/Report-Index/Trust-Anchor im lokalen Fix-Checkpoint verifiziert.
+- **Authorization:** Bestehende Freigabe galt exakt dem D1-Checkpoint; geänderter Fix-Checkpoint wird ohne ausdrückliche neue Push-Freigabe nicht gepusht. D2/D3 bleiben gestoppt; keine Tokens verwendet/ausgegeben.
+- Log: docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md

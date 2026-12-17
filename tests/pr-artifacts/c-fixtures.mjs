@@ -159,6 +159,7 @@ export function trustedMetadata(evidence, overrides = {}) {
     pullRequest: {
       number: evidence.pullRequestNumber,
       state: "open",
+      draft: true,
       base: { sha: evidence.baseSha, repo: { full_name: evidence.repository } },
       head: { sha: evidence.testedSha, repo: { full_name: evidence.repository } },
     },

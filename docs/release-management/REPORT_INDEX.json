@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2111,
-    "topLevelReports": 772,
+    "reportFilesTotal": 2112,
+    "topLevelReports": 773,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396783570
+    "bytes": 396791593
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 692,
+      "entries": 693,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
-      "reportRefs": 762,
+      "reportRefs": 763,
       "prs": [
         1,
         2,
@@ -1154,6 +1154,7 @@
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01C-EXECUTION-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-EXECUTION-REPORT.md",
+      "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md",
       "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
@@ -1261,7 +1262,7 @@
     ]
   },
   "linkCheck": {
-    "files": 913,
+    "files": 914,
     "links": 496,
     "localLinks": 358,
     "broken": [
@@ -8889,6 +8890,26 @@
       "prs": [
         1
       ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md",
+      "bytes": 8023,
+      "contentHash": "062e3b6281cd49ae",
+      "title": "JM-PR-ARTIFACT-MARKDOWN-01D — Pre-Live Security Review Remediation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `D2/D3 NOT EXECUTED — PRE-LIVE REVIEW FOUND BLOCKING FINDINGS — FIXES LOCALLY VERIFIED AND RE-REVIEWED PASS-WITH-NOTE",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01D"

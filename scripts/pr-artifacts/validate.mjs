@@ -28,6 +28,7 @@ import {
   MAX_TEXT_LENGTH,
   OWNER_AUTHORIZATION_SET,
   PROFILE_CONTRACTS,
+  PILOT_ARTIFACT_NAMES,
   REVIEW_VERDICT_SET,
   REVIEW_VERDICT_VALUES,
   STATE_SET,
@@ -790,21 +791,92 @@ export function validateEvidence(input) {
   });
   let artifactName;
   if (input.artifactName !== undefined) {
+    const allowedPilotName = artifactProfile ? PILOT_ARTIFACT_NAMES[artifactProfile] : undefined;
+    let nameValid = true;
     if (typeof input.artifactName !== "string" || !PILOT_ARTIFACT_NAME_RE.test(input.artifactName)) {
       addError(
         errors,
         "INVALID_ARTIFACT_NAME",
         "artifactName",
-        "Custom artifact names are restricted to dedicated jm-pilot-* synthetic pilot names"
+        "Custom artifact names are restricted to exact allowlisted jm-pilot-* names"
       );
-    } else {
-      artifactName = input.artifactName;
-      if (!attestations || attestations.evidenceOrigin !== "SYNTHETIC") {
+      nameValid = false;
+    } else if (!Object.values(PILOT_ARTIFACT_NAMES).includes(input.artifactName)) {
+      addError(
+        errors,
+        "INVALID_ARTIFACT_NAME",
+        "artifactName",
+        "Artifact name is not one of the authorized pilot artifact names"
+      );
+      nameValid = false;
+    } else if (!allowedPilotName || input.artifactName !== allowedPilotName) {
+      addError(
+        errors,
+        "PILOT_ARTIFACT_PROFILE_MISMATCH",
+        "artifactName",
+        "Pilot artifact name must match the authorized profile mapping"
+      );
+      nameValid = false;
+    }
+    if (!attestations || attestations.evidenceOrigin !== "SYNTHETIC") {
+      addError(
+        errors,
+        "PILOT_ARTIFACT_NAME_REQUIRES_SYNTHETIC",
+        "artifactName",
+        "Dedicated pilot artifact names require SYNTHETIC attestation origin"
+      );
+      nameValid = false;
+    }
+    if (nameValid) artifactName = input.artifactName;
+  }
+  if (attestations && attestations.evidenceOrigin === "SYNTHETIC") {
+    for (const [field, value] of [
+      ["verificationStatus", verificationStatus],
+      ["engineeringStatus", engineeringStatus],
+      ["qaResult", qaResult],
+      ["securityStatus", securityStatus],
+      ["publicationStatus", publicationStatus],
+    ]) {
+      if (value === "PASS") {
         addError(
           errors,
-          "PILOT_ARTIFACT_NAME_REQUIRES_SYNTHETIC",
-          "artifactName",
-          "Dedicated pilot artifact names require SYNTHETIC attestation origin"
+          "SYNTHETIC_STATUS_CONFLICT",
+          field,
+          "Synthetic evidence cannot claim PASS product acceptance or publication"
+        );
+      }
+    }
+    if (checks.some((check) => check.status === "PASS")) {
+      addError(
+        errors,
+        "SYNTHETIC_STATUS_CONFLICT",
+        "checks",
+        "Synthetic evidence cannot include PASS product checks"
+      );
+    }
+    if (!["PENDING", "NOT_APPLICABLE", "NOT_REQUIRED"].includes(ownerAuthorization)) {
+      addError(
+        errors,
+        "SYNTHETIC_OWNER_AUTHORIZATION_CONFLICT",
+        "ownerAuthorization",
+        "Synthetic evidence cannot claim APPROVED/REJECTED/BLOCKED product or release authorization"
+      );
+    }
+    if (reviewLifecycle) {
+      if (["PASS", "PASS_WITH_NOTES"].includes(reviewLifecycle.finalResult)) {
+        addError(
+          errors,
+          "SYNTHETIC_ACCEPTANCE_CONFLICT",
+          "reviewLifecycle.finalResult",
+          "Synthetic evidence cannot claim successful product review acceptance"
+        );
+      }
+      if (reviewLifecycle.ownerDecision === "APPROVED") {
+        addError(
+          errors,
+          "SYNTHETIC_OWNER_AUTHORIZATION_CONFLICT",
+          "reviewLifecycle.ownerDecision",
+          "Synthetic evidence cannot claim approved owner decision"
         );
       }
     }
