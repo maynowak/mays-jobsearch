@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "afde10d1a574f47696893dafef88215d10b28f1fd25a522eaa9e7c912473569f",
-  "reviewReason": "Add JM-CAREER-DASHBOARD-ANALYTICS-01I execution report, demo acceptance and final local QA evidence; reviewed 2026-12-17"
+  "shaTokenEvidenceSha256": "f5d0f72598c3a7f286d9b583edab9469d147789c0c9dcb0eeefd3a42916e41e4",
+  "reviewReason": "Record post-push Vercel preview verification addendum for JM-CAREER-DASHBOARD-ANALYTICS-01I"
 }

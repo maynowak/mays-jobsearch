@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396935980
+    "bytes": 396939532
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 705,
+      "entries": 706,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-17",
       "reportRefs": 775,
@@ -133,7 +133,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 876,
+      "tokens": 880,
       "verified": true,
       "numericRunOrDeploymentIds": 46,
       "uuidFragments": 27,
@@ -343,6 +343,9 @@
       "2c8529e1": "verified",
       "2cba196": "verified",
       "2e5cd418": "verified",
+      "2e6bef2": "verified",
+      "2e6bef22": "verified",
+      "2e6bef22b9154c253edad0c18cc658f088dde028": "verified",
       "2e9fe58": "verified",
       "2ec64af6": "verified",
       "2edd04e": "verified",
@@ -749,6 +752,7 @@
       "a2225c4": "verified",
       "a359907": "verified",
       "a39111df": "verified",
+      "a39111df16fb9807e294957393fa2de7aa39e4b7": "verified",
       "a3b8f6e": "verified",
       "a3c9a04": "verified",
       "a3e9609": "verified",
@@ -6217,12 +6221,12 @@
     },
     {
       "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
-      "bytes": 16998,
-      "contentHash": "f4996e79c1592a9b",
+      "bytes": 20550,
+      "contentHash": "47900d05af5ac01c",
       "title": "JM-CAREER-DASHBOARD-ANALYTICS-01I — Vercel Owner Preview Preparation & Final Local QA",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": null,
+      "status": "** `VERCEL PREVIEW READY — PUBLIC DEMO DASHBOARD VERIFIED — FOUR THEMES VERIFIED — READY FOR OWNER BROWSER ACCEPTANCE`",
       "firstDate": "2026-12-17",
       "era": "auditlog-era",
       "lastCommit": null,
@@ -6234,10 +6238,8 @@
         "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01I"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
-      "flags": [
-        "no-status-marker"
-      ]
+      "hasDeployEvidence": true,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

@@ -146,3 +146,22 @@ Pre-commit: modified `src/App.tsx`, `src/career-dashboard-themes.css`, `src/comp
 ### 16. current resume point
 
 `Checkpoint: merge e84eaf40 + 01I working tree/report pending single signed commit and one controlled feature-branch push; after push verify Vercel previews and record final owner URLs in local post-push addendum; no further code changes without owner approval.`
+
+## Post-Push Verification Addendum (recorded locally; no second push)
+
+- **Final status:** `VERCEL PREVIEW READY — PUBLIC DEMO DASHBOARD VERIFIED — FOUR THEMES VERIFIED — READY FOR OWNER BROWSER ACCEPTANCE`
+- **Timestamp:** `2026-12-17 21:32 UTC`
+- **Controlled push (exactly one):** `feature/jm-career-dashboard-analytics-01` → `origin`; remote head verified `2e6bef22b9154c253edad0c18cc658f088dde028`; `origin/main` remains `a39111df16fb9807e294957393fa2de7aa39e4b7`; no force push, no second push; no PR created/merged.
+- **Automatic Vercel previews (max two, both READY):**
+  - `mays-jobsearch` deployment `https://mays-jobsearch-d1oq7crz2-maymilly.vercel.app` (branch alias `https://mays-jobsearch-git-feature-jm-career-dashboard-af0f2c-maymilly.vercel.app`), deployment id `dpl_Ez1KQaS9882zeVX38bGTCx4iWuXx`, target `preview`.
+  - `mays-job-matcher` deployment `https://mays-job-matcher-avewi77w0-maymilly.vercel.app` (branch alias `https://mays-job-matcher-git-feature-jm-career-dashboar-cf2f33-maymilly.vercel.app`), deployment id `dpl_2UVg9B7F8RVetFnryoZkqvH8DTi4`, target `preview`.
+- **Build SHA binding:** GitHub commit statuses on `2e6bef22b9154c253edad0c18cc658f088dde028` report `Vercel – mays-jobsearch` success, `Vercel – mays-job-matcher` success and `Vercel Deployments – Maymilly` success (all at `21:25:53–21:26:45Z`); preview footer verified in browser: `Version 2.15.1 · preview · feature/jm-career-dashboard-analytics-01 · 2e6bef2`. No manual `vercel deploy`/`--prod`; production deployment remained the prior main deployment.
+- **Public demo entry verification against preview (Playwright):** `23/23 PASS` — public landing page and `Demo ausprobieren` entry, demo mode in per-tab sessionStorage, demo banner, synthetic demo applications (`Demo …`/`Synthetisch …`), synthetic opportunities (`Möglichkeiten: 2`), rendered SVG charts, manual switching through all four themes with `localStorage` persistence, AUTO light → `premium-light`, 30-day filter update, mouseover tooltip, drill-down filter, mobile AUTO dark → `premium-light-2.5d`, mobile touch theme switch, mobile touch tooltip, zero RIS/BFF write requests, zero page errors.
+- **Public entry URLs for owner:**
+  1. Vercel Preview: `https://mays-jobsearch-git-feature-jm-career-dashboard-af0f2c-maymilly.vercel.app/`
+  2. Demo-Einstieg: `https://mays-jobsearch-git-feature-jm-career-dashboard-af0f2c-maymilly.vercel.app/` → button `Demo ausprobieren` (existing per-tab demo mode; no URL-only demo bootstrap was added)
+  3. Career Dashboard: after demo start, `Bewerbungen` → `Career Dashboard` (direct URL state `/profil?tab=applications` is only reachable inside the active demo tab; no dedicated dashboard deep-link route exists without a product change)
+  - Second automatic preview (existing `mays-job-matcher` project): `https://mays-job-matcher-git-feature-jm-career-dashboar-cf2f33-maymilly.vercel.app/`
+- **Access protection:** unchanged (`mays-jobsearch`/`mays-job-matcher`: no password/SSO protection, `gitForkProtection: true`); no setting modified.
+- **Boundaries preserved:** main unchanged, production unchanged, version `2.15.1` unchanged, no merge/release/tag, no new dependency, no Orchestra/Guard change, no RIS mutation, no paid AI call in demo.
+- **Repository note:** This addendum and regenerated audit/report indexes are committed locally after the single push and are intentionally not pushed again; the remote feature branch remains at the verified preview build SHA `2e6bef22b9154c253edad0c18cc658f088dde028`.
