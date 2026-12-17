@@ -12316,3 +12316,15 @@ Ergebnis:
 - **Production:** zwei automatische Production-Deployments erfolgreich (mays-jobsearch, mays-job-matcher; IDs im Release-Report); beide Hosts liefern Version 2.15.1 mit Build-Info `production`/`main`/erwartetem Build-SHA; Assets, robots.txt und sitemap.xml (19 URLs) sowie Routen-/API-Validierungsvertraege geprueft; keine kostenpflichtigen Provider-/KI-Aufrufe.
 - **Closure:** reiner Docs-Closure-PR (Impact NONE), keine Produkt-/API-/Dependency-/Versionsaenderung; Preview-Budget eingehalten (4 Previews aus 2 Release-Pushes; Docs-Branch preview-neutral).
 - Log: docs/reports/REL-2026-12-16-2-15-1-RELEASE-CANDIDATE.md
+
+2026-12-17 · JM-PR-ARTIFACT-MARKDOWN-01B — PR ARTIFACT EVIDENCE CONTRACT + DETERMINISTIC MARKDOWN GENERATOR
+- Status: **LOCAL VERIFIED — SECURITY REVIEW PASSED (LOCAL/SYNTHETIC) — LOCAL PUBLISHER INTEGRATION READY (NO LIVE PUBLICATION IMPLEMENTED)**
+- Typ: Implementierung auf Branch `feature/jm-pr-artifact-markdown-01`; Basis Main 2.15.1; Release Impact NONE; kein Push/PR/Merge/Release/Tag/Deployment/IndexNow, keine Trust-Anchor- oder Historienänderung, keine Live-Publikation.
+- **Contract:** versioniertes Evidence-Schema v1 mit Pflicht-Metadaten, zehn Staaten, separaten Engineering-/QA-/Security-/Publication-/Owner-Feldern, expliziter Feld-Allowlist, Commit-gebundenen Referenzen (commitSha == testedSha), Stale-/Konflikt-/PASS-Regeln fail-closed; fehlende Evidenz ergibt nie PASS; Test-SHA wird nie aus Head abgeleitet.
+- **Generator:** `scripts/pr-artifacts/` mit Profilen A01–A06, stabilen Artefaktnamen, DID/DONE/OPEN/BLOCKED, Tabellen, Provenance, expliziten Missing-Data-Indikatoren, deterministischem Markdown, semantischem Hash ohne volatile Run-Metadaten, 256-KiB-Body-Limit und lokalem CLI mit 1-MiB-Input-Cap, Realpath-/Symlink-/O_NOFOLLOW-Schutz; keine Datei-Inklusion, kein Netzwerk, keine LLM-Aufrufe im Renderer.
+- **Security/Privacy:** UTF-8-/Kontroll-/Bidi-/Zero-Width-Prüfung, Markdown-Escaping, Ablehnung aktiver Inhalte/URLs/Secrets/PII (inkl. Token-/Account-Muster), öffentliches Repo ausschließlich synthetische Fixtures; keine Attachments.
+- **Review:** unabhängige Review durch Claude Haiku 5.5; zwei Korrekturrunden; final **PASS-WITH-NOTES** ohne blockierende Findings; Restrisiken dokumentiert.
+- **Tests/Gates:** PR-Artifacts 52/52; Release-Management 253/253; kombiniert 305/305; Build PASS; `release:verify` 6/6; Audit/Report-Index/Referenzen PASS; Trust-Anchor unverändert.
+- **Lokale Proben:** A01 4035 Bytes / 59 ms; A02 4859 Bytes / 56 ms; byte-identisch reproduzierbar; Hashes/Größen siehe Execution Report.
+- **Grenzen:** kein Live-Publisher, kein GitHub-API-Aufruf, kein Push/PR; Workstream C/D bleiben geplant.
+- Log: docs/reports/JM-PR-ARTIFACT-MARKDOWN-01B-EXECUTION-REPORT.md

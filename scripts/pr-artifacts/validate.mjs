@@ -1,0 +1,604 @@
+// Strict, fail-closed validation for the versioned PR Artifact evidence schema.
+// Unknown schemas, unknown fields, malformed SHAs, unsafe content and missing
+// evidence for PASS all fail closed.
+
+import {
+  ALLOWED_CHECK_FIELDS,
+  ALLOWED_METRIC_FIELDS,
+  ALLOWED_REFERENCE_FIELDS,
+  ALLOWED_TOP_LEVEL_FIELDS,
+  CATEGORY_SET,
+  EVIDENCE_SCHEMA_VERSION,
+  EVIDENCE_SOURCE_SET,
+  MAX_CHECKS,
+  MAX_LIST_ITEMS,
+  MAX_METRICS,
+  MAX_REFERENCE_TEXT_LENGTH,
+  MAX_REFERENCES,
+  MAX_SHORT_TEXT_LENGTH,
+  MAX_TEXT_LENGTH,
+  OWNER_AUTHORIZATION_SET,
+  PROFILE_CONTRACTS,
+  STATE_SET,
+} from "./constants.mjs";
+import { checkSafeString, isPlainObject } from "./sanitize.mjs";
+
+const SHA_RE = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
+const TASK_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{2,64}$/;
+const REPOSITORY_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const REFERENCE_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,31}$/;
+const CHECK_ID_RE = /^[a-z0-9][a-z0-9._-]{1,63}$/;
+const TIMESTAMP_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?Z$/;
+
+const REQUIRED_TOP_LEVEL = [
+  "schemaVersion",
+  "taskId",
+  "repository",
+  "pullRequestNumber",
+  "baseSha",
+  "headSha",
+  "testedSha",
+  "evidenceSource",
+  "evidenceTimestamp",
+  "artifactProfile",
+  "evidenceReferences",
+  "verificationStatus",
+  "engineeringStatus",
+  "qaResult",
+  "securityStatus",
+  "publicationStatus",
+  "ownerAuthorization",
+];
+
+const ALLOWED_TOP_SET = new Set(ALLOWED_TOP_LEVEL_FIELDS);
+const ALLOWED_REFERENCE_SET = new Set(ALLOWED_REFERENCE_FIELDS);
+const ALLOWED_CHECK_SET = new Set(ALLOWED_CHECK_FIELDS);
+const ALLOWED_METRIC_SET = new Set(ALLOWED_METRIC_FIELDS);
+
+export class EvidenceValidationError extends Error {
+  constructor(errors) {
+    const first = errors[0] ?? { code: "EVIDENCE_VALIDATION_FAILED", message: "Evidence validation failed" };
+    super(`${first.code}: ${first.message}`);
+    this.name = "EvidenceValidationError";
+    this.code = first.code;
+    this.errors = errors;
+  }
+}
+
+function addError(errors, code, field, message) {
+  errors.push({ code, field, message });
+}
+
+function checkUnknownKeys(errors, value, allowedSet, field) {
+  for (const key of Object.keys(value)) {
+    if (!allowedSet.has(key)) {
+      addError(errors, "UNKNOWN_FIELD", field, "Unknown evidence field is not allowed by the schema allowlist");
+    }
+  }
+}
+
+function validateSha(errors, value, field) {
+  if (typeof value !== "string" || !SHA_RE.test(value)) {
+    addError(errors, "INVALID_SHA", field, "Must be a full 40- or 64-character lowercase hexadecimal SHA");
+    return null;
+  }
+  return value;
+}
+
+function validateSafeText(
+  errors,
+  value,
+  field,
+  { maxLength = MAX_TEXT_LENGTH, allowEmpty = false, checkSensitive = true } = {}
+) {
+  const result = checkSafeString(value, { maxLength, allowEmpty, checkSensitive });
+  if (!result.ok) {
+    addError(errors, result.code, field, result.message);
+    return null;
+  }
+  return result.value;
+}
+
+function validateTimestamp(errors, value, field) {
+  if (typeof value !== "string" || !checkSafeString(value, { maxLength: 64, checkSensitive: false }).ok) {
+    addError(errors, "INVALID_TIMESTAMP", field, "Must be a valid UTC ISO-8601 timestamp ending in Z");
+    return null;
+  }
+  const match = TIMESTAMP_RE.exec(value);
+  if (!match) {
+    addError(errors, "INVALID_TIMESTAMP", field, "Must be a valid UTC ISO-8601 timestamp ending in Z");
+    return null;
+  }
+  const [year, month, day, hour, minute, second] = match.slice(1, 7).map(Number);
+  const millisecond = Number((match[7] ?? "0").padEnd(3, "0"));
+  const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second, millisecond));
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day ||
+    date.getUTCHours() !== hour ||
+    date.getUTCMinutes() !== minute ||
+    date.getUTCSeconds() !== second
+  ) {
+    addError(errors, "INVALID_TIMESTAMP", field, "Must be a valid UTC ISO-8601 timestamp ending in Z");
+    return null;
+  }
+  return value;
+}
+
+function validateState(errors, value, field) {
+  if (typeof value !== "string" || !STATE_SET.has(value)) {
+    addError(errors, "INVALID_STATE", field, "Unsupported evidence state");
+    return null;
+  }
+  return value;
+}
+
+function validateStringList(errors, value, field) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    addError(errors, "INVALID_TYPE", field, "Expected an array of strings");
+    return [];
+  }
+  if (value.length > MAX_LIST_ITEMS) {
+    addError(errors, "FIELD_TOO_LONG", field, `Must contain at most ${MAX_LIST_ITEMS} items`);
+    return [];
+  }
+  return value
+    .map((item, index) => validateSafeText(errors, item, `${field}[${index}]`, { maxLength: MAX_TEXT_LENGTH }))
+    .filter((item) => item !== null);
+}
+
+function validateReferences(errors, value, { testedSha }) {
+  if (value === undefined) {
+    addError(errors, "MISSING_FIELD", "evidenceReferences", "Required field is missing");
+    return [];
+  }
+  if (!Array.isArray(value)) {
+    addError(errors, "INVALID_TYPE", "evidenceReferences", "Expected an array");
+    return [];
+  }
+  if (value.length > MAX_REFERENCES) {
+    addError(errors, "FIELD_TOO_LONG", "evidenceReferences", `Must contain at most ${MAX_REFERENCES} references`);
+    return [];
+  }
+  const ids = new Set();
+  const normalized = [];
+  value.forEach((entry, index) => {
+    const field = `evidenceReferences[${index}]`;
+    if (!isPlainObject(entry)) {
+      addError(errors, "INVALID_TYPE", field, "Expected an object");
+      return;
+    }
+    checkUnknownKeys(errors, entry, ALLOWED_REFERENCE_SET, field);
+    for (const required of ["id", "label", "reference", "commitSha"]) {
+      if (!Object.prototype.hasOwnProperty.call(entry, required)) {
+        addError(errors, "MISSING_FIELD", `${field}.${required}`, "Required field is missing");
+      }
+    }
+    let id = null;
+    if (typeof entry.id !== "string" || !REFERENCE_ID_RE.test(entry.id)) {
+      addError(errors, "INVALID_REFERENCE_ID", `${field}.id`, "Reference id must match the safe identifier contract");
+    } else {
+      id = entry.id;
+      if (ids.has(id)) addError(errors, "DUPLICATE_EVIDENCE_REFERENCE", `${field}.id`, "Reference id must be unique");
+      ids.add(id);
+    }
+    const label = validateSafeText(errors, entry.label, `${field}.label`, { maxLength: MAX_SHORT_TEXT_LENGTH });
+    const reference = validateSafeText(errors, entry.reference, `${field}.reference`, {
+      maxLength: MAX_REFERENCE_TEXT_LENGTH,
+    });
+    const commitSha = validateSha(errors, entry.commitSha, `${field}.commitSha`);
+    if (commitSha && testedSha && commitSha !== testedSha) {
+      addError(errors, "REFERENCE_SHA_MISMATCH", `${field}.commitSha`, "Evidence reference commitSha must equal testedSha");
+    }
+    if (
+      !Object.keys(entry).some((key) => !ALLOWED_REFERENCE_SET.has(key)) &&
+      id &&
+      label !== null &&
+      reference !== null &&
+      commitSha !== null &&
+      (!testedSha || commitSha === testedSha)
+    ) {
+      normalized.push({ id, label, reference, commitSha });
+    }
+  });
+  return normalized;
+}
+
+function validateChecks(errors, value, { testedSha, referenceIds }) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    addError(errors, "INVALID_TYPE", "checks", "Expected an array");
+    return [];
+  }
+  if (value.length > MAX_CHECKS) {
+    addError(errors, "FIELD_TOO_LONG", "checks", `Must contain at most ${MAX_CHECKS} checks`);
+    return [];
+  }
+  const seen = new Map();
+  const normalized = [];
+  value.forEach((entry, index) => {
+    const field = `checks[${index}]`;
+    if (!isPlainObject(entry)) {
+      addError(errors, "INVALID_TYPE", field, "Expected an object");
+      return;
+    }
+    const unknownKeys = Object.keys(entry).some((key) => !ALLOWED_CHECK_SET.has(key));
+    checkUnknownKeys(errors, entry, ALLOWED_CHECK_SET, field);
+    for (const required of ["id", "name", "category", "status"]) {
+      if (!Object.prototype.hasOwnProperty.call(entry, required)) {
+        addError(errors, "MISSING_FIELD", `${field}.${required}`, "Required field is missing");
+      }
+    }
+    let id = null;
+    let idValid = true;
+    if (typeof entry.id !== "string" || !CHECK_ID_RE.test(entry.id)) {
+      addError(errors, "INVALID_CHECK_ID", `${field}.id`, "Check id must match the safe lowercase identifier contract");
+      idValid = false;
+    } else {
+      id = entry.id;
+    }
+    const name = validateSafeText(errors, entry.name, `${field}.name`, { maxLength: MAX_SHORT_TEXT_LENGTH });
+    let category = null;
+    if (typeof entry.category !== "string" || !CATEGORY_SET.has(entry.category)) {
+      addError(errors, "INVALID_CATEGORY", `${field}.category`, "Unsupported check category");
+    } else {
+      category = entry.category;
+    }
+    const status = validateState(errors, entry.status, `${field}.status`);
+    let details;
+    let detailsValid = true;
+    if (entry.details !== undefined) {
+      details = validateSafeText(errors, entry.details, `${field}.details`, { maxLength: MAX_TEXT_LENGTH });
+      detailsValid = details !== null;
+    }
+    let checkTestedSha;
+    let testedShaValid = true;
+    if (entry.testedSha !== undefined) {
+      checkTestedSha = validateSha(errors, entry.testedSha, `${field}.testedSha`);
+      testedShaValid = checkTestedSha !== null;
+      if (checkTestedSha && testedSha && checkTestedSha !== testedSha) {
+        addError(errors, "TESTED_SHA_MISMATCH", `${field}.testedSha`, "Check testedSha must equal the documented testedSha");
+        testedShaValid = false;
+      }
+    }
+    let evidenceRef;
+    let evidenceRefValid = true;
+    if (entry.evidenceRef !== undefined) {
+      if (typeof entry.evidenceRef !== "string" || !REFERENCE_ID_RE.test(entry.evidenceRef)) {
+        addError(errors, "INVALID_REFERENCE_ID", `${field}.evidenceRef`, "Evidence reference id is invalid");
+        evidenceRefValid = false;
+      } else if (!referenceIds.has(entry.evidenceRef)) {
+        addError(errors, "UNKNOWN_EVIDENCE_REFERENCE", `${field}.evidenceRef`, "Evidence reference id is not declared");
+        evidenceRefValid = false;
+      } else {
+        evidenceRef = entry.evidenceRef;
+      }
+    }
+    const valid = !unknownKeys && idValid && name !== null && category !== null && status !== null && detailsValid && testedShaValid && evidenceRefValid;
+    if (valid) {
+      const check = {
+        id,
+        name,
+        category,
+        status,
+        ...(details !== undefined ? { details } : {}),
+        ...(checkTestedSha !== undefined ? { testedSha: checkTestedSha } : {}),
+        ...(evidenceRef !== undefined ? { evidenceRef } : {}),
+      };
+      if (seen.has(id)) {
+        if (seen.get(id) !== JSON.stringify(check)) {
+          addError(errors, "CONFLICTING_EVIDENCE", `${field}.id`, "Duplicate check id contains conflicting evidence");
+        } else {
+          addError(errors, "DUPLICATE_CHECK_ID", `${field}.id`, "Check id must be unique");
+        }
+      } else {
+        seen.set(id, JSON.stringify(check));
+      }
+      normalized.push(check);
+    }
+  });
+  return normalized;
+}
+
+function validateMetrics(errors, value) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    addError(errors, "INVALID_TYPE", "metrics", "Expected an array");
+    return [];
+  }
+  if (value.length > MAX_METRICS) {
+    addError(errors, "FIELD_TOO_LONG", "metrics", `Must contain at most ${MAX_METRICS} metrics`);
+    return [];
+  }
+  const normalized = [];
+  value.forEach((entry, index) => {
+    const field = `metrics[${index}]`;
+    if (!isPlainObject(entry)) {
+      addError(errors, "INVALID_TYPE", field, "Expected an object");
+      return;
+    }
+    checkUnknownKeys(errors, entry, ALLOWED_METRIC_SET, field);
+    for (const required of ["label", "value"]) {
+      if (!Object.prototype.hasOwnProperty.call(entry, required)) {
+        addError(errors, "MISSING_FIELD", `${field}.${required}`, "Required field is missing");
+      }
+    }
+    const label = validateSafeText(errors, entry.label, `${field}.label`, { maxLength: MAX_SHORT_TEXT_LENGTH });
+    let metricValue = null;
+    if (typeof entry.value === "number") {
+      if (!Number.isFinite(entry.value)) {
+        addError(errors, "INVALID_TYPE", `${field}.value`, "Metric value must be finite");
+      } else {
+        metricValue = entry.value;
+      }
+    } else if (typeof entry.value === "string") {
+      metricValue = validateSafeText(errors, entry.value, `${field}.value`, { maxLength: MAX_SHORT_TEXT_LENGTH });
+    } else {
+      addError(errors, "INVALID_TYPE", `${field}.value`, "Metric value must be a string or number");
+    }
+    if (!Object.keys(entry).some((key) => !ALLOWED_METRIC_SET.has(key)) && label !== null && metricValue !== null) {
+      normalized.push({ label, value: metricValue });
+    }
+  });
+  return normalized;
+}
+
+export function validateEvidence(input) {
+  const errors = [];
+  if (!isPlainObject(input)) {
+    addError(errors, "INVALID_INPUT", "$", "Evidence input must be a JSON object");
+    return { ok: false, errors, value: null };
+  }
+  if (!Object.prototype.hasOwnProperty.call(input, "schemaVersion")) {
+    addError(errors, "MISSING_FIELD", "schemaVersion", "Required field is missing");
+    return { ok: false, errors, value: null };
+  }
+  if (input.schemaVersion !== EVIDENCE_SCHEMA_VERSION) {
+    addError(errors, "UNSUPPORTED_SCHEMA_VERSION", "schemaVersion", "Only evidence schemaVersion 1 is supported");
+    return { ok: false, errors, value: null };
+  }
+
+  checkUnknownKeys(errors, input, ALLOWED_TOP_SET, "$");
+  for (const field of REQUIRED_TOP_LEVEL) {
+    if (!Object.prototype.hasOwnProperty.call(input, field)) {
+      addError(errors, "MISSING_FIELD", field, "Required field is missing");
+    }
+  }
+
+  const taskId = validateSafeText(errors, input.taskId, "taskId", { maxLength: 64 });
+  if (typeof input.taskId === "string" && input.taskId.length <= 64 && !TASK_ID_RE.test(input.taskId) && taskId !== null) {
+    addError(errors, "INVALID_TASK_ID", "taskId", "Task id must match the safe identifier contract");
+  }
+  const repository = validateSafeText(errors, input.repository, "repository", {
+    maxLength: 140,
+    checkSensitive: false,
+  });
+  if (typeof input.repository === "string" && repository !== null && !REPOSITORY_RE.test(input.repository)) {
+    addError(errors, "INVALID_REPOSITORY", "repository", "Repository must use OWNER/REPO form");
+  }
+  let pullRequestNumber = null;
+  if (!Number.isInteger(input.pullRequestNumber) || input.pullRequestNumber < 0) {
+    addError(errors, "INVALID_PR_NUMBER", "pullRequestNumber", "Pull request number must be a non-negative integer");
+  } else {
+    pullRequestNumber = input.pullRequestNumber;
+  }
+  const baseSha = validateSha(errors, input.baseSha, "baseSha");
+  const headSha = validateSha(errors, input.headSha, "headSha");
+  const testedSha = validateSha(errors, input.testedSha, "testedSha");
+
+  let evidenceSource = null;
+  if (typeof input.evidenceSource !== "string" || !EVIDENCE_SOURCE_SET.has(input.evidenceSource)) {
+    addError(errors, "INVALID_EVIDENCE_SOURCE", "evidenceSource", "Unsupported evidence source");
+  } else {
+    evidenceSource = input.evidenceSource;
+  }
+  if (pullRequestNumber === 0 && evidenceSource !== "local-synthetic") {
+    addError(errors, "INVALID_PR_NUMBER", "pullRequestNumber", "PR number 0 is reserved for local-synthetic evidence only");
+  }
+
+  let workflowRunId;
+  if (input.workflowRunId !== undefined) {
+    const candidate = typeof input.workflowRunId === "number" ? String(input.workflowRunId) : input.workflowRunId;
+    if (typeof candidate !== "string" || !/^[1-9][0-9]{0,19}$/.test(candidate)) {
+      addError(errors, "INVALID_WORKFLOW_RUN_ID", "workflowRunId", "Workflow run id must be a positive numeric identifier");
+    } else {
+      workflowRunId = candidate;
+    }
+  }
+  let workflowRunAttempt;
+  if (input.workflowRunAttempt !== undefined) {
+    if (!Number.isInteger(input.workflowRunAttempt) || input.workflowRunAttempt < 1 || input.workflowRunAttempt > 100) {
+      addError(errors, "INVALID_WORKFLOW_RUN_ATTEMPT", "workflowRunAttempt", "Workflow run attempt must be an integer from 1 to 100");
+    } else {
+      workflowRunAttempt = input.workflowRunAttempt;
+    }
+  }
+  if (evidenceSource === "github-actions") {
+    if (!Object.prototype.hasOwnProperty.call(input, "workflowRunId")) {
+      addError(errors, "MISSING_FIELD", "workflowRunId", "Required when evidenceSource is github-actions");
+    }
+    if (!Object.prototype.hasOwnProperty.call(input, "workflowRunAttempt")) {
+      addError(errors, "MISSING_FIELD", "workflowRunAttempt", "Required when evidenceSource is github-actions");
+    }
+  }
+
+  const evidenceTimestamp = validateTimestamp(errors, input.evidenceTimestamp, "evidenceTimestamp");
+
+  let artifactProfile = null;
+  if (typeof input.artifactProfile !== "string" || !Object.prototype.hasOwnProperty.call(PROFILE_CONTRACTS, input.artifactProfile)) {
+    addError(errors, "INVALID_ARTIFACT_PROFILE", "artifactProfile", "Unsupported artifact profile");
+  } else {
+    artifactProfile = input.artifactProfile;
+  }
+
+  const evidenceReferences = validateReferences(errors, input.evidenceReferences, { testedSha });
+  const referenceIds = new Set(evidenceReferences.map((entry) => entry.id));
+
+  const verificationStatus = validateState(errors, input.verificationStatus, "verificationStatus");
+  const engineeringStatus = validateState(errors, input.engineeringStatus, "engineeringStatus");
+  const qaResult = validateState(errors, input.qaResult, "qaResult");
+  const securityStatus = validateState(errors, input.securityStatus, "securityStatus");
+  const publicationStatus = validateState(errors, input.publicationStatus, "publicationStatus");
+  let ownerAuthorization = null;
+  if (typeof input.ownerAuthorization !== "string" || !OWNER_AUTHORIZATION_SET.has(input.ownerAuthorization)) {
+    addError(errors, "INVALID_OWNER_AUTHORIZATION", "ownerAuthorization", "Unsupported owner authorization value");
+  } else {
+    ownerAuthorization = input.ownerAuthorization;
+  }
+
+  const did = validateStringList(errors, input.did, "did");
+  const done = validateStringList(errors, input.done, "done");
+  const open = validateStringList(errors, input.open, "open");
+  const blocked = validateStringList(errors, input.blocked, "blocked");
+  const checks = validateChecks(errors, input.checks, { testedSha, referenceIds });
+  const metrics = validateMetrics(errors, input.metrics);
+
+  if (artifactProfile && !PROFILE_CONTRACTS[artifactProfile].complete) {
+    const supportedCategories = new Set(PROFILE_CONTRACTS[artifactProfile].categories);
+    checks.forEach((check, index) => {
+      if (!supportedCategories.has(check.category) && !["PASS", "NOT_APPLICABLE"].includes(check.status)) {
+        addError(
+          errors,
+          "UNSUPPORTED_PROFILE_CHECK",
+          `checks[${index}].category`,
+          "Non-pass evidence in an unsupported category cannot be hidden by a profile contract"
+        );
+      }
+    });
+  }
+
+  const isStale = Boolean(headSha && testedSha && testedSha !== headSha);
+  if (isStale) {
+    if (verificationStatus && verificationStatus !== "STALE") {
+      addError(
+        errors,
+        "STALE_EVIDENCE_REQUIRES_STALE_STATUS",
+        "verificationStatus",
+        "When testedSha differs from headSha, verificationStatus must be STALE"
+      );
+    }
+    for (const [field, value] of [
+      ["engineeringStatus", engineeringStatus],
+      ["qaResult", qaResult],
+      ["securityStatus", securityStatus],
+      ["publicationStatus", publicationStatus],
+    ]) {
+      if (value === "PASS") {
+        addError(errors, "STALE_EVIDENCE_CANNOT_PASS", field, "PASS is not allowed when testedSha differs from headSha");
+      }
+    }
+    if (checks.some((check) => check.status === "PASS")) {
+      addError(errors, "STALE_EVIDENCE_CANNOT_PASS", "checks", "PASS checks are not allowed when testedSha differs from headSha");
+    }
+  }
+
+  const passDimensions = [
+    ["verificationStatus", verificationStatus],
+    ["engineeringStatus", engineeringStatus],
+    ["qaResult", qaResult],
+    ["securityStatus", securityStatus],
+  ].filter(([, value]) => value === "PASS");
+
+  if (passDimensions.length > 0) {
+    if (verificationStatus !== "PASS") {
+      addError(
+        errors,
+        "PASS_DIMENSION_REQUIRES_PASS_VERIFICATION",
+        "verificationStatus",
+        "Any PASS dimension requires verificationStatus PASS"
+      );
+    }
+    if (evidenceReferences.length === 0) {
+      addError(errors, "MISSING_EVIDENCE_FOR_PASS", "evidenceReferences", "PASS requires at least one evidence reference");
+    }
+    if (!checks.some((check) => check.status === "PASS")) {
+      addError(
+        errors,
+        "MISSING_EVIDENCE_FOR_PASS",
+        "checks",
+        "PASS requires at least one PASS evidence check; narrative text is not sufficient evidence"
+      );
+    }
+    if (checks.some((check) => ["FAIL", "BLOCKED", "STALE", "PARTIAL"].includes(check.status))) {
+      addError(errors, "CONFLICTING_EVIDENCE", "checks", "PASS conflicts with a failing, blocked, stale or partial check");
+    }
+    if (checks.some((check) => ["NOT_RUN", "NO_DATA", "ACCESS_BLOCKED", "SKIPPED"].includes(check.status))) {
+      addError(
+        errors,
+        "MISSING_EVIDENCE_FOR_PASS",
+        "checks",
+        "PASS cannot be inferred from missing, skipped or blocked evidence"
+      );
+    }
+    for (const [field, category] of [
+      ["engineeringStatus", "engineering"],
+      ["qaResult", "quality"],
+      ["securityStatus", "security"],
+    ]) {
+      const value = { engineeringStatus, qaResult, securityStatus }[field];
+      if (value === "PASS" && !checks.some((check) => check.category === category && check.status === "PASS")) {
+        addError(
+          errors,
+          "MISSING_EVIDENCE_FOR_PASS",
+          field,
+          `PASS requires at least one PASS check in category ${category}`
+        );
+      }
+    }
+    if (verificationStatus === "PASS") {
+      for (const [field, value] of [
+        ["engineeringStatus", engineeringStatus],
+        ["qaResult", qaResult],
+        ["securityStatus", securityStatus],
+      ]) {
+        if (!["PASS", "NOT_APPLICABLE"].includes(value)) {
+          addError(
+            errors,
+            "CONFLICTING_EVIDENCE",
+            field,
+            "Verification PASS requires each status dimension to be PASS or NOT_APPLICABLE"
+          );
+        }
+      }
+    }
+  }
+
+  if (errors.length > 0) return { ok: false, errors, value: null };
+
+  const normalized = {
+    schemaVersion: EVIDENCE_SCHEMA_VERSION,
+    taskId,
+    repository,
+    pullRequestNumber,
+    baseSha,
+    headSha,
+    testedSha,
+    evidenceSource,
+    ...(workflowRunId !== undefined ? { workflowRunId } : {}),
+    ...(workflowRunAttempt !== undefined ? { workflowRunAttempt } : {}),
+    evidenceTimestamp,
+    artifactProfile,
+    evidenceReferences,
+    verificationStatus,
+    engineeringStatus,
+    qaResult,
+    securityStatus,
+    publicationStatus,
+    ownerAuthorization,
+    did,
+    done,
+    open,
+    blocked,
+    checks,
+    metrics,
+  };
+  return { ok: true, errors: [], value: normalized };
+}
+
+export function assertValidEvidence(input) {
+  const result = validateEvidence(input);
+  if (!result.ok) throw new EvidenceValidationError(result.errors);
+  return result.value;
+}
