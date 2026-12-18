@@ -26,6 +26,16 @@ function formatApplicationDate(value: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(date);
 }
 
+const STATUS_MARKS: Record<SessionApplicationV1["status"], string> = {
+  draft: "✎",
+  submitted: "➤",
+  feedback: "↩",
+  interview: "◆",
+  offer: "★",
+  rejected: "✕",
+  withdrawn: "⊘",
+};
+
 const ApplicationCard = memo(function ApplicationCard({ application, selected, onSelect }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
@@ -63,17 +73,33 @@ const ApplicationCard = memo(function ApplicationCard({ application, selected, o
           </span>
         )}
       </span>
-      <span className="applications-card__company">{application.job.companyName}</span>
-      {location && <span className="applications-card__location">{location}</span>}
-      <span className={`applications-card__status applications-card__status--${application.status}`}>
-        {status}
-      </span>
-      <span className="applications-card__date">{dateLabel}</span>
-      {followUp && followUpState && (
-        <span className={`applications-card__followup applications-card__followup--${followUpState}`}>
-          <span aria-hidden="true">↗</span> {followUpShortLabel(followUp, locale, t)}
+      <span className="applications-card__meta">
+        <span className="applications-card__org">
+          <span className="applications-card__company" title={application.job.companyName}>
+            {application.job.companyName}
+          </span>
+          {location && (
+            <>
+              <span className="applications-card__sep" aria-hidden="true">·</span>
+              <span className="applications-card__location">{location}</span>
+            </>
+          )}
         </span>
-      )}
+      </span>
+      <span className="applications-card__sub">
+        <span className="applications-card__date">{dateLabel}</span>
+        <span className={`applications-card__status applications-card__status--${application.status}`}>
+          <span className="applications-card__status-mark" aria-hidden="true">
+            {STATUS_MARKS[application.status]}
+          </span>
+          <span className="applications-card__status-text">{status}</span>
+        </span>
+        {followUp && followUpState && (
+          <span className={`applications-card__followup applications-card__followup--${followUpState}`}>
+            <span aria-hidden="true">↗</span> {followUpShortLabel(followUp, locale, t)}
+          </span>
+        )}
+      </span>
     </button>
   );
 });

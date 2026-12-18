@@ -269,7 +269,9 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — independent edit mask", () => {
     });
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Guard Role 2.*Company guard-2/ })
+      within(screen.getByRole("list", { name: "Bewerbungsliste" })).getByRole("button", {
+        name: /Guard Role 2.*Company guard-2/,
+      })
     );
     const alertDialog = screen.getByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
     expect(alertDialog.closest(".applications-guard-layer")).not.toBeNull();

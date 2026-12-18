@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "8f31bdf6b1a2ee8f63c873a643a9eb04dea5bb1043911f5d2a277ce3465b9a67",
-  "reviewReason": "01L post-push preview verification addendum and audit entry recorded locally without second push"
+  "shaTokenEvidenceSha256": "36a35a61b05153a3bacab8567f2eadeee659e7d6f9088aec05d88dc22512e6a5",
+  "reviewReason": "JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 reconciliation addendum and auditlog entry added; derived report index/SHA evidence reviewed for local checkpoint"
 }

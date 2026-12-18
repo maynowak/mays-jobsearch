@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2127 |
-| Top-level reports (classified) | 788 |
+| Report files (docs/reports, recursive) | 2128 |
+| Top-level reports (classified) | 789 |
 | Nested reports | 4 |
 | Assets | 1335 |
 | Orphaned assets (referenced by no markdown) | 910 |
-| Bytes | 397027917 |
+| Bytes | 397055086 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 77 |
 | security | 17 |
-| unclassified | 53 |
+| unclassified | 54 |
 | ux | 166 |
 | verification | 14 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 788 |
+| baseline | 611 | | auditlog-era | 789 |
 | auto | 124 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 53 | |  |  |
+| unclassified | 54 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 788 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 789 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 53
+- Unclassified reports (need reliable evidence): 54
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -98,6 +98,7 @@
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md
+  - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md
   - docs/reports/JM-MAINTENANCE-01.md

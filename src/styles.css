@@ -24157,3 +24157,407 @@ button.application-status-badge:focus-visible,
     font-size: 0.9rem;
   }
 }
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — WG-A: original contract
+   recovery for applications ergonomics (local search, compact list entries,
+   previous/next navigation). Scoped additions only; earlier 01L/01K rules
+   and the direct `.applications-layout > .applications-list` structure stay
+   intact for the following desktop dot integration step.
+   ========================================================================== */
+
+/* Local inventory search above the list (applications-management controls). */
+.applications-section .applications-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-section .applications-search__field {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.applications-section .applications-search__field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.applications-section .applications-search__field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.applications-section .applications-search__field input:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-color: var(--brand-dark);
+}
+
+.applications-section .applications-search__field input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.applications-section .applications-search__clear {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.applications-section .applications-search__clear:hover {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.applications-section .applications-search__clear:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-section .applications-search__status {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Compact list entries: 3 fixed rows (head: title + ✓, meta: employer ·
+   location full width, sub: date + status + follow-up). Typical cards
+   ~64–90px, wrapped/follow-up cards <=110px, 44px+ touch target. Keeps
+   title, employer, status (text + non-color mark), relevant date, selected
+   ✓ and follow-up hint. No flex-shrink/containment changes. */
+.applications-section .applications-card {
+  justify-content: center;
+  gap: 1px;
+  min-height: 64px;
+  padding: 5px 10px;
+}
+
+.applications-section .applications-card__head {
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.applications-section .applications-card__head strong {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.applications-section .applications-card__selected-mark {
+  width: 18px;
+  height: 18px;
+  line-height: 1;
+}
+
+.applications-section .applications-card__meta {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.applications-section .applications-card__org {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: baseline;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.applications-section .applications-card__company,
+.applications-section .applications-card__location,
+.applications-section .applications-card__sep {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Employer keeps its full readable width; location yields first when the
+   combined line is genuinely too long; a very long employer still ellipsizes. */
+.applications-section .applications-card__company {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.applications-section .applications-card__location {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.applications-section .applications-card__sep {
+  flex: 0 0 auto;
+}
+
+.applications-section .applications-card .applications-card__status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  padding: 0 5px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.applications-section .applications-card__status-mark {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.applications-section .applications-card__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  min-width: 0;
+}
+
+.applications-section .applications-card .applications-card__date {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.applications-section .applications-card .applications-card__followup {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 5px;
+  overflow: hidden;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Previous/next application navigation inside the existing detail area. */
+.applications-section .applications-detail__pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.applications-section .applications-detail__pager-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.applications-section .applications-detail__pager-button:hover:not(:disabled) {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.applications-section .applications-detail__pager-button:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-section .applications-detail__pager-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.applications-section .applications-detail__pager-position {
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media (max-width: 430px) {
+  .applications-section .applications-search__field {
+    flex: 1 1 100%;
+  }
+
+  .applications-section .applications-detail__pager {
+    flex-wrap: nowrap;
+  }
+
+  .applications-section .applications-detail__pager-button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .applications-section .applications-detail__pager-position {
+    flex: 0 0 auto;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — desktop integration of
+   ApplicationListNavigator as a direct child of `.applications-layout`
+   between the list scroll container and the selected detail pane.
+   Scoped additions only; existing 01K/01L rules stay untouched.
+   ========================================================================== */
+
+@media (min-width: 981px) {
+  .applications-section .applications-layout {
+    grid-template-columns: minmax(260px, 300px) 32px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .applications-section .applications-layout > .applications-list {
+    grid-column: 1;
+  }
+
+  .applications-section .applications-layout > .application-list-dots {
+    grid-column: 2;
+    position: sticky;
+    top: calc(var(--navbar-height, 74px) + 12px);
+    align-self: start;
+    z-index: 5;
+    overflow: visible;
+  }
+
+  .applications-section .applications-layout > .applications-detail {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 980px) {
+  .applications-section .applications-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .applications-section .applications-layout > .application-list-dots {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — correction round 1:
+   desktop grid geometry. Gives the detail pane more width at 1440 standard
+   (all four detail tabs fully visible, no clipped "Verlauf") while keeping
+   the dots column directly between the list scroll container and the detail
+   pane. The earlier 01L integration block above stays intact; mobile
+   single-column rules remain unchanged.
+   ========================================================================== */
+
+@media (min-width: 981px) {
+  .applications-section .applications-layout {
+    grid-template-columns: minmax(235px, 250px) 32px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — correction round 2:
+   compact card status pill containment. Long status labels (e.g. "Beworben /
+   Antwort ausstehend") must stay inside the card content box instead of
+   overflowing it: the chip shrinks and wraps its label, nothing is clipped or
+   ellipsized. Scoped to the compact cards; earlier 01L/01K rules stay intact.
+   ========================================================================== */
+
+.applications-section .applications-card .applications-card__status {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 2px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.applications-section .applications-card .applications-card__status-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: inherit;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}

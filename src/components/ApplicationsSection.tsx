@@ -34,6 +34,7 @@ import ApplicationEditMask from "./ApplicationEditMask";
 import PremiumNavigationDots from "./PremiumNavigationDots";
 import ApplicationOwnLetterEditor, { type ApplicationOwnLetterEditorHandle } from "./ApplicationOwnLetterEditor";
 import ApplicationCard from "./ApplicationCard";
+import ApplicationListNavigator from "./ApplicationListNavigator";
 import ApplicationMigrationDialog from "./ApplicationMigrationDialog";
 import ApplicationLetterComparison from "./ApplicationLetterComparison";
 import NewApplicationForm from "./NewApplicationForm";
@@ -193,6 +194,16 @@ function statusLabel(t: (key: string) => string, status: ApplicationStatus): str
   return t(`applications.status.${status}`);
 }
 
+// 01L correction: local inventory search over loaded application data only.
+// Case-insensitive, trimmed, diacritic-tolerant; no API/provider/storage calls.
+function normalizeSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ß/g, "ss");
+}
+
 function errorLabel(t: (key: string) => string, err: unknown): string {
   if (err instanceof ApplicationValidationError || err instanceof ApplicationRepositoryError) {
     return t(`applications.error.${err.code}`);
@@ -338,6 +349,7 @@ export default function ApplicationsSection({
   );
   const [filter, setFilter] = useState<ApplicationFilter>("all");
   const [sort, setSort] = useState<ApplicationSort>("newest");
+  const [searchQuery, setSearchQuery] = useState("");
   const [pendingSubmit, setPendingSubmit] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [interviewAt, setInterviewAt] = useState("");
@@ -641,14 +653,29 @@ export default function ApplicationsSection({
     return groups;
   }, [applications]);
 
+  const searchTokens = useMemo(
+    () => normalizeSearchText(searchQuery).trim().split(/\s+/).filter(Boolean),
+    [searchQuery]
+  );
+
   const visible = useMemo(() => {
     const filtered = applications.filter((application) => {
-      if (filter === "all") return true;
-      if (filter === "followUpOpen") return application.followUp?.status === "open";
-      if (filter === "followUpOverdue") {
-        return application.followUp?.status === "open" && daysFromToday(application.followUp.dueOn) < 0;
+      if (filter === "followUpOpen") {
+        if (application.followUp?.status !== "open") return false;
+      } else if (filter === "followUpOverdue") {
+        if (!(application.followUp?.status === "open" && daysFromToday(application.followUp.dueOn) < 0)) {
+          return false;
+        }
+      } else if (filter !== "all" && application.status !== filter) {
+        return false;
       }
-      return application.status === filter;
+      if (searchTokens.length > 0) {
+        const haystack = normalizeSearchText(
+          `${application.job.title} ${application.job.companyName} ${application.job.location.join(" ")}`
+        );
+        if (!searchTokens.every((token) => haystack.includes(token))) return false;
+      }
+      return true;
     });
     return [...filtered].sort((a, b) => {
       if (sort === "followUp") {
@@ -665,9 +692,18 @@ export default function ApplicationsSection({
       const bTime = Date.parse(b.applicationDate ?? b.createdAt);
       return sort === "newest" ? bTime - aTime : aTime - bTime;
     });
-  }, [applications, filter, sort]);
+  }, [applications, filter, sort, searchTokens]);
 
   const selected = applications.find((application) => application.localId === selectedId) ?? null;
+  const selectedVisibleIndex = selected
+    ? visible.findIndex((application) => application.localId === selected.localId)
+    : -1;
+  const previousVisibleId =
+    selectedVisibleIndex > 0 ? visible[selectedVisibleIndex - 1].localId : null;
+  const nextVisibleId =
+    selectedVisibleIndex >= 0 && selectedVisibleIndex < visible.length - 1
+      ? visible[selectedVisibleIndex + 1].localId
+      : null;
   // 01L review M3: never leave the mobile detail pane blank when the selected
   // application disappears (delete, repository refresh, filter/empty state).
   useEffect(() => {
@@ -1140,6 +1176,17 @@ export default function ApplicationsSection({
   const handleCardSelect = useCallback((localId: string) => {
     selectApplicationRef.current(localId);
   }, []);
+
+  // 01L correction: previous/next follows the current filtered, searched and
+  // sorted `visible` order and reuses the existing selectApplication path so
+  // dirty edit/own-letter/MOCEF guards, reveal, highlight and mobile pane
+  // behavior stay identical. Boundary or hidden selection disables both.
+  const handlePreviousApplication = () => {
+    if (previousVisibleId) selectApplication(previousVisibleId);
+  };
+  const handleNextApplication = () => {
+    if (nextVisibleId) selectApplication(nextVisibleId);
+  };
 
   const selectTab = (tab: ApplicationTab): boolean => {
     if (tab === activeTab) return true;
@@ -2098,7 +2145,7 @@ export default function ApplicationsSection({
                                 <span>{application.followUp ? followUpShortLabel(application.followUp, locale, t) : ""}</span>
                                 {isSelected ? (
                                   <span className="applications-action-item__selected">
-                                    <span aria-hidden="true">✓</span> {lang === "de" ? "Ausgewählt" : "Selected"}
+                                    <span aria-hidden="true">✓</span> {t("applications.compact.selected")}
                                   </span>
                                 ) : null}
                               </button>
@@ -2155,6 +2202,39 @@ export default function ApplicationsSection({
         </div>
       )}
 
+      {showData && (
+        <div className="applications-search" role="search" aria-label={t("applications.search.region")}>
+          <label className="applications-search__field">
+            <span>{t("applications.search.label")}</span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={t("applications.search.placeholder")}
+              autoComplete="off"
+            />
+          </label>
+          {searchQuery !== "" && (
+            <button
+              type="button"
+              className="applications-search__clear"
+              aria-label={t("applications.search.clear")}
+              onClick={() => setSearchQuery("")}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+          {searchQuery.trim() !== "" && (
+            <p className="applications-search__status" role="status" aria-live="polite">
+              {t("applications.search.count", {
+                shown: visible.length,
+                total: applications.length,
+              })}
+            </p>
+          )}
+        </div>
+      )}
+
       {showEmpty && (
         <div className="applications-empty">
           <h4>{t("applications.emptyTitle")}</h4>
@@ -2165,12 +2245,12 @@ export default function ApplicationsSection({
       {showData && (
         <PremiumNavigationDots
           className="applications-mobile-dots"
-          ariaLabel={lang === "de" ? "Mobile Bewerbungsansicht wechseln" : "Switch mobile application view"}
+          ariaLabel={t("applications.compact.mobileDotsAria")}
           activeId={mobilePane}
           onSelect={handleMobilePaneSelect}
           items={[
-            { id: "list", label: lang === "de" ? "Liste" : "List" },
-            { id: "detail", label: "Details" },
+            { id: "list", label: t("applications.compact.mobileList") },
+            { id: "detail", label: t("applications.compact.mobileDetail") },
           ]}
         />
       )}
@@ -2184,7 +2264,13 @@ export default function ApplicationsSection({
             tabIndex={0}
             onScroll={handleListScroll}
           >
-            {visible.length === 0 ? <li className="applications-empty">{t("applications.noFilterResults")}</li> : visible.map((application) => (
+            {visible.length === 0 ? (
+              <li className="applications-empty">
+                {searchQuery.trim() !== ""
+                  ? t("applications.search.noResults")
+                  : t("applications.noFilterResults")}
+              </li>
+            ) : visible.map((application) => (
               <li key={application.localId} data-application-id={application.localId}>
                 <ApplicationCard
                   application={application}
@@ -2194,6 +2280,15 @@ export default function ApplicationsSection({
               </li>
             ))}
           </ul>
+
+          <ApplicationListNavigator
+            items={visible.map((application) => ({
+              id: application.localId,
+              title: application.job.title,
+              companyName: application.job.companyName,
+            }))}
+            listRef={applicationsListRef}
+          />
 
           {selected ? (
             <article
@@ -2214,7 +2309,7 @@ export default function ApplicationsSection({
                     onClick={handleMobileBackToList}
                   >
                     <span aria-hidden="true">←</span>
-                    <span>{lang === "de" ? "Zurück zur Liste" : "Back to list"}</span>
+                    <span>{t("applications.compact.backToList")}</span>
                   </button>
                   <h5 ref={overviewHeadingRef} tabIndex={-1}>{selected.job.title}</h5>
                   <p>{selected.job.companyName} · {selected.job.location.join(", ") || "-"}</p>
@@ -2241,6 +2336,44 @@ export default function ApplicationsSection({
                   )}
                 </div>
               </div>
+
+              <nav className="applications-detail__pager" aria-label={t("applications.pager.aria")}>
+                <button
+                  type="button"
+                  className="applications-detail__pager-button"
+                  onClick={handlePreviousApplication}
+                  disabled={!previousVisibleId || busy}
+                  aria-label={t("applications.pager.previous")}
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>{t("applications.pager.previousShort")}</span>
+                </button>
+                <span className="applications-detail__pager-position">
+                  <span aria-hidden="true">
+                    {selectedVisibleIndex >= 0
+                      ? `${selectedVisibleIndex + 1} / ${visible.length}`
+                      : `– / ${visible.length}`}
+                  </span>
+                  <span className="visually-hidden">
+                    {selectedVisibleIndex >= 0
+                      ? t("applications.pager.position", {
+                          index: selectedVisibleIndex + 1,
+                          total: visible.length,
+                        })
+                      : t("applications.pager.notInList")}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="applications-detail__pager-button"
+                  onClick={handleNextApplication}
+                  disabled={!nextVisibleId || busy}
+                  aria-label={t("applications.pager.next")}
+                >
+                  <span>{t("applications.pager.nextShort")}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </nav>
 
               <div className="applications-detail__meta">
                 <span>{t("applications.created")}: {formatDate(selected.createdAt, locale)}</span>

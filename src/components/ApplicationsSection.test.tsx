@@ -114,6 +114,20 @@ function renderSectionWithChanges(initial: SessionApplicationV1[] = [draft()]) {
   return { view, onChanged };
 }
 
+function listCardButton(name: RegExp): HTMLElement {
+  return within(screen.getByRole("list", { name: "Bewerbungsliste" })).getByRole(
+    "button",
+    { name }
+  );
+}
+
+async function findListCardButton(name: RegExp): Promise<HTMLElement> {
+  return within(await screen.findByRole("list", { name: "Bewerbungsliste" })).findByRole(
+    "button",
+    { name }
+  );
+}
+
 function calendarDate(offsetDays = 0): string {
   const date = new Date();
   date.setDate(date.getDate() + offsetDays);
@@ -656,10 +670,10 @@ describe("APP-02 ApplicationsSection", () => {
   it("protects unsaved edits when selecting another application", async () => {
     const otherJob = { ...job, jobId: "job-2", title: "Cloud Engineer", companyName: "Other AG" };
     renderSection([detailed(), draft({ localId: "local-2", job: otherJob })]);
-    fireEvent.click(await screen.findByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(await findListCardButton(/Senior Fullstack Developer.*Siemens AG/));
     fireEvent.click(await screen.findByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
     fireEvent.change(screen.getByLabelText("Persönliche Notizen"), { target: { value: "Nicht wechseln" } });
-    fireEvent.click(screen.getByRole("button", { name: /Cloud Engineer/ }));
+    fireEvent.click(listCardButton(/Cloud Engineer/));
 
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 5 })).toBeInTheDocument();
@@ -683,9 +697,9 @@ describe("APP-02 ApplicationsSection", () => {
   it("selects another application without a warning when the edit form is unchanged", async () => {
     const otherJob = { ...job, jobId: "job-2", title: "Cloud Engineer", companyName: "Other AG" };
     renderSection([detailed(), draft({ localId: "local-2", job: otherJob })]);
-    fireEvent.click(await screen.findByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(await findListCardButton(/Senior Fullstack Developer.*Siemens AG/));
     fireEvent.click(await screen.findByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
-    fireEvent.click(screen.getByRole("button", { name: /Cloud Engineer/ }));
+    fireEvent.click(listCardButton(/Cloud Engineer/));
     expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 5 })).toBeInTheDocument();
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
@@ -693,12 +707,12 @@ describe("APP-02 ApplicationsSection", () => {
   it("returns to overview and shows the newly selected application", async () => {
     const otherJob = { ...job, jobId: "job-2", title: "Cloud Engineer", companyName: "Other AG" };
     renderSection([detailed(), draft({ localId: "local-2", job: otherJob })]);
-    fireEvent.click(await screen.findByRole("button", { name: /Cloud Engineer.*Other AG/ }));
+    fireEvent.click(await findListCardButton(/Cloud Engineer.*Other AG/));
     expect(screen.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 5 })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "Dokumente" }));
-    fireEvent.click(screen.getByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(listCardButton(/Senior Fullstack Developer.*Siemens AG/));
     expect(screen.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 5 })).toBeInTheDocument();
   });
@@ -1259,13 +1273,13 @@ describe("JM-APPLICATION-EDIT-TAB-NAVIGATION-01 own letter", () => {
       withOwnLetter(detailed(), ""),
       withOwnLetter(draft({ localId: "local-2", job: otherJob }), ""),
     ]);
-    fireEvent.click(await screen.findByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(await findListCardButton(/Senior Fullstack Developer.*Siemens AG/));
     const ownLetter = await openOwnLetter();
     fireEvent.click(within(ownLetter).getByRole("button", { name: "Eigenes Anschreiben hinterlegen" }));
     fireEvent.change(within(ownLetter).getByRole("textbox", { name: "Dein Anschreibentext" }), {
       target: { value: "Nicht verlieren" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Cloud Engineer/ }));
+    fireEvent.click(listCardButton(/Cloud Engineer/));
 
     const dialog = screen.getByRole("alertdialog", { name: "Ungespeichertes Anschreiben" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Weiter bearbeiten" }));

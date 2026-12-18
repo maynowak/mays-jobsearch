@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2127,
-    "topLevelReports": 788,
+    "reportFilesTotal": 2128,
+    "topLevelReports": 789,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397027917
+    "bytes": 397055086
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 712,
+      "entries": 713,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
-      "reportRefs": 778,
+      "reportRefs": 779,
       "prs": [
         1,
         2,
@@ -133,10 +133,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 892,
+      "tokens": 893,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
-      "uuidFragments": 29,
+      "uuidFragments": 30,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -587,6 +587,7 @@
       "70c80b17": "verified",
       "70c96e8": "verified",
       "70c96e84263d651f2eb76cbf10e2e25513d4666c": "verified",
+      "70f4bdc4": "uuidFragments",
       "711a823": "verified",
       "71c7e21": "verified",
       "72327e2": "verified",
@@ -1162,6 +1163,7 @@
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -1293,7 +1295,7 @@
     ]
   },
   "linkCheck": {
-    "files": 929,
+    "files": 930,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6315,6 +6317,28 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md",
+      "bytes": 27169,
+      "contentHash": "f41cc1836d45d571",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — Acceptance Reconciliation Correction Addendum: Desktop Navigation Dots & Application List",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]
