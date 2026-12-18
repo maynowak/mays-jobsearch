@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396960655
+    "bytes": 396963967
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 707,
+      "entries": 708,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
       "reportRefs": 776,
@@ -133,7 +133,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 881,
+      "tokens": 884,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
       "uuidFragments": 27,
@@ -714,6 +714,9 @@
       "971830e": "verified",
       "97a60df": "crossRepoRis",
       "982d4c1": "verified",
+      "982e752": "verified",
+      "982e752d": "verified",
+      "982e752d97cfe3227039d4e8a7a8f744e6154719": "verified",
       "994e588": "verified",
       "994e5881": "verified",
       "998bb95": "verified",
@@ -6245,12 +6248,12 @@
     },
     {
       "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
-      "bytes": 21123,
-      "contentHash": "5da97374ed2a38fb",
+      "bytes": 24435,
+      "contentHash": "e5b9979315984e4b",
       "title": "JM-CAREER-DASHBOARD-ANALYTICS-01J — Optional Expanded Workspace & Compact Career Summary",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": null,
+      "status": "** `OPTIONAL CENTERED EXPANDED WORKSPACE READY — STANDARD PROFILE PRESERVED — ACCESSIBLE NAVIGATION VERIFIED — COMPACT C",
       "firstDate": "2026-12-18",
       "era": "auditlog-era",
       "lastCommit": null,
@@ -6260,10 +6263,8 @@
         "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01J"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
-      "flags": [
-        "no-status-marker"
-      ]
+      "hasDeployEvidence": true,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

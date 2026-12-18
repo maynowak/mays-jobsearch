@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "4752e0a2029ac43713923523dc2eb8e4faea9b66e6110b8f6248cb46b9f56b91",
-  "reviewReason": "Add JM-CAREER-DASHBOARD-ANALYTICS-01J report, expanded workspace / accessible nav / compact summary QA and review evidence"
+  "shaTokenEvidenceSha256": "61e588446074ebaddc02ac7b80cbbb5679db48eae43b8e10f0ce78f903012cc3",
+  "reviewReason": "Record post-push Vercel preview verification addendum for JM-CAREER-DASHBOARD-ANALYTICS-01J"
 }
