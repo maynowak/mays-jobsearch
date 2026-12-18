@@ -1,6 +1,7 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { useLang } from "../i18n";
 import type { CareerPlanningV1, PlanningItemKind, PlanningItemV1 } from "../lib/career/planning";
+import "../career-planning-collapsible.css";
 
 interface Props {
   planning: CareerPlanningV1;
@@ -28,14 +29,18 @@ export default function CareerPlanningPanel({ planning, onOpenApplication }: Pro
   const { lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
   const baseId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = `${baseId}-details`;
   const copy = lang === "de"
     ? {
         title: "Fristen & Kalender",
         empty: "Keine offenen Einträge.",
-        deadline: "Frist",
-        followUp: "Wiedervorlage",
-        interview: "Interview",
+        deadline: "Fristen",
+        followUp: "Wiedervorlagen",
+        interview: "Interviews",
         overdue: "Überfällig",
+        showSchedule: "Terminübersicht anzeigen",
+        hideSchedule: "Terminübersicht ausblenden",
         kindDeadline: "Frist",
         kindFollowUp: "Follow-up",
         kindInterview: "Termin",
@@ -50,10 +55,12 @@ export default function CareerPlanningPanel({ planning, onOpenApplication }: Pro
     : {
         title: "Deadlines & Calendar",
         empty: "No open items.",
-        deadline: "Deadline",
-        followUp: "Follow-up",
-        interview: "Interview",
+        deadline: "Deadlines",
+        followUp: "Follow-ups",
+        interview: "Interviews",
         overdue: "Overdue",
+        showSchedule: "Show schedule",
+        hideSchedule: "Hide schedule",
         kindDeadline: "Deadline",
         kindFollowUp: "Follow-up",
         kindInterview: "Appointment",
@@ -101,63 +108,80 @@ export default function CareerPlanningPanel({ planning, onOpenApplication }: Pro
         <span>{planning.asOf} · {planning.timezone}</span>
       </div>
       <div className="career-planning__counts">
-        <span>{copy.deadline}: {planning.counts.deadlines}</span>
-        <span>{copy.followUp}: {planning.counts.followUps}</span>
-        <span>{copy.interview}: {planning.counts.interviews}</span>
-        <span>{copy.overdue}: {planning.counts.overdue}</span>
+        <span className="career-planning__count">{copy.deadline}: {planning.counts.deadlines}</span>
+        <span className="career-planning__count">{copy.followUp}: {planning.counts.followUps}</span>
+        <span className="career-planning__count">{copy.interview}: {planning.counts.interviews}</span>
+        <span
+          className="career-planning__count career-planning__count--overdue"
+          data-overdue={planning.counts.overdue > 0 ? "true" : undefined}
+        >
+          {copy.overdue}: {planning.counts.overdue}
+        </span>
       </div>
-      {planning.items.length === 0 ? <p>{copy.empty}</p> : (
-        <div className="career-planning__groups">
-          {groups.map((group) => {
-            const headingId = `${baseId}-group-${group.id}`;
-            return (
-              <section
-                key={group.id}
-                className={`career-planning__group career-planning__group--${group.id}`}
-                aria-labelledby={headingId}
-              >
-                <h5 id={headingId} className="career-planning__group-title">{group.label}</h5>
-                <ul className="career-planning__list">
-                  {group.items.map((item) => {
-                    const content = (
-                      <>
-                        <span className="career-planning__kind">{kindLabel(item.kind)}</span>
-                        <strong className="career-planning__item-title">{item.title}</strong>
-                        <time className="career-planning__date" dateTime={item.dueOn}>
-                          {formatPlanningDate(item.dueOn, locale)}
-                        </time>
-                        {item.overdue && <span className="career-planning__overdue">{copy.overdue}</span>}
-                      </>
-                    );
-                    return (
-                      <li
-                        key={item.id}
-                        className={`career-planning__item is-${item.priority}${
-                          item.overdue ? ' career-planning__item--overdue' : ''
-                        }`}
-                        data-overdue={item.overdue ? 'true' : undefined}
-                      >
-                        {onOpenApplication ? (
-                          <button
-                            type="button"
-                            className="career-planning__item-open"
-                            onClick={() => onOpenApplication(item.applicationId)}
-                          >
-                            {content}
-                          </button>
-                        ) : (
-                          content
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-      )}
-      {planning.warnings.length > 0 && <ul className="career-planning__warnings">{planning.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
+      <button
+        type="button"
+        className="career-planning__toggle"
+        aria-expanded={expanded}
+        aria-controls={detailsId}
+        onClick={() => setExpanded((value) => !value)}
+      >
+        <span className="career-planning__toggle-chevron" aria-hidden="true" />
+        <span>{expanded ? copy.hideSchedule : copy.showSchedule}</span>
+      </button>
+      <div id={detailsId} className="career-planning__details" hidden={!expanded}>
+        {expanded && (planning.items.length === 0 ? <p className="career-planning__empty">{copy.empty}</p> : (
+          <div className="career-planning__groups">
+            {groups.map((group) => {
+              const headingId = `${baseId}-group-${group.id}`;
+              return (
+                <section
+                  key={group.id}
+                  className={`career-planning__group career-planning__group--${group.id}`}
+                  aria-labelledby={headingId}
+                >
+                  <h5 id={headingId} className="career-planning__group-title">{group.label}</h5>
+                  <ul className="career-planning__list">
+                    {group.items.map((item) => {
+                      const content = (
+                        <>
+                          <span className="career-planning__kind">{kindLabel(item.kind)}</span>
+                          <strong className="career-planning__item-title">{item.title}</strong>
+                          <time className="career-planning__date" dateTime={item.dueOn}>
+                            {formatPlanningDate(item.dueOn, locale)}
+                          </time>
+                          {item.overdue && <span className="career-planning__overdue">{copy.overdue}</span>}
+                        </>
+                      );
+                      return (
+                        <li
+                          key={item.id}
+                          className={`career-planning__item is-${item.priority}${
+                            item.overdue ? ' career-planning__item--overdue' : ''
+                          }`}
+                          data-overdue={item.overdue ? 'true' : undefined}
+                        >
+                          {onOpenApplication ? (
+                            <button
+                              type="button"
+                              className="career-planning__item-open"
+                              onClick={() => onOpenApplication(item.applicationId)}
+                            >
+                              {content}
+                            </button>
+                          ) : (
+                            content
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        ))}
+        {expanded && planning.warnings.length > 0 && <ul className="career-planning__warnings">{planning.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>}
+      </div>
     </section>
   );
 }

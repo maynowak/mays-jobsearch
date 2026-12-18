@@ -94,6 +94,7 @@ describe("MOCEF_COCKPIT_CONTRACT — package 2: editor minimum height", () => {
         <CareerContextExchange baseContext={createCareerContext({ documentId: "editor", language: "de", asOf: "2026-12-08" })} />
       </LangProvider>
     );
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich öffnen" }));
     expect(screen.getByLabelText("Markdown-Import")).toHaveClass("jm-cockpit-markdown-editor");
   });
 });

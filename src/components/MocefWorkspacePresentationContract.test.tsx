@@ -275,6 +275,7 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-11 career context editor"
         <CareerContextExchange baseContext={createCareerContext({ documentId: "contract-editor", language: "de", asOf: "2026-12-08" })} />
       </LangProvider>
     );
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich öffnen" }));
     const textarea = document.getElementById("career-context-markdown") as HTMLTextAreaElement;
     expect(textarea).not.toBeNull();
     expect(textarea).toHaveClass("jm-cockpit-markdown-editor");

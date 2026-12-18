@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CareerContextExchange } from "./CareerContextExchange";
@@ -25,6 +27,10 @@ function context(language: "de" | "en" = "de"): CareerContextV1 {
       },
     ],
   };
+}
+
+function openWorkspace(name = "Arbeitsbereich öffnen"): void {
+  fireEvent.click(screen.getByRole("button", { name }));
 }
 
 function chooseFile(input: HTMLInputElement, file: File): void {
@@ -55,6 +61,7 @@ describe("CareerContextExchange", () => {
         <CareerContextExchange baseContext={base} onApply={(value) => applied.push(value)} />
       </LangProvider>,
     );
+    openWorkspace();
     const markdown = exportCareerContextMarkdown(base);
     fireEvent.change(screen.getByLabelText("Markdown-Import"), { target: { value: markdown } });
     fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
@@ -79,6 +86,7 @@ describe("CareerContextExchange", () => {
     );
     const { rerender } = render(make(base));
 
+    openWorkspace();
     fireEvent.change(screen.getByLabelText(/Markdown-Import/i), { target: { value: exportCareerContextMarkdown(base) } });
     fireEvent.click(screen.getByRole("button", { name: /Vorschau erstellen/i }));
     fireEvent.click(screen.getByRole("checkbox"));
@@ -103,6 +111,7 @@ describe("CareerContextExchange", () => {
         <CareerContextExchange baseContext={base} />
       </LangProvider>,
     );
+    openWorkspace();
     fireEvent.click(screen.getByRole("button", { name: "Aktuellen Kontext exportieren" }));
     const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
     expect(textarea.value).toContain("mays.career-context");
@@ -119,6 +128,7 @@ describe("CareerContextExchange", () => {
       </LangProvider>,
     );
     expect(screen.getByRole("heading", { name: "Exchange career context" })).toBeInTheDocument();
+    openWorkspace("Open workspace");
     fireEvent.click(screen.getByRole("button", { name: "Export current context" }));
     expect((screen.getByLabelText("Markdown import") as HTMLTextAreaElement).value).toContain("Schema version");
     expect(screen.getByLabelText("Career context Markdown file")).toBeInTheDocument();
@@ -139,6 +149,7 @@ describe("CareerContextExchange", () => {
           <CareerContextExchange baseContext={base} />
         </LangProvider>,
       );
+      openWorkspace();
       const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
       expect(input).toHaveAttribute("accept", ".md,text/markdown,text/plain");
       expect(input).toHaveClass("visually-hidden");
@@ -162,6 +173,7 @@ describe("CareerContextExchange", () => {
         <CareerContextExchange baseContext={context()} />
       </LangProvider>,
     );
+    openWorkspace();
     const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
 
     chooseFile(input, markdownFile("context.txt", "x", { type: "application/pdf" }));
@@ -192,6 +204,7 @@ describe("CareerContextExchange", () => {
         <CareerContextExchange baseContext={base} onReset={onReset} />
       </LangProvider>,
     );
+    openWorkspace();
     const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
     const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
     fireEvent.change(textarea, { target: { value: "Unsaved Markdown" } });
@@ -235,6 +248,7 @@ describe("CareerContextExchange", () => {
         <CareerContextExchange baseContext={base} />
       </LangProvider>,
     );
+    openWorkspace();
     const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
     const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
     const firstMarkdown = exportCareerContextMarkdown(base);
@@ -268,6 +282,7 @@ describe("CareerContextExchange", () => {
         <CareerContextExchange baseContext={base} onReset={onReset} />
       </LangProvider>,
     );
+    openWorkspace();
     const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
     fireEvent.change(textarea, { target: { value: "Unsaved Markdown" } });
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
@@ -282,5 +297,226 @@ describe("CareerContextExchange", () => {
     expect(textarea).toHaveValue("");
     expect(screen.queryByText("Kontext exportiert. Markdown vor dem Teilen prüfen.")).toBeNull();
     expect(onReset).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("CareerContextExchange — 01M collapsible workspace defaults and state preservation", () => {
+  beforeEach(() => localStorage.setItem("mj-lang", "de"));
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+    sessionStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it("is collapsed by default with heading and toggle, opens explicitly and has no hidden focusable controls", () => {
+    const { container, unmount } = render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    const section = container.querySelector("section.career-context-exchange") as HTMLElement;
+    expect(section).toHaveAttribute("aria-labelledby", "career-context-exchange-title");
+    const heading = screen.getByRole("heading", { level: 4, name: "Karriere-Kontext austauschen" });
+    expect(heading).toHaveAttribute("id", "career-context-exchange-title");
+    expect(heading).toBeVisible();
+
+    const toggle = screen.getByRole("button", { name: "Arbeitsbereich öffnen" });
+    expect(toggle).toBeVisible();
+    expect(toggle).toHaveAttribute("type", "button");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", "career-context-exchange-workspace");
+
+    const workspace = document.getElementById("career-context-exchange-workspace");
+    expect(workspace).not.toBeNull();
+    expect(workspace).toHaveAttribute("hidden");
+    expect(workspace?.children.length).toBe(0);
+    expect(document.getElementById("career-context-markdown")).toBeNull();
+    expect(document.getElementById("career-context-markdown-file")).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull();
+    const focusable = section.querySelectorAll('button, input, textarea, select, a[href], [tabindex]');
+    expect([...focusable]).toEqual([toggle]);
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Arbeitsbereich schließen" })).toBe(toggle);
+    expect(workspace).not.toHaveAttribute("hidden");
+    expect(screen.getByText(/Markdown wird ausschließlich als nicht vertrauenswürdiger Datenaustausch gelesen/)).toBeInTheDocument();
+    const textarea = screen.getByLabelText("Markdown-Import");
+    expect(textarea).toHaveClass("jm-cockpit-markdown-editor");
+    expect(textarea.closest(".career-context-exchange")).not.toBeNull();
+    expect(screen.getByLabelText("Karriere-Kontext-Markdown-Datei")).toHaveClass("visually-hidden");
+    expect(screen.getByRole("button", { name: "Aktuellen Kontext exportieren" })).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: "Arbeitsbereich öffnen" })).toBe(toggle);
+    expect(workspace).toHaveAttribute("hidden");
+    expect(workspace?.children.length).toBe(0);
+    expect(screen.queryByLabelText("Markdown-Import")).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(sessionStorage.length).toBe(0);
+
+    // A fresh mount (e.g. page refresh) always starts collapsed again.
+    unmount();
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Arbeitsbereich öffnen" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByLabelText("Markdown-Import")).toBeNull();
+  });
+
+  it("retains markdown, selected file, preview and confirmation across collapse/reopen without confirmDiscard or onReset", async () => {
+    const base = context();
+    const onReset = vi.fn();
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} onReset={onReset} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+    const markdown = exportCareerContextMarkdown(base);
+    chooseFile(input, markdownFile("context.md", markdown));
+    expect(await screen.findByText(/Ausgewählte Datei: context\.md/)).toBeInTheDocument();
+    expect(textarea).toHaveValue(markdown);
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox"));
+    expect(screen.getByRole("checkbox")).toBeChecked();
+
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich schließen" }));
+    expect(confirmSpy).not.toHaveBeenCalled();
+    expect(onReset).not.toHaveBeenCalled();
+    expect(screen.queryByRole("heading", { name: "Vorschau" })).toBeNull();
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+    expect(screen.queryByLabelText("Markdown-Import")).toBeNull();
+
+    openWorkspace();
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue(markdown);
+    expect(screen.getByText(/Ausgewählte Datei: context\.md/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox")).toBeChecked();
+    expect(screen.getByRole("button", { name: "Import übernehmen" })).toBeEnabled();
+    expect(confirmSpy).not.toHaveBeenCalled();
+
+    // Dirty guards keep working after reopen: cancel keeps all state.
+    fireEvent.click(screen.getByRole("button", { name: "Sitzungskontext löschen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy).toHaveBeenLastCalledWith(expect.stringContaining("ungespeicherte Eingaben"));
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue(markdown);
+    expect(screen.getByText(/Ausgewählte Datei: context\.md/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+    expect(onReset).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Aktuellen Kontext exportieren" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(2);
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue(markdown);
+    expect(screen.queryByText("Kontext exportiert. Markdown vor dem Teilen prüfen.")).toBeNull();
+    expect(onReset).not.toHaveBeenCalled();
+  });
+
+  it("retains validation errors and unsaved input across collapse/reopen", () => {
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    fireEvent.change(screen.getByLabelText("Markdown-Import"), { target: { value: "Unsaved Markdown" } });
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
+
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich schließen" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    openWorkspace();
+    expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue("Unsaved Markdown");
+  });
+
+  it("retains exported, preview and applied import state across collapse/reopen", () => {
+    const base = context();
+    const applied: CareerContextV1[] = [];
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} onApply={(value) => applied.push(value)} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    fireEvent.click(screen.getByRole("button", { name: "Aktuellen Kontext exportieren" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Kontext exportiert. Markdown vor dem Teilen prüfen.");
+    const exportedMarkdown = (screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement).value;
+    expect(exportedMarkdown).toContain("mays.career-context");
+
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich schließen" }));
+    openWorkspace();
+    expect(screen.getByRole("status")).toHaveTextContent("Kontext exportiert. Markdown vor dem Teilen prüfen.");
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue(exportedMarkdown);
+
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: "Import übernehmen" }));
+    expect(applied).toHaveLength(1);
+    expect(screen.getByText(/Import übernommen/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich schließen" }));
+    openWorkspace();
+    expect(screen.getByText(/Import übernommen/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Import übernehmen" })).toBeDisabled();
+    expect(applied).toHaveLength(1);
+  });
+
+  it("uses localized English toggle labels and native button activation semantics", () => {
+    localStorage.setItem("mj-lang", "en");
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context("en")} />
+      </LangProvider>,
+    );
+    expect(screen.getByRole("heading", { level: 4, name: "Exchange career context" })).toBeInTheDocument();
+    const toggle = screen.getByRole("button", { name: "Open workspace" });
+    expect(toggle.tagName).toBe("BUTTON");
+    expect(toggle).toHaveAttribute("type", "button");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", "career-context-exchange-workspace");
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Close workspace" })).toBe(toggle);
+    expect(screen.getByLabelText("Markdown import")).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: "Open workspace" })).toBe(toggle);
+    expect(screen.queryByLabelText("Markdown import")).toBeNull();
+  });
+
+  it("ships scoped collapsible CSS with 44px toggle, visible focus and reduced-motion support", () => {
+    const css = readFileSync(resolve(process.cwd(), "src/career-context-collapsible.css"), "utf8");
+    const toggle = css.match(/\.career-context-exchange__toggle\s*\{([^}]*)\}/);
+    expect(toggle).not.toBeNull();
+    expect(toggle?.[1]).toMatch(/min-height:\s*44px/);
+    expect(toggle?.[1]).toMatch(/display:\s*inline-flex/);
+    expect(css).toMatch(/\.career-context-exchange__toggle:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--brand-dark\)/);
+    expect(css).toMatch(/\.career-context-exchange__toggle:focus-visible\s*\{[^}]*outline-offset:\s*2px/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{[^@]*transition:\s*none/);
+    expect(css).toMatch(/\.career-context-exchange__workspace\[hidden\]\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 640px\)/);
+    expect(css).not.toMatch(/:focus\s*\{[^}]*outline:\s*(none|0)/);
+    expect(css).not.toMatch(/(^|\n)\s*\*\s*\{/);
+
+    const source = readFileSync(resolve(process.cwd(), "src/components/CareerContextExchange.tsx"), "utf8");
+    expect(source).not.toContain("localStorage");
+    expect(source).not.toContain("sessionStorage");
+    expect(source).toContain("useState(false)");
   });
 });

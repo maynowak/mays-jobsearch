@@ -1429,6 +1429,7 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01K — WG-B interaction & state coheren
       renderSection([overdue, today]);
       await screen.findAllByText("Planning Overdue Role");
 
+      fireEvent.click(await screen.findByRole("button", { name: "Terminübersicht anzeigen" }));
       const planningButton = Array.from(
         document.querySelectorAll<HTMLButtonElement>(".career-planning__item-open")
       ).find((button) => button.textContent?.includes("Planning Today Role"));

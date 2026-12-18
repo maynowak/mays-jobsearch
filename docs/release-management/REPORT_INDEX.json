@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2128,
-    "topLevelReports": 789,
+    "reportFilesTotal": 2129,
+    "topLevelReports": 790,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397062045
+    "bytes": 397081716
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 714,
+      "entries": 715,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
-      "reportRefs": 779,
+      "reportRefs": 780,
       "prs": [
         1,
         2,
@@ -133,10 +133,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 896,
+      "tokens": 897,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
-      "uuidFragments": 30,
+      "uuidFragments": 31,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -268,6 +268,7 @@
       "1306855a": "verified",
       "138297e": "verified",
       "13e035f": "verified",
+      "143260ed": "uuidFragments",
       "1484c29": "verified",
       "14acb53d": "uuidFragments",
       "14d24d2": "verified",
@@ -1167,6 +1168,7 @@
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01M-COLLAPSIBLE-CAREER-SECTIONS-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -1298,7 +1300,7 @@
     ]
   },
   "linkCheck": {
-    "files": 930,
+    "files": 931,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6342,6 +6344,28 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01M-COLLAPSIBLE-CAREER-SECTIONS-EXECUTION-LOG.md",
+      "bytes": 19671,
+      "contentHash": "58c55ea2fbfb6166",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01M — Collapsible Career Sections — Final UX Finetuning",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01M"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]
