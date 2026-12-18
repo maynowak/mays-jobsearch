@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397055086
+    "bytes": 397062045
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 713,
+      "entries": 714,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
       "reportRefs": 779,
@@ -133,7 +133,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 893,
+      "tokens": 896,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
       "uuidFragments": 30,
@@ -415,6 +415,9 @@
       "4070be2": "verified",
       "4078ff0": "verified",
       "40ff657": "verified",
+      "4147b8b": "verified",
+      "4147b8b8": "verified",
+      "4147b8b8cb7e36575c034ba8ab21723039eec893": "verified",
       "414ee0b": "verified",
       "417ca27": "verified",
       "42272286516": "numericRunOrDeploymentIds",
@@ -6323,8 +6326,8 @@
     },
     {
       "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md",
-      "bytes": 27169,
-      "contentHash": "f41cc1836d45d571",
+      "bytes": 34128,
+      "contentHash": "7838eb8e37ca648d",
       "title": "JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — Acceptance Reconciliation Correction Addendum: Desktop Navigation Dots & Application List",
       "category": "unclassified",
       "classification": "unclassified",
@@ -6338,7 +6341,7 @@
         "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]
