@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396991760
+    "bytes": 396996819
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 709,
+      "entries": 710,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
       "reportRefs": 777,
@@ -133,7 +133,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 885,
+      "tokens": 888,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
       "uuidFragments": 28,
@@ -838,6 +838,9 @@
       "bad2b93": "verified",
       "bb22a46": "verified",
       "bb52a3b": "verified",
+      "bb5a648": "verified",
+      "bb5a648b": "verified",
+      "bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f": "verified",
       "bbc521a": "verified",
       "bc68866": "verified",
       "bc92abf": "verified",
@@ -6270,8 +6273,8 @@
     },
     {
       "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md",
-      "bytes": 27793,
-      "contentHash": "40473c181cb237ba",
+      "bytes": 32852,
+      "contentHash": "8122d5e137c5e2ef",
       "title": "JM-CAREER-DASHBOARD-ANALYTICS-01K — Premium Career Cockpit UX & Interaction Finetuning",
       "category": "unclassified",
       "classification": "unclassified",
@@ -6285,7 +6288,7 @@
         "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01K"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]

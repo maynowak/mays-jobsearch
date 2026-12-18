@@ -8,14 +8,14 @@
 | Subtask ID | `P0 + WG-A (K01–K03, K08) + WG-B (K04–K07, K08, K16) + WG-C (K09–K15) + WG-D (D1–D4) + WG-E` |
 | Work branch | `feature/jm-career-dashboard-analytics-01` |
 | Worktree | `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-career-dashboard-analytics-01` |
-| Base commit | Local `87ffd48f15d78aed9eee39d3a4e56ddf0e1ccdb5` (preserved 01J doc checkpoint); expected remote feature `982e752d97cfe3227039d4e8a7a8f744e6154719`; expected main `a39111df16fb9807e294957393fa2de7aa39e4b7` |
+| Base commit | Local `87ffd48f15d78aed9eee39d3a4e56ddf0e1ccdb5` (preserved 01J doc checkpoint); final pushed branch commit `bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f`; previous remote feature `982e752d97cfe3227039d4e8a7a8f744e6154719`; `origin/main` unchanged `a39111df16fb9807e294957393fa2de7aa39e4b7` |
 | Agent role | Commander with native unmanaged `frontend-developer`, `test-developer`, `reviewer-01`, `visual-reviewer` workgroups |
 | Actual model | Commander/implementers: `opencode-go/deepseek-v4.1-flash`; independent reviewer and Nemo visual reviewer: `opencode-go/claude-haiku-5-5` (preferred reviewer model; no fallback needed) |
 | Session / run ID | Commander `UNKNOWN`; WG-A `ses_d782111f7ffeS2hRJjPCPot9So`; WG-B `ses_d782111eeffegelSojFO2o8z0y`; WG-B test-fix `ses_d780c8839ffehYNg6wE12Bjnhy`; WG-C Part 1 `ses_d781a6aacffeQuQxycYZ0di5pO`; WG-C Part 2 `ses_d780c882effeRCPCE5rYzhXssN`; test-expectation fix `ses_d77f68849ffeLV1shsKPxIAatu`; K05 correction `ses_d77ed8deeffeHq54rMZsYbxUx6`; final correction `ses_d77e28adbffepp0pC4l77hHHvD`; reviewer-01 `ses_d77e85289ffevcnx2XaLrSe62d` + follow-up `ses_d77d69d88ffeistQ1MNIXJpxfk`; Nemo `ses_d77e85282ffeYuZa6E2pfIp0vf` + follow-up `ses_d77d69d80ffe8dt03HF631H65A` |
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN — OpenCode Go included-quota models only; no extra billing approved/enabled (--allow-extra-billing never passed)` |
 | Review verdict | `PASS-WITH-NOTES` (independent reviewer-01 PASS-WITH-NOTES + follow-up PASS-WITH-NOTES; Nemo conditional PASS + follow-up PASS-WITH-NOTES; no CRITICAL/HIGH; MEDIUM findings corrected) |
-| Checkpoint and resume point | local baseline `87ffd48f` + final 01K working tree/report commit pending single controlled push; resume via one push and post-push preview verification |
+| Checkpoint and resume point | signed checkpoint `bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f` pushed exactly once; two automatic Vercel previews READY and live demo smoke 15/15 PASS; local post-push addendum only (not pushed); resume at owner browser acceptance |
 
 ## Test evidence
 
@@ -32,20 +32,23 @@
 | 9 | `npx vitest run tests/release-management/report-index.test.mjs` (after index) | `0` | `PASS` — 30/30 |
 | 10 | `npm run release:check`, `release:references`, `release:metadata`, `release:readiness`, `release:verify` | `0` | `PASS` — version 2.15.1 consistency, references, metadata, readiness, release verify 6/6 |
 | 11 | `git diff --check` | `0` | `PASS` — no whitespace errors |
+| 12 | Controlled non-force push `git push origin feature/jm-career-dashboard-analytics-01` | `0` | `PASS` — once; remote feature `982e752d..bb5a648b`, remote HEAD exact `bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f`, `origin/main` `a39111df` unchanged |
+| 13 | GitHub commit statuses + Vercel automatic previews for `bb5a648b` | `n/a` | `PASS` — combined state `success`; `mays-jobsearch` `dpl_f4R3BwzUdXRZYUASU7JSByoVMAko` READY `mays-jobsearch-racxcsrx9-maymilly.vercel.app`; `mays-job-matcher` `dpl_2KQ8qxQW5P9Uvvr9pogcPck1YCtv` READY `mays-job-matcher-l6yq4x8or-maymilly.vercel.app`; both metadata SHA exact `bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f` |
+| 14 | Live preview smoke `preview-smoke.cjs` (`/tmp/opencode/jm-career-dashboard-analytics-01k/preview-smoke.log`) | `0` | `PASS` — 15/15 checks on public demo: landing/demo, footer `Version 2.15.1 · preview · feature/jm-career-dashboard-analytics-01 · bb5a648`, summary 32/7 + H2 + contextual MOCEF + in-flow banner, status filter, MOCEF action/workspace, sections/hierarchy/theme groups, data quality/sources, jump nav, selection sync/highlight, popup X/dialog, expanded 1440 `1344/48/48` nav 6 items/44px/sticky, themes 4, expanded 1920 `1680/120/120`, mobile 390 AUTO-dark chip contrast 5.80, no overflow, 0 RIS writes/page errors |
 
 ## Mandatory audit points
 
 ### 1. current status
 
-`LOCAL ACCEPTANCE COMPLETE — SINGLE CONTROLLED VERCEL PREVIEW PUSH PENDING — MAIN/VERSION UNCHANGED — OWNER ACCEPTANCE PENDING`
+`VERCEL PREVIEW READY — PUBLIC DEMO VERIFIED — OWNER BROWSER ACCEPTANCE PENDING — MAIN/VERSION 2.15.1 UNCHANGED`
 
 ### 2. audit date/time
 
-`2026-12-18 08:09 UTC` (local work session; post-push preview verification follows as local addendum).
+`2026-12-18 08:19 UTC` (post-push preview addendum recorded locally; no second push).
 
 ### 3. current Git branch and HEAD
 
-`feature/jm-career-dashboard-analytics-01 @ 87ffd48f15d78aed9eee39d3a4e56ddf0e1ccdb5` (preserved 01J local docs checkpoint) plus final 01K working tree/report commit; expected remote feature `982e752d97cfe3227039d4e8a7a8f744e6154719`; `origin/main` `a39111df16fb9807e294957393fa2de7aa39e4b7`. No main change, no force push.
+`feature/jm-career-dashboard-analytics-01` final pushed HEAD `bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f` (signed, `%G?=G`; includes preserved local 01J docs checkpoint `87ffd48f15d78aed9eee39d3a4e56ddf0e1ccdb5` + 01K commit); `origin/main` unchanged `a39111df16fb9807e294957393fa2de7aa39e4b7`; local post-push addendum commit not pushed. No main change, no force push.
 
 ### 4. audit scope
 
@@ -62,7 +65,7 @@ In scope: P0 preflight/drift check, architecture and CSS ownership, BEFORE scree
 - WG-D D2 Nemo Visual Review — DONE (`CONDITIONAL` → follow-up `PASS-WITH-NOTES`)
 - WG-D D3 Browser QA A01–A26 — DONE (`45/45 PASS`, demo + auth)
 - WG-D D4 Final Product Gates — DONE (full suite 3954 PASS, build, audit, report index, release checks, diff check)
-- WG-E Controlled Vercel Preview — PENDING/READY (single push after commit; no manual deploy; max two automatic previews)
+- WG-E Controlled Vercel Preview — DONE (one controlled push; exactly two automatic Vercel previews READY bound to `bb5a648b`; public live demo smoke 15/15 PASS; no manual deploy; production unchanged)
 
 ### 6. actual findings
 
@@ -131,7 +134,7 @@ Pre-commit: modified `src/career-dashboard-themes.css`, `src/components/Applicat
 
 ### 14. risks
 
-- Vercel preview push/build/URL verification pending one controlled non-force push; Vercel quotas `UNKNOWN`; max two automatic previews; no manual deploy; access protection unchanged.
+- Vercel preview push/build/URL verification completed after exactly one push; two automatic previews READY exact SHA; public demo smoke 15/15 PASS; production deployments unchanged; quota details `UNKNOWN`; no manual deploy/access change.
 - No real OIDC login/remote RIS session used; safe synthetic auth harness + demo + tests only; no real application data in screenshots/logs/reports.
 - Suppression/focus timer behavior in real browsers relies on standard timer/event sequencing; QA confirmed X-close, scroll dismissal, focus tests passed.
 - MOCEF dirty-cancel path covered by direct component test; MOCEF paste textarea residual baseline not part of workflowDirty unchanged.
@@ -140,14 +143,13 @@ Pre-commit: modified `src/career-dashboard-themes.css`, `src/components/Applicat
 
 ### 15. recommended next actions
 
-1. Commit this checkpoint signed on `feature/jm-career-dashboard-analytics-01`; perform exactly one controlled non-force feature-branch push for automatic Vercel previews (no manual deploy).
-2. Verify preview deployments/aliases are READY and bound to the pushed commit; run public demo smoke (entry, summary, sections, controls, popup, selection, MOCEF access, themes/AUTO, banner), check build SHA/footer and access protection; record owner URLs in local post-push addendum (respecting one-push limit).
-3. Owner performs browser acceptance; any further code change requires new owner approval.
-4. Keep main/production/version `2.15.1` unchanged; `2.16.0` release remains separately gated.
+1. Owner performs browser acceptance on the ready Vercel preview URLs (demo, Career Dashboard summary/actions, applications sections, popup X, selection sync, themes/AUTO, mobile banner).
+2. Keep main/production/version `2.15.1` unchanged; `2.16.0` release remains separately gated; any further code change requires new owner approval.
+3. Post-push addendum/audit index is committed locally without a second push; earlier pushed commit remains `bb5a648b`.
 
 ### 16. current resume point
 
-`Checkpoint: preserved local 87ffd48f + final 01K working tree/report pending single signed commit and one controlled feature-branch push; after push verify Vercel previews/live demo and record owner URLs in local post-push addendum; no further code changes without owner approval.`
+`Checkpoint pushed: remote feature HEAD bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f; two automatic Vercel previews READY; public demo smoke 15/15 PASS; owner acceptance pending. Local post-push addendum committed locally without any second push; no further code changes without owner approval.`
 
 ## K01–K18 Status Matrix
 
@@ -226,3 +228,20 @@ Cost status: `UNKNOWN` — OpenCode Go included-quota only; no extra billing app
 - BEFORE `/tmp/opencode/jm-career-dashboard-analytics-01k/before/`: overview 1440/390 (standalone MOCEF + fixed demo banner), theme dropdown open, data quality, sources, deadlines, action needed/selection, popup open/after scroll, expanded.
 - AFTER `/tmp/opencode/jm-career-dashboard-analytics-01k/after/`: overview 390/1440 four themes + AUTO light/dark, applications 1440 four themes, expanded 390/1440 four themes, data quality, sources, deadlines, action needed/selected, popup, auth overview/expanded.
 - Review findings/corrections: reviewer MEDIUM1 (MOCEF dead link fixed), MEDIUM2 (dialog focus fixed), Nemo F1 (chip contrast fixed/measured 5.80–7.36), N1 (non-overdue red border removed); LOW/scale notes accepted/documented, no CRITICAL/HIGH; K05 X-close re-open fixed with post-dismiss suppression.
+
+## Post-Push Vercel Preview Verification (Local Addendum — Not Pushed)
+
+- **Push:** exactly one controlled non-force push on `feature/jm-career-dashboard-analytics-01`; remote range `982e752d97cfe3227039d4e8a7a8f744e6154719..bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f`; remote feature HEAD verified `bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f`; signed commit `%G?=G`; `origin/main` unchanged `a39111df16fb9807e294957393fa2de7aa39e4b7`.
+- **Automatic Vercel previews (exactly two, no manual deploy):**
+  - `mays-jobsearch`: `https://mays-jobsearch-racxcsrx9-maymilly.vercel.app` (`dpl_f4R3BwzUdXRZYUASU7JSByoVMAko`, branch alias `https://mays-jobsearch-git-feature-jm-career-dashboard-af0f2c-maymilly.vercel.app`, `state=READY`, metadata `githubCommitSha=bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f`, `githubCommitRef=feature/jm-career-dashboard-analytics-01`, `githubCommitVerification=verified`).
+  - `mays-job-matcher`: `https://mays-job-matcher-l6yq4x8or-maymilly.vercel.app` (`dpl_2KQ8qxQW5P9Uvvr9pogcPck1YCtv`, branch alias `https://mays-job-matcher-git-feature-jm-career-dashboar-cf2f33-maymilly.vercel.app`, `state=READY`, metadata SHA exact `bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f`, `githubCommitRef=feature/jm-career-dashboard-analytics-01`).
+  - GitHub commit status final `state=success` with `Vercel – mays-jobsearch`, `Vercel Deployments – Maymilly` (“All required and affected projects deployed”), `Vercel – mays-job-matcher` success.
+  - HTTP 200 on both branch aliases and both deployment URLs.
+- **Build/SHA footer & demo smoke:** public preview footer `Version 2.15.1 · preview · feature/jm-career-dashboard-analytics-01 · bb5a648`; live public demo smoke **15/15 PASS** (`/tmp/opencode/jm-career-dashboard-analytics-01k/preview-smoke.log`, `preview-qa-results.json`): landing/Demo entry, summary 32/7 + `Synthetisch` + H2 + contextual MOCEF + in-flow DemoBanner no overlap, status-filter handoff (`submitted`), MOCEF summary action opens applications/workspace without top MOCEF, three sections/positions/headings, theme/filter groups right-aligned, data quality 5 pills + localized sources, transient jump nav without aria-current, selection sync + `✓ Ausgewählt` + highlight, popup dialog + X close remains hidden, expanded 1440 width 1344/48/48 + 6 sticky nav buttons 44px, all four themes, expanded 1920 1680/120/120, mobile 390 AUTO-dark summary 32/7 + MOCEF chip contrast 5.80 + no overflow, 0 RIS writes/page errors.
+- **Production unchanged:** production deployments remain `dpl_C4vBG2rzSTCY5RR7S5hvY8WGCPCf` (`mays-jobsearch-pwr11x5yj-maymilly.vercel.app`, SHA `a39111df`, main) and `dpl_C1VwknVywvtyHLMepHB3N5CVNKPZ` (`mays-job-matcher-f3b2hgzsd-maymilly.vercel.app`, SHA `a39111df`, main); no production deploy, access protection unchanged, no main merge, no tag/release, no second push.
+- **Owner browser URLs:**
+  1. Preview: `https://mays-jobsearch-git-feature-jm-career-dashboard-af0f2c-maymilly.vercel.app/`
+  2. Demo entry: `https://mays-jobsearch-git-feature-jm-career-dashboard-af0f2c-maymilly.vercel.app/` → `Demo ausprobieren` → `/profil` overview; applications via summary `MOCEF-Austausch` or status row, or `/profil?tab=applications` in active demo tab.
+  3. Second automatic preview: `https://mays-job-matcher-git-feature-jm-career-dashboar-cf2f33-maymilly.vercel.app/`
+  4. Vercel dashboard deployment: `https://vercel.com/maymilly/mays-jobsearch/f4R3BwzUdXRZYUASU7JSByoVMAko` and `https://vercel.com/maymilly/mays-job-matcher/2KQ8qxQW5P9Uvvr9pogcPck1YCtv`.
+- **Local-only closure:** this post-push addendum is committed locally and is not pushed; pushed code remains `bb5a648b`; stop for owner browser acceptance.
