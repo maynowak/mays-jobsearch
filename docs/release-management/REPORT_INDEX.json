@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2124,
-    "topLevelReports": 785,
+    "reportFilesTotal": 2125,
+    "topLevelReports": 786,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396939532
+    "bytes": 396960655
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 706,
+      "entries": 707,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-17",
-      "reportRefs": 775,
+      "lastEntry": "2026-12-18",
+      "reportRefs": 776,
       "prs": [
         1,
         2,
@@ -133,9 +133,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 880,
+      "tokens": 881,
       "verified": true,
-      "numericRunOrDeploymentIds": 46,
+      "numericRunOrDeploymentIds": 47,
       "uuidFragments": 27,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
@@ -195,6 +195,7 @@
       "36893273": "verified",
       "37428012": "verified",
       "40123366": "numericRunOrDeploymentIds",
+      "96902540": "numericRunOrDeploymentIds",
       "2272399879": "numericRunOrDeploymentIds",
       "2272420703": "numericRunOrDeploymentIds",
       "2272456550": "numericRunOrDeploymentIds",
@@ -1148,6 +1149,7 @@
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -1279,7 +1281,7 @@
     ]
   },
   "linkCheck": {
-    "files": 926,
+    "files": 927,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6240,6 +6242,28 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
+      "bytes": 21123,
+      "contentHash": "5da97374ed2a38fb",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01J — Optional Expanded Workspace & Compact Career Summary",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01J"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

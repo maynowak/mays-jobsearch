@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2124 |
-| Top-level reports (classified) | 785 |
+| Report files (docs/reports, recursive) | 2125 |
+| Top-level reports (classified) | 786 |
 | Nested reports | 4 |
 | Assets | 1335 |
 | Orphaned assets (referenced by no markdown) | 910 |
-| Bytes | 396939532 |
+| Bytes | 396960655 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 58 |
 | release | 77 |
 | security | 17 |
-| unclassified | 51 |
+| unclassified | 52 |
 | ux | 165 |
 | verification | 14 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 785 |
+| baseline | 611 | | auditlog-era | 786 |
 | auto | 123 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 51 | |  |  |
+| unclassified | 52 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 785 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 786 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 51
+- Unclassified reports (need reliable evidence): 52
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -96,6 +96,7 @@
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md
+  - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
   - docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md
   - docs/reports/JM-MAINTENANCE-01.md

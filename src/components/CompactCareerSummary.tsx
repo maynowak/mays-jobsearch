@@ -1,0 +1,386 @@
+import { useEffect, useId, useMemo, useState } from 'react';
+import type { JSX } from 'react';
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
+import { useCareerDashboardTheme } from '../hooks/useCareerDashboardTheme';
+import type { ApplicationStatus } from '../lib/applications/contractTypes';
+import {
+  ApplicationRepositoryError,
+  type ApplicationRepository,
+} from '../lib/applications/repositoryTypes';
+import type { SessionApplicationV1 } from '../lib/applications/sessionApplications';
+import { buildCareerDashboardChartData } from '../lib/career/dashboardAnalytics';
+import { formatShare } from './career/CareerTooltip';
+import { careerStatusLabel, careerStatusMeta } from './career/careerDashboardStatus';
+
+export interface CompactCareerSummaryProps {
+  repository: ApplicationRepository;
+  /** Demo mode only: marks the analytics scope as synthetic and shows a label. */
+  synthetic?: boolean;
+  refreshToken?: number;
+  onOpenDashboard: () => void;
+  onOpenStatus: (status: ApplicationStatus) => void;
+  className?: string;
+}
+
+type LoadStatus = 'loading' | 'error' | 'ready';
+type DataState = 'loading' | 'error' | 'empty' | 'ready';
+
+interface Copy {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly synthetic: string;
+  readonly openDashboard: string;
+  readonly openDashboardAria: string;
+  readonly loading: string;
+  readonly error: string;
+  readonly retry: string;
+  readonly empty: string;
+  readonly tableCaption: string;
+  readonly columnStatus: string;
+  readonly columnCount: string;
+  readonly columnPercent: string;
+  readonly totalLabel: string;
+  readonly na: string;
+  readonly openStatusHint: string;
+  readonly donutAria: string;
+  readonly applicationsUnit: string;
+  readonly partial: string;
+}
+
+const COPY: Readonly<Record<Lang, Copy>> = {
+  de: {
+    eyebrow: 'Career Intelligence',
+    title: 'Meine Bewerbungen',
+    synthetic: 'Synthetisch',
+    openDashboard: 'Career Dashboard',
+    openDashboardAria: 'Career Dashboard öffnen',
+    loading: 'Bewerbungen werden geladen…',
+    error: 'Bewerbungen konnten nicht geladen werden.',
+    retry: 'Erneut laden',
+    empty: 'Noch keine Bewerbungen vorhanden.',
+    tableCaption: 'Alle sieben Bewerbungsstatus',
+    columnStatus: 'Status',
+    columnCount: 'Anzahl',
+    columnPercent: 'Prozent',
+    totalLabel: 'Bewerbungen',
+    na: 'k. A.',
+    openStatusHint: 'Bewerbungen mit diesem Status öffnen',
+    donutAria: 'Statusverteilung der Bewerbungen: {total} insgesamt',
+    applicationsUnit: 'Bewerbungen',
+    partial: 'Weitere Bewerbungen konnten nicht vollständig geladen werden.',
+  },
+  en: {
+    eyebrow: 'Career Intelligence',
+    title: 'My applications',
+    synthetic: 'Synthetic',
+    openDashboard: 'Career Dashboard',
+    openDashboardAria: 'Open Career Dashboard',
+    loading: 'Loading applications…',
+    error: 'Applications could not be loaded.',
+    retry: 'Retry',
+    empty: 'No applications yet.',
+    tableCaption: 'All seven application statuses',
+    columnStatus: 'Status',
+    columnCount: 'Count',
+    columnPercent: 'Percent',
+    totalLabel: 'Applications',
+    na: 'N/A',
+    openStatusHint: 'Open applications with this status',
+    donutAria: 'Application status distribution: {total} total',
+    applicationsUnit: 'applications',
+    partial: 'Further applications could not be fully loaded.',
+  },
+};
+
+const DONUT_CX = 60;
+const DONUT_CY = 60;
+const DONUT_RADIUS = 44;
+const DONUT_STROKE = 16;
+
+/**
+ * JM-CAREER-DASHBOARD-ANALYTICS-01 (WG-C) — compact career summary card.
+ *
+ * Reads applications exclusively through the supplied ApplicationRepository
+ * (no browser storage reads/writes for application data) and derives every
+ * count/share from the shared dashboard analytics selector.
+ */
+export default function CompactCareerSummary({
+  repository,
+  synthetic = false,
+  refreshToken,
+  onOpenDashboard,
+  onOpenStatus,
+  className,
+}: CompactCareerSummaryProps): JSX.Element {
+  const { lang } = useLang();
+  const { effectiveTheme } = useCareerDashboardTheme();
+  const copy = COPY[lang];
+  const titleId = useId();
+
+  const [asOf] = useState(() => new Date().toISOString());
+  const [timezone] = useState(() => {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Berlin';
+    } catch {
+      return 'Europe/Berlin';
+    }
+  });
+
+  const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
+  const [loadStatus, setLoadStatus] = useState<LoadStatus>('loading');
+  const [truncated, setTruncated] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    setApplications([]);
+    setLoadStatus('loading');
+    setTruncated(false);
+
+    const loadAllPages = async () => {
+      const items: SessionApplicationV1[] = [];
+      const seenCursors = new Set<string>();
+      let cursor: string | null = null;
+      let pageCapReached = false;
+      for (let pageIndex = 0; pageIndex < 100; pageIndex += 1) {
+        const page = await repository.list({
+          signal: controller.signal,
+          ...(cursor ? { cursor } : {}),
+        });
+        if (!active) return;
+        if (Array.isArray(page.items)) items.push(...page.items);
+        const nextCursor = page.nextCursor;
+        if (!nextCursor) break;
+        if (seenCursors.has(nextCursor)) break;
+        seenCursors.add(nextCursor);
+        cursor = nextCursor;
+        if (pageIndex === 99) pageCapReached = true;
+      }
+      if (!active) return;
+      setApplications(items);
+      setTruncated(pageCapReached);
+      setLoadStatus('ready');
+    };
+
+    loadAllPages().catch((error: unknown) => {
+      if (!active) return;
+      if (error instanceof ApplicationRepositoryError && error.code === 'aborted') return;
+      setApplications([]);
+      setTruncated(false);
+      setLoadStatus('error');
+    });
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [repository, refreshToken, loadAttempt]);
+
+  const chartData = useMemo(
+    () =>
+      buildCareerDashboardChartData({
+        applications,
+        context: null,
+        scope: {
+          asOf,
+          timezone,
+          population: 'authorized-snapshot',
+          ...(synthetic ? { synthetic: true } : {}),
+        },
+        timeframe: 'all',
+        bucket: 'month',
+      }),
+    [applications, asOf, timezone, synthetic],
+  );
+
+  const dataState: DataState =
+    loadStatus === 'loading'
+      ? 'loading'
+      : loadStatus === 'error'
+        ? 'error'
+        : applications.length === 0
+          ? 'empty'
+          : 'ready';
+
+  const rootClassName = ['career-dashboard', 'career-summary-card', className]
+    .filter(Boolean)
+    .join(' ');
+
+  const total = chartData.filteredApplications;
+
+  // Dash proportions come straight from the analytics share (never re-derived).
+  let cumulativeShare = 0;
+  const donutSegments = chartData.statusDistribution.map((entry) => {
+    const meta = careerStatusMeta(entry.status);
+    const percent = entry.share === null ? 0 : entry.share * 100;
+    const offset = -cumulativeShare;
+    cumulativeShare += percent;
+    return { entry, meta, percent, offset };
+  });
+
+  return (
+    <section
+      className={rootClassName}
+      data-career-theme={effectiveTheme}
+      data-state={dataState}
+      data-synthetic={synthetic ? 'true' : 'false'}
+      aria-labelledby={titleId}
+      aria-busy={dataState === 'loading' ? 'true' : undefined}
+    >
+      <header className="career-summary-card__head">
+        <div className="career-summary-card__heading">
+          <span className="career-summary-card__eyebrow">{copy.eyebrow}</span>
+          <h3 id={titleId} className="career-summary-card__title">
+            {copy.title}
+          </h3>
+          {synthetic ? (
+            <span className="career-summary-card__synthetic">{copy.synthetic}</span>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          className="career-summary-card__open-dashboard"
+          aria-label={copy.openDashboardAria}
+          onClick={onOpenDashboard}
+        >
+          {copy.openDashboard} <span aria-hidden="true">→</span>
+        </button>
+      </header>
+
+      {dataState === 'loading' ? (
+        <div className="career-summary-card__state" role="status">
+          <p className="career-summary-card__state-message">{copy.loading}</p>
+        </div>
+      ) : null}
+
+      {dataState === 'error' ? (
+        <div className="career-summary-card__state career-summary-card__state--error">
+          <p role="alert" className="career-summary-card__error-text">
+            {copy.error}
+          </p>
+          <button
+            type="button"
+            className="career-summary-card__retry"
+            onClick={() => {
+              setLoadStatus('loading');
+              setLoadAttempt((attempt) => attempt + 1);
+            }}
+          >
+            {copy.retry}
+          </button>
+        </div>
+      ) : null}
+
+      {dataState === 'empty' || dataState === 'ready' ? (
+        <div className="career-summary-card__body">
+          {dataState === 'empty' ? (
+            <p className="career-summary-card__empty">{copy.empty}</p>
+          ) : null}
+
+          <div
+            className="career-summary-card__donut"
+            role="img"
+            aria-label={copy.donutAria.replace('{total}', String(total))}
+          >
+            <svg
+              className="career-summary-card__donut-svg"
+              viewBox="0 0 120 120"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle
+                className="career-summary-card__donut-track"
+                cx={DONUT_CX}
+                cy={DONUT_CY}
+                r={DONUT_RADIUS}
+                fill="none"
+                strokeWidth={DONUT_STROKE}
+              />
+              {donutSegments.map(({ entry, meta, percent, offset }) => (
+                <circle
+                  key={entry.status}
+                  className="career-summary-card__donut-seg"
+                  data-status={meta.key}
+                  cx={DONUT_CX}
+                  cy={DONUT_CY}
+                  r={DONUT_RADIUS}
+                  fill="none"
+                  strokeWidth={DONUT_STROKE}
+                  strokeLinecap="butt"
+                  pathLength={100}
+                  strokeDasharray={`${percent} ${100 - percent}`}
+                  strokeDashoffset={offset}
+                  transform={`rotate(-90 ${DONUT_CX} ${DONUT_CY})`}
+                  style={{ stroke: `var(--cd-status-${meta.key})` }}
+                />
+              ))}
+            </svg>
+            <div className="career-summary-card__donut-center" aria-hidden="true">
+              <strong>{total}</strong>
+              <span>{copy.totalLabel}</span>
+            </div>
+          </div>
+
+          <div className="career-summary-card__table-wrap">
+            <table className="career-summary-card__table">
+              <caption>{copy.tableCaption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{copy.columnStatus}</th>
+                  <th scope="col">{copy.columnCount}</th>
+                  <th scope="col">{copy.columnPercent}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {chartData.statusDistribution.map((entry) => {
+                  const meta = careerStatusMeta(entry.status);
+                  const label = careerStatusLabel(meta, lang);
+                  const shareText = formatShare(entry.share, lang, copy.na);
+                  const countText =
+                    lang === 'de'
+                      ? `${entry.count} ${copy.applicationsUnit}`
+                      : `${entry.count} ${
+                          entry.count === 1 ? 'application' : 'applications'
+                        }`;
+                  const buttonLabel = `${label}: ${countText}, ${shareText}. ${copy.openStatusHint}`;
+                  return (
+                    <tr key={entry.status} data-status={meta.key}>
+                      <td>
+                        <button
+                          type="button"
+                          className="career-summary-card__status-button"
+                          aria-label={buttonLabel}
+                          onClick={() => onOpenStatus(entry.status)}
+                        >
+                          <span
+                            className="career-summary-card__status-dot"
+                            aria-hidden="true"
+                            style={{ background: `var(--cd-status-${meta.key})` }}
+                          />
+                          <span>{label}</span>
+                        </button>
+                      </td>
+                      <td className="career-summary-card__count">{entry.count}</td>
+                      <td className="career-summary-card__share">{shareText}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
+
+      {truncated && (dataState === 'empty' || dataState === 'ready') ? (
+        <p
+          className="career-summary-card__partial"
+          role="note"
+          data-truncated="true"
+        >
+          {copy.partial}
+        </p>
+      ) : null}
+    </section>
+  );
+}

@@ -15747,17 +15747,19 @@ body.may-help-open .navbar-mini-menu {
 }
 
 @media (min-width: 1024px) {
+  /* JM-CAREER-DASHBOARD-ANALYTICS-01J: the standard applications view keeps
+     the shared profile shell centered with equal outer margins. The optional
+     expanded workspace is handled separately and only on explicit request. */
   .layout-profile-command .dashboard-v2--applications {
     flex: 1 1 auto;
-    width: auto;
+    width: var(--jm-profile-shell-width);
+    max-width: var(--jm-profile-shell-width);
     min-width: 0;
-    max-width: none;
-    margin-left: calc((100% - var(--jm-profile-shell-width)) / 2);
-    margin-right: clamp(12px, 2vw, 24px);
+    margin-inline: auto;
   }
 
   .layout-profile-command .dashboard-v2--applications .dashboard-v2__header {
-    width: var(--jm-profile-shell-width);
+    width: 100%;
   }
 
   .layout-profile-command .dashboard-v2--applications .dashboard-v2__layout {
@@ -22812,4 +22814,263 @@ button.application-status-badge:focus-visible,
   .career-planning {
     padding: 12px;
   }
+}
+
+/* JM-CAREER-DASHBOARD-ANALYTICS-01J — optional expanded applications workspace.
+   Standard layout stays untouched; only an explicit user click toggles the
+   expanded class on the dashboard root while the applications area is active. */
+.dashboard-v2__workspace-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.dashboard-v2__workspace-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid #0e7490;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #083344;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(8, 47, 73, 0.12);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dashboard-v2__workspace-toggle:hover {
+  border-color: #0f766e;
+  background-color: #ecfdf5;
+}
+
+.dashboard-v2__workspace-toggle:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.dashboard-v2__expanded-nav {
+  display: none;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded {
+  /* Opt out of the standard applications flex-grow so the explicit centered
+     width below is honored inside the flex .container.layout-profile-command. */
+  flex: 0 0 auto;
+  width: min(1680px, calc(100vw - 2 * clamp(24px, 4vw, 48px)));
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__header {
+  width: 100%;
+  max-width: 100%;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Sticky positioning needs a containing block that spans the whole expanded
+   workspace, not a single auto-sized grid row. The single-column grid contract
+   above stays intact; flex ordering keeps the nav first and the content below. */
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__layout {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__navigation-card,
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__mobile-nav {
+  display: none;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__main {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .applications-section {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Keep the applications area navigation reachable below the sticky expanded
+   profile navigation when scrolled into view or focused. */
+.layout-profile-command .dashboard-v2--workspace-expanded .applications-areas {
+  scroll-margin-top: calc(var(--navbar-height, 61px) + 76px);
+}
+
+/* WG-B: sticky compact profile navigation inside the expanded workspace.
+   It stays in normal document flow (own row), sits below the global navbar via
+   --navbar-height, keeps an opaque surface, and stays below the navbar/tooltip
+   stacking order (tooltip uses z-index 1000). */
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__expanded-nav {
+  display: block;
+  position: sticky;
+  top: calc(var(--navbar-height, 61px) + 10px);
+  z-index: 60;
+  grid-column: 1 / -1;
+  align-self: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid rgba(14, 116, 144, 0.38);
+  border-radius: 16px;
+  background: #f8fdff;
+  box-shadow:
+    0 10px 24px rgba(8, 47, 73, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.92) inset;
+}
+
+.ui-expanded-profile-navigation {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+  padding: 6px;
+}
+
+.ui-expanded-profile-navigation__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-expanded-profile-navigation__item {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.ui-expanded-profile-navigation__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid rgba(14, 116, 144, 0.28);
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #083344;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.ui-expanded-profile-navigation__button:hover:not(:disabled) {
+  border-color: #0e7490;
+  background-color: #ecfdf5;
+}
+
+.ui-expanded-profile-navigation__button:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.ui-expanded-profile-navigation__button--active,
+.ui-expanded-profile-navigation__button[aria-current="page"] {
+  border-color: #0f766e;
+  background-color: #ecfdf5;
+  color: #083344;
+  font-weight: 800;
+  box-shadow: inset 0 -3px 0 #0f766e;
+}
+
+.ui-expanded-profile-navigation__active-marker {
+  color: #0f766e;
+  font-weight: 900;
+}
+
+.ui-expanded-profile-navigation__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ui-expanded-profile-navigation__button--disabled,
+.ui-expanded-profile-navigation__button:disabled {
+  border-color: rgba(14, 116, 144, 0.16);
+  background-color: #f1f5f9;
+  color: #475569;
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+.ui-expanded-profile-navigation__button--disabled .ui-expanded-profile-navigation__active-marker {
+  color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-expanded-profile-navigation {
+    scroll-behavior: auto;
+  }
+
+  .ui-expanded-profile-navigation__button {
+    transition: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .layout-profile-command .dashboard-v2--workspace-expanded {
+    width: calc(100vw - 2 * clamp(12px, 3vw, 24px));
+    max-width: 1680px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-v2__workspace-toolbar {
+    justify-content: flex-start;
+  }
+
+  .dashboard-v2__workspace-toggle {
+    width: 100%;
+  }
+}
+
+/* JM-CAREER-DASHBOARD-ANALYTICS-01J: compact career summary spans the full
+   dashboard content grid and never widens the profile workspace. */
+.layout-profile-command .dashboard-v2__main > .career-summary-card {
+  grid-column: 1 / -1;
+  min-width: 0;
 }

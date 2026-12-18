@@ -7,10 +7,14 @@ import Badge from './ui/Badge';
 import Button from './ui/Button';
 import Card from './ui/Card';
 import DashboardNavigation, { DashboardSectionSwitcher, type DashboardNavigationItem } from './ui/DashboardNavigation';
+import ExpandedProfileNavigation from './ui/ExpandedProfileNavigation';
 import MayHelp, { type MayContext } from './MayHelp';
 import StorageConsentOverview from './StorageConsentOverview';
 import StorageConsentSection from './StorageConsentSection';
 import ProfileStatusOverview from './ProfileStatusOverview';
+import CompactCareerSummary from './CompactCareerSummary';
+import type { ApplicationRepository } from '../lib/applications/repositoryTypes';
+import type { ApplicationStatus } from '../lib/applications/contractTypes';
 import { deriveProfileStatusRows, type ProfileStatusRowId, type ProfileStatusSignals } from '../lib/profileStatus';
 import AccountSection from './AccountSection';
 import type { StorageConsentLiveState } from './StorageConsentLive';
@@ -54,6 +58,12 @@ export interface DashboardV2Props {
   onRetryStatus?: (row: ProfileStatusRowId) => void;
   // JM-PRIVACY-CONSENT-CENTER-01: shared consent wiring for the central area.
   privacyConsent?: PrivacyConsentWiring;
+  // JM-CAREER-DASHBOARD-ANALYTICS-01J: optional compact career summary on the
+  // overview. Omitted means no summary and no additional repository reads.
+  careerSummaryRepository?: ApplicationRepository | null;
+  careerSummarySynthetic?: boolean;
+  onOpenApplicationsStatus?: (status: ApplicationStatus) => void;
+  onOpenApplicationsCareer?: () => void;
 }
 
 export const DEMO_USER: DashboardUser = {
@@ -107,9 +117,14 @@ const DashboardV2 = ({
   statusOverview,
   onRetryStatus,
   privacyConsent,
+  careerSummaryRepository,
+  careerSummarySynthetic = false,
+  onOpenApplicationsStatus,
+  onOpenApplicationsCareer,
 }: DashboardV2Props) => {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
+  const [workspaceExpanded, setWorkspaceExpanded] = useState(false);
   const [mayOpen, setMayOpen] = useState(initialMayOpen);
   const [pendingPrivacySection, setPendingPrivacySection] =
     useState<PrivacySectionId | null>(() => privacySectionFromHash());
@@ -126,6 +141,7 @@ const DashboardV2 = ({
   const mayPanelRef = useRef<HTMLDivElement>(null);
 
   const openPrivacy = (section: PrivacySectionId) => {
+    setWorkspaceExpanded(false);
     setActiveId('settings');
     setPendingPrivacySection(section);
     if (typeof window !== 'undefined') {
@@ -139,6 +155,10 @@ const DashboardV2 = ({
     if (!DASHBOARD_TABS.includes(nextId as (typeof DASHBOARD_TABS)[number])) return;
     const next = nextId as (typeof DASHBOARD_TABS)[number];
     if (next === activeId) return;
+    // JM-CAREER-DASHBOARD-ANALYTICS-01J: workspace expansion is an explicit,
+    // non-persistent state of the applications area. Every section change
+    // returns to the standard layout.
+    setWorkspaceExpanded(false);
     setActiveId(next);
     writeProfileRouteState(
       {
@@ -157,6 +177,7 @@ const DashboardV2 = ({
     const onPopState = () => {
       if (window.location.pathname !== '/profil') return;
       const next = parseProfileRouteState();
+      setWorkspaceExpanded(false);
       setActiveId(next.tab);
       if (next.tab === 'settings') {
         const section = privacySectionFromHash();
@@ -209,6 +230,7 @@ const DashboardV2 = ({
   // Deep links and cross-component hints.
   useEffect(() => {
     const open = (section: PrivacySectionId) => {
+      setWorkspaceExpanded(false);
       setActiveId('settings');
       setPendingPrivacySection(section);
     };
@@ -271,6 +293,11 @@ const DashboardV2 = ({
     setMayOpen(false);
     mayButtonRef.current?.focus();
   };
+  const applicationsActive = activeId === 'applications' && Boolean(applicationsSection);
+  const workspaceExpandedActive = applicationsActive && workspaceExpanded;
+  const workspaceToggleLabel = workspaceExpandedActive
+    ? (lang === 'de' ? 'Arbeitsbereich verkleinern' : 'Collapse workspace')
+    : (lang === 'de' ? 'Arbeitsbereich erweitern' : 'Expand workspace');
   const mayContext: MayContext = activeId === 'cv' ? 'cv' : activeId === 'applications' ? 'applications' : activeId === 'preferences' ? 'preferences' : activeId === 'settings' ? 'settings' : 'overview';
   const navigationItems: readonly DashboardNavigationItem[] = [
     { id: 'overview', label: t('dashboard.nav.overview') },
@@ -293,7 +320,8 @@ const DashboardV2 = ({
 
   return (
     <div
-      className={`dashboard-v2${activeId === "applications" ? " dashboard-v2--applications" : ""}`}
+      className={`dashboard-v2${activeId === "applications" ? " dashboard-v2--applications" : ""}${workspaceExpandedActive ? " dashboard-v2--workspace-expanded" : ""}`}
+      data-workspace-expanded={workspaceExpandedActive ? "true" : "false"}
       aria-labelledby="dashboard-v2-title"
     >
       <header className="dashboard-v2__header">
@@ -400,6 +428,19 @@ const DashboardV2 = ({
       ) : null}
 
       <div className="dashboard-v2__layout">
+        {/* Reserved slot for the compact horizontal expanded navigation (WG-B).
+            It stays empty and hidden in the standard layout, so the standard
+            sidebar and mobile switcher remain the only profile navigation. */}
+        <div className="dashboard-v2__expanded-nav" data-workspace-nav-slot="expanded">
+          {workspaceExpandedActive ? (
+            <ExpandedProfileNavigation
+              items={navigationItems}
+              activeId={activeId}
+              ariaLabel={lang === 'de' ? 'Profilbereiche' : 'Profile sections'}
+              onSelect={selectSection}
+            />
+          ) : null}
+        </div>
         <Card className="dashboard-v2__navigation-card">
           <h2>{t('dashboard.sidebarTitle')}</h2>
           <DashboardNavigation
@@ -410,7 +451,20 @@ const DashboardV2 = ({
           />
         </Card>
 
-        <main className="dashboard-v2__main">
+        <main className="dashboard-v2__main" id="dashboard-v2-workspace-main">
+          {applicationsActive ? (
+            <div className="dashboard-v2__workspace-toolbar">
+              <button
+                type="button"
+                className="dashboard-v2__workspace-toggle"
+                aria-expanded={workspaceExpandedActive}
+                aria-controls="dashboard-v2-workspace-main"
+                onClick={() => setWorkspaceExpanded((expanded) => !expanded)}
+              >
+                {workspaceToggleLabel}
+              </button>
+            </div>
+          ) : null}
           {activeId === 'cv' && cvSection ? cvSection : activeId === 'applications' && applicationsSection ? applicationsSection : activeId === 'preferences' && preferencesSection ? preferencesSection : activeId === 'settings' ? (
             // JM-ACCOUNT-MANAGEMENT-01 / JM-16: "Mein Konto" steht oben,
             // darunter die unveränderte Datenschutz- und Einwilligungsfläche.
@@ -450,6 +504,20 @@ const DashboardV2 = ({
             </>
           ) : (
             <>
+          {activeId === 'overview' && careerSummaryRepository ? (
+            <CompactCareerSummary
+              repository={careerSummaryRepository}
+              synthetic={careerSummarySynthetic}
+              onOpenDashboard={() => {
+                selectSection('applications');
+                onOpenApplicationsCareer?.();
+              }}
+              onOpenStatus={(status) => {
+                selectSection('applications');
+                onOpenApplicationsStatus?.(status);
+              }}
+            />
+          ) : null}
           <Card variant="primary" className="dashboard-v2__profile-card">
             <div className="dashboard-v2__card-heading">
               <h2>{t('dashboard.personalData')}</h2>

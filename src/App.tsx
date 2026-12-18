@@ -43,7 +43,7 @@ import DashboardV2, { DEMO_USER } from "./components/DashboardV2";
 import ProfileParticles from "./components/ProfileParticles";
 import DashboardV2AuthenticatedPreview from "./components/DashboardV2AuthenticatedPreview";
 import DashboardV2CvSection from "./components/DashboardV2CvSection";
-import ApplicationsSection from "./components/ApplicationsSection";
+import ApplicationsSection, { type ApplicationsOpenRequest } from "./components/ApplicationsSection";
 import CvDocumentList from "./components/CvDocumentList";
 import CvBuilderEditor from "./components/CvBuilderEditor";
 import CvBuilderImportDialog from "./components/CvBuilderImportDialog";
@@ -126,7 +126,7 @@ import {
 import { beginNewManualJobSession } from "./lib/applications/manualJobSession";
 import { ApplicationRepositoryError } from "./lib/applications/repositoryTypes";
 import type { ApplicationRepository } from "./lib/applications/repositoryTypes";
-import type { ApplicationCvReferenceV1, CoverLetterVersionSource } from "./lib/applications/contractTypes";
+import type { ApplicationCvReferenceV1, ApplicationStatus, CoverLetterVersionSource } from "./lib/applications/contractTypes";
 export {
   buildApplicationJobReference,
   normalizeApplicationDateInput,
@@ -393,6 +393,29 @@ const isSearch = window.location.pathname === "/search";
     localId?: string | null;
     tab?: "overview" | "communication" | "documents" | "history";
   } | null>(null);
+  // JM-CAREER-DASHBOARD-ANALYTICS-01J: one-shot request from the overview
+  // career summary into the applications workspace (no routing, no reload).
+  const [applicationOpenRequest, setApplicationOpenRequest] =
+    useState<ApplicationsOpenRequest | null>(null);
+  const applicationOpenRequestNonceRef = useRef(0);
+  const handleOpenApplicationsStatus = (status: ApplicationStatus) => {
+    applicationOpenRequestNonceRef.current += 1;
+    setApplicationOpenRequest({
+      kind: "status",
+      status,
+      nonce: applicationOpenRequestNonceRef.current,
+    });
+  };
+  const handleOpenApplicationsCareer = () => {
+    applicationOpenRequestNonceRef.current += 1;
+    setApplicationOpenRequest({
+      kind: "career",
+      nonce: applicationOpenRequestNonceRef.current,
+    });
+  };
+  const handleApplicationOpenRequestHandled = () => {
+    setApplicationOpenRequest(null);
+  };
   const lastAdoptedApplicationIdRef = useRef<string | null>(null);
   const [applicationHandoff, setApplicationHandoff] = useState<ApplicationHandoffRequest | null>(null);
   const pendingLetterHandoffRef = useRef<{
@@ -873,6 +896,7 @@ const isSearch = window.location.pathname === "/search";
       setApplicationRepository(createApplicationRepositoryForAuth());
       setApplicationRefreshToken(0);
       setApplicationNavigation(null);
+      setApplicationOpenRequest(null);
       lastAdoptedApplicationIdRef.current = null;
       beginNewCvBuilderSession();
       cvProfileRepositoryRef.current?.invalidate();
@@ -5374,6 +5398,8 @@ const isSearch = window.location.pathname === "/search";
       persistentCvs={persistentCvStorage.documents}
       onOpenCvProfile={handleEditCvProfile}
       navigationTarget={applicationNavigation}
+      openRequest={applicationOpenRequest}
+      onOpenRequestHandled={handleApplicationOpenRequestHandled}
     />
   );
 
@@ -5510,6 +5536,10 @@ const isSearch = window.location.pathname === "/search";
             cvSection={dashboardCvSection}
             applicationsSection={dashboardApplicationsSection}
             preferencesSection={dashboardPreferencesSection}
+            careerSummaryRepository={applicationRepository}
+            careerSummarySynthetic={false}
+            onOpenApplicationsStatus={handleOpenApplicationsStatus}
+            onOpenApplicationsCareer={handleOpenApplicationsCareer}
           />
         </main>
         {cvProcessingUI}
@@ -5539,6 +5569,10 @@ const isSearch = window.location.pathname === "/search";
             cvStorageConsentStatus={persistentCvStorage.consent?.consent?.status ?? null}
             searchProfileStorageEnabled={persistentSearchProfiles.available}
             searchProfileConsentStatus={persistentSearchProfiles.consent?.consent?.status ?? null}
+            careerSummaryRepository={applicationRepository}
+            careerSummarySynthetic={false}
+            onOpenApplicationsStatus={handleOpenApplicationsStatus}
+            onOpenApplicationsCareer={handleOpenApplicationsCareer}
           />
         </main>
         {cvProcessingUI}
@@ -5635,6 +5669,8 @@ const isSearch = window.location.pathname === "/search";
         cvBuilderProfiles={cvProfiles}
         persistentCvs={persistentCvStorage.documents}
         onOpenCvProfile={handleEditCvProfile}
+        openRequest={applicationOpenRequest}
+        onOpenRequestHandled={handleApplicationOpenRequestHandled}
       />
     ) : null;
 
@@ -5653,6 +5689,10 @@ const isSearch = window.location.pathname === "/search";
         cvSection={dashboardCvSection}
         applicationsSection={demoDashboardApplicationsSection}
         preferencesSection={dashboardPreferencesSection}
+        careerSummaryRepository={demoApplicationRepository}
+        careerSummarySynthetic
+        onOpenApplicationsStatus={handleOpenApplicationsStatus}
+        onOpenApplicationsCareer={handleOpenApplicationsCareer}
       />
     ) : (
       // Authentifizierter Benutzer oder anonymer Benutzer ohne Demo-Modus
@@ -5666,6 +5706,10 @@ const isSearch = window.location.pathname === "/search";
         searchProfileConsentStatus={persistentSearchProfiles.consent?.consent?.status ?? null}
         statusOverview={profileStatusSignals}
         onRetryStatus={handleRetryProfileStatus}
+        careerSummaryRepository={applicationRepository}
+        careerSummarySynthetic={false}
+        onOpenApplicationsStatus={handleOpenApplicationsStatus}
+        onOpenApplicationsCareer={handleOpenApplicationsCareer}
         privacyConsent={{
           token: cvStorageAccessToken,
           applicationConsent: {

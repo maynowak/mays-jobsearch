@@ -13,6 +13,8 @@ import type { ReactNode } from 'react';
 import Button from './ui/Button';
 import { deriveStorageConsentOwner } from '../lib/storageConsent';
 import type { PrivacyConsentWiring } from '../lib/privacyConsentWiring';
+import type { ApplicationRepository } from '../lib/applications/repositoryTypes';
+import type { ApplicationStatus } from '../lib/applications/contractTypes';
 
 interface Props {
   cvSection?: ReactNode;
@@ -26,6 +28,11 @@ interface Props {
   statusOverview?: ProfileStatusSignals;
   onRetryStatus?: (row: ProfileStatusRowId) => void;
   privacyConsent?: PrivacyConsentWiring;
+  // JM-CAREER-DASHBOARD-ANALYTICS-01J: optional overview career summary.
+  careerSummaryRepository?: ApplicationRepository | null;
+  careerSummarySynthetic?: boolean;
+  onOpenApplicationsStatus?: (status: ApplicationStatus) => void;
+  onOpenApplicationsCareer?: () => void;
 }
 
 const DashboardV2AuthenticatedPreview = ({
@@ -39,6 +46,10 @@ const DashboardV2AuthenticatedPreview = ({
   statusOverview,
   onRetryStatus,
   privacyConsent,
+  careerSummaryRepository,
+  careerSummarySynthetic = false,
+  onOpenApplicationsStatus,
+  onOpenApplicationsCareer,
 }: Props) => {
   const auth = useAuth();
   const { t } = useLang();
@@ -109,6 +120,10 @@ const DashboardV2AuthenticatedPreview = ({
       statusOverview={statusOverview}
       onRetryStatus={onRetryStatus}
       privacyConsent={privacyConsent}
+      careerSummaryRepository={careerSummaryRepository}
+      careerSummarySynthetic={careerSummarySynthetic}
+      onOpenApplicationsStatus={onOpenApplicationsStatus}
+      onOpenApplicationsCareer={onOpenApplicationsCareer}
     />
   );
 };

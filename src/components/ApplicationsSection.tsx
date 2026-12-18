@@ -50,6 +50,10 @@ import {
   isValidCalendarDate,
 } from "../lib/applications/followUp";
 
+export type ApplicationsOpenRequest =
+  | { kind: "status"; status: ApplicationStatus; nonce: number }
+  | { kind: "career"; nonce: number };
+
 interface Props {
   repository: ApplicationRepository;
   storageMode?: "session" | "remote";
@@ -73,6 +77,9 @@ interface Props {
   } | null;
   /** JM-CAREER-DASHBOARD-ANALYTICS-01I: demo-only synthetic data mode. */
   synthetic?: boolean;
+  /** JM-CAREER-DASHBOARD-ANALYTICS-01J: cross-component open request (no routing). */
+  openRequest?: ApplicationsOpenRequest | null;
+  onOpenRequestHandled?: () => void;
 }
 
 type ApplicationTab = "overview" | "communication" | "documents" | "history";
@@ -173,6 +180,8 @@ export default function ApplicationsSection({
   navigationTarget = null,
   authProfileKey,
   synthetic = false,
+  openRequest = null,
+  onOpenRequestHandled,
 }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
@@ -328,10 +337,17 @@ export default function ApplicationsSection({
   const ownLetterEditorRef = useRef<ApplicationOwnLetterEditorHandle | null>(null);
   const pendingNavigationRef = useRef<PendingNavigation | null>(null);
   const pendingNavigationSaveRef = useRef<HTMLButtonElement | null>(null);
+  const appliedOpenRequestRef = useRef<ApplicationsOpenRequest | null>(null);
+  const closeRequestedForRequestRef = useRef<ApplicationsOpenRequest | null>(null);
+  const onOpenRequestHandledRef = useRef(onOpenRequestHandled);
 
   useEffect(() => {
     onChangedRef.current = onChanged;
   }, [onChanged]);
+
+  useEffect(() => {
+    onOpenRequestHandledRef.current = onOpenRequestHandled;
+  }, [onOpenRequestHandled]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -368,14 +384,34 @@ export default function ApplicationsSection({
     }
     setLoading(true);
     setLoadError("");
-    repository
-      .list({ signal: controller.signal })
-      .then((page) => {
-        if (!active) return;
-        applicationsRef.current = page.items;
-        setApplications(page.items);
+    // Load every page so the list, cockpit and career dashboard never show a
+    // partial snapshot. Stop on a missing or repeated cursor (max 100 pages).
+    const loadAllPages = async () => {
+      const items: SessionApplicationV1[] = [];
+      const seenCursors = new Set<string>();
+      let cursor: string | null = null;
+      for (let pageIndex = 0; pageIndex < 100; pageIndex += 1) {
+        const page = await repository.list({
+          signal: controller.signal,
+          ...(cursor ? { cursor } : {}),
+        });
+        if (!active) return null;
+        if (Array.isArray(page.items)) items.push(...page.items);
+        const nextCursor = page.nextCursor;
+        if (!nextCursor) break;
+        if (seenCursors.has(nextCursor)) break;
+        seenCursors.add(nextCursor);
+        cursor = nextCursor;
+      }
+      return items;
+    };
+    loadAllPages()
+      .then((items) => {
+        if (!active || !items) return;
+        applicationsRef.current = items;
+        setApplications(items);
         setHasLoaded(true);
-        onChangedRef.current?.(page.items);
+        onChangedRef.current?.(items);
       })
       .catch((err) => {
         if (!active || (err instanceof ApplicationRepositoryError && err.code === "aborted")) return;
@@ -1282,6 +1318,49 @@ export default function ApplicationsSection({
     }, 0);
   };
 
+  useEffect(() => {
+    if (!openRequest) {
+      appliedOpenRequestRef.current = null;
+      closeRequestedForRequestRef.current = null;
+      return;
+    }
+    if (!hasLoaded) {
+      // Initial load failed: consume the pending request once so it cannot
+      // apply unexpectedly on a later retry.
+      if (loadError && appliedOpenRequestRef.current !== openRequest) {
+        appliedOpenRequestRef.current = openRequest;
+        closeRequestedForRequestRef.current = null;
+        onOpenRequestHandledRef.current?.();
+      }
+      return;
+    }
+    if (appliedOpenRequestRef.current === openRequest) return;
+    if (workspaceOpen) {
+      // The MOCEF workspace may hold unsaved workflow input and block the
+      // close via a discard prompt. Request the close once per openRequest and
+      // wait for workspaceOpen to become false before applying anything.
+      if (closeRequestedForRequestRef.current !== openRequest) {
+        closeRequestedForRequestRef.current = openRequest;
+        setMocefCloseRequest((value) => value + 1);
+      }
+      return;
+    }
+    appliedOpenRequestRef.current = openRequest;
+    closeRequestedForRequestRef.current = null;
+    if (openRequest.kind === "status") {
+      setFilter(openRequest.status);
+      setActiveArea("applications");
+      onOpenRequestHandledRef.current?.();
+      focusAreaTarget("applications-title");
+      return;
+    }
+    setActiveArea("career");
+    onOpenRequestHandledRef.current?.();
+    focusAreaTarget(
+      applications.length > 0 ? "applications-career-title" : "applications-title"
+    );
+  }, [openRequest, hasLoaded, loadError, applications.length, workspaceOpen]);
+
   const selectWorkspaceArea = (next: WorkspaceArea) => {
     if (next === activeArea && (next !== "mocef" || workspaceOpen)) {
       focusAreaTarget(next === "applications" ? "applications-title" : next === "career" ? "applications-career-title" : "mocef-workspace");
@@ -1308,7 +1387,16 @@ export default function ApplicationsSection({
   const handleMocefCloseResult = (closed: boolean) => {
     // Switching to another area while the workspace has unsaved workflow input
     // can be cancelled by the discard prompt; keep the MOCEF area selected then.
-    if (!closed) setActiveArea("mocef");
+    if (!closed) {
+      setActiveArea("mocef");
+      // The user cancelled the discard prompt: consume a pending open request
+      // instead of applying it later, and leave the status filter unchanged.
+      if (openRequest && appliedOpenRequestRef.current !== openRequest) {
+        appliedOpenRequestRef.current = openRequest;
+        onOpenRequestHandledRef.current?.();
+      }
+      closeRequestedForRequestRef.current = null;
+    }
   };
 
   const selectedCvReference = selected?.documents.cvReference ?? null;
