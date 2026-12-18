@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397022866
+    "bytes": 397027917
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 711,
+      "entries": 712,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
       "reportRefs": 778,
@@ -133,7 +133,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 889,
+      "tokens": 892,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
       "uuidFragments": 29,
@@ -381,6 +381,9 @@
       "35e4ba2c": "uuidFragments",
       "360a5e5": "verified",
       "362592d": "verified",
+      "364cfb4": "verified",
+      "364cfb4f": "verified",
+      "364cfb4f2cb159e74809401d609d3dce3bcb28e7": "verified",
       "36b2626": "verified",
       "36ca447": "verified",
       "37503a9": "crossRepoRis",
@@ -6296,8 +6299,8 @@
     },
     {
       "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-APPLICATIONS-COCKPIT-SCROLL-EDIT-MOBILE-STRESS-EXECUTION-LOG.md",
-      "bytes": 26047,
-      "contentHash": "7503b96b20915361",
+      "bytes": 31098,
+      "contentHash": "2803b9be2a79a282",
       "title": "JM-CAREER-DASHBOARD-ANALYTICS-01L — Applications Cockpit: Markdown File Selection, Dirty Protection, Independent List/Edit Mask, Mobile List",
       "category": "ux",
       "classification": "auto",
@@ -6311,7 +6314,7 @@
         "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01L"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]
