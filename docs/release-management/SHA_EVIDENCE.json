@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "281dba6bb7ea92aaa40e8375e931c9084ebe4c46c35a6eb83a04f716288ca8b5",
-  "reviewReason": "01M post-push preview verification addendum and audit entry recorded locally without second push"
+  "shaTokenEvidenceSha256": "ee1a3631f0a2cebc553c9b0b095cb0cfdd85095f073f4e2c93402e9e775f2634",
+  "reviewReason": "JM-CAREER-DASHBOARD-ANALYTICS-01N: reviewed 01N report + auditlog entry (short source SHA in auditlog to avoid new unresolved 40-char token; full SHA in report) and regenerated report/audit indexes for local Release 2.16.0 preparation; reviewer-01 PASS-WITH-NOTES; no product/code/dependency changes"
 }

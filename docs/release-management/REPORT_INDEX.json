@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2129,
-    "topLevelReports": 790,
+    "reportFilesTotal": 2130,
+    "topLevelReports": 791,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397087509
+    "bytes": 397115618
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 716,
+      "entries": 717,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
-      "reportRefs": 780,
+      "reportRefs": 781,
       "prs": [
         1,
         2,
@@ -133,11 +133,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 900,
+      "tokens": 902,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
-      "uuidFragments": 31,
-      "crossRepoRis": 26,
+      "uuidFragments": 32,
+      "crossRepoRis": 27,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -1009,6 +1009,8 @@
       "eb2ad4a": "verified",
       "eb36d40": "verified",
       "eb6cf6a": "verified",
+      "ec0456a": "crossRepoRis",
+      "ec0456aa": "uuidFragments",
       "ec7abfa": "verified",
       "ec88029": "verified",
       "ecddb45": "verified",
@@ -1303,7 +1305,7 @@
     ]
   },
   "linkCheck": {
-    "files": 931,
+    "files": 932,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6372,6 +6374,26 @@
       "flags": [
         "no-status-marker"
       ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01N-RELEASE-PREPARATION-2.16.0-EXECUTION-LOG.md",
+      "bytes": 28109,
+      "contentHash": "9ed7a8ccc6da060e",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01N — Release 2.16.0 — Final Integration & Release Preparation",
+      "category": "release",
+      "classification": "auto",
+      "status": "** locally prepared; not approved/released; `releaseApproval: pending`; no PR number yet.",
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01N"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

@@ -1,3 +1,23 @@
+2026-12-18 — Version 2.16.0 (Career Intelligence & Application Cockpit, MINOR) — RELEASE CANDIDATE
+
+Release über PR (PR-Nummer und Owner-Freigabe ausstehend).
+
+- **Career Intelligence Dashboard:** Das bestehende Career Dashboard bleibt als zentraler Bereich mit den vorhandenen Analytics und KPIs erhalten. Die Kennzahlen und Diagramme basieren weiterhin auf den bestehenden Datenquellen und Berechnungsregeln; es gibt keine Änderung der Berechnungssemantik und keine zusätzlichen KI-Aufrufe.
+- **Vier Premium-Themes und AUTO:** Die vier bestehenden Premium-Themes bleiben ebenso auswählbar wie die AUTO-Option zur automatischen Theme-Auswahl; die Theme-Umschaltung ist in die überarbeitete Oberfläche integriert.
+- **Bewerbungsstatus in der Profilübersicht (Compact Career Summary):** Eine kompakte Career Summary in der allgemeinen Profilübersicht zeigt den Bewerbungsstatus auf Basis der bestehenden Datenquelle und Analytics, ohne neue Kennzahlenlogik.
+- **Erweiterbarer, zentrierter Arbeitsbereich:** Der Bewerbungsarbeitsbereich lässt sich über einen expliziten Umschalter in eine erweiterte, zentrierte Ansicht überführen. Die kompakte Profilnavigation bleibt auch in der erweiterten Ansicht zugänglich; die bestehende Standardansicht bleibt erhalten.
+- **Bewerbungscockpit mit Premium-Navigationsdots:** Das Bewerbungscockpit ergänzt auf dem Desktop Premium-Navigationsdots unmittelbar neben der Scrollleiste der Bewerbungsliste mit adaptiver Dichte. Auswahlzustand und Scrollposition sind voneinander getrennt, sodass Navigation und Scrollen sich nicht gegenseitig überschreiben. Die Korrekturen aus der 01L-Nacharbeit (Scroll-, Bearbeitungs- und Mobile-Stress) sind enthalten.
+- **Lokale Bestandssuche und Vorherige/Nächste-Navigation:** Die Bewerbungsliste bietet eine lokale Bestandssuche sowie eine Vorherige/Nächste-Navigation zwischen Bewerbungen, ohne zusätzliche Backend-Abfragen.
+- **Unabhängige Bearbeitungsmaske:** Die Bearbeitung einer Bewerbung erfolgt in einer unabhängigen Maske mit Dirty-Close-Schutz und Fokusführung, sodass ungespeicherte Änderungen beim Schließen nicht unbemerkt verloren gehen.
+- **Mobile Liste/Detail-Navigation:** Auf mobilen Ansichten ist der Wechsel zwischen Bewerbungsliste und Detailansicht klar strukturiert und direkt navigierbar.
+- **Markdown-Dateiauswahl und Dirty-State-Schutz:** Der MOCEF- und Career-Context-Workflow unterstützt die Auswahl von Markdown-Dateien und schützt ungespeicherte Änderungen über einen Dirty-State-Schutz vor unbeabsichtigtem Verwerfen.
+- **Einklappbare Fristen- und Karriere-Kontext-Bereiche:** Die Bereiche „Fristen & Kalender“ und „Karriere-Kontext“ starten standardmäßig eingeklappt; Überschrift und Kennzahlen bleiben sichtbar. Der geöffnete Zustand lässt sich gezielt aufklappen, und Eingaben sowie Zustände bleiben erhalten, ohne Berechnungen zu verändern.
+- **Öffentlicher Demo-Modus mit synthetischen Daten:** Der Demo-Modus stellt die Oberfläche mit synthetischen Daten isoliert bereit. Er löst keine Schreibzugriffe auf das RIS aus und verursacht keine bezahlten KI-Aufrufe.
+- **Accessibility- und Responsive-Verbesserungen:** Die Oberfläche wurde für Breiten von 320 bis 1920 px sowie für Tastaturbedienung, Fokusführung, ARIA-Attribute und reduzierte Bewegung (Reduced Motion) verbessert. Eine pixelgenaue Kontrastmessung oder ein vollständiges Accessibility-Audit sowie Tests auf physischen Geräten wurden nicht durchgeführt und werden nicht zugesichert.
+- **Abgrenzung und unveränderte Grenzen:** Version 2.16.0 enthält keine neuen Backend-Endpunkte oder API-Verträge und keine neuen Abhängigkeiten. Eine wissenschaftliche oder fachliche MOCEF-Validierung fand nicht statt; Bewerbungen werden weiterhin nicht automatisch an Arbeitgeber übermittelt. Bestehende bekannte Einschränkungen bleiben transparent dokumentiert.
+- **Bekannte Grenzen:** Planungswarnungen sind Teil der vollständigen Terminübersicht und erscheinen beim Aufklappen; AUTO-dark nutzt im Career Dashboard die 2.5D-Panels, während Planung und Karriere-Kontext außerhalb des Theme-Roots die hellen Site-Flächen behalten; vorbestehende mobile Header-/Hamburger-Überlappungen und Wortumbrüche bei 320/1920 px bleiben als Baseline dokumentiert. Eine pixelgenaue Kontrastmessung und physische Gerätetests wurden nicht durchgeführt.
+- Version 2.16.0 als MINOR-Kandidat auf Basis 2.15.1 vorbereitet; Push, PR, Main-Merge, automatische Production-Deployments, Tag und GitHub Release bleiben separate, noch nicht freigegebene Schritte.
+
 2026-12-16 — Version 2.15.1 (Product Experience, Mobile Usability & Visual Quality Finetuning, PATCH) — RELEASE CANDIDATE
 
 Release über PR #165 (Draft; Owner-Freigabe ausstehend).
