@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type {
   FocusEvent as ReactFocusEvent,
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
 } from "react";
-import type { Lang } from "../../i18n";
+import { useLang, type Lang } from "../../i18n";
 import type { CareerDashboardDrillDown } from "./careerDashboardTypes";
 import type { CareerStatusKey } from "./careerDashboardStatus";
 
@@ -14,12 +14,15 @@ import type { CareerStatusKey } from "./careerDashboardStatus";
  * bars, source rows and the compact rejection panel).
  *
  * Behaviour contract:
- * - hover and keyboard focus show the tooltip,
- * - click / touch toggles it (pinned) when the element has no drill-down,
+ * - hover and keyboard focus show the non-interactive tooltip (`role="tooltip"`),
+ * - click / touch toggles an interactive pinned popup (`role="dialog"`) when
+ *   the element has no drill-down,
  * - elements with a drill-down show it once and then hand over to the caller,
- * - Escape always closes it,
- * - the tooltip is always in the DOM (`hidden` when inactive) and announces
- *   itself with `role="tooltip"` + `aria-live="polite"`.
+ * - the pinned popup has an explicit close button; Escape and clicks outside
+ *   the popup/anchor also close it,
+ * - the floating tooltip stays bound to its anchor and closes when the anchor
+ *   is removed or leaves the usable viewport,
+ * - the tooltip is always in the DOM (`hidden` when inactive).
  */
 
 export interface CareerTooltipRow {
@@ -61,11 +64,22 @@ export interface CareerTooltipController {
   togglePin: (model: CareerTooltipModel, anchor: Element) => boolean;
   /** Escape / drill-down: always closes. */
   dismiss: () => void;
+  /**
+   * Focus the triggering anchor after closing a pinned dialog without letting
+   * the anchor's onFocus handler reopen the hover tooltip.
+   */
+  focusWithoutShow: (anchor: Element) => void;
 }
 
 const TOOLTIP_ESTIMATE_WIDTH = 264;
 const TOOLTIP_ESTIMATE_HEIGHT = 196;
 const EDGE = 8;
+// K05: after an explicit dismiss, the pointer is still resting over whatever
+// now sits underneath the closed popup. Suppress hover/focus show() briefly so
+// the browser's synthetic mouseenter cannot immediately reopen a tooltip.
+// Implemented with a boolean + setTimeout (no Date.now math) so fake timers
+// behave predictably in tests.
+const SHOW_SUPPRESSION_MS = 300;
 const TOOLTIP_AVOID_SELECTOR =
   ".career-dashboard__timeline-foot, .career-dashboard__data-quality";
 
@@ -85,6 +99,41 @@ function overlapArea(a: TooltipRect, b: TooltipRect): number {
   const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
   if (width <= 0 || height <= 0) return 0;
   return width * height;
+}
+
+function anchorInUsableViewport(anchor: Element): boolean {
+  if (!anchor || !anchor.isConnected) return false;
+  if (typeof window === "undefined") return true;
+  const rect = anchor.getBoundingClientRect();
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  // Layout-less environments (jsdom default rect) deliver 0x0 rects; keep the
+  // tooltip usable there unless the rect is explicitly outside the viewport.
+  if (rect.width === 0 && rect.height === 0) {
+    return rect.top >= 0 && rect.left >= 0 && rect.top <= viewportHeight && rect.left <= viewportWidth;
+  }
+  return rect.bottom > 0 && rect.top < viewportHeight && rect.right > 0 && rect.left < viewportWidth;
+}
+
+function anchorIsUsable(anchor: Element | null | undefined): anchor is HTMLElement {
+  if (!anchor || !anchor.isConnected) return false;
+  if (anchor.hasAttribute("disabled")) return false;
+  if (anchor.getAttribute("aria-disabled") === "true") return false;
+  if (anchor.getAttribute("aria-hidden") === "true") return false;
+  if (typeof anchor.closest === "function" && anchor.closest("[hidden], [inert]")) return false;
+  return typeof (anchor as HTMLElement).focus === "function";
+}
+
+function outsidePointerTargetOwnsFocus(target: Node): boolean {
+  const element = target instanceof Element ? target : target.parentElement;
+  if (!element || typeof element.closest !== "function") return false;
+  const focusable = element.closest(
+    'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [contenteditable="true"], [role="button"]',
+  );
+  if (!focusable) return false;
+  if (focusable.hasAttribute("disabled") || focusable.getAttribute("aria-disabled") === "true") return false;
+  if (typeof focusable.closest === "function" && focusable.closest("[hidden], [inert]")) return false;
+  return true;
 }
 
 function place(anchor: Element): { left: number; top: number } {
@@ -180,8 +229,92 @@ function place(anchor: Element): { left: number; top: number } {
 
 export function useCareerTooltip(): CareerTooltipController {
   const [active, setActive] = useState<ActiveCareerTooltip | null>(null);
+  const suppressShowRef = useRef(false);
+  const suppressFocusShowRef = useRef(false);
+  const suppressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearSuppressionTimer = (): void => {
+    if (suppressTimerRef.current !== null) {
+      clearTimeout(suppressTimerRef.current);
+      suppressTimerRef.current = null;
+    }
+  };
+
+  const suppressShow = (): void => {
+    suppressShowRef.current = true;
+    clearSuppressionTimer();
+    suppressTimerRef.current = setTimeout(() => {
+      suppressShowRef.current = false;
+      suppressTimerRef.current = null;
+    }, SHOW_SUPPRESSION_MS);
+  };
+
+  // Never leave a timer behind when the dashboard unmounts.
+  useEffect(() => {
+    return () => {
+      clearSuppressionTimer();
+    };
+  }, []);
+
+  // K04: keep the active popup bound to its anchor. Scroll (including nested
+  // scroll containers via capture), viewport resizes, visualViewport changes,
+  // anchor resizes/intersection changes and DOM removals recompute placement
+  // or dismiss the popup so it can never become an orphan.
+  useEffect(() => {
+    if (!active || typeof window === "undefined") return;
+    const anchor = active.anchor;
+    const update = (): void => {
+      if (!anchorInUsableViewport(anchor)) {
+        setActive((current) => (current && current.anchor === anchor ? null : current));
+        return;
+      }
+      const next = place(anchor);
+      setActive((current) => {
+        if (!current || current.anchor !== anchor) return current;
+        if (current.left === next.left && current.top === next.top) return current;
+        return { ...current, left: next.left, top: next.top };
+      });
+    };
+
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    const visualViewport = window.visualViewport;
+    visualViewport?.addEventListener("resize", update);
+    visualViewport?.addEventListener("scroll", update);
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(update);
+      resizeObserver.observe(anchor);
+    }
+    let intersectionObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      intersectionObserver = new IntersectionObserver(() => update(), {
+        rootMargin: `${EDGE}px`,
+      });
+      intersectionObserver.observe(anchor);
+    }
+    let mutationObserver: MutationObserver | null = null;
+    if (typeof MutationObserver !== "undefined" && document.body) {
+      mutationObserver = new MutationObserver(update);
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    update();
+
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+      visualViewport?.removeEventListener("resize", update);
+      visualViewport?.removeEventListener("scroll", update);
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      mutationObserver?.disconnect();
+    };
+  }, [active]);
 
   const show = (model: CareerTooltipModel, anchor: Element): void => {
+    if (suppressShowRef.current || suppressFocusShowRef.current) return;
     if (active?.pinned) return;
     if (active && active.anchor === anchor && active.model === model) return;
     setActive({ model, anchor, ...place(anchor), pinned: false });
@@ -200,6 +333,10 @@ export function useCareerTooltip(): CareerTooltipController {
   };
 
   const togglePin = (model: CareerTooltipModel, anchor: Element): boolean => {
+    // An explicit click/tap is intentional, so it may bypass a pending
+    // post-dismiss suppression window.
+    suppressShowRef.current = false;
+    clearSuppressionTimer();
     if (active?.pinned && active.anchor === anchor) {
       setActive(null);
       return false;
@@ -210,10 +347,21 @@ export function useCareerTooltip(): CareerTooltipController {
 
   const dismiss = (): void => {
     if (!active) return;
+    suppressShow();
     setActive(null);
   };
 
-  return { active, show, hideFrom, hideOnBlur, togglePin, dismiss };
+  const focusWithoutShow = (anchor: Element): void => {
+    if (!anchorIsUsable(anchor)) return;
+    suppressFocusShowRef.current = true;
+    try {
+      anchor.focus({ preventScroll: true });
+    } finally {
+      suppressFocusShowRef.current = false;
+    }
+  };
+
+  return { active, show, hideFrom, hideOnBlur, togglePin, dismiss, focusWithoutShow };
 }
 
 /** Handlers shared by every interactive chart element. */
@@ -283,29 +431,146 @@ interface CareerFloatingTooltipProps {
  * readable above charts; the anchor rect is resolved when it is shown.
  */
 export function CareerFloatingTooltip({ controller }: CareerFloatingTooltipProps) {
+  const { lang } = useLang();
   const active = controller.active;
+  const tooltipRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousPinnedRef = useRef<{ pinned: boolean; anchor: Element | null }>({
+    pinned: false,
+    anchor: null,
+  });
+  const skipRestoreOnCloseRef = useRef(false);
+  const controllerRef = useRef(controller);
+  controllerRef.current = controller;
+  const pinned = Boolean(active?.pinned);
+  const closeLabel = lang === "de" ? "Popup schließen" : "Close popup";
+
+  // Focus management: a pinned dialog moves focus to its close button, and
+  // closing it restores focus to the triggering anchor when focus was inside
+  // the popup or lost to document.body — never stealing focus from an
+  // unrelated outside target that now owns focus.
+  useEffect(() => {
+    const previous = previousPinnedRef.current;
+    const isPinned = Boolean(active?.pinned);
+    const currentAnchor = active?.anchor ?? null;
+    previousPinnedRef.current = { pinned: isPinned, anchor: currentAnchor };
+
+    if (isPinned && (!previous.pinned || previous.anchor !== currentAnchor)) {
+      skipRestoreOnCloseRef.current = false;
+      closeButtonRef.current?.focus({ preventScroll: true });
+      return;
+    }
+
+    if (previous.pinned && !isPinned) {
+      const skipRestore = skipRestoreOnCloseRef.current;
+      skipRestoreOnCloseRef.current = false;
+      if (skipRestore) return;
+      const anchor = previous.anchor;
+      if (!anchorIsUsable(anchor)) return;
+      const activeElement = typeof document !== "undefined" ? document.activeElement : null;
+      const tooltip = tooltipRef.current;
+      const focusInsideTooltip = Boolean(
+        tooltip && activeElement && tooltip.contains(activeElement),
+      );
+      const focusLostToBody =
+        !activeElement ||
+        !activeElement.isConnected ||
+        activeElement === document.body ||
+        activeElement === document.documentElement;
+      if (focusInsideTooltip || focusLostToBody) {
+        controller.focusWithoutShow(anchor);
+      }
+    }
+  }, [active, controller]);
+
+  // Unmount cleanup: if the pinned tooltip disappears while its close button
+  // still owns focus (or focus fell back to body) and the anchor survives,
+  // return focus to the anchor; otherwise do nothing.
+  useEffect(() => {
+    return () => {
+      const last = previousPinnedRef.current;
+      if (!last.pinned || !anchorIsUsable(last.anchor)) return;
+      const activeElement = typeof document !== "undefined" ? document.activeElement : null;
+      const tooltip = tooltipRef.current;
+      const focusInsideTooltip = Boolean(
+        tooltip && activeElement && tooltip.contains(activeElement),
+      );
+      const focusLostToBody =
+        !activeElement ||
+        !activeElement.isConnected ||
+        activeElement === document.body ||
+        activeElement === document.documentElement;
+      if (focusInsideTooltip || focusLostToBody) {
+        controllerRef.current.focusWithoutShow(last.anchor);
+      }
+    };
+  }, []);
 
   // Escape closes the tooltip even when focus is outside the dashboard root
   // (e.g. after a mouse/touch click pinned it).
   useEffect(() => {
     if (!active) return;
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === "Escape") controller.dismiss();
+      if (event.key === "Escape") {
+        skipRestoreOnCloseRef.current = false;
+        controller.dismiss();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [active, controller]);
 
+  // K05: clicking/tapping outside a pinned popup closes it. Clicks inside the
+  // popup (including the close button) and on the active anchor itself are
+  // ignored here; the anchor click handler toggles/unpins the popup.
+  useEffect(() => {
+    if (!active || !active.pinned) return;
+    const onPointerDown = (event: Event): void => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      const tooltip = tooltipRef.current;
+      if (tooltip && tooltip.contains(target)) return;
+      const anchor = active.anchor;
+      if (anchor === target || (typeof anchor.contains === "function" && anchor.contains(target))) return;
+      skipRestoreOnCloseRef.current = outsidePointerTargetOwnsFocus(target);
+      controller.dismiss();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [active, controller]);
+
   return (
     <div
-      className="career-dashboard__tooltip career-dashboard__tooltip--floating"
-      role="tooltip"
-      aria-live="polite"
+      ref={tooltipRef}
+      className={`career-dashboard__tooltip career-dashboard__tooltip--floating${
+        pinned ? " career-dashboard__tooltip--pinned" : ""
+      }`}
+      role={pinned ? "dialog" : "tooltip"}
+      aria-label={pinned && active ? active.model.title : undefined}
+      aria-live={pinned ? undefined : "polite"}
       hidden={!active}
       style={active ? { left: active.left, top: active.top } : undefined}
     >
       {active ? (
         <>
+          {pinned ? (
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="career-dashboard__tooltip-close"
+              aria-label={closeLabel}
+              onClick={() => {
+                skipRestoreOnCloseRef.current = false;
+                controller.dismiss();
+              }}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          ) : null}
           <div className="career-dashboard__tip-head">
             {active.model.statusKey ? (
               <span

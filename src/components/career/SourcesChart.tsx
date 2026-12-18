@@ -1,6 +1,10 @@
 import type { CSSProperties } from "react";
 import type { Lang } from "../../i18n";
 import type { CareerDashboardChartData } from "../../lib/career/dashboardAnalytics";
+import {
+  careerSourceDisplay,
+  type CareerSourceKind,
+} from "../../lib/career/sourceLabels";
 import type { CareerChartInteractions, CareerTooltipModel } from "./CareerTooltip";
 import { formatCount, formatShare } from "./CareerTooltip";
 
@@ -30,6 +34,8 @@ export interface SourcesChartProps {
 
 interface SourceRowData {
   readonly key: string;
+  readonly sourceId: string | null;
+  readonly kind: CareerSourceKind;
   readonly label: string;
   readonly fullLabel: string;
   readonly count: number;
@@ -62,20 +68,28 @@ export default function SourcesChart({
   }
 
   const knownTotal = sources.reduce((sum, source) => sum + source.count, 0);
+  const unknownDisplay = careerSourceDisplay("unknown", lang);
   const rows: SourceRowData[] = [
-    ...sources.map((source, index) => ({
-      key: source.id,
-      label: source.label,
-      fullLabel: source.label,
-      count: source.count,
-      share: source.share,
-      denominator: knownTotal,
-      sourceIndex: index < 5 ? index + 1 : null,
-    })),
+    ...sources.map((source, index) => {
+      const display = careerSourceDisplay(source.id, lang);
+      return {
+        key: source.id,
+        sourceId: typeof source.id === "string" && source.id.trim() ? source.id.trim() : null,
+        kind: display.kind,
+        label: display.label,
+        fullLabel: display.label,
+        count: source.count,
+        share: source.share,
+        denominator: knownTotal,
+        sourceIndex: index < 5 ? index + 1 : null,
+      };
+    }),
     ...(unknownSourceApplications > 0
       ? [
           {
             key: "unknown",
+            sourceId: null,
+            kind: unknownDisplay.kind,
             label: copy.unknownLabel,
             fullLabel: copy.unknownLabel,
             count: unknownSourceApplications,
@@ -104,6 +118,8 @@ export default function SourcesChart({
               key={row.key}
               className="career-dashboard__source-row"
               data-source={row.sourceIndex ?? undefined}
+              data-source-id={row.sourceId ?? undefined}
+              data-source-kind={row.kind}
               role="button"
               tabIndex={0}
               aria-label={label}
@@ -118,7 +134,7 @@ export default function SourcesChart({
               }}
             >
               <span className="career-dashboard__source-name">{row.label}</span>
-              <span className="career-dashboard__source-track">
+              <span className="career-dashboard__source-track" aria-hidden="true">
                 <span className="career-dashboard__source-fill" style={widthStyle(row.share)} />
               </span>
               <span className="career-dashboard__source-val">{formatCount(row.count)}</span>

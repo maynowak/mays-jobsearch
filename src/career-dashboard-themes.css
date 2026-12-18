@@ -4076,3 +4076,362 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01K (WG-A) — CONTROL GROUPING & HEADER ACTIONS
+   Theme selector, timeframe and resolution are grouped in order; the theme
+   switcher is the independent right control on desktop and wraps cleanly.
+   ========================================================================== */
+
+.career-dashboard[data-career-theme] .career-dashboard__actions {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__control-heading {
+  color: var(--cd-muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__control-group .career-dashboard__filters {
+  max-width: 100%;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__switcher-slot {
+  margin-left: auto;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .career-dashboard[data-career-theme] .career-dashboard__actions {
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    width: 100%;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__switcher-slot {
+    margin-left: 0;
+    justify-content: flex-start;
+    min-height: 44px;
+  }
+}
+
+/* CompactCareerSummary: contextual MOCEF action next to Career Dashboard. */
+.career-dashboard.career-summary-card .career-summary-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.career-dashboard.career-summary-card .career-summary-card__open-mocef {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--cd-accent-text, #0062cc);
+  border-radius: 999px;
+  background: var(--cd-surface-solid, #ffffff);
+  /* Match the Career Dashboard CTA text token: guarantees >= 5.8:1 on the
+     solid chip surface across all four themes (incl. AUTO-dark 2.5D). */
+  color: var(--cd-accent-text, #0062cc);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--cd-panel-shadow, var(--cd-shadow, 0 8px 18px rgba(42, 67, 135, 0.14)));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.career-dashboard.career-summary-card .career-summary-card__open-mocef:hover,
+.career-dashboard.career-summary-card .career-summary-card__open-mocef:focus-visible {
+  /* --cd-accent yields >= 3.65:1 against every theme's solid surface; the
+     focus ring additionally uses --cd-focus (>= 3.65:1) via the shared
+     :focus-visible rule. */
+  border-color: var(--cd-accent, #0a84ff);
+  box-shadow: var(--cd-panel-shadow-hover, var(--cd-shadow-hover, 0 14px 28px rgba(28, 75, 190, 0.22)));
+}
+
+@media (max-width: 760px) {
+  .career-dashboard.career-summary-card .career-summary-card__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .career-dashboard.career-summary-card .career-summary-card__open-mocef {
+    min-height: 44px;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01K (WG-C Part 1) — VISUAL HIERARCHY,
+   DATA QUALITY GROUP, SOURCE PRESENTATION (K10/K11/K12/K14)
+   Every selector stays scoped to `.career-dashboard[data-career-theme]`
+   (or a descendant); no :root/html/body rules and no layout change by theme.
+   ========================================================================== */
+
+/* K10 — owner hierarchy: CareerDashboard h4 ~20-22px, chart/panel h5 ~16-18px. */
+.career-dashboard[data-career-theme] .career-dashboard__head h4,
+.career-dashboard[data-career-theme] .career-dashboard__head .career-dashboard__title {
+  font-size: clamp(20px, 2.2vw, 22px);
+  line-height: 1.08;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__panel-head h2,
+.career-dashboard[data-career-theme] .career-dashboard__panel-head h3,
+.career-dashboard[data-career-theme] .career-dashboard__panel-head h5 {
+  margin: 2px 0 0;
+  color: var(--cd-panel-text);
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* K11 — independent, full-width data quality group with real heading and
+   text + symbol/tone status marks (never color alone). */
+.career-dashboard[data-career-theme] .career-dashboard__data-quality {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 10px;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--cd-border);
+  border-radius: var(--cd-radius-sm);
+  background: var(--cd-surface);
+  color: var(--cd-text);
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-title {
+  margin: 0;
+  color: var(--cd-text);
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--cd-border);
+  border-radius: 12px;
+  background: var(--cd-surface-solid, var(--cd-surface));
+  color: var(--cd-text);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-glyph {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cd-status-withdrawn) 14%, transparent);
+  color: var(--cd-status-withdrawn-text);
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-pill[data-tone="check"] {
+  border-color: color-mix(in srgb, var(--cd-status-applied) 50%, transparent);
+}
+
+.career-dashboard[data-career-theme]
+  .career-dashboard__dq-pill[data-tone="check"]
+  .career-dashboard__dq-glyph {
+  background: color-mix(in srgb, var(--cd-status-applied) 14%, transparent);
+  color: var(--cd-status-applied-text);
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-pill[data-tone="notice"] {
+  border-color: color-mix(in srgb, var(--cd-status-waiting) 52%, transparent);
+}
+
+.career-dashboard[data-career-theme]
+  .career-dashboard__dq-pill[data-tone="notice"]
+  .career-dashboard__dq-glyph {
+  background: color-mix(in srgb, var(--cd-status-waiting) 16%, transparent);
+  color: var(--cd-status-waiting-text);
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-pill[data-tone="warn"] {
+  border-color: color-mix(in srgb, var(--cd-status-rejected) 52%, transparent);
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-pill[data-tone="warn"] > i {
+  background: var(--cd-status-rejected);
+}
+
+.career-dashboard[data-career-theme]
+  .career-dashboard__dq-pill[data-tone="warn"]
+  .career-dashboard__dq-glyph {
+  background: color-mix(in srgb, var(--cd-status-rejected) 16%, transparent);
+  color: var(--cd-status-rejected-text);
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-pill[data-tone="neutral"] {
+  border-color: color-mix(in srgb, var(--cd-status-withdrawn) 45%, transparent);
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-pill[data-tone="neutral"] > i {
+  background: var(--cd-status-withdrawn);
+}
+
+.career-dashboard[data-career-theme]
+  .career-dashboard__dq-pill[data-tone="neutral"]
+  .career-dashboard__dq-glyph {
+  color: var(--cd-status-withdrawn-text);
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__dq-note {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  color: var(--cd-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* K12 — localized source names, readable rows, manual/external/unknown kind
+   styling and no horizontal overflow of long provider labels. */
+.career-dashboard[data-career-theme] .career-dashboard__source-row {
+  grid-template-columns: minmax(96px, 160px) minmax(0, 1fr) minmax(36px, auto);
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__source-name {
+  color: var(--cd-panel-text);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.career-dashboard[data-career-theme]
+  .career-dashboard__source-row[data-source-kind="unknown"]
+  .career-dashboard__source-name {
+  color: var(--cd-panel-muted);
+}
+
+.career-dashboard[data-career-theme]
+  .career-dashboard__source-row[data-source-kind="unknown"]
+  .career-dashboard__source-track {
+  border-style: dashed;
+}
+
+.career-dashboard[data-career-theme]
+  .career-dashboard__source-row[data-source-kind="unknown"]
+  .career-dashboard__source-fill {
+  --cd-source-color: var(--cd-chart-cumulative);
+  background: var(--cd-chart-cumulative);
+  box-shadow: none;
+}
+
+.career-dashboard[data-career-theme] .career-dashboard__source-val {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .career-dashboard[data-career-theme] .career-dashboard__data-quality {
+    padding: 10px 11px;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__dq-pill {
+    width: 100%;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__source-row {
+    grid-template-columns: minmax(88px, 124px) minmax(0, 1fr) minmax(32px, auto);
+    gap: 6px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .career-dashboard[data-career-theme] .career-dashboard__head h4,
+  .career-dashboard[data-career-theme] .career-dashboard__head .career-dashboard__title {
+    font-size: 20px;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__panel-head h2,
+  .career-dashboard[data-career-theme] .career-dashboard__panel-head h3,
+  .career-dashboard[data-career-theme] .career-dashboard__panel-head h5,
+  .career-dashboard[data-career-theme] .career-dashboard__dq-title {
+    font-size: 16px;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__source-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name val"
+      "track track";
+    row-gap: 4px;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__source-name {
+    grid-area: name;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__source-track {
+    grid-area: track;
+  }
+
+  .career-dashboard[data-career-theme] .career-dashboard__source-val {
+    grid-area: val;
+  }
+}

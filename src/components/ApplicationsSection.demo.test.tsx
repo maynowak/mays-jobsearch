@@ -50,7 +50,7 @@ describe('JM-CAREER-DASHBOARD-ANALYTICS-01I demo ApplicationsSection', () => {
     const footer = container.querySelector<HTMLElement>('.career-dashboard__data-quality');
     expect(footer).not.toBeNull();
     const footerText = footer?.textContent ?? '';
-    expect(footerText).toContain('Bestätigt: 32');
+    expect(footerText).toContain('Bestätigte Bewerbungen: 32');
     expect(footerText).toContain('Unbestätigte Vorschläge: 2 · separat');
     expect(footerText).toContain('Synthetisch');
     expect(screen.getAllByText(/Synthetisch/).length).toBeGreaterThan(0);

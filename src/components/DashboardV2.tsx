@@ -207,8 +207,20 @@ const DashboardV2 = ({
     return () => window.clearTimeout(timeout);
   }, [activeId, pendingPrivacySection]);
 
-  // JM-MOCEF-COCKPIT-UX-01: dashboard navigation jumps to the existing MOCEF
-  // workspace entry inside Applications without removing its own button.
+  // JM-MOCEF-COCKPIT-UX-01 / JM-CAREER-DASHBOARD-ANALYTICS-01K: contextual
+  // summary action jumps to the existing MOCEF workspace entry inside
+  // Applications without removing its own area button.
+  const openMocefWorkspace = () => {
+    setWorkspaceExpanded(false);
+    setActiveId('applications');
+    setPendingMocefFocus(true);
+    writeProfileRouteState(
+      { tab: 'applications' },
+      'push',
+      { hash: '#mocef-workspace' }
+    );
+  };
+
   useEffect(() => {
     if (activeId !== 'applications' || !pendingMocefFocus) return;
     const timeout = window.setTimeout(() => {
@@ -353,7 +365,7 @@ const DashboardV2 = ({
       </header>
 
       {/* UX-19: auf Mobil liegt die Profilnavigation direkt unter dem
-          Profilbanner (vor MOCEF-Einstieg und Hilfe), damit der Bereichs-
+          Profilbanner (vor Hilfe und Arbeitsbereich), damit der Bereichs-
           wechsel sofort sichtbar ist. Auf Desktop bleibt der Block
           ausgeblendet und die Sidebar daneben bestehen. */}
       <div className="dashboard-v2__mobile-nav">
@@ -367,27 +379,6 @@ const DashboardV2 = ({
           onSelect={selectSection}
         />
       </div>
-
-      {applicationsSection ? (
-        <nav className="dashboard-v2__mocef-nav" aria-label={t('dashboard.mocefNavLabel')}>
-          <a
-            href="/profil?tab=applications#mocef-workspace"
-            className="dashboard-v2__mocef-link"
-            onClick={(event) => {
-              event.preventDefault();
-              setActiveId('applications');
-              setPendingMocefFocus(true);
-              writeProfileRouteState(
-                { tab: 'applications' },
-                'push',
-                { hash: '#mocef-workspace' }
-              );
-            }}
-          >
-            {t('dashboard.nav.mocef')}
-          </a>
-        </nav>
-      ) : null}
 
       <div className="may-help-control">
         <button
@@ -516,6 +507,7 @@ const DashboardV2 = ({
                 selectSection('applications');
                 onOpenApplicationsStatus?.(status);
               }}
+              onOpenMocef={applicationsSection ? openMocefWorkspace : undefined}
             />
           ) : null}
           <Card variant="primary" className="dashboard-v2__profile-card">

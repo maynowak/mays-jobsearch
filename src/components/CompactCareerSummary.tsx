@@ -20,6 +20,7 @@ export interface CompactCareerSummaryProps {
   refreshToken?: number;
   onOpenDashboard: () => void;
   onOpenStatus: (status: ApplicationStatus) => void;
+  onOpenMocef?: () => void;
   className?: string;
 }
 
@@ -32,6 +33,7 @@ interface Copy {
   readonly synthetic: string;
   readonly openDashboard: string;
   readonly openDashboardAria: string;
+  readonly openMocef: string;
   readonly loading: string;
   readonly error: string;
   readonly retry: string;
@@ -55,6 +57,7 @@ const COPY: Readonly<Record<Lang, Copy>> = {
     synthetic: 'Synthetisch',
     openDashboard: 'Career Dashboard',
     openDashboardAria: 'Career Dashboard öffnen',
+    openMocef: 'MOCEF-Austausch',
     loading: 'Bewerbungen werden geladen…',
     error: 'Bewerbungen konnten nicht geladen werden.',
     retry: 'Erneut laden',
@@ -76,6 +79,7 @@ const COPY: Readonly<Record<Lang, Copy>> = {
     synthetic: 'Synthetic',
     openDashboard: 'Career Dashboard',
     openDashboardAria: 'Open Career Dashboard',
+    openMocef: 'MOCEF exchange',
     loading: 'Loading applications…',
     error: 'Applications could not be loaded.',
     retry: 'Retry',
@@ -111,6 +115,7 @@ export default function CompactCareerSummary({
   refreshToken,
   onOpenDashboard,
   onOpenStatus,
+  onOpenMocef,
   className,
 }: CompactCareerSummaryProps): JSX.Element {
   const { lang } = useLang();
@@ -231,21 +236,35 @@ export default function CompactCareerSummary({
       <header className="career-summary-card__head">
         <div className="career-summary-card__heading">
           <span className="career-summary-card__eyebrow">{copy.eyebrow}</span>
-          <h3 id={titleId} className="career-summary-card__title">
+          <h2 id={titleId} className="career-summary-card__title">
             {copy.title}
-          </h3>
+          </h2>
           {synthetic ? (
             <span className="career-summary-card__synthetic">{copy.synthetic}</span>
           ) : null}
         </div>
-        <button
-          type="button"
-          className="career-summary-card__open-dashboard"
-          aria-label={copy.openDashboardAria}
-          onClick={onOpenDashboard}
-        >
-          {copy.openDashboard} <span aria-hidden="true">→</span>
-        </button>
+        <div className="career-summary-card__actions">
+          <button
+            type="button"
+            className="career-summary-card__open-dashboard"
+            aria-label={copy.openDashboardAria}
+            onClick={onOpenDashboard}
+          >
+            {copy.openDashboard} <span aria-hidden="true">→</span>
+          </button>
+          {onOpenMocef ? (
+            <a
+              href="/profil?tab=applications#mocef-workspace"
+              className="career-summary-card__open-mocef"
+              onClick={(event) => {
+                event.preventDefault();
+                onOpenMocef();
+              }}
+            >
+              {copy.openMocef} <span aria-hidden="true">→</span>
+            </a>
+          ) : null}
+        </div>
       </header>
 
       {dataState === 'loading' ? (

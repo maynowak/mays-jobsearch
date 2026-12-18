@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { LangProvider } from "../../i18n";
 import {
   CareerFloatingTooltip,
   useCareerChartInteractions,
@@ -23,6 +24,9 @@ const tooltipModel: CareerTooltipModel = {
 
 const originalInnerWidth = Object.getOwnPropertyDescriptor(window, "innerWidth");
 const originalInnerHeight = Object.getOwnPropertyDescriptor(window, "innerHeight");
+const originalVisualViewport = Object.getOwnPropertyDescriptor(window, "visualViewport");
+const originalResizeObserver = Object.getOwnPropertyDescriptor(globalThis, "ResizeObserver");
+const originalIntersectionObserver = Object.getOwnPropertyDescriptor(globalThis, "IntersectionObserver");
 
 interface Box {
   readonly left: number;
@@ -79,21 +83,26 @@ function TooltipHarness({ anchorClassName }: { anchorClassName?: string }) {
   const interactions = useCareerChartInteractions(tooltip);
   const anchorRef = useRef<HTMLButtonElement>(null);
   return (
-    <div>
-      <button
-        type="button"
-        ref={anchorRef}
-        className={anchorClassName}
-        onMouseEnter={(event) => interactions.enter(tooltipModel, event)}
-        onFocus={(event) => interactions.focus(tooltipModel, event)}
-        onClick={(event) => interactions.activate(tooltipModel, undefined, event)}
-      >
-        Anker
-      </button>
-      <div className="career-dashboard__timeline-foot">Zeitachse</div>
-      <div className="career-dashboard__data-quality">Datenqualität</div>
-      <CareerFloatingTooltip controller={tooltip} />
-    </div>
+    <LangProvider>
+      <div>
+        <button
+          type="button"
+          ref={anchorRef}
+          className={anchorClassName}
+          onMouseEnter={(event) => interactions.enter(tooltipModel, event)}
+          onMouseLeave={(event) => interactions.leave(event)}
+          onFocus={(event) => interactions.focus(tooltipModel, event)}
+          onBlur={(event) => interactions.blur(event)}
+          onClick={(event) => interactions.activate(tooltipModel, undefined, event)}
+          onKeyDown={(event) => interactions.keyActivate(tooltipModel, undefined, event)}
+        >
+          Anker
+        </button>
+        <div className="career-dashboard__timeline-foot">Zeitachse</div>
+        <div className="career-dashboard__data-quality">Datenqualität</div>
+        <CareerFloatingTooltip controller={tooltip} />
+      </div>
+    </LangProvider>
   );
 }
 
@@ -110,8 +119,17 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  localStorage.clear();
   if (originalInnerWidth) Object.defineProperty(window, "innerWidth", originalInnerWidth);
+  else Reflect.deleteProperty(window, "innerWidth");
   if (originalInnerHeight) Object.defineProperty(window, "innerHeight", originalInnerHeight);
+  else Reflect.deleteProperty(window, "innerHeight");
+  if (originalVisualViewport) Object.defineProperty(window, "visualViewport", originalVisualViewport);
+  else Reflect.deleteProperty(window, "visualViewport");
+  if (originalResizeObserver) Object.defineProperty(globalThis, "ResizeObserver", originalResizeObserver);
+  else Reflect.deleteProperty(globalThis, "ResizeObserver");
+  if (originalIntersectionObserver) Object.defineProperty(globalThis, "IntersectionObserver", originalIntersectionObserver);
+  else Reflect.deleteProperty(globalThis, "IntersectionObserver");
 });
 
 describe("CareerTooltip — floating placement", () => {
@@ -210,5 +228,414 @@ describe("CareerTooltip — floating placement", () => {
     expect(left + TOOLTIP_WIDTH).toBeLessThanOrEqual(1440 - 8);
     expect(top).toBeGreaterThanOrEqual(8);
     expect(top + TOOLTIP_HEIGHT).toBeLessThanOrEqual(900 - 8);
+  });
+});
+
+describe("CareerTooltip — K04 anchor binding on scroll, resize and viewport changes", () => {
+  function stubBelowViewport(container: HTMLElement): void {
+    mockRect(requireElement<HTMLElement>(container, ".career-dashboard__timeline-foot"), 0, 0, 1, 1);
+    mockRect(requireElement<HTMLElement>(container, ".career-dashboard__data-quality"), 0, 0, 1, 1);
+  }
+
+  it("repositions on window scroll and resize and clamps inside a resized viewport", () => {
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+    stubBelowViewport(container);
+
+    mockRect(anchor, 100, 100, 200, 44);
+    fireEvent.mouseEnter(anchor);
+    expect(tooltip.hidden).toBe(false);
+    expect(Number.parseFloat(tooltip.style.top)).toBe(152);
+
+    mockRect(anchor, 100, 260, 200, 44);
+    fireEvent.scroll(window);
+    expect(Number.parseFloat(tooltip.style.top)).toBe(312);
+
+    setViewport(800, 420);
+    mockRect(anchor, 700, 100, 80, 40);
+    fireEvent.resize(window);
+    const left = Number.parseFloat(tooltip.style.left);
+    const top = Number.parseFloat(tooltip.style.top);
+    expect(left).toBe(800 - TOOLTIP_WIDTH - 8);
+    expect(left + TOOLTIP_WIDTH).toBeLessThanOrEqual(800 - 8);
+    expect(top).toBeGreaterThanOrEqual(8);
+    expect(top + TOOLTIP_HEIGHT).toBeLessThanOrEqual(420 - 8);
+  });
+
+  it("reacts to visualViewport resize/scroll events and cleans up listeners", () => {
+    const listeners = new Map<string, Set<EventListener>>();
+    const visualViewport = {
+      addEventListener: vi.fn((type: string, listener: EventListener) => {
+        const set = listeners.get(type) ?? new Set<EventListener>();
+        set.add(listener);
+        listeners.set(type, set);
+      }),
+      removeEventListener: vi.fn((type: string, listener: EventListener) => {
+        listeners.get(type)?.delete(listener);
+      }),
+    };
+    const dispatch = (type: string): void => {
+      act(() => {
+        listeners.get(type)?.forEach((listener) => listener(new Event(type)));
+      });
+    };
+    Object.defineProperty(window, "visualViewport", {
+      configurable: true,
+      value: visualViewport,
+    });
+
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+    stubBelowViewport(container);
+
+    mockRect(anchor, 100, 100, 200, 44);
+    fireEvent.mouseEnter(anchor);
+    expect(Number.parseFloat(tooltip.style.top)).toBe(152);
+    expect(visualViewport.addEventListener).toHaveBeenCalledWith("resize", expect.any(Function));
+    expect(visualViewport.addEventListener).toHaveBeenCalledWith("scroll", expect.any(Function));
+
+    mockRect(anchor, 100, 240, 200, 44);
+    dispatch("resize");
+    expect(Number.parseFloat(tooltip.style.top)).toBe(292);
+
+    mockRect(anchor, 100, 900, 200, 44);
+    dispatch("scroll");
+    expect(tooltip.hidden).toBe(true);
+    expect(visualViewport.removeEventListener).toHaveBeenCalledWith("resize", expect.any(Function));
+    expect(visualViewport.removeEventListener).toHaveBeenCalledWith("scroll", expect.any(Function));
+  });
+
+  it("dismisses when the anchor leaves the usable viewport or is removed from the DOM", () => {
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+    stubBelowViewport(container);
+
+    mockRect(anchor, 100, 100, 200, 44);
+    fireEvent.mouseEnter(anchor);
+    expect(tooltip.hidden).toBe(false);
+
+    mockRect(anchor, 100, -300, 200, 44);
+    fireEvent.scroll(window);
+    expect(tooltip.hidden).toBe(true);
+
+    mockRect(anchor, 100, 100, 200, 44);
+    fireEvent.mouseEnter(anchor);
+    expect(tooltip.hidden).toBe(false);
+    anchor.remove();
+    fireEvent.resize(window);
+    expect(tooltip.hidden).toBe(true);
+  });
+
+  it("dismisses on anchor removal detected by MutationObserver and repositions on anchor resize", () => {
+    const resizeCallbacks: Array<() => void> = [];
+    const disconnect = vi.fn();
+    class FakeResizeObserver {
+      constructor(callback: ResizeObserverCallback) {
+        resizeCallbacks.push(() => callback([], this as unknown as ResizeObserver));
+      }
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = disconnect;
+    }
+    class FakeIntersectionObserver {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+      takeRecords = () => [];
+      root = null;
+      rootMargin = "";
+      thresholds = [];
+    }
+    Object.defineProperty(globalThis, "ResizeObserver", {
+      configurable: true,
+      value: FakeResizeObserver,
+    });
+    Object.defineProperty(globalThis, "IntersectionObserver", {
+      configurable: true,
+      value: FakeIntersectionObserver,
+    });
+
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+    stubBelowViewport(container);
+
+    mockRect(anchor, 100, 100, 200, 44);
+    fireEvent.mouseEnter(anchor);
+    expect(resizeCallbacks).toHaveLength(1);
+    expect(Number.parseFloat(tooltip.style.top)).toBe(152);
+
+    mockRect(anchor, 300, 200, 200, 44);
+    act(() => {
+      resizeCallbacks[0]?.();
+    });
+    expect(Number.parseFloat(tooltip.style.left)).toBe(300);
+    expect(Number.parseFloat(tooltip.style.top)).toBe(252);
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(tooltip.hidden).toBe(true);
+    expect(disconnect).toHaveBeenCalled();
+  });
+});
+
+describe("CareerTooltip — K05 pinned popup close semantics", () => {
+  it("shows a non-interactive tooltip on hover and a labeled dialog with close button when pinned", () => {
+    localStorage.setItem("mj-lang", "de");
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    fireEvent.mouseEnter(anchor);
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip).toHaveAttribute("role", "tooltip");
+    expect(tooltip).toHaveAttribute("aria-live", "polite");
+    expect(within(tooltip).queryByRole("button")).toBeNull();
+    fireEvent.mouseLeave(anchor);
+    expect(tooltip.hidden).toBe(true);
+
+    fireEvent.click(anchor);
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip).toHaveAttribute("role", "dialog");
+    expect(tooltip).not.toHaveAttribute("aria-live");
+    expect(tooltip).toHaveAttribute("aria-label", "Absagen");
+
+    const close = within(tooltip).getByRole("button", { name: "Popup schließen" });
+    expect(close.tagName).toBe("BUTTON");
+    expect(close).toHaveAttribute("type", "button");
+    fireEvent.mouseLeave(anchor);
+    expect(tooltip.hidden).toBe(false); // pinned popup survives leaving the anchor
+
+    fireEvent.click(close);
+    expect(tooltip.hidden).toBe(true);
+    expect(tooltip).toHaveAttribute("role", "tooltip");
+
+    // Escape closes a pinned popup as before.
+    fireEvent.click(anchor);
+    expect(tooltip.hidden).toBe(false);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(tooltip.hidden).toBe(true);
+  });
+
+  it("localizes the close button name in English", () => {
+    localStorage.setItem("mj-lang", "en");
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    fireEvent.click(anchor);
+    expect(within(tooltip).getByRole("button", { name: "Close popup" })).toBeInTheDocument();
+  });
+
+  it("closes on outside pointer/mouse down but ignores clicks inside the popup and on the anchor", () => {
+    localStorage.setItem("mj-lang", "de");
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    fireEvent.click(anchor);
+    expect(tooltip.hidden).toBe(false);
+    fireEvent.mouseDown(within(tooltip).getByText("Absagen"));
+    expect(tooltip.hidden).toBe(false);
+    fireEvent.mouseDown(anchor);
+    expect(tooltip.hidden).toBe(false);
+    fireEvent.mouseDown(document.body);
+    expect(tooltip.hidden).toBe(true);
+
+    fireEvent.click(anchor);
+    expect(tooltip.hidden).toBe(false);
+    fireEvent.pointerDown(document.body);
+    expect(tooltip.hidden).toBe(true);
+  });
+
+  it("keeps the popup closed after X dismiss despite an immediate synthetic mouseenter, then allows hover after the grace window", () => {
+    vi.useFakeTimers();
+    try {
+      localStorage.setItem("mj-lang", "de");
+      const { container } = render(<TooltipHarness />);
+      const anchor = requireElement<HTMLButtonElement>(container, "button");
+      const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+      fireEvent.click(anchor);
+      expect(tooltip.hidden).toBe(false);
+      expect(tooltip).toHaveAttribute("role", "dialog");
+
+      const close = within(tooltip).getByRole("button", { name: "Popup schließen" });
+      fireEvent.click(close);
+      expect(tooltip.hidden).toBe(true);
+      expect(tooltip).toHaveAttribute("role", "tooltip");
+
+      // The pointer still rests at the former popup position, now above a
+      // chart/source element: the browser fires mouseenter immediately. The
+      // tooltip must not reopen inside the post-dismiss grace window.
+      fireEvent.mouseEnter(anchor);
+      expect(tooltip.hidden).toBe(true);
+      fireEvent.focus(anchor);
+      expect(tooltip.hidden).toBe(true);
+
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+
+      fireEvent.mouseEnter(anchor);
+      expect(tooltip.hidden).toBe(false);
+      expect(tooltip).toHaveAttribute("role", "tooltip");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("toggles pinned state on repeated tap/click without leaving contradictory hover/focus state", () => {
+    localStorage.setItem("mj-lang", "de");
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    fireEvent.focus(anchor);
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip).toHaveAttribute("role", "tooltip");
+    fireEvent.blur(anchor);
+    expect(tooltip.hidden).toBe(true);
+
+    fireEvent.click(anchor);
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip).toHaveAttribute("role", "dialog");
+    fireEvent.click(anchor);
+    expect(tooltip.hidden).toBe(true);
+    expect(tooltip).toHaveAttribute("role", "tooltip");
+    fireEvent.mouseEnter(anchor);
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip).toHaveAttribute("role", "tooltip");
+  });
+
+  it("moves focus into the pinned dialog close button and restores the anchor on X, Escape and keyboard pin", () => {
+    localStorage.setItem("mj-lang", "de");
+    const { container } = render(<TooltipHarness />);
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    // Mouse/touch pin -> close button owns focus.
+    fireEvent.click(anchor);
+    expect(tooltip).toHaveAttribute("role", "dialog");
+    const close = within(tooltip).getByRole("button", { name: "Popup schließen" });
+    expect(close).toHaveFocus();
+
+    // Close button restores focus to the triggering anchor without reopening.
+    fireEvent.click(close);
+    expect(tooltip.hidden).toBe(true);
+    expect(anchor).toHaveFocus();
+
+    // Keyboard pin (Enter) moves focus to close; Escape restores the anchor.
+    fireEvent.keyDown(anchor, { key: "Enter" });
+    expect(tooltip).toHaveAttribute("role", "dialog");
+    expect(within(tooltip).getByRole("button", { name: "Popup schließen" })).toHaveFocus();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(tooltip.hidden).toBe(true);
+    expect(anchor).toHaveFocus();
+    expect(tooltip).toHaveAttribute("role", "tooltip");
+
+    // Space also pins via keyboard and X restores the anchor.
+    fireEvent.keyDown(anchor, { key: " " });
+    expect(tooltip).toHaveAttribute("role", "dialog");
+    const closeAgain = within(tooltip).getByRole("button", { name: "Popup schließen" });
+    expect(closeAgain).toHaveFocus();
+    fireEvent.click(closeAgain);
+    expect(tooltip.hidden).toBe(true);
+    expect(anchor).toHaveFocus();
+  });
+
+  it("restores focus to the anchor when focus was lost to body on Escape, but does not steal focus from an outside pointer target", () => {
+    localStorage.setItem("mj-lang", "de");
+    const { container } = render(
+      <>
+        <TooltipHarness />
+        <button type="button">Außen</button>
+      </>
+    );
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+    const outside = screen.getByRole("button", { name: "Außen" });
+
+    // Pinned dialog -> focus moved somewhere else outside (body) -> Escape restores anchor.
+    fireEvent.click(anchor);
+    expect(within(tooltip).getByRole("button", { name: "Popup schließen" })).toHaveFocus();
+    (document.activeElement as HTMLElement | null)?.blur();
+    expect(document.activeElement).toBe(document.body);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(tooltip.hidden).toBe(true);
+    expect(anchor).toHaveFocus();
+
+    // Outside pointer on a focusable target that now owns focus must keep it.
+    fireEvent.click(anchor);
+    expect(within(tooltip).getByRole("button", { name: "Popup schließen" })).toHaveFocus();
+    outside.focus();
+    expect(outside).toHaveFocus();
+    fireEvent.pointerDown(outside);
+    expect(tooltip.hidden).toBe(true);
+    expect(outside).toHaveFocus();
+    expect(anchor).not.toHaveFocus();
+
+    // Outside pointer on a focusable target without prior focus also does not steal it back to the anchor.
+    fireEvent.click(anchor);
+    expect(within(tooltip).getByRole("button", { name: "Popup schließen" })).toHaveFocus();
+    fireEvent.mouseDown(outside);
+    expect(tooltip.hidden).toBe(true);
+    expect(anchor).not.toHaveFocus();
+
+    // Outside pointer on a non-focusable background restores the anchor.
+    fireEvent.click(anchor);
+    expect(within(tooltip).getByRole("button", { name: "Popup schließen" })).toHaveFocus();
+    fireEvent.mouseDown(document.body);
+    expect(tooltip.hidden).toBe(true);
+    expect(anchor).toHaveFocus();
+  });
+
+  it("cleans up listeners and restores the surviving anchor when the floating tooltip unmounts", () => {
+    localStorage.setItem("mj-lang", "de");
+
+    function UnmountableHarness({ showTooltip }: { showTooltip: boolean }) {
+      const tooltip = useCareerTooltip();
+      const interactions = useCareerChartInteractions(tooltip);
+      return (
+        <LangProvider>
+          <button
+            type="button"
+            onFocus={(event) => interactions.focus(tooltipModel, event)}
+            onBlur={(event) => interactions.blur(event)}
+            onClick={(event) => interactions.activate(tooltipModel, undefined, event)}
+          >
+            Anker
+          </button>
+          <output data-testid="tooltip-state">
+            {tooltip.active ? (tooltip.active.pinned ? "pinned" : "open") : "closed"}
+          </output>
+          {showTooltip ? <CareerFloatingTooltip controller={tooltip} /> : null}
+        </LangProvider>
+      );
+    }
+
+    const { container, rerender, getByRole, getByTestId } = render(
+      <UnmountableHarness showTooltip />,
+    );
+    const anchor = getByRole("button", { name: "Anker" });
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    fireEvent.click(anchor);
+    expect(tooltip).toHaveAttribute("role", "dialog");
+    expect(within(tooltip).getByRole("button", { name: "Popup schließen" })).toHaveFocus();
+    expect(getByTestId("tooltip-state")).toHaveTextContent("pinned");
+
+    rerender(<UnmountableHarness showTooltip={false} />);
+    expect(container.querySelector(".career-dashboard__tooltip")).toBeNull();
+    expect(anchor).toHaveFocus();
+    expect(getByTestId("tooltip-state")).toHaveTextContent("pinned");
+
+    // Unmounted document listeners must no longer dismiss the hook state.
+    fireEvent.keyDown(document, { key: "Escape" });
+    fireEvent.pointerDown(document.body);
+    fireEvent.mouseDown(document.body);
+    expect(getByTestId("tooltip-state")).toHaveTextContent("pinned");
   });
 });

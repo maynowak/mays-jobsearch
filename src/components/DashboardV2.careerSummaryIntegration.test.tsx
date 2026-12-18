@@ -151,6 +151,57 @@ describe('JM-CAREER-DASHBOARD-ANALYTICS-01J: overview career summary integration
     ).toHaveAttribute('aria-current', 'page');
   });
 
+  it('opens the existing MOCEF workspace from the summary action', async () => {
+    window.history.replaceState({}, '', '/profil');
+    const scrollIntoView = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+
+    try {
+      render(
+        <LangProvider>
+          <DashboardV2
+            user={DEMO_USER}
+            isDemo
+            applicationsSection={
+              <section id="mocef-workspace" tabIndex={-1} aria-label="MOCEF-Arbeitsbereich">
+                MOCEF workspace content
+              </section>
+            }
+            careerSummaryRepository={mockRepository()}
+          />
+        </LangProvider>,
+      );
+
+      const summary = document.querySelector<HTMLElement>('.career-summary-card');
+      expect(summary).not.toBeNull();
+      await waitFor(() => expect(summary).toHaveAttribute('data-state', 'ready'));
+
+      const link = within(summary as HTMLElement).getByRole('link', {
+        name: 'MOCEF-Austausch',
+      });
+      expect(link).toHaveAttribute('href', '/profil?tab=applications#mocef-workspace');
+      fireEvent.click(link);
+
+      expect(screen.getByText('MOCEF workspace content')).toBeInTheDocument();
+      expect(window.location.search).toBe('?tab=applications');
+      expect(window.location.hash).toBe('#mocef-workspace');
+      await waitFor(() =>
+        expect(scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' })),
+      );
+      await waitFor(() =>
+        expect(document.getElementById('mocef-workspace')).toHaveFocus(),
+      );
+      const navigation = screen.getByRole('navigation', { name: 'Navigieren' });
+      expect(within(navigation).getByRole('button', { name: 'Bewerbungen' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
+  });
+
   it('renders no summary when no repository is supplied', () => {
     const { container } = render(
       <LangProvider>

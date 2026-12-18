@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2125,
-    "topLevelReports": 786,
+    "reportFilesTotal": 2126,
+    "topLevelReports": 787,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396963967
+    "bytes": 396991760
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 708,
+      "entries": 709,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
-      "reportRefs": 776,
+      "reportRefs": 777,
       "prs": [
         1,
         2,
@@ -133,10 +133,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 884,
+      "tokens": 885,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
-      "uuidFragments": 27,
+      "uuidFragments": 28,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -657,6 +657,7 @@
       "86b2878": "verified",
       "8722aed9": "uuidFragments",
       "87475e1": "verified",
+      "87ffd48f": "uuidFragments",
       "8892a26": "verified",
       "88afe0d": "verified",
       "88dceae": "verified",
@@ -1153,6 +1154,7 @@
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -1284,7 +1286,7 @@
     ]
   },
   "linkCheck": {
-    "files": 927,
+    "files": 928,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6265,6 +6267,28 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md",
+      "bytes": 27793,
+      "contentHash": "40473c181cb237ba",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01K — Premium Career Cockpit UX & Interaction Finetuning",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01K"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

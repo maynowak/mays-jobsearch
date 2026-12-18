@@ -1128,8 +1128,8 @@ body {
 }
 
 .applications-section__head h2,
-.applications-detail__head h3,
-.applications-block h4 {
+.applications-detail__head h5,
+.applications-block h5 {
   margin: 0;
 }
 
@@ -10412,7 +10412,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-.applications-detail__head h3 {
+.applications-detail__head h5 {
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -10422,7 +10422,7 @@ body {
   padding-top: 18px;
 }
 
-.applications-block h4 {
+.applications-block h5 {
   line-height: 1.3;
 }
 
@@ -10659,8 +10659,8 @@ body {
   gap: 14px;
 }
 
-.applications-metrics h3,
-.applications-action-needed h3 {
+.applications-metrics h4,
+.applications-action-needed h4 {
   margin: 0 0 8px;
   font-size: var(--text-lg);
 }
@@ -10707,7 +10707,7 @@ body {
   gap: 12px;
 }
 
-.applications-action-group h4 {
+.applications-action-group h5 {
   margin: 0 0 6px;
   font-size: var(--text-sm);
 }
@@ -11168,8 +11168,8 @@ body {
   min-height: 44px;
 }
 
-.applications-detail__head h3:focus-visible,
-.applications-detail__head h3:focus {
+.applications-detail__head h5:focus-visible,
+.applications-detail__head h5:focus {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
@@ -17078,7 +17078,7 @@ body.may-help-open .navbar-mini-menu {
   margin: 12px 0;
 }
 
-.applications-edit-navigation h4,
+.applications-edit-navigation h5,
 .applications-edit-navigation p {
   margin: 0;
 }
@@ -17661,17 +17661,23 @@ html:has(.demo-banner) {
    Navbar (z 40) daher darüber lag. Jetzt: im Fluss nach dem Header,
    sticky darunter gepinnt, Touch-Flächen ≥ 44px.
    ===================================================================== */
+/* JM-MOBILE-RESPONSIVE-01 / JM-30 + JM-CAREER-DASHBOARD-ANALYTICS-01K/K15:
+   Demo-Hinweis im normalen Fluss nach Header/Hero statt als fixiertes Overlay.
+   Er bleibt sichtbar, einklappbar und schließbar, verdeckt aber weder Header,
+   Navigation, zentrale Aktionen noch die Profilübersicht. */
 .demo-banner {
-  position: sticky;
-  top: calc(var(--navbar-height, 68px) + 8px);
-  /* über `.dashboard-v2` (z 2) im selben isolated main-Context */
+  position: relative;
   z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  width: min(34rem, 100%);
-  margin: 0.75rem 0 0;
+  width: min(
+    34rem,
+    calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))
+  );
+  max-width: 100%;
+  margin: 12px auto;
   padding: 0.5rem 0.75rem;
   background: rgba(0, 150, 200, 0.95);
   color: #ffffff;
@@ -18202,31 +18208,23 @@ body:has(.mobile-overlay) .back-to-top {
   }
 }
 
-/* JM-UX-21 — Demo layout isolation.
-   The profile main is a flex container; a flow-level demo banner was a flex
-   item and pushed the centered profile dashboard to the right. The banner is
-   now a fixed, compact floating control and cannot affect document layout. */
-.demo-banner {
-  position: fixed;
-  left: max(12px, env(safe-area-inset-left));
-  right: auto;
-  top: auto;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  width: fit-content;
-  max-width: min(34rem, calc(100vw - 24px));
-  margin: 0;
-  z-index: 25;
-}
-
+/* JM-UX-21 / WG-C K15: the banner stays in normal document flow (profile:
+   after header/particles before DashboardV2; search: after Hero) so it cannot
+   cover the title, CTA, navigation or summary. Text wraps on small screens and
+   the profile main stacks the banner above the dashboard while it is present. */
 .demo-banner__text {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 600px) {
-  .demo-banner {
-    width: calc(100vw - 24px);
-    max-width: 34rem;
-  }
+.container.layout-dashboard.layout-profile-command:has(> .demo-banner) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.layout-profile-command > .demo-banner {
+  align-self: center;
+  max-width: 100%;
 }
 
 /* JM-UX-21 / G03: settings cards use the full main column; the account layout
@@ -18276,11 +18274,11 @@ body:has(.mobile-overlay) .back-to-top {
   }
 }
 
-/* JM-UX-21: keep fixed demo controls clear of other mobile controls. */
-body:has(.demo-banner) .back-to-top { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px); }
+/* JM-UX-21: keep mobile overlay behavior; the in-flow banner no longer needs
+   a back-to-top offset or extra anchor offset. */
 body:has(.mobile-overlay) .demo-banner { display: none; }
 
-/* Fixed bottom banner does not consume top anchor space. */
+/* In-flow banner does not cover top anchor targets. */
 html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8px); }
 
 @media (min-width: 900px) and (max-height: 820px) {
@@ -19556,7 +19554,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   flex-wrap: wrap;
   justify-content: space-between;
 }
-.mocef-workspace__bar h3 { margin: 0 0 4px; }
+.mocef-workspace__bar h4 { margin: 0 0 4px; }
 .mocef-workspace__bar p { margin: 0; color: var(--muted); }
 .mocef-workspace__panel { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
 .mocef-tabs { justify-content: flex-start; border-bottom: 1px solid var(--border); }
@@ -19922,7 +19920,11 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .career-planning__counts { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .career-planning__list, .career-planning__warnings { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .career-planning__item { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
-.career-planning__item.is-high { border-color: var(--red); }
+.career-planning__item.is-high { border-color: var(--border); }
+/* N1: only overdue items get the red border; the visible "Überfällig"/"Overdue"
+   text remains the non-color cue. Upcoming high-priority items keep the neutral border. */
+.career-planning__item--overdue,
+.career-planning__item.is-high.career-planning__item--overdue { border-color: var(--red); }
 .career-planning__kind, .career-planning__overdue { color: var(--amber-strong); font-size: var(--text-xs); }
 .career-planning__warnings { color: var(--amber-strong); font-size: var(--text-xs); }
 @media (max-width: 640px) { .career-planning { padding: 12px; } }
@@ -21263,35 +21265,6 @@ button.application-status-badge:focus-visible,
   .mocef-help-dialog__stage img {
     transition: none;
   }
-}
-
-/* MOCEF entry link in the dashboard navigation (visible on desktop and mobile). */
-.dashboard-v2__mocef-nav {
-  margin: 0 0 var(--space-4);
-}
-
-.dashboard-v2__mocef-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: #ffffff;
-  color: #1b2333;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.dashboard-v2__mocef-link:hover,
-.dashboard-v2__mocef-link:focus-visible {
-  color: #0f766e;
-  border-color: #0f766e;
-}
-
-.dashboard-v2__mocef-link:focus-visible {
-  outline: 3px solid #0f766e;
-  outline-offset: 2px;
 }
 
 /* JM-MOCEF-COCKPIT-UX-01: heading style parity for regrouped cockpit panels. */
@@ -23073,4 +23046,431 @@ button.application-status-badge:focus-visible,
 .layout-profile-command .dashboard-v2__main > .career-summary-card {
   grid-column: 1 / -1;
   min-width: 0;
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01K — WG-B interaction & state coherence
+   Scoped additions only; existing base layout/touch-target contracts stay.
+   ========================================================================== */
+
+/* K05: hover/focus tooltips stay non-interactive; only the pinned popup
+   accepts pointer events so its explicit close button is clickable. */
+.career-dashboard .career-dashboard__tooltip--floating {
+  pointer-events: none;
+}
+
+.career-dashboard .career-dashboard__tooltip--floating.career-dashboard__tooltip--pinned {
+  pointer-events: auto;
+}
+
+.career-dashboard .career-dashboard__tooltip--pinned .career-dashboard__tip-head,
+.career-dashboard .career-dashboard__tooltip--pinned .career-dashboard__tip-main {
+  padding-right: 40px;
+}
+
+.career-dashboard .career-dashboard__tooltip-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.career-dashboard .career-dashboard__tooltip-close:hover {
+  border-color: currentColor;
+}
+
+.career-dashboard .career-dashboard__tooltip-close:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+/* K06: non-color selected marker for action-needed items (check + label). */
+.applications-action-item--selected {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.applications-action-item .applications-action-item__selected {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* K07: controlled detail reveal and short-lived target highlight. */
+.applications-detail {
+  scroll-margin-top: calc(var(--navbar-height, 74px) + 16px);
+}
+
+.applications-detail--target-highlight {
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  animation: applications-detail-target-highlight 1200ms ease-out;
+}
+
+@keyframes applications-detail-target-highlight {
+  0% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+}
+
+/* K08: area buttons are jump navigation with transient feedback, not tabs. */
+.applications-area-button--jump {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+  animation: applications-jump-button 1000ms ease-out;
+}
+
+.applications-jump-target {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+  animation: applications-jump-target 1000ms ease-out;
+}
+
+@keyframes applications-jump-button {
+  0% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+}
+
+@keyframes applications-jump-target {
+  0% {
+    outline-offset: 5px;
+  }
+  100% {
+    outline-offset: 3px;
+  }
+}
+
+/* K13 hook: planning items are clickable only when a callback is supplied. */
+.career-planning__item-open {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.career-planning__item-open:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .applications-detail--target-highlight,
+  .applications-area-button--jump,
+  .applications-jump-target {
+    animation: none;
+    transition: none;
+  }
+
+  .applications-detail--target-highlight {
+    border-color: var(--brand-dark);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+
+  .applications-area-button--jump {
+    border-color: var(--brand-dark);
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  }
+
+  .applications-jump-target {
+    outline: 3px solid var(--brand-dark);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01K — WG-C Part 2: K09/K10 section
+   hierarchy, K13 planning grouping and K15 DemoBanner flow isolation.
+   Scoped additions only; WG-B interaction/jump/selection rules stay intact.
+   ========================================================================== */
+
+/* K09/K10 — three visibly separated main sections with integrated positions. */
+.applications-career,
+.applications-management {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-career {
+  padding-bottom: 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 28%, var(--border));
+}
+
+.applications-management {
+  padding-top: 2px;
+}
+
+.applications-section .jm-cockpit-section-head,
+.mocef-workspace > .jm-cockpit-section-head {
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 24%, var(--border));
+}
+
+.applications-section .jm-cockpit-section-head h3,
+.mocef-workspace > .jm-cockpit-section-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.applications-section .jm-cockpit-section-position {
+  flex: 0 0 auto;
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.applications-section__head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.625rem, 2.8vw, 1.875rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+/* H4 functional groups inside the career and application-management sections. */
+.applications-management .jm-cockpit-section-head--sub {
+  padding-bottom: 6px;
+  border-bottom: 0;
+}
+
+.applications-management .jm-cockpit-section-head--sub h4,
+.applications-detail > .applications-detail__title,
+.applications-management .applications-empty h4,
+.applications-career .career-planning__head h4,
+.applications-career .career-context-exchange__title,
+.mocef-workspace__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.applications-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.applications-metrics > .jm-cockpit-section-head {
+  margin-bottom: 0;
+}
+
+.applications-action-needed,
+.applications-cockpit {
+  min-width: 0;
+}
+
+.applications-cockpit {
+  gap: 16px;
+}
+
+.applications-action-needed > .jm-cockpit-section-head {
+  margin-bottom: 10px;
+}
+
+.applications-section h5,
+.jm-cockpit-group-title {
+  color: var(--text);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.25;
+}
+
+.jm-cockpit-group-title {
+  margin: 0 0 8px;
+}
+
+.applications-action-group h5 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.25;
+}
+
+/* Detail area: visible H4 "Bewerbungsdetails"/"Application details",
+   H5 application job title and H5 detail blocks. */
+.applications-detail > .applications-detail__title {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.applications-detail__head h5 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.applications-block h5 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.applications-management .applications-quick-filters,
+.applications-management .applications-controls,
+.applications-management .applications-layout,
+.applications-management .applications-empty {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* MOCEF workspace remains the third contained main section. */
+.mocef-workspace {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 4px 0 8px;
+}
+
+.mocef-workspace > .jm-cockpit-section-head {
+  margin: 0;
+}
+
+.mocef-workspace__bar {
+  gap: 12px;
+}
+
+/* K13 — planning groups and readable item rows. */
+.career-planning__groups {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.career-planning__group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.career-planning__group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.career-planning__group-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.career-planning__item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.career-planning__item-title {
+  overflow-wrap: anywhere;
+}
+
+.career-planning__date {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.career-planning__item-open {
+  align-items: baseline;
+  gap: 6px 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.career-planning__item-open .career-planning__kind,
+.career-planning__item-open .career-planning__overdue {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+  .applications-career {
+    padding-bottom: 14px;
+  }
+
+  .applications-management {
+    gap: 14px;
+  }
+
+  .applications-section .jm-cockpit-section-head,
+  .mocef-workspace > .jm-cockpit-section-head {
+    padding-bottom: 8px;
+  }
+
+  .mocef-workspace {
+    margin: 0;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .career-planning__date {
+    white-space: normal;
+  }
 }

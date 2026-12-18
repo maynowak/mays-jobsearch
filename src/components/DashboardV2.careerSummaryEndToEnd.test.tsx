@@ -167,7 +167,9 @@ describe('JM-CAREER-DASHBOARD-ANALYTICS-01J: summary → applications end to end
         '.applications-area-button[data-area="career"]',
       );
       expect(careerArea).not.toBeNull();
-      expect(careerArea).toHaveAttribute('aria-current', 'page');
+      // K08: no persistent active tab state or aria-current on jump buttons.
+      expect(careerArea).not.toHaveAttribute('aria-current');
+      expect(careerArea).not.toHaveClass('applications-area-button--active');
     });
     await waitFor(() =>
       expect(document.getElementById('applications-career-title')).toHaveFocus(),

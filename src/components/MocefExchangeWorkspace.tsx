@@ -36,6 +36,10 @@ interface Props {
   onChanged?: () => void;
   /** Optional: lets the surrounding area follow the workspace open/closed state. */
   onOpenChange?: (open: boolean) => void;
+  /** Optional: propagates unsaved workflow-form input to the surrounding area. */
+  onDirtyChange?: (dirty: boolean) => void;
+  /** Optional: transient jump-navigation highlight on the workspace section. */
+  jumpHighlighted?: boolean;
   /** Optional: incrementing value requests opening the workspace (area navigation). */
   openRequest?: number;
   /** Optional: incrementing value requests closing the workspace (area navigation). */
@@ -199,6 +203,8 @@ export default function MocefExchangeWorkspace({
   storageMode,
   onChanged,
   onOpenChange,
+  onDirtyChange,
+  jumpHighlighted = false,
   openRequest,
   closeRequest,
   onCloseResult,
@@ -234,6 +240,7 @@ export default function MocefExchangeWorkspace({
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const focusOpenOnCloseRef = useRef(false);
   const onOpenChangeRef = useRef(onOpenChange);
+  const onDirtyChangeRef = useRef(onDirtyChange);
   const onCloseResultRef = useRef(onCloseResult);
   const previousOpenRequestRef = useRef(openRequest);
   const previousCloseRequestRef = useRef(closeRequest);
@@ -269,17 +276,27 @@ export default function MocefExchangeWorkspace({
   const closeWorkspace = () => {
     if (!confirmDiscardWorkflow()) return false;
     focusOpenOnCloseRef.current = true;
+    setWorkflowDirty(false);
     setOpen(false);
     return true;
   };
 
   useEffect(() => {
     onOpenChangeRef.current = onOpenChange;
+    onDirtyChangeRef.current = onDirtyChange;
     onCloseResultRef.current = onCloseResult;
   });
   useEffect(() => {
     onOpenChangeRef.current?.(open);
   }, [open]);
+  useEffect(() => {
+    onDirtyChangeRef.current?.(workflowDirty);
+  }, [workflowDirty]);
+  useEffect(() => {
+    // A closed workspace or an unmounted workflow panel cannot keep unsaved
+    // form input dirty; reset the propagated flag in those states.
+    if (!open || !workflowOpen || !preview) setWorkflowDirty(false);
+  }, [open, workflowOpen, preview]);
   useEffect(() => {
     // The open button only exists while closed, so move focus after the
     // workspace area re-renders with the single unified return control gone.
@@ -525,14 +542,21 @@ export default function MocefExchangeWorkspace({
   return (
     <section
       id="mocef-workspace"
-      className={`mocef-workspace${open ? " mocef-workspace--open" : ""}`}
-      aria-labelledby="mocef-workspace-title"
+      className={`mocef-workspace${open ? " mocef-workspace--open" : ""}${
+        jumpHighlighted ? " applications-jump-target" : ""
+      }`}
+      aria-labelledby="mocef-workspace-section-title"
       tabIndex={-1}
     >
+      <div className="jm-cockpit-section-head mocef-workspace__section-head">
+        <span className="jm-cockpit-section-position">
+          {t("applications.cockpit.position", { index: 3, total: 3 })}
+        </span>
+        <h3 id="mocef-workspace-section-title">{t("applications.areas.mocef")}</h3>
+      </div>
       <div className="mocef-workspace__bar">
         <div className="mocef-workspace__heading">
-          <p className="mocef-workspace__eyebrow">{t("applications.areas.mocef")}</p>
-          <h3 id="mocef-workspace-title" className="mocef-workspace__title">{t("mocef.title")}</h3>
+          <h4 id="mocef-workspace-title" className="mocef-workspace__title">{t("mocef.title")}</h4>
           <p>{t("mocef.subtitle")}</p>
         </div>
         <div className="mocef-workspace__bar-actions">

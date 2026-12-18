@@ -84,12 +84,44 @@ interface Props {
 
 type ApplicationTab = "overview" | "communication" | "documents" | "history";
 type PendingNavigation = {
-  target: { kind: "tab"; tab: ApplicationTab } | { kind: "application"; localId: string };
+  target:
+    | { kind: "tab"; tab: ApplicationTab }
+    | { kind: "application"; localId: string; tab?: ApplicationTab };
   source: "edit" | "ownLetter";
 };
+type PendingMocefAction =
+  | { kind: "select"; localId: string; tab?: ApplicationTab }
+  | { kind: "area"; area: Exclude<WorkspaceArea, "mocef"> };
 type ApplicationFilter = "all" | ApplicationStatus | "followUpOpen" | "followUpOverdue";
 type ApplicationSort = "newest" | "oldest" | "followUp";
 type WorkspaceArea = "applications" | "career" | "mocef";
+
+const TARGET_HIGHLIGHT_MS = 1200;
+const JUMP_HIGHLIGHT_MS = 1000;
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function isTargetVisibleInViewport(element: HTMLElement): boolean {
+  if (typeof window === "undefined") return false;
+  const rect = element.getBoundingClientRect();
+  if (rect.width <= 0 && rect.height <= 0) return false;
+  const rootStyle =
+    typeof window.getComputedStyle === "function"
+      ? window.getComputedStyle(document.documentElement)
+      : null;
+  const parsedNavbar = Number.parseFloat(rootStyle?.getPropertyValue("--navbar-height") ?? "");
+  const navbar = Number.isFinite(parsedNavbar) && parsedNavbar > 0 ? parsedNavbar : 74;
+  const usableTop = navbar + 12;
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+  if (viewportHeight <= 0) return false;
+  return rect.top >= usableTop && rect.top < viewportHeight - 24;
+}
 
 const QUICK_FILTERS: readonly { id: ApplicationFilter; labelKey: string }[] = [
   { id: "all", labelKey: "applications.cockpit.all" },
@@ -199,10 +231,14 @@ export default function ApplicationsSection({
   // longer sits above the cockpit/list, so opening it cannot push application
   // management or the career dashboard down. No routing change is introduced.
   const initialMocefOpen = Boolean(routeEnabled && initialRouteRef.current?.mocefTab);
-  const [activeArea, setActiveArea] = useState<WorkspaceArea>(initialMocefOpen ? "mocef" : "applications");
+  const [, setActiveArea] = useState<WorkspaceArea>(initialMocefOpen ? "mocef" : "applications");
   const [workspaceOpen, setWorkspaceOpen] = useState(initialMocefOpen);
+  const [mocefDirty, setMocefDirty] = useState(false);
   const [mocefOpenRequest, setMocefOpenRequest] = useState(0);
   const [mocefCloseRequest, setMocefCloseRequest] = useState(0);
+  const [detailHighlightId, setDetailHighlightId] = useState<string | null>(null);
+  const [jumpHighlightArea, setJumpHighlightArea] = useState<WorkspaceArea | null>(null);
+  const [jumpHighlightTarget, setJumpHighlightTarget] = useState<string | null>(null);
   // FA03: the Career Intelligence dashboard is a pure function of the loaded
   // applications. The timestamp is fixed per mount so the view is stable.
   const [careerAsOf] = useState(() => new Date().toISOString());
@@ -324,7 +360,12 @@ export default function ApplicationsSection({
     history: null,
   });
   const overviewHeadingRef = useRef<HTMLHeadingElement>(null);
+  const detailRef = useRef<HTMLElement>(null);
   const applicationsListRef = useRef<HTMLUListElement>(null);
+  const detailHighlightTimerRef = useRef<number | null>(null);
+  const jumpHighlightTimerRef = useRef<number | null>(null);
+  const revealFrameRef = useRef<number | null>(null);
+  const pendingMocefActionRef = useRef<PendingMocefAction | null>(null);
   const mountedRef = useRef(true);
   const applicationsRef = useRef<SessionApplicationV1[]>([]);
   const repositoryRef = useRef(repository);
@@ -353,6 +394,19 @@ export default function ApplicationsSection({
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      if (detailHighlightTimerRef.current !== null) {
+        window.clearTimeout(detailHighlightTimerRef.current);
+        detailHighlightTimerRef.current = null;
+      }
+      if (jumpHighlightTimerRef.current !== null) {
+        window.clearTimeout(jumpHighlightTimerRef.current);
+        jumpHighlightTimerRef.current = null;
+      }
+      if (revealFrameRef.current !== null) {
+        window.cancelAnimationFrame(revealFrameRef.current);
+        revealFrameRef.current = null;
+      }
+      pendingMocefActionRef.current = null;
       operationsRef.current.forEach((controller) => controller.abort());
     };
   }, []);
@@ -442,6 +496,17 @@ export default function ApplicationsSection({
     setNewApplicationError("");
     setNewApplicationNotice("");
     setManualDescriptionTarget(null);
+    pendingMocefActionRef.current = null;
+    setMocefDirty(false);
+    setDetailHighlightId(null);
+    if (detailHighlightTimerRef.current !== null) {
+      window.clearTimeout(detailHighlightTimerRef.current);
+      detailHighlightTimerRef.current = null;
+    }
+    if (revealFrameRef.current !== null) {
+      window.cancelAnimationFrame(revealFrameRef.current);
+      revealFrameRef.current = null;
+    }
   }, [repository]);
 
   useEffect(() => {
@@ -664,6 +729,67 @@ export default function ApplicationsSection({
   const tabId = (tab: ApplicationTab) => `${tabBaseId}-tab-${tab}`;
   const panelId = (tab: ApplicationTab) => `${tabBaseId}-panel-${tab}`;
 
+  const clearDetailHighlight = () => {
+    if (detailHighlightTimerRef.current !== null) {
+      window.clearTimeout(detailHighlightTimerRef.current);
+      detailHighlightTimerRef.current = null;
+    }
+    if (revealFrameRef.current !== null) {
+      window.cancelAnimationFrame(revealFrameRef.current);
+      revealFrameRef.current = null;
+    }
+    setDetailHighlightId(null);
+  };
+
+  // K07: controlled reveal for explicit selections only. Scrolls only when the
+  // detail is outside the usable viewport, focuses the detail heading without
+  // scrolling and applies a short, cleaned-up target highlight.
+  const revealApplicationDetail = (applicationId: string) => {
+    if (typeof window === "undefined") return;
+    if (revealFrameRef.current !== null) window.cancelAnimationFrame(revealFrameRef.current);
+    revealFrameRef.current = window.requestAnimationFrame(() => {
+      revealFrameRef.current = null;
+      if (!mountedRef.current) return;
+      const detail = detailRef.current;
+      if (!detail || detail.dataset.applicationId !== applicationId) return;
+      const reducedMotion = prefersReducedMotion();
+      if (!isTargetVisibleInViewport(detail)) {
+        detail.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+      }
+      overviewHeadingRef.current?.focus?.({ preventScroll: true });
+      if (detailHighlightTimerRef.current !== null) {
+        window.clearTimeout(detailHighlightTimerRef.current);
+      }
+      setDetailHighlightId(applicationId);
+      detailHighlightTimerRef.current = window.setTimeout(() => {
+        detailHighlightTimerRef.current = null;
+        if (mountedRef.current) setDetailHighlightId(null);
+      }, TARGET_HIGHLIGHT_MS);
+    });
+  };
+
+  const applySelection = (id: string, tab?: ApplicationTab) => {
+    const nextTab = tab ?? "overview";
+    setSelectedId(id);
+    setActiveTab(nextTab);
+    setEditing(false);
+    setEditDirty(false);
+    setOwnLetterDirty(false);
+    setEditError("");
+    setError("");
+    setPendingSubmit(false);
+    setDeleteConfirmId(null);
+    setOperationNotice("");
+    if (routeEnabled) {
+      writeProfileRouteState(
+        { tab: "applications", applicationId: id, applicationView: nextTab },
+        "push",
+        { preserveHash: true }
+      );
+    }
+    revealApplicationDetail(id);
+  };
+
   const applyPendingNavigation = (target: PendingNavigation["target"]) => {
     if (target.kind === "tab") {
       setActiveTab(target.tab);
@@ -678,8 +804,9 @@ export default function ApplicationsSection({
       requestAnimationFrame(() => tabRefs.current[target.tab]?.focus());
       return;
     }
+    const nextTab = target.tab ?? "overview";
     setSelectedId(target.localId);
-    setActiveTab("overview");
+    setActiveTab(nextTab);
     setEditing(false);
     setEditDirty(false);
     setOwnLetterDirty(false);
@@ -692,12 +819,13 @@ export default function ApplicationsSection({
         {
           tab: "applications",
           applicationId: target.localId,
-          applicationView: "overview",
+          applicationView: nextTab,
         },
         "push",
         { preserveHash: true }
       );
     }
+    revealApplicationDetail(target.localId);
     requestAnimationFrame(() => overviewHeadingRef.current?.focus({ preventScroll: true }));
   };
 
@@ -778,25 +906,45 @@ export default function ApplicationsSection({
     };
   }, [pendingNavigation]);
 
-  const selectApplication = (id: string): boolean => {
-    if (id === selectedId) return true;
-    if (!guardNavigation({ kind: "application", localId: id })) return false;
-    setSelectedId(id);
-    setActiveTab("overview");
-    setEditing(false);
-    setEditDirty(false);
-    setEditError("");
-    setPendingSubmit(false);
-    setDeleteConfirmId(null);
-    setError("");
-    setOperationNotice("");
-    if (routeEnabled) {
-      writeProfileRouteState(
-        { tab: "applications", applicationId: id, applicationView: "overview" },
-        "push",
-        { preserveHash: true }
-      );
+  // K06: `selectedId` is the single source of truth. Action-needed items,
+  // list cards, planning items, openRequest/navigationTarget/popstate and the
+  // detail all resolve through this selection path.
+  const selectApplication = (id: string, options?: { tab?: ApplicationTab }): boolean => {
+    const nextTab = options?.tab;
+    const pendingTarget: PendingNavigation["target"] = {
+      kind: "application",
+      localId: id,
+      ...(nextTab ? { tab: nextTab } : {}),
+    };
+    if (!guardNavigation(pendingTarget)) return false;
+    if (id === selectedId) {
+      if (nextTab) {
+        setActiveTab(nextTab);
+        if (routeEnabled) {
+          writeProfileRouteState(
+            { tab: "applications", applicationId: id, applicationView: nextTab },
+            "replace",
+            { preserveHash: true }
+          );
+        }
+      }
+      revealApplicationDetail(id);
+      return true;
     }
+    if (workspaceOpen && mocefDirty) {
+      // K16: unsaved MOCEF workflow input has priority. Ask the workspace to
+      // close (its dirty confirm prompt decides) and only select/reveal after
+      // a confirmed close; cancel keeps selection, filter and input untouched.
+      pendingMocefActionRef.current = {
+        kind: "select",
+        localId: id,
+        ...(nextTab ? { tab: nextTab } : {}),
+      };
+      clearDetailHighlight();
+      setMocefCloseRequest((value) => value + 1);
+      return false;
+    }
+    applySelection(id, nextTab);
     return true;
   };
 
@@ -1310,12 +1458,37 @@ export default function ApplicationsSection({
     window.setTimeout(() => {
       const element = document.getElementById(targetId);
       if (!element) return;
-      const reducedMotion =
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reducedMotion = prefersReducedMotion();
       element.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
       element.focus?.({ preventScroll: true });
     }, 0);
+  };
+
+  // K08: the area buttons are jump navigation, not content tabs. Each jump
+  // briefly highlights the clicked button and the target section/heading and
+  // then returns to the normal style; no persistent active state is stored.
+  const performAreaJump = (area: WorkspaceArea) => {
+    if (typeof window === "undefined") return;
+    const targetId: "applications-title" | "applications-career-title" | "mocef-workspace" =
+      area === "applications"
+        ? "applications-title"
+        : area === "career"
+          ? "applications-career-title"
+          : "mocef-workspace";
+    setActiveArea(area);
+    if (jumpHighlightTimerRef.current !== null) {
+      window.clearTimeout(jumpHighlightTimerRef.current);
+    }
+    setJumpHighlightArea(area);
+    setJumpHighlightTarget(targetId);
+    jumpHighlightTimerRef.current = window.setTimeout(() => {
+      jumpHighlightTimerRef.current = null;
+      if (mountedRef.current) {
+        setJumpHighlightArea(null);
+        setJumpHighlightTarget(null);
+      }
+    }, JUMP_HIGHLIGHT_MS);
+    focusAreaTarget(targetId);
   };
 
   useEffect(() => {
@@ -1362,22 +1535,26 @@ export default function ApplicationsSection({
   }, [openRequest, hasLoaded, loadError, applications.length, workspaceOpen]);
 
   const selectWorkspaceArea = (next: WorkspaceArea) => {
-    if (next === activeArea && (next !== "mocef" || workspaceOpen)) {
-      focusAreaTarget(next === "applications" ? "applications-title" : next === "career" ? "applications-career-title" : "mocef-workspace");
-      return;
-    }
-    setActiveArea(next);
     if (next === "mocef") {
+      setActiveArea("mocef");
       if (!workspaceOpen) setMocefOpenRequest((value) => value + 1);
-      focusAreaTarget("mocef-workspace");
+      performAreaJump("mocef");
       return;
     }
-    if (workspaceOpen) setMocefCloseRequest((value) => value + 1);
-    focusAreaTarget(next === "applications" ? "applications-title" : "applications-career-title");
+    if (workspaceOpen) {
+      // Switching to another area asks the workspace to close first. If the
+      // discard prompt is cancelled, the pending jump is dropped (no focus,
+      // scroll or highlight success).
+      pendingMocefActionRef.current = { kind: "area", area: next };
+      setMocefCloseRequest((value) => value + 1);
+      return;
+    }
+    performAreaJump(next);
   };
 
   const handleMocefOpenChange = (nextOpen: boolean) => {
     setWorkspaceOpen(nextOpen);
+    if (!nextOpen) setMocefDirty(false);
     setActiveArea((current) => {
       if (nextOpen) return "mocef";
       return current === "mocef" ? "applications" : current;
@@ -1385,10 +1562,13 @@ export default function ApplicationsSection({
   };
 
   const handleMocefCloseResult = (closed: boolean) => {
-    // Switching to another area while the workspace has unsaved workflow input
-    // can be cancelled by the discard prompt; keep the MOCEF area selected then.
+    // Switching to another area or application while the workspace has
+    // unsaved workflow input can be cancelled by the discard prompt; keep the
+    // MOCEF area/selection/filter untouched then.
     if (!closed) {
       setActiveArea("mocef");
+      pendingMocefActionRef.current = null;
+      clearDetailHighlight();
       // The user cancelled the discard prompt: consume a pending open request
       // instead of applying it later, and leave the status filter unchanged.
       if (openRequest && appliedOpenRequestRef.current !== openRequest) {
@@ -1396,7 +1576,18 @@ export default function ApplicationsSection({
         onOpenRequestHandledRef.current?.();
       }
       closeRequestedForRequestRef.current = null;
+      return;
     }
+    setWorkspaceOpen(false);
+    setMocefDirty(false);
+    const pending = pendingMocefActionRef.current;
+    pendingMocefActionRef.current = null;
+    if (!pending) return;
+    if (pending.kind === "select") {
+      applySelection(pending.localId, pending.tab);
+      return;
+    }
+    performAreaJump(pending.area);
   };
 
   const selectedCvReference = selected?.documents.cvReference ?? null;
@@ -1430,7 +1621,13 @@ export default function ApplicationsSection({
     <section className="applications-section" aria-labelledby="applications-title">
       <div className="applications-section__head">
         <div>
-          <h2 id="applications-title" tabIndex={-1}>{t("dashboard.nav.applications")}</h2>
+          <h2
+            id="applications-title"
+            tabIndex={-1}
+            className={jumpHighlightTarget === "applications-title" ? "applications-jump-target" : undefined}
+          >
+            {t("dashboard.nav.applications")}
+          </h2>
           <p className="applications-session-note" role="note">
             {storageMode === "remote" ? t("applications.remoteNotice") : t("applications.sessionOnly")}
             {migration && storageMode !== "remote" && applications.length ? (
@@ -1470,8 +1667,7 @@ export default function ApplicationsSection({
               key={id}
               type="button"
               data-area={id}
-              className={`applications-area-button${activeArea === id ? " applications-area-button--active" : ""}`}
-              aria-current={activeArea === id ? "page" : undefined}
+              className={`applications-area-button${jumpHighlightArea === id ? " applications-area-button--jump" : ""}`}
               onClick={() => selectWorkspaceArea(id)}
             >
               {t(labelKey)}
@@ -1552,14 +1748,19 @@ export default function ApplicationsSection({
       )}
 
       {showData && (
-        <div className="applications-cockpit">
-          <section className="applications-career" aria-labelledby="applications-career-title">
-            <div className="jm-cockpit-section-head">
-              <span className="jm-cockpit-section-position">
-                {t("applications.cockpit.position", { index: 1, total: 3 })}
-              </span>
-              <h3 id="applications-career-title" tabIndex={-1}>{t("applications.cockpit.careerTitle")}</h3>
-            </div>
+        <section className="applications-career" aria-labelledby="applications-career-title">
+          <div className="jm-cockpit-section-head">
+            <span className="jm-cockpit-section-position">
+              {t("applications.cockpit.position", { index: 1, total: 3 })}
+            </span>
+            <h3
+              id="applications-career-title"
+              tabIndex={-1}
+              className={jumpHighlightTarget === "applications-career-title" ? "applications-jump-target" : undefined}
+            >
+              {t("applications.cockpit.careerTitle")}
+            </h3>
+          </div>
             <CareerDashboard
               dashboard={careerDashboard}
               hiddenMetrics={["totalApplications", "drafts"]}
@@ -1567,18 +1768,32 @@ export default function ApplicationsSection({
               careerContext={careerContext}
               onDrillDown={handleCareerDrillDown}
             />
-            <CareerPlanningPanel planning={careerPlanning} />
+            <CareerPlanningPanel
+              planning={careerPlanning}
+              onOpenApplication={(applicationId) => {
+                selectApplication(applicationId);
+              }}
+            />
             <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} onReset={resetCareerContext} />
           </section>
+      )}
+
+      {(showData || showEmpty) && (
+        <section className="applications-management" aria-labelledby="applications-management-title">
+          <div className="jm-cockpit-section-head">
+            <span className="jm-cockpit-section-position">
+              {t("applications.cockpit.position", { index: 2, total: 3 })}
+            </span>
+            <h3 id="applications-management-title">{t("dashboard.featureApplications")}</h3>
+          </div>
+          {showData && (
+        <div className="applications-cockpit">
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
-            <div className="jm-cockpit-section-head">
-              <span className="jm-cockpit-section-position">
-                {t("applications.cockpit.position", { index: 2, total: 3 })}
-              </span>
-              <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
+            <div className="jm-cockpit-section-head jm-cockpit-section-head--sub">
+              <h4 id="applications-metrics-title">{t("applications.cockpit.title")}</h4>
             </div>
             <div className="jm-cockpit-kpi-group" data-kpi-group="status">
-              <h4 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupStatus")}</h4>
+              <h5 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupStatus")}</h5>
               <div className="applications-metrics__grid">
                 {[
                   ["total", metrics.total, "applications.cockpit.total"],
@@ -1594,7 +1809,7 @@ export default function ApplicationsSection({
               </div>
             </div>
             <div className="jm-cockpit-kpi-group" data-kpi-group="follow-ups">
-              <h4 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupFollowUps")}</h4>
+              <h5 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupFollowUps")}</h5>
               <div className="applications-metrics__grid">
                 {[
                   ["followUpOpen", metrics.openFollowUps, "applications.cockpit.openFollowUps"],
@@ -1609,11 +1824,8 @@ export default function ApplicationsSection({
           </section>
 
           <section className="applications-action-needed" aria-labelledby="applications-action-title">
-            <div className="jm-cockpit-section-head">
-              <span className="jm-cockpit-section-position">
-                {t("applications.cockpit.position", { index: 3, total: 3 })}
-              </span>
-              <h3 id="applications-action-title">{t("applications.cockpit.actionNeeded")}</h3>
+            <div className="jm-cockpit-section-head jm-cockpit-section-head--sub">
+              <h4 id="applications-action-title">{t("applications.cockpit.actionNeeded")}</h4>
             </div>
             {actionItems.overdue.length + actionItems.today.length + actionItems.soon.length === 0 ? (
               <p className="applications-cockpit__empty">{t("applications.cockpit.noActions")}</p>
@@ -1626,31 +1838,33 @@ export default function ApplicationsSection({
                 ].map(([kind, items, labelKey]) =>
                   (items as SessionApplicationV1[]).length === 0 ? null : (
                     <div className="applications-action-group" key={String(kind)}>
-                      <h4>{t(String(labelKey))} ({ (items as SessionApplicationV1[]).length })</h4>
+                      <h5>{t(String(labelKey))} ({ (items as SessionApplicationV1[]).length })</h5>
                       <ul>
-                        {(items as SessionApplicationV1[]).map((application) => (
-                          <li key={application.localId}>
-                            <button
-                              type="button"
-                              className="applications-action-item"
-                              onClick={() => {
-                                if (!selectApplication(application.localId)) return;
-                                setActiveTab("communication");
-                                if (routeEnabled) {
-                                  writeProfileRouteState(
-                                    { tab: "applications", applicationView: "communication" },
-                                    "replace",
-                                    { preserveHash: true }
-                                  );
-                                }
-                              }}
-                            >
-                              <strong>{application.job.title}</strong>
-                              <span>{application.job.companyName}</span>
-                              <span>{application.followUp ? followUpShortLabel(application.followUp, locale, t) : ""}</span>
-                            </button>
-                          </li>
-                        ))}
+                        {(items as SessionApplicationV1[]).map((application) => {
+                          const isSelected = selected?.localId === application.localId;
+                          return (
+                            <li key={application.localId}>
+                              <button
+                                type="button"
+                                className={`applications-action-item${isSelected ? " applications-action-item--selected" : ""}`}
+                                data-selected={isSelected ? "true" : "false"}
+                                aria-current={isSelected ? "true" : undefined}
+                                onClick={() => {
+                                  selectApplication(application.localId, { tab: "communication" });
+                                }}
+                              >
+                                <strong>{application.job.title}</strong>
+                                <span>{application.job.companyName}</span>
+                                <span>{application.followUp ? followUpShortLabel(application.followUp, locale, t) : ""}</span>
+                                {isSelected ? (
+                                  <span className="applications-action-item__selected">
+                                    <span aria-hidden="true">✓</span> {lang === "de" ? "Ausgewählt" : "Selected"}
+                                  </span>
+                                ) : null}
+                              </button>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )
@@ -1703,7 +1917,7 @@ export default function ApplicationsSection({
 
       {showEmpty && (
         <div className="applications-empty">
-          <h3>{t("applications.emptyTitle")}</h3>
+          <h4>{t("applications.emptyTitle")}</h4>
           <p>{t("applications.emptyText")}</p>
         </div>
       )}
@@ -1723,10 +1937,19 @@ export default function ApplicationsSection({
           </ul>
 
           {selected ? (
-            <article className="applications-detail" aria-label={t("applications.detailAria")} aria-busy={busy}>
+            <article
+              ref={detailRef}
+              className={`applications-detail${
+                detailHighlightId === selected.localId ? " applications-detail--target-highlight" : ""
+              }`}
+              data-application-id={selected.localId}
+              aria-label={t("applications.detailAria")}
+              aria-busy={busy}
+            >
+              <h4 className="applications-detail__title">{t("applications.detailAria")}</h4>
               <div className="applications-detail__head">
                 <div>
-                  <h3 ref={overviewHeadingRef} tabIndex={-1}>{selected.job.title}</h3>
+                  <h5 ref={overviewHeadingRef} tabIndex={-1}>{selected.job.title}</h5>
                   <p>{selected.job.companyName} · {selected.job.location.join(", ") || "-"}</p>
                 </div>
                 <div className="applications-detail__actions">
@@ -1790,11 +2013,11 @@ export default function ApplicationsSection({
                   aria-labelledby="applications-edit-unsaved-title"
                   aria-describedby="applications-edit-unsaved-text"
                 >
-                  <h4 id="applications-edit-unsaved-title">{t(
+                  <h5 id="applications-edit-unsaved-title">{t(
                     pendingNavigation.source === "ownLetter"
                       ? "applications.ownLetter.unsavedTitle"
                       : "applications.edit.unsavedTitle"
-                  )}</h4>
+                  )}</h5>
                   <p id="applications-edit-unsaved-text">{t(
                     pendingNavigation.source === "ownLetter"
                       ? "applications.ownLetter.unsavedText"
@@ -1861,20 +2084,20 @@ export default function ApplicationsSection({
                       )}
 
                       <section className="applications-block">
-                        <h4>{t("applications.section.job")}</h4>
+                        <h5>{t("applications.section.job")}</h5>
                         <p><strong>{t("applications.sources")}:</strong> {sourceLabels(selected.job.source, t).join(" · ") || "-"}</p>
                         <p><strong>{t("applications.jobId")}:</strong> {selected.job.jobId}</p>
                       </section>
 
                       <section className="applications-block">
-                        <h4>{t("applications.section.application")}</h4>
+                        <h5>{t("applications.section.application")}</h5>
                         <p><strong>{t("applications.channel")}:</strong> {selected.applicationChannel ? t(`applications.channel.${selected.applicationChannel}`) : "-"}</p>
                         <p><strong>{t("applications.contact")}:</strong> {[selected.contact?.name, selected.contact?.email, selected.contact?.phone].filter(Boolean).join(" · ") || "-"}</p>
                         <p><strong>{t("applications.notes")}:</strong> {selected.notes || "-"}</p>
                       </section>
 
                       <section className="applications-block">
-                        <h4>{t("applications.section.salary")}</h4>
+                        <h5>{t("applications.section.salary")}</h5>
                         <p><strong>{t("applications.expectation")}:</strong> {formatSalary(selected.salary?.expectation, t)}</p>
                         <p><strong>{t("applications.offer")}:</strong> {formatSalary(selected.salary?.offer, t)}</p>
                       </section>
@@ -1897,7 +2120,7 @@ export default function ApplicationsSection({
                   )}
 
                   <section className="applications-block">
-                    <h4>{t("applications.section.status")}</h4>
+                    <h5>{t("applications.section.status")}</h5>
                     <div className="applications-status-actions">
                       {STATUS_ORDER.filter((status) => canTransitionApplicationStatus(selected.status, status)).map((status) => (
                         <button key={status} type="button" className="btn-ghost" onClick={() => handleTransition(status)} disabled={busy}>
@@ -1929,7 +2152,7 @@ export default function ApplicationsSection({
                   tabIndex={0}
                 >
                   <section className="applications-block applications-followup-editor">
-                    <h4>{t("applications.followUp.title")}</h4>
+                    <h5>{t("applications.followUp.title")}</h5>
                     {selected.followUp && (
                       <p className="applications-followup-status">
                         <strong>{followUpShortLabel(selected.followUp, locale, t)}</strong>
@@ -1983,7 +2206,7 @@ export default function ApplicationsSection({
                   </section>
 
                   <section className="applications-block">
-                    <h4>{t("applications.communication.feedback")}</h4>
+                    <h5>{t("applications.communication.feedback")}</h5>
                     <label className="letter-field">
                       <span>{t("applications.feedbackLabel")}</span>
                       <textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={2} maxLength={5000} />
@@ -2006,7 +2229,7 @@ export default function ApplicationsSection({
                   </section>
 
                   <section className="applications-block">
-                    <h4>{t("applications.interview")}</h4>
+                    <h5>{t("applications.interview")}</h5>
                     <label className="letter-field">
                       <span>{t("applications.interviewAt")}</span>
                       <input type="datetime-local" value={interviewAt} onChange={(event) => setInterviewAt(event.target.value)} />
@@ -2066,7 +2289,7 @@ export default function ApplicationsSection({
                   )}
 
                   <section className="applications-block">
-                    <h4>{t("applications.section.documents")}</h4>
+                    <h5>{t("applications.section.documents")}</h5>
                     <p><strong>{t("applications.documentStatus")}:</strong> {t(`applications.documentStatus.${selected.documents.documentStatus}`)}</p>
                     <p>
                       <strong>{t("applications.cvReference")}:</strong>{" "}
@@ -2193,7 +2416,7 @@ export default function ApplicationsSection({
                   />
 
                   <section className="applications-block">
-                    <h4>{t("applications.exportTitle")}</h4>
+                    <h5>{t("applications.exportTitle")}</h5>
                     <button type="button" className="btn-ghost" onClick={() => handleExport(selected)} disabled={busy}>
                       {t("applications.export")}
                     </button>
@@ -2210,7 +2433,7 @@ export default function ApplicationsSection({
                   tabIndex={0}
                 >
                   <section className="applications-block">
-                    <h4>{t("applications.timeline.title")}</h4>
+                    <h5>{t("applications.timeline.title")}</h5>
                     {timeline.length === 0 ? <p>{t("applications.timeline.empty")}</p> : (
                       <ol className="applications-timeline">
                         {timeline.map((entry) => (
@@ -2224,7 +2447,7 @@ export default function ApplicationsSection({
                   </section>
 
                   <section className="applications-block">
-                    <h4>{t("applications.note")}</h4>
+                    <h5>{t("applications.note")}</h5>
                     <label className="letter-field">
                       <span>{t("applications.noteLabel")}</span>
                       <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} maxLength={5000} />
@@ -2257,12 +2480,16 @@ export default function ApplicationsSection({
           ) : null}
         </div>
       )}
+        </section>
+      )}
       <MocefExchangeWorkspace
         repository={repository}
         applications={applications}
         storageMode={storageMode}
         onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
         onOpenChange={handleMocefOpenChange}
+        onDirtyChange={setMocefDirty}
+        jumpHighlighted={jumpHighlightTarget === "mocef-workspace"}
         openRequest={mocefOpenRequest}
         closeRequest={mocefCloseRequest}
         onCloseResult={handleMocefCloseResult}

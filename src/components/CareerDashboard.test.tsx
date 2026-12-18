@@ -285,10 +285,12 @@ describe("CareerDashboard", () => {
   it("renders scoped metrics and N/A for zero denominators", () => {
     const model = computeCareerDashboard([originalTest], { asOf: "2026-12-08T12:00:00Z", timezone: "Europe/Berlin", population: "authorized-snapshot" });
     render(<LangProvider><CareerDashboard dashboard={model} /></LangProvider>);
-    expect(screen.getByRole("heading", { name: "Career Intelligence" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Career Intelligence" })).toBeInTheDocument();
     expect(screen.getAllByText("Bewerbungen").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/k\. A\./).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Berechtigter Snapshot/)).toBeInTheDocument();
+    expect(screen.getByText(/Dein Bewerbungsstand/)).toBeInTheDocument();
+    expect(screen.getByText(/Zeitzone: Europe\/Berlin/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 5, name: "Datenqualität" })).toBeInTheDocument();
   });
 });
 
@@ -366,6 +368,80 @@ describe("CareerDashboard — theme selection and persistence", () => {
     expect(root).toHaveAttribute("data-career-theme", "premium-light-2.5d");
   });
 
+  it("groups Zeitraum, Auflösung and Design-Thema controls in order without changing behavior", () => {
+    const { container } = renderFixture();
+    const actions = container.querySelector(".career-dashboard__actions") as HTMLElement;
+    expect(actions).not.toBeNull();
+
+    const groups = within(actions).getAllByRole("group");
+    expect(groups.map((group) => group.getAttribute("aria-label"))).toEqual([
+      "Zeitraum",
+      "Auflösung",
+      "Design-Thema",
+    ]);
+
+    const timeframeGroup = groups[0];
+    const bucketGroup = groups[1];
+    const themeGroup = groups[2];
+
+    expect(
+      within(timeframeGroup).getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["30 Tage", "90 Tage", "12 Monate", "Alle"]);
+    expect(
+      within(bucketGroup).getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["Tag", "Woche", "Monat", "Quartal", "Jahr"]);
+
+    // Defaults and aria-pressed semantics stay unchanged.
+    expect(within(timeframeGroup).getByRole("button", { name: "Zeitraum: Alle" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(within(bucketGroup).getByRole("button", { name: "Monat" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(within(timeframeGroup).getByRole("button", { name: "30 Tage" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(within(bucketGroup).getByRole("button", { name: "Tag" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+
+    // Concise visible group headings for filters; no redundant visible theme label.
+    expect(timeframeGroup.querySelector(".career-dashboard__control-heading")?.textContent).toBe(
+      "Zeitraum",
+    );
+    expect(bucketGroup.querySelector(".career-dashboard__control-heading")?.textContent).toBe(
+      "Auflösung",
+    );
+    expect(themeGroup.querySelector(".career-dashboard__control-heading")).toBeNull();
+
+    // Design theme is the last DOM control and keeps its accessible combobox.
+    const combobox = within(themeGroup).getByRole("combobox");
+    expect(combobox).toHaveAttribute("aria-expanded", "false");
+    expect(
+      Boolean(
+        bucketGroup.compareDocumentPosition(themeGroup) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ).toBe(true);
+
+    // Behavior is unchanged: filters still update state and dismiss tooltips.
+    fireEvent.click(within(timeframeGroup).getByRole("button", { name: "30 Tage" }));
+    expect(within(timeframeGroup).getByRole("button", { name: "30 Tage" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    fireEvent.click(within(bucketGroup).getByRole("button", { name: "Tag" }));
+    expect(within(bucketGroup).getByRole("button", { name: "Tag" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    fireEvent.click(combobox);
+    expect(combobox).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("restores a persisted manual theme on mount", () => {
     installMatchMedia(true);
     window.localStorage.setItem(CAREER_DASHBOARD_THEME_STORAGE_KEY, "premium-indigo");
@@ -381,10 +457,10 @@ describe("CareerDashboard — opportunities, proposals and data quality", () => 
     const opportunity = screen.getByRole("button", { name: "Möglichkeiten: 3" });
     expect(opportunity).toHaveTextContent("3");
     expect(opportunity).toHaveTextContent("aktive Möglichkeiten");
-    expect(opportunity).toHaveTextContent(
-      "career-context-accepted-recommendations",
-    );
+    expect(opportunity).toHaveTextContent("Akzeptierte Empfehlungen aus deinem Career-Kontext");
     expect(opportunity).toHaveTextContent("Merkliste");
+    expect(opportunity).not.toHaveTextContent("career-context-accepted-recommendations");
+    expect(opportunity).toHaveAttribute("data-context-source", "career-context-accepted-recommendations");
     cleanup();
 
     const sevenAccepted = fixtureContext(7, 1);
@@ -413,19 +489,77 @@ describe("CareerDashboard — opportunities, proposals and data quality", () => 
   it("separates confirmed applications from unconfirmed proposals and labels synthetic data", () => {
     const { container } = renderFixture();
     expect(screen.getAllByText(/Synthetisch/).length).toBeGreaterThan(0);
-    const footer = container.querySelector<HTMLElement>(".career-dashboard__data-quality");
-    expect(footer).not.toBeNull();
-    const footerText = footer?.textContent ?? "";
+    const section = container.querySelector<HTMLElement>(".career-dashboard__data-quality");
+    expect(section).not.toBeNull();
+    expect(section?.tagName).toBe("SECTION");
+    expect(section?.getAttribute("aria-labelledby")).toBe("career-dashboard-data-quality-title");
+    expect(
+      within(section as HTMLElement).getByRole("heading", { level: 5, name: "Datenqualität" }),
+    ).toHaveAttribute("id", "career-dashboard-data-quality-title");
+
+    const items = Array.from(section?.querySelectorAll<HTMLElement>(".career-dashboard__dq-pill") ?? []);
+    expect(items).toHaveLength(5);
+    expect(items.map((item) => item.getAttribute("data-tone"))).toEqual([
+      "check",
+      "notice",
+      "warn",
+      "warn",
+      "neutral",
+    ]);
+    expect(items.map((item) => item.querySelector(".career-dashboard__dq-glyph")?.textContent)).toEqual([
+      "✓",
+      "○",
+      "!",
+      "?",
+      "≡",
+    ]);
+    expect(
+      items.every(
+        (item) =>
+          item.querySelector("i")?.getAttribute("aria-hidden") === "true" &&
+          item.querySelector(".career-dashboard__dq-glyph")?.getAttribute("aria-hidden") === "true",
+      ),
+    ).toBe(true);
+
+    const footerText = section?.textContent ?? "";
     expect(footerText).toContain("Datenqualität");
-    expect(footerText).toContain("Bestätigt: 36");
+    expect(footerText).toContain("Bestätigte Bewerbungen: 36");
     expect(footerText).toContain("Unbestätigte Vorschläge: 2 · separat");
-    expect(footerText).toContain("Unbekannte Daten: 3");
-    expect(footerText).toContain("Unbekannte Quellen: 4");
+    expect(footerText).toContain("Ohne Datum: 3");
+    expect(footerText).toContain("Ohne Quellenangabe: 4");
     expect(footerText).toContain("Doppelte Eingaben: 0");
     expect(footerText).toContain("Synthetisch");
     expect(footerText).toContain(
-      "Nur SessionApplicationV1 zählt als bestätigt; Vorschläge und Opportunities bleiben getrennt.",
+      "Als bestätigt zählen ausschließlich gespeicherte Bewerbungen; unbestätigte Vorschläge und Möglichkeiten bleiben getrennt.",
     );
+    expect(footerText).not.toContain("SessionApplicationV1");
+    expect(footerText).not.toContain("Opportunities");
+  });
+
+  it("renders English data quality labels and human source labels without raw ids", () => {
+    window.localStorage.setItem("mj-lang", "en");
+    const { container } = renderFixture();
+    const section = container.querySelector<HTMLElement>(".career-dashboard__data-quality");
+    expect(section).not.toBeNull();
+    expect(
+      within(section as HTMLElement).getByRole("heading", { level: 5, name: "Data quality" }),
+    ).toBeInTheDocument();
+    const sectionText = section?.textContent ?? "";
+    expect(sectionText).toContain("Confirmed applications: 36");
+    expect(sectionText).toContain("Unconfirmed proposals: 2 · separate");
+    expect(sectionText).toContain("Without date: 3");
+    expect(sectionText).toContain("Without source: 4");
+    expect(sectionText).toContain("Duplicate entries: 0");
+    expect(sectionText).not.toContain("SessionApplicationV1");
+
+    const opportunity = screen.getByRole("button", { name: "Possibilities: 3" });
+    expect(opportunity).toHaveTextContent("Accepted recommendations from your career context");
+    expect(opportunity).toHaveTextContent("separate from your confirmed applications");
+    expect(opportunity).not.toHaveTextContent("career-context-accepted-recommendations");
+    expect(screen.getByText(/Your application snapshot/)).toBeInTheDocument();
+    expect(screen.getByText(/Time zone: Europe\/Berlin/)).toBeInTheDocument();
+    expect(screen.getByText("Offer received")).toBeInTheDocument();
+    expect(container.textContent).not.toContain("Metallic Gold");
   });
 });
 
@@ -666,15 +800,17 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
     expect(
       rows.map((row) => [
         row.getAttribute("data-source"),
+        row.getAttribute("data-source-id"),
+        row.getAttribute("data-source-kind"),
         row.getAttribute("aria-label"),
         row.querySelector(".career-dashboard__source-name")?.textContent,
         row.querySelector(".career-dashboard__source-val")?.textContent,
       ]),
     ).toEqual([
-      ["1", "arbeitsagentur: 12 · 37,5 %", "arbeitsagentur", "12"],
-      ["2", "manual: 11 · 34,4 %", "manual", "11"],
-      ["3", "arbeitnow: 9 · 28,1 %", "arbeitnow", "9"],
-      [null, "Ohne Quellenangabe: 4 · 11,1 %", "Ohne Quellenangabe", "4"],
+      ["1", "arbeitsagentur", "external", "Bundesagentur für Arbeit: 12 · 37,5 %", "Bundesagentur für Arbeit", "12"],
+      ["2", "manual", "manual", "Manuell erfasst: 11 · 34,4 %", "Manuell erfasst", "11"],
+      ["3", "arbeitnow", "external", "Arbeitnow: 9 · 28,1 %", "Arbeitnow", "9"],
+      [null, null, "unknown", "Ohne Quellenangabe: 4 · 11,1 %", "Ohne Quellenangabe", "4"],
     ]);
     expect(
       rows.map(
@@ -690,11 +826,30 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
       expect.stringContaining("--cd-source-width: 11.11%"),
     ]);
     expect(container.querySelector(".career-dashboard__panel--sources")?.textContent).toContain(
-      "Bestätigte Quellen: 32 · ohne Angabe: 4 von 36",
+      "Bestätigte Quellen: 32 · ohne Quellenangabe: 4 von 36",
     );
     expect(container.querySelector(".career-dashboard__panel--sources .career-dashboard__pill")?.textContent).toBe(
       "36 bestätigt",
     );
+    expect(container.querySelector(".career-dashboard__panel--sources")?.textContent).not.toContain(
+      "arbeitsagentur",
+    );
+
+    // Legacy source footer uses localized labels but keeps raw ids only in data attributes.
+    const footer = container.querySelector<HTMLElement>(".career-dashboard__sources");
+    expect(footer).not.toBeNull();
+    expect(footer?.textContent).toContain("Quellenverteilung");
+    expect(footer?.querySelector('[data-source-kind="manual"]')?.textContent).toContain(
+      "Manuell erfasst",
+    );
+    expect(footer?.querySelector('[data-source-id="arbeitsagentur"]')?.textContent).toContain(
+      "Bundesagentur für Arbeit",
+    );
+    expect(footer?.querySelector('[data-source-kind="unknown"]')?.textContent).toContain(
+      "Ohne Quellenangabe",
+    );
+    expect(footer?.textContent).not.toContain("arbeitsagentur");
+    expect(footer?.textContent).not.toContain("arbeitnow");
   });
 
   it("updates charts when timeframe and bucket controls are used", () => {
@@ -738,7 +893,7 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
       container.querySelector<HTMLElement>(".career-dashboard__rejection-panel")?.getAttribute("aria-label"),
     ).toBe("Absagen · kompakt: 6 · 75,0 % · von 8");
     expect(container.querySelector(".career-dashboard__panel--sources")?.textContent).toContain(
-      "Bestätigte Quellen: 7 · ohne Angabe: 1 von 8",
+      "Bestätigte Quellen: 7 · ohne Quellenangabe: 1 von 8",
     );
     expect(container.querySelector(".career-dashboard__panel--sources .career-dashboard__pill")?.textContent).toBe(
       "8 bestätigt",
@@ -803,7 +958,6 @@ describe("CareerDashboard — accessible tooltip", () => {
     expect(tooltip.hidden).toBe(false);
     const kpiText = tooltip.textContent ?? "";
     expect(kpiText).toContain("Beworben");
-    expect(kpiText).toContain("SMARAGDGRÜN");
     expect(kpiText).toContain("7");
     expect(kpiText).toContain("19,4 % von 36 Bewerbungen");
     expect(kpiText).toContain("Zeitraum");
@@ -813,7 +967,9 @@ describe("CareerDashboard — accessible tooltip", () => {
     expect(kpiText).toContain("Datenqualität");
     expect(kpiText).toContain("bestätigt");
     expect(kpiText).toContain("Status");
-    expect(kpiText).toContain("submitted");
+    expect(kpiText).toContain("Beworben");
+    expect(kpiText).not.toContain("SMARAGDGRÜN");
+    expect(kpiText).not.toContain("submitted");
     expect(kpiText).toContain("Bestätigter Bestand · exakte Werte, keine gerundeten Anteile");
     expect(tooltip.querySelector('[data-status="applied"]')).not.toBeNull();
     fireEvent.mouseLeave(kpi);
@@ -825,20 +981,21 @@ describe("CareerDashboard — accessible tooltip", () => {
     fireEvent.focus(legendRow as HTMLElement);
     expect(tooltip.hidden).toBe(false);
     expect(tooltip.textContent).toContain("Absagen");
-    expect(tooltip.textContent).toContain("KUPFERBRAUN");
+    expect(tooltip.textContent).not.toContain("KUPFERBRAUN");
     expect(tooltip.textContent).toContain("36,1 % von 36 Bewerbungen");
     expect(tooltip.querySelector('[data-status="rejected"]')).not.toBeNull();
     fireEvent.blur(legendRow as HTMLElement);
     expect(tooltip.hidden).toBe(true);
 
     // Click/touch activates (pins) tooltips for elements without drill-down.
-    const sourceRow = container.querySelector<HTMLElement>('[aria-label="manual: 11 · 34,4 %"]');
+    const sourceRow = container.querySelector<HTMLElement>('[aria-label="Manuell erfasst: 11 · 34,4 %"]');
     expect(sourceRow).not.toBeNull();
     fireEvent.click(sourceRow as HTMLElement);
     expect(tooltip.hidden).toBe(false);
-    expect(tooltip.textContent).toContain("manual");
+    expect(tooltip.textContent).toContain("Manuell erfasst");
     expect(tooltip.textContent).toContain("34,4 % von 32 Bewerbungen");
-    expect(tooltip.textContent).toContain("BESTÄTIGTE QUELLE");
+    expect(tooltip.textContent).not.toContain("manual");
+    expect(tooltip.textContent).not.toContain("BESTÄTIGTE QUELLE");
     fireEvent.mouseLeave(sourceRow as HTMLElement);
     expect(tooltip.hidden).toBe(false); // pinned survives leave
     fireEvent.click(sourceRow as HTMLElement);
@@ -872,10 +1029,13 @@ describe("CareerDashboard — accessible tooltip", () => {
     fireEvent.focus(opportunity);
     const oppText = tooltip.textContent ?? "";
     expect(oppText).toContain("Möglichkeiten");
-    expect(oppText).toContain("3 akzeptierte Career-Context-Empfehlungen");
-    expect(oppText).toContain("career-context-accepted-recommendations");
+    expect(oppText).toContain("3 akzeptierte Empfehlungen aus deinem Career-Kontext");
+    expect(oppText).toContain("Akzeptierte Empfehlungen aus deinem Career-Kontext");
+    expect(oppText).not.toContain("career-context-accepted-recommendations");
+    expect(oppText).not.toContain("ELEKTRISCHES BLAU");
     expect(oppText).toContain("Unbestätigte Vorschläge: 2 separat");
-    expect(oppText).toContain("accepted");
+    expect(oppText).toContain("Akzeptiert");
+    expect(oppText).not.toContain("accepted");
     expect(oppText).toContain("Merkliste");
     fireEvent.blur(opportunity);
 
@@ -886,7 +1046,7 @@ describe("CareerDashboard — accessible tooltip", () => {
     expect(tooltip.textContent).toContain("Absagen");
     expect(tooltip.textContent).toContain("13");
     expect(tooltip.textContent).toContain("36,1 % von 36 Bewerbungen");
-    expect(tooltip.textContent).toContain("rejected");
+    expect(tooltip.textContent).not.toContain("rejected");
     expect(tooltip.querySelector('[data-status="rejected"]')).not.toBeNull();
   });
 });
@@ -905,8 +1065,9 @@ describe("CareerDashboard — compact rejection panel, KPI drill-down and chart 
     expect(panel?.textContent).toContain("13");
     expect(panel?.textContent).toContain("36,1 %");
     expect(panel?.textContent).toContain("13 von 36 Bewerbungen");
-    expect(panel?.textContent).toContain("~50 % Fläche");
-    expect(panel?.textContent).toContain("Räumlich hinten · alle Zahlen im Tooltip");
+    expect(panel?.textContent).toContain("Kompakt");
+    expect(panel?.textContent).toContain("Kompakt · alle Zahlen im Tooltip");
+    expect(panel?.textContent).not.toContain("~50");
 
     const expected = { kind: "status", status: "rejected", label: "Absagen" };
     fireEvent.click(panel as HTMLElement);
@@ -1018,13 +1179,13 @@ describe("CareerDashboard — honest empty, unknown-date and no-input states", (
       "Absagen · kompakt: Keine Absagen im Zeitraum",
     );
     const footer = container.querySelector(".career-dashboard__data-quality");
-    expect(footer?.textContent).toContain("Bestätigt: 0");
+    expect(footer?.textContent).toContain("Bestätigte Bewerbungen: 0");
     expect(footer?.textContent).toContain("Unbestätigte Vorschläge: 0 · separat");
-    expect(footer?.textContent).toContain("Unbekannte Daten: 0");
-    expect(footer?.textContent).toContain("Unbekannte Quellen: 0");
+    expect(footer?.textContent).toContain("Ohne Datum: 0");
+    expect(footer?.textContent).toContain("Ohne Quellenangabe: 0");
     expect(footer?.textContent).toContain("Doppelte Eingaben: 0");
     // qualityNoChartInput note must not appear when [] was explicitly passed.
-    expect(footer?.textContent).not.toContain("Keine Bewerbungsdaten an die Charts übergeben");
+    expect(footer?.textContent).not.toContain("Keine Bewerbungsdaten für die Diagramme übergeben");
     const bodyText = container.textContent ?? "";
     expect(bodyText).not.toMatch(/\bNaN\b|\bundefined\b|\bInfinity\b/);
     expect(bodyText).not.toContain("12 aktive");
@@ -1064,8 +1225,8 @@ describe("CareerDashboard — honest empty, unknown-date and no-input states", (
     ).not.toBeNull();
     expect(screen.getByRole("button", { name: "Beworben: 1 · 50,0 % von 2" })).toBeInTheDocument();
     const footer = container.querySelector(".career-dashboard__data-quality");
-    expect(footer?.textContent).toContain("Unbekannte Daten: 2");
-    expect(footer?.textContent).toContain("Bestätigt: 2");
+    expect(footer?.textContent).toContain("Ohne Datum: 2");
+    expect(footer?.textContent).toContain("Bestätigte Bewerbungen: 2");
     expect(container.querySelector<HTMLElement>(".career-dashboard__rejection-panel")?.getAttribute("aria-label")).toBe(
       "Absagen · kompakt: 1 · 50,0 % · von 2",
     );
@@ -1086,7 +1247,7 @@ describe("CareerDashboard — honest empty, unknown-date and no-input states", (
     );
     const footer = container.querySelector(".career-dashboard__data-quality");
     expect(footer?.textContent).toContain(
-      "Keine Bewerbungsdaten an die Charts übergeben — die Kennzahlen unten bleiben unverändert.",
+      "Keine Bewerbungsdaten für die Diagramme übergeben — die Kennzahlen unten bleiben unverändert.",
     );
     const stockGroup = container.querySelector<HTMLElement>('[data-kpi-group="stock"]');
     expect(stockGroup).not.toBeNull();

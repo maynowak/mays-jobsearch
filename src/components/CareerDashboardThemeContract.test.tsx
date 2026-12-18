@@ -251,6 +251,28 @@ describe("Career Dashboard theme contract — accessibility and responsive rules
     expect(CSS_NO_COMMENTS).toContain('[role="button"]');
   });
 
+  it("keeps the design theme control as an independent right-aligned, wrapping control", () => {
+    const switcherSlot = CSS_NO_COMMENTS.match(
+      /\.career-dashboard\[data-career-theme\] \.career-dashboard__switcher-slot\s*\{([^}]*)\}/,
+    );
+    expect(switcherSlot).not.toBeNull();
+    expect(switcherSlot?.[1]).toMatch(/margin-left:\s*auto;/);
+    expect(switcherSlot?.[1]).toMatch(/min-height:\s*44px;/);
+
+    const actions = CSS_NO_COMMENTS.match(
+      /\.career-dashboard\[data-career-theme\] \.career-dashboard__actions\s*\{([^}]*)\}/,
+    );
+    expect(actions?.[1]).toMatch(/flex-wrap:\s*wrap;/);
+    expect(actions?.[1]).toMatch(/justify-content:\s*flex-end;/);
+
+    // Narrow breakpoints stack controls and keep the switcher usable (44px).
+    const narrow = CSS_NO_COMMENTS.match(
+      /@media \(max-width: 900px\)\s*\{\s*\.career-dashboard\[data-career-theme\] \.career-dashboard__actions\s*\{[^}]*\}[\s\S]*?\.career-dashboard__switcher-slot\s*\{([^}]*)\}/,
+    );
+    expect(narrow?.[1]).toMatch(/margin-left:\s*0;/);
+    expect(narrow?.[1]).toMatch(/min-height:\s*44px;/);
+  });
+
   it("styles the compact, recessed copper rejection panel", () => {
     expect(CSS_NO_COMMENTS).toContain(".career-dashboard__rejection-panel");
     expect(CSS_NO_COMMENTS).toContain("min-height: 108px");
@@ -308,6 +330,57 @@ describe("Career Dashboard theme contract — scope isolation (no global leakage
       expect(declarations.length).toBeGreaterThan(20);
       expect(declarations.every((name) => name.startsWith("--cd-"))).toBe(true);
     }
+  });
+});
+
+describe("Career Dashboard theme contract — WG-C part 1 hierarchy, data quality and sources", () => {
+  it("sets the owner type hierarchy for the h4 dashboard title and h5 panel/data-quality titles with responsive steps", () => {
+    expect(CSS_NO_COMMENTS).toContain("font-size: clamp(20px, 2.2vw, 22px);");
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__head h4,[\s\S]*?font-size:\s*clamp\(20px,\s*2\.2vw,\s*22px\)/,
+    );
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__panel-head h5[\s\S]*?font-size:\s*clamp\(16px,\s*1\.5vw,\s*18px\)/,
+    );
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__dq-title\s*\{[^}]*font-size:\s*clamp\(16px,\s*1\.5vw,\s*18px\)/,
+    );
+    expect(CSS_NO_COMMENTS).toMatch(
+      /@media \(max-width: 480px\)\s*\{[\s\S]*?career-dashboard__head h4[\s\S]*?font-size:\s*20px;/,
+    );
+    expect(CSS_NO_COMMENTS).toMatch(
+      /@media \(max-width: 480px\)\s*\{[\s\S]*?career-dashboard__dq-title[\s\S]*?font-size:\s*16px;/,
+    );
+  });
+
+  it("styles data quality as an independent full-width group with non-color-alone tone marks", () => {
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__data-quality\s*\{[^}]*grid-column:\s*1 \/ -1/,
+    );
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__data-quality\s*\{[^}]*border:\s*1\.5px solid var\(--cd-border\)/,
+    );
+    expect(CSS_NO_COMMENTS).toMatch(/\.career-dashboard__dq-group\s*\{[^}]*list-style:\s*none/);
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__dq-pill\s*\{[^}]*white-space:\s*normal/,
+    );
+    expect(CSS_NO_COMMENTS).toContain('[data-tone="check"]');
+    expect(CSS_NO_COMMENTS).toContain('[data-tone="notice"]');
+    expect(CSS_NO_COMMENTS).toContain('[data-tone="warn"]');
+    expect(CSS_NO_COMMENTS).toContain('[data-tone="neutral"]');
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__dq-pill\[data-tone="warn"\] > i\s*\{[^}]*background:\s*var\(--cd-status-rejected\)/,
+    );
+  });
+
+  it("styles localized source rows by kind and stacks tracks cleanly on narrow screens", () => {
+    expect(CSS_NO_COMMENTS).toContain('[data-source-kind="unknown"]');
+    expect(CSS_NO_COMMENTS).toMatch(
+      /\.career-dashboard__source-row\s*\{[^}]*grid-template-columns:\s*minmax\(96px, 160px\)/,
+    );
+    expect(CSS_NO_COMMENTS).toMatch(
+      /@media \(max-width: 480px\)\s*\{[\s\S]*?\.career-dashboard__source-row\s*\{[^}]*grid-template-areas:\s*"name val"[\s\S]*?"track track"/,
+    );
   });
 });
 

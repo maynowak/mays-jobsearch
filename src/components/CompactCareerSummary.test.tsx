@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { LangProvider } from '../i18n';
@@ -10,6 +12,7 @@ import {
 import type { SessionApplicationV1 } from '../lib/applications/sessionApplications';
 import { CAREER_DASHBOARD_THEME_STORAGE_KEY } from '../lib/career/dashboardTheme';
 import CompactCareerSummary from './CompactCareerSummary';
+import DashboardV2, { DEMO_USER } from './DashboardV2';
 
 function fixtureApp(localId: string, status: ApplicationStatus): SessionApplicationV1 {
   return {
@@ -81,9 +84,16 @@ interface RenderSummaryOptions {
   synthetic?: boolean;
   refreshToken?: number;
   className?: string;
+  onOpenMocef?: () => void;
 }
 
-function renderSummary({ repository, synthetic, refreshToken, className }: RenderSummaryOptions) {
+function renderSummary({
+  repository,
+  synthetic,
+  refreshToken,
+  className,
+  onOpenMocef,
+}: RenderSummaryOptions) {
   const onOpenDashboard = vi.fn();
   const onOpenStatus = vi.fn();
   const view = render(
@@ -94,6 +104,7 @@ function renderSummary({ repository, synthetic, refreshToken, className }: Rende
         refreshToken={refreshToken}
         onOpenDashboard={onOpenDashboard}
         onOpenStatus={onOpenStatus}
+        onOpenMocef={onOpenMocef}
         className={className}
       />
     </LangProvider>,
@@ -130,7 +141,7 @@ describe('CompactCareerSummary — loading and ready data', () => {
 
     await waitFor(() => expect(root).toHaveAttribute('data-state', 'ready'));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Meine Bewerbungen' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Meine Bewerbungen' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Statusverteilung der Bewerbungen: 10 insgesamt' })).toBeInTheDocument();
 
     const table = screen.getByRole('table', { name: 'Alle sieben Bewerbungsstatus' });
@@ -252,11 +263,83 @@ describe('CompactCareerSummary — loading and ready data', () => {
     expect(onOpenStatus).toHaveBeenLastCalledWith('rejected');
   });
 
+  it('offers the contextual MOCEF deep-link next to Career Dashboard and invokes the handler', async () => {
+    const onOpenMocef = vi.fn();
+    const { root } = renderSummary({
+      repository: resolvedRepository(fixtureApplications()),
+      onOpenMocef,
+    });
+    await waitFor(() => expect(root).toHaveAttribute('data-state', 'ready'));
+
+    const actions = root.querySelector('.career-summary-card__actions') as HTMLElement;
+    expect(actions).not.toBeNull();
+    const dashboardButton = within(actions).getByRole('button', { name: 'Career Dashboard öffnen' });
+    const mocefLink = within(actions).getByRole('link', { name: 'MOCEF-Austausch' });
+    expect(mocefLink.tagName).toBe('A');
+    expect(mocefLink).toHaveAttribute('href', '/profil?tab=applications#mocef-workspace');
+    expect(mocefLink).toHaveTextContent('MOCEF-Austausch');
+
+    // Native buttons remain: status drill-downs and Career Dashboard.
+    expect(screen.getAllByRole('button', { name: /Bewerbungen mit diesem Status öffnen/ })).toHaveLength(7);
+    fireEvent.click(dashboardButton);
+
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    mocefLink.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(onOpenMocef).toHaveBeenCalledTimes(1);
+  });
+
+  it('omits the MOCEF link when no onOpenMocef callback is supplied', async () => {
+    const { root } = renderSummary({
+      repository: resolvedRepository(fixtureApplications()),
+    });
+    await waitFor(() => expect(root).toHaveAttribute('data-state', 'ready'));
+
+    expect(within(root).queryByRole('link')).not.toBeInTheDocument();
+    expect(root.querySelector('.career-summary-card__open-mocef')).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'Career Dashboard öffnen' }),
+    ).toBeInTheDocument();
+  });
+
+  it('omits the MOCEF link in DashboardV2 when no applicationsSection is supplied', async () => {
+    window.history.replaceState({}, '', '/profil');
+    try {
+      const { container } = render(
+        <LangProvider>
+          <DashboardV2
+            user={DEMO_USER}
+            isDemo
+            careerSummaryRepository={resolvedRepository(fixtureApplications())}
+          />
+        </LangProvider>,
+      );
+      const summary = await waitFor(() => {
+        const card = container.querySelector<HTMLElement>('.career-summary-card');
+        expect(card).not.toBeNull();
+        expect(card).toHaveAttribute('data-state', 'ready');
+        return card as HTMLElement;
+      });
+      expect(within(summary).queryByRole('link', { name: /MOCEF/ })).toBeNull();
+      expect(summary.querySelector('.career-summary-card__open-mocef')).toBeNull();
+    } finally {
+      window.history.replaceState({}, '', '/');
+    }
+  });
+
   it('travels through English copy when the app language is English', async () => {
     window.localStorage.setItem('mj-lang', 'en');
-    renderSummary({ repository: resolvedRepository(fixtureApplications()) });
+    const onOpenMocef = vi.fn();
+    renderSummary({
+      repository: resolvedRepository(fixtureApplications()),
+      onOpenMocef,
+    });
     expect(await screen.findByRole('heading', { name: 'My applications' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open Career Dashboard' })).toBeInTheDocument();
+    const mocefLink = screen.getByRole('link', { name: 'MOCEF exchange' });
+    expect(mocefLink).toHaveAttribute('href', '/profil?tab=applications#mocef-workspace');
+    fireEvent.click(mocefLink);
+    expect(onOpenMocef).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('table', { name: 'All seven application statuses' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Applied: 3 applications, 30.0%/ })).toBeInTheDocument();
   });
@@ -374,5 +457,79 @@ describe('CompactCareerSummary — synthetic mode and theme', () => {
       );
     });
     expect(root).toHaveAttribute('data-career-theme', 'premium-indigo');
+  });
+});
+
+describe('CompactCareerSummary — theme CSS contract for MOCEF chip', () => {
+  const themesCss = readFileSync(resolve(process.cwd(), 'src/career-dashboard-themes.css'), 'utf8');
+
+  function hexToRgb(hex: string): [number, number, number] {
+    const value = Number.parseInt(hex.slice(1), 16);
+    return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+  }
+
+  function relativeLuminance(hex: string): number {
+    const [r, g, b] = hexToRgb(hex).map((channel) => {
+      const normalized = channel / 255;
+      return normalized <= 0.03928
+        ? normalized / 12.92
+        : Math.pow((normalized + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(foreground: string, background: string): number {
+    const a = relativeLuminance(foreground);
+    const b = relativeLuminance(background);
+    const lighter = Math.max(a, b);
+    const darker = Math.min(a, b);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  function themeToken(theme: string, token: string): string {
+    const block = themesCss.match(
+      new RegExp(`\\.career-dashboard\\[data-career-theme="${theme}"\\]\\s*\\{([\\s\\S]*?)\\n\\}`),
+    );
+    expect(block, `${theme} theme block`).not.toBeNull();
+    const tokenMatch = block?.[1].match(
+      new RegExp(`--${token}:\\s*(#[0-9a-fA-F]{6})`),
+    );
+    expect(tokenMatch, `${theme} --${token}`).not.toBeNull();
+    return tokenMatch?.[1] as string;
+  }
+
+  it('uses the accessible accent-text token (>= 5.8:1) for the MOCEF chip across all four themes', () => {
+    const chipRule = themesCss.match(
+      /\.career-dashboard\.career-summary-card \.career-summary-card__open-mocef\s*\{([^}]*)\}/,
+    );
+    expect(chipRule).not.toBeNull();
+    const declarations = chipRule?.[1] ?? '';
+    expect(declarations).toMatch(/background:\s*var\(--cd-surface-solid, #ffffff\)/);
+    expect(declarations).toMatch(/color:\s*var\(--cd-accent-text, #0062cc\)/);
+    expect(declarations).toMatch(/border:\s*1\.5px solid var\(--cd-accent-text, #0062cc\)/);
+
+    for (const theme of [
+      'premium-light',
+      'premium-indigo',
+      'premium-light-2.5d',
+      'premium-dark',
+    ]) {
+      const surface = themeToken(theme, 'cd-surface-solid');
+      const accentText = themeToken(theme, 'cd-accent-text');
+      const accent = themeToken(theme, 'cd-accent');
+      const focus = themeToken(theme, 'cd-focus');
+      expect(
+        contrastRatio(accentText, surface),
+        `${theme} MOCEF chip text/border contrast`,
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(accent, surface),
+        `${theme} MOCEF chip hover border contrast`,
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        contrastRatio(focus, surface),
+        `${theme} MOCEF chip focus ring contrast`,
+      ).toBeGreaterThanOrEqual(3);
+    }
   });
 });

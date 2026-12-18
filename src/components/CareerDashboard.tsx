@@ -32,10 +32,14 @@ import {
 import type { CareerTooltipModel } from "./career/CareerTooltip";
 import {
   CAREER_STATUS_KPIS,
-  careerStatusColorName,
   careerStatusLabel,
   careerStatusMeta,
 } from "./career/careerDashboardStatus";
+import {
+  careerSourceDisplay,
+  careerSourceKind,
+  careerSourceKindLabel,
+} from "../lib/career/sourceLabels";
 import { formatBucketFullLabel } from "./career/careerDashboardBuckets";
 import type { CareerDashboardDrillDown } from "./career/careerDashboardTypes";
 
@@ -74,6 +78,7 @@ interface Copy {
   readonly subtitle: string;
   readonly scope: string;
   readonly asOf: string;
+  readonly timezoneLabel: string;
   readonly na: string;
   readonly noData: string;
   readonly synthetic: string;
@@ -96,12 +101,15 @@ interface Copy {
   readonly source: string;
   readonly timeframeLabel: string;
   readonly bucketLabel: string;
+  readonly themeLabel: string;
   readonly timeframes: Record<CareerDashboardTimeframe, string>;
   readonly buckets: Record<CareerDashboardBucket, string>;
   readonly opportunityEyebrow: string;
   readonly opportunityActive: string;
   readonly opportunityEmpty: string;
   readonly opportunitySource: string;
+  readonly opportunityContextSource: string;
+  readonly opportunityAccepted: string;
   readonly opportunitySeparate: string;
   readonly ofLabel: string;
   readonly unitPlural: string;
@@ -195,9 +203,10 @@ function statusTooltip(
   quality: string,
 ): CareerTooltipModel {
   const meta = careerStatusMeta(status);
+  const statusLabel = careerStatusLabel(meta, lang);
   return {
-    title: careerStatusLabel(meta, lang),
-    chip: careerStatusColorName(meta, lang),
+    title: statusLabel,
+    chip: copy.tipStatus,
     statusKey: meta.key,
     count: formatCount(count),
     share:
@@ -208,7 +217,7 @@ function statusTooltip(
       { label: copy.tipPeriod, value: period },
       { label: copy.tipSource, value: copy.confirmedSource },
       { label: copy.tipQuality, value: quality },
-      { label: copy.tipStatus, value: status },
+      { label: copy.tipStatus, value: statusLabel },
     ],
     foot: copy.tipFoot,
   };
@@ -233,8 +242,9 @@ export default function CareerDashboard({
         eyebrow: "Mays Jobsearch · Career Intelligence",
         title: "Career Intelligence",
         subtitle: "Deine Bewerbungsreise",
-        scope: "Berechtigter Snapshot",
+        scope: "Dein Bewerbungsstand",
         asOf: "Stand",
+        timezoneLabel: "Zeitzone",
         na: "k. A.",
         noData: "Keine Daten",
         synthetic: "Synthetisch",
@@ -257,13 +267,17 @@ export default function CareerDashboard({
         source: "Quellenverteilung",
         timeframeLabel: "Zeitraum",
         bucketLabel: "Auflösung",
+        themeLabel: "Design-Thema",
         timeframes: { "30d": "30 Tage", "90d": "90 Tage", "12m": "12 Monate", all: "Alle" },
         buckets: { day: "Tag", week: "Woche", month: "Monat", quarter: "Quartal", year: "Jahr" },
         opportunityEyebrow: "Möglichkeiten",
         opportunityActive: "aktive Möglichkeiten",
         opportunityEmpty: "keine akzeptierten Empfehlungen",
         opportunitySource: "Quelle",
-        opportunitySeparate: "separat vom Bewerbungsbestand · Merkliste als spätere Erweiterung",
+        opportunityContextSource: "Akzeptierte Empfehlungen aus deinem Career-Kontext",
+        opportunityAccepted: "Akzeptiert",
+        opportunitySeparate:
+          "separat von deinen bestätigten Bewerbungen · Merkliste als spätere Erweiterung",
         ofLabel: "von",
         unitPlural: "Bewerbungen",
         donutEyebrow: "Statusverteilung",
@@ -272,7 +286,7 @@ export default function CareerDashboard({
         donutCenterLabel: "Bewerbungen",
         donutCenterNote: "Zeitraum",
         donutNoteHead: "Absagen",
-        donutNoteTail: "exakt proportional im Donut",
+        donutNoteTail: "exakt proportional im Kreisdiagramm",
         timelineEyebrow: "Zeitliche Entwicklung",
         timelineTitle: "Dein Momentum",
         timelineLegendSeries: "je Auflösung",
@@ -286,7 +300,7 @@ export default function CareerDashboard({
         timelineConfirmed: "bestätigt",
         timelineNote: "Bestätigter Bestand · keine Vorschläge eingemischt",
         timelineEmpty: "Keine Bewerbungen mit bekanntem Datum im Zeitraum.",
-        barsEyebrow: "Mengenbezogene Balken",
+        barsEyebrow: "Balkenübersicht",
         barsTitle: "Bewerbungen je Auflösung",
         barsPill: "Summe {n}",
         barsEmpty: "Keine datierten Bewerbungen für Balken.",
@@ -296,22 +310,24 @@ export default function CareerDashboard({
         sourcesEmpty: "Keine Quellenangaben im Zeitraum.",
         sourcesUnknown: "Ohne Quellenangabe",
         sourcesKnownTotal: "Bestätigte Quellen",
-        sourcesWithout: "ohne Angabe",
+        sourcesWithout: "ohne Quellenangabe",
         rejectionEyebrow: "Absagen · kompakt",
-        rejectionSizeChip: "~50 % Fläche",
+        rejectionSizeChip: "Kompakt",
         rejectionOf: "von",
         rejectionUnit: "Bewerbungen",
-        rejectionHint: "Räumlich hinten · alle Zahlen im Tooltip",
+        rejectionHint: "Kompakt · alle Zahlen im Tooltip",
         rejectionEmpty: "Keine Absagen im Zeitraum",
         qualityLabel: "Datenqualität",
-        qualityConfirmed: "Bestätigt",
+        qualityConfirmed: "Bestätigte Bewerbungen",
         qualityProposals: "Unbestätigte Vorschläge",
         qualitySeparate: "separat",
-        qualityUnknownDates: "Unbekannte Daten",
-        qualityUnknownSources: "Unbekannte Quellen",
+        qualityUnknownDates: "Ohne Datum",
+        qualityUnknownSources: "Ohne Quellenangabe",
         qualityDuplicates: "Doppelte Eingaben",
-        qualityNote: "Nur SessionApplicationV1 zählt als bestätigt; Vorschläge und Opportunities bleiben getrennt.",
-        qualityNoChartInput: "Keine Bewerbungsdaten an die Charts übergeben — die Kennzahlen unten bleiben unverändert.",
+        qualityNote:
+          "Als bestätigt zählen ausschließlich gespeicherte Bewerbungen; unbestätigte Vorschläge und Möglichkeiten bleiben getrennt.",
+        qualityNoChartInput:
+          "Keine Bewerbungsdaten für die Diagramme übergeben — die Kennzahlen unten bleiben unverändert.",
         tipPeriod: "Zeitraum",
         tipSource: "Quelle",
         tipQuality: "Datenqualität",
@@ -320,14 +336,15 @@ export default function CareerDashboard({
         tipAllStatuses: "alle Status",
         confirmedSource: "bestätigter Bestand",
         qualityConfirmedShort: "bestätigt",
-        goldRibbon: "Metallic Gold · Erfolg",
+        goldRibbon: "Angebot erhalten",
       }
     : {
         eyebrow: "Mays Jobsearch · Career Intelligence",
         title: "Career Intelligence",
         subtitle: "Your application journey",
-        scope: "Authorized snapshot",
+        scope: "Your application snapshot",
         asOf: "As of",
+        timezoneLabel: "Time zone",
         na: "N/A",
         noData: "No data",
         synthetic: "Synthetic",
@@ -350,13 +367,17 @@ export default function CareerDashboard({
         source: "Source distribution",
         timeframeLabel: "Period",
         bucketLabel: "Resolution",
+        themeLabel: "Design theme",
         timeframes: { "30d": "30 days", "90d": "90 days", "12m": "12 months", all: "All" },
         buckets: { day: "Day", week: "Week", month: "Month", quarter: "Quarter", year: "Year" },
-        opportunityEyebrow: "Opportunities",
-        opportunityActive: "active opportunities",
+        opportunityEyebrow: "Possibilities",
+        opportunityActive: "active possibilities",
         opportunityEmpty: "no accepted recommendations",
         opportunitySource: "Source",
-        opportunitySeparate: "separate from the application stock · watchlist is a later extension",
+        opportunityContextSource: "Accepted recommendations from your career context",
+        opportunityAccepted: "Accepted",
+        opportunitySeparate:
+          "separate from your confirmed applications · watchlist as a later extension",
         ofLabel: "of",
         unitPlural: "applications",
         donutEyebrow: "Status distribution",
@@ -365,7 +386,7 @@ export default function CareerDashboard({
         donutCenterLabel: "Applications",
         donutCenterNote: "Period",
         donutNoteHead: "Rejections",
-        donutNoteTail: "exact proportion in the donut",
+        donutNoteTail: "exact proportion in the ring chart",
         timelineEyebrow: "Timeline",
         timelineTitle: "Your momentum",
         timelineLegendSeries: "per bucket",
@@ -379,7 +400,7 @@ export default function CareerDashboard({
         timelineConfirmed: "confirmed",
         timelineNote: "Confirmed stock · no proposals mixed in",
         timelineEmpty: "No applications with a known date in this period.",
-        barsEyebrow: "Quantity bars",
+        barsEyebrow: "Bar overview",
         barsTitle: "Applications per bucket",
         barsPill: "Sum {n}",
         barsEmpty: "No dated applications to chart.",
@@ -387,24 +408,26 @@ export default function CareerDashboard({
         sourcesTitle: "Where applications come from",
         sourcesPill: "{n} confirmed",
         sourcesEmpty: "No source information in this period.",
-        sourcesUnknown: "Without source",
+        sourcesUnknown: "No source given",
         sourcesKnownTotal: "Known sources",
         sourcesWithout: "without source",
         rejectionEyebrow: "Rejections · compact",
-        rejectionSizeChip: "~50% area",
+        rejectionSizeChip: "Compact",
         rejectionOf: "of",
         rejectionUnit: "applications",
-        rejectionHint: "Recessed · every number in the tooltip",
+        rejectionHint: "Compact · all figures in the tooltip",
         rejectionEmpty: "No rejections in this period",
         qualityLabel: "Data quality",
-        qualityConfirmed: "Confirmed",
+        qualityConfirmed: "Confirmed applications",
         qualityProposals: "Unconfirmed proposals",
         qualitySeparate: "separate",
-        qualityUnknownDates: "Unknown dates",
-        qualityUnknownSources: "Unknown sources",
-        qualityDuplicates: "Duplicate inputs",
-        qualityNote: "Only SessionApplicationV1 counts as confirmed; proposals and opportunities stay separate.",
-        qualityNoChartInput: "No application data handed to the charts — the metrics below stay unchanged.",
+        qualityUnknownDates: "Without date",
+        qualityUnknownSources: "Without source",
+        qualityDuplicates: "Duplicate entries",
+        qualityNote:
+          "Only saved applications count as confirmed; unconfirmed proposals and possibilities stay separate.",
+        qualityNoChartInput:
+          "No application data provided for the charts — the metrics below stay unchanged.",
         tipPeriod: "Period",
         tipSource: "Source",
         tipQuality: "Data quality",
@@ -413,7 +436,7 @@ export default function CareerDashboard({
         tipAllStatuses: "all statuses",
         confirmedSource: "confirmed stock",
         qualityConfirmedShort: "confirmed",
-        goldRibbon: "Metallic Gold · success",
+        goldRibbon: "Offer received",
       };
 
   const chartData: CareerDashboardChartData | null = useMemo(() => {
@@ -487,28 +510,28 @@ export default function CareerDashboard({
   const opportunityCount = chartData?.opportunities.count ?? 0;
   const opportunityTooltip: CareerTooltipModel = {
     title: copy.opportunityEyebrow,
-    chip: lang === "de" ? "ELEKTRISCHES BLAU" : "ELECTRIC BLUE",
+    chip: copy.opportunityAccepted,
     statusKey: null,
     count: formatCount(opportunityCount),
     share:
       lang === "de"
-        ? `${formatCount(opportunityCount)} akzeptierte Career-Context-Empfehlungen`
-        : `${formatCount(opportunityCount)} accepted career-context recommendations`,
+        ? `${formatCount(opportunityCount)} akzeptierte Empfehlungen aus deinem Career-Kontext`
+        : `${formatCount(opportunityCount)} accepted recommendations from your career context`,
     rows: [
       { label: copy.tipPeriod, value: periodText },
-      { label: copy.tipSource, value: chartData?.opportunities.source ?? "career-context-accepted-recommendations" },
+      { label: copy.tipSource, value: copy.opportunityContextSource },
       {
         label: copy.tipQuality,
         value: `${copy.qualityProposals}: ${chartData?.unconfirmedProposals ?? 0} ${copy.qualitySeparate}`,
       },
-      { label: copy.tipStatus, value: "accepted" },
+      { label: copy.tipStatus, value: copy.opportunityAccepted },
     ],
-    foot: chartData?.opportunities.note ?? copy.tipFoot,
+    foot: copy.opportunitySeparate,
   };
 
   const rejectionTooltip: CareerTooltipModel = {
     title: copy.donutNoteHead,
-    chip: careerStatusColorName(careerStatusMeta("rejected"), lang),
+    chip: copy.tipStatus,
     statusKey: "rejected",
     count: formatCount(rejectedCount),
     share:
@@ -519,7 +542,7 @@ export default function CareerDashboard({
       { label: copy.tipPeriod, value: periodText },
       { label: copy.tipSource, value: copy.confirmedSource },
       { label: copy.tipQuality, value: qualityText },
-      { label: copy.tipStatus, value: "rejected" },
+      { label: copy.tipStatus, value: careerStatusLabel(careerStatusMeta("rejected"), lang) },
     ],
     foot: copy.tipFoot,
   };
@@ -551,23 +574,26 @@ export default function CareerDashboard({
     count: number,
     share: number | null,
     denominator: number,
-  ): CareerTooltipModel => ({
-    title: label,
-    chip: id === "unknown" ? (lang === "de" ? "OHNE ANGABE" : "UNKNOWN") : (lang === "de" ? "BESTÄTIGTE QUELLE" : "CONFIRMED SOURCE"),
-    statusKey: null,
-    count: formatCount(count),
-    share:
-      share === null
-        ? copy.na
-        : `${formatShare(share, lang, copy.na)} ${copy.ofLabel} ${formatCount(denominator)} ${copy.unitPlural}`,
-    rows: [
-      { label: copy.tipPeriod, value: periodText },
-      { label: copy.tipSource, value: label },
-      { label: copy.tipQuality, value: qualityText },
-      { label: copy.tipStatus, value: copy.tipAllStatuses },
-    ],
-    foot: copy.tipFoot,
-  });
+  ): CareerTooltipModel => {
+    const kind = careerSourceKind(id);
+    return {
+      title: label,
+      chip: careerSourceKindLabel(kind, lang),
+      statusKey: null,
+      count: formatCount(count),
+      share:
+        share === null
+          ? copy.na
+          : `${formatShare(share, lang, copy.na)} ${copy.ofLabel} ${formatCount(denominator)} ${copy.unitPlural}`,
+      rows: [
+        { label: copy.tipPeriod, value: periodText },
+        { label: copy.tipSource, value: label },
+        { label: copy.tipQuality, value: qualityText },
+        { label: copy.tipStatus, value: copy.tipAllStatuses },
+      ],
+      foot: copy.tipFoot,
+    };
+  };
 
   const statusTooltipFor = (status: ApplicationStatus, count: number, share: number | null): CareerTooltipModel =>
     statusTooltip(copy, lang, status, count, share, filtered, periodText, qualityText);
@@ -585,50 +611,73 @@ export default function CareerDashboard({
           <h4 id="career-dashboard-title" className="career-dashboard__title">{copy.title}</h4>
           <p className="career-dashboard__subline">{copy.subtitle}</p>
           <span className="career-dashboard__scope">
-            {copy.scope} · {copy.asOf}: {dashboard.scope.asOf} · {dashboard.scope.timezone}
+            {copy.scope} · {copy.asOf}: {dashboard.scope.asOf} · {copy.timezoneLabel}:{" "}
+            {dashboard.scope.timezone}
             {dashboard.scope.synthetic ? ` · ${copy.synthetic}` : ""}
           </span>
         </div>
         <div className="career-dashboard__actions">
-          <div className="career-dashboard__switcher-slot">
+          <div
+            className="career-dashboard__control-group career-dashboard__control-group--timeframe"
+            role="group"
+            aria-label={copy.timeframeLabel}
+          >
+            <span className="career-dashboard__control-heading" aria-hidden="true">
+              {copy.timeframeLabel}
+            </span>
+            <div className="career-dashboard__filters">
+              {TIMEFRAMES.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={timeframe === value}
+                  // Keep the visible label "Alle"/"All" while disambiguating its
+                  // accessible name from the applications quick filter button.
+                  aria-label={value === "all" ? `${copy.timeframeLabel}: ${copy.timeframes[value]}` : undefined}
+                  onClick={() => {
+                    setTimeframe(value);
+                    tooltip.dismiss();
+                  }}
+                >
+                  {copy.timeframes[value]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div
+            className="career-dashboard__control-group career-dashboard__control-group--bucket"
+            role="group"
+            aria-label={copy.bucketLabel}
+          >
+            <span className="career-dashboard__control-heading" aria-hidden="true">
+              {copy.bucketLabel}
+            </span>
+            <div className="career-dashboard__filters">
+              {BUCKETS.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={bucket === value}
+                  onClick={() => {
+                    setBucket(value);
+                    tooltip.dismiss();
+                  }}
+                >
+                  {copy.buckets[value]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div
+            className="career-dashboard__switcher-slot"
+            role="group"
+            aria-label={copy.themeLabel}
+          >
             <CareerDashboardThemeSwitcher
               selection={selection}
               effectiveTheme={effectiveTheme}
               onChange={setSelection}
             />
-          </div>
-          <div className="career-dashboard__filters" role="group" aria-label={copy.timeframeLabel}>
-            {TIMEFRAMES.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={timeframe === value}
-                // Keep the visible label "Alle"/"All" while disambiguating its
-                // accessible name from the applications quick filter button.
-                aria-label={value === "all" ? `${copy.timeframeLabel}: ${copy.timeframes[value]}` : undefined}
-                onClick={() => {
-                  setTimeframe(value);
-                  tooltip.dismiss();
-                }}
-              >
-                {copy.timeframes[value]}
-              </button>
-            ))}
-          </div>
-          <div className="career-dashboard__filters" role="group" aria-label={copy.bucketLabel}>
-            {BUCKETS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={bucket === value}
-                onClick={() => {
-                  setBucket(value);
-                  tooltip.dismiss();
-                }}
-              >
-                {copy.buckets[value]}
-              </button>
-            ))}
           </div>
         </div>
       </header>
@@ -636,6 +685,9 @@ export default function CareerDashboard({
       <section className="career-dashboard__hero-grid" aria-label={copy.opportunityEyebrow}>
         <article
           className="career-dashboard__opportunity"
+          data-context-source={
+            chartData?.opportunities.source ?? "career-context-accepted-recommendations"
+          }
           role="button"
           tabIndex={0}
           aria-label={`${copy.opportunityEyebrow}: ${formatCount(opportunityCount)}`}
@@ -657,8 +709,7 @@ export default function CareerDashboard({
             {opportunityCount > 0 ? copy.opportunityActive : copy.opportunityEmpty}
           </div>
           <p>
-            {chartData?.opportunities.note ?? copy.opportunitySeparate} · {copy.opportunitySource}:{" "}
-            {chartData?.opportunities.source ?? "career-context-accepted-recommendations"}
+            {copy.opportunitySeparate} · {copy.opportunitySource}: {copy.opportunityContextSource}
           </p>
         </article>
         <div className="career-dashboard__kpi-grid">
@@ -850,37 +901,74 @@ export default function CareerDashboard({
               />
             </div>
 
-            <footer className="career-dashboard__data-quality">
-              <div className="career-dashboard__dq-group">
-                <span className="career-dashboard__dq-label">{copy.qualityLabel}</span>
-                <span className="career-dashboard__dq-pill career-dashboard__dq-pill--confirmed">
+            <section
+              className="career-dashboard__data-quality"
+              aria-labelledby="career-dashboard-data-quality-title"
+            >
+              <h5 id="career-dashboard-data-quality-title" className="career-dashboard__dq-title">
+                {copy.qualityLabel}
+              </h5>
+              <ul className="career-dashboard__dq-group">
+                <li
+                  className="career-dashboard__dq-pill career-dashboard__dq-pill--confirmed"
+                  data-tone="check"
+                >
                   <i aria-hidden="true" />
-                  {copy.qualityConfirmed}: {formatCount(chartData.dataQuality.confirmedApplications)}
-                </span>
-                <span className="career-dashboard__dq-pill career-dashboard__dq-pill--proposals">
+                  <span className="career-dashboard__dq-glyph" aria-hidden="true">
+                    {"\u2713"}
+                  </span>
+                  <span>
+                    {copy.qualityConfirmed}: {formatCount(chartData.dataQuality.confirmedApplications)}
+                  </span>
+                </li>
+                <li
+                  className="career-dashboard__dq-pill career-dashboard__dq-pill--proposals"
+                  data-tone="notice"
+                >
                   <i aria-hidden="true" />
-                  {copy.qualityProposals}: {formatCount(chartData.dataQuality.unconfirmedProposals)} ·{" "}
-                  {copy.qualitySeparate}
-                </span>
-                <span className="career-dashboard__dq-pill">
+                  <span className="career-dashboard__dq-glyph" aria-hidden="true">
+                    {"\u25cb"}
+                  </span>
+                  <span>
+                    {copy.qualityProposals}: {formatCount(chartData.dataQuality.unconfirmedProposals)}{" "}
+                    · {copy.qualitySeparate}
+                  </span>
+                </li>
+                <li className="career-dashboard__dq-pill" data-tone="warn">
                   <i aria-hidden="true" />
-                  {copy.qualityUnknownDates}: {formatCount(chartData.dataQuality.unknownDates)}
-                </span>
-                <span className="career-dashboard__dq-pill">
+                  <span className="career-dashboard__dq-glyph" aria-hidden="true">
+                    !
+                  </span>
+                  <span>
+                    {copy.qualityUnknownDates}: {formatCount(chartData.dataQuality.unknownDates)}
+                  </span>
+                </li>
+                <li className="career-dashboard__dq-pill" data-tone="warn">
                   <i aria-hidden="true" />
-                  {copy.qualityUnknownSources}: {formatCount(chartData.dataQuality.unknownSources)}
-                </span>
-                <span className="career-dashboard__dq-pill">
+                  <span className="career-dashboard__dq-glyph" aria-hidden="true">
+                    ?
+                  </span>
+                  <span>
+                    {copy.qualityUnknownSources}:{" "}
+                    {formatCount(chartData.dataQuality.unknownSources)}
+                  </span>
+                </li>
+                <li className="career-dashboard__dq-pill" data-tone="neutral">
                   <i aria-hidden="true" />
-                  {copy.qualityDuplicates}: {formatCount(chartData.dataQuality.duplicateInputs)}
-                </span>
-              </div>
+                  <span className="career-dashboard__dq-glyph" aria-hidden="true">
+                    {"\u2261"}
+                  </span>
+                  <span>
+                    {copy.qualityDuplicates}: {formatCount(chartData.dataQuality.duplicateInputs)}
+                  </span>
+                </li>
+              </ul>
               <p className="career-dashboard__dq-note">
                 {applications === undefined ? `${copy.qualityNoChartInput} ` : ""}
                 {dashboard.scope.synthetic ? `${copy.synthetic} · ` : ""}
                 {copy.qualityNote}
               </p>
-            </footer>
+            </section>
           </>
         ) : (
           <div className="career-dashboard__empty">{copy.qualityNoChartInput}</div>
@@ -911,9 +999,23 @@ export default function CareerDashboard({
       </div>
       <div className="career-dashboard__sources">
         <strong>{copy.source}</strong>
-        {sourceEntries.length === 0 ? <span>{copy.noData}</span> : sourceEntries.map(([source, count]) => (
-          <span key={source} className="career-dashboard__source">{source}: {count}</span>
-        ))}
+        {sourceEntries.length === 0 ? (
+          <span>{copy.noData}</span>
+        ) : (
+          sourceEntries.map(([source, count]) => {
+            const display = careerSourceDisplay(source, lang);
+            return (
+              <span
+                key={source}
+                className="career-dashboard__source"
+                data-source-id={display.id || undefined}
+                data-source-kind={display.kind}
+              >
+                {display.label}: {count}
+              </span>
+            );
+          })
+        )}
       </div>
 
       <CareerFloatingTooltip controller={tooltip} />

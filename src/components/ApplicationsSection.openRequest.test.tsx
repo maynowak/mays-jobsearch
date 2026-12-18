@@ -119,7 +119,9 @@ describe('JM-CAREER-DASHBOARD-ANALYTICS-01J: ApplicationsSection open requests',
     );
     expect(careerArea).not.toBeNull();
     expect(careerArea).toHaveTextContent('Career Dashboard');
-    expect(careerArea).toHaveAttribute('aria-current', 'page');
+    // K08: area buttons are jump navigation, not persistent tabs.
+    expect(careerArea).not.toHaveAttribute('aria-current');
+    expect(careerArea).not.toHaveClass('applications-area-button--active');
     await waitFor(() =>
       expect(document.getElementById('applications-career-title')).toHaveFocus(),
     );
