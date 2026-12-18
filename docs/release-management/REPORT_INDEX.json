@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397081716
+    "bytes": 397087509
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 715,
+      "entries": 716,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
       "reportRefs": 780,
@@ -133,7 +133,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 897,
+      "tokens": 900,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
       "uuidFragments": 31,
@@ -610,6 +610,9 @@
       "75a0ecc": "verified",
       "75b8c63": "verified",
       "75f5cae": "verified",
+      "76f4c98": "verified",
+      "76f4c988": "verified",
+      "76f4c988b53822d37549d7b87ba884683a990438": "verified",
       "770a96f": "verified",
       "772f5c77": "verified",
       "776112b": "verified",
@@ -6350,8 +6353,8 @@
     },
     {
       "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01M-COLLAPSIBLE-CAREER-SECTIONS-EXECUTION-LOG.md",
-      "bytes": 19671,
-      "contentHash": "58c55ea2fbfb6166",
+      "bytes": 25464,
+      "contentHash": "1b29d0dd27a8fa95",
       "title": "JM-CAREER-DASHBOARD-ANALYTICS-01M — Collapsible Career Sections — Final UX Finetuning",
       "category": "unclassified",
       "classification": "unclassified",
@@ -6365,7 +6368,7 @@
         "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01M"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]
