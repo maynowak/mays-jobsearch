@@ -99,5 +99,6 @@ describe("UX-05B ApplicationCard", () => {
     const onSelect = renderCard(application());
     fireEvent.click(screen.getByRole("button"));
     expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledWith("local-1");
   });
 });

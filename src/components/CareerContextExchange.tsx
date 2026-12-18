@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useLang } from "../i18n";
+import { fileSizeLocale, formatFileSize } from "../lib/fileSize";
 import {
   applyCareerContextImport,
   CareerContextExchangeError,
@@ -31,8 +32,9 @@ const ISSUE_KEYS: Record<string, string> = {
 };
 
 export function CareerContextExchange({ baseContext, onApply, onReset }: CareerContextExchangeProps) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [markdown, setMarkdown] = useState("");
+  const [selectedFile, setSelectedFile] = useState<{ name: string; size: number } | null>(null);
   const [preview, setPreview] = useState<CareerContextImportPreview | null>(null);
   const [applied, setApplied] = useState<{ conflicts: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -41,6 +43,10 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
   const [exported, setExported] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const ownApplyRef = useRef(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  // Unsaved Markdown input or a live preview must be explicitly discarded.
+  const dirty = markdown.length > 0 || preview !== null;
 
   useEffect(() => {
     // FA04: a stale preview and its confirmation must never survive a parent
@@ -103,16 +109,42 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     }
   };
 
+  const resetFileInput = () => {
+    if (fileRef.current) fileRef.current.value = "";
+  };
+
+  const confirmDiscard = () => {
+    if (!dirty) return true;
+    if (typeof window === "undefined" || typeof window.confirm !== "function") return false;
+    return window.confirm(t("career.context.discardPrompt"));
+  };
+
+  const clearImportState = () => {
+    setMarkdown("");
+    setSelectedFile(null);
+    setPreview(null);
+    setApplied(null);
+    setConfirmed(false);
+    setError(null);
+    setIssues([]);
+    setExported(false);
+    setDownloadUrl(null);
+    resetFileInput();
+  };
+
   const exportContext = () => {
+    if (!confirmDiscard()) return;
     try {
       const exportedMarkdown = exportCareerContextMarkdown(baseContext, { includeLocator: false });
       setMarkdown(exportedMarkdown);
+      setSelectedFile(null);
       setPreview(null);
       setApplied(null);
       setConfirmed(false);
       setError(null);
       setIssues([]);
       setExported(true);
+      resetFileInput();
       if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
         const blob = new Blob([exportedMarkdown], { type: "text/markdown;charset=utf-8" });
         setDownloadUrl(URL.createObjectURL(blob));
@@ -123,15 +155,66 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
   };
 
   const reset = () => {
-    setMarkdown("");
-    setPreview(null);
-    setApplied(null);
-    setConfirmed(false);
-    setError(null);
-    setIssues([]);
-    setExported(false);
-    setDownloadUrl(null);
+    if (!confirmDiscard()) return;
+    clearImportState();
     onReset?.();
+  };
+
+  const readFile = async (file: File | undefined) => {
+    if (!file) return;
+    if (!/\.md$/i.test(file.name) && file.type !== "text/markdown" && file.type !== "text/plain") {
+      setIssues([]);
+      setError(t("career.context.fileType"));
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      setIssues([]);
+      setError(t("career.context.tooLarge"));
+      return;
+    }
+    if (!confirmDiscard()) return;
+    if (dirty) clearImportState();
+    try {
+      const text = await file.text();
+      if (!text.trim()) {
+        setMarkdown("");
+        setSelectedFile(null);
+        setPreview(null);
+        setApplied(null);
+        setConfirmed(false);
+        setExported(false);
+        setDownloadUrl(null);
+        setIssues([]);
+        setError(t("career.context.emptyFile"));
+        return;
+      }
+      setMarkdown(text);
+      setSelectedFile({ name: file.name, size: file.size });
+      setPreview(null);
+      setApplied(null);
+      setConfirmed(false);
+      setExported(false);
+      setDownloadUrl(null);
+      setIssues([]);
+      setError(null);
+    } catch {
+      setMarkdown("");
+      setSelectedFile(null);
+      setPreview(null);
+      setApplied(null);
+      setConfirmed(false);
+      setExported(false);
+      setDownloadUrl(null);
+      setIssues([]);
+      setError(t("career.context.readFailed"));
+    }
+  };
+
+  const onFile = (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    void readFile(file);
   };
 
   const blocked =
@@ -163,6 +246,30 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
           rows={12}
           placeholder={t("career.context.placeholder")}
         />
+      </div>
+      <div className="career-context-exchange__file">
+        <label className="career-context-exchange__label" htmlFor="career-context-markdown-file">
+          {t("career.context.fileLabel")}
+        </label>
+        <input
+          ref={fileRef}
+          id="career-context-markdown-file"
+          className="visually-hidden"
+          type="file"
+          accept=".md,text/markdown,text/plain"
+          onChange={onFile}
+        />
+        <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>
+          {t("career.context.chooseFile")}
+        </button>
+        {selectedFile ? (
+          <p role="status">
+            {t("career.context.selectedFile", {
+              name: selectedFile.name,
+              size: formatFileSize(selectedFile.size, fileSizeLocale(lang)),
+            })}
+          </p>
+        ) : null}
       </div>
       <div className="career-context-exchange__actions">
         <button type="button" className="letter-btn" onClick={exportContext}>

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2126,
-    "topLevelReports": 787,
+    "reportFilesTotal": 2127,
+    "topLevelReports": 788,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396996819
+    "bytes": 397022866
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 710,
+      "entries": 711,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
-      "reportRefs": 777,
+      "reportRefs": 778,
       "prs": [
         1,
         2,
@@ -133,10 +133,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 888,
+      "tokens": 889,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
-      "uuidFragments": 28,
+      "uuidFragments": 29,
       "crossRepoRis": 26,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -960,6 +960,7 @@
       "e0a3fe4": "crossRepoRis",
       "e0f513e": "verified",
       "e1c8974": "verified",
+      "e1e47c75": "uuidFragments",
       "e1f0347": "verified",
       "e25b97d8": "verified",
       "e29a7c9": "verified",
@@ -1289,7 +1290,7 @@
     ]
   },
   "linkCheck": {
-    "files": 928,
+    "files": 929,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6289,6 +6290,28 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-APPLICATIONS-COCKPIT-SCROLL-EDIT-MOBILE-STRESS-EXECUTION-LOG.md",
+      "bytes": 26047,
+      "contentHash": "7503b96b20915361",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01L — Applications Cockpit: Markdown File Selection, Dirty Protection, Independent List/Edit Mask, Mobile List",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01L"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]

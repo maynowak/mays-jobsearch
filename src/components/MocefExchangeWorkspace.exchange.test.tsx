@@ -320,13 +320,19 @@ describe("MOCEF workspace C12 — export scope, documents and local roundtrip", 
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/enthält keinen MOCEF-Maschinenblock/));
     expect(screen.queryByText(/No Maschinendaten section/)).toBeNull();
 
-    chooseFile(input, {
-      name: "leer.md",
-      type: "text/markdown",
-      size: 0,
-      text: async () => "",
-    } as unknown as File);
-    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Die ausgewählte Datei ist leer."));
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    try {
+      chooseFile(input, {
+        name: "leer.md",
+        type: "text/markdown",
+        size: 0,
+        text: async () => "",
+      } as unknown as File);
+      await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Die ausgewählte Datei ist leer."));
+      expect(confirmSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      confirmSpy.mockRestore();
+    }
 
     fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), {
       target: { value: "## Maschinendaten\n\n```json\n{bad\n```" },

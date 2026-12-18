@@ -1,4 +1,5 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLang } from "../i18n";
 import type {
   SessionApplicationUpdateChanges,
@@ -29,6 +30,8 @@ import type {
 import { ApplicationValidationError } from "../lib/applications/applicationValidation";
 import { canTransitionApplicationStatus } from "../lib/applications/applicationDomain";
 import ApplicationEditForm, { type ApplicationEditFormHandle } from "./ApplicationEditForm";
+import ApplicationEditMask from "./ApplicationEditMask";
+import PremiumNavigationDots from "./PremiumNavigationDots";
 import ApplicationOwnLetterEditor, { type ApplicationOwnLetterEditorHandle } from "./ApplicationOwnLetterEditor";
 import ApplicationCard from "./ApplicationCard";
 import ApplicationMigrationDialog from "./ApplicationMigrationDialog";
@@ -83,10 +86,13 @@ interface Props {
 }
 
 type ApplicationTab = "overview" | "communication" | "documents" | "history";
+type MobilePane = "list" | "detail";
 type PendingNavigation = {
   target:
     | { kind: "tab"; tab: ApplicationTab }
-    | { kind: "application"; localId: string; tab?: ApplicationTab };
+    | { kind: "application"; localId: string; tab?: ApplicationTab }
+    | { kind: "area"; area: WorkspaceArea }
+    | { kind: "close" };
   source: "edit" | "ownLetter";
 };
 type PendingMocefAction =
@@ -326,6 +332,10 @@ export default function ApplicationsSection({
   const [busy, setBusy] = useState(false);
   const [letterDirty, setLetterDirty] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // 01L: mobile list/detail pane state; desktop always shows both panes.
+  const [mobilePane, setMobilePane] = useState<MobilePane>(() =>
+    initialRouteRef.current?.applicationId ? "detail" : "list"
+  );
   const [filter, setFilter] = useState<ApplicationFilter>("all");
   const [sort, setSort] = useState<ApplicationSort>("newest");
   const [pendingSubmit, setPendingSubmit] = useState(false);
@@ -366,6 +376,10 @@ export default function ApplicationsSection({
   const jumpHighlightTimerRef = useRef<number | null>(null);
   const revealFrameRef = useRef<number | null>(null);
   const pendingMocefActionRef = useRef<PendingMocefAction | null>(null);
+  const editTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const selectApplicationRef = useRef<
+    (id: string, options?: { tab?: ApplicationTab }) => boolean
+  >(() => false);
   const mountedRef = useRef(true);
   const applicationsRef = useRef<SessionApplicationV1[]>([]);
   const repositoryRef = useRef(repository);
@@ -378,6 +392,10 @@ export default function ApplicationsSection({
   const ownLetterEditorRef = useRef<ApplicationOwnLetterEditorHandle | null>(null);
   const pendingNavigationRef = useRef<PendingNavigation | null>(null);
   const pendingNavigationSaveRef = useRef<HTMLButtonElement | null>(null);
+  const pendingNavigationDialogRef = useRef<HTMLDivElement | null>(null);
+  const mobilePaneRef = useRef<MobilePane>(mobilePane);
+  const listScrollTopRef = useRef(0);
+  mobilePaneRef.current = mobilePane;
   const appliedOpenRequestRef = useRef<ApplicationsOpenRequest | null>(null);
   const closeRequestedForRequestRef = useRef<ApplicationsOpenRequest | null>(null);
   const onOpenRequestHandledRef = useRef(onOpenRequestHandled);
@@ -498,6 +516,8 @@ export default function ApplicationsSection({
     setManualDescriptionTarget(null);
     pendingMocefActionRef.current = null;
     setMocefDirty(false);
+    setMobilePane("list");
+    listScrollTopRef.current = 0;
     setDetailHighlightId(null);
     if (detailHighlightTimerRef.current !== null) {
       window.clearTimeout(detailHighlightTimerRef.current);
@@ -521,6 +541,7 @@ export default function ApplicationsSection({
       if (applications.some((application) => application.localId === requested)) {
         routeInitialApplicationIdRef.current = null;
         setSelectedId(requested);
+        setMobilePane("detail");
         return;
       }
       if (applications.length === 0) return;
@@ -549,6 +570,10 @@ export default function ApplicationsSection({
     appliedNavigationRef.current = navigationTarget;
     if (navigationTarget.tab) setActiveTab(navigationTarget.tab);
     if (navigationTarget.localId) setSelectedId(navigationTarget.localId);
+    if (navigationTarget.localId || navigationTarget.tab) {
+      captureListScroll();
+      setMobilePane("detail");
+    }
     if (routeEnabled) {
       writeProfileRouteState(
         {
@@ -573,7 +598,9 @@ export default function ApplicationsSection({
       if (window.location.pathname !== "/profil") return;
       const next = parseProfileRouteState();
       if (next.tab !== "applications") return;
+      captureListScroll();
       setActiveTab(next.applicationView);
+      setMobilePane("detail");
       if (next.applicationId) {
         const exists = applicationsRef.current.some(
           (application) => application.localId === next.applicationId
@@ -641,6 +668,14 @@ export default function ApplicationsSection({
   }, [applications, filter, sort]);
 
   const selected = applications.find((application) => application.localId === selectedId) ?? null;
+  // 01L review M3: never leave the mobile detail pane blank when the selected
+  // application disappears (delete, repository refresh, filter/empty state).
+  useEffect(() => {
+    if (!hasLoaded || selected) return;
+    if (mobilePane === "detail" && !routeInitialApplicationIdRef.current) {
+      setMobilePane("list");
+    }
+  }, [hasLoaded, selected, mobilePane]);
   const repositoryReady = loadedRepositoryRef.current === repository;
   const isInitialLoading = !repositoryReady || (loading && !hasLoaded);
   const isRefreshing = repositoryReady && loading && hasLoaded;
@@ -729,6 +764,94 @@ export default function ApplicationsSection({
   const tabId = (tab: ApplicationTab) => `${tabBaseId}-tab-${tab}`;
   const panelId = (tab: ApplicationTab) => `${tabBaseId}-panel-${tab}`;
 
+  // 01L review M2: display:none resets scrollTop in real browsers when the
+  // mobile detail pane hides the list. Track the real list scroll separately
+  // and only touch it while the list is actually visible.
+  const isNarrowListViewport = () => {
+    if (typeof window === "undefined") return false;
+    if (typeof window.matchMedia === "function") {
+      const query = window.matchMedia("(max-width: 980px)");
+      if (query?.matches) return true;
+    }
+    return (
+      typeof window.innerWidth === "number" &&
+      window.innerWidth > 0 &&
+      window.innerWidth <= 980
+    );
+  };
+
+  const isListHiddenOnMobile = (list: HTMLElement): boolean => {
+    if (mobilePaneRef.current === "detail" && isNarrowListViewport()) return true;
+    if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+      const style = window.getComputedStyle(list);
+      if (style.display === "none" || style.visibility === "hidden") return true;
+    }
+    return false;
+  };
+
+  const captureListScroll = () => {
+    const list = applicationsListRef.current;
+    if (!list) return;
+    if (mobilePaneRef.current === "detail") return;
+    if (isListHiddenOnMobile(list)) return;
+    listScrollTopRef.current = list.scrollTop;
+  };
+
+  const handleListScroll = () => {
+    const list = applicationsListRef.current;
+    if (!list) return;
+    if (mobilePaneRef.current === "detail") return;
+    if (isListHiddenOnMobile(list)) return;
+    listScrollTopRef.current = list.scrollTop;
+  };
+
+  // 01L: bring the selected card into view inside the independent list scroll
+  // container only. Never touches page/document scroll; safe on refresh because
+  // the effect below depends on explicit selection/filter/sort state.
+  const revealListItemInContainer = (applicationId: string) => {
+    const list = applicationsListRef.current;
+    if (!list) return;
+    if (isListHiddenOnMobile(list)) return;
+    const row =
+      Array.from(list.querySelectorAll<HTMLElement>("[data-application-id]")).find(
+        (element) => element.dataset.applicationId === applicationId
+      ) ?? null;
+    if (!row) return;
+    const listRect = list.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    const margin = 8;
+    if (listRect.height > 0 && rowRect.height > 0) {
+      if (rowRect.top < listRect.top) {
+        list.scrollTop = Math.max(0, list.scrollTop + rowRect.top - listRect.top - margin);
+      } else if (rowRect.bottom > listRect.bottom) {
+        list.scrollTop = Math.max(
+          0,
+          list.scrollTop + rowRect.bottom - listRect.bottom + margin
+        );
+      }
+      listScrollTopRef.current = list.scrollTop;
+      return;
+    }
+    const listHeight = list.clientHeight;
+    if (listHeight <= 0 || row.offsetHeight <= 0) return;
+    const rowTop = row.offsetTop;
+    const rowBottom = rowTop + row.offsetHeight;
+    if (rowTop < list.scrollTop) {
+      list.scrollTop = Math.max(0, rowTop - margin);
+    } else if (rowBottom > list.scrollTop + listHeight) {
+      list.scrollTop = Math.max(0, rowBottom - listHeight + margin);
+    }
+    listScrollTopRef.current = list.scrollTop;
+  };
+
+  useEffect(() => {
+    if (!selectedId || typeof window === "undefined") return;
+    const frame = window.requestAnimationFrame(() => {
+      if (mountedRef.current) revealListItemInContainer(selectedId);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedId, filter, sort]);
+
   const clearDetailHighlight = () => {
     if (detailHighlightTimerRef.current !== null) {
       window.clearTimeout(detailHighlightTimerRef.current);
@@ -768,10 +891,36 @@ export default function ApplicationsSection({
     });
   };
 
+  const closeEditMask = (restoreFocus = true) => {
+    setEditing(false);
+    setEditDirty(false);
+    setEditError("");
+    if (restoreFocus && typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        if (!mountedRef.current) return;
+        editTriggerRef.current?.focus({ preventScroll: true });
+      });
+    }
+  };
+
+  // 01L review M1: user-initiated close (X, Escape, form Cancel) must not
+  // silently drop dirty edit input. Clean closes stay immediate; dirty closes
+  // open the existing pending-navigation guard above the mask.
+  const requestCloseEditMask = () => {
+    if (busy) return;
+    if (editDirty) {
+      beginPendingNavigation({ kind: "close" }, "edit");
+      return;
+    }
+    closeEditMask(true);
+  };
+
   const applySelection = (id: string, tab?: ApplicationTab) => {
     const nextTab = tab ?? "overview";
+    captureListScroll();
     setSelectedId(id);
     setActiveTab(nextTab);
+    setMobilePane("detail");
     setEditing(false);
     setEditDirty(false);
     setOwnLetterDirty(false);
@@ -791,6 +940,14 @@ export default function ApplicationsSection({
   };
 
   const applyPendingNavigation = (target: PendingNavigation["target"]) => {
+    if (target.kind === "close") {
+      closeEditMask(true);
+      return;
+    }
+    if (target.kind === "area") {
+      performWorkspaceAreaSelection(target.area);
+      return;
+    }
     if (target.kind === "tab") {
       setActiveTab(target.tab);
       setError("");
@@ -805,8 +962,10 @@ export default function ApplicationsSection({
       return;
     }
     const nextTab = target.tab ?? "overview";
+    captureListScroll();
     setSelectedId(target.localId);
     setActiveTab(nextTab);
+    setMobilePane("detail");
     setEditing(false);
     setEditDirty(false);
     setOwnLetterDirty(false);
@@ -895,9 +1054,35 @@ export default function ApplicationsSection({
     if (!pendingNavigation) return;
     const frame = requestAnimationFrame(() => pendingNavigationSaveRef.current?.focus());
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      continueEditing();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        continueEditing();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = pendingNavigationDialogRef.current;
+      if (!dialog) return;
+      const focusables = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -918,6 +1103,7 @@ export default function ApplicationsSection({
     };
     if (!guardNavigation(pendingTarget)) return false;
     if (id === selectedId) {
+      captureListScroll();
       if (nextTab) {
         setActiveTab(nextTab);
         if (routeEnabled) {
@@ -928,7 +1114,9 @@ export default function ApplicationsSection({
           );
         }
       }
+      setMobilePane("detail");
       revealApplicationDetail(id);
+      revealListItemInContainer(id);
       return true;
     }
     if (workspaceOpen && mocefDirty) {
@@ -947,6 +1135,11 @@ export default function ApplicationsSection({
     applySelection(id, nextTab);
     return true;
   };
+
+  selectApplicationRef.current = selectApplication;
+  const handleCardSelect = useCallback((localId: string) => {
+    selectApplicationRef.current(localId);
+  }, []);
 
   const selectTab = (tab: ApplicationTab): boolean => {
     if (tab === activeTab) return true;
@@ -979,14 +1172,44 @@ export default function ApplicationsSection({
     });
   };
 
+  const focusSelectedListCard = () => {
+    applicationsListRef.current
+      ?.querySelector<HTMLButtonElement>(".applications-list__item--active")
+      ?.focus({ preventScroll: true });
+  };
+
+  const handleMobileBackToList = () => {
+    setMobilePane("list");
+    requestAnimationFrame(() => {
+      if (!mountedRef.current) return;
+      const list = applicationsListRef.current;
+      if (list) list.scrollTop = listScrollTopRef.current;
+      focusSelectedListCard();
+    });
+  };
+
   const handleShowApplicationList = () => {
+    setMobilePane("list");
     requestAnimationFrame(() => {
       const list = applicationsListRef.current;
+      if (list) list.scrollTop = listScrollTopRef.current;
       scrollToTarget(list);
-      list?.querySelector<HTMLButtonElement>(".applications-list__item--active")?.focus({
-        preventScroll: true,
-      });
+      focusSelectedListCard();
     });
+  };
+
+  const handleMobilePaneSelect = (id: string) => {
+    if (id === "list") {
+      setMobilePane("list");
+      requestAnimationFrame(() => {
+        if (!mountedRef.current) return;
+        const list = applicationsListRef.current;
+        if (list) list.scrollTop = listScrollTopRef.current;
+      });
+      return;
+    }
+    captureListScroll();
+    setMobilePane("detail");
   };
 
   const handleOpenDraft = () => {
@@ -1281,6 +1504,10 @@ export default function ApplicationsSection({
           pendingNavigationRef.current = null;
           setPendingNavigation(null);
           applyPendingNavigation(pending.target);
+        } else if (typeof window !== "undefined") {
+          window.requestAnimationFrame(() => {
+            if (mountedRef.current) editTriggerRef.current?.focus({ preventScroll: true });
+          });
         }
       },
       (message, err) => {
@@ -1291,6 +1518,11 @@ export default function ApplicationsSection({
           setEditDirty(false);
           pendingNavigationRef.current = null;
           setPendingNavigation(null);
+          if (typeof window !== "undefined") {
+            window.requestAnimationFrame(() => {
+              if (mountedRef.current) editTriggerRef.current?.focus({ preventScroll: true });
+            });
+          }
         }
       }
     );
@@ -1350,6 +1582,7 @@ export default function ApplicationsSection({
       setEditing(false);
       setEditError("");
       setSelectedId(null);
+      if (mobilePaneRef.current === "detail") setMobilePane("list");
       setOperationNotice(t("applications.notice.deleted"));
     });
   };
@@ -1521,7 +1754,9 @@ export default function ApplicationsSection({
     appliedOpenRequestRef.current = openRequest;
     closeRequestedForRequestRef.current = null;
     if (openRequest.kind === "status") {
+      captureListScroll();
       setFilter(openRequest.status);
+      setMobilePane("detail");
       setActiveArea("applications");
       onOpenRequestHandledRef.current?.();
       focusAreaTarget("applications-title");
@@ -1534,7 +1769,7 @@ export default function ApplicationsSection({
     );
   }, [openRequest, hasLoaded, loadError, applications.length, workspaceOpen]);
 
-  const selectWorkspaceArea = (next: WorkspaceArea) => {
+  const performWorkspaceAreaSelection = (next: WorkspaceArea) => {
     if (next === "mocef") {
       setActiveArea("mocef");
       if (!workspaceOpen) setMocefOpenRequest((value) => value + 1);
@@ -1550,6 +1785,11 @@ export default function ApplicationsSection({
       return;
     }
     performAreaJump(next);
+  };
+
+  const selectWorkspaceArea = (next: WorkspaceArea) => {
+    if (!guardNavigation({ kind: "area", area: next })) return;
+    performWorkspaceAreaSelection(next);
   };
 
   const handleMocefOpenChange = (nextOpen: boolean) => {
@@ -1923,14 +2163,33 @@ export default function ApplicationsSection({
       )}
 
       {showData && (
-        <div className="applications-layout">
-          <ul ref={applicationsListRef} className="applications-list" aria-label={t("applications.listAria")}>
+        <PremiumNavigationDots
+          className="applications-mobile-dots"
+          ariaLabel={lang === "de" ? "Mobile Bewerbungsansicht wechseln" : "Switch mobile application view"}
+          activeId={mobilePane}
+          onSelect={handleMobilePaneSelect}
+          items={[
+            { id: "list", label: lang === "de" ? "Liste" : "List" },
+            { id: "detail", label: "Details" },
+          ]}
+        />
+      )}
+
+      {showData && (
+        <div className="applications-layout" data-mobile-pane={mobilePane}>
+          <ul
+            ref={applicationsListRef}
+            className="applications-list"
+            aria-label={t("applications.listAria")}
+            tabIndex={0}
+            onScroll={handleListScroll}
+          >
             {visible.length === 0 ? <li className="applications-empty">{t("applications.noFilterResults")}</li> : visible.map((application) => (
-              <li key={application.localId}>
+              <li key={application.localId} data-application-id={application.localId}>
                 <ApplicationCard
                   application={application}
                   selected={selected?.localId === application.localId}
-                  onSelect={() => selectApplication(application.localId)}
+                  onSelect={handleCardSelect}
                 />
               </li>
             ))}
@@ -1948,7 +2207,15 @@ export default function ApplicationsSection({
             >
               <h4 className="applications-detail__title">{t("applications.detailAria")}</h4>
               <div className="applications-detail__head">
-                <div>
+                <div className="applications-detail__heading">
+                  <button
+                    type="button"
+                    className="applications-detail__back"
+                    onClick={handleMobileBackToList}
+                  >
+                    <span aria-hidden="true">←</span>
+                    <span>{lang === "de" ? "Zurück zur Liste" : "Back to list"}</span>
+                  </button>
                   <h5 ref={overviewHeadingRef} tabIndex={-1}>{selected.job.title}</h5>
                   <p>{selected.job.companyName} · {selected.job.location.join(", ") || "-"}</p>
                 </div>
@@ -1958,6 +2225,7 @@ export default function ApplicationsSection({
                   </span>
                   {!editing && (
                     <button
+                      ref={editTriggerRef}
                       type="button"
                       className="letter-btn"
                       onClick={() => {
@@ -2006,45 +2274,6 @@ export default function ApplicationsSection({
                 ))}
               </div>
 
-              {pendingNavigation && (
-                <div
-                  className="applications-confirm applications-edit-navigation"
-                  role="alertdialog"
-                  aria-labelledby="applications-edit-unsaved-title"
-                  aria-describedby="applications-edit-unsaved-text"
-                >
-                  <h5 id="applications-edit-unsaved-title">{t(
-                    pendingNavigation.source === "ownLetter"
-                      ? "applications.ownLetter.unsavedTitle"
-                      : "applications.edit.unsavedTitle"
-                  )}</h5>
-                  <p id="applications-edit-unsaved-text">{t(
-                    pendingNavigation.source === "ownLetter"
-                      ? "applications.ownLetter.unsavedText"
-                      : "applications.edit.unsavedText"
-                  )}</p>
-                  <div className="applications-edit-navigation__actions">
-                    <button
-                      ref={pendingNavigationSaveRef}
-                      type="button"
-                      className="letter-btn"
-                      onClick={savePendingEdit}
-                      disabled={busy}
-                    >
-                      {pendingNavigation.source === "ownLetter"
-                        ? t("applications.ownLetter.saveAndSwitch")
-                        : t("applications.edit.saveAndSwitch")}
-                    </button>
-                    <button type="button" className="btn-ghost" onClick={discardPendingEdit} disabled={busy}>
-                      {t("applications.edit.discardChanges")}
-                    </button>
-                    <button type="button" className="btn-ghost" onClick={continueEditing}>
-                      {t("applications.edit.continueEditing")}
-                    </button>
-                  </div>
-                </div>
-              )}
-
               {error && <p className="letter-review-warning" role="alert">{error}</p>}
               {(busy || operationNotice) && (
                 <p className="applications-operation-status" role="status" aria-live="polite">
@@ -2060,23 +2289,7 @@ export default function ApplicationsSection({
                   aria-labelledby={tabId("overview")}
                   tabIndex={0}
                 >
-                  {editing ? (
-                    <ApplicationEditForm
-                      ref={editFormRef}
-                      key={`${selected.localId}-${selected.version}`}
-                      application={selected}
-                      busy={busy}
-                      error={editError}
-                      onSave={handleSaveEdits}
-                      onDirtyChange={setEditDirty}
-                      onCancel={() => {
-                        setEditing(false);
-                        setEditDirty(false);
-                        setEditError("");
-                      }}
-                    />
-                  ) : (
-                    <>
+                  <>
                       {selected.job.originalUrl && (
                         <a className="remaining-link" href={selected.job.originalUrl} target="_blank" rel="noopener noreferrer">
                           {t("applications.openOriginal")}
@@ -2101,8 +2314,7 @@ export default function ApplicationsSection({
                         <p><strong>{t("applications.expectation")}:</strong> {formatSalary(selected.salary?.expectation, t)}</p>
                         <p><strong>{t("applications.offer")}:</strong> {formatSalary(selected.salary?.offer, t)}</p>
                       </section>
-                    </>
-                  )}
+                  </>
 
                   {selected.followUp && (
                     <div
@@ -2502,6 +2714,79 @@ export default function ApplicationsSection({
           onClose={() => setMigrationOpen(false)}
         />
       ) : null}
+      {editing && selected ? (
+        <ApplicationEditMask
+          key={`${selected.localId}-${selected.version}`}
+          title={t("applications.edit.title")}
+          description={
+            lang === "de"
+              ? "Bearbeite die Bewerbungsdaten unabhängig von Liste und Detailansicht."
+              : "Edit the application details independently of the list and detail view."
+          }
+          closeLabel={lang === "de" ? "Bearbeitungsdialog schließen" : "Close edit dialog"}
+          busy={busy}
+          blocked={Boolean(pendingNavigation)}
+          onClose={() => requestCloseEditMask()}
+        >
+          <ApplicationEditForm
+            ref={editFormRef}
+            key={`${selected.localId}-${selected.version}`}
+            application={selected}
+            busy={busy}
+            error={editError}
+            onSave={handleSaveEdits}
+            onDirtyChange={setEditDirty}
+            onCancel={() => requestCloseEditMask()}
+          />
+        </ApplicationEditMask>
+      ) : null}
+      {pendingNavigation && typeof document !== "undefined"
+        ? createPortal(
+            <div className="applications-guard-layer">
+              <div
+                ref={pendingNavigationDialogRef}
+                className="applications-confirm applications-edit-navigation"
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby="applications-edit-unsaved-title"
+                aria-describedby="applications-edit-unsaved-text"
+              >
+                <h5 id="applications-edit-unsaved-title">{t(
+                  pendingNavigation.source === "ownLetter"
+                    ? "applications.ownLetter.unsavedTitle"
+                    : "applications.edit.unsavedTitle"
+                )}</h5>
+                <p id="applications-edit-unsaved-text">{t(
+                  pendingNavigation.source === "ownLetter"
+                    ? "applications.ownLetter.unsavedText"
+                    : "applications.edit.unsavedText"
+                )}</p>
+                <div className="applications-edit-navigation__actions">
+                  <button
+                    ref={pendingNavigationSaveRef}
+                    type="button"
+                    className="letter-btn"
+                    onClick={savePendingEdit}
+                    disabled={busy}
+                  >
+                    {pendingNavigation.source === "ownLetter"
+                      ? t("applications.ownLetter.saveAndSwitch")
+                      : pendingNavigation.target.kind === "close"
+                        ? t("applications.edit.saveChanges")
+                        : t("applications.edit.saveAndSwitch")}
+                  </button>
+                  <button type="button" className="btn-ghost" onClick={discardPendingEdit} disabled={busy}>
+                    {t("applications.edit.discardChanges")}
+                  </button>
+                  <button type="button" className="btn-ghost" onClick={continueEditing}>
+                    {t("applications.edit.continueEditing")}
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </section>
   );
 }

@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CareerContextExchange } from "./CareerContextExchange";
 import { exportCareerContextMarkdown } from "../lib/career/contextExchange";
+import { formatFileSize } from "../lib/fileSize";
 import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
 import { LangProvider } from "../i18n";
 
@@ -26,9 +27,26 @@ function context(language: "de" | "en" = "de"): CareerContextV1 {
   };
 }
 
+function chooseFile(input: HTMLInputElement, file: File): void {
+  Object.defineProperty(input, "files", { configurable: true, value: [file] });
+  fireEvent.change(input);
+}
+
+function markdownFile(name: string, text: string, options?: { type?: string; size?: number; fail?: boolean }): File {
+  return {
+    name,
+    type: options?.type ?? "text/markdown",
+    size: options?.size ?? text.length,
+    text: async () => {
+      if (options?.fail) throw new Error("read failed");
+      return text;
+    },
+  } as unknown as File;
+}
+
 describe("CareerContextExchange", () => {
   beforeEach(() => localStorage.setItem("mj-lang", "de"));
-  afterEach(() => { cleanup(); localStorage.clear(); });
+  afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
   it("shows a preview, requires confirmation and forwards the merged context", () => {
     const base = context();
     const applied: CareerContextV1[] = [];
@@ -103,7 +121,166 @@ describe("CareerContextExchange", () => {
     expect(screen.getByRole("heading", { name: "Exchange career context" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Export current context" }));
     expect((screen.getByLabelText("Markdown import") as HTMLTextAreaElement).value).toContain("Schema version");
+    expect(screen.getByLabelText("Career context Markdown file")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Choose Markdown file" })).toBeInTheDocument();
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "Clear session context" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
     expect(reset).toBe(1);
+  });
+
+  it("loads a selected local Markdown file into the editor and preview without network calls", async () => {
+    const fetchSpy = vi.fn(() => { throw new Error("network should not be used"); });
+    vi.stubGlobal("fetch", fetchSpy);
+    try {
+      const base = context();
+      render(
+        <LangProvider>
+          <CareerContextExchange baseContext={base} />
+        </LangProvider>,
+      );
+      const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+      expect(input).toHaveAttribute("accept", ".md,text/markdown,text/plain");
+      expect(input).toHaveClass("visually-hidden");
+      const markdown = exportCareerContextMarkdown(base);
+      chooseFile(input, markdownFile("context.md", markdown));
+      expect(input.value).toBe("");
+      expect(await screen.findByText(`Ausgewählte Datei: context.md (${formatFileSize(markdown.length, "de-DE")})`)).toBeInTheDocument();
+      expect(screen.getByLabelText("Markdown-Import")).toHaveValue(markdown);
+      fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+      expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(sessionStorage.length).toBe(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("shows localized errors for invalid, too large, empty and unreadable files and resets the input", async () => {
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+
+    chooseFile(input, markdownFile("context.txt", "x", { type: "application/pdf" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Bitte wähle eine Markdown-Datei.");
+    expect(input.value).toBe("");
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
+
+    chooseFile(input, markdownFile("big.md", "x", { size: 1024 * 1024 + 1 }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Die Datei überschreitet das Limit von 1 MiB.");
+    expect(input.value).toBe("");
+
+    chooseFile(input, markdownFile("broken.md", "x", { fail: true }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Die Datei konnte nicht gelesen werden.");
+    expect(input.value).toBe("");
+
+    chooseFile(input, markdownFile("empty.md", "   "));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Die ausgewählte Datei ist leer.");
+    expect(input.value).toBe("");
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+  });
+
+  it("guards unsaved Markdown on file selection, export and reset; cancel keeps text/errors", async () => {
+    const base = context();
+    const onReset = vi.fn();
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} onReset={onReset} />
+      </LangProvider>,
+    );
+    const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+    fireEvent.change(textarea, { target: { value: "Unsaved Markdown" } });
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
+
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    chooseFile(input, markdownFile("context.md", exportCareerContextMarkdown(base)));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy).toHaveBeenLastCalledWith(expect.stringContaining("ungespeicherte Eingaben"));
+    expect(input.value).toBe("");
+    expect(textarea).toHaveValue("Unsaved Markdown");
+    expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Aktuellen Kontext exportieren" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(2);
+    expect(textarea).toHaveValue("Unsaved Markdown");
+    expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
+    expect(screen.queryByText("Kontext exportiert. Markdown vor dem Teilen prüfen.")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Sitzungskontext löschen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(3);
+    expect(textarea).toHaveValue("Unsaved Markdown");
+    expect(onReset).not.toHaveBeenCalled();
+
+    confirmSpy.mockReturnValue(true);
+    fireEvent.click(screen.getByRole("button", { name: "Sitzungskontext löschen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(4);
+    expect(textarea).toHaveValue("");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(onReset).toHaveBeenCalledTimes(1);
+    expect(input.value).toBe("");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+  });
+
+  it("guards replacing a loaded file and preview; cancel keeps filename/preview and confirm replaces", async () => {
+    const base = context();
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} />
+      </LangProvider>,
+    );
+    const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+    const firstMarkdown = exportCareerContextMarkdown(base);
+    chooseFile(input, markdownFile("first.md", firstMarkdown));
+    expect(await screen.findByText(/Ausgewählte Datei: first\.md/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    chooseFile(input, markdownFile("second.md", firstMarkdown));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(input.value).toBe("");
+    expect(textarea).toHaveValue(firstMarkdown);
+    expect(screen.getByText(/Ausgewählte Datei: first\.md/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+
+    confirmSpy.mockReturnValue(true);
+    chooseFile(input, markdownFile("second.md", firstMarkdown));
+    expect(confirmSpy).toHaveBeenCalledTimes(2);
+    expect(input.value).toBe("");
+    expect(await screen.findByText(/Ausgewählte Datei: second\.md/)).toBeInTheDocument();
+    await waitFor(() => expect(textarea).toHaveValue(firstMarkdown));
+    expect(screen.queryByRole("heading", { name: "Vorschau" })).toBeNull();
+  });
+
+  it("export and reset proceed after confirmation and clear state/filename/errors", () => {
+    const base = context();
+    const onReset = vi.fn();
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} onReset={onReset} />
+      </LangProvider>,
+    );
+    const textarea = screen.getByLabelText("Markdown-Import") as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: "Unsaved Markdown" } });
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    fireEvent.click(screen.getByRole("button", { name: "Aktuellen Kontext exportieren" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(textarea.value).toContain("mays.career-context");
+    expect(screen.getByRole("status")).toHaveTextContent("Kontext exportiert. Markdown vor dem Teilen prüfen.");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Sitzungskontext löschen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(2);
+    expect(textarea).toHaveValue("");
+    expect(screen.queryByText("Kontext exportiert. Markdown vor dem Teilen prüfen.")).toBeNull();
+    expect(onReset).toHaveBeenCalledTimes(1);
   });
 });

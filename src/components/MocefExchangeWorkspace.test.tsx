@@ -82,9 +82,9 @@ describe("MOCEF preview invalidation", () => {
 
 describe("MOCEF workspace C13 — back keeps current work state", () => {
   beforeEach(() => localStorage.setItem("mj-lang", "de"));
-  afterEach(() => { cleanup(); localStorage.removeItem("mj-lang"); });
+  afterEach(() => { cleanup(); localStorage.removeItem("mj-lang"); vi.restoreAllMocks(); });
 
-  it("returns to applications without redirecting and keeps selection and draft state on reopen", async () => {
+  it("returns to applications without redirecting and keeps selection while discarding dirty import input on confirm", async () => {
     const app = {
       schemaVersion: 1 as const,
       localId: "back-local-1",
@@ -116,13 +116,21 @@ describe("MOCEF workspace C13 — back keeps current work state", () => {
     const draft = "Entwurf bleibt erhalten";
     fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), { target: { value: draft } });
 
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
+    expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining("Import-Eingabe"));
+    expect(screen.getByRole("tab", { name: "Import-Vorschau" })).toBeInTheDocument();
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(draft);
+    expect(window.location.href).toBe(hrefBefore);
+
+    confirmSpy.mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
     expect(screen.queryByRole("tab", { name: "Import-Vorschau" })).toBeNull();
     expect(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" })).toHaveFocus();
     expect(window.location.href).toBe(hrefBefore);
 
     fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
-    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(draft);
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
     fireEvent.click(screen.getByRole("tab", { name: "Export" }));
     expect((screen.getByRole("checkbox", { name: "Back Engineer" }) as HTMLInputElement).checked).toBe(true);
     expect((screen.getByLabelText("Gehaltsvorstellung und -angebot") as HTMLInputElement).checked).toBe(true);

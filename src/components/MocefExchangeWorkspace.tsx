@@ -3,6 +3,7 @@ import type { ApplicationRepository } from "../lib/applications/repositoryTypes"
 import type { SessionApplicationV1 } from "../lib/applications/sessionApplications";
 import { useLang } from "../i18n";
 import { parseMocefMarkdown } from "../lib/mocef/parser";
+import { fileSizeLocale, formatFileSize } from "../lib/fileSize";
 import {
   buildChangesTemplate,
   buildConflictReport,
@@ -223,6 +224,7 @@ export default function MocefExchangeWorkspace({
     () => new Set(initialRouteRef.current?.mocefSelectedIds ?? [])
   );
   const [importText, setImportText] = useState("");
+  const [selectedFile, setSelectedFile] = useState<{ name: string; size: number } | null>(null);
   const [preview, setPreview] = useState<MocefPreview | null>(null);
   const [readOnlyConflict, setReadOnlyConflict] = useState<MocefApplicationDocument | null>(null);
   const [workflowOpen, setWorkflowOpen] = useState(false);
@@ -246,6 +248,31 @@ export default function MocefExchangeWorkspace({
   const previousCloseRequestRef = useRef(closeRequest);
   const selectAllRef = useRef<HTMLInputElement>(null);
 
+  // Local-only unsaved import state: pasted/typed Markdown, a selected local
+  // file, a preview or a read-only conflict report all count as dirty input.
+  const importDirty =
+    importText.length > 0 ||
+    selectedFile !== null ||
+    preview !== null ||
+    readOnlyConflict !== null;
+  const combinedDirty = workflowDirty || importDirty;
+
+  const resetFileInput = () => {
+    if (fileRef.current) fileRef.current.value = "";
+  };
+
+  const resetImportInput = () => {
+    previewEpochRef.current += 1;
+    setImportText("");
+    importTextRef.current = "";
+    setSelectedFile(null);
+    setPreview(null);
+    setReadOnlyConflict(null);
+    setConfirmed(false);
+    setImportError("");
+    resetFileInput();
+  };
+
   const beginPreviewRun = () => {
     previewRunsRef.current += 1;
     setPreviewBusy(true);
@@ -256,15 +283,16 @@ export default function MocefExchangeWorkspace({
   };
 
   const confirmDiscardWorkflow = () => {
-    if (!workflowDirty) return true;
+    if (!combinedDirty) return true;
     if (typeof window === "undefined" || typeof window.confirm !== "function") return false;
-    return window.confirm(t("mocef.workflow.discardPrompt"));
+    const promptKey = workflowDirty ? "mocef.workflow.discardPrompt" : "mocef.import.discardPrompt";
+    return window.confirm(t(promptKey));
   };
 
   const invalidatePreview = (confirmDirty = true) => {
-    // Unsaved workflow form input must not be dropped silently for user actions.
-    // Repository/data refreshes invalidate the preview without a blocking prompt;
-    // the apply path still checks the fingerprint and fails stale.
+    // Unsaved workflow form or import input must not be dropped silently for
+    // user actions. Repository/data refreshes invalidate the preview without a
+    // blocking prompt; the apply path still checks the fingerprint and fails stale.
     if (confirmDirty && !confirmDiscardWorkflow()) return;
     previewEpochRef.current += 1;
     setPreview(null);
@@ -277,6 +305,7 @@ export default function MocefExchangeWorkspace({
     if (!confirmDiscardWorkflow()) return false;
     focusOpenOnCloseRef.current = true;
     setWorkflowDirty(false);
+    resetImportInput();
     setOpen(false);
     return true;
   };
@@ -290,8 +319,8 @@ export default function MocefExchangeWorkspace({
     onOpenChangeRef.current?.(open);
   }, [open]);
   useEffect(() => {
-    onDirtyChangeRef.current?.(workflowDirty);
-  }, [workflowDirty]);
+    onDirtyChangeRef.current?.(combinedDirty);
+  }, [combinedDirty]);
   useEffect(() => {
     // A closed workspace or an unmounted workflow panel cannot keep unsaved
     // form input dirty; reset the propagated flag in those states.
@@ -467,22 +496,39 @@ export default function MocefExchangeWorkspace({
       return;
     }
     if (file.size > 1024 * 1024) { setImportError(t("mocef.import.tooLarge")); return; }
+    if (importDirty) {
+      if (typeof window === "undefined" || typeof window.confirm !== "function") return;
+      if (!window.confirm(t("mocef.import.replacePrompt"))) return;
+      resetImportInput();
+    }
     setBusy(true);
     setImportError("");
+    const epoch = ++previewEpochRef.current;
     try {
       const text = await file.text();
-      setImportText(text);
-      importTextRef.current = text;
+      if (epoch !== previewEpochRef.current) return;
       if (!text.trim()) {
+        setSelectedFile(null);
+        setImportText("");
+        importTextRef.current = "";
         setPreview(null);
         setReadOnlyConflict(null);
         setConfirmed(false);
         setImportError(t("mocef.import.emptyFile"));
         return;
       }
+      setSelectedFile({ name: file.name, size: file.size });
+      setImportText(text);
+      importTextRef.current = text;
       await parseAndPreview(text);
     } catch {
-      setImportError(t("mocef.import.readFailed"));
+      if (epoch === previewEpochRef.current) {
+        setSelectedFile(null);
+        setPreview(null);
+        setReadOnlyConflict(null);
+        setConfirmed(false);
+        setImportError(t("mocef.import.readFailed"));
+      }
     } finally {
       setBusy(false);
     }
@@ -501,10 +547,17 @@ export default function MocefExchangeWorkspace({
     }
   };
 
-  const onFile = (event: ChangeEvent<HTMLInputElement>) => { void readFile(event.target.files?.[0]); };
+  const onFile = (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    void readFile(file);
+  };
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
-    void readFile(event.dataTransfer.files?.[0]);
+    const file = event.dataTransfer.files?.[0];
+    resetFileInput();
+    void readFile(file);
   };
 
   const apply = async () => {
@@ -515,9 +568,7 @@ export default function MocefExchangeWorkspace({
     try {
       await applyMocefImport(preview.document, repository, storageMode, preview.fingerprint, true);
       setMessage(t("mocef.import.done"));
-      setPreview(null);
-      setImportText("");
-      setConfirmed(false);
+      resetImportInput();
       onChanged?.();
     } catch (error) {
       const code = error && typeof error === "object" && "code" in error ? (error as { code?: string }).code : undefined;
@@ -717,16 +768,25 @@ export default function MocefExchangeWorkspace({
               {storageMode === "remote" && <p className="mocef-warning" role="status">{t("mocef.import.risBlocked")}</p>}
               <div className="mocef-drop" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
                 <p>{t("mocef.import.drop")}</p>
-                <input ref={fileRef} type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
+                <input ref={fileRef} className="visually-hidden" type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
                 <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>{t("mocef.import.choose")}</button>
               </div>
+              {selectedFile && (
+                <p className="mocef-hint mocef-import__selected-file" role="status">
+                  {t("mocef.import.selectedFile", {
+                    name: selectedFile.name,
+                    size: formatFileSize(selectedFile.size, fileSizeLocale(lang)),
+                  })}
+                </p>
+              )}
               <label className="mocef-import__paste">
                 <span>{t("mocef.import.paste")}</span>
                 <textarea className="jm-cockpit-markdown-editor" value={importText} onChange={(event) => {
                   const value = event.currentTarget.value;
                   setImportText(value);
                   importTextRef.current = value;
-                  invalidatePreview();
+                  // Typing/pasting marks dirty without prompting per keystroke.
+                  invalidatePreview(false);
                 }} rows={8} spellCheck={false} />
               </label>
               <button type="button" className="letter-btn" disabled={busy || previewBusy || !importText.trim()} onClick={() => void parseAndPreview(importText)}>{t("mocef.import.preview")}</button>

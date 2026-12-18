@@ -23474,3 +23474,686 @@ button.application-status-badge:focus-visible,
     white-space: normal;
   }
 }
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L — WG-2: Applications cockpit layout,
+   independent edit mask, mobile list/detail panes and premium navigation dots.
+   Scoped additions only; 01J/01K behavior and base rules stay intact.
+   ========================================================================== */
+
+/* 01L-1: independently scrollable application list (desktop + mobile). The
+   detail pane keeps normal page reading flow and never scrolls with the list. */
+.applications-section .applications-layout {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-section .applications-layout > * {
+  min-width: 0;
+}
+
+.applications-section .applications-list {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  max-height: clamp(260px, 68vh, 760px);
+  padding: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand) 42%, var(--border)) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+@supports (height: 100dvh) {
+  .applications-section .applications-list {
+    max-height: clamp(260px, 68dvh, 760px);
+  }
+}
+
+.applications-section .applications-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.applications-section .applications-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 42%, var(--border));
+}
+
+.applications-section .applications-list:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* 01L QA fix: rows must keep their natural button height inside the flex
+   column list. Never shrink them and avoid content-visibility containment,
+   which collapsed the flex min-size and made 32 cards overlap in Chromium. */
+.applications-section .applications-list > li {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.applications-section .applications-list > li > .applications-list__item {
+  width: 100%;
+}
+
+@media (min-width: 981px) {
+  .applications-section .applications-layout > .applications-list {
+    position: sticky;
+    top: calc(var(--navbar-height, 74px) + 12px);
+    align-self: start;
+  }
+}
+
+/* 01L-2: independent edit mask (desktop centered dialog, mobile full-screen
+   sheet). Rendered in a portal to body, so fixed positioning is never trapped
+   by the blurred section/card ancestors. */
+.applications-edit-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(15, 23, 42, 0.46);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  overscroll-behavior: contain;
+}
+
+.applications-edit-mask__backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.applications-edit-mask__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: min(90vh, 900px);
+  max-height: min(90dvh, 900px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, var(--border));
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xl), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.applications-edit-mask__dialog:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-edit-mask__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent));
+}
+
+.applications-edit-mask__heading {
+  min-width: 0;
+}
+
+.applications-edit-mask__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.applications-edit-mask__description {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.applications-edit-mask__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.applications-edit-mask__close:hover:not(:disabled) {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+.applications-edit-mask__close:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-edit-mask__close:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.applications-edit-mask__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 18px 22px;
+}
+
+.applications-edit-mask .applications-edit {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.applications-edit-mask .applications-edit__section h4 {
+  color: var(--text);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.applications-edit-mask .letter-field,
+.applications-edit-mask .letter-field input,
+.applications-edit-mask .letter-field select,
+.applications-edit-mask .letter-field textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-edit-mask .applications-edit__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin: 0 -18px -22px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 96%, var(--accent));
+}
+
+.applications-edit-mask .applications-edit__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* 01L-3: mobile list/detail pane navigation. On desktop both panes stay
+   visible; only the small-screen media query hides the inactive pane. */
+.applications-section .applications-mobile-dots {
+  display: none;
+  margin: 0 0 4px;
+}
+
+.applications-section .applications-detail__heading {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.applications-section .applications-detail__heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.applications-section .applications-detail__back {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.applications-section .applications-detail__back:hover {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+.applications-section .applications-detail__back:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+/* 01L-4: reusable premium navigation dots (active elongated pill). */
+.premium-nav-dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.premium-nav-dots__rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent), 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.premium-nav-dots__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.premium-nav-dots__item:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.premium-nav-dots__item--active,
+.premium-nav-dots__item[aria-current="true"] {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--brand-dark) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-dark) 14%, transparent);
+}
+
+.premium-nav-dots__dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
+  transition: width 180ms ease, opacity 180ms ease, background-color 180ms ease;
+}
+
+.premium-nav-dots__item--active .premium-nav-dots__dot,
+.premium-nav-dots__item[aria-current="true"] .premium-nav-dots__dot {
+  width: 22px;
+  opacity: 1;
+  background: var(--brand-dark);
+}
+
+.premium-nav-dots__label {
+  line-height: 1;
+}
+
+.premium-nav-dots__item:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+/* 01L-5: pending dirty-guard alertdialog portal stays ABOVE the edit mask. */
+.applications-guard-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.52);
+  overscroll-behavior: contain;
+}
+
+.applications-guard-layer .applications-confirm.applications-edit-navigation {
+  width: min(540px, 100%);
+  max-height: min(88vh, 720px);
+  max-height: min(88dvh, 720px);
+  margin: 0;
+  padding: 18px;
+  gap: 12px;
+  overflow-y: auto;
+  border: 1px solid color-mix(in srgb, var(--brand-dark) 48%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xl);
+}
+
+.applications-guard-layer .applications-edit-navigation h5 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.applications-guard-layer .applications-edit-navigation p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.applications-guard-layer .applications-edit-navigation button {
+  min-height: 44px;
+}
+
+@media (max-width: 980px) {
+  .applications-section .applications-layout > .applications-list {
+    position: static;
+    max-height: min(58vh, 560px);
+    max-height: min(58dvh, 560px);
+  }
+
+  .applications-section .applications-layout[data-mobile-pane="list"] > .applications-detail {
+    display: none;
+  }
+
+  .applications-section .applications-layout[data-mobile-pane="detail"] > .applications-list {
+    display: none;
+  }
+
+  .applications-section .applications-mobile-dots {
+    display: block;
+  }
+
+  .applications-section .applications-detail__back {
+    display: inline-flex;
+  }
+
+  .applications-section .applications-detail__head {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 760px) {
+  .applications-edit-mask {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .applications-edit-mask__dialog {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .applications-edit-mask__header {
+    padding: 12px 14px;
+    padding-top: max(12px, env(safe-area-inset-top, 0px));
+  }
+
+  .applications-edit-mask__body {
+    padding: 14px 14px max(20px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .applications-edit-mask .applications-edit__actions {
+    margin: 0 -14px;
+    padding: 12px 14px max(14px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 700px) {
+  .applications-section .applications-list {
+    max-height: min(52vh, 480px);
+    max-height: min(52dvh, 480px);
+  }
+
+  .applications-section .applications-detail {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .applications-section .applications-detail__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .applications-section .applications-detail__actions .letter-btn,
+  .applications-section .applications-action-item {
+    min-height: 44px;
+  }
+
+  .applications-guard-layer {
+    padding: 12px;
+  }
+
+  .applications-guard-layer .applications-confirm.applications-edit-navigation {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 430px) {
+  .applications-section .applications-layout {
+    gap: 12px;
+  }
+
+  .applications-section .applications-list {
+    max-height: min(48vh, 420px);
+    max-height: min(48dvh, 420px);
+  }
+
+  .applications-section .applications-detail__back {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .premium-nav-dots__item {
+    gap: 6px;
+    padding: 0 11px;
+  }
+
+  .applications-edit-mask__title {
+    font-size: 1.05rem;
+  }
+
+  .applications-edit-mask .applications-edit__actions button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 340px) {
+  .applications-section .applications-list__item {
+    padding: 10px;
+  }
+
+  .premium-nav-dots__item {
+    padding: 0 8px;
+    font-size: var(--text-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-nav-dots__item,
+  .premium-nav-dots__dot,
+  .applications-detail__back,
+  .applications-edit-mask__close {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* 01L review Nemo visual fixes: hide native file inputs visually (still
+   focusable and labelled), align the custom file controls, and polish the
+   MOCEF import editor to match the Career Context editor. */
+.mocef-drop,
+.career-context-exchange__file {
+  position: relative;
+}
+
+.mocef-drop {
+  justify-items: center;
+  gap: 10px;
+}
+
+.mocef-drop input[type="file"],
+.career-context-exchange__file input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.mocef-drop button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mocef-import textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 320px;
+  padding: 12px 14px;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-md);
+  background: var(--surface-form);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.mocef-import textarea:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-color: var(--brand-dark);
+}
+
+.career-context-exchange__file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.career-context-exchange__file .career-context-exchange__label {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.career-context-exchange__file .btn-ghost {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.career-context-exchange__file [role="status"] {
+  flex: 1 1 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .career-context-exchange__file .career-context-exchange__label,
+  .career-context-exchange__file .btn-ghost {
+    flex: 1 1 100%;
+  }
+
+  .mocef-import textarea {
+    min-height: 260px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+}

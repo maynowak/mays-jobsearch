@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useLang } from "../i18n";
 import type { SessionApplicationV1 } from "../lib/applications/sessionApplications";
 import {
@@ -8,7 +9,8 @@ import {
 interface Props {
   application: SessionApplicationV1;
   selected: boolean;
-  onSelect: () => void;
+  /** Stable callback receiving the selected application id. */
+  onSelect: (localId: string) => void;
 }
 
 function formatDate(value: string, locale: string): string {
@@ -24,7 +26,7 @@ function formatApplicationDate(value: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(date);
 }
 
-export default function ApplicationCard({ application, selected, onSelect }: Props) {
+const ApplicationCard = memo(function ApplicationCard({ application, selected, onSelect }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
   const status = t(`applications.status.${application.status}`);
@@ -49,7 +51,7 @@ export default function ApplicationCard({ application, selected, onSelect }: Pro
     <button
       type="button"
       className={`applications-card applications-list__item${selected ? " applications-list__item--active applications-card--selected" : ""}`}
-      onClick={onSelect}
+      onClick={() => onSelect(application.localId)}
       aria-label={ariaLabel}
       aria-current={selected ? "true" : undefined}
     >
@@ -74,4 +76,6 @@ export default function ApplicationCard({ application, selected, onSelect }: Pro
       )}
     </button>
   );
-}
+});
+
+export default ApplicationCard;

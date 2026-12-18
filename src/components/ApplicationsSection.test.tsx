@@ -456,6 +456,8 @@ describe("APP-02 ApplicationsSection", () => {
     fireEvent.click(screen.getByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
     fireEvent.change(screen.getByLabelText("Persönliche Notizen"), { target: { value: "Nicht speichern" } });
     fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
+    expect(screen.getByRole("alertdialog", { name: "Ungespeicherte Änderungen" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen verwerfen" }));
 
     expect(screen.queryByRole("form", { name: "Bewerbungsdaten bearbeiten" })).toBeNull();
     expect(onChanged).not.toHaveBeenCalled();
