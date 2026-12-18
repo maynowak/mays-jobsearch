@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2130,
-    "topLevelReports": 791,
+    "reportFilesTotal": 2131,
+    "topLevelReports": 792,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397115618
+    "bytes": 397125704
   },
   "reconciliation": {
     "auditlog": {
       "entries": 717,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
-      "reportRefs": 781,
+      "reportRefs": 782,
       "prs": [
         1,
         2,
@@ -101,7 +101,8 @@
         160,
         162,
         165,
-        167
+        167,
+        168
       ]
     },
     "missingReports": [
@@ -133,7 +134,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 902,
+      "tokens": 903,
       "verified": true,
       "numericRunOrDeploymentIds": 47,
       "uuidFragments": 32,
@@ -393,6 +394,7 @@
       "38967ab": "verified",
       "38a6238": "verified",
       "38d0a7e": "crossRepoRis",
+      "3962e917": "verified",
       "396d8d8": "verified",
       "3a0e53b0": "verified",
       "3aa3062": "verified",
@@ -1305,7 +1307,7 @@
     ]
   },
   "linkCheck": {
-    "files": 932,
+    "files": 933,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6394,6 +6396,30 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01O-CONTROLLED-PR-RELEASE-GATES-EXECUTION-LOG.md",
+      "bytes": 10086,
+      "contentHash": "bddef13faef59504",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01O — Release 2.16.0 — Controlled PR & Release Gates",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        168
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · rel-2026-12-18-2-16-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
