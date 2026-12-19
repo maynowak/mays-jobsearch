@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "84d5f7ac4c478fb19ef93afbb56c9b4bddeefc194c377bdc60d254fcb78b9c84",
-  "reviewReason": "JM-RIS-MOCEF-OPERATIONAL-READINESS-02 P0 STOP report and AI_AUDITLOG entry added; documentation only; no product/flag/version/RIS change; existing evidence preserved"
+  "shaTokenEvidenceSha256": "518511efbbca97e3bda861cccb715fb02960ffb7c89657ee268b6fcb6462fc4c",
+  "reviewReason": "OPERATIONAL-READINESS-02 account-blocker resume report and AI_AUDITLOG entry added; docs-only, no product/flag/version/RIS change; prior evidence preserved"
 }

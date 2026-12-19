@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2140,
-    "topLevelReports": 801,
+    "reportFilesTotal": 2141,
+    "topLevelReports": 802,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397412168
+    "bytes": 397422159
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 725,
+      "entries": 726,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 791,
+      "reportRefs": 792,
       "prs": [
         1,
         2,
@@ -135,11 +135,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 930,
+      "tokens": 931,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 35,
-      "crossRepoRis": 37,
+      "crossRepoRis": 38,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -335,6 +335,7 @@
       "2691bfb": "verified",
       "26b5fb36": "uuidFragments",
       "26b5fb3683f97aafb1545e5c74589c841611615e": "crossRepoRis",
+      "279c18967e3f107d380779c6a1594c1ce00b6287": "crossRepoRis",
       "27b16db": "verified",
       "27bae97": "verified",
       "27bf766": "verified",
@@ -1336,7 +1337,7 @@
     ]
   },
   "linkCheck": {
-    "files": 942,
+    "files": 943,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -11708,6 +11709,26 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-02-ACCOUNT-BLOCKER-RESUME.md",
+      "bytes": 9991,
+      "contentHash": "9daafb3844142773",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-02 — Account-Blocker Resume — Provisioning Plan",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "ACCOUNT BLOCKER CONFIRMED (NO EXISTING SUITABLE SYNTHETIC SESSION) — MINIMAL PROVISIONING PLAN FOR EXACTLY ONE SYNTHETIC",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
