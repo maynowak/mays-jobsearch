@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2133,
-    "topLevelReports": 794,
+    "reportFilesTotal": 2134,
+    "topLevelReports": 795,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397200413
+    "bytes": 397231102
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 718,
+      "entries": 719,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 784,
+      "reportRefs": 785,
       "prs": [
         1,
         2,
@@ -134,10 +134,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 915,
+      "tokens": 916,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 32,
+      "uuidFragments": 33,
       "crossRepoRis": 27,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -905,6 +905,7 @@
       "c4acec5": "verified",
       "c4c5bafe": "verified",
       "c5f35ef": "verified",
+      "c6417879": "uuidFragments",
       "c6430aa": "verified",
       "c67883a": "verified",
       "c68a9179": "verified",
@@ -1203,6 +1204,7 @@
       "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
       "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
       "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
+      "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B-CONTRACT-CORRECTION-EXECUTION-LOG.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01-INTEGRATION-REVIEW-REPORT.md",
@@ -1319,7 +1321,7 @@
     ]
   },
   "linkCheck": {
-    "files": 935,
+    "files": 936,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -9035,6 +9037,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B-CONTRACT-CORRECTION-EXECUTION-LOG.md",
+      "bytes": 30689,
+      "contentHash": "afea3c140a4e0621",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B — MOCEF Export/Import Contract Correction, Safe Portfolio Roundtrip & Authoring Workflow",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-02-30",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

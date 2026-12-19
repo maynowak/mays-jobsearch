@@ -1,6 +1,6 @@
 # MOCEF — Leere KI-Vorlage (synthetisch)
 
-**KI-Auftrag:** Erzeuge ausschließlich einen validen MOCEF-v1-Entwurf aus freigegebenen Fakten. Keine erfundenen Daten, keine Aktionen, kein Versand, kein Löschen. Gib genau einen JSON-Block zurück.
+**KI-Auftrag:** Erzeuge ausschließlich ein neues gültiges MOCEF-v1-Changes-Dokument (`kind: "changes"`, `exportScope: "changes_only"`, `snapshot: []`) aus freigegebenen Fakten; diese Vorlage (`kind: "template"`) ist nur schreibgeschützte Autoren-Eingabe und nicht direkt importierbar. Keine erfundenen Daten, IDs, Versionen oder Ziele; keine Aktionen, kein Versand, kein Löschen, keine automatische Übernahme. Gib genau einen JSON-Block zurück.
 
 ## Maschinendaten
 

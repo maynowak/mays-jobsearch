@@ -1,6 +1,6 @@
 # MOCEF — Einzelbewerbung (synthetisch)
 
-**KI-Auftrag:** Eine neue Bewerbung als Entwurf vorbereiten; keine Firma, Qualifikation oder Frist erfinden. Kein Versand.
+**KI-Auftrag:** Eine neue Bewerbung als gültiges `kind: "changes"`-Dokument (`exportScope: "changes_only"`, `snapshot: []` oder schreibgeschützter Lesekontext) vorbereiten; keine Firma, Qualifikation, Frist, ID, Version oder Ziel erfinden, keine automatische Übernahme, kein Versand. Gib genau einen JSON-Codeblock zurück.
 
 ## Maschinendaten
 

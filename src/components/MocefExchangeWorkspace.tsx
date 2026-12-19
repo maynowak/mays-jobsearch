@@ -21,6 +21,7 @@ import {
   type MocefPreviewItem,
 } from "../lib/mocef/preview";
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
+import { compareMocefPortfolio, type MocefPortfolioComparison, type MocefPortfolioOptionalGroup } from "../lib/mocef/portfolio";
 import { serializeApplicationDocument, nowIso } from "../lib/mocef/serializer";
 import {
   parseProfileRouteState,
@@ -105,6 +106,16 @@ const CONFLICT_EXPLANATION_KEYS: Record<string, string> = {
   blocked: "mocef.conflict.explain.blocked",
 };
 
+const PORTFOLIO_GROUP_KEYS: Record<MocefPortfolioOptionalGroup, string> = {
+  contact: "mocef.export.contact",
+  notes: "mocef.export.notes",
+  coverLetters: "mocef.export.coverLetters",
+  cvReference: "mocef.export.cvReference",
+  salary: "mocef.export.salary",
+  followUp: "mocef.portfolio.group.followUp",
+  history: "mocef.export.history",
+};
+
 function errorCode(error: unknown): string {
   if (error && typeof error === "object" && "code" in error) {
     const code = (error as { code?: unknown }).code;
@@ -125,9 +136,65 @@ function friendlyImportError(error: unknown, t: (key: string) => string): string
       return t("mocef.import.error.json");
     case "mocef_schema_unsupported":
       return t("mocef.import.error.unsupported");
+    case "mocef_kind_invalid":
+      return t("mocef.import.error.kind");
+    case "mocef_schema_invalid":
+      return t("mocef.import.error.schema");
+    case "mocef_owner_forbidden":
+      return t("mocef.import.error.owner");
+    case "mocef_operation_unsupported":
+      return t("mocef.import.error.operation");
+    case "mocef_expected_version_required":
+      return t("mocef.import.error.expectedVersion");
+    case "mocef_duplicate_operation_id":
+      return t("mocef.import.error.duplicateOperation");
+    case "mocef_storage_conflict":
+      return t("mocef.import.error.storage");
     default:
       return t("mocef.import.invalid");
   }
+}
+
+function friendlyApplyError(error: unknown, t: (key: string) => string): string {
+  switch (errorCode(error)) {
+    case "mocef_preview_stale":
+      return t("mocef.import.applyError.stale");
+    case "mocef_conflict":
+      return t("mocef.import.applyError.conflict");
+    case "mocef_confirmation_required":
+      return t("mocef.import.confirmFirst");
+    case "mocef_ris_import_blocked":
+      return t("mocef.import.risBlocked");
+    default:
+      return t("mocef.import.applyFailed");
+  }
+}
+
+function friendlyExportError(error: unknown, t: (key: string) => string): string {
+  switch (errorCode(error)) {
+    case "mocef_application_date_invalid":
+      return t("mocef.export.error.invalidDate");
+    case "mocef_too_large":
+      return t("mocef.export.error.tooLarge");
+    default:
+      return t("mocef.export.failed");
+  }
+}
+
+function looksLikeCareerContextFile(markdown: string): boolean {
+  // Only an actual JSON `format` key identifies a Career Context document.
+  // A substring in notes/prose/other fields must not mislabel a MOCEF file.
+  return /"format"\s*:\s*"mays\.career-context"/.test(markdown);
+}
+
+function isCareerContextParseError(error: unknown): boolean {
+  return [
+    "mocef_block_missing",
+    "mocef_block_ambiguous",
+    "mocef_schema_unsupported",
+    "mocef_kind_invalid",
+    "mocef_schema_invalid",
+  ].includes(errorCode(error));
 }
 
 function understandableWarning(warning: string, t: (key: string) => string): string {
@@ -227,8 +294,10 @@ export default function MocefExchangeWorkspace({
   const [selectedFile, setSelectedFile] = useState<{ name: string; size: number } | null>(null);
   const [preview, setPreview] = useState<MocefPreview | null>(null);
   const [readOnlyConflict, setReadOnlyConflict] = useState<MocefApplicationDocument | null>(null);
+  const [portfolioComparison, setPortfolioComparison] = useState<MocefPortfolioComparison | null>(null);
   const [workflowOpen, setWorkflowOpen] = useState(false);
   const [importError, setImportError] = useState("");
+  const [exportError, setExportError] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [previewBusy, setPreviewBusy] = useState(false);
@@ -254,7 +323,8 @@ export default function MocefExchangeWorkspace({
     importText.length > 0 ||
     selectedFile !== null ||
     preview !== null ||
-    readOnlyConflict !== null;
+    readOnlyConflict !== null ||
+    portfolioComparison !== null;
   const combinedDirty = workflowDirty || importDirty;
 
   const resetFileInput = () => {
@@ -268,6 +338,7 @@ export default function MocefExchangeWorkspace({
     setSelectedFile(null);
     setPreview(null);
     setReadOnlyConflict(null);
+    setPortfolioComparison(null);
     setConfirmed(false);
     setImportError("");
     resetFileInput();
@@ -297,6 +368,7 @@ export default function MocefExchangeWorkspace({
     previewEpochRef.current += 1;
     setPreview(null);
     setReadOnlyConflict(null);
+    setPortfolioComparison(null);
     setConfirmed(false);
     setImportError("");
   };
@@ -413,41 +485,59 @@ export default function MocefExchangeWorkspace({
     setMessage(t("mocef.export.done", { count: files.length }));
   };
 
+  const runExport = (action: () => void) => {
+    setExportError("");
+    try {
+      action();
+    } catch (error) {
+      setMessage("");
+      setExportError(friendlyExportError(error, t));
+    }
+  };
+
   const exportTemplate = () => {
-    const file = buildTemplate(lang === "de" ? "de" : "en");
-    downloadFile(file.fileName, file.markdown);
-    setMessage(t("mocef.export.done", { count: 1 }));
+    runExport(() => {
+      const file = buildTemplate(lang === "de" ? "de" : "en");
+      downloadFile(file.fileName, file.markdown);
+      setMessage(t("mocef.export.done", { count: 1 }));
+    });
   };
 
   const exportSynthetic = () => {
-    downloadFile("mocef-synthetic-example.md", syntheticExample());
-    setMessage(t("mocef.export.done", { count: 1 }));
+    runExport(() => {
+      downloadFile("mocef-synthetic-example.md", syntheticExample());
+      setMessage(t("mocef.export.done", { count: 1 }));
+    });
   };
 
   const exportSelected = () => {
     if (!selected.length) { setMessage(t("mocef.export.selectFirst")); return; }
-    download(buildPortfolioFiles(selected, storage, "selected_fields", exportSelection));
+    runExport(() => download(buildPortfolioFiles(selected, storage, "selected_fields", exportSelection)));
   };
 
   const exportSummary = () => {
     const apps = selected.length ? selected : applications;
-    download(buildPortfolioFiles(apps, storage, "selected_fields", exportSelectionFrom(selection, true)));
+    runExport(() => download(buildPortfolioFiles(apps, storage, "selected_fields", exportSelectionFrom(selection, true))));
   };
 
   const exportChangesTemplate = () => {
-    const file = buildChangesTemplate(selected.length ? selected : applications, storage);
-    downloadFile(file.fileName, file.markdown);
-    setMessage(t("mocef.export.done", { count: 1 }));
+    runExport(() => {
+      const file = buildChangesTemplate(selected.length ? selected : applications, storage);
+      downloadFile(file.fileName, file.markdown);
+      setMessage(t("mocef.export.done", { count: 1 }));
+    });
   };
 
   const exportAll = async () => {
     setBusy(true);
     setMessage("");
+    setExportError("");
     try {
       const all = await collectAllApplications(repository);
       download(buildPortfolioFiles(all, storage, "full_authorized", exportSelection));
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : t("mocef.export.failed"));
+      setMessage("");
+      setExportError(friendlyExportError(error, t));
     } finally {
       setBusy(false);
     }
@@ -458,6 +548,7 @@ export default function MocefExchangeWorkspace({
     setImportError("");
     setPreview(null);
     setReadOnlyConflict(null);
+    setPortfolioComparison(null);
     setConfirmed(false);
     if (!markdown.trim()) {
       setImportError(t("mocef.import.emptyFile"));
@@ -472,6 +563,22 @@ export default function MocefExchangeWorkspace({
         setReadOnlyConflict(parsed.document as MocefApplicationDocument);
         return;
       }
+      if (parsed.kind === "career-context") {
+        setImportError(t("mocef.import.careerContextHint"));
+        return;
+      }
+      if (parsed.kind === "portfolio") {
+        // Portfolio snapshots are read-only input. Compare them against the
+        // current applications without ever producing operations or writes.
+        setPortfolioComparison(
+          compareMocefPortfolio(parsed.document as MocefApplicationDocument, applications, storageMode)
+        );
+        return;
+      }
+      if (parsed.kind === "template") {
+        setImportError(t("mocef.import.templateHint"));
+        return;
+      }
       if (parsed.kind !== "changes") {
         setImportError(t("mocef.import.onlyChanges"));
         return;
@@ -480,7 +587,12 @@ export default function MocefExchangeWorkspace({
       if (epoch !== previewEpochRef.current || markdown !== importTextRef.current) return;
       setPreview(result);
     } catch (error) {
-      if (epoch === previewEpochRef.current) setImportError(friendlyImportError(error, t));
+      if (epoch !== previewEpochRef.current) return;
+      if (looksLikeCareerContextFile(markdown) && isCareerContextParseError(error)) {
+        setImportError(t("mocef.import.careerContextHint"));
+      } else {
+        setImportError(friendlyImportError(error, t));
+      }
     } finally {
       endPreviewRun();
     }
@@ -513,6 +625,7 @@ export default function MocefExchangeWorkspace({
         importTextRef.current = "";
         setPreview(null);
         setReadOnlyConflict(null);
+        setPortfolioComparison(null);
         setConfirmed(false);
         setImportError(t("mocef.import.emptyFile"));
         return;
@@ -526,6 +639,7 @@ export default function MocefExchangeWorkspace({
         setSelectedFile(null);
         setPreview(null);
         setReadOnlyConflict(null);
+        setPortfolioComparison(null);
         setConfirmed(false);
         setImportError(t("mocef.import.readFailed"));
       }
@@ -573,7 +687,7 @@ export default function MocefExchangeWorkspace({
     } catch (error) {
       const code = error && typeof error === "object" && "code" in error ? (error as { code?: string }).code : undefined;
       if (code === "mocef_preview_stale") invalidatePreview();
-      setImportError(error instanceof Error ? error.message : t("mocef.import.applyFailed"));
+      setImportError(friendlyApplyError(error, t));
     } finally {
       setBusy(false);
     }
@@ -759,6 +873,7 @@ export default function MocefExchangeWorkspace({
                   <button type="button" className="btn-ghost" onClick={exportChangesTemplate} disabled={!applications.length}>{t("mocef.export.changesTemplate")}</button>
                 </div>
               </div>
+              {exportError && <p className="mocef-error" role="alert">{exportError}</p>}
               <p className="mocef-hint">{t("mocef.export.noUpload")}</p>
             </div>
           )}
@@ -768,7 +883,7 @@ export default function MocefExchangeWorkspace({
               {storageMode === "remote" && <p className="mocef-warning" role="status">{t("mocef.import.risBlocked")}</p>}
               <div className="mocef-drop" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
                 <p>{t("mocef.import.drop")}</p>
-                <input ref={fileRef} className="visually-hidden" type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
+                <input ref={fileRef} id="mocef-import-markdown-file" className="visually-hidden" type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
                 <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>{t("mocef.import.choose")}</button>
               </div>
               {selectedFile && (
@@ -812,6 +927,79 @@ export default function MocefExchangeWorkspace({
                   <p className="mocef-hint">{t("mocef.conflict.reportNoApply")}</p>
                 </section>
               )}
+              {portfolioComparison && (
+                <section className="mocef-privacy mocef-portfolio" role="region" aria-label={t("mocef.portfolio.title")}>
+                  <strong>{t("mocef.portfolio.title")}</strong>
+                  {portfolioComparison.unchanged ? (
+                    <p role="status">{t("mocef.portfolio.unchanged")}</p>
+                  ) : (
+                    <>
+                      <p className="mocef-warning">
+                        {t("mocef.portfolio.diffTitle", { count: portfolioComparison.differences.length })}
+                      </p>
+                      <ul>
+                        {portfolioComparison.differences.map((difference, index) => {
+                          const key = `${difference.kind}-${difference.applicationId ?? index}-${index}`;
+                          if (difference.kind === "storage_mismatch") {
+                            return (
+                              <li key={key}>
+                                {t("mocef.portfolio.storageMismatch", {
+                                  documentStorage: portfolioComparison.documentStorage,
+                                  currentStorage: portfolioComparison.currentStorage,
+                                })}
+                              </li>
+                            );
+                          }
+                          if (difference.kind === "storage_unknown") {
+                            return <li key={key}>{t("mocef.portfolio.storageUnknown")}</li>;
+                          }
+                          if (difference.kind === "metadata_invalid") {
+                            return <li key={key}>{t("mocef.portfolio.metadataInvalid")}</li>;
+                          }
+                          const values = {
+                            title: difference.title ?? "",
+                            id: difference.applicationId ?? "",
+                            fields: difference.fields.join(", "),
+                          };
+                          if (difference.kind === "missing_in_repository") {
+                            return <li key={key}>{t("mocef.portfolio.diff.missingInRepository", values)}</li>;
+                          }
+                          if (difference.kind === "missing_in_export") {
+                            return <li key={key}>{t("mocef.portfolio.diff.missingInExport", values)}</li>;
+                          }
+                          if (difference.kind === "duplicate_in_export") {
+                            return <li key={key}>{t("mocef.portfolio.diff.duplicateInExport", values)}</li>;
+                          }
+                          return <li key={key}>{t("mocef.portfolio.diff.changed", values)}</li>;
+                        })}
+                      </ul>
+                    </>
+                  )}
+                  {portfolioComparison.omittedOptionalGroups.length > 0 && (
+                    <p className="mocef-hint mocef-portfolio__omitted">
+                      {t("mocef.portfolio.omittedGroups", {
+                        groups: portfolioComparison.omittedOptionalGroups
+                          .map((group) => t(PORTFOLIO_GROUP_KEYS[group]))
+                          .join(", "),
+                      })}
+                    </p>
+                  )}
+                  {portfolioComparison.multipart && (
+                    <p className="mocef-hint mocef-portfolio__parts">
+                      {t("mocef.portfolio.multipart", {
+                        part: portfolioComparison.part,
+                        totalParts: portfolioComparison.totalParts,
+                      })}
+                    </p>
+                  )}
+                  <p className="mocef-hint">
+                    {portfolioComparison.exportScope === "selected_fields"
+                      ? t("mocef.portfolio.scopeSelected")
+                      : t("mocef.portfolio.scopeFull")}
+                  </p>
+                  <p className="mocef-hint">{t("mocef.portfolio.readOnlyNote")}</p>
+                </section>
+              )}
               {preview && (
                 <div className="mocef-preview">
                   <div className="mocef-preview__summary">
@@ -842,7 +1030,7 @@ export default function MocefExchangeWorkspace({
                                 <span>{item.title}</span>
                                 {target && <span>{target.storage}: {target.id}</span>}
                               </div>
-                              {item.reasons.map((reason) => <p key={reason}>{reason}</p>)}
+                              {[...new Set(item.reasons)].map((reason) => <p key={reason}>{reason}</p>)}
                               <p className="mocef-hint">{t(CONFLICT_EXPLANATION_KEYS[item.status] ?? "mocef.conflict.explain.generic")}</p>
                               {reportable && (
                                 <button type="button" className="btn-ghost" onClick={() => downloadConflictReport(item)}>
@@ -860,7 +1048,7 @@ export default function MocefExchangeWorkspace({
                     {preview.items.map((item) => (
                       <li key={item.operationId} className={`mocef-preview__item is-${item.status}`}>
                         <div className="mocef-preview__line"><strong>{statusLabel(t, item.status)}</strong> <span>{item.op}</span> <span>{item.title}</span></div>
-                        {item.reasons.map((reason) => <p key={reason}>{reason}</p>)}
+                        {[...new Set(item.reasons)].map((reason) => <p key={reason}>{reason}</p>)}
                         <Diff item={item} />
                       </li>
                     ))}

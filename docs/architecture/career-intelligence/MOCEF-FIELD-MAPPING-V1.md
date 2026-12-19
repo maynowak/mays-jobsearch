@@ -22,7 +22,7 @@ Legend: **N** native ApplicationV1/RIS field; **P** projection/derived; **R** re
 | `snapshot[].documents.coverLetterVersions[]` | `documents.coverLetterVersions` | **N** | supported | IDs/timestamps/content; PII-risk selective |
 | `snapshot[].documents.cvReference` | `documents.cvReference` | **N** | uploaded CV only | Builder CV references are rejected by RIS mapping (`builder_cv_unsupported`) |
 | `snapshot[].documents.documentStatus` | `documents.documentStatus` | **N** | supported | `missing|draft|ready` |
-| `snapshot[].applicationDate` | `applicationDate` | **N** | supported | ISO timestamp |
+| `snapshot[].applicationDate` | `applicationDate` | **N** | supported | ISO timestamp with explicit `Z`/offset; stored legacy calendar-only `YYYY-MM-DD` is normalized at the export boundary to `YYYY-MM-DDT00:00:00.000Z` (technical anchor, not apply time); invalid values block export explicitly |
 | `snapshot[].applicationChannel` | `applicationChannel` | **N** | supported | `online|email|portal|postal|other` |
 | `snapshot[].contact` | `contact` | **N** | supported | Selective release; default omit; PII |
 | `snapshot[].notes` | `notes` | **N** | supported | Free text; selective/PII |

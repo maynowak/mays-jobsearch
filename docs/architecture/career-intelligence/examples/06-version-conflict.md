@@ -1,6 +1,6 @@
 # MOCEF — Versionskonflikt (synthetisch)
 
-**Hinweis:** Konfliktbericht, keine Schreiboperation. Der Import darf nichts anwenden.
+**Hinweis:** Konfliktbericht, keine Schreiboperation. Der Import darf nichts anwenden; der Bericht ist schreibgeschützt und wird nie automatisch übernommen.
 
 ## Maschinendaten
 

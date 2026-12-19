@@ -1,6 +1,6 @@
 # MOCEF — Personal Career Context (synthetisch)
 
-**KI-Auftrag:** Nur synthetische, freigegebene Fakten; keine Diagnosen, keine erfundenen Quellen, keine Kontaktdaten.
+**KI-Auftrag:** Nur synthetische, freigegebene Fakten in einem Karriere-Kontext-Dokument (`mays.career-context`) verwenden; dies ist kein MOCEF-Bewerbungs-Changes-Dokument und wird nicht automatisch übernommen. Keine Diagnosen, keine erfundenen Quellen, keine Kontaktdaten.
 
 ## Maschinendaten
 

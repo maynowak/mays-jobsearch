@@ -2,7 +2,7 @@
 
 > **Status:** Architektur-Template, kein produktiver Import. Nur synthetische Daten. Externe KI erzeugt einen prüfbaren Entwurf; die Anwendung sendet nichts und ändert nichts automatisch.
 
-**KI-Auftrag:** Ergänze ausschließlich `operations` mit einer `create`-Operation. Erfinde keine Firma, Person, Qualifikation, Frist, Gehaltsangabe oder Quelle. Der Import erzeugt IDs, Status, Version und Zeitstempel. Die Bewerbung startet als Entwurf. `applicationDeadline` ist eine vorgeschlagene externe Frist und keine Wiedervorlage; `followUp.dueOn` ist die interne Wiedervorlage; ein Interviewtermin gehört ausschließlich in `append_history.event.scheduledAt`. Gib genau einen JSON-Codeblock zurück.
+**KI-Auftrag:** Diese Vorlage ist eine gültige `kind: "changes"`-Autorenvorlage (`exportScope: "changes_only"`). Passe ausschließlich `operations` mit einer `create`-Operation an und behalte `kind: "changes"`, `exportScope: "changes_only"` und `snapshot: []` für dieses Create-Beispiel bei (ein nichtleerer `snapshot` wäre nur schreibgeschützter Lesekontext, nie Schreib- oder Löschanweisung). Erfinde keine Firma, Person, Qualifikation, Frist, Gehaltsangabe, ID, Version oder Quelle. Der Import erzeugt IDs, Status, Version und Zeitstempel. Die Bewerbung startet als Entwurf; keine automatische Übernahme. `applicationDeadline` ist eine vorgeschlagene externe Frist und keine Wiedervorlage; `followUp.dueOn` ist die interne Wiedervorlage; ein Interviewtermin gehört ausschließlich in `append_history.event.scheduledAt`. Gib genau einen JSON-Codeblock zurück.
 
 ## Maschinendaten
 

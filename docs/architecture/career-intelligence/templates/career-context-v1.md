@@ -2,7 +2,7 @@
 
 > **Status:** Architektur-Template, kein produktiver Import. Nur synthetische Daten. Fakten, Ableitungen, Forschung und Empfehlungen bleiben getrennt; der Nutzer prüft jeden Vorschlag.
 
-**KI-Auftrag:** Arbeite ausschließlich mit den vom Nutzer freigegebenen Informationen. Unterscheide `source_supported`, `self_reported`, `derived`, `research_supported` und `unknown`. Jede Aussage erhält lokale `sourceIds` oder eine nachvollziehbare Research-Referenz. Erfinde keine Quellen, Diagnosen, geschützten Merkmale, Arbeitgeber oder persönlichen Fakten. Kontaktdaten und Drittpersonen bleiben standardmäßig ausgeschlossen. Empfehlungen sind `proposed` bis zur Nutzerprüfung. Gib genau einen JSON-Codeblock zurück.
+**KI-Auftrag:** Dies ist ein Karriere-Kontext-Dokument (`mays.career-context`), kein MOCEF-Bewerbungsdokument; es wird nicht automatisch übernommen. Arbeite ausschließlich mit den vom Nutzer freigegebenen Informationen. Unterscheide `source_supported`, `self_reported`, `derived`, `research_supported` und `unknown`. Jede Aussage erhält lokale `sourceIds` oder eine nachvollziehbare Research-Referenz. Erfinde keine Quellen, Diagnosen, geschützten Merkmale, Arbeitgeber oder persönlichen Fakten. Kontaktdaten und Drittpersonen bleiben standardmäßig ausgeschlossen. Empfehlungen sind `proposed` bis zur Nutzerprüfung. Gib genau einen JSON-Codeblock zurück.
 
 ## Maschinendaten
 

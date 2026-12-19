@@ -1,6 +1,7 @@
 import type { ApplicationRepository } from "../applications/repositoryTypes";
 import type { SessionApplicationV1 } from "../applications/sessionApplications";
 import { MOCEF_APPLICATION_FORMAT, MOCEF_MAX_BYTES, MOCEF_MAX_SNAPSHOT, MOCEF_SCHEMA_VERSION, MocefError, type MocefApplicationDocument, type MocefExportScope, type MocefSnapshot, type MocefStorage } from "./types";
+import { normalizeMocefApplicationDate } from "./date";
 import { documentId, nowIso, serializeApplicationDocument } from "./serializer";
 
 export interface MocefExportSelection {
@@ -45,7 +46,7 @@ export function toMocefSnapshot(application: SessionApplicationV1, selection: Mo
     version: application.version,
     job: application.job,
     status: application.status,
-    applicationDate: application.applicationDate,
+    applicationDate: normalizeMocefApplicationDate(application.applicationDate),
     applicationChannel: application.applicationChannel,
     ...(includeDocuments
       ? {

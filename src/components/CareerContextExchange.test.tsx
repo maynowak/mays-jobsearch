@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CareerContextExchange } from "./CareerContextExchange";
 import { exportCareerContextMarkdown } from "../lib/career/contextExchange";
@@ -132,7 +132,7 @@ describe("CareerContextExchange", () => {
     fireEvent.click(screen.getByRole("button", { name: "Export current context" }));
     expect((screen.getByLabelText("Markdown import") as HTMLTextAreaElement).value).toContain("Schema version");
     expect(screen.getByLabelText("Career context Markdown file")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Choose Markdown file" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Choose career-context file" })).toBeInTheDocument();
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "Clear session context" }));
     expect(confirmSpy).toHaveBeenCalledTimes(1);
@@ -518,5 +518,109 @@ describe("CareerContextExchange — 01M collapsible workspace defaults and state
     expect(source).not.toContain("localStorage");
     expect(source).not.toContain("sessionStorage");
     expect(source).toContain("useState(false)");
+  });
+});
+
+describe("CareerContextExchange — 01B cross-format hints, grouped errors and CR-only parsing", () => {
+  beforeEach(() => localStorage.setItem("mj-lang", "de"));
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+    sessionStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it("shows one targeted MOCEF hint instead of repeated generic structure errors", () => {
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const mocefMarkdown = readFileSync(
+      resolve(process.cwd(), "docs/architecture/career-intelligence/examples/02-single-application.md"),
+      "utf8",
+    );
+    fireEvent.change(screen.getByLabelText("Markdown-Import"), { target: { value: mocefMarkdown } });
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(
+      "Diese Datei enthält MOCEF-Bewerbungsdaten. Bitte verwende den MOCEF-Bewerbungsaustausch.",
+    );
+    expect(alert).not.toHaveTextContent("Der Import konnte nicht gelesen werden.");
+    expect(alert).not.toHaveTextContent("Der Import wurde durch die Validierung abgelehnt.");
+    expect(alert).not.toHaveTextContent("Unbekanntes Kontextformat.");
+    expect(within(alert).queryAllByRole("listitem")).toHaveLength(0);
+    expect(screen.queryByRole("button", { name: "Import übernehmen" })).toBeNull();
+  });
+
+  it("groups structural issues with count and affected field names instead of generic repeats", () => {
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const incomplete = {
+      format: "mays.career-context",
+      schemaVersion: 1,
+      kind: "context-draft",
+      documentId: "career-incomplete-ui",
+      language: "de",
+      asOf: "2026-12-08",
+      reviewStatus: "pending_user_review",
+    };
+    const markdown = `# Incomplete\n\n\`\`\`json\n${JSON.stringify(incomplete, null, 2)}\n\`\`\`\n`;
+    fireEvent.change(screen.getByLabelText("Markdown-Import"), { target: { value: markdown } });
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(
+      "Der Karriere-Kontext ist strukturell unvollständig oder ungültig; es wurde nichts übernommen.",
+    );
+    const items = within(alert).getAllByRole("listitem");
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent("Strukturfelder fehlen oder sind ungültig. (13 Meldungen)");
+    expect(items[0]).toHaveTextContent("Betroffene Felder:");
+    expect(items[0]).toHaveTextContent("sources");
+    expect(items[0]).toHaveTextContent("openQuestions");
+    expect(alert).not.toHaveTextContent("Der Import wurde durch die Validierung abgelehnt.");
+  });
+
+  it("distinguishes unknown format/schema version from unreadable input", () => {
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const markdown = `# Wrong\n\n\`\`\`json\n${JSON.stringify({ format: "mays.unknown", schemaVersion: 99 }, null, 2)}\n\`\`\`\n`;
+    fireEvent.change(screen.getByLabelText("Markdown-Import"), { target: { value: markdown } });
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(
+      "Dateiformat oder Schema-Version wird für einen Karriere-Kontext nicht unterstützt.",
+    );
+    expect(alert).toHaveTextContent("Unbekanntes Kontextformat.");
+    expect(alert).toHaveTextContent("Unbekannte Schema-Version.");
+    expect(alert).not.toHaveTextContent("Der Import konnte nicht gelesen werden.");
+    expect(alert).not.toHaveTextContent("Der Import wurde durch die Validierung abgelehnt.");
+  });
+
+  it("previews a CR-only exported context file", () => {
+    const base = context();
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const crOnly = exportCareerContextMarkdown(base).replace(/\n/g, "\r");
+    fireEvent.change(screen.getByLabelText("Markdown-Import"), { target: { value: crOnly } });
+    fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

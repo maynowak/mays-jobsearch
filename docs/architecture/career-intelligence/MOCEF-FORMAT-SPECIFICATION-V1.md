@@ -48,8 +48,8 @@ Rules:
 - `documentId` is client/export scoped and MUST NOT be used as an authorization token.
 - `generatedAt` is an ISO 8601 timestamp with an explicit offset or `Z`.
 - `producer` is metadata; it is never authentication. Allowed kinds: `human`, `ai`, `jobsearch`, `external`.
-- `snapshot` is an immutable read view. It is never a write instruction.
-- `operations` is the only write-intent list and MUST be empty for `portfolio` and `template`.
+- `snapshot` is an immutable read view. It is never a write instruction. An unchanged `portfolio` export is compared read-only (no operations, no writes); fields omitted from a snapshot are never deletion instructions. A `kind: "changes"` document MAY carry `snapshot: []` OR a non-empty read-only context snapshot (entries carry `applicationId`/`version`); snapshot entries never authorize implicit writes or deletions and `operations` remain the only write intent.
+- `operations` is the only write-intent list and MUST be empty for `portfolio` and `template`. A `portfolio` or `template` file is read-only authoring input; an AI-edited result intended for import MUST be emitted as a NEW `kind: "changes"` document (`exportScope: "changes_only"` or valid `selected_fields`) with explicit `operations`, unchanged existing targets and `expectedVersion`, and no invented IDs/versions. Templates are never auto-converted into writable changes.
 - `extensions` keys MUST use a namespaced form such as `mays.planning` or `org.example.feature`; v1 core readers MUST ignore unknown extensions and MUST NOT turn them into writes.
 - `exportScope` values: `template`, `changes_only`, `selected_fields`, `full_authorized`, `conflict_report`.
 
@@ -102,6 +102,8 @@ A `portfolio` snapshot is an authorized read model, not an export of secrets. It
 - selected contact fields only when the user explicitly selects them.
 
 It MUST NOT include access/ID/refresh tokens, CV PDFs, raw CV text, auth cookies, RIS partner credentials, another user's identifiers, or hidden consent proofs. `ownerId`, if shown internally, is server-derived and never accepted from a file.
+
+`applicationDate` in a v1 snapshot is an ISO date-time with an explicit `Z` or `±HH:MM` offset. At the export boundary only, a stored calendar-only `YYYY-MM-DD` value is normalized to the technical UTC-midnight anchor `YYYY-MM-DDT00:00:00.000Z` without shifting the calendar day; valid stored date-times are preserved exactly. Missing values are omitted; empty or invalid stored values block the export explicitly instead of being silently repaired. Stored records are never mutated, and an update operation must not emit `applicationDate` unless the value actually changed. `followUp.dueOn` and `planning.applicationDeadline` remain date-only and are untouched.
 
 ## 7. Career context envelope
 
@@ -159,4 +161,4 @@ Errors MUST NOT echo full private content in logs. The response may identify a f
 
 ## 10. Deterministic export/import promise
 
-For fields marked `native` or `projection` in `MOCEF-FIELD-MAPPING-V1.md`, an export followed by a no-op import must preserve the supported value and must not invent a value. Server-owned fields are regenerated/ignored, and unsupported fields are reported, never silently dropped without a warning.
+For fields marked `native` or `projection` in `MOCEF-FIELD-MAPPING-V1.md`, an export followed by a no-op import must preserve the supported value and must not invent a value. Server-owned fields are regenerated/ignored, and unsupported fields are reported, never silently dropped without a warning. Re-importing an unchanged `portfolio` export is a read-only comparison/no-op, not a write; only a valid `kind: "changes"` document can be previewed and explicitly applied. `selected_fields` is a deliberate subset and omitted fields or unexported applications are never deletions; a single-part `full_authorized` export may show missing applications as read-only differences, while multipart exports do not treat other parts as missing; unknown or mismatched storage metadata is never reported as unchanged.

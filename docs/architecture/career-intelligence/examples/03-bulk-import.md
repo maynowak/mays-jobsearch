@@ -1,6 +1,6 @@
 # MOCEF — Massenimport (synthetisch)
 
-**KI-Auftrag:** Drei neue Entwürfe aus synthetischen Fakten erzeugen; keine Serien-IDs, keine Statusänderung an bestehenden Datensätzen.
+**KI-Auftrag:** Drei neue Entwürfe als gültiges `kind: "changes"`-Dokument (`exportScope: "changes_only"`, `snapshot: []` oder schreibgeschützter Lesekontext) aus synthetischen Fakten erzeugen; keine Serien-IDs, keine erfundenen Versionen oder Ziele, keine Statusänderung an bestehenden Datensätzen, keine Löschung, keine automatische Übernahme. Gib genau einen JSON-Codeblock zurück.
 
 ## Maschinendaten
 

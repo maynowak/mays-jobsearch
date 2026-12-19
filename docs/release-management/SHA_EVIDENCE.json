@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "73120ffaea27ef2f1577c70c4ef4b5198555ceda7fe66773a35525b4e056fc94",
-  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A: diagnosis-only root-cause report + AI_AUDITLOG entry; independent reviewer PASS-WITH-NOTES; no product code/version/ledger changes"
+  "shaTokenEvidenceSha256": "3055086127a15f2658114ee96ad9816efc1fdb99a475004d88d3a18097aef230",
+  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B: corrected implementation report + AI_AUDITLOG entry; reviewer PASS-WITH-NOTES, M2/L1-L3 correction round; no version/dependency change"
 }

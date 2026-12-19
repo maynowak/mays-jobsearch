@@ -25,12 +25,37 @@ const ISSUE_KEYS: Record<string, string> = {
   validation: "career.context.issue.validation",
   envelope: "career.context.issue.envelope",
   json: "career.context.issue.json",
+  "json-blocks": "career.context.issue.jsonBlocks",
+  structure: "career.context.issue.structure",
   depth: "career.context.issue.depth",
   "url-text": "career.context.issue.urlText",
+  url: "career.context.issue.url",
   locator: "career.context.issue.locator",
   confirmation: "career.context.issue.confirmation",
   duplicate: "career.context.issue.duplicate",
+  "source-reference": "career.context.issue.sourceReference",
+  conflict: "career.context.issue.conflict",
+  "mocef-format": "career.context.issue.mocef",
 };
+
+const VALIDATION_ISSUE_CODES = new Set([
+  "structure",
+  "validation",
+  "size",
+  "depth",
+  "duplicate",
+  "source-reference",
+  "url",
+  "url-text",
+  "locator",
+]);
+
+interface GroupedCareerIssue {
+  key: string;
+  label: string;
+  count: number;
+  fields: string[];
+}
 
 export function CareerContextExchange({ baseContext, onApply, onReset }: CareerContextExchangeProps) {
   const { t, lang } = useLang();
@@ -72,18 +97,65 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   }, [downloadUrl]);
 
-  const issueLabel = (issue: CareerContextExchangeIssue) =>
-    t(ISSUE_KEYS[issue.code] ?? "career.context.issue.generic");
-
-  const fail = (cause: unknown, fallbackKey: string) => {
-    if (cause instanceof CareerContextExchangeError) {
-      setIssues(cause.issues);
-    } else {
-      setIssues([]);
+  const groupIssues = (items: CareerContextExchangeIssue[]): GroupedCareerIssue[] => {
+    const groups = new Map<string, { count: number; fields: Set<string> }>();
+    for (const issue of items) {
+      const key = ISSUE_KEYS[issue.code] ?? "career.context.issue.generic";
+      const existing = groups.get(key) ?? { count: 0, fields: new Set<string>() };
+      existing.count += 1;
+      if (issue.field) existing.fields.add(issue.field);
+      groups.set(key, existing);
     }
+    return [...groups.entries()].map(([key, group]) => ({
+      key,
+      label: t(key),
+      count: group.count,
+      fields: [...group.fields].sort(),
+    }));
+  };
+
+  const renderIssueList = (items: CareerContextExchangeIssue[]) => {
+    const groups = groupIssues(items);
+    if (groups.length === 0) return null;
+    return (
+      <ul>
+        {groups.map((group) => (
+          <li key={group.key}>
+            {group.count > 1
+              ? t("career.context.issue.grouped", { label: group.label, count: group.count })
+              : group.label}
+            {group.fields.length > 0
+              ? ` ${t("career.context.issue.fields", { fields: group.fields.join(", ") })}`
+              : ""}
+          </li>
+        ))}
+      </ul>
+    );
+  };
+
+  const parseFallbackKey = (issues: CareerContextExchangeIssue[]): string => {
+    if (issues.some((issue) => issue.code === "mocef-format")) return "career.context.errorMocef";
+    if (issues.some((issue) => issue.code === "format" || issue.code === "schemaVersion")) {
+      return "career.context.errorFormat";
+    }
+    if (issues.some((issue) => VALIDATION_ISSUE_CODES.has(issue.code))) {
+      return "career.context.errorValidation";
+    }
+    return "career.context.errorRead";
+  };
+
+  const fail = (cause: unknown, fallbackKey: string, classifyParse = false) => {
+    const causeIssues = cause instanceof CareerContextExchangeError ? cause.issues : [];
     setPreview(null);
     setApplied(null);
-    setError(t(fallbackKey));
+    if (causeIssues.some((issue) => issue.code === "mocef-format")) {
+      // One targeted format hint, no repeated generic structure list.
+      setIssues([]);
+      setError(t("career.context.errorMocef"));
+      return;
+    }
+    setIssues(causeIssues);
+    setError(t(classifyParse ? parseFallbackKey(causeIssues) : fallbackKey));
   };
 
   const prepare = () => {
@@ -94,7 +166,7 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     try {
       setPreview(parseAndPreviewCareerContextMarkdown(baseContext, markdown));
     } catch (cause) {
-      fail(cause, "career.context.errorRead");
+      fail(cause, "career.context.errorRead", true);
     }
   };
 
@@ -317,13 +389,7 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
             {error ? (
               <div role="alert">
                 <p>{error}</p>
-                {issues.length > 0 ? (
-                  <ul>
-                    {issues.map((issue, index) => (
-                      <li key={`${issue.code}-${index}`}>{issueLabel(issue)}</li>
-                    ))}
-                  </ul>
-                ) : null}
+                {issues.length > 0 ? renderIssueList(issues) : null}
               </div>
             ) : null}
             {preview ? (
@@ -340,11 +406,7 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
                 {preview.errors.length > 0 ? (
                   <div role="alert">
                     <p>{t("career.context.validationErrors")}</p>
-                    <ul>
-                      {preview.errors.map((issue, index) => (
-                        <li key={`${issue.code}-${index}`}>{issueLabel(issue)}</li>
-                      ))}
-                    </ul>
+                    {renderIssueList(preview.errors)}
                   </div>
                 ) : null}
                 {preview.duplicateIds.length > 0 ? (
