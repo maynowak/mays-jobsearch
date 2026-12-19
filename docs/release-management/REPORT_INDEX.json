@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2145,
-    "topLevelReports": 806,
+    "reportFilesTotal": 2146,
+    "topLevelReports": 807,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397454475
+    "bytes": 397461241
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 730,
+      "entries": 731,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 796,
+      "reportRefs": 797,
       "prs": [
         1,
         2,
@@ -135,11 +135,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 935,
+      "tokens": 936,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 35,
-      "crossRepoRis": 42,
+      "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -384,6 +384,7 @@
       "341f5c4": "verified",
       "34472dcc": "verified",
       "348a54c": "verified",
+      "34e545d0dc88bd18dabdb9b9447a4be3a473d158": "crossRepoRis",
       "34ee0fa": "verified",
       "35430e6a": "verified",
       "3545dc2": "verified",
@@ -1341,7 +1342,7 @@
     ]
   },
   "linkCheck": {
-    "files": 947,
+    "files": 948,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -11842,6 +11843,26 @@
       "flags": [
         "no-status-marker"
       ]
+    },
+    {
+      "path": "docs/reports/JM-RIS-QA-CONSENT-ACCESS-RECOVERY-01-ALLOWLIST-PARTIAL-STOP.md",
+      "bytes": 6766,
+      "contentHash": "c096a5e2df775fc5",
+      "title": "JM-RIS-QA-CONSENT-ACCESS-RECOVERY-01 — Complete Allowlist Recovery — Partial RIS Update + Vercel Owner Coordination STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "RIS ALLOWLIST UPDATED AND VERIFIED — VERCEL ALLOWLIST UPDATE BLOCKED ON SAFE HIDDEN VALUE — NO REDEPLOY/BROWSER/CONSENT ",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-QA-CONSENT-ACCESS-RECOVERY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-RIS-QA-TEST-IDENTITY-01-QA-IDENTITY-VERIFIED-ALLOWLIST-BLOCKED.md",
