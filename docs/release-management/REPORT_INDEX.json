@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2139,
-    "topLevelReports": 800,
+    "reportFilesTotal": 2140,
+    "topLevelReports": 801,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397399177
+    "bytes": 397412168
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 724,
+      "entries": 725,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 790,
+      "reportRefs": 791,
       "prs": [
         1,
         2,
@@ -135,11 +135,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 929,
+      "tokens": 930,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 35,
-      "crossRepoRis": 36,
+      "crossRepoRis": 37,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -687,6 +687,7 @@
       "87475e1": "verified",
       "87ffd48f": "uuidFragments",
       "8892a26": "verified",
+      "889340866ed5337ef141833310edaf9fe33eca44": "crossRepoRis",
       "88afe0d": "verified",
       "88dceae": "verified",
       "899d5757": "verified",
@@ -1335,7 +1336,7 @@
     ]
   },
   "linkCheck": {
-    "files": 941,
+    "files": 942,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -11708,6 +11709,28 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-02-SYNTHETIC-CONSENT-LIVE-ACCEPTANCE-STOP.md",
+      "bytes": 12991,
+      "contentHash": "b4c36d2a3ae6fe4a",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-02 — Controlled Synthetic Consent v4 Live Acceptance — P0 STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01-CROSS-REPO-REPORT.md",
