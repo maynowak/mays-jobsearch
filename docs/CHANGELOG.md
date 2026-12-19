@@ -1,3 +1,11 @@
+2026-12-19 — Consent Registration Recovery (PATCH, PR #171)
+
+Release über PR #171 (PATCH; gezielte Consent-Reparatur, keine Versionserhöhung).
+
+- **Bestandserhaltende additive Test-Allowlist:** Die sensible bestehende Server-Variable `RIS_TEST_USER_ALLOWLIST` bleibt unverändert; optionale additive Server-Variable `RIS_TEST_USER_ALLOWLIST_ADDITIONAL` ergänzt exakt geprüfte `issuer|sub`-Einträge als Union, ohne Wildcards, ohne Client-Exposition und weiterhin fail-closed.
+- **Ehrliche Consent-Fehlermeldungen:** Fehlgeschlagene Statusabfragen (z. B. 401/403/503) zeigen keine falsche „Textfassung nicht freigegeben“-/Mapping-Meldung mehr; bei freigegebener Textfassung und reiner Grant-/Notice-Sperre erscheint eine neutrale Freigabe-Meldung. Diagnosehinweise erscheinen erst nach gültigem Serverstatus.
+- **Fail-closed bei Identitätswechsel:** Bei Kontowechsel oder fehlgeschlagenem Status-Load werden alle serverseitigen Consent-/Grant-/Text-Zustände verworfen; keine veralteten Nachweise oder Aktionen eines vorherigen Kontos. Sicherheits- und Einwilligungsgates bleiben unverändert aktiv; keine automatische Zustimmung.
+
 2026-12-18 — Version 2.16.0 (Career Intelligence & Application Cockpit, MINOR) — RELEASE CANDIDATE
 
 Release über PR #168 (regulär gemergt; Tag v2.16.0; GitHub Release veröffentlicht).
