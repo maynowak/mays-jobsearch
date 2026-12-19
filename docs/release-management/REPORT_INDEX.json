@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2138,
-    "topLevelReports": 799,
+    "reportFilesTotal": 2139,
+    "topLevelReports": 800,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397380445
+    "bytes": 397399177
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 723,
+      "entries": 724,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 789,
+      "reportRefs": 790,
       "prs": [
         1,
         2,
@@ -30,6 +30,7 @@
         14,
         15,
         16,
+        19,
         21,
         22,
         25,
@@ -134,11 +135,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 927,
+      "tokens": 929,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 35,
-      "crossRepoRis": 34,
+      "crossRepoRis": 36,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -594,6 +595,7 @@
       "6a20b08": "verified",
       "6a2de75": "verified",
       "6abf096": "verified",
+      "6b56b358a12f27fa68ea0865caa1b358d26b0dc9": "crossRepoRis",
       "6c1550b": "verified",
       "6c4e0f60": "verified",
       "6c57b204": "verified",
@@ -830,6 +832,7 @@
       "b0b5ff20": "verified",
       "b0b5ff204c91e999c4607c198d61382b1cdd8bfb": "verified",
       "b0ce857": "verified",
+      "b1f8ddf": "crossRepoRis",
       "b229bf3": "verified",
       "b23635b": "crossRepoRis",
       "b2d1e75": "verified",
@@ -1332,7 +1335,7 @@
     ]
   },
   "linkCheck": {
-    "files": 940,
+    "files": 941,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -11677,6 +11680,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-11-05 · JM-RIS-INTEGRATION-GAP-CLOSURE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-01-PRODUCTION-CAPABILITY-VERIFICATION.md",
+      "bytes": 18732,
+      "contentHash": "fe1fb5e8a509ae69",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-01 — Production Capability Verification — Consent v4 & Owner-scoped Idempotency",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "ACTUAL PRODUCTION CAPABILITIES VERIFIED (RIS v4 proof/re-consent/owner-scoped idempotency + primary production flags) — ",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15,
+        25,
+        19
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

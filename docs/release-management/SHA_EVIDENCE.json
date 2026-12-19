@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "a21cbd9b638683aa39546c6ff7e1651f131e92f9190437a6115faa569418508d",
-  "reviewReason": "01D-SECURITY-02 read-only operational readiness report and AI_AUDITLOG entry added; documentation only, no product/flags/version/RIS change; existing 01A-01D-SECURITY-01 evidence preserved"
+  "shaTokenEvidenceSha256": "78c9ebac15df971250ff01fbf5527945d70f6461ce1dd86d9edb57099c78ce29",
+  "reviewReason": "JM-RIS-MOCEF-OPERATIONAL-READINESS-01 read-only production capability verification report and AI_AUDITLOG entry added; documentation only, no product/flag/version/RIS change; existing evidence preserved"
 }
