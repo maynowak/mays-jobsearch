@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2132,
-    "topLevelReports": 793,
+    "reportFilesTotal": 2133,
+    "topLevelReports": 794,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397142202
+    "bytes": 397148101
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 717,
+      "entries": 718,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-18",
-      "reportRefs": 783,
+      "lastEntry": "2026-12-19",
+      "reportRefs": 784,
       "prs": [
         1,
         2,
@@ -1318,7 +1318,7 @@
     ]
   },
   "linkCheck": {
-    "files": 934,
+    "files": 935,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6524,6 +6524,31 @@
       "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CONSENT-REGISTRATION-RECOVERY-01-EXECUTION-LOG.md",
+      "bytes": 5899,
+      "contentHash": "60603b091b8336dc",
+      "title": "JM-CONSENT-REGISTRATION-RECOVERY-01 — Execution Log",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-CONSENT-REGISTRATION-RECOVERY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker",
+        "self-declared-superseded-or-historical"
+      ]
     },
     {
       "path": "docs/reports/JM-COOKIELESS-GUEST-MODEL-A-CUTOVER-01-EXECUTION_LOG.md",
