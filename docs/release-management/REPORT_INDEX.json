@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2134,
-    "topLevelReports": 795,
+    "reportFilesTotal": 2135,
+    "topLevelReports": 796,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397231102
+    "bytes": 397299064
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 719,
+      "entries": 720,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 785,
+      "reportRefs": 786,
       "prs": [
         1,
         2,
@@ -134,11 +134,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 916,
+      "tokens": 920,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 33,
-      "crossRepoRis": 27,
+      "uuidFragments": 34,
+      "crossRepoRis": 30,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -1012,6 +1012,7 @@
       "e84eaf40": "uuidFragments",
       "e894229": "verified",
       "e92d78b": "verified",
+      "e95fe48": "crossRepoRis",
       "e9a4116": "verified",
       "e9b60a6": "verified",
       "e9d47d2": "verified",
@@ -1023,6 +1024,8 @@
       "eaed775e": "verified",
       "eb2ad4a": "verified",
       "eb36d40": "verified",
+      "eb68758a": "uuidFragments",
+      "eb68758af76d6f6919b6bade37a2bf9667c37ed5": "crossRepoRis",
       "eb6cf6a": "verified",
       "ec0456a": "crossRepoRis",
       "ec0456aa": "uuidFragments",
@@ -1076,6 +1079,7 @@
       "fbe58e1": "verified",
       "fbefde3": "verified",
       "fc84d20": "verified",
+      "fd02722": "crossRepoRis",
       "fd34362": "verified",
       "fd343621": "verified",
       "fd92230": "verified",
@@ -1321,7 +1325,7 @@
     ]
   },
   "linkCheck": {
-    "files": 936,
+    "files": 937,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -9059,6 +9063,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C-AUTHENTICATED-RIS-IMPORT-DISCOVERY.md",
+      "bytes": 67962,
+      "contentHash": "03908f006ab7a3bc",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C — Authenticated MOCEF Import — Persistent RIS Integration & Safety Contract",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

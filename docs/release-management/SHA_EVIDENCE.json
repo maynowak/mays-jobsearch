@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "3055086127a15f2658114ee96ad9816efc1fdb99a475004d88d3a18097aef230",
-  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B: corrected implementation report + AI_AUDITLOG entry; reviewer PASS-WITH-NOTES, M2/L1-L3 correction round; no version/dependency change"
+  "shaTokenEvidenceSha256": "9e28683b9672903ec81a0e68099b0df963b3e469d9d4702b1fd1e39e866a9d73",
+  "reviewReason": "01C read-only discovery report and AI_AUDITLOG entry added; SHA evidence reviewed: documentation-only, no product/API/version changes, existing 01A/01B evidence preserved, no new unverified production SHA claims"
 }
