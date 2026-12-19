@@ -1,4 +1,5 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLang } from "../i18n";
 import type {
   SessionApplicationUpdateChanges,
@@ -8,12 +9,13 @@ import type { ApplicationMigrationPortV1, ApplicationRepository } from "../lib/a
 import type { CvDocument, Job, ModelOption } from "../types";
 import type { PersistentCv } from "../lib/cvStorageApi";
 import type { CvBuilderProfileV1 } from "../lib/cvBuilder/profileTypes";
-import CareerDashboard from "./CareerDashboard";
+import CareerDashboard, { type CareerDashboardDrillDown } from "./CareerDashboard";
 import { computeCareerDashboard } from "../lib/career/dashboard";
 import CareerPlanningPanel from "./CareerPlanningPanel";
 import { CareerContextExchange } from "./CareerContextExchange";
 import { buildCareerPlanning } from "../lib/career/planning";
 import { createCareerContext, type CareerContextV1 } from "../lib/career/knowledge";
+import { createDemoCareerContext } from "../lib/demoData";
 import { clearCareerContextSession, clearOtherCareerContextSessions, readCareerContextSession, writeCareerContextSession } from "../lib/career/contextSession";
 import { UNVERIFIED_AUTH_KEY } from "../lib/authIdentity";
 import { hasCvBuilderTextContent } from "../lib/cvBuilder/toAnonymizedText";
@@ -28,8 +30,11 @@ import type {
 import { ApplicationValidationError } from "../lib/applications/applicationValidation";
 import { canTransitionApplicationStatus } from "../lib/applications/applicationDomain";
 import ApplicationEditForm, { type ApplicationEditFormHandle } from "./ApplicationEditForm";
+import ApplicationEditMask from "./ApplicationEditMask";
+import PremiumNavigationDots from "./PremiumNavigationDots";
 import ApplicationOwnLetterEditor, { type ApplicationOwnLetterEditorHandle } from "./ApplicationOwnLetterEditor";
 import ApplicationCard from "./ApplicationCard";
+import ApplicationListNavigator from "./ApplicationListNavigator";
 import ApplicationMigrationDialog from "./ApplicationMigrationDialog";
 import ApplicationLetterComparison from "./ApplicationLetterComparison";
 import NewApplicationForm from "./NewApplicationForm";
@@ -48,6 +53,10 @@ import {
   followUpSummaryLabel,
   isValidCalendarDate,
 } from "../lib/applications/followUp";
+
+export type ApplicationsOpenRequest =
+  | { kind: "status"; status: ApplicationStatus; nonce: number }
+  | { kind: "career"; nonce: number };
 
 interface Props {
   repository: ApplicationRepository;
@@ -70,16 +79,56 @@ interface Props {
     localId?: string | null;
     tab?: ApplicationTab;
   } | null;
+  /** JM-CAREER-DASHBOARD-ANALYTICS-01I: demo-only synthetic data mode. */
+  synthetic?: boolean;
+  /** JM-CAREER-DASHBOARD-ANALYTICS-01J: cross-component open request (no routing). */
+  openRequest?: ApplicationsOpenRequest | null;
+  onOpenRequestHandled?: () => void;
 }
 
 type ApplicationTab = "overview" | "communication" | "documents" | "history";
+type MobilePane = "list" | "detail";
 type PendingNavigation = {
-  target: { kind: "tab"; tab: ApplicationTab } | { kind: "application"; localId: string };
+  target:
+    | { kind: "tab"; tab: ApplicationTab }
+    | { kind: "application"; localId: string; tab?: ApplicationTab }
+    | { kind: "area"; area: WorkspaceArea }
+    | { kind: "close" };
   source: "edit" | "ownLetter";
 };
+type PendingMocefAction =
+  | { kind: "select"; localId: string; tab?: ApplicationTab }
+  | { kind: "area"; area: Exclude<WorkspaceArea, "mocef"> };
 type ApplicationFilter = "all" | ApplicationStatus | "followUpOpen" | "followUpOverdue";
 type ApplicationSort = "newest" | "oldest" | "followUp";
 type WorkspaceArea = "applications" | "career" | "mocef";
+
+const TARGET_HIGHLIGHT_MS = 1200;
+const JUMP_HIGHLIGHT_MS = 1000;
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function isTargetVisibleInViewport(element: HTMLElement): boolean {
+  if (typeof window === "undefined") return false;
+  const rect = element.getBoundingClientRect();
+  if (rect.width <= 0 && rect.height <= 0) return false;
+  const rootStyle =
+    typeof window.getComputedStyle === "function"
+      ? window.getComputedStyle(document.documentElement)
+      : null;
+  const parsedNavbar = Number.parseFloat(rootStyle?.getPropertyValue("--navbar-height") ?? "");
+  const navbar = Number.isFinite(parsedNavbar) && parsedNavbar > 0 ? parsedNavbar : 74;
+  const usableTop = navbar + 12;
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+  if (viewportHeight <= 0) return false;
+  return rect.top >= usableTop && rect.top < viewportHeight - 24;
+}
 
 const QUICK_FILTERS: readonly { id: ApplicationFilter; labelKey: string }[] = [
   { id: "all", labelKey: "applications.cockpit.all" },
@@ -145,6 +194,16 @@ function statusLabel(t: (key: string) => string, status: ApplicationStatus): str
   return t(`applications.status.${status}`);
 }
 
+// 01L correction: local inventory search over loaded application data only.
+// Case-insensitive, trimmed, diacritic-tolerant; no API/provider/storage calls.
+function normalizeSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ß/g, "ss");
+}
+
 function errorLabel(t: (key: string) => string, err: unknown): string {
   if (err instanceof ApplicationValidationError || err instanceof ApplicationRepositoryError) {
     return t(`applications.error.${err.code}`);
@@ -169,6 +228,9 @@ export default function ApplicationsSection({
   onOpenCvProfile,
   navigationTarget = null,
   authProfileKey,
+  synthetic = false,
+  openRequest = null,
+  onOpenRequestHandled,
 }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
@@ -186,10 +248,14 @@ export default function ApplicationsSection({
   // longer sits above the cockpit/list, so opening it cannot push application
   // management or the career dashboard down. No routing change is introduced.
   const initialMocefOpen = Boolean(routeEnabled && initialRouteRef.current?.mocefTab);
-  const [activeArea, setActiveArea] = useState<WorkspaceArea>(initialMocefOpen ? "mocef" : "applications");
+  const [, setActiveArea] = useState<WorkspaceArea>(initialMocefOpen ? "mocef" : "applications");
   const [workspaceOpen, setWorkspaceOpen] = useState(initialMocefOpen);
+  const [mocefDirty, setMocefDirty] = useState(false);
   const [mocefOpenRequest, setMocefOpenRequest] = useState(0);
   const [mocefCloseRequest, setMocefCloseRequest] = useState(0);
+  const [detailHighlightId, setDetailHighlightId] = useState<string | null>(null);
+  const [jumpHighlightArea, setJumpHighlightArea] = useState<WorkspaceArea | null>(null);
+  const [jumpHighlightTarget, setJumpHighlightTarget] = useState<string | null>(null);
   // FA03: the Career Intelligence dashboard is a pure function of the loaded
   // applications. The timestamp is fixed per mount so the view is stable.
   const [careerAsOf] = useState(() => new Date().toISOString());
@@ -198,25 +264,33 @@ export default function ApplicationsSection({
       asOf: careerAsOf,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin",
       population: "authorized-snapshot",
+      ...(synthetic ? { synthetic: true } : {}),
     }),
-    [applications, careerAsOf],
+    [applications, careerAsOf, synthetic],
   );
   // FA04: personal career knowledge — planning and the controlled MOCEF
   // context exchange. The context starts empty and only changes on explicit
   // user confirmation inside the exchange component.
   const careerProfileKey = authProfileKey ?? "anonymous";
   // authIdentity contract: an unverified identity is never persisted.
-  const careerPersistable = careerProfileKey !== UNVERIFIED_AUTH_KEY;
-  const careerIdentityScope = `${isAuthenticated ? "auth" : "guest"}:${careerProfileKey}`;
-  const freshCareerContext = () => createCareerContext({
-    documentId: "career-context-session",
-    language: lang === "de" ? "de" : "en",
-    asOf: careerAsOf.slice(0, 10),
-  });
+  // Synthetic demo data never touches the real anonymous/identity storage.
+  const careerPersistable = !synthetic && careerProfileKey !== UNVERIFIED_AUTH_KEY;
+  const careerIdentityScope = synthetic
+    ? "demo:synthetic"
+    : `${isAuthenticated ? "auth" : "guest"}:${careerProfileKey}`;
+  const freshCareerContext = () => synthetic
+    ? createDemoCareerContext(new Date(careerAsOf), lang === "de" ? "de" : "en")
+    : createCareerContext({
+        documentId: "career-context-session",
+        language: lang === "de" ? "de" : "en",
+        asOf: careerAsOf.slice(0, 10),
+      });
   const [careerScope, setCareerScope] = useState(careerIdentityScope);
   const [careerContext, setCareerContext] = useState<CareerContextV1>(() =>
-    (careerPersistable ? readCareerContextSession(careerProfileKey) : null) ??
-    createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
+    synthetic
+      ? freshCareerContext()
+      : (careerPersistable ? readCareerContextSession(careerProfileKey) : null) ??
+        createCareerContext({ documentId: "career-context-session", language: lang === "de" ? "de" : "en", asOf: careerAsOf.slice(0, 10) }),
   );
   // Reset the state during render (before effects run) on an identity change
   // so the previous identity's context can never be written under the new
@@ -230,6 +304,9 @@ export default function ApplicationsSection({
     auth: isAuthenticated,
   });
   useEffect(() => {
+    // Demo mode: synthetic context stays purely in memory, never reading,
+    // writing or clearing the real anonymous/identity career-context storage.
+    if (synthetic) return;
     const previous = previousCareerIdentity.current;
     previousCareerIdentity.current = { key: careerProfileKey, auth: isAuthenticated };
     // R01: never leave another identity's context readable.
@@ -242,13 +319,13 @@ export default function ApplicationsSection({
       clearCareerContextSession(previous.key);
       clearCareerContextSession(careerProfileKey);
     }
-  }, [careerProfileKey, careerPersistable, isAuthenticated]);
+  }, [careerProfileKey, careerPersistable, isAuthenticated, synthetic]);
   useEffect(() => {
-    if (!careerPersistable) return;
+    if (synthetic || !careerPersistable) return;
     writeCareerContextSession(careerProfileKey, careerContext);
-  }, [careerContext, careerProfileKey, careerPersistable]);
+  }, [careerContext, careerProfileKey, careerPersistable, synthetic]);
   const resetCareerContext = () => {
-    clearCareerContextSession(careerProfileKey);
+    if (!synthetic) clearCareerContextSession(careerProfileKey);
     setCareerContext(freshCareerContext());
   };
   const careerPlanning = useMemo(
@@ -266,8 +343,13 @@ export default function ApplicationsSection({
   const [busy, setBusy] = useState(false);
   const [letterDirty, setLetterDirty] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // 01L: mobile list/detail pane state; desktop always shows both panes.
+  const [mobilePane, setMobilePane] = useState<MobilePane>(() =>
+    initialRouteRef.current?.applicationId ? "detail" : "list"
+  );
   const [filter, setFilter] = useState<ApplicationFilter>("all");
   const [sort, setSort] = useState<ApplicationSort>("newest");
+  const [searchQuery, setSearchQuery] = useState("");
   const [pendingSubmit, setPendingSubmit] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [interviewAt, setInterviewAt] = useState("");
@@ -300,7 +382,16 @@ export default function ApplicationsSection({
     history: null,
   });
   const overviewHeadingRef = useRef<HTMLHeadingElement>(null);
+  const detailRef = useRef<HTMLElement>(null);
   const applicationsListRef = useRef<HTMLUListElement>(null);
+  const detailHighlightTimerRef = useRef<number | null>(null);
+  const jumpHighlightTimerRef = useRef<number | null>(null);
+  const revealFrameRef = useRef<number | null>(null);
+  const pendingMocefActionRef = useRef<PendingMocefAction | null>(null);
+  const editTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const selectApplicationRef = useRef<
+    (id: string, options?: { tab?: ApplicationTab }) => boolean
+  >(() => false);
   const mountedRef = useRef(true);
   const applicationsRef = useRef<SessionApplicationV1[]>([]);
   const repositoryRef = useRef(repository);
@@ -313,15 +404,39 @@ export default function ApplicationsSection({
   const ownLetterEditorRef = useRef<ApplicationOwnLetterEditorHandle | null>(null);
   const pendingNavigationRef = useRef<PendingNavigation | null>(null);
   const pendingNavigationSaveRef = useRef<HTMLButtonElement | null>(null);
+  const pendingNavigationDialogRef = useRef<HTMLDivElement | null>(null);
+  const mobilePaneRef = useRef<MobilePane>(mobilePane);
+  const listScrollTopRef = useRef(0);
+  mobilePaneRef.current = mobilePane;
+  const appliedOpenRequestRef = useRef<ApplicationsOpenRequest | null>(null);
+  const closeRequestedForRequestRef = useRef<ApplicationsOpenRequest | null>(null);
+  const onOpenRequestHandledRef = useRef(onOpenRequestHandled);
 
   useEffect(() => {
     onChangedRef.current = onChanged;
   }, [onChanged]);
 
   useEffect(() => {
+    onOpenRequestHandledRef.current = onOpenRequestHandled;
+  }, [onOpenRequestHandled]);
+
+  useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      if (detailHighlightTimerRef.current !== null) {
+        window.clearTimeout(detailHighlightTimerRef.current);
+        detailHighlightTimerRef.current = null;
+      }
+      if (jumpHighlightTimerRef.current !== null) {
+        window.clearTimeout(jumpHighlightTimerRef.current);
+        jumpHighlightTimerRef.current = null;
+      }
+      if (revealFrameRef.current !== null) {
+        window.cancelAnimationFrame(revealFrameRef.current);
+        revealFrameRef.current = null;
+      }
+      pendingMocefActionRef.current = null;
       operationsRef.current.forEach((controller) => controller.abort());
     };
   }, []);
@@ -353,14 +468,34 @@ export default function ApplicationsSection({
     }
     setLoading(true);
     setLoadError("");
-    repository
-      .list({ signal: controller.signal })
-      .then((page) => {
-        if (!active) return;
-        applicationsRef.current = page.items;
-        setApplications(page.items);
+    // Load every page so the list, cockpit and career dashboard never show a
+    // partial snapshot. Stop on a missing or repeated cursor (max 100 pages).
+    const loadAllPages = async () => {
+      const items: SessionApplicationV1[] = [];
+      const seenCursors = new Set<string>();
+      let cursor: string | null = null;
+      for (let pageIndex = 0; pageIndex < 100; pageIndex += 1) {
+        const page = await repository.list({
+          signal: controller.signal,
+          ...(cursor ? { cursor } : {}),
+        });
+        if (!active) return null;
+        if (Array.isArray(page.items)) items.push(...page.items);
+        const nextCursor = page.nextCursor;
+        if (!nextCursor) break;
+        if (seenCursors.has(nextCursor)) break;
+        seenCursors.add(nextCursor);
+        cursor = nextCursor;
+      }
+      return items;
+    };
+    loadAllPages()
+      .then((items) => {
+        if (!active || !items) return;
+        applicationsRef.current = items;
+        setApplications(items);
         setHasLoaded(true);
-        onChangedRef.current?.(page.items);
+        onChangedRef.current?.(items);
       })
       .catch((err) => {
         if (!active || (err instanceof ApplicationRepositoryError && err.code === "aborted")) return;
@@ -391,6 +526,19 @@ export default function ApplicationsSection({
     setNewApplicationError("");
     setNewApplicationNotice("");
     setManualDescriptionTarget(null);
+    pendingMocefActionRef.current = null;
+    setMocefDirty(false);
+    setMobilePane("list");
+    listScrollTopRef.current = 0;
+    setDetailHighlightId(null);
+    if (detailHighlightTimerRef.current !== null) {
+      window.clearTimeout(detailHighlightTimerRef.current);
+      detailHighlightTimerRef.current = null;
+    }
+    if (revealFrameRef.current !== null) {
+      window.cancelAnimationFrame(revealFrameRef.current);
+      revealFrameRef.current = null;
+    }
   }, [repository]);
 
   useEffect(() => {
@@ -405,6 +553,7 @@ export default function ApplicationsSection({
       if (applications.some((application) => application.localId === requested)) {
         routeInitialApplicationIdRef.current = null;
         setSelectedId(requested);
+        setMobilePane("detail");
         return;
       }
       if (applications.length === 0) return;
@@ -433,6 +582,10 @@ export default function ApplicationsSection({
     appliedNavigationRef.current = navigationTarget;
     if (navigationTarget.tab) setActiveTab(navigationTarget.tab);
     if (navigationTarget.localId) setSelectedId(navigationTarget.localId);
+    if (navigationTarget.localId || navigationTarget.tab) {
+      captureListScroll();
+      setMobilePane("detail");
+    }
     if (routeEnabled) {
       writeProfileRouteState(
         {
@@ -457,7 +610,9 @@ export default function ApplicationsSection({
       if (window.location.pathname !== "/profil") return;
       const next = parseProfileRouteState();
       if (next.tab !== "applications") return;
+      captureListScroll();
       setActiveTab(next.applicationView);
+      setMobilePane("detail");
       if (next.applicationId) {
         const exists = applicationsRef.current.some(
           (application) => application.localId === next.applicationId
@@ -498,14 +653,29 @@ export default function ApplicationsSection({
     return groups;
   }, [applications]);
 
+  const searchTokens = useMemo(
+    () => normalizeSearchText(searchQuery).trim().split(/\s+/).filter(Boolean),
+    [searchQuery]
+  );
+
   const visible = useMemo(() => {
     const filtered = applications.filter((application) => {
-      if (filter === "all") return true;
-      if (filter === "followUpOpen") return application.followUp?.status === "open";
-      if (filter === "followUpOverdue") {
-        return application.followUp?.status === "open" && daysFromToday(application.followUp.dueOn) < 0;
+      if (filter === "followUpOpen") {
+        if (application.followUp?.status !== "open") return false;
+      } else if (filter === "followUpOverdue") {
+        if (!(application.followUp?.status === "open" && daysFromToday(application.followUp.dueOn) < 0)) {
+          return false;
+        }
+      } else if (filter !== "all" && application.status !== filter) {
+        return false;
       }
-      return application.status === filter;
+      if (searchTokens.length > 0) {
+        const haystack = normalizeSearchText(
+          `${application.job.title} ${application.job.companyName} ${application.job.location.join(" ")}`
+        );
+        if (!searchTokens.every((token) => haystack.includes(token))) return false;
+      }
+      return true;
     });
     return [...filtered].sort((a, b) => {
       if (sort === "followUp") {
@@ -522,9 +692,26 @@ export default function ApplicationsSection({
       const bTime = Date.parse(b.applicationDate ?? b.createdAt);
       return sort === "newest" ? bTime - aTime : aTime - bTime;
     });
-  }, [applications, filter, sort]);
+  }, [applications, filter, sort, searchTokens]);
 
   const selected = applications.find((application) => application.localId === selectedId) ?? null;
+  const selectedVisibleIndex = selected
+    ? visible.findIndex((application) => application.localId === selected.localId)
+    : -1;
+  const previousVisibleId =
+    selectedVisibleIndex > 0 ? visible[selectedVisibleIndex - 1].localId : null;
+  const nextVisibleId =
+    selectedVisibleIndex >= 0 && selectedVisibleIndex < visible.length - 1
+      ? visible[selectedVisibleIndex + 1].localId
+      : null;
+  // 01L review M3: never leave the mobile detail pane blank when the selected
+  // application disappears (delete, repository refresh, filter/empty state).
+  useEffect(() => {
+    if (!hasLoaded || selected) return;
+    if (mobilePane === "detail" && !routeInitialApplicationIdRef.current) {
+      setMobilePane("list");
+    }
+  }, [hasLoaded, selected, mobilePane]);
   const repositoryReady = loadedRepositoryRef.current === repository;
   const isInitialLoading = !repositoryReady || (loading && !hasLoaded);
   const isRefreshing = repositoryReady && loading && hasLoaded;
@@ -613,7 +800,190 @@ export default function ApplicationsSection({
   const tabId = (tab: ApplicationTab) => `${tabBaseId}-tab-${tab}`;
   const panelId = (tab: ApplicationTab) => `${tabBaseId}-panel-${tab}`;
 
+  // 01L review M2: display:none resets scrollTop in real browsers when the
+  // mobile detail pane hides the list. Track the real list scroll separately
+  // and only touch it while the list is actually visible.
+  const isNarrowListViewport = () => {
+    if (typeof window === "undefined") return false;
+    if (typeof window.matchMedia === "function") {
+      const query = window.matchMedia("(max-width: 980px)");
+      if (query?.matches) return true;
+    }
+    return (
+      typeof window.innerWidth === "number" &&
+      window.innerWidth > 0 &&
+      window.innerWidth <= 980
+    );
+  };
+
+  const isListHiddenOnMobile = (list: HTMLElement): boolean => {
+    if (mobilePaneRef.current === "detail" && isNarrowListViewport()) return true;
+    if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+      const style = window.getComputedStyle(list);
+      if (style.display === "none" || style.visibility === "hidden") return true;
+    }
+    return false;
+  };
+
+  const captureListScroll = () => {
+    const list = applicationsListRef.current;
+    if (!list) return;
+    if (mobilePaneRef.current === "detail") return;
+    if (isListHiddenOnMobile(list)) return;
+    listScrollTopRef.current = list.scrollTop;
+  };
+
+  const handleListScroll = () => {
+    const list = applicationsListRef.current;
+    if (!list) return;
+    if (mobilePaneRef.current === "detail") return;
+    if (isListHiddenOnMobile(list)) return;
+    listScrollTopRef.current = list.scrollTop;
+  };
+
+  // 01L: bring the selected card into view inside the independent list scroll
+  // container only. Never touches page/document scroll; safe on refresh because
+  // the effect below depends on explicit selection/filter/sort state.
+  const revealListItemInContainer = (applicationId: string) => {
+    const list = applicationsListRef.current;
+    if (!list) return;
+    if (isListHiddenOnMobile(list)) return;
+    const row =
+      Array.from(list.querySelectorAll<HTMLElement>("[data-application-id]")).find(
+        (element) => element.dataset.applicationId === applicationId
+      ) ?? null;
+    if (!row) return;
+    const listRect = list.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    const margin = 8;
+    if (listRect.height > 0 && rowRect.height > 0) {
+      if (rowRect.top < listRect.top) {
+        list.scrollTop = Math.max(0, list.scrollTop + rowRect.top - listRect.top - margin);
+      } else if (rowRect.bottom > listRect.bottom) {
+        list.scrollTop = Math.max(
+          0,
+          list.scrollTop + rowRect.bottom - listRect.bottom + margin
+        );
+      }
+      listScrollTopRef.current = list.scrollTop;
+      return;
+    }
+    const listHeight = list.clientHeight;
+    if (listHeight <= 0 || row.offsetHeight <= 0) return;
+    const rowTop = row.offsetTop;
+    const rowBottom = rowTop + row.offsetHeight;
+    if (rowTop < list.scrollTop) {
+      list.scrollTop = Math.max(0, rowTop - margin);
+    } else if (rowBottom > list.scrollTop + listHeight) {
+      list.scrollTop = Math.max(0, rowBottom - listHeight + margin);
+    }
+    listScrollTopRef.current = list.scrollTop;
+  };
+
+  useEffect(() => {
+    if (!selectedId || typeof window === "undefined") return;
+    const frame = window.requestAnimationFrame(() => {
+      if (mountedRef.current) revealListItemInContainer(selectedId);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedId, filter, sort]);
+
+  const clearDetailHighlight = () => {
+    if (detailHighlightTimerRef.current !== null) {
+      window.clearTimeout(detailHighlightTimerRef.current);
+      detailHighlightTimerRef.current = null;
+    }
+    if (revealFrameRef.current !== null) {
+      window.cancelAnimationFrame(revealFrameRef.current);
+      revealFrameRef.current = null;
+    }
+    setDetailHighlightId(null);
+  };
+
+  // K07: controlled reveal for explicit selections only. Scrolls only when the
+  // detail is outside the usable viewport, focuses the detail heading without
+  // scrolling and applies a short, cleaned-up target highlight.
+  const revealApplicationDetail = (applicationId: string) => {
+    if (typeof window === "undefined") return;
+    if (revealFrameRef.current !== null) window.cancelAnimationFrame(revealFrameRef.current);
+    revealFrameRef.current = window.requestAnimationFrame(() => {
+      revealFrameRef.current = null;
+      if (!mountedRef.current) return;
+      const detail = detailRef.current;
+      if (!detail || detail.dataset.applicationId !== applicationId) return;
+      const reducedMotion = prefersReducedMotion();
+      if (!isTargetVisibleInViewport(detail)) {
+        detail.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+      }
+      overviewHeadingRef.current?.focus?.({ preventScroll: true });
+      if (detailHighlightTimerRef.current !== null) {
+        window.clearTimeout(detailHighlightTimerRef.current);
+      }
+      setDetailHighlightId(applicationId);
+      detailHighlightTimerRef.current = window.setTimeout(() => {
+        detailHighlightTimerRef.current = null;
+        if (mountedRef.current) setDetailHighlightId(null);
+      }, TARGET_HIGHLIGHT_MS);
+    });
+  };
+
+  const closeEditMask = (restoreFocus = true) => {
+    setEditing(false);
+    setEditDirty(false);
+    setEditError("");
+    if (restoreFocus && typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        if (!mountedRef.current) return;
+        editTriggerRef.current?.focus({ preventScroll: true });
+      });
+    }
+  };
+
+  // 01L review M1: user-initiated close (X, Escape, form Cancel) must not
+  // silently drop dirty edit input. Clean closes stay immediate; dirty closes
+  // open the existing pending-navigation guard above the mask.
+  const requestCloseEditMask = () => {
+    if (busy) return;
+    if (editDirty) {
+      beginPendingNavigation({ kind: "close" }, "edit");
+      return;
+    }
+    closeEditMask(true);
+  };
+
+  const applySelection = (id: string, tab?: ApplicationTab) => {
+    const nextTab = tab ?? "overview";
+    captureListScroll();
+    setSelectedId(id);
+    setActiveTab(nextTab);
+    setMobilePane("detail");
+    setEditing(false);
+    setEditDirty(false);
+    setOwnLetterDirty(false);
+    setEditError("");
+    setError("");
+    setPendingSubmit(false);
+    setDeleteConfirmId(null);
+    setOperationNotice("");
+    if (routeEnabled) {
+      writeProfileRouteState(
+        { tab: "applications", applicationId: id, applicationView: nextTab },
+        "push",
+        { preserveHash: true }
+      );
+    }
+    revealApplicationDetail(id);
+  };
+
   const applyPendingNavigation = (target: PendingNavigation["target"]) => {
+    if (target.kind === "close") {
+      closeEditMask(true);
+      return;
+    }
+    if (target.kind === "area") {
+      performWorkspaceAreaSelection(target.area);
+      return;
+    }
     if (target.kind === "tab") {
       setActiveTab(target.tab);
       setError("");
@@ -627,8 +997,11 @@ export default function ApplicationsSection({
       requestAnimationFrame(() => tabRefs.current[target.tab]?.focus());
       return;
     }
+    const nextTab = target.tab ?? "overview";
+    captureListScroll();
     setSelectedId(target.localId);
-    setActiveTab("overview");
+    setActiveTab(nextTab);
+    setMobilePane("detail");
     setEditing(false);
     setEditDirty(false);
     setOwnLetterDirty(false);
@@ -641,12 +1014,13 @@ export default function ApplicationsSection({
         {
           tab: "applications",
           applicationId: target.localId,
-          applicationView: "overview",
+          applicationView: nextTab,
         },
         "push",
         { preserveHash: true }
       );
     }
+    revealApplicationDetail(target.localId);
     requestAnimationFrame(() => overviewHeadingRef.current?.focus({ preventScroll: true }));
   };
 
@@ -716,9 +1090,35 @@ export default function ApplicationsSection({
     if (!pendingNavigation) return;
     const frame = requestAnimationFrame(() => pendingNavigationSaveRef.current?.focus());
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      continueEditing();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        continueEditing();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = pendingNavigationDialogRef.current;
+      if (!dialog) return;
+      const focusables = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -727,26 +1127,65 @@ export default function ApplicationsSection({
     };
   }, [pendingNavigation]);
 
-  const selectApplication = (id: string): boolean => {
-    if (id === selectedId) return true;
-    if (!guardNavigation({ kind: "application", localId: id })) return false;
-    setSelectedId(id);
-    setActiveTab("overview");
-    setEditing(false);
-    setEditDirty(false);
-    setEditError("");
-    setPendingSubmit(false);
-    setDeleteConfirmId(null);
-    setError("");
-    setOperationNotice("");
-    if (routeEnabled) {
-      writeProfileRouteState(
-        { tab: "applications", applicationId: id, applicationView: "overview" },
-        "push",
-        { preserveHash: true }
-      );
+  // K06: `selectedId` is the single source of truth. Action-needed items,
+  // list cards, planning items, openRequest/navigationTarget/popstate and the
+  // detail all resolve through this selection path.
+  const selectApplication = (id: string, options?: { tab?: ApplicationTab }): boolean => {
+    const nextTab = options?.tab;
+    const pendingTarget: PendingNavigation["target"] = {
+      kind: "application",
+      localId: id,
+      ...(nextTab ? { tab: nextTab } : {}),
+    };
+    if (!guardNavigation(pendingTarget)) return false;
+    if (id === selectedId) {
+      captureListScroll();
+      if (nextTab) {
+        setActiveTab(nextTab);
+        if (routeEnabled) {
+          writeProfileRouteState(
+            { tab: "applications", applicationId: id, applicationView: nextTab },
+            "replace",
+            { preserveHash: true }
+          );
+        }
+      }
+      setMobilePane("detail");
+      revealApplicationDetail(id);
+      revealListItemInContainer(id);
+      return true;
     }
+    if (workspaceOpen && mocefDirty) {
+      // K16: unsaved MOCEF workflow input has priority. Ask the workspace to
+      // close (its dirty confirm prompt decides) and only select/reveal after
+      // a confirmed close; cancel keeps selection, filter and input untouched.
+      pendingMocefActionRef.current = {
+        kind: "select",
+        localId: id,
+        ...(nextTab ? { tab: nextTab } : {}),
+      };
+      clearDetailHighlight();
+      setMocefCloseRequest((value) => value + 1);
+      return false;
+    }
+    applySelection(id, nextTab);
     return true;
+  };
+
+  selectApplicationRef.current = selectApplication;
+  const handleCardSelect = useCallback((localId: string) => {
+    selectApplicationRef.current(localId);
+  }, []);
+
+  // 01L correction: previous/next follows the current filtered, searched and
+  // sorted `visible` order and reuses the existing selectApplication path so
+  // dirty edit/own-letter/MOCEF guards, reveal, highlight and mobile pane
+  // behavior stay identical. Boundary or hidden selection disables both.
+  const handlePreviousApplication = () => {
+    if (previousVisibleId) selectApplication(previousVisibleId);
+  };
+  const handleNextApplication = () => {
+    if (nextVisibleId) selectApplication(nextVisibleId);
   };
 
   const selectTab = (tab: ApplicationTab): boolean => {
@@ -780,14 +1219,44 @@ export default function ApplicationsSection({
     });
   };
 
+  const focusSelectedListCard = () => {
+    applicationsListRef.current
+      ?.querySelector<HTMLButtonElement>(".applications-list__item--active")
+      ?.focus({ preventScroll: true });
+  };
+
+  const handleMobileBackToList = () => {
+    setMobilePane("list");
+    requestAnimationFrame(() => {
+      if (!mountedRef.current) return;
+      const list = applicationsListRef.current;
+      if (list) list.scrollTop = listScrollTopRef.current;
+      focusSelectedListCard();
+    });
+  };
+
   const handleShowApplicationList = () => {
+    setMobilePane("list");
     requestAnimationFrame(() => {
       const list = applicationsListRef.current;
+      if (list) list.scrollTop = listScrollTopRef.current;
       scrollToTarget(list);
-      list?.querySelector<HTMLButtonElement>(".applications-list__item--active")?.focus({
-        preventScroll: true,
-      });
+      focusSelectedListCard();
     });
+  };
+
+  const handleMobilePaneSelect = (id: string) => {
+    if (id === "list") {
+      setMobilePane("list");
+      requestAnimationFrame(() => {
+        if (!mountedRef.current) return;
+        const list = applicationsListRef.current;
+        if (list) list.scrollTop = listScrollTopRef.current;
+      });
+      return;
+    }
+    captureListScroll();
+    setMobilePane("detail");
   };
 
   const handleOpenDraft = () => {
@@ -797,6 +1266,13 @@ export default function ApplicationsSection({
       scrollToTarget(ownLetter);
       ownLetterEditorRef.current?.open();
     });
+  };
+
+  // JM-CAREER-DASHBOARD-ANALYTICS-01: dashboard drill-down. Maps onto the
+  // existing filter state only — no routing, no API call, no reload.
+  const handleCareerDrillDown = (target: CareerDashboardDrillDown) => {
+    setFilter(target.kind === "status" ? target.status : "all");
+    focusAreaTarget("applications-title");
   };
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, tab: ApplicationTab) => {
@@ -1075,6 +1551,10 @@ export default function ApplicationsSection({
           pendingNavigationRef.current = null;
           setPendingNavigation(null);
           applyPendingNavigation(pending.target);
+        } else if (typeof window !== "undefined") {
+          window.requestAnimationFrame(() => {
+            if (mountedRef.current) editTriggerRef.current?.focus({ preventScroll: true });
+          });
         }
       },
       (message, err) => {
@@ -1085,6 +1565,11 @@ export default function ApplicationsSection({
           setEditDirty(false);
           pendingNavigationRef.current = null;
           setPendingNavigation(null);
+          if (typeof window !== "undefined") {
+            window.requestAnimationFrame(() => {
+              if (mountedRef.current) editTriggerRef.current?.focus({ preventScroll: true });
+            });
+          }
         }
       }
     );
@@ -1144,6 +1629,7 @@ export default function ApplicationsSection({
       setEditing(false);
       setEditError("");
       setSelectedId(null);
+      if (mobilePaneRef.current === "detail") setMobilePane("list");
       setOperationNotice(t("applications.notice.deleted"));
     });
   };
@@ -1252,31 +1738,110 @@ export default function ApplicationsSection({
     window.setTimeout(() => {
       const element = document.getElementById(targetId);
       if (!element) return;
-      const reducedMotion =
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reducedMotion = prefersReducedMotion();
       element.scrollIntoView?.({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
       element.focus?.({ preventScroll: true });
     }, 0);
   };
 
-  const selectWorkspaceArea = (next: WorkspaceArea) => {
-    if (next === activeArea && (next !== "mocef" || workspaceOpen)) {
-      focusAreaTarget(next === "applications" ? "applications-title" : next === "career" ? "applications-career-title" : "mocef-workspace");
+  // K08: the area buttons are jump navigation, not content tabs. Each jump
+  // briefly highlights the clicked button and the target section/heading and
+  // then returns to the normal style; no persistent active state is stored.
+  const performAreaJump = (area: WorkspaceArea) => {
+    if (typeof window === "undefined") return;
+    const targetId: "applications-title" | "applications-career-title" | "mocef-workspace" =
+      area === "applications"
+        ? "applications-title"
+        : area === "career"
+          ? "applications-career-title"
+          : "mocef-workspace";
+    setActiveArea(area);
+    if (jumpHighlightTimerRef.current !== null) {
+      window.clearTimeout(jumpHighlightTimerRef.current);
+    }
+    setJumpHighlightArea(area);
+    setJumpHighlightTarget(targetId);
+    jumpHighlightTimerRef.current = window.setTimeout(() => {
+      jumpHighlightTimerRef.current = null;
+      if (mountedRef.current) {
+        setJumpHighlightArea(null);
+        setJumpHighlightTarget(null);
+      }
+    }, JUMP_HIGHLIGHT_MS);
+    focusAreaTarget(targetId);
+  };
+
+  useEffect(() => {
+    if (!openRequest) {
+      appliedOpenRequestRef.current = null;
+      closeRequestedForRequestRef.current = null;
       return;
     }
-    setActiveArea(next);
+    if (!hasLoaded) {
+      // Initial load failed: consume the pending request once so it cannot
+      // apply unexpectedly on a later retry.
+      if (loadError && appliedOpenRequestRef.current !== openRequest) {
+        appliedOpenRequestRef.current = openRequest;
+        closeRequestedForRequestRef.current = null;
+        onOpenRequestHandledRef.current?.();
+      }
+      return;
+    }
+    if (appliedOpenRequestRef.current === openRequest) return;
+    if (workspaceOpen) {
+      // The MOCEF workspace may hold unsaved workflow input and block the
+      // close via a discard prompt. Request the close once per openRequest and
+      // wait for workspaceOpen to become false before applying anything.
+      if (closeRequestedForRequestRef.current !== openRequest) {
+        closeRequestedForRequestRef.current = openRequest;
+        setMocefCloseRequest((value) => value + 1);
+      }
+      return;
+    }
+    appliedOpenRequestRef.current = openRequest;
+    closeRequestedForRequestRef.current = null;
+    if (openRequest.kind === "status") {
+      captureListScroll();
+      setFilter(openRequest.status);
+      setMobilePane("detail");
+      setActiveArea("applications");
+      onOpenRequestHandledRef.current?.();
+      focusAreaTarget("applications-title");
+      return;
+    }
+    setActiveArea("career");
+    onOpenRequestHandledRef.current?.();
+    focusAreaTarget(
+      applications.length > 0 ? "applications-career-title" : "applications-title"
+    );
+  }, [openRequest, hasLoaded, loadError, applications.length, workspaceOpen]);
+
+  const performWorkspaceAreaSelection = (next: WorkspaceArea) => {
     if (next === "mocef") {
+      setActiveArea("mocef");
       if (!workspaceOpen) setMocefOpenRequest((value) => value + 1);
-      focusAreaTarget("mocef-workspace");
+      performAreaJump("mocef");
       return;
     }
-    if (workspaceOpen) setMocefCloseRequest((value) => value + 1);
-    focusAreaTarget(next === "applications" ? "applications-title" : "applications-career-title");
+    if (workspaceOpen) {
+      // Switching to another area asks the workspace to close first. If the
+      // discard prompt is cancelled, the pending jump is dropped (no focus,
+      // scroll or highlight success).
+      pendingMocefActionRef.current = { kind: "area", area: next };
+      setMocefCloseRequest((value) => value + 1);
+      return;
+    }
+    performAreaJump(next);
+  };
+
+  const selectWorkspaceArea = (next: WorkspaceArea) => {
+    if (!guardNavigation({ kind: "area", area: next })) return;
+    performWorkspaceAreaSelection(next);
   };
 
   const handleMocefOpenChange = (nextOpen: boolean) => {
     setWorkspaceOpen(nextOpen);
+    if (!nextOpen) setMocefDirty(false);
     setActiveArea((current) => {
       if (nextOpen) return "mocef";
       return current === "mocef" ? "applications" : current;
@@ -1284,9 +1849,32 @@ export default function ApplicationsSection({
   };
 
   const handleMocefCloseResult = (closed: boolean) => {
-    // Switching to another area while the workspace has unsaved workflow input
-    // can be cancelled by the discard prompt; keep the MOCEF area selected then.
-    if (!closed) setActiveArea("mocef");
+    // Switching to another area or application while the workspace has
+    // unsaved workflow input can be cancelled by the discard prompt; keep the
+    // MOCEF area/selection/filter untouched then.
+    if (!closed) {
+      setActiveArea("mocef");
+      pendingMocefActionRef.current = null;
+      clearDetailHighlight();
+      // The user cancelled the discard prompt: consume a pending open request
+      // instead of applying it later, and leave the status filter unchanged.
+      if (openRequest && appliedOpenRequestRef.current !== openRequest) {
+        appliedOpenRequestRef.current = openRequest;
+        onOpenRequestHandledRef.current?.();
+      }
+      closeRequestedForRequestRef.current = null;
+      return;
+    }
+    setWorkspaceOpen(false);
+    setMocefDirty(false);
+    const pending = pendingMocefActionRef.current;
+    pendingMocefActionRef.current = null;
+    if (!pending) return;
+    if (pending.kind === "select") {
+      applySelection(pending.localId, pending.tab);
+      return;
+    }
+    performAreaJump(pending.area);
   };
 
   const selectedCvReference = selected?.documents.cvReference ?? null;
@@ -1320,7 +1908,13 @@ export default function ApplicationsSection({
     <section className="applications-section" aria-labelledby="applications-title">
       <div className="applications-section__head">
         <div>
-          <h2 id="applications-title" tabIndex={-1}>{t("dashboard.nav.applications")}</h2>
+          <h2
+            id="applications-title"
+            tabIndex={-1}
+            className={jumpHighlightTarget === "applications-title" ? "applications-jump-target" : undefined}
+          >
+            {t("dashboard.nav.applications")}
+          </h2>
           <p className="applications-session-note" role="note">
             {storageMode === "remote" ? t("applications.remoteNotice") : t("applications.sessionOnly")}
             {migration && storageMode !== "remote" && applications.length ? (
@@ -1360,8 +1954,7 @@ export default function ApplicationsSection({
               key={id}
               type="button"
               data-area={id}
-              className={`applications-area-button${activeArea === id ? " applications-area-button--active" : ""}`}
-              aria-current={activeArea === id ? "page" : undefined}
+              className={`applications-area-button${jumpHighlightArea === id ? " applications-area-button--jump" : ""}`}
               onClick={() => selectWorkspaceArea(id)}
             >
               {t(labelKey)}
@@ -1442,27 +2035,52 @@ export default function ApplicationsSection({
       )}
 
       {showData && (
-        <div className="applications-cockpit">
-          <section className="applications-career" aria-labelledby="applications-career-title">
-            <div className="jm-cockpit-section-head">
-              <span className="jm-cockpit-section-position">
-                {t("applications.cockpit.position", { index: 1, total: 3 })}
-              </span>
-              <h3 id="applications-career-title" tabIndex={-1}>{t("applications.cockpit.careerTitle")}</h3>
-            </div>
-            <CareerDashboard dashboard={careerDashboard} hiddenMetrics={["totalApplications", "drafts"]} />
-            <CareerPlanningPanel planning={careerPlanning} />
+        <section className="applications-career" aria-labelledby="applications-career-title">
+          <div className="jm-cockpit-section-head">
+            <span className="jm-cockpit-section-position">
+              {t("applications.cockpit.position", { index: 1, total: 3 })}
+            </span>
+            <h3
+              id="applications-career-title"
+              tabIndex={-1}
+              className={jumpHighlightTarget === "applications-career-title" ? "applications-jump-target" : undefined}
+            >
+              {t("applications.cockpit.careerTitle")}
+            </h3>
+          </div>
+            <CareerDashboard
+              dashboard={careerDashboard}
+              hiddenMetrics={["totalApplications", "drafts"]}
+              applications={applications}
+              careerContext={careerContext}
+              onDrillDown={handleCareerDrillDown}
+            />
+            <CareerPlanningPanel
+              planning={careerPlanning}
+              onOpenApplication={(applicationId) => {
+                selectApplication(applicationId);
+              }}
+            />
             <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} onReset={resetCareerContext} />
           </section>
+      )}
+
+      {(showData || showEmpty) && (
+        <section className="applications-management" aria-labelledby="applications-management-title">
+          <div className="jm-cockpit-section-head">
+            <span className="jm-cockpit-section-position">
+              {t("applications.cockpit.position", { index: 2, total: 3 })}
+            </span>
+            <h3 id="applications-management-title">{t("dashboard.featureApplications")}</h3>
+          </div>
+          {showData && (
+        <div className="applications-cockpit">
           <section className="applications-metrics" aria-labelledby="applications-metrics-title">
-            <div className="jm-cockpit-section-head">
-              <span className="jm-cockpit-section-position">
-                {t("applications.cockpit.position", { index: 2, total: 3 })}
-              </span>
-              <h3 id="applications-metrics-title">{t("applications.cockpit.title")}</h3>
+            <div className="jm-cockpit-section-head jm-cockpit-section-head--sub">
+              <h4 id="applications-metrics-title">{t("applications.cockpit.title")}</h4>
             </div>
             <div className="jm-cockpit-kpi-group" data-kpi-group="status">
-              <h4 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupStatus")}</h4>
+              <h5 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupStatus")}</h5>
               <div className="applications-metrics__grid">
                 {[
                   ["total", metrics.total, "applications.cockpit.total"],
@@ -1478,7 +2096,7 @@ export default function ApplicationsSection({
               </div>
             </div>
             <div className="jm-cockpit-kpi-group" data-kpi-group="follow-ups">
-              <h4 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupFollowUps")}</h4>
+              <h5 className="jm-cockpit-group-title">{t("applications.cockpit.kpiGroupFollowUps")}</h5>
               <div className="applications-metrics__grid">
                 {[
                   ["followUpOpen", metrics.openFollowUps, "applications.cockpit.openFollowUps"],
@@ -1493,11 +2111,8 @@ export default function ApplicationsSection({
           </section>
 
           <section className="applications-action-needed" aria-labelledby="applications-action-title">
-            <div className="jm-cockpit-section-head">
-              <span className="jm-cockpit-section-position">
-                {t("applications.cockpit.position", { index: 3, total: 3 })}
-              </span>
-              <h3 id="applications-action-title">{t("applications.cockpit.actionNeeded")}</h3>
+            <div className="jm-cockpit-section-head jm-cockpit-section-head--sub">
+              <h4 id="applications-action-title">{t("applications.cockpit.actionNeeded")}</h4>
             </div>
             {actionItems.overdue.length + actionItems.today.length + actionItems.soon.length === 0 ? (
               <p className="applications-cockpit__empty">{t("applications.cockpit.noActions")}</p>
@@ -1510,31 +2125,33 @@ export default function ApplicationsSection({
                 ].map(([kind, items, labelKey]) =>
                   (items as SessionApplicationV1[]).length === 0 ? null : (
                     <div className="applications-action-group" key={String(kind)}>
-                      <h4>{t(String(labelKey))} ({ (items as SessionApplicationV1[]).length })</h4>
+                      <h5>{t(String(labelKey))} ({ (items as SessionApplicationV1[]).length })</h5>
                       <ul>
-                        {(items as SessionApplicationV1[]).map((application) => (
-                          <li key={application.localId}>
-                            <button
-                              type="button"
-                              className="applications-action-item"
-                              onClick={() => {
-                                if (!selectApplication(application.localId)) return;
-                                setActiveTab("communication");
-                                if (routeEnabled) {
-                                  writeProfileRouteState(
-                                    { tab: "applications", applicationView: "communication" },
-                                    "replace",
-                                    { preserveHash: true }
-                                  );
-                                }
-                              }}
-                            >
-                              <strong>{application.job.title}</strong>
-                              <span>{application.job.companyName}</span>
-                              <span>{application.followUp ? followUpShortLabel(application.followUp, locale, t) : ""}</span>
-                            </button>
-                          </li>
-                        ))}
+                        {(items as SessionApplicationV1[]).map((application) => {
+                          const isSelected = selected?.localId === application.localId;
+                          return (
+                            <li key={application.localId}>
+                              <button
+                                type="button"
+                                className={`applications-action-item${isSelected ? " applications-action-item--selected" : ""}`}
+                                data-selected={isSelected ? "true" : "false"}
+                                aria-current={isSelected ? "true" : undefined}
+                                onClick={() => {
+                                  selectApplication(application.localId, { tab: "communication" });
+                                }}
+                              >
+                                <strong>{application.job.title}</strong>
+                                <span>{application.job.companyName}</span>
+                                <span>{application.followUp ? followUpShortLabel(application.followUp, locale, t) : ""}</span>
+                                {isSelected ? (
+                                  <span className="applications-action-item__selected">
+                                    <span aria-hidden="true">✓</span> {t("applications.compact.selected")}
+                                  </span>
+                                ) : null}
+                              </button>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )
@@ -1585,32 +2202,116 @@ export default function ApplicationsSection({
         </div>
       )}
 
+      {showData && (
+        <div className="applications-search" role="search" aria-label={t("applications.search.region")}>
+          <label className="applications-search__field">
+            <span>{t("applications.search.label")}</span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={t("applications.search.placeholder")}
+              autoComplete="off"
+            />
+          </label>
+          {searchQuery !== "" && (
+            <button
+              type="button"
+              className="applications-search__clear"
+              aria-label={t("applications.search.clear")}
+              onClick={() => setSearchQuery("")}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+          {searchQuery.trim() !== "" && (
+            <p className="applications-search__status" role="status" aria-live="polite">
+              {t("applications.search.count", {
+                shown: visible.length,
+                total: applications.length,
+              })}
+            </p>
+          )}
+        </div>
+      )}
+
       {showEmpty && (
         <div className="applications-empty">
-          <h3>{t("applications.emptyTitle")}</h3>
+          <h4>{t("applications.emptyTitle")}</h4>
           <p>{t("applications.emptyText")}</p>
         </div>
       )}
 
       {showData && (
-        <div className="applications-layout">
-          <ul ref={applicationsListRef} className="applications-list" aria-label={t("applications.listAria")}>
-            {visible.length === 0 ? <li className="applications-empty">{t("applications.noFilterResults")}</li> : visible.map((application) => (
-              <li key={application.localId}>
+        <PremiumNavigationDots
+          className="applications-mobile-dots"
+          ariaLabel={t("applications.compact.mobileDotsAria")}
+          activeId={mobilePane}
+          onSelect={handleMobilePaneSelect}
+          items={[
+            { id: "list", label: t("applications.compact.mobileList") },
+            { id: "detail", label: t("applications.compact.mobileDetail") },
+          ]}
+        />
+      )}
+
+      {showData && (
+        <div className="applications-layout" data-mobile-pane={mobilePane}>
+          <ul
+            ref={applicationsListRef}
+            className="applications-list"
+            aria-label={t("applications.listAria")}
+            tabIndex={0}
+            onScroll={handleListScroll}
+          >
+            {visible.length === 0 ? (
+              <li className="applications-empty">
+                {searchQuery.trim() !== ""
+                  ? t("applications.search.noResults")
+                  : t("applications.noFilterResults")}
+              </li>
+            ) : visible.map((application) => (
+              <li key={application.localId} data-application-id={application.localId}>
                 <ApplicationCard
                   application={application}
                   selected={selected?.localId === application.localId}
-                  onSelect={() => selectApplication(application.localId)}
+                  onSelect={handleCardSelect}
                 />
               </li>
             ))}
           </ul>
 
+          <ApplicationListNavigator
+            items={visible.map((application) => ({
+              id: application.localId,
+              title: application.job.title,
+              companyName: application.job.companyName,
+            }))}
+            listRef={applicationsListRef}
+          />
+
           {selected ? (
-            <article className="applications-detail" aria-label={t("applications.detailAria")} aria-busy={busy}>
+            <article
+              ref={detailRef}
+              className={`applications-detail${
+                detailHighlightId === selected.localId ? " applications-detail--target-highlight" : ""
+              }`}
+              data-application-id={selected.localId}
+              aria-label={t("applications.detailAria")}
+              aria-busy={busy}
+            >
+              <h4 className="applications-detail__title">{t("applications.detailAria")}</h4>
               <div className="applications-detail__head">
-                <div>
-                  <h3 ref={overviewHeadingRef} tabIndex={-1}>{selected.job.title}</h3>
+                <div className="applications-detail__heading">
+                  <button
+                    type="button"
+                    className="applications-detail__back"
+                    onClick={handleMobileBackToList}
+                  >
+                    <span aria-hidden="true">←</span>
+                    <span>{t("applications.compact.backToList")}</span>
+                  </button>
+                  <h5 ref={overviewHeadingRef} tabIndex={-1}>{selected.job.title}</h5>
                   <p>{selected.job.companyName} · {selected.job.location.join(", ") || "-"}</p>
                 </div>
                 <div className="applications-detail__actions">
@@ -1619,6 +2320,7 @@ export default function ApplicationsSection({
                   </span>
                   {!editing && (
                     <button
+                      ref={editTriggerRef}
                       type="button"
                       className="letter-btn"
                       onClick={() => {
@@ -1634,6 +2336,44 @@ export default function ApplicationsSection({
                   )}
                 </div>
               </div>
+
+              <nav className="applications-detail__pager" aria-label={t("applications.pager.aria")}>
+                <button
+                  type="button"
+                  className="applications-detail__pager-button"
+                  onClick={handlePreviousApplication}
+                  disabled={!previousVisibleId || busy}
+                  aria-label={t("applications.pager.previous")}
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>{t("applications.pager.previousShort")}</span>
+                </button>
+                <span className="applications-detail__pager-position">
+                  <span aria-hidden="true">
+                    {selectedVisibleIndex >= 0
+                      ? `${selectedVisibleIndex + 1} / ${visible.length}`
+                      : `– / ${visible.length}`}
+                  </span>
+                  <span className="visually-hidden">
+                    {selectedVisibleIndex >= 0
+                      ? t("applications.pager.position", {
+                          index: selectedVisibleIndex + 1,
+                          total: visible.length,
+                        })
+                      : t("applications.pager.notInList")}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="applications-detail__pager-button"
+                  onClick={handleNextApplication}
+                  disabled={!nextVisibleId || busy}
+                  aria-label={t("applications.pager.next")}
+                >
+                  <span>{t("applications.pager.nextShort")}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </nav>
 
               <div className="applications-detail__meta">
                 <span>{t("applications.created")}: {formatDate(selected.createdAt, locale)}</span>
@@ -1667,45 +2407,6 @@ export default function ApplicationsSection({
                 ))}
               </div>
 
-              {pendingNavigation && (
-                <div
-                  className="applications-confirm applications-edit-navigation"
-                  role="alertdialog"
-                  aria-labelledby="applications-edit-unsaved-title"
-                  aria-describedby="applications-edit-unsaved-text"
-                >
-                  <h4 id="applications-edit-unsaved-title">{t(
-                    pendingNavigation.source === "ownLetter"
-                      ? "applications.ownLetter.unsavedTitle"
-                      : "applications.edit.unsavedTitle"
-                  )}</h4>
-                  <p id="applications-edit-unsaved-text">{t(
-                    pendingNavigation.source === "ownLetter"
-                      ? "applications.ownLetter.unsavedText"
-                      : "applications.edit.unsavedText"
-                  )}</p>
-                  <div className="applications-edit-navigation__actions">
-                    <button
-                      ref={pendingNavigationSaveRef}
-                      type="button"
-                      className="letter-btn"
-                      onClick={savePendingEdit}
-                      disabled={busy}
-                    >
-                      {pendingNavigation.source === "ownLetter"
-                        ? t("applications.ownLetter.saveAndSwitch")
-                        : t("applications.edit.saveAndSwitch")}
-                    </button>
-                    <button type="button" className="btn-ghost" onClick={discardPendingEdit} disabled={busy}>
-                      {t("applications.edit.discardChanges")}
-                    </button>
-                    <button type="button" className="btn-ghost" onClick={continueEditing}>
-                      {t("applications.edit.continueEditing")}
-                    </button>
-                  </div>
-                </div>
-              )}
-
               {error && <p className="letter-review-warning" role="alert">{error}</p>}
               {(busy || operationNotice) && (
                 <p className="applications-operation-status" role="status" aria-live="polite">
@@ -1721,23 +2422,7 @@ export default function ApplicationsSection({
                   aria-labelledby={tabId("overview")}
                   tabIndex={0}
                 >
-                  {editing ? (
-                    <ApplicationEditForm
-                      ref={editFormRef}
-                      key={`${selected.localId}-${selected.version}`}
-                      application={selected}
-                      busy={busy}
-                      error={editError}
-                      onSave={handleSaveEdits}
-                      onDirtyChange={setEditDirty}
-                      onCancel={() => {
-                        setEditing(false);
-                        setEditDirty(false);
-                        setEditError("");
-                      }}
-                    />
-                  ) : (
-                    <>
+                  <>
                       {selected.job.originalUrl && (
                         <a className="remaining-link" href={selected.job.originalUrl} target="_blank" rel="noopener noreferrer">
                           {t("applications.openOriginal")}
@@ -1745,25 +2430,24 @@ export default function ApplicationsSection({
                       )}
 
                       <section className="applications-block">
-                        <h4>{t("applications.section.job")}</h4>
+                        <h5>{t("applications.section.job")}</h5>
                         <p><strong>{t("applications.sources")}:</strong> {sourceLabels(selected.job.source, t).join(" · ") || "-"}</p>
                         <p><strong>{t("applications.jobId")}:</strong> {selected.job.jobId}</p>
                       </section>
 
                       <section className="applications-block">
-                        <h4>{t("applications.section.application")}</h4>
+                        <h5>{t("applications.section.application")}</h5>
                         <p><strong>{t("applications.channel")}:</strong> {selected.applicationChannel ? t(`applications.channel.${selected.applicationChannel}`) : "-"}</p>
                         <p><strong>{t("applications.contact")}:</strong> {[selected.contact?.name, selected.contact?.email, selected.contact?.phone].filter(Boolean).join(" · ") || "-"}</p>
                         <p><strong>{t("applications.notes")}:</strong> {selected.notes || "-"}</p>
                       </section>
 
                       <section className="applications-block">
-                        <h4>{t("applications.section.salary")}</h4>
+                        <h5>{t("applications.section.salary")}</h5>
                         <p><strong>{t("applications.expectation")}:</strong> {formatSalary(selected.salary?.expectation, t)}</p>
                         <p><strong>{t("applications.offer")}:</strong> {formatSalary(selected.salary?.offer, t)}</p>
                       </section>
-                    </>
-                  )}
+                  </>
 
                   {selected.followUp && (
                     <div
@@ -1781,7 +2465,7 @@ export default function ApplicationsSection({
                   )}
 
                   <section className="applications-block">
-                    <h4>{t("applications.section.status")}</h4>
+                    <h5>{t("applications.section.status")}</h5>
                     <div className="applications-status-actions">
                       {STATUS_ORDER.filter((status) => canTransitionApplicationStatus(selected.status, status)).map((status) => (
                         <button key={status} type="button" className="btn-ghost" onClick={() => handleTransition(status)} disabled={busy}>
@@ -1813,7 +2497,7 @@ export default function ApplicationsSection({
                   tabIndex={0}
                 >
                   <section className="applications-block applications-followup-editor">
-                    <h4>{t("applications.followUp.title")}</h4>
+                    <h5>{t("applications.followUp.title")}</h5>
                     {selected.followUp && (
                       <p className="applications-followup-status">
                         <strong>{followUpShortLabel(selected.followUp, locale, t)}</strong>
@@ -1867,7 +2551,7 @@ export default function ApplicationsSection({
                   </section>
 
                   <section className="applications-block">
-                    <h4>{t("applications.communication.feedback")}</h4>
+                    <h5>{t("applications.communication.feedback")}</h5>
                     <label className="letter-field">
                       <span>{t("applications.feedbackLabel")}</span>
                       <textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={2} maxLength={5000} />
@@ -1890,7 +2574,7 @@ export default function ApplicationsSection({
                   </section>
 
                   <section className="applications-block">
-                    <h4>{t("applications.interview")}</h4>
+                    <h5>{t("applications.interview")}</h5>
                     <label className="letter-field">
                       <span>{t("applications.interviewAt")}</span>
                       <input type="datetime-local" value={interviewAt} onChange={(event) => setInterviewAt(event.target.value)} />
@@ -1950,7 +2634,7 @@ export default function ApplicationsSection({
                   )}
 
                   <section className="applications-block">
-                    <h4>{t("applications.section.documents")}</h4>
+                    <h5>{t("applications.section.documents")}</h5>
                     <p><strong>{t("applications.documentStatus")}:</strong> {t(`applications.documentStatus.${selected.documents.documentStatus}`)}</p>
                     <p>
                       <strong>{t("applications.cvReference")}:</strong>{" "}
@@ -2077,7 +2761,7 @@ export default function ApplicationsSection({
                   />
 
                   <section className="applications-block">
-                    <h4>{t("applications.exportTitle")}</h4>
+                    <h5>{t("applications.exportTitle")}</h5>
                     <button type="button" className="btn-ghost" onClick={() => handleExport(selected)} disabled={busy}>
                       {t("applications.export")}
                     </button>
@@ -2094,7 +2778,7 @@ export default function ApplicationsSection({
                   tabIndex={0}
                 >
                   <section className="applications-block">
-                    <h4>{t("applications.timeline.title")}</h4>
+                    <h5>{t("applications.timeline.title")}</h5>
                     {timeline.length === 0 ? <p>{t("applications.timeline.empty")}</p> : (
                       <ol className="applications-timeline">
                         {timeline.map((entry) => (
@@ -2108,7 +2792,7 @@ export default function ApplicationsSection({
                   </section>
 
                   <section className="applications-block">
-                    <h4>{t("applications.note")}</h4>
+                    <h5>{t("applications.note")}</h5>
                     <label className="letter-field">
                       <span>{t("applications.noteLabel")}</span>
                       <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} maxLength={5000} />
@@ -2141,12 +2825,16 @@ export default function ApplicationsSection({
           ) : null}
         </div>
       )}
+        </section>
+      )}
       <MocefExchangeWorkspace
         repository={repository}
         applications={applications}
         storageMode={storageMode}
         onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
         onOpenChange={handleMocefOpenChange}
+        onDirtyChange={setMocefDirty}
+        jumpHighlighted={jumpHighlightTarget === "mocef-workspace"}
         openRequest={mocefOpenRequest}
         closeRequest={mocefCloseRequest}
         onCloseResult={handleMocefCloseResult}
@@ -2159,6 +2847,79 @@ export default function ApplicationsSection({
           onClose={() => setMigrationOpen(false)}
         />
       ) : null}
+      {editing && selected ? (
+        <ApplicationEditMask
+          key={`${selected.localId}-${selected.version}`}
+          title={t("applications.edit.title")}
+          description={
+            lang === "de"
+              ? "Bearbeite die Bewerbungsdaten unabhängig von Liste und Detailansicht."
+              : "Edit the application details independently of the list and detail view."
+          }
+          closeLabel={lang === "de" ? "Bearbeitungsdialog schließen" : "Close edit dialog"}
+          busy={busy}
+          blocked={Boolean(pendingNavigation)}
+          onClose={() => requestCloseEditMask()}
+        >
+          <ApplicationEditForm
+            ref={editFormRef}
+            key={`${selected.localId}-${selected.version}`}
+            application={selected}
+            busy={busy}
+            error={editError}
+            onSave={handleSaveEdits}
+            onDirtyChange={setEditDirty}
+            onCancel={() => requestCloseEditMask()}
+          />
+        </ApplicationEditMask>
+      ) : null}
+      {pendingNavigation && typeof document !== "undefined"
+        ? createPortal(
+            <div className="applications-guard-layer">
+              <div
+                ref={pendingNavigationDialogRef}
+                className="applications-confirm applications-edit-navigation"
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby="applications-edit-unsaved-title"
+                aria-describedby="applications-edit-unsaved-text"
+              >
+                <h5 id="applications-edit-unsaved-title">{t(
+                  pendingNavigation.source === "ownLetter"
+                    ? "applications.ownLetter.unsavedTitle"
+                    : "applications.edit.unsavedTitle"
+                )}</h5>
+                <p id="applications-edit-unsaved-text">{t(
+                  pendingNavigation.source === "ownLetter"
+                    ? "applications.ownLetter.unsavedText"
+                    : "applications.edit.unsavedText"
+                )}</p>
+                <div className="applications-edit-navigation__actions">
+                  <button
+                    ref={pendingNavigationSaveRef}
+                    type="button"
+                    className="letter-btn"
+                    onClick={savePendingEdit}
+                    disabled={busy}
+                  >
+                    {pendingNavigation.source === "ownLetter"
+                      ? t("applications.ownLetter.saveAndSwitch")
+                      : pendingNavigation.target.kind === "close"
+                        ? t("applications.edit.saveChanges")
+                        : t("applications.edit.saveAndSwitch")}
+                  </button>
+                  <button type="button" className="btn-ghost" onClick={discardPendingEdit} disabled={busy}>
+                    {t("applications.edit.discardChanges")}
+                  </button>
+                  <button type="button" className="btn-ghost" onClick={continueEditing}>
+                    {t("applications.edit.continueEditing")}
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </section>
   );
 }

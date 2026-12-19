@@ -1,0 +1,84 @@
+/* JM-CAREER-DASHBOARD-ANALYTICS-01M — WG-A FT01/FT03.
+   Collapsible "Fristen & Kalender" / "Deadlines & Calendar" panel.
+   Scoped additions only; existing 01K/01L/01M rules in styles.css stay untouched. */
+
+.career-planning__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  justify-self: start;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.career-planning__toggle:hover {
+  border-color: var(--brand-dark);
+}
+
+.career-planning__toggle:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.career-planning__toggle-chevron {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.career-planning__toggle[aria-expanded="true"] .career-planning__toggle-chevron {
+  transform: rotate(-135deg);
+}
+
+.career-planning__details {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.career-planning__details[hidden] {
+  display: none;
+}
+
+.career-planning__count--overdue[data-overdue="true"] {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.career-planning__empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  .career-planning__toggle {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-planning__toggle,
+  .career-planning__toggle-chevron {
+    transition: none;
+    animation: none;
+  }
+}

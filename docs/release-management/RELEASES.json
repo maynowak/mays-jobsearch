@@ -728,6 +728,28 @@
       "releaseCommit": "50ba751823e80b5ff5a78b29e392d397e89afa94",
       "tag": "v2.15.1",
       "githubRelease": "v2.15.1"
+    },
+    {
+      "releaseId": "rel-2026-12-18-2-16-0",
+      "title": "Career Intelligence & Application Cockpit 2.16.0",
+      "date": "2026-12-18",
+      "baseVersion": "2.15.1",
+      "version": "2.16.0",
+      "impact": "MINOR",
+      "sourceCommit": "ec0456aa30c7d5ea07a2b2fb56e8e316b2e1aef1",
+      "prs": [
+        {
+          "pr": 168,
+          "impact": "MINOR",
+          "note": "Draft release PR for 2.16.0; owner release approval and merge gates pending."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01O-CONTROLLED-PR-RELEASE-GATES-EXECUTION-LOG.md",
+        "auditlog": "2026-12-18 · rel-2026-12-18-2-16-0 — RELEASE-PR #168 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (METADATEN-CHECKPOINT, DRAFT)"
+      }
     }
   ]
 }

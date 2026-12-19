@@ -1,0 +1,109 @@
+/* JM-CAREER-DASHBOARD-ANALYTICS-01M — FT02/FT03: collapsible Career Context
+   Exchange workspace. Scoped only to .career-context-exchange__* elements and
+   never overrides the existing editor, file or action styles in styles.css. */
+.career-context-exchange__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.career-context-exchange__head .career-context-exchange__title {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.career-context-exchange__toggle {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-form);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.career-context-exchange__toggle:hover {
+  border-color: var(--brand);
+}
+
+.career-context-exchange__toggle:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.career-context-exchange__toggle-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.career-context-exchange__chevron {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.career-context-exchange__chevron::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.career-context-exchange__toggle[aria-expanded="true"] .career-context-exchange__chevron::before {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.career-context-exchange__workspace {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.career-context-exchange__workspace[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .career-context-exchange__head {
+    align-items: stretch;
+  }
+
+  .career-context-exchange__head .career-context-exchange__title {
+    flex: 1 1 100%;
+  }
+
+  .career-context-exchange__toggle {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-context-exchange__toggle,
+  .career-context-exchange__chevron::before {
+    animation: none;
+    transition: none;
+  }
+}

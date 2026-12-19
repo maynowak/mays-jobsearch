@@ -94,6 +94,7 @@ describe("MOCEF_COCKPIT_CONTRACT — package 2: editor minimum height", () => {
         <CareerContextExchange baseContext={createCareerContext({ documentId: "editor", language: "de", asOf: "2026-12-08" })} />
       </LangProvider>
     );
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich öffnen" }));
     expect(screen.getByLabelText("Markdown-Import")).toHaveClass("jm-cockpit-markdown-editor");
   });
 });
@@ -171,9 +172,22 @@ describe("MOCEF_COCKPIT_CONTRACT — package 4: heading hierarchy and position",
     );
     await screen.findByRole("heading", { name: "Contract Engineer" });
     expect(screen.getByRole("heading", { level: 3, name: "Karriere & Kontext" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Bewerbungsverwaltung" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "MOCEF-Austausch" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Bewerbungsübersicht" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Handlungsbedarf" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Bewerbungsdetails" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 5, name: "Contract Engineer" })).toBeInTheDocument();
     expect(screen.getByText("Abschnitt 1 von 3")).toBeInTheDocument();
     expect(screen.getByText("Abschnitt 2 von 3")).toBeInTheDocument();
     expect(screen.getByText("Abschnitt 3 von 3")).toBeInTheDocument();
+
+    const careerSection = document.querySelector(".applications-career") as HTMLElement;
+    const managementSection = document.querySelector(".applications-management") as HTMLElement;
+    const workspaceSection = document.getElementById("mocef-workspace") as HTMLElement;
+    expect(within(careerSection).getByText("Abschnitt 1 von 3")).toBeInTheDocument();
+    expect(within(managementSection).getByText("Abschnitt 2 von 3")).toBeInTheDocument();
+    expect(within(workspaceSection).getByText("Abschnitt 3 von 3")).toBeInTheDocument();
 
     const headings = [...container.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")];
     expect(headings.filter((heading) => heading.tagName === "H1")).toHaveLength(1);
@@ -197,7 +211,14 @@ describe("MOCEF_COCKPIT_CONTRACT — package 4: heading hierarchy and position",
     );
     await screen.findByRole("heading", { name: "Contract Engineer" });
     expect(screen.getByRole("heading", { level: 3, name: "Career & context" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Application management" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "MOCEF exchange" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Application overview" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Action needed" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Application details" })).toBeInTheDocument();
     expect(screen.getByText("Section 1 of 3")).toBeInTheDocument();
+    expect(screen.getByText("Section 2 of 3")).toBeInTheDocument();
+    expect(screen.getByText("Section 3 of 3")).toBeInTheDocument();
   });
 });
 
@@ -283,7 +304,7 @@ describe("MOCEF_COCKPIT_CONTRACT — package 6: KPI regrouping without removal",
       expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     }
     expect(screen.getByText("Status & Bestand")).toBeInTheDocument();
-    expect(screen.getByText("Wiedervorlagen", { selector: "h4" })).toBeInTheDocument();
+    expect(screen.getByText("Wiedervorlagen", { selector: "h5" })).toBeInTheDocument();
     expect(screen.getByText("Fristen", { selector: "h5" })).toBeInTheDocument();
 
     const labels = [
@@ -296,7 +317,7 @@ describe("MOCEF_COCKPIT_CONTRACT — package 6: KPI regrouping without removal",
 });
 
 describe("MOCEF_COCKPIT_CONTRACT — package 7: MOCEF entry reachable from dashboard navigation", () => {
-  it("links from the dashboard to the applications MOCEF workspace without removing its button", async () => {
+  it("links from the overview summary to the applications MOCEF workspace without removing its button", async () => {
     const repository = createSessionApplicationRepository({ initial: [draft()] });
     render(
       <LangProvider>
@@ -306,24 +327,93 @@ describe("MOCEF_COCKPIT_CONTRACT — package 7: MOCEF entry reachable from dashb
           applicationsSection={
             <ApplicationsSection repository={repository} storageMode="session" isAuthenticated authProfileKey="iss|sub" />
           }
+          careerSummaryRepository={repository}
         />
       </LangProvider>
     );
-    const nav = screen.getByRole("navigation", { name: "MOCEF-Navigation" });
-    const link = within(nav).getByRole("link", { name: "MOCEF-Bewerbungsaustausch" });
+    expect(document.querySelector(".dashboard-v2__mocef-nav")).toBeNull();
+    expect(await screen.findByRole("heading", { name: "Meine Bewerbungen" })).toBeInTheDocument();
+    const summary = document.querySelector(".career-summary-card") as HTMLElement;
+    const link = within(summary).getByRole("link", { name: "MOCEF-Austausch" });
     expect(link).toHaveAttribute("href", "/profil?tab=applications#mocef-workspace");
     fireEvent.click(link);
     expect(await screen.findByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" })).toBeInTheDocument();
     expect(document.getElementById("mocef-workspace")).not.toBeNull();
   });
 
-  it("offers an English navigation label", () => {
+  it("offers an English summary action label", async () => {
     localStorage.setItem("mj-lang", "en");
+    const repository = createSessionApplicationRepository({ initial: [draft()] });
     render(
       <LangProvider>
-        <DashboardV2 user={DEMO_USER} isDemo applicationsSection={<section aria-label="Applications">Content</section>} />
+        <DashboardV2
+          user={DEMO_USER}
+          isDemo
+          applicationsSection={<section aria-label="Applications">Content</section>}
+          careerSummaryRepository={repository}
+        />
       </LangProvider>
     );
-    expect(screen.getByRole("link", { name: "MOCEF application exchange" })).toBeInTheDocument();
+    const summary = document.querySelector(".career-summary-card") as HTMLElement;
+    const link = await within(summary).findByRole("link", { name: "MOCEF exchange" });
+    expect(link).toHaveAttribute("href", "/profil?tab=applications#mocef-workspace");
+  });
+});
+
+describe("MOCEF_COCKPIT_CONTRACT — package 8: K09/K10/K13/K15 hierarchy and flow", () => {
+  it("keeps three distinct main sections in order with one integrated position each", async () => {
+    const repository = createSessionApplicationRepository({ initial: [draft()] });
+    render(
+      <LangProvider>
+        <ApplicationsSection repository={repository} storageMode="session" isAuthenticated authProfileKey="iss|sub" />
+      </LangProvider>
+    );
+    await screen.findByRole("heading", { name: "Contract Engineer" });
+
+    const career = document.querySelector(".applications-career") as HTMLElement;
+    const management = document.querySelector(".applications-management") as HTMLElement;
+    const workspace = document.getElementById("mocef-workspace") as HTMLElement;
+    expect(career).not.toBeNull();
+    expect(management).not.toBeNull();
+    expect(workspace).not.toBeNull();
+    expect(career.compareDocumentPosition(management) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(management.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    expect(screen.getAllByText("Abschnitt 1 von 3")).toHaveLength(1);
+    expect(screen.getAllByText("Abschnitt 2 von 3")).toHaveLength(1);
+    expect(screen.getAllByText("Abschnitt 3 von 3")).toHaveLength(1);
+    expect(within(career).getByText("Abschnitt 1 von 3")).toBeInTheDocument();
+    expect(within(management).getByText("Abschnitt 2 von 3")).toBeInTheDocument();
+    expect(within(workspace).getByText("Abschnitt 3 von 3")).toBeInTheDocument();
+
+    expect(within(career).getByRole("heading", { level: 3, name: "Karriere & Kontext" })).toBeInTheDocument();
+    expect(within(management).getByRole("heading", { level: 3, name: "Bewerbungsverwaltung" })).toBeInTheDocument();
+    expect(within(workspace).getByRole("heading", { level: 3, name: "MOCEF-Austausch" })).toBeInTheDocument();
+    expect(within(workspace).getByRole("heading", { level: 4, name: "MOCEF-Anwendungsaustausch" })).toBeInTheDocument();
+
+    expect(management.querySelector(".applications-metrics")).not.toBeNull();
+    expect(management.querySelector(".applications-action-needed")).not.toBeNull();
+    expect(management.querySelector(".applications-quick-filters")).not.toBeNull();
+    expect(management.querySelector(".applications-controls")).not.toBeNull();
+    expect(management.querySelector(".applications-layout")).not.toBeNull();
+    expect(within(management).getByRole("heading", { level: 4, name: "Bewerbungsübersicht" })).toBeInTheDocument();
+    expect(within(management).getByRole("heading", { level: 4, name: "Handlungsbedarf" })).toBeInTheDocument();
+    expect(within(management).getByRole("heading", { level: 4, name: "Bewerbungsdetails" })).toBeInTheDocument();
+    expect(within(management).getByRole("heading", { level: 5, name: "Contract Engineer" })).toBeInTheDocument();
+    expect(within(management).getByRole("heading", { level: 5, name: "Status & Bestand" })).toBeInTheDocument();
+  });
+
+  it("declares the section typography, planning group and in-flow DemoBanner CSS", () => {
+    expect(css).toMatch(/\.applications-section__head h2\s*\{[^}]*font-size:\s*clamp\(1\.625rem,\s*2\.8vw,\s*1\.875rem\)/s);
+    expect(css).toMatch(/\.applications-section \.jm-cockpit-section-head h3[\s\S]*?font-size:\s*clamp\(1\.375rem,\s*2\.2vw,\s*1\.625rem\)/);
+    expect(css).toMatch(/\.applications-management \.jm-cockpit-section-head--sub h4,[\s\S]*?font-size:\s*clamp\(1\.125rem,\s*1\.8vw,\s*1\.375rem\)/);
+    expect(css).toMatch(/\.career-planning__group-title\s*\{[^}]*font-size:\s*clamp\(1rem,\s*1\.4vw,\s*1\.125rem\)/s);
+    expect(css).toMatch(/\.applications-career\s*\{[^}]*border-bottom:\s*1px solid/s);
+    expect(css).toMatch(/\.container\.layout-dashboard\.layout-profile-command:has\(> \.demo-banner\)\s*\{[^}]*flex-direction:\s*column/s);
+    const bannerBlock = css.match(/\.demo-banner\s*\{([^}]*)\}/);
+    expect(bannerBlock?.[1]).toMatch(/position:\s*relative/);
+    expect(bannerBlock?.[1]).not.toMatch(/position:\s*fixed/);
+    expect(bannerBlock?.[1]).not.toMatch(/position:\s*sticky/);
+    expect(document.querySelector(".dashboard-v2__mocef-nav")).toBeNull();
   });
 });

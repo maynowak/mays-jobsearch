@@ -1128,8 +1128,8 @@ body {
 }
 
 .applications-section__head h2,
-.applications-detail__head h3,
-.applications-block h4 {
+.applications-detail__head h5,
+.applications-block h5 {
   margin: 0;
 }
 
@@ -10412,7 +10412,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-.applications-detail__head h3 {
+.applications-detail__head h5 {
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -10422,7 +10422,7 @@ body {
   padding-top: 18px;
 }
 
-.applications-block h4 {
+.applications-block h5 {
   line-height: 1.3;
 }
 
@@ -10659,8 +10659,8 @@ body {
   gap: 14px;
 }
 
-.applications-metrics h3,
-.applications-action-needed h3 {
+.applications-metrics h4,
+.applications-action-needed h4 {
   margin: 0 0 8px;
   font-size: var(--text-lg);
 }
@@ -10707,7 +10707,7 @@ body {
   gap: 12px;
 }
 
-.applications-action-group h4 {
+.applications-action-group h5 {
   margin: 0 0 6px;
   font-size: var(--text-sm);
 }
@@ -11168,8 +11168,8 @@ body {
   min-height: 44px;
 }
 
-.applications-detail__head h3:focus-visible,
-.applications-detail__head h3:focus {
+.applications-detail__head h5:focus-visible,
+.applications-detail__head h5:focus {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
@@ -15747,17 +15747,19 @@ body.may-help-open .navbar-mini-menu {
 }
 
 @media (min-width: 1024px) {
+  /* JM-CAREER-DASHBOARD-ANALYTICS-01J: the standard applications view keeps
+     the shared profile shell centered with equal outer margins. The optional
+     expanded workspace is handled separately and only on explicit request. */
   .layout-profile-command .dashboard-v2--applications {
     flex: 1 1 auto;
-    width: auto;
+    width: var(--jm-profile-shell-width);
+    max-width: var(--jm-profile-shell-width);
     min-width: 0;
-    max-width: none;
-    margin-left: calc((100% - var(--jm-profile-shell-width)) / 2);
-    margin-right: clamp(12px, 2vw, 24px);
+    margin-inline: auto;
   }
 
   .layout-profile-command .dashboard-v2--applications .dashboard-v2__header {
-    width: var(--jm-profile-shell-width);
+    width: 100%;
   }
 
   .layout-profile-command .dashboard-v2--applications .dashboard-v2__layout {
@@ -17076,7 +17078,7 @@ body.may-help-open .navbar-mini-menu {
   margin: 12px 0;
 }
 
-.applications-edit-navigation h4,
+.applications-edit-navigation h5,
 .applications-edit-navigation p {
   margin: 0;
 }
@@ -17659,17 +17661,23 @@ html:has(.demo-banner) {
    Navbar (z 40) daher darüber lag. Jetzt: im Fluss nach dem Header,
    sticky darunter gepinnt, Touch-Flächen ≥ 44px.
    ===================================================================== */
+/* JM-MOBILE-RESPONSIVE-01 / JM-30 + JM-CAREER-DASHBOARD-ANALYTICS-01K/K15:
+   Demo-Hinweis im normalen Fluss nach Header/Hero statt als fixiertes Overlay.
+   Er bleibt sichtbar, einklappbar und schließbar, verdeckt aber weder Header,
+   Navigation, zentrale Aktionen noch die Profilübersicht. */
 .demo-banner {
-  position: sticky;
-  top: calc(var(--navbar-height, 68px) + 8px);
-  /* über `.dashboard-v2` (z 2) im selben isolated main-Context */
+  position: relative;
   z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  width: min(34rem, 100%);
-  margin: 0.75rem 0 0;
+  width: min(
+    34rem,
+    calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))
+  );
+  max-width: 100%;
+  margin: 12px auto;
   padding: 0.5rem 0.75rem;
   background: rgba(0, 150, 200, 0.95);
   color: #ffffff;
@@ -18200,31 +18208,23 @@ body:has(.mobile-overlay) .back-to-top {
   }
 }
 
-/* JM-UX-21 — Demo layout isolation.
-   The profile main is a flex container; a flow-level demo banner was a flex
-   item and pushed the centered profile dashboard to the right. The banner is
-   now a fixed, compact floating control and cannot affect document layout. */
-.demo-banner {
-  position: fixed;
-  left: max(12px, env(safe-area-inset-left));
-  right: auto;
-  top: auto;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  width: fit-content;
-  max-width: min(34rem, calc(100vw - 24px));
-  margin: 0;
-  z-index: 25;
-}
-
+/* JM-UX-21 / WG-C K15: the banner stays in normal document flow (profile:
+   after header/particles before DashboardV2; search: after Hero) so it cannot
+   cover the title, CTA, navigation or summary. Text wraps on small screens and
+   the profile main stacks the banner above the dashboard while it is present. */
 .demo-banner__text {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 600px) {
-  .demo-banner {
-    width: calc(100vw - 24px);
-    max-width: 34rem;
-  }
+.container.layout-dashboard.layout-profile-command:has(> .demo-banner) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.layout-profile-command > .demo-banner {
+  align-self: center;
+  max-width: 100%;
 }
 
 /* JM-UX-21 / G03: settings cards use the full main column; the account layout
@@ -18274,11 +18274,11 @@ body:has(.mobile-overlay) .back-to-top {
   }
 }
 
-/* JM-UX-21: keep fixed demo controls clear of other mobile controls. */
-body:has(.demo-banner) .back-to-top { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 74px); }
+/* JM-UX-21: keep mobile overlay behavior; the in-flow banner no longer needs
+   a back-to-top offset or extra anchor offset. */
 body:has(.mobile-overlay) .demo-banner { display: none; }
 
-/* Fixed bottom banner does not consume top anchor space. */
+/* In-flow banner does not cover top anchor targets. */
 html:has(.demo-banner) { scroll-padding-top: calc(var(--navbar-height, 74px) + 8px); }
 
 @media (min-width: 900px) and (max-height: 820px) {
@@ -19554,7 +19554,7 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   flex-wrap: wrap;
   justify-content: space-between;
 }
-.mocef-workspace__bar h3 { margin: 0 0 4px; }
+.mocef-workspace__bar h4 { margin: 0 0 4px; }
 .mocef-workspace__bar p { margin: 0; color: var(--muted); }
 .mocef-workspace__panel { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
 .mocef-tabs { justify-content: flex-start; border-bottom: 1px solid var(--border); }
@@ -19920,7 +19920,11 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .career-planning__counts { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .career-planning__list, .career-planning__warnings { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .career-planning__item { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
-.career-planning__item.is-high { border-color: var(--red); }
+.career-planning__item.is-high { border-color: var(--border); }
+/* N1: only overdue items get the red border; the visible "Überfällig"/"Overdue"
+   text remains the non-color cue. Upcoming high-priority items keep the neutral border. */
+.career-planning__item--overdue,
+.career-planning__item.is-high.career-planning__item--overdue { border-color: var(--red); }
 .career-planning__kind, .career-planning__overdue { color: var(--amber-strong); font-size: var(--text-xs); }
 .career-planning__warnings { color: var(--amber-strong); font-size: var(--text-xs); }
 @media (max-width: 640px) { .career-planning { padding: 12px; } }
@@ -21261,35 +21265,6 @@ button.application-status-badge:focus-visible,
   .mocef-help-dialog__stage img {
     transition: none;
   }
-}
-
-/* MOCEF entry link in the dashboard navigation (visible on desktop and mobile). */
-.dashboard-v2__mocef-nav {
-  margin: 0 0 var(--space-4);
-}
-
-.dashboard-v2__mocef-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: #ffffff;
-  color: #1b2333;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.dashboard-v2__mocef-link:hover,
-.dashboard-v2__mocef-link:focus-visible {
-  color: #0f766e;
-  border-color: #0f766e;
-}
-
-.dashboard-v2__mocef-link:focus-visible {
-  outline: 3px solid #0f766e;
-  outline-offset: 2px;
 }
 
 /* JM-MOCEF-COCKPIT-UX-01: heading style parity for regrouped cockpit panels. */
@@ -22812,4 +22787,1777 @@ button.application-status-badge:focus-visible,
   .career-planning {
     padding: 12px;
   }
+}
+
+/* JM-CAREER-DASHBOARD-ANALYTICS-01J — optional expanded applications workspace.
+   Standard layout stays untouched; only an explicit user click toggles the
+   expanded class on the dashboard root while the applications area is active. */
+.dashboard-v2__workspace-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.dashboard-v2__workspace-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid #0e7490;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #083344;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(8, 47, 73, 0.12);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dashboard-v2__workspace-toggle:hover {
+  border-color: #0f766e;
+  background-color: #ecfdf5;
+}
+
+.dashboard-v2__workspace-toggle:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.dashboard-v2__expanded-nav {
+  display: none;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded {
+  /* Opt out of the standard applications flex-grow so the explicit centered
+     width below is honored inside the flex .container.layout-profile-command. */
+  flex: 0 0 auto;
+  width: min(1680px, calc(100vw - 2 * clamp(24px, 4vw, 48px)));
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__header {
+  width: 100%;
+  max-width: 100%;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Sticky positioning needs a containing block that spans the whole expanded
+   workspace, not a single auto-sized grid row. The single-column grid contract
+   above stays intact; flex ordering keeps the nav first and the content below. */
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__layout {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__navigation-card,
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__mobile-nav {
+  display: none;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__main {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.layout-profile-command .dashboard-v2--workspace-expanded .applications-section {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Keep the applications area navigation reachable below the sticky expanded
+   profile navigation when scrolled into view or focused. */
+.layout-profile-command .dashboard-v2--workspace-expanded .applications-areas {
+  scroll-margin-top: calc(var(--navbar-height, 61px) + 76px);
+}
+
+/* WG-B: sticky compact profile navigation inside the expanded workspace.
+   It stays in normal document flow (own row), sits below the global navbar via
+   --navbar-height, keeps an opaque surface, and stays below the navbar/tooltip
+   stacking order (tooltip uses z-index 1000). */
+.layout-profile-command .dashboard-v2--workspace-expanded .dashboard-v2__expanded-nav {
+  display: block;
+  position: sticky;
+  top: calc(var(--navbar-height, 61px) + 10px);
+  z-index: 60;
+  grid-column: 1 / -1;
+  align-self: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid rgba(14, 116, 144, 0.38);
+  border-radius: 16px;
+  background: #f8fdff;
+  box-shadow:
+    0 10px 24px rgba(8, 47, 73, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.92) inset;
+}
+
+.ui-expanded-profile-navigation {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+  padding: 6px;
+}
+
+.ui-expanded-profile-navigation__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-expanded-profile-navigation__item {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.ui-expanded-profile-navigation__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid rgba(14, 116, 144, 0.28);
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #083344;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.ui-expanded-profile-navigation__button:hover:not(:disabled) {
+  border-color: #0e7490;
+  background-color: #ecfdf5;
+}
+
+.ui-expanded-profile-navigation__button:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}
+
+.ui-expanded-profile-navigation__button--active,
+.ui-expanded-profile-navigation__button[aria-current="page"] {
+  border-color: #0f766e;
+  background-color: #ecfdf5;
+  color: #083344;
+  font-weight: 800;
+  box-shadow: inset 0 -3px 0 #0f766e;
+}
+
+.ui-expanded-profile-navigation__active-marker {
+  color: #0f766e;
+  font-weight: 900;
+}
+
+.ui-expanded-profile-navigation__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ui-expanded-profile-navigation__button--disabled,
+.ui-expanded-profile-navigation__button:disabled {
+  border-color: rgba(14, 116, 144, 0.16);
+  background-color: #f1f5f9;
+  color: #475569;
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+.ui-expanded-profile-navigation__button--disabled .ui-expanded-profile-navigation__active-marker {
+  color: #475569;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-expanded-profile-navigation {
+    scroll-behavior: auto;
+  }
+
+  .ui-expanded-profile-navigation__button {
+    transition: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .layout-profile-command .dashboard-v2--workspace-expanded {
+    width: calc(100vw - 2 * clamp(12px, 3vw, 24px));
+    max-width: 1680px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-v2__workspace-toolbar {
+    justify-content: flex-start;
+  }
+
+  .dashboard-v2__workspace-toggle {
+    width: 100%;
+  }
+}
+
+/* JM-CAREER-DASHBOARD-ANALYTICS-01J: compact career summary spans the full
+   dashboard content grid and never widens the profile workspace. */
+.layout-profile-command .dashboard-v2__main > .career-summary-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01K — WG-B interaction & state coherence
+   Scoped additions only; existing base layout/touch-target contracts stay.
+   ========================================================================== */
+
+/* K05: hover/focus tooltips stay non-interactive; only the pinned popup
+   accepts pointer events so its explicit close button is clickable. */
+.career-dashboard .career-dashboard__tooltip--floating {
+  pointer-events: none;
+}
+
+.career-dashboard .career-dashboard__tooltip--floating.career-dashboard__tooltip--pinned {
+  pointer-events: auto;
+}
+
+.career-dashboard .career-dashboard__tooltip--pinned .career-dashboard__tip-head,
+.career-dashboard .career-dashboard__tooltip--pinned .career-dashboard__tip-main {
+  padding-right: 40px;
+}
+
+.career-dashboard .career-dashboard__tooltip-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.career-dashboard .career-dashboard__tooltip-close:hover {
+  border-color: currentColor;
+}
+
+.career-dashboard .career-dashboard__tooltip-close:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+/* K06: non-color selected marker for action-needed items (check + label). */
+.applications-action-item--selected {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.applications-action-item .applications-action-item__selected {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* K07: controlled detail reveal and short-lived target highlight. */
+.applications-detail {
+  scroll-margin-top: calc(var(--navbar-height, 74px) + 16px);
+}
+
+.applications-detail--target-highlight {
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  animation: applications-detail-target-highlight 1200ms ease-out;
+}
+
+@keyframes applications-detail-target-highlight {
+  0% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+}
+
+/* K08: area buttons are jump navigation with transient feedback, not tabs. */
+.applications-area-button--jump {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+  animation: applications-jump-button 1000ms ease-out;
+}
+
+.applications-jump-target {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+  animation: applications-jump-target 1000ms ease-out;
+}
+
+@keyframes applications-jump-button {
+  0% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+}
+
+@keyframes applications-jump-target {
+  0% {
+    outline-offset: 5px;
+  }
+  100% {
+    outline-offset: 3px;
+  }
+}
+
+/* K13 hook: planning items are clickable only when a callback is supplied. */
+.career-planning__item-open {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.career-planning__item-open:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .applications-detail--target-highlight,
+  .applications-area-button--jump,
+  .applications-jump-target {
+    animation: none;
+    transition: none;
+  }
+
+  .applications-detail--target-highlight {
+    border-color: var(--brand-dark);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+
+  .applications-area-button--jump {
+    border-color: var(--brand-dark);
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  }
+
+  .applications-jump-target {
+    outline: 3px solid var(--brand-dark);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01K — WG-C Part 2: K09/K10 section
+   hierarchy, K13 planning grouping and K15 DemoBanner flow isolation.
+   Scoped additions only; WG-B interaction/jump/selection rules stay intact.
+   ========================================================================== */
+
+/* K09/K10 — three visibly separated main sections with integrated positions. */
+.applications-career,
+.applications-management {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-career {
+  padding-bottom: 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 28%, var(--border));
+}
+
+.applications-management {
+  padding-top: 2px;
+}
+
+.applications-section .jm-cockpit-section-head,
+.mocef-workspace > .jm-cockpit-section-head {
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 24%, var(--border));
+}
+
+.applications-section .jm-cockpit-section-head h3,
+.mocef-workspace > .jm-cockpit-section-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.applications-section .jm-cockpit-section-position {
+  flex: 0 0 auto;
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.applications-section__head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.625rem, 2.8vw, 1.875rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+/* H4 functional groups inside the career and application-management sections. */
+.applications-management .jm-cockpit-section-head--sub {
+  padding-bottom: 6px;
+  border-bottom: 0;
+}
+
+.applications-management .jm-cockpit-section-head--sub h4,
+.applications-detail > .applications-detail__title,
+.applications-management .applications-empty h4,
+.applications-career .career-planning__head h4,
+.applications-career .career-context-exchange__title,
+.mocef-workspace__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.applications-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.applications-metrics > .jm-cockpit-section-head {
+  margin-bottom: 0;
+}
+
+.applications-action-needed,
+.applications-cockpit {
+  min-width: 0;
+}
+
+.applications-cockpit {
+  gap: 16px;
+}
+
+.applications-action-needed > .jm-cockpit-section-head {
+  margin-bottom: 10px;
+}
+
+.applications-section h5,
+.jm-cockpit-group-title {
+  color: var(--text);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.25;
+}
+
+.jm-cockpit-group-title {
+  margin: 0 0 8px;
+}
+
+.applications-action-group h5 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.25;
+}
+
+/* Detail area: visible H4 "Bewerbungsdetails"/"Application details",
+   H5 application job title and H5 detail blocks. */
+.applications-detail > .applications-detail__title {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.applications-detail__head h5 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.applications-block h5 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.applications-management .applications-quick-filters,
+.applications-management .applications-controls,
+.applications-management .applications-layout,
+.applications-management .applications-empty {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* MOCEF workspace remains the third contained main section. */
+.mocef-workspace {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 4px 0 8px;
+}
+
+.mocef-workspace > .jm-cockpit-section-head {
+  margin: 0;
+}
+
+.mocef-workspace__bar {
+  gap: 12px;
+}
+
+/* K13 — planning groups and readable item rows. */
+.career-planning__groups {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.career-planning__group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.career-planning__group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.career-planning__group-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.career-planning__item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.career-planning__item-title {
+  overflow-wrap: anywhere;
+}
+
+.career-planning__date {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.career-planning__item-open {
+  align-items: baseline;
+  gap: 6px 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.career-planning__item-open .career-planning__kind,
+.career-planning__item-open .career-planning__overdue {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+  .applications-career {
+    padding-bottom: 14px;
+  }
+
+  .applications-management {
+    gap: 14px;
+  }
+
+  .applications-section .jm-cockpit-section-head,
+  .mocef-workspace > .jm-cockpit-section-head {
+    padding-bottom: 8px;
+  }
+
+  .mocef-workspace {
+    margin: 0;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .career-planning__date {
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L — WG-2: Applications cockpit layout,
+   independent edit mask, mobile list/detail panes and premium navigation dots.
+   Scoped additions only; 01J/01K behavior and base rules stay intact.
+   ========================================================================== */
+
+/* 01L-1: independently scrollable application list (desktop + mobile). The
+   detail pane keeps normal page reading flow and never scrolls with the list. */
+.applications-section .applications-layout {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-section .applications-layout > * {
+  min-width: 0;
+}
+
+.applications-section .applications-list {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  max-height: clamp(260px, 68vh, 760px);
+  padding: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand) 42%, var(--border)) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+@supports (height: 100dvh) {
+  .applications-section .applications-list {
+    max-height: clamp(260px, 68dvh, 760px);
+  }
+}
+
+.applications-section .applications-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.applications-section .applications-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 42%, var(--border));
+}
+
+.applications-section .applications-list:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* 01L QA fix: rows must keep their natural button height inside the flex
+   column list. Never shrink them and avoid content-visibility containment,
+   which collapsed the flex min-size and made 32 cards overlap in Chromium. */
+.applications-section .applications-list > li {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.applications-section .applications-list > li > .applications-list__item {
+  width: 100%;
+}
+
+@media (min-width: 981px) {
+  .applications-section .applications-layout > .applications-list {
+    position: sticky;
+    top: calc(var(--navbar-height, 74px) + 12px);
+    align-self: start;
+  }
+}
+
+/* 01L-2: independent edit mask (desktop centered dialog, mobile full-screen
+   sheet). Rendered in a portal to body, so fixed positioning is never trapped
+   by the blurred section/card ancestors. */
+.applications-edit-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(15, 23, 42, 0.46);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  overscroll-behavior: contain;
+}
+
+.applications-edit-mask__backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.applications-edit-mask__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: min(90vh, 900px);
+  max-height: min(90dvh, 900px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, var(--border));
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xl), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.applications-edit-mask__dialog:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-edit-mask__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent));
+}
+
+.applications-edit-mask__heading {
+  min-width: 0;
+}
+
+.applications-edit-mask__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.applications-edit-mask__description {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.applications-edit-mask__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.applications-edit-mask__close:hover:not(:disabled) {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+.applications-edit-mask__close:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-edit-mask__close:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.applications-edit-mask__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 18px 22px;
+}
+
+.applications-edit-mask .applications-edit {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.applications-edit-mask .applications-edit__section h4 {
+  color: var(--text);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.applications-edit-mask .letter-field,
+.applications-edit-mask .letter-field input,
+.applications-edit-mask .letter-field select,
+.applications-edit-mask .letter-field textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-edit-mask .applications-edit__actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin: 0 -18px -22px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 96%, var(--accent));
+}
+
+.applications-edit-mask .applications-edit__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* 01L-3: mobile list/detail pane navigation. On desktop both panes stay
+   visible; only the small-screen media query hides the inactive pane. */
+.applications-section .applications-mobile-dots {
+  display: none;
+  margin: 0 0 4px;
+}
+
+.applications-section .applications-detail__heading {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.applications-section .applications-detail__heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.applications-section .applications-detail__back {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.applications-section .applications-detail__back:hover {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+.applications-section .applications-detail__back:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+/* 01L-4: reusable premium navigation dots (active elongated pill). */
+.premium-nav-dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.premium-nav-dots__rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent), 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.premium-nav-dots__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.premium-nav-dots__item:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.premium-nav-dots__item--active,
+.premium-nav-dots__item[aria-current="true"] {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--brand-dark) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-dark) 14%, transparent);
+}
+
+.premium-nav-dots__dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
+  transition: width 180ms ease, opacity 180ms ease, background-color 180ms ease;
+}
+
+.premium-nav-dots__item--active .premium-nav-dots__dot,
+.premium-nav-dots__item[aria-current="true"] .premium-nav-dots__dot {
+  width: 22px;
+  opacity: 1;
+  background: var(--brand-dark);
+}
+
+.premium-nav-dots__label {
+  line-height: 1;
+}
+
+.premium-nav-dots__item:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+/* 01L-5: pending dirty-guard alertdialog portal stays ABOVE the edit mask. */
+.applications-guard-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.52);
+  overscroll-behavior: contain;
+}
+
+.applications-guard-layer .applications-confirm.applications-edit-navigation {
+  width: min(540px, 100%);
+  max-height: min(88vh, 720px);
+  max-height: min(88dvh, 720px);
+  margin: 0;
+  padding: 18px;
+  gap: 12px;
+  overflow-y: auto;
+  border: 1px solid color-mix(in srgb, var(--brand-dark) 48%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xl);
+}
+
+.applications-guard-layer .applications-edit-navigation h5 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.applications-guard-layer .applications-edit-navigation p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.applications-guard-layer .applications-edit-navigation button {
+  min-height: 44px;
+}
+
+@media (max-width: 980px) {
+  .applications-section .applications-layout > .applications-list {
+    position: static;
+    max-height: min(58vh, 560px);
+    max-height: min(58dvh, 560px);
+  }
+
+  .applications-section .applications-layout[data-mobile-pane="list"] > .applications-detail {
+    display: none;
+  }
+
+  .applications-section .applications-layout[data-mobile-pane="detail"] > .applications-list {
+    display: none;
+  }
+
+  .applications-section .applications-mobile-dots {
+    display: block;
+  }
+
+  .applications-section .applications-detail__back {
+    display: inline-flex;
+  }
+
+  .applications-section .applications-detail__head {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 760px) {
+  .applications-edit-mask {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .applications-edit-mask__dialog {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .applications-edit-mask__header {
+    padding: 12px 14px;
+    padding-top: max(12px, env(safe-area-inset-top, 0px));
+  }
+
+  .applications-edit-mask__body {
+    padding: 14px 14px max(20px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .applications-edit-mask .applications-edit__actions {
+    margin: 0 -14px;
+    padding: 12px 14px max(14px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 700px) {
+  .applications-section .applications-list {
+    max-height: min(52vh, 480px);
+    max-height: min(52dvh, 480px);
+  }
+
+  .applications-section .applications-detail {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .applications-section .applications-detail__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .applications-section .applications-detail__actions .letter-btn,
+  .applications-section .applications-action-item {
+    min-height: 44px;
+  }
+
+  .applications-guard-layer {
+    padding: 12px;
+  }
+
+  .applications-guard-layer .applications-confirm.applications-edit-navigation {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 430px) {
+  .applications-section .applications-layout {
+    gap: 12px;
+  }
+
+  .applications-section .applications-list {
+    max-height: min(48vh, 420px);
+    max-height: min(48dvh, 420px);
+  }
+
+  .applications-section .applications-detail__back {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .premium-nav-dots__item {
+    gap: 6px;
+    padding: 0 11px;
+  }
+
+  .applications-edit-mask__title {
+    font-size: 1.05rem;
+  }
+
+  .applications-edit-mask .applications-edit__actions button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 340px) {
+  .applications-section .applications-list__item {
+    padding: 10px;
+  }
+
+  .premium-nav-dots__item {
+    padding: 0 8px;
+    font-size: var(--text-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-nav-dots__item,
+  .premium-nav-dots__dot,
+  .applications-detail__back,
+  .applications-edit-mask__close {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* 01L review Nemo visual fixes: hide native file inputs visually (still
+   focusable and labelled), align the custom file controls, and polish the
+   MOCEF import editor to match the Career Context editor. */
+.mocef-drop,
+.career-context-exchange__file {
+  position: relative;
+}
+
+.mocef-drop {
+  justify-items: center;
+  gap: 10px;
+}
+
+.mocef-drop input[type="file"],
+.career-context-exchange__file input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.mocef-drop button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mocef-import textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 320px;
+  padding: 12px 14px;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-md);
+  background: var(--surface-form);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.mocef-import textarea:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-color: var(--brand-dark);
+}
+
+.career-context-exchange__file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.career-context-exchange__file .career-context-exchange__label {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.career-context-exchange__file .btn-ghost {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.career-context-exchange__file [role="status"] {
+  flex: 1 1 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .career-context-exchange__file .career-context-exchange__label,
+  .career-context-exchange__file .btn-ghost {
+    flex: 1 1 100%;
+  }
+
+  .mocef-import textarea {
+    min-height: 260px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — WG-A: original contract
+   recovery for applications ergonomics (local search, compact list entries,
+   previous/next navigation). Scoped additions only; earlier 01L/01K rules
+   and the direct `.applications-layout > .applications-list` structure stay
+   intact for the following desktop dot integration step.
+   ========================================================================== */
+
+/* Local inventory search above the list (applications-management controls). */
+.applications-section .applications-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.applications-section .applications-search__field {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.applications-section .applications-search__field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.applications-section .applications-search__field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.applications-section .applications-search__field input:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+  border-color: var(--brand-dark);
+}
+
+.applications-section .applications-search__field input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.applications-section .applications-search__clear {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.applications-section .applications-search__clear:hover {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.applications-section .applications-search__clear:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-section .applications-search__status {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Compact list entries: 3 fixed rows (head: title + ✓, meta: employer ·
+   location full width, sub: date + status + follow-up). Typical cards
+   ~64–90px, wrapped/follow-up cards <=110px, 44px+ touch target. Keeps
+   title, employer, status (text + non-color mark), relevant date, selected
+   ✓ and follow-up hint. No flex-shrink/containment changes. */
+.applications-section .applications-card {
+  justify-content: center;
+  gap: 1px;
+  min-height: 64px;
+  padding: 5px 10px;
+}
+
+.applications-section .applications-card__head {
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.applications-section .applications-card__head strong {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.applications-section .applications-card__selected-mark {
+  width: 18px;
+  height: 18px;
+  line-height: 1;
+}
+
+.applications-section .applications-card__meta {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.applications-section .applications-card__org {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: baseline;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.applications-section .applications-card__company,
+.applications-section .applications-card__location,
+.applications-section .applications-card__sep {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Employer keeps its full readable width; location yields first when the
+   combined line is genuinely too long; a very long employer still ellipsizes. */
+.applications-section .applications-card__company {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.applications-section .applications-card__location {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.applications-section .applications-card__sep {
+  flex: 0 0 auto;
+}
+
+.applications-section .applications-card .applications-card__status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  padding: 0 5px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.applications-section .applications-card__status-mark {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.applications-section .applications-card__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  min-width: 0;
+}
+
+.applications-section .applications-card .applications-card__date {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.applications-section .applications-card .applications-card__followup {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 5px;
+  overflow: hidden;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Previous/next application navigation inside the existing detail area. */
+.applications-section .applications-detail__pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.applications-section .applications-detail__pager-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.applications-section .applications-detail__pager-button:hover:not(:disabled) {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.applications-section .applications-detail__pager-button:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.applications-section .applications-detail__pager-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.applications-section .applications-detail__pager-position {
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media (max-width: 430px) {
+  .applications-section .applications-search__field {
+    flex: 1 1 100%;
+  }
+
+  .applications-section .applications-detail__pager {
+    flex-wrap: nowrap;
+  }
+
+  .applications-section .applications-detail__pager-button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .applications-section .applications-detail__pager-position {
+    flex: 0 0 auto;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — desktop integration of
+   ApplicationListNavigator as a direct child of `.applications-layout`
+   between the list scroll container and the selected detail pane.
+   Scoped additions only; existing 01K/01L rules stay untouched.
+   ========================================================================== */
+
+@media (min-width: 981px) {
+  .applications-section .applications-layout {
+    grid-template-columns: minmax(260px, 300px) 32px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .applications-section .applications-layout > .applications-list {
+    grid-column: 1;
+  }
+
+  .applications-section .applications-layout > .application-list-dots {
+    grid-column: 2;
+    position: sticky;
+    top: calc(var(--navbar-height, 74px) + 12px);
+    align-self: start;
+    z-index: 5;
+    overflow: visible;
+  }
+
+  .applications-section .applications-layout > .applications-detail {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 980px) {
+  .applications-section .applications-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .applications-section .applications-layout > .application-list-dots {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — correction round 1:
+   desktop grid geometry. Gives the detail pane more width at 1440 standard
+   (all four detail tabs fully visible, no clipped "Verlauf") while keeping
+   the dots column directly between the list scroll container and the detail
+   pane. The earlier 01L integration block above stays intact; mobile
+   single-column rules remain unchanged.
+   ========================================================================== */
+
+@media (min-width: 981px) {
+  .applications-section .applications-layout {
+    grid-template-columns: minmax(235px, 250px) 32px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — correction round 2:
+   compact card status pill containment. Long status labels (e.g. "Beworben /
+   Antwort ausstehend") must stay inside the card content box instead of
+   overflowing it: the chip shrinks and wraps its label, nothing is clipped or
+   ellipsized. Scoped to the compact cards; earlier 01L/01K rules stay intact.
+   ========================================================================== */
+
+.applications-section .applications-card .applications-card__status {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 2px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.applications-section .applications-card .applications-card__status-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: inherit;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
 }

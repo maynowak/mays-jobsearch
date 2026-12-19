@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useLang } from "../i18n";
 import type { SessionApplicationV1 } from "../lib/applications/sessionApplications";
 import {
@@ -8,7 +9,8 @@ import {
 interface Props {
   application: SessionApplicationV1;
   selected: boolean;
-  onSelect: () => void;
+  /** Stable callback receiving the selected application id. */
+  onSelect: (localId: string) => void;
 }
 
 function formatDate(value: string, locale: string): string {
@@ -24,7 +26,17 @@ function formatApplicationDate(value: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(date);
 }
 
-export default function ApplicationCard({ application, selected, onSelect }: Props) {
+const STATUS_MARKS: Record<SessionApplicationV1["status"], string> = {
+  draft: "✎",
+  submitted: "➤",
+  feedback: "↩",
+  interview: "◆",
+  offer: "★",
+  rejected: "✕",
+  withdrawn: "⊘",
+};
+
+const ApplicationCard = memo(function ApplicationCard({ application, selected, onSelect }: Props) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
   const status = t(`applications.status.${application.status}`);
@@ -49,7 +61,7 @@ export default function ApplicationCard({ application, selected, onSelect }: Pro
     <button
       type="button"
       className={`applications-card applications-list__item${selected ? " applications-list__item--active applications-card--selected" : ""}`}
-      onClick={onSelect}
+      onClick={() => onSelect(application.localId)}
       aria-label={ariaLabel}
       aria-current={selected ? "true" : undefined}
     >
@@ -61,17 +73,35 @@ export default function ApplicationCard({ application, selected, onSelect }: Pro
           </span>
         )}
       </span>
-      <span className="applications-card__company">{application.job.companyName}</span>
-      {location && <span className="applications-card__location">{location}</span>}
-      <span className={`applications-card__status applications-card__status--${application.status}`}>
-        {status}
-      </span>
-      <span className="applications-card__date">{dateLabel}</span>
-      {followUp && followUpState && (
-        <span className={`applications-card__followup applications-card__followup--${followUpState}`}>
-          <span aria-hidden="true">↗</span> {followUpShortLabel(followUp, locale, t)}
+      <span className="applications-card__meta">
+        <span className="applications-card__org">
+          <span className="applications-card__company" title={application.job.companyName}>
+            {application.job.companyName}
+          </span>
+          {location && (
+            <>
+              <span className="applications-card__sep" aria-hidden="true">·</span>
+              <span className="applications-card__location">{location}</span>
+            </>
+          )}
         </span>
-      )}
+      </span>
+      <span className="applications-card__sub">
+        <span className="applications-card__date">{dateLabel}</span>
+        <span className={`applications-card__status applications-card__status--${application.status}`}>
+          <span className="applications-card__status-mark" aria-hidden="true">
+            {STATUS_MARKS[application.status]}
+          </span>
+          <span className="applications-card__status-text">{status}</span>
+        </span>
+        {followUp && followUpState && (
+          <span className={`applications-card__followup applications-card__followup--${followUpState}`}>
+            <span aria-hidden="true">↗</span> {followUpShortLabel(followUp, locale, t)}
+          </span>
+        )}
+      </span>
     </button>
   );
-}
+});
+
+export default ApplicationCard;

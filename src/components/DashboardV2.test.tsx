@@ -192,6 +192,23 @@ describe('MAYS-UI-S2: Aurora dashboard preview', () => {
     expect(screen.getAllByText('-')).toHaveLength(3);
   });
 
+  it('does not render the standalone MOCEF navigation above the profile navigation', () => {
+    render(
+      <LangProvider>
+        <DashboardV2
+          user={DEMO_USER}
+          isDemo
+          applicationsSection={<section aria-label="Meine Bewerbungen">Inhalt</section>}
+        />
+      </LangProvider>
+    );
+
+    expect(document.querySelector('.dashboard-v2__mocef-nav')).toBeNull();
+    expect(screen.queryByRole('navigation', { name: 'MOCEF-Navigation' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Hilfe' })).toBeInTheDocument();
+    expect(screen.getAllByRole('navigation', { name: 'Navigieren' })).toHaveLength(1);
+  });
+
   it('offers a compact mobile section switcher for the same sections', () => {
     render(
       <LangProvider>

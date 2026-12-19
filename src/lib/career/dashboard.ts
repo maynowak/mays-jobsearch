@@ -45,7 +45,8 @@ const ACTIVE: ApplicationStatus[] = ["submitted", "feedback", "interview", "offe
 const RESPONSE: ApplicationStatus[] = ["feedback", "interview", "offer", "rejected"];
 const SUBMITTED_OR_LATER: ApplicationStatus[] = ["submitted", "feedback", "interview", "offer", "rejected"];
 
-function uniqueApplications(applications: SessionApplicationV1[]): SessionApplicationV1[] {
+/** Shared dedup: highest version, then latest updatedAt, per localId. */
+export function uniqueApplications(applications: SessionApplicationV1[]): SessionApplicationV1[] {
   const unique = new Map<string, SessionApplicationV1>();
   for (const application of applications) {
     const current = unique.get(application.localId);
@@ -119,9 +120,8 @@ export function computeCareerDashboard(
   const sourceDistribution: Record<string, number> = {};
   const channelDistribution: Record<string, number> = {};
   for (const application of apps) {
-    for (const source of application.job.source.length ? application.job.source : ["unknown"]) {
-      sourceDistribution[source] = (sourceDistribution[source] ?? 0) + 1;
-    }
+    const source = application.job.source.map((value) => value.trim()).find((value) => value.length > 0) ?? "unknown";
+    sourceDistribution[source] = (sourceDistribution[source] ?? 0) + 1;
     const channel = application.applicationChannel ?? "unknown";
     channelDistribution[channel] = (channelDistribution[channel] ?? 0) + 1;
   }

@@ -382,15 +382,15 @@ describe('MOBILE_PROFILE_NAVIGATION_CONTRACT', () => {
     });
   });
 
-  describe('UX-19 — banner → profile navigation → MOCEF/help → workspace content', () => {
-    it('renders the mobile navigation immediately after the Profil banner and before MOCEF/help/workspace', () => {
+  describe('UX-19 — banner → profile navigation → help → workspace content', () => {
+    it('renders the mobile navigation immediately after the Profil banner and before help/workspace', () => {
       const { container } = renderProfile();
 
       const banner = container.querySelector('.dashboard-v2__header') as HTMLElement;
       const mobileNav = container.querySelector('.dashboard-v2__mobile-nav') as HTMLElement;
-      const mocefNav = container.querySelector('.dashboard-v2__mocef-nav') as HTMLElement;
       const helpControl = container.querySelector('.may-help-control') as HTMLElement;
       const layout = container.querySelector('.dashboard-v2__layout') as HTMLElement;
+      const main = layout.querySelector('.dashboard-v2__main') as HTMLElement;
 
       expect(banner).toBeTruthy();
       expect(banner.querySelector('h1')).toHaveTextContent('Profil');
@@ -398,16 +398,20 @@ describe('MOBILE_PROFILE_NAVIGATION_CONTRACT', () => {
       expect(
         Boolean(banner.compareDocumentPosition(mobileNav) & Node.DOCUMENT_POSITION_FOLLOWING)
       ).toBe(true);
+      // K01: the standalone dashboard MOCEF navigation between profile hero
+      // and profile navigation is removed; MOCEF stays reachable contextually.
+      expect(container.querySelector('.dashboard-v2__mocef-nav')).toBeNull();
+      expect(screen.queryByRole('navigation', { name: 'MOCEF-Navigation' })).toBeNull();
       expect(
-        Boolean(mobileNav.compareDocumentPosition(mocefNav) & Node.DOCUMENT_POSITION_FOLLOWING)
-      ).toBe(true);
-      expect(
-        Boolean(mocefNav.compareDocumentPosition(helpControl) & Node.DOCUMENT_POSITION_FOLLOWING)
+        Boolean(mobileNav.compareDocumentPosition(helpControl) & Node.DOCUMENT_POSITION_FOLLOWING)
       ).toBe(true);
       expect(
         Boolean(helpControl.compareDocumentPosition(layout) & Node.DOCUMENT_POSITION_FOLLOWING)
       ).toBe(true);
-      expect(layout.querySelector('.dashboard-v2__main')).toBeTruthy();
+      expect(
+        Boolean(layout.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING)
+      ).toBe(true);
+      expect(main).toBeTruthy();
 
       // No duplicated navigation controls: one mobile select, one desktop sidebar.
       expect(container.querySelectorAll('#dashboard-section-select')).toHaveLength(1);

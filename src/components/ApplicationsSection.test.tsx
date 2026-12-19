@@ -11,6 +11,8 @@ import type { CvDocument } from "../types";
 import { createEmptyCvBuilderDraft } from "../lib/cvBuilder/contractTypes";
 import type { CvBuilderProfileV1 } from "../lib/cvBuilder/profileTypes";
 import type { PersistentCv } from "../lib/cvStorageApi";
+import { serializeApplicationDocument } from "../lib/mocef/serializer";
+import type { MocefApplicationDocument } from "../lib/mocef/types";
 
 const NOW = "2026-11-02T10:00:00.000Z";
 const job: ApplicationJobReferenceV1 = {
@@ -110,6 +112,20 @@ function renderSectionWithChanges(initial: SessionApplicationV1[] = [draft()]) {
     </LangProvider>
   );
   return { view, onChanged };
+}
+
+function listCardButton(name: RegExp): HTMLElement {
+  return within(screen.getByRole("list", { name: "Bewerbungsliste" })).getByRole(
+    "button",
+    { name }
+  );
+}
+
+async function findListCardButton(name: RegExp): Promise<HTMLElement> {
+  return within(await screen.findByRole("list", { name: "Bewerbungsliste" })).findByRole(
+    "button",
+    { name }
+  );
 }
 
 function calendarDate(offsetDays = 0): string {
@@ -454,6 +470,8 @@ describe("APP-02 ApplicationsSection", () => {
     fireEvent.click(screen.getByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
     fireEvent.change(screen.getByLabelText("Persönliche Notizen"), { target: { value: "Nicht speichern" } });
     fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
+    expect(screen.getByRole("alertdialog", { name: "Ungespeicherte Änderungen" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Änderungen verwerfen" }));
 
     expect(screen.queryByRole("form", { name: "Bewerbungsdaten bearbeiten" })).toBeNull();
     expect(onChanged).not.toHaveBeenCalled();
@@ -652,15 +670,15 @@ describe("APP-02 ApplicationsSection", () => {
   it("protects unsaved edits when selecting another application", async () => {
     const otherJob = { ...job, jobId: "job-2", title: "Cloud Engineer", companyName: "Other AG" };
     renderSection([detailed(), draft({ localId: "local-2", job: otherJob })]);
-    fireEvent.click(await screen.findByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(await findListCardButton(/Senior Fullstack Developer.*Siemens AG/));
     fireEvent.click(await screen.findByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
     fireEvent.change(screen.getByLabelText("Persönliche Notizen"), { target: { value: "Nicht wechseln" } });
-    fireEvent.click(screen.getByRole("button", { name: /Cloud Engineer/ }));
+    fireEvent.click(listCardButton(/Cloud Engineer/));
 
     expect(screen.getByRole("alertdialog")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 5 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Änderungen verwerfen" }));
-    expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 5 })).toBeInTheDocument();
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
@@ -679,24 +697,24 @@ describe("APP-02 ApplicationsSection", () => {
   it("selects another application without a warning when the edit form is unchanged", async () => {
     const otherJob = { ...job, jobId: "job-2", title: "Cloud Engineer", companyName: "Other AG" };
     renderSection([detailed(), draft({ localId: "local-2", job: otherJob })]);
-    fireEvent.click(await screen.findByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(await findListCardButton(/Senior Fullstack Developer.*Siemens AG/));
     fireEvent.click(await screen.findByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
-    fireEvent.click(screen.getByRole("button", { name: /Cloud Engineer/ }));
-    expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 3 })).toBeInTheDocument();
+    fireEvent.click(listCardButton(/Cloud Engineer/));
+    expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 5 })).toBeInTheDocument();
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
   it("returns to overview and shows the newly selected application", async () => {
     const otherJob = { ...job, jobId: "job-2", title: "Cloud Engineer", companyName: "Other AG" };
     renderSection([detailed(), draft({ localId: "local-2", job: otherJob })]);
-    fireEvent.click(await screen.findByRole("button", { name: /Cloud Engineer.*Other AG/ }));
+    fireEvent.click(await findListCardButton(/Cloud Engineer.*Other AG/));
     expect(screen.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Cloud Engineer", level: 5 })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "Dokumente" }));
-    fireEvent.click(screen.getByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(listCardButton(/Senior Fullstack Developer.*Siemens AG/));
     expect(screen.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 5 })).toBeInTheDocument();
   });
 
   it("shows today's and overdue follow-ups in the overview and application list", async () => {
@@ -839,6 +857,54 @@ describe("APP-02 ApplicationsSection", () => {
     expect(screen.getByText("Interview Job")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Alle" }));
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(3);
+  });
+
+  it("drills down from the career dashboard charts into the existing application filter", async () => {
+    const draftApp = draft({
+      localId: "local-draft",
+      job: { ...job, jobId: "job-draft", title: "Draft Job", companyName: "Draft Co" },
+    });
+    const submittedApp: SessionApplicationV1 = {
+      ...draft({
+        localId: "local-submitted",
+        job: { ...job, jobId: "job-submitted", title: "Submitted Job", companyName: "Sub Co" },
+      }),
+      status: "submitted",
+    };
+    const rejectedApp: SessionApplicationV1 = {
+      ...draft({
+        localId: "local-rejected",
+        job: { ...job, jobId: "job-rejected", title: "Rejected Job", companyName: "Rej Co" },
+      }),
+      status: "rejected",
+    };
+    renderSection([draftApp, submittedApp, rejectedApp]);
+    await screen.findByText("Submitted Job");
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(3);
+
+    const rejectionPanel = document.querySelector<HTMLElement>(".career-dashboard__rejection-panel");
+    expect(rejectionPanel).not.toBeNull();
+    expect(rejectionPanel?.getAttribute("aria-label")).toBe(
+      "Absagen · kompakt: 1 · 33,3 % · von 3",
+    );
+    fireEvent.click(rejectionPanel as HTMLElement);
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("rejected");
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(1);
+    expect(document.querySelector(".applications-list")?.textContent).toContain("Rejected Job");
+    await waitFor(() => expect(document.getElementById("applications-title")).toHaveFocus());
+
+    const submittedKpi = document.querySelector<HTMLElement>(
+      '.career-dashboard__kpi[data-status="applied"]',
+    );
+    expect(submittedKpi?.getAttribute("aria-label")).toBe("Beworben: 1 · 33,3 % von 3");
+    fireEvent.click(submittedKpi as HTMLElement);
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("submitted");
+    expect(document.querySelectorAll(".applications-list__item")).toHaveLength(1);
+    expect(document.querySelector(".applications-list")?.textContent).toContain("Submitted Job");
+
+    fireEvent.click(screen.getByRole("button", { name: "Alle" }));
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("all");
     expect(document.querySelectorAll(".applications-list__item")).toHaveLength(3);
   });
 
@@ -1207,17 +1273,17 @@ describe("JM-APPLICATION-EDIT-TAB-NAVIGATION-01 own letter", () => {
       withOwnLetter(detailed(), ""),
       withOwnLetter(draft({ localId: "local-2", job: otherJob }), ""),
     ]);
-    fireEvent.click(await screen.findByRole("button", { name: /Senior Fullstack Developer.*Siemens AG/ }));
+    fireEvent.click(await findListCardButton(/Senior Fullstack Developer.*Siemens AG/));
     const ownLetter = await openOwnLetter();
     fireEvent.click(within(ownLetter).getByRole("button", { name: "Eigenes Anschreiben hinterlegen" }));
     fireEvent.change(within(ownLetter).getByRole("textbox", { name: "Dein Anschreibentext" }), {
       target: { value: "Nicht verlieren" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Cloud Engineer/ }));
+    fireEvent.click(listCardButton(/Cloud Engineer/));
 
     const dialog = screen.getByRole("alertdialog", { name: "Ungespeichertes Anschreiben" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Weiter bearbeiten" }));
-    expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 5 })).toBeInTheDocument();
     expect(within(ownLetter).getByRole("textbox", { name: "Dein Anschreibentext" })).toHaveValue("Nicht verlieren");
   });
 });
@@ -1239,5 +1305,375 @@ describe("JM-APPLICATION-EDIT-TAB-NAVIGATION-01 own letter", () => {
     // The personal facts must be gone after the auth change.
     expect(parsed?.facts?.length ?? 0).toBe(0);
     cleanup();
+  });
+});
+
+describe("JM-CAREER-DASHBOARD-ANALYTICS-01K — WG-B interaction & state coherence", () => {
+  function actionItemButtons(): HTMLButtonElement[] {
+    return Array.from(document.querySelectorAll<HTMLButtonElement>(".applications-action-item"));
+  }
+
+  function listItemButtons(): HTMLButtonElement[] {
+    return Array.from(document.querySelectorAll<HTMLButtonElement>(".applications-list__item"));
+  }
+
+  function byTitle(buttons: HTMLButtonElement[], title: string): HTMLButtonElement {
+    const button = buttons.find((entry) => entry.textContent?.includes(title));
+    if (!button) throw new Error(`missing button for ${title}`);
+    return button;
+  }
+
+  function k16Document(): MocefApplicationDocument {
+    return {
+      format: "mays.application-exchange",
+      schemaVersion: 1,
+      kind: "changes",
+      documentId: "k16-dirty-workflow",
+      generatedAt: "2026-12-07T10:00:00Z",
+      language: "de",
+      producer: { kind: "human" },
+      exportScope: "changes_only",
+      snapshot: [],
+      operations: [
+        {
+          operationId: "k16-create",
+          op: "create",
+          input: {
+            job: {
+              jobId: "k16-workflow-job",
+              title: "K16 Workflow Role",
+              companyName: "K16 GmbH",
+              location: ["Berlin"],
+              source: ["manual"],
+              jobOrigin: "manual",
+            },
+          },
+        },
+      ],
+      extensions: {},
+    };
+  }
+
+  it("K06: synchronizes action-needed, list card and detail selection from one selectedId", async () => {
+    const overdue: SessionApplicationV1 = {
+      ...draft({
+        localId: "k06-overdue",
+        job: { ...job, jobId: "k06-job-1", title: "Overdue Role", companyName: "Overdue Co" },
+      }),
+      followUp: { dueOn: calendarDate(-2), status: "open" },
+    };
+    const today: SessionApplicationV1 = {
+      ...draft({
+        localId: "k06-today",
+        job: { ...job, jobId: "k06-job-2", title: "Today Role", companyName: "Today Co" },
+      }),
+      followUp: { dueOn: calendarDate(0), status: "open" },
+    };
+    renderSection([overdue, today]);
+    // Wait for the repository load and the initial selectedId effect to commit
+    // the detail heading before asserting selection marks.
+    await screen.findByRole("heading", { name: "Overdue Role", level: 5 });
+
+    expect(byTitle(actionItemButtons(), "Overdue Role")).toHaveAttribute("data-selected", "true");
+    expect(byTitle(actionItemButtons(), "Overdue Role")).toHaveClass("applications-action-item--selected");
+    expect(byTitle(actionItemButtons(), "Overdue Role")).toHaveAttribute("aria-current", "true");
+    expect(byTitle(actionItemButtons(), "Overdue Role")).toHaveTextContent("Ausgewählt");
+    expect(byTitle(actionItemButtons(), "Today Role")).toHaveAttribute("data-selected", "false");
+    expect(byTitle(listItemButtons(), "Overdue Role")).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("heading", { name: "Overdue Role", level: 5 })).toBeInTheDocument();
+
+    // Action-needed click: selection, tab and every mark move together.
+    fireEvent.click(byTitle(actionItemButtons(), "Today Role"));
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Today Role", level: 5 })).toBeInTheDocument()
+    );
+    expect(byTitle(actionItemButtons(), "Today Role")).toHaveAttribute("data-selected", "true");
+    expect(byTitle(actionItemButtons(), "Today Role")).toHaveClass("applications-action-item--selected");
+    expect(byTitle(actionItemButtons(), "Today Role")).toHaveTextContent("Ausgewählt");
+    expect(byTitle(actionItemButtons(), "Overdue Role")).toHaveAttribute("data-selected", "false");
+    expect(byTitle(listItemButtons(), "Today Role")).toHaveAttribute("aria-current", "true");
+    expect(byTitle(listItemButtons(), "Overdue Role")).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("tab", { name: "Kommunikation" })).toHaveAttribute("aria-selected", "true");
+    expect(document.querySelector(".applications-status-pill")).toHaveTextContent("Entwurf");
+
+    // List click: the same selectedId drives the action-needed mark and detail.
+    fireEvent.click(byTitle(listItemButtons(), "Overdue Role"));
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Overdue Role", level: 5 })).toBeInTheDocument()
+    );
+    expect(byTitle(actionItemButtons(), "Overdue Role")).toHaveAttribute("data-selected", "true");
+    expect(byTitle(actionItemButtons(), "Today Role")).toHaveAttribute("data-selected", "false");
+    expect(byTitle(listItemButtons(), "Overdue Role")).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("K06/K07: a planning item selects its referenced application and reveals the detail", async () => {
+    const scrollSpy = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollSpy;
+    try {
+      const overdue: SessionApplicationV1 = {
+        ...draft({
+          localId: "plan-overdue",
+          job: { ...job, jobId: "plan-job-1", title: "Planning Overdue Role", companyName: "Plan Co" },
+        }),
+        followUp: { dueOn: calendarDate(-2), status: "open" },
+      };
+      const today: SessionApplicationV1 = {
+        ...draft({
+          localId: "plan-today",
+          job: { ...job, jobId: "plan-job-2", title: "Planning Today Role", companyName: "Plan Co" },
+        }),
+        followUp: { dueOn: calendarDate(0), status: "open" },
+      };
+      renderSection([overdue, today]);
+      await screen.findAllByText("Planning Overdue Role");
+
+      fireEvent.click(await screen.findByRole("button", { name: "Terminübersicht anzeigen" }));
+      const planningButton = Array.from(
+        document.querySelectorAll<HTMLButtonElement>(".career-planning__item-open")
+      ).find((button) => button.textContent?.includes("Planning Today Role"));
+      expect(planningButton).toBeTruthy();
+      fireEvent.click(planningButton!);
+
+      await waitFor(() =>
+        expect(screen.getByRole("heading", { name: "Planning Today Role", level: 5 })).toBeInTheDocument()
+      );
+      await waitFor(() =>
+        expect(document.querySelector(".applications-detail")).toHaveClass(
+          "applications-detail--target-highlight"
+        )
+      );
+      expect(scrollSpy).toHaveBeenCalledWith(expect.objectContaining({ block: "start" }));
+      expect(byTitle(actionItemButtons(), "Planning Today Role")).toHaveAttribute("data-selected", "true");
+      expect(byTitle(listItemButtons(), "Planning Today Role")).toHaveAttribute("aria-current", "true");
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
+  });
+
+  it("K07: scrolls, focuses and briefly highlights offscreen detail on explicit selection, but not on refresh", async () => {
+    const scrollSpy = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollSpy;
+    try {
+      const first = draft({
+        localId: "k07-first",
+        job: { ...job, jobId: "k07-job-1", title: "First K07 Role", companyName: "K07 Co" },
+      });
+      const second = draft({
+        localId: "k07-second",
+        job: { ...job, jobId: "k07-job-2", title: "Second K07 Role", companyName: "K07 Co" },
+      });
+      const repository = createSessionApplicationRepository({ initial: [first, second] });
+      const listSpy = vi.spyOn(repository, "list");
+      const view = (refreshToken: number) => (
+        <LangProvider>
+          <ApplicationsSection repository={repository} storageMode="session" refreshToken={refreshToken} />
+        </LangProvider>
+      );
+      const { rerender } = render(view(0));
+      await screen.findAllByText("First K07 Role");
+      expect(listSpy).toHaveBeenCalledTimes(1);
+      expect(scrollSpy).not.toHaveBeenCalled();
+      expect(document.querySelector(".applications-detail--target-highlight")).toBeNull();
+
+      // Background refresh must not force scroll or highlight.
+      rerender(view(1));
+      await waitFor(() => expect(listSpy).toHaveBeenCalledTimes(2));
+      await waitFor(() => expect(listItemButtons()).toHaveLength(2));
+      expect(scrollSpy).not.toHaveBeenCalled();
+      expect(document.querySelector(".applications-detail--target-highlight")).toBeNull();
+
+      scrollSpy.mockClear();
+      fireEvent.click(byTitle(listItemButtons(), "Second K07 Role"));
+      const detail = document.querySelector<HTMLElement>(".applications-detail")!;
+      await waitFor(() => expect(detail).toHaveAttribute("data-application-id", "k07-second"));
+      await waitFor(() => expect(detail).toHaveClass("applications-detail--target-highlight"));
+      expect(scrollSpy).toHaveBeenCalledWith(expect.objectContaining({ block: "start" }));
+      const heading = screen.getByRole("heading", { name: "Second K07 Role", level: 5 });
+      await waitFor(() => expect(heading).toHaveFocus());
+      await waitFor(() => expect(detail).not.toHaveClass("applications-detail--target-highlight"), {
+        timeout: 2500,
+      });
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
+  });
+
+  it("K07: does not force scroll when the selected detail is already visible", async () => {
+    const scrollSpy = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollSpy;
+    try {
+      const first = draft({
+        localId: "visible-first",
+        job: { ...job, jobId: "visible-job-1", title: "Visible First Role", companyName: "Visible Co" },
+      });
+      const second = draft({
+        localId: "visible-second",
+        job: { ...job, jobId: "visible-job-2", title: "Visible Second Role", companyName: "Visible Co" },
+      });
+      renderSection([first, second]);
+      await screen.findByRole("heading", { name: "Visible First Role", level: 5 });
+      const detail = document.querySelector<HTMLElement>(".applications-detail")!;
+      expect(detail).toHaveAttribute("data-application-id", "visible-first");
+      vi.spyOn(detail, "getBoundingClientRect").mockReturnValue({
+        x: 100,
+        y: 200,
+        left: 100,
+        top: 200,
+        right: 500,
+        bottom: 600,
+        width: 400,
+        height: 400,
+        toJSON: () => ({}),
+      } as DOMRect);
+      scrollSpy.mockClear();
+      fireEvent.click(byTitle(listItemButtons(), "Visible Second Role"));
+      await waitFor(() => expect(detail).toHaveAttribute("data-application-id", "visible-second"));
+      await waitFor(() => expect(detail).toHaveClass("applications-detail--target-highlight"));
+      expect(scrollSpy).not.toHaveBeenCalled();
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
+  });
+
+  it("K07: blocks scroll and highlight while unsaved edit input opens the guard dialog", async () => {
+    const scrollSpy = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollSpy;
+    try {
+      const otherJob = { ...job, jobId: "guard-job-2", title: "Guard Other Role", companyName: "Guard Co" };
+      renderSection([detailed(), draft({ localId: "guard-2", job: otherJob })]);
+      await waitFor(() => expect(listItemButtons()).toHaveLength(2));
+      // Repository list order is newest-first, so the detailed draft is not the
+      // initial selection here. Explicitly select it first.
+      fireEvent.click(byTitle(listItemButtons(), "Senior Fullstack Developer"));
+      await screen.findByRole("heading", { name: "Senior Fullstack Developer", level: 5 });
+      const detail = document.querySelector<HTMLElement>(".applications-detail")!;
+      expect(detail).toHaveAttribute("data-application-id", "local-1");
+      // Wait out the highlight triggered by that explicit selection so the
+      // guard assertion below checks only newly triggered reveal behavior.
+      await waitFor(() => expect(detail).toHaveClass("applications-detail--target-highlight"));
+      await waitFor(
+        () => expect(detail).not.toHaveClass("applications-detail--target-highlight"),
+        { timeout: 2500 }
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
+      fireEvent.change(screen.getByLabelText("Persönliche Notizen"), { target: { value: "Nicht verlieren" } });
+      scrollSpy.mockClear();
+      fireEvent.click(byTitle(listItemButtons(), "Guard Other Role"));
+      expect(screen.getByRole("alertdialog", { name: "Ungespeicherte Änderungen" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Senior Fullstack Developer", level: 5 })).toBeInTheDocument();
+      expect(scrollSpy).not.toHaveBeenCalled();
+      expect(document.querySelector(".applications-detail--target-highlight")).toBeNull();
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
+  });
+
+  it("K08: area buttons are transient jump navigation without persistent active state", async () => {
+    renderSection([draft()]);
+    await screen.findAllByText("Senior Fullstack Developer");
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".applications-area-button"));
+    expect(buttons).toHaveLength(3);
+    for (const button of buttons) {
+      expect(button).not.toHaveAttribute("aria-current");
+      expect(button).not.toHaveClass("applications-area-button--active");
+    }
+
+    const careerButton = document.querySelector<HTMLButtonElement>(
+      '.applications-area-button[data-area="career"]'
+    )!;
+    fireEvent.click(careerButton);
+    expect(careerButton).toHaveClass("applications-area-button--jump");
+    expect(careerButton).not.toHaveAttribute("aria-current");
+    const careerTitle = document.getElementById("applications-career-title")!;
+    expect(careerTitle).toHaveClass("applications-jump-target");
+    await waitFor(() => expect(careerTitle).toHaveFocus());
+    await waitFor(() => expect(careerButton).not.toHaveClass("applications-area-button--jump"), {
+      timeout: 2000,
+    });
+    expect(careerTitle).not.toHaveClass("applications-jump-target");
+  });
+
+  it("K16: cancelling the MOCEF dirty prompt keeps selection, filter and unsaved workflow input; confirming closes and selects", async () => {
+    const scrollSpy = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scrollSpy;
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    try {
+      const first = draft({
+        localId: "k16-first",
+        job: { ...job, jobId: "k16-job-first", title: "First K16 Role", companyName: "K16 Co" },
+      });
+      const second = draft({
+        localId: "k16-second",
+        job: { ...job, jobId: "k16-job-second", title: "Second K16 Role", companyName: "K16 Co" },
+      });
+      renderSection([first, second]);
+      await screen.findAllByText("First K16 Role");
+
+      fireEvent.click(document.querySelector<HTMLButtonElement>('.applications-area-button[data-area="mocef"]')!);
+      await screen.findByRole("tab", { name: "Export" });
+      fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
+      const markdown = serializeApplicationDocument(k16Document());
+      fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), { target: { value: markdown } });
+      fireEvent.click(screen.getByRole("button", { name: "Prüfen und Vorschau anzeigen" }));
+      expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Kontrollierten Workflow öffnen" }));
+      fireEvent.click(screen.getByRole("button", { name: "Workflow starten" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Bestehendes Formular öffnen" }));
+      const workflowDescription = await screen.findByLabelText(/Stellenbeschreibung|Job description/i);
+      fireEvent.change(workflowDescription, { target: { value: "Ungespeicherte K16 Eingabe" } });
+
+      fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "draft" } });
+      scrollSpy.mockClear();
+
+      // Cancel: dirty MOCEF stays open with unsaved data; selection/filter stay put.
+      fireEvent.click(byTitle(listItemButtons(), "Second K16 Role"));
+      expect(confirmSpy).toHaveBeenCalledTimes(1);
+      expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining("ungespeicherte Eingaben"));
+      expect(screen.getByRole("heading", { name: "First K16 Role", level: 5 })).toBeInTheDocument();
+      expect(document.querySelector(".applications-detail")).toHaveAttribute(
+        "data-application-id",
+        "k16-first"
+      );
+      expect(screen.getByLabelText("Statusfilter")).toHaveValue("draft");
+      expect(document.getElementById("mocef-workspace")).toHaveClass("mocef-workspace--open");
+      expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(markdown);
+      expect(screen.getByLabelText(/Stellenbeschreibung|Job description/i)).toHaveValue(
+        "Ungespeicherte K16 Eingabe"
+      );
+      expect(scrollSpy).not.toHaveBeenCalled();
+      expect(document.querySelector(".applications-detail--target-highlight")).toBeNull();
+      expect(byTitle(listItemButtons(), "First K16 Role")).toHaveAttribute("aria-current", "true");
+
+      // Confirm: data loss only after explicit confirmation, then selection + reveal.
+      confirmSpy.mockReturnValue(true);
+      fireEvent.click(byTitle(listItemButtons(), "Second K16 Role"));
+      await waitFor(() =>
+        expect(screen.getByRole("heading", { name: "Second K16 Role", level: 5 })).toBeInTheDocument()
+      );
+      expect(confirmSpy).toHaveBeenCalledTimes(2);
+      await waitFor(() =>
+        expect(document.getElementById("mocef-workspace")).not.toHaveClass("mocef-workspace--open")
+      );
+      expect(document.querySelector(".applications-detail")).toHaveAttribute(
+        "data-application-id",
+        "k16-second"
+      );
+      expect(screen.getByLabelText("Statusfilter")).toHaveValue("draft");
+      expect(screen.queryByLabelText("MOCEF-Markdown einfügen")).toBeNull();
+      await waitFor(() =>
+        expect(document.querySelector(".applications-detail")).toHaveClass(
+          "applications-detail--target-highlight"
+        )
+      );
+      expect(scrollSpy).toHaveBeenCalledWith(expect.objectContaining({ block: "start" }));
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
   });
 });

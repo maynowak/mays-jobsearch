@@ -1,0 +1,180 @@
+/* JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01: desktop premium scroll
+   navigation dots for the independently scrolling applications list. Scope is
+   limited to .application-list-dots so existing list/radar styles stay intact. */
+
+.application-list-dots {
+  position: relative;
+  display: block;
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  align-self: start;
+  flex: 0 0 32px;
+  pointer-events: none;
+}
+
+.application-list-dots__rail {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--brand, #06b6d4) 18%, transparent),
+    color-mix(in srgb, var(--brand, #06b6d4) 55%, var(--border, rgba(148, 163, 184, 0.45))),
+    color-mix(in srgb, var(--brand, #06b6d4) 18%, transparent)
+  );
+  pointer-events: none;
+}
+
+.application-list-dots__slot {
+  position: absolute;
+  left: 0;
+  width: 32px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.application-list-dots__dot-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.application-list-dots__dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand, #06b6d4) 55%, var(--muted, #64748b));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--brand, #06b6d4) 32%, transparent),
+    0 0 6px color-mix(in srgb, var(--brand, #06b6d4) 28%, transparent);
+  transition:
+    width 160ms ease,
+    height 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.application-list-dots__dot-button:hover .application-list-dots__dot,
+.application-list-dots__dot-button:focus-visible .application-list-dots__dot {
+  width: 10px;
+  height: 10px;
+  background: var(--brand, #06b6d4);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--brand, #06b6d4) 24%, transparent),
+    0 0 10px color-mix(in srgb, var(--brand, #06b6d4) 58%, transparent);
+}
+
+.application-list-dots__dot-button.is-active .application-list-dots__dot,
+.application-list-dots__dot-button[aria-current="true"] .application-list-dots__dot {
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--brand, #06b6d4),
+    color-mix(in srgb, var(--brand, #06b6d4) 62%, #0ea5e9)
+  );
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--brand, #06b6d4) 22%, transparent),
+    0 0 14px color-mix(in srgb, var(--brand, #06b6d4) 66%, transparent),
+    0 0 26px color-mix(in srgb, var(--brand, #06b6d4) 30%, transparent);
+}
+
+.application-list-dots__dot-button:focus-visible {
+  outline: 3px solid var(--brand-dark, var(--brand, #0369a1));
+  outline-offset: 2px;
+}
+
+.application-list-dots__tooltip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: min(260px, 48vw);
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: 1px solid
+    color-mix(in srgb, var(--brand, #06b6d4) 32%, var(--border, rgba(148, 163, 184, 0.45)));
+  border-radius: var(--radius-sm, 10px);
+  background: color-mix(in srgb, var(--surface, #ffffff) 94%, var(--brand, #06b6d4) 6%);
+  color: var(--text, #0f172a);
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.18),
+    0 0 0 1px color-mix(in srgb, var(--brand, #06b6d4) 12%, transparent),
+    0 0 18px color-mix(in srgb, var(--brand, #06b6d4) 14%, transparent);
+  transform: translateY(-50%);
+  pointer-events: none;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  animation: application-list-dots-tooltip-in 140ms ease-out;
+}
+
+.application-list-dots__tooltip-title {
+  font-weight: 700;
+  color: var(--text, #0f172a);
+}
+
+.application-list-dots__tooltip-company {
+  font-weight: 500;
+  color: var(--muted, #64748b);
+}
+
+@keyframes application-list-dots-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .application-list-dots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .application-list-dots__dot-button,
+  .application-list-dots__dot,
+  .application-list-dots__tooltip {
+    transition: none;
+    animation: none;
+  }
+}

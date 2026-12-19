@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2121,
-    "topLevelReports": 782,
+    "reportFilesTotal": 2131,
+    "topLevelReports": 792,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 396895036
+    "bytes": 397125704
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 702,
+      "entries": 717,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-17",
-      "reportRefs": 772,
+      "lastEntry": "2026-12-18",
+      "reportRefs": 782,
       "prs": [
         1,
         2,
@@ -101,7 +101,8 @@
         160,
         162,
         165,
-        167
+        167,
+        168
       ]
     },
     "missingReports": [
@@ -133,11 +134,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 870,
+      "tokens": 903,
       "verified": true,
-      "numericRunOrDeploymentIds": 46,
-      "uuidFragments": 24,
-      "crossRepoRis": 26,
+      "numericRunOrDeploymentIds": 47,
+      "uuidFragments": 32,
+      "crossRepoRis": 27,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -195,6 +196,7 @@
       "36893273": "verified",
       "37428012": "verified",
       "40123366": "numericRunOrDeploymentIds",
+      "96902540": "numericRunOrDeploymentIds",
       "2272399879": "numericRunOrDeploymentIds",
       "2272420703": "numericRunOrDeploymentIds",
       "2272456550": "numericRunOrDeploymentIds",
@@ -267,7 +269,9 @@
       "1306855a": "verified",
       "138297e": "verified",
       "13e035f": "verified",
+      "143260ed": "uuidFragments",
       "1484c29": "verified",
+      "14acb53d": "uuidFragments",
       "14d24d2": "verified",
       "14dd3230": "verified",
       "154c698": "verified",
@@ -342,6 +346,9 @@
       "2c8529e1": "verified",
       "2cba196": "verified",
       "2e5cd418": "verified",
+      "2e6bef2": "verified",
+      "2e6bef22": "verified",
+      "2e6bef22b9154c253edad0c18cc658f088dde028": "verified",
       "2e9fe58": "verified",
       "2ec64af6": "verified",
       "2edd04e": "verified",
@@ -376,6 +383,9 @@
       "35e4ba2c": "uuidFragments",
       "360a5e5": "verified",
       "362592d": "verified",
+      "364cfb4": "verified",
+      "364cfb4f": "verified",
+      "364cfb4f2cb159e74809401d609d3dce3bcb28e7": "verified",
       "36b2626": "verified",
       "36ca447": "verified",
       "37503a9": "crossRepoRis",
@@ -384,6 +394,7 @@
       "38967ab": "verified",
       "38a6238": "verified",
       "38d0a7e": "crossRepoRis",
+      "3962e917": "verified",
       "396d8d8": "verified",
       "3a0e53b0": "verified",
       "3aa3062": "verified",
@@ -407,6 +418,9 @@
       "4070be2": "verified",
       "4078ff0": "verified",
       "40ff657": "verified",
+      "4147b8b": "verified",
+      "4147b8b8": "verified",
+      "4147b8b8cb7e36575c034ba8ab21723039eec893": "verified",
       "414ee0b": "verified",
       "417ca27": "verified",
       "42272286516": "numericRunOrDeploymentIds",
@@ -579,6 +593,7 @@
       "70c80b17": "verified",
       "70c96e8": "verified",
       "70c96e84263d651f2eb76cbf10e2e25513d4666c": "verified",
+      "70f4bdc4": "uuidFragments",
       "711a823": "verified",
       "71c7e21": "verified",
       "72327e2": "verified",
@@ -597,6 +612,9 @@
       "75a0ecc": "verified",
       "75b8c63": "verified",
       "75f5cae": "verified",
+      "76f4c98": "verified",
+      "76f4c988": "verified",
+      "76f4c988b53822d37549d7b87ba884683a990438": "verified",
       "770a96f": "verified",
       "772f5c77": "verified",
       "776112b": "verified",
@@ -652,6 +670,7 @@
       "86b2878": "verified",
       "8722aed9": "uuidFragments",
       "87475e1": "verified",
+      "87ffd48f": "uuidFragments",
       "8892a26": "verified",
       "88afe0d": "verified",
       "88dceae": "verified",
@@ -675,6 +694,7 @@
       "8dacb93": "verified",
       "8dd5651": "verified",
       "8e55ebd": "verified",
+      "8e987cff": "uuidFragments",
       "8ea71d2": "verified",
       "8edcd85a": "verified",
       "8f04af8": "verified",
@@ -708,6 +728,9 @@
       "971830e": "verified",
       "97a60df": "crossRepoRis",
       "982d4c1": "verified",
+      "982e752": "verified",
+      "982e752d": "verified",
+      "982e752d97cfe3227039d4e8a7a8f744e6154719": "verified",
       "994e588": "verified",
       "994e5881": "verified",
       "998bb95": "verified",
@@ -746,6 +769,8 @@
       "a1d2626": "verified",
       "a2225c4": "verified",
       "a359907": "verified",
+      "a39111df": "verified",
+      "a39111df16fb9807e294957393fa2de7aa39e4b7": "verified",
       "a3b8f6e": "verified",
       "a3c9a04": "verified",
       "a3e9609": "verified",
@@ -826,6 +851,9 @@
       "bad2b93": "verified",
       "bb22a46": "verified",
       "bb52a3b": "verified",
+      "bb5a648": "verified",
+      "bb5a648b": "verified",
+      "bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f": "verified",
       "bbc521a": "verified",
       "bc68866": "verified",
       "bc92abf": "verified",
@@ -945,6 +973,7 @@
       "e0a3fe4": "crossRepoRis",
       "e0f513e": "verified",
       "e1c8974": "verified",
+      "e1e47c75": "uuidFragments",
       "e1f0347": "verified",
       "e25b97d8": "verified",
       "e29a7c9": "verified",
@@ -967,6 +996,7 @@
       "e79f517": "verified",
       "e7c69bbe": "verified",
       "e843ed8": "verified",
+      "e84eaf40": "uuidFragments",
       "e894229": "verified",
       "e92d78b": "verified",
       "e9a4116": "verified",
@@ -981,6 +1011,8 @@
       "eb2ad4a": "verified",
       "eb36d40": "verified",
       "eb6cf6a": "verified",
+      "ec0456a": "crossRepoRis",
+      "ec0456aa": "uuidFragments",
       "ec7abfa": "verified",
       "ec88029": "verified",
       "ecddb45": "verified",
@@ -1010,9 +1042,11 @@
       "f5dd90a": "verified",
       "f6067c3": "verified",
       "f64f9276": "verified",
+      "f6af82d3": "verified",
       "f6f954c6": "verified",
       "f716cf7": "verified",
       "f7ed970": "verified",
+      "f8a8852e": "verified",
       "f908f41": "verified",
       "f962ef8": "verified",
       "f9994d1": "verified",
@@ -1135,6 +1169,13 @@
       "docs/reports/JM-ACCOUNT-MANAGEMENT-01.md",
       "docs/reports/JM-AI-QUALITY-01.md",
       "docs/reports/JM-APPLICATION-HANDOFF-CONTRACT-GAPS.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md",
+      "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01M-COLLAPSIBLE-CAREER-SECTIONS-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
@@ -1266,7 +1307,7 @@
     ]
   },
   "linkCheck": {
-    "files": 923,
+    "files": 933,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6160,6 +6201,225 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md",
+      "bytes": 11529,
+      "contentHash": "34cfb4b2e44d091d",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01 — Execution Log",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-17",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01",
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01H"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01H-ACCEPTANCE-LOG.md",
+      "bytes": 12417,
+      "contentHash": "21e13d075713c7d4",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01H — Local Product Acceptance & Release Readiness",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-17",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01H"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01I-VERCEL-PREVIEW-EXECUTION-LOG.md",
+      "bytes": 20550,
+      "contentHash": "47900d05af5ac01c",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01I — Vercel Owner Preview Preparation & Final Local QA",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `VERCEL PREVIEW READY — PUBLIC DEMO DASHBOARD VERIFIED — FOUR THEMES VERIFIED — READY FOR OWNER BROWSER ACCEPTANCE`",
+      "firstDate": "2026-12-17",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-17 · JM-CAREER-DASHBOARD-ANALYTICS-01I"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01J-EXPANDED-WORKSPACE-CAREER-SUMMARY-EXECUTION-LOG.md",
+      "bytes": 24435,
+      "contentHash": "e5b9979315984e4b",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01J — Optional Expanded Workspace & Compact Career Summary",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `OPTIONAL CENTERED EXPANDED WORKSPACE READY — STANDARD PROFILE PRESERVED — ACCESSIBLE NAVIGATION VERIFIED — COMPACT C",
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01J"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01K-PREMIUM-CAREER-COCKPIT-FINETUNING-EXECUTION-LOG.md",
+      "bytes": 32852,
+      "contentHash": "8122d5e137c5e2ef",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01K — Premium Career Cockpit UX & Interaction Finetuning",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01K"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-APPLICATIONS-COCKPIT-SCROLL-EDIT-MOBILE-STRESS-EXECUTION-LOG.md",
+      "bytes": 31098,
+      "contentHash": "2803b9be2a79a282",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01L — Applications Cockpit: Markdown File Selection, Dirty Protection, Independent List/Edit Mask, Mobile List",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01L"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md",
+      "bytes": 34128,
+      "contentHash": "7838eb8e37ca648d",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — Acceptance Reconciliation Correction Addendum: Desktop Navigation Dots & Application List",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01M-COLLAPSIBLE-CAREER-SECTIONS-EXECUTION-LOG.md",
+      "bytes": 25464,
+      "contentHash": "1b29d0dd27a8fa95",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01M — Collapsible Career Sections — Final UX Finetuning",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01M"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01N-RELEASE-PREPARATION-2.16.0-EXECUTION-LOG.md",
+      "bytes": 28109,
+      "contentHash": "9ed7a8ccc6da060e",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01N — Release 2.16.0 — Final Integration & Release Preparation",
+      "category": "release",
+      "classification": "auto",
+      "status": "** locally prepared; not approved/released; `releaseApproval: pending`; no PR number yet.",
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · JM-CAREER-DASHBOARD-ANALYTICS-01N"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01O-CONTROLLED-PR-RELEASE-GATES-EXECUTION-LOG.md",
+      "bytes": 10086,
+      "contentHash": "bddef13faef59504",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01O — Release 2.16.0 — Controlled PR & Release Gates",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        168
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-18 · rel-2026-12-18-2-16-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",

@@ -78,9 +78,11 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS
     const applicationsArea = within(areaNav).getByRole("button", { name: "Meine Bewerbungen" });
     const careerArea = within(areaNav).getByRole("button", { name: "Career Dashboard" });
     const mocefArea = within(areaNav).getByRole("button", { name: "MOCEF-Austausch" });
-    expect(applicationsArea).toHaveAttribute("aria-current", "page");
-    expect(careerArea).not.toHaveAttribute("aria-current");
-    expect(mocefArea).not.toHaveAttribute("aria-current");
+    // K08: jump navigation has no persistent active tab state / aria-current.
+    for (const areaButton of [applicationsArea, careerArea, mocefArea]) {
+      expect(areaButton).not.toHaveAttribute("aria-current");
+      expect(areaButton).not.toHaveClass("applications-area-button--active");
+    }
 
     // Opening the workspace must not push applications management or the career
     // dashboard down: both sit before the contained MOCEF workspace in the flow.
@@ -88,7 +90,9 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS
     expect(document.querySelector(".applications-career")).not.toBeNull();
     fireEvent.click(mocefArea);
     expect(await screen.findByRole("tab", { name: "Export" })).toBeInTheDocument();
-    expect(mocefArea).toHaveAttribute("aria-current", "page");
+    expect(mocefArea).not.toHaveAttribute("aria-current");
+    expect(mocefArea).not.toHaveClass("applications-area-button--active");
+    expect(document.getElementById("mocef-workspace")).toHaveClass("applications-jump-target");
 
     const workspace = document.getElementById("mocef-workspace") as HTMLElement;
     const layout = document.querySelector(".applications-layout") as HTMLElement;
@@ -97,7 +101,8 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS
     expect(career.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
     // OBS-01: own workspace heading, no "Profil" label on the workspace itself.
-    expect(within(workspace).getByRole("heading", { level: 3, name: "MOCEF-Anwendungsaustausch" })).toBeInTheDocument();
+    expect(within(workspace).getByRole("heading", { level: 3, name: "MOCEF-Austausch" })).toBeInTheDocument();
+    expect(within(workspace).getByRole("heading", { level: 4, name: "MOCEF-Anwendungsaustausch" })).toBeInTheDocument();
     expect(workspace.textContent).not.toMatch(/\bProfil\b/);
 
     fireEvent.click(screen.getByRole("checkbox", { name: "Second Job" }));
@@ -105,7 +110,8 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS
 
     fireEvent.click(applicationsArea);
     await waitFor(() => expect(screen.queryByRole("tab", { name: "Import-Vorschau" })).toBeNull());
-    expect(applicationsArea).toHaveAttribute("aria-current", "page");
+    expect(applicationsArea).not.toHaveAttribute("aria-current");
+    expect(applicationsArea).not.toHaveClass("applications-area-button--active");
     expect(screen.getByRole("heading", { name: "First Job" })).toBeInTheDocument();
 
     // Reopening through the area navigation keeps tab and selection state.
@@ -123,7 +129,8 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS
     expect(within(areaNav).getByRole("button", { name: "My applications" })).toBeInTheDocument();
     expect(within(areaNav).getByRole("button", { name: "Career dashboard" })).toBeInTheDocument();
     expect(within(areaNav).getByRole("button", { name: "MOCEF exchange" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "MOCEF application exchange" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "MOCEF exchange" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "MOCEF application exchange" })).toBeInTheDocument();
   });
 });
 
@@ -143,7 +150,8 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-07 compact export layout"
     expect(desktop?.[1]).toMatch(/grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
     expect(desktop?.[1]).toMatch(/min-width:\s*0/);
     expect(css).toMatch(/@media \(max-width: 860px\)\s*\{\s*\.mocef-export__grid\s*\{[^}]*grid-template-columns:\s*1fr;/);
-    expect(screen.getByRole("heading", { level: 3, name: "MOCEF-Anwendungsaustausch" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "MOCEF-Austausch" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "MOCEF-Anwendungsaustausch" })).toBeInTheDocument();
   });
 });
 
@@ -255,7 +263,8 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-10 grouped export actions
     expect(screen.getByRole("group", { name: "Export applications" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Complete authorized portfolio" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Templates and examples" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "MOCEF application exchange" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "MOCEF exchange" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "MOCEF application exchange" })).toBeInTheDocument();
   });
 });
 
@@ -266,6 +275,7 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-11 career context editor"
         <CareerContextExchange baseContext={createCareerContext({ documentId: "contract-editor", language: "de", asOf: "2026-12-08" })} />
       </LangProvider>
     );
+    fireEvent.click(screen.getByRole("button", { name: "Arbeitsbereich öffnen" }));
     const textarea = document.getElementById("career-context-markdown") as HTMLTextAreaElement;
     expect(textarea).not.toBeNull();
     expect(textarea).toHaveClass("jm-cockpit-markdown-editor");
