@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2132,
-    "topLevelReports": 793,
+    "reportFilesTotal": 2133,
+    "topLevelReports": 794,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397142202
+    "bytes": 397174138
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 717,
+      "entries": 718,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-18",
-      "reportRefs": 783,
+      "lastEntry": "2026-12-19",
+      "reportRefs": 784,
       "prs": [
         1,
         2,
@@ -1218,6 +1218,7 @@
       "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D-DISCOVERY.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
@@ -1318,9 +1319,9 @@
     ]
   },
   "linkCheck": {
-    "files": 934,
-    "links": 497,
-    "localLinks": 358,
+    "files": 939,
+    "links": 513,
+    "localLinks": 374,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -12167,6 +12168,26 @@
       ],
       "assetRefCount": 6,
       "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D-DISCOVERY.md",
+      "bytes": 31936,
+      "contentHash": "bf7111cb9dfd5718",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D — Keyword Intelligence & Search Intent Expansion (Discovery)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `DISCOVERY COMPLETE — KEYWORD INTELLIGENCE CONSOLIDATED — SEARCH INTENT AND PRODUCT FIT VERIFIED — TARGETED SEO CONTE",
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-SEO-MARKETING-ORCHESTRA-D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {
