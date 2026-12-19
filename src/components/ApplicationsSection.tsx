@@ -2831,6 +2831,7 @@ export default function ApplicationsSection({
         repository={repository}
         applications={applications}
         storageMode={storageMode}
+        contextKey={careerProfileKey}
         onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
         onOpenChange={handleMocefOpenChange}
         onDirtyChange={setMocefDirty}

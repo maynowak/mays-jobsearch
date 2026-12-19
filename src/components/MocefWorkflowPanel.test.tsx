@@ -122,7 +122,9 @@ describe("MOCEF workflow existing-form integration", () => {
       create: async () => { throw new Error("simulated repository failure"); },
     };
     const doc = document([{ operationId: "create-error", op: "create", input: { job: JOB } }]);
-    const preview = await previewMocefImport(doc, base, "session");
+    // The preview must be bound to the same repository instance that renders
+    // the panel; a foreign preview is blocked by G1 before any write.
+    const preview = await previewMocefImport(doc, failing, "session");
     render(
       <LangProvider>
         <MocefWorkflowPanel preview={preview} repository={failing} storageMode="session" />
@@ -134,6 +136,110 @@ describe("MOCEF workflow existing-form integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Als Entwurf anlegen" }));
     expect(await screen.findByText(/simulated repository failure/)).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Kontrollierter Application Workflow" })).toBeInTheDocument();
+  });
+
+  it("G1 blocks remote storage start/next with zero repository writes", async () => {
+    const repository = createSessionApplicationRepository({ initial: [] });
+    const doc = document([{ operationId: "create-remote-guard", op: "create", input: { job: JOB } }]);
+    const preview = await previewMocefImport(doc, repository, "session");
+    render(
+      <LangProvider>
+        <MocefWorkflowPanel preview={preview} repository={repository} storageMode="remote" />
+      </LangProvider>
+    );
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    const start = screen.queryByRole("button", { name: "Workflow starten" });
+    if (start) fireEvent.click(start);
+    await waitFor(async () => expect((await repository.list()).items).toHaveLength(0));
+    expect(screen.queryByRole("button", { name: "Bestehendes Formular öffnen" })).toBeNull();
+  });
+
+  it("G1 blocks a preview bound to a different repository instance", async () => {
+    const previewRepo = createSessionApplicationRepository({ initial: [] });
+    const renderRepo = createSessionApplicationRepository({ initial: [] });
+    const doc = document([{ operationId: "create-mismatch", op: "create", input: { job: JOB } }]);
+    const preview = await previewMocefImport(doc, previewRepo, "session");
+    render(
+      <LangProvider>
+        <MocefWorkflowPanel preview={preview} repository={renderRepo} storageMode="session" />
+      </LangProvider>
+    );
+    expect(screen.getAllByRole("alert").length).toBeGreaterThan(0);
+    const start = screen.queryByRole("button", { name: "Workflow starten" });
+    if (start) fireEvent.click(start);
+    await waitFor(async () => expect((await renderRepo.list()).items).toHaveLength(0));
+    expect((await previewRepo.list()).items).toHaveLength(0);
+  });
+
+  it("G9 step-by-step requires explicit per-item confirmation before submitting", async () => {
+    const base = createSessionApplicationRepository({ initial: [] });
+    const seeded = await base.create({
+      job: { ...JOB, jobId: "workflow-step-submit-job" },
+      coverLetter: "",
+    });
+    const repository = createSessionApplicationRepository({ initial: [seeded] });
+    const doc = document([{
+      operationId: "submit-step-ui",
+      op: "transition_status",
+      target: { storage: "session", id: seeded.localId },
+      expectedVersion: seeded.version,
+      to: "submitted",
+      confirmed: true,
+    }]);
+    const preview = await previewMocefImport(doc, repository, "session");
+    render(
+      <LangProvider>
+        <MocefWorkflowPanel preview={preview} repository={repository} storageMode="session" />
+      </LangProvider>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Workflow starten" }));
+    // Clicking the generic next action must not auto-confirm or submit.
+    fireEvent.click(await screen.findByRole("button", { name: "Speichern und weiter" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Aktuelle Bewerbung bestätigen");
+    const unchanged = await repository.get(seeded.localId);
+    expect(unchanged?.status).toBe("draft");
+    expect(unchanged?.version).toBe(seeded.version);
+
+    // Only the explicit per-item confirm button authorizes the submission.
+    fireEvent.click(screen.getByRole("button", { name: "Aktuelle Bewerbung bestätigen" }));
+    await waitFor(() => {
+      expect(screen.queryByRole("button", { name: "Aktuelle Bewerbung bestätigen" })).toBeNull();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Speichern und weiter" }));
+    await waitFor(async () => {
+      expect((await repository.get(seeded.localId))?.status).toBe("submitted");
+    });
+    expect((await repository.get(seeded.localId))?.version).toBe(seeded.version + 1);
+  });
+
+  it("G9 requires explicit per-item confirmation for a submitted transition", async () => {
+    const base = createSessionApplicationRepository({ initial: [] });
+    const seeded = await base.create({
+      job: { ...JOB, jobId: "workflow-submit-job" },
+      coverLetter: "",
+    });
+    const repository = createSessionApplicationRepository({ initial: [seeded] });
+    const doc = document([{
+      operationId: "submit-ui",
+      op: "transition_status",
+      target: { storage: "session", id: seeded.localId },
+      expectedVersion: seeded.version,
+      to: "submitted",
+      confirmed: true,
+    }]);
+    const preview = await previewMocefImport(doc, repository, "session");
+    render(
+      <LangProvider>
+        <MocefWorkflowPanel preview={preview} repository={repository} storageMode="session" />
+      </LangProvider>
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "Bestätigt sequenziell" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /Ich bestätige die vollständige Vorschau/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Workflow starten" }));
+    // confirmedAll must not submit without per-item confirmation.
+    fireEvent.click(await screen.findByRole("button", { name: "Sequenziell ausführen" }));
+    await waitFor(async () => expect((await repository.get(seeded.localId))?.status).toBe("draft"));
+    expect(screen.getAllByRole("alert").length).toBeGreaterThan(0);
   });
 
   it("guards unsaved edit-form changes before closing", async () => {

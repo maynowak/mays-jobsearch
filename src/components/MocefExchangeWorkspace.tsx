@@ -35,6 +35,8 @@ interface Props {
   repository: ApplicationRepository;
   applications: SessionApplicationV1[];
   storageMode: "session" | "remote";
+  /** Identity/context key bound into preview/apply/workflow fingerprints. */
+  contextKey?: string;
   onChanged?: () => void;
   /** Optional: lets the surrounding area follow the workspace open/closed state. */
   onOpenChange?: (open: boolean) => void;
@@ -269,6 +271,7 @@ export default function MocefExchangeWorkspace({
   repository,
   applications,
   storageMode,
+  contextKey = "",
   onChanged,
   onOpenChange,
   onDirtyChange,
@@ -418,14 +421,24 @@ export default function MocefExchangeWorkspace({
   }, [closeRequest]);
 
   useEffect(() => {
-    // A repository, storage-mode or session/applications change invalidates any
-    // preview and confirmation that belongs to the previous state.
-    // While the workflow panel is open, its own repository writes update the
-    // application list. Do not invalidate the preview or unmount the panel;
-    // every write is still guarded by the preview fingerprint.
+    // G1: a repository, storage-mode or identity-context change invalidates
+    // every preview and closes/unmounts the workflow even while it is open.
+    // A stale preview can therefore never survive a context switch.
+    setWorkflowOpen(false);
+    setWorkflowDirty(false);
+    setConfirmed(false);
+    invalidatePreview(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [repository, storageMode, contextKey]);
+
+  useEffect(() => {
+    // Data refreshes from the open workflow's own repository writes must not
+    // unmount the panel; every write is still guarded by the preview
+    // fingerprint (including repository/context binding).
     if (workflowOpen) return;
     invalidatePreview(false);
-  }, [repository, storageMode, applications, workflowOpen]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [applications, workflowOpen]);
 
   useEffect(() => {
     importTextRef.current = importText;
@@ -583,7 +596,12 @@ export default function MocefExchangeWorkspace({
         setImportError(t("mocef.import.onlyChanges"));
         return;
       }
-      const result = await previewMocefImport(parsed.document as MocefApplicationDocument, repository, storageMode);
+      const result = await previewMocefImport(
+        parsed.document as MocefApplicationDocument,
+        repository,
+        storageMode,
+        contextKey,
+      );
       if (epoch !== previewEpochRef.current || markdown !== importTextRef.current) return;
       setPreview(result);
     } catch (error) {
@@ -676,11 +694,15 @@ export default function MocefExchangeWorkspace({
 
   const apply = async () => {
     if (!preview) return;
+    if (storageMode !== "session" || preview.storageMode !== "session") {
+      setImportError(t("mocef.import.risBlocked"));
+      return;
+    }
     if (!confirmed) { setImportError(t("mocef.import.confirmFirst")); return; }
     setBusy(true);
     setImportError("");
     try {
-      await applyMocefImport(preview.document, repository, storageMode, preview.fingerprint, true);
+      await applyMocefImport(preview.document, repository, storageMode, preview.fingerprint, true, contextKey);
       setMessage(t("mocef.import.done"));
       resetImportInput();
       onChanged?.();
@@ -1065,11 +1087,12 @@ export default function MocefExchangeWorkspace({
                   )}
                 </div>
               )}
-              {preview && workflowOpen && (
+              {preview && workflowOpen && storageMode === "session" && preview.storageMode === "session" && (
                 <MocefWorkflowPanel
                   preview={preview}
                   repository={repository}
                   storageMode={storageMode}
+                  contextKey={contextKey}
                   onChanged={onChanged}
                   onDirtyChange={setWorkflowDirty}
                 />

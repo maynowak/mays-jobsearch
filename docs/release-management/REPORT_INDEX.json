@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2136,
-    "topLevelReports": 797,
+    "reportFilesTotal": 2137,
+    "topLevelReports": 798,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397332861
+    "bytes": 397361501
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 721,
+      "entries": 722,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 787,
+      "reportRefs": 788,
       "prs": [
         1,
         2,
@@ -134,11 +134,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 924,
+      "tokens": 925,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 34,
-      "crossRepoRis": 32,
+      "crossRepoRis": 33,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -485,6 +485,7 @@
       "48b8049": "verified",
       "48f5450": "verified",
       "4953da0": "verified",
+      "49c435f92912287a4606e6065d906cb5a6ab6616": "crossRepoRis",
       "49e6ecbe": "verified",
       "4ad2e90": "verified",
       "4b07466": "verified",
@@ -1329,7 +1330,7 @@
     ]
   },
   "linkCheck": {
-    "files": 938,
+    "files": 939,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -9091,6 +9092,28 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-01-EXECUTION-LOG.md",
+      "bytes": 28640,
+      "contentHash": "e013642e265463fa",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-01 — Existing Application Write Path Security Remediation — Execution Log",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-11-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-01"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

@@ -17,6 +17,7 @@ import type { SessionApplicationUpdateChanges } from "../sessionApplications";
 import type { SessionApplicationV1 } from "../sessionApplications";
 import type { MocefOperation } from "../../mocef/types";
 import type { MocefPreview, MocefPreviewItem } from "../../mocef/preview";
+import { isRemoteApplicationRepository, repositoryBinding } from "../../mocef/preview";
 import { sha256Hex, stableStringify } from "../../mocef/serializer";
 
 class WorkflowConflictError extends Error {
@@ -161,6 +162,8 @@ export class ApplicationWorkflowEngine {
   private confirmedAll = false;
   private active = false;
   private lastError: string | undefined;
+  private readonly blocked: boolean;
+  private readonly blockReason: string;
 
   constructor(preview: MocefPreview, repository: ApplicationRepository, options: ApplicationWorkflowOptions) {
     this.repository = repository;
@@ -170,6 +173,28 @@ export class ApplicationWorkflowEngine {
     this.now = options.now ?? (() => new Date().toISOString());
     this.idempotencySalt = options.idempotencySalt ?? options.documentId;
     this.applications = this.buildApplications(preview);
+
+    const expectedContextKey = options.contextKey ?? "";
+    const expectedBinding = repositoryBinding(repository, expectedContextKey);
+    const previewContextKey = preview.contextKey ?? "";
+    let blockReason = "";
+    if (preview.storageMode !== "session") {
+      blockReason = "Remote/RIS storage is blocked for workflow execution";
+    } else if (isRemoteApplicationRepository(repository)) {
+      blockReason = "Remote/RIS repositories cannot execute a session workflow";
+    } else if (!preview.repositoryKey || preview.repositoryKey !== expectedBinding.repositoryKey) {
+      blockReason = "Preview was computed for a different repository";
+    } else if (previewContextKey !== expectedContextKey) {
+      blockReason = "Preview was computed for a different identity context";
+    } else if (preview.bindingKey && preview.bindingKey !== expectedBinding.bindingKey) {
+      blockReason = "Preview binding does not match the active repository context";
+    }
+    this.blocked = blockReason.length > 0;
+    this.blockReason = blockReason;
+    if (this.blocked) {
+      this.state = "BLOCKED";
+      this.lastError = blockReason;
+    }
   }
 
   private buildApplications(preview: MocefPreview): ApplicationWorkflowApplication[] {
@@ -245,6 +270,9 @@ export class ApplicationWorkflowEngine {
     operation.writeOutcomeUnknown = mapped.code === "WRITE_OUTCOME_UNKNOWN";
     const application = this.current();
     if (application) {
+      // A confirmation belongs to a single execution attempt only; never let
+      // it survive a conflict/error and authorize a later retry.
+      application.confirmed = false;
       application.conflict = operation.conflict;
       if (mapped.code === "WRITE_OUTCOME_UNKNOWN") {
         application.state = "PAUSED";
@@ -283,6 +311,9 @@ export class ApplicationWorkflowEngine {
     application: ApplicationWorkflowApplication,
     operation: ApplicationWorkflowOperation,
   ): Promise<SessionApplicationV1> {
+    if (this.blocked) {
+      throw new WorkflowConflictError("BLOCKED", this.blockReason, { operationId: operation.operationId });
+    }
     const source = operation.source;
     if (source.op === "create") {
       const existing = await this.repository.findByJob(source.input.job.jobId);
@@ -318,8 +349,8 @@ export class ApplicationWorkflowEngine {
     }
 
     const target = source.target;
-    if (target.storage !== "session" && target.storage !== "ris") {
-      throw new WorkflowConflictError("STORAGE_MISMATCH", "External targets are read-only", {
+    if (target.storage !== "session") {
+      throw new WorkflowConflictError("STORAGE_MISMATCH", "Non-session targets are read-only in the session workflow", {
         operationId: source.operationId,
         targetId: target.id,
       });
@@ -332,19 +363,23 @@ export class ApplicationWorkflowEngine {
       return await this.repository.update(target.id, { expectedVersion: source.expectedVersion, changes });
     }
     if (source.op === "transition_status") {
-      const confirmed = source.confirmed === true || application.confirmed || this.confirmedAll;
-      if (source.to === "submitted" && current.status === "draft" && !confirmed) {
-        throw new WorkflowConflictError("VALIDATION_ERROR", "Submission requires explicit user confirmation", {
+      const requiresSubmissionConfirmation = source.to === "submitted" && current.status === "draft";
+      // Only explicit per-item user confirmation (confirmCurrent) may authorize
+      // draft -> submitted. Imported file flags, application fields and
+      // confirmAll/confirmedAll are never user confirmation.
+      if (requiresSubmissionConfirmation && application.confirmed !== true) {
+        throw new WorkflowConflictError("VALIDATION_ERROR", "Submission requires explicit per-item user confirmation", {
           operationId: source.operationId,
           targetId: target.id,
         });
       }
+      const perItemConfirmed = requiresSubmissionConfirmation && application.confirmed === true;
       return await this.repository.transitionStatus(target.id, {
         expectedVersion: source.expectedVersion,
         to: source.to,
         at: source.at ?? this.now(),
         ...(source.note ? { note: source.note } : {}),
-        ...(confirmed ? { confirmed: true } : {}),
+        ...(perItemConfirmed ? { confirmed: true } : {}),
       });
     }
     if (source.op === "append_history") {
@@ -412,6 +447,7 @@ export class ApplicationWorkflowEngine {
   }
 
   start(): ApplicationWorkflowSnapshot {
+    if (this.blocked) return this.snapshot();
     this.assertActive();
     if (this.mode === "CONFIRMED_SEQUENTIAL" && !this.confirmedAll) {
       throw new Error("Confirmed sequential mode requires explicit overall confirmation");
@@ -421,6 +457,7 @@ export class ApplicationWorkflowEngine {
   }
 
   confirmAll(): ApplicationWorkflowSnapshot {
+    if (this.blocked) return this.snapshot();
     this.assertActive();
     this.confirmedAll = true;
     for (const application of this.applications) {
@@ -431,6 +468,9 @@ export class ApplicationWorkflowEngine {
   }
 
   confirmCurrent(): ApplicationWorkflowSnapshot {
+    if (this.blocked) {
+      throw new WorkflowConflictError("BLOCKED", this.blockReason);
+    }
     this.assertActive();
     const application = this.current();
     if (!application) throw new Error("No current application");
@@ -444,6 +484,9 @@ export class ApplicationWorkflowEngine {
   }
 
   async processCurrent(): Promise<ApplicationWorkflowSnapshot> {
+    if (this.blocked) {
+      throw new WorkflowConflictError("BLOCKED", this.blockReason);
+    }
     this.assertActive();
     if (this.mode === "CONFIRMED_SEQUENTIAL" && !this.confirmedAll) {
       throw new Error("Confirmed sequential mode requires explicit overall confirmation");
@@ -461,9 +504,24 @@ export class ApplicationWorkflowEngine {
   }
 
   async runSequential(): Promise<ApplicationWorkflowSnapshot> {
+    if (this.blocked) return this.snapshot();
     this.assertActive();
     if (this.mode !== "CONFIRMED_SEQUENTIAL") throw new Error("Sequential execution requires CONFIRMED_SEQUENTIAL");
     if (!this.confirmedAll) throw new Error("Confirmed sequential mode requires explicit overall confirmation");
+    const unconfirmedSubmission = this.applications
+      .slice(this.currentIndex)
+      .find((application) =>
+        (application.state === "PENDING" || application.state === "REVIEW_REQUIRED") &&
+        application.confirmed !== true &&
+        application.operations.some((operation) =>
+          operation.source.op === "transition_status" && operation.source.to === "submitted"
+        )
+      );
+    if (unconfirmedSubmission) {
+      const message = "Submission requires explicit per-item confirmation; no writes started";
+      this.lastError = message;
+      throw new WorkflowConflictError("VALIDATION_ERROR", message);
+    }
     this.state = "RUNNING";
     while (this.state === "RUNNING" && this.currentIndex < this.applications.length) {
       const ok = await this.executeCurrent();
@@ -492,6 +550,9 @@ export class ApplicationWorkflowEngine {
    * repository save. The result is read back before the queue advances.
    */
   async completeCurrentWith(saved: SessionApplicationV1): Promise<ApplicationWorkflowSnapshot> {
+    if (this.blocked) {
+      throw new WorkflowConflictError("BLOCKED", this.blockReason);
+    }
     this.assertActive();
     const application = this.current();
     if (!application) throw new Error("No current application");
@@ -548,6 +609,9 @@ export class ApplicationWorkflowEngine {
    * and never invents idempotency: an ambiguous result stays blocked.
    */
   async reconcileCurrent(): Promise<ApplicationWorkflowSnapshot> {
+    if (this.blocked) {
+      throw new WorkflowConflictError("BLOCKED", this.blockReason);
+    }
     this.assertActive();
     const application = this.current();
     if (!application || !application.writeOutcomeUnknown) return this.snapshot();
@@ -602,6 +666,9 @@ export class ApplicationWorkflowEngine {
 
   /** Explicit owner decision after reconciliation; never invoked automatically. */
   markCurrentCompletedByOwner(): ApplicationWorkflowSnapshot {
+    if (this.blocked) {
+      throw new WorkflowConflictError("BLOCKED", this.blockReason);
+    }
     this.assertActive();
     const application = this.current();
     if (!application || application.conflict?.code !== "WRITE_OUTCOME_UNKNOWN") {

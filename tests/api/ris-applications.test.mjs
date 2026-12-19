@@ -4,6 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { __resetJwksCache } from "../../api/_lib/ris/auth.mjs";
 import handler from "../../api/_lib/ris/applicationsHandler.mjs";
+import {
+  CONSENT_SPECIAL_CATEGORIES,
+  CONSENT_TEXT_SHA256,
+  CONSENT_TEXT_VERSION,
+} from "../../api/_lib/ris/consentText.mjs";
 
 const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const jwk = { ...publicKey.export({ format: "jwk" }), kid: "test-key", alg: "RS256", use: "sig" };
@@ -11,6 +16,21 @@ const jwk = { ...publicKey.export({ format: "jwk" }), kid: "test-key", alg: "RS2
 const ISSUER = "https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_TEST";
 const CLIENT = "test-client";
 const CREDENTIAL = "ris_test_credential";
+const NOTICE_VERSION = "1.0";
+const ACTIVE_NOTICE = {
+  purpose: "application-storage",
+  noticeVersion: NOTICE_VERSION,
+  noticeState: "ACTIVE",
+  noticeApproved: true,
+  acceptedForNewGrant: true,
+};
+const CONSENT_PROOF = {
+  noticeVersion: NOTICE_VERSION,
+  externalTextVersion: CONSENT_TEXT_VERSION,
+  externalTextSha256: CONSENT_TEXT_SHA256,
+  specialCategoriesConsent: true,
+  specialCategories: [...CONSENT_SPECIAL_CATEGORIES],
+};
 
 function b64u(value) {
   return Buffer.from(value).toString("base64url");
@@ -101,6 +121,10 @@ beforeEach(() => {
   __resetJwksCache();
   process.env.RIS_APPLICATION_STORAGE_ENABLED = "true";
   process.env.RIS_CONSENT_SERVICE_ENABLED = "true";
+  process.env.RIS_CONSENT_NOTICE_VERSION = NOTICE_VERSION;
+  process.env.RIS_CONSENT_TEXT_VERSION = CONSENT_TEXT_VERSION;
+  process.env.RIS_CONSENT_TEXT_SHA256 = CONSENT_TEXT_SHA256;
+  process.env.RIS_CONSENT_TEXT_STATE = "APPROVED";
   consentState = "GRANTED";
   process.env.RIS_API_BASE_URL = "https://ris.example.invalid";
   process.env.RIS_PARTNER_CREDENTIAL = CREDENTIAL;
@@ -116,7 +140,10 @@ beforeEach(() => {
   fetchMock = vi.fn(async (url) => {
     if (String(url).includes("/.well-known/jwks.json")) return response(200, { keys: [jwk] });
     if (String(url).includes("/consents")) {
-      return response(200, { items: [{ purpose: "application-storage", status: consentState }] });
+      return response(200, {
+        items: [{ purpose: "application-storage", status: consentState, ...CONSENT_PROOF }],
+        catalog: [ACTIVE_NOTICE],
+      });
     }
     return risResponse;
   });
@@ -127,6 +154,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
   delete process.env.RIS_APPLICATION_STORAGE_ENABLED;
   delete process.env.RIS_CONSENT_SERVICE_ENABLED;
+  delete process.env.RIS_CONSENT_NOTICE_VERSION;
+  delete process.env.RIS_CONSENT_TEXT_VERSION;
+  delete process.env.RIS_CONSENT_TEXT_SHA256;
+  delete process.env.RIS_CONSENT_TEXT_STATE;
   delete process.env.RIS_API_BASE_URL;
   delete process.env.RIS_PARTNER_CREDENTIAL;
   delete process.env.RIS_API_KEY;

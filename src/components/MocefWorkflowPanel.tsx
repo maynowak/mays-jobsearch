@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ApplicationRepository } from "../lib/applications/repositoryTypes";
-import { previewMocefImport } from "../lib/mocef/preview";
+import {
+  previewMocefImport,
+  repositoryContextKey,
+  repositoryBinding,
+  isRemoteApplicationRepository,
+} from "../lib/mocef/preview";
 import type { MocefPreview } from "../lib/mocef/preview";
 import { ApplicationWorkflowEngine } from "../lib/applications/workflow/engine";
 import type {
@@ -17,6 +22,8 @@ interface Props {
   preview: MocefPreview;
   repository: ApplicationRepository;
   storageMode: "session" | "remote";
+  /** Identity/context key bound into the preview fingerprint. */
+  contextKey?: string;
   onChanged?: () => void;
   onClose?: () => void;
   onDirtyChange?: (dirty: boolean) => void;
@@ -144,6 +151,7 @@ export default function MocefWorkflowPanel({
   preview,
   repository,
   storageMode,
+  contextKey = "",
   onChanged,
   onClose,
   onDirtyChange,
@@ -163,19 +171,31 @@ export default function MocefWorkflowPanel({
   const [formDirty, setFormDirty] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
 
+  const expectedBinding = repositoryBinding(repository, contextKey);
+  const previewContextKey = preview.contextKey ?? "";
+  const blocked =
+    storageMode !== "session" ||
+    preview.storageMode !== "session" ||
+    isRemoteApplicationRepository(repository) ||
+    !preview.repositoryKey ||
+    preview.repositoryKey !== repositoryContextKey(repository) ||
+    previewContextKey !== contextKey ||
+    (preview.bindingKey !== undefined && preview.bindingKey !== expectedBinding.bindingKey);
+
   useEffect(() => {
     const next = new ApplicationWorkflowEngine(preview, repository, {
       mode,
       documentId: preview.document.documentId,
       documentFingerprint: preview.fingerprint,
       previewFingerprint: preview.fingerprint,
+      contextKey,
     });
     setEngine(next);
     setSnapshot(next.snapshot());
     setConfirmedAll(false);
     setError("");
     setFormNotice("");
-  }, [preview, repository, mode]);
+  }, [preview, repository, mode, contextKey]);
 
   const current = snapshot?.applications[snapshot.currentIndex] ?? null;
 
@@ -205,6 +225,7 @@ export default function MocefWorkflowPanel({
   // applications in a pending or review state. Remote storage is blocked by
   // contract, and a conflicting item must not be saved through a form.
   const canUseExistingForm = Boolean(
+    !blocked &&
     storageMode === "session" &&
     current &&
     (current.state === "PENDING" || current.state === "REVIEW_REQUIRED") &&
@@ -217,7 +238,7 @@ export default function MocefWorkflowPanel({
   // would only compare it with itself.
   const fingerprintRef = useRef(preview.fingerprint);
   const currentFingerprint = async () =>
-    (await previewMocefImport(preview.document, repository, preview.storageMode)).fingerprint;
+    (await previewMocefImport(preview.document, repository, preview.storageMode, contextKey)).fingerprint;
   const ensureFreshPreview = async (): Promise<boolean> => {
     const fresh = await currentFingerprint();
     if (fresh !== fingerprintRef.current) {
@@ -229,7 +250,7 @@ export default function MocefWorkflowPanel({
   const adoptOwnState = async () => { fingerprintRef.current = await currentFingerprint(); };
 
   const saveEdit = async (changes: SessionApplicationUpdateChanges) => {
-    if (storageMode === "remote") { setFormError(copy.error); return; }
+    if (blocked) return;
     if (!engine || !current?.before) return;
     setFormBusy(true);
     setFormError("");
@@ -254,7 +275,7 @@ export default function MocefWorkflowPanel({
   };
 
   const saveCreate = async (reference: ApplicationJobReferenceV1, formJob?: { title?: string; company_name?: string; location?: string[]; url?: string }) => {
-    if (storageMode === "remote") { setFormError(copy.error); return; }
+    if (blocked) return;
     if (!engine || !current) return;
     const source = current.operations[0].source;
     if (source.op !== "create") return;
@@ -333,6 +354,7 @@ export default function MocefWorkflowPanel({
     action: () => ApplicationWorkflowSnapshot | Promise<ApplicationWorkflowSnapshot>,
     notify = false
   ) => {
+    if (blocked) return;
     if (!engine || busy) return;
     setBusy(true);
     setError("");
@@ -347,6 +369,7 @@ export default function MocefWorkflowPanel({
   };
 
   const start = async () => {
+    if (blocked) return;
     if (!engine) return;
     if (mode === "CONFIRMED_SEQUENTIAL") {
       if (!confirmedAll) {
@@ -364,6 +387,7 @@ export default function MocefWorkflowPanel({
   };
 
   const next = async () => {
+    if (blocked) return;
     if (!engine || !current) return;
     if (mode === "REVIEW_STEP_BY_STEP") {
       if (canUseExistingForm) {
@@ -372,6 +396,16 @@ export default function MocefWorkflowPanel({
         setFormDirty(false);
         setConfirmClose(false);
         setFormOpen(true);
+        return;
+      }
+      const requiresExplicitSubmitConfirm = current.operations.some(
+        (operation) => operation.source.op === "transition_status" && operation.source.to === "submitted"
+      );
+      // Step-by-step must not turn the generic "next" action into submission
+      // confirmation: a submitted transition needs the explicit per-item
+      // confirm button (confirmCurrent) before execution.
+      if (requiresExplicitSubmitConfirm && current.confirmed !== true) {
+        setError(copy.confirm);
         return;
       }
       try { if (current.state === "REVIEW_REQUIRED" || current.state === "PENDING") engine.confirmCurrent(); } catch (cause) { setError(cause instanceof Error ? cause.message : copy.error); return; }
@@ -468,6 +502,7 @@ export default function MocefWorkflowPanel({
         </>
       )}
 
+      {blocked && <p className="mocef-error" role="alert">{copy.error}</p>}
       {error && <p className="mocef-error" role="alert">{error}</p>}
       {formNotice && <p className="mocef-ok" role="status">{formNotice}</p>}
 
@@ -516,6 +551,13 @@ export default function MocefWorkflowPanel({
 
       <div className="mocef-workflow__actions">
         {canStart && <button type="button" className="letter-btn" disabled={busy} onClick={() => void start()}>{copy.start}</button>}
+        {!blocked && snapshot?.state === "RUNNING" && current && !current.confirmed &&
+          (current.state === "PENDING" || current.state === "REVIEW_REQUIRED") &&
+          current.operations.some((operation) => operation.source.op === "transition_status") && (
+            <button type="button" className="btn-ghost" disabled={busy || formOpen} onClick={() => void run(() => engine!.confirmCurrent())}>
+              {copy.confirm}
+            </button>
+          )}
         {canNext && !formOpen && <button type="button" className="letter-btn" disabled={busy} onClick={() => void next()}>{mode === "REVIEW_STEP_BY_STEP" ? (canUseExistingForm ? copy.openForm : copy.save) : copy.run}</button>}
         {snapshot?.state === "RUNNING" && <button type="button" className="btn-ghost" disabled={busy || formOpen} onClick={() => void run(() => engine!.pause())}>{copy.pause}</button>}
         {canResume && <button type="button" className="btn-ghost" disabled={busy} onClick={() => void run(() => engine!.resume())}>{copy.resume}</button>}

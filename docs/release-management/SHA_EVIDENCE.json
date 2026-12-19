@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "e07d92f6d6246ed282016eace920d74cde1db8101e6c9fef848a0f4703e3713d",
-  "reviewReason": "01D P1 security-scope STOP report and AI_AUDITLOG entry added; documentation-only, no product/API/version/release-candidate/preview change; prior 01A/01B/01C evidence preserved; current release gates not executed due P1 STOP"
+  "shaTokenEvidenceSha256": "f9de1310dbd8b9775fa154c3dc5ea6d9526863a8fa6ba0e2f73c76eea8cfd840",
+  "reviewReason": "01D-SECURITY-01 local security remediation report and AI_AUDITLOG entry added; documentation/index update reviewed; existing 01A-01D evidence preserved; no version/push/release change"
 }

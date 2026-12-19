@@ -67,6 +67,7 @@ class FakeRepository implements ApplicationRepository {
   invalidated = false;
   failNext: ApplicationRepositoryError["code"] | null = null;
   unknownAfterWrite = false;
+  transitionInputs: SessionStatusRepositoryInput[] = [];
   private clock = 0;
 
   private now(): string {
@@ -98,7 +99,7 @@ class FakeRepository implements ApplicationRepository {
     };
   }
 
-  seed(input: { localId: string; jobId?: string; version?: number; notes?: string }): SessionApplicationV1 {
+  seed(input: { localId: string; jobId?: string; version?: number; notes?: string; status?: SessionApplicationV1["status"] }): SessionApplicationV1 {
     const app: SessionApplicationV1 = {
       schemaVersion: 1,
       localId: input.localId,
@@ -106,7 +107,7 @@ class FakeRepository implements ApplicationRepository {
       documents: { coverLetterDraft: "", coverLetterVersions: [], documentStatus: "missing" },
       createdAt: "2026-12-07T12:00:00Z",
       updatedAt: "2026-12-07T12:00:00Z",
-      status: "draft",
+      status: input.status ?? "draft",
       statusHistory: [],
       history: [],
       version: input.version ?? 1,
@@ -185,6 +186,7 @@ class FakeRepository implements ApplicationRepository {
 
   async transitionStatus(localId: string, input: SessionStatusRepositoryInput): Promise<SessionApplicationV1> {
     this.assertActive();
+    this.transitionInputs.push({ ...input });
     const app = this.find(localId);
     if (app.version !== input.expectedVersion) throw new ApplicationRepositoryError("version conflict", "version_conflict");
     const updated = this.next(app, { status: input.to });
@@ -236,16 +238,29 @@ async function engineFor(
   operations: MocefOperation[],
   mode: ApplicationWorkflowMode = "CONFIRMED_SEQUENTIAL",
   storageMode: "session" | "remote" = "session",
+  contextKey?: string,
 ): Promise<{ engine: ApplicationWorkflowEngine; preview: Awaited<ReturnType<typeof previewMocefImport>> }> {
   const doc = document(operations);
-  const preview = await previewMocefImport(doc, repo, storageMode);
+  const preview = await previewMocefImport(doc, repo, storageMode, contextKey ?? "");
   const engine = new ApplicationWorkflowEngine(preview, repo, {
     mode,
     documentId: doc.documentId,
     documentFingerprint: doc.documentId,
     previewFingerprint: preview.fingerprint,
+    ...(contextKey === undefined ? {} : { contextKey }),
   });
   return { engine, preview };
+}
+
+function submissionOp(targetId: string, withFileFlag = false): MocefOperation {
+  return {
+    operationId: "submit-1",
+    op: "transition_status",
+    target: { storage: "session", id: targetId },
+    expectedVersion: 1,
+    to: "submitted",
+    ...(withFileFlag ? { confirmed: true } : {}),
+  } as MocefOperation;
 }
 
 describe("MOCEF application workflow engine", () => {
@@ -528,5 +543,158 @@ describe("MOCEF application workflow engine", () => {
     await engine.runSequential();
     expect(repo.writes).toBe(1);
     expect(repo.apps).toHaveLength(1);
+  });
+
+  it("G9 rejects a file-level confirmed flag for draft -> submitted without per-item confirmation", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1" });
+    const { engine } = await engineFor(repo, [submissionOp("app-1", true)]);
+    engine.confirmAll();
+    engine.start();
+    await expect(engine.runSequential()).rejects.toMatchObject({
+      code: "VALIDATION_ERROR",
+      message: expect.stringContaining("no writes started"),
+    });
+    expect(repo.transitionInputs).toHaveLength(0);
+    expect(repo.writes).toBe(0);
+    expect(repo.apps[0].status).toBe("draft");
+  });
+
+  it("G9 rejects confirmedAll alone for draft -> submitted", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1" });
+    const { engine } = await engineFor(repo, [submissionOp("app-1")]);
+    engine.confirmAll();
+    engine.start();
+    await expect(engine.runSequential()).rejects.toMatchObject({
+      code: "VALIDATION_ERROR",
+      message: expect.stringContaining("no writes started"),
+    });
+    expect(repo.transitionInputs).toHaveLength(0);
+    expect(repo.writes).toBe(0);
+    expect(repo.apps[0].status).toBe("draft");
+  });
+
+  it("G9 allows draft -> submitted only with explicit per-item confirmation", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1" });
+    const { engine } = await engineFor(repo, [submissionOp("app-1", true)], "REVIEW_STEP_BY_STEP");
+    engine.start();
+    engine.confirmCurrent();
+    await engine.processCurrent();
+    expect(repo.transitionInputs).toHaveLength(1);
+    expect(repo.transitionInputs[0].confirmed).toBe(true);
+    expect(repo.apps[0].status).toBe("submitted");
+  });
+
+  it("G9 keeps non-submission transitions working without confirmed", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1", status: "submitted" });
+    const operation: MocefOperation = {
+      operationId: "withdraw-1",
+      op: "transition_status",
+      target: { storage: "session", id: "app-1" },
+      expectedVersion: 1,
+      to: "withdrawn",
+    };
+    const { engine } = await engineFor(repo, [operation]);
+    engine.confirmAll();
+    engine.start();
+    await engine.runSequential();
+    expect(repo.transitionInputs).toHaveLength(1);
+    expect(repo.transitionInputs[0].confirmed).toBeUndefined();
+    expect(repo.apps[0].status).toBe("withdrawn");
+  });
+
+  it("MEDIUM-1 preflights unconfirmed submissions before sequential writes start", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1" });
+    repo.seed({ localId: "app-2" });
+    const { engine } = await engineFor(repo, [
+      updateOp("app-1", 1, "must not be written"),
+      submissionOp("app-2", true),
+    ]);
+    engine.confirmAll();
+    engine.start();
+    await expect(engine.runSequential()).rejects.toMatchObject({
+      code: "VALIDATION_ERROR",
+      message: expect.stringContaining("no writes started"),
+    });
+    expect(repo.writes).toBe(0);
+    expect(repo.apps[0].notes).toBeUndefined();
+    expect(repo.apps[0].version).toBe(1);
+    expect(repo.apps[1].status).toBe("draft");
+    expect(repo.apps[1].version).toBe(1);
+    expect(repo.transitionInputs).toHaveLength(0);
+  });
+
+  it("LOW-2 clears per-item confirmation when a conflict/error pauses the workflow", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1" });
+    const { engine } = await engineFor(repo, [updateOp("app-1")], "REVIEW_STEP_BY_STEP");
+    repo.apps[0].version = 2;
+    engine.start();
+    engine.confirmCurrent();
+    expect(engine.snapshot().applications[0].confirmed).toBe(true);
+    await engine.processCurrent();
+    const snapshot = engine.snapshot();
+    expect(snapshot.applications[0].conflict?.code).toBe("VERSION_CONFLICT");
+    expect(snapshot.applications[0].confirmed).toBe(false);
+    expect(repo.writes).toBe(0);
+  });
+
+  it("G1 blocks remote previews from executing or writing", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1" });
+    const { engine } = await engineFor(repo, [updateOp("app-1")], "CONFIRMED_SEQUENTIAL", "remote");
+    expect(engine.snapshot().state).toBe("BLOCKED");
+    engine.confirmAll();
+    engine.start();
+    await engine.runSequential();
+    expect(repo.writes).toBe(0);
+    expect(engine.snapshot().state).toBe("BLOCKED");
+    await expect(engine.processCurrent()).rejects.toMatchObject({ code: "BLOCKED" });
+    expect(repo.writes).toBe(0);
+  });
+
+  it("G1 blocks an engine whose repository differs from the preview binding", async () => {
+    const repoA = new FakeRepository();
+    repoA.seed({ localId: "app-1" });
+    const repoB = new FakeRepository();
+    repoB.seed({ localId: "app-1" });
+    const doc = document([updateOp("app-1")]);
+    const preview = await previewMocefImport(doc, repoA, "session");
+    const engine = new ApplicationWorkflowEngine(preview, repoB, {
+      mode: "CONFIRMED_SEQUENTIAL",
+      documentId: doc.documentId,
+      documentFingerprint: doc.documentId,
+      previewFingerprint: preview.fingerprint,
+    });
+    expect(engine.snapshot().state).toBe("BLOCKED");
+    engine.confirmAll();
+    engine.start();
+    await engine.runSequential();
+    expect(repoA.writes).toBe(0);
+    expect(repoB.writes).toBe(0);
+    await expect(engine.processCurrent()).rejects.toMatchObject({ code: "BLOCKED" });
+  });
+
+  it("G1 blocks an engine whose identity context differs from the preview binding", async () => {
+    const repo = new FakeRepository();
+    repo.seed({ localId: "app-1" });
+    const doc = document([updateOp("app-1")]);
+    const preview = await previewMocefImport(doc, repo, "session", "profile-a");
+    const engine = new ApplicationWorkflowEngine(preview, repo, {
+      mode: "CONFIRMED_SEQUENTIAL",
+      documentId: doc.documentId,
+      documentFingerprint: doc.documentId,
+      previewFingerprint: preview.fingerprint,
+      contextKey: "profile-b",
+    });
+    expect(engine.snapshot().state).toBe("BLOCKED");
+    engine.confirmAll();
+    engine.start();
+    await engine.runSequential();
+    expect(repo.writes).toBe(0);
   });
 });
