@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2132,
-    "topLevelReports": 793,
+    "reportFilesTotal": 2133,
+    "topLevelReports": 794,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397142202
+    "bytes": 397200413
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 717,
+      "entries": 718,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-18",
-      "reportRefs": 783,
+      "lastEntry": "2026-12-19",
+      "reportRefs": 784,
       "prs": [
         1,
         2,
@@ -134,7 +134,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 914,
+      "tokens": 915,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 32,
@@ -244,6 +244,7 @@
       "0a99b1f": "verified",
       "0ab510a": "verified",
       "0b216e5": "verified",
+      "0bd562e": "verified",
       "0c06450": "verified",
       "0c1067b": "verified",
       "0ceb8f8a": "verified",
@@ -1318,7 +1319,7 @@
     ]
   },
   "linkCheck": {
-    "files": 934,
+    "files": 935,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -9018,6 +9019,28 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A-ROOT-CAUSE-ANALYSIS.md",
+      "bytes": 58211,
+      "contentHash": "42e8e73680b88dbc",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A — Production MOCEF Export/Import Roundtrip — Root Cause Analysis & Data Integrity Assessment",
+      "category": "diagnosis",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md",

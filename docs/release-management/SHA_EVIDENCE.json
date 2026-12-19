@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "e94de3ee5fd72e169b28ad14aecb9f640b93d7afb1a30e646db7eb87254f733b",
-  "reviewReason": "JM-CAREER-DASHBOARD-ANALYTICS-01P: post-release docs closure — Ledger released/approved with releaseCommit b0b5ff20, tag/release v2.16.0; 01P production release report + AI_AUDITLOG; historical reports preserved; no product code/version change"
+  "shaTokenEvidenceSha256": "73120ffaea27ef2f1577c70c4ef4b5198555ceda7fe66773a35525b4e056fc94",
+  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A: diagnosis-only root-cause report + AI_AUDITLOG entry; independent reviewer PASS-WITH-NOTES; no product code/version/ledger changes"
 }
