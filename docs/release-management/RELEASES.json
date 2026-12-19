@@ -741,15 +741,18 @@
         {
           "pr": 168,
           "impact": "MINOR",
-          "note": "Draft release PR for 2.16.0; owner release approval and merge gates pending."
+          "note": "Release PR #168 merged regularly via merge commit b0b5ff20; Owner release approval received."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
-        "report": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01O-CONTROLLED-PR-RELEASE-GATES-EXECUTION-LOG.md",
-        "auditlog": "2026-12-18 · rel-2026-12-18-2-16-0 — RELEASE-PR #168 + LEDGER-KANDIDAT VERVOLLSTÄNDIGT (METADATEN-CHECKPOINT, DRAFT)"
-      }
+        "report": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01P-PRODUCTION-RELEASE-2.16.0-EXECUTION-LOG.md",
+        "auditlog": "2026-12-19 · rel-2026-12-18-2-16-0 — RELEASE-STATUS: released (Tag v2.16.0, GitHub Release veröffentlicht, PR #168 gemergt)"
+      },
+      "releaseCommit": "b0b5ff204c91e999c4607c198d61382b1cdd8bfb",
+      "tag": "v2.16.0",
+      "githubRelease": "v2.16.0"
     }
   ]
 }
