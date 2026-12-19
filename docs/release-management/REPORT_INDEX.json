@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2142,
-    "topLevelReports": 803,
+    "reportFilesTotal": 2143,
+    "topLevelReports": 804,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397434648
+    "bytes": 397442030
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 727,
+      "entries": 728,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 793,
+      "reportRefs": 794,
       "prs": [
         1,
         2,
@@ -135,11 +135,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 932,
+      "tokens": 933,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 35,
-      "crossRepoRis": 39,
+      "crossRepoRis": 40,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -790,6 +790,7 @@
       "a39111d": "verified",
       "a39111df": "verified",
       "a39111df16fb9807e294957393fa2de7aa39e4b7": "verified",
+      "a3a114472f769fad2d7af924d57886367198af51": "crossRepoRis",
       "a3b8f6e": "verified",
       "a3c9a04": "verified",
       "a3e9609": "verified",
@@ -1338,7 +1339,7 @@
     ]
   },
   "linkCheck": {
-    "files": 944,
+    "files": 945,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -11815,6 +11816,28 @@
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-RIS-QA-TEST-IDENTITY-01-RESUME-VERIFICATION-STOP.md",
+      "bytes": 7382,
+      "contentHash": "ff07247fb4e03395",
+      "title": "JM-RIS-QA-TEST-IDENTITY-01 — Resume Verification STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-QA-TEST-IDENTITY-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
