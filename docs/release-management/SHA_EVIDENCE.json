@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "84066968078d91aa3e622bc4405c1f471bca29214372462633ef47e643d1af67",
-  "reviewReason": "JM-RIS-QA-TEST-IDENTITY-01 verified QA identity report and AI_AUDITLOG entry added; docs-only; no allowlist/product/Vercel/Cognito/version change; prior evidence preserved"
+  "shaTokenEvidenceSha256": "22bfd8026d03eaeb4502842e782aca0fd3dbe897b1c726176fc18b507d66ff9e",
+  "reviewReason": "OPERATIONAL-READINESS-02 precondition STOP report and AI_AUDITLOG entry added; docs-only, no allowlist/product/flag/version/RIS change; prior evidence preserved"
 }

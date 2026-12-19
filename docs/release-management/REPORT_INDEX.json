@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2144,
-    "topLevelReports": 805,
+    "reportFilesTotal": 2145,
+    "topLevelReports": 806,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397448908
+    "bytes": 397454475
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 729,
+      "entries": 730,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 795,
+      "reportRefs": 796,
       "prs": [
         1,
         2,
@@ -135,11 +135,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 934,
+      "tokens": 935,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 35,
-      "crossRepoRis": 41,
+      "crossRepoRis": 42,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -489,6 +489,7 @@
       "484129c": "verified",
       "48b8049": "verified",
       "48f5450": "verified",
+      "4936ce1fa93cdbe1def2e38a5e7e6a6d78fb19e3": "crossRepoRis",
       "4953da0": "verified",
       "49c435f92912287a4606e6065d906cb5a6ab6616": "crossRepoRis",
       "49e6ecbe": "verified",
@@ -1340,7 +1341,7 @@
     ]
   },
   "linkCheck": {
-    "files": 946,
+    "files": 947,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -11722,6 +11723,26 @@
       "category": "privacy-ris",
       "classification": "auto",
       "status": "ACCOUNT BLOCKER CONFIRMED (NO EXISTING SUITABLE SYNTHETIC SESSION) — MINIMAL PROVISIONING PLAN FOR EXACTLY ONE SYNTHETIC",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-02-ALLOWLIST-PRECONDITION-STOP.md",
+      "bytes": 5567,
+      "contentHash": "907b6bdb42414d71",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-02 — Resume Precondition STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "DUAL QA ALLOWLIST PRECONDITION FAILED — STOP BEFORE BROWSER/LOGIN/E01–E09 — OWNER ACCOUNT AND ALL EXISTING DATA/CONFIG U",
       "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,
