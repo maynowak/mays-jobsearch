@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2135,
-    "topLevelReports": 796,
+    "reportFilesTotal": 2136,
+    "topLevelReports": 797,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397299064
+    "bytes": 397332861
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 720,
+      "entries": 721,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 786,
+      "reportRefs": 787,
       "prs": [
         1,
         2,
@@ -134,11 +134,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 920,
+      "tokens": 924,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 34,
-      "crossRepoRis": 30,
+      "crossRepoRis": 32,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -218,6 +218,8 @@
       "03cf068c": "verified",
       "041e7e7": "verified",
       "048563a": "verified",
+      "0489b2a": "crossRepoRis",
+      "0489b2a58de8c38b0c7e1ec477c3ea1da4d09e32": "crossRepoRis",
       "049edda": "verified",
       "04a5d9a": "verified",
       "04a5d9a5": "verified",
@@ -245,6 +247,7 @@
       "0ab510a": "verified",
       "0b216e5": "verified",
       "0bd562e": "verified",
+      "0bd562e791acbb6636cae9d5e194fe325c926dbe": "verified",
       "0c06450": "verified",
       "0c1067b": "verified",
       "0ceb8f8a": "verified",
@@ -590,6 +593,7 @@
       "6abf096": "verified",
       "6c1550b": "verified",
       "6c4e0f60": "verified",
+      "6c57b204": "verified",
       "6cf8a37": "verified",
       "6debdee": "verified",
       "6fa1361": "verified",
@@ -1325,7 +1329,7 @@
     ]
   },
   "linkCheck": {
-    "files": 937,
+    "files": 938,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -9087,6 +9091,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-SCOPE-RECONCILIATION-STOP.md",
+      "bytes": 33797,
+      "contentHash": "cb1c833f1e55012f",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D — MOCEF 2.16.1 Controlled Hotfix Preparation & Owner Preview — P1 Security-Scope STOP",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
