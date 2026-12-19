@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397148101
+    "bytes": 397148193
   },
   "reconciliation": {
     "auditlog": {
@@ -6527,8 +6527,8 @@
     },
     {
       "path": "docs/reports/JM-CONSENT-REGISTRATION-RECOVERY-01-EXECUTION-LOG.md",
-      "bytes": 5899,
-      "contentHash": "60603b091b8336dc",
+      "bytes": 5991,
+      "contentHash": "ab9ce43ecef5ef71",
       "title": "JM-CONSENT-REGISTRATION-RECOVERY-01 — Execution Log",
       "category": "privacy-ris",
       "classification": "auto",
@@ -6547,7 +6547,8 @@
       "hasDeployEvidence": true,
       "flags": [
         "no-status-marker",
-        "self-declared-superseded-or-historical"
+        "self-declared-superseded-or-historical",
+        "changed-since-index"
       ]
     },
     {
