@@ -12637,3 +12637,9 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - **Known Limitations:** Planungswarnungen erscheinen beim Aufklappen; AUTO-dark 2.5D-Panels vs. helle Site-Flächen außerhalb des Theme-Roots; vorbestehende mobile Header-/Hamburger-Überlappungen und Wortumbrüche 320/1920; Kontrast nicht pixelgenau gemessen; keine physischen Geräte; keine wissenschaftliche MOCEF-Validierung; kein automatischer Arbeitgeberversand; 18 vorbestehende Code-Scanning-Hinweise (note/warning) auf `main`; Secret Scanning deaktiviert.
 - **Kosten/Modelle:** Commander `opencode-go/deepseek-v4.1-flash`; unabhängige Review 01O `reviewer-01` (`opencode-go/claude-haiku-5-5`, Session `ses_d758176d4ffeAXqr3Cb6MSY1d6`, PASS-WITH-NOTES); OpenCode Go included-quota, `ALLOW_EXTRA_BILLING=false`; Modellkosten `UNKNOWN`; keine bezahlten KI-Aufrufe; keine RIS-Mutation; keine echten Bewerbungsdaten.
 - Log: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01P-PRODUCTION-RELEASE-2.16.0-EXECUTION-LOG.md
+
+2026-12-19 · JM-CONSENT-REGISTRATION-RECOVERY-01 — CONSENT REGISTRATION RECOVERY (PATCH, PR #171)
+- Status: **IN PROGRESS — targeted consent repair + additive production allowlist env; browser E2E pending**
+- Typ: Isolierter Feature-Branch von `origin/main` 2.16.0 (kein MOCEF-Patch); additive serverseitige Allowlist-Ergänzung (`RIS_TEST_USER_ALLOWLIST_ADDITIONAL`) erhält die sensible bestehende Allowlist unverändert; ehrliche Consent-Textfassungs-/Gate-Meldungen; fail-closed State-Reset bei Identitätswechsel; keine automatische Zustimmung; keine Gate-Abschwächung.
+- Evidenz: fokussierte API-Suiten 145/145, Frontend-Consent 35/35, Build PASS; Full-Suite 4060 passed, 1 zeitkritischer Stress-Test isoliert PASS; unabhängige Review-HIGH-Korrektur umgesetzt.
+- Log: docs/reports/JM-CONSENT-REGISTRATION-RECOVERY-01-EXECUTION-LOG.md
