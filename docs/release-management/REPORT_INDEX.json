@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2137,
-    "topLevelReports": 798,
+    "reportFilesTotal": 2138,
+    "topLevelReports": 799,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397361501
+    "bytes": 397380445
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 722,
+      "entries": 723,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
-      "reportRefs": 788,
+      "reportRefs": 789,
       "prs": [
         1,
         2,
@@ -134,11 +134,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 925,
+      "tokens": 927,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 34,
-      "crossRepoRis": 33,
+      "uuidFragments": 35,
+      "crossRepoRis": 34,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -332,6 +332,8 @@
       "24dfe19": "verified",
       "25a2a49": "verified",
       "2691bfb": "verified",
+      "26b5fb36": "uuidFragments",
+      "26b5fb3683f97aafb1545e5c74589c841611615e": "crossRepoRis",
       "27b16db": "verified",
       "27bae97": "verified",
       "27bf766": "verified",
@@ -1330,7 +1332,7 @@
     ]
   },
   "linkCheck": {
-    "files": 939,
+    "files": 940,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -9114,6 +9116,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-02-OPERATIONAL-READINESS.md",
+      "bytes": 18944,
+      "contentHash": "5433b890ca6d055b",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-02 — Operational Security Readiness & Release Decision",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-11-08",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-02"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
