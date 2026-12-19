@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2131,
-    "topLevelReports": 792,
+    "reportFilesTotal": 2132,
+    "topLevelReports": 793,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397125704
+    "bytes": 397142202
   },
   "reconciliation": {
     "auditlog": {
       "entries": 717,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-18",
-      "reportRefs": 782,
+      "reportRefs": 783,
       "prs": [
         1,
         2,
@@ -134,9 +134,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 903,
+      "tokens": 914,
       "verified": true,
-      "numericRunOrDeploymentIds": 47,
+      "numericRunOrDeploymentIds": 51,
       "uuidFragments": 32,
       "crossRepoRis": 27,
       "crossRepoMaysOrders": 1,
@@ -196,7 +196,9 @@
       "36893273": "verified",
       "37428012": "verified",
       "40123366": "numericRunOrDeploymentIds",
+      "44685382": "verified",
       "96902540": "numericRunOrDeploymentIds",
+      "488964063": "numericRunOrDeploymentIds",
       "2272399879": "numericRunOrDeploymentIds",
       "2272420703": "numericRunOrDeploymentIds",
       "2272456550": "numericRunOrDeploymentIds",
@@ -506,6 +508,9 @@
       "4fb852b": "verified",
       "4ff9e54": "verified",
       "502c9fa": "verified",
+      "50471998437": "numericRunOrDeploymentIds",
+      "50471998481": "numericRunOrDeploymentIds",
+      "50472170504": "numericRunOrDeploymentIds",
       "511327d": "verified",
       "512532f7": "uuidFragments",
       "518d74c": "verified",
@@ -764,11 +769,13 @@
       "a0dc1ec": "verified",
       "a1553d5": "verified",
       "a159ab9": "verified",
+      "a15bed8e": "verified",
       "a1b2588": "verified",
       "a1b7035": "verified",
       "a1d2626": "verified",
       "a2225c4": "verified",
       "a359907": "verified",
+      "a39111d": "verified",
       "a39111df": "verified",
       "a39111df16fb9807e294957393fa2de7aa39e4b7": "verified",
       "a3b8f6e": "verified",
@@ -811,6 +818,9 @@
       "afdb6b0": "verified",
       "afdf17b": "verified",
       "afe3893aca0b": "uuidFragments",
+      "b0b5ff2": "verified",
+      "b0b5ff20": "verified",
+      "b0b5ff204c91e999c4607c198d61382b1cdd8bfb": "verified",
       "b0ce857": "verified",
       "b229bf3": "verified",
       "b23635b": "crossRepoRis",
@@ -990,6 +1000,7 @@
       "e5716f1": "crossRepoRis",
       "e59d901": "verified",
       "e5c2aa17": "verified",
+      "e62ed580": "verified",
       "e6710e94": "verified",
       "e74cef5": "verified",
       "e76f976": "verified",
@@ -1307,7 +1318,7 @@
     ]
   },
   "linkCheck": {
-    "files": 933,
+    "files": 934,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6417,6 +6428,30 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01P-PRODUCTION-RELEASE-2.16.0-EXECUTION-LOG.md",
+      "bytes": 16498,
+      "contentHash": "8bfe777bddb4d870",
+      "title": "JM-CAREER-DASHBOARD-ANALYTICS-01P — Release 2.16.0 — Controlled Production Release",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        168
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · rel-2026-12-18-2-16-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]

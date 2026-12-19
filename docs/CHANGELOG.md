@@ -1,6 +1,6 @@
 2026-12-18 — Version 2.16.0 (Career Intelligence & Application Cockpit, MINOR) — RELEASE CANDIDATE
 
-Release über PR #168 (Draft; Owner-Freigabe ausstehend).
+Release über PR #168 (regulär gemergt; Tag v2.16.0; GitHub Release veröffentlicht).
 
 - **Career Intelligence Dashboard:** Das bestehende Career Dashboard bleibt als zentraler Bereich mit den vorhandenen Analytics und KPIs erhalten. Die Kennzahlen und Diagramme basieren weiterhin auf den bestehenden Datenquellen und Berechnungsregeln; es gibt keine Änderung der Berechnungssemantik und keine zusätzlichen KI-Aufrufe.
 - **Vier Premium-Themes und AUTO:** Die vier bestehenden Premium-Themes bleiben ebenso auswählbar wie die AUTO-Option zur automatischen Theme-Auswahl; die Theme-Umschaltung ist in die überarbeitete Oberfläche integriert.
