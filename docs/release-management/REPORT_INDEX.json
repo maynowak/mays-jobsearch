@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397197202
+    "bytes": 397201297
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 719,
+      "entries": 720,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-19",
       "reportRefs": 785,
@@ -12193,16 +12193,18 @@
     },
     {
       "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D02-CONTENT-IMPLEMENTATION.md",
-      "bytes": 23064,
-      "contentHash": "43b136f9a2633835",
+      "bytes": 27159,
+      "contentHash": "b36d9da5f4689c2e",
       "title": "JM-SEO-MARKETING-ORCHESTRA-D02 — Controlled Local Keyword Content Implementation",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** `TARGETED KEYWORD CONTENT INTEGRATED LOCALLY — EXISTING 19-URL CONTRACT PRESERVED — SEO GEO SECURITY AND QUALITY GATE",
+      "status": "** `CONTROLLED PUSH / DRAFT PR ACCEPTANCE PAUSED AT P1 — LOCAL SIGNED DOCS CORRECTION CHECKPOINT — RENEWED EXACT HEAD AP",
       "firstDate": "2026-12-19",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        167
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-SEO-MARKETING-ORCHESTRA-D02"

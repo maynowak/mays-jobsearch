@@ -1,6 +1,6 @@
 # JM-SEO-MARKETING-ORCHESTRA-D02 — Controlled Local Keyword Content Implementation
 
-**Status:** `TARGETED KEYWORD CONTENT INTEGRATED LOCALLY — EXISTING 19-URL CONTRACT PRESERVED — SEO GEO SECURITY AND QUALITY GATES PASSED — READY FOR OWNER INTEGRATION REVIEW`
+**Status:** `CONTROLLED PUSH / DRAFT PR ACCEPTANCE PAUSED AT P1 — LOCAL SIGNED DOCS CORRECTION CHECKPOINT — RENEWED EXACT HEAD APPROVAL REQUIRED`
 **Repository:** `maynowak/mays-jobsearch` · **Branch:** `feature/jm-seo-marketing-orchestra-d` · **Worktree:** `/tmp/opencode/jm-seo-marketing-orchestra-d`
 **Base / Main:** `0bd562e791acbb6636cae9d5e194fe325c926dbe` · **Baseline HEAD:** `e550b7d123ab9b8e5c1d6c85678af205dc240d38` · **Version:** `2.16.0`
 **Target version:** `UNASSIGNED` (not changed; current version `2.16.0`) · **Discovery release impact:** `NONE` · **Implementation release impact: `MINOR` determined** (new backwards-compatible public content/sections and metadata on existing URLs; no route/functional/breaking change) — Release Owner confirmation required; **no version, ledger, changelog or tag changed**
@@ -161,16 +161,20 @@ All workgroups were recommendation-only; Commander was sole writer. Read-only ag
 - **Full regression:** `npx vitest run --maxWorkers=1` PASS 341 files / 3 skipped, 4046 tests / 5 skipped; initial run 694.94 s, final after reviewer wording corrections 623.29 s; baseline before edits also 6/6 release verify.
 - **Security/privacy:** no new tracking/cookies/PII/network; no dependency/lockfile change; no credentials/secrets; no security-gate/ruleset/workflow change; no IndexNow/Google/Bing/AWS calls; no product/API changes.
 
-## 4. Local A01–A06 Evidence Map (local only; no publication)
+## 4. Local A01–A06 PR Artifact Contract Mapping (local only; no artifact generated/published)
 
-| Evidence ID | Scope | Status | Reference |
+**Contract verified from PR #167 (unchanged):** `scripts/pr-artifacts/README.md`, `scripts/pr-artifacts/constants.mjs` (`PROFILE_CONTRACTS`). The prior Discovery-status labels (Environment/Scope/Build/Browser/Review) did **not** match the artifact profile contract; this local mapping is corrected to the exact profile titles and artifact names. No file under `scripts/pr-artifacts/` or any workflow was modified; no artifact was generated or published; automatic publisher remains disabled; no automatic publication activation.
+
+| Profile | Contract title / artifact name | Local evidence mapping (not published) | Status / caveat |
 | --- | --- | --- | --- |
-| A01 | Preflight / environment recovery / locked `npm ci` | `PASS` | transcript + `/tmp/.../npm-ci.log`, `package-lock-before/after.txt`, lockfile hash unchanged |
-| A02 | Approved content scope / 12 changed pages / C-D06 deferred / 0 new URLs | `PASS` | `git diff --name-status` + this report §2; 12 modified HTML only |
-| A03 | Metadata ownership / 19-URL contract / internal links / claim boundaries | `PASS` | focused 278 tests, `seo:build` 19 routes, browser metadata/link checks |
-| A04 | Build / release / audit / full regression | `PASS` | `build.log`, `seo-build-final.log`, `release-verify-final.log`, `full-suite.log`, `audit-check.log` |
-| A05 | Desktop/mobile browser-visual acceptance / screenshots | `PASS` | `/tmp/.../browser-visual-results.json`, `screenshots/` 24 PNG, `sections/` 14 PNG |
-| A06 | Independent review / correction / final local checkpoint | `PASS-WITH-NOTES` | reviewer `opencode-go/claude-haiku-5-5`, session `ses_d7042c53effeUaMMpSiBiCkFeJ`; F-1…F-4 resolved; final signed local checkpoint; no publication |
+| `A01` | Engineering Summary / `jm-a01-engineering-summary` (complete; all categories) | Approved content scope: 7 implemented candidates, 12 existing HTML pages, 0 new public URLs, C-D06 deferred; metadata ownership and product/keyword evidence; `npm ci` locked restore; build/seo baseline recovery | `PASS` local mapping; not an artifact; no publication |
+| `A02` | Quality Acceptance / `jm-a02-quality-acceptance` (complete; all categories) | Focused 16 files/278 tests; full serial regression 341/3 files and 4046/5 tests; independent review PASS-WITH-NOTES with F-1…F-4 corrections and R-1…R-3 accepted LOW notes | `PASS` local mapping; not an artifact |
+| `A03` | Security and Privacy / `jm-a03-security-privacy` (security, privacy, governance, general) | No new tracking/PII/credentials; private noindex unchanged; no security gate/workflow/ruleset/trust-anchor change; `npm ci` lockfile unchanged; existing moderate npm-audit finding classified as pre-existing moderate, no upgrade/suppression | `PASS` local mapping; existing moderate audit finding remains open/unresolved |
+| `A04` | UX Visual Acceptance / `jm-a04-ux-visual-acceptance` (ux, engineering, general) | Browser/visual acceptance 110 checks, 0 failures; 19 routes @390/1440; 12 changed pages @320/390/768/1024/1440/1920; 24 page + 14 section screenshots; H1 320/390 overflow fixed with soft hyphen | `PASS` local mapping; not an artifact |
+| `A05` | Release Readiness / `jm-a05-release-readiness` (release, governance, quality, security, engineering, general) | `release:verify` 6/6 PASS; audit/report index PASS/drift none; release impact `MINOR` determined but not applied; version `2.16.0` unchanged; next release `2.17.0` only candidate; owner approval pending | `PASS` local mapping; release/version/tag/ledger unchanged; owner approval pending |
+| `A06` | SEO and GEO Acceptance / `jm-a06-seo-geo-acceptance` (seo, geo, engineering, general) | 19 existing sitemap routes preserved; canonical/robots/IndexNow allowlist unchanged; unique titles/descriptions; SEO/GEO tests 278 focused pass; claim/duplicate/no-doorway guardrails | `PASS` local mapping; not an artifact; no indexing/submission |
+
+Contract constraint retained: synthetic/local evidence is not independent attestation or publication; missing/unsupported evidence is never promoted to PASS; any future artifact generation/publication requires separate owner authorization and exact-head binding.
 
 ## 5. Independent Review & Final Target
 
@@ -182,8 +186,17 @@ Reviewer: `opencode-go/claude-haiku-5-5` (preferred reviewer), read-only, sessio
 
 **Targeted confirmation (round 2 of max 2): PASS-WITH-NOTES** — F-1…F-4 verified resolved; no new unsupported claims or structural change; F-5 remains accepted; one accepted LOW copy note that Frankfurt/Mainz radius clauses are near-identical but regional pages remain distinct and `seoPilotPages` tests pass. Focused 278 tests, build, `seo:build`, `release:verify` 6/6, `audit:check`, browser acceptance 110 checks and final full regression 341/3 files + 4046/5 tests all pass on the corrected state. No remaining blocker.
 
+## 6. Controlled Push / Draft PR Acceptance — P1 Preflight Pause (2026-12-19T19:38:21Z)
+
+- **Revalidated exact identities:** Main `0bd562e791acbb6636cae9d5e194fe325c926dbe`; local HEAD `566a076ae84821a55a3f213ca1c6915cdf5cd003`; parent Discovery checkpoint `e550b7d123ab9b8e5c1d6c85678af205dc240d38`; both checkpoint signatures verified (`G`, ED25519, key `SHA256:Hu2gnLzluIvhwGuHD9toeQQDFmLq4voRaJu8jSQ4jRs`); worktree clean before correction; exact scope 12 HTML + related docs/indices, 0 changes to sitemap/robots/IndexNow/workflows/security gates/rulesets/version/package/trust anchor.
+- **P0/P1 contract finding:** A01–A06 mapping in the earlier report used provisional labels and did not match the PR #167 Artifact contract profiles. Corrected in §4 to exact contract titles/artifact names; no artifact infrastructure changed; no artifact generation/publication or publisher activation. Because this required documentation changes, **no push and no Draft PR were created**; a signed local documentation-correction checkpoint follows report finalization. **STOP for renewed exact-HEAD approval.**
+- **P2 snapshot (content unchanged):** focused 278/278 PASS; full 4046 passed/5 skipped (341/3 files); browser 110/110 PASS; `release:verify` 6/6 PASS; existing moderate npm-audit finding classified as pre-existing moderate with no dependency upgrade/suppression; release classification candidate `MINOR`, version `2.16.0` unchanged and next `2.17.0` candidate unassigned.
+- **Side effects:** no push/PR/merge/release/tag/deployment/IndexNow/CI/Preview/Production mutation caused by this preflight; Vercel observation only existing Hobby plan and existing production deployments; Actions rate limit observation only; publisher remains disabled.
+
+## 7. Original Local Implementation Target
+
 **FINAL TARGET:**
 
 `TARGETED KEYWORD CONTENT INTEGRATED LOCALLY — EXISTING 19-URL CONTRACT PRESERVED — SEO GEO SECURITY AND QUALITY GATES PASSED — READY FOR OWNER INTEGRATION REVIEW`
 
-**STOP.** No push, PR, merge, release, tag, deployment, IndexNow submission, security-gate change, publisher activation or new tracking occurred.
+**STOP.** No push, PR, merge, release, tag, deployment, IndexNow submission, security-gate change, publisher activation or new tracking occurred. The controlled-push final target (`KEYWORD CONTENT INTEGRATION — DRAFT PR VERIFIED — EXISTING SEO AND SECURITY CONTRACTS PRESERVED — READY FOR OWNER MERGE APPROVAL`) is **NOT reached**: P1 required a documentation-only A01–A06 contract-mapping correction checkpoint; await renewed exact-HEAD owner approval.
