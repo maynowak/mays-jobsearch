@@ -6547,8 +6547,7 @@
       "hasDeployEvidence": true,
       "flags": [
         "no-status-marker",
-        "self-declared-superseded-or-historical",
-        "changed-since-index"
+        "self-declared-superseded-or-historical"
       ]
     },
     {
