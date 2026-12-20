@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2156,
-    "topLevelReports": 817,
+    "reportFilesTotal": 2157,
+    "topLevelReports": 818,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397641777
+    "bytes": 397652944
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 743,
+      "entries": 744,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-20",
-      "reportRefs": 807,
+      "reportRefs": 808,
       "prs": [
         1,
         2,
@@ -139,10 +139,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 941,
+      "tokens": 944,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 37,
+      "uuidFragments": 39,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -202,6 +202,7 @@
       "37428012": "verified",
       "40123366": "numericRunOrDeploymentIds",
       "44685382": "verified",
+      "75606740": "verified",
       "96902540": "numericRunOrDeploymentIds",
       "488964063": "numericRunOrDeploymentIds",
       "2272399879": "numericRunOrDeploymentIds",
@@ -685,6 +686,7 @@
       "823b715": "verified",
       "824e03f": "verified",
       "829f603": "verified",
+      "82ad877c": "uuidFragments",
       "82c81c1": "verified",
       "839d8ea": "verified",
       "840ce1e9": "verified",
@@ -695,6 +697,7 @@
       "86b2878": "verified",
       "8722aed9": "uuidFragments",
       "87475e1": "verified",
+      "87e08091": "uuidFragments",
       "87ffd48f": "uuidFragments",
       "8892a26": "verified",
       "889340866ed5337ef141833310edaf9fe33eca44": "crossRepoRis",
@@ -1235,6 +1238,7 @@
       "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
       "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B-CONTRACT-CORRECTION-EXECUTION-LOG.md",
+      "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01-INTEGRATION-REVIEW-REPORT.md",
@@ -1356,7 +1360,7 @@
     ]
   },
   "linkCheck": {
-    "files": 963,
+    "files": 964,
     "links": 514,
     "localLinks": 375,
     "broken": [
@@ -9239,6 +9243,31 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md",
+      "bytes": 11167,
+      "contentHash": "872e64286d75f0cd",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E — Main Synchronization & MOCEF Integration Acceptance",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-17",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        172,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

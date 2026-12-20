@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "7c9391ee0973a199cf9fc173baba6ee82125c82519c94815e55e3b9b3cc5af87",
-  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E main synchronization: merged main 2.17.0 + local MOCEF reports/evidence, regenerated audit/report indexes"
+  "shaTokenEvidenceSha256": "c8220e98bdede9c76bf80da624096778c9e237380a3536741a08359311317932",
+  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E integration acceptance report/auditlog; local merge with current main 2.17.0, tests/browser pass, review/visual pending guard"
 }
