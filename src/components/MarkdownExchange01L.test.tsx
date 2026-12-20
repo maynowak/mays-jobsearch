@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { LangProvider } from "../i18n";
 import MocefExchangeWorkspace from "./MocefExchangeWorkspace";
 import { createSessionApplicationRepository } from "../lib/applications/sessionRepository";
@@ -105,6 +105,15 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
     chooseFile(input, markdownFile("changes.md", markdown));
 
     expect(input.value).toBe("");
+    // Two-stage selection: the file only opens the shared review dialog; the
+    // import input stays untouched and the workspace stays clean.
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("changes.md")).toBeInTheDocument();
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+    expect(onDirtyChange).toHaveBeenLastCalledWith(false);
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
     expect(await screen.findByText(`Ausgewählte Datei: changes.md (${formatFileSize(markdown.length, "de-DE")})`)).toBeInTheDocument();
     expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
     expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(markdown);
@@ -118,8 +127,19 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
     const input = screen.getByLabelText("MOCEF-Markdown-Datei") as HTMLInputElement;
 
     chooseFile(input, markdownFile("notes.txt", "x", { type: "application/pdf" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Bitte wähle eine Markdown-Datei.");
+    // No name/MIME prefilter: invalid content opens the shared dialog with a
+    // role=alert explanation and no target action; the import input stays empty.
+    const invalidDialog = await screen.findByRole("dialog");
+    expect(invalidDialog).toHaveAttribute("data-import-status", "invalid");
+    expect(within(invalidDialog).getByRole("alert")).toHaveTextContent(
+      "Die Datei enthält keinen MOCEF-Maschinenblock. Bitte verwende eine unveränderte MOCEF-Markdown-Datei.",
+    );
+    expect(invalidDialog.querySelector("[data-import-action]")).toBeNull();
+    expect(within(invalidDialog).getByText("notes.txt")).toBeInTheDocument();
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
     expect(input.value).toBe("");
+    fireEvent.click(within(invalidDialog).getByRole("button", { name: "Abbrechen" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
 
     chooseFile(input, markdownFile("big.md", "x", { size: 1024 * 1024 + 1 }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Die Datei überschreitet das MOCEF-Limit von 1 MiB.");
@@ -134,6 +154,39 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
     expect(await screen.findByRole("alert")).toHaveTextContent("Die ausgewählte Datei ist leer.");
     expect(input.value).toBe("");
     expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
+  });
+
+  it("detects valid MOCEF content by content despite a misleading name, extension and MIME type", async () => {
+    const repository = createSessionApplicationRepository({ initial: [] });
+    renderWorkspace(repository);
+    openImportTab();
+    const input = screen.getByLabelText("MOCEF-Markdown-Datei") as HTMLInputElement;
+    const markdown = serializeApplicationDocument(changesDocument());
+    chooseFile(input, markdownFile("export.bin", markdown, { type: "application/octet-stream" }));
+
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveAttribute("data-import-status", "valid");
+    expect(dialog).toHaveAttribute("data-import-kind", "changes");
+    expect(dialog).toHaveAttribute("data-import-target", "mocef");
+    expect(within(dialog).getByText("export.bin")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
+  });
+
+  it("shows an invalid dialog with role=alert and no action for binary junk", async () => {
+    const repository = createSessionApplicationRepository({ initial: [] });
+    renderWorkspace(repository);
+    openImportTab();
+    const input = screen.getByLabelText("MOCEF-Markdown-Datei") as HTMLInputElement;
+    chooseFile(input, markdownFile("bild.png", "\u0000\u0001PK\u0003binary junk", { type: "image/png" }));
+
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveAttribute("data-import-status", "invalid");
+    expect(dialog.querySelector("[data-import-action]")).toBeNull();
+    expect(within(dialog).getByRole("alert")).toBeInTheDocument();
+    expect(within(dialog).getByText("bild.png")).toBeInTheDocument();
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
+    expect(screen.queryByText(/Neu:|Update:/)).toBeNull();
   });
 
   it("marks typing dirty without prompting per keystroke and guards replacing a dirty file", async () => {
@@ -151,14 +204,25 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
     const firstMarkdown = serializeApplicationDocument(changesDocument("first-job", "First Job"));
     const secondMarkdown = serializeApplicationDocument(changesDocument("second-job", "Second Job"));
     chooseFile(input, markdownFile("first.md", firstMarkdown));
-    expect(confirmSpy).toHaveBeenCalledTimes(1);
-    expect(confirmSpy).toHaveBeenLastCalledWith(expect.stringContaining("verwerfen"));
+    // Stage 1: selection opens the dialog without prompting; the draft and
+    // the file input stay untouched.
+    let dialog = await screen.findByRole("dialog");
+    expect(confirmSpy).not.toHaveBeenCalled();
     expect(textarea).toHaveValue("eigener Entwurf");
     expect(input.value).toBe("");
     expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
 
+    // Stage 2: the explicit replace triggers the dirty guard.
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy).toHaveBeenLastCalledWith(expect.stringContaining("Verwerfen"));
+    expect(textarea).toHaveValue("eigener Entwurf");
+    expect(input.value).toBe("");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
     confirmSpy.mockReturnValue(true);
-    chooseFile(input, markdownFile("first.md", firstMarkdown));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
     expect(confirmSpy).toHaveBeenCalledTimes(2);
     expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
     expect(textarea).toHaveValue(firstMarkdown);
@@ -166,14 +230,24 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
 
     confirmSpy.mockReturnValue(false);
     chooseFile(input, markdownFile("second.md", secondMarkdown));
-    expect(confirmSpy).toHaveBeenCalledTimes(3);
+    // Selection alone never prompts.
+    dialog = await screen.findByRole("dialog");
+    expect(confirmSpy).toHaveBeenCalledTimes(2);
     expect(input.value).toBe("");
     expect(textarea).toHaveValue(firstMarkdown);
     expect(screen.getByText(/Ausgewählte Datei: first\.md/)).toBeInTheDocument();
     expect(screen.getByText(/Neu: 1/)).toBeInTheDocument();
 
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(3);
+    // Cancelling the guard keeps the dialog, the input, the file and preview.
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(textarea).toHaveValue(firstMarkdown);
+    expect(screen.getByText(/Ausgewählte Datei: first\.md/)).toBeInTheDocument();
+    expect(screen.getByText(/Neu: 1/)).toBeInTheDocument();
+
     confirmSpy.mockReturnValue(true);
-    chooseFile(input, markdownFile("second.md", secondMarkdown));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
     expect(confirmSpy).toHaveBeenCalledTimes(4);
     expect(await screen.findByText(/Ausgewählte Datei: second\.md/)).toBeInTheDocument();
     expect(textarea).toHaveValue(secondMarkdown);
@@ -188,6 +262,9 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
     const markdown = serializeApplicationDocument(changesDocument());
     const file = markdownFile("changes.md", markdown);
     chooseFile(input, file);
+    // Two-stage: selection opens the dialog, the explicit action loads it.
+    let dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
     expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
     expect(await screen.findByText(/Ausgewählte Datei: changes\.md/)).toBeInTheDocument();
     await waitFor(() => expect(onDirtyChange).toHaveBeenLastCalledWith(true));
@@ -217,6 +294,8 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
     const freshInput = screen.getByLabelText("MOCEF-Markdown-Datei") as HTMLInputElement;
     chooseFile(freshInput, file);
     expect(freshInput.value).toBe("");
+    dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
     expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
     expect(await screen.findByText(/Ausgewählte Datei: changes\.md/)).toBeInTheDocument();
   });
@@ -271,6 +350,8 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L — MOCEF Markdown file selection an
     openImportTab();
     const markdown = serializeApplicationDocument(changesDocument());
     chooseFile(screen.getByLabelText("MOCEF-Markdown-Datei"), markdownFile("changes.md", markdown));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
     expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
     await waitFor(() => expect(onDirtyChange).toHaveBeenLastCalledWith(true));
 

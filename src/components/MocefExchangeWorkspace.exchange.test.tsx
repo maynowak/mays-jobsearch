@@ -317,7 +317,18 @@ describe("MOCEF workspace C12 — export scope, documents and local roundtrip", 
       size: 16,
       text: async () => "kein MOCEF-Inhalt",
     } as unknown as File);
-    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/enthält keinen MOCEF-Maschinenblock/));
+    // Corrupt content opens the shared dialog with a role=alert explanation,
+    // never offers a target action and never touches the import input. In the
+    // MOCEF area the message names the missing MOCEF machine block.
+    const corruptDialog = await screen.findByRole("dialog");
+    expect(within(corruptDialog).getByRole("alert")).toHaveTextContent(
+      "Die Datei enthält keinen MOCEF-Maschinenblock. Bitte verwende eine unveränderte MOCEF-Markdown-Datei.",
+    );
+    expect(corruptDialog).toHaveAttribute("data-import-status", "invalid");
+    expect(corruptDialog).toHaveAttribute("data-import-kind", "unknown");
+    expect(corruptDialog.querySelector("[data-import-action]")).toBeNull();
+    expect(within(corruptDialog).getByRole("button", { name: "Abbrechen" })).toBeInTheDocument();
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
     expect(screen.queryByText(/No Maschinendaten section/)).toBeNull();
 
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
@@ -329,7 +340,11 @@ describe("MOCEF workspace C12 — export scope, documents and local roundtrip", 
         text: async () => "",
       } as unknown as File);
       await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Die ausgewählte Datei ist leer."));
-      expect(confirmSpy).toHaveBeenCalledTimes(1);
+      // Two-stage selection: neither the corrupt nor the empty file prompts
+      // or replaces the import input on selection alone.
+      expect(confirmSpy).not.toHaveBeenCalled();
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
     } finally {
       confirmSpy.mockRestore();
     }

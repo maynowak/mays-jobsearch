@@ -40,6 +40,11 @@ import ApplicationLetterComparison from "./ApplicationLetterComparison";
 import NewApplicationForm from "./NewApplicationForm";
 import ManualJobDescriptionPrompt from "./ManualJobDescriptionPrompt";
 import MocefExchangeWorkspace from "./MocefExchangeWorkspace";
+import type {
+  ExchangeImportFilePayload,
+  ExchangeImportTarget,
+  ExchangeIncomingImport,
+} from "../lib/import/exchangeImportDetection";
 import {
   parseProfileRouteState,
   writeProfileRouteState,
@@ -105,6 +110,11 @@ type WorkspaceArea = "applications" | "career" | "mocef";
 
 const TARGET_HIGHLIGHT_MS = 1200;
 const JUMP_HIGHLIGHT_MS = 1000;
+// 01F: cross-import jumps arrive after the dialog unmounts and the target
+// preview commits, so the scroll/highlight gets a slightly longer, calmer
+// window than a plain area-button jump.
+const IMPORT_TARGET_HIGHLIGHT_MS = 1800;
+const CROSS_IMPORT_JUMP_DELAY_MS = 60;
 
 function prefersReducedMotion(): boolean {
   return (
@@ -256,6 +266,21 @@ export default function ApplicationsSection({
   const [detailHighlightId, setDetailHighlightId] = useState<string | null>(null);
   const [jumpHighlightArea, setJumpHighlightArea] = useState<WorkspaceArea | null>(null);
   const [jumpHighlightTarget, setJumpHighlightTarget] = useState<string | null>(null);
+  // 01F: a file detected for the other exchange area is handed over once and
+  // consumed by the target area's incoming-import effect.
+  const [pendingCrossImport, setPendingCrossImport] = useState<ExchangeIncomingImport | null>(null);
+  const pendingCrossImportRef = useRef<ExchangeIncomingImport | null>(null);
+  const crossImportJumpTimerRef = useRef<number | null>(null);
+  const crossImportIdRef = useRef(0);
+
+  const resetPendingCrossImport = () => {
+    if (typeof window !== "undefined" && crossImportJumpTimerRef.current !== null) {
+      window.clearTimeout(crossImportJumpTimerRef.current);
+    }
+    crossImportJumpTimerRef.current = null;
+    pendingCrossImportRef.current = null;
+    setPendingCrossImport(null);
+  };
   // FA03: the Career Intelligence dashboard is a pure function of the loaded
   // applications. The timestamp is fixed per mount so the view is stable.
   const [careerAsOf] = useState(() => new Date().toISOString());
@@ -432,6 +457,11 @@ export default function ApplicationsSection({
         window.clearTimeout(jumpHighlightTimerRef.current);
         jumpHighlightTimerRef.current = null;
       }
+      if (crossImportJumpTimerRef.current !== null) {
+        window.clearTimeout(crossImportJumpTimerRef.current);
+        crossImportJumpTimerRef.current = null;
+      }
+      pendingCrossImportRef.current = null;
       if (revealFrameRef.current !== null) {
         window.cancelAnimationFrame(revealFrameRef.current);
         revealFrameRef.current = null;
@@ -444,7 +474,18 @@ export default function ApplicationsSection({
   useEffect(() => {
     repositoryRef.current = repository;
     operationsRef.current.forEach((controller) => controller.abort());
+    // 01F: a pending cross-import handoff and its jump timer belong to the
+    // previous repository and must never surface in the new one.
+    resetPendingCrossImport();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [repository]);
+
+  useEffect(() => {
+    // 01F: an identity switch discards a pending cross-import handoff and its
+    // jump timer; nothing is carried into the next identity scope.
+    resetPendingCrossImport();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [careerIdentityScope]);
 
   const notify = (next: SessionApplicationV1[]) => {
     if (!mountedRef.current || repositoryRef.current !== repository) return;
@@ -721,6 +762,15 @@ export default function ApplicationsSection({
   const showInitialLoadError =
     repositoryReady && !hasLoaded && !loading && Boolean(loadError) && applications.length === 0;
   const showRefreshError = repositoryReady && hasLoaded && !loading && Boolean(loadError);
+
+  useEffect(() => {
+    // 01F: the career-context area is only mounted while applications are
+    // shown; a pending handoff for it must not survive to reappear later.
+    if (showData) return;
+    if (pendingCrossImportRef.current?.target !== "career-context") return;
+    resetPendingCrossImport();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showData]);
 
   const replace = (updated: SessionApplicationV1) => {
     const next = applicationsRef.current.map((application) =>
@@ -1733,7 +1783,13 @@ export default function ApplicationsSection({
     if (onOpenLetter) onOpenLetter(job);
   };
 
-  const focusAreaTarget = (targetId: "applications-title" | "applications-career-title" | "mocef-workspace") => {
+  type JumpTargetId =
+    | "applications-title"
+    | "applications-career-title"
+    | "mocef-workspace"
+    | "career-context-exchange";
+
+  const focusAreaTarget = (targetId: JumpTargetId) => {
     if (typeof window === "undefined") return;
     window.setTimeout(() => {
       const element = document.getElementById(targetId);
@@ -1747,15 +1803,16 @@ export default function ApplicationsSection({
   // K08: the area buttons are jump navigation, not content tabs. Each jump
   // briefly highlights the clicked button and the target section/heading and
   // then returns to the normal style; no persistent active state is stored.
-  const performAreaJump = (area: WorkspaceArea) => {
+  const flashJumpTarget = (
+    targetId: JumpTargetId,
+    area: WorkspaceArea | null,
+    durationMs: number = JUMP_HIGHLIGHT_MS,
+  ) => {
     if (typeof window === "undefined") return;
-    const targetId: "applications-title" | "applications-career-title" | "mocef-workspace" =
-      area === "applications"
-        ? "applications-title"
-        : area === "career"
-          ? "applications-career-title"
-          : "mocef-workspace";
-    setActiveArea(area);
+    if (crossImportJumpTimerRef.current !== null) {
+      window.clearTimeout(crossImportJumpTimerRef.current);
+      crossImportJumpTimerRef.current = null;
+    }
     if (jumpHighlightTimerRef.current !== null) {
       window.clearTimeout(jumpHighlightTimerRef.current);
     }
@@ -1767,8 +1824,61 @@ export default function ApplicationsSection({
         setJumpHighlightArea(null);
         setJumpHighlightTarget(null);
       }
-    }, JUMP_HIGHLIGHT_MS);
+    }, durationMs);
     focusAreaTarget(targetId);
+  };
+
+  const performAreaJump = (area: WorkspaceArea) => {
+    if (typeof window === "undefined") return;
+    const targetId: JumpTargetId =
+      area === "applications"
+        ? "applications-title"
+        : area === "career"
+          ? "applications-career-title"
+          : "mocef-workspace";
+    setActiveArea(area);
+    flashJumpTarget(targetId, area);
+  };
+
+  const handleCrossImportHandled = (id: number) => {
+    setPendingCrossImport((current) => (current && current.id === id ? null : current));
+    const pending = pendingCrossImportRef.current;
+    if (!pending || pending.id !== id) return;
+    pendingCrossImportRef.current = null;
+    const targetId: JumpTargetId =
+      pending.target === "mocef" ? "mocef-workspace" : "career-context-exchange";
+    const area: WorkspaceArea = pending.target === "mocef" ? "mocef" : "career";
+    // 01F: the jump starts only after the target area has consumed the
+    // incoming import: the dialog is unmounted, the scroll lock released and
+    // the target preview committed before scroll/focus/highlight begin.
+    if (crossImportJumpTimerRef.current !== null) {
+      window.clearTimeout(crossImportJumpTimerRef.current);
+    }
+    crossImportJumpTimerRef.current = window.setTimeout(() => {
+      crossImportJumpTimerRef.current = null;
+      if (!mountedRef.current) return;
+      flashJumpTarget(targetId, area, IMPORT_TARGET_HIGHLIGHT_MS);
+    }, CROSS_IMPORT_JUMP_DELAY_MS);
+  };
+
+  // 01F: the source area hands the file over on an explicit dialog click; the
+  // target area opens through its own incoming-import effect, never on file
+  // selection alone. Only the handoff and area switch happen here; the target
+  // jump (scroll/focus/highlight) is scheduled once the handoff is handled.
+  // Returns false when the requested target area is not mounted/available
+  // (career context without applications), so no stale pending handoff exists.
+  const requestCrossImport = (target: ExchangeImportTarget, file: ExchangeImportFilePayload): boolean => {
+    if (target === "career-context" && !showData) return false;
+    crossImportIdRef.current += 1;
+    const next = { id: crossImportIdRef.current, target, file };
+    pendingCrossImportRef.current = next;
+    if (crossImportJumpTimerRef.current !== null) {
+      window.clearTimeout(crossImportJumpTimerRef.current);
+      crossImportJumpTimerRef.current = null;
+    }
+    setPendingCrossImport(next);
+    setActiveArea(target === "mocef" ? "mocef" : "career");
+    return true;
   };
 
   useEffect(() => {
@@ -2061,7 +2171,16 @@ export default function ApplicationsSection({
                 selectApplication(applicationId);
               }}
             />
-            <CareerContextExchange baseContext={careerContext} onApply={setCareerContext} onReset={resetCareerContext} />
+            <CareerContextExchange
+              baseContext={careerContext}
+              onApply={setCareerContext}
+              onReset={resetCareerContext}
+              onOpenExternalImport={requestCrossImport}
+              incomingImport={pendingCrossImport?.target === "career-context" ? pendingCrossImport : null}
+              onIncomingImportHandled={handleCrossImportHandled}
+              contextKey={careerIdentityScope}
+              jumpHighlighted={jumpHighlightTarget === "career-context-exchange"}
+            />
           </section>
       )}
 
@@ -2839,6 +2958,9 @@ export default function ApplicationsSection({
         openRequest={mocefOpenRequest}
         closeRequest={mocefCloseRequest}
         onCloseResult={handleMocefCloseResult}
+        onOpenExternalImport={requestCrossImport}
+        incomingImport={pendingCrossImport?.target === "mocef" ? pendingCrossImport : null}
+        onIncomingImportHandled={handleCrossImportHandled}
       />
       {migration ? (
         <ApplicationMigrationDialog

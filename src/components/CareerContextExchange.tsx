@@ -10,12 +10,30 @@ import {
   type CareerContextImportPreview,
 } from "../lib/career/contextExchange";
 import type { CareerContextV1 } from "../lib/career/knowledge";
+import {
+  detectExchangeImport,
+  type DetectedExchangeImport,
+  type ExchangeImportFilePayload,
+  type ExchangeImportTarget,
+  type ExchangeIncomingImport,
+} from "../lib/import/exchangeImportDetection";
+import ExchangeImportDialog from "./ExchangeImportDialog";
 import "../career-context-collapsible.css";
 
 export interface CareerContextExchangeProps {
   baseContext: CareerContextV1;
   onApply?: (context: CareerContextV1) => void;
   onReset?: () => void;
+  /** Optional: forwards a file detected for the other target area. */
+  onOpenExternalImport?: (target: ExchangeImportTarget, file: ExchangeImportFilePayload) => boolean | void;
+  /** Optional: an import handed over from the other exchange area. */
+  incomingImport?: ExchangeIncomingImport | null;
+  /** Optional: acknowledges a consumed incoming import. */
+  onIncomingImportHandled?: (id: number) => void;
+  /** Optional: identity/context key; a change discards a pending dialog. */
+  contextKey?: string;
+  /** Optional: transient jump-navigation highlight on the section. */
+  jumpHighlighted?: boolean;
 }
 
 const ISSUE_KEYS: Record<string, string> = {
@@ -57,7 +75,16 @@ interface GroupedCareerIssue {
   fields: string[];
 }
 
-export function CareerContextExchange({ baseContext, onApply, onReset }: CareerContextExchangeProps) {
+export function CareerContextExchange({
+  baseContext,
+  onApply,
+  onReset,
+  onOpenExternalImport,
+  incomingImport = null,
+  onIncomingImportHandled,
+  contextKey = "",
+  jumpHighlighted = false,
+}: CareerContextExchangeProps) {
   const { t, lang } = useLang();
   const [markdown, setMarkdown] = useState("");
   const [selectedFile, setSelectedFile] = useState<{ name: string; size: number } | null>(null);
@@ -68,10 +95,18 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
   const [confirmed, setConfirmed] = useState(false);
   const [exported, setExported] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  // 01F: a selected file only opens the shared review dialog; the editor is
+  // untouched until the user explicitly confirms the target action.
+  const [pendingImport, setPendingImport] = useState<{
+    file: ExchangeImportFilePayload;
+    detection: DetectedExchangeImport;
+  } | null>(null);
   // FT02: local-only collapsed default; never persisted or restored.
   const [open, setOpen] = useState(false);
   const ownApplyRef = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const incomingHandledRef = useRef(onIncomingImportHandled);
+  const readEpochRef = useRef(0);
 
   // Unsaved Markdown input or a live preview must be explicitly discarded.
   const dirty = markdown.length > 0 || preview !== null;
@@ -158,16 +193,20 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     setError(t(classifyParse ? parseFallbackKey(causeIssues) : fallbackKey));
   };
 
-  const prepare = () => {
+  const prepareText = (text: string) => {
     setApplied(null);
     setConfirmed(false);
     setError(null);
     setIssues([]);
     try {
-      setPreview(parseAndPreviewCareerContextMarkdown(baseContext, markdown));
+      setPreview(parseAndPreviewCareerContextMarkdown(baseContext, text));
     } catch (cause) {
       fail(cause, "career.context.errorRead", true);
     }
+  };
+
+  const prepare = () => {
+    prepareText(markdown);
   };
 
   const apply = () => {
@@ -195,6 +234,7 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
   };
 
   const clearImportState = () => {
+    readEpochRef.current += 1;
     setMarkdown("");
     setSelectedFile(null);
     setPreview(null);
@@ -235,54 +275,70 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     onReset?.();
   };
 
+  const dismissPendingImport = () => {
+    readEpochRef.current += 1;
+    setPendingImport(null);
+  };
+
   const readFile = async (file: File | undefined) => {
     if (!file) return;
-    if (!/\.md$/i.test(file.name) && file.type !== "text/markdown" && file.type !== "text/plain") {
-      setIssues([]);
-      setError(t("career.context.fileType"));
-      return;
-    }
+    // 01F: every new selection invalidates an older in-flight read; only the
+    // newest read may open the shared dialog. File name and MIME type are
+    // metadata only — the validated content alone decides.
+    const epoch = ++readEpochRef.current;
     if (file.size > 1024 * 1024) {
+      setPendingImport(null);
       setIssues([]);
       setError(t("career.context.tooLarge"));
       return;
     }
-    if (!confirmDiscard()) return;
-    if (dirty) clearImportState();
+    // 01F: the existing editor input stays untouched. The file only opens the
+    // shared dialog; replacement is guarded by confirmDiscard on explicit use.
+    setPendingImport(null);
     try {
       const text = await file.text();
+      if (epoch !== readEpochRef.current) return;
       if (!text.trim()) {
-        setMarkdown("");
-        setSelectedFile(null);
-        setPreview(null);
-        setApplied(null);
-        setConfirmed(false);
-        setExported(false);
-        setDownloadUrl(null);
-        setIssues([]);
+        // 01F: an empty file never clears the editor; it only reports why the
+        // selection cannot be imported.
         setError(t("career.context.emptyFile"));
         return;
       }
-      setMarkdown(text);
-      setSelectedFile({ name: file.name, size: file.size });
-      setPreview(null);
-      setApplied(null);
-      setConfirmed(false);
-      setExported(false);
-      setDownloadUrl(null);
-      setIssues([]);
-      setError(null);
+      // A previous editor/preview error stays visible: the dialog only adds
+      // the file review on top and the editor content is unchanged.
+      setPendingImport({
+        file: { name: file.name, size: file.size, markdown: text },
+        detection: detectExchangeImport(text, "career-context"),
+      });
     } catch {
-      setMarkdown("");
-      setSelectedFile(null);
-      setPreview(null);
-      setApplied(null);
-      setConfirmed(false);
-      setExported(false);
-      setDownloadUrl(null);
-      setIssues([]);
+      if (epoch !== readEpochRef.current) return;
+      // 01F: a read failure keeps the current editor content and only reports
+      // the failed selection.
       setError(t("career.context.readFailed"));
     }
+  };
+
+  const openImportTarget = (target: ExchangeImportTarget) => {
+    if (!pendingImport) return;
+    const { file } = pendingImport;
+    if (target !== "career-context") {
+      // Wrong target area: never touch this editor, hand the file over.
+      setPendingImport(null);
+      if (onOpenExternalImport) {
+        onOpenExternalImport(target, file);
+        return;
+      }
+      setIssues([]);
+      setError(t("career.context.errorMocef"));
+      return;
+    }
+    if (!confirmDiscard()) return;
+    clearImportState();
+    setPendingImport(null);
+    setOpen(true);
+    setMarkdown(file.markdown);
+    setSelectedFile({ name: file.name, size: file.size });
+    prepareText(file.markdown);
   };
 
   const onFile = (event: ChangeEvent<HTMLInputElement>) => {
@@ -291,6 +347,44 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     input.value = "";
     void readFile(file);
   };
+
+  useEffect(() => {
+    incomingHandledRef.current = onIncomingImportHandled;
+  });
+
+  useEffect(() => {
+    // 01F: an identity/context switch discards a pending dialog and any
+    // in-flight file read without applying anything — the file belongs to the
+    // previous context.
+    readEpochRef.current += 1;
+    setPendingImport(null);
+  }, [contextKey, baseContext]);
+
+  useEffect(() => () => {
+    // A pending read must never resolve into an unmounted component.
+    readEpochRef.current += 1;
+  }, []);
+
+  useEffect(() => {
+    // 01F: a file handed over from the other exchange area opens this area
+    // explicitly; unsaved input is guarded by the existing discard prompt and
+    // stays untouched when the prompt is cancelled.
+    if (!incomingImport || incomingImport.target !== "career-context") return;
+    const { id, file } = incomingImport;
+    readEpochRef.current += 1;
+    setPendingImport(null);
+    setOpen(true);
+    if (!confirmDiscard()) {
+      incomingHandledRef.current?.(id);
+      return;
+    }
+    clearImportState();
+    setMarkdown(file.markdown);
+    setSelectedFile({ name: file.name, size: file.size });
+    prepareText(file.markdown);
+    incomingHandledRef.current?.(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [incomingImport]);
 
   const blocked =
     !preview ||
@@ -303,7 +397,12 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
     : (open ? "Close workspace" : "Open workspace");
 
   return (
-    <section className="career-context-exchange" aria-labelledby="career-context-exchange-title">
+    <section
+      id="career-context-exchange"
+      tabIndex={-1}
+      className={`career-context-exchange${jumpHighlighted ? " applications-jump-target" : ""}`}
+      aria-labelledby="career-context-exchange-title"
+    >
       <div className="career-context-exchange__head">
         <h4 id="career-context-exchange-title" className="career-context-exchange__title">{t("career.context.title")}</h4>
         <button
@@ -443,6 +542,15 @@ export function CareerContextExchange({ baseContext, onApply, onReset }: CareerC
           </>
         ) : null}
       </div>
+      {pendingImport && (
+        <ExchangeImportDialog
+          file={pendingImport.file}
+          detection={pendingImport.detection}
+          currentTarget="career-context"
+          onOpenTarget={openImportTarget}
+          onCancel={dismissPendingImport}
+        />
+      )}
     </section>
   );
 }

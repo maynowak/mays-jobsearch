@@ -24648,3 +24648,278 @@ button.application-status-badge:focus-visible,
   overflow-wrap: anywhere;
   text-align: left;
 }
+
+/* ==========================================================================
+   JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01 — shared exchange import
+   dialog. Compact modal above the exchange workspaces; content-based target
+   detection is shown as metadata only (the file name never drives it).
+   ========================================================================== */
+
+.exchange-import-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  /* Above the workspace/help overlays (help dialog uses 92). */
+  z-index: 94;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  background: rgba(2, 12, 24, 0.72);
+}
+
+.exchange-import-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: min(90vh, 100%);
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.exchange-import-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.exchange-import-dialog__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.exchange-import-dialog__close:hover {
+  color: var(--brand-dark);
+}
+
+.exchange-import-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 0;
+}
+
+.exchange-import-dialog__file {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__file-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__file-size {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exchange-import-dialog__facts {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.exchange-import-dialog__fact {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: 4px 12px;
+  min-width: 0;
+  margin: 0;
+}
+
+.exchange-import-dialog__fact dt {
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__fact dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__error {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--red);
+  background: var(--surface-form);
+  color: var(--red);
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__hint--safety {
+  color: var(--text);
+}
+
+.exchange-import-dialog__hint--wrong {
+  color: var(--text);
+  border-left: 3px solid var(--brand-dark);
+  padding-left: 8px;
+  font-weight: 500;
+}
+
+.exchange-import-dialog__raw {
+  margin-top: 12px;
+}
+
+.exchange-import-dialog__raw summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  color: var(--brand-dark);
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__raw summary::-webkit-details-marker {
+  display: none;
+}
+
+.exchange-import-dialog__raw summary:hover {
+  color: var(--text);
+}
+
+.exchange-import-dialog__raw-chevron {
+  flex: 0 0 auto;
+  display: inline-block;
+  font-size: 0.9em;
+  line-height: 1;
+  transition: transform 150ms ease;
+}
+
+.exchange-import-dialog__raw[open] .exchange-import-dialog__raw-chevron {
+  transform: rotate(90deg);
+}
+
+.exchange-import-dialog__raw-pre {
+  margin: 8px 0 0;
+  max-height: 240px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px;
+  background: var(--surface-form);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.exchange-import-dialog button:focus-visible,
+.exchange-import-dialog summary:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .exchange-import-dialog {
+    width: min(560px, 100%);
+    padding: 14px;
+  }
+
+  .exchange-import-dialog__actions {
+    justify-content: stretch;
+  }
+
+  .exchange-import-dialog__actions .letter-btn,
+  .exchange-import-dialog__actions .btn-ghost {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .exchange-import-dialog {
+    padding: 12px;
+  }
+
+  .exchange-import-dialog__title {
+    font-size: 1.05rem;
+  }
+
+  .exchange-import-dialog__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exchange-import-dialog__fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .exchange-import-dialog__actions .letter-btn,
+  .exchange-import-dialog__actions .btn-ghost {
+    width: 100%;
+  }
+
+  .exchange-import-dialog__raw-pre {
+    max-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exchange-import-dialog,
+  .exchange-import-dialog__raw summary,
+  .exchange-import-dialog__raw-chevron {
+    transition: none;
+    animation: none;
+  }
+
+  .exchange-import-dialog .letter-btn:hover,
+  .exchange-import-dialog .btn-ghost:hover {
+    transform: none;
+  }
+}

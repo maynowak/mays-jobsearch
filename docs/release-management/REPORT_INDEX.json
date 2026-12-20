@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2157,
-    "topLevelReports": 818,
+    "reportFilesTotal": 2158,
+    "topLevelReports": 819,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397651290
+    "bytes": 397662895
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 745,
+      "entries": 746,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-20",
-      "reportRefs": 808,
+      "reportRefs": 809,
       "prs": [
         1,
         2,
@@ -139,7 +139,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 945,
+      "tokens": 946,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 40,
@@ -554,6 +554,7 @@
       "553d83d": "verified",
       "559cd55": "verified",
       "55d3d8bc": "verified",
+      "5739cb31": "verified",
       "579b5b9": "verified",
       "57ca9fe": "verified",
       "59cbb64": "verified",
@@ -1361,7 +1362,7 @@
     ]
   },
   "linkCheck": {
-    "files": 964,
+    "files": 965,
     "links": 514,
     "localLinks": 375,
     "broken": [
@@ -9273,6 +9274,30 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01.md",
+      "bytes": 11605,
+      "contentHash": "e96f5b9c526c1c0a",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01 — Shared Content-Detected Import Dialog",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]

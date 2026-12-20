@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CareerContextExchange } from "./CareerContextExchange";
 import { exportCareerContextMarkdown } from "../lib/career/contextExchange";
@@ -48,6 +48,20 @@ function markdownFile(name: string, text: string, options?: { type?: string; siz
       return text;
     },
   } as unknown as File;
+}
+
+function deferredMarkdownFile(name: string, text: string): { file: File; resolve: () => void } {
+  let resolveText: (value: string) => void = () => {};
+  const promise = new Promise<string>((resolve) => {
+    resolveText = resolve;
+  });
+  const file = {
+    name,
+    type: "text/markdown",
+    size: text.length,
+    text: () => promise,
+  } as unknown as File;
+  return { file, resolve: () => resolveText(text) };
 }
 
 describe("CareerContextExchange", () => {
@@ -156,6 +170,16 @@ describe("CareerContextExchange", () => {
       const markdown = exportCareerContextMarkdown(base);
       chooseFile(input, markdownFile("context.md", markdown));
       expect(input.value).toBe("");
+
+      // Two-stage selection: the file only opens the shared review dialog;
+      // the editor and preview stay untouched until the explicit action.
+      const dialog = await screen.findByRole("dialog");
+      expect(within(dialog).getByText("context.md")).toBeInTheDocument();
+      expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
+      expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+      expect(screen.queryByRole("heading", { name: "Vorschau" })).toBeNull();
+
+      fireEvent.click(within(dialog).getByRole("button", { name: "Im Karriere-Kontext prüfen" }));
       expect(await screen.findByText(`Ausgewählte Datei: context.md (${formatFileSize(markdown.length, "de-DE")})`)).toBeInTheDocument();
       expect(screen.getByLabelText("Markdown-Import")).toHaveValue(markdown);
       fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
@@ -177,9 +201,20 @@ describe("CareerContextExchange", () => {
     const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
 
     chooseFile(input, markdownFile("context.txt", "x", { type: "application/pdf" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Bitte wähle eine Markdown-Datei.");
-    expect(input.value).toBe("");
+    // No name/MIME prefilter: the invalid content opens the shared dialog
+    // with a role=alert explanation and no target action; the editor stays
+    // untouched.
+    const invalidDialog = await screen.findByRole("dialog");
+    expect(invalidDialog).toHaveAttribute("data-import-status", "invalid");
+    expect(within(invalidDialog).getByRole("alert")).toHaveTextContent(
+      "Erwartet wird genau ein JSON-Block im Markdown.",
+    );
+    expect(invalidDialog.querySelector("[data-import-action]")).toBeNull();
+    expect(within(invalidDialog).getByText("context.txt")).toBeInTheDocument();
     expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
+    expect(input.value).toBe("");
+    fireEvent.click(within(invalidDialog).getByRole("button", { name: "Abbrechen" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
 
     chooseFile(input, markdownFile("big.md", "x", { size: 1024 * 1024 + 1 }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Die Datei überschreitet das Limit von 1 MiB.");
@@ -194,6 +229,104 @@ describe("CareerContextExchange", () => {
     expect(input.value).toBe("");
     expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
     expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+  });
+
+  it("detects a valid career export by content even with a misleading name, extension and MIME type", async () => {
+    const base = context();
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+    const markdown = exportCareerContextMarkdown(base, { includeLocator: false });
+    chooseFile(input, markdownFile("export.bin", markdown, { type: "application/octet-stream" }));
+
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveAttribute("data-import-status", "valid");
+    expect(dialog).toHaveAttribute("data-import-kind", "career-context");
+    expect(dialog).toHaveAttribute("data-import-target", "career-context");
+    expect(within(dialog).getByText("export.bin")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
+  });
+
+  it("shows an invalid dialog with role=alert and no action for binary junk", async () => {
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={context()} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+    chooseFile(input, markdownFile("bild.png", "\u0000\u0001PK\u0003binary junk", { type: "image/png" }));
+
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveAttribute("data-import-status", "invalid");
+    expect(dialog.querySelector("[data-import-action]")).toBeNull();
+    expect(within(dialog).getByRole("alert")).toBeInTheDocument();
+    expect(within(dialog).getByText("bild.png")).toBeInTheDocument();
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
+    expect(screen.queryByRole("heading", { name: "Vorschau" })).toBeNull();
+  });
+
+  it("discards a delayed file read when the context changes before it resolves", async () => {
+    const base = context();
+    const markdown = exportCareerContextMarkdown(base);
+    const view = render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} contextKey="scope-a" />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+    const deferred = deferredMarkdownFile("slow.md", markdown);
+    chooseFile(input, deferred.file);
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    view.rerender(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} contextKey="scope-b" />
+      </LangProvider>,
+    );
+    await act(async () => {
+      deferred.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByLabelText("Markdown-Import")).toHaveValue("");
+    expect(screen.queryByRole("heading", { name: "Vorschau" })).toBeNull();
+  });
+
+  it("keeps only the newest selection when an older delayed read resolves later", async () => {
+    const base = context();
+    render(
+      <LangProvider>
+        <CareerContextExchange baseContext={base} />
+      </LangProvider>,
+    );
+    openWorkspace();
+    const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
+    const firstMarkdown = exportCareerContextMarkdown(base, { includeLocator: false });
+    const secondMarkdown = exportCareerContextMarkdown(base, { includeLocator: true });
+    const deferred = deferredMarkdownFile("first-slow.md", firstMarkdown);
+    chooseFile(input, deferred.file);
+    chooseFile(input, markdownFile("second.md", secondMarkdown));
+
+    let dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("second.md")).toBeInTheDocument();
+
+    await act(async () => {
+      deferred.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText("second.md")).toBeInTheDocument();
+    expect(within(dialog).queryByText("first-slow.md")).toBeNull();
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
   });
 
   it("guards unsaved Markdown on file selection, export and reset; cancel keeps text/errors", async () => {
@@ -213,12 +346,30 @@ describe("CareerContextExchange", () => {
 
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
     chooseFile(input, markdownFile("context.md", exportCareerContextMarkdown(base)));
-    expect(confirmSpy).toHaveBeenCalledTimes(1);
-    expect(confirmSpy).toHaveBeenLastCalledWith(expect.stringContaining("ungespeicherte Eingaben"));
-    expect(input.value).toBe("");
+    // Two-stage: selection opens the dialog without any prompt; the unsaved
+    // text, the previous error and the file input all stay untouched.
+    const dialog = await screen.findByRole("dialog");
+    expect(confirmSpy).not.toHaveBeenCalled();
     expect(textarea).toHaveValue("Unsaved Markdown");
     expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
     expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+    expect(input.value).toBe("");
+
+    // The dirty guard fires only on the explicit replace action in the dialog.
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im Karriere-Kontext prüfen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy).toHaveBeenLastCalledWith(expect.stringContaining("ungespeicherte Eingaben"));
+    // Cancelling keeps the dialog open and changes nothing.
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(textarea).toHaveValue("Unsaved Markdown");
+    expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+
+    // Aborting the dialog (X) keeps everything as well.
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Importdialog schließen" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(textarea).toHaveValue("Unsaved Markdown");
+    expect(screen.getByRole("alert")).toHaveTextContent("Der Import konnte nicht gelesen werden.");
 
     fireEvent.click(screen.getByRole("button", { name: "Aktuellen Kontext exportieren" }));
     expect(confirmSpy).toHaveBeenCalledTimes(2);
@@ -253,25 +404,51 @@ describe("CareerContextExchange", () => {
     const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
     const firstMarkdown = exportCareerContextMarkdown(base);
     chooseFile(input, markdownFile("first.md", firstMarkdown));
+    // Stage 1: the dialog opens; the editor is untouched.
+    let dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(/first\.md/)).toBeInTheDocument();
+    expect(textarea).toHaveValue("");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+    // Stage 2: the explicit action loads the file and builds the preview.
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im Karriere-Kontext prüfen" }));
     expect(await screen.findByText(/Ausgewählte Datei: first\.md/)).toBeInTheDocument();
+    expect(textarea).toHaveValue(firstMarkdown);
     fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));
     expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
 
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
     chooseFile(input, markdownFile("second.md", firstMarkdown));
-    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    // Stage 1: the dialog opens without prompting and without touching the
+    // loaded file, the text or the preview.
+    dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(/second\.md/)).toBeInTheDocument();
+    expect(confirmSpy).not.toHaveBeenCalled();
     expect(input.value).toBe("");
     expect(textarea).toHaveValue(firstMarkdown);
     expect(screen.getByText(/Ausgewählte Datei: first\.md/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
 
+    // Stage 2: the explicit replace triggers the dirty guard.
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im Karriere-Kontext prüfen" }));
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy).toHaveBeenLastCalledWith(expect.stringContaining("ungespeicherte Eingaben"));
+    // Cancelling keeps the dialog, the filename, the text and the preview.
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(textarea).toHaveValue(firstMarkdown);
+    expect(screen.getByText(/Ausgewählte Datei: first\.md/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+
     confirmSpy.mockReturnValue(true);
-    chooseFile(input, markdownFile("second.md", firstMarkdown));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Im Karriere-Kontext prüfen" }));
     expect(confirmSpy).toHaveBeenCalledTimes(2);
     expect(input.value).toBe("");
     expect(await screen.findByText(/Ausgewählte Datei: second\.md/)).toBeInTheDocument();
     await waitFor(() => expect(textarea).toHaveValue(firstMarkdown));
-    expect(screen.queryByRole("heading", { name: "Vorschau" })).toBeNull();
+    // The confirmed replacement produces a preview but is never applied
+    // without the separate explicit confirmation step.
+    expect(screen.getByRole("heading", { name: "Vorschau" })).toBeInTheDocument();
+    expect(screen.queryByText(/Import übernommen/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Import übernehmen" })).toBeDisabled();
   });
 
   it("export and reset proceed after confirmation and clear state/filename/errors", () => {
@@ -385,6 +562,12 @@ describe("CareerContextExchange — 01M collapsible workspace defaults and state
     const input = screen.getByLabelText("Karriere-Kontext-Markdown-Datei") as HTMLInputElement;
     const markdown = exportCareerContextMarkdown(base);
     chooseFile(input, markdownFile("context.md", markdown));
+    // Two-stage selection: dialog first, editor untouched, no prompt.
+    const dialog = await screen.findByRole("dialog");
+    expect(confirmSpy).not.toHaveBeenCalled();
+    expect(textarea).toHaveValue("");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im Karriere-Kontext prüfen" }));
     expect(await screen.findByText(/Ausgewählte Datei: context\.md/)).toBeInTheDocument();
     expect(textarea).toHaveValue(markdown);
     fireEvent.click(screen.getByRole("button", { name: "Vorschau erstellen" }));

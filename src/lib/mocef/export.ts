@@ -184,6 +184,47 @@ export function buildTemplate(lang: "de" | "en" = "de"): MocefExportedFile {
   return { fileName: "mocef-ai-template.md", markdown: serializeApplicationDocument(document, "MOCEF — KI-Vorlage"), document, part: 1, totalParts: 1 };
 }
 
+/**
+ * Builds the downloadable synthetic MOCEF portfolio example. Exported so the
+ * owner acceptance test can verify that this self-exported file is recognized
+ * by content-only detection like every other export (behavior unchanged).
+ */
+export function buildSyntheticExample(): MocefExportedFile {
+  const document: MocefApplicationDocument = {
+    format: MOCEF_APPLICATION_FORMAT,
+    schemaVersion: MOCEF_SCHEMA_VERSION,
+    kind: "portfolio",
+    documentId: `mocef-synthetic-${Date.now()}`,
+    generatedAt: nowIso(),
+    language: "de",
+    producer: { kind: "jobsearch", name: "mays-job-matcher" },
+    exportScope: "selected_fields",
+    snapshot: [{
+      applicationId: "synthetic-example-application",
+      version: 1,
+      job: {
+        jobId: "synthetic-example-job",
+        title: "Cloud Engineer (synthetisch)",
+        companyName: "Beispiel GmbH (synthetisch)",
+        location: ["Darmstadt"],
+        source: ["manual"],
+        jobOrigin: "manual",
+      },
+      status: "draft",
+      documents: { documentStatus: "draft" },
+    }],
+    operations: [],
+    extensions: {},
+  };
+  return {
+    fileName: "mocef-synthetic-example.md",
+    markdown: serializeApplicationDocument(document, "MOCEF — Synthetisches Beispiel"),
+    document,
+    part: 1,
+    totalParts: 1,
+  };
+}
+
 export function buildChangesTemplate(applications: SessionApplicationV1[], storage: MocefStorage): MocefExportedFile {
   const targets = applications.map((application) => ({ storage, id: application.localId, version: application.version }));
   const document: MocefApplicationDocument = {

@@ -8,6 +8,7 @@ import {
   buildChangesTemplate,
   buildConflictReport,
   buildPortfolioFiles,
+  buildSyntheticExample,
   buildTemplate,
   collectAllApplications,
   type MocefConflictReportInput,
@@ -22,7 +23,6 @@ import {
 } from "../lib/mocef/preview";
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
 import { compareMocefPortfolio, type MocefPortfolioComparison, type MocefPortfolioOptionalGroup } from "../lib/mocef/portfolio";
-import { serializeApplicationDocument, nowIso } from "../lib/mocef/serializer";
 import {
   parseProfileRouteState,
   writeProfileRouteState,
@@ -30,6 +30,15 @@ import {
 } from "../lib/profileRoute";
 import MocefHelpDialog from "./MocefHelpDialog";
 import MocefWorkflowPanel from "./MocefWorkflowPanel";
+import ExchangeImportDialog from "./ExchangeImportDialog";
+import {
+  detectExchangeImport,
+  mocefImportErrorKey,
+  type DetectedExchangeImport,
+  type ExchangeImportFilePayload,
+  type ExchangeImportTarget,
+  type ExchangeIncomingImport,
+} from "../lib/import/exchangeImportDetection";
 
 interface Props {
   repository: ApplicationRepository;
@@ -50,6 +59,12 @@ interface Props {
   closeRequest?: number;
   /** Optional: reports whether a parent close request actually closed the workspace. */
   onCloseResult?: (closed: boolean) => void;
+  /** Optional: forwards a file detected for the other target area. */
+  onOpenExternalImport?: (target: ExchangeImportTarget, file: ExchangeImportFilePayload) => boolean | void;
+  /** Optional: an import handed over from the other exchange area. */
+  incomingImport?: ExchangeIncomingImport | null;
+  /** Optional: acknowledges a consumed incoming import. */
+  onIncomingImportHandled?: (id: number) => void;
 }
 
 function downloadFile(fileName: string, markdown: string) {
@@ -63,36 +78,6 @@ function downloadFile(fileName: string, markdown: string) {
   anchor.click();
   anchor.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function syntheticExample(): string {
-  const document: MocefApplicationDocument = {
-    format: "mays.application-exchange",
-    schemaVersion: 1,
-    kind: "portfolio",
-    documentId: `mocef-synthetic-${Date.now()}`,
-    generatedAt: nowIso(),
-    language: "de",
-    producer: { kind: "jobsearch", name: "mays-job-matcher" },
-    exportScope: "selected_fields",
-    snapshot: [{
-      applicationId: "synthetic-example-application",
-      version: 1,
-      job: {
-        jobId: "synthetic-example-job",
-        title: "Cloud Engineer (synthetisch)",
-        companyName: "Beispiel GmbH (synthetisch)",
-        location: ["Darmstadt"],
-        source: ["manual"],
-        jobOrigin: "manual",
-      },
-      status: "draft",
-      documents: { documentStatus: "draft" },
-    }],
-    operations: [],
-    extensions: {},
-  };
-  return serializeApplicationDocument(document, "MOCEF — Synthetisches Beispiel");
 }
 
 function statusLabel(t: (key: string) => string, status: MocefPreviewItem["status"]): string {
@@ -127,34 +112,7 @@ function errorCode(error: unknown): string {
 }
 
 function friendlyImportError(error: unknown, t: (key: string) => string): string {
-  switch (errorCode(error)) {
-    case "mocef_too_large":
-      return t("mocef.import.tooLarge");
-    case "mocef_block_missing":
-      return t("mocef.import.error.missingBlock");
-    case "mocef_block_ambiguous":
-      return t("mocef.import.error.ambiguousBlock");
-    case "mocef_json_invalid":
-      return t("mocef.import.error.json");
-    case "mocef_schema_unsupported":
-      return t("mocef.import.error.unsupported");
-    case "mocef_kind_invalid":
-      return t("mocef.import.error.kind");
-    case "mocef_schema_invalid":
-      return t("mocef.import.error.schema");
-    case "mocef_owner_forbidden":
-      return t("mocef.import.error.owner");
-    case "mocef_operation_unsupported":
-      return t("mocef.import.error.operation");
-    case "mocef_expected_version_required":
-      return t("mocef.import.error.expectedVersion");
-    case "mocef_duplicate_operation_id":
-      return t("mocef.import.error.duplicateOperation");
-    case "mocef_storage_conflict":
-      return t("mocef.import.error.storage");
-    default:
-      return t("mocef.import.invalid");
-  }
+  return t(mocefImportErrorKey(errorCode(error)));
 }
 
 function friendlyApplyError(error: unknown, t: (key: string) => string): string {
@@ -279,6 +237,9 @@ export default function MocefExchangeWorkspace({
   openRequest,
   closeRequest,
   onCloseResult,
+  onOpenExternalImport,
+  incomingImport = null,
+  onIncomingImportHandled,
 }: Props) {
   const { t, lang } = useLang();
   // C13: restore the workspace open/tab/selection from the profile history
@@ -306,7 +267,14 @@ export default function MocefExchangeWorkspace({
   const [previewBusy, setPreviewBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  // 01F: a selected file only opens the shared review dialog; the import
+  // input and the workflow form stay untouched until the explicit action.
+  const [pendingImport, setPendingImport] = useState<{
+    file: ExchangeImportFilePayload;
+    detection: DetectedExchangeImport;
+  } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const incomingHandledRef = useRef(onIncomingImportHandled);
   const importTextRef = useRef("");
   const previewEpochRef = useRef(0);
   const previewRunsRef = useRef(0);
@@ -336,6 +304,7 @@ export default function MocefExchangeWorkspace({
 
   const resetImportInput = () => {
     previewEpochRef.current += 1;
+    setPendingImport(null);
     setImportText("");
     importTextRef.current = "";
     setSelectedFile(null);
@@ -423,10 +392,12 @@ export default function MocefExchangeWorkspace({
   useEffect(() => {
     // G1: a repository, storage-mode or identity-context change invalidates
     // every preview and closes/unmounts the workflow even while it is open.
-    // A stale preview can therefore never survive a context switch.
+    // A stale preview can therefore never survive a context switch; a pending
+    // import dialog belongs to the previous context and is discarded.
     setWorkflowOpen(false);
     setWorkflowDirty(false);
     setConfirmed(false);
+    setPendingImport(null);
     invalidatePreview(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [repository, storageMode, contextKey]);
@@ -518,7 +489,8 @@ export default function MocefExchangeWorkspace({
 
   const exportSynthetic = () => {
     runExport(() => {
-      downloadFile("mocef-synthetic-example.md", syntheticExample());
+      const file = buildSyntheticExample();
+      downloadFile(file.fileName, file.markdown);
       setMessage(t("mocef.export.done", { count: 1 }));
     });
   };
@@ -618,53 +590,95 @@ export default function MocefExchangeWorkspace({
 
   const readFile = async (file: File | undefined) => {
     if (!file) {
+      setPendingImport(null);
       setImportError(t("mocef.import.noFile"));
       return;
     }
-    if (!/\.md$/i.test(file.name) && file.type !== "text/markdown" && file.type !== "text/plain") {
-      setImportError(t("mocef.import.fileType"));
-      return;
-    }
-    if (file.size > 1024 * 1024) { setImportError(t("mocef.import.tooLarge")); return; }
-    if (importDirty) {
-      if (typeof window === "undefined" || typeof window.confirm !== "function") return;
-      if (!window.confirm(t("mocef.import.replacePrompt"))) return;
-      resetImportInput();
-    }
-    setBusy(true);
-    setImportError("");
+    if (file.size > 1024 * 1024) { setPendingImport(null); setImportError(t("mocef.import.tooLarge")); return; }
+    // 01F: the existing import input and workflow form stay untouched. The
+    // file only opens the shared dialog; replacement is guarded on explicit
+    // use. File name and MIME type are metadata only — the validated content
+    // alone decides (the size limit above still applies).
+    setPendingImport(null);
     const epoch = ++previewEpochRef.current;
     try {
       const text = await file.text();
       if (epoch !== previewEpochRef.current) return;
       if (!text.trim()) {
-        setSelectedFile(null);
-        setImportText("");
-        importTextRef.current = "";
-        setPreview(null);
-        setReadOnlyConflict(null);
-        setPortfolioComparison(null);
-        setConfirmed(false);
+        // 01F: an empty file never clears the import input; it only reports
+        // why the selection cannot be imported.
         setImportError(t("mocef.import.emptyFile"));
         return;
       }
-      setSelectedFile({ name: file.name, size: file.size });
-      setImportText(text);
-      importTextRef.current = text;
-      await parseAndPreview(text);
+      setImportError("");
+      setPendingImport({
+        file: { name: file.name, size: file.size, markdown: text },
+        detection: detectExchangeImport(text, "mocef"),
+      });
     } catch {
+      // 01F: a read failure keeps the current import input and preview and
+      // only reports the failed selection.
       if (epoch === previewEpochRef.current) {
-        setSelectedFile(null);
-        setPreview(null);
-        setReadOnlyConflict(null);
-        setPortfolioComparison(null);
-        setConfirmed(false);
         setImportError(t("mocef.import.readFailed"));
       }
-    } finally {
-      setBusy(false);
     }
   };
+
+  const openImportTarget = (target: ExchangeImportTarget) => {
+    if (!pendingImport) return;
+    const { file } = pendingImport;
+    if (target !== "mocef") {
+      // Wrong target area: never touch this import input, hand the file over.
+      setPendingImport(null);
+      if (onOpenExternalImport) {
+        const opened = onOpenExternalImport(target, file);
+        if (opened === false) {
+          // The target area is not mounted (e.g. career context with zero
+          // applications). No pending handoff is kept; the user gets a clear
+          // message and can select the file again after creating an application.
+          setImportError(t("mocef.import.targetUnavailable"));
+        }
+        return;
+      }
+      setImportError(t("mocef.import.careerContextHint"));
+      return;
+    }
+    if (!confirmDiscardWorkflow()) return;
+    resetImportInput();
+    setOpen(true);
+    setTab("import");
+    setImportText(file.markdown);
+    importTextRef.current = file.markdown;
+    setSelectedFile({ name: file.name, size: file.size });
+    setBusy(true);
+    void parseAndPreview(file.markdown).finally(() => setBusy(false));
+  };
+
+  useEffect(() => {
+    incomingHandledRef.current = onIncomingImportHandled;
+  });
+
+  useEffect(() => {
+    // 01F: a file handed over from the other exchange area opens this area
+    // explicitly; unsaved input is guarded by the existing discard prompt and
+    // stays untouched when the prompt is cancelled.
+    if (!incomingImport || incomingImport.target !== "mocef") return;
+    const { id, file } = incomingImport;
+    setPendingImport(null);
+    setOpen(true);
+    setTab("import");
+    if (!confirmDiscardWorkflow()) {
+      incomingHandledRef.current?.(id);
+      return;
+    }
+    resetImportInput();
+    setImportText(file.markdown);
+    importTextRef.current = file.markdown;
+    setSelectedFile({ name: file.name, size: file.size });
+    void parseAndPreview(file.markdown);
+    incomingHandledRef.current?.(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [incomingImport]);
 
   const downloadConflictReport = (item: MocefPreviewItem) => {
     if (!preview) return;
@@ -1101,6 +1115,15 @@ export default function MocefExchangeWorkspace({
           )}
           {message && <p className="mocef-ok" role="status">{message}</p>}
         </div>
+      )}
+      {pendingImport && (
+        <ExchangeImportDialog
+          file={pendingImport.file}
+          detection={pendingImport.detection}
+          currentTarget="mocef"
+          onOpenTarget={openImportTarget}
+          onCancel={() => setPendingImport(null)}
+        />
       )}
       {helpOpen && <MocefHelpDialog onClose={() => { setHelpOpen(false); helpButtonRef.current?.focus(); }} />}
     </section>

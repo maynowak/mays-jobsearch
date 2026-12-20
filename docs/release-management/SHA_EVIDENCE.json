@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "67cd7f861c0bfd44d91176b15f2938e54f8ea31b90facb465641b982df776375",
-  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E review resume closure: independent review and Nemo visual PASS-WITH-NOTES, visual fixes + tests, consent gate preserved, local-only"
+  "shaTokenEvidenceSha256": "75c8804e8fc118bec74f17a14303a0fd9b4151096f50f870caea5f27bed3bcb0",
+  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01 local signed checkpoint; full suite 356/0, browser E2E 49/49, consent gate PASS, visual/review PASS-WITH-NOTES"
 }
