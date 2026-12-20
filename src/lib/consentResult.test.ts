@@ -1,6 +1,10 @@
 // JM-CONSENT-MOBILE-UX-01 — Tests für Consent-Ergebnis- und Fehlerzuordnung.
 import { describe, expect, it } from "vitest";
-import { consentResultMessageKey, isAmbiguousConsentError } from "./consentResult";
+import {
+  consentResultMessageKey,
+  consentStatusLoadMessageKey,
+  isAmbiguousConsentError,
+} from "./consentResult";
 import { RisConsentApiError } from "./risConsentApi";
 
 function apiError(status?: number, code?: string): RisConsentApiError {
@@ -41,6 +45,55 @@ describe("consentResultMessageKey", () => {
     // Client-Timeout aus dem API-Client.
     expect(consentResultMessageKey(apiError(undefined, "consent_request_timeout"))).toBe(
       "consentResult.networkError"
+    );
+  });
+});
+
+describe("consentStatusLoadMessageKey", () => {
+  it("ordnet Fehler der Statusabfrage nach ihrer Ursache zu", () => {
+    expect(consentStatusLoadMessageKey(apiError(401, "unauthenticated"))).toBe(
+      "consentResult.sessionExpired"
+    );
+    expect(consentStatusLoadMessageKey(apiError(401, "invalid_token"))).toBe(
+      "consentResult.sessionExpired"
+    );
+    expect(consentStatusLoadMessageKey(apiError(403, "test_user_not_allowed"))).toBe(
+      "consentResult.accountNotAllowed"
+    );
+    expect(consentStatusLoadMessageKey(apiError(403, "forbidden"))).toBe(
+      "consentResult.accountNotAllowed"
+    );
+    expect(consentStatusLoadMessageKey(apiError(503, "unavailable"))).toBe(
+      "consentResult.serviceUnavailable"
+    );
+    expect(consentStatusLoadMessageKey(apiError(undefined, "notice_catalog_unavailable"))).toBe(
+      "consentResult.serviceUnavailable"
+    );
+    expect(consentStatusLoadMessageKey(apiError(undefined, "consent_request_timeout"))).toBe(
+      "consentResult.networkError"
+    );
+    expect(consentStatusLoadMessageKey(new TypeError("Failed to fetch"))).toBe(
+      "consentResult.networkError"
+    );
+  });
+
+  it("behauptet bei unbekannten Statusfehlern keine Freigabe der Textfassung", () => {
+    // Neutraler Lade-Text statt einer Freigabe-/Speicherbehauptung.
+    expect(consentStatusLoadMessageKey(apiError(500, "internal"))).toBe(
+      "consentResult.loadFailed"
+    );
+    expect(consentStatusLoadMessageKey(apiError(404, "not_found"))).toBe(
+      "consentResult.loadFailed"
+    );
+    expect(consentStatusLoadMessageKey(apiError(409, "notice_not_active"))).toBe(
+      "consentResult.loadFailed"
+    );
+    // Das Schreibfehler-Mapping bleibt unverändert.
+    expect(consentResultMessageKey(apiError(409, "notice_not_active"))).toBe(
+      "consentResult.textVersionNotReleased"
+    );
+    expect(consentResultMessageKey(apiError(403, "test_user_not_allowed"))).toBe(
+      "consentResult.accountNotAllowed"
     );
   });
 });

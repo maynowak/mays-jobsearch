@@ -633,4 +633,180 @@ describe("StorageConsentLive", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  // ---- JM-CONSENT-REGISTRATION-RECOVERY-01: ehrliche Textfassung-Meldungen ----
+
+  it("zeigt bei abgelehnter Statusabfrage (403) das Konto-Hint statt eines Textfassung-Hinweises", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 403,
+      json: async () => ({ error: "test user not allowed", code: "test_user_not_allowed" }),
+    } as unknown as Response);
+
+    renderLive();
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/steht deinem Konto derzeit nicht zur Verfügung/);
+    // Keine Behauptung über die (nicht geladene) Textfassung oder Zuordnung.
+    expect(screen.queryByText(/Einwilligungs-Textfassung ist noch nicht freigegeben/)).toBeNull();
+    expect(screen.queryByText(/stimmt nicht mit der serverseitigen Zuordnung/)).toBeNull();
+    expect(screen.queryByText(/Version\/Hash stimmen nicht überein/)).toBeNull();
+    expect(screen.queryByText(/Textstatus: nicht konfiguriert/)).toBeNull();
+    expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+      "unknown"
+    );
+    // Fail-closed: keine Aktion wird ohne gültigen Serverstatus freigegeben.
+    expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
+  });
+
+  it("zeigt bei nicht erreichbarem Dienst (503) den Servicestatus ohne falschen Textfassung-Hinweis", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({ error: "consent service unavailable", code: "unavailable" }),
+    } as unknown as Response);
+
+    renderLive();
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/nicht erreichbar/);
+    expect(screen.queryByText(/Einwilligungs-Textfassung ist noch nicht freigegeben/)).toBeNull();
+    expect(screen.queryByText(/Zustimmung ist gesperrt/)).toBeNull();
+    expect(screen.queryByText(/stimmt nicht mit der serverseitigen Zuordnung/)).toBeNull();
+    expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+      "unknown"
+    );
+    expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
+  });
+
+  it("nennt nur die Grant-/Notice-Sperre, wenn Textfassung und Zuordnung freigegeben sind", async () => {
+    mockState(
+      consentState({
+        grantAllowed: false,
+        noticeState: "INACTIVE",
+        noticeApproved: false,
+        acceptedForNewGrant: false,
+        noticeReason: "notice_not_active",
+      })
+    );
+
+    renderLive();
+
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
+    expect(
+      screen.getByText(/Die Zustimmung kann derzeit nicht erteilt werden/)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/weder freigegeben noch aktiv/)).toBeInTheDocument();
+    // Die freigegebene Textfassung wird nicht fälschlich als gesperrt dargestellt.
+    expect(screen.queryByText(/Einwilligungs-Textfassung ist noch nicht freigegeben/)).toBeNull();
+    expect(screen.queryByText(/stimmt nicht mit der serverseitigen Zuordnung/)).toBeNull();
+    expect(screen.getByText(/Textstatus: rechtlich freigegeben \(APPROVED\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Version\/Hash stimmen überein/)).toBeInTheDocument();
+  });
+
+  // ---- JM-CONSENT-REGISTRATION-RECOVERY-01: Kontowechsel mit fehlgeschlagener
+  // Statusabfrage darf nie Zustände (Nachweis/Grant/Text) des alten Kontos
+  // übrig lassen (HIGH: fail-closed statt stale GRANTED/proof/grantAllowed).
+
+  it("verwirft nach fehlgeschlagenem Statusabruf (403) Nachweis und Aktionen des vorherigen Kontos", async () => {
+    const identityAState = consentState({
+      consent: {
+        ...consent("GRANTED"),
+        specialCategoriesConsent: true,
+        externalTextVersion: APPLICATION_STORAGE_CONSENT_TEXT_VERSION,
+        externalTextSha256: APPLICATION_STORAGE_CONSENT_TEXT_SHA256,
+      },
+      specialCategoriesConsent: true,
+    });
+    fetchMock.mockImplementation(
+      async (_url: string, init?: { method?: string; headers?: Record<string, string> }) => {
+        if (String(init?.headers?.Authorization ?? "").includes("identity-b")) {
+          return {
+            ok: false,
+            status: 403,
+            json: async () => ({ error: "test user not allowed", code: "test_user_not_allowed" }),
+          } as unknown as Response;
+        }
+        return consentResponse(identityAState);
+      }
+    );
+
+    const view = renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: erteilt/));
+    // Identität A: Nachweis sichtbar, Widerruf aktiv.
+    expect(screen.getByText(/Art\.-9-Einwilligung: erteilt/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Einwilligung widerrufen" })).toBeEnabled();
+
+    accessToken = "identity-b-token";
+    view.rerender(
+      <LangProvider>
+        <StorageConsentLive />
+      </LangProvider>
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/steht deinem Konto derzeit nicht zur Verfügung/);
+    // Fail-Closed: kein Nachweis und keine Widerrufs-/Zustimmungsaktion des alten Kontos.
+    expect(screen.queryByText(/Art\.-9-Einwilligung: erteilt/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Einwilligung widerrufen" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeDisabled();
+    expect(
+      screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ })
+    ).toBeDisabled();
+    // Keine Textfassung-/Zuordnungsdiagnose ohne gültige Serverantwort.
+    expect(screen.queryByText(/Einwilligungs-Textfassung ist noch nicht freigegeben/)).toBeNull();
+    expect(screen.queryByText(/stimmt nicht mit der serverseitigen Zuordnung/)).toBeNull();
+    expect(screen.queryByText(/Version\/Hash stimmen überein/)).toBeNull();
+    expect(document.querySelector(".storage-consent__diagnostics")).toBeNull();
+    expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+      "unknown"
+    );
+  });
+
+  it("sperrt nach fehlgeschlagenem Statusabruf (403) Checkbox und Zustimmungs-Button des neuen Kontos", async () => {
+    fetchMock.mockImplementation(
+      async (_url: string, init?: { method?: string; headers?: Record<string, string> }) => {
+        if (String(init?.headers?.Authorization ?? "").includes("identity-b")) {
+          return {
+            ok: false,
+            status: 403,
+            json: async () => ({ error: "test user not allowed", code: "test_user_not_allowed" }),
+          } as unknown as Response;
+        }
+        return consentResponse(consentState());
+      }
+    );
+
+    const view = renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    // Identität A: freigegeben, Art.-9 gesetzt → Grant möglich.
+    fireEvent.click(screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ }));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Speicherung zustimmen" })).toBeEnabled()
+    );
+
+    accessToken = "identity-b-token";
+    view.rerender(
+      <LangProvider>
+        <StorageConsentLive />
+      </LangProvider>
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      /steht deinem Konto derzeit nicht zur Verfügung/
+    );
+    const checkbox = screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ });
+    const grantButton = screen.getByRole("button", { name: "Speicherung zustimmen" });
+    expect(checkbox).toBeDisabled();
+    fireEvent.click(checkbox);
+    expect(grantButton).toBeDisabled();
+    // Kein Nachweis, keine Textfassungs-/Zuordnungsdiagnose ohne Serverantwort.
+    expect(screen.queryByText(/Art\.-9-Einwilligung: erteilt/)).toBeNull();
+    expect(screen.queryByText(/Version\/Hash stimmen überein/)).toBeNull();
+    expect(document.querySelector(".storage-consent__diagnostics")).toBeNull();
+    expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+      "unknown"
+    );
+  });
+
 });

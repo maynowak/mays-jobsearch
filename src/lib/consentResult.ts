@@ -51,6 +51,38 @@ export function consentResultMessageKey(error: unknown): string {
 }
 
 /**
+ * i18n-Schlüssel für die Meldung einer fehlgeschlagenen **Statusabfrage**
+ * (GET /api/ris/consents).
+ *
+ * Anders als `consentResultMessageKey` wird hier bewusst KEINE Aussage über
+ * die Freigabe der Einwilligungs-Textfassung getroffen: ein abgelehnter
+ * Statusabruf (Konto-/Pilot-Gate, abgelaufene Sitzung, Dienst nicht
+ * erreichbar) sagt nichts darüber aus, ob die Textfassung freigegeben ist.
+ * Unbekannte Fehler fallen auf eine neutrale Lademeldung zurück.
+ */
+export function consentStatusLoadMessageKey(error: unknown): string {
+  if (error instanceof RisConsentApiError) {
+    const status = error.status;
+    const code = error.code ?? "";
+    if (status === 401 || code === "unauthenticated" || code === "invalid_token") {
+      return "consentResult.sessionExpired";
+    }
+    if (status === 403 || code === "test_user_not_allowed" || code === "forbidden") {
+      return "consentResult.accountNotAllowed";
+    }
+    if (code === "consent_request_timeout" || status === 408 || status === 425) {
+      return "consentResult.networkError";
+    }
+    if (SERVICE_CODES.has(code) || status === 503) return "consentResult.serviceUnavailable";
+    // 409/500/502 usw. ohne bekannten Code: keine Behauptung über Freigabe
+    // oder gespeicherte Zustimmung — nur eine neutrale Lademeldung.
+    return "consentResult.loadFailed";
+  }
+  // Netzwerkfehler, Timeouts und nicht typisierte Abbrüche.
+  return "consentResult.networkError";
+}
+
+/**
  * true, wenn nach diesem Fehler nicht sicher ist, ob die Schreiboperation
  * stattgefunden hat — dann muss zuerst der tatsächliche Status abgefragt
  * werden, bevor erneut gesendet wird.
