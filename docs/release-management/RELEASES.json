@@ -753,6 +753,33 @@
       "releaseCommit": "b0b5ff204c91e999c4607c198d61382b1cdd8bfb",
       "tag": "v2.16.0",
       "githubRelease": "v2.16.0"
+    },
+    {
+      "releaseId": "rel-2026-12-20-2-17-0",
+      "title": "Release 2.17.0",
+      "date": "2026-12-20",
+      "baseVersion": "2.16.0",
+      "version": "2.17.0",
+      "impact": "MINOR",
+      "sourceCommit": "8a38a0bb770fb75b6dd0eedfcf99b26b892c45ac",
+      "prs": [
+        {
+          "pr": 170,
+          "impact": "MINOR",
+          "note": "Targeted Keyword Content Integration (D02): seven approved keyword-content candidates (C-D01–C-D05, C-D07, C-D08; C-D06 deferred) integrated into 12 existing public HTML pages; 55 clusters / 48 sources / 30 baseline entries preserved; 19 existing public URLs, sitemap, robots, canonical, IndexNow allowlist/mapping and private noindex routes unchanged; no new public URL."
+        },
+        {
+          "pr": 171,
+          "impact": "PATCH",
+          "note": "Consent Registration Recovery: additive server-only RIS_TEST_USER_ALLOWLIST_ADDITIONAL union with unchanged primary RIS_TEST_USER_ALLOWLIST; honest consent status/error/gate messages; fail-closed reset of server-derived consent state on identity change/failed load; no wildcards/VITE exposure, no automatic consent, no weakened gates."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-20-2-17-0-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-20 · rel-2026-12-20-2-17-0 — RELEASE PREPARATION 2.17.0 (MINOR; #170, #171; OWNER P1–P3 APPROVAL; FINAL RELEASE APPROVAL PENDING)"
+      }
     }
   ]
 }
