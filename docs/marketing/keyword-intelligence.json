@@ -1,0 +1,2867 @@
+{
+  "schemaVersion": 1,
+  "taskId": "JM-SEO-MARKETING-ORCHESTRA-D",
+  "status": "DISCOVERY_ONLY",
+  "generatedDate": "2026-12-19",
+  "targetMarket": "Deutschland",
+  "targetLanguage": "Deutsch",
+  "source": {
+    "sourceName": "suchanfragen_jobboersen_statistik.xlsx",
+    "originalLocalPath": "/home/dci-student/Downloads/suchanfragen_jobboersen_statistik.xlsx",
+    "sha256": "a372903872f03e9554543de27dae029283c3a77924389e9f039bb6c604bc9a50",
+    "sizeBytes": 9274,
+    "provenance": "Owner-provided local workbook found in authorized local Downloads path; parsed read-only without external services; sheet values preserved verbatim.",
+    "volumeEstimateStatus": "UNVERIFIED_ESTIMATE",
+    "sheets": {
+      "Alle Suchbegriffe": {
+        "nonemptyRows": 49,
+        "dataRows": 48,
+        "columns": 6,
+        "header": [
+          "Suchbegriff / Muster",
+          "Kategorie",
+          "Geschätztes Suchvolumen / Relevanz",
+          "Suchintention (SEO)",
+          "Typische Zielgruppe / Branche",
+          "Besonderheiten & Trends"
+        ]
+      },
+      "Kategorie-Auswertung": {
+        "nonemptyRows": 7,
+        "dataRows": 6,
+        "columns": 4,
+        "header": [
+          "Kategorie",
+          "Anzahl_Muster",
+          "Haupt_Intention",
+          "Anteil (%)"
+        ],
+        "categories": [
+          {
+            "category": "Allgemein & Navigation",
+            "count_patterns": 10,
+            "main_intention": "Navigational",
+            "share_percent": 20.8
+          },
+          {
+            "category": "Arbeitsort & New Work",
+            "count_patterns": 5,
+            "main_intention": "Transactional",
+            "share_percent": 10.4
+          },
+          {
+            "category": "Arbeitszeit & Modell",
+            "count_patterns": 10,
+            "main_intention": "Transactional",
+            "share_percent": 20.8
+          },
+          {
+            "category": "Branche & Berufsfeld",
+            "count_patterns": 11,
+            "main_intention": "Transactional",
+            "share_percent": 22.9
+          },
+          {
+            "category": "Long-Tail Muster",
+            "count_patterns": 5,
+            "main_intention": "Transactional",
+            "share_percent": 10.4
+          },
+          {
+            "category": "Zielgruppe & Einstieg",
+            "count_patterns": 7,
+            "main_intention": "Transactional",
+            "share_percent": 14.6
+          }
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "document": "docs/marketing/KEYWORD-MATRIX.md",
+    "section": "§4",
+    "count": 30,
+    "note": "Qualitative baseline; P0/P1/P2 are product-fit/intention, not volume or ranking forecast; preserved unchanged.",
+    "entries": [
+      {
+        "id": "E01",
+        "source_order": 1,
+        "keyword": "May’s Job Matcher",
+        "search_intent": "Navigational",
+        "target_audience": "Bestandskunden/Interessierte",
+        "product_function": "Gesamtprodukt",
+        "proposed_page": "/",
+        "original_priority": "P0",
+        "evidence_rationale": "Marke; bestehende Landingpage",
+        "cluster_id": "CL-01"
+      },
+      {
+        "id": "E02",
+        "source_order": 2,
+        "keyword": "KI Jobsuche",
+        "search_intent": "Produktbezogen/transaktional",
+        "target_audience": "Tech-/Digital-Fachkräfte, aktive Suchende",
+        "product_function": "Öffentliche Suche + KI-Matching",
+        "proposed_page": "/ki-jobsuche",
+        "original_priority": "P0",
+        "evidence_rationale": "Kernfunktion; bestehende Landing-Metadaten",
+        "cluster_id": "CL-02"
+      },
+      {
+        "id": "E03",
+        "source_order": 3,
+        "keyword": "Jobsuche mit KI",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Aktive Suchende",
+        "product_function": "Suche + KI-Bewertung",
+        "proposed_page": "/ki-jobsuche",
+        "original_priority": "P0",
+        "evidence_rationale": "Kernfunktion; Suchintention",
+        "cluster_id": "CL-02"
+      },
+      {
+        "id": "E04",
+        "source_order": 4,
+        "keyword": "KI Job Matcher",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Tech-/Digital-Fachkräfte",
+        "product_function": "Matching mit Score/Begründung",
+        "proposed_page": "/ki-jobsuche",
+        "original_priority": "P0",
+        "evidence_rationale": "Produktkategorie; README",
+        "cluster_id": "CL-02"
+      },
+      {
+        "id": "E05",
+        "source_order": 5,
+        "keyword": "Job Matcher",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Aktive Suchende",
+        "product_function": "Matching",
+        "proposed_page": "/job-matching",
+        "original_priority": "P1",
+        "evidence_rationale": "Markennahes Gattungswort; hohe Überschneidung mit Marke",
+        "cluster_id": "CL-03"
+      },
+      {
+        "id": "E06",
+        "source_order": 6,
+        "keyword": "Job Matching",
+        "search_intent": "Produktbezogen/informativ",
+        "target_audience": "Aktive Suchende",
+        "product_function": "Matching",
+        "proposed_page": "/job-matching",
+        "original_priority": "P1",
+        "evidence_rationale": "Erklärt Funktion; Abgrenzung zu Jobbörse",
+        "cluster_id": "CL-03"
+      },
+      {
+        "id": "E07",
+        "source_order": 7,
+        "keyword": "Passende Jobs finden",
+        "search_intent": "Transaktional/informativ",
+        "target_audience": "Aktive Suchende",
+        "product_function": "Suche + Passung",
+        "proposed_page": "/ki-jobsuche",
+        "original_priority": "P1",
+        "evidence_rationale": "Bestehender Claim „Finde Jobs, die wirklich zu dir passen“",
+        "cluster_id": "CL-02"
+      },
+      {
+        "id": "E08",
+        "source_order": 8,
+        "keyword": "Stellenanzeige mit Lebenslauf vergleichen",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Tech, Quereinsteiger",
+        "product_function": "ATS-/Profilvergleich",
+        "proposed_page": "/job-matching",
+        "original_priority": "P1",
+        "evidence_rationale": "Kernnutzen; ATS-/Matching-Funktion",
+        "cluster_id": "CL-03"
+      },
+      {
+        "id": "E09",
+        "source_order": 9,
+        "keyword": "Bewerbungen verwalten",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Menschen mit vielen Bewerbungen",
+        "product_function": "Bewerbungsverwaltung",
+        "proposed_page": "/bewerbungsverwaltung",
+        "original_priority": "P0",
+        "evidence_rationale": "Kernfunktion; Status/Wiedervorlagen",
+        "cluster_id": "CL-04"
+      },
+      {
+        "id": "E10",
+        "source_order": 10,
+        "keyword": "Bewerbungsmanager",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Viel-Bewerber",
+        "product_function": "Bewerbungsverwaltung",
+        "proposed_page": "/bewerbungsverwaltung",
+        "original_priority": "P0",
+        "evidence_rationale": "Gattungsbegriff; hohe Produktintention",
+        "cluster_id": "CL-04"
+      },
+      {
+        "id": "E11",
+        "source_order": 11,
+        "keyword": "Bewerbungstracker",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Viel-Bewerber",
+        "product_function": "Status/Wiedervorlagen",
+        "proposed_page": "/bewerbungsverwaltung",
+        "original_priority": "P0",
+        "evidence_rationale": "Gattungsbegriff; Tool-Intention",
+        "cluster_id": "CL-04"
+      },
+      {
+        "id": "E12",
+        "source_order": 12,
+        "keyword": "Bewerbungen organisieren",
+        "search_intent": "Produktbezogen/informativ",
+        "target_audience": "Viel-Bewerber",
+        "product_function": "Übersicht, Status, Dokumente",
+        "proposed_page": "/bewerbungsverwaltung",
+        "original_priority": "P1",
+        "evidence_rationale": "Nutzenorientierte Variante",
+        "cluster_id": "CL-04"
+      },
+      {
+        "id": "E13",
+        "source_order": 13,
+        "keyword": "Anschreiben mit KI",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Aktive Bewerber",
+        "product_function": "KI-Anschreiben, Versionen",
+        "proposed_page": "/bewerbungsverwaltung",
+        "original_priority": "P1",
+        "evidence_rationale": "Belegte Funktion; Vorschlag, keine Garantie",
+        "cluster_id": "CL-04"
+      },
+      {
+        "id": "E14",
+        "source_order": 14,
+        "keyword": "Lebenslauf analysieren",
+        "search_intent": "Produktbezogen/informativ",
+        "target_audience": "Quereinsteiger, Tech, alle",
+        "product_function": "CV-Import/-Analyse",
+        "proposed_page": "/lebenslauf-analyse",
+        "original_priority": "P0",
+        "evidence_rationale": "Kernfunktion; CV-Workspace",
+        "cluster_id": "CL-05"
+      },
+      {
+        "id": "E15",
+        "source_order": 15,
+        "keyword": "Lebenslauf mit KI optimieren",
+        "search_intent": "Produktbezogen/informativ",
+        "target_audience": "Aktive Bewerber",
+        "product_function": "Nur ATS-bezogene Formulierungsvorschläge; keine allgemeine CV-Optimierung als erreichbare UI-Funktion belegt",
+        "proposed_page": "/ats-analyse (später)",
+        "original_priority": "P2 (bedingt)",
+        "evidence_rationale": "Product Review: /api/v1/cv-improvement* ist nicht als erreichbare Route/UI bestätigt; ATS-Analyse liefert belegte Vorschläge",
+        "cluster_id": "CL-06"
+      },
+      {
+        "id": "E16",
+        "source_order": 16,
+        "keyword": "Lebenslauf erstellen",
+        "search_intent": "Produktbezogen/transaktional",
+        "target_audience": "Berufseinsteiger, Quereinsteiger",
+        "product_function": "Strukturierter Editor, Templates",
+        "proposed_page": "/lebenslauf-analyse",
+        "original_priority": "P1",
+        "evidence_rationale": "CV-Builder; kein reiner Template-Claim",
+        "cluster_id": "CL-05"
+      },
+      {
+        "id": "E17",
+        "source_order": 17,
+        "keyword": "CV Builder",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Tech, internationale Bewerber",
+        "product_function": "Strukturierter CV-Editor",
+        "proposed_page": "/lebenslauf-analyse",
+        "original_priority": "P1",
+        "evidence_rationale": "Fachbegriff; Produktfunktion belegt",
+        "cluster_id": "CL-05"
+      },
+      {
+        "id": "E18",
+        "source_order": 18,
+        "keyword": "ATS Lebenslauf Check",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Tech, aktive Bewerber",
+        "product_function": "ATS-orientierte Analyse",
+        "proposed_page": "/ats-analyse",
+        "original_priority": "P0",
+        "evidence_rationale": "Hohe Tool-Intention; Funktion belegt",
+        "cluster_id": "CL-07"
+      },
+      {
+        "id": "E19",
+        "source_order": 19,
+        "keyword": "ATS Check Lebenslauf",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Aktive Bewerber",
+        "product_function": "ATS-orientierte Analyse",
+        "proposed_page": "/ats-analyse",
+        "original_priority": "P0",
+        "evidence_rationale": "Variante; gleiche Intention",
+        "cluster_id": "CL-07"
+      },
+      {
+        "id": "E20",
+        "source_order": 20,
+        "keyword": "ATS Analyse",
+        "search_intent": "Produktbezogen/informativ",
+        "target_audience": "Aktive Bewerber",
+        "product_function": "ATS-Analyse pro Stelle",
+        "proposed_page": "/ats-analyse",
+        "original_priority": "P1",
+        "evidence_rationale": "Erklärt Grenzen und Nutzen",
+        "cluster_id": "CL-07"
+      },
+      {
+        "id": "E21",
+        "source_order": 21,
+        "keyword": "Bewerbung mit ChatGPT",
+        "search_intent": "Informativ",
+        "target_audience": "Nutzer externer KI-Assistenten",
+        "product_function": "MOCEF-Markdown-Austausch",
+        "proposed_page": "später /mocef oder Abschnitt /ki-jobsuche",
+        "original_priority": "P1 (später)",
+        "evidence_rationale": "Kein direkter ChatGPT-Connector; Remote-Writes in der aktuellen Version weiterhin blockiert (seit 2.9.0)",
+        "cluster_id": "CL-08"
+      },
+      {
+        "id": "E22",
+        "source_order": 22,
+        "keyword": "Datenschutz bei KI-Bewerbungen",
+        "search_intent": "Informativ",
+        "target_audience": "Datenschutzbewusste",
+        "product_function": "Session/Konto/Consent",
+        "proposed_page": "/datenschutzprinzipien",
+        "original_priority": "P1",
+        "evidence_rationale": "Vertrauensintention; bestehende Prinzipien-Seite",
+        "cluster_id": "CL-09"
+      },
+      {
+        "id": "E23",
+        "source_order": 23,
+        "keyword": "KI Bewerbung Datenschutz",
+        "search_intent": "Informativ",
+        "target_audience": "Datenschutzbewusste",
+        "product_function": "Consent Center",
+        "proposed_page": "/datenschutzprinzipien",
+        "original_priority": "P1",
+        "evidence_rationale": "Variante; keine neue Seite nötig",
+        "cluster_id": "CL-09"
+      },
+      {
+        "id": "E24",
+        "source_order": 24,
+        "keyword": "IT Jobs finden",
+        "search_intent": "Transaktional/regional",
+        "target_audience": "IT-Fachkräfte",
+        "product_function": "Suche",
+        "proposed_page": "später C",
+        "original_priority": "P1 (später)",
+        "evidence_rationale": "Breit; benötigt Region-/Rollen-Tiefe",
+        "cluster_id": "CL-12"
+      },
+      {
+        "id": "E25",
+        "source_order": 25,
+        "keyword": "Softwareentwickler Jobs",
+        "search_intent": "Regional/transaktional",
+        "target_audience": "Softwareentwickler",
+        "product_function": "Suche",
+        "proposed_page": "später C",
+        "original_priority": "P2",
+        "evidence_rationale": "Erst mit belegter Stellenabdeckung",
+        "cluster_id": "CL-12"
+      },
+      {
+        "id": "E26",
+        "source_order": 26,
+        "keyword": "Cloud Engineer Jobs",
+        "search_intent": "Regional/transaktional",
+        "target_audience": "Cloud Engineers",
+        "product_function": "Suche",
+        "proposed_page": "später C",
+        "original_priority": "P2",
+        "evidence_rationale": "Erst mit belegter Stellenabdeckung",
+        "cluster_id": "CL-12"
+      },
+      {
+        "id": "E27",
+        "source_order": 27,
+        "keyword": "Quereinstieg IT Jobs",
+        "search_intent": "Informativ/regional",
+        "target_audience": "Quereinsteiger",
+        "product_function": "Suche + CV-Unterstützung",
+        "proposed_page": "später C",
+        "original_priority": "P2",
+        "evidence_rationale": "Benötigt echten Ratgeber, keinen Thin-Content",
+        "cluster_id": "CL-12"
+      },
+      {
+        "id": "E28",
+        "source_order": 28,
+        "keyword": "Bewerbung öffentlicher Dienst",
+        "search_intent": "Informativ",
+        "target_audience": "Public-Sector-Bewerber",
+        "product_function": "Bewerbungsverwaltung (allgemein)",
+        "proposed_page": "zurückstellen",
+        "original_priority": "P2",
+        "evidence_rationale": "Kein spezieller Public-Sector-Workflow belegt",
+        "cluster_id": "CL-11"
+      },
+      {
+        "id": "E29",
+        "source_order": 29,
+        "keyword": "Lebenslauf Vorlage",
+        "search_intent": "Informativ/transaktional",
+        "target_audience": "Berufseinsteiger, Quereinsteiger",
+        "product_function": "CV-Templates",
+        "proposed_page": "zurückstellen",
+        "original_priority": "P2",
+        "evidence_rationale": "Sehr wettbewerbsintensiv; nur drei In-App-Templates, keine Musterbibliothek",
+        "cluster_id": "CL-10"
+      },
+      {
+        "id": "E30",
+        "source_order": 30,
+        "keyword": "Jobsuche ohne Anmeldung",
+        "search_intent": "Produktbezogen",
+        "target_audience": "Aktive Suchende",
+        "product_function": "Öffentliche Suche",
+        "proposed_page": "/ki-jobsuche",
+        "original_priority": "P2",
+        "evidence_rationale": "Belegt; als Vertrauens-/Einstiegsargument",
+        "cluster_id": "CL-02"
+      }
+    ]
+  },
+  "relatedDocExtras": {
+    "count": 3,
+    "note": "Exact phrases found in directly related marketing docs outside the 30-row baseline; preserved and mapped separately; documentation consistency gap for later owner decision, not changed in discovery.",
+    "entries": [
+      {
+        "id": "X01",
+        "keyword": "Lebenslauf online bearbeiten",
+        "source_document": "docs/marketing/KEYWORD-EVIDENCE.md",
+        "source_reference": "lines 23, 42",
+        "source_note": "P1, /lebenslauf-analyse, Lebenslaufanalyse, NO_DATA / ACCESS_BLOCKED; outside the 30-term KEYWORD-MATRIX §4 baseline",
+        "cluster_id": "CL-05"
+      },
+      {
+        "id": "X02",
+        "keyword": "ATS Analyse Bewerbung",
+        "source_document": "docs/marketing/KEYWORD-EVIDENCE.md",
+        "source_reference": "lines 25, 42",
+        "source_note": "P1, /ats-analyse, ATS-Analyse, NO_DATA / ACCESS_BLOCKED; outside the 30-term KEYWORD-MATRIX §4 baseline",
+        "cluster_id": "CL-07"
+      },
+      {
+        "id": "X03",
+        "keyword": "Matching Score",
+        "source_document": "docs/marketing/CONTENT-ROADMAP.md",
+        "source_reference": "line 50",
+        "source_note": "Ergänzende Keywords für /job-matching; outside the 30-term KEYWORD-MATRIX §4 baseline",
+        "cluster_id": "CL-03"
+      }
+    ]
+  },
+  "sources": {
+    "sheet": "Alle Suchbegriffe",
+    "count": 48,
+    "entries": [
+      {
+        "id": "S01",
+        "source_row": 2,
+        "keyword_pattern": "Jobbörse",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Hoch (Täglich Hunderttausende)",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational / Informational",
+        "audience_branch": "Plattform-unabhängig",
+        "notes_trends": "Basis-Suchbegriff",
+        "cluster_id": "CL-13"
+      },
+      {
+        "id": "S02",
+        "source_row": 3,
+        "keyword_pattern": "Stellenangebote",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional / Informational",
+        "audience_branch": "Allgemein",
+        "notes_trends": "Sehr häufig in Kombination mit Ort/Beruf",
+        "cluster_id": "CL-02"
+      },
+      {
+        "id": "S03",
+        "source_row": 4,
+        "keyword_pattern": "Stellenmarkt",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational",
+        "audience_branch": "Allgemein",
+        "notes_trends": "Eher klassischer Suchbegriff",
+        "cluster_id": "CL-13"
+      },
+      {
+        "id": "S04",
+        "source_row": 5,
+        "keyword_pattern": "Jobs in der Nähe",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Local / Transactional",
+        "audience_branch": "Lokal / Umkreis",
+        "notes_trends": "Stark mobil genutzt (GPS-basiert)",
+        "cluster_id": "CL-14"
+      },
+      {
+        "id": "S05",
+        "source_row": 6,
+        "keyword_pattern": "Arbeitsagentur Jobbörse",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational",
+        "audience_branch": "Bundesagentur für Arbeit",
+        "notes_trends": "Stärkste Marken-Suchanfrage in DE",
+        "cluster_id": "OOS-01"
+      },
+      {
+        "id": "S06",
+        "source_row": 7,
+        "keyword_pattern": "Indeed Jobs",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational",
+        "audience_branch": "Indeed",
+        "notes_trends": "Direktsuche nach Aggregator",
+        "cluster_id": "OOS-02"
+      },
+      {
+        "id": "S07",
+        "source_row": 8,
+        "keyword_pattern": "StepStone Stellenangebote",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational",
+        "audience_branch": "StepStone",
+        "notes_trends": "Fokus auf Fach- und Führungskräfte",
+        "cluster_id": "OOS-03"
+      },
+      {
+        "id": "S08",
+        "source_row": 9,
+        "keyword_pattern": "LinkedIn Jobs",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational",
+        "audience_branch": "LinkedIn",
+        "notes_trends": "Fokus auf Akademiker, Tech & White-Collar",
+        "cluster_id": "OOS-04"
+      },
+      {
+        "id": "S09",
+        "source_row": 10,
+        "keyword_pattern": "XING Stellenmarkt",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Mittel",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational",
+        "audience_branch": "XING / onlyfy",
+        "notes_trends": "DACH-Fokus",
+        "cluster_id": "OOS-05"
+      },
+      {
+        "id": "S10",
+        "source_row": 11,
+        "keyword_pattern": "Kleinanzeigen Jobs",
+        "category": "Allgemein & Navigation",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Navigational / Local",
+        "audience_branch": "Kleinanzeigen",
+        "notes_trends": "Stark für Nebenjobs, Gastro, Handwerk",
+        "cluster_id": "OOS-06"
+      },
+      {
+        "id": "S11",
+        "source_row": 12,
+        "keyword_pattern": "Teilzeit Jobs",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Allgemein",
+        "notes_trends": "Oft kombiniert mit Wohnort",
+        "cluster_id": "CL-S11"
+      },
+      {
+        "id": "S12",
+        "source_row": 13,
+        "keyword_pattern": "Vollzeit Jobs",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Allgemein",
+        "notes_trends": "Standard-Suchfilter",
+        "cluster_id": "CL-S12"
+      },
+      {
+        "id": "S13",
+        "source_row": 14,
+        "keyword_pattern": "Minijob",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional / Local",
+        "audience_branch": "Allgemein",
+        "notes_trends": "Inkl. Varianten wie '556 Euro Job' (aktuelle Grenze)",
+        "cluster_id": "CL-S13"
+      },
+      {
+        "id": "S14",
+        "source_row": 15,
+        "keyword_pattern": "Nebenjob",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Allgemein",
+        "notes_trends": "Oft abends oder am Wochenende gesucht",
+        "cluster_id": "CL-S14"
+      },
+      {
+        "id": "S15",
+        "source_row": 16,
+        "keyword_pattern": "Werkstudent Jobs",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Studierende",
+        "notes_trends": "Stark saisonal zu Semesterbeginn",
+        "cluster_id": "CL-S15"
+      },
+      {
+        "id": "S16",
+        "source_row": 17,
+        "keyword_pattern": "Praktikum",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Schüler / Studierende",
+        "notes_trends": "Oft 'Pflichtpraktikum' oder 'freiwilliges Praktikum'",
+        "cluster_id": "CL-S16"
+      },
+      {
+        "id": "S17",
+        "source_row": 18,
+        "keyword_pattern": "Ausbildung 2027",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Schulabgänger",
+        "notes_trends": "Jahreszahl passt sich dynamisch an",
+        "cluster_id": "CL-S17"
+      },
+      {
+        "id": "S18",
+        "source_row": 19,
+        "keyword_pattern": "Duales Studium",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Mittel-Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Abiturienten",
+        "notes_trends": "Oft mit Fachrichtung (z. B. BWL, Informatik)",
+        "cluster_id": "CL-S18"
+      },
+      {
+        "id": "S19",
+        "source_row": 20,
+        "keyword_pattern": "4 Tage Woche Jobs",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Wachsend (Mittel)",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "New Work",
+        "notes_trends": "Stark steigender Trendbegriff",
+        "cluster_id": "CL-S19"
+      },
+      {
+        "id": "S20",
+        "source_row": 21,
+        "keyword_pattern": "Befristete Jobs / Saisonarbeit",
+        "category": "Arbeitszeit & Modell",
+        "estimated_volume_relevance": "Mittel",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Gastronomie / Logistik",
+        "notes_trends": "Saisonale Spitzen (Sommer/Weihnachten)",
+        "cluster_id": "CL-S20"
+      },
+      {
+        "id": "S21",
+        "source_row": 22,
+        "keyword_pattern": "Homeoffice Jobs",
+        "category": "Arbeitsort & New Work",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Remote / Hybrid",
+        "notes_trends": "Einer der meistgesuchten Filterbegriffe",
+        "cluster_id": "CL-S21"
+      },
+      {
+        "id": "S22",
+        "source_row": 23,
+        "keyword_pattern": "Remote Jobs Deutschland",
+        "category": "Arbeitsort & New Work",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "100% Ortsunabhängig",
+        "notes_trends": "Vor allem in IT, Marketing, Kundenservice",
+        "cluster_id": "CL-S21"
+      },
+      {
+        "id": "S23",
+        "source_row": 24,
+        "keyword_pattern": "100 Prozent Homeoffice",
+        "category": "Arbeitsort & New Work",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "100% Remote",
+        "notes_trends": "Abgrenzung zu hybriden Modellen",
+        "cluster_id": "CL-S21"
+      },
+      {
+        "id": "S24",
+        "source_row": 25,
+        "keyword_pattern": "Workation Jobs",
+        "category": "Arbeitsort & New Work",
+        "estimated_volume_relevance": "Nische (Wachsend)",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Tech / Digital",
+        "notes_trends": "Arbeiten aus dem EU-Ausland",
+        "cluster_id": "CL-S24"
+      },
+      {
+        "id": "S25",
+        "source_row": 26,
+        "keyword_pattern": "Jobs mit Firmenwagen",
+        "category": "Arbeitsort & New Work",
+        "estimated_volume_relevance": "Mittel",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Vertrieb / Außendienst",
+        "notes_trends": "Benefit-bezogene Suche",
+        "cluster_id": "CL-S25"
+      },
+      {
+        "id": "S26",
+        "source_row": 27,
+        "keyword_pattern": "Quereinsteiger Jobs",
+        "category": "Zielgruppe & Einstieg",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Branchenübergreifend",
+        "notes_trends": "Extrem hohes Wachstum; oft ohne Ausbildung gesucht",
+        "cluster_id": "CL-S26"
+      },
+      {
+        "id": "S27",
+        "source_row": 28,
+        "keyword_pattern": "Jobs ohne Ausbildung",
+        "category": "Zielgruppe & Einstieg",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Helfer / Produktion / Logistik",
+        "notes_trends": "Niedrigschwelliger Einstieg",
+        "cluster_id": "CL-S27"
+      },
+      {
+        "id": "S28",
+        "source_row": 29,
+        "keyword_pattern": "Absolventen Jobs / Trainee",
+        "category": "Zielgruppe & Einstieg",
+        "estimated_volume_relevance": "Mittel-Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Berufseinsteiger",
+        "notes_trends": "Fokus auf Hochschulabsolventen",
+        "cluster_id": "CL-S28"
+      },
+      {
+        "id": "S29",
+        "source_row": 30,
+        "keyword_pattern": "Führungskräfte Jobs / Management",
+        "category": "Zielgruppe & Einstieg",
+        "estimated_volume_relevance": "Mittel",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Executive / Senior",
+        "notes_trends": "Oft über Headhunter-Börsen",
+        "cluster_id": "CL-S29"
+      },
+      {
+        "id": "S30",
+        "source_row": 31,
+        "keyword_pattern": "Jobs für Rentner",
+        "category": "Zielgruppe & Einstieg",
+        "estimated_volume_relevance": "Wachsend (Mittel)",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Senioren / Aktivrente",
+        "notes_trends": "Stark wachsende Zielgruppe",
+        "cluster_id": "CL-S30"
+      },
+      {
+        "id": "S31",
+        "source_row": 32,
+        "keyword_pattern": "Schülerjob ab 15 / 16",
+        "category": "Zielgruppe & Einstieg",
+        "estimated_volume_relevance": "Mittel-Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Schüler",
+        "notes_trends": "Ferienjobs und Nachhilfe",
+        "cluster_id": "CL-S31"
+      },
+      {
+        "id": "S32",
+        "source_row": 33,
+        "keyword_pattern": "Englischsprachige Jobs Deutschland",
+        "category": "Zielgruppe & Einstieg",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Expats / Tech / Konzerne",
+        "notes_trends": "Besonders in Berlin, München, Frankfurt",
+        "cluster_id": "CL-S32"
+      },
+      {
+        "id": "S33",
+        "source_row": 34,
+        "keyword_pattern": "IT Jobs / Softwareentwickler",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "IT & Tech",
+        "notes_trends": "Auch spezifisch: Python, Java, DevOps, KI",
+        "cluster_id": "CL-12"
+      },
+      {
+        "id": "S34",
+        "source_row": 35,
+        "keyword_pattern": "Pflege Jobs / Gesundheitswesen",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Medizin & Pflege",
+        "notes_trends": "Hoher Fachkräftemangel, viele Spezialbörsen",
+        "cluster_id": "CL-S34"
+      },
+      {
+        "id": "S35",
+        "source_row": 36,
+        "keyword_pattern": "Jobs öffentlicher Dienst",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Verwaltung / Bund / Kommunen",
+        "notes_trends": "Oft gesucht mit 'Interamt' oder 'Bund.de'",
+        "cluster_id": "CL-S35"
+      },
+      {
+        "id": "S36",
+        "source_row": 37,
+        "keyword_pattern": "Erzieher / Sozialpädagoge Jobs",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Soziales & Bildung",
+        "notes_trends": "Sehr hohe Nachfrage",
+        "cluster_id": "CL-S36"
+      },
+      {
+        "id": "S37",
+        "source_row": 38,
+        "keyword_pattern": "Vertrieb / Sales Jobs",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Wirtschaft / B2B",
+        "notes_trends": "Oft inkl. 'Account Manager'",
+        "cluster_id": "CL-S37"
+      },
+      {
+        "id": "S38",
+        "source_row": 39,
+        "keyword_pattern": "Marketing Manager Jobs",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Medien & Kommunikation",
+        "notes_trends": "Inkl. 'Online Marketing', 'Social Media'",
+        "cluster_id": "CL-S38"
+      },
+      {
+        "id": "S39",
+        "source_row": 40,
+        "keyword_pattern": "Handwerk Jobs / Elektriker / SHK",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Handwerk & Bau",
+        "notes_trends": "Starke regionale Suche",
+        "cluster_id": "CL-S39"
+      },
+      {
+        "id": "S40",
+        "source_row": 41,
+        "keyword_pattern": "Logistik / Lagerhelfer / Fahrer",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Sehr Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Transport & Logistik",
+        "notes_trends": "Auch 'LKW Fahrer Jobs'",
+        "cluster_id": "CL-S40"
+      },
+      {
+        "id": "S41",
+        "source_row": 42,
+        "keyword_pattern": "Gastronomie / Hotel Jobs",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Gastgewerbe",
+        "notes_trends": "Oft kombiniert mit Saison/Teilzeit",
+        "cluster_id": "CL-S41"
+      },
+      {
+        "id": "S42",
+        "source_row": 43,
+        "keyword_pattern": "Green Jobs / Nachhaltige Jobs",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Wachsend (Mittel)",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Erneuerbare Energien / Umwelt",
+        "notes_trends": "Spezialisierte Nischenbörsen",
+        "cluster_id": "CL-S42"
+      },
+      {
+        "id": "S43",
+        "source_row": 44,
+        "keyword_pattern": "Startup Jobs",
+        "category": "Branche & Berufsfeld",
+        "estimated_volume_relevance": "Mittel",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Startups / Scale-ups",
+        "notes_trends": "Fokus auf Großstädte (Berlin, München, Hamburg)",
+        "cluster_id": "CL-S43"
+      },
+      {
+        "id": "S44",
+        "source_row": 45,
+        "keyword_pattern": "[Beruf] + [Stadt] (z.B. Buchhalter Frankfurt)",
+        "category": "Long-Tail Muster",
+        "estimated_volume_relevance": "Sehr Hoch (Summe)",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional / Local",
+        "audience_branch": "Alle Branchen",
+        "notes_trends": "Wichtigstes SEO-Muster für Stellenanzeigen",
+        "cluster_id": "CL-S44"
+      },
+      {
+        "id": "S45",
+        "source_row": 46,
+        "keyword_pattern": "Quereinsteiger Homeoffice Teilzeit",
+        "category": "Long-Tail Muster",
+        "estimated_volume_relevance": "Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Kundenservice / Backoffice",
+        "notes_trends": "Häufigste Mehrfach-Kombination",
+        "cluster_id": "CL-S45"
+      },
+      {
+        "id": "S46",
+        "source_row": 47,
+        "keyword_pattern": "Gut bezahlte Jobs ohne Studium",
+        "category": "Long-Tail Muster",
+        "estimated_volume_relevance": "Mittel-Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Informational / Transactional",
+        "audience_branch": "Industrie / Vertrieb / IT",
+        "notes_trends": "Ratgeber- und Listen-Suchen",
+        "cluster_id": "CL-S46"
+      },
+      {
+        "id": "S47",
+        "source_row": 48,
+        "keyword_pattern": "Sofort anfangen Jobs",
+        "category": "Long-Tail Muster",
+        "estimated_volume_relevance": "Mittel-Hoch",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Zeitarbeit / Logistik / Gastro",
+        "notes_trends": "Hohe Dringlichkeit beim Bewerber",
+        "cluster_id": "CL-S47"
+      },
+      {
+        "id": "S48",
+        "source_row": 49,
+        "keyword_pattern": "Jobs mit Hund erlaubt",
+        "category": "Long-Tail Muster",
+        "estimated_volume_relevance": "Nische (Stabil)",
+        "estimate_status": "UNVERIFIED_ESTIMATE",
+        "original_search_intent": "Transactional",
+        "audience_branch": "Büro / Agenturen",
+        "notes_trends": "Spezifischer Kultur-Filter",
+        "cluster_id": "CL-S48"
+      }
+    ]
+  },
+  "clusters": {
+    "count": 55,
+    "entries": [
+      {
+        "id": "CL-01",
+        "canonical_keyword": "May’s Job Matcher",
+        "intent": "Navigational (own brand)",
+        "target_audience": "Bestandskunden/Interessierte",
+        "funnel_stage": "Navigational/Brand",
+        "category_theme": "Marke / Startseite",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "VERIFIED",
+          "CONTENT_COVERAGE": "VERIFIED",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "EXISTING_SUFFICIENT"
+        },
+        "action": "EXISTING_PAGE_SUFFICIENT",
+        "target_url": "https://www.mays-job-matcher.app/",
+        "notes": "Brand/landing already satisfied; preserve historical and current content; no new page.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E01"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "May’s Job Matcher"
+        ]
+      },
+      {
+        "id": "CL-02",
+        "canonical_keyword": "KI Jobsuche",
+        "intent": "Produktbezogen / transaktional (mixed informational)",
+        "target_audience": "Tech-/Digital-Fachkräfte, aktive Suchende",
+        "funnel_stage": "MOFU–BOFU",
+        "category_theme": "KI-Jobsuche / KI-Matching",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "VERIFIED",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P0"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/ki-jobsuche",
+        "notes": "Search + optional matching verified; expand existing page with Stellenangebote/passende Jobs and clearly bounded filter copy. Consolidation decision: S02 Stellenangebote mapped here as light P0 secondary term; no job-board/exhaustive-coverage claim.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S02"
+        ],
+        "baseline_ids": [
+          "E02",
+          "E03",
+          "E04",
+          "E07",
+          "E30"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "Stellenangebote",
+          "KI Jobsuche",
+          "Jobsuche mit KI",
+          "KI Job Matcher",
+          "Passende Jobs finden",
+          "Jobsuche ohne Anmeldung"
+        ]
+      },
+      {
+        "id": "CL-03",
+        "canonical_keyword": "Job Matcher",
+        "intent": "Produktbezogen / informativ",
+        "target_audience": "Aktive Suchende",
+        "funnel_stage": "MOFU–BOFU",
+        "category_theme": "Job-Matching / Profil- und Stellenvergleich",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "VERIFIED",
+          "CONTENT_COVERAGE": "VERIFIED",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "EXISTING_SUFFICIENT"
+        },
+        "action": "EXISTING_PAGE_SUFFICIENT",
+        "target_url": "/job-matching",
+        "notes": "Existing page explains matching, limits and optional AI evaluation; X03 Matching Score is supplemental and must not create a separate page.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E05",
+          "E06",
+          "E08"
+        ],
+        "extra_ids": [
+          "X03"
+        ],
+        "aliases": [
+          "Job Matcher",
+          "Job Matching",
+          "Stellenanzeige mit Lebenslauf vergleichen",
+          "Matching Score"
+        ]
+      },
+      {
+        "id": "CL-04",
+        "canonical_keyword": "Bewerbungen verwalten",
+        "intent": "Produktbezogen (E12 also informativ)",
+        "target_audience": "Menschen mit vielen Bewerbungen / Viel-Bewerber / aktive Bewerber",
+        "funnel_stage": "MOFU–BOFU",
+        "category_theme": "Bewerbungsverwaltung / Organisation",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "VERIFIED",
+          "CONTENT_COVERAGE": "VERIFIED",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "EXISTING_SUFFICIENT"
+        },
+        "action": "EXISTING_PAGE_SUFFICIENT",
+        "target_url": "/bewerbungsverwaltung",
+        "notes": "Applications dashboard verified; existing page covers status, follow-ups, documents, session/pilot boundaries; no new page.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E09",
+          "E10",
+          "E11",
+          "E12",
+          "E13"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "Bewerbungen verwalten",
+          "Bewerbungsmanager",
+          "Bewerbungstracker",
+          "Bewerbungen organisieren",
+          "Anschreiben mit KI"
+        ]
+      },
+      {
+        "id": "CL-05",
+        "canonical_keyword": "Lebenslauf analysieren",
+        "intent": "Produktbezogen / informativ / transaktional",
+        "target_audience": "Quereinsteiger, Tech, Berufseinsteiger, internationale Bewerber, aktive Bewerber",
+        "funnel_stage": "MOFU–BOFU",
+        "category_theme": "CV-Import / Editor / Lebenslauf",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "VERIFIED",
+          "CONTENT_COVERAGE": "VERIFIED",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "EXISTING_SUFFICIENT"
+        },
+        "action": "EXISTING_PAGE_SUFFICIENT",
+        "target_url": "/lebenslauf-analyse",
+        "notes": "CV import, structured editor and templates verified; preserve existing page scope; P1 CV-scoped Quereinstieg/Wiedereinstieg expansion is tracked under CL-S26 and remains separate from job-search filters.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E14",
+          "E16",
+          "E17"
+        ],
+        "extra_ids": [
+          "X01"
+        ],
+        "aliases": [
+          "Lebenslauf analysieren",
+          "Lebenslauf erstellen",
+          "CV Builder",
+          "Lebenslauf online bearbeiten"
+        ]
+      },
+      {
+        "id": "CL-06",
+        "canonical_keyword": "Lebenslauf mit KI optimieren",
+        "intent": "Produktbezogen / informativ",
+        "target_audience": "Aktive Bewerber",
+        "funnel_stage": "MOFU",
+        "category_theme": "CV-Optimierung (claim-restricted)",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "— (ATS-related sub-intent only on /ats-analyse)",
+        "notes": "General AI CV optimization is not demonstrated as a reachable UI feature; only ATS-related suggestion content is verified on /ats-analyse. No new page or claim.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E15"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "Lebenslauf mit KI optimieren"
+        ]
+      },
+      {
+        "id": "CL-07",
+        "canonical_keyword": "ATS Lebenslauf Check",
+        "intent": "Produktbezogen / informativ",
+        "target_audience": "Tech, aktive Bewerber; Quereinsteiger mit ATS-Unsicherheit",
+        "funnel_stage": "MOFU–BOFU",
+        "category_theme": "ATS-Analyse / ATS-Check",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "VERIFIED",
+          "CONTENT_COVERAGE": "VERIFIED",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "EXISTING_SUFFICIENT"
+        },
+        "action": "EXISTING_PAGE_SUFFICIENT",
+        "target_url": "/ats-analyse",
+        "notes": "ATS analysis contract verified; existing page states limits and optional AI suggestions; includes X02 outside baseline 30.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E18",
+          "E19",
+          "E20"
+        ],
+        "extra_ids": [
+          "X02"
+        ],
+        "aliases": [
+          "ATS Lebenslauf Check",
+          "ATS Check Lebenslauf",
+          "ATS Analyse",
+          "ATS Analyse Bewerbung"
+        ]
+      },
+      {
+        "id": "CL-08",
+        "canonical_keyword": "Bewerbung mit ChatGPT",
+        "intent": "Informativ",
+        "target_audience": "Nutzer externer KI-Assistenten",
+        "funnel_stage": "TOFU–MOFU",
+        "category_theme": "MOCEF / externe KI-Zusammenarbeit",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "NEW_PAGE_CANDIDATE",
+        "target_url": "— (later /mocef or section; not in 19-page sitemap)",
+        "notes": "MOCEF manual Markdown exchange exists; no direct ChatGPT connector, no public page; remote writes remain blocked; future candidate only, not part of current P0/P1 roadmap.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E21"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "Bewerbung mit ChatGPT"
+        ]
+      },
+      {
+        "id": "CL-09",
+        "canonical_keyword": "Datenschutz bei KI-Bewerbungen",
+        "intent": "Informativ",
+        "target_audience": "Datenschutzbewusste",
+        "funnel_stage": "MOFU / trust",
+        "category_theme": "Datenschutz / Consent",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "VERIFIED",
+          "CONTENT_COVERAGE": "VERIFIED",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "EXISTING_SUFFICIENT"
+        },
+        "action": "EXISTING_PAGE_SUFFICIENT",
+        "target_url": "/datenschutzprinzipien",
+        "notes": "Privacy principles/consent page exists; no new page needed.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E22",
+          "E23"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "Datenschutz bei KI-Bewerbungen",
+          "KI Bewerbung Datenschutz"
+        ]
+      },
+      {
+        "id": "CL-10",
+        "canonical_keyword": "Lebenslauf Vorlage",
+        "intent": "Informativ / transaktional",
+        "target_audience": "Berufseinsteiger, Quereinsteiger",
+        "funnel_stage": "TOFU–MOFU",
+        "category_theme": "CV-Templates",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "— (existing /lebenslauf-analyse remains scoped)",
+        "notes": "Only three in-app templates, no template library; defer template-library ambition; existing CV page remains sufficient for current product.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E29"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "Lebenslauf Vorlage"
+        ]
+      },
+      {
+        "id": "CL-11",
+        "canonical_keyword": "Bewerbung öffentlicher Dienst",
+        "intent": "Informativ",
+        "target_audience": "Public-Sector-Bewerber",
+        "funnel_stage": "TOFU–MOFU",
+        "category_theme": "Öffentlicher Dienst / Bewerbung",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No special public-sector application workflow is demonstrated; distinct from IT public-sector job-search page; defer.",
+        "source_volume_estimate_status": "NOT_APPLICABLE",
+        "source_ids": [],
+        "baseline_ids": [
+          "E28"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "Bewerbung öffentlicher Dienst"
+        ]
+      },
+      {
+        "id": "CL-12",
+        "canonical_keyword": "IT Jobs finden",
+        "intent": "Transaktional / regional / informativ",
+        "target_audience": "IT-Fachkräfte, Softwareentwickler, Cloud Engineers, Quereinsteiger",
+        "funnel_stage": "MOFU–BOFU",
+        "category_theme": "Beruf & Berufsfeld / IT-Rollen & Regionen",
+        "scope": "OWNED_PRODUCT",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P1"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/berufsfelder/softwareentwicklung + /berufsfelder/cloud-engineering + /berufsfelder/it-administration + /berufsfelder/devops + /berufsfelder/it-security + /berufsfelder/it-oeffentlicher-dienst",
+        "notes": "Six IT role guidance pages exist; no occupation filter or coverage proof; expand existing role pages/cross-links and consider separate /berufsfelder hub candidate only after content/coverage review; no mass role×city pages.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S33"
+        ],
+        "baseline_ids": [
+          "E24",
+          "E25",
+          "E26",
+          "E27"
+        ],
+        "extra_ids": [],
+        "aliases": [
+          "IT Jobs / Softwareentwickler",
+          "IT Jobs finden",
+          "Softwareentwickler Jobs",
+          "Cloud Engineer Jobs",
+          "Quereinstieg IT Jobs"
+        ]
+      },
+      {
+        "id": "CL-13",
+        "canonical_keyword": "Stellenangebote / Jobbörse / Stellenmarkt (broad headterms)",
+        "intent": "Navigational / informational / transactional (broad)",
+        "target_audience": "Plattform-unabhängig / Allgemein",
+        "funnel_stage": "Navigational/Brand–TOFU",
+        "category_theme": "Allgemein & Navigation / generische Jobbörsen-Headterms",
+        "scope": "OUT_OF_SCOPE_BROAD_JOB_BOARD",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "Broad job-board headterms conflict with product strategy (not another job board, no exhaustive coverage). S01/S03 remain out of scope; S02 Stellenangebote is remapped to CL-02 for controlled /ki-jobsuche P0 expansion.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Jobbörse",
+          "Stellenmarkt"
+        ]
+      },
+      {
+        "id": "CL-14",
+        "canonical_keyword": "Jobs in der Nähe",
+        "intent": "Local / transactional",
+        "target_audience": "Lokal / Umkreis; mobile Nutzer",
+        "funnel_stage": "BOFU / local",
+        "category_theme": "Allgemein & Navigation / Lokal",
+        "scope": "LOCAL_PROXIMITY_PARTIAL",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P1"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/regionen/rhein-main + /regionen/frankfurt-am-main + /regionen/darmstadt + /regionen/mainz + /ki-jobsuche",
+        "notes": "Manual city autocomplete and radius control exist, but GPS is absent and local radius is not enforced; expand existing region pages/KJ with honest Umkreis/Pendel caveats; no exact-distance or new city page claim.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S04"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Jobs in der Nähe"
+        ]
+      },
+      {
+        "id": "OOS-01",
+        "canonical_keyword": "Arbeitsagentur Jobbörse",
+        "intent": "Navigational",
+        "target_audience": "Bundesagentur für Arbeit",
+        "funnel_stage": "OOS",
+        "category_theme": "Allgemein & Navigation / Wettbewerber-Marke",
+        "scope": "OUT_OF_SCOPE_COMPETITOR_BRAND",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_APPLICABLE",
+          "CONTENT_COVERAGE": "NOT_APPLICABLE",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "Competitor-brand navigational query; no competitor-brand page, comparison navigation or targeting. Existing transparent source naming remains unchanged.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S05"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Arbeitsagentur Jobbörse"
+        ]
+      },
+      {
+        "id": "OOS-02",
+        "canonical_keyword": "Indeed Jobs",
+        "intent": "Navigational",
+        "target_audience": "Indeed",
+        "funnel_stage": "OOS",
+        "category_theme": "Allgemein & Navigation / Wettbewerber-Marke",
+        "scope": "OUT_OF_SCOPE_COMPETITOR_BRAND",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_APPLICABLE",
+          "CONTENT_COVERAGE": "NOT_APPLICABLE",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "Competitor-brand navigational query; no competitor-brand page, comparison navigation or targeting. Existing transparent source naming remains unchanged.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S06"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Indeed Jobs"
+        ]
+      },
+      {
+        "id": "OOS-03",
+        "canonical_keyword": "StepStone Stellenangebote",
+        "intent": "Navigational",
+        "target_audience": "StepStone",
+        "funnel_stage": "OOS",
+        "category_theme": "Allgemein & Navigation / Wettbewerber-Marke",
+        "scope": "OUT_OF_SCOPE_COMPETITOR_BRAND",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_APPLICABLE",
+          "CONTENT_COVERAGE": "NOT_APPLICABLE",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "Competitor-brand navigational query; no competitor-brand page, comparison navigation or targeting. Existing transparent source naming remains unchanged.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S07"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "StepStone Stellenangebote"
+        ]
+      },
+      {
+        "id": "OOS-04",
+        "canonical_keyword": "LinkedIn Jobs",
+        "intent": "Navigational",
+        "target_audience": "LinkedIn",
+        "funnel_stage": "OOS",
+        "category_theme": "Allgemein & Navigation / Wettbewerber-Marke",
+        "scope": "OUT_OF_SCOPE_COMPETITOR_BRAND",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_APPLICABLE",
+          "CONTENT_COVERAGE": "NOT_APPLICABLE",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "Competitor-brand navigational query; no competitor-brand page, comparison navigation or targeting. Existing transparent source naming remains unchanged.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S08"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "LinkedIn Jobs"
+        ]
+      },
+      {
+        "id": "OOS-05",
+        "canonical_keyword": "XING Stellenmarkt",
+        "intent": "Navigational",
+        "target_audience": "XING / onlyfy",
+        "funnel_stage": "OOS",
+        "category_theme": "Allgemein & Navigation / Wettbewerber-Marke",
+        "scope": "OUT_OF_SCOPE_COMPETITOR_BRAND",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_APPLICABLE",
+          "CONTENT_COVERAGE": "NOT_APPLICABLE",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "Competitor-brand navigational query; no competitor-brand page, comparison navigation or targeting. Existing transparent source naming remains unchanged.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S09"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "XING Stellenmarkt"
+        ]
+      },
+      {
+        "id": "OOS-06",
+        "canonical_keyword": "Kleinanzeigen Jobs",
+        "intent": "Navigational / Local",
+        "target_audience": "Kleinanzeigen",
+        "funnel_stage": "OOS",
+        "category_theme": "Allgemein & Navigation / Wettbewerber-Marke",
+        "scope": "OUT_OF_SCOPE_COMPETITOR_BRAND",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_APPLICABLE",
+          "CONTENT_COVERAGE": "NOT_APPLICABLE",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "NOT_APPLICABLE",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "Competitor-brand navigational query; no competitor-brand page, comparison navigation or targeting. Existing transparent source naming remains unchanged.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S10"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Kleinanzeigen Jobs"
+        ]
+      },
+      {
+        "id": "CL-S11",
+        "canonical_keyword": "Teilzeit Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Allgemein",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Teilzeit",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P0"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/ki-jobsuche",
+        "notes": "Best-effort employment_type=part_time filter exists; missing jobTypes passes; default full_time must be deselected; expand existing JSON, with honest caveat, no new page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S11"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Teilzeit Jobs"
+        ]
+      },
+      {
+        "id": "CL-S12",
+        "canonical_keyword": "Vollzeit Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Allgemein",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Vollzeit",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P0"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/ki-jobsuche",
+        "notes": "Best-effort employment_type=full_time filter and default full_time; missing jobTypes passes; expand existing JSON with honest caveat, no new page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S12"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Vollzeit Jobs"
+        ]
+      },
+      {
+        "id": "CL-S13",
+        "canonical_keyword": "Minijob",
+        "intent": "Transaktional / Local",
+        "target_audience": "Allgemein",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Minijob",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No minijob facet/alias; text keyword only; no page until structured filter/data exists; source volume estimate UNVERIFIED_ESTIMATE.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S13"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Minijob"
+        ]
+      },
+      {
+        "id": "CL-S14",
+        "canonical_keyword": "Nebenjob",
+        "intent": "Transaktional",
+        "target_audience": "Allgemein",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Nebenjob",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No Nebenjob facet; semantic overlap with Minijob but not exact; keyword only; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S14"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Nebenjob"
+        ]
+      },
+      {
+        "id": "CL-S15",
+        "canonical_keyword": "Werkstudent Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Studierende",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Werkstudent",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No student facet; keyword only; default full_time may exclude part-time/internship labels; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S15"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Werkstudent Jobs"
+        ]
+      },
+      {
+        "id": "CL-S16",
+        "canonical_keyword": "Praktikum",
+        "intent": "Transaktional",
+        "target_audience": "Schüler / Studierende",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Praktikum",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "Display-only internship job-type label when provider supplies it; no filter/alias; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S16"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Praktikum"
+        ]
+      },
+      {
+        "id": "CL-S17",
+        "canonical_keyword": "Ausbildung [Jahr]",
+        "intent": "Transaktional",
+        "target_audience": "Schulabgänger",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Ausbildung",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No Ausbildung/Duales Studium job-search field; dynamic year (source example 2027) must not become a fixed page; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S17"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Ausbildung 2027"
+        ]
+      },
+      {
+        "id": "CL-S18",
+        "canonical_keyword": "Duales Studium",
+        "intent": "Transaktional",
+        "target_audience": "Abiturienten",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / duales Studium",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No dual-study field/filter; keyword only; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S18"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Duales Studium"
+        ]
+      },
+      {
+        "id": "CL-S19",
+        "canonical_keyword": "4 Tage Woche Jobs",
+        "intent": "Transaktional",
+        "target_audience": "New Work",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Arbeitszeitmodell",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No 4-day-week field/filter; keyword only; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S19"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "4 Tage Woche Jobs"
+        ]
+      },
+      {
+        "id": "CL-S20",
+        "canonical_keyword": "Befristete Jobs / Saisonarbeit",
+        "intent": "Transaktional",
+        "target_audience": "Gastronomie / Logistik",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitszeit & Modell / Befristung & Saison",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "Contract type displayed when source supplies it (e.g. BA contractType); no contract filter; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S20"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Befristete Jobs / Saisonarbeit"
+        ]
+      },
+      {
+        "id": "CL-S21",
+        "canonical_keyword": "Homeoffice / Remote Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Remote / Hybrid; 100% ortsunabhängig; IT, Marketing, Kundenservice",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitsort & New Work / Homeoffice & Remote",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P0"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/ki-jobsuche",
+        "notes": "Remote/hybrid/onsite filter is heuristic and source-dependent; provider metadata wins; generic Homeoffice alone is not a remote marker; 100 Prozent Homeoffice is not an exact filter; expand existing KJ work-model section, no dedicated page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S21",
+          "S22",
+          "S23"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Homeoffice Jobs",
+          "Remote Jobs Deutschland",
+          "100 Prozent Homeoffice"
+        ]
+      },
+      {
+        "id": "CL-S24",
+        "canonical_keyword": "Workation Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Tech / Digital",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitsort & New Work / Workation",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No workation field/filter; keyword only; defer.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S24"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Workation Jobs"
+        ]
+      },
+      {
+        "id": "CL-S25",
+        "canonical_keyword": "Jobs mit Firmenwagen",
+        "intent": "Transaktional",
+        "target_audience": "Vertrieb / Außendienst",
+        "funnel_stage": "BOFU",
+        "category_theme": "Arbeitsort & New Work / Benefit",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No benefits fields in adapters; keyword only; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S25"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Jobs mit Firmenwagen"
+        ]
+      },
+      {
+        "id": "CL-S26",
+        "canonical_keyword": "Quereinsteiger Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Branchenübergreifend",
+        "funnel_stage": "BOFU",
+        "category_theme": "Zielgruppe & Einstieg / Quereinsteiger",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P1"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/lebenslauf-analyse",
+        "notes": "No job-search filter for Quereinsteiger; existing CV page mentions Quereinsteiger/Wiedereinsteiger only in CV-scoped audience copy; expand CV-scoped content there, no job-search page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S26"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Quereinsteiger Jobs"
+        ]
+      },
+      {
+        "id": "CL-S27",
+        "canonical_keyword": "Jobs ohne Ausbildung",
+        "intent": "Transaktional",
+        "target_audience": "Helfer / Produktion / Logistik",
+        "funnel_stage": "BOFU",
+        "category_theme": "Zielgruppe & Einstieg / ohne Ausbildung",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "No education-requirement field/filter; keyword only; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S27"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Jobs ohne Ausbildung"
+        ]
+      },
+      {
+        "id": "CL-S28",
+        "canonical_keyword": "Absolventen Jobs / Trainee",
+        "intent": "Transaktional",
+        "target_audience": "Berufseinsteiger / Hochschulabsolventen",
+        "funnel_stage": "BOFU",
+        "category_theme": "Zielgruppe & Einstieg / Absolventen & Trainee",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "Seniority appears only as source tags where supplied; not filterable; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S28"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Absolventen Jobs / Trainee"
+        ]
+      },
+      {
+        "id": "CL-S29",
+        "canonical_keyword": "Führungskräfte Jobs / Management",
+        "intent": "Transaktional",
+        "target_audience": "Executive / Senior",
+        "funnel_stage": "BOFU",
+        "category_theme": "Zielgruppe & Einstieg / Führungskräfte",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "Seniority tag only where source supplies; no filter; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S29"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Führungskräfte Jobs / Management"
+        ]
+      },
+      {
+        "id": "CL-S30",
+        "canonical_keyword": "Jobs für Rentner",
+        "intent": "Transaktional",
+        "target_audience": "Senioren / Aktivrente",
+        "funnel_stage": "BOFU",
+        "category_theme": "Zielgruppe & Einstieg / Rentner",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "No age/target-group data or filter; age-based targeting out of scope; do not create page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S30"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Jobs für Rentner"
+        ]
+      },
+      {
+        "id": "CL-S31",
+        "canonical_keyword": "Schülerjob ab 15 / 16",
+        "intent": "Transaktional",
+        "target_audience": "Schüler",
+        "funnel_stage": "BOFU",
+        "category_theme": "Zielgruppe & Einstieg / Schülerjobs",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "No age/education field; age-specific targeting out of scope; do not create page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S31"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Schülerjob ab 15 / 16"
+        ]
+      },
+      {
+        "id": "CL-S32",
+        "canonical_keyword": "Englischsprachige Jobs Deutschland",
+        "intent": "Transaktional",
+        "target_audience": "Expats / Tech / Konzerne",
+        "funnel_stage": "BOFU",
+        "category_theme": "Zielgruppe & Einstieg / englischsprachige Jobs",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "Language detection and description translation exist; no language/country filter; no English-jobs page claim.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S32"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Englischsprachige Jobs Deutschland"
+        ]
+      },
+      {
+        "id": "CL-S34",
+        "canonical_keyword": "Pflege Jobs / Gesundheitswesen",
+        "intent": "Transaktional",
+        "target_audience": "Medizin & Pflege",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Pflege & Gesundheit",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No sector/occupation page or filter; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S34"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Pflege Jobs / Gesundheitswesen"
+        ]
+      },
+      {
+        "id": "CL-S35",
+        "canonical_keyword": "Jobs öffentlicher Dienst",
+        "intent": "Transaktional",
+        "target_audience": "Verwaltung / Bund / Kommunen",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / öffentlicher Dienst",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "— (IT sub-intent existing /berufsfelder/it-oeffentlicher-dienst only)",
+        "notes": "Only IT-specific public-sector page exists; no general public-sector facet/workflow; do not broaden page claims; general intent deferred.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S35"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Jobs öffentlicher Dienst"
+        ]
+      },
+      {
+        "id": "CL-S36",
+        "canonical_keyword": "Erzieher / Sozialpädagoge Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Soziales & Bildung",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Soziales & Bildung",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No sector page/filter; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S36"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Erzieher / Sozialpädagoge Jobs"
+        ]
+      },
+      {
+        "id": "CL-S37",
+        "canonical_keyword": "Vertrieb / Sales Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Wirtschaft / B2B",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Vertrieb & Sales",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No sector page/filter; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S37"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Vertrieb / Sales Jobs"
+        ]
+      },
+      {
+        "id": "CL-S38",
+        "canonical_keyword": "Marketing Manager Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Medien & Kommunikation",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Marketing",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No sector page/filter; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S38"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Marketing Manager Jobs"
+        ]
+      },
+      {
+        "id": "CL-S39",
+        "canonical_keyword": "Handwerk Jobs / Elektriker / SHK",
+        "intent": "Transaktional",
+        "target_audience": "Handwerk & Bau",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Handwerk",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No sector page/filter; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S39"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Handwerk Jobs / Elektriker / SHK"
+        ]
+      },
+      {
+        "id": "CL-S40",
+        "canonical_keyword": "Logistik / Lagerhelfer / Fahrer",
+        "intent": "Transaktional",
+        "target_audience": "Transport & Logistik",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Logistik",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No sector page/filter; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S40"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Logistik / Lagerhelfer / Fahrer"
+        ]
+      },
+      {
+        "id": "CL-S41",
+        "canonical_keyword": "Gastronomie / Hotel Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Gastgewerbe",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Gastronomie & Hotel",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No sector page/filter; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S41"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Gastronomie / Hotel Jobs"
+        ]
+      },
+      {
+        "id": "CL-S42",
+        "canonical_keyword": "Green Jobs / Nachhaltige Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Erneuerbare Energien / Umwelt",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Green Jobs",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No green taxonomy/benefit field; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S42"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Green Jobs / Nachhaltige Jobs"
+        ]
+      },
+      {
+        "id": "CL-S43",
+        "canonical_keyword": "Startup Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Startups / Scale-ups",
+        "funnel_stage": "BOFU",
+        "category_theme": "Branche & Berufsfeld / Startup",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "SOURCE_COVERAGE_UNKNOWN",
+        "target_url": "—",
+        "notes": "No company-stage/industry facet; keyword only; coverage unknown; no page until coverage proof.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S43"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Startup Jobs"
+        ]
+      },
+      {
+        "id": "CL-S44",
+        "canonical_keyword": "Beruf + Stadt (Long-Tail-Muster)",
+        "intent": "Transaktional / Local",
+        "target_audience": "Alle Branchen",
+        "funnel_stage": "BOFU / local",
+        "category_theme": "Long-Tail Muster / Beruf × Stadt",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "PARTIAL",
+          "TECHNICAL_INDEXABILITY": "VERIFIED",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P1"
+        },
+        "action": "EXISTING_PAGE_EXPANSION",
+        "target_url": "/ki-jobsuche + existing /regionen/* and /berufsfelder/* pages",
+        "notes": "Manual role+city search works in UI; no role×city pages or prefill; radius/local proximity caveats; explain combination on existing pages, no mass role×city matrix.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S44"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "[Beruf] + [Stadt] (z.B. Buchhalter Frankfurt)"
+        ]
+      },
+      {
+        "id": "CL-S45",
+        "canonical_keyword": "Quereinsteiger Homeoffice Teilzeit",
+        "intent": "Transaktional",
+        "target_audience": "Kundenservice / Backoffice",
+        "funnel_stage": "BOFU",
+        "category_theme": "Long-Tail Muster / Mehrfach-Kombination",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "Teilzeit/workMode exist best-effort; Quereinsteiger has no filter; combined intent not faithfully satisfiable; no combination page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S45"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Quereinsteiger Homeoffice Teilzeit"
+        ]
+      },
+      {
+        "id": "CL-S46",
+        "canonical_keyword": "Gut bezahlte Jobs ohne Studium",
+        "intent": "Informational / Transaktional",
+        "target_audience": "Industrie / Vertrieb / IT",
+        "funnel_stage": "TOFU–BOFU / guide-list",
+        "category_theme": "Long-Tail Muster / Ratgeber- & Listen-Suchen",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "Salary/education are not filterable (salary display only where source supplies); no salary/education guarantees; no editorial/list page now.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S46"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Gut bezahlte Jobs ohne Studium"
+        ]
+      },
+      {
+        "id": "CL-S47",
+        "canonical_keyword": "Sofort anfangen Jobs",
+        "intent": "Transaktional",
+        "target_audience": "Zeitarbeit / Logistik / Gastro",
+        "funnel_stage": "BOFU / urgency",
+        "category_theme": "Long-Tail Muster / Dringlichkeit",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "PARTIAL",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "P2_DEFERRED"
+        },
+        "action": "PRODUCT_CAPABILITY_GAP",
+        "target_url": "—",
+        "notes": "startDate displayed only where source supplies (BA); no start-date filter; no page.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S47"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Sofort anfangen Jobs"
+        ]
+      },
+      {
+        "id": "CL-S48",
+        "canonical_keyword": "Jobs mit Hund erlaubt",
+        "intent": "Transaktional",
+        "target_audience": "Büro / Agenturen",
+        "funnel_stage": "BOFU / niche",
+        "category_theme": "Long-Tail Muster / Kultur-Filter",
+        "scope": "SOURCE_ONLY_CLUSTER",
+        "dimensions": {
+          "PRODUCT_SUPPORT": "NOT_DEMONSTRATED",
+          "CONTENT_COVERAGE": "NOT_DEMONSTRATED",
+          "TECHNICAL_INDEXABILITY": "NOT_APPLICABLE",
+          "SEARCH_ENGINE_INDEX_STATUS": "ACCESS_BLOCKED",
+          "DEMAND_EVIDENCE": "ACCESS_BLOCKED",
+          "IMPLEMENTATION_PRIORITY": "OUT_OF_SCOPE"
+        },
+        "action": "OUT_OF_SCOPE",
+        "target_url": "—",
+        "notes": "No pet/benefits data in adapters; no page; out of scope.",
+        "source_volume_estimate_status": "UNVERIFIED_ESTIMATE",
+        "source_ids": [
+          "S48"
+        ],
+        "baseline_ids": [],
+        "extra_ids": [],
+        "aliases": [
+          "Jobs mit Hund erlaubt"
+        ]
+      }
+    ]
+  },
+  "duplicateAnalysis": {
+    "exactDuplicateSourceRows": 0,
+    "exactDuplicateBaselineKeywords": 0,
+    "exactDuplicateCrossSourceBaseline": 0,
+    "baselineExactSynonymWordOrderPairs": [
+      [
+        "E02",
+        "E03"
+      ],
+      [
+        "E18",
+        "E19"
+      ],
+      [
+        "E22",
+        "E23"
+      ]
+    ],
+    "sourceSemanticGroups": [
+      {
+        "ids": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "note": "generic job-board/headterm family; S02 consolidated to CL-02, S01/S03 remain CL-13 out of scope"
+      },
+      {
+        "ids": [
+          "S13",
+          "S14"
+        ],
+        "note": "Minijob vs Nebenjob semantic overlap; not exact duplicates; separate clusters"
+      },
+      {
+        "ids": [
+          "S21",
+          "S22",
+          "S23"
+        ],
+        "note": "Homeoffice/Remote/100%-remote variants; one CL-S21 cluster"
+      },
+      {
+        "ids": [
+          "S45",
+          "S26",
+          "S21/S22/S23",
+          "S11"
+        ],
+        "note": "compositional overlap only; S45 remains separate long-tail gap"
+      }
+    ],
+    "withinRowAliasOrMultiConceptIds": [
+      "S20",
+      "S28",
+      "S29",
+      "S31",
+      "S33",
+      "S34",
+      "S36",
+      "S37",
+      "S39",
+      "S40",
+      "S41",
+      "S42"
+    ],
+    "extraOutsideBaselineIds": [
+      "X01",
+      "X02",
+      "X03"
+    ]
+  },
+  "reconciliation": {
+    "sourceRows": 48,
+    "sourceRowsMapped": 48,
+    "baselineEntries": 30,
+    "baselineEntriesMapped": 30,
+    "extrasPreserved": 3,
+    "extrasMapped": 3,
+    "totalClusters": 55,
+    "ownedProductClusters": 12,
+    "broadLocalOutOfScopeClusters": 2,
+    "competitorBrandOutOfScopeClusters": 6,
+    "sourceOnlyClusters": 35,
+    "competitorBrandSourceIds": [
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10"
+    ],
+    "broadHeadtermSourceIds": [
+      "S01",
+      "S03"
+    ],
+    "localProximitySourceIds": [
+      "S04"
+    ],
+    "notes": "S02 Stellenangebote is consolidated to CL-02 as P0 secondary expansion term on /ki-jobsuche; S01/S03 stay broad headterm out of scope."
+  },
+  "statusVocabulary": [
+    "VERIFIED",
+    "PARTIAL",
+    "NOT_DEMONSTRATED",
+    "NO_DATA",
+    "ACCESS_BLOCKED",
+    "NOT_APPLICABLE"
+  ],
+  "actionVocabulary": [
+    "EXISTING_PAGE_SUFFICIENT",
+    "EXISTING_PAGE_EXPANSION",
+    "NEW_PAGE_CANDIDATE",
+    "PRODUCT_CAPABILITY_GAP",
+    "SOURCE_COVERAGE_UNKNOWN",
+    "OUT_OF_SCOPE"
+  ],
+  "evidenceLimits": {
+    "sourceEstimates": "UNVERIFIED_ESTIMATE — not measured demand, not search volume, not coverage proof",
+    "measuredDemand": "NO_DATA / ACCESS_BLOCKED — GSC, Bing Webmaster, Bing Keyword Research, Bing AI performance unavailable locally; cluster DEMAND_EVIDENCE uses ACCESS_BLOCKED consistently",
+    "searchEngineIndexStatus": "Per-URL Google/Bing indexed status is NOT_VERIFIED for all current 19 URLs and any new candidate URL; no indexed-count claim. Historical owner evidence exists: 2026-12-09 08:47 MEZ 9 submitted URLs visible in Bing Webmaster (SOURCE SELF, workflow 48254906381, HTTP 200; OWNER_REPORTED/collective observation, not per-URL indexing and no screenshot available), and 2026-12-12 13:07 CET Bing Live-Re-Test on Production 2.12.3 c9c72292: PASS, LIVE_INDEXABLE TRUE, SEO-GEO issues 0, meta-description warning resolved, OpenGraph detected (OWNER_VERIFIED, screenshot-verified). Regular crawl NOT_VERIFIED; indexing NOT_VERIFIED; Google Search Console ACCESS_BLOCKED/NO_DATA.",
+    "technicalIndexability": "Independent of search-engine indexing; existing 19 public routes validated by build/sitemap/allowlist contracts",
+    "implementation": "Discovery only; no product/page/sitemap/IndexNow/workflow/version change"
+  },
+  "searchEngineIndexEvidence": {
+    "perUrlIndexStatus": "NOT_VERIFIED (all 19 current public URLs and any new candidate URL; no indexed-count claim)",
+    "googleSearchConsole": "ACCESS_BLOCKED / NO_DATA — no authorized GSC access; historical owner-reported redirect backlog, not current index counts",
+    "bingOwnerEvidence": [
+      {
+        "date": "2026-12-09 08:47 MEZ",
+        "scope": "9 submitted URLs (historical 2.12.0/2.12.1 9-URL set)",
+        "method": "Bing Webmaster visible 9 submitted URLs, Source Self, workflow 48254906381, HTTP 200",
+        "status": "OWNER_REPORTED / collective observation; not per-URL; indexing NOT confirmed; screenshot not available",
+        "evidence_ref": "docs/marketing/SEO-INDEXING-STATUS.md lines 71–77; SEO-ANALYTICS-BASELINE.md lines 95–103; snapshot json lines 64–79"
+      },
+      {
+        "date": "2026-12-12 13:07 CET",
+        "scope": "Bing Live-Re-Test on Production 2.12.3 c9c72292",
+        "method": "Bing Live-Re-Test: PASS; LIVE_INDEXABLE TRUE; SEO_GEO_ISSUES 0; META_DESCRIPTION_WARNING RESOLVED; OPENGRAPH DETECTED",
+        "status": "OWNER_VERIFIED / screenshot-verified live indexability re-test; regular crawl NOT_VERIFIED; indexing NOT_VERIFIED",
+        "evidence_ref": "docs/marketing/SEO-KPI-MATRIX.md lines 30–31; SEO-INDEXING-STATUS.md lines 11–35; JM-MARKETING-ANALYTICS-BASELINE-02.md lines 46–61"
+      },
+      {
+        "date": "current 2026-12-19 discovery",
+        "scope": "current 19 public URLs",
+        "method": "No authorized Google/Bing export or live query performed in discovery",
+        "status": "per-URL index status NOT_VERIFIED / ACCESS_BLOCKED; no PASS inferred"
+      }
+    ]
+  }
+}

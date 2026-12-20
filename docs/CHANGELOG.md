@@ -1,3 +1,7 @@
+Unreleased — Targeted Keyword Content Integration (PR #170) — MINOR CANDIDATE
+
+- feat(seo): integrate seven approved keyword-content candidates (C-D01–C-D05, C-D07, C-D08; C-D06 deferred) into 12 existing public HTML pages; 19 existing public URLs, sitemap, robots, canonical, IndexNow allowlist and private noindex routes remain unchanged; no new public URL; version 2.16.0 unchanged; next MINOR version 2.17.0 remains a candidate only (not assigned); release preparation and owner approval remain separate.
+
 2026-12-19 — Consent Registration Recovery (PATCH, PR #171)
 
 Release über PR #171 (PATCH; gezielte Consent-Reparatur, keine Versionserhöhung).

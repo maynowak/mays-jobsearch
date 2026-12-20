@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2133,
-    "topLevelReports": 794,
+    "reportFilesTotal": 2137,
+    "topLevelReports": 798,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397148193
+    "bytes": 397243024
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 718,
+      "entries": 724,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-19",
-      "reportRefs": 784,
+      "lastEntry": "2026-12-20",
+      "reportRefs": 788,
       "prs": [
         1,
         2,
@@ -102,7 +102,9 @@
         162,
         165,
         167,
-        168
+        168,
+        170,
+        171
       ]
     },
     "missingReports": [
@@ -1218,6 +1220,9 @@
       "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D-DISCOVERY.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D02-CONTENT-IMPLEMENTATION.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03B-MAIN-RECONCILIATION.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
@@ -1318,9 +1323,9 @@
     ]
   },
   "linkCheck": {
-    "files": 935,
-    "links": 497,
-    "localLinks": 358,
+    "files": 943,
+    "links": 513,
+    "localLinks": 374,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -12191,6 +12196,95 @@
         "2026-12-13 · JM-SEO-MARKETING-ORCHESTRA-C"
       ],
       "assetRefCount": 6,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D-DISCOVERY.md",
+      "bytes": 31936,
+      "contentHash": "bf7111cb9dfd5718",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D — Keyword Intelligence & Search Intent Expansion (Discovery)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `DISCOVERY COMPLETE — KEYWORD INTELLIGENCE CONSOLIDATED — SEARCH INTENT AND PRODUCT FIT VERIFIED — TARGETED SEO CONTE",
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-SEO-MARKETING-ORCHESTRA-D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D02-CONTENT-IMPLEMENTATION.md",
+      "bytes": 30611,
+      "contentHash": "0ec31640865933de",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D02 — Controlled Local Keyword Content Implementation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `DRAFT PR #170 CREATED & VERIFIED — EXISTING SEO AND SECURITY CONTRACTS PRESERVED — OWNER MERGE APPROVAL PENDING — RE",
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-SEO-MARKETING-ORCHESTRA-D02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03A-RELEASE-CLASSIFICATION-COMPLETION.md",
+      "bytes": 17346,
+      "contentHash": "615c5a8fb96b87ae",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D03A — Controlled Release-Classification Completion",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PR #170 RELEASE CLASSIFICATION REMEDIATED LOCALLY — MARKETING CONTENT PRESERVED — SIGNED CHECKPOINT READY — AWAITING",
+      "firstDate": "2026-12-20",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D03A"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03B-MAIN-RECONCILIATION.md",
+      "bytes": 14938,
+      "contentHash": "d4cc88d9a1d23172",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D03B — Controlled Main Reconciliation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `PR #170 CURRENT MAIN COMPATIBLE — CONSENT RECOVERY PR #171 PRESERVED — MARKETING CONTENT VERIFIED — RELEASE CLASSIFI",
+      "firstDate": "2026-12-20",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D03B"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
     },
