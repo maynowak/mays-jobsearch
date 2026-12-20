@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2134,
-    "topLevelReports": 795,
+    "reportFilesTotal": 2135,
+    "topLevelReports": 796,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397201297
+    "bytes": 397222095
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 720,
+      "entries": 722,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-19",
-      "reportRefs": 785,
+      "lastEntry": "2026-12-20",
+      "reportRefs": 786,
       "prs": [
         1,
         2,
@@ -102,7 +102,9 @@
         162,
         165,
         167,
-        168
+        168,
+        170,
+        171
       ]
     },
     "missingReports": [
@@ -1320,7 +1322,7 @@
     ]
   },
   "linkCheck": {
-    "files": 940,
+    "files": 941,
     "links": 513,
     "localLinks": 374,
     "broken": [
@@ -12193,21 +12195,45 @@
     },
     {
       "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D02-CONTENT-IMPLEMENTATION.md",
-      "bytes": 27159,
-      "contentHash": "b36d9da5f4689c2e",
+      "bytes": 30611,
+      "contentHash": "0ec31640865933de",
       "title": "JM-SEO-MARKETING-ORCHESTRA-D02 — Controlled Local Keyword Content Implementation",
       "category": "unclassified",
       "classification": "unclassified",
-      "status": "** `CONTROLLED PUSH / DRAFT PR ACCEPTANCE PAUSED AT P1 — LOCAL SIGNED DOCS CORRECTION CHECKPOINT — RENEWED EXACT HEAD AP",
+      "status": "** `DRAFT PR #170 CREATED & VERIFIED — EXISTING SEO AND SECURITY CONTRACTS PRESERVED — OWNER MERGE APPROVAL PENDING — RE",
       "firstDate": "2026-12-19",
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [
+        170,
         167
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-19 · JM-SEO-MARKETING-ORCHESTRA-D02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03A-RELEASE-CLASSIFICATION-COMPLETION.md",
+      "bytes": 17346,
+      "contentHash": "615c5a8fb96b87ae",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D03A — Controlled Release-Classification Completion",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PR #170 RELEASE CLASSIFICATION REMEDIATED LOCALLY — MARKETING CONTENT PRESERVED — SIGNED CHECKPOINT READY — AWAITING",
+      "firstDate": "2026-12-20",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D03A"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

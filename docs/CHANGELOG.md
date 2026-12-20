@@ -1,3 +1,7 @@
+Unreleased — Targeted Keyword Content Integration (PR #170) — MINOR CANDIDATE
+
+- feat(seo): integrate seven approved keyword-content candidates (C-D01–C-D05, C-D07, C-D08; C-D06 deferred) into 12 existing public HTML pages; 19 existing public URLs, sitemap, robots, canonical, IndexNow allowlist and private noindex routes remain unchanged; no new public URL; version 2.16.0 unchanged; next MINOR version 2.17.0 remains a candidate only (not assigned); release preparation and owner approval remain separate.
+
 2026-12-18 — Version 2.16.0 (Career Intelligence & Application Cockpit, MINOR) — RELEASE CANDIDATE
 
 Release über PR #168 (regulär gemergt; Tag v2.16.0; GitHub Release veröffentlicht).

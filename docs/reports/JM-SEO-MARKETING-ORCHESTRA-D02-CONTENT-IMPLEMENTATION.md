@@ -1,6 +1,6 @@
 # JM-SEO-MARKETING-ORCHESTRA-D02 — Controlled Local Keyword Content Implementation
 
-**Status:** `CONTROLLED PUSH / DRAFT PR ACCEPTANCE PAUSED AT P1 — LOCAL SIGNED DOCS CORRECTION CHECKPOINT — RENEWED EXACT HEAD APPROVAL REQUIRED`
+**Status:** `DRAFT PR #170 CREATED & VERIFIED — EXISTING SEO AND SECURITY CONTRACTS PRESERVED — OWNER MERGE APPROVAL PENDING — REQUIRED RELEASE-CLASSIFICATION GATE OPEN (CHANGELOG #170 DEFERRED)`
 **Repository:** `maynowak/mays-jobsearch` · **Branch:** `feature/jm-seo-marketing-orchestra-d` · **Worktree:** `/tmp/opencode/jm-seo-marketing-orchestra-d`
 **Base / Main:** `0bd562e791acbb6636cae9d5e194fe325c926dbe` · **Baseline HEAD:** `e550b7d123ab9b8e5c1d6c85678af205dc240d38` · **Version:** `2.16.0`
 **Target version:** `UNASSIGNED` (not changed; current version `2.16.0`) · **Discovery release impact:** `NONE` · **Implementation release impact: `MINOR` determined** (new backwards-compatible public content/sections and metadata on existing URLs; no route/functional/breaking change) — Release Owner confirmation required; **no version, ledger, changelog or tag changed**
@@ -20,7 +20,7 @@
 | Execution mode | `NATIVE_UNMANAGED` (native session; not a managed controller run) |
 | Cost status | `OpenCode Go included quota; ALLOW_EXTRA_BILLING=false; model costs UNKNOWN` |
 | Review verdict | `PASS-WITH-NOTES` — independent P3 review + targeted correction confirmation; F-1…F-4 resolved; F-5/accepted LOW near-identical radius note documented; no blockers |
-| Checkpoint and resume point | `local signed docs/content checkpoint follows report finalization; resume from this report for owner integration review` |
+| Checkpoint and resume point | `local signed discovery/content/contract checkpoints pushed to Draft PR #170 (remote head 3f8e95db…); local closure docs updated uncommitted; stop before Ready-for-review/Main merge` |
 
 ## Test evidence
 
@@ -186,12 +186,27 @@ Reviewer: `opencode-go/claude-haiku-5-5` (preferred reviewer), read-only, sessio
 
 **Targeted confirmation (round 2 of max 2): PASS-WITH-NOTES** — F-1…F-4 verified resolved; no new unsupported claims or structural change; F-5 remains accepted; one accepted LOW copy note that Frankfurt/Mainz radius clauses are near-identical but regional pages remain distinct and `seoPilotPages` tests pass. Focused 278 tests, build, `seo:build`, `release:verify` 6/6, `audit:check`, browser acceptance 110 checks and final full regression 341/3 files + 4046/5 tests all pass on the corrected state. No remaining blocker.
 
-## 6. Controlled Push / Draft PR Acceptance — P1 Preflight Pause (2026-12-19T19:38:21Z)
+## 6. Controlled Push / Draft PR Acceptance — Final Result
 
-- **Revalidated exact identities:** Main `0bd562e791acbb6636cae9d5e194fe325c926dbe`; local HEAD `566a076ae84821a55a3f213ca1c6915cdf5cd003`; parent Discovery checkpoint `e550b7d123ab9b8e5c1d6c85678af205dc240d38`; both checkpoint signatures verified (`G`, ED25519, key `SHA256:Hu2gnLzluIvhwGuHD9toeQQDFmLq4voRaJu8jSQ4jRs`); worktree clean before correction; exact scope 12 HTML + related docs/indices, 0 changes to sitemap/robots/IndexNow/workflows/security gates/rulesets/version/package/trust anchor.
-- **P0/P1 contract finding:** A01–A06 mapping in the earlier report used provisional labels and did not match the PR #167 Artifact contract profiles. Corrected in §4 to exact contract titles/artifact names; no artifact infrastructure changed; no artifact generation/publication or publisher activation. Because this required documentation changes, **no push and no Draft PR were created**; a signed local documentation-correction checkpoint follows report finalization. **STOP for renewed exact-HEAD approval.**
-- **P2 snapshot (content unchanged):** focused 278/278 PASS; full 4046 passed/5 skipped (341/3 files); browser 110/110 PASS; `release:verify` 6/6 PASS; existing moderate npm-audit finding classified as pre-existing moderate with no dependency upgrade/suppression; release classification candidate `MINOR`, version `2.16.0` unchanged and next `2.17.0` candidate unassigned.
-- **Side effects:** no push/PR/merge/release/tag/deployment/IndexNow/CI/Preview/Production mutation caused by this preflight; Vercel observation only existing Hobby plan and existing production deployments; Actions rate limit observation only; publisher remains disabled.
+- **Owner authorization / exact head:** renewed owner approval for exact-head push and draft PR received for `3f8e95db5b92de578f64af8e001021f2ea4b943e` on base Main `0bd562e791acbb6636cae9d5e194fe325c926dbe`; all three branch commits (`e550b7d…`, `566a076…`, `3f8e95db…`) verified ED25519; worktree clean; exact scope revalidated (12 HTML + Discovery/Content/contract docs/indices; 0 changes to sitemap/robots/IndexNow/workflows/security gates/rulesets/version/package/trust anchor; 19 sitemap routes; C-D06 absent/deferred).
+- **A01–A06 contract correction confirmed:** mapping in §4 uses the exact PR #167 Artifact profiles/titles/artifact names; `scripts/pr-artifacts/**` and workflows unchanged; no artifact generated or published; publisher remains disabled.
+- **One controlled non-force push:** remote `feature/jm-seo-marketing-orchestra-d` created at exact `3f8e95db5b92de578f64af8e001021f2ea4b943e`; Main remains `0bd562e791acbb6636cae9d5e194fe325c926dbe`; no force, no second push.
+- **One Draft PR:** PR **#170** — https://github.com/maynowak/mays-jobsearch/pull/170 — title `feat(seo): integrate targeted keyword content locally (D02)`; `draft=true`, open, merged=false; base `0bd562e7…`; head exact `3f8e95db…`; body exact match (4,890 chars); owner approval pending; title/body not modified after creation.
+- **PR scope confirmed:** seven candidates (C-D01/C-D02/C-D03/C-D04/C-D05/C-D07/C-D08), 12 existing pages changed, C-D06 deferred, 19 existing public URLs preserved, 0 new public URLs; current version `2.16.0` unchanged; candidate release impact `MINOR`, next release `2.17.0` only candidate/unassigned; no version/ledger/tag/release change.
+- **Automatic existing CI/GHAS (exact PR head):**
+  - `CodeQL Security Analysis` run `50532435512` — **success** (5m18s); `CodeQL Analysis (javascript-typescript, none)` check `155921750456` — success.
+  - GHAS `CodeQL` check `155923396189` — **success**, title “No new alerts in code changed by this pull request”, 0 annotations.
+  - Code-scanning: open alerts before 18 / after 18 (unchanged pre-existing baseline), PR merge-ref alerts 0; **no new blocking GHAS findings**.
+  - `Release classification` run `50532435514` — **failure** with exactly one finding: `changelog entry for PR #170 is missing (required by the classification)`; impact parsed as `MINOR`, approval `pending`. This is expected because the exact approved HEAD intentionally contains no version/changelog entry; the required gate remains open until a separate owner-approved release-preparation changelog step. PR `mergeable_state=blocked` solely from this required gate; no merge/ready transition performed.
+  - `PR Artifacts Evidence` run `50532435705` — skipped (draft + variables unset); `PR Artifacts Publish` run `50532439881` — skipped; no artifact publication; publisher disabled.
+  - `IndexNow submit` runs `50532522600` / `50532607360` — skipped (Preview deployment statuses; no submission).
+- **Automatic existing Vercel Previews (exact PR head):**
+  - `mays-jobsearch` GitHub deployment `8692926737` — success at `2026-12-19T19:54:49Z`; Vercel `dpl_CfQqeH7HmDxCA4ojGBQgLd9KifJT` — Ready/Preview — `https://mays-jobsearch-5gp1u39az-maymilly.vercel.app` (HTTP 200; 56s build, automatic).
+  - `mays-job-matcher` GitHub deployment `8692936875` — success at `2026-12-19T19:55:40Z`; Vercel `dpl_2y1RQUHWmhRus3abvkQGs5g7hNJv` — Ready/Preview — `https://mays-job-matcher-14br4znho-maymilly.vercel.app` (HTTP 200; 50s build, automatic).
+  - `Vercel Preview Comments` check `155922279921` — success; `Vercel Deployments – Maymilly` and both project checks — pass; no manual deployment.
+- **No production mutation:** existing Production deployments remain unchanged (jobsearch `4yt6fq5i9` / `mays-jobsearch-4yt6fq5i9-maymilly.vercel.app`; matcher `mays-job-matcher-isua9vkso-maymilly.vercel.app` / existing production top); no production deployment, release, tag or Main merge.
+- **Security gates preserved:** ruleset `28338835` hash `8c74abcf…` before/after unchanged; repository variables only `INDEXNOW_ENABLED`; `PR_ARTIFACTS_*` unset; workflows/scanners/thresholds/required checks/trust anchor unchanged; no alert dismissal/suppression; no dependency upgrade.
+- **Quotas/costs:** Actions rate limit observed 4.974/5.000 remaining; Actions billing endpoints 404 (UNKNOWN); Vercel team plan `hobby`, quota/billing UNKNOWN; automatic side effects only 2 Previews + existing CI runs; no extra billing/LLM/paid tools/IndexNow. Local closure report/AI_AUDITLOG updated uncommitted after push; remote PR head remains exact `3f8e95db…`.
 
 ## 7. Original Local Implementation Target
 
@@ -199,4 +214,6 @@ Reviewer: `opencode-go/claude-haiku-5-5` (preferred reviewer), read-only, sessio
 
 `TARGETED KEYWORD CONTENT INTEGRATED LOCALLY — EXISTING 19-URL CONTRACT PRESERVED — SEO GEO SECURITY AND QUALITY GATES PASSED — READY FOR OWNER INTEGRATION REVIEW`
 
-**STOP.** No push, PR, merge, release, tag, deployment, IndexNow submission, security-gate change, publisher activation or new tracking occurred. The controlled-push final target (`KEYWORD CONTENT INTEGRATION — DRAFT PR VERIFIED — EXISTING SEO AND SECURITY CONTRACTS PRESERVED — READY FOR OWNER MERGE APPROVAL`) is **NOT reached**: P1 required a documentation-only A01–A06 contract-mapping correction checkpoint; await renewed exact-HEAD owner approval.
+**Controlled Push / Draft PR Target Status:** `KEYWORD CONTENT INTEGRATION — DRAFT PR VERIFIED — EXISTING SEO AND SECURITY CONTRACTS PRESERVED — READY FOR OWNER MERGE APPROVAL` — **PR #170 is created and verified as Draft; security/GHAS/previews/metadata pass, but the required `PR release classification` gate is open solely because the exact HEAD intentionally has no `#170` changelog entry. Owner merge approval and separate release-preparation/changelog decision remain pending; do not mark Ready or merge.**
+
+**STOP.** No Main merge, release, version change, tag, manual deployment, manual IndexNow submission, artifact publication, publisher activation, security-gate change, alert dismissal or dependency upgrade occurred. Local closure documentation is updated uncommitted; remote PR head remains exact `3f8e95db5b92de578f64af8e001021f2ea4b943e`.
