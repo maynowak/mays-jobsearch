@@ -809,4 +809,91 @@ describe("StorageConsentLive", () => {
     );
   });
 
+  // ---- JM-CONSENT-REGRESSION-PROTECTION-01: Authentifizierung, Dienstausfall
+  // und kein automatischer Schreibvorgang ohne ausdrückliche Benutzeraktion.
+
+  it("R15: zeigt bei abgelaufener Sitzung (401) die Anmelde-Meldung ohne falsche Textfassungs-Hinweise", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 401,
+      json: async () => ({ error: "authentication required", code: "unauthenticated" }),
+    } as unknown as Response);
+
+    renderLive();
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/melde dich erneut an/);
+    expect(screen.queryByText(/Einwilligungs-Textfassung ist noch nicht freigegeben/)).toBeNull();
+    expect(screen.queryByText(/stimmt nicht mit der serverseitigen Zuordnung/)).toBeNull();
+    expect(screen.queryByText(/Version\/Hash stimmen nicht überein/)).toBeNull();
+    expect(screen.queryByText(/Zustimmung ist gesperrt/)).toBeNull();
+    expect(document.querySelector(".storage-consent__diagnostics")).toBeNull();
+    expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+      "unknown"
+    );
+
+    const checkbox = screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ });
+    const grant = screen.getByRole("button", { name: "Speicherung zustimmen" });
+    expect(checkbox).toBeDisabled();
+    expect(grant).toBeDisabled();
+    fireEvent.click(checkbox);
+    fireEvent.click(grant);
+
+    const posts = fetchMock.mock.calls.filter(
+      ([, init]) => String(init?.method ?? "").toUpperCase() === "POST"
+    );
+    expect(posts).toHaveLength(0);
+  });
+
+  it("R14: zeigt bei nicht erreichbarem Dienst (503) die Dienst-Meldung ohne falsche Textfassungs-Hinweise", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({ error: "consent service unavailable", code: "unavailable" }),
+    } as unknown as Response);
+
+    renderLive();
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/nicht erreichbar/);
+    expect(screen.queryByText(/Einwilligungs-Textfassung ist noch nicht freigegeben/)).toBeNull();
+    expect(screen.queryByText(/stimmt nicht mit der serverseitigen Zuordnung/)).toBeNull();
+    expect(screen.queryByText(/Version\/Hash stimmen nicht überein/)).toBeNull();
+    expect(screen.queryByText(/Zustimmung ist gesperrt/)).toBeNull();
+    expect(document.querySelector(".storage-consent__diagnostics")).toBeNull();
+    expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
+      "unknown"
+    );
+
+    const checkbox = screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ });
+    const grant = screen.getByRole("button", { name: "Speicherung zustimmen" });
+    expect(checkbox).toBeDisabled();
+    expect(grant).toBeDisabled();
+    fireEvent.click(checkbox);
+    fireEvent.click(grant);
+
+    const posts = fetchMock.mock.calls.filter(
+      ([, init]) => String(init?.method ?? "").toUpperCase() === "POST"
+    );
+    expect(posts).toHaveLength(0);
+  });
+
+  it("R16: sendet nach erfolgreichem Laden ohne Benutzeraktion keine POST-Anfrage", async () => {
+    mockState(consentState());
+
+    renderLive();
+
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+    expect(screen.getByText(/Textstatus: rechtlich freigegeben \(APPROVED\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Version\/Hash stimmen überein/)).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ })).not.toBeChecked();
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: "GET" });
+    const posts = fetchMock.mock.calls.filter(
+      ([, init]) => String(init?.method ?? "").toUpperCase() === "POST"
+    );
+    expect(posts).toHaveLength(0);
+  });
+
 });

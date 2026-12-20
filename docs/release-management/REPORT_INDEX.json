@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2133,
-    "topLevelReports": 794,
+    "reportFilesTotal": 2134,
+    "topLevelReports": 795,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397148193
+    "bytes": 397159641
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 718,
+      "entries": 719,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-19",
-      "reportRefs": 784,
+      "lastEntry": "2026-12-20",
+      "reportRefs": 785,
       "prs": [
         1,
         2,
@@ -102,7 +102,8 @@
         162,
         165,
         167,
-        168
+        168,
+        170
       ]
     },
     "missingReports": [
@@ -134,7 +135,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 914,
+      "tokens": 915,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 32,
@@ -1041,6 +1042,7 @@
       "f0bbf1b": "verified",
       "f148b3f": "verified",
       "f1922a0": "verified",
+      "f1b67e3f": "verified",
       "f1cf2f4": "verified",
       "f2af08e": "verified",
       "f36def7": "verified",
@@ -1318,7 +1320,7 @@
     ]
   },
   "linkCheck": {
-    "files": 935,
+    "files": 936,
     "links": 497,
     "localLinks": 358,
     "broken": [
@@ -6548,6 +6550,31 @@
       "flags": [
         "no-status-marker",
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CONSENT-REGRESSION-PROTECTION-01-EXECUTION-LOG.md",
+      "bytes": 11448,
+      "contentHash": "fae973cd905bab58",
+      "title": "JM-CONSENT-REGRESSION-PROTECTION-01 — Execution Log",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        171,
+        170
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-CONSENT-REGRESSION-PROTECTION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {

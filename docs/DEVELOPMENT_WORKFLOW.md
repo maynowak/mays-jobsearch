@@ -35,11 +35,19 @@ Aktuelle Release-Gates:
 3. Serielle Vollsuite; Ergebnis und Abweichungen dokumentieren.
 4. Relevante Browser-E2E inkl. Responsive/Accessibility.
 5. CodeQL und Vercel-Preview/Deployment-Checks im PR.
-6. `git diff --check` und Secret-Scan.
-7. PR `MERGEABLE`/`CLEAN`; HEAD vor dem Merge abgleichen.
-8. Nach dem Merge: automatische Vercel-Production-Deployments beider Projekte
+6. Permanenter CI-Check **`Consent regression gate`** auf jedem PR gegen `main`
+   (integrierter Merge-Kandidat) und jedem Push auf `main`, ohne Pfadfilter:
+   `npm run test:consent-regression` (Vitest R01–R20 + gemockter
+   Playwright-E2E für Desktop/Mobile, Grant→Reload→Withdraw→Reload→Regrant,
+   Auth-/Gate-Fehlerfälle und Demo/Gast ohne RIS-Write). Keine
+   Fehlerunterdrückung, kein Skip-/PASS-Fallback. Der Check wird im
+   Main-Ruleset als verpflichtend aktiviert (Regeländerung nur mit separater
+   Owner-Freigabe).
+7. `git diff --check` und Secret-Scan.
+8. PR `MERGEABLE`/`CLEAN`; HEAD vor dem Merge abgleichen.
+9. Nach dem Merge: automatische Vercel-Production-Deployments beider Projekte
    prüfen (READY, gleicher Footer-SHA), Production-Smoke.
-9. Docs-/Release-Bericht auf separatem Docs-Branch; kein zusätzlicher
+10. Docs-/Release-Bericht auf separatem Docs-Branch; kein zusätzlicher
    Main-Push ohne Freigabe.
 
 Dokumentationsprüfung: relative Links, Bildpfade, Markdown-Struktur,

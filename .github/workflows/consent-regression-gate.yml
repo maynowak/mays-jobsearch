@@ -1,0 +1,64 @@
+# JM-CONSENT-REGRESSION-PROTECTION-01 — Consent regression gate.
+#
+# Runs on every pull_request to main, every push to main and manual dispatch.
+# Deliberately NO path filters: the consent regression contract must be proven
+# on every change. The gate runs the explicit R01–R20 Vitest file list and the
+# Playwright consent regression E2E (no fallback, no skip).
+name: "Consent regression gate"
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consent-regression-gate:
+    name: "Consent regression gate"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Verify checked-out HEAD is the integrated merge candidate"
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          # On pull_request, actions/checkout checks out the integrated merge
+          # candidate (merge of PR base and PR head). Prove HEAD is that merge
+          # commit and that both PR base and PR head are ancestors of HEAD.
+          head_sha="$(git rev-parse HEAD)"
+          test "$head_sha" = "$GITHUB_SHA"
+          git rev-list --parents -n 1 HEAD | awk 'NF < 3 { exit 1 }'
+          git merge-base --is-ancestor "$PR_BASE_SHA" HEAD
+          git merge-base --is-ancestor "$PR_HEAD_SHA" HEAD
+          echo "HEAD $head_sha is the integrated merge candidate of base $PR_BASE_SHA and head $PR_HEAD_SHA"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: "Install dependencies"
+        run: npm ci
+
+      - name: "Build"
+        run: npm run build
+
+      - name: "Install Playwright Chromium"
+        run: npx playwright install --with-deps chromium
+
+      - name: "Run consent regression gate"
+        run: npm run test:consent-regression

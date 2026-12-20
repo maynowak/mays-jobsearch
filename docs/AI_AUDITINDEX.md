@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 842 |
-| Einträge mit Report-Verweis | 794 |
-| Verknüpfte Reports | 794 |
+| Log-Einträge | 843 |
+| Einträge mit Report-Verweis | 795 |
+| Verknüpfte Reports | 795 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -950,4 +950,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-18 | rel-2026-12-18-2-16-0 | **RELEASE 2.16.0 PR #168 OPEN (DRAFT) — CONTROLLED CANDIDATE PUSHED — LEDGER METADATA CHECKPOINT PREPARED — EXACT-HEAD GATES PENDING FINAL VERIFICATION** | docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01O-CONTROLLED-PR-RELEASE-GATES-EXECUTION-LOG.md |
 | 2026-12-19 | rel-2026-12-18-2-16-0 | **MAYS JOB MATCHER 2.16.0 RELEASED — PR #168 MERGED — SIGNED TAG v2.16.0 VERIFIED — GITHUB RELEASE PUBLISHED — BOTH PRODUCTION DEPLOYMENTS VERIFIED — CAREER INTELLIGENCE LIVE** | docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01P-PRODUCTION-RELEASE-2.16.0-EXECUTION-LOG.md |
 | 2026-12-19 | JM-CONSENT-REGISTRATION-RECOVERY-01 | **IN PROGRESS — targeted consent repair + additive production allowlist env; browser E2E pending** | docs/reports/JM-CONSENT-REGISTRATION-RECOVERY-01-EXECUTION-LOG.md |
+| 2026-12-20 | JM-CONSENT-REGRESSION-PROTECTION-01 | **IMPLEMENTED — R01–R20 GATE + MOCK PLAYWRIGHT E2E + NEGATIVE PROOF PASS — DRAFT PR / OWNER MERGE+RULESET APPROVAL PENDING** | docs/reports/JM-CONSENT-REGRESSION-PROTECTION-01-EXECUTION-LOG.md |
 

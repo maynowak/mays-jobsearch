@@ -43,6 +43,25 @@ Reihenfolge: `NONE < PATCH < MINOR < MAJOR`; `UNCLASSIFIED` blockiert unabhängi
 
 Die Berechnung ist deterministisch: gleiche Eingaben ergeben immer denselben Vorschlag.
 
+## 3a. Permanentes Consent-Regressionsgate
+
+- Jeder Pull Request gegen `main` (gegen den integrierten Merge-Kandidaten) und
+  jeder Push auf `main` muss den Required Check **`Consent regression gate`**
+  bestehen. Der Workflow hat keine Pfadfilter; relevante Regressionen dürfen
+  nicht ungetestet durchrutschen.
+- Das Gate führt `npm run test:consent-regression` aus: verbindliche
+  Vitest-Dateiliste für R01–R20 sowie den gemockten Playwright-E2E
+  (Desktop/Mobile, Grant→Reload→Withdraw→Reload→Regrant, 401/403/503-Gates,
+  Art.-9-/Proof-Schutz, Demo/Gast ohne RIS-Schreibzugriff). Es gibt keine
+  Fehlerunterdrückung, keinen Skip- oder PASS-Fallback und keine
+  Live-Consent-Mutation/Production-Credentials.
+- Reine QA-/CI-/Docs-Schutzänderungen an diesem Gate haben Release-Impact
+  `NONE` (kein Version-Bump). Produkt-/Consent-Änderungen dürfen das Gate
+  weder entfernen noch abschwächen.
+- Die Aufnahme in das `main`-Ruleset als erforderlicher Statuscheck erfolgt
+  als separate, ausdrücklich freigegebene Owner-Regeländerung; bestehende
+  Required Checks, Signaturen und Security-Gates bleiben unverändert erhalten.
+
 ## 4. Version-Quelle und Lockfile
 
 - `package.json` → `version` ist die **einzige autoritative** Versionsquelle.
