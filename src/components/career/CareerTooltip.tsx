@@ -22,6 +22,9 @@ import type { CareerStatusKey } from "./careerDashboardStatus";
  *   the popup/anchor also close it,
  * - the floating tooltip stays bound to its anchor and closes when the anchor
  *   is removed or leaves the usable viewport,
+ * - placement is clamped in viewport coordinates and then translated into the
+ *   fixed containing block of a glass ancestor (`backdrop-filter`/
+ *   `transform`/…), so it never drifts off-screen on tablet widths,
  * - the tooltip is always in the DOM (`hidden` when inactive).
  */
 
@@ -136,6 +139,81 @@ function outsidePointerTargetOwnsFocus(target: Node): boolean {
   return true;
 }
 
+/**
+ * Properties that turn an ancestor into the containing block of a
+ * `position: fixed` descendant (CSS Transforms / Filters / Containment spec).
+ * `will-change` only counts when it announces one of those properties —
+ * `will-change: top` (navbar) does not create a containing block.
+ */
+const FIXED_CONTAINING_BLOCK_PROPERTIES = [
+  "transform",
+  "perspective",
+  "filter",
+  "backdrop-filter",
+  "contain",
+] as const;
+
+const WILL_CHANGE_BLOCKING_TOKENS = ["transform", "perspective", "filter", "backdrop-filter"];
+
+function createsFixedContainingBlock(element: Element): boolean {
+  if (typeof window === "undefined" || typeof window.getComputedStyle !== "function") return false;
+  let style: CSSStyleDeclaration;
+  try {
+    style = window.getComputedStyle(element);
+  } catch {
+    return false;
+  }
+  const read = (property: string): string => {
+    const value = style.getPropertyValue(property);
+    return typeof value === "string" ? value.trim().toLowerCase() : "";
+  };
+  for (const property of FIXED_CONTAINING_BLOCK_PROPERTIES) {
+    const value = read(property);
+    // "" (unsupported in the environment), "none", "auto" and "normal" are the
+    // initial/non-blocking values.
+    if (value && value !== "none" && value !== "auto" && value !== "normal") return true;
+  }
+  const willChange = read("will-change");
+  if (willChange && willChange !== "auto" && willChange !== "normal") {
+    if (WILL_CHANGE_BLOCKING_TOKENS.some((token) => willChange.split(/[\s,]+/).includes(token))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Origin of the tooltip's fixed containing block, in viewport coordinates.
+ *
+ * JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: glass surfaces such as
+ * `.applications-section` (`backdrop-filter: blur(14px)`) become the containing
+ * block of the `position: fixed` tooltip, so a viewport-clamped `left/top` is
+ * shifted by the block's own origin and lands off-screen on tablet widths
+ * (768px: inline `left=496` rendered around `750`, right edge `1014 > 768`).
+ *
+ * The walk starts at the `.career-dashboard` root — not at the anchor: KPI
+ * cards and chart panels between the anchor and that root are not on the
+ * tooltip's ancestor path, while the tooltip shares every ancestor above the
+ * root with the anchor. Without a `.career-dashboard` ancestor (jsdom harness,
+ * other surfaces) or without a blocking ancestor the offset stays `{0, 0}` and
+ * the previous behaviour is unchanged.
+ */
+function fixedContainingBlockOffset(anchor: Element): { left: number; top: number } {
+  const zero = { left: 0, top: 0 };
+  if (typeof anchor.closest !== "function") return zero;
+  const root = anchor.closest(".career-dashboard");
+  if (!root) return zero;
+  let node: Element | null = root;
+  while (node) {
+    if (createsFixedContainingBlock(node)) {
+      const rect = node.getBoundingClientRect();
+      return { left: rect.left, top: rect.top };
+    }
+    node = node.parentElement;
+  }
+  return zero;
+}
+
 function place(anchor: Element): { left: number; top: number } {
   if (typeof window === "undefined") return { left: EDGE, top: EDGE };
   const rect = anchor.getBoundingClientRect();
@@ -224,7 +302,11 @@ function place(anchor: Element): { left: number; top: number } {
       bestAnchorOverlap = anchorOverlap;
     }
   }
-  return { left: best.left, top: best.top };
+  // JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: `best` is clamped in viewport
+  // coordinates; a backdrop-filter/transform ancestor further down makes the
+  // browser interpret those numbers in its own space, so translate them.
+  const offset = fixedContainingBlockOffset(anchor);
+  return { left: best.left - offset.left, top: best.top - offset.top };
 }
 
 export function useCareerTooltip(): CareerTooltipController {

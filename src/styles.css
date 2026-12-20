@@ -15833,6 +15833,39 @@ body.may-help-open .navbar-mini-menu {
   outline-offset: 2px;
 }
 
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: sidebar pill labels ("Bewerbungen",
+   "Einstellungen") must never spill out of their pill on tablet widths.
+   Base rule only guards the intrinsic size (min-width + wrapping), so the
+   desktop look stays identical; the <=900px rule tightens the padding/gap and
+   lets long labels wrap on their own line while the existing min-height of
+   44px (touch target) and the mobile switcher below 768px stay untouched. */
+.layout-profile-command .ui-dashboard-navigation__button {
+  min-width: 0;
+}
+
+.layout-profile-command .aurora-sidebar-item {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .layout-profile-command .ui-dashboard-navigation__button {
+    min-width: 0;
+    padding: 8px 6px;
+    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: 0.84rem;
+    line-height: 1.2;
+  }
+
+  .layout-profile-command .aurora-sidebar-item {
+    min-width: 0;
+  }
+}
+
 /* Content cards form one readable glass system. Long consent/manual-profile
    surfaces get a more opaque fill so background lines never cross the text. */
 .layout-profile-command .dashboard-v2__main > .aurora-card,
@@ -19465,6 +19498,24 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   line-height: 1.45;
 }
 
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: long consent values must wrap inside
+   their own column instead of overlapping the neighbouring fact (768px). */
+.privacy-consent-area__facts dt,
+.privacy-consent-area__facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: three fact columns collide on tablet
+   width (768px). Stack them from 920px down; the 1440px desktop keeps the
+   3-column grid and the <=720px rules below (incl. full-width actions) stay
+   exactly as they were. */
+@media (max-width: 920px) {
+  .privacy-consent-area__facts {
+    grid-template-columns: 1fr;
+  }
+}
+
 .privacy-consent-area__actions {
   display: flex;
   flex-wrap: wrap;
@@ -19557,6 +19608,34 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .mocef-workspace__bar h4 { margin: 0 0 4px; }
 .mocef-workspace__bar p { margin: 0; color: var(--muted); }
 .mocef-workspace__panel { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: a disabled Apply/confirm control must
+   read as unavailable at a glance. Scoped to the MOCEF surfaces only, so every
+   enabled button style (and all non-MOCEF buttons) stays untouched. The higher
+   specificity also beats the shared .letter-btn/.btn-ghost hover and active
+   lift, so a disabled button never rises, filters brighter or casts a shadow. */
+.mocef-workspace .btn-ghost:disabled,
+.mocef-workspace .letter-btn:disabled,
+.mocef-preview button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: saturate(0.55);
+  box-shadow: none;
+  transform: none;
+}
+
+.mocef-workspace .btn-ghost:disabled:hover,
+.mocef-workspace .btn-ghost:disabled:active,
+.mocef-workspace .letter-btn:disabled:hover,
+.mocef-workspace .letter-btn:disabled:active,
+.mocef-preview button:disabled:hover,
+.mocef-preview button:disabled:active {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: saturate(0.55);
+  box-shadow: none;
+  transform: none;
+}
 .mocef-tabs { justify-content: flex-start; border-bottom: 1px solid var(--border); }
 .mocef-tabs button { border: 0; background: transparent; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); cursor: pointer; }
 .mocef-tabs button[aria-selected="true"] { color: var(--text); border-bottom: 2px solid var(--brand-dark); font-weight: 700; }
@@ -22513,6 +22592,14 @@ button.application-status-badge:focus-visible,
 }
 
 @media (max-width: 700px) {
+  /* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: the 44px burger lives in the sticky
+     navbar at the top right; on 390px viewports the area pill row slid underneath
+     it. Reserve the burger clearance so the pills wrap before the right edge.
+     Pill touch sizes (min-height 44px, padding) and the list layout stay. */
+  .applications-areas {
+    padding-right: 52px;
+  }
+
   .applications-areas__list {
     gap: 6px;
   }

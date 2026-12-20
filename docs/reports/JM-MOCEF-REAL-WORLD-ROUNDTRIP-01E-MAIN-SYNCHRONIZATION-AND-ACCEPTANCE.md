@@ -1,106 +1,70 @@
-# JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E — Main Synchronization & MOCEF Integration Acceptance
+# JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E — Main Synchronization, Consent Preservation & MOCEF Integration Acceptance (Review Resume)
 
 | Field | Value |
 | --- | --- |
-| Task ID | `JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E` |
-| Status | **LOCAL INTEGRATION COMPLETE — TESTS/BUILD/BROWSER PASS — INDEPENDENT REVIEW & NEMO VISUAL ACCEPTANCE OPEN/BLOCKED BY RUNTIME GUARD — STOP FOR OWNER APPROVAL** |
+| Task ID | `JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-REVIEW-RESUME` (parent `JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E`) |
+| Status | **COMPLETE — INDEPENDENT REVIEW PASS-WITH-NOTES — NEMO VISUAL ACCEPTANCE PASS-WITH-NOTES — VISUAL FINDINGS FIXED — CONSENT REGRESSION PRESERVED — READY FOR CONTROLLED PREVIEW** |
 | Worktree / branch | `worktrees/mays-jobsearch/jm-mocef-real-world-roundtrip-01` / `feature/jm-mocef-real-world-roundtrip-01` |
-| Pre-merge HEAD | `82ad877ce56f18aac73eb38423aa41837f12ba00` (`%G?=G`, clean) |
-| `origin/main` verified | `75606740e528e5ba16b4533fe35e2df4df23efb1` (Release `2.17.0` + PR #172) |
+| Resume input checkpoint | `12a5c0e8b9ebd5ab7a9e0e318213b73bb6a6c489` (verified, clean) — parent docs commit over merge `87e08091` |
+| Pre-merge HEAD / main | `82ad877ce56f18aac73eb38423aa41837f12ba00`; `origin/main` `75606740e528e5ba16b4533fe35e2df4df23efb1` (Release `2.17.0` + PR #172) |
 | Merge commit | `87e080919c5a6737f5023a866bffdd2c2719b6dd` (`%G?=G`; parents `82ad877c` + `75606740`) |
-| Version / release | Version `2.17.0` unchanged; `RELEASE_IMPACT=PATCH_PROPOSED`; `TARGET_VERSION=2.17.1_PROPOSED` (not applied) |
-| Scope | Local integration only: no push, no PR, no Vercel deploy, no main merge/tag/release, no AWS/RIS/Cognito/allowlist mutation, no paid calls |
+| Final signed checkpoint | Local signed commit created after this report (exact SHA/signature in final handoff); no push/PR/deploy/main merge |
+| Version / release impact | `2.17.0` unchanged; `PATCH_PROPOSED` for future `2.17.1_PROPOSED` (not applied) |
+| Scope guard | Local-only; no Push/PR/Vercel-Deploy/Main-Merge/Tag/Release; no AWS/RIS/Cognito/Allowlist/Live mutation; no paid extra billing |
 
-## P0 — Recovery / Preflight
+## Guard / Resume
 
-- Exact local branch/worktree and HEAD `82ad877c` verified; clean worktree; base `0bd562e` (`2.16.0`).
-- Historical checkpoints verified in ancestry: `c6417879` (01A), `eb68758a` (01B contract fixes), `0489b2a5` (01C), `26b5fb36` (01D Security hardening), `88934086` (Operational Readiness), plus later local stop/readiness reports and checkpoints through `82ad877c`; PR #171 (`f1b67e3f`) and PR #172 (`75606740`) verified in current main.
-- AGENTS.md/AI_AUDITLOG/guard contracts respected; no duplicate mission; guard currently has two live native slots from prior task (Independent Review/Nemo cannot launch).
+- Verified guard had two demonstrably completed native slots from previous task (`Independent consent gate review`, `Harden gate review notes`). Released exactly those two via the intended exported `releaseSlot` mechanism after matching id/key/startedAt; guard status 0 slots; caps unchanged. No active session terminated, no limit bypassed.
+- Independent Review and Nemo Visual Acceptance then ran on the verified checkpoint; correction round 1 addressed all visual blockers; correction limit 2 not exceeded (1 round).
 
-## P1 — Controlled Main Synchronization
+## Independent Review
 
-- Regular `git merge --no-ff origin/main`; no reset/rebase/force-push; pre-merge HEAD retained as first parent; merge commit signed.
-- Conflicts occurred only in `docs/AI_AUDITINDEX.md`, `docs/AI_AUDITLOG.md`, `docs/release-management/{REPORT_INDEX.json,REPORT_INDEX.md,SHA_EVIDENCE.json}`:
-  - AI_AUDITLOG resolved by exact common prefix + local MOCEF additions + main additions (no entry dropped; 869 entries after regeneration).
-  - Audit/report indexes and SHA evidence regenerated from merged repository state via repository scripts (`audit-index --check PASS`, `build-report-index` drift none, `verify-release` 6/6).
-- `src/components/StorageConsentLive.test.tsx` auto-merged: main recovery/regression tests plus local 01D server-proof test preserved; focused UI 40/40 PASS.
-- `src/i18n.tsx` auto-merged: MOCEF/01B keys and main 2.17.0 additions both compile; build PASS.
-- Version `2.17.0`, package-lock both fields, SEO integration/content, consent regression gate/workflow/scripts/tests and all **R01–R20 / 67 markers** preserved; consent-gate/workflow files diff vs main = empty.
+- Agent/model: `reviewer-01`, `opencode-go/claude-haiku-5-5`, read-only, session `ses_d6cc04045ffe5di8W3fTP8PMog`.
+- Verdict: **PASS-WITH-NOTES**, no blocking defect. Reviewer limitations: read-only tools/no shell; Git/test results were verified by Commander and reflected below.
+- Review scope/results: MOCEF contract/roundtrip preservation, main integration/consent preservation, G1/G4/G9 code contracts, remote apply block, open G2/G3/G5–G8 not falsely accepted, production 2.17.0 pass not claimed as live G4/G1/G9 pass.
+- Notes addressed: report status updated, full path `src/lib/applications/workflow/engine.test.ts`, passed-file/test-count wording, remote-apply explicit test evidence (`src/components/MocefExchangeWorkspace.exportSelectionPrivacy.test.tsx`, `src/lib/mocef/exchangeCompleteness.test.ts`) confirmed in focused/serial suites.
 
-## P2 — MOCEF Roundtrip Acceptance
+## Nemo Visual Acceptance
 
-- Existing 01B contract corrections and full R01–R18/T01–T16 matrix re-verified via reused harness (`/tmp/opencode/jm-mocef-roundtrip-01e/acceptance-01e-final.log`): **23/23 PASS**; 32 synthetic apps, 0 API/RIS non-GET writes, 0 page errors.
-- M01–M15 mapping:
-  - M01 unchanged own export readable: T01/T03/T06 read-only no-op PASS.
-  - M02 date-only schema-conformant: T01/T02 normalized `YYYY-MM-DD` → `T00:00:00.000Z` export-only; `date.test.ts` PASS.
-  - M03 date semantics preserved: T03/T11 + `date.test.ts` (ISO/offset preserved, stored date survives notes update) PASS.
-  - M04 portfolio import readable comparison: T01/T06/T07 read-only compare/diff PASS.
-  - M05 changes import controlled session apply: T08–T10 (preview, confirmation checkbox, Apply disabled until confirmed) PASS.
-  - M06 AI template produces processable changes: `templates.test.ts`, `MocefRoundtrip01B` + B02 authoring hint PASS.
-  - M07 Career Context vs MOCEF distinguished: unique labels/IDs, targeted format hints T13/T14/B03/B04 PASS.
-  - M08 wrong import area clear message: T14/B04 single targeted hint, grouped errors PASS.
-  - M09 changes visible before apply: T08/T09 preview `Update: 1`, zero writes before confirmation PASS.
-  - M10 no unintended duplicates/overwrites: T11/T12/conflict/version/duplicate tests, 32→32 inventory PASS.
-  - M11 unchanged data fully preserved: unchanged read-only no-op + selected/full scope notes, zero writes PASS.
-  - M12 dirty state/cancel: existing dirty confirmation/dialog flows + T13/component tests PASS.
-  - M13 Export→Import→Preview→Confirm→Re-export: T08–T11 PASS.
-  - M14 Desktop/Mobile: desktop + mobile 390×844 PASS.
-  - M15 DE/EN: desktop DE + mobile EN unique labels/no overflow PASS.
-- Supplemental P4 browser checks (`extra.cjs`, 4/4 PASS): single selection snapshot 1, multiple/summary 32; 7 statuses (`draft, submitted, rejected, interview, feedback, offer, withdrawn`), 6 follow-ups/deadlines, 6 contacts, 8 notes, communication/history present; malformed MOCEF Markdown shows clear error, no preview/apply/0 writes; browser identity/repository switch clears preview+workflow, 0 writes.
-- A04 original Owner file remains honestly **MISSING** (not fabricated; prior reports unchanged).
+- Initial reviewer: `visual-reviewer` (`opencode-go/claude-haiku-5-5`, read-only PNG review). Historical upstream failures on default endpoint were retried with task-specified preferred model; final reviewer sessions completed.
+- Initial verdict: **BLOCK** with concrete visual defects: 768 px consent fact columns overlap, 768/390 Career sidebar/mobile pill overlap, 768 tooltip off-screen sliver, disabled Apply not visually distinct, screenshot evidence gaps.
+- **Correction round 1 (minimal product UI fixes):**
+  - `src/styles.css`: consent facts stack `<=920px` with `min-width:0; overflow-wrap:anywhere`; sidebar button responsive `<=900px` (`0.84rem`, centered wrap without mid-word breaks, min-height 44 preserved); mobile `.applications-areas` right clearance 52px below burger; clearly disabled MOCEF Apply/action style (opacity .45, desaturate, no shadow/transform).
+  - `src/components/career/CareerTooltip.tsx`: fixed containing-block offset for `position: fixed` tooltip (walk `.career-dashboard` ancestor chain for transform/filter/backdrop-filter/contain/will-change) so tooltip clamps inside viewport under glass container; no DOM/ARIA behavior change.
+  - `src/components/career/CareerTooltip.test.tsx`: +2 containing-block/clamp tests.
+  - `src/components/MocefRealWorldRoundtrip01ELayoutContract.test.tsx`: new 11-test CSS contract.
+- Re-capture and **Nemo re-acceptance:** session `ses_d6c8dee48ffeN3372cAWm9mwBn` (and continuation for DE picker confirmation), model `opencode-go/claude-haiku-5-5` → **PASS-WITH-NOTES**, no blockers. Previous blockers all PASS; DE-picker gap closed with `mocef-picker-390-de.png` / `career-picker-390-de.png`; true overview screenshots added (`overview-dashboard-{1440,768,390,320}.png`).
+- Residual non-blocking visual notes accepted: sticky translucent navbar bleed on 1440, light band on overview 1440, Profil/Übersicht nav label state mismatch, unmeasured muted/grey contrast ratios, upward button slight card corner overlap at 390, MOCEF screen coverage at 320/768 limited (consent full 320/390/768/1440; MOCEF 1440/390 plus 768 unchanged/tooltip; task target viewports 1440/768/390 covered). No blocker open.
 
-## P3 — Security / Privacy Contracts
+## P1 / P2 / P3 / P4 / P5 Preservation Summary
 
-- Existing Security-01 G1/G4/G9 corrections preserved and green:
-  - G1 preview/apply/identity binding + repository/storage/switch invalidation; remote MOCEF workflow blocked; tests `MocefExchangeWorkspace.binding.test.tsx`, `previewBinding.test.ts`, `engine.test.ts` PASS.
-  - G4 server consent/proof gate: `tests/api/ris-applications-security.test.mjs` in RIS contract suite **10 files/179 tests PASS**; security/MOCEF focus **11 files/186 tests PASS**.
-  - G9 strict `confirmed === true` server-side submission gate, per-item preflight, no batch/file confirmation bypass: same suites PASS.
-- Primary and additive allowlists untouched (no AWS/Vercel/secret call); full consent regression gate PASS **26 files / 267 tests + 6 E2E scenarios / 148 checks**; markers preserved.
-- Confirmed consent proof fields retained (v4 notice/text/proof contract in existing main + tests); repository/identity/storage switch and stale apply blocked; remote MOCEF apply remains disabled.
-- G3 duplicate-by-job/idempotency remains separately documented/open contract (no new guarantee claimed); G2/G5/G6/G7/G8 remain open/not silently accepted; no blanket risk acceptance.
+- **Main integration:** regular signed merge `87e08091` preserves `2.17.0`, SEO/content, Consent regression gate/workflow/scripts/tests (diff vs main empty) and **R01–R20 + 67 markers**. Conflict resolution only audit/report indexes; `StorageConsentLive.test.tsx` and `i18n.tsx` auto-merged and tested.
+- **MOCEF 01B / 01D preserved:** 01B date normalization/portfolio no-op/read-only diff/changes preview/templates/error UX + 01D G1/G4/G9 corrections intact. RIS/XRepo contract 10 files/179 tests; Security/MOCEF focus 11 files/186 tests; MOCEF roundtrip matrix M01–M15 / R01–R18 / T01–T16 verified **23/23** and supplemental P4 **4/4** on final working tree (single 1 / multiple 32 snapshots, 7 statuses, 6 follow-ups, 6 contacts, 8 notes, communication; malformed MOCEF file error/no preview; browser identity/repository switch clear preview+workflow; 0 API writes/errors).
+- **Security:** G1 binding, G4 server consent/v4 proof, G9 strict `confirmed:true` per-item submission gates preserved; remote MOCEF apply blocked; primary/additive allowlists untouched; confirmed consent proof retained. A04 original file remains **MISSING**. G3 duplicate-by-job and G2/G5–G8 remain separately open; no blanket risk acceptance.
+- **Operational readiness:** Production `2.17.0` evidence from PR #171/#172 valid (QA account, v4 grant/withdraw/regrant/reload, allowlists, active gate). Still **not** a live PASS for integrated G4/G1/G9; exact live steps remain after controlled preview/release 2.17.1 (server v4 proof gate, Art.9/notice/error classes, G9 missing-confirm rejection/no RIS write, G1 repo/identity/storage switch/no stale apply, remote MOCEF disabled, duplicate-by-job separate; no rediscovery/provisioning).
+- **Visual files/evidence:** final captures under `/tmp/opencode/jm-mocef-roundtrip-01e/nemo/shots-final/` (including `career-768-tooltip.png`, `career-390-top-de.png`, `mocef-picker-390-de/en.png`, `career-picker-390-de/en.png`, conflict/error/confirm/unchanged 1440/768/390) and `.../nemo/consent/` including true `overview-dashboard-*.png`; no repo assets modified by harnesses.
 
-## P4 — Automated Browser Acceptance
-
-- Reused existing Playwright infrastructure/local Vite on port 5226; synthetic demo/auth harness only; no real applicant data, no live production mutation, no automatic consent.
-- Harness date drift in old T11 expectation corrected in copied probe (`2026-12-17` hardcoded → dynamic UTC-midnight regex); product behavior was correct (`2026-12-18T00:00:00.000Z` for current synthetic reference date). Final result **23/23 PASS**.
-- Supplemental browser harness **4/4 PASS** for inventory/status/follow-up/contact/notes/malformed file/identity-repository switch.
-- Commander captured visual screenshots locally (`/tmp/opencode/jm-mocef-roundtrip-01e/shots/desktop-conflict.png`, `desktop-unchanged.png`, `mobile-en-unchanged.png`) with 0 horizontal overflow and 0 page errors; no repo/product changes. No new defects found.
-
-## P5 — Operational Readiness Reassessment
-
-- Production evidence from PR #171/#172 (2.17.0) remains valid: QA account functional; consent v4 grant/withdraw/regrant/reload verified; both allowlist levels operational; `Consent regression gate` active in main ruleset. No account provisioning/discovery repeated.
-- **Important:** Production 2.17.0 PASS is **not** a live PASS of this branch's integrated G4/G1/G9 Security-01 hardening; this branch is local-only, not pushed/deployed. Remaining live acceptance needs precise steps after controlled preview/release 2.17.1:
-  1. After approved preview/deploy, authenticate with existing QA account (no auto consent).
-  2. Verify G4 server proof gate: complete approved v4 proof allows intended write; missing/blocked proof/notice/Art.9 returns fail-closed distinct 403/409/422/503/401; GET/export/delete remain available.
-  3. Verify G9: draft→submitted without `confirmed:true` rejected 422 and no RIS write; per-item confirmation works; batch/file confirmation cannot submit.
-  4. Verify G1: session preview/workflow invalidates on repository/identity/storage/consent change; stale apply blocked with zero writes; remote MOCEF apply remains disabled.
-  5. Verify existing confirmed consent proof remains intact; no primary/additive allowlist change; monitor duplicate-by-job separately; keep G2–G8 open.
-- No new general discovery or account provisioning required.
-
-## P6 — Quality Gates / Evidence
+## P6 Final Gates (final working tree at correction round 1)
 
 | Gate | Result |
 | --- | --- |
-| Consent regression gate (`npm run test:consent-regression`) | **PASS — 26 files / 267 tests + 6 scenarios / 148 checks; 67 markers** |
-| MOCEF focus / Security / Roundtrip unit-component | **PASS — 11 files / 186 tests** |
-| RIS / XRepo contract (`tests/api/ris-*.test.mjs`) | **PASS — 10 files / 179 tests** |
-| Full suite, serial (`npm test -- --run --maxWorkers=1`) | **PASS — 350 files passed / 3 skipped (353); 4184 tests passed / 5 skipped / 0 failed; 733.08 s** |
-| Production build | **PASS** |
-| API syntax | **PASS** |
-| `release:verify` | **PASS — 6/6 steps** |
-| Audit/report indexes | **PASS — 869 entries, 0 orphans; drift none** |
-| Browser acceptance | **PASS — 23/23 + 4/4 supplemental** |
-| Independent Review | **NOT_RUN / BLOCKED — native subagent guard `maxConcurrent 2` reached by 2 stale live slots (prior reviewer/test-developer); no false PASS** |
-| Nemo Visual Acceptance | **NOT_RUN / BLOCKED — same runtime guard; commander screenshots/logs only; independent visual verdict remains Open** |
+| Focused final Vitest (6 files) | **PASS — 86/86 tests** |
+| Layout/Tooltip contract (2 files) | **PASS — 29/29 tests** (includes 11 CSS contract + 2 tooltip) |
+| Consent regression gate (`npm run test:consent-regression`) | **PASS — 26 files / 267 tests + 6 E2E scenarios / 148 checks; 67 markers / 20 R-IDs** |
+| MOCEF browser harness final | **PASS — 23/23** |
+| P4 supplemental browser final | **PASS — 4/4** |
+| Consent-center E2E final | **PASS — 5/5** (320/390/768/1440 + grant) |
+| Production build / API syntax | **PASS** |
+| Serial full suite on merged code (before visual-only CSS/tooltip fix) | **PASS — 350 files passed / 3 skipped; 4184 tests passed / 5 skipped / 0 failed (733 s)**; not rerun after visual-only fix per no-full-suite instruction; affected areas rerun via focused 86 + layout 29 + browser 23/23+4/4 + consent E2E 5/5 |
+| release:verify | **PASS — 6/6** after doc/index regeneration |
+| Audit/report indexes | audit-index PASS; report-index drift none |
+| Independent Review | **PASS-WITH-NOTES** |
+| Nemo Visual Acceptance | **PASS-WITH-NOTES** |
 
-## P7 — Checkpoint / Next Steps
+## Open / Blocked / Next Steps
 
-- Local integration checkpoint: signed merge `87e08091`; report/auditlog/index docs commit created locally after this report (signed SHA/signature in final handoff).
-- Release impact confirmed for the integrated MOCEF work: **PATCH_PROPOSED** for a future controlled `2.17.1`; version remains `2.17.0`; no version bump applied.
-- Next controlled steps (all need separate Owner approval):
-  1. Owner clears native guard capacity (or accepts Owner-side review/visual) and Independent Review + Nemo Visual Acceptance are completed; fix any findings locally.
-  2. Owner approves controlled non-force push of existing `feature/jm-mocef-real-world-roundtrip-01` to a Draft PR (no production/deploy yet); verify `Consent regression gate`, CodeQL, preview build/deployments.
-  3. Run Owner preview acceptance on the preview URL with synthetic/QA data (desktop/mobile DE/EN) and verify G1/G4/G9 live preview behavior; no remote MOCEF enablement.
-  4. Only after preview + live security acceptance: separate release preparation for `2.17.1_PROPOSED` (owner classification PATCH, package/lock/changelog/ledger/report) and production release approval; never weaken/remove consent gate or allowlists.
+- **OPEN (non-blocking/minor):** Nemo residual visual notes above; contrast ratios unmeasured; A04 original file MISSING; G3 duplicate-by-job and G2/G5–G8 remain separate contract items; live acceptance of G4/G1/G9 pending after controlled preview/release 2.17.1.
+- **BLOCKED:** None for local readiness. No push/PR/deploy/main merge/version bump by task contract.
+- **Next controlled steps (separate Owner approval):** (1) push existing branch / Draft PR and CI incl. Consent regression gate; (2) Vercel preview (no production) and Owner preview acceptance with synthetic QA data, including live preview checks for G1/G4/G9 and remote-apply-blocked; (3) separate PATCH `2.17.1` release preparation (package/lock/changelog/ledger/report) + production/live security acceptance; duplicate-by-job/G2/G5–G8 remain separate; no blanket risk acceptance.
 
-**Costs/Models:** Commander `opencode-go/deepseek-v4.1-flash`; prior implementer/reviewer subagents are documented in historical reports; no new paid calls in this task; `ALLOW_EXTRA_BILLING=false`; model/tool costs `UNKNOWN`.
+**Costs/models:** Commander `opencode-go/deepseek-v4.1-flash`; independent reviewer and Nemo `opencode-go/claude-haiku-5-5`; frontend correction implementer reported `opencode/mimo-v2.6-flash-free`; no paid extra calls; `ALLOW_EXTRA_BILLING=false`; costs `UNKNOWN`.

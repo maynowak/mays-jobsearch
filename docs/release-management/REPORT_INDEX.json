@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397652944
+    "bytes": 397651290
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 744,
+      "entries": 745,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-20",
       "reportRefs": 808,
@@ -139,10 +139,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 944,
+      "tokens": 945,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 39,
+      "uuidFragments": 40,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -278,6 +278,7 @@
       "11815ad": "verified",
       "11ca542": "verified",
       "11fccfe": "verified",
+      "12a5c0e8": "uuidFragments",
       "12d547f6": "verified",
       "1306855a": "verified",
       "138297e": "verified",
@@ -9252,13 +9253,13 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md",
-      "bytes": 11167,
-      "contentHash": "872e64286d75f0cd",
-      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E — Main Synchronization & MOCEF Integration Acceptance",
+      "bytes": 9513,
+      "contentHash": "54f1f67e71a291d4",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E — Main Synchronization, Consent Preservation & MOCEF Integration Acceptance (Review Resume)",
       "category": "unclassified",
       "classification": "unclassified",
       "status": null,
-      "firstDate": "2026-12-17",
+      "firstDate": null,
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [
@@ -9267,10 +9268,11 @@
       ],
       "auditlogReferenced": true,
       "auditlogEntries": [
-        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E"
+        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E",
+        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-REVIEW-RESUME"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]
