@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "baselineId": "JM-SEO-MARKETING-ORCHESTRA-D05-CONTENT-COHORT-BASELINE-2026-12-20",
+  "baselineType": "content-cohort-addendum",
+  "status": "PREPARED — RELEASE 2.17.0 NOT EXECUTED; OWNER RELEASE EXECUTION APPROVAL PENDING",
+  "capturedAt": "2026-12-20T08:18:29Z",
+  "timezone": "UTC",
+  "project": "maynowak/mays-jobsearch",
+  "historicalBaseline": {
+    "baselineId": "JM-MARKETING-ANALYTICS-BASELINE-01",
+    "baselineDate": "2026-12-09",
+    "document": "docs/marketing/SEO-ANALYTICS-BASELINE.md",
+    "snapshot": "docs/marketing/seo-analytics-baseline-snapshot.json",
+    "unchanged": true,
+    "note": "F00 baseline and its 2026-12-12 re-test remain unchanged. This is a separate dated addendum for the new content cohort."
+  },
+  "candidateRelease": {
+    "releaseId": "rel-2026-12-20-2-17-0",
+    "baseVersion": "2.16.0",
+    "candidateVersion": "2.17.0",
+    "aggregateImpact": "MINOR",
+    "releaseApproved": false,
+    "releaseExecuted": false,
+    "releaseTag": null,
+    "githubRelease": null,
+    "ledgerApplied": false,
+    "sourceCommit": "8a38a0bb770fb75b6dd0eedfcf99b26b892c45ac",
+    "prs": [
+      { "pr": 170, "impact": "MINOR", "taskId": "JM-SEO-MARKETING-ORCHESTRA-D02", "scope": "Targeted keyword content integration on existing URLs" },
+      { "pr": 171, "impact": "PATCH", "taskId": "JM-CONSENT-REGISTRATION-RECOVERY-01", "scope": "Consent registration recovery; additive allowlist source and honest consent status handling" }
+    ],
+    "dryRun": {
+      "mode": "read-only dry-run",
+      "filesModified": false,
+      "aggregateImpact": "MINOR",
+      "nextVersion": "2.17.0",
+      "traceReport": "docs/reports/REL-2026-12-20-2-17-0-RELEASE-CANDIDATE.md",
+      "traceAuditlogProposed": "2026-12-20 · rel-2026-12-20-2-17-0 — RELEASE-KANDIDAT: 2.16.0 → 2.17.0 (MINOR; #170 MINOR, #171 PATCH) — Quelle 8a38a0bb770fb75b6dd0eedfcf99b26b892c45ac — Freigabe/Ausführung offen",
+      "releaseApproval": "pending"
+    }
+  },
+  "production": {
+    "version": "2.16.0",
+    "commit": "8a38a0bb770fb75b6dd0eedfcf99b26b892c45ac",
+    "mergeCommit": "8a38a0bb770fb75b6dd0eedfcf99b26b892c45ac",
+    "ref": "main",
+    "deployedAt": {
+      "mays-jobsearch": "2026-12-20T07:49:32Z",
+      "mays-job-matcher": "2026-12-20T07:50:29Z"
+    },
+    "currentProductionShaVerified": true,
+    "canonicalHost": "https://www.mays-job-matcher.app",
+    "secondaryProductionHost": "https://mays-jobsearch.vercel.app",
+    "seoValidator": {
+      "status": "PASS",
+      "command": "node scripts/seo/validate-production.mjs --url https://www.mays-job-matcher.app/ --sha 8a38a0bb770fb75b6dd0eedfcf99b26b892c45ac --also https://mays-jobsearch.vercel.app/",
+      "publicUrlsVerified": 19,
+      "metadataContractVerified": true,
+      "privateNoindexContractVerified": true
+    }
+  },
+  "cohort": {
+    "cohortId": "PR-170-TARGETED-KEYWORD-CONTENT-2026-12-20",
+    "taskId": "JM-SEO-MARKETING-ORCHESTRA-D02",
+    "implementedCandidates": ["C-D01", "C-D02", "C-D03", "C-D04", "C-D05", "C-D07", "C-D08"],
+    "deferredCandidates": ["C-D06"],
+    "changedPublicPages": 12,
+    "existingPublicUrls": 19,
+    "newPublicUrls": 0,
+    "keywordIntelligence": {
+      "sources": 48,
+      "baselineEntries": 30,
+      "clusters": 55,
+      "unchangedHistoricalDocuments": true
+    },
+    "changedCanonicalUrls": [
+      "https://www.mays-job-matcher.app/ki-jobsuche",
+      "https://www.mays-job-matcher.app/lebenslauf-analyse",
+      "https://www.mays-job-matcher.app/berufsfelder/softwareentwicklung",
+      "https://www.mays-job-matcher.app/berufsfelder/cloud-engineering",
+      "https://www.mays-job-matcher.app/berufsfelder/it-administration",
+      "https://www.mays-job-matcher.app/berufsfelder/devops",
+      "https://www.mays-job-matcher.app/berufsfelder/it-security",
+      "https://www.mays-job-matcher.app/berufsfelder/it-oeffentlicher-dienst",
+      "https://www.mays-job-matcher.app/regionen/frankfurt-am-main",
+      "https://www.mays-job-matcher.app/regionen/darmstadt",
+      "https://www.mays-job-matcher.app/regionen/rhein-main",
+      "https://www.mays-job-matcher.app/regionen/mainz"
+    ],
+    "unchangedCanonicalUrls": [
+      "https://www.mays-job-matcher.app/",
+      "https://www.mays-job-matcher.app/job-matching",
+      "https://www.mays-job-matcher.app/bewerbungsverwaltung",
+      "https://www.mays-job-matcher.app/ats-analyse",
+      "https://www.mays-job-matcher.app/datenschutz",
+      "https://www.mays-job-matcher.app/impressum",
+      "https://www.mays-job-matcher.app/datenschutzprinzipien"
+    ],
+    "allPublicCanonicalUrls": [
+      "https://www.mays-job-matcher.app/",
+      "https://www.mays-job-matcher.app/ki-jobsuche",
+      "https://www.mays-job-matcher.app/job-matching",
+      "https://www.mays-job-matcher.app/bewerbungsverwaltung",
+      "https://www.mays-job-matcher.app/lebenslauf-analyse",
+      "https://www.mays-job-matcher.app/ats-analyse",
+      "https://www.mays-job-matcher.app/datenschutz",
+      "https://www.mays-job-matcher.app/impressum",
+      "https://www.mays-job-matcher.app/datenschutzprinzipien",
+      "https://www.mays-job-matcher.app/berufsfelder/softwareentwicklung",
+      "https://www.mays-job-matcher.app/berufsfelder/cloud-engineering",
+      "https://www.mays-job-matcher.app/berufsfelder/it-administration",
+      "https://www.mays-job-matcher.app/berufsfelder/devops",
+      "https://www.mays-job-matcher.app/berufsfelder/it-security",
+      "https://www.mays-job-matcher.app/berufsfelder/it-oeffentlicher-dienst",
+      "https://www.mays-job-matcher.app/regionen/frankfurt-am-main",
+      "https://www.mays-job-matcher.app/regionen/darmstadt",
+      "https://www.mays-job-matcher.app/regionen/rhein-main",
+      "https://www.mays-job-matcher.app/regionen/mainz"
+    ]
+  },
+  "indexNow": {
+    "workflowRunId": 50598478448,
+    "event": "deployment_status",
+    "status": "success",
+    "headSha": "8a38a0bb770fb75b6dd0eedfcf99b26b892c45ac",
+    "submitted": true,
+    "accepted": true,
+    "httpStatus": 200,
+    "submittedUrls": 12,
+    "submittedCanonicalUrls": [
+      "https://www.mays-job-matcher.app/berufsfelder/cloud-engineering",
+      "https://www.mays-job-matcher.app/berufsfelder/devops",
+      "https://www.mays-job-matcher.app/berufsfelder/it-administration",
+      "https://www.mays-job-matcher.app/berufsfelder/it-oeffentlicher-dienst",
+      "https://www.mays-job-matcher.app/berufsfelder/it-security",
+      "https://www.mays-job-matcher.app/berufsfelder/softwareentwicklung",
+      "https://www.mays-job-matcher.app/ki-jobsuche",
+      "https://www.mays-job-matcher.app/lebenslauf-analyse",
+      "https://www.mays-job-matcher.app/regionen/darmstadt",
+      "https://www.mays-job-matcher.app/regionen/frankfurt-am-main",
+      "https://www.mays-job-matcher.app/regionen/mainz",
+      "https://www.mays-job-matcher.app/regionen/rhein-main"
+    ],
+    "manualSubmission": false,
+    "indexingConfirmed": false,
+    "note": "HTTP 200 accepted is submission acceptance only, not confirmed indexing. Search-engine indexing remains NOT_VERIFIED."
+  },
+  "measurement": {
+    "windowStart": "2026-12-20",
+    "checkpointDays": [14, 28, 60, 90],
+    "checkpointDates": ["2027-01-03", "2027-01-17", "2027-02-18", "2027-03-20"],
+    "googleSearchConsole": "ACCESS_BLOCKED",
+    "bingWebmasterPerformance": "ACCESS_BLOCKED",
+    "bingKeywordResearch": "ACCESS_BLOCKED",
+    "searchEngineIndexing": "NOT_VERIFIED",
+    "vercelWebAnalytics": "NOT_IMPLEMENTED",
+    "githubTraffic": {
+      "status": "VERIFIED",
+      "apiCapturedAt": "2026-12-20T08:18:29Z",
+      "window": { "from": "2026-12-06", "to": "2026-12-19" },
+      "clones": { "count": 4280, "uniques": 1225 },
+      "views": { "count": 273, "uniques": 17 },
+      "note": "Aggregated GitHub repository traffic; includes automated/CI/agent traffic and is not product usage or conversion."
+    },
+    "trackingChanges": "NONE — no new tracker, cookie, pixel, personal data or paid tool",
+    "causalityClaims": false,
+    "note": "No search-volume, ranking, click, impression, conversion or indexing claim. Re-measure with same property/window once authorized read-only access exists."
+  },
+  "privacy": {
+    "personalData": false,
+    "newTracking": false,
+    "scope": "Public page/cohort metadata and aggregated repository/IndexNow evidence only"
+  },
+  "openItems": [
+    "Fresh D05 Production Consent Browser E2E with the authorized synthetic QA account: ACCESS_BLOCKED — no authenticated live session; prior completed QA evidence exists on consent-identical predecessor f1b67e3 and left initial GRANTED state restored.",
+    "Owner release execution approval for 2.17.0 remains pending; no version bump, changelog release entry, ledger apply, tag, release or deployment triggered by D05."
+  ]
+}
