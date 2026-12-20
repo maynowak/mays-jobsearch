@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397307156
+    "bytes": 397311775
   },
   "reconciliation": {
     "auditlog": {
@@ -105,7 +105,8 @@
         168,
         170,
         171,
-        172
+        172,
+        173
       ]
     },
     "missingReports": [
@@ -16525,16 +16526,17 @@
     },
     {
       "path": "docs/reports/REL-2026-12-20-2-17-0-RELEASE-CANDIDATE.md",
-      "bytes": 18103,
-      "contentHash": "5f190762ed53ffae",
+      "bytes": 22722,
+      "contentHash": "a4324ffaff2c0b00",
       "title": "REL-2026-12-20-2-17-0 — Release 2.17.0 — Keyword Intelligence and Consent Recovery (MINOR)",
       "category": "release",
       "classification": "auto",
-      "status": "** `PREPARED ON ISOLATED RELEASE BRANCH — OWNER P1–P3 APPROVAL EXECUTED — QUALITY ACCEPTANCE COMPLETE — FINAL MERGE / PR",
+      "status": "** `RELEASED — PR #173 REGULARLY MERGED — SIGNED TAG v2.17.0 — GITHUB RELEASE PUBLISHED — PRODUCTION VERIFIED — LIFECYCL",
       "firstDate": "2026-12-20",
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [
+        173,
         170,
         171,
         169,
@@ -16546,7 +16548,7 @@
         "2026-12-20 · rel-2026-12-20-2-17-0"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {

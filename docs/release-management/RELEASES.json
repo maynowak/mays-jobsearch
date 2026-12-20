@@ -774,12 +774,15 @@
           "note": "Consent Registration Recovery: additive server-only RIS_TEST_USER_ALLOWLIST_ADDITIONAL union with unchanged primary RIS_TEST_USER_ALLOWLIST; honest consent status/error/gate messages; fail-closed reset of server-derived consent state on identity change/failed load; no wildcards/VITE exposure, no automatic consent, no weakened gates."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-20-2-17-0-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-20 · rel-2026-12-20-2-17-0 — RELEASE PREPARATION 2.17.0 (MINOR; #170, #171; OWNER P1–P3 APPROVAL; FINAL RELEASE APPROVAL PENDING)"
-      }
+        "auditlog": "2026-12-20 · rel-2026-12-20-2-17-0 — RELEASE-STATUS: released (Tag v2.17.0, GitHub Release veröffentlicht, PR #173 gemergt)"
+      },
+      "releaseCommit": "3c0655651d7275004d5de7c43714c4e3dbb3f173",
+      "tag": "v2.17.0",
+      "githubRelease": "v2.17.0"
     }
   ]
 }
