@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2146,
-    "topLevelReports": 807,
+    "reportFilesTotal": 2156,
+    "topLevelReports": 817,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397461241
+    "bytes": 397641777
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 731,
+      "entries": 743,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-19",
-      "reportRefs": 797,
+      "lastEntry": "2026-12-20",
+      "reportRefs": 807,
       "prs": [
         1,
         2,
@@ -103,7 +103,11 @@
         162,
         165,
         167,
-        168
+        168,
+        170,
+        171,
+        172,
+        173
       ]
     },
     "missingReports": [
@@ -135,10 +139,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 936,
+      "tokens": 941,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 35,
+      "uuidFragments": 37,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -403,6 +407,7 @@
       "37503a9": "crossRepoRis",
       "37c5f533": "verified",
       "37cf1a20": "verified",
+      "383cbfd6": "verified",
       "38967ab": "verified",
       "38a6238": "verified",
       "38d0a7e": "crossRepoRis",
@@ -484,6 +489,7 @@
       "47d6b39": "verified",
       "47d6b398": "verified",
       "47f73c4": "verified",
+      "480cbe32": "verified",
       "48254906381": "numericRunOrDeploymentIds",
       "48297285723": "numericRunOrDeploymentIds",
       "483aa5d": "verified",
@@ -760,6 +766,7 @@
       "9b73545": "verified",
       "9b9f9aa": "verified",
       "9bb2b04": "verified",
+      "9bc471c7": "uuidFragments",
       "9bd38df1": "verified",
       "9c02907": "verified",
       "9c5b3b8": "verified",
@@ -829,6 +836,7 @@
       "adfe23f": "verified",
       "ae7a2b5": "verified",
       "ae7a2b59": "verified",
+      "ae7a38a5": "uuidFragments",
       "aec3ef9": "verified",
       "afb5bf1": "verified",
       "afdb6b0": "verified",
@@ -1063,6 +1071,7 @@
       "f0bbf1b": "verified",
       "f148b3f": "verified",
       "f1922a0": "verified",
+      "f1b67e3f": "verified",
       "f1cf2f4": "verified",
       "f2af08e": "verified",
       "f36def7": "verified",
@@ -1242,6 +1251,11 @@
       "docs/reports/JM-REL-REPORT-INDEX-DETERMINISM-01.md",
       "docs/reports/JM-SEO-INDEXNOW-PREVIOUS-PRODUCTION-01.md",
       "docs/reports/JM-SEO-MARKETING-ORCHESTRA-C.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D-DISCOVERY.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D02-CONTENT-IMPLEMENTATION.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03B-MAIN-RECONCILIATION.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03C-PUSH-AND-PR-ACCEPTANCE.md",
+      "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D04-CONTROLLED-MERGE-AND-MAIN-ACCEPTANCE.md",
       "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "docs/reports/JM-SEO-METADATA-QUALITY-01.md",
       "docs/reports/JM-SEO-MULTI-ENGINE-INDEXING-01.md",
@@ -1342,9 +1356,9 @@
     ]
   },
   "linkCheck": {
-    "files": 948,
-    "links": 497,
-    "localLinks": 358,
+    "files": 963,
+    "links": 514,
+    "localLinks": 375,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -6548,6 +6562,57 @@
       "assetRefCount": 1,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-CONSENT-REGISTRATION-RECOVERY-01-EXECUTION-LOG.md",
+      "bytes": 5991,
+      "contentHash": "ab9ce43ecef5ef71",
+      "title": "JM-CONSENT-REGISTRATION-RECOVERY-01 — Execution Log",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-CONSENT-REGISTRATION-RECOVERY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker",
+        "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CONSENT-REGRESSION-PROTECTION-01-EXECUTION-LOG.md",
+      "bytes": 10963,
+      "contentHash": "669cfb98156dc2bf",
+      "title": "JM-CONSENT-REGRESSION-PROTECTION-01 — Execution Log",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171,
+        172
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-CONSENT-REGRESSION-PROTECTION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-COOKIELESS-GUEST-MODEL-A-CUTOVER-01-EXECUTION_LOG.md",
@@ -12502,6 +12567,168 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D-DISCOVERY.md",
+      "bytes": 31936,
+      "contentHash": "bf7111cb9dfd5718",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D — Keyword Intelligence & Search Intent Expansion (Discovery)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `DISCOVERY COMPLETE — KEYWORD INTELLIGENCE CONSOLIDATED — SEARCH INTENT AND PRODUCT FIT VERIFIED — TARGETED SEO CONTE",
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-SEO-MARKETING-ORCHESTRA-D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D02-CONTENT-IMPLEMENTATION.md",
+      "bytes": 30611,
+      "contentHash": "0ec31640865933de",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D02 — Controlled Local Keyword Content Implementation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `DRAFT PR #170 CREATED & VERIFIED — EXISTING SEO AND SECURITY CONTRACTS PRESERVED — OWNER MERGE APPROVAL PENDING — RE",
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        167
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-SEO-MARKETING-ORCHESTRA-D02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03A-RELEASE-CLASSIFICATION-COMPLETION.md",
+      "bytes": 17346,
+      "contentHash": "615c5a8fb96b87ae",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D03A — Controlled Release-Classification Completion",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `PR #170 RELEASE CLASSIFICATION REMEDIATED LOCALLY — MARKETING CONTENT PRESERVED — SIGNED CHECKPOINT READY — AWAITING",
+      "firstDate": "2026-12-20",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D03A"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03B-MAIN-RECONCILIATION.md",
+      "bytes": 14938,
+      "contentHash": "d4cc88d9a1d23172",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D03B — Controlled Main Reconciliation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `PR #170 CURRENT MAIN COMPATIBLE — CONSENT RECOVERY PR #171 PRESERVED — MARKETING CONTENT VERIFIED — RELEASE CLASSIFI",
+      "firstDate": "2026-12-20",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D03B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D03C-PUSH-AND-PR-ACCEPTANCE.md",
+      "bytes": 10235,
+      "contentHash": "19fe8de61151daf5",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D03C — Controlled Push & PR #170 Acceptance",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `PR #170 PUSHED & REQUIRED CHECKS PASSED — MARKETING CONTENT + CONSENT RECOVERY PRESERVED — MERGEABLE/CLEAN — READY F",
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D03C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D04-CONTROLLED-MERGE-AND-MAIN-ACCEPTANCE.md",
+      "bytes": 18015,
+      "contentHash": "046f8c30b1f966bd",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D04 — Controlled Merge & Main Acceptance",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `PR #170 MERGED TO MAIN — CONSENT RECOVERY PRESERVED — PRODUCTION SEO VERIFIED — PRODUCTION_CONSENT_E2E=ACCESS_BLOCKE",
+      "firstDate": "2026-12-20",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-SEO-MARKETING-ORCHESTRA-D05-RELEASE-PREPARATION-2.17.0.md",
+      "bytes": 17779,
+      "contentHash": "e37e696769f5f41d",
+      "title": "JM-SEO-MARKETING-ORCHESTRA-D05 — Controlled Release Preparation 2.17.0",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASE 2.17.0 CANDIDATE DRY-RUN VERIFIED — MARKETING PRODUCTION ACCEPTANCE COMPLETE — CONSENT REGRESSION STATUS VER",
+      "firstDate": "2026-12-18",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171,
+        172,
+        118,
+        121,
+        1
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D05"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
       "path": "docs/reports/JM-SEO-MARKETING-STRATEGY-01.md",
       "bytes": 21821,
       "contentHash": "ab83345b18313e63",
@@ -16658,6 +16885,33 @@
       ],
       "assetRefCount": 1,
       "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-20-2-17-0-RELEASE-CANDIDATE.md",
+      "bytes": 22722,
+      "contentHash": "a4324ffaff2c0b00",
+      "title": "REL-2026-12-20-2-17-0 — Release 2.17.0 — Keyword Intelligence and Consent Recovery (MINOR)",
+      "category": "release",
+      "classification": "auto",
+      "status": "** `RELEASED — PR #173 REGULARLY MERGED — SIGNED TAG v2.17.0 — GITHUB RELEASE PUBLISHED — PRODUCTION VERIFIED — LIFECYCL",
+      "firstDate": "2026-12-20",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        173,
+        170,
+        171,
+        169,
+        172
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-SEO-MARKETING-ORCHESTRA-D05",
+        "2026-12-20 · rel-2026-12-20-2-17-0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": []
     },
     {

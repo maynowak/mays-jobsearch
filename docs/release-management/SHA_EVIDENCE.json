@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "2c6b321c3c610e05b33b2aa48cb9e664783e9a0e73615b54ae1d0f1900cc4058",
-  "reviewReason": "JM-RIS-QA-CONSENT-ACCESS-RECOVERY-01 partial allowlist recovery report and AI_AUDITLOG entry added; docs-only commit, RIS env change documented, no product/version change; existing evidence preserved"
+  "shaTokenEvidenceSha256": "7c9391ee0973a199cf9fc173baba6ee82125c82519c94815e55e3b9b3cc5af87",
+  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E main synchronization: merged main 2.17.0 + local MOCEF reports/evidence, regenerated audit/report indexes"
 }

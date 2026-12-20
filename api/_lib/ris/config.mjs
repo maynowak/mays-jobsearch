@@ -22,6 +22,14 @@ function httpsUrl(value) {
   }
 }
 
+// Primary server-only allowlist. Its parsing must stay unchanged: it is the
+// existing test-access contract and is treated as sensitive.
+const TEST_USER_ALLOWLIST_ENV = "RIS_TEST_USER_ALLOWLIST";
+// Optional server-only, purely additive source. It exists so a verified QA
+// identity can be granted without reading or overwriting the sensitive primary
+// value. It is never exposed to the browser and never weakens the primary set.
+const TEST_USER_ALLOWLIST_ADDITIONAL_ENV = "RIS_TEST_USER_ALLOWLIST_ADDITIONAL";
+
 function parseTestUserAllowlist(value) {
   const allowed = new Set();
   for (const raw of String(value ?? "").split(/[\n,]+/)) {
@@ -35,6 +43,18 @@ function parseTestUserAllowlist(value) {
     allowed.add(`${issuer}|${subject}`);
   }
   return allowed;
+}
+
+/**
+ * Union of the primary allowlist and the optional additive allowlist.
+ * Additive entries can only add exact `issuer|sub` pairs; they can never
+ * remove, replace or broaden an existing entry, and an absent/empty additive
+ * value is a no-op. Both empty still yields an empty (fail-closed) set.
+ */
+function mergeTestUserAllowlists(primaryValue, additionalValue) {
+  const merged = new Set(parseTestUserAllowlist(primaryValue));
+  for (const entry of parseTestUserAllowlist(additionalValue)) merged.add(entry);
+  return merged;
 }
 
 export function isAllowedTestUser(identity, cfg) {
@@ -64,7 +84,10 @@ function sharedRisConfig(env) {
     issuer: issuer.toString().replace(/\/+$/, ""),
     clientId,
     credential,
-    testUserAllowlist: parseTestUserAllowlist(env.RIS_TEST_USER_ALLOWLIST),
+    testUserAllowlist: mergeTestUserAllowlists(
+      env[TEST_USER_ALLOWLIST_ENV],
+      env[TEST_USER_ALLOWLIST_ADDITIONAL_ENV]
+    ),
     timeoutMs: Number(env.RIS_API_TIMEOUT_MS) || DEFAULT_TIMEOUT_MS,
   };
 }

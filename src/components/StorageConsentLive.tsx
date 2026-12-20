@@ -18,7 +18,11 @@ import {
   APPLICATION_STORAGE_CONSENT_TEXT_VERSION,
 } from "../lib/applicationStorageConsent";
 import { deriveConsentPurposeStatus } from "../lib/consentStatus";
-import { consentResultMessageKey, isAmbiguousConsentError } from "../lib/consentResult";
+import {
+  consentResultMessageKey,
+  consentStatusLoadMessageKey,
+  isAmbiguousConsentError,
+} from "../lib/consentResult";
 import ConsentStatusLine from "./ConsentStatusLine";
 import PrivacyPolicyDialog from "./PrivacyPolicyDialog";
 import { useCrossTabRefresh } from "../lib/useCrossTabRefresh";
@@ -56,6 +60,10 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
   const token = auth.user?.access_token ?? "";
   const [consent, setConsent] = useState<RisConsent | null>(null);
   const [loaded, setLoaded] = useState(false);
+  // Fail-closed: Text-, Mapping- und Sperr-Hinweise werden erst nach einer
+  // gültigen Serverantwort gezeigt. `loaded` bleibt dabei Absicht-agnostisch
+  // (auch Fehler zählen als "abgefragt"), `statusLoaded` nur für echte Daten.
+  const [statusLoaded, setStatusLoaded] = useState(false);
   const [grantAllowed, setGrantAllowed] = useState(false);
   const [noticeVersion, setNoticeVersion] = useState<string | null>(null);
   const [noticeState, setNoticeState] = useState<string | null>(null);
@@ -99,10 +107,34 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
     }
   };
 
+  /**
+   * JM-CONSENT-REGISTRATION-RECOVERY-01 (HIGH): Setzt sämtliche
+   * serverabgeleiteten Zustimmungs-, Grant-, Hinweis- und Textzustände auf
+   * sichere Standardwerte zurück (Fail-Closed, nie eine automatische
+   * Einwilligung). Ohne diesen Reset blieben bei einem Kontowechsel mit
+   * fehlgeschlagener Statusabfrage Nachweis, Grant-Freigabe und
+   * Textfreigabe des vorherigen Kontos sichtbar bzw. aktivierbar.
+   */
+  const clearConsentState = () => {
+    setConsent(null);
+    setGrantAllowed(false);
+    setNoticeVersion(null);
+    setNoticeState(null);
+    setNoticeReason(null);
+    setTextVersion(null);
+    setTextHash(null);
+    setTextState(null);
+    setTextMapped(false);
+    setTextApproved(false);
+    setTextReason(null);
+    setSpecialCategoriesConsent(false);
+  };
+
   useEffect(() => {
     let active = true;
     if (!token) return;
     setLoaded(false);
+    setStatusLoaded(false);
     setError(null);
     setSuccessMessage(null);
     // JM-CONSENT-MOBILE-UX-01: Kontowechsel oder Neuladen verwirft laufende
@@ -111,16 +143,28 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
     setRechecking(false);
     setHistory(null);
     submittingRef.current = false;
+    // JM-CONSENT-REGISTRATION-RECOVERY-01: Vor dem Abruf werden auch die
+    // serverabgeleiteten Zustände des vorherigen Kontos verworfen — sonst
+    // könnten Grant-/Widerrufs-UI und Nachweis des alten Kontos sichtbar
+    // bleiben, wenn der neue Abruf fehlschlägt (403/503/...).
+    clearConsentState();
     fetchRisConsent(token)
       .then((state) => {
         if (!active) return;
         applyConsentState(state);
         setLoaded(true);
+        setStatusLoaded(true);
       })
-      .catch(() => {
+      .catch((err: unknown) => {
         if (!active) return;
-        // Statusabfrage, keine Schreiboperation: eigene, eindeutige Meldung.
-        setError(t("consentResult.loadFailed"));
+        // JM-CONSENT-REGISTRATION-RECOVERY-01: Auch der Fehlerpfad verwirft
+        // serverabgeleitete Zustände (Fail-Closed) — eine fehlgeschlagene
+        // Statusabfrage darf keinen Nachweis, keine Grant-/Textfreigabe und
+        // keine Zustimmung eines (vorherigen) Kontos übrig lassen.
+        clearConsentState();
+        // Statusabfrage, keine Schreiboperation: eigene, eindeutige Meldung
+        // nach Fehlerursache — ohne Aussage über die Textfassung.
+        setError(t(consentStatusLoadMessageKey(err)));
         setLoaded(true);
       });
     return () => { active = false; };
@@ -158,6 +202,7 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
       const state = await fetchRisConsent(token);
       applyConsentState(state);
       setLoaded(true);
+      setStatusLoaded(true);
       return state.consent?.status ?? null;
     } catch {
       return null;
@@ -221,7 +266,12 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
     textVersion === APPLICATION_STORAGE_CONSENT_TEXT_VERSION &&
     textHash === APPLICATION_STORAGE_CONSENT_TEXT_SHA256;
   const textServerApproved = textMapped && textApproved && textState === "APPROVED";
-  const textBlocked = !grantAllowed || !textMappingMatches || !textServerApproved;
+  // Getrennte Ursachen: echte Textprobleme (Zuordnung/Freigabe) gegenüber einer
+  // reinen Grant-/Notice-Sperre. Beide bleiben fail-closed gesperrt, aber nur
+  // echte Textprobleme dürfen die Textfassung bemängeln.
+  const textIssue = !textMappingMatches || !textServerApproved;
+  const grantIssue = !grantAllowed;
+  const textBlocked = grantIssue || textIssue;
   const art9Missing = !specialCategoriesConsent;
   const canGrant = !textBlocked && !art9Missing && status !== "GRANTED";
 
@@ -303,15 +353,26 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
           {successMessage}
         </p>
       )}
-      {status !== "GRANTED" && loaded && textBlocked && (
+      {status !== "GRANTED" && statusLoaded && textBlocked && (
         <p className="field-hint" role="note">
-          {t("consent.blocked.message")}
-          {noticeReason ? ` ${reasonOf(noticeReason, t)}` : ""}
-          {!textMappingMatches ? ` ${t("consent.blocked.mapping")}` : ""}
-          {textReason ? ` ${textReasonOf(textReason, t)}` : ""}
+          {textIssue ? (
+            <>
+              {t("consent.blocked.message")}
+              {noticeReason ? ` ${reasonOf(noticeReason, t)}` : ""}
+              {!textMappingMatches ? ` ${t("consent.blocked.mapping")}` : ""}
+              {textReason ? ` ${textReasonOf(textReason, t)}` : ""}
+            </>
+          ) : (
+            // Textfassung und Zuordnung sind freigegeben: nur die Grant-/Notice-
+            // Sperre wird genannt — nie "Textfassung noch nicht freigegeben".
+            <>
+              {t("consent.blocked.grant")}
+              {noticeReason ? ` ${reasonOf(noticeReason, t)}` : ""}
+            </>
+          )}
         </p>
       )}
-      {status !== "GRANTED" && !textBlocked && art9Missing && (
+      {status !== "GRANTED" && statusLoaded && !textBlocked && art9Missing && (
         <p className="field-hint" role="note">
           {t("consent.blocked.art9")}
         </p>
@@ -347,28 +408,32 @@ export default function StorageConsentLive({ onStateChange }: Props = {}) {
       </div>
 
       {/* Technische Details bleiben erhalten, aber außerhalb der
-          allgemeinen Benutzeransicht (Schritt „Technische Details"). */}
-      <details className="storage-consent__diagnostics">
-        <summary>{t("consent.diagnostics")}</summary>
-        <p className="field-hint storage-consent__text-meta">
-          {`Textfassung: ${APPLICATION_STORAGE_CONSENT_TEXT_VERSION}`}
-          {` · SHA-256: ${shortHash}`}
-          {textState ? ` · Textstatus: ${stateLabel(textState)} (${textState})` : " · Textstatus: nicht konfiguriert"}
-          {noticeState ? ` · Hinweis: ${stateLabel(noticeState)} (${noticeState})` : ""}
-          {noticeReason ? ` · Grund: ${noticeReason}` : ""}
-          {textReason ? ` · Textgrund: ${textReason}` : ""}
-          {!textApproved && APPLICATION_STORAGE_CONSENT_STATE === "DRAFT"
-            ? ` · ${candidateLabel(APPLICATION_STORAGE_CONSENT_STATE)}`
-            : ""}
-          {textMappingMatches
-            ? " · Version/Hash stimmen überein"
-            : " · Version/Hash stimmen nicht überein"}
-        </p>
-        <p className="field-hint">
-          {version ? `Hinweis-Version: ${version} · ` : ""}
-          {`Hinweis-Kennung: ${APPLICATION_STORAGE_CONSENT_RIS_NOTICE_VERSION}`}
-        </p>
-      </details>
+          allgemeinen Benutzeransicht (Schritt „Technische Details").
+          Erst nach einer gültigen Serverantwort — sonst würden Defaultwerte
+          (nicht konfiguriert / Zuordnung stimmt nicht) als Befund erscheinen. */}
+      {statusLoaded && (
+        <details className="storage-consent__diagnostics">
+          <summary>{t("consent.diagnostics")}</summary>
+          <p className="field-hint storage-consent__text-meta">
+            {`Textfassung: ${APPLICATION_STORAGE_CONSENT_TEXT_VERSION}`}
+            {` · SHA-256: ${shortHash}`}
+            {textState ? ` · Textstatus: ${stateLabel(textState)} (${textState})` : " · Textstatus: nicht konfiguriert"}
+            {noticeState ? ` · Hinweis: ${stateLabel(noticeState)} (${noticeState})` : ""}
+            {noticeReason ? ` · Grund: ${noticeReason}` : ""}
+            {textReason ? ` · Textgrund: ${textReason}` : ""}
+            {!textApproved && APPLICATION_STORAGE_CONSENT_STATE === "DRAFT"
+              ? ` · ${candidateLabel(APPLICATION_STORAGE_CONSENT_STATE)}`
+              : ""}
+            {textMappingMatches
+              ? " · Version/Hash stimmen überein"
+              : " · Version/Hash stimmen nicht überein"}
+          </p>
+          <p className="field-hint">
+            {version ? `Hinweis-Version: ${version} · ` : ""}
+            {`Hinweis-Kennung: ${APPLICATION_STORAGE_CONSENT_RIS_NOTICE_VERSION}`}
+          </p>
+        </details>
+      )}
 
       <label className="storage-consent__special-categories">
         <input
