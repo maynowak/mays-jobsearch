@@ -3,6 +3,8 @@
 - PR #170 (MINOR): Targeted Keyword Content Integration (D02): seven approved keyword-content candidates (C-D01–C-D05, C-D07, C-D08; C-D06 deferred) integrated into 12 existing public HTML pages; 55 clusters / 48 sources / 30 baseline entries preserved; 19 existing public URLs, sitemap, robots, canonical, IndexNow allowlist/mapping and private noindex routes unchanged; no new public URL.
 - PR #171 (PATCH): Consent Registration Recovery: additive server-only RIS_TEST_USER_ALLOWLIST_ADDITIONAL union with unchanged primary RIS_TEST_USER_ALLOWLIST; honest consent status/error/gate messages; fail-closed reset of server-derived consent state on identity change/failed load; no wildcards/VITE exposure, no automatic consent, no weakened gates.
 
+Release über PR #173 (Draft; finale Owner-Merge-/Release-Freigabe ausstehend; kein Merge, Tag oder Release in der Vorbereitung).
+
 2026-12-18 — Version 2.16.0 (Career Intelligence & Application Cockpit, MINOR) — RELEASE CANDIDATE
 
 Release über PR #168 (regulär gemergt; Tag v2.16.0; GitHub Release veröffentlicht).
