@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "e94de3ee5fd72e169b28ad14aecb9f640b93d7afb1a30e646db7eb87254f733b",
-  "reviewReason": "JM-CAREER-DASHBOARD-ANALYTICS-01P: post-release docs closure — Ledger released/approved with releaseCommit b0b5ff20, tag/release v2.16.0; 01P production release report + AI_AUDITLOG; historical reports preserved; no product code/version change"
+  "shaTokenEvidenceSha256": "5ef229a749e68e14a5de68ce318ed6e3a45576a251b1cdfc16cfc32141313594",
+  "reviewReason": "JM-CONSENT-REGRESSION-PROTECTION-01 merged main 2.17.0 docs, independent review addendum and hardening evidence; no product change"
 }

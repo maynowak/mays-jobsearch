@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2141,
-    "topLevelReports": 802,
+    "reportFilesTotal": 2142,
+    "topLevelReports": 803,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397311775
+    "bytes": 397322738
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 727,
+      "entries": 729,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-20",
-      "reportRefs": 792,
+      "reportRefs": 793,
       "prs": [
         1,
         2,
@@ -138,10 +138,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 914,
+      "tokens": 919,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 32,
+      "uuidFragments": 34,
       "crossRepoRis": 27,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -397,6 +397,7 @@
       "37503a9": "crossRepoRis",
       "37c5f533": "verified",
       "37cf1a20": "verified",
+      "383cbfd6": "verified",
       "38967ab": "verified",
       "38a6238": "verified",
       "38d0a7e": "crossRepoRis",
@@ -478,6 +479,7 @@
       "47d6b39": "verified",
       "47d6b398": "verified",
       "47f73c4": "verified",
+      "480cbe32": "verified",
       "48254906381": "numericRunOrDeploymentIds",
       "48297285723": "numericRunOrDeploymentIds",
       "483aa5d": "verified",
@@ -749,6 +751,7 @@
       "9b73545": "verified",
       "9b9f9aa": "verified",
       "9bb2b04": "verified",
+      "9bc471c7": "uuidFragments",
       "9bd38df1": "verified",
       "9c02907": "verified",
       "9c5b3b8": "verified",
@@ -817,6 +820,7 @@
       "adfe23f": "verified",
       "ae7a2b5": "verified",
       "ae7a2b59": "verified",
+      "ae7a38a5": "uuidFragments",
       "aec3ef9": "verified",
       "afb5bf1": "verified",
       "afdb6b0": "verified",
@@ -1045,6 +1049,7 @@
       "f0bbf1b": "verified",
       "f148b3f": "verified",
       "f1922a0": "verified",
+      "f1b67e3f": "verified",
       "f1cf2f4": "verified",
       "f2af08e": "verified",
       "f36def7": "verified",
@@ -1327,7 +1332,7 @@
     ]
   },
   "linkCheck": {
-    "files": 948,
+    "files": 949,
     "links": 514,
     "localLinks": 375,
     "broken": [
@@ -6557,6 +6562,32 @@
       "flags": [
         "no-status-marker",
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-CONSENT-REGRESSION-PROTECTION-01-EXECUTION-LOG.md",
+      "bytes": 10963,
+      "contentHash": "669cfb98156dc2bf",
+      "title": "JM-CONSENT-REGRESSION-PROTECTION-01 — Execution Log",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        170,
+        171,
+        172
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-CONSENT-REGRESSION-PROTECTION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
