@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "36ed4495f7d0406d69859f339595fc8abe23e6af40ed78aa3bd166b33de1ae16",
-  "reviewReason": "JM-CONSENT-REGRESSION-PROTECTION-01 new execution report/auditlog and docs; test/CI/docs only no product code, gate evidence reviewed"
+  "shaTokenEvidenceSha256": "5ef229a749e68e14a5de68ce318ed6e3a45576a251b1cdfc16cfc32141313594",
+  "reviewReason": "JM-CONSENT-REGRESSION-PROTECTION-01 merged main 2.17.0 docs, independent review addendum and hardening evidence; no product change"
 }

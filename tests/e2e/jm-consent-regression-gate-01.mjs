@@ -25,7 +25,7 @@ import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import playwright from "playwright";
+import { chromium } from "@playwright/test";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -711,7 +711,7 @@ let browser;
 
 try {
   await waitForServer();
-  browser = await playwright.chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true });
 
   const desktop = { width: 1440, height: 900 };
   const mobile = { width: 390, height: 844 };

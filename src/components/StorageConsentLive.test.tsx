@@ -600,15 +600,26 @@ describe("StorageConsentLive", () => {
   });
 
   it("verwirft Status und Meldungen beim Kontowechsel", async () => {
-    mockState(consentState());
-    fetchMock.mockImplementation(async (url: string, init?: { method?: string }) => {
-      if (String(init?.method ?? "").toUpperCase() === "POST" && !String(url).includes("action=")) {
-        return consentResponse({
-          consent: { ...consent("GRANTED"), specialCategoriesConsent: true },
-        });
+    let accountBGets = 0;
+    fetchMock.mockImplementation(
+      async (url: string, init?: { method?: string; headers?: Record<string, string> }) => {
+        if (
+          String(init?.method ?? "").toUpperCase() === "POST" &&
+          !String(url).includes("action=")
+        ) {
+          return consentResponse({
+            consent: { ...consent("GRANTED"), specialCategoriesConsent: true },
+          });
+        }
+        if (
+          String(init?.method ?? "").toUpperCase() === "GET" &&
+          String(init?.headers?.Authorization ?? "").includes("second-account-token")
+        ) {
+          accountBGets += 1;
+        }
+        return consentResponse(consentState());
       }
-      return consentResponse(consentState());
-    });
+    );
 
     const view = renderLive();
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
@@ -623,10 +634,13 @@ describe("StorageConsentLive", () => {
       </LangProvider>
     );
 
-    // Keine Meldungen oder Status des vorherigen Kontos.
+    // Keine Meldungen oder Status des vorherigen Kontos: auf die zweite
+    // Statusabfrage von Konto B und deren Ergebnis warten (nicht nur auf den
+    // transienten 'checking'-Zustand).
+    await waitFor(() => expect(accountBGets).toBe(1));
     await waitFor(() =>
       expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
-        "checking"
+        "required"
       )
     );
     expect(screen.queryByText(/wurde erfolgreich gespeichert/)).toBeNull();
@@ -746,6 +760,14 @@ describe("StorageConsentLive", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent(/steht deinem Konto derzeit nicht zur Verfügung/);
+    // Konto B hat tatsächlich neu geladen, bevor die End-Assertions laufen.
+    await waitFor(() =>
+      expect(
+        fetchMock.mock.calls.filter(([, init]) =>
+          String(init?.headers?.Authorization ?? "").includes("identity-b")
+        )
+      ).toHaveLength(1)
+    );
     // Fail-Closed: kein Nachweis und keine Widerrufs-/Zustimmungsaktion des alten Kontos.
     expect(screen.queryByText(/Art\.-9-Einwilligung: erteilt/)).toBeNull();
     expect(screen.getByRole("button", { name: "Einwilligung widerrufen" })).toBeDisabled();
@@ -795,6 +817,14 @@ describe("StorageConsentLive", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       /steht deinem Konto derzeit nicht zur Verfügung/
     );
+    // Konto B hat tatsächlich neu geladen, bevor die End-Assertions laufen.
+    await waitFor(() =>
+      expect(
+        fetchMock.mock.calls.filter(([, init]) =>
+          String(init?.headers?.Authorization ?? "").includes("identity-b")
+        )
+      ).toHaveLength(1)
+    );
     const checkbox = screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ });
     const grantButton = screen.getByRole("button", { name: "Speicherung zustimmen" });
     expect(checkbox).toBeDisabled();
@@ -807,6 +837,71 @@ describe("StorageConsentLive", () => {
     expect(document.querySelector(".consent-status-line")?.getAttribute("data-status")).toBe(
       "unknown"
     );
+  });
+
+  it("R12: ermöglicht nach Widerruf eine erneute Zustimmung mit frischem Art.-9-Haken", async () => {
+    let serverStatus: "NOT_GRANTED" | "GRANTED" | "WITHDRAWN" = "NOT_GRANTED";
+    const grantBodies: Array<Record<string, unknown>> = [];
+    fetchMock.mockImplementation(
+      async (url: string, init?: { method?: string; body?: string }) => {
+        const method = String(init?.method ?? "GET").toUpperCase();
+        if (String(url).includes("action=withdraw")) {
+          serverStatus = "WITHDRAWN";
+          return consentResponse({ consent: consent("WITHDRAWN") });
+        }
+        if (method === "POST") {
+          grantBodies.push(JSON.parse(String(init?.body ?? "{}")));
+          serverStatus = "GRANTED";
+          return consentResponse({
+            consent: {
+              ...consent("GRANTED"),
+              specialCategoriesConsent: true,
+              specialCategories: ["health"],
+              externalTextVersion: APPLICATION_STORAGE_CONSENT_TEXT_VERSION,
+              externalTextSha256: APPLICATION_STORAGE_CONSENT_TEXT_SHA256,
+            },
+          });
+        }
+        return consentResponse(consentState({ consent: consent(serverStatus) }));
+      }
+    );
+
+    renderLive();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: nicht erteilt/));
+
+    const checkbox = screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ });
+    const grantButton = screen.getByRole("button", { name: "Speicherung zustimmen" });
+
+    // Erste Zustimmung mit ausdrücklichem Art.-9-Haken.
+    checkbox.click();
+    await waitFor(() => expect(checkbox).toBeChecked());
+    await waitFor(() => expect(grantButton).toBeEnabled());
+    grantButton.click();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: erteilt/));
+    expect(grantBodies).toHaveLength(1);
+
+    // Widerruf setzt die Art.-9-Erklärung zurück.
+    screen.getByRole("button", { name: "Einwilligung widerrufen" }).click();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: widerrufen/));
+    await waitFor(() => expect(checkbox).not.toBeChecked());
+    expect(grantButton).toBeDisabled();
+
+    // Erneute Zustimmung verlangt einen frischen Art.-9-Haken und sendet
+    // genau einen zweiten Grant-POST.
+    checkbox.click();
+    await waitFor(() => expect(checkbox).toBeChecked());
+    await waitFor(() => expect(grantButton).toBeEnabled());
+    grantButton.click();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: erteilt/));
+
+    expect(grantBodies).toHaveLength(2);
+    for (const body of grantBodies) {
+      expect(body).toEqual({
+        purpose: "application-storage",
+        specialCategoriesConsent: true,
+      });
+    }
+    expect(screen.getByText(/Art\.-9-Einwilligung: erteilt/)).toBeInTheDocument();
   });
 
   // ---- JM-CONSENT-REGRESSION-PROTECTION-01: Authentifizierung, Dienstausfall
@@ -845,7 +940,7 @@ describe("StorageConsentLive", () => {
     expect(posts).toHaveLength(0);
   });
 
-  it("R14: zeigt bei nicht erreichbarem Dienst (503) die Dienst-Meldung ohne falsche Textfassungs-Hinweise", async () => {
+  it("R14/R15: zeigt bei nicht erreichbarem Dienst (503) die Dienst-Meldung ohne falsche Textfassungs-Hinweise", async () => {
     fetchMock.mockResolvedValue({
       ok: false,
       status: 503,
