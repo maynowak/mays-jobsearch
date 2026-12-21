@@ -1,8 +1,8 @@
 2026-12-21 — Release 2.17.2
 
-- PR #178 (PATCH; signature-recovered replacement for superseded signature-unverified Draft PR #177; identical product tree to 44043ed7; branch `fix/jm-mocef-security-hotfix-01-signed`): Security hotfix: replace the shared insecure Math.random fallback in MOCEF documentId generation with Web Crypto (crypto.randomUUID preferred, existing secureRandomIdSuffix getRandomValues fail-closed fallback); no weak fallback; MOCEF schema, parser, preview, fingerprints, conflict handling, roundtrip compatibility, consent regression gate and Remote-MOCEF-Apply block preserved; remediation of CodeQL HIGH js/insecure-randomness alerts #175–#178; 2.17.2 PATCH release candidate; Owner final release approval pending.
+- PR #178 (PATCH; signature-recovered replacement for superseded signature-unverified Draft PR #177; identical product tree to 44043ed7; branch `fix/jm-mocef-security-hotfix-01-signed`): Security hotfix: replace the shared insecure Math.random fallback in MOCEF documentId generation with Web Crypto (crypto.randomUUID preferred, existing secureRandomIdSuffix getRandomValues fail-closed fallback); no weak fallback; MOCEF schema, parser, preview, fingerprints, conflict handling, roundtrip compatibility, consent regression gate and Remote-MOCEF-Apply block preserved; remediation of CodeQL HIGH js/insecure-randomness alerts #175–#178; 2.17.2 PATCH release; Owner final release approval granted for exact head f9d36c91db1ef9af3517bf66e53e46578b13a76c.
 
-Release über PR #178 (Draft; Owner-Freigabe ausstehend); ersetzt den signaturseitig nicht GitHub-verifizierten Draft-Kandidaten PR #177 (Branch/Commits erhalten).
+Release über PR #178 (regulär gemergt; Tag v2.17.2; GitHub Release veröffentlicht); ersetzt den signaturseitig nicht GitHub-verifizierten Draft-Kandidaten PR #177 (Branch/Commits erhalten).
 
 2026-12-21 — Release 2.17.1
 

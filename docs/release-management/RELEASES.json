@@ -821,15 +821,18 @@
         {
           "pr": 178,
           "impact": "PATCH",
-          "note": "Signature-recovered replacement for signature-unverified Draft PR #177 (historical branch fix/jm-mocef-security-hotfix-01 and commits 44043ed7/37c6f108 preserved); identical product tree to accepted checkpoint 44043ed7; Security hotfix: replace the shared insecure Math.random fallback in MOCEF documentId generation with Web Crypto (crypto.randomUUID preferred, existing secureRandomIdSuffix getRandomValues fail-closed fallback); no weak fallback; MOCEF schema, parser, preview, fingerprints, conflict handling, roundtrip compatibility, consent regression gate and Remote-MOCEF-Apply block preserved; remediation of CodeQL HIGH js/insecure-randomness alerts #175–#178; 2.17.2 PATCH release candidate; Owner final release approval pending."
+          "note": "Signature-recovered replacement for signature-unverified Draft PR #177 (historical branch fix/jm-mocef-security-hotfix-01 and commits 44043ed7/37c6f108 preserved); identical product tree to accepted checkpoint 44043ed7; Security hotfix: replace the shared insecure Math.random fallback in MOCEF documentId generation with Web Crypto (crypto.randomUUID preferred, existing secureRandomIdSuffix getRandomValues fail-closed fallback); no weak fallback; MOCEF schema, parser, preview, fingerprints, conflict handling, roundtrip compatibility, consent regression gate and Remote-MOCEF-Apply block preserved; remediation of CodeQL HIGH js/insecure-randomness alerts #175–#178; 2.17.2 PATCH release; Owner final release approval granted for exact head f9d36c91db1ef9af3517bf66e53e46578b13a76c; regularly merged as ed503a59624c348dec68345f5128f2c4bc70db88; signed tag/GitHub Release v2.17.2; Production verified."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-21-2-17-2-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-21 · rel-2026-12-21-2-17-2 — RELEASE PREPARATION 2.17.2 (PATCH; #178; SIGNED REPLACEMENT FOR #177; OWNER FINAL RELEASE APPROVAL PENDING)"
-      }
+        "auditlog": "2026-12-21 · rel-2026-12-21-2-17-2 — RELEASE-STATUS: released (Tag v2.17.2, GitHub Release veröffentlicht, PR #178 gemergt)"
+      },
+      "releaseCommit": "ed503a59624c348dec68345f5128f2c4bc70db88",
+      "tag": "v2.17.2",
+      "githubRelease": "v2.17.2"
     }
   ]
 }
