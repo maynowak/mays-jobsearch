@@ -56,6 +56,10 @@ export interface MocefPreview {
   contextKey?: string;
   /** Combined repository + context binding included in the fingerprint. */
   bindingKey?: string;
+  /** Application stock in the repository before applying the preview. */
+  beforeCount?: number;
+  /** Projected application stock after applying the preview. */
+  afterCount?: number;
 }
 
 export interface MocefRepositoryBinding {
@@ -389,6 +393,9 @@ async function previewMocefImportForBinding(
     !isRemoteApplicationRepository(repository) &&
     typeof repository.runBatch === "function" &&
     !items.some((entry) => blockingStatuses.has(entry.status));
+  const beforeCount = applications.length;
+  const projectedCreates = items.filter((entry) => entry.status === "new").length;
+  const afterCount = beforeCount + projectedCreates;
   return {
     document,
     storageMode,
@@ -399,6 +406,8 @@ async function previewMocefImportForBinding(
     repositoryKey: binding.repositoryKey,
     contextKey: binding.contextKey,
     bindingKey: binding.bindingKey,
+    beforeCount,
+    afterCount,
   };
 }
 

@@ -394,6 +394,14 @@ export default function MocefExchangeWorkspace({
   const [importError, setImportError] = useState("");
   const [exportError, setExportError] = useState("");
   const [message, setMessage] = useState("");
+  const [importSummary, setImportSummary] = useState<{
+    created: number;
+    updated: number;
+    unchanged: number;
+    before: number;
+    after: number;
+  } | null>(null);
+  const [rawOpen, setRawOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [previewBusy, setPreviewBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
@@ -449,6 +457,8 @@ export default function MocefExchangeWorkspace({
     setPortfolioComparison(null);
     setConfirmed(false);
     setImportError("");
+    setImportSummary(null);
+    setRawOpen(false);
     resetFileInput();
   };
 
@@ -923,9 +933,23 @@ export default function MocefExchangeWorkspace({
     setBusy(true);
     setImportError("");
     try {
-      await applyMocefImport(preview.document, repository, storageMode, preview.fingerprint, true, contextKey);
-      setMessage(t("mocef.import.done"));
+      const appliedItems = await applyMocefImport(
+        preview.document,
+        repository,
+        storageMode,
+        preview.fingerprint,
+        true,
+        contextKey,
+      );
+      const before = preview.beforeCount ?? applications.length;
+      const created = appliedItems.filter((entry) => entry.status === "new").length;
+      const updated = appliedItems.filter(
+        (entry) => entry.status === "update" || entry.status === "needs_confirmation",
+      ).length;
+      const unchanged = appliedItems.filter((entry) => entry.status === "unchanged").length;
       resetImportInput();
+      setImportSummary({ created, updated, unchanged, before, after: before + created });
+      setMessage(t("mocef.import.done"));
       onChanged?.();
     } catch (error) {
       const code = error && typeof error === "object" && "code" in error ? (error as { code?: string }).code : undefined;
@@ -983,6 +1007,9 @@ export default function MocefExchangeWorkspace({
         <div className="mocef-workspace__heading">
           <h4 id="mocef-workspace-title" className="mocef-workspace__title">{t("mocef.title")}</h4>
           <p>{t("mocef.subtitle")}</p>
+          <p className="mocef-workspace__storage-note">
+            {storageMode === "remote" ? t("mocef.storage.remoteNote") : t("mocef.storage.sessionNote")}
+          </p>
         </div>
         <div className="mocef-workspace__bar-actions">
           <button ref={helpButtonRef} type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
@@ -1249,16 +1276,28 @@ export default function MocefExchangeWorkspace({
                   })}
                 </p>
               )}
-              <label className="mocef-import__paste">
-                <span>{t("mocef.import.paste")}</span>
-                <textarea className="jm-cockpit-markdown-editor" value={importText} onChange={(event) => {
-                  const value = event.currentTarget.value;
-                  setImportText(value);
-                  importTextRef.current = value;
-                  // Typing/pasting marks dirty without prompting per keystroke.
-                  invalidatePreview(false);
-                }} rows={8} spellCheck={false} />
-              </label>
+              <details className="mocef-import__raw" open={rawOpen}>
+                <summary
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setRawOpen((value) => !value);
+                  }}
+                >
+                  {t("mocef.import.rawSummary")}
+                </summary>
+                <div className="mocef-import__raw-body">
+                  <label className="mocef-import__paste">
+                    <span>{t("mocef.import.paste")}</span>
+                    <textarea className="jm-cockpit-markdown-editor" value={importText} onChange={(event) => {
+                      const value = event.currentTarget.value;
+                      setImportText(value);
+                      importTextRef.current = value;
+                      // Typing/pasting marks dirty without prompting per keystroke.
+                      invalidatePreview(false);
+                    }} rows={8} spellCheck={false} />
+                  </label>
+                </div>
+              </details>
               <button type="button" className="letter-btn" disabled={busy || previewBusy || !importText.trim()} onClick={() => void parseAndPreview(importText)}>{t("mocef.import.preview")}</button>
               {(busy || previewBusy) && <p role="status">{t("mocef.loading")}</p>}
               {importError && <p className="mocef-error" role="alert">{importError}</p>}
@@ -1359,6 +1398,8 @@ export default function MocefExchangeWorkspace({
                 const ready = preview.canApply && conflictItems.length === 0;
                 const effectiveChanges =
                   (counts.new ?? 0) + (counts.update ?? 0) + (counts.needs_confirmation ?? 0);
+                const beforeCount = preview.beforeCount ?? applications.length;
+                const afterCount = preview.afterCount ?? beforeCount + (counts.new ?? 0);
                 return (
                 <div className="mocef-preview">
                   <section className="mocef-preview__overview" aria-label={t("mocef.preview.overviewTitle")}>
@@ -1371,9 +1412,19 @@ export default function MocefExchangeWorkspace({
                     <p className="mocef-preview__meta">
                       {previewSummaryLine(t, effectiveChanges, conflictItems.length)}
                     </p>
+                    <p className="mocef-preview__stock">
+                      {ready
+                        ? t("mocef.preview.stock.ready", { before: beforeCount, after: afterCount })
+                        : t("mocef.preview.stock.blocked", { before: beforeCount })}
+                    </p>
                     <div className="mocef-preview__summary">
                       {Object.entries(counts).map(([status, count]) => <span key={status} className={`mocef-pill is-${status}`}>{statusLabel(t, status as MocefPreviewItem["status"])}: {count}</span>)}
                     </div>
+                    {(counts.new ?? 0) > 0 && (
+                      <p className="mocef-hint mocef-preview__create-defaults">
+                        {t("mocef.preview.createDefaults")}
+                      </p>
+                    )}
                     {preview.warnings.length > 0 && (
                       <section className="mocef-privacy mocef-preview__warnings" aria-label={t("mocef.import.warningsTitle")}>
                         <strong>{t("mocef.import.warningsTitle")}</strong>
@@ -1480,6 +1531,19 @@ export default function MocefExchangeWorkspace({
                             <details className="mocef-preview__details">
                               <summary>{t("mocef.preview.diff")}</summary>
                               <div className="mocef-preview__details-body">
+                                {item.op === "create" && (
+                                  <div className="mocef-preview__create-meta">
+                                    <p>{t("mocef.preview.createStatusLine")}</p>
+                                    <p>
+                                      {t("mocef.preview.createDateLine", {
+                                        value:
+                                          typeof item.after?.applicationDate === "string" && item.after.applicationDate
+                                            ? item.after.applicationDate
+                                            : t("mocef.preview.createDateMissing"),
+                                      })}
+                                    </p>
+                                  </div>
+                                )}
                                 {[...new Set(item.reasons)].map((reason) => <p key={reason}>{localizedPreviewReason(reason, t)}</p>)}
                                 <DiffContent item={item} />
                               </div>
@@ -1521,7 +1585,22 @@ export default function MocefExchangeWorkspace({
               )}
             </div>
           )}
-          {message && <p className="mocef-ok" role="status">{message}</p>}
+          {message && (
+            <p className="mocef-ok" role="status">
+              <span>{message}</span>
+              {message === t("mocef.import.done") && importSummary && (
+                <span className="mocef-ok__detail">
+                  {t("mocef.import.doneDetail", {
+                    created: importSummary.created,
+                    updated: importSummary.updated,
+                    unchanged: importSummary.unchanged,
+                    before: importSummary.before,
+                    after: importSummary.after,
+                  })}
+                </span>
+              )}
+            </p>
+          )}
           </>
         )}
       </div>

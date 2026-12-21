@@ -9,6 +9,7 @@ import { createSessionApplication, type SessionApplicationV1 } from "../lib/appl
 import { serializeApplicationDocument } from "../lib/mocef/serializer";
 import { parseMocefMarkdown } from "../lib/mocef/parser";
 import type { MocefApplicationDocument } from "../lib/mocef/types";
+import { createDemoDashboardApplications } from "../lib/demoData";
 
 const css = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
 
@@ -244,6 +245,7 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     expect(within(overview).getByText("Importvorschau")).toBeInTheDocument();
     expect(within(overview).getByText("Bereit zur Bestätigung")).toBeInTheDocument();
     expect(within(overview).getByText("2 wirksame Änderungen · 0 Blocker")).toBeInTheDocument();
+    expect(within(overview).getByText("Bestand: 1 → 2")).toBeInTheDocument();
     expect(screen.getByText("Neu: 1")).toBeInTheDocument();
     expect(screen.getByText("Update: 1")).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Konflikte" })).toBeNull();
@@ -284,6 +286,7 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     expect(apply).toBeEnabled();
     fireEvent.click(apply);
     expect(await screen.findByText("Der Import wurde atomar im Session-Repository angewendet.")).toBeInTheDocument();
+    expect(screen.getByText("1 neu, 1 aktualisiert, 0 unverändert · Bestand 1 → 2.")).toBeInTheDocument();
 
     const stored = await repository.list();
     expect(stored.items).toHaveLength(2);
@@ -359,6 +362,7 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     const overview = screen.getByRole("region", { name: "Importvorschau" });
     expect(within(overview).getByText("Import blockiert")).toBeInTheDocument();
     expect(within(overview).getByText("0 wirksame Änderungen · 3 Blocker")).toBeInTheDocument();
+    expect(within(overview).getByText("Bestand: 1 (unverändert; Import blockiert)")).toBeInTheDocument();
 
     // Blocking conflicts are not duplicated in the normal item list.
     expect(document.querySelector(".mocef-preview__list")).toBeNull();
@@ -456,6 +460,8 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     expect(singleMarkdown).not.toContain(String(SENSITIVE_SALARY));
     expect(singleMarkdown).not.toContain("contact@example");
     expect(await screen.findByText("Konfliktbericht heruntergeladen.")).toBeInTheDocument();
+    expect(document.querySelector(".mocef-ok__detail")).toBeNull();
+    expect(screen.queryByText(/Der Import wurde atomar/)).toBeNull();
 
     const downloadAll = within(conflicts).getByRole("button", {
       name: "Alle Konfliktberichte herunterladen",
@@ -570,6 +576,7 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     const overview = screen.getByRole("region", { name: "Importvorschau" });
     expect(within(overview).getByText("Import blockiert")).toBeInTheDocument();
     expect(within(overview).getByText("0 wirksame Änderungen · 2 Blocker")).toBeInTheDocument();
+    expect(within(overview).getByText("Bestand: 1 (unverändert; Import blockiert)")).toBeInTheDocument();
     const conflicts = screen.getByRole("region", { name: "Konflikte" });
     expect(within(conflicts).getByText("Blockiert (2)")).toBeInTheDocument();
     expect(within(conflicts).getAllByText(/Operation ist für den aktiven Speicher blockiert/)).toHaveLength(2);
@@ -778,6 +785,34 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview CSS
     expect(css).toMatch(
       /\.mocef-preview__actions \.letter-btn,\s*\.mocef-preview__actions \.btn-ghost,\s*\.mocef-conflicts__download,\s*\.mocef-conflicts__download-all\s*\{[^}]*width:\s*100%;/s,
     );
+    // Round 04: bounded preview/conflict lists, sticky reachable actions and
+    // collapsed manual raw editor contract.
+    const previewListRule = css.match(/\.mocef-preview__list\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(previewListRule).toMatch(/max-height:\s*min\(420px,\s*55vh\);/);
+    expect(previewListRule).toMatch(/overflow-y:\s*auto;/);
+    expect(previewListRule).toMatch(/overscroll-behavior:\s*contain;/);
+    expect(previewListRule).toMatch(/padding-right:\s*4px;/);
+    const conflictsListRule = css.match(/\.mocef-conflicts__list\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(conflictsListRule).toMatch(/max-height:\s*min\(360px,\s*48vh\);/);
+    expect(conflictsListRule).toMatch(/overflow-y:\s*auto;/);
+    expect(conflictsListRule).toMatch(/overscroll-behavior:\s*contain;/);
+    expect(conflictsListRule).toMatch(/padding-right:\s*4px;/);
+    const actionsRule = css.match(/\.mocef-preview__actions\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(actionsRule).toMatch(/position:\s*sticky;/);
+    expect(actionsRule).toMatch(/bottom:\s*8px;/);
+    expect(actionsRule).toMatch(/z-index:\s*2;/);
+    expect(actionsRule).toMatch(/background:\s*var\(--surface\);/);
+    expect(actionsRule).toMatch(/border-top:\s*1px solid var\(--border\);/);
+    expect(actionsRule).toMatch(/padding:\s*8px 0 4px;/);
+    expect(css).toMatch(
+      /@media \(max-width: 700px\)\s*\{[\s\S]*?\.mocef-preview__list,\s*\.mocef-conflicts__list\s*\{[^}]*max-height:\s*300px;/,
+    );
+    const rawSummaryRule = css.match(/\.mocef-import__raw > summary\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(rawSummaryRule).toMatch(/min-height:\s*44px;/);
+    expect(rawSummaryRule).toMatch(/cursor:\s*pointer;/);
+    expect(rawSummaryRule).toMatch(/color:\s*var\(--brand-dark\);/);
+    expect(rawSummaryRule).not.toMatch(/color:\s*var\(--accent\);/);
+    expect(css).toMatch(/\.mocef-import__raw > summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--brand-dark\);/);
     // Reduced motion remains covered by the existing workspace rule.
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mocef-workspace \*,\s*\.mocef-help-dialog \*\s*\{[^}]*transition:\s*none !important;[^}]*animation:\s*none !important;/s);
     // The compact preview block does not introduce fixed-width overflow rules.
@@ -1104,5 +1139,233 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview CSS
     const duplicateConflictRow = conflictRows.find((row) => row.classList.contains("is-duplicate")) as HTMLElement;
     expect(duplicateConflictRow.querySelector(".mocef-preview__status")).toHaveTextContent("Duplicate");
     expect(duplicateConflictRow.querySelector(".mocef-preview__op")).toHaveTextContent("Create");
+  });
+});
+
+describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — stock, defaults, apply summary, raw details and storage hints", () => {
+  it("shows the stock projection, create defaults and real apply counts for 31 creates, then keeps blocked stock unchanged", async () => {
+    const demoApps = createDemoDashboardApplications(new Date("2026-06-15T12:00:00.000Z"));
+    const repository = createSessionApplicationRepository({ initial: demoApps });
+    renderWorkspace(repository, demoApps);
+    openImportTab();
+    const creates = Array.from({ length: 31 }, (_, index) => ({
+      operationId: `ux04-batch-op-${index + 1}`,
+      op: "create" as const,
+      input: {
+        job: {
+          jobId: `ux04-batch-job-${index + 1}`,
+          title: `UX04 Batch Job ${index + 1}`,
+          companyName: "UX04 Batch GmbH",
+          location: ["Berlin"],
+          source: ["manual"],
+          jobOrigin: "manual" as const,
+        },
+      },
+    }));
+    pasteAndPreview(serializeApplicationDocument(changesDocument("ux04-batch-31", creates)));
+    const overview = await screen.findByRole("region", { name: "Importvorschau" });
+    await waitFor(() => expect(within(overview).getByText("Bestand: 32 → 63")).toBeInTheDocument());
+    expect(within(overview).getByText("Neu: 31")).toBeInTheDocument();
+    expect(
+      within(overview).getByText(
+        "Neue Bewerbungen starten als Entwurf (Status „draft“); ohne Bewerbungsdatum in der Datei bleibt das Bewerbungsdatum leer.",
+      ),
+    ).toBeInTheDocument();
+
+    const createRow = document.querySelector(".mocef-preview__item") as HTMLElement;
+    const createDetails = createRow.querySelector("details") as HTMLDetailsElement;
+    fireEvent.click(createDetails.querySelector("summary") as HTMLElement);
+    expect(within(createDetails).getByText("Status: Entwurf")).toBeInTheDocument();
+    expect(within(createDetails).getByText("Bewerbungsdatum: nicht angegeben")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText("Ich habe die Vorschau geprüft und bestätige die ausgewählten Änderungen."));
+    fireEvent.click(screen.getByRole("button", { name: "Bestätigten Import anwenden" }));
+    expect(await screen.findByText("Der Import wurde atomar im Session-Repository angewendet.")).toBeInTheDocument();
+    expect(screen.getByText("31 neu, 0 aktualisiert, 0 unverändert · Bestand 32 → 63.")).toBeInTheDocument();
+    expect(document.querySelector(".mocef-ok__detail")).toBeInTheDocument();
+    expect((await repository.list({ limit: 100 })).items).toHaveLength(63);
+
+    const duplicateDoc = changesDocument("ux04-batch-blocked", [
+      createOperation("ux04-batch-duplicate-op", "demo-job-01", "UX04 Duplicate Demo Job"),
+    ]);
+    pasteAndPreview(serializeApplicationDocument(duplicateDoc));
+    await waitFor(() =>
+      expect(screen.getByText("Bestand: 63 (unverändert; Import blockiert)")).toBeInTheDocument(),
+    );
+    const blockedOverview = screen.getByRole("region", { name: "Importvorschau" });
+    expect(within(blockedOverview).getByText("Import blockiert")).toBeInTheDocument();
+    expect(screen.queryByText("Der Import wurde atomar im Session-Repository angewendet.")).toBeNull();
+    expect(document.querySelector(".mocef-ok__detail")).toBeNull();
+  });
+
+  it("renders English stock, create defaults and create details with and without application date", async () => {
+    localStorage.setItem("mj-lang", "en");
+    const demoApps = createDemoDashboardApplications(new Date("2026-06-15T12:00:00.000Z"));
+    const repository = createSessionApplicationRepository({ initial: demoApps });
+    renderWorkspace(repository, demoApps);
+    fireEvent.click(screen.getByRole("button", { name: "Open MOCEF workspace" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Import preview" }));
+    const operations: MocefApplicationDocument["operations"] = [
+      {
+        operationId: "ux04-en-create-dated",
+        op: "create",
+        input: {
+          job: {
+            jobId: "ux04-en-dated-job",
+            title: "UX04 EN Dated Job",
+            companyName: "UX04 EN GmbH",
+            location: ["Berlin"],
+            source: ["manual"],
+            jobOrigin: "manual",
+          },
+          applicationDate: "2026-12-01T09:00:00Z",
+        },
+      },
+      createOperation("ux04-en-create-undated", "ux04-en-undated-job", "UX04 EN Undated Job"),
+    ];
+    fireEvent.change(screen.getByLabelText("Paste MOCEF Markdown"), {
+      target: { value: serializeApplicationDocument(changesDocument("ux04-en-stock-doc", operations)) },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Validate and preview" }));
+    const overview = await screen.findByRole("region", { name: "Import preview" });
+    await waitFor(() => expect(within(overview).getByText("Stock: 32 → 34")).toBeInTheDocument());
+    expect(within(overview).getByText(/New applications start as a draft/)).toBeInTheDocument();
+    const rows = Array.from(document.querySelectorAll(".mocef-preview__item")) as HTMLElement[];
+    expect(rows).toHaveLength(2);
+    const datedRow = rows.find((row) => row.textContent?.includes("UX04 EN Dated Job")) as HTMLElement;
+    const datedDetails = datedRow.querySelector("details") as HTMLDetailsElement;
+    fireEvent.click(datedDetails.querySelector("summary") as HTMLElement);
+    expect(within(datedDetails).getByText("Status: draft")).toBeInTheDocument();
+    expect(within(datedDetails).getByText("Application date: 2026-12-01T09:00:00Z")).toBeInTheDocument();
+    const undatedRow = rows.find((row) => row.textContent?.includes("UX04 EN Undated Job")) as HTMLElement;
+    const undatedDetails = undatedRow.querySelector("details") as HTMLDetailsElement;
+    fireEvent.click(undatedDetails.querySelector("summary") as HTMLElement);
+    expect(within(undatedDetails).getByText("Status: draft")).toBeInTheDocument();
+    expect(within(undatedDetails).getByText("Application date: not provided")).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByLabelText("I reviewed the preview and confirm the selected changes."),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Apply confirmed import" }));
+    expect(
+      await screen.findByText("The import was applied atomically in the session repository."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("2 created, 0 updated, 0 unchanged · stock 32 → 34."),
+    ).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Paste MOCEF Markdown"), {
+      target: {
+        value: serializeApplicationDocument(
+          changesDocument("ux04-en-blocked-doc", [
+            createOperation("ux04-en-duplicate", "demo-job-01", "UX04 EN Duplicate Job"),
+          ]),
+        ),
+      },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Validate and preview" }));
+    await waitFor(() =>
+      expect(screen.getByText("Stock: 34 (unchanged; import blocked)")).toBeInTheDocument(),
+    );
+    expect(document.querySelector(".mocef-ok__detail")).toBeNull();
+  });
+
+  it("collapses raw Markdown by default, supports manual opening/editing/preview and collapses again after file/dialog action and re-import", async () => {
+    const app = syntheticApp("ux04-raw-local", "ux04-raw-job", "UX04 Raw Job");
+    const repository = createSessionApplicationRepository({ initial: [app] });
+    renderWorkspace(repository, [app]);
+    openImportTab();
+    const rawDetails = () => document.querySelector("details.mocef-import__raw") as HTMLDetailsElement;
+    expect(rawDetails()).not.toBeNull();
+    expect(rawDetails().open).toBe(false);
+    expect(
+      within(rawDetails()).getByText("Markdown-Rohtext bearbeiten (manuell)"),
+    ).toBeInTheDocument();
+
+    fireEvent.click(rawDetails().querySelector("summary") as HTMLElement);
+    expect(rawDetails().open).toBe(true);
+    const markdown = serializeApplicationDocument(
+      changesDocument("ux04-raw-manual", [
+        createOperation("ux04-raw-manual-op", "ux04-raw-manual-job", "UX04 Raw Manual Job"),
+      ]),
+    );
+    fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), { target: { value: markdown } });
+    fireEvent.click(screen.getByRole("button", { name: "Prüfen und Vorschau anzeigen" }));
+    expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
+    expect(rawDetails().open).toBe(true);
+
+    // Re-import resets the raw text and collapses the manual editor.
+    fireEvent.click(screen.getByRole("tab", { name: "Export" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "UX04 Raw Job" }));
+    fireEvent.click(screen.getByRole("button", { name: "Auswahl exportieren" }));
+    await waitFor(() => expect(blobs).toHaveLength(1));
+    const exportStatus = document.querySelector("[data-export-status]") as HTMLElement;
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    fireEvent.click(within(exportStatus).getByRole("button", { name: "Datei wieder importieren" }));
+    await screen.findByRole("region", { name: "Portfolio-Vergleich (schreibgeschützt)" });
+    expect(rawDetails().open).toBe(false);
+
+    // Manual reopen followed by file selection + dialog action collapses again.
+    fireEvent.click(rawDetails().querySelector("summary") as HTMLElement);
+    expect(rawDetails().open).toBe(true);
+    const fileInput = screen.getByLabelText("MOCEF-Markdown-Datei") as HTMLInputElement;
+    const fileMarkdown = serializeApplicationDocument(
+      changesDocument("ux04-raw-file", [
+        createOperation("ux04-raw-file-op", "ux04-raw-file-job", "UX04 Raw File Job"),
+      ]),
+    );
+    const file = {
+      name: "raw-file.md",
+      type: "text/markdown",
+      size: fileMarkdown.length,
+      text: async () => fileMarkdown,
+    } as unknown as File;
+    Object.defineProperty(fileInput, "files", { configurable: true, value: [file] });
+    fireEvent.change(fileInput);
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Im MOCEF-Arbeitsbereich prüfen" }));
+    expect(await screen.findByText("UX04 Raw File Job")).toBeInTheDocument();
+    expect(rawDetails().open).toBe(false);
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(fileMarkdown);
+    confirmSpy.mockRestore();
+  });
+
+  it("shows always-visible session and remote storage hints in DE", () => {
+    const first = renderWorkspace(createSessionApplicationRepository({ initial: [] }), [], "session");
+    expect(
+      screen.getByText(
+        /Sitzungsspeicher: Importentwurf, Vorschau und bestätigte Sitzungsbewerbungen bleiben nur im Arbeitsspeicher dieses Tabs und werden beim Reload verworfen\. Exportiere Markdown für längere Aufbewahrung\./,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Remote-Speicher:/)).toBeNull();
+    first.unmount();
+
+    renderWorkspace(createSessionApplicationRepository({ initial: [] }), [], "remote");
+    expect(
+      screen.getByText(
+        /Remote-Speicher: Importentwurf und Vorschau bleiben sitzungslokal; MOCEF-Remote-Massimport bleibt blockiert\. Remote bestätigte Bewerbungen werden im Server-Speicher gehalten\./,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Sitzungsspeicher:/)).toBeNull();
+  });
+
+  it("shows always-visible session and remote storage hints in EN", () => {
+    localStorage.setItem("mj-lang", "en");
+    const first = renderWorkspace(createSessionApplicationRepository({ initial: [] }), [], "session");
+    expect(
+      screen.getByText(
+        /Session storage: Import draft, preview and confirmed session applications remain only in this tab's memory and are discarded on reload\. Export Markdown for longer retention\./,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Remote storage:/)).toBeNull();
+    first.unmount();
+
+    renderWorkspace(createSessionApplicationRepository({ initial: [] }), [], "remote");
+    expect(
+      screen.getByText(
+        /Remote storage: Import draft and preview remain session-local; MOCEF remote mass import remains blocked\. Remotely confirmed applications are kept in server storage\./,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Session storage:/)).toBeNull();
   });
 });

@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "d935927ea02401bedf56c22432b542a8eda22a19eb483944747fe944ab89dcec",
-  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 local checkpoint; full suite 359 passed/0 fail; consent gate PASS; browser roundtrip 32/32; review+visual PASS-WITH-NOTES"
+  "shaTokenEvidenceSha256": "864fc264cd09ceecceda5e14714e4dd6414f32912482ec68ff87b874f5ec7c8e",
+  "reviewReason": "Add reviewed local reconciliation report JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION; docs-only evidence update, version 2.17.0 unchanged, no push/release"
 }

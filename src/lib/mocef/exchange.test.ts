@@ -58,6 +58,46 @@ describe("MOCEF export/import", () => {
     );
   });
 
+  it("reports before/after stock counts for ready and blocked previews", async () => {
+    const repository = repo(2);
+    const readyDoc = changeDocument({
+      operationId: "stock-ready-create",
+      op: "create",
+      input: {
+        job: {
+          jobId: "manual:stock-new-job",
+          title: "Stock New Job",
+          companyName: "Stock Company",
+          location: ["Darmstadt"],
+          source: ["manual"],
+          jobOrigin: "manual",
+        },
+      },
+    });
+    const ready = await previewMocefImport(readyDoc, repository, "session");
+    expect(ready.beforeCount).toBe(2);
+    expect(ready.afterCount).toBe(3);
+
+    const blockedDoc = changeDocument({
+      operationId: "stock-duplicate-create",
+      op: "create",
+      input: {
+        job: {
+          jobId: "manual:job-0",
+          title: "Stock Duplicate Job",
+          companyName: "Stock Company",
+          location: ["Darmstadt"],
+          source: ["manual"],
+          jobOrigin: "manual",
+        },
+      },
+    });
+    const blocked = await previewMocefImport(blockedDoc, repository, "session");
+    expect(blocked.canApply).toBe(false);
+    expect(blocked.beforeCount).toBe(2);
+    expect(blocked.afterCount).toBe(2);
+  });
+
   it("keeps summary exports compact and preserves storage context", () => {
     const all = [app(1)];
     const files = buildPortfolioFiles(all, "session", "selected_fields", { summaryOnly: true, includeContact: true, includeNotes: true });

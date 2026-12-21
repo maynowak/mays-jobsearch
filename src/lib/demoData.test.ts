@@ -134,6 +134,64 @@ describe('JM-CAREER-DASHBOARD-ANALYTICS-01I synthetic demo dataset', () => {
     expect(months.size).toBeGreaterThanOrEqual(10);
   });
 
+  it('keeps all 32 demo records chronologically consistent relative to a fixed reference instant', () => {
+    const referenceMs = REFERENCE.getTime();
+    const referenceIso = REFERENCE.toISOString();
+    const referenceDay = referenceIso.slice(0, 10);
+    const applications = createDemoDashboardApplications(REFERENCE);
+    expect(applications).toHaveLength(32);
+
+    let completedFollowUps = 0;
+    let openFollowUps = 0;
+
+    for (const application of applications) {
+      const createdMs = Date.parse(application.createdAt);
+      const updatedMs = Date.parse(application.updatedAt);
+      expect(createdMs).toBeLessThanOrEqual(updatedMs);
+      expect(updatedMs).toBeLessThanOrEqual(referenceMs);
+      expect(application.createdAt <= referenceIso).toBe(true);
+      expect(application.updatedAt <= referenceIso).toBe(true);
+
+      for (const entry of application.statusHistory) {
+        expect(Date.parse(entry.at)).toBeLessThanOrEqual(updatedMs);
+      }
+      for (const entry of application.history) {
+        expect(Date.parse(entry.at)).toBeLessThanOrEqual(referenceMs);
+        // interview scheduledAt is an intentional upcoming appointment and may
+        // legitimately lie after the reference instant.
+      }
+      if (application.applicationDate !== undefined) {
+        expect(application.applicationDate <= application.updatedAt.slice(0, 10)).toBe(true);
+        expect(application.applicationDate <= referenceDay).toBe(true);
+      }
+      const followUp = application.followUp;
+      if (!followUp) continue;
+      if (followUp.status === 'completed') {
+        completedFollowUps += 1;
+        const completedAt = followUp.completedAt;
+        expect(completedAt).toEqual(expect.any(String));
+        const completedMs = Date.parse(completedAt as string);
+        // UTC calendar-day vs reference-instant semantics: dueOn is a date-only
+        // UTC calendar day derived from the reference UTC date, while
+        // completedAt is an exact instant derived from referenceMs + offset.
+        // A completed follow-up closes on/after its due UTC calendar day, was
+        // created before completion and never lies after the reference instant.
+        expect(Number.isFinite(completedMs)).toBe(true);
+        expect((completedAt as string).slice(0, 10) >= followUp.dueOn).toBe(true);
+        expect(completedMs).toBeGreaterThanOrEqual(Date.parse(`${followUp.dueOn}T00:00:00.000Z`));
+        expect(completedMs).toBeGreaterThan(createdMs);
+        expect(completedMs).toBeLessThanOrEqual(referenceMs);
+      } else {
+        openFollowUps += 1;
+        expect('completedAt' in followUp).toBe(false);
+        expect(followUp.completedAt).toBeUndefined();
+      }
+    }
+
+    expect(completedFollowUps).toBe(1);
+    expect(openFollowUps).toBe(5);
+  });
+
   it('derives all dates relative to the supplied reference date', () => {
     const first = createDemoDashboardApplications(REFERENCE);
     const second = createDemoDashboardApplications(new Date('2026-09-15T12:00:00.000Z'));

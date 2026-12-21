@@ -4,7 +4,12 @@ import { LangProvider } from "../i18n";
 import ApplicationsSection from "./ApplicationsSection";
 import MocefExchangeWorkspace from "./MocefExchangeWorkspace";
 import { beginNewApplicationSession, createSessionApplicationRepository } from "../lib/applications/sessionRepository";
+import { createRemoteApplicationRepository } from "../lib/applications/remoteSessionRepository";
+import type { ApplicationPersistencePort } from "../lib/applications/repositoryTypes";
+import type { ApplicationV1 } from "../lib/applications/contractTypes";
 import { createSessionApplication, type SessionApplicationV1 } from "../lib/applications/sessionApplications";
+import { createDemoDashboardApplications } from "../lib/demoData";
+import { applyMocefImport, previewMocefImport } from "../lib/mocef/preview";
 import { serializeApplicationDocument } from "../lib/mocef/serializer";
 import type { MocefApplicationDocument } from "../lib/mocef/types";
 
@@ -407,5 +412,194 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — in-memory session c
     const stored = await repository.list();
     expect(stored.items).toHaveLength(2);
     expect(stored.items.every((app) => app.version === 1)).toBe(true);
+  });
+
+  it("keeps confirmed session imports in memory only across remounts and shares the session repository contract for guest, demo and auth", async () => {
+    window.history.replaceState({}, "", "/profil?tab=applications");
+    const first = renderApplications();
+    await screen.findByRole("heading", { name: "Continuity First Job" });
+    expect(
+      screen.getByText(/Sitzungsspeicher: Importentwurf, Vorschau und bestätigte Sitzungsbewerbungen/),
+    ).toBeInTheDocument();
+
+    const areaNav = screen.getByRole("navigation", { name: "Bereiche der Bewerbungsverwaltung" });
+    fireEvent.click(within(areaNav).getByRole("button", { name: "MOCEF-Austausch" }));
+    await screen.findByRole("tab", { name: "Export" });
+    fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
+    const markdown = serializeApplicationDocument(changesDocument("continuity-memory-only"));
+    fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), { target: { value: markdown } });
+    fireEvent.click(screen.getByRole("button", { name: "Prüfen und Vorschau anzeigen" }));
+    expect(await screen.findByText(/Neu: 1/)).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByLabelText("Ich habe die Vorschau geprüft und bestätige die ausgewählten Änderungen."),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Bestätigten Import anwenden" }));
+    expect(
+      await screen.findByText("Der Import wurde atomar im Session-Repository angewendet."),
+    ).toBeInTheDocument();
+    const afterApply = await first.repository.list();
+    expect(afterApply.items).toHaveLength(3);
+    expect(afterApply.items.some((application) => application.job.title.includes(MARKER))).toBe(true);
+    expectNoMocefContentInStorage();
+
+    // Remount/route restore creates a new in-memory repository. The confirmed
+    // import is not restored; file input and preview stay empty (fail-closed).
+    window.history.replaceState({}, "", "/profil?tab=applications&mocef=import");
+    first.unmount();
+    const second = renderApplications();
+    await screen.findByRole("heading", { name: "Continuity First Job" });
+    expect(screen.getByRole("tab", { name: "Import-Vorschau" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
+    expect(screen.queryByText(/Ausgewählte Datei:/)).toBeNull();
+    expect(document.querySelector(".mocef-preview")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Bestätigten Import anwenden" })).toBeNull();
+    const secondStored = await second.repository.list();
+    expect(secondStored.items).toHaveLength(2);
+    expect(secondStored.items.some((application) => application.job.title.includes(MARKER))).toBe(false);
+    expectNoMocefContentInStorage();
+
+    // Guest/auth use fresh in-memory session repositories; demo is re-seeded
+    // with the deterministic 32 synthetic applications on a new repository.
+    const reference = new Date("2026-06-15T12:00:00.000Z");
+    const demoSeed = createDemoDashboardApplications(reference);
+    expect(demoSeed).toHaveLength(32);
+    const demoRepo = createSessionApplicationRepository({ initial: demoSeed });
+    const guestRepo = createSessionApplicationRepository();
+    const authRepo = createSessionApplicationRepository();
+    expect((await demoRepo.list({ limit: 100 })).items).toHaveLength(32);
+    expect((await guestRepo.list()).items).toHaveLength(0);
+    expect((await authRepo.list()).items).toHaveLength(0);
+
+    for (const [label, repo] of [
+      ["demo", demoRepo],
+      ["guest", guestRepo],
+      ["auth", authRepo],
+    ] as const) {
+      const doc = changesDocument(`continuity-contract-${label}`);
+      const preview = await previewMocefImport(doc, repo, "session");
+      await applyMocefImport(doc, repo, "session", preview.fingerprint, true);
+      expect(
+        (await repo.list({ limit: 100 })).items.some((application) =>
+          application.job.title.includes(MARKER),
+        ),
+      ).toBe(true);
+      const fresh =
+        label === "demo"
+          ? createSessionApplicationRepository({
+              initial: createDemoDashboardApplications(reference),
+            })
+          : createSessionApplicationRepository();
+      const freshItems = (await fresh.list({ limit: 100 })).items;
+      expect(freshItems.some((application) => application.job.title.includes(MARKER))).toBe(false);
+      if (label === "demo") expect(freshItems).toHaveLength(32);
+      else expect(freshItems).toHaveLength(0);
+    }
+  });
+
+  it("keeps MOCEF preview and apply blocked in remote mode without any remote write and shows the remote storage hint", async () => {
+    const remoteApplication: ApplicationV1 = {
+      schemaVersion: 1,
+      applicationId: "remote-continuity-app",
+      ownerId: "remote-owner",
+      job: {
+        jobId: "remote-continuity-job",
+        title: "Remote Continuity Job",
+        companyName: "Remote GmbH",
+        location: ["Berlin"],
+        source: ["manual"],
+        jobOrigin: "manual",
+      },
+      documents: { coverLetterDraft: "", coverLetterVersions: [], documentStatus: "missing" },
+      status: "draft",
+      statusHistory: [],
+      history: [],
+      version: 1,
+      createdAt: "2026-12-08T09:00:00Z",
+      updatedAt: "2026-12-08T09:00:00Z",
+    };
+    const createSpy = vi.fn(async () => remoteApplication);
+    const updateSpy = vi.fn(async () => remoteApplication);
+    const transitionSpy = vi.fn(async () => remoteApplication);
+    const feedbackSpy = vi.fn(async () => remoteApplication);
+    const interviewSpy = vi.fn(async () => remoteApplication);
+    const noteSpy = vi.fn(async () => remoteApplication);
+    const coverLetterSpy = vi.fn(async () => remoteApplication);
+    const deleteSpy = vi.fn(async () => ({
+      schemaVersion: 1 as const,
+      applicationId: remoteApplication.applicationId,
+      ownerId: remoteApplication.ownerId,
+      deletedAt: "2026-12-08T12:00:00Z",
+    }));
+    const listSpy = vi.fn(async () => ({ items: [remoteApplication], nextCursor: null }));
+    const port: ApplicationPersistencePort = {
+      list: listSpy,
+      get: vi.fn(async () => remoteApplication),
+      create: createSpy,
+      update: updateSpy,
+      transitionStatus: transitionSpy,
+      addFeedback: feedbackSpy,
+      addInterview: interviewSpy,
+      addNote: noteSpy,
+      addCoverLetterVersion: coverLetterSpy,
+      export: vi.fn(async () => ({
+        schemaVersion: 1 as const,
+        exportedAt: "2026-12-08T12:00:00Z",
+        application: remoteApplication,
+      })),
+      delete: deleteSpy,
+    };
+    const remoteRepository = createRemoteApplicationRepository(port);
+    render(
+      <LangProvider>
+        <ApplicationsSection
+          repository={remoteRepository}
+          storageMode="remote"
+          isAuthenticated
+          authProfileKey="iss|remote"
+        />
+      </LangProvider>,
+    );
+    expect(await screen.findByRole("heading", { name: "Remote Continuity Job" })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Remote-Speicher: Importentwurf und Vorschau bleiben sitzungslokal; MOCEF-Remote-Massimport bleibt blockiert\. Remote bestätigte Bewerbungen werden im Server-Speicher gehalten\./,
+      ),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
+    const markdown = serializeApplicationDocument(changesDocument("continuity-remote-blocked"));
+    fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), { target: { value: markdown } });
+    fireEvent.click(screen.getByRole("button", { name: "Prüfen und Vorschau anzeigen" }));
+    expect(await screen.findByText(/Blockiert: 1/)).toBeInTheDocument();
+    const overview = screen.getByRole("region", { name: "Importvorschau" });
+    expect(within(overview).getByText("Import blockiert")).toBeInTheDocument();
+    expect(
+      within(overview).getByText("Bestand: 1 (unverändert; Import blockiert)"),
+    ).toBeInTheDocument();
+    const apply = screen.getByRole("button", { name: "Bestätigten Import anwenden" });
+    expect(apply).toBeDisabled();
+    fireEvent.click(
+      screen.getByLabelText("Ich habe die Vorschau geprüft und bestätige die ausgewählten Änderungen."),
+    );
+    expect(apply).toBeDisabled();
+    fireEvent.click(apply);
+    expect(screen.queryByText("Der Import wurde atomar im Session-Repository angewendet.")).toBeNull();
+    expect(document.querySelector(".mocef-ok__detail")).toBeNull();
+
+    // Preview reads through list only; no remote write/delete operation is invoked.
+    expect(listSpy).toHaveBeenCalled();
+    expect(createSpy).not.toHaveBeenCalled();
+    expect(updateSpy).not.toHaveBeenCalled();
+    expect(transitionSpy).not.toHaveBeenCalled();
+    expect(feedbackSpy).not.toHaveBeenCalled();
+    expect(interviewSpy).not.toHaveBeenCalled();
+    expect(noteSpy).not.toHaveBeenCalled();
+    expect(coverLetterSpy).not.toHaveBeenCalled();
+    expect(deleteSpy).not.toHaveBeenCalled();
+    const stored = await remoteRepository.list();
+    expect(stored.items).toHaveLength(1);
+    expect(stored.items[0].version).toBe(1);
+    expectNoMocefContentInStorage();
   });
 });

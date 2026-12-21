@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2160,
-    "topLevelReports": 821,
+    "reportFilesTotal": 2161,
+    "topLevelReports": 822,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397687043
+    "bytes": 397720054
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 748,
+      "entries": 749,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-21",
-      "reportRefs": 811,
+      "reportRefs": 812,
       "prs": [
         1,
         2,
@@ -140,10 +140,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 948,
+      "tokens": 949,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 41,
+      "uuidFragments": 42,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -1060,6 +1060,7 @@
       "eb68758a": "uuidFragments",
       "eb68758af76d6f6919b6bade37a2bf9667c37ed5": "crossRepoRis",
       "eb6cf6a": "verified",
+      "ebe74146": "uuidFragments",
       "ec0456a": "crossRepoRis",
       "ec0456aa": "uuidFragments",
       "ec7abfa": "verified",
@@ -1365,7 +1366,7 @@
     ]
   },
   "linkCheck": {
-    "files": 967,
+    "files": 968,
     "links": 514,
     "localLinks": 375,
     "broken": [
@@ -9322,6 +9323,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION.md",
+      "bytes": 33011,
+      "contentHash": "3e01b74e3237ae2a",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — Acceptance Reconciliation: Contract Matrix, 31-Create Real-World Roundtrip, 31/100/1.000 St",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
