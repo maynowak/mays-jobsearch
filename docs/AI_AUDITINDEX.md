@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 880 |
-| Einträge mit Report-Verweis | 832 |
+| Log-Einträge | 881 |
+| Einträge mit Report-Verweis | 833 |
 | Verknüpfte Reports | 826 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -995,4 +995,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-21 | rel-2026-12-21-2-17-1 | **RELEASE 2.17.1 RELEASED — PR #175 REGULARLY MERGED — SIGNED TAG v2.17.1 — GITHUB RELEASE PUBLISHED — PRODUCTION VERIFIED — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md |
 | 2026-12-21 | JM-MOCEF-SECURITY-HOTFIX-01 | **FOUR HIGH FINDINGS LOCALLY REMEDIATED — MOCEF AND CONSENT REGRESSIONS PRESERVED — SIGNED SECURITY HOTFIX CHECKPOINT READY — STOP FOR OWNER APPROVAL**; Branch `fix/jm-mocef-security-hotfix-01`, Basis/Main `167e6223`, isolierter Worktree `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-mocef-security-hotfix-01`; Version/Lockfile/Changelog/Ledger `2.17.1` unverändert; `2.17.2_PROPOSED` nur als PATCH-Kandidat dokumentiert; kein Push/Merge/Deploy/Tag/Release, keine Alert-Dismissals/Suppressions, keine AWS/RIS/Cognito/Allowlist-/Consent-/Remote-Apply-Änderung. | docs/reports/JM-MOCEF-SECURITY-HOTFIX-01-CODEQL-INSECURE-RANDOMNESS-REMEDIATION.md |
 | 2026-12-21 | rel-2026-12-21-2-17-2 | **RELEASE CANDIDATE 2.17.2 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — PR #178 Draft — NO MAIN MERGE / NO TAG / NO GITHUB RELEASE / NO DEPLOYMENT**; Branch `fix/jm-mocef-security-hotfix-01-signed`, isolierter Worktree `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-mocef-security-hotfix-01-signed`, Source-Commit `d16e8c1b` (signiert `G`, GitHub `verified=true`, `reason=valid`, Parent Main `167e6223`), Tree `99005ee6` identisch zu akzeptiertem `44043ed7`; Basisversion `2.17.1`, Zielversion `2.17.2` (PATCH), PR #178 Draft; finale Owner-Freigabe für neuen Exact-HEAD ausstehend. | docs/reports/REL-2026-12-21-2-17-2-RELEASE-CANDIDATE.md |
+| 2026-12-21 | rel-2026-12-21-2-17-2 | **RELEASED — PR #178 REGULARLY MERGED — SIGNED TAG v2.17.2 — GITHUB RELEASE PUBLISHED — PRODUCTION VERIFIED — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-21-2-17-2-RELEASE-CANDIDATE.md |
 
