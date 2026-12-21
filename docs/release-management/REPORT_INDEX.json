@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2163,
-    "topLevelReports": 824,
+    "reportFilesTotal": 2164,
+    "topLevelReports": 825,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397758113
+    "bytes": 397774137
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 750,
+      "entries": 751,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-21",
-      "reportRefs": 814,
+      "reportRefs": 815,
       "prs": [
         1,
         2,
@@ -140,7 +140,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 969,
+      "tokens": 971,
       "verified": true,
       "numericRunOrDeploymentIds": 61,
       "uuidFragments": 44,
@@ -294,6 +294,8 @@
       "1553a5a": "verified",
       "15f86fb": "verified",
       "166fec9": "verified",
+      "167e622": "verified",
+      "167e6223": "verified",
       "16b9d7df": "verified",
       "16e7080": "verified",
       "16f504aa": "uuidFragments",
@@ -1386,7 +1388,7 @@
     ]
   },
   "linkCheck": {
-    "files": 970,
+    "files": 971,
     "links": 515,
     "localLinks": 375,
     "broken": [
@@ -9467,6 +9469,31 @@
       "hasDeployEvidence": false,
       "flags": [
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-SECURITY-HOTFIX-01-CODEQL-INSECURE-RANDOMNESS-REMEDIATION.md",
+      "bytes": 16024,
+      "contentHash": "08d2cbdc5fe7781f",
+      "title": "JM-MOCEF-SECURITY-HOTFIX-01 — Remediation of Four CodeQL HIGH Findings after Release 2.17.1",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-21",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175,
+        176
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-SECURITY-HOTFIX-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {

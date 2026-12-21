@@ -1,3 +1,4 @@
+import { secureRandomIdSuffix } from "../secureRandomId";
 import { MOCEF_MAX_BYTES, type MocefApplicationDocument, type MocefCareerDocument, type MocefDocument } from "./types";
 
 export function stableStringify(value: unknown): string {
@@ -49,7 +50,9 @@ export function canonicalDocument(document: MocefDocument): string {
 
 export function documentId(prefix: string): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return `${prefix}-${crypto.randomUUID()}`;
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  // Fail-closed fallback: keeps the historic prefix-timestamp-suffix shape but
+  // uses Web Crypto via secureRandomIdSuffix instead of a weak PRNG.
+  return `${prefix}-${Date.now()}-${secureRandomIdSuffix()}`;
 }
 
 export function nowIso(): string {
