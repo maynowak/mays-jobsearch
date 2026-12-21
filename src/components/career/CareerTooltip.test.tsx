@@ -381,6 +381,108 @@ describe("CareerTooltip — K04 anchor binding on scroll, resize and viewport ch
   });
 });
 
+describe("CareerTooltip — fixed containing block of a glass ancestor", () => {
+  /**
+   * Mirrors the real DOM: `CareerDashboard` renders INSIDE
+   * `.applications-section`, whose `backdrop-filter: blur(14px)` makes it the
+   * containing block of the `position: fixed` tooltip. The anchor additionally
+   * sits in a transformed KPI panel that is NOT on the tooltip's ancestor path
+   * and must therefore be ignored.
+   */
+  function GlassHarness() {
+    const tooltip = useCareerTooltip();
+    const interactions = useCareerChartInteractions(tooltip);
+    return (
+      <LangProvider>
+        <div className="applications-section">
+          <section className="career-dashboard">
+            <div className="jm-cockpit-kpi-group" data-testid="kpi-panel">
+              <button
+                type="button"
+                onMouseEnter={(event) => interactions.enter(tooltipModel, event)}
+                onMouseLeave={(event) => interactions.leave(event)}
+                onFocus={(event) => interactions.focus(tooltipModel, event)}
+                onClick={(event) => interactions.activate(tooltipModel, undefined, event)}
+              >
+                Anker
+              </button>
+            </div>
+            <div className="career-dashboard__timeline-foot">Zeitachse</div>
+            <div className="career-dashboard__data-quality">Datenqualität</div>
+            <CareerFloatingTooltip controller={tooltip} />
+          </section>
+        </div>
+      </LangProvider>
+    );
+  }
+
+  it("subtracts the backdrop-filter containing block origin so the tooltip stays inside a 768px viewport", () => {
+    setViewport(768, 900);
+    const { container } = render(<GlassHarness />);
+    const section = requireElement<HTMLElement>(container, ".applications-section");
+    const kpiPanel = requireElement<HTMLElement>(container, '[data-testid="kpi-panel"]');
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    // The glass card is the fixed containing block (as in production).
+    section.style.backdropFilter = "blur(14px)";
+    // Tablet layout: the section starts at x=254 (sidebar + gaps) and the
+    // anchor sits near the right edge, so the raw viewport placement would
+    // overflow. The transformed KPI panel carries a different origin on purpose.
+    mockRect(section, 254, 40, 502, 800);
+    mockRect(kpiPanel, 10, 10, 400, 200);
+    mockRect(anchor, 600, 100, 60, 44);
+    mockRect(requireElement<HTMLElement>(container, ".career-dashboard__timeline-foot"), 0, 0, 1, 1);
+    mockRect(requireElement<HTMLElement>(container, ".career-dashboard__data-quality"), 0, 0, 1, 1);
+
+    fireEvent.mouseEnter(anchor);
+    expect(tooltip.hidden).toBe(false);
+
+    const styleLeft = Number.parseFloat(tooltip.style.left);
+    const styleTop = Number.parseFloat(tooltip.style.top);
+
+    // Viewport-clamped placement (496 / 152) expressed in the SECTION's space:
+    // the transformed KPI panel origin (10/10) must not be used.
+    expect(styleLeft).toBe(496 - 254);
+    expect(styleTop).toBe(152 - 40);
+
+    // Rendered position = containing block origin + inline coordinates.
+    const renderedLeft = 254 + styleLeft;
+    const renderedTop = 40 + styleTop;
+    expect(renderedLeft).toBe(496);
+    expect(renderedTop).toBe(152);
+    expect(renderedLeft).toBeGreaterThanOrEqual(8);
+    expect(renderedLeft + TOOLTIP_WIDTH).toBeLessThanOrEqual(768 - 8);
+    expect(renderedTop).toBeGreaterThanOrEqual(8);
+    expect(renderedTop + TOOLTIP_HEIGHT).toBeLessThanOrEqual(900 - 8);
+    // Without the correction the same inline left=496 would render at 750 with
+    // a right edge of 1014 — off-screen on a 768px viewport.
+    expect(renderedLeft + TOOLTIP_WIDTH).toBeLessThan(768);
+  });
+
+  it("keeps the plain viewport placement when no glass ancestor creates a containing block", () => {
+    setViewport(768, 900);
+    const { container } = render(<GlassHarness />);
+    const section = requireElement<HTMLElement>(container, ".applications-section");
+    const kpiPanel = requireElement<HTMLElement>(container, '[data-testid="kpi-panel"]');
+    const anchor = requireElement<HTMLButtonElement>(container, "button");
+    const tooltip = requireElement<HTMLElement>(container, ".career-dashboard__tooltip");
+
+    // No backdrop-filter/transform on the section: jsdom layout-less rects
+    // keep the offset at 0 (documented fallback).
+    mockRect(section, 0, 0, 768, 900);
+    mockRect(kpiPanel, 0, 0, 0, 0);
+    mockRect(anchor, 600, 100, 60, 44);
+    mockRect(requireElement<HTMLElement>(container, ".career-dashboard__timeline-foot"), 0, 0, 1, 1);
+    mockRect(requireElement<HTMLElement>(container, ".career-dashboard__data-quality"), 0, 0, 1, 1);
+
+    fireEvent.mouseEnter(anchor);
+    expect(tooltip.hidden).toBe(false);
+    expect(Number.parseFloat(tooltip.style.left)).toBe(496);
+    expect(Number.parseFloat(tooltip.style.top)).toBe(152);
+  });
+});
+
 describe("CareerTooltip — K05 pinned popup close semantics", () => {
   it("shows a non-interactive tooltip on hover and a labeled dialog with close button when pinned", () => {
     localStorage.setItem("mj-lang", "de");

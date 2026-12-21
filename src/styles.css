@@ -15833,6 +15833,39 @@ body.may-help-open .navbar-mini-menu {
   outline-offset: 2px;
 }
 
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: sidebar pill labels ("Bewerbungen",
+   "Einstellungen") must never spill out of their pill on tablet widths.
+   Base rule only guards the intrinsic size (min-width + wrapping), so the
+   desktop look stays identical; the <=900px rule tightens the padding/gap and
+   lets long labels wrap on their own line while the existing min-height of
+   44px (touch target) and the mobile switcher below 768px stay untouched. */
+.layout-profile-command .ui-dashboard-navigation__button {
+  min-width: 0;
+}
+
+.layout-profile-command .aurora-sidebar-item {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .layout-profile-command .ui-dashboard-navigation__button {
+    min-width: 0;
+    padding: 8px 6px;
+    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: 0.84rem;
+    line-height: 1.2;
+  }
+
+  .layout-profile-command .aurora-sidebar-item {
+    min-width: 0;
+  }
+}
+
 /* Content cards form one readable glass system. Long consent/manual-profile
    surfaces get a more opaque fill so background lines never cross the text. */
 .layout-profile-command .dashboard-v2__main > .aurora-card,
@@ -19465,6 +19498,24 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   line-height: 1.45;
 }
 
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: long consent values must wrap inside
+   their own column instead of overlapping the neighbouring fact (768px). */
+.privacy-consent-area__facts dt,
+.privacy-consent-area__facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: three fact columns collide on tablet
+   width (768px). Stack them from 920px down; the 1440px desktop keeps the
+   3-column grid and the <=720px rules below (incl. full-width actions) stay
+   exactly as they were. */
+@media (max-width: 920px) {
+  .privacy-consent-area__facts {
+    grid-template-columns: 1fr;
+  }
+}
+
 .privacy-consent-area__actions {
   display: flex;
   flex-wrap: wrap;
@@ -19556,7 +19607,36 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 }
 .mocef-workspace__bar h4 { margin: 0 0 4px; }
 .mocef-workspace__bar p { margin: 0; color: var(--muted); }
+.mocef-workspace__bar p.mocef-workspace__storage-note { margin-top: 4px; color: var(--muted); font-size: var(--text-xs); overflow-wrap: anywhere; }
 .mocef-workspace__panel { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+
+/* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: a disabled Apply/confirm control must
+   read as unavailable at a glance. Scoped to the MOCEF surfaces only, so every
+   enabled button style (and all non-MOCEF buttons) stays untouched. The higher
+   specificity also beats the shared .letter-btn/.btn-ghost hover and active
+   lift, so a disabled button never rises, filters brighter or casts a shadow. */
+.mocef-workspace .btn-ghost:disabled,
+.mocef-workspace .letter-btn:disabled,
+.mocef-preview button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: saturate(0.55);
+  box-shadow: none;
+  transform: none;
+}
+
+.mocef-workspace .btn-ghost:disabled:hover,
+.mocef-workspace .btn-ghost:disabled:active,
+.mocef-workspace .letter-btn:disabled:hover,
+.mocef-workspace .letter-btn:disabled:active,
+.mocef-preview button:disabled:hover,
+.mocef-preview button:disabled:active {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: saturate(0.55);
+  box-shadow: none;
+  transform: none;
+}
 .mocef-tabs { justify-content: flex-start; border-bottom: 1px solid var(--border); }
 .mocef-tabs button { border: 0; background: transparent; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); cursor: pointer; }
 .mocef-tabs button[aria-selected="true"] { color: var(--text); border-bottom: 2px solid var(--brand-dark); font-weight: 700; }
@@ -19570,21 +19650,136 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 .mocef-drop { display: grid; gap: 8px; padding: 18px; border: 1px dashed var(--border); border-radius: var(--radius-sm); text-align: center; }
 .mocef-import__paste { display: grid; gap: 6px; }
 .mocef-import__paste textarea { width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mocef-import__raw { min-width: 0; }
+.mocef-import__raw > summary {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--brand-dark);
+  overflow-wrap: anywhere;
+}
+.mocef-import__raw > summary:hover { color: var(--text); }
+.mocef-import__raw > summary:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+.mocef-import__raw-body { display: grid; gap: 6px; margin-top: 4px; min-width: 0; }
 .mocef-error { color: var(--red); }
 .mocef-ok, .mocef-warning { color: var(--amber-strong); }
-.mocef-preview { display: grid; gap: 10px; }
-.mocef-pill { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); font-size: var(--text-xs); }
+.mocef-ok__detail { display: block; font-size: var(--text-sm); }
+.mocef-preview { display: grid; gap: 10px; min-width: 0; }
+.mocef-preview__overview {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.mocef-preview__overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.mocef-preview__overview-title { font-size: var(--text-sm); overflow-wrap: anywhere; }
+.mocef-preview__readiness {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.mocef-preview__readiness.is-ready { border-color: var(--green); }
+.mocef-preview__readiness.is-blocked { border-color: var(--red); color: var(--red); }
+.mocef-preview__meta { margin: 0; color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.mocef-preview__stock { margin: 0; font-size: var(--text-sm); font-weight: 600; overflow-wrap: anywhere; }
+.mocef-preview__summary { justify-content: flex-start; min-width: 0; }
+.mocef-preview__warnings { padding: 8px 10px; }
+.mocef-pill { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); font-size: var(--text-xs); overflow-wrap: anywhere; }
 .mocef-pill.is-new { border-color: var(--green); }
 .mocef-pill.is-update { border-color: var(--accent); }
-.mocef-pill.is-blocked, .mocef-pill.is-version_conflict, .mocef-pill.is-storage_conflict, .mocef-pill.is-unsupported { border-color: var(--red); }
-.mocef-preview__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.mocef-preview__item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; }
-.mocef-preview__item.is-blocked, .mocef-preview__item.is-version_conflict, .mocef-preview__item.is-storage_conflict, .mocef-preview__item.is-unsupported { border-color: var(--red); }
-.mocef-preview__line { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
-.mocef-preview__item p { margin: 6px 0; color: var(--muted); }
-.mocef-preview__diff summary { cursor: pointer; color: var(--accent); }
-.mocef-preview__diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mocef-preview__diff pre { max-height: 240px; overflow: auto; font-size: var(--text-xs); background: var(--surface-form); padding: 8px; border-radius: var(--radius-sm); }
+.mocef-pill.is-blocked, .mocef-pill.is-version_conflict, .mocef-pill.is-storage_conflict, .mocef-pill.is-unsupported, .mocef-pill.is-duplicate, .mocef-pill.is-unknown_target { border-color: var(--red); }
+.mocef-preview__list { display: grid; gap: 8px; margin: 0; padding: 0; padding-right: 4px; list-style: none; min-width: 0; max-height: min(420px, 55vh); overflow-y: auto; overscroll-behavior: contain; }
+.mocef-preview__item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; min-width: 0; }
+.mocef-preview__item.is-blocked, .mocef-preview__item.is-version_conflict, .mocef-preview__item.is-storage_conflict, .mocef-preview__item.is-unsupported, .mocef-preview__item.is-duplicate, .mocef-preview__item.is-unknown_target { border-color: var(--red); }
+.mocef-preview__line { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.mocef-preview__status { font-weight: 700; }
+.mocef-preview__status.is-blocked, .mocef-preview__status.is-version_conflict, .mocef-preview__status.is-storage_conflict, .mocef-preview__status.is-unsupported, .mocef-preview__status.is-duplicate, .mocef-preview__status.is-unknown_target { color: var(--red); }
+.mocef-preview__op, .mocef-preview__target { color: var(--muted); font-size: var(--text-xs); overflow-wrap: anywhere; }
+.mocef-preview__title { overflow-wrap: anywhere; }
+.mocef-preview__item p, .mocef-conflicts__item p { margin: 6px 0; color: var(--muted); overflow-wrap: anywhere; }
+.mocef-preview__details { margin-top: 6px; min-width: 0; }
+.mocef-preview__details > summary {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--brand-dark);
+  overflow-wrap: anywhere;
+}
+.mocef-preview__details > summary:hover,
+.mocef-preview__diff summary:hover { color: var(--text); }
+.mocef-preview__details > summary:focus-visible,
+.mocef-conflicts__download:focus-visible,
+.mocef-conflicts__download-all:focus-visible,
+.mocef-preview__actions button:focus-visible,
+.mocef-preview__actions input:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+.mocef-preview__details-body { display: grid; gap: 6px; margin-top: 4px; min-width: 0; }
+.mocef-preview__diff summary { cursor: pointer; color: var(--brand-dark); }
+.mocef-preview__diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+.mocef-preview__diff-grid > div { min-width: 0; }
+.mocef-preview__diff pre { max-width: 100%; max-height: 240px; overflow: auto; font-size: var(--text-xs); background: var(--surface-form); padding: 8px; border-radius: var(--radius-sm); }
+.mocef-conflicts { min-width: 0; }
+.mocef-conflicts__guide { margin: 0; }
+.mocef-conflicts__groups { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mocef-conflict-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid var(--red);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+.mocef-conflicts__list { display: grid; gap: 8px; margin: 0; padding: 0; padding-right: 4px; list-style: none; min-width: 0; max-height: min(360px, 48vh); overflow-y: auto; overscroll-behavior: contain; }
+.mocef-conflicts__item { border: 1px solid var(--red); border-radius: var(--radius-sm); padding: 8px 10px; min-width: 0; }
+.mocef-conflicts__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; font-size: var(--text-xs); }
+.mocef-conflicts__meta > div { display: flex; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.mocef-conflicts__meta dt { font-weight: 700; }
+.mocef-conflicts__meta dd { margin: 0; overflow-wrap: anywhere; }
+.mocef-conflicts__download, .mocef-conflicts__download-all { min-height: 44px; justify-self: start; }
+.mocef-conflicts__download-all {
+  justify-self: start;
+  border-color: var(--brand-dark);
+  font-weight: 700;
+  margin-top: 4px;
+}
+.mocef-preview__actions {
+  position: sticky;
+  bottom: 8px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 4px;
+}
+.mocef-preview__blocked-hint { flex-basis: 100%; }
 .mocef-help-backdrop { position: fixed; inset: 0; z-index: 90; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(2, 12, 24, 0.72); }
 .mocef-help-dialog { width: min(1100px, 96vw); height: auto; min-height: 0; max-height: min(92vh, 100%); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
 .mocef-help-dialog__head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
@@ -19600,6 +19795,12 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
 @media (max-width: 700px) {
   .mocef-workspace { padding: 12px; }
   .mocef-preview__diff-grid { grid-template-columns: 1fr; }
+  .mocef-preview__list,
+  .mocef-conflicts__list { max-height: 300px; }
+  .mocef-preview__actions .letter-btn,
+  .mocef-preview__actions .btn-ghost,
+  .mocef-conflicts__download,
+  .mocef-conflicts__download-all { width: 100%; justify-content: center; }
   .mocef-help-dialog { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -22276,13 +22477,35 @@ button.application-status-badge:focus-visible,
 }
 
 .mocef-workspace__return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border-color: var(--brand-dark);
+}
+
+.mocef-workspace__return-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.mocef-workspace__return-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .mocef-workspace__panel {
   margin-top: 12px;
   padding-top: 10px;
   min-width: 0;
+}
+
+/* UX-03: collapsed workspace stays mounted (keeps form/input state) but is hidden. */
+.mocef-workspace__panel[hidden] {
+  display: none;
 }
 
 .mocef-tabs {
@@ -22505,6 +22728,218 @@ button.application-status-badge:focus-visible,
   font-weight: 800;
 }
 
+/* UX-03: equal Export / Import-Preview switch with clear icons and hints. */
+.mocef-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  justify-content: stretch;
+  border-bottom: 0;
+}
+
+.mocef-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-form);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mocef-tabs button:hover {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  background: var(--surface);
+}
+
+.mocef-tabs button:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.mocef-tabs button[aria-selected="true"] {
+  border: 1px solid var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent);
+  font-weight: 700;
+}
+
+.mocef-tab__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: currentColor;
+}
+
+.mocef-tab__icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.mocef-tab__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mocef-tab__label {
+  font-size: var(--text-sm);
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+
+.mocef-tab__hint {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* UX-03: import entry point directly inside the export area. */
+.mocef-export__import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--surface-form);
+}
+
+.mocef-export__import .mocef-hint {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.mocef-export__import-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 0;
+}
+
+.mocef-export__import-action:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+/* UX-03: compact export status with explicit re-import action. */
+.mocef-export-status {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--green) 45%, var(--border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--green) 7%, var(--surface));
+}
+
+.mocef-export-status__summary {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mocef-export-status__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mocef-export-status__head svg {
+  flex: 0 0 auto;
+  color: var(--green);
+}
+
+.mocef-export-status__head strong {
+  overflow-wrap: anywhere;
+}
+
+.mocef-export-status__files {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.mocef-export-status__file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mocef-export-status__meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mocef-export-status__name {
+  overflow-wrap: anywhere;
+}
+
+.mocef-export-status__size {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.mocef-export-status__reimport {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 0;
+}
+
+.mocef-export-status__reimport:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .mocef-tabs {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+  }
+
+  .mocef-tabs button {
+    min-height: 76px;
+  }
+
+  .mocef-export__import-action,
+  .mocef-export-status__reimport {
+    width: 100%;
+  }
+
+  .mocef-export-status__file {
+    align-items: stretch;
+  }
+}
+
 @media (max-width: 860px) {
   .mocef-export__grid {
     grid-template-columns: 1fr;
@@ -22513,6 +22948,14 @@ button.application-status-badge:focus-visible,
 }
 
 @media (max-width: 700px) {
+  /* JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E: the 44px burger lives in the sticky
+     navbar at the top right; on 390px viewports the area pill row slid underneath
+     it. Reserve the burger clearance so the pills wrap before the right edge.
+     Pill touch sizes (min-height 44px, padding) and the list layout stay. */
+  .applications-areas {
+    padding-right: 52px;
+  }
+
   .applications-areas__list {
     gap: 6px;
   }
@@ -24560,4 +25003,279 @@ button.application-status-badge:focus-visible,
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: left;
+}
+
+/* ==========================================================================
+   JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01 — shared exchange import
+   dialog. Compact modal above the exchange workspaces; content-based target
+   detection is shown as metadata only (the file name never drives it).
+   ========================================================================== */
+
+.exchange-import-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  /* Above the workspace/help overlays (help dialog uses 92). */
+  z-index: 94;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  background: rgba(2, 12, 24, 0.72);
+}
+
+.exchange-import-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: min(90vh, 100%);
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.exchange-import-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.exchange-import-dialog__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.exchange-import-dialog__close:hover {
+  color: var(--brand-dark);
+}
+
+.exchange-import-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 0;
+}
+
+.exchange-import-dialog__file {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__file-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__file-size {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exchange-import-dialog__facts {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.exchange-import-dialog__fact {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: 4px 12px;
+  min-width: 0;
+  margin: 0;
+}
+
+.exchange-import-dialog__fact dt {
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__fact dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__error {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--red);
+  background: var(--surface-form);
+  color: var(--red);
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__hint--safety {
+  color: var(--text);
+}
+
+.exchange-import-dialog__hint--wrong {
+  color: var(--text);
+  border-left: 3px solid var(--brand-dark);
+  padding-left: 8px;
+  font-weight: 500;
+}
+
+.exchange-import-dialog__raw {
+  margin-top: 12px;
+}
+
+.exchange-import-dialog__raw summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  color: var(--brand-dark);
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__raw summary::-webkit-details-marker {
+  display: none;
+}
+
+.exchange-import-dialog__raw summary:hover {
+  color: var(--text);
+}
+
+.exchange-import-dialog__raw-chevron {
+  flex: 0 0 auto;
+  display: inline-block;
+  font-size: 0.9em;
+  line-height: 1;
+  transition: transform 150ms ease;
+}
+
+.exchange-import-dialog__raw[open] .exchange-import-dialog__raw-chevron {
+  transform: rotate(90deg);
+}
+
+.exchange-import-dialog__raw-pre {
+  margin: 8px 0 0;
+  max-height: 240px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px;
+  background: var(--surface-form);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.exchange-import-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.exchange-import-dialog button:focus-visible,
+.exchange-import-dialog summary:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .exchange-import-dialog {
+    width: min(560px, 100%);
+    padding: 14px;
+  }
+
+  .exchange-import-dialog__actions {
+    justify-content: stretch;
+  }
+
+  .exchange-import-dialog__actions .letter-btn,
+  .exchange-import-dialog__actions .btn-ghost {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .exchange-import-dialog {
+    padding: 12px;
+  }
+
+  .exchange-import-dialog__title {
+    font-size: 1.05rem;
+  }
+
+  .exchange-import-dialog__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exchange-import-dialog__fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .exchange-import-dialog__actions .letter-btn,
+  .exchange-import-dialog__actions .btn-ghost {
+    width: 100%;
+  }
+
+  .exchange-import-dialog__raw-pre {
+    max-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exchange-import-dialog,
+  .exchange-import-dialog__raw summary,
+  .exchange-import-dialog__raw-chevron {
+    transition: none;
+    animation: none;
+  }
+
+  .exchange-import-dialog .letter-btn:hover,
+  .exchange-import-dialog .btn-ghost:hover {
+    transform: none;
+  }
 }

@@ -185,9 +185,9 @@ describe("MOCEF_COCKPIT_CONTRACT — package 4: heading hierarchy and position",
     const careerSection = document.querySelector(".applications-career") as HTMLElement;
     const managementSection = document.querySelector(".applications-management") as HTMLElement;
     const workspaceSection = document.getElementById("mocef-workspace") as HTMLElement;
-    expect(within(careerSection).getByText("Abschnitt 1 von 3")).toBeInTheDocument();
-    expect(within(managementSection).getByText("Abschnitt 2 von 3")).toBeInTheDocument();
-    expect(within(workspaceSection).getByText("Abschnitt 3 von 3")).toBeInTheDocument();
+    expect(within(workspaceSection).getByText("Abschnitt 1 von 3")).toBeInTheDocument();
+    expect(within(careerSection).getByText("Abschnitt 2 von 3")).toBeInTheDocument();
+    expect(within(managementSection).getByText("Abschnitt 3 von 3")).toBeInTheDocument();
 
     const headings = [...container.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")];
     expect(headings.filter((heading) => heading.tagName === "H1")).toHaveLength(1);
@@ -376,15 +376,16 @@ describe("MOCEF_COCKPIT_CONTRACT — package 8: K09/K10/K13/K15 hierarchy and fl
     expect(career).not.toBeNull();
     expect(management).not.toBeNull();
     expect(workspace).not.toBeNull();
+    expect(workspace.compareDocumentPosition(career) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(career.compareDocumentPosition(management) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(management.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(management.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(0);
 
     expect(screen.getAllByText("Abschnitt 1 von 3")).toHaveLength(1);
     expect(screen.getAllByText("Abschnitt 2 von 3")).toHaveLength(1);
     expect(screen.getAllByText("Abschnitt 3 von 3")).toHaveLength(1);
-    expect(within(career).getByText("Abschnitt 1 von 3")).toBeInTheDocument();
-    expect(within(management).getByText("Abschnitt 2 von 3")).toBeInTheDocument();
-    expect(within(workspace).getByText("Abschnitt 3 von 3")).toBeInTheDocument();
+    expect(within(workspace).getByText("Abschnitt 1 von 3")).toBeInTheDocument();
+    expect(within(career).getByText("Abschnitt 2 von 3")).toBeInTheDocument();
+    expect(within(management).getByText("Abschnitt 3 von 3")).toBeInTheDocument();
 
     expect(within(career).getByRole("heading", { level: 3, name: "Karriere & Kontext" })).toBeInTheDocument();
     expect(within(management).getByRole("heading", { level: 3, name: "Bewerbungsverwaltung" })).toBeInTheDocument();

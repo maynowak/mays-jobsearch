@@ -1,6 +1,6 @@
 # MOCEF — Inkrementelles Update (synthetisch)
 
-**KI-Auftrag:** Nur die Wiedervorlage ändern; target und expectedVersion unverändert übernehmen. Keine Statusänderung, kein Versand.
+**KI-Auftrag:** Nur die Wiedervorlage in einem gültigen `kind: "changes"`-Dokument (`exportScope: "changes_only"`) ändern; vorhandenes `target` (storage und applicationId als id) und `expectedVersion` aus dem Snapshot unverändert übernehmen, niemals IDs oder Versionen erfinden. Der `snapshot` ist schreibgeschützter Lesekontext (applicationId/version) und keine Schreib- oder Löschanweisung; nur `operations` sind Schreibabsicht. Keine Statusänderung, keine Löschung aus fehlenden Feldern, kein Versand, keine automatische Übernahme. Gib genau einen JSON-Codeblock zurück.
 
 ## Maschinendaten
 

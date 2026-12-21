@@ -485,3 +485,90 @@ describe("H0P free-text URL privacy", () => {
     }
   });
 });
+
+describe("01B CR-only line endings, foreign MOCEF format and grouped structure details", () => {
+  it("parses CR-only and BOM+CRLF Markdown without weakening validation or Unicode handling", () => {
+    const value = context();
+    value.facts = [{ ...value.facts[0], statement: "TypeScript — Ümlaute 日本語" }];
+    const exported = exportCareerContextMarkdown(value);
+    const crOnly = exported.replace(/\n/g, "\r");
+    const parsedCr = parseCareerContextMarkdown(crOnly);
+    expect(parsedCr.facts[0]).toMatchObject({ statement: "TypeScript — Ümlaute 日本語" });
+
+    const bomCrlf = `\uFEFF${exported.replace(/\n/g, "\r\n")}`;
+    const parsedBom = parseCareerContextMarkdown(bomCrlf);
+    expect(parsedBom.documentId).toBe(value.documentId);
+    expect(parsedBom.sources).toHaveLength(value.sources.length);
+
+    const preview = previewCareerContextImport(context(), parsedCr);
+    expect(preview.errors).toEqual([]);
+  });
+
+  it("returns one targeted foreign-format issue for a MOCEF application export", () => {
+    const mocef = {
+      format: "mays.application-exchange",
+      schemaVersion: 1,
+      kind: "portfolio",
+      documentId: "mocef-foreign-1",
+      generatedAt: "2026-12-07T09:00:00Z",
+      exportScope: "selected_fields",
+      snapshot: [],
+      operations: [],
+      extensions: {},
+    };
+    let caught: unknown;
+    try {
+      parseCareerContextJson(JSON.stringify(mocef));
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(CareerContextExchangeError);
+    expect((caught as CareerContextExchangeError).issues).toHaveLength(1);
+    expect((caught as CareerContextExchangeError).issues[0].code).toBe("mocef-format");
+
+    const markdown = `# MOCEF\n\n> synthetic\n\n## Maschinendaten\n\n\`\`\`json\n${JSON.stringify(mocef, null, 2)}\n\`\`\`\n`;
+    let markdownCaught: unknown;
+    try {
+      parseCareerContextMarkdown(markdown);
+    } catch (error) {
+      markdownCaught = error;
+    }
+    expect(markdownCaught).toBeInstanceOf(CareerContextExchangeError);
+    expect((markdownCaught as CareerContextExchangeError).issues).toHaveLength(1);
+    expect((markdownCaught as CareerContextExchangeError).issues[0].code).toBe("mocef-format");
+
+    const preview = previewCareerContextImport(context(), mocef as unknown as CareerContextV1);
+    expect(preview.errors).toEqual([expect.objectContaining({ code: "mocef-format" })]);
+  });
+
+  it("attaches safe field names to structural issues so the UI can group them", () => {
+    const incomplete = {
+      format: "mays.career-context",
+      schemaVersion: 1,
+      kind: "context-draft",
+      documentId: "career-incomplete-1",
+      language: "de",
+      asOf: "2026-12-08",
+      reviewStatus: "pending_user_review",
+    };
+    let caught: unknown;
+    try {
+      parseCareerContextJson(JSON.stringify(incomplete));
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(CareerContextExchangeError);
+    const issues = (caught as CareerContextExchangeError).issues;
+    const structure = issues.filter((issue) => issue.code === "structure");
+    expect(structure).toHaveLength(13);
+    expect(new Set(structure.map((issue) => issue.field))).toEqual(new Set([
+      "sources",
+      "facts",
+      "derivedMetrics",
+      "researchReferences",
+      "researchFindings",
+      "recommendations",
+      "openQuestions",
+    ]));
+  });
+});

@@ -124,6 +124,9 @@ const DashboardV2 = ({
 }: DashboardV2Props) => {
   const { lang, t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
+  // UX-06: nonce only bumped on an explicit main navigation change so that
+  // ordinary re-renders, filters, imports or accordion toggles never scroll.
+  const [workspaceScrollNonce, setWorkspaceScrollNonce] = useState(0);
   const [workspaceExpanded, setWorkspaceExpanded] = useState(false);
   const [mayOpen, setMayOpen] = useState(initialMayOpen);
   const [pendingPrivacySection, setPendingPrivacySection] =
@@ -151,7 +154,10 @@ const DashboardV2 = ({
 
   // C13: dashboard section changes are navigable history entries so browser
   // back/forward restores the actual workspace instead of leaving the app.
-  const selectSection = (nextId: string) => {
+  const selectSection = (
+    nextId: string,
+    options?: { alignWorkspaceTop?: boolean }
+  ) => {
     if (!DASHBOARD_TABS.includes(nextId as (typeof DASHBOARD_TABS)[number])) return;
     const next = nextId as (typeof DASHBOARD_TABS)[number];
     if (next === activeId) return;
@@ -160,6 +166,12 @@ const DashboardV2 = ({
     // returns to the standard layout.
     setWorkspaceExpanded(false);
     setActiveId(next);
+    // UX-06: explicit main navigation changes start at the top of the newly
+    // selected workspace. Internal jumps (e.g. the compact career summary's
+    // status/career handoff) opt out and keep their own scroll targets.
+    if (options?.alignWorkspaceTop !== false) {
+      setWorkspaceScrollNonce((nonce) => nonce + 1);
+    }
     writeProfileRouteState(
       {
         tab: next,
@@ -171,6 +183,38 @@ const DashboardV2 = ({
       'push'
     );
   };
+
+  // UX-06: after React rendered the newly selected section, align the
+  // workspace main element below the sticky header. Runs only for the
+  // explicit navigation nonce above; initial mount and re-renders skip it.
+  // The demo banner stays in normal document flow and never overlaps the
+  // workspace, so its height is intentionally not added here.
+  useEffect(() => {
+    if (workspaceScrollNonce === 0) return;
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    if (typeof window.scrollTo !== 'function') return;
+    const main = document.getElementById('dashboard-v2-workspace-main');
+    if (!main) return;
+    const root = document.documentElement;
+    const rootStyle =
+      typeof window.getComputedStyle === 'function' ? window.getComputedStyle(root) : null;
+    const parsePx = (raw: string | null | undefined, fallback: number, allowZero: boolean) => {
+      const parsed = Number.parseFloat(raw ?? '');
+      if (!Number.isFinite(parsed)) return fallback;
+      if (parsed > 0) return parsed;
+      return allowZero && parsed === 0 ? 0 : fallback;
+    };
+    const navbar = parsePx(rootStyle?.getPropertyValue('--navbar-height'), 74, false);
+    const scrollPaddingTop = parsePx(
+      rootStyle?.scrollPaddingTop || rootStyle?.getPropertyValue('scroll-padding-top'),
+      0,
+      true
+    );
+    const offset = Math.max(scrollPaddingTop, navbar + 12);
+    const documentTop = main.getBoundingClientRect().top + (window.scrollY || 0);
+    const top = Math.max(0, Math.round(documentTop - offset));
+    window.scrollTo({ top, behavior: 'auto' });
+  }, [workspaceScrollNonce]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -500,11 +544,11 @@ const DashboardV2 = ({
               repository={careerSummaryRepository}
               synthetic={careerSummarySynthetic}
               onOpenDashboard={() => {
-                selectSection('applications');
+                selectSection('applications', { alignWorkspaceTop: false });
                 onOpenApplicationsCareer?.();
               }}
               onOpenStatus={(status) => {
-                selectSection('applications');
+                selectSection('applications', { alignWorkspaceTop: false });
                 onOpenApplicationsStatus?.(status);
               }}
               onOpenMocef={applicationsSection ? openMocefWorkspace : undefined}

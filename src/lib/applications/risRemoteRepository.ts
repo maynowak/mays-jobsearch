@@ -301,7 +301,9 @@ export function createRisApplicationRepository(
           body: {
             status: input.to,
             expectedVersion: input.expectedVersion,
-            confirmed: input.confirmed === true,
+            // Only a submitted transition can carry confirmation, and only
+            // when the caller explicitly passed boolean true.
+            confirmed: input.to === "submitted" && input.confirmed === true,
             ...(input.note ? { note: input.note } : {}),
           },
         },
@@ -396,5 +398,10 @@ export function createRisApplicationRepository(
     invalidate,
   };
 
+  // G1: remote/RIS repositories are never valid session workflow targets.
+  Object.defineProperty(repository, Symbol.for("mays.applicationRepository.remote"), {
+    value: true,
+    enumerable: false,
+  });
   return repository;
 }

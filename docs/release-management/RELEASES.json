@@ -783,6 +783,28 @@
       "releaseCommit": "3c0655651d7275004d5de7c43714c4e3dbb3f173",
       "tag": "v2.17.0",
       "githubRelease": "v2.17.0"
+    },
+    {
+      "releaseId": "rel-2026-12-21-2-17-1",
+      "title": "Release 2.17.1",
+      "date": "2026-12-21",
+      "baseVersion": "2.17.0",
+      "version": "2.17.1",
+      "impact": "PATCH",
+      "sourceCommit": "3484c1f375d6549995887645ee77a6365245ac24",
+      "prs": [
+        {
+          "pr": 175,
+          "impact": "PATCH",
+          "note": "MOCEF Import UX & Reconciliation: UX-03 top collapsible workspace/export-import discoverability, UX-04 compact preview/conflict management/session continuity, Acceptance Reconciliation (U01–U30 / R-UX04-01–20 PASS; 31-create roundtrip 32→63, duplicate protection, 31/100/1.000 stress, fail-closed submission workflow), UX-05 controlled combined preview integration, and UX-06 profile main-navigation top-alignment; consent regression gate, Remote-MOCEF-Apply block, security limits and existing MOCEF/01B/01D guarantees preserved; version 2.17.1 PATCH release candidate; Owner release approval pending."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-21 · rel-2026-12-21-2-17-1 — RELEASE PREPARATION 2.17.1 (PATCH; #175; UX-06; OWNER RELEASE APPROVAL PENDING)"
+      }
     }
   ]
 }

@@ -163,17 +163,20 @@ export function toRisPatch(input, expectedVersion) {
   return result;
 }
 
-export function toRisStatus(status, expectedVersion, note) {
+export function toRisStatus(status, expectedVersion, note, confirmed) {
   if (!Number.isInteger(expectedVersion) || expectedVersion < 1) {
     throw new RisMappingError("expected_version_required", "expectedVersion is required");
   }
   if (!["draft", "submitted", "feedback", "interview", "offer", "rejected", "withdrawn"].includes(status)) {
     throw new RisMappingError("invalid_status", "status is invalid");
   }
+  if (status === "submitted" && confirmed !== true) {
+    throw new RisMappingError("confirmation_required", "Explicit confirmation is required");
+  }
   return {
     stage: status,
     expectedVersion,
-    confirm: status === "submitted",
+    confirm: status === "submitted" && confirmed === true,
     ...(note ? { note: String(note).slice(0, 2000) } : {}),
   };
 }

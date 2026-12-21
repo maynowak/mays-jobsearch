@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { __resetJwksCache } from "../../api/_lib/ris/auth.mjs";
 import router from "../../api/ris/router.mjs";
-import { CONSENT_TEXT_SHA256, CONSENT_TEXT_VERSION } from "../../api/_lib/ris/consentText.mjs";
+import { CONSENT_SPECIAL_CATEGORIES, CONSENT_TEXT_SHA256, CONSENT_TEXT_VERSION } from "../../api/_lib/ris/consentText.mjs";
 
 const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const jwk = { ...publicKey.export({ format: "jwk" }), kid: "test-key", alg: "RS256", use: "sig" };
@@ -124,7 +124,7 @@ beforeEach(() => {
   process.env.RIS_COGNITO_ISSUER = ISSUER;
   process.env.RIS_COGNITO_CLIENT_ID = CLIENT;
   process.env.RIS_TEST_USER_ALLOWLIST = `${ISSUER}|user-1`;
-  delete process.env.RIS_CONSENT_NOTICE_VERSION;
+  process.env.RIS_CONSENT_NOTICE_VERSION = "1.0";
   process.env.RIS_CONSENT_TEXT_VERSION = CONSENT_TEXT_VERSION;
   process.env.RIS_CONSENT_TEXT_SHA256 = CONSENT_TEXT_SHA256;
   process.env.RIS_CONSENT_TEXT_STATE = "APPROVED";
@@ -134,7 +134,24 @@ beforeEach(() => {
   fetchMock = vi.fn(async (url) => {
     if (String(url).includes("/.well-known/jwks.json")) return response(200, { keys: [jwk] });
     if (String(url).includes("/consents")) {
-      return response(200, { items: [{ purpose: "application-storage", status: consentState }] });
+      return response(200, {
+        items: [{
+          purpose: "application-storage",
+          status: consentState,
+          noticeVersion: "1.0",
+          specialCategoriesConsent: true,
+          specialCategories: [...CONSENT_SPECIAL_CATEGORIES],
+          externalTextVersion: CONSENT_TEXT_VERSION,
+          externalTextSha256: CONSENT_TEXT_SHA256,
+        }],
+        catalog: [{
+          purpose: "application-storage",
+          noticeVersion: "1.0",
+          noticeState: "APPROVED",
+          noticeApproved: true,
+          acceptedForNewGrant: true,
+        }],
+      });
     }
     return risResponse;
   });

@@ -200,6 +200,61 @@ describe('JM-CAREER-DASHBOARD-ANALYTICS-01J: ApplicationsSection open requests',
     expect(items[0]).toHaveTextContent('Submitted Role');
   });
 
+  it('keeps open MOCEF dirty input when the request-triggered close is cancelled and applies after confirm', async () => {
+    const repository = createSessionApplicationRepository({ initial: fixtures() });
+    const onOpenRequestHandled = vi.fn();
+    const renderSection = (openRequest: ApplicationsOpenRequest | null) => (
+      <LangProvider>
+        <ApplicationsSection
+          repository={repository}
+          storageMode="session"
+          isAuthenticated={false}
+          openRequest={openRequest}
+          onOpenRequestHandled={onOpenRequestHandled}
+        />
+      </LangProvider>
+    );
+    const { rerender } = render(renderSection(null));
+    await waitFor(() =>
+      expect(document.querySelectorAll('.applications-list__item')).toHaveLength(3),
+    );
+
+    fireEvent.click(
+      document.querySelector<HTMLButtonElement>('.applications-area-button[data-area="mocef"]')!,
+    );
+    await waitFor(() =>
+      expect(document.getElementById('mocef-workspace')).toHaveClass('mocef-workspace--open'),
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Import-Vorschau' }));
+    const draft = 'Ungespeicherter MOCEF-Entwurf';
+    fireEvent.change(screen.getByLabelText('MOCEF-Markdown einfügen'), {
+      target: { value: draft },
+    });
+
+    // Cancel: the discard prompt keeps the workspace open with dirty input,
+    // consumes the request once and leaves the existing filter untouched.
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    rerender(renderSection({ kind: 'status', status: 'submitted', nonce: 1 }));
+    await waitFor(() => expect(confirmSpy).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onOpenRequestHandled).toHaveBeenCalledTimes(1));
+    expect(document.getElementById('mocef-workspace')).toHaveClass('mocef-workspace--open');
+    expect(screen.getByLabelText('MOCEF-Markdown einfügen')).toHaveValue(draft);
+    expect(screen.getByLabelText('Statusfilter')).toHaveValue('all');
+    expect(document.querySelectorAll('.applications-list__item')).toHaveLength(3);
+
+    // Confirm: the close succeeds, then the deferred status request applies.
+    confirmSpy.mockReturnValue(true);
+    rerender(renderSection({ kind: 'status', status: 'submitted', nonce: 2 }));
+    await waitFor(() =>
+      expect(document.getElementById('mocef-workspace')).not.toHaveClass('mocef-workspace--open'),
+    );
+    await waitFor(() => expect(onOpenRequestHandled).toHaveBeenCalledTimes(2));
+    expect(screen.getByLabelText('Statusfilter')).toHaveValue('submitted');
+    const items = Array.from(document.querySelectorAll('.applications-list__item'));
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent('Submitted Role');
+  });
+
   it('consumes a pending request once when the initial load fails so a retry does not apply it', async () => {
     const all = fixtures();
     const base = createSessionApplicationRepository({ initial: all });

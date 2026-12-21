@@ -1665,7 +1665,10 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01K — WG-B interaction & state coheren
         "k16-second"
       );
       expect(screen.getByLabelText("Statusfilter")).toHaveValue("draft");
-      expect(screen.queryByLabelText("MOCEF-Markdown einfügen")).toBeNull();
+      const hiddenPanel = document.getElementById("mocef-workspace-panel") as HTMLElement;
+      expect(hiddenPanel).toHaveAttribute("hidden");
+      expect((hiddenPanel.querySelector("#mocef-panel-import textarea") as HTMLTextAreaElement | null)?.value ?? "").toBe("");
+      expect(within(hiddenPanel).queryByLabelText(/Stellenbeschreibung|Job description/i)).toBeNull();
       await waitFor(() =>
         expect(document.querySelector(".applications-detail")).toHaveClass(
           "applications-detail--target-highlight"

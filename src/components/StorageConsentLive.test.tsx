@@ -203,6 +203,38 @@ describe("StorageConsentLive", () => {
     ).toBeInTheDocument();
   });
 
+  it("zeigt serverseitig belegte Einwilligungsnachweise statt Client-Konstanten als Autorität", async () => {
+    const serverHash = "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789";
+    mockState(
+      consentState({
+        consent: {
+          ...consent("GRANTED"),
+          specialCategoriesConsent: true,
+          specialCategories: ["health"],
+          externalTextVersion: "server-text-v9",
+          externalTextSha256: serverHash,
+        },
+        textVersion: "server-text-v9",
+        textHash: serverHash,
+        textState: "APPROVED",
+        textMapped: true,
+        textApproved: true,
+        grantAllowed: true,
+      })
+    );
+
+    renderLive();
+
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Status: erteilt/));
+    expect(screen.getByText(/server-text-v9/)).toBeInTheDocument();
+    expect(screen.getByText(/abcdef012345/)).toBeInTheDocument();
+    expect(screen.getByText(/health/)).toBeInTheDocument();
+    expect(screen.getByText(/Textstatus: rechtlich freigegeben \(APPROVED\)/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("checkbox", { name: /Art\. 9 Abs\. 2 lit\. a DSGVO/ })
+    ).toBeChecked();
+  });
+
   it("sperrt die Zustimmung, bis die Art.-9-Einwilligung ausdrücklich gesetzt ist", async () => {
     mockState(consentState());
 

@@ -37,6 +37,47 @@ describe("MOCEF parser", () => {
     expect(() => parseMocefMarkdown(source)).toThrowError(/read-only/i);
   });
 
+  it("accepts exactly 100 operations and rejects 101 without changing the limit", () => {
+    const createOperation = (index: number) => ({
+      operationId: `limit-op-${index}`,
+      op: "create",
+      input: {
+        job: {
+          jobId: `limit-job-${index}`,
+          title: `Limit Job ${index}`,
+          companyName: "Limit GmbH",
+          location: ["Berlin"],
+          source: ["manual"],
+          jobOrigin: "manual",
+        },
+      },
+    });
+    const markdown = (count: number) => {
+      const document = {
+        format: "mays.application-exchange",
+        schemaVersion: 1,
+        kind: "changes",
+        documentId: `limit-${count}`,
+        generatedAt: "2026-12-08T10:00:00Z",
+        language: "de",
+        exportScope: "changes_only",
+        snapshot: [],
+        operations: Array.from({ length: count }, (_, index) => createOperation(index)),
+        extensions: {},
+      };
+      return `## Maschinendaten\n\n\`\`\`json\n${JSON.stringify(document, null, 2)}\n\`\`\`\n`;
+    };
+
+    expect(parseMocefMarkdown(markdown(100)).kind).toBe("changes");
+    try {
+      parseMocefMarkdown(markdown(101));
+      expect.unreachable("101 operations must be rejected");
+    } catch (error) {
+      expect(error).toBeInstanceOf(MocefError);
+      expect((error as MocefError).code).toBe("mocef_schema_invalid");
+    }
+  });
+
   it("rejects source jobs without a URL", () => {
     const source = example("04-full-portfolio-export.md").replace(/"originalUrl"\s*:\s*"https:\/\/example\.org\/jobs\/synthetic-job-201",?/, "");
     expect(() => parseMocefMarkdown(source)).toThrowError(/originalUrl/i);

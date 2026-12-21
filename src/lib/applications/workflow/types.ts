@@ -96,6 +96,8 @@ export interface ApplicationWorkflowOptions {
   documentId: string;
   documentFingerprint: string;
   previewFingerprint: string;
+  /** Identity/context key bound into the preview fingerprint. */
+  contextKey?: string;
   now?: () => string;
   idempotencySalt?: string;
 }

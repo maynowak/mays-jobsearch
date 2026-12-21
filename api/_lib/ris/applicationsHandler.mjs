@@ -1,6 +1,12 @@
 import { isAllowedTestUser, risConfig, risConsentConfig } from "./config.mjs";
 import { RisAuthError, verifyAccessToken } from "./auth.mjs";
 import { RisClientError, applicationPath, risRequest } from "./client.mjs";
+import { evaluateNoticeGrant } from "./consentNotice.mjs";
+import {
+  CONSENT_SPECIAL_CATEGORIES,
+  CONSENT_TEXT_SHA256,
+  CONSENT_TEXT_VERSION,
+} from "./consentText.mjs";
 import {
   RisMappingError,
   deletionReceipt,
@@ -16,6 +22,7 @@ import {
 
 const MAX_BODY_BYTES = 200000;
 const STAGES = new Set(["draft", "submitted", "feedback", "interview", "offer", "rejected", "withdrawn"]);
+const APPLICATION_STORAGE_PURPOSE = "application-storage";
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
@@ -110,26 +117,95 @@ function mapUpstream(status, data) {
   return [502, "upstream_error", "RIS returned an unexpected response"];
 }
 
+function normalizedHash(value) {
+  return String(value ?? "").trim().toLowerCase();
+}
+
+function hasCanonicalSpecialCategories(value) {
+  if (!Array.isArray(value)) return false;
+  const present = new Set(value.filter((entry) => typeof entry === "string"));
+  return CONSENT_SPECIAL_CATEGORIES.every((category) => present.has(category));
+}
+
 async function requireGrantedApplicationConsent(token) {
   const consentCfg = risConsentConfig();
   if (!consentCfg.enabled || consentCfg.error) {
     throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
   }
-  const result = await risRequest(
-    consentCfg,
-    token,
-    "GET",
-    `${consentCfg.path}?purpose=${encodeURIComponent("application-storage")}`
-  );
-  if (result.status >= 500) {
+  const noticeVersion = typeof consentCfg.noticeVersion === "string" ? consentCfg.noticeVersion.trim() : "";
+  const canonicalTextConfigured =
+    consentCfg.textMapped === true &&
+    consentCfg.textApproved === true &&
+    consentCfg.textVersion === CONSENT_TEXT_VERSION &&
+    normalizedHash(consentCfg.textHash) === CONSENT_TEXT_SHA256;
+  if (!noticeVersion || !canonicalTextConfigured) {
     throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
   }
-  if (result.status >= 400) {
+
+  let result;
+  try {
+    result = await risRequest(
+      consentCfg,
+      token,
+      "GET",
+      `${consentCfg.path}?purpose=${encodeURIComponent(APPLICATION_STORAGE_PURPOSE)}`
+    );
+  } catch {
+    throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
+  }
+
+  if (result.status === 401) {
+    throw new RisClientError("upstream_unauthenticated", 401, "RIS rejected the user authorization");
+  }
+  if (result.status === 403) {
+    const upstreamCode = typeof result.data?.code === "string" ? result.data.code : "";
+    if (
+      upstreamCode === "CONSENT_REQUIRED" ||
+      upstreamCode === "STORAGE_CONSENT_REQUIRED" ||
+      upstreamCode === "storage_consent_required"
+    ) {
+      throw new RisClientError("storage_consent_required", 403, "Application storage consent is required");
+    }
+    throw new RisClientError("forbidden", 403, "RIS denied access");
+  }
+  if (result.status === 404) {
+    throw new RisClientError("consent_not_found", 404, "Application storage consent was not found");
+  }
+  if (!Number.isInteger(result.status) || result.status < 200 || result.status >= 300) {
+    throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
+  }
+  const data = result.data;
+  if (!data || typeof data !== "object" || !Array.isArray(data.items)) {
+    throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
+  }
+
+  const notice = evaluateNoticeGrant(data, {
+    noticeVersion,
+    purpose: APPLICATION_STORAGE_PURPOSE,
+  });
+  if (notice.grantAllowed !== true) {
+    if (notice.noticeReason === "notice_catalog_invalid" || notice.noticeReason === "notice_version_not_mapped") {
+      throw new RisClientError("consent_unavailable", 503, "Application storage consent is unavailable");
+    }
     throw new RisClientError("storage_consent_required", 403, "Application storage consent is required");
   }
-  const items = Array.isArray(result.data?.items) ? result.data.items : [];
-  const consent = items.find((item) => item?.purpose === "application-storage");
-  if (String(consent?.status ?? "").toUpperCase() !== "GRANTED") {
+
+  const matchingConsents = data.items.filter(
+    (item) => item && item.purpose === APPLICATION_STORAGE_PURPOSE
+  );
+  if (matchingConsents.length !== 1) {
+    throw new RisClientError("storage_consent_required", 403, "Application storage consent is required");
+  }
+  const consent = matchingConsents[0];
+  const proofValid =
+    String(consent.status ?? "").toUpperCase() === "GRANTED" &&
+    consent.noticeVersion === noticeVersion &&
+    consent.externalTextVersion === CONSENT_TEXT_VERSION &&
+    typeof consent.externalTextSha256 === "string" &&
+    normalizedHash(consent.externalTextSha256) === CONSENT_TEXT_SHA256 &&
+    consent.specialCategoriesConsent === true &&
+    hasCanonicalSpecialCategories(consent.specialCategories);
+  if (!proofValid) {
     throw new RisClientError("storage_consent_required", 403, "Application storage consent is required");
   }
 }
@@ -217,7 +293,12 @@ export default async function handler(req, res) {
       const body = await bodyOf(req);
       if (action === "status") {
         if (!id) return fail(res, 422, "invalid_request", "id is required");
-        const payload = toRisStatus(body?.status, expectedVersionOf(body, req), body?.note);
+        const payload = toRisStatus(
+          body?.status,
+          expectedVersionOf(body, req),
+          body?.note,
+          body?.confirmed
+        );
         await requireGrantedApplicationConsent(token);
         const data = await callRis(cfg, token, "POST", applicationPath(cfg, id, "/status"), payload);
         return send(res, 200, { application: fromRisApplication(data.application, identity.sub) });

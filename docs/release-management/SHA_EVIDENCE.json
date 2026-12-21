@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "5ef229a749e68e14a5de68ce318ed6e3a45576a251b1cdfc16cfc32141313594",
-  "reviewReason": "JM-CONSENT-REGRESSION-PROTECTION-01 merged main 2.17.0 docs, independent review addendum and hardening evidence; no product change"
+  "shaTokenEvidenceSha256": "4fc55bd2e4ea32f20b4caf8246a7beedcfa8df2720f4dda5ace18c47129bd11a",
+  "reviewReason": "Update release candidate ledger/auditlog wording for inspectable source commit without unresolved auditlog SHA token; version 2.17.1 PR #175 Draft, no push"
 }

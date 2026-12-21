@@ -15,6 +15,8 @@ export const CAREER_CONTEXT_MAX_DEPTH = 8;
 export interface CareerContextExchangeIssue {
   code: string;
   message: string;
+  /** Safe affected field/entity name for grouped diagnostics, never personal data. */
+  field?: string;
 }
 
 export class CareerContextExchangeError extends Error {
@@ -72,9 +74,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function invalidEntries(label: string, values: unknown): CareerContextExchangeIssue[] {
-  if (!Array.isArray(values)) return [{ code: "structure", message: `${label} muss ein Array sein.` }];
+  if (!Array.isArray(values)) return [{ code: "structure", message: `${label} muss ein Array sein.`, field: label }];
   const invalid = values.some((value) => !isRecord(value) || typeof value.id !== "string");
-  return invalid ? [{ code: "structure", message: `${label} enthält null oder nicht-objektförmige Einträge.` }] : [];
+  return invalid
+    ? [{ code: "structure", message: `${label} enthält null oder nicht-objektförmige Einträge.`, field: label }]
+    : [];
 }
 
 function entityCount(context: CareerContextV1): number {
@@ -148,7 +152,7 @@ function shapeIssues(context: CareerContextV1): CareerContextExchangeIssue[] {
     ["openQuestions", context.openQuestions],
   ];
   for (const [name, value] of arrays) {
-    if (!Array.isArray(value)) issues.push({ code: "structure", message: `${name} muss ein Array sein.` });
+    if (!Array.isArray(value)) issues.push({ code: "structure", message: `${name} muss ein Array sein.`, field: name });
   }
   issues.push(
     ...invalidEntries("sources", context.sources),
@@ -383,6 +387,13 @@ export function parseCareerContextJson(input: string): CareerContextV1 {
       { code: "envelope", message: "Der JSON-Block muss ein Objekt enthalten." },
     ]);
   }
+  // A MOCEF application exchange document is a different format. Report one
+  // targeted format hint before generic shape/structure checks.
+  if (isRecord(parsed) && parsed.format === "mays.application-exchange") {
+    throw new CareerContextExchangeError("MOCEF-Bewerbungsdaten sind kein Karriere-Kontext.", [
+      { code: "mocef-format", message: "MOCEF application data is not a career context." },
+    ]);
+  }
   const candidate = parsed as CareerContextV1;
   if (objectDepth(candidate) > CAREER_CONTEXT_MAX_DEPTH) {
     throw new CareerContextExchangeError("Karriere-Kontext abgelehnt.", [
@@ -425,7 +436,10 @@ export function parseCareerContextMarkdown(markdown: string): CareerContextV1 {
       { code: "size", message: `Maximal ${CAREER_CONTEXT_MARKDOWN_MAX_BYTES} Bytes erlaubt.` },
     ]);
   }
-  const blocks = fencedJsonBlocks(markdown);
+  // Normalize LF/CRLF/CR-only line endings at the Markdown parse boundary so
+  // CR-only exports parse; the JSON payload validation itself is unchanged.
+  const normalized = markdown.replace(/\r\n?/g, "\n");
+  const blocks = fencedJsonBlocks(normalized);
   if (blocks.length !== 1) {
     throw new CareerContextExchangeError("Mehrdeutiger Markdown-Import.", [
       {
@@ -504,6 +518,9 @@ export function previewCareerContextImport(
   assertValid(base);
   if (!isRecord(incoming)) {
     return structuralPreview(base, [{ code: "envelope", message: "Der Preview-Input muss ein Objekt sein." }]);
+  }
+  if ((incoming as unknown as Record<string, unknown>).format === "mays.application-exchange") {
+    return structuralPreview(base, [{ code: "mocef-format", message: "MOCEF application data is not a career context." }]);
   }
   const structural = shapeIssues(incoming);
   if (structural.length > 0) return structuralPreview(base, structural);

@@ -37,11 +37,13 @@ Every evolved template contains a short instruction block. The canonical instruc
 1. Keep the H1 and human instructions.
 2. Keep exactly one `## Maschinendaten` section and one `json` fence.
 3. Preserve `format`, `schemaVersion`, `documentId`, `generatedAt` (new timestamp is allowed), `producer`.
-4. For a new application, output `kind: "changes"`, `op: "create"`, no IDs/owner/version.
-5. For an update, copy the exact `target` and `expectedVersion` from the supplied snapshot and change only requested fields.
-6. For a status change, use `transition_status` with `confirmed: true` only when the user explicitly confirmed submission.
-7. Put a proposed external deadline in `extensions.mays.planning.applicationDeadline` with `verification: "user_review_required"`.
-8. Return no prose outside the reviewed Markdown document unless the user asks for a summary.
+4. **Input → output:** A supplied `portfolio` or `template` document (including an exported template) is read-only authoring input and never directly importable. Convert it into a NEW document with `kind: "changes"`, `exportScope: "changes_only"` (or a valid `selected_fields` where applicable), `snapshot: []` OR a non-empty read-only context snapshot (entries carry `applicationId`/`version`; never a write instruction or deletion source; `operations` remain the only write intent), and valid `operations`. Never add `operations` to a `portfolio` or `template` document.
+5. For a new application, output `kind: "changes"`, `op: "create"`, no IDs/owner/version. Never invent `applicationId`, `operationId` collisions, `target.id` or `version`.
+6. For an update, copy the exact `target` (`storage` and existing `applicationId` as `id`) and `expectedVersion` from the supplied snapshot's current `version`, and change only requested fields. If ID or version is missing or uncertain, do not guess; ask or leave it out.
+7. Never treat missing, omitted or unexported fields as deletion instructions; v1 has no implicit deletion. Do not change confirmed facts without supplied evidence, and never auto-apply or take over a document without explicit user review and confirmation.
+8. For a status change, use `transition_status` with `confirmed: true` only when the user explicitly confirmed submission.
+9. Put a proposed external deadline in `extensions.mays.planning.applicationDeadline` with `verification: "user_review_required"`.
+10. Return no prose outside the reviewed Markdown document unless the user asks for a summary.
 
 ## Privacy prompt
 

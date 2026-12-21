@@ -1,8 +1,8 @@
 # MOCEF — Bewerbungsbestand und Änderungsvorschläge (v1, synthetisch)
 
-> **Status:** Architektur-Template, kein produktiver Import. Der Snapshot ist ein unveränderter Lesestand, keine Schreibanweisung. Nur synthetische Daten; keine realen Personen, Kontaktdaten oder Geheimnisse.
+> **Status:** Architektur-Template, kein produktiver Import. Der Snapshot ist ein unveränderter Lesestand, keine Schreibanweisung (`kind: "portfolio"`, `operations: []`). Nur synthetische Daten; keine realen Personen, Kontaktdaten oder Geheimnisse.
 
-**KI-Auftrag:** Behandle `snapshot` ausschließlich als Lesestand. Ergänze nur `operations`. Aktualisiere bestehende Datensätze nur mit unverändertem `target` und `expectedVersion`. Fehlende Felder bleiben unverändert. Kein Löschen, kein Versand, keine Statusänderung ohne ausdrückliche Bestätigung. `followUp.dueOn` ist die interne Wiedervorlage; `applicationDeadline` ist eine separate vorgeschlagene Frist; Interviewtermine gehören in `append_history.event.scheduledAt`. Gib genau einen JSON-Codeblock zurück.
+**KI-Auftrag:** Behandle diesen `portfolio`-Snapshot ausschließlich als schreibgeschützte Eingabe; ergänze niemals `operations` in einem `portfolio`- oder `template`-Dokument. Erzeuge stattdessen ein NEUES gültiges Dokument mit `kind: "changes"`, `exportScope: "changes_only"` (oder zulässigem `selected_fields`), `snapshot: []` oder einem nichtleeren schreibgeschützten Lesekontext-Snapshot (nie Schreib- oder Löschanweisung; nur `operations` sind Schreibabsicht) und ausschließlich erlaubten `operations`. Übernimm für Updates das vorhandene `applicationId` als unverändertes `target.id` (samt passendem `storage`) und die aktuelle `version` als `expectedVersion`; erfinde niemals IDs, Versionen oder Ziele. Fehlende oder nicht exportierte Felder bedeuten keine Löschung. Kein Löschen, kein Versand, keine Statusänderung ohne ausdrückliche Bestätigung, keine automatische Übernahme. `followUp.dueOn` ist die interne Wiedervorlage; `applicationDeadline` ist eine separate vorgeschlagene Frist; Interviewtermine gehören in `append_history.event.scheduledAt`. Gib genau einen JSON-Codeblock zurück.
 
 ## Maschinendaten
 

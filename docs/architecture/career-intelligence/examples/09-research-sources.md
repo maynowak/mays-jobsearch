@@ -1,6 +1,6 @@
 # MOCEF — Wissenschaftliche Quellen und Recherche (synthetisch)
 
-**Hinweis:** Alle Quellen und Findings sind synthetisch und als solche markiert; sie dürfen nicht als reale wissenschaftliche Evidenz ausgegeben werden.
+**Hinweis:** Alle Quellen und Findings sind synthetisch und als solche markiert; sie dürfen nicht als reale wissenschaftliche Evidenz ausgegeben werden. Dies ist ein Karriere-Kontext-Dokument (`mays.career-context`), kein MOCEF-Bewerbungs-Changes-Dokument; keine automatische Übernahme.
 
 ## Maschinendaten
 

@@ -58,6 +58,46 @@ describe("MOCEF export/import", () => {
     );
   });
 
+  it("reports before/after stock counts for ready and blocked previews", async () => {
+    const repository = repo(2);
+    const readyDoc = changeDocument({
+      operationId: "stock-ready-create",
+      op: "create",
+      input: {
+        job: {
+          jobId: "manual:stock-new-job",
+          title: "Stock New Job",
+          companyName: "Stock Company",
+          location: ["Darmstadt"],
+          source: ["manual"],
+          jobOrigin: "manual",
+        },
+      },
+    });
+    const ready = await previewMocefImport(readyDoc, repository, "session");
+    expect(ready.beforeCount).toBe(2);
+    expect(ready.afterCount).toBe(3);
+
+    const blockedDoc = changeDocument({
+      operationId: "stock-duplicate-create",
+      op: "create",
+      input: {
+        job: {
+          jobId: "manual:job-0",
+          title: "Stock Duplicate Job",
+          companyName: "Stock Company",
+          location: ["Darmstadt"],
+          source: ["manual"],
+          jobOrigin: "manual",
+        },
+      },
+    });
+    const blocked = await previewMocefImport(blockedDoc, repository, "session");
+    expect(blocked.canApply).toBe(false);
+    expect(blocked.beforeCount).toBe(2);
+    expect(blocked.afterCount).toBe(2);
+  });
+
   it("keeps summary exports compact and preserves storage context", () => {
     const all = [app(1)];
     const files = buildPortfolioFiles(all, "session", "selected_fields", { summaryOnly: true, includeContact: true, includeNotes: true });
@@ -126,7 +166,7 @@ describe("MOCEF export/import", () => {
     expect(preview.canApply).toBe(false);
   });
 
-  it("requires explicit user confirmation for draft to submitted, not a file flag", async () => {
+  it("requires explicit per-operation confirmation for draft to submitted, not generic batch or file flag", async () => {
     const repository = repo(1);
     const snapshot = (await collectAllApplications(repository))[0];
     const document = changeDocument({
@@ -139,10 +179,25 @@ describe("MOCEF export/import", () => {
     });
     const preview = await previewMocefImport(document, repository, "session");
     expect(preview.items[0].status).toBe("needs_confirmation");
-    await expect(applyMocefImport(document, repository, "session", preview.fingerprint, false)).rejects.toMatchObject({
-      code: "mocef_confirmation_required",
-    });
-    await applyMocefImport(document, repository, "session", preview.fingerprint, true);
+
+    // A generic batch confirmation boolean never authorizes submission.
+    await expect(
+      applyMocefImport(document, repository, "session", preview.fingerprint, true),
+    ).rejects.toMatchObject({ code: "mocef_confirmation_required" });
+    const afterRejected = (await collectAllApplications(repository))[0];
+    expect(afterRejected.status).toBe("draft");
+    expect(afterRejected.version).toBe(snapshot.version);
+
+    // Only the explicit per-operation confirmation ID authorizes submission.
+    await applyMocefImport(
+      document,
+      repository,
+      "session",
+      preview.fingerprint,
+      false,
+      "",
+      ["submit-1"],
+    );
     expect((await collectAllApplications(repository))[0].status).toBe("submitted");
   });
 });
@@ -268,7 +323,15 @@ describe("MOCEF preview domain fidelity", () => {
     expect(preview.items[1].after?.status).toBe("submitted");
     expect(preview.items[1].after?.version).toBe(3);
     expect(preview.items[2].after?.history?.at(-1)).toMatchObject({ kind: "feedback", text: "Positive feedback" });
-    await applyMocefImport(document, repository, "session", preview.fingerprint, true);
+    await applyMocefImport(
+      document,
+      repository,
+      "session",
+      preview.fingerprint,
+      true,
+      "",
+      ["domain-2"],
+    );
     const applied = (await collectAllApplications(repository))[0];
     expect(applied.documents.coverLetterDraft).toBe("Revised draft");
     expect(applied.documents.documentStatus).toBe("ready");

@@ -155,6 +155,37 @@ describe("RIS remote application repository", () => {
     expect(body.expectedVersion).toBe(2);
   });
 
+  it("G9 sendet confirmed=true nur für explizit bestätigte submitted-Übergänge", async () => {
+    const fetchImpl = makeFetch(
+      jsonResponse(200, { application: fixture({ status: "submitted", version: 2 }) }),
+      jsonResponse(200, { application: fixture({ status: "withdrawn", version: 2 }) }),
+      jsonResponse(200, { application: fixture({ status: "submitted", version: 2 }) })
+    );
+    const repo = makeRepo(fetchImpl);
+    await repo.transitionStatus("app-1", {
+      expectedVersion: 1,
+      to: "submitted",
+      at: "2026-11-05T12:00:00Z",
+      confirmed: true,
+    });
+    await repo.transitionStatus("app-1", {
+      expectedVersion: 1,
+      to: "withdrawn",
+      at: "2026-11-05T12:00:00Z",
+      confirmed: true,
+    });
+    await repo.transitionStatus("app-1", {
+      expectedVersion: 1,
+      to: "submitted",
+      at: "2026-11-05T12:00:00Z",
+      confirmed: false,
+    });
+    const bodies = fetchImpl.mock.calls.map((call) => JSON.parse(call[1]?.body as string));
+    expect(bodies[0].confirmed).toBe(true);
+    expect(bodies[1].confirmed).toBe(false);
+    expect(bodies[2].confirmed).toBe(false);
+  });
+
   it("mappt 409 auf version_conflict", async () => {
     const fetchImpl = makeFetch(
       jsonResponse(409, { error: "Application conflict", code: "version_conflict" })

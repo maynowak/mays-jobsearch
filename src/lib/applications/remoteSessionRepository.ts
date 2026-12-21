@@ -117,7 +117,7 @@ export function createRemoteApplicationRepository(
   const now = options.now ?? (() => new Date().toISOString());
   const maxPages = options.findByJobMaxPages ?? 5;
 
-  return {
+  const repository: ApplicationRepository = {
     async list(query: ApplicationListQuery = {}): Promise<ApplicationPage> {
       const page = await port.list({
         limit: query.limit,
@@ -228,4 +228,10 @@ export function createRemoteApplicationRepository(
       port.invalidate?.();
     },
   };
+  // G1: remote/RIS repositories are never valid session workflow targets.
+  Object.defineProperty(repository, Symbol.for("mays.applicationRepository.remote"), {
+    value: true,
+    enumerable: false,
+  });
+  return repository;
 }

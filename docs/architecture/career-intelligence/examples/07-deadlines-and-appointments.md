@@ -1,6 +1,6 @@
 # MOCEF — Fristen, Wiedervorlage und Interviewtermin (synthetisch)
 
-**KI-Auftrag:** Drei getrennte Zeitkonzepte verwenden: externe Bewerbungsfrist als Planungs-Extension, interne Wiedervorlage als followUp, Interviewtermin als history.scheduledAt. Keine Vermischung.
+**KI-Auftrag:** Drei getrennte Zeitkonzepte in einem gültigen `kind: "changes"`-Dokument verwenden: externe Bewerbungsfrist als Planungs-Extension, interne Wiedervorlage als followUp, Interviewtermin als history.scheduledAt. Der `snapshot` ist schreibgeschützter Lesekontext (applicationId/version) und keine Schreib- oder Löschanweisung; nur `operations` sind Schreibabsicht. Keine Vermischung, keine erfundenen IDs/Versionen, keine Löschung, keine automatische Übernahme. Gib genau einen JSON-Codeblock zurück.
 
 ## Maschinendaten
 

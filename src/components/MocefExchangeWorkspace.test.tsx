@@ -84,7 +84,7 @@ describe("MOCEF workspace C13 — back keeps current work state", () => {
   beforeEach(() => localStorage.setItem("mj-lang", "de"));
   afterEach(() => { cleanup(); localStorage.removeItem("mj-lang"); vi.restoreAllMocks(); });
 
-  it("returns to applications without redirecting and keeps selection while discarding dirty import input on confirm", async () => {
+  it("returns to applications without redirecting and keeps selection and dirty import input on collapse", async () => {
     const app = {
       schemaVersion: 1 as const,
       localId: "back-local-1",
@@ -117,20 +117,17 @@ describe("MOCEF workspace C13 — back keeps current work state", () => {
     fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), { target: { value: draft } });
 
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
-    fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
-    expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining("Import-Eingabe"));
-    expect(screen.getByRole("tab", { name: "Import-Vorschau" })).toBeInTheDocument();
-    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(draft);
-    expect(window.location.href).toBe(hrefBefore);
-
-    confirmSpy.mockReturnValue(true);
-    fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Einklappen" }));
+    expect(confirmSpy).not.toHaveBeenCalled();
     expect(screen.queryByRole("tab", { name: "Import-Vorschau" })).toBeNull();
+    expect(document.getElementById("mocef-workspace-panel")).toHaveAttribute("hidden");
     expect(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" })).toHaveFocus();
     expect(window.location.href).toBe(hrefBefore);
 
+    // Collapsing keeps tab, draft, file input state and export options.
     fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
-    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("");
+    expect(screen.getByRole("tab", { name: "Import-Vorschau" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(draft);
     fireEvent.click(screen.getByRole("tab", { name: "Export" }));
     expect((screen.getByRole("checkbox", { name: "Back Engineer" }) as HTMLInputElement).checked).toBe(true);
     expect((screen.getByLabelText("Gehaltsvorstellung und -angebot") as HTMLInputElement).checked).toBe(true);

@@ -145,7 +145,7 @@ describe("C13 — profile workspace route/history restoration", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Second Job" }));
     fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Einklappen" }));
     expect(screen.queryByRole("tab", { name: "Import-Vorschau" })).toBeNull();
     expect(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" })).toHaveFocus();
     expect(window.location.pathname).toBe("/profil");

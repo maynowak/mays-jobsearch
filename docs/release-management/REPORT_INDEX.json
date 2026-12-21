@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2142,
-    "topLevelReports": 803,
+    "reportFilesTotal": 2163,
+    "topLevelReports": 824,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397322738
+    "bytes": 397750075
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 729,
+      "entries": 750,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-20",
-      "reportRefs": 793,
+      "lastEntry": "2026-12-21",
+      "reportRefs": 814,
       "prs": [
         1,
         2,
@@ -30,6 +30,7 @@
         14,
         15,
         16,
+        19,
         21,
         22,
         25,
@@ -106,7 +107,8 @@
         170,
         171,
         172,
-        173
+        173,
+        175
       ]
     },
     "missingReports": [
@@ -138,11 +140,11 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 919,
+      "tokens": 957,
       "verified": true,
-      "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 34,
-      "crossRepoRis": 27,
+      "numericRunOrDeploymentIds": 53,
+      "uuidFragments": 44,
+      "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
       "unresolved": [
@@ -189,6 +191,7 @@
       "6321100": "verified",
       "6941768": "verified",
       "7096351": "verified",
+      "7560674": "verified",
       "7788816": "verified",
       "8020138": "verified",
       "8802914": "verified",
@@ -201,6 +204,7 @@
       "37428012": "verified",
       "40123366": "numericRunOrDeploymentIds",
       "44685382": "verified",
+      "75606740": "verified",
       "96902540": "numericRunOrDeploymentIds",
       "488964063": "numericRunOrDeploymentIds",
       "2272399879": "numericRunOrDeploymentIds",
@@ -222,6 +226,8 @@
       "03cf068c": "verified",
       "041e7e7": "verified",
       "048563a": "verified",
+      "0489b2a": "crossRepoRis",
+      "0489b2a58de8c38b0c7e1ec477c3ea1da4d09e32": "crossRepoRis",
       "049edda": "verified",
       "04a5d9a": "verified",
       "04a5d9a5": "verified",
@@ -231,6 +237,7 @@
       "0682f8f": "verified",
       "069e6d3": "verified",
       "06a7f72": "verified",
+      "06b99c6e70cf5dff4c67b1832b939443ff7b2736": "crossRepoRis",
       "06fbadd": "verified",
       "076957e": "verified",
       "078aba8": "verified",
@@ -248,6 +255,8 @@
       "0a99b1f": "verified",
       "0ab510a": "verified",
       "0b216e5": "verified",
+      "0bd562e": "verified",
+      "0bd562e791acbb6636cae9d5e194fe325c926dbe": "verified",
       "0c06450": "verified",
       "0c1067b": "verified",
       "0ceb8f8a": "verified",
@@ -271,6 +280,7 @@
       "11815ad": "verified",
       "11ca542": "verified",
       "11fccfe": "verified",
+      "12a5c0e8": "uuidFragments",
       "12d547f6": "verified",
       "1306855a": "verified",
       "138297e": "verified",
@@ -332,6 +342,9 @@
       "24dfe19": "verified",
       "25a2a49": "verified",
       "2691bfb": "verified",
+      "26b5fb36": "uuidFragments",
+      "26b5fb3683f97aafb1545e5c74589c841611615e": "crossRepoRis",
+      "279c18967e3f107d380779c6a1594c1ce00b6287": "crossRepoRis",
       "27b16db": "verified",
       "27bae97": "verified",
       "27bf766": "verified",
@@ -378,7 +391,9 @@
       "341b2e5": "verified",
       "341f5c4": "verified",
       "34472dcc": "verified",
+      "3484c1f3": "uuidFragments",
       "348a54c": "verified",
+      "34e545d0dc88bd18dabdb9b9447a4be3a473d158": "crossRepoRis",
       "34ee0fa": "verified",
       "35430e6a": "verified",
       "3545dc2": "verified",
@@ -486,7 +501,9 @@
       "484129c": "verified",
       "48b8049": "verified",
       "48f5450": "verified",
+      "4936ce1fa93cdbe1def2e38a5e7e6a6d78fb19e3": "crossRepoRis",
       "4953da0": "verified",
+      "49c435f92912287a4606e6065d906cb5a6ab6616": "crossRepoRis",
       "49e6ecbe": "verified",
       "4ad2e90": "verified",
       "4b07466": "verified",
@@ -540,6 +557,7 @@
       "553d83d": "verified",
       "559cd55": "verified",
       "55d3d8bc": "verified",
+      "5739cb31": "verified",
       "579b5b9": "verified",
       "57ca9fe": "verified",
       "59cbb64": "verified",
@@ -593,8 +611,10 @@
       "6a20b08": "verified",
       "6a2de75": "verified",
       "6abf096": "verified",
+      "6b56b358a12f27fa68ea0865caa1b358d26b0dc9": "crossRepoRis",
       "6c1550b": "verified",
       "6c4e0f60": "verified",
+      "6c57b204": "verified",
       "6cf8a37": "verified",
       "6debdee": "verified",
       "6fa1361": "verified",
@@ -648,6 +668,7 @@
       "7d55648": "verified",
       "7d5b4a7": "verified",
       "7df37e8": "verified",
+      "7e26acbe": "uuidFragments",
       "7e4858c": "verified",
       "7e4b0b1": "verified",
       "7e62e6998502cfa08f42f69ee9e434744195b0a2": "verified",
@@ -671,6 +692,7 @@
       "823b715": "verified",
       "824e03f": "verified",
       "829f603": "verified",
+      "82ad877c": "uuidFragments",
       "82c81c1": "verified",
       "839d8ea": "verified",
       "840ce1e9": "verified",
@@ -680,9 +702,13 @@
       "85cf61e": "verified",
       "86b2878": "verified",
       "8722aed9": "uuidFragments",
+      "8723075386": "numericRunOrDeploymentIds",
+      "8723092265": "numericRunOrDeploymentIds",
       "87475e1": "verified",
+      "87e08091": "uuidFragments",
       "87ffd48f": "uuidFragments",
       "8892a26": "verified",
+      "889340866ed5337ef141833310edaf9fe33eca44": "crossRepoRis",
       "88afe0d": "verified",
       "88dceae": "verified",
       "899d5757": "verified",
@@ -728,6 +754,7 @@
       "93e9fbc9": "verified",
       "93f67e3": "verified",
       "9415f42d": "verified",
+      "946bc91f": "verified",
       "94a82bf": "verified",
       "956b685": "verified",
       "95b355b": "verified",
@@ -785,6 +812,7 @@
       "a39111d": "verified",
       "a39111df": "verified",
       "a39111df16fb9807e294957393fa2de7aa39e4b7": "verified",
+      "a3a114472f769fad2d7af924d57886367198af51": "crossRepoRis",
       "a3b8f6e": "verified",
       "a3c9a04": "verified",
       "a3e9609": "verified",
@@ -801,6 +829,9 @@
       "a738122f": "verified",
       "a77df49": "verified",
       "a7d0ede": "verified",
+      "a89a75f": "verified",
+      "a89a75fe": "verified",
+      "a89a75fe8cd55f6ccc81909a866c49c924e0920d": "verified",
       "a8ec5be": "verified",
       "a8f28f2": "verified",
       "a8f7c94": "verified",
@@ -830,6 +861,7 @@
       "b0b5ff20": "verified",
       "b0b5ff204c91e999c4607c198d61382b1cdd8bfb": "verified",
       "b0ce857": "verified",
+      "b1f8ddf": "crossRepoRis",
       "b229bf3": "verified",
       "b23635b": "crossRepoRis",
       "b2d1e75": "verified",
@@ -887,9 +919,11 @@
       "bf2da3e6": "verified",
       "bf3202e": "verified",
       "bf4b47f": "verified",
+      "bfe203ec38ff6662986fad691cf8d56dcc59a8d9": "crossRepoRis",
       "c0291799": "verified",
       "c058555": "verified",
       "c0a022a": "verified",
+      "c0cea342": "uuidFragments",
       "c12d7a4": "verified",
       "c186619": "verified",
       "c1cb1f8": "verified",
@@ -912,6 +946,7 @@
       "c4acec5": "verified",
       "c4c5bafe": "verified",
       "c5f35ef": "verified",
+      "c6417879": "uuidFragments",
       "c6430aa": "verified",
       "c67883a": "verified",
       "c68a9179": "verified",
@@ -1018,6 +1053,7 @@
       "e84eaf40": "uuidFragments",
       "e894229": "verified",
       "e92d78b": "verified",
+      "e95fe48": "crossRepoRis",
       "e9a4116": "verified",
       "e9b60a6": "verified",
       "e9d47d2": "verified",
@@ -1029,7 +1065,10 @@
       "eaed775e": "verified",
       "eb2ad4a": "verified",
       "eb36d40": "verified",
+      "eb68758a": "uuidFragments",
+      "eb68758af76d6f6919b6bade37a2bf9667c37ed5": "crossRepoRis",
       "eb6cf6a": "verified",
+      "ebe74146": "uuidFragments",
       "ec0456a": "crossRepoRis",
       "ec0456aa": "uuidFragments",
       "ec7abfa": "verified",
@@ -1083,6 +1122,7 @@
       "fbe58e1": "verified",
       "fbefde3": "verified",
       "fc84d20": "verified",
+      "fd02722": "crossRepoRis",
       "fd34362": "verified",
       "fd343621": "verified",
       "fd92230": "verified",
@@ -1211,6 +1251,8 @@
       "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
       "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
       "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
+      "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B-CONTRACT-CORRECTION-EXECUTION-LOG.md",
+      "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
       "docs/reports/JM-MULTITAB-SESSION-INTEGRITY-01.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01-INTEGRATION-REVIEW-REPORT.md",
@@ -1332,8 +1374,8 @@
     ]
   },
   "linkCheck": {
-    "files": 949,
-    "links": 514,
+    "files": 970,
+    "links": 515,
     "localLinks": 375,
     "broken": [
       {
@@ -9085,6 +9127,290 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A-ROOT-CAUSE-ANALYSIS.md",
+      "bytes": 58211,
+      "contentHash": "42e8e73680b88dbc",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A — Production MOCEF Export/Import Roundtrip — Root Cause Analysis & Data Integrity Assessment",
+      "category": "diagnosis",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-19",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B-CONTRACT-CORRECTION-EXECUTION-LOG.md",
+      "bytes": 30689,
+      "contentHash": "afea3c140a4e0621",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B — MOCEF Export/Import Contract Correction, Safe Portfolio Roundtrip & Authoring Workflow",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-02-30",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C-AUTHENTICATED-RIS-IMPORT-DISCOVERY.md",
+      "bytes": 67962,
+      "contentHash": "03908f006ab7a3bc",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C — Authenticated MOCEF Import — Persistent RIS Integration & Safety Contract",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-01-EXECUTION-LOG.md",
+      "bytes": 28640,
+      "contentHash": "e013642e265463fa",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-01 — Existing Application Write Path Security Remediation — Execution Log",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-11-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-02-OPERATIONAL-READINESS.md",
+      "bytes": 18944,
+      "contentHash": "5433b890ca6d055b",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-02 — Operational Security Readiness & Release Decision",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-11-08",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D-SECURITY-SCOPE-RECONCILIATION-STOP.md",
+      "bytes": 33797,
+      "contentHash": "cb1c833f1e55012f",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D — MOCEF 2.16.1 Controlled Hotfix Preparation & Owner Preview — P1 Security-Scope STOP",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md",
+      "bytes": 9513,
+      "contentHash": "54f1f67e71a291d4",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E — Main Synchronization, Consent Preservation & MOCEF Integration Acceptance (Review Resume)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        172,
+        171
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E",
+        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-REVIEW-RESUME"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01.md",
+      "bytes": 11605,
+      "contentHash": "e96f5b9c526c1c0a",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01 — Shared Content-Detected Import Dialog",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03-TOP-WORKSPACE-AND-EXPORT-IMPORT-DISCOVERABILITY.md",
+      "bytes": 10251,
+      "contentHash": "6cfb777776602a05",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03 — MOCEF Top-Level Collapsible Workspace & Export-to-Import Discoverability",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION.md",
+      "bytes": 33011,
+      "contentHash": "3e01b74e3237ae2a",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — Acceptance Reconciliation: Contract Matrix, 31-Create Real-World Roundtrip, 31/100/1.000 St",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-COMPACT-PREVIEW-CONFLICT-SESSION-ROUNDTRIP.md",
+      "bytes": 13897,
+      "contentHash": "32eb025707ece923",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — Compact Import Preview, Conflict Management, Session Continuity Analysis & Real-World Round",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05-CONTROLLED-COMBINED-PREVIEW-INTEGRATION-AND-OWNER-ACCEPTANCE-HANDOFF.md",
+      "bytes": 19427,
+      "contentHash": "7a308cd980a99ebd",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05 — Controlled Combined Preview Integration and Owner Acceptance Handoff",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-MOCEF-RELEASE-2-14-0-EXECUTION-LOG.md",
       "bytes": 7245,
       "contentHash": "148017e94058cc0a",
@@ -11596,6 +11922,92 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-01-PRODUCTION-CAPABILITY-VERIFICATION.md",
+      "bytes": 18732,
+      "contentHash": "fe1fb5e8a509ae69",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-01 — Production Capability Verification — Consent v4 & Owner-scoped Idempotency",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "ACTUAL PRODUCTION CAPABILITIES VERIFIED (RIS v4 proof/re-consent/owner-scoped idempotency + primary production flags) — ",
+      "firstDate": "2026-12-15",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        15,
+        25,
+        19
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-02-ACCOUNT-BLOCKER-RESUME.md",
+      "bytes": 9991,
+      "contentHash": "9daafb3844142773",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-02 — Account-Blocker Resume — Provisioning Plan",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "ACCOUNT BLOCKER CONFIRMED (NO EXISTING SUITABLE SYNTHETIC SESSION) — MINIMAL PROVISIONING PLAN FOR EXACTLY ONE SYNTHETIC",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-02-ALLOWLIST-PRECONDITION-STOP.md",
+      "bytes": 5567,
+      "contentHash": "907b6bdb42414d71",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-02 — Resume Precondition STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "DUAL QA ALLOWLIST PRECONDITION FAILED — STOP BEFORE BROWSER/LOGIN/E01–E09 — OWNER ACCOUNT AND ALL EXISTING DATA/CONFIG U",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-MOCEF-OPERATIONAL-READINESS-02-SYNTHETIC-CONSENT-LIVE-ACCEPTANCE-STOP.md",
+      "bytes": 12991,
+      "contentHash": "b4c36d2a3ae6fe4a",
+      "title": "JM-RIS-MOCEF-OPERATIONAL-READINESS-02 — Controlled Synthetic Consent v4 Live Acceptance — P0 STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-MOCEF-OPERATIONAL-READINESS-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-RIS-PRIVACY-RG09-ALIGNMENT-01-CROSS-REPO-REPORT.md",
       "bytes": 8246,
       "contentHash": "69ad40169a542091",
@@ -11656,6 +12068,90 @@
         "2026-11-07 · JM-RIS-PRIVACY-RG09-PREVIEW-QA-02"
       ],
       "assetRefCount": 1,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-RIS-QA-CONSENT-ACCESS-RECOVERY-01-ALLOWLIST-PARTIAL-STOP.md",
+      "bytes": 6766,
+      "contentHash": "c096a5e2df775fc5",
+      "title": "JM-RIS-QA-CONSENT-ACCESS-RECOVERY-01 — Complete Allowlist Recovery — Partial RIS Update + Vercel Owner Coordination STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "RIS ALLOWLIST UPDATED AND VERIFIED — VERCEL ALLOWLIST UPDATE BLOCKED ON SAFE HIDDEN VALUE — NO REDEPLOY/BROWSER/CONSENT ",
+      "firstDate": "2026-12-07",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-QA-CONSENT-ACCESS-RECOVERY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-QA-TEST-IDENTITY-01-QA-IDENTITY-VERIFIED-ALLOWLIST-BLOCKED.md",
+      "bytes": 6878,
+      "contentHash": "fcc93e65f19d9a68",
+      "title": "JM-RIS-QA-TEST-IDENTITY-01 — New QA Identity Verified — Dual Allowlist Update Blocked by Hidden Vercel Value",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": "NEW SYNTHETIC QA IDENTITY VERIFIED IN PRODUCTION COGNITO — DUAL ALLOWLIST UPDATE READY ONLY AFTER SAFE VERCEL SECRET PRE",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-QA-TEST-IDENTITY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/JM-RIS-QA-TEST-IDENTITY-01-RESUME-VERIFICATION-STOP.md",
+      "bytes": 7382,
+      "contentHash": "ff07247fb4e03395",
+      "title": "JM-RIS-QA-TEST-IDENTITY-01 — Resume Verification STOP",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-QA-TEST-IDENTITY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-RIS-QA-TEST-IDENTITY-01-SYNTHETIC-QA-IDENTITY-PREPARATION.md",
+      "bytes": 12489,
+      "contentHash": "924651d946f6ac07",
+      "title": "JM-RIS-QA-TEST-IDENTITY-01 — Dedicated Synthetic Production QA Identity — P0–P4 Preparation",
+      "category": "privacy-ris",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-19 · JM-RIS-QA-TEST-IDENTITY-01"
+      ],
+      "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
@@ -16581,6 +17077,30 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md",
+      "bytes": 10594,
+      "contentHash": "1903c26d138e256b",
+      "title": "REL-2026-12-21-2-17-1 — Release Candidate 2.17.1 (PATCH; PR #175) & UX-06 Profile Navigation Scroll Reset",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-21",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · rel-2026-12-21-2-17-1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md",

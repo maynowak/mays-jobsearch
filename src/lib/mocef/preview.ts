@@ -50,6 +50,65 @@ export interface MocefPreview {
   fingerprint: string;
   canApply: boolean;
   warnings: string[];
+  /** Stable key of the repository instance the preview was computed against. */
+  repositoryKey?: string;
+  /** Identity/context key supplied by the caller when the preview was computed. */
+  contextKey?: string;
+  /** Combined repository + context binding included in the fingerprint. */
+  bindingKey?: string;
+  /** Application stock in the repository before applying the preview. */
+  beforeCount?: number;
+  /** Projected application stock after applying the preview. */
+  afterCount?: number;
+}
+
+export interface MocefRepositoryBinding {
+  repositoryKey: string;
+  contextKey: string;
+  bindingKey: string;
+}
+
+const REMOTE_REPOSITORY_MARKER = Symbol.for("mays.applicationRepository.remote");
+const repositoryKeys = new WeakMap<object, string>();
+let nextRepositoryKey = 0;
+
+/**
+ * Stable identity for a repository instance. Never derived from data or
+ * serialized: swapping repositories must change the binding so a stale
+ * preview can never be applied to a different repository object.
+ */
+export function repositoryContextKey(repository: ApplicationRepository): string {
+  if ((typeof repository !== "object" && typeof repository !== "function") || repository === null) {
+    return "invalid-repository";
+  }
+  let key = repositoryKeys.get(repository as object);
+  if (!key) {
+    nextRepositoryKey += 1;
+    key = `repository-${nextRepositoryKey}`;
+    repositoryKeys.set(repository as object, key);
+  }
+  return key;
+}
+
+export function repositoryBinding(
+  repository: ApplicationRepository,
+  contextKey = "",
+): MocefRepositoryBinding {
+  const repositoryKey = repositoryContextKey(repository);
+  const normalizedContext = contextKey ?? "";
+  return {
+    repositoryKey,
+    contextKey: normalizedContext,
+    bindingKey: `${repositoryKey}::${normalizedContext}`,
+  };
+}
+
+/** Marker set by the RIS remote adapters; such repositories are never workflow targets. */
+export function isRemoteApplicationRepository(repository: ApplicationRepository): boolean {
+  if ((typeof repository !== "object" && typeof repository !== "function") || repository === null) {
+    return false;
+  }
+  return (repository as unknown as Record<PropertyKey, unknown>)[REMOTE_REPOSITORY_MARKER] === true;
 }
 
 function targetFor(operation: MocefOperation): MocefTarget | null {
@@ -145,6 +204,21 @@ export async function previewMocefImport(
   document: MocefApplicationDocument,
   repository: ApplicationRepository,
   storageMode: "session" | "remote",
+  contextKey = "",
+): Promise<MocefPreview> {
+  return previewMocefImportForBinding(
+    document,
+    repository,
+    storageMode,
+    repositoryBinding(repository, contextKey),
+  );
+}
+
+async function previewMocefImportForBinding(
+  document: MocefApplicationDocument,
+  repository: ApplicationRepository,
+  storageMode: "session" | "remote",
+  binding: MocefRepositoryBinding,
 ): Promise<MocefPreview> {
   if (document.kind !== "changes") {
     throw new MocefError("mocef_operation_unsupported", "Only changes documents can be imported");
@@ -307,19 +381,40 @@ export async function previewMocefImport(
   const fingerprint = await sha256Hex(canonicalDocument({
     document,
     storageMode,
+    repositoryKey: binding.repositoryKey,
+    contextKey: binding.contextKey,
     versions: applications.map((application) => [application.localId, application.version, application.updatedAt]),
   } as never));
   const blockingStatuses = new Set<MocefPreviewStatus>([
     "duplicate", "version_conflict", "unknown_target", "storage_conflict", "unsupported", "blocked",
   ]);
-  const canApply = storageMode === "session" && typeof repository.runBatch === "function" && !items.some((entry) => blockingStatuses.has(entry.status));
-  return { document, storageMode, items, fingerprint, canApply, warnings };
+  const canApply =
+    storageMode === "session" &&
+    !isRemoteApplicationRepository(repository) &&
+    typeof repository.runBatch === "function" &&
+    !items.some((entry) => blockingStatuses.has(entry.status));
+  const beforeCount = applications.length;
+  const projectedCreates = items.filter((entry) => entry.status === "new").length;
+  const afterCount = beforeCount + projectedCreates;
+  return {
+    document,
+    storageMode,
+    items,
+    fingerprint,
+    canApply,
+    warnings,
+    repositoryKey: binding.repositoryKey,
+    contextKey: binding.contextKey,
+    bindingKey: binding.bindingKey,
+    beforeCount,
+    afterCount,
+  };
 }
 
 async function applyOperation(
   repository: ApplicationRepository,
   operation: MocefOperation,
-  userConfirmed: boolean,
+  explicitSubmissionConfirmed: boolean,
   documentId: string,
 ): Promise<void> {
   if (operation.op === "create") {
@@ -356,8 +451,10 @@ async function applyOperation(
       to: operation.to,
       at: operation.at ?? nowIso(),
       ...(operation.note ? { note: operation.note } : {}),
-      // A flag inside an imported file is never user confirmation.
-      ...(userConfirmed ? { confirmed: true } : {}),
+      // A flag inside an imported file or a generic batch confirmation is
+      // never per-item user confirmation; only an explicit submitted
+      // operation ID (checked before this call) may set confirmed.
+      ...(explicitSubmissionConfirmed ? { confirmed: true } : {}),
     });
     return;
   }
@@ -382,24 +479,50 @@ export async function applyMocefImport(
   storageMode: "session" | "remote",
   expectedFingerprint: string,
   userConfirmed: boolean,
+  contextKey = "",
+  confirmedOperationIds: readonly string[] = [],
 ): Promise<MocefPreviewItem[]> {
+  // The generic batch confirmation flag is retained for backward
+  // compatibility with non-submission imports, but it never authorizes a
+  // draft -> submitted transition.
+  void userConfirmed;
   if (storageMode !== "session") throw new MocefError("mocef_ris_import_blocked", "RIS mass import is blocked");
+  if (isRemoteApplicationRepository(repository)) {
+    throw new MocefError("mocef_ris_import_blocked", "RIS mass import is blocked");
+  }
+  const confirmedSubmissionIds = new Set(
+    confirmedOperationIds.filter((operationId): operationId is string => typeof operationId === "string"),
+  );
+  for (const operation of document.operations) {
+    if (operation.op !== "transition_status" || operation.to !== "submitted") continue;
+    if (!confirmedSubmissionIds.has(operation.operationId)) {
+      throw new MocefError(
+        "mocef_confirmation_required",
+        "Submission requires explicit per-operation user confirmation",
+      );
+    }
+  }
   if (!repository.runBatch) throw new MocefError("mocef_unsupported_repository", "This repository has no atomic batch boundary");
+  // Capture the caller's repository binding before runBatch swaps in its
+  // private clone; the clone is an implementation detail of the atomic write,
+  // not a different repository identity.
+  const binding = repositoryBinding(repository, contextKey);
   return repository.runBatch(async (active) => {
     // Recompute the fingerprint against the state inside the same locked
     // transaction boundary. A preview produced before another write is stale.
-    const preview = await previewMocefImport(document, active, storageMode);
+    const preview = await previewMocefImportForBinding(document, active, storageMode, binding);
     if (preview.fingerprint !== expectedFingerprint) {
       throw new MocefError("mocef_preview_stale", "Preview is stale; reload the applications and preview again");
     }
     if (!preview.canApply) throw new MocefError("mocef_conflict", "Import has blocking preview items");
-    if (!userConfirmed && preview.items.some((item) => item.status === "needs_confirmation")) {
-      throw new MocefError("mocef_confirmation_required", "Submission requires explicit user confirmation");
-    }
     for (const operation of document.operations) {
       const item = preview.items.find((entry) => entry.operationId === operation.operationId);
       if (item?.status === "unchanged") continue;
-      await applyOperation(active, operation, userConfirmed, document.documentId);
+      const explicitSubmissionConfirmed =
+        operation.op === "transition_status" &&
+        operation.to === "submitted" &&
+        confirmedSubmissionIds.has(operation.operationId);
+      await applyOperation(active, operation, explicitSubmissionConfirmed, document.documentId);
     }
     return preview.items;
   });

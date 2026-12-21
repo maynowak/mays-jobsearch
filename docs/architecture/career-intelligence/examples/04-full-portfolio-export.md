@@ -1,6 +1,6 @@
 # MOCEF — Vollständiger Bestandsexport (synthetisch, autorisierter Ausschnitt)
 
-**Hinweis:** Dies ist ein synthetischer, selektiver Export. Kontaktdaten, CV-Rohdaten und Tokens sind ausgeschlossen. Keine Schreiboperation.
+**Hinweis:** Dies ist ein synthetischer, selektiver Export (`kind: "portfolio"`). Kontaktdaten, CV-Rohdaten und Tokens sind ausgeschlossen. Keine Schreiboperation; Portfolio-Snapshots sind schreibgeschützt. Für Änderungen muss daraus ein neues gültiges `kind: "changes"`-Dokument erzeugt werden.
 
 ## Maschinendaten
 

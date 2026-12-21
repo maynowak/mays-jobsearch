@@ -70,7 +70,7 @@ afterEach(() => {
 });
 
 describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS-01 heading", () => {
-  it("offers the three areas, keeps applications management before the workspace and preserves state", async () => {
+  it("offers the three areas, places the single workspace directly below the area navigation and preserves state", async () => {
     renderApplications();
     await screen.findByRole("heading", { name: "First Job" });
 
@@ -84,10 +84,17 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS
       expect(areaButton).not.toHaveClass("applications-area-button--active");
     }
 
-    // Opening the workspace must not push applications management or the career
-    // dashboard down: both sit before the contained MOCEF workspace in the flow.
+    // UX-03: the contained MOCEF workspace sits directly below the area
+    // navigation, before career dashboard and applications management, with
+    // exactly one instance and no duplicate at the page end.
     expect(document.querySelector(".applications-layout")).not.toBeNull();
     expect(document.querySelector(".applications-career")).not.toBeNull();
+    expect(document.querySelectorAll("#mocef-workspace")).toHaveLength(1);
+    expect(document.querySelectorAll(".mocef-workspace")).toHaveLength(1);
+    const workspaceBeforeOpen = document.getElementById("mocef-workspace") as HTMLElement;
+    expect(document.getElementById("mocef-workspace-panel")).toHaveAttribute("hidden");
+    expect(areaNav.compareDocumentPosition(workspaceBeforeOpen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
     fireEvent.click(mocefArea);
     expect(await screen.findByRole("tab", { name: "Export" })).toBeInTheDocument();
     expect(mocefArea).not.toHaveAttribute("aria-current");
@@ -97,8 +104,12 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-06 area structure and OBS
     const workspace = document.getElementById("mocef-workspace") as HTMLElement;
     const layout = document.querySelector(".applications-layout") as HTMLElement;
     const career = document.querySelector(".applications-career") as HTMLElement;
-    expect(layout.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(career.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const management = document.querySelector(".applications-management") as HTMLElement;
+    expect(workspace.compareDocumentPosition(career) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(workspace.compareDocumentPosition(layout) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(career.compareDocumentPosition(management) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(management.compareDocumentPosition(workspace) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(0);
+    expect(document.getElementById("mocef-workspace-panel")).not.toHaveAttribute("hidden");
 
     // OBS-01: own workspace heading, no "Profil" label on the workspace itself.
     expect(within(workspace).getByRole("heading", { level: 3, name: "MOCEF-Austausch" })).toBeInTheDocument();
@@ -349,18 +360,23 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-12 compact career KPIs", 
   });
 });
 
-describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-14 unified return/close action", () => {
-  it("offers exactly one clear return destination and keeps focus and state", () => {
+describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-03 unified collapse action", () => {
+  it("offers exactly one clear collapse action and keeps focus and state", () => {
     renderWorkspace();
     fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
-    expect(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" })).toBeInTheDocument();
+    const collapse = screen.getByRole("button", { name: "Einklappen" });
+    expect(collapse).toBeInTheDocument();
+    expect(collapse).toHaveAttribute("aria-expanded", "true");
+    expect(collapse).toHaveAttribute("aria-controls", "mocef-workspace-panel");
+    expect(collapse.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("button", { name: "Zurück zu den Bewerbungen" })).toBeNull();
     expect(screen.queryByRole("button", { name: "MOCEF-Arbeitsbereich schließen" })).toBeNull();
-    expect(screen.getAllByRole("button", { name: /zurück|schließen/i }).filter((button) =>
-      /Zurück zu den Bewerbungen|MOCEF-Arbeitsbereich schließen/.test(button.textContent ?? "")
+    expect(screen.getAllByRole("button", { name: /einklappen|schließen/i }).filter((button) =>
+      /Einklappen|MOCEF-Arbeitsbereich schließen/.test(button.textContent ?? "")
     )).toHaveLength(1);
 
     fireEvent.click(screen.getByRole("checkbox", { name: "Second Job" }));
-    fireEvent.click(screen.getByRole("button", { name: "Zurück zu den Bewerbungen" }));
+    fireEvent.click(collapse);
     expect(screen.queryByRole("tab", { name: "Export" })).toBeNull();
     const openButton = screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" });
     expect(openButton).toHaveFocus();
