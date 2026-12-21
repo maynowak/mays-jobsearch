@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2163,
-    "topLevelReports": 824,
+    "reportFilesTotal": 2165,
+    "topLevelReports": 826,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397758113
+    "bytes": 397789277
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 750,
+      "entries": 751,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-21",
-      "reportRefs": 814,
+      "reportRefs": 816,
       "prs": [
         1,
         2,
@@ -108,7 +108,9 @@
         171,
         172,
         173,
-        175
+        175,
+        177,
+        178
       ]
     },
     "missingReports": [
@@ -140,7 +142,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 969,
+      "tokens": 976,
       "verified": true,
       "numericRunOrDeploymentIds": 61,
       "uuidFragments": 44,
@@ -294,6 +296,8 @@
       "1553a5a": "verified",
       "15f86fb": "verified",
       "166fec9": "verified",
+      "167e622": "verified",
+      "167e6223": "verified",
       "16b9d7df": "verified",
       "16e7080": "verified",
       "16f504aa": "uuidFragments",
@@ -411,6 +415,7 @@
       "36ca447": "verified",
       "37503a9": "crossRepoRis",
       "37c5f533": "verified",
+      "37c6f108": "verified",
       "37cf1a20": "verified",
       "383cbfd6": "verified",
       "38967ab": "verified",
@@ -454,6 +459,7 @@
       "431f938": "verified",
       "4364eab": "verified",
       "438fa4f": "crossRepoRis",
+      "44043ed7": "verified",
       "44797c0d": "verified",
       "44a50fc61f7a": "uuidFragments",
       "451c12e": "crossRepoRis",
@@ -778,6 +784,7 @@
       "982e752": "verified",
       "982e752d": "verified",
       "982e752d97cfe3227039d4e8a7a8f744e6154719": "verified",
+      "99005ee6": "verified",
       "994e588": "verified",
       "994e5881": "verified",
       "998bb95": "verified",
@@ -995,6 +1002,8 @@
       "cfc12c43": "verified",
       "cff9e77": "verified",
       "d05a953": "verified",
+      "d16e8c1b": "verified",
+      "d16e8c1bad6400e3c04862184d64ab3676774e81": "verified",
       "d183105": "verified",
       "d1a203a5": "verified",
       "d206ca2": "verified",
@@ -1386,8 +1395,8 @@
     ]
   },
   "linkCheck": {
-    "files": 970,
-    "links": 515,
+    "files": 972,
+    "links": 516,
     "localLinks": 375,
     "broken": [
       {
@@ -9470,6 +9479,31 @@
       ]
     },
     {
+      "path": "docs/reports/JM-MOCEF-SECURITY-HOTFIX-01-CODEQL-INSECURE-RANDOMNESS-REMEDIATION.md",
+      "bytes": 16024,
+      "contentHash": "08d2cbdc5fe7781f",
+      "title": "JM-MOCEF-SECURITY-HOTFIX-01 — Remediation of Four CodeQL HIGH Findings after Release 2.17.1",
+      "category": "security",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-21",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175,
+        176
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-SECURITY-HOTFIX-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-MOCEF-UX-HOTFIX-01.md",
       "bytes": 5529,
       "contentHash": "96d9b9f06302861e",
@@ -17112,6 +17146,32 @@
       "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-21-2-17-2-RELEASE-CANDIDATE.md",
+      "bytes": 15140,
+      "contentHash": "f8cc381452e2ab64",
+      "title": "REL-2026-12-21-2-17-2 — Release Candidate 2.17.2 (PATCH; PR #178) — MOCEF Insecure Randomness Security Hotfix (Signed Replacement for PR #17",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-21",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        178,
+        177
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · rel-2026-12-21-2-17-2"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker",
+        "self-declared-superseded-or-historical"
       ]
     },
     {

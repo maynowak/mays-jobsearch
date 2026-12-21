@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "43f1b9fc3e1ac895e1dd8ba7c5a53173706b7a4a17ff444d8cb3ebfb95f1981e",
-  "reviewReason": "Release 2.17.1 closure: ledger released/approved, changelog truth, report production verification, auditlog closure, indexes; docs-only, version 2.17.1, no product changes"
+  "shaTokenEvidenceSha256": "9af70806d81efd198228f2a307e5f1825309e6de9a0a8c07a4634a11a7e3adaf",
+  "reviewReason": "Add signed 2.17.2 security hotfix release candidate report, DE/EN notes, auditlog and replacement PR #178 metadata (identical product tree to 44043ed7; supersedes PR #177; prepared/pending; no merge/release)"
 }
