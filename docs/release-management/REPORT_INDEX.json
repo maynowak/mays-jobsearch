@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2159,
-    "topLevelReports": 820,
+    "reportFilesTotal": 2160,
+    "topLevelReports": 821,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397673146
+    "bytes": 397687043
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 747,
+      "entries": 748,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-21",
-      "reportRefs": 810,
+      "reportRefs": 811,
       "prs": [
         1,
         2,
@@ -107,7 +107,8 @@
         170,
         171,
         172,
-        173
+        173,
+        175
       ]
     },
     "missingReports": [
@@ -139,10 +140,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 947,
+      "tokens": 948,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
-      "uuidFragments": 40,
+      "uuidFragments": 41,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -665,6 +666,7 @@
       "7d55648": "verified",
       "7d5b4a7": "verified",
       "7df37e8": "verified",
+      "7e26acbe": "uuidFragments",
       "7e4858c": "verified",
       "7e4b0b1": "verified",
       "7e62e6998502cfa08f42f69ee9e434744195b0a2": "verified",
@@ -1363,7 +1365,7 @@
     ]
   },
   "linkCheck": {
-    "files": 966,
+    "files": 967,
     "links": 514,
     "localLinks": 375,
     "broken": [
@@ -9320,6 +9322,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-COMPACT-PREVIEW-CONFLICT-SESSION-ROUNDTRIP.md",
+      "bytes": 13897,
+      "contentHash": "32eb025707ece923",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — Compact Import Preview, Conflict Management, Session Continuity Analysis & Real-World Round",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

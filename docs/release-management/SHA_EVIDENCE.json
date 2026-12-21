@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "e2f305d3b75ec0f3867fe85086dc287f22d10c8faf0bc9de0ba6d6893062cec9",
-  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03 local signed checkpoint; full suite 357 passed/0 fail; consent gate PASS; browser E2E 35/35; review+visual PASS-WITH-NOTES"
+  "shaTokenEvidenceSha256": "d935927ea02401bedf56c22432b542a8eda22a19eb483944747fe944ab89dcec",
+  "reviewReason": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 local checkpoint; full suite 359 passed/0 fail; consent gate PASS; browser roundtrip 32/32; review+visual PASS-WITH-NOTES"
 }

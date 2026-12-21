@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 873 |
-| Einträge mit Report-Verweis | 825 |
-| Verknüpfte Reports | 820 |
+| Log-Einträge | 874 |
+| Einträge mit Report-Verweis | 826 |
+| Verknüpfte Reports | 821 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -988,4 +988,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-20 | JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-REVIEW-RESUME | **COMPLETE — INDEPENDENT REVIEW PASS-WITH-NOTES — NEMO VISUAL ACCEPTANCE PASS-WITH-NOTES — VISUAL BLOCKERS FIXED & VERIFIED — CONSENT REGRESSION PRESERVED — READY FOR CONTROLLED PREVIEW** | docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md |
 | 2026-12-20 | JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01 | **LOCAL SIGNED CHECKPOINT READY — OWNER APPROVAL PENDING — NO PUSH / NO MERGE / NO PRODUCTION DEPLOY**; Basis `5739cb31`, Branch `feature/jm-mocef-import-ux-01`, Version `2.17.0` unverändert; kein Release/Tag/Deployment, keine AWS/RIS/Cognito/Allowlist-Mutation, keine Produktiv-Credentials. | docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01.md |
 | 2026-12-21 | JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03 | **LOCAL SIGNED CHECKPOINT READY — OWNER APPROVAL PENDING — NO PUSH / NO MERGE / NO PRODUCTION DEPLOY**; Branch `feature/jm-mocef-import-ux-03` auf Basis `946bc91f`; Version `2.17.0` unverändert; kein Remote-Push/PR-Update, keine AWS/RIS/Cognito/Allowlist-Mutation. | docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03-TOP-WORKSPACE-AND-EXPORT-IMPORT-DISCOVERABILITY.md |
+| 2026-12-21 | JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 | **LOCAL SIGNED CHECKPOINT READY — OWNER APPROVAL PENDING — NO PUSH / NO MERGE / NO DEPLOY / NO PRODUCTION MUTATION**; Branch `feature/jm-mocef-import-ux-04` auf Basis `7e26acbe`; Version `2.17.0` unverändert; PR #175 remote bleibt `946bc91f`; `origin/main` `75606740`. | docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-COMPACT-PREVIEW-CONFLICT-SESSION-ROUNDTRIP.md |
 

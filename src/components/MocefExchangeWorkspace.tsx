@@ -168,6 +168,94 @@ function understandableWarning(warning: string, t: (key: string) => string): str
   return warning;
 }
 
+type Translate = (key: string, vars?: Record<string, string | number>) => string;
+
+function previewSummaryLine(t: Translate, changes: number, blockers: number): string {
+  const changesKey =
+    changes === 1 ? "mocef.preview.summary.changesOne" : "mocef.preview.summary.changesOther";
+  const blockersKey =
+    blockers === 1 ? "mocef.preview.summary.blockersOne" : "mocef.preview.summary.blockersOther";
+  return `${t(changesKey, { count: changes })} · ${t(blockersKey, { count: blockers })}`;
+}
+
+// Known preview reasons are localized for display only. Conflict reports keep
+// the contract's raw safe reasons and unknown/dynamic strings pass through
+// unchanged.
+const PREVIEW_REASON_KEYS: Record<string, string> = {
+  "An application for this job already exists": "mocef.conflict.reason.duplicate",
+  "Target application was not found": "mocef.conflict.reason.unknownTarget",
+  "Target storage does not match the active repository": "mocef.conflict.reason.storageConflict",
+  "RIS mass import is blocked; use an individual compatible Write through the existing BFF":
+    "mocef.conflict.reason.risBlocked",
+  "Specified version does not match the current application version": "mocef.conflict.reason.versionMismatch",
+  "Submission requires explicit user confirmation": "mocef.preview.reason.confirmationRequired",
+  "History cannot be added to a draft": "mocef.preview.reason.historyDraft",
+  "History event ID already exists": "mocef.preview.reason.historyEventExists",
+  "Cover-letter version belongs to another job": "mocef.preview.reason.coverLetterJobMismatch",
+  "Invalid cover-letter version timestamp": "mocef.preview.reason.coverLetterTimestamp",
+  "Invalid history event": "mocef.preview.reason.invalidHistoryEvent",
+  "Invalid follow-up": "mocef.preview.reason.invalidFollowUp",
+  "Invalid cover-letter version": "mocef.preview.reason.invalidCoverLetterVersion",
+  "Invalid create input": "mocef.preview.reason.invalidCreateInput",
+  "Unsupported update": "mocef.preview.reason.unsupportedUpdate",
+  "Invalid transition": "mocef.preview.reason.invalidTransition",
+};
+
+function localizedPreviewReason(reason: string, t: Translate): string {
+  const versionMatch = /^Expected version (\d+), current (\d+)$/.exec(reason);
+  if (versionMatch) {
+    return t("mocef.conflict.reason.versionConflict", {
+      expected: versionMatch[1],
+      actual: versionMatch[2],
+    });
+  }
+  const transitionMatch = /^Invalid status transition (\w+) -> (\w+)$/.exec(reason);
+  if (transitionMatch) {
+    return t("mocef.preview.reason.invalidStatusTransition", {
+      from: transitionMatch[1],
+      to: transitionMatch[2],
+    });
+  }
+  const key = PREVIEW_REASON_KEYS[reason];
+  return key ? t(key) : reason;
+}
+
+const PREVIEW_OP_KEYS: Record<string, string> = {
+  create: "mocef.preview.op.create",
+  update: "mocef.preview.op.update",
+  transition_status: "mocef.preview.op.transition_status",
+  append_history: "mocef.preview.op.append_history",
+  set_follow_up: "mocef.preview.op.set_follow_up",
+  add_cover_letter_version: "mocef.preview.op.add_cover_letter_version",
+};
+
+function operationLabel(op: string, t: Translate): string {
+  const key = PREVIEW_OP_KEYS[op];
+  return key ? t(key) : op;
+}
+
+// Normal preview rows already show the status ("Neu"/"Update"). For plain
+// create/update operations that status fully communicates the action, so the
+// operation label is omitted there to avoid "Neu Neu"/"Update Update".
+// Other operations (status change, history, follow-up, cover letter) and
+// unchanged/conflict rows keep the localized operation label.
+function showsOperationLabelInNormalItem(item: MocefPreviewItem): boolean {
+  if (item.status === "new" && item.op === "create") return false;
+  if (item.status === "update" && item.op === "update") return false;
+  return true;
+}
+
+// Conflict cards already show target/version metadata plus a status-specific
+// action hint for these statuses, so repeating the raw reason adds no value.
+// Unsupported reasons stay visible because they often carry dynamic details.
+const REDUNDANT_CONFLICT_REASON_STATUSES = new Set<MocefPreviewItem["status"]>([
+  "duplicate",
+  "version_conflict",
+  "unknown_target",
+  "storage_conflict",
+  "blocked",
+]);
+
 function exportSelectionFrom(selection: MocefExportSelection, summaryOnly: boolean): MocefExportSelection {
   const { includeSalary, ...rest } = selection;
   return {
@@ -246,22 +334,19 @@ function CollapseIcon() {
   );
 }
 
-function Diff({ item }: { item: MocefPreviewItem }) {
+function DiffContent({ item }: { item: MocefPreviewItem }) {
   const { t } = useLang();
   return (
-    <details className="mocef-preview__diff">
-      <summary>{t("mocef.preview.diff")}</summary>
-      <div className="mocef-preview__diff-grid">
-        <div>
-          <strong>{t("mocef.preview.before")}</strong>
-          <pre>{JSON.stringify(item.before ?? null, null, 2)}</pre>
-        </div>
-        <div>
-          <strong>{t("mocef.preview.after")}</strong>
-          <pre>{JSON.stringify(item.after ?? null, null, 2)}</pre>
-        </div>
+    <div className="mocef-preview__diff-grid">
+      <div>
+        <strong>{t("mocef.preview.before")}</strong>
+        <pre>{JSON.stringify(item.before ?? null, null, 2)}</pre>
       </div>
-    </details>
+      <div>
+        <strong>{t("mocef.preview.after")}</strong>
+        <pre>{JSON.stringify(item.after ?? null, null, 2)}</pre>
+      </div>
+    </div>
   );
 }
 
@@ -617,6 +702,7 @@ export default function MocefExchangeWorkspace({
 
   const parseAndPreview = async (markdown: string) => {
     const epoch = ++previewEpochRef.current;
+    setMessage("");
     setImportError("");
     setPreview(null);
     setReadOnlyConflict(null);
@@ -795,6 +881,25 @@ export default function MocefExchangeWorkspace({
     }
   };
 
+  const downloadAllConflictReports = () => {
+    if (!preview) return;
+    // Build every report before downloading so a contract error cannot leave a
+    // partial set behind. Downloads are read-only and never touch the repository.
+    const inputs: MocefConflictReportInput[] = [];
+    for (const item of conflictItems) {
+      const input = conflictReportInputFor(preview.document, item, storage);
+      if (input) inputs.push(input);
+    }
+    if (inputs.length === 0) return;
+    try {
+      const files = inputs.map((input) => buildConflictReport(input));
+      for (const file of files) downloadFile(file.fileName, file.markdown);
+      setMessage(t("mocef.conflict.reportAllDone", { count: files.length }));
+    } catch {
+      setImportError(t("mocef.conflict.reportFailed"));
+    }
+  };
+
   const onFile = (event: ChangeEvent<HTMLInputElement>) => {
     const input = event.currentTarget;
     const file = input.files?.[0];
@@ -840,6 +945,23 @@ export default function MocefExchangeWorkspace({
     () => (preview?.items ?? []).filter((item) => isBlockingPreview(item)),
     [preview]
   );
+  const normalItems = useMemo(
+    () => (preview?.items ?? []).filter((item) => !isBlockingPreview(item)),
+    [preview]
+  );
+  const conflictGroups = useMemo(() => {
+    const groups: Array<{ status: MocefPreviewItem["status"]; count: number }> = [];
+    for (const item of conflictItems) {
+      const existing = groups.find((entry) => entry.status === item.status);
+      if (existing) existing.count += 1;
+      else groups.push({ status: item.status, count: 1 });
+    }
+    return groups;
+  }, [conflictItems]);
+  const reportableConflictCount = useMemo(() => {
+    if (!preview) return 0;
+    return conflictItems.filter((item) => conflictReportInputFor(preview.document, item, storage) !== null).length;
+  }, [preview, conflictItems, storage]);
   const readOnlyConflictBody = readOnlyConflict?.conflict ?? null;
 
   return (
@@ -1113,7 +1235,7 @@ export default function MocefExchangeWorkspace({
 
           {tab === "import" && (
             <div id="mocef-panel-import" role="tabpanel" aria-labelledby="mocef-tab-import" className="mocef-import">
-              {storageMode === "remote" && <p className="mocef-warning" role="status">{t("mocef.import.risBlocked")}</p>}
+              {storageMode === "remote" && !preview && <p className="mocef-warning" role="status">{t("mocef.import.risBlocked")}</p>}
               <div className="mocef-drop" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
                 <p>{t("mocef.import.drop")}</p>
                 <input ref={fileRef} id="mocef-import-markdown-file" className="visually-hidden" type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
@@ -1233,40 +1355,98 @@ export default function MocefExchangeWorkspace({
                   <p className="mocef-hint">{t("mocef.portfolio.readOnlyNote")}</p>
                 </section>
               )}
-              {preview && (
+              {preview && (() => {
+                const ready = preview.canApply && conflictItems.length === 0;
+                const effectiveChanges =
+                  (counts.new ?? 0) + (counts.update ?? 0) + (counts.needs_confirmation ?? 0);
+                return (
                 <div className="mocef-preview">
-                  <div className="mocef-preview__summary">
-                    {Object.entries(counts).map(([status, count]) => <span key={status} className={`mocef-pill is-${status}`}>{statusLabel(t, status as MocefPreviewItem["status"])}: {count}</span>)}
-                  </div>
-                  {preview.warnings.length > 0 && (
-                    <section className="mocef-privacy mocef-preview__warnings" aria-label={t("mocef.import.warningsTitle")}>
-                      <strong>{t("mocef.import.warningsTitle")}</strong>
-                      {preview.warnings.map((warning) => (
-                        <p className="mocef-warning" key={warning}>{understandableWarning(warning, t)}</p>
-                      ))}
-                    </section>
-                  )}
+                  <section className="mocef-preview__overview" aria-label={t("mocef.preview.overviewTitle")}>
+                    <div className="mocef-preview__overview-head">
+                      <strong className="mocef-preview__overview-title">{t("mocef.preview.overviewTitle")}</strong>
+                      <span className={`mocef-preview__readiness ${ready ? "is-ready" : "is-blocked"}`}>
+                        {ready ? t("mocef.preview.ready") : t("mocef.preview.blocked")}
+                      </span>
+                    </div>
+                    <p className="mocef-preview__meta">
+                      {previewSummaryLine(t, effectiveChanges, conflictItems.length)}
+                    </p>
+                    <div className="mocef-preview__summary">
+                      {Object.entries(counts).map(([status, count]) => <span key={status} className={`mocef-pill is-${status}`}>{statusLabel(t, status as MocefPreviewItem["status"])}: {count}</span>)}
+                    </div>
+                    {preview.warnings.length > 0 && (
+                      <section className="mocef-privacy mocef-preview__warnings" aria-label={t("mocef.import.warningsTitle")}>
+                        <strong>{t("mocef.import.warningsTitle")}</strong>
+                        {preview.warnings.map((warning) => (
+                          <p className="mocef-warning" key={warning}>{understandableWarning(warning, t)}</p>
+                        ))}
+                      </section>
+                    )}
+                  </section>
                   {conflictItems.length > 0 && (
                     <section className="mocef-privacy mocef-conflicts" aria-label={t("mocef.conflict.title")}>
                       <strong>{t("mocef.conflict.title")}</strong>
                       <p className="mocef-warning" role="alert">{t("mocef.conflict.blockedHint")}</p>
-                      <ul>
+                      <p className="mocef-hint mocef-conflicts__guide">{t("mocef.conflict.guide")}</p>
+                      <ul className="mocef-conflicts__groups" aria-label={t("mocef.conflict.groups")}>
+                        {conflictGroups.map((group) => (
+                          <li key={group.status}>
+                            <span className={`mocef-conflict-group is-${group.status}`}>
+                              {statusLabel(t, group.status)} ({group.count})
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <ul className="mocef-conflicts__list">
                         {conflictItems.map((item) => {
+                          const reportInput = conflictReportInputFor(preview.document, item, storage);
                           const operation = preview.document.operations.find((entry) => entry.operationId === item.operationId);
-                          const target = operation && "target" in operation ? operation.target : null;
-                          const reportable = conflictReportInputFor(preview.document, item, storage) !== null;
+                          const operationTarget = operation && "target" in operation ? operation.target : null;
+                          const target = reportInput
+                            ? { storage: reportInput.storage, id: reportInput.targetId }
+                            : operationTarget;
+                          const hasDiff = item.before !== undefined && item.after !== undefined;
                           return (
-                            <li key={item.operationId}>
+                            <li key={item.operationId} className={`mocef-conflicts__item is-${item.status}`}>
                               <div className="mocef-preview__line">
-                                <strong>{statusLabel(t, item.status)}</strong>
-                                <span>{item.op}</span>
-                                <span>{item.title}</span>
-                                {target && <span>{target.storage}: {target.id}</span>}
+                                <strong className={`mocef-preview__status is-${item.status}`}>{statusLabel(t, item.status)}</strong>
+                                <span className="mocef-preview__op">{operationLabel(item.op, t)}</span>
+                                <span className="mocef-preview__title">{item.title}</span>
                               </div>
-                              {[...new Set(item.reasons)].map((reason) => <p key={reason}>{reason}</p>)}
+                              {(target || reportInput?.expectedVersion !== undefined || reportInput?.actualVersion !== undefined) && (
+                                <dl className="mocef-conflicts__meta">
+                                  {target && (
+                                    <div>
+                                      <dt>{t("mocef.conflict.target")}</dt>
+                                      <dd>{target.storage}: {target.id}</dd>
+                                    </div>
+                                  )}
+                                  {reportInput?.expectedVersion !== undefined && (
+                                    <div>
+                                      <dt>{t("mocef.conflict.expectedVersion")}</dt>
+                                      <dd>{reportInput.expectedVersion}</dd>
+                                    </div>
+                                  )}
+                                  {reportInput?.actualVersion !== undefined && (
+                                    <div>
+                                      <dt>{t("mocef.conflict.actualVersion")}</dt>
+                                      <dd>{reportInput.actualVersion}</dd>
+                                    </div>
+                                  )}
+                                </dl>
+                              )}
+                              {!REDUNDANT_CONFLICT_REASON_STATUSES.has(item.status) && [...new Set(item.reasons)].map((reason) => <p className="mocef-conflicts__reason" key={reason}>{localizedPreviewReason(reason, t)}</p>)}
                               <p className="mocef-hint">{t(CONFLICT_EXPLANATION_KEYS[item.status] ?? "mocef.conflict.explain.generic")}</p>
-                              {reportable && (
-                                <button type="button" className="btn-ghost" onClick={() => downloadConflictReport(item)}>
+                              {hasDiff && (
+                                <details className="mocef-preview__details">
+                                  <summary>{t("mocef.preview.diff")}</summary>
+                                  <div className="mocef-preview__details-body">
+                                    <DiffContent item={item} />
+                                  </div>
+                                </details>
+                              )}
+                              {reportInput && (
+                                <button type="button" className="btn-ghost mocef-conflicts__download" onClick={() => downloadConflictReport(item)}>
                                   {t("mocef.conflict.download")}
                                 </button>
                               )}
@@ -1274,30 +1454,61 @@ export default function MocefExchangeWorkspace({
                           );
                         })}
                       </ul>
+                      {reportableConflictCount > 1 && (
+                        <button type="button" className="btn-ghost mocef-conflicts__download-all" onClick={downloadAllConflictReports}>
+                          {t("mocef.conflict.downloadAll")}
+                        </button>
+                      )}
                     </section>
                   )}
                   {storageMode === "remote" && <p className="mocef-warning" role="alert">{t("mocef.import.risBlocked")}</p>}
-                  <ul className="mocef-preview__list">
-                    {preview.items.map((item) => (
-                      <li key={item.operationId} className={`mocef-preview__item is-${item.status}`}>
-                        <div className="mocef-preview__line"><strong>{statusLabel(t, item.status)}</strong> <span>{item.op}</span> <span>{item.title}</span></div>
-                        {[...new Set(item.reasons)].map((reason) => <p key={reason}>{reason}</p>)}
-                        <Diff item={item} />
-                      </li>
-                    ))}
-                  </ul>
-                  <label className="mocef-confirm">
-                    <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.currentTarget.checked)} />
-                    {t("mocef.import.confirm")}
-                  </label>
-                  <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
-                  {storageMode === "session" && (
-                    <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen} aria-controls="mocef-workflow-panel">
-                      {t("mocef.workflow.open")}
-                    </button>
+                  {normalItems.length > 0 ? (
+                    <ul className="mocef-preview__list">
+                      {normalItems.map((item) => {
+                        const operation = preview.document.operations.find((entry) => entry.operationId === item.operationId);
+                        const target = operation && "target" in operation ? operation.target : null;
+                        return (
+                          <li key={item.operationId} className={`mocef-preview__item is-${item.status}`}>
+                            <div className="mocef-preview__line">
+                              <strong className={`mocef-preview__status is-${item.status}`}>{statusLabel(t, item.status)}</strong>
+                              {showsOperationLabelInNormalItem(item) && (
+                                <span className="mocef-preview__op">{operationLabel(item.op, t)}</span>
+                              )}
+                              <span className="mocef-preview__title">{item.title}</span>
+                              {target && <span className="mocef-preview__target">{target.storage}: {target.id}</span>}
+                            </div>
+                            <details className="mocef-preview__details">
+                              <summary>{t("mocef.preview.diff")}</summary>
+                              <div className="mocef-preview__details-body">
+                                {[...new Set(item.reasons)].map((reason) => <p key={reason}>{localizedPreviewReason(reason, t)}</p>)}
+                                <DiffContent item={item} />
+                              </div>
+                            </details>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : conflictItems.length > 0 ? (
+                    <p className="mocef-hint mocef-preview__only-conflicts">{t("mocef.preview.onlyConflicts")}</p>
+                  ) : (
+                    <p className="mocef-hint mocef-preview__empty">{t("mocef.preview.empty")}</p>
                   )}
+                  <div className="mocef-preview__actions">
+                    {!ready && <p className="mocef-hint mocef-preview__blocked-hint">{t("mocef.import.applyBlockedHint")}</p>}
+                    <label className="mocef-confirm">
+                      <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.currentTarget.checked)} />
+                      {t("mocef.import.confirm")}
+                    </label>
+                    <button type="button" className="letter-btn" disabled={!preview.canApply || busy || previewBusy || !confirmed || preview.items.some(isBlockingPreview)} onClick={() => void apply()}>{t("mocef.import.apply")}</button>
+                    {storageMode === "session" && (
+                      <button type="button" className="btn-ghost" onClick={() => setWorkflowOpen((value) => !value)} aria-expanded={workflowOpen} aria-controls="mocef-workflow-panel">
+                        {t("mocef.workflow.open")}
+                      </button>
+                    )}
+                  </div>
                 </div>
-              )}
+                );
+              })()}
               {preview && workflowOpen && storageMode === "session" && preview.storageMode === "session" && (
                 <MocefWorkflowPanel
                   preview={preview}
