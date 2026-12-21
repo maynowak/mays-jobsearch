@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 876 |
-| Einträge mit Report-Verweis | 828 |
-| Verknüpfte Reports | 823 |
+| Log-Einträge | 877 |
+| Einträge mit Report-Verweis | 829 |
+| Verknüpfte Reports | 824 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -991,4 +991,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-21 | JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 | **LOCAL SIGNED CHECKPOINT READY — OWNER APPROVAL PENDING — NO PUSH / NO MERGE / NO DEPLOY / NO PRODUCTION MUTATION**; Branch `feature/jm-mocef-import-ux-04` auf Basis `7e26acbe`; Version `2.17.0` unverändert; PR #175 remote bleibt `946bc91f`; `origin/main` `75606740`. | docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-COMPACT-PREVIEW-CONFLICT-SESSION-ROUNDTRIP.md |
 | 2026-12-21 | JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION | **LOCAL SIGNED CHECKPOINT READY — OWNER APPROVAL PENDING — NO PUSH / NO PREVIEW / NO MERGE / NO VERSION CHANGE / NO PRODUCTION MUTATION**; Branch `feature/jm-mocef-import-ux-04`, reconciled on signed base `ebe74146`; Version `2.17.0` unverändert; PR #175 remote `946bc91f`, `origin/main` `75606740` unverändert. | docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION.md |
 | 2026-12-21 | JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05 | **COMBINED MOCEF UX PREVIEW READY — REAL-WORLD IMPORT AND DUPLICATE PROTECTION VERIFIED — CONSENT REGRESSION PRESERVED — READY FOR INDEPENDENT OWNER BROWSER ACCEPTANCE — STOP FOR OWNER APPROVAL**; Remote-Target `feature/jm-mocef-real-world-roundtrip-01` @ `a89a75fe8cd55f6ccc81909a866c49c924e0920d`; PR #175 OPEN/Draft; Version `2.17.0` unverändert; `origin/main` `75606740` unverändert; genau ein kontrollierter Non-Force-Push `946bc91f → 7e26acbe → ebe74146 → a89a75fe`, kein neuer PR, keine Branch-Löschung/-Reset/-Force, kein Main-Merge/Ready/Release/Production. | docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05-CONTROLLED-COMBINED-PREVIEW-INTEGRATION-AND-OWNER-ACCEPTANCE-HANDOFF.md |
+| 2026-12-21 | rel-2026-12-21-2-17-1 | **RELEASE CANDIDATE 2.17.1 PREPARED — OWNER RELEASE APPROVAL PENDING — PR #175 Draft — NO MAIN MERGE / NO TAG / NO GITHUB RELEASE / NO PRODUCTION DEPLOYMENT**; Branch `feature/jm-mocef-real-world-roundtrip-01`, Produktcheckpoint `3484c1f3` (signiert `G`, Parent `c0cea342` UX-05 Docs-Closure), Basisversion `2.17.0`, Zielversion `2.17.1` (PATCH), PR #175 bestehend/Draft; `origin/main` `75606740` unverändert; keine Produkt-/Security-/Consent-/Storage-Änderung außer UX-06. | docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md |
 

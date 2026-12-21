@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2162,
-    "topLevelReports": 823,
+    "reportFilesTotal": 2163,
+    "topLevelReports": 824,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397739481
+    "bytes": 397750075
   },
   "reconciliation": {
     "auditlog": {
       "entries": 750,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-21",
-      "reportRefs": 813,
+      "reportRefs": 814,
       "prs": [
         1,
         2,
@@ -140,10 +140,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 955,
+      "tokens": 957,
       "verified": true,
       "numericRunOrDeploymentIds": 53,
-      "uuidFragments": 42,
+      "uuidFragments": 44,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -391,6 +391,7 @@
       "341b2e5": "verified",
       "341f5c4": "verified",
       "34472dcc": "verified",
+      "3484c1f3": "uuidFragments",
       "348a54c": "verified",
       "34e545d0dc88bd18dabdb9b9447a4be3a473d158": "crossRepoRis",
       "34ee0fa": "verified",
@@ -922,6 +923,7 @@
       "c0291799": "verified",
       "c058555": "verified",
       "c0a022a": "verified",
+      "c0cea342": "uuidFragments",
       "c12d7a4": "verified",
       "c186619": "verified",
       "c1cb1f8": "verified",
@@ -1372,7 +1374,7 @@
     ]
   },
   "linkCheck": {
-    "files": 969,
+    "files": 970,
     "links": 515,
     "localLinks": 375,
     "broken": [
@@ -17075,6 +17077,30 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md",
+      "bytes": 10594,
+      "contentHash": "1903c26d138e256b",
+      "title": "REL-2026-12-21-2-17-1 — Release Candidate 2.17.1 (PATCH; PR #175) & UX-06 Profile Navigation Scroll Reset",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-21",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · rel-2026-12-21-2-17-1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/RELEASE-01B-HOOK-RECOVERY-AND-REDACTION.md",

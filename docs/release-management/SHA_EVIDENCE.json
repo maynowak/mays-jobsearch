@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "28fe35e9206fe56075c2cd2bceb3247c7bc549f5e3eee609e781e5a96f875abb",
-  "reviewReason": "Correct auditlog wording for reviewed local UX-05 docs closure; no product/version/remote change"
+  "shaTokenEvidenceSha256": "4fc55bd2e4ea32f20b4caf8246a7beedcfa8df2720f4dda5ace18c47129bd11a",
+  "reviewReason": "Update release candidate ledger/auditlog wording for inspectable source commit without unresolved auditlog SHA token; version 2.17.1 PR #175 Draft, no push"
 }
