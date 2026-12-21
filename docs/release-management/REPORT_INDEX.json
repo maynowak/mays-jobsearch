@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397750075
+    "bytes": 397758113
   },
   "reconciliation": {
     "auditlog": {
@@ -140,9 +140,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 957,
+      "tokens": 969,
       "verified": true,
-      "numericRunOrDeploymentIds": 53,
+      "numericRunOrDeploymentIds": 61,
       "uuidFragments": 44,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
@@ -534,6 +534,12 @@
       "50471998437": "numericRunOrDeploymentIds",
       "50471998481": "numericRunOrDeploymentIds",
       "50472170504": "numericRunOrDeploymentIds",
+      "50807464878": "numericRunOrDeploymentIds",
+      "50807652417": "numericRunOrDeploymentIds",
+      "50808644826": "numericRunOrDeploymentIds",
+      "50808644946": "numericRunOrDeploymentIds",
+      "50808644978": "numericRunOrDeploymentIds",
+      "50809051334": "numericRunOrDeploymentIds",
       "511327d": "verified",
       "512532f7": "uuidFragments",
       "518d74c": "verified",
@@ -704,6 +710,8 @@
       "8722aed9": "uuidFragments",
       "8723075386": "numericRunOrDeploymentIds",
       "8723092265": "numericRunOrDeploymentIds",
+      "8727575682": "numericRunOrDeploymentIds",
+      "8727602097": "numericRunOrDeploymentIds",
       "87475e1": "verified",
       "87e08091": "uuidFragments",
       "87ffd48f": "uuidFragments",
@@ -737,6 +745,7 @@
       "8f04af8": "verified",
       "8f26a69": "verified",
       "8f4ea9c": "verified",
+      "8fbd5ce5": "verified",
       "8fc3fa2": "verified",
       "8ff4c4b": "verified",
       "907d4464": "verified",
@@ -962,6 +971,8 @@
       "c954658": "verified",
       "c9f3cf9": "verified",
       "c9f3cf97abd7f8740191d27b558fb527deaa1cb3": "verified",
+      "cad80de": "verified",
+      "cad80dee": "verified",
       "cb10666": "verified",
       "cb467798": "uuidFragments",
       "cb78b9a7": "verified",
@@ -976,6 +987,7 @@
       "ccd8ad5": "verified",
       "ce84ee5": "verified",
       "cea79ec": "verified",
+      "cec2241b": "verified",
       "ceefa6f": "verified",
       "cef41cc": "verified",
       "cef8b7e": "verified",
@@ -17080,8 +17092,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md",
-      "bytes": 10594,
-      "contentHash": "1903c26d138e256b",
+      "bytes": 18632,
+      "contentHash": "940a62c36ee2de79",
       "title": "REL-2026-12-21-2-17-1 — Release Candidate 2.17.1 (PATCH; PR #175) & UX-06 Profile Navigation Scroll Reset",
       "category": "release",
       "classification": "auto",
@@ -17097,7 +17109,7 @@
         "2026-12-21 · rel-2026-12-21-2-17-1"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]

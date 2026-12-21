@@ -1,8 +1,8 @@
 2026-12-21 — Release 2.17.1
 
-- PR #175 (PATCH): MOCEF Import UX & Reconciliation: UX-03 top collapsible workspace/export-import discoverability, UX-04 compact preview/conflict management/session continuity, Acceptance Reconciliation (U01–U30 / R-UX04-01–20 PASS; 31-create roundtrip 32→63, duplicate protection, 31/100/1.000 stress, fail-closed submission workflow), UX-05 controlled combined preview integration, and UX-06 profile main-navigation top-alignment; consent regression gate, Remote-MOCEF-Apply block, security limits and existing MOCEF/01B/01D guarantees preserved; version 2.17.1 PATCH release candidate; Owner release approval pending.
+- PR #175 (PATCH): MOCEF Import UX & Reconciliation: UX-03 top collapsible workspace/export-import discoverability, UX-04 compact preview/conflict management/session continuity, Acceptance Reconciliation (U01–U30 / R-UX04-01–20 PASS; 31-create roundtrip 32→63, duplicate protection, 31/100/1.000 stress, fail-closed submission workflow), UX-05 controlled combined preview integration, and UX-06 profile main-navigation top-alignment; consent regression gate, Remote-MOCEF-Apply block, security limits and existing MOCEF/01B/01D guarantees preserved; version 2.17.1 PATCH release.
 
-Release über PR #175 (Draft; Owner-Freigabe ausstehend).
+Release über PR #175 (regulär gemergt; Tag v2.17.1; GitHub Release veröffentlicht).
 
 2026-12-20 — Release 2.17.0
 

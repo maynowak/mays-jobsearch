@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "4fc55bd2e4ea32f20b4caf8246a7beedcfa8df2720f4dda5ace18c47129bd11a",
-  "reviewReason": "Update release candidate ledger/auditlog wording for inspectable source commit without unresolved auditlog SHA token; version 2.17.1 PR #175 Draft, no push"
+  "shaTokenEvidenceSha256": "43f1b9fc3e1ac895e1dd8ba7c5a53173706b7a4a17ff444d8cb3ebfb95f1981e",
+  "reviewReason": "Release 2.17.1 closure: ledger released/approved, changelog truth, report production verification, auditlog closure, indexes; docs-only, version 2.17.1, no product changes"
 }
