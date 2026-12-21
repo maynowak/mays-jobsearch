@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "864fc264cd09ceecceda5e14714e4dd6414f32912482ec68ff87b874f5ec7c8e",
-  "reviewReason": "Add reviewed local reconciliation report JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04-ACCEPTANCE-RECONCILIATION; docs-only evidence update, version 2.17.0 unchanged, no push/release"
+  "shaTokenEvidenceSha256": "28fe35e9206fe56075c2cd2bceb3247c7bc549f5e3eee609e781e5a96f875abb",
+  "reviewReason": "Correct auditlog wording for reviewed local UX-05 docs closure; no product/version/remote change"
 }

@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2161,
-    "topLevelReports": 822,
+    "reportFilesTotal": 2162,
+    "topLevelReports": 823,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397720054
+    "bytes": 397739481
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 749,
+      "entries": 750,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-21",
-      "reportRefs": 812,
+      "reportRefs": 813,
       "prs": [
         1,
         2,
@@ -140,9 +140,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 949,
+      "tokens": 955,
       "verified": true,
-      "numericRunOrDeploymentIds": 51,
+      "numericRunOrDeploymentIds": 53,
       "uuidFragments": 42,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
@@ -191,6 +191,7 @@
       "6321100": "verified",
       "6941768": "verified",
       "7096351": "verified",
+      "7560674": "verified",
       "7788816": "verified",
       "8020138": "verified",
       "8802914": "verified",
@@ -700,6 +701,8 @@
       "85cf61e": "verified",
       "86b2878": "verified",
       "8722aed9": "uuidFragments",
+      "8723075386": "numericRunOrDeploymentIds",
+      "8723092265": "numericRunOrDeploymentIds",
       "87475e1": "verified",
       "87e08091": "uuidFragments",
       "87ffd48f": "uuidFragments",
@@ -825,6 +828,9 @@
       "a738122f": "verified",
       "a77df49": "verified",
       "a7d0ede": "verified",
+      "a89a75f": "verified",
+      "a89a75fe": "verified",
+      "a89a75fe8cd55f6ccc81909a866c49c924e0920d": "verified",
       "a8ec5be": "verified",
       "a8f28f2": "verified",
       "a8f7c94": "verified",
@@ -1366,8 +1372,8 @@
     ]
   },
   "linkCheck": {
-    "files": 968,
-    "links": 514,
+    "files": 969,
+    "links": 515,
     "localLinks": 375,
     "broken": [
       {
@@ -9374,6 +9380,30 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05-CONTROLLED-COMBINED-PREVIEW-INTEGRATION-AND-OWNER-ACCEPTANCE-HANDOFF.md",
+      "bytes": 19427,
+      "contentHash": "7a308cd980a99ebd",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05 — Controlled Combined Preview Integration and Owner Acceptance Handoff",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-05"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]
