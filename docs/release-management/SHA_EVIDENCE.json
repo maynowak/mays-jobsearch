@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "dbfdcb24b91925e26a3f6e4724068bbb44891cf2e47945d29812e0a38d5c4a31",
-  "reviewReason": "Add local review report and auditlog for JM-MOCEF-SECURITY-HOTFIX-01 CodeQL remediation; version 2.17.1 unchanged, local signed checkpoint, no push/release"
+  "shaTokenEvidenceSha256": "0b3058a31a6bb5fac037e22977994c8f484809b1708da31aac8d40e0f473e46c",
+  "reviewReason": "Add reviewed 2.17.2 security hotfix release candidate report, DE/EN release notes and auditlog; PR #177 Draft prepared/pending, version 2.17.2 candidate, no merge/release"
 }

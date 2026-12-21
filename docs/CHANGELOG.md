@@ -1,3 +1,9 @@
+2026-12-21 — Release 2.17.2
+
+- PR #177 (PATCH): Security hotfix: replace the shared insecure Math.random fallback in MOCEF documentId generation with Web Crypto (crypto.randomUUID preferred, existing secureRandomIdSuffix getRandomValues fail-closed fallback); no weak fallback; MOCEF schema, parser, preview, fingerprints, conflict handling, roundtrip compatibility, consent regression gate and Remote-MOCEF-Apply block preserved; remediation of CodeQL HIGH js/insecure-randomness alerts #175–#178; 2.17.2 PATCH release candidate; Owner final release approval pending.
+
+Release über PR #177 (Draft; Owner-Freigabe ausstehend).
+
 2026-12-21 — Release 2.17.1
 
 - PR #175 (PATCH): MOCEF Import UX & Reconciliation: UX-03 top collapsible workspace/export-import discoverability, UX-04 compact preview/conflict management/session continuity, Acceptance Reconciliation (U01–U30 / R-UX04-01–20 PASS; 31-create roundtrip 32→63, duplicate protection, 31/100/1.000 stress, fail-closed submission workflow), UX-05 controlled combined preview integration, and UX-06 profile main-navigation top-alignment; consent regression gate, Remote-MOCEF-Apply block, security limits and existing MOCEF/01B/01D guarantees preserved; version 2.17.1 PATCH release.

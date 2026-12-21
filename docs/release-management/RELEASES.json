@@ -808,6 +808,28 @@
       "releaseCommit": "cad80dee350b3e1a3ddff986cc05c0731feadc91",
       "tag": "v2.17.1",
       "githubRelease": "v2.17.1"
+    },
+    {
+      "releaseId": "rel-2026-12-21-2-17-2",
+      "title": "Release 2.17.2",
+      "date": "2026-12-21",
+      "baseVersion": "2.17.1",
+      "version": "2.17.2",
+      "impact": "PATCH",
+      "sourceCommit": "44043ed7838cde5ff8bb900acbe2c74acf9cb682",
+      "prs": [
+        {
+          "pr": 177,
+          "impact": "PATCH",
+          "note": "Security hotfix: replace the shared insecure Math.random fallback in MOCEF documentId generation with Web Crypto (crypto.randomUUID preferred, existing secureRandomIdSuffix getRandomValues fail-closed fallback); no weak fallback; MOCEF schema, parser, preview, fingerprints, conflict handling, roundtrip compatibility, consent regression gate and Remote-MOCEF-Apply block preserved; remediation of CodeQL HIGH js/insecure-randomness alerts #175–#178; 2.17.2 PATCH release candidate; Owner final release approval pending."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-21-2-17-2-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-21 · rel-2026-12-21-2-17-2 — RELEASE PREPARATION 2.17.2 (PATCH; #177; SECURITY HOTFIX; OWNER FINAL RELEASE APPROVAL PENDING)"
+      }
     }
   ]
 }

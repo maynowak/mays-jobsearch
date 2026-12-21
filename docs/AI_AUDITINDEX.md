@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 879 |
-| Einträge mit Report-Verweis | 831 |
-| Verknüpfte Reports | 825 |
+| Log-Einträge | 880 |
+| Einträge mit Report-Verweis | 832 |
+| Verknüpfte Reports | 826 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -994,4 +994,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-21 | rel-2026-12-21-2-17-1 | **RELEASE CANDIDATE 2.17.1 PREPARED — OWNER RELEASE APPROVAL PENDING — PR #175 Draft — NO MAIN MERGE / NO TAG / NO GITHUB RELEASE / NO PRODUCTION DEPLOYMENT**; Branch `feature/jm-mocef-real-world-roundtrip-01`, Produktcheckpoint `3484c1f3` (signiert `G`, Parent `c0cea342` UX-05 Docs-Closure), Basisversion `2.17.0`, Zielversion `2.17.1` (PATCH), PR #175 bestehend/Draft; `origin/main` `75606740` unverändert; keine Produkt-/Security-/Consent-/Storage-Änderung außer UX-06. | docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md |
 | 2026-12-21 | rel-2026-12-21-2-17-1 | **RELEASE 2.17.1 RELEASED — PR #175 REGULARLY MERGED — SIGNED TAG v2.17.1 — GITHUB RELEASE PUBLISHED — PRODUCTION VERIFIED — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-21-2-17-1-RELEASE-CANDIDATE.md |
 | 2026-12-21 | JM-MOCEF-SECURITY-HOTFIX-01 | **FOUR HIGH FINDINGS LOCALLY REMEDIATED — MOCEF AND CONSENT REGRESSIONS PRESERVED — SIGNED SECURITY HOTFIX CHECKPOINT READY — STOP FOR OWNER APPROVAL**; Branch `fix/jm-mocef-security-hotfix-01`, Basis/Main `167e6223`, isolierter Worktree `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-mocef-security-hotfix-01`; Version/Lockfile/Changelog/Ledger `2.17.1` unverändert; `2.17.2_PROPOSED` nur als PATCH-Kandidat dokumentiert; kein Push/Merge/Deploy/Tag/Release, keine Alert-Dismissals/Suppressions, keine AWS/RIS/Cognito/Allowlist-/Consent-/Remote-Apply-Änderung. | docs/reports/JM-MOCEF-SECURITY-HOTFIX-01-CODEQL-INSECURE-RANDOMNESS-REMEDIATION.md |
+| 2026-12-21 | rel-2026-12-21-2-17-2 | **RELEASE CANDIDATE 2.17.2 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — PR #177 Draft — NO MAIN MERGE / NO TAG / NO GITHUB RELEASE / NO DEPLOYMENT**; Branch `fix/jm-mocef-security-hotfix-01`, isolierter Worktree `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-mocef-security-hotfix-01`, Source-Commit `44043ed7` (signiert `G`, Parent Main `167e6223`); Basisversion `2.17.1`, Zielversion `2.17.2` (PATCH), PR #177 Draft; Owner-Freigabe `PUSH_AND_PREPARE_RELEASE` für exakt `44043ed7`, finale Release-Freigabe ausstehend. | docs/reports/REL-2026-12-21-2-17-2-RELEASE-CANDIDATE.md |
 
