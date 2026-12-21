@@ -1124,11 +1124,11 @@ async function scenarioJ08(browser) {
       const afterForward = page.url();
       if (new URL(afterForward).pathname !== '/profil') throw new Error(`history left profile route: ${afterForward}`);
       if (await page.locator('.landing-hero, .lp2-hero-content').count()) throw new Error('landing page rendered during history navigation');
-      // UX-14: while the restored workspace is open, the single unified return
-      // action ("Zurück zu den Bewerbungen") replaces the open button; the
+      // UX-14: while the restored workspace is open, the single unified collapse
+      // action ("Einklappen") replaces the open button; the
       // overview phase must prove the workspace panel and return action are restored.
       await page.locator('#mocef-workspace-panel').waitFor({ state: 'visible', timeout: 10000 });
-      await page.getByRole('button', { name: 'Zurück zu den Bewerbungen' }).waitFor({ state: 'visible', timeout: 10000 });
+      await page.getByRole('button', { name: 'Einklappen' }).waitFor({ state: 'visible', timeout: 10000 });
       await page.waitForTimeout(400);
 
       // CONTRACT (owner decision):

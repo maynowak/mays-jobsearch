@@ -59,6 +59,10 @@ interface Props {
   closeRequest?: number;
   /** Optional: reports whether a parent close request actually closed the workspace. */
   onCloseResult?: (closed: boolean) => void;
+  /** Optional: incrementing value requests collapsing the workspace without discarding input. */
+  collapseRequest?: number;
+  /** Optional: reports whether a parent collapse request collapsed the workspace. */
+  onCollapseResult?: (collapsed: boolean) => void;
   /** Optional: forwards a file detected for the other target area. */
   onOpenExternalImport?: (target: ExchangeImportTarget, file: ExchangeImportFilePayload) => boolean | void;
   /** Optional: an import handed over from the other exchange area. */
@@ -206,6 +210,42 @@ function conflictReportInputFor(
   };
 }
 
+function ExportTabIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 3v12" />
+      <path d="M7 10l5 5 5-5" />
+      <path d="M4 19h16" />
+    </svg>
+  );
+}
+
+function ImportTabIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 16V4" />
+      <path d="M7 9l5-5 5 5" />
+      <path d="M4 19h16" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M5 12l5 5 9-10" />
+    </svg>
+  );
+}
+
+function CollapseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M6 15l6-6 6 6" />
+    </svg>
+  );
+}
+
 function Diff({ item }: { item: MocefPreviewItem }) {
   const { t } = useLang();
   return (
@@ -237,6 +277,8 @@ export default function MocefExchangeWorkspace({
   openRequest,
   closeRequest,
   onCloseResult,
+  collapseRequest,
+  onCollapseResult,
   onOpenExternalImport,
   incomingImport = null,
   onIncomingImportHandled,
@@ -248,6 +290,10 @@ export default function MocefExchangeWorkspace({
     typeof window !== "undefined" && window.location.pathname === "/profil";
   const initialRouteRef = useRef(routeEnabled ? parseProfileRouteState() : null);
   const [open, setOpen] = useState(() => Boolean(initialRouteRef.current?.mocefTab));
+  // UX-03: the panel body mounts on first open and then stays mounted while
+  // collapsed, so workflow form state survives; it is not rendered at all
+  // before the first open, avoiding duplicate hidden content in the page.
+  const [panelMounted, setPanelMounted] = useState(open);
   const [workflowDirty, setWorkflowDirty] = useState(false);
   const [tab, setTab] = useState<ProfileMocefTab>(() => initialRouteRef.current?.mocefTab ?? "export");
   const [selection, setSelection] = useState<MocefExportSelection>({});
@@ -267,6 +313,9 @@ export default function MocefExchangeWorkspace({
   const [previewBusy, setPreviewBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [lastExport, setLastExport] = useState<
+    Array<{ fileName: string; markdown: string; size: number }> | null
+  >(null);
   // 01F: a selected file only opens the shared review dialog; the import
   // input and the workflow form stay untouched until the explicit action.
   const [pendingImport, setPendingImport] = useState<{
@@ -284,8 +333,10 @@ export default function MocefExchangeWorkspace({
   const onOpenChangeRef = useRef(onOpenChange);
   const onDirtyChangeRef = useRef(onDirtyChange);
   const onCloseResultRef = useRef(onCloseResult);
+  const onCollapseResultRef = useRef(onCollapseResult);
   const previousOpenRequestRef = useRef(openRequest);
   const previousCloseRequestRef = useRef(closeRequest);
+  const previousCollapseRequestRef = useRef(collapseRequest);
   const selectAllRef = useRef<HTMLInputElement>(null);
 
   // Local-only unsaved import state: pasted/typed Markdown, a selected local
@@ -354,22 +405,36 @@ export default function MocefExchangeWorkspace({
     return true;
   };
 
+  // UX-03: collapsing only hides the panel. Import input, previews, export
+  // selection/status and workflow form state stay untouched (no confirm, no
+  // discard reset). Data loss remains exclusive to the discard close path.
+  const collapseWorkspace = () => {
+    if (!open) return true;
+    focusOpenOnCloseRef.current = true;
+    setOpen(false);
+    return true;
+  };
+
   useEffect(() => {
     onOpenChangeRef.current = onOpenChange;
     onDirtyChangeRef.current = onDirtyChange;
     onCloseResultRef.current = onCloseResult;
+    onCollapseResultRef.current = onCollapseResult;
   });
   useEffect(() => {
     onOpenChangeRef.current?.(open);
   }, [open]);
   useEffect(() => {
+    if (open) setPanelMounted(true);
+  }, [open]);
+  useEffect(() => {
     onDirtyChangeRef.current?.(combinedDirty);
   }, [combinedDirty]);
   useEffect(() => {
-    // A closed workspace or an unmounted workflow panel cannot keep unsaved
-    // form input dirty; reset the propagated flag in those states.
-    if (!open || !workflowOpen || !preview) setWorkflowDirty(false);
-  }, [open, workflowOpen, preview]);
+    // Only an unmounted workflow panel cannot keep unsaved form input dirty;
+    // collapsing the workspace keeps the panel mounted (hidden) and dirty.
+    if (!workflowOpen || !preview) setWorkflowDirty(false);
+  }, [workflowOpen, preview]);
   useEffect(() => {
     // The open button only exists while closed, so move focus after the
     // workspace area re-renders with the single unified return control gone.
@@ -388,6 +453,12 @@ export default function MocefExchangeWorkspace({
     const closed = closeWorkspace();
     onCloseResultRef.current?.(closed);
   }, [closeRequest]);
+  useEffect(() => {
+    if (previousCollapseRequestRef.current === collapseRequest) return;
+    previousCollapseRequestRef.current = collapseRequest;
+    const collapsed = collapseWorkspace();
+    onCollapseResultRef.current?.(collapsed);
+  }, [collapseRequest]);
 
   useEffect(() => {
     // G1: a repository, storage-mode or identity-context change invalidates
@@ -398,6 +469,8 @@ export default function MocefExchangeWorkspace({
     setWorkflowDirty(false);
     setConfirmed(false);
     setPendingImport(null);
+    setLastExport(null);
+    setMessage("");
     invalidatePreview(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [repository, storageMode, contextKey]);
@@ -464,9 +537,26 @@ export default function MocefExchangeWorkspace({
     ? t("mocef.export.activeCategories", { categories: activeOptionalLabels.join(", ") })
     : t("mocef.export.activeCategoriesNone");
 
-  const download = (files: ReturnType<typeof buildPortfolioFiles>) => {
+  const textByteSize = (markdown: string): number =>
+    typeof TextEncoder !== "undefined"
+      ? new TextEncoder().encode(markdown).length
+      : markdown.length;
+
+  const download = (files: Array<{ fileName: string; markdown: string }>) => {
     for (const file of files) downloadFile(file.fileName, file.markdown);
-    setMessage(t("mocef.export.done", { count: files.length }));
+    // UX-03: remember the exact exported Markdown so the user can import the
+    // just-exported file again from the inline export status, without any
+    // automatic navigation, preview or apply.
+    setLastExport(
+      files.map((file) => ({
+        fileName: file.fileName,
+        markdown: file.markdown,
+        size: textByteSize(file.markdown),
+      }))
+    );
+    // UX-03: the inline export status is the single success message; do not
+    // duplicate it with the legacy transient message banner.
+    setMessage("");
   };
 
   const runExport = (action: () => void) => {
@@ -474,6 +564,7 @@ export default function MocefExchangeWorkspace({
     try {
       action();
     } catch (error) {
+      setLastExport(null);
       setMessage("");
       setExportError(friendlyExportError(error, t));
     }
@@ -482,16 +573,13 @@ export default function MocefExchangeWorkspace({
   const exportTemplate = () => {
     runExport(() => {
       const file = buildTemplate(lang === "de" ? "de" : "en");
-      downloadFile(file.fileName, file.markdown);
-      setMessage(t("mocef.export.done", { count: 1 }));
+      download([file]);
     });
   };
 
   const exportSynthetic = () => {
     runExport(() => {
-      const file = buildSyntheticExample();
-      downloadFile(file.fileName, file.markdown);
-      setMessage(t("mocef.export.done", { count: 1 }));
+      download([buildSyntheticExample()]);
     });
   };
 
@@ -507,9 +595,7 @@ export default function MocefExchangeWorkspace({
 
   const exportChangesTemplate = () => {
     runExport(() => {
-      const file = buildChangesTemplate(selected.length ? selected : applications, storage);
-      downloadFile(file.fileName, file.markdown);
-      setMessage(t("mocef.export.done", { count: 1 }));
+      download([buildChangesTemplate(selected.length ? selected : applications, storage)]);
     });
   };
 
@@ -521,6 +607,7 @@ export default function MocefExchangeWorkspace({
       const all = await collectAllApplications(repository);
       download(buildPortfolioFiles(all, storage, "full_authorized", exportSelection));
     } catch (error) {
+      setLastExport(null);
       setMessage("");
       setExportError(friendlyExportError(error, t));
     } finally {
@@ -586,6 +673,21 @@ export default function MocefExchangeWorkspace({
     } finally {
       endPreviewRun();
     }
+  };
+
+  const reimportExport = async (file: { fileName: string; markdown: string; size: number }) => {
+    // UX-03: explicit user action only. Unsaved import/workflow input keeps its
+    // existing discard prompt; cancelling leaves export tab and status intact.
+    if (!confirmDiscardWorkflow()) return;
+    resetImportInput();
+    setOpen(true);
+    setTab("import");
+    setMessage("");
+    setImportText(file.markdown);
+    importTextRef.current = file.markdown;
+    setSelectedFile({ name: file.fileName, size: file.size });
+    document.getElementById("mocef-tab-import")?.focus();
+    await parseAndPreview(file.markdown);
   };
 
   const readFile = async (file: File | undefined) => {
@@ -751,7 +853,7 @@ export default function MocefExchangeWorkspace({
     >
       <div className="jm-cockpit-section-head mocef-workspace__section-head">
         <span className="jm-cockpit-section-position">
-          {t("applications.cockpit.position", { index: 3, total: 3 })}
+          {t("applications.cockpit.position", { index: 1, total: 3 })}
         </span>
         <h3 id="mocef-workspace-section-title">{t("applications.areas.mocef")}</h3>
       </div>
@@ -762,10 +864,18 @@ export default function MocefExchangeWorkspace({
         </div>
         <div className="mocef-workspace__bar-actions">
           <button ref={helpButtonRef} type="button" className="btn-ghost" onClick={() => setHelpOpen(true)}>{t("mocef.help.open")}</button>
-          {/* UX-14: one unified return action; no parallel close button in the workspace. */}
+          {/* UX-14/UX-03: one unified collapse action; no parallel close button.
+              Collapsing keeps all input/selection/preview/export state. */}
           {open ? (
-            <button type="button" className="btn-ghost mocef-workspace__return" onClick={() => { closeWorkspace(); }}>
-              {t("mocef.back")}
+            <button
+              type="button"
+              className="btn-ghost mocef-workspace__return"
+              aria-expanded={true}
+              aria-controls="mocef-workspace-panel"
+              onClick={() => { collapseWorkspace(); }}
+            >
+              <span className="mocef-workspace__return-icon" aria-hidden="true"><CollapseIcon /></span>
+              {t("mocef.collapse")}
             </button>
           ) : (
             <button
@@ -782,16 +892,59 @@ export default function MocefExchangeWorkspace({
         </div>
       </div>
 
-      {open && (
-        <div id="mocef-workspace-panel" className="mocef-workspace__panel">
+      <div id="mocef-workspace-panel" className="mocef-workspace__panel" hidden={!open}>
+        {panelMounted && (
+          <>
           <div className="mocef-tabs" role="tablist" aria-label={t("mocef.title")}>
-            <button id="mocef-tab-export" type="button" role="tab" aria-selected={tab === "export"} aria-controls="mocef-panel-export" onClick={() => setTab("export")}>{t("mocef.tab.export")}</button>
-            <button id="mocef-tab-import" type="button" role="tab" aria-selected={tab === "import"} aria-controls="mocef-panel-import" onClick={() => setTab("import")}>{t("mocef.tab.import")}</button>
+            <button
+              id="mocef-tab-export"
+              type="button"
+              role="tab"
+              aria-selected={tab === "export"}
+              aria-controls="mocef-panel-export"
+              aria-label={t("mocef.tab.export")}
+              onClick={() => setTab("export")}
+            >
+              <span className="mocef-tab__icon" aria-hidden="true"><ExportTabIcon /></span>
+              <span className="mocef-tab__text">
+                <span className="mocef-tab__label">{t("mocef.tab.export")}</span>
+                <span className="mocef-tab__hint" aria-hidden="true">{t("mocef.tab.exportHint")}</span>
+              </span>
+            </button>
+            <button
+              id="mocef-tab-import"
+              type="button"
+              role="tab"
+              aria-selected={tab === "import"}
+              aria-controls="mocef-panel-import"
+              aria-label={t("mocef.tab.import")}
+              onClick={() => setTab("import")}
+            >
+              <span className="mocef-tab__icon" aria-hidden="true"><ImportTabIcon /></span>
+              <span className="mocef-tab__text">
+                <span className="mocef-tab__label">{t("mocef.tab.import")}</span>
+                <span className="mocef-tab__hint" aria-hidden="true">{t("mocef.tab.importHint")}</span>
+              </span>
+            </button>
           </div>
 
           {tab === "export" && (
             <div id="mocef-panel-export" role="tabpanel" aria-labelledby="mocef-tab-export" className="mocef-export">
               <p className="mocef-callout">{t("mocef.export.privacyHint")}</p>
+              <div className="mocef-export__import">
+                <p className="mocef-hint">{t("mocef.export.importHint")}</p>
+                <button
+                  type="button"
+                  className="btn-ghost mocef-export__import-action"
+                  onClick={() => {
+                    setTab("import");
+                    document.getElementById("mocef-tab-import")?.focus();
+                  }}
+                >
+                  <span className="mocef-tab__icon" aria-hidden="true"><ImportTabIcon /></span>
+                  {t("mocef.export.importAction")}
+                </button>
+              </div>
               <div className="mocef-export__grid">
                 <div className="mocef-export__column mocef-export__column--selection">
                   <div className="mocef-selection">
@@ -910,6 +1063,50 @@ export default function MocefExchangeWorkspace({
                 </div>
               </div>
               {exportError && <p className="mocef-error" role="alert">{exportError}</p>}
+              {lastExport && lastExport.length > 0 && (
+                <section
+                  className="mocef-export-status"
+                  data-export-status=""
+                  aria-label={t("mocef.export.statusTitle")}
+                >
+                  {/* Live region contains only the summary announcement; the
+                      interactive re-import controls stay outside role=status. */}
+                  <div
+                    className="mocef-export-status__summary"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <div className="mocef-export-status__head">
+                      <CheckIcon />
+                      <strong>{t("mocef.export.statusTitle")}</strong>
+                    </div>
+                    <p className="mocef-hint">{t("mocef.export.statusHint")}</p>
+                  </div>
+                  <ul className="mocef-export-status__files">
+                    {lastExport.map((file, index) => (
+                      <li
+                        className="mocef-export-status__file"
+                        key={`${file.fileName}-${index}`}
+                      >
+                        <span className="mocef-export-status__meta">
+                          <strong className="mocef-export-status__name">{file.fileName}</strong>
+                          <span className="mocef-export-status__size">
+                            {formatFileSize(file.size, fileSizeLocale(lang))}
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          className="btn-ghost mocef-export-status__reimport"
+                          onClick={() => { void reimportExport(file); }}
+                        >
+                          <span className="mocef-tab__icon" aria-hidden="true"><ImportTabIcon /></span>
+                          {t("mocef.export.reimport")}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               <p className="mocef-hint">{t("mocef.export.noUpload")}</p>
             </div>
           )}
@@ -1114,8 +1311,9 @@ export default function MocefExchangeWorkspace({
             </div>
           )}
           {message && <p className="mocef-ok" role="status">{message}</p>}
-        </div>
-      )}
+          </>
+        )}
+      </div>
       {pendingImport && (
         <ExchangeImportDialog
           file={pendingImport.file}

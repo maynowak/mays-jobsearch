@@ -254,15 +254,17 @@ export default function ApplicationsSection({
     initialRouteRef.current?.applicationId ?? null
   );
   const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
-  // UX-06: compact area navigation for the applications workspace. MOCEF no
-  // longer sits above the cockpit/list, so opening it cannot push application
-  // management or the career dashboard down. No routing change is introduced.
+  // UX-06/UX-03: compact area navigation for the applications workspace. The
+  // MOCEF workspace sits collapsed directly below the area navigation and is
+  // section 1 of 3, followed by the career dashboard and applications
+  // management. No routing change is introduced.
   const initialMocefOpen = Boolean(routeEnabled && initialRouteRef.current?.mocefTab);
   const [, setActiveArea] = useState<WorkspaceArea>(initialMocefOpen ? "mocef" : "applications");
   const [workspaceOpen, setWorkspaceOpen] = useState(initialMocefOpen);
   const [mocefDirty, setMocefDirty] = useState(false);
   const [mocefOpenRequest, setMocefOpenRequest] = useState(0);
   const [mocefCloseRequest, setMocefCloseRequest] = useState(0);
+  const [mocefCollapseRequest, setMocefCollapseRequest] = useState(0);
   const [detailHighlightId, setDetailHighlightId] = useState<string | null>(null);
   const [jumpHighlightArea, setJumpHighlightArea] = useState<WorkspaceArea | null>(null);
   const [jumpHighlightTarget, setJumpHighlightTarget] = useState<string | null>(null);
@@ -1934,11 +1936,10 @@ export default function ApplicationsSection({
       return;
     }
     if (workspaceOpen) {
-      // Switching to another area asks the workspace to close first. If the
-      // discard prompt is cancelled, the pending jump is dropped (no focus,
-      // scroll or highlight success).
+      // UX-03: switching to another area collapses the workspace without
+      // discarding any input/selection/export state, then performs the jump.
       pendingMocefActionRef.current = { kind: "area", area: next };
-      setMocefCloseRequest((value) => value + 1);
+      setMocefCollapseRequest((value) => value + 1);
       return;
     }
     performAreaJump(next);
@@ -1951,11 +1952,26 @@ export default function ApplicationsSection({
 
   const handleMocefOpenChange = (nextOpen: boolean) => {
     setWorkspaceOpen(nextOpen);
-    if (!nextOpen) setMocefDirty(false);
+    // UX-03: collapsing keeps unsaved MOCEF input (dirty stays exactly as the
+    // workspace reports it); only explicit discard/reset clears it.
     setActiveArea((current) => {
       if (nextOpen) return "mocef";
       return current === "mocef" ? "applications" : current;
     });
+  };
+
+  const handleMocefCollapsed = (collapsed: boolean) => {
+    if (!collapsed) return;
+    setWorkspaceOpen(false);
+    // Collapsing never clears dirty state or pending workspace input.
+    const pending = pendingMocefActionRef.current;
+    pendingMocefActionRef.current = null;
+    if (!pending) return;
+    if (pending.kind === "select") {
+      applySelection(pending.localId, pending.tab);
+      return;
+    }
+    performAreaJump(pending.area);
   };
 
   const handleMocefCloseResult = (closed: boolean) => {
@@ -2073,6 +2089,25 @@ export default function ApplicationsSection({
         </div>
       </nav>
 
+      <MocefExchangeWorkspace
+        repository={repository}
+        applications={applications}
+        storageMode={storageMode}
+        contextKey={careerProfileKey}
+        onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
+        onOpenChange={handleMocefOpenChange}
+        onDirtyChange={setMocefDirty}
+        jumpHighlighted={jumpHighlightTarget === "mocef-workspace"}
+        openRequest={mocefOpenRequest}
+        closeRequest={mocefCloseRequest}
+        onCloseResult={handleMocefCloseResult}
+        collapseRequest={mocefCollapseRequest}
+        onCollapseResult={handleMocefCollapsed}
+        onOpenExternalImport={requestCrossImport}
+        incomingImport={pendingCrossImport?.target === "mocef" ? pendingCrossImport : null}
+        onIncomingImportHandled={handleCrossImportHandled}
+      />
+
       {newApplicationOpen && (
         <div id="applications-new-form">
           <NewApplicationForm
@@ -2148,7 +2183,7 @@ export default function ApplicationsSection({
         <section className="applications-career" aria-labelledby="applications-career-title">
           <div className="jm-cockpit-section-head">
             <span className="jm-cockpit-section-position">
-              {t("applications.cockpit.position", { index: 1, total: 3 })}
+              {t("applications.cockpit.position", { index: 2, total: 3 })}
             </span>
             <h3
               id="applications-career-title"
@@ -2188,7 +2223,7 @@ export default function ApplicationsSection({
         <section className="applications-management" aria-labelledby="applications-management-title">
           <div className="jm-cockpit-section-head">
             <span className="jm-cockpit-section-position">
-              {t("applications.cockpit.position", { index: 2, total: 3 })}
+              {t("applications.cockpit.position", { index: 3, total: 3 })}
             </span>
             <h3 id="applications-management-title">{t("dashboard.featureApplications")}</h3>
           </div>
@@ -2946,22 +2981,6 @@ export default function ApplicationsSection({
       )}
         </section>
       )}
-      <MocefExchangeWorkspace
-        repository={repository}
-        applications={applications}
-        storageMode={storageMode}
-        contextKey={careerProfileKey}
-        onChanged={() => setLoadAttempt((attempt) => attempt + 1)}
-        onOpenChange={handleMocefOpenChange}
-        onDirtyChange={setMocefDirty}
-        jumpHighlighted={jumpHighlightTarget === "mocef-workspace"}
-        openRequest={mocefOpenRequest}
-        closeRequest={mocefCloseRequest}
-        onCloseResult={handleMocefCloseResult}
-        onOpenExternalImport={requestCrossImport}
-        incomingImport={pendingCrossImport?.target === "mocef" ? pendingCrossImport : null}
-        onIncomingImportHandled={handleCrossImportHandled}
-      />
       {migration ? (
         <ApplicationMigrationDialog
           open={migrationOpen}

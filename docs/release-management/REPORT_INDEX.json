@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2158,
-    "topLevelReports": 819,
+    "reportFilesTotal": 2159,
+    "topLevelReports": 820,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397662895
+    "bytes": 397673146
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 746,
+      "entries": 747,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-20",
-      "reportRefs": 809,
+      "lastEntry": "2026-12-21",
+      "reportRefs": 810,
       "prs": [
         1,
         2,
@@ -139,7 +139,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 946,
+      "tokens": 947,
       "verified": true,
       "numericRunOrDeploymentIds": 51,
       "uuidFragments": 40,
@@ -748,6 +748,7 @@
       "93e9fbc9": "verified",
       "93f67e3": "verified",
       "9415f42d": "verified",
+      "946bc91f": "verified",
       "94a82bf": "verified",
       "956b685": "verified",
       "95b355b": "verified",
@@ -1362,7 +1363,7 @@
     ]
   },
   "linkCheck": {
-    "files": 965,
+    "files": 966,
     "links": 514,
     "localLinks": 375,
     "broken": [
@@ -9295,6 +9296,30 @@
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-20 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03-TOP-WORKSPACE-AND-EXPORT-IMPORT-DISCOVERABILITY.md",
+      "bytes": 10251,
+      "contentHash": "6cfb777776602a05",
+      "title": "JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03 — MOCEF Top-Level Collapsible Workspace & Export-to-Import Discoverability",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        175
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-21 · JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-03"
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": false,

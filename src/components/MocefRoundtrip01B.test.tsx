@@ -114,7 +114,9 @@ describe("01B A01 — export error handling for invalid stored application dates
     fireEvent.click(screen.getByRole("button", { name: "KI-Vorlage herunterladen" }));
     await waitFor(() => expect(blobs).toHaveLength(1));
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.getByText("1 MOCEF-Datei(en) heruntergeladen.")).toBeInTheDocument();
+    const exportStatus = document.querySelector("[data-export-status]") as HTMLElement;
+    expect(exportStatus).not.toBeNull();
+    expect(within(exportStatus).getByRole("status")).toHaveTextContent("Export abgeschlossen");
     const stored = await repository.list();
     expect(stored.items[0].applicationDate).toBe("2026-02-30");
   });
