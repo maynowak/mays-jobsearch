@@ -31,6 +31,7 @@ interface Props {
   // JM-CAREER-DASHBOARD-ANALYTICS-01J: optional overview career summary.
   careerSummaryRepository?: ApplicationRepository | null;
   careerSummarySynthetic?: boolean;
+  careerSummarySourcePending?: boolean;
   onOpenApplicationsStatus?: (status: ApplicationStatus) => void;
   onOpenApplicationsCareer?: () => void;
 }
@@ -48,6 +49,7 @@ const DashboardV2AuthenticatedPreview = ({
   privacyConsent,
   careerSummaryRepository,
   careerSummarySynthetic = false,
+  careerSummarySourcePending = false,
   onOpenApplicationsStatus,
   onOpenApplicationsCareer,
 }: Props) => {
@@ -122,6 +124,7 @@ const DashboardV2AuthenticatedPreview = ({
       privacyConsent={privacyConsent}
       careerSummaryRepository={careerSummaryRepository}
       careerSummarySynthetic={careerSummarySynthetic}
+      careerSummarySourcePending={careerSummarySourcePending}
       onOpenApplicationsStatus={onOpenApplicationsStatus}
       onOpenApplicationsCareer={onOpenApplicationsCareer}
     />

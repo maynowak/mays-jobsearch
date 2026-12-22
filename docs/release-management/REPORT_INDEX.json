@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2165,
-    "topLevelReports": 826,
+    "reportFilesTotal": 2167,
+    "topLevelReports": 828,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397789561
+    "bytes": 397817564
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 751,
+      "entries": 753,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-21",
-      "reportRefs": 816,
+      "lastEntry": "2026-12-22",
+      "reportRefs": 818,
       "prs": [
         1,
         2,
@@ -110,7 +110,8 @@
         173,
         175,
         177,
-        178
+        178,
+        180
       ]
     },
     "missingReports": [
@@ -142,7 +143,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1003,
+      "tokens": 1008,
       "verified": true,
       "numericRunOrDeploymentIds": 79,
       "uuidFragments": 45,
@@ -328,6 +329,9 @@
       "1b5c68b": "verified",
       "1b80950": "verified",
       "1c09811": "verified",
+      "1c1ee90": "verified",
+      "1c1ee900": "verified",
+      "1c1ee900a0b28db5d6be4d25f7ea972280d7d652": "verified",
       "1cbba4e": "verified",
       "1cd0eae": "verified",
       "1d1eccd": "verified",
@@ -906,6 +910,8 @@
       "b3678ee4": "verified",
       "b394e37": "verified",
       "b3b8525": "verified",
+      "b3b8ab77": "verified",
+      "b3b8ab77f798eacacbc5376c3551eaf4fa3a9e73": "verified",
       "b4157e5": "verified",
       "b41709f": "verified",
       "b41709ff": "verified",
@@ -1311,6 +1317,7 @@
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-LIVE-PILOT-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md",
       "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
+      "docs/reports/JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01-EXECUTION-LOG.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
@@ -1422,8 +1429,8 @@
     ]
   },
   "linkCheck": {
-    "files": 972,
-    "links": 516,
+    "files": 974,
+    "links": 517,
     "localLinks": 375,
     "broken": [
       {
@@ -10166,6 +10173,28 @@
       "flags": []
     },
     {
+      "path": "docs/reports/JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01-EXECUTION-LOG.md",
+      "bytes": 18181,
+      "contentHash": "3bd1953e44ffc159",
+      "title": "JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01 — Execution Log",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-22",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-22 · JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
       "path": "docs/reports/JM-PROFILE-APPLICATIONS-RESPONSIVE-FIX-01.md",
       "bytes": 2815,
       "contentHash": "4890a2f1bf927d4b",
@@ -17199,6 +17228,30 @@
       "flags": [
         "no-status-marker",
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-22-2-17-3-RELEASE-CANDIDATE.md",
+      "bytes": 9822,
+      "contentHash": "74bcfa0941f3542a",
+      "title": "REL-2026-12-22-2-17-3 — Release 2.17.3 (PATCH; PR #180) — Profile Overview Application Summary Initial Loading",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-22",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        180
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-22 · rel-2026-12-22-2-17-3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {

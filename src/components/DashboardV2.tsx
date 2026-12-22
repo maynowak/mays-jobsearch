@@ -62,6 +62,7 @@ export interface DashboardV2Props {
   // overview. Omitted means no summary and no additional repository reads.
   careerSummaryRepository?: ApplicationRepository | null;
   careerSummarySynthetic?: boolean;
+  careerSummarySourcePending?: boolean;
   onOpenApplicationsStatus?: (status: ApplicationStatus) => void;
   onOpenApplicationsCareer?: () => void;
 }
@@ -119,6 +120,7 @@ const DashboardV2 = ({
   privacyConsent,
   careerSummaryRepository,
   careerSummarySynthetic = false,
+  careerSummarySourcePending = false,
   onOpenApplicationsStatus,
   onOpenApplicationsCareer,
 }: DashboardV2Props) => {
@@ -543,6 +545,7 @@ const DashboardV2 = ({
             <CompactCareerSummary
               repository={careerSummaryRepository}
               synthetic={careerSummarySynthetic}
+              sourcePending={careerSummarySourcePending}
               onOpenDashboard={() => {
                 selectSection('applications', { alignWorkspaceTop: false });
                 onOpenApplicationsCareer?.();

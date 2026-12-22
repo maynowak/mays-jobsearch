@@ -1,3 +1,9 @@
+2026-12-22 — Release 2.17.3
+
+- PR #180 (PATCH): Profilübersicht (Compact Career Summary) – explizite Lade-/Refresh-/Fehlerphasen (`uninitialized | initial-loading | loaded-empty | loaded-with-data | refreshing | error-unavailable`), synchrone Repository-/Identitäts-Ownership und `sourcePending` während der RIS-Initialisierung verhindern eine kurzzeitige falsche 0-/Stale-Anzeige vor dem Ladeindikator; DE/EN Refresh-Copy, `aria-busy`, stabile Kartenstruktur; P2-Regressionstests (14) und lokale P1-Browserakzeptanz 16/16 über 1440/768/390/320 × DE/EN; keine Consent-/Security-Gate-Abschwächung, kein neuer Live-Write-Adapter, Remote-MOCEF-Apply bleibt blockiert; 2.17.2 → 2.17.3 PATCH; Owner-Final-Freigabe ausstehend.
+
+Release über PR #180 (Draft; Owner-Freigabe ausstehend).
+
 2026-12-21 — Release 2.17.2
 
 - PR #178 (PATCH; signature-recovered replacement for superseded signature-unverified Draft PR #177; identical product tree to 44043ed7; branch `fix/jm-mocef-security-hotfix-01-signed`): Security hotfix: replace the shared insecure Math.random fallback in MOCEF documentId generation with Web Crypto (crypto.randomUUID preferred, existing secureRandomIdSuffix getRandomValues fail-closed fallback); no weak fallback; MOCEF schema, parser, preview, fingerprints, conflict handling, roundtrip compatibility, consent regression gate and Remote-MOCEF-Apply block preserved; remediation of CodeQL HIGH js/insecure-randomness alerts #175–#178; 2.17.2 PATCH release; Owner final release approval granted for exact head f9d36c91db1ef9af3517bf66e53e46578b13a76c.

@@ -5584,6 +5584,20 @@ const isSearch = window.location.pathname === "/search";
     );
   }
 
+  // P1 2.17.3: While the RIS application repository is being resolved for an
+  // authenticated identity, the provisional session repository must not be
+  // rendered as a loaded empty profile overview (no transient false 0).
+  const applicationSourcePending =
+    authIsLoading ||
+    (isRisRemoteStorageEnabled() &&
+      isAuth &&
+      Boolean(auth.user?.access_token) &&
+      isVerifiedAuthProfileKey(authProfileKey) &&
+      (remoteCapability === null ||
+        remoteCapability.key !== authProfileKey ||
+        (isRemoteCapabilityForProfile(remoteCapability, authProfileKey) &&
+          applicationStorageMode !== "remote")));
+
   if (isProfile) {
     // STEP 1: Demo-Modus für anonyme Benutzer priorisieren.
     // Authentifizierte Nutzer sehen immer ihr eigenes Profil; synthetische
@@ -5708,6 +5722,7 @@ const isSearch = window.location.pathname === "/search";
         onRetryStatus={handleRetryProfileStatus}
         careerSummaryRepository={applicationRepository}
         careerSummarySynthetic={false}
+        careerSummarySourcePending={applicationSourcePending}
         onOpenApplicationsStatus={handleOpenApplicationsStatus}
         onOpenApplicationsCareer={handleOpenApplicationsCareer}
         privacyConsent={{

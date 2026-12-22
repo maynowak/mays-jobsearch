@@ -833,6 +833,28 @@
       "releaseCommit": "ed503a59624c348dec68345f5128f2c4bc70db88",
       "tag": "v2.17.2",
       "githubRelease": "v2.17.2"
+    },
+    {
+      "releaseId": "rel-2026-12-22-2-17-3",
+      "title": "Release 2.17.3",
+      "date": "2026-12-22",
+      "baseVersion": "2.17.2",
+      "version": "2.17.3",
+      "impact": "PATCH",
+      "sourceCommit": "1c1ee900a0b28db5d6be4d25f7ea972280d7d652",
+      "prs": [
+        {
+          "pr": 180,
+          "impact": "PATCH",
+          "note": "Profile overview Compact Career Summary initial loading state fix: explicit uninitialized/initial-loading/loaded-empty/loaded-with-data/refreshing/error-unavailable phases, synchronous repository/identity ownership, sourcePending during RIS initialization, DE/EN aria-busy and stable card layout; P2 regression tests (14) and local P1 browser acceptance 16/16; CodeQL HIGH in new test temp path fixed via mkdtemp; no consent/security gate weakening, no new live-write adapter, Remote-MOCEF-Apply blocked; authenticated QA evidence pending manual owner login."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-22-2-17-3-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-22 · rel-2026-12-22-2-17-3 — RELEASE-KANDIDAT: 2.17.2 → 2.17.3 (PATCH; #180 PATCH) — Quelle 1c1ee900a0b28db5d6be4d25f7ea972280d7d652 — Freigabe/Ausführung offen"
+      }
     }
   ]
 }
