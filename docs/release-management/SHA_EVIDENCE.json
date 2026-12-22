@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "7dd049bfa5a6aa2ce99efe60ec7e9ab1e0d68f4f3dcc92e43c7006df04d39558",
-  "reviewReason": "Resume evidence: full-suite result, browser-finding classification, authenticated QA runbook and release-readiness assessment documented; report index sync; local checkpoint SHA not embedded for portable reachability"
+  "shaTokenEvidenceSha256": "6fc22bc8749a3a92bb223b204f890f235ed4399575cbd5155c046f4edc2a6205",
+  "reviewReason": "Release preparation 2.17.3 for PR #180: add release report, release notes, changelog #180, prepared ledger and auditlog trace; regenerate report/SHA evidence"
 }

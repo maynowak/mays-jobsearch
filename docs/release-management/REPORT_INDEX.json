@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2166,
-    "topLevelReports": 827,
+    "reportFilesTotal": 2167,
+    "topLevelReports": 828,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397807742
+    "bytes": 397817564
   },
   "reconciliation": {
     "auditlog": {
       "entries": 753,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-22",
-      "reportRefs": 817,
+      "reportRefs": 818,
       "prs": [
         1,
         2,
@@ -110,7 +110,8 @@
         173,
         175,
         177,
-        178
+        178,
+        180
       ]
     },
     "missingReports": [
@@ -142,7 +143,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1005,
+      "tokens": 1008,
       "verified": true,
       "numericRunOrDeploymentIds": 79,
       "uuidFragments": 45,
@@ -328,6 +329,9 @@
       "1b5c68b": "verified",
       "1b80950": "verified",
       "1c09811": "verified",
+      "1c1ee90": "verified",
+      "1c1ee900": "verified",
+      "1c1ee900a0b28db5d6be4d25f7ea972280d7d652": "verified",
       "1cbba4e": "verified",
       "1cd0eae": "verified",
       "1d1eccd": "verified",
@@ -1425,8 +1429,8 @@
     ]
   },
   "linkCheck": {
-    "files": 973,
-    "links": 516,
+    "files": 974,
+    "links": 517,
     "localLinks": 375,
     "broken": [
       {
@@ -17224,6 +17228,30 @@
       "flags": [
         "no-status-marker",
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-22-2-17-3-RELEASE-CANDIDATE.md",
+      "bytes": 9822,
+      "contentHash": "74bcfa0941f3542a",
+      "title": "REL-2026-12-22-2-17-3 — Release 2.17.3 (PATCH; PR #180) — Profile Overview Application Summary Initial Loading",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-22",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        180
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-22 · rel-2026-12-22-2-17-3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {
