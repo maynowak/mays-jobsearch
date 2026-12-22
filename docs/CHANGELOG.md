@@ -1,8 +1,8 @@
 2026-12-22 — Release 2.17.3
 
-- PR #180 (PATCH): Profilübersicht (Compact Career Summary) – explizite Lade-/Refresh-/Fehlerphasen (`uninitialized | initial-loading | loaded-empty | loaded-with-data | refreshing | error-unavailable`), synchrone Repository-/Identitäts-Ownership und `sourcePending` während der RIS-Initialisierung verhindern eine kurzzeitige falsche 0-/Stale-Anzeige vor dem Ladeindikator; DE/EN Refresh-Copy, `aria-busy`, stabile Kartenstruktur; P2-Regressionstests (14) und lokale P1-Browserakzeptanz 16/16 über 1440/768/390/320 × DE/EN; keine Consent-/Security-Gate-Abschwächung, kein neuer Live-Write-Adapter, Remote-MOCEF-Apply bleibt blockiert; 2.17.2 → 2.17.3 PATCH; Owner-Final-Freigabe ausstehend.
+- PR #180 (PATCH): Profilübersicht (Compact Career Summary) – explizite Lade-/Refresh-/Fehlerphasen (`uninitialized | initial-loading | loaded-empty | loaded-with-data | refreshing | error-unavailable`), synchrone Repository-/Identitäts-Ownership und `sourcePending` während der RIS-Initialisierung verhindern eine kurzzeitige falsche 0-/Stale-Anzeige vor dem Ladeindikator; DE/EN Refresh-Copy, `aria-busy`, stabile Kartenstruktur; P2-Regressionstests (14) und lokale P1-Browserakzeptanz 16/16 über 1440/768/390/320 × DE/EN; keine Consent-/Security-Gate-Abschwächung, kein neuer Live-Write-Adapter, Remote-MOCEF-Apply bleibt blockiert; 2.17.2 → 2.17.3 PATCH; Owner final release approval granted for exact head 5545df8d5a6730d9e07d28cbd7f8fb99553efc44; authenticated Production RIS loading-state QA 8/8 PASS; regularly merged as 7873a8b35cb4330343fc273ad0f76f5fb23fbfda; signed tag/GitHub Release v2.17.3; Production verified.
 
-Release über PR #180 (Draft; Owner-Freigabe ausstehend).
+Release über PR #180 (regulär gemergt; Tag v2.17.3; GitHub Release veröffentlicht).
 
 2026-12-21 — Release 2.17.2
 

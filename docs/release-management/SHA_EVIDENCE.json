@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "6fc22bc8749a3a92bb223b204f890f235ed4399575cbd5155c046f4edc2a6205",
-  "reviewReason": "Release preparation 2.17.3 for PR #180: add release report, release notes, changelog #180, prepared ledger and auditlog trace; regenerate report/SHA evidence"
+  "shaTokenEvidenceSha256": "7a884b6981f4b47ef54c1508e2e9c0454f1640ad38ed0279d1a47b9333583e08",
+  "reviewReason": "Close release 2.17.3 lifecycle: update release report/notes/changelog/auditlog and ledger released/approved; regenerate report index and SHA evidence on docs-only closure branch"
 }

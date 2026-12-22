@@ -846,15 +846,18 @@
         {
           "pr": 180,
           "impact": "PATCH",
-          "note": "Profile overview Compact Career Summary initial loading state fix: explicit uninitialized/initial-loading/loaded-empty/loaded-with-data/refreshing/error-unavailable phases, synchronous repository/identity ownership, sourcePending during RIS initialization, DE/EN aria-busy and stable card layout; P2 regression tests (14) and local P1 browser acceptance 16/16; CodeQL HIGH in new test temp path fixed via mkdtemp; no consent/security gate weakening, no new live-write adapter, Remote-MOCEF-Apply blocked; authenticated QA evidence pending manual owner login."
+          "note": "Profile overview Compact Career Summary initial loading state fix: explicit uninitialized/initial-loading/loaded-empty/loaded-with-data/refreshing/error-unavailable phases, synchronous repository/identity ownership, sourcePending during RIS initialization, DE/EN aria-busy and stable card layout; P2 regression tests (14), local P1 browser acceptance 16/16 and authenticated Production RIS loading-state QA 8/8 PASS (1440/768/390/320 × DE/EN; 0 API writes, no automatic consent); CodeQL HIGH in new test temp path fixed via mkdtemp; Main CodeQL 19 open alerts (16 note/3 warning, 0 HIGH/CRITICAL); automatic Production deployments and footer 2.17.3/main/7873a8b verified; no consent/security gate weakening, no new live-write adapter, Remote-MOCEF-Apply blocked; Owner final release approval granted for exact head 5545df8d5a6730d9e07d28cbd7f8fb99553efc44; regularly merged as 7873a8b35cb4330343fc273ad0f76f5fb23fbfda; signed tag/GitHub Release v2.17.3; Production authenticated QA verified."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-22-2-17-3-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-22 · rel-2026-12-22-2-17-3 — RELEASE-KANDIDAT: 2.17.2 → 2.17.3 (PATCH; #180 PATCH) — Quelle 1c1ee900a0b28db5d6be4d25f7ea972280d7d652 — Freigabe/Ausführung offen"
-      }
+        "auditlog": "2026-12-22 · rel-2026-12-22-2-17-3 — RELEASE-STATUS: released (Tag v2.17.3, GitHub Release veröffentlicht, PR #180 gemergt)"
+      },
+      "releaseCommit": "7873a8b35cb4330343fc273ad0f76f5fb23fbfda",
+      "tag": "v2.17.3",
+      "githubRelease": "v2.17.3"
     }
   ]
 }
