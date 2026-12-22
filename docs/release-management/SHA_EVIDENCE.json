@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "8cffa67f5c6c6d50f8dfb22e063ae56100720eefb4a5de8cbfd69a3c23810a63",
-  "reviewReason": "Close 2.17.2 release lifecycle: ledger released/approved with releaseCommit ed503a59, signed tag v2.17.2, GitHub Release v2.17.2, Production verified; report/release-notes/auditlog truth and indexes"
+  "shaTokenEvidenceSha256": "7dd049bfa5a6aa2ce99efe60ec7e9ab1e0d68f4f3dcc92e43c7006df04d39558",
+  "reviewReason": "Resume evidence: full-suite result, browser-finding classification, authenticated QA runbook and release-readiness assessment documented; report index sync; local checkpoint SHA not embedded for portable reachability"
 }

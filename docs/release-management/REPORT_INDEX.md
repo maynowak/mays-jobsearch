@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2165 |
-| Top-level reports (classified) | 826 |
+| Report files (docs/reports, recursive) | 2166 |
+| Top-level reports (classified) | 827 |
 | Nested reports | 4 |
 | Assets | 1335 |
 | Orphaned assets (referenced by no markdown) | 910 |
-| Bytes | 397789561 |
+| Bytes | 397807742 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 69 |
 | release | 85 |
 | security | 21 |
-| unclassified | 62 |
+| unclassified | 63 |
 | ux | 171 |
 | verification | 14 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 826 |
+| baseline | 611 | | auditlog-era | 827 |
 | auto | 153 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 62 | |  |  |
+| unclassified | 63 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 826 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 827 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 62
+- Unclassified reports (need reliable evidence): 63
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -127,6 +127,7 @@
   - docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-LIVE-PILOT-REPORT.md
   - docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md
   - docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md
+  - docs/reports/JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01-EXECUTION-LOG.md
   - docs/reports/JM-QSI-MULTI-TAB-BROWSER.md
   - docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md
   - docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md

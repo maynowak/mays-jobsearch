@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2165,
-    "topLevelReports": 826,
+    "reportFilesTotal": 2166,
+    "topLevelReports": 827,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397789561
+    "bytes": 397807742
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 751,
+      "entries": 753,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-21",
-      "reportRefs": 816,
+      "lastEntry": "2026-12-22",
+      "reportRefs": 817,
       "prs": [
         1,
         2,
@@ -142,7 +142,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1003,
+      "tokens": 1005,
       "verified": true,
       "numericRunOrDeploymentIds": 79,
       "uuidFragments": 45,
@@ -906,6 +906,8 @@
       "b3678ee4": "verified",
       "b394e37": "verified",
       "b3b8525": "verified",
+      "b3b8ab77": "verified",
+      "b3b8ab77f798eacacbc5376c3551eaf4fa3a9e73": "verified",
       "b4157e5": "verified",
       "b41709f": "verified",
       "b41709ff": "verified",
@@ -1311,6 +1313,7 @@
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-LIVE-PILOT-REPORT.md",
       "docs/reports/JM-PR-ARTIFACT-MARKDOWN-01D-PRELIVE-REVIEW-REMEDIATION.md",
       "docs/reports/JM-PRODUCT-ACCEPTANCE-2-15-0-BROWSER.md",
+      "docs/reports/JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01-EXECUTION-LOG.md",
       "docs/reports/JM-QSI-MULTI-TAB-BROWSER.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-03.md",
       "docs/reports/JM-REL-LEDGER-RECONCILIATION-04.md",
@@ -1422,7 +1425,7 @@
     ]
   },
   "linkCheck": {
-    "files": 972,
+    "files": 973,
     "links": 516,
     "localLinks": 375,
     "broken": [
@@ -10164,6 +10167,28 @@
       "assetRefCount": 35,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01-EXECUTION-LOG.md",
+      "bytes": 18181,
+      "contentHash": "3bd1953e44ffc159",
+      "title": "JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01 — Execution Log",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-22",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-22 · JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-PROFILE-APPLICATIONS-RESPONSIVE-FIX-01.md",

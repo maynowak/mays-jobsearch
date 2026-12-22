@@ -130,3 +130,42 @@ Product changes at audit time (before report/log/checkpoint commit): `M src/App.
 ### 16. current resume point
 
 `Signed local checkpoint for P1/P2 + local P3 acceptance evidence prepared; resume via branch feature/agent-jm-profile-applications-initial-loading-01 and this Execution Log. Owner manual QA-login acceptance and checkpoint approval are next.`
+
+## RESUME EVIDENCE — 2026-12-22
+
+### Full serial suite (adequate timeout)
+
+- Command: `npx vitest run --maxWorkers=1` (background, 891.22s; previous 600s timeout was too short).
+- Result: **361 test files passed, 3 skipped (365); 4346 tests passed, 5 skipped (4352); 1 failed**.
+- Only failure: `tests/release-management/report-index.test.mjs > real repository integration > committed index is in sync with the repository and validates PASS` — `SHA EVIDENCE: FAIL — evidence hash mismatch (generated index is not trusted)` because the generated release/report index had not yet been updated after adding this Execution Log/AI_AUDITLOG entry.
+- Missing generated evidence supplemented: `node scripts/release-management/build-report-index.mjs --write --accept-evidence "Add JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01 execution log and auditlog evidence; report index and SHA evidence sync after full-suite verification"`; `validate-report-index.mjs` **PASS**; targeted `npx vitest run tests/release-management/report-index.test.mjs` **30/30 PASS**. No product code was changed by this fix; full suite was not unnecessarily repeated for a generated-evidence-only update.
+
+### Classification of open browser findings
+
+| Finding | Classification | Evidence / rationale |
+| --- | --- | --- |
+| Profile-overview transient 0/stale counts (P1) | **PRODUCT_BUG (RESOLVED)** | Real defect fixed in `CompactCareerSummary` phase machine; targeted 44/174 tests PASS, P1 browser 16/16 PASS, build/consent gates PASS. |
+| `jm-profile-loading-ux-01`: waiting for `li[data-row="privacy"][data-state="loaded"]` timed out | **TEST_DRIFT** | Current `profileStatus` contract derives `consent-required` for privacy when CV consent is missing; `profileStatus.test.ts`/`ProfileStatusOverview.test.tsx` pass in the 87-test classification gate. Script expectation predates current contract. |
+| `jm-profile-applications-responsive-fix-01`: `320/profile profile header moved` (`top -454` vs `84`) | **TEST_DRIFT** | UX-06 intentionally scrolls the workspace main under the sticky navigation on top-level section change; document-flow header moves off-screen. `DashboardV2.navigationScroll.test.tsx` passes; script retains pre-UX-06 viewport-top assumption. |
+| `profile-ux-final-polish`: `expected two distinct CV search profile cards` | **HARNESS_ERROR** | Script counts cards immediately after title/heading before async profile load completes (missing wait/race); `PersistentCvProfilesOverlay.test.tsx` passes in classification gate (87 tests). |
+| `jm-consent-mobile-ux-01`: disabled reason `Einwilligungs-Textfassung ist noch nicht freigegeben` not visible | **TEST_DRIFT** | With text version/mapping approved and only `grantAllowed=false`, current component intentionally shows grant/notice block copy, not text-release copy; `StorageConsentLive.test.tsx` asserts this current behavior and passes (87-test gate). |
+| `mocef-combined-check`: `#mocef-panel-import textarea` resolved but not visible | **TEST_DRIFT** | UX-04 intentionally places the raw markdown textarea inside a collapsed `<details>` (`rawOpen=false`); script predates collapsed raw input and does not open the summary. |
+| Legacy `jm-product-acceptance-2-15-0.mjs` multiple failures (MOCEF/J08/UXA06/UXA10/UXA11 etc.) | **TEST_DRIFT** | Conflated 2.15 selectors/labels/UI assumptions vs current 2.17.2 UI; not accepted as product regressions; current focused/updated tests pass. |
+| `cv-builder-ux-06.mjs`: `MODULE_NOT_FOUND` | **HARNESS_ERROR** | Commander invoked nonexistent filename `cv-builder-ux-06.mjs`; actual script is `cv-builder-ux-06-navigation-drafts.mjs`. |
+| `jm-career-cockpit-01l-stress.mjs`: `ERR_CONNECTION_REFUSED` on 5210 | **HARNESS_ERROR** | Script requires an already-running Vite server at `BASE_URL` (default 5210); none was started for this run. |
+| Authenticated QA-account live usability acceptance | **ACCESS_BLOCKED** | Requires manual owner login and a candidate preview/authenticated environment; no push/deploy authorized; candidate preview not available. |
+
+**Product-bug conclusion:** the only confirmed product bug in this scope is the P1 initial false-0/stale-count defect, already fixed and verified; no additional `PRODUCT_BUG` was confirmed among the open browser findings. No scope-external fixes were made.
+
+### Authenticated QA browser acceptance preparation (owner manual login)
+
+- **Candidate evidence (separate from production):** local branch `feature/agent-jm-profile-applications-initial-loading-01`, local candidate checkpoint (exact SHA in Commander handover) (and evidence-only resume commit), local synthetic/mock browser 16/16, targeted tests 44/174, build, consent gate, audit/report indexes. No candidate deployment exists; production evidence must not be cited as candidate proof.
+- **Production evidence (separate from candidate):** existing 2.17.2 / `b3b8ab77` / release commit `ed503a59`, tag `v2.17.2`, verified Production deployments/footer; does **not** include the 2.17.3 candidate P1 fix.
+- **Preconditions:** owner approval for a controlled candidate preview or local authenticated environment; candidate build/footer must identify the candidate commit; use only the existing synthetic QA account; manual login by owner (no stored credentials/automation); no automatic consent; no real application changes; remote MOCEF apply remains blocked; no paid AI calls.
+- **Matrix:** 1440/768/390/320 × DE/EN; verify (1) profile navigation/scroll, (2) loading states of all profile areas — specifically no transient 0 and explicit phase/aria-busy, identity/repository switch, (3) applications overview/filter/search/pager, (4) Career Dashboard/calendar, (5) MOCEF export/import/roundtrip/conflicts (remote apply blocked), (6) CV editor, (7) manual search profiles, (8) privacy/consent surface, (9) mobile usability/no overflow, (10) keyboard/focus visible, (11) job search/options. Capture candidate-specific screenshots/DOM phase/write count/footer SHA and report findings without silent scope expansion.
+
+### Release-readiness assessment (resume)
+
+- **Local candidate:** P1 fix plus targeted regressions 44/174, build, consent regression gate, P1 browser 16/16, audit/report index and classification evidence are PASS; full suite product tests **4346/4352 PASS, 5 skipped**, only generated report-index drift failure fixed and targeted **30/30 PASS**. No product code changed in resume.
+- **Missing evidence before production release:** authenticated QA browser acceptance with manual owner login on a candidate preview/environment; owner approval for push/PR/preview; any final full-suite/CI run if required by owner/CI after generated evidence update; release preparation (version/changelog/ledger/tag/release) not started; no deployment.
+- **Readiness:** `LOCAL CANDIDATE READY FOR OWNER QA/REVIEW — PRODUCTION RELEASE NOT READY / ACCESS_BLOCKED pending manual QA acceptance and owner approvals`.
