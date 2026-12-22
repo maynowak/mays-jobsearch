@@ -22,10 +22,25 @@ export interface CompactCareerSummaryProps {
   onOpenStatus: (status: ApplicationStatus) => void;
   onOpenMocef?: () => void;
   className?: string;
+  /** True while the application repository/source is still being initialized (e.g. RIS capability probe). */
+  sourcePending?: boolean;
 }
 
-type LoadStatus = 'loading' | 'error' | 'ready';
+type SummaryPhase =
+  | 'uninitialized'
+  | 'initial-loading'
+  | 'loaded-empty'
+  | 'loaded-with-data'
+  | 'refreshing'
+  | 'error-unavailable';
 type DataState = 'loading' | 'error' | 'empty' | 'ready';
+
+interface SummaryState {
+  repository: ApplicationRepository | null;
+  phase: SummaryPhase;
+  applications: SessionApplicationV1[];
+  truncated: boolean;
+}
 
 interface Copy {
   readonly eyebrow: string;
@@ -35,6 +50,7 @@ interface Copy {
   readonly openDashboardAria: string;
   readonly openMocef: string;
   readonly loading: string;
+  readonly refreshing: string;
   readonly error: string;
   readonly retry: string;
   readonly empty: string;
@@ -59,6 +75,7 @@ const COPY: Readonly<Record<Lang, Copy>> = {
     openDashboardAria: 'Career Dashboard öffnen',
     openMocef: 'MOCEF-Austausch',
     loading: 'Bewerbungen werden geladen…',
+    refreshing: 'Bewerbungen werden aktualisiert…',
     error: 'Bewerbungen konnten nicht geladen werden.',
     retry: 'Erneut laden',
     empty: 'Noch keine Bewerbungen vorhanden.',
@@ -81,6 +98,7 @@ const COPY: Readonly<Record<Lang, Copy>> = {
     openDashboardAria: 'Open Career Dashboard',
     openMocef: 'MOCEF exchange',
     loading: 'Loading applications…',
+    refreshing: 'Refreshing applications…',
     error: 'Applications could not be loaded.',
     retry: 'Retry',
     empty: 'No applications yet.',
@@ -117,6 +135,7 @@ export default function CompactCareerSummary({
   onOpenStatus,
   onOpenMocef,
   className,
+  sourcePending = false,
 }: CompactCareerSummaryProps): JSX.Element {
   const { lang } = useLang();
   const { effectiveTheme } = useCareerDashboardTheme();
@@ -132,17 +151,30 @@ export default function CompactCareerSummary({
     }
   });
 
-  const [applications, setApplications] = useState<SessionApplicationV1[]>([]);
-  const [loadStatus, setLoadStatus] = useState<LoadStatus>('loading');
-  const [truncated, setTruncated] = useState(false);
+  const [state, setState] = useState<SummaryState>({
+    repository: null,
+    phase: 'uninitialized',
+    applications: [],
+    truncated: false,
+  });
   const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
+    if (sourcePending) {
+      setState({ repository, phase: 'uninitialized', applications: [], truncated: false });
+      return;
+    }
     let active = true;
     const controller = new AbortController();
-    setApplications([]);
-    setLoadStatus('loading');
-    setTruncated(false);
+    setState((previous) => {
+      const canRefresh =
+        previous.repository === repository &&
+        (previous.phase === 'loaded-empty' ||
+          previous.phase === 'loaded-with-data' ||
+          previous.phase === 'refreshing');
+      if (canRefresh) return { ...previous, phase: 'refreshing' };
+      return { repository, phase: 'initial-loading', applications: [], truncated: false };
+    });
 
     const loadAllPages = async () => {
       const items: SessionApplicationV1[] = [];
@@ -154,7 +186,7 @@ export default function CompactCareerSummary({
           signal: controller.signal,
           ...(cursor ? { cursor } : {}),
         });
-        if (!active) return;
+        if (!active) return null;
         if (Array.isArray(page.items)) items.push(...page.items);
         const nextCursor = page.nextCursor;
         if (!nextCursor) break;
@@ -163,24 +195,56 @@ export default function CompactCareerSummary({
         cursor = nextCursor;
         if (pageIndex === 99) pageCapReached = true;
       }
-      if (!active) return;
-      setApplications(items);
-      setTruncated(pageCapReached);
-      setLoadStatus('ready');
+      return { items, pageCapReached };
     };
 
-    loadAllPages().catch((error: unknown) => {
-      if (!active) return;
-      if (error instanceof ApplicationRepositoryError && error.code === 'aborted') return;
-      setApplications([]);
-      setTruncated(false);
-      setLoadStatus('error');
-    });
+    loadAllPages()
+      .then((result) => {
+        if (!active || !result) return;
+        setState({
+          repository,
+          phase: result.items.length === 0 ? 'loaded-empty' : 'loaded-with-data',
+          applications: result.items,
+          truncated: result.pageCapReached,
+        });
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        if (error instanceof ApplicationRepositoryError && error.code === 'aborted') return;
+        setState({ repository, phase: 'error-unavailable', applications: [], truncated: false });
+      });
     return () => {
       active = false;
       controller.abort();
     };
-  }, [repository, refreshToken, loadAttempt]);
+  }, [repository, refreshToken, loadAttempt, sourcePending]);
+
+  const ownsRepository = state.repository === repository;
+  const phase: SummaryPhase = sourcePending || !ownsRepository ? 'uninitialized' : state.phase;
+  const applications: SessionApplicationV1[] =
+    phase === 'uninitialized' || phase === 'initial-loading' || phase === 'error-unavailable'
+      ? []
+      : state.applications;
+  const truncated =
+    phase === 'loaded-empty' || phase === 'loaded-with-data' || phase === 'refreshing'
+      ? state.truncated
+      : false;
+  const dataState: DataState =
+    phase === 'loaded-with-data'
+      ? 'ready'
+      : phase === 'loaded-empty'
+        ? 'empty'
+        : phase === 'error-unavailable'
+          ? 'error'
+          : phase === 'refreshing'
+            ? state.applications.length === 0
+              ? 'empty'
+              : 'ready'
+            : 'loading';
+  const busy =
+    phase === 'uninitialized' || phase === 'initial-loading' || phase === 'refreshing';
+  const showBody =
+    phase === 'loaded-empty' || phase === 'loaded-with-data' || phase === 'refreshing';
 
   const chartData = useMemo(
     () =>
@@ -198,15 +262,6 @@ export default function CompactCareerSummary({
       }),
     [applications, asOf, timezone, synthetic],
   );
-
-  const dataState: DataState =
-    loadStatus === 'loading'
-      ? 'loading'
-      : loadStatus === 'error'
-        ? 'error'
-        : applications.length === 0
-          ? 'empty'
-          : 'ready';
 
   const rootClassName = ['career-dashboard', 'career-summary-card', className]
     .filter(Boolean)
@@ -229,9 +284,10 @@ export default function CompactCareerSummary({
       className={rootClassName}
       data-career-theme={effectiveTheme}
       data-state={dataState}
+      data-phase={phase}
       data-synthetic={synthetic ? 'true' : 'false'}
       aria-labelledby={titleId}
-      aria-busy={dataState === 'loading' ? 'true' : undefined}
+      aria-busy={busy ? 'true' : 'false'}
     >
       <header className="career-summary-card__head">
         <div className="career-summary-card__heading">
@@ -267,13 +323,13 @@ export default function CompactCareerSummary({
         </div>
       </header>
 
-      {dataState === 'loading' ? (
+      {phase === 'uninitialized' || phase === 'initial-loading' ? (
         <div className="career-summary-card__state" role="status">
           <p className="career-summary-card__state-message">{copy.loading}</p>
         </div>
       ) : null}
 
-      {dataState === 'error' ? (
+      {phase === 'error-unavailable' ? (
         <div className="career-summary-card__state career-summary-card__state--error">
           <p role="alert" className="career-summary-card__error-text">
             {copy.error}
@@ -282,7 +338,7 @@ export default function CompactCareerSummary({
             type="button"
             className="career-summary-card__retry"
             onClick={() => {
-              setLoadStatus('loading');
+              setState({ repository, phase: 'initial-loading', applications: [], truncated: false });
               setLoadAttempt((attempt) => attempt + 1);
             }}
           >
@@ -291,9 +347,14 @@ export default function CompactCareerSummary({
         </div>
       ) : null}
 
-      {dataState === 'empty' || dataState === 'ready' ? (
+      {showBody ? (
         <div className="career-summary-card__body">
-          {dataState === 'empty' ? (
+          {phase === 'refreshing' ? (
+            <p className="career-summary-card__refreshing" role="status">
+              {copy.refreshing}
+            </p>
+          ) : null}
+          {applications.length === 0 ? (
             <p className="career-summary-card__empty">{copy.empty}</p>
           ) : null}
 
@@ -391,7 +452,7 @@ export default function CompactCareerSummary({
         </div>
       ) : null}
 
-      {truncated && (dataState === 'empty' || dataState === 'ready') ? (
+      {truncated && showBody ? (
         <p
           className="career-summary-card__partial"
           role="note"
