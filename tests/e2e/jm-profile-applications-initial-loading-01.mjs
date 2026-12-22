@@ -5,8 +5,9 @@
 // Run: node tests/e2e/jm-profile-applications-initial-loading-01.mjs
 
 import { spawn } from "node:child_process";
-import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import playwright from "playwright";
 
 const port = 5279;
@@ -15,7 +16,6 @@ const AUTHORITY = "https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_Z
 const CLIENT_ID = "5hb3f6dj5ialg77jf4blur9g6g";
 const USER_KEY = `oidc.user:${AUTHORITY}:${CLIENT_ID}`;
 const future = Math.floor(Date.now() / 1000) + 3600;
-const evidenceDir = process.env.JM_2173_EVIDENCE_DIR || "/tmp/opencode/jm-2173-p1-browser";
 const widths = [1440, 768, 390, 320];
 const langs = ["de", "en"];
 const modes = ["empty", "data"];
@@ -262,7 +262,8 @@ async function runCase(browser, { width, height, lang, mode }) {
 }
 
 async function main() {
-  await mkdir(evidenceDir, { recursive: true });
+  // CodeQL js/insecure-temporary-file: always create a unique private temp dir.
+  const evidenceDir = await mkdtemp(join(tmpdir(), "jm-2173-p1-browser-"));
   const server = startVite();
   let browser;
   const results = [];
@@ -283,7 +284,8 @@ async function main() {
         }
       }
     }
-    await writeFile(resolve(evidenceDir, "results.json"), JSON.stringify({ results }, null, 2));
+    await writeFile(join(evidenceDir, "results.json"), JSON.stringify({ results }, null, 2));
+    console.log(`evidenceDir=${evidenceDir}`);
     console.log(`PASS ${results.length}/${results.length} P1 browser acceptance cases`);
   } finally {
     if (browser) await browser.close().catch(() => undefined);
