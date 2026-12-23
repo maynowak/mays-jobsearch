@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "ed5150786e3fdca2841f162a2ed3a1a98a53ee87d7ebf9bb6e8db065dc502515",
-  "reviewReason": "Add JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01 execution log and auditlog evidence; synchronize report index and SHA evidence after local checkpoint evidence"
+  "shaTokenEvidenceSha256": "ec65c4230a2c178c501a4183affcba39b74826b6dceb9e481eff7c03671d198c",
+  "reviewReason": "Prepare release 2.17.4 metadata and model-evidence reconciliation; synchronize report index and SHA evidence"
 }

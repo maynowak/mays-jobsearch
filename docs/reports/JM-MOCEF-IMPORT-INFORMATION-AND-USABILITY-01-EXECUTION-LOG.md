@@ -14,7 +14,7 @@
 | Session / run ID | `UNKNOWN — native parent session ID not exposed in this environment` |
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | OpenCode Go Plus included quota; `ALLOW_PAID=true`; `ALLOW_EXTRA_BILLING=false`; actual cost `UNKNOWN` |
-| Review verdict | `PASS-WITH-NOTES` (independent code review and visual review; no CRITICAL/HIGH; review corrections verified by tests/harness) |
+| Review verdict | `PASS-WITH-NOTES` (separate reviewer sessions; runtime model independence `MODEL_UNVERIFIED`; no CRITICAL/HIGH; review corrections verified by tests/harness; see RESUME addendum) |
 | Checkpoint and resume point | Signed local checkpoint on `feature/agent-jm-mocef-import-information-and-usability-01` after this execution log and generated evidence; resume from this worktree |
 
 ## Test evidence
@@ -155,3 +155,10 @@
 - WG5/WG6 Review: `reviewer-01` and `visual-reviewer`, model `opencode-go/claude-haiku-5-5` (visual default free model hit quota; explicit Go model used), sessions `ses_d600d25e1ffeAkYMKwfvJBZZ6s`, `ses_d5fda8463ffeTGkY6eX2Z8J3xd`, `ses_d6004b776ffeRXiwodFA7JSB12`, `ses_d5fda845effeYyVZHD8Nis10Im`.
 - WG7 Test Runner: `test-runner`, explicit `opencode-go/deepseek-v4.1-flash`, sessions `ses_d5fef3a07ffeJWVWd3Fku3n8hl`, `ses_d5fe3f67fffeCG4FvZU0Q1c5RW`, `ses_d5fc61f92ffemUVQ0gigNCQnA4`.
 - Guard/slots: live mode checked at start and before checkpoint; slots/leases/breakers/backoff empty after completed sessions; completed native slots intentionally released via existing `releaseSlot` module API; verified concurrency cap 2; no `--allow-extra-billing` used anywhere.
+
+## RESUME addendum — Model Evidence Reconciliation and R01 Workspace Note (2026-12-23)
+
+- **Checkpoint integrity:** Worktree clean at `a47f997a10d3f81a8819b6f8ae26d96c30a2aaed`; parent `baa3e90372030feb33399374f2d700066e71d172`; branch `feature/agent-jm-mocef-import-information-and-usability-01`; local signature `G`; after controlled non-force push GitHub `verified=true`, `reason=valid`; Main unchanged at base `baa3e903…`.
+- **R01 workspace resume CLI limitation:** `node scripts/workspace.mjs resume --task-id jm-mocef-import-information-and-usability-01 --authorized-email nowakbewerbung@gmail.com --authorized-name maynowak --require-signing` failed closed with `worktree HEAD changed since claim: expected baa3e90372030feb33399374f2d700066e71d172, got a47f997a10d3f81a8819b6f8ae26d96c30a2aaed` because the claim stores the start SHA. The claim was not manually modified. Equivalent read-only R01 checks passed: branch/HEAD/parent/signature, governance `AGENTS.md` SHA-256 `2f814d6f4a85b8373f68d3211f9006cf5a26bbd6199da13760ee6606bc332bfe` equals claim, `runWorkspaceSigningPreflight` PASS (`maynowak <nowakbewerbung@gmail.com>`, no overrides, SSH/allowed-signers present, commit signing enabled/required).
+- **Model evidence reconciliation:** Runtime model identity of native subagent/explorer/implementer/reviewer sessions is not independently attested by the runtime/tool metadata; subagent/explorer/initial implementer runtime models remain `MODEL_UNVERIFIED`, and reviewer/test/correction sessions launched with explicit configured model IDs (`opencode-go/claude-haiku-5-5` / `opencode-go/deepseek-v4.1-flash`) still lack independent runtime attestation. The Commander model is environment-declared `opencode-go/deepseek-v4.1-flash`. Therefore the earlier word “independent” for reviews is clarified as **separate reviewer sessions with configured distinct model IDs but unverified runtime model independence**. No claim of proven independent review is made; this model-independence evidence gap is an open governance deviation for Owner visibility. Review findings remain advisory evidence and were verified through tests/harness, not through an attested independent model.
+- **No product reimplementation:** Resume work is limited to controlled push/Draft PR/release preparation; product tree remains checkpoint `a47f997a…`.
