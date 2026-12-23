@@ -144,6 +144,8 @@ interface Copy {
   readonly sourcesUnknown: string;
   readonly sourcesKnownTotal: string;
   readonly sourcesWithout: string;
+  readonly sourcesRounding: string;
+  readonly legacySourcesLabel: string;
   readonly rejectionEyebrow: string;
   readonly rejectionSizeChip: string;
   readonly rejectionOf: string;
@@ -298,7 +300,7 @@ export default function CareerDashboard({
         timelineStockLabel: "Bestand:",
         timelineUndated: "ohne Datum",
         timelineConfirmed: "bestätigt",
-        timelineNote: "Bestätigter Bestand · keine Vorschläge eingemischt",
+        timelineNote: "Bestätigter Bestand mit bekanntem Datum · keine Vorschläge eingemischt",
         timelineEmpty: "Keine Bewerbungen mit bekanntem Datum im Zeitraum.",
         barsEyebrow: "Balkenübersicht",
         barsTitle: "Bewerbungen je Auflösung",
@@ -309,8 +311,10 @@ export default function CareerDashboard({
         sourcesPill: "{n} bestätigt",
         sourcesEmpty: "Keine Quellenangaben im Zeitraum.",
         sourcesUnknown: "Ohne Quellenangabe",
-        sourcesKnownTotal: "Bestätigte Quellen",
+        sourcesKnownTotal: "Mit Quellenangabe",
         sourcesWithout: "ohne Quellenangabe",
+        sourcesRounding: "Prozente auf eine Dezimalstelle gerundet; die Summe kann rundungsbedingt geringfügig von 100 % abweichen.",
+        legacySourcesLabel: "Quellenverteilung (gesamter bestätigter Bestand, ohne Zeitraum-/Statusfilter)",
         rejectionEyebrow: "Absagen · kompakt",
         rejectionSizeChip: "Kompakt",
         rejectionOf: "von",
@@ -332,7 +336,7 @@ export default function CareerDashboard({
         tipSource: "Quelle",
         tipQuality: "Datenqualität",
         tipStatus: "Status",
-        tipFoot: "Bestätigter Bestand · exakte Werte, keine gerundeten Anteile",
+        tipFoot: "Bestätigter Bestand · exakte Anzahlen, Anteile auf 1 Dezimalstelle gerundet",
         tipAllStatuses: "alle Status",
         confirmedSource: "bestätigter Bestand",
         qualityConfirmedShort: "bestätigt",
@@ -398,7 +402,7 @@ export default function CareerDashboard({
         timelineStockLabel: "stock:",
         timelineUndated: "unknown date",
         timelineConfirmed: "confirmed",
-        timelineNote: "Confirmed stock · no proposals mixed in",
+        timelineNote: "Confirmed stock with a known date · no proposals mixed in",
         timelineEmpty: "No applications with a known date in this period.",
         barsEyebrow: "Bar overview",
         barsTitle: "Applications per bucket",
@@ -409,8 +413,10 @@ export default function CareerDashboard({
         sourcesPill: "{n} confirmed",
         sourcesEmpty: "No source information in this period.",
         sourcesUnknown: "No source given",
-        sourcesKnownTotal: "Known sources",
+        sourcesKnownTotal: "With source",
         sourcesWithout: "without source",
+        sourcesRounding: "Percentages rounded to one decimal place; the sum can deviate slightly from 100% due to rounding.",
+        legacySourcesLabel: "Source distribution (all confirmed applications, no timeframe/status filter)",
         rejectionEyebrow: "Rejections · compact",
         rejectionSizeChip: "Compact",
         rejectionOf: "of",
@@ -432,7 +438,7 @@ export default function CareerDashboard({
         tipSource: "Source",
         tipQuality: "Data quality",
         tipStatus: "Status",
-        tipFoot: "Confirmed stock · exact values, no rounded shares",
+        tipFoot: "Confirmed stock · exact counts, shares rounded to 1 decimal place",
         tipAllStatuses: "all statuses",
         confirmedSource: "confirmed stock",
         qualityConfirmedShort: "confirmed",
@@ -878,6 +884,7 @@ export default function CareerDashboard({
                     unknownLabel: copy.sourcesUnknown,
                     knownTotalLabel: copy.sourcesKnownTotal,
                     withoutSourceLabel: copy.sourcesWithout,
+                    roundingNote: copy.sourcesRounding,
                   }}
                   tooltipFor={sourceTooltip}
                   interactions={interactions}
@@ -998,7 +1005,7 @@ export default function CareerDashboard({
         })}
       </div>
       <div className="career-dashboard__sources">
-        <strong>{copy.source}</strong>
+        <strong>{copy.legacySourcesLabel}</strong>
         {sourceEntries.length === 0 ? (
           <span>{copy.noData}</span>
         ) : (

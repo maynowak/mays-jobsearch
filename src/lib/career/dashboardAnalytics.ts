@@ -83,8 +83,8 @@ const OPPORTUNITY_NOTE = "Merkliste bleibt spätere Erweiterung; keine fiktiven 
 const NOTES: readonly string[] = [
   "confirmedApplications zählt ausschließlich deduplizierte SessionApplicationV1-Einträge; CareerContext und unbestätigte Vorschläge zählen nicht als bestätigte Bewerbungen.",
   "Bewerbungen ohne gültiges applicationDate werden separat als unknownDateApplications geführt; createdAt wird nicht als Ersatzdatum verwendet.",
-  "Status-Verteilung und Quellen beziehen sich auf filteredApplications; die Timeline nutzt nur Bewerbungen mit bekanntem applicationDate.",
-  "Quellen zählen nur die erste nicht-leere job.source je Bewerbung; unknownSourceApplications bleibt separat.",
+  "Status-Verteilung, Quellen und fehlende Quellen nutzen denselben gefilterten Gesamtbestand filteredApplications als Bezugsgröße; die Timeline nutzt nur Bewerbungen mit bekanntem applicationDate.",
+  "Quellen zählen nur die erste nicht-leere job.source je Bewerbung; alle Quellenanteile sind count / filteredApplications, unknownSourceApplications bleibt separat.",
   "Opportunities stammen ausschließlich aus akzeptierten CareerContext-Empfehlungen; unconfirmedProposals bleiben getrennt.",
 ];
 
@@ -277,14 +277,16 @@ export function buildCareerDashboardChartData(input: {
     }
     bySource.set(source, (bySource.get(source) ?? 0) + 1);
   }
-  const knownSourceTotal = [...bySource.values()].reduce((sum, count) => sum + count, 0);
+  const filteredTotal = filteredApplications.length;
   const sources = [...bySource.entries()]
     .sort(([leftId, leftCount], [rightId, rightCount]) => rightCount - leftCount || leftId.localeCompare(rightId))
     .map(([id, count]) => ({
       id,
       label: id,
       count,
-      share: knownSourceTotal === 0 ? null : count / knownSourceTotal,
+      // P4: every source share (including the explicit no-source row) uses
+      // the displayed filtered stock as the single denominator.
+      share: filteredTotal === 0 ? null : count / filteredTotal,
     }));
 
   const context = input.context ?? null;

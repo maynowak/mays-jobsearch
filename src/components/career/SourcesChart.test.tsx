@@ -9,23 +9,25 @@ import type {
 } from "./CareerTooltip";
 
 const SOURCES: CareerDashboardChartData["sources"] = [
-  { id: "arbeitsagentur", label: "arbeitsagentur", count: 12, share: 0.375 },
-  { id: "manual", label: "manual", count: 11, share: 0.34375 },
-  { id: "arbeitnow", label: "arbeitnow", count: 9, share: 0.28125 },
+  { id: "arbeitsagentur", label: "arbeitsagentur", count: 12, share: 12 / 36 },
+  { id: "manual", label: "manual", count: 11, share: 11 / 36 },
+  { id: "arbeitnow", label: "arbeitnow", count: 9, share: 9 / 36 },
 ];
 
 const COPY_DE: SourcesChartCopy = {
   empty: "Keine Quellenangaben im Zeitraum.",
   unknownLabel: "Ohne Quellenangabe",
-  knownTotalLabel: "Bestätigte Quellen",
+  knownTotalLabel: "Mit Quellenangabe",
   withoutSourceLabel: "ohne Quellenangabe",
+  roundingNote: "Prozente auf eine Dezimalstelle gerundet; die Summe kann rundungsbedingt geringfügig von 100 % abweichen.",
 };
 
 const COPY_EN: SourcesChartCopy = {
   empty: "No source information in this period.",
   unknownLabel: "No source given",
-  knownTotalLabel: "Known sources",
+  knownTotalLabel: "With source",
   withoutSourceLabel: "without source",
+  roundingNote: "Percentages rounded to one decimal place; the sum can deviate slightly from 100% due to rounding.",
 };
 
 function interactions(): CareerChartInteractions {
@@ -92,9 +94,9 @@ describe("SourcesChart — localized source presentation", () => {
         row.querySelector(".career-dashboard__source-val")?.textContent,
       ]),
     ).toEqual([
-      ["1", "arbeitsagentur", "external", "Bundesagentur für Arbeit: 12 · 37,5 %", "Bundesagentur für Arbeit", "12"],
-      ["2", "manual", "manual", "Manuell erfasst: 11 · 34,4 %", "Manuell erfasst", "11"],
-      ["3", "arbeitnow", "external", "Arbeitnow: 9 · 28,1 %", "Arbeitnow", "9"],
+      ["1", "arbeitsagentur", "external", "Bundesagentur für Arbeit: 12 · 33,3 %", "Bundesagentur für Arbeit", "12"],
+      ["2", "manual", "manual", "Manuell erfasst: 11 · 30,6 %", "Manuell erfasst", "11"],
+      ["3", "arbeitnow", "external", "Arbeitnow: 9 · 25,0 %", "Arbeitnow", "9"],
       [null, null, "unknown", "Ohne Quellenangabe: 4 · 11,1 %", "Ohne Quellenangabe", "4"],
     ]);
     expect(
@@ -103,9 +105,9 @@ describe("SourcesChart — localized source presentation", () => {
           row.querySelector<HTMLElement>(".career-dashboard__source-fill")?.getAttribute("style") ?? "",
       ),
     ).toEqual([
-      expect.stringContaining("--cd-source-width: 37.50%"),
-      expect.stringContaining("--cd-source-width: 34.38%"),
-      expect.stringContaining("--cd-source-width: 28.13%"),
+      expect.stringContaining("--cd-source-width: 33.33%"),
+      expect.stringContaining("--cd-source-width: 30.56%"),
+      expect.stringContaining("--cd-source-width: 25.00%"),
       expect.stringContaining("--cd-source-width: 11.11%"),
     ]);
     expect(container.textContent).not.toContain("arbeitsagentur");
@@ -116,13 +118,17 @@ describe("SourcesChart — localized source presentation", () => {
       "arbeitsagentur",
       "Bundesagentur für Arbeit",
       12,
-      0.375,
-      32,
+      12 / 36,
+      36,
     );
-    expect(tooltipFor).toHaveBeenCalledWith("manual", "Manuell erfasst", 11, 0.34375, 32);
+    expect(tooltipFor).toHaveBeenCalledWith("manual", "Manuell erfasst", 11, 11 / 36, 36);
+    expect(tooltipFor).toHaveBeenCalledWith("arbeitnow", "Arbeitnow", 9, 9 / 36, 36);
     expect(tooltipFor).toHaveBeenCalledWith("unknown", "Ohne Quellenangabe", 4, 4 / 36, 36);
     expect(container.querySelector(".career-dashboard__donut-note")?.textContent).toBe(
-      "Bestätigte Quellen: 32 · ohne Quellenangabe: 4 von 36",
+      "Mit Quellenangabe: 32 · ohne Quellenangabe: 4 · alle Anteile von 36 gefilterten Bewerbungen",
+    );
+    expect(container.querySelector(".career-dashboard__source-rounding")?.textContent).toBe(
+      "Prozente auf eine Dezimalstelle gerundet; die Summe kann rundungsbedingt geringfügig von 100 % abweichen.",
     );
   });
 
@@ -138,13 +144,13 @@ describe("SourcesChart — localized source presentation", () => {
         row.getAttribute("aria-label"),
       ]),
     ).toEqual([
-      ["external", "Federal Employment Agency", "Federal Employment Agency: 12 · 37.5%"],
-      ["manual", "Manual entry", "Manual entry: 11 · 34.4%"],
-      ["external", "Arbeitnow", "Arbeitnow: 9 · 28.1%"],
+      ["external", "Federal Employment Agency", "Federal Employment Agency: 12 · 33.3%"],
+      ["manual", "Manual entry", "Manual entry: 11 · 30.6%"],
+      ["external", "Arbeitnow", "Arbeitnow: 9 · 25.0%"],
       ["unknown", "No source given", "No source given: 4 · 11.1%"],
     ]);
     expect(container.querySelector(".career-dashboard__donut-note")?.textContent).toBe(
-      "Known sources: 32 · without source: 4 of 36",
+      "With source: 32 · without source: 4 · all shares based on 36 filtered applications",
     );
     expect(container.textContent).not.toContain("arbeitsagentur");
   });

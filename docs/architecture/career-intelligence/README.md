@@ -52,7 +52,7 @@ The three supplied drafts are preserved byte-for-byte in `reference/original/`:
 
 The evolved, normative template drafts are in `templates/`. The originals are not edited.
 
-The product illustration **“Hey, guck mal! — Deine Bewerbungen und deine Lieblings-KI”** is stored as an unchanged original at `docs/assets/mocef/mocef-career-intelligence-overview.png` and as an optimized web asset at `public/images/mocef/mocef-career-intelligence-overview.webp`. It is an AI-generated product illustration; dashboard and career-context panels shown in it are explicitly roadmap/planned, not shipped features. The MOCEF workspace exposes it only through an explicit help button.
+The product illustration **“Hey, guck mal! — Deine Bewerbungen und deine Lieblings-KI”** is stored as an unchanged owner-supplied original at `docs/assets/mocef/mocef-career-intelligence-overview.png` and as an optimized web asset at `public/images/mocef/mocef-career-intelligence-overview.webp`. It is an AI-generated static product illustration versioned **2.17.4** (not a live display of the running version); it shows the current MOCEF flow, read-only portfolio comparison, Career Dashboard and Career Context. The supplied graphic has German labels only; English UI reuses it and discloses the German-language graphic rather than faking a translation. The MOCEF workspace exposes it only through an explicit help button; no runtime AI call or external image provider is used.
 
 ## Contract versioning
 
@@ -96,4 +96,4 @@ No parser/import implementation, no dashboard implementation, no RIS/AWS/Terrafo
 
 ## Implementation status (2.9.0)
 
-MOCEF/1 parser, export, preview and session-only atomic apply are implemented on the 2.9.0 candidate. All MOCEF remote writes are explicitly blocked in 2.9.0; authorized RIS export and session import remain available. The planned, non-binding sequential Application Workflow is the independent 2.14.0 module candidate in `MOCEF-APPLICATION-WORKFLOW-V1.md`; it uses existing forms/BFF services and adds no RIS batch API. Dashboard and career context remain roadmap. See `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.
+MOCEF/1 parser, export, preview and session-only atomic apply are implemented; read-only portfolio comparison, Career Dashboard and Career Context are available in 2.17.4. All MOCEF remote writes remain explicitly blocked; authorized RIS export and session import remain available. See `docs/reports/JM-MOCEF-EXCHANGE-INTELLIGENCE-01.md` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp`.

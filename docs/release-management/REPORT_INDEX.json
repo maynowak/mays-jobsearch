@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2169,
-    "topLevelReports": 830,
+    "reportFilesTotal": 2170,
+    "topLevelReports": 831,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397864406
+    "bytes": 397887311
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 754,
+      "entries": 755,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-23",
-      "reportRefs": 820,
+      "reportRefs": 821,
       "prs": [
         1,
         2,
@@ -144,7 +144,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1050,
+      "tokens": 1051,
       "verified": true,
       "numericRunOrDeploymentIds": 100,
       "uuidFragments": 45,
@@ -435,6 +435,7 @@
       "37c5f533": "verified",
       "37c6f108": "verified",
       "37cf1a20": "verified",
+      "3838754307d3534060e2d313e593fdaa5c68e1a4": "verified",
       "383cbfd6": "verified",
       "38967ab": "verified",
       "38a6238": "verified",
@@ -1473,7 +1474,7 @@
     ]
   },
   "linkCheck": {
-    "files": 976,
+    "files": 977,
     "links": 518,
     "localLinks": 375,
     "broken": [
@@ -9076,6 +9077,28 @@
       "hasDeployEvidence": false,
       "flags": [
         "self-declared-superseded-or-historical"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-AND-CAREER-USABILITY-POLISH-01-EXECUTION-LOG.md",
+      "bytes": 22905,
+      "contentHash": "acc63e4ccc620e32",
+      "title": "JM-MOCEF-AND-CAREER-USABILITY-POLISH-01 — Execution Log",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-23",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-23 · JM-MOCEF-AND-CAREER-USABILITY-POLISH-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
       ]
     },
     {

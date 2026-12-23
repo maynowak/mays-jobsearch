@@ -19,7 +19,7 @@ const tooltipModel: CareerTooltipModel = {
     { label: "Zeitraum", value: "Alle" },
     { label: "Quelle", value: "bestätigter Bestand" },
   ],
-  foot: "Bestätigter Bestand · exakte Werte, keine gerundeten Anteile",
+  foot: "Bestätigter Bestand · exakte Anzahlen, Anteile auf 1 Dezimalstelle gerundet",
 };
 
 const originalInnerWidth = Object.getOwnPropertyDescriptor(window, "innerWidth");

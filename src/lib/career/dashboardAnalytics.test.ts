@@ -313,7 +313,7 @@ describe("career dashboard analytics — fixture A (36 confirmed) and empty stoc
       ["manual", 11],
       ["arbeitnow", 9],
     ]);
-    expect(result.sources.map((entry) => entry.share)).toEqual([12 / 32, 11 / 32, 9 / 32]);
+    expect(result.sources.map((entry) => entry.share)).toEqual([12 / 36, 11 / 36, 9 / 36]);
     const knownSourceSum = result.sources.reduce((sum, entry) => sum + entry.count, 0);
     expect(knownSourceSum).toBe(32);
     expect(knownSourceSum + result.unknownSourceApplications).toBe(result.filteredApplications);
@@ -538,9 +538,9 @@ describe("career dashboard analytics — timeframe filtering", () => {
     expect(result.filteredApplications).toBe(8);
     expect(result.statusDistribution.find((entry) => entry.status === "submitted")?.share).toBe(2 / 8);
     expect(result.sources.map((entry) => [entry.id, entry.count, entry.share])).toEqual([
-      ["manual", 3, 3 / 7],
-      ["arbeitnow", 2, 2 / 7],
-      ["stepstone", 2, 2 / 7],
+      ["manual", 3, 3 / 8],
+      ["arbeitnow", 2, 2 / 8],
+      ["stepstone", 2, 2 / 8],
     ]);
     expect(result.unknownSourceApplications).toBe(1);
     expect(result.timeline.reduce((sum, entry) => sum + entry.applications, 0)).toBe(7);
@@ -756,7 +756,7 @@ describe("career dashboard analytics — sources", () => {
       ["manual", 1],
       ["stepstone", 1],
     ]);
-    expect(result.sources.map((entry) => entry.share)).toEqual([2 / 4, 1 / 4, 1 / 4]);
+    expect(result.sources.map((entry) => entry.share)).toEqual([2 / 6, 1 / 6, 1 / 6]);
     expect(result.sources.reduce((sum, entry) => sum + entry.count, 0) + result.unknownSourceApplications).toBe(
       result.filteredApplications,
     );

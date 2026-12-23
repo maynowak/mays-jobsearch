@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "4b8608bbc27b3ae207d0cc120d32043e278e27cf5f9bcffd81466527e6c9ca32",
-  "reviewReason": "Close release 2.17.4 lifecycle: update release report/notes/changelog/ledger/auditlog and regenerate report index/SHA evidence on docs-only closure branch"
+  "shaTokenEvidenceSha256": "c90d7649047415f143f67230f40feeaf05b8073f339658fea28923f4e00ac989",
+  "reviewReason": "Add JM-MOCEF-AND-CAREER-USABILITY-POLISH-01 execution log and auditlog entry; sync generated report index and SHA evidence for final checkpoint"
 }

@@ -63,6 +63,8 @@ interface Props {
   openRequest?: number;
   /** Optional: incrementing value requests closing the workspace (area navigation). */
   closeRequest?: number;
+  /** Optional: incrementing value requests an already-confirmed close/discard (no second prompt). */
+  confirmedCloseRequest?: number;
   /** Optional: reports whether a parent close request actually closed the workspace. */
   onCloseResult?: (closed: boolean) => void;
   /** Optional: incrementing value requests collapsing the workspace without discarding input. */
@@ -92,6 +94,25 @@ function downloadFile(fileName: string, markdown: string) {
 
 function statusLabel(t: (key: string) => string, status: MocefPreviewItem["status"]): string {
   return t(`mocef.preview.status.${status}`);
+}
+
+function formatSelectionDate(value: string | undefined, locale: string): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return null;
+  return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(date);
+}
+
+function formatSelectionApplicationDate(value: string | undefined, locale: string): string | null {
+  if (!value) return null;
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) {
+    const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+    if (Number.isFinite(date.getTime())) {
+      return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(date);
+    }
+  }
+  return formatSelectionDate(value, locale);
 }
 
 const CONFLICT_EXPLANATION_KEYS: Record<string, string> = {
@@ -389,6 +410,7 @@ export default function MocefExchangeWorkspace({
   jumpHighlighted = false,
   openRequest,
   closeRequest,
+  confirmedCloseRequest,
   onCloseResult,
   collapseRequest,
   onCollapseResult,
@@ -397,6 +419,7 @@ export default function MocefExchangeWorkspace({
   onIncomingImportHandled,
 }: Props) {
   const { t, lang } = useLang();
+  const locale = lang === "de" ? "de-DE" : "en-GB";
   // C13: restore the workspace open/tab/selection from the profile history
   // entry when mounted on /profil. Standalone component usage is untouched.
   const routeEnabled =
@@ -462,17 +485,26 @@ export default function MocefExchangeWorkspace({
   const onCollapseResultRef = useRef(onCollapseResult);
   const previousOpenRequestRef = useRef(openRequest);
   const previousCloseRequestRef = useRef(closeRequest);
+  const previousConfirmedCloseRequestRef = useRef(confirmedCloseRequest);
   const previousCollapseRequestRef = useRef(collapseRequest);
   const selectAllRef = useRef<HTMLInputElement>(null);
 
-  // Local-only unsaved import state: pasted/typed Markdown, a selected local
-  // file, a preview or a read-only conflict report all count as dirty input.
-  const importDirty =
+  // P2: distinguish read-only no-op comparisons from real unsaved import
+  // drafts. A freshly re-imported unchanged portfolio snapshot is a read-only
+  // comparison only; it must not block normal area/filter navigation. Raw
+  // edits (`sourceEdited`), pending changes previews, conflict reports and
+  // workflow forms stay protected as unsaved input.
+  const readOnlyNoopComparison =
+    portfolioComparison?.unchanged === true &&
+    preview === null &&
+    readOnlyConflict === null;
+  const hasImportInput =
     importText.length > 0 ||
     selectedFile !== null ||
     preview !== null ||
     readOnlyConflict !== null ||
     portfolioComparison !== null;
+  const importDirty = hasImportInput && !readOnlyNoopComparison;
   const combinedDirty = workflowDirty || importDirty;
 
   const resetFileInput = () => {
@@ -525,8 +557,8 @@ export default function MocefExchangeWorkspace({
     setImportError("");
   };
 
-  const closeWorkspace = () => {
-    if (!confirmDiscardWorkflow()) return false;
+  const closeWorkspace = (confirmed = false) => {
+    if (!confirmed && !confirmDiscardWorkflow()) return false;
     focusOpenOnCloseRef.current = true;
     setWorkflowDirty(false);
     resetImportInput();
@@ -582,6 +614,14 @@ export default function MocefExchangeWorkspace({
     const closed = closeWorkspace();
     onCloseResultRef.current?.(closed);
   }, [closeRequest]);
+  useEffect(() => {
+    // The parent already confirmed discard in its own pending-navigation
+    // dialog; close/reset without a duplicate native confirmation.
+    if (previousConfirmedCloseRequestRef.current === confirmedCloseRequest) return;
+    previousConfirmedCloseRequestRef.current = confirmedCloseRequest;
+    const closed = closeWorkspace(true);
+    onCloseResultRef.current?.(closed);
+  }, [confirmedCloseRequest]);
   useEffect(() => {
     if (previousCollapseRequestRef.current === collapseRequest) return;
     previousCollapseRequestRef.current = collapseRequest;
@@ -1172,21 +1212,38 @@ export default function MocefExchangeWorkspace({
                           <span>{t("mocef.export.selectAll")}</span>
                         </label>
                         <ul>
-                          {applications.map((application) => (
-                            <li key={application.localId} className="mocef-selection__item">
-                              <label>
-                                <input type="checkbox" checked={selectedIds.has(application.localId)} onChange={() => {
-                                  setSelectedIds((previous) => {
-                                    const next = new Set(previous);
-                                    if (next.has(application.localId)) next.delete(application.localId); else next.add(application.localId);
-                                    return next;
-                                  });
-                                }} />
-                                <span className="mocef-selection__title">{application.job.title}</span>
-                              </label>
-                              <span className="mocef-selection__meta">{application.job.companyName}</span>
-                            </li>
-                          ))}
+                          {applications.map((application) => {
+                            const appliedDate = formatSelectionApplicationDate(application.applicationDate, locale);
+                            const createdDate = appliedDate ? null : formatSelectionDate(application.createdAt, locale);
+                            return (
+                              <li
+                                key={application.localId}
+                                className="mocef-selection__item"
+                                data-application-id={application.localId}
+                                data-application-status={application.status}
+                              >
+                                <label>
+                                  <input type="checkbox" checked={selectedIds.has(application.localId)} onChange={() => {
+                                    setSelectedIds((previous) => {
+                                      const next = new Set(previous);
+                                      if (next.has(application.localId)) next.delete(application.localId); else next.add(application.localId);
+                                      return next;
+                                    });
+                                  }} />
+                                  <span className="mocef-selection__title">{application.job.title}</span>
+                                </label>
+                                <span className="mocef-selection__meta">
+                                  <span className="mocef-selection__company">{application.job.companyName}</span>
+                                  <span className="mocef-selection__status">{t(`applications.status.${application.status}`)}</span>
+                                  <span className="mocef-selection__date">
+                                    {appliedDate
+                                      ? `${t("mocef.export.item.applicationDate")}: ${appliedDate}`
+                                      : `${t("mocef.export.item.createdOn")}: ${createdDate ?? t("mocef.export.item.dateUnknown")}`}
+                                  </span>
+                                </span>
+                              </li>
+                            );
+                          })}
                         </ul>
                       </>
                     )}

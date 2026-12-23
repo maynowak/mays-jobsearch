@@ -1100,7 +1100,7 @@ describe("U08 — filter/search view guard with dirty drafts", () => {
     expect(screen.getByRole("heading", { name: "Draft View Role", level: 5 })).toBeInTheDocument();
   });
 
-  it("MOCEF dirty view guard: cancel keeps old view and input, confirmed discard applies the new view", async () => {
+  it("MOCEF dirty view guard: continue keeps old view/input; discard applies the new view without a second confirmation", async () => {
     const apps = [
       makeApp("mocef-a", {
         title: "Mocef A Role",
@@ -1125,12 +1125,10 @@ describe("U08 — filter/search view guard with dirty drafts", () => {
       target: { value: "Ungespeicherter MOCEF-Inhalt" },
     });
 
-    // Discard with cancelled confirm drops only the staged view.
-    confirmSpy.mockReturnValue(false);
+    // Continue keeps the old view, selection and unsaved MOCEF input.
     fireEvent.change(searchInput(), { target: { value: "other" } });
     const guard = await screen.findByRole("alertdialog", { name: "Ungespeicherte MOCEF-Eingabe" });
-    fireEvent.click(within(guard).getByRole("button", { name: "Änderungen verwerfen" }));
-    await waitFor(() => expect(confirmSpy).toHaveBeenCalledTimes(1));
+    fireEvent.click(within(guard).getByRole("button", { name: "Weiter bearbeiten" }));
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     expect(searchInput()).toHaveValue("");
     expect(listItemCount()).toBe(2);
@@ -1140,8 +1138,8 @@ describe("U08 — filter/search view guard with dirty drafts", () => {
     );
     expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("Ungespeicherter MOCEF-Inhalt");
 
-    // Confirmed discard closes MOCEF and applies the staged view.
-    confirmSpy.mockReturnValue(true);
+    // Discard in the custom guard closes MOCEF and applies the staged view;
+    // no duplicate native confirm appears.
     fireEvent.change(searchInput(), { target: { value: "other" } });
     const guard2 = await screen.findByRole("alertdialog", { name: "Ungespeicherte MOCEF-Eingabe" });
     fireEvent.click(within(guard2).getByRole("button", { name: "Änderungen verwerfen" }));
@@ -1153,6 +1151,6 @@ describe("U08 — filter/search view guard with dirty drafts", () => {
     );
     expect(screen.getByRole("heading", { name: "Mocef B Role", level: 5 })).toBeInTheDocument();
     expect(document.querySelector(".mocef-workspace--open")).toBeNull();
-    expect(confirmSpy).toHaveBeenCalledTimes(2);
+    expect(confirmSpy).not.toHaveBeenCalled();
   });
 });
