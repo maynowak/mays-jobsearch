@@ -106,7 +106,7 @@
 - `src/components/JmMocefAndCareerUsabilityPolish.test.tsx` (new)
 - `tests/e2e/jm-mocef-and-career-usability-polish-01.html`, `.tsx`, `.mjs` (new)
 - `src/components/career/SourcesChart.test.tsx`, `src/components/CareerDashboard.test.tsx`, `src/lib/career/dashboardAnalytics.test.ts`, `src/components/ApplicationsErgonomics01LCorrection.test.tsx`, `src/components/ApplicationsSelectionConsistency.acceptance.test.tsx`, `src/components/MocefCockpitContract.test.tsx`, `src/components/MocefWorkspacePresentationContract.test.tsx`, `src/components/career/CareerTooltip.test.tsx`
-- `docs/reports/JM-MOCEF-AND-CAREER-USABILITY-POLISH-01-EXECUTION-LOG.md`, `docs/AI_AUDITLOG.md`, `docs/AI_AUDITINDEX.md`, `docs/release-management/REPORT_INDEX.json`, `docs/release-management/REPORT_INDEX.md`, `docs/release-management/SHA_EVIDENCE.json`
+- `docs/CHANGELOG.md` (Unreleased PATCH candidate entry PR #184, no version bump), `docs/reports/JM-MOCEF-AND-CAREER-USABILITY-POLISH-01-EXECUTION-LOG.md`, `docs/AI_AUDITLOG.md`, `docs/AI_AUDITINDEX.md`, `docs/release-management/REPORT_INDEX.json`, `docs/release-management/REPORT_INDEX.md`, `docs/release-management/SHA_EVIDENCE.json`
 
 ### 12. explicit confirmation when no files were changed
 
@@ -167,4 +167,4 @@
 - Full serial suite (final): `npx vitest run --maxWorkers=1` → **365 files passed / 3 skipped (368), 4369 tests passed / 5 skipped (4374), 0 failures, 771.93s**, log `/tmp/opencode/jm-mocef-polish-full-suite-final.log`, exit 0.
 - Final post-doc gates: `node scripts/audit-index.mjs` / `--check` PASS; `node scripts/release-management/build-report-index.mjs --write --accept-evidence` PASS; `npm run release:verify` 6/6 PASS; `validate-report-index.mjs` PASS; `report-index.test.mjs` 30/30 PASS.
 - Visual acceptance result: synthetic Chromium visual/browser acceptance matrix 152/152 PASS at 1440/768/390/320 × DE/EN; screenshots `/tmp/jm-mocef-polish-browser-oxnLcP/`; separate visual-reviewer session `ses_d5c1f6a71ffetV7HWZUqJxl02O` (`opencode-go/claude-haiku-5-5`, runtime independence `REVIEW_UNVERIFIED`) result recorded in final Commander handoff.
-- Signed checkpoint commit / branch push / Draft PR / checks / previews: recorded in final Commander handoff; no main merge/tag/release/deploy.
+- Signed checkpoint commit `8ba0fc3973662bb95315d4962595e5e2649cda58` signed with SSH key, pushed non-force to `origin/feature/agent-jm-mocef-and-career-usability-polish-01`; Draft PR **#184** created: https://github.com/maynowak/mays-jobsearch/pull/184 (base `main`, Draft, `MERGEABLE`); changelog Unreleased entry for PR #184 added without version bump (version remains 2.17.4) and follow-up signed commit pushed for exact-HEAD checks/previews; final commit SHA, checks and preview URLs recorded in Commander handoff; no main merge/tag/release/deploy.

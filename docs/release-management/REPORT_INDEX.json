@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397887311
+    "bytes": 397887802
   },
   "reconciliation": {
     "auditlog": {
@@ -112,7 +112,8 @@
         177,
         178,
         180,
-        182
+        182,
+        184
       ]
     },
     "missingReports": [
@@ -9081,8 +9082,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-AND-CAREER-USABILITY-POLISH-01-EXECUTION-LOG.md",
-      "bytes": 22905,
-      "contentHash": "acc63e4ccc620e32",
+      "bytes": 23396,
+      "contentHash": "3b84badf7a14e15e",
       "title": "JM-MOCEF-AND-CAREER-USABILITY-POLISH-01 — Execution Log",
       "category": "ux",
       "classification": "auto",
@@ -9090,7 +9091,9 @@
       "firstDate": "2026-12-23",
       "era": "auditlog-era",
       "lastCommit": null,
-      "prs": [],
+      "prs": [
+        184
+      ],
       "auditlogReferenced": true,
       "auditlogEntries": [
         "2026-12-23 · JM-MOCEF-AND-CAREER-USABILITY-POLISH-01"
