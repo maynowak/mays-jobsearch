@@ -136,21 +136,14 @@ export default function MocefHelpDialog({ onClose }: Props) {
           <div className="mocef-help-dialog__actions">
             <button type="button" className="btn-ghost" onClick={fullscreen}>{t("mocef.help.fullscreen")}</button>
             <div className="mocef-help-dialog__note">
-              <p className="mocef-help-dialog__note-intro">{t("mocef.help.roadmapIntro")}</p>
-              <p id="mocef-released-label" className="mocef-help-dialog__note-label">{t("mocef.help.releasedLabel")}</p>
-              <ul className="mocef-help-dialog__roadmap" role="group" aria-labelledby="mocef-released-label">
+              <p className="mocef-help-dialog__note-intro">{t("mocef.help.availableIntro")}</p>
+              <p id="mocef-available-label" className="mocef-help-dialog__note-label">{t("mocef.help.releasedLabel")}</p>
+              <ul className="mocef-help-dialog__roadmap" role="group" aria-labelledby="mocef-available-label">
                 <li>{t("mocef.help.releasedMocEF")}</li>
                 <li>{t("mocef.help.releasedProduct")}</li>
                 <li>{t("mocef.help.releasedDashboard")}</li>
               </ul>
-              <p id="mocef-planned-label" className="mocef-help-dialog__note-label">{t("mocef.help.plannedLabel")}</p>
-              <ul className="mocef-help-dialog__roadmap" role="group" aria-labelledby="mocef-planned-label">
-                <li>{t("mocef.help.plannedSeo")}</li>
-                <li>{t("mocef.help.plannedWorkflow")}</li>
-                <li>{t("mocef.help.plannedKnowledge")}</li>
-                <li>{t("mocef.help.plannedXrepo")}</li>
-              </ul>
-              <p className="mocef-help-dialog__note-disclaimer">{t("mocef.help.planningDisclaimer")}</p>
+              <p className="mocef-help-dialog__note-disclaimer">{t("mocef.help.illustrationNote")}</p>
             </div>
           </div>
           <div className="mocef-help-dialog__text">
@@ -161,6 +154,7 @@ export default function MocefHelpDialog({ onClose }: Props) {
               <li>{t("mocef.help.stepPreview")}</li>
               <li>{t("mocef.help.stepApply")}</li>
             </ol>
+            <p>{t("mocef.help.risNote")}</p>
             <p>{t("mocef.help.privacy")}</p>
           </div>
       </div>

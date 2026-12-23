@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2167 |
-| Top-level reports (classified) | 828 |
+| Report files (docs/reports, recursive) | 2168 |
+| Top-level reports (classified) | 829 |
 | Nested reports | 4 |
 | Assets | 1335 |
 | Orphaned assets (referenced by no markdown) | 910 |
-| Bytes | 397824691 |
+| Bytes | 397844033 |
 
 ## Classification by category
 
@@ -29,7 +29,7 @@
 | privacy-ris | 69 |
 | release | 86 |
 | security | 21 |
-| unclassified | 63 |
+| unclassified | 64 |
 | ux | 171 |
 | verification | 14 |
 
@@ -37,10 +37,10 @@
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 828 |
+| baseline | 611 | | auditlog-era | 829 |
 | auto | 154 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 63 | |  |  |
+| unclassified | 64 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 828 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 829 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 63
+- Unclassified reports (need reliable evidence): 64
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -115,6 +115,7 @@
   - docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md
   - docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md
   - docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md
+  - docs/reports/JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01-EXECUTION-LOG.md
   - docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B-CONTRACT-CORRECTION-EXECUTION-LOG.md
   - docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md
   - docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md

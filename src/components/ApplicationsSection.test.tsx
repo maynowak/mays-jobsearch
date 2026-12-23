@@ -854,7 +854,13 @@ describe("APP-02 ApplicationsSection", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Gespräche" }));
     expect(document.querySelectorAll(".applications-list__item")).toHaveLength(1);
-    expect(screen.getByText("Interview Job")).toBeInTheDocument();
+    // U08: the title is rendered in both the list card and the visible-match
+    // detail pane, so assert both scopes instead of an ambiguous global text.
+    const filteredList = screen.getByRole("list", { name: "Bewerbungsliste" });
+    expect(within(filteredList).getByText("Interview Job")).toBeInTheDocument();
+    const filteredDetail = screen.getByRole("article", { name: "Bewerbungsdetails" });
+    expect(within(filteredDetail).getByRole("heading", { name: "Interview Job", level: 5 })).toBeInTheDocument();
+    expect(filteredDetail).toHaveAttribute("data-application-id", "interview");
 
     fireEvent.click(screen.getByRole("button", { name: "Alle" }));
     expect(document.querySelectorAll(".applications-list__item")).toHaveLength(3);

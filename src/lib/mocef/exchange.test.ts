@@ -154,16 +154,33 @@ describe("MOCEF export/import", () => {
 
   it("blocks RIS mass import without touching the repository", async () => {
     const repository = repo(1);
+    const snapshot = (await collectAllApplications(repository))[0];
     const document = changeDocument({
       operationId: "update-remote",
+      op: "update",
+      target: { storage: "ris", id: snapshot.localId },
+      expectedVersion: snapshot.version,
+      changes: { notes: "n" },
+    });
+    const preview = await previewMocefImport(document, repository, "remote");
+    expect(preview.items[0].status).toBe("blocked");
+    expect(preview.items[0].policyBlocked).toBe(true);
+    expect(preview.items[0].proposedStatus).toBe("update");
+    expect(preview.canApply).toBe(false);
+    expect((await collectAllApplications(repository))[0].notes).toBe(snapshot.notes);
+
+    const unknownDocument = changeDocument({
+      operationId: "update-remote-unknown",
       op: "update",
       target: { storage: "ris", id: "remote-1" },
       expectedVersion: 1,
       changes: { notes: "n" },
     });
-    const preview = await previewMocefImport(document, repository, "remote");
-    expect(preview.items[0].status).toBe("blocked");
-    expect(preview.canApply).toBe(false);
+    const unknownPreview = await previewMocefImport(unknownDocument, repository, "remote");
+    expect(unknownPreview.items[0].status).toBe("unknown_target");
+    expect(unknownPreview.items[0].policyBlocked).toBeUndefined();
+    expect(unknownPreview.canApply).toBe(false);
+    expect((await collectAllApplications(repository))[0].notes).toBe(snapshot.notes);
   });
 
   it("requires explicit per-operation confirmation for draft to submitted, not generic batch or file flag", async () => {

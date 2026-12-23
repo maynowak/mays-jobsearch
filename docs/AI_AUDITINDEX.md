@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 885 |
-| Einträge mit Report-Verweis | 837 |
-| Verknüpfte Reports | 828 |
+| Log-Einträge | 886 |
+| Einträge mit Report-Verweis | 838 |
+| Verknüpfte Reports | 829 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -1000,4 +1000,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-22 | JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01 | **LOCAL CANDIDATE READY FOR OWNER QA/REVIEW — PRODUCTION RELEASE NOT READY / ACCESS_BLOCKED (OWNER MANUAL QA LOGIN) — NO PUSH / NO MERGE / NO DEPLOYMENT**; Branch `feature/agent-jm-profile-applications-initial-loading-01`, Basis `b3b8ab77`; version remains 2.17.2, `2.17.3_PROPOSED` not prepared; `ALLOW_EXTRA_BILLING=false`. | docs/reports/JM-PROFILE-APPLICATIONS-INITIAL-LOADING-01-EXECUTION-LOG.md |
 | 2026-12-22 | rel-2026-12-22-2-17-3 | **RELEASE CANDIDATE 2.17.3 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — AUTHENTICATED QA EVIDENCE PENDING/ACCESS_BLOCKED — PR #180 Draft — NO MAIN MERGE / NO TAG / NO GITHUB RELEASE / NO PRODUCTION DEPLOYMENT** | docs/reports/REL-2026-12-22-2-17-3-RELEASE-CANDIDATE.md |
 | 2026-12-22 | rel-2026-12-22-2-17-3 | **RELEASED — PR #180 REGULARLY MERGED — SIGNED TAG v2.17.3 — GITHUB RELEASE PUBLISHED — MAIN CODEQL/ALERTS VERIFIED — AUTOMATIC PRODUCTION DEPLOYMENTS VERIFIED — AUTHENTICATED PRODUCTION QA PASS — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-22-2-17-3-RELEASE-CANDIDATE.md |
+| 2026-12-23 | JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01 | **LOCAL IMPLEMENTATION COMPLETE — ALL PRODUCT/TEST/BROWSER/REVIEW GATES PASS — SIGNED LOCAL CHECKPOINT READY — NO PUSH / NO PR / NO MERGE / NO TAG / NO RELEASE / NO DEPLOYMENT**; Branch `feature/agent-jm-mocef-import-information-and-usability-01`, Worktree `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-mocef-import-information-and-usability-01`, Basis `baa3e90372030feb33399374f2d700066e71d172` (Release 2.17.3 closure), `RELEASE_IMPACT=PATCH_PROPOSED`, `TARGET_VERSION=2.17.4_PROPOSED` not applied; version remains `2.17.3`; `ALLOW_EXTRA_BILLING=false`. | docs/reports/JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01-EXECUTION-LOG.md |
 

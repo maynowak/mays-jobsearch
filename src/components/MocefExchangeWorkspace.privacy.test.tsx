@@ -52,7 +52,11 @@ describe("MOCEF optional export checkboxes", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "MOCEF-Arbeitsbereich öffnen" }));
     fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
-    expect(screen.getByText(/In 2.9.0 sind alle MOCEF-Remote-Schreiboperationen blockiert/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Remote-Schreiboperationen blockiert: Die automatische Übernahme in deinen RIS-Speicher ist derzeit nicht aktiviert\. Der autorisierte RIS-Export bleibt verfügbar; deine bestehenden Daten bleiben unverändert und es gibt keine automatische Teilübernahme\./,
+      ),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Export" }));
     const boxes = labels.map((label) => screen.getByLabelText(label) as HTMLInputElement);
     boxes.forEach((box) => { expect(box.checked).toBe(false); fireEvent.click(box); expect(box.checked).toBe(true); });

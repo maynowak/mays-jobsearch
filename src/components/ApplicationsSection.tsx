@@ -36,7 +36,9 @@ import ApplicationOwnLetterEditor, { type ApplicationOwnLetterEditorHandle } fro
 import ApplicationCard from "./ApplicationCard";
 import ApplicationListNavigator from "./ApplicationListNavigator";
 import ApplicationMigrationDialog from "./ApplicationMigrationDialog";
-import ApplicationLetterComparison from "./ApplicationLetterComparison";
+import ApplicationLetterComparison, {
+  type ApplicationLetterComparisonHandle,
+} from "./ApplicationLetterComparison";
 import NewApplicationForm from "./NewApplicationForm";
 import ManualJobDescriptionPrompt from "./ManualJobDescriptionPrompt";
 import MocefExchangeWorkspace from "./MocefExchangeWorkspace";
@@ -98,8 +100,11 @@ type PendingNavigation = {
     | { kind: "tab"; tab: ApplicationTab }
     | { kind: "application"; localId: string; tab?: ApplicationTab }
     | { kind: "area"; area: WorkspaceArea }
-    | { kind: "close" };
-  source: "edit" | "ownLetter";
+    | { kind: "close" }
+    // U08: a filter/search view change that would switch or clear the
+    // selection is staged here until continue/discard/save decides.
+    | { kind: "view"; filter: ApplicationFilter; search: string };
+  source: "edit" | "ownLetter" | "letter" | "mocef";
 };
 type PendingMocefAction =
   | { kind: "select"; localId: string; tab?: ApplicationTab }
@@ -219,6 +224,50 @@ function errorLabel(t: (key: string) => string, err: unknown): string {
     return t(`applications.error.${err.code}`);
   }
   return t("applications.actionError");
+}
+
+// U08: pure list derivation shared by the memoized `visible` list and the
+// guarded preview of a pending filter/search change, so both always agree on
+// filtering, searching and sorting.
+function computeVisibleApplications(
+  applications: SessionApplicationV1[],
+  filter: ApplicationFilter,
+  sort: ApplicationSort,
+  searchTokens: string[]
+): SessionApplicationV1[] {
+  const filtered = applications.filter((application) => {
+    if (filter === "followUpOpen") {
+      if (application.followUp?.status !== "open") return false;
+    } else if (filter === "followUpOverdue") {
+      if (!(application.followUp?.status === "open" && daysFromToday(application.followUp.dueOn) < 0)) {
+        return false;
+      }
+    } else if (filter !== "all" && application.status !== filter) {
+      return false;
+    }
+    if (searchTokens.length > 0) {
+      const haystack = normalizeSearchText(
+        `${application.job.title} ${application.job.companyName} ${application.job.location.join(" ")}`
+      );
+      if (!searchTokens.every((token) => haystack.includes(token))) return false;
+    }
+    return true;
+  });
+  return [...filtered].sort((a, b) => {
+    if (sort === "followUp") {
+      const aFollowUp = a.followUp?.status === "open" ? a.followUp.dueOn : null;
+      const bFollowUp = b.followUp?.status === "open" ? b.followUp.dueOn : null;
+      if (aFollowUp !== bFollowUp) {
+        if (aFollowUp === null) return 1;
+        if (bFollowUp === null) return -1;
+        return aFollowUp.localeCompare(bFollowUp);
+      }
+      return (b.updatedAt.localeCompare(a.updatedAt)) || a.localId.localeCompare(b.localId);
+    }
+    const aTime = Date.parse(a.applicationDate ?? a.createdAt);
+    const bTime = Date.parse(b.applicationDate ?? b.createdAt);
+    return sort === "newest" ? bTime - aTime : aTime - bTime;
+  });
 }
 
 export default function ApplicationsSection({
@@ -429,8 +478,10 @@ export default function ApplicationsSection({
   const appliedNavigationRef = useRef<Props["navigationTarget"]>(null);
   const editFormRef = useRef<ApplicationEditFormHandle | null>(null);
   const ownLetterEditorRef = useRef<ApplicationOwnLetterEditorHandle | null>(null);
+  const letterComparisonRef = useRef<ApplicationLetterComparisonHandle | null>(null);
   const pendingNavigationRef = useRef<PendingNavigation | null>(null);
   const pendingNavigationSaveRef = useRef<HTMLButtonElement | null>(null);
+  const pendingNavigationDiscardRef = useRef<HTMLButtonElement | null>(null);
   const pendingNavigationDialogRef = useRef<HTMLDivElement | null>(null);
   const mobilePaneRef = useRef<MobilePane>(mobilePane);
   const listScrollTopRef = useRef(0);
@@ -623,6 +674,9 @@ export default function ApplicationsSection({
       applications.some((application) => application.localId === navigationTarget.localId);
     if (!targetFound) return;
     appliedNavigationRef.current = navigationTarget;
+    // U08: a staged view must not re-apply after a programmatic navigation
+    // and strand the newly selected application behind a stale dialog.
+    dropStagedView();
     if (navigationTarget.tab) setActiveTab(navigationTarget.tab);
     if (navigationTarget.localId) setSelectedId(navigationTarget.localId);
     if (navigationTarget.localId || navigationTarget.tab) {
@@ -653,6 +707,9 @@ export default function ApplicationsSection({
       if (window.location.pathname !== "/profil") return;
       const next = parseProfileRouteState();
       if (next.tab !== "applications") return;
+      // U08: browser history navigation supersedes a staged view; the target
+      // selection must not stay hidden behind a stale guard dialog.
+      dropStagedView();
       captureListScroll();
       setActiveTab(next.applicationView);
       setMobilePane("detail");
@@ -701,41 +758,10 @@ export default function ApplicationsSection({
     [searchQuery]
   );
 
-  const visible = useMemo(() => {
-    const filtered = applications.filter((application) => {
-      if (filter === "followUpOpen") {
-        if (application.followUp?.status !== "open") return false;
-      } else if (filter === "followUpOverdue") {
-        if (!(application.followUp?.status === "open" && daysFromToday(application.followUp.dueOn) < 0)) {
-          return false;
-        }
-      } else if (filter !== "all" && application.status !== filter) {
-        return false;
-      }
-      if (searchTokens.length > 0) {
-        const haystack = normalizeSearchText(
-          `${application.job.title} ${application.job.companyName} ${application.job.location.join(" ")}`
-        );
-        if (!searchTokens.every((token) => haystack.includes(token))) return false;
-      }
-      return true;
-    });
-    return [...filtered].sort((a, b) => {
-      if (sort === "followUp") {
-        const aFollowUp = a.followUp?.status === "open" ? a.followUp.dueOn : null;
-        const bFollowUp = b.followUp?.status === "open" ? b.followUp.dueOn : null;
-        if (aFollowUp !== bFollowUp) {
-          if (aFollowUp === null) return 1;
-          if (bFollowUp === null) return -1;
-          return aFollowUp.localeCompare(bFollowUp);
-        }
-        return (b.updatedAt.localeCompare(a.updatedAt)) || a.localId.localeCompare(b.localId);
-      }
-      const aTime = Date.parse(a.applicationDate ?? a.createdAt);
-      const bTime = Date.parse(b.applicationDate ?? b.createdAt);
-      return sort === "newest" ? bTime - aTime : aTime - bTime;
-    });
-  }, [applications, filter, sort, searchTokens]);
+  const visible = useMemo(
+    () => computeVisibleApplications(applications, filter, sort, searchTokens),
+    [applications, filter, sort, searchTokens]
+  );
 
   const selected = applications.find((application) => application.localId === selectedId) ?? null;
   const selectedVisibleIndex = selected
@@ -764,6 +790,22 @@ export default function ApplicationsSection({
   const showInitialLoadError =
     repositoryReady && !hasLoaded && !loading && Boolean(loadError) && applications.length === 0;
   const showRefreshError = repositoryReady && hasLoaded && !loading && Boolean(loadError);
+
+  // U08: the selection always mirrors the visible (filtered/searched/sorted)
+  // list: kept while still visible, otherwise the first visible application is
+  // selected deterministically, or an explicit none for an empty list. A
+  // staged (guard-pending) view change waits for continue/discard/save, and a
+  // pending route target keeps its own selection flow. No writes or
+  // repository mutations happen here; selection stays pure UI state.
+  useEffect(() => {
+    if (!showData) return;
+    if (pendingNavigationRef.current?.target.kind === "view") return;
+    if (routeInitialApplicationIdRef.current) return;
+    setSelectedId((current) => {
+      if (current && visible.some((application) => application.localId === current)) return current;
+      return visible[0]?.localId ?? null;
+    });
+  }, [showData, visible, selectedId]);
 
   useEffect(() => {
     // 01F: the career-context area is only mounted while applications are
@@ -1032,6 +1074,30 @@ export default function ApplicationsSection({
       closeEditMask(true);
       return;
     }
+    if (target.kind === "view") {
+      // U08: apply the staged view; the reconciliation effect then selects the
+      // first visible application deterministically (or explicit none for 0).
+      const nextTokens = normalizeSearchText(target.search).trim().split(/\s+/).filter(Boolean);
+      const nextVisible = computeVisibleApplications(
+        applicationsRef.current,
+        target.filter,
+        sort,
+        nextTokens
+      );
+      const selectionChanges =
+        selectedId === null
+          ? nextVisible.length > 0
+          : !nextVisible.some((entry) => entry.localId === selectedId);
+      setFilter(target.filter);
+      setSearchQuery(target.search);
+      if (selectionChanges) setSelectedId(nextVisible[0]?.localId ?? null);
+      setError("");
+      requestAnimationFrame(() => {
+        if (!mountedRef.current) return;
+        applicationsListRef.current?.focus({ preventScroll: true });
+      });
+      return;
+    }
     if (target.kind === "area") {
       performWorkspaceAreaSelection(target.area);
       return;
@@ -1081,7 +1147,19 @@ export default function ApplicationsSection({
     pendingNavigationRef.current = pending;
     setPendingNavigation(pending);
     setError("");
-    requestAnimationFrame(() => pendingNavigationSaveRef.current?.focus());
+    focusPendingNavigationTrigger();
+  };
+
+  // U08: MOCEF has no Save button in the guard dialog, so its Discard button
+  // takes the initial focus; every other source starts on Save.
+  const focusPendingNavigationTrigger = () => {
+    requestAnimationFrame(() => {
+      const target =
+        pendingNavigationRef.current?.source === "mocef"
+          ? pendingNavigationDiscardRef.current
+          : pendingNavigationSaveRef.current;
+      target?.focus();
+    });
   };
 
   const guardNavigation = (target: PendingNavigation["target"]): boolean => {
@@ -1105,25 +1183,95 @@ export default function ApplicationsSection({
     return true;
   };
 
+  // U08: dirty drafts that exist beside the list view. Priority matches the
+  // edit mask order: edit form, own letter, letter comparison, MOCEF input.
+  const viewGuardSource = (): PendingNavigation["source"] | null => {
+    if (editing && editDirty) return "edit";
+    if (ownLetterDirty) return "ownLetter";
+    if (letterDirty) return "letter";
+    if (mocefDirty) return "mocef";
+    return null;
+  };
+
+  // U08: programmatic navigation (openRequest, navigationTarget, popstate)
+  // supersedes a staged filter/search view. Dropping it keeps the applied
+  // filter and the selection in sync and never strands a hidden selection
+  // behind a stale guard dialog; dirty drafts themselves stay untouched.
+  const dropStagedView = () => {
+    if (pendingNavigationRef.current?.target.kind !== "view") return;
+    pendingNavigationRef.current = null;
+    setPendingNavigation(null);
+  };
+
+  // U08: filter/search changes preview their effect with the shared list
+  // derivation. A change that keeps the selection visible (or leaves an empty
+  // selection empty) applies immediately. A change that would switch or clear
+  // the selection while a draft is dirty is staged in the existing
+  // pending-navigation guard: continue keeps the old filter, selection and
+  // draft; discard applies the new view and drops the draft; save-and-switch
+  // saves first and then applies the new view. Sort changes never change list
+  // membership and are not guarded.
+  const requestViewChange = (next: { filter?: ApplicationFilter; search?: string }): boolean => {
+    const nextFilter = next.filter ?? filter;
+    const nextSearch = next.search ?? searchQuery;
+    if (nextFilter === filter && nextSearch === searchQuery) return true;
+    const nextTokens = normalizeSearchText(nextSearch).trim().split(/\s+/).filter(Boolean);
+    const nextVisible = computeVisibleApplications(
+      applicationsRef.current,
+      nextFilter,
+      sort,
+      nextTokens
+    );
+    const selectionChanges =
+      selectedId === null ? nextVisible.length > 0 : !nextVisible.some((entry) => entry.localId === selectedId);
+    const source = selectionChanges ? viewGuardSource() : null;
+    if (!source) {
+      setFilter(nextFilter);
+      setSearchQuery(nextSearch);
+      // Resolve the deterministic selection in the same batch so the detail
+      // pane never renders a hidden selection for a frame.
+      if (selectionChanges) setSelectedId(nextVisible[0]?.localId ?? null);
+      return true;
+    }
+    beginPendingNavigation({ kind: "view", filter: nextFilter, search: nextSearch }, source);
+    return false;
+  };
+
   const continueEditing = () => {
     const source = pendingNavigationRef.current?.source;
     pendingNavigationRef.current = null;
     setPendingNavigation(null);
     requestAnimationFrame(() => {
       if (source === "ownLetter") ownLetterEditorRef.current?.focus();
-      else editFormRef.current?.focus();
+      else if (source === "edit") editFormRef.current?.focus();
+      else if (mountedRef.current) {
+        // U08: letter/MOCEF view guards have no form to return to here; keep
+        // keyboard focus on the (focusable) application list container.
+        applicationsListRef.current?.focus({ preventScroll: true });
+      }
     });
   };
 
   const discardPendingEdit = () => {
     const pending = pendingNavigationRef.current;
     if (!pending) return;
+    if (pending.source === "mocef" && pending.target.kind === "view") {
+      // U08: closing the workspace runs its own discard confirmation; keep the
+      // staged view pending until that result arrives (applied on confirmed
+      // close, dropped on cancel).
+      setPendingNavigation(null);
+      setMocefCloseRequest((value) => value + 1);
+      return;
+    }
     pendingNavigationRef.current = null;
     setPendingNavigation(null);
     if (pending.source === "ownLetter") {
       ownLetterEditorRef.current?.discard();
       setOwnLetterDirty(false);
-    } else {
+    } else if (pending.source === "letter") {
+      letterComparisonRef.current?.discard();
+      setLetterDirty(false);
+    } else if (pending.source === "edit") {
       setEditing(false);
       setEditDirty(false);
       setEditError("");
@@ -1134,13 +1282,34 @@ export default function ApplicationsSection({
   const savePendingEdit = () => {
     const pending = pendingNavigationRef.current;
     if (!pending) return;
+    // U08: MOCEF input has no save action here — its workspace discards via
+    // the close confirmation, so only discard/continue are offered.
+    if (pending.source === "mocef") return;
     if (pending.source === "ownLetter") ownLetterEditorRef.current?.save();
+    else if (pending.source === "letter") letterComparisonRef.current?.save();
     else editFormRef.current?.save();
+  };
+
+  // U08: a staged view that waited for a letter save is applied as soon as the
+  // save completes (save-and-switch). A failed save keeps it staged so the
+  // guard dialog can be retried, discarded or continued.
+  const applyStagedViewAfterLetterSave = () => {
+    const pending = pendingNavigationRef.current;
+    if (pending?.source !== "letter" || pending.target.kind !== "view") return;
+    pendingNavigationRef.current = null;
+    setPendingNavigation(null);
+    applyPendingNavigation(pending.target);
   };
 
   useEffect(() => {
     if (!pendingNavigation) return;
-    const frame = requestAnimationFrame(() => pendingNavigationSaveRef.current?.focus());
+    const frame = requestAnimationFrame(() => {
+      const target =
+        pendingNavigation.source === "mocef"
+          ? pendingNavigationDiscardRef.current
+          : pendingNavigationSaveRef.current;
+      target?.focus();
+    });
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -1323,7 +1492,7 @@ export default function ApplicationsSection({
   // JM-CAREER-DASHBOARD-ANALYTICS-01: dashboard drill-down. Maps onto the
   // existing filter state only — no routing, no API call, no reload.
   const handleCareerDrillDown = (target: CareerDashboardDrillDown) => {
-    setFilter(target.kind === "status" ? target.status : "all");
+    requestViewChange({ filter: target.kind === "status" ? target.status : "all" });
     focusAreaTarget("applications-title");
   };
 
@@ -1560,6 +1729,8 @@ export default function ApplicationsSection({
         throw new ApplicationRepositoryError("Application operation was aborted", "aborted");
       }
       replace(updated);
+      // U08: save-and-switch — apply the staged view after a successful save.
+      applyStagedViewAfterLetterSave();
       return updated;
     });
   };
@@ -1579,6 +1750,8 @@ export default function ApplicationsSection({
         throw new ApplicationRepositoryError("Application operation was aborted", "aborted");
       }
       replace(updated);
+      // U08: save-and-switch — apply the staged view after adopting the draft.
+      applyStagedViewAfterLetterSave();
       return updated;
     });
   };
@@ -1914,6 +2087,10 @@ export default function ApplicationsSection({
     closeRequestedForRequestRef.current = null;
     if (openRequest.kind === "status") {
       captureListScroll();
+      // U08: the programmatic filter supersedes any staged view so the new
+      // filter applies atomically and the reconciliation effect re-selects a
+      // visible application instead of stranding a hidden one.
+      dropStagedView();
       setFilter(openRequest.status);
       setMobilePane("detail");
       setActiveArea("applications");
@@ -1982,6 +2159,9 @@ export default function ApplicationsSection({
       setActiveArea("mocef");
       pendingMocefActionRef.current = null;
       clearDetailHighlight();
+      // U08: a cancelled MOCEF discard keeps the old filter, selection and
+      // draft — drop the staged view without applying it.
+      dropStagedView();
       // The user cancelled the discard prompt: consume a pending open request
       // instead of applying it later, and leave the status filter unchanged.
       if (openRequest && appliedOpenRequestRef.current !== openRequest) {
@@ -1993,6 +2173,14 @@ export default function ApplicationsSection({
     }
     setWorkspaceOpen(false);
     setMocefDirty(false);
+    // U08: confirmed MOCEF discard drops the draft and applies the staged
+    // filter/search view; the reconciliation effect then picks the selection.
+    const viewPending = pendingNavigationRef.current;
+    if (viewPending?.target.kind === "view") {
+      pendingNavigationRef.current = null;
+      setPendingNavigation(null);
+      applyPendingNavigation(viewPending.target);
+    }
     const pending = pendingMocefActionRef.current;
     pendingMocefActionRef.current = null;
     if (!pending) return;
@@ -2029,6 +2217,33 @@ export default function ApplicationsSection({
         ? `persistent:${selectedCvReference.cvId}`
         : `uploaded:${selectedCvReference.cvId}`
     : "none";
+
+  // U08: pending-navigation copy per dirty source. MOCEF input is discarded
+  // through its own workspace close confirmation, so it offers no Save.
+  const pendingNavTitleKey =
+    pendingNavigation?.source === "letter"
+      ? "applications.letter.unsavedTitle"
+      : pendingNavigation?.source === "mocef"
+        ? "applications.mocef.unsavedTitle"
+        : pendingNavigation?.source === "ownLetter"
+          ? "applications.ownLetter.unsavedTitle"
+          : "applications.edit.unsavedTitle";
+  const pendingNavTextKey =
+    pendingNavigation?.source === "letter"
+      ? "applications.letter.unsavedText"
+      : pendingNavigation?.source === "mocef"
+        ? "applications.mocef.unsavedText"
+        : pendingNavigation?.source === "ownLetter"
+          ? "applications.ownLetter.unsavedText"
+          : "applications.edit.unsavedText";
+  const pendingNavSaveLabel =
+    pendingNavigation?.source === "ownLetter"
+      ? t("applications.ownLetter.saveAndSwitch")
+      : pendingNavigation?.source === "letter"
+        ? t("applications.letter.saveAndSwitch")
+        : pendingNavigation?.target.kind === "close"
+          ? t("applications.edit.saveChanges")
+          : t("applications.edit.saveAndSwitch");
 
   return (
     <section className="applications-section" aria-labelledby="applications-title">
@@ -2324,7 +2539,7 @@ export default function ApplicationsSection({
               type="button"
               className={`applications-quick-filter${filter === id ? " applications-quick-filter--active" : ""}`}
               aria-pressed={filter === id}
-              onClick={() => setFilter(id)}
+              onClick={() => requestViewChange({ filter: id })}
             >
               {t(labelKey)}
             </button>
@@ -2336,7 +2551,10 @@ export default function ApplicationsSection({
         <div className="applications-controls">
           <label className="letter-field">
             <span>{t("applications.filter")}</span>
-            <select value={filter} onChange={(event) => setFilter(event.target.value as ApplicationFilter)}>
+            <select
+              value={filter}
+              onChange={(event) => requestViewChange({ filter: event.target.value as ApplicationFilter })}
+            >
               <option value="all">{t("applications.filterAll")}</option>
               {STATUS_ORDER.map((status) => (
                 <option key={status} value={status}>{statusLabel(t, status)}</option>
@@ -2363,7 +2581,7 @@ export default function ApplicationsSection({
             <input
               type="search"
               value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
+              onChange={(event) => requestViewChange({ search: event.target.value })}
               placeholder={t("applications.search.placeholder")}
               autoComplete="off"
             />
@@ -2373,7 +2591,7 @@ export default function ApplicationsSection({
               type="button"
               className="applications-search__clear"
               aria-label={t("applications.search.clear")}
-              onClick={() => setSearchQuery("")}
+              onClick={() => requestViewChange({ search: "" })}
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -2444,7 +2662,7 @@ export default function ApplicationsSection({
             listRef={applicationsListRef}
           />
 
-          {selected ? (
+          {selected && selectedVisibleIndex >= 0 ? (
             <article
               ref={detailRef}
               className={`applications-detail${
@@ -2901,6 +3119,7 @@ export default function ApplicationsSection({
                   </section>
 
                   <ApplicationLetterComparison
+                    ref={letterComparisonRef}
                     application={selected}
                     models={models}
                     defaultModel={defaultModel}
@@ -2976,7 +3195,27 @@ export default function ApplicationsSection({
                 )}
               </div>
             </article>
-          ) : null}
+          ) : (
+            // U08: explicit empty detail state — no visible match / no visible
+            // selection (filter or search hides everything). The reset goes
+            // through the guarded view-change path, so dirty drafts keep their
+            // save/discard/continue protection; pagers and back stay absent
+            // until a visible selection exists again.
+            <article
+              className="applications-detail applications-detail--empty"
+              aria-label={t("applications.detail.emptyTitle")}
+            >
+              <h4 className="applications-detail__title">{t("applications.detail.emptyTitle")}</h4>
+              <p>{t("applications.detail.emptyText")}</p>
+              <button
+                type="button"
+                className="letter-btn applications-detail__empty-reset"
+                onClick={() => requestViewChange({ filter: "all", search: "" })}
+              >
+                {t("applications.detail.emptyReset")}
+              </button>
+            </article>
+          )}
         </div>
       )}
         </section>
@@ -3026,31 +3265,27 @@ export default function ApplicationsSection({
                 aria-labelledby="applications-edit-unsaved-title"
                 aria-describedby="applications-edit-unsaved-text"
               >
-                <h5 id="applications-edit-unsaved-title">{t(
-                  pendingNavigation.source === "ownLetter"
-                    ? "applications.ownLetter.unsavedTitle"
-                    : "applications.edit.unsavedTitle"
-                )}</h5>
-                <p id="applications-edit-unsaved-text">{t(
-                  pendingNavigation.source === "ownLetter"
-                    ? "applications.ownLetter.unsavedText"
-                    : "applications.edit.unsavedText"
-                )}</p>
+                <h5 id="applications-edit-unsaved-title">{t(pendingNavTitleKey)}</h5>
+                <p id="applications-edit-unsaved-text">{t(pendingNavTextKey)}</p>
                 <div className="applications-edit-navigation__actions">
+                  {pendingNavigation.source !== "mocef" && (
+                    <button
+                      ref={pendingNavigationSaveRef}
+                      type="button"
+                      className="letter-btn"
+                      onClick={savePendingEdit}
+                      disabled={busy}
+                    >
+                      {pendingNavSaveLabel}
+                    </button>
+                  )}
                   <button
-                    ref={pendingNavigationSaveRef}
+                    ref={pendingNavigationDiscardRef}
                     type="button"
-                    className="letter-btn"
-                    onClick={savePendingEdit}
+                    className="btn-ghost"
+                    onClick={discardPendingEdit}
                     disabled={busy}
                   >
-                    {pendingNavigation.source === "ownLetter"
-                      ? t("applications.ownLetter.saveAndSwitch")
-                      : pendingNavigation.target.kind === "close"
-                        ? t("applications.edit.saveChanges")
-                        : t("applications.edit.saveAndSwitch")}
-                  </button>
-                  <button type="button" className="btn-ghost" onClick={discardPendingEdit} disabled={busy}>
                     {t("applications.edit.discardChanges")}
                   </button>
                   <button type="button" className="btn-ghost" onClick={continueEditing}>

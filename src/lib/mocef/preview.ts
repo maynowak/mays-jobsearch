@@ -36,6 +36,20 @@ export interface MocefPreviewItem {
   operationId: string;
   op: MocefOperation["op"];
   status: MocefPreviewStatus;
+  /**
+   * U01: presentation-only field. Set for policy-blocked remote proposals to
+   * the status the read-only classification produced (new/update/
+   * needs_confirmation). It never participates in the schema, fingerprint,
+   * canApply or apply path. Remote `unchanged` no-ops are not policy-blocked
+   * and therefore never carry this marker.
+   */
+  proposedStatus?: MocefPreviewStatus;
+  /**
+   * U01: presentation-only marker. True when the operation classified as a
+   * valid proposal but the RIS mass-import policy blocks it; the real status
+   * stays "blocked" so every existing blocking/canApply rule keeps working.
+   */
+  policyBlocked?: boolean;
   targetId: string | null;
   title: string;
   before?: SessionApplicationV1;
@@ -238,145 +252,161 @@ async function previewMocefImportForBinding(
       warnings.push("Application deadline is planning-only and will not be persisted.");
     }
   }
-  for (const operation of document.operations) {
-    const target = targetFor(operation);
-    if (target && !storageMatches(storageMode, target)) {
-      items.push(item(operation, "storage_conflict", ["Target storage does not match the active repository"]));
-      continue;
-    }
-    if (storageMode === "remote") {
-      items.push(item(operation, "blocked", ["RIS mass import is blocked; use an individual compatible Write through the existing BFF"]));
-      continue;
-    }
+  // U01: the per-operation classification is read-only against the repository
+  // (it only simulates on the in-memory preview maps) and runs identically for
+  // session and remote mode. Remote mode never short-circuits to "blocked"
+  // before the fachlicher Vergleich; only afterwards are valid proposals
+  // presented as policy-blocked while real conflicts keep their real status
+  // and remote unchanged no-ops stay unchanged (nothing would be written).
+  const PROPOSAL_STATUSES = new Set<MocefPreviewStatus>([
+    "new", "update", "needs_confirmation",
+  ]);
+  const RIS_BLOCK_REASON = "RIS mass import is blocked; existing data stays unchanged";
+
+  const classifyOperation = (operation: MocefOperation): MocefPreviewItem => {
     if (operation.op === "create") {
       const job = operation.input.job as ApplicationJobReferenceV1;
       const duplicate = applications.some((application) => application.job.jobId === job.jobId) || pendingCreateJobs.has(job.jobId);
       if (duplicate) {
-        items.push(item(operation, "duplicate", ["An application for this job already exists"]));
-      } else {
-        try {
-          validateCreate(operation);
-        } catch (error) {
-          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid create input"]));
-          continue;
-        }
-        pendingCreateJobs.add(job.jobId);
-        const reasons: string[] = [];
-        if (operation.input.documents?.coverLetterVersions && operation.input.documents.coverLetterVersions.length > 1) {
-          items.push(item(operation, "unsupported", ["A create cannot accept multiple cover-letter versions"]));
-          continue;
-        }
-        if (operation.planning?.applicationDeadline) warnings.push("Application deadline is planning-only and will not be persisted.");
-        items.push(item(operation, "new", reasons, undefined, createAfter(operation)));
+        return item(operation, "duplicate", ["An application for this job already exists"]);
       }
-      continue;
+      try {
+        validateCreate(operation);
+      } catch (error) {
+        return item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid create input"]);
+      }
+      pendingCreateJobs.add(job.jobId);
+      if (operation.input.documents?.coverLetterVersions && operation.input.documents.coverLetterVersions.length > 1) {
+        return item(operation, "unsupported", ["A create cannot accept multiple cover-letter versions"]);
+      }
+      if (operation.planning?.applicationDeadline) warnings.push("Application deadline is planning-only and will not be persisted.");
+      return item(operation, "new", [], undefined, createAfter(operation));
     }
+    const target = targetFor(operation);
     const application = previewApplications.get((target as MocefTarget).id) ?? null;
     if (!application) {
-      items.push(item(operation, "unknown_target", ["Target application was not found"]));
-      continue;
+      return item(operation, "unknown_target", ["Target application was not found"]);
     }
     if (operation.expectedVersion !== application.version) {
-      items.push(item(operation, "version_conflict", [`Expected version ${operation.expectedVersion}, current ${application.version}`], application));
-      continue;
+      return item(operation, "version_conflict", [`Expected version ${operation.expectedVersion}, current ${application.version}`], application);
     }
     if (operation.op === "update") {
       try {
         validateUpdate(operation);
         const changes = updateChanges(operation);
         if (Object.keys(changes).length === 0) {
-          items.push(item(operation, "unchanged", [], application));
-        } else {
-          const after = updateSessionApplication(application, application.version, changes, nowIso());
-          items.push(item(operation, "update", [], application, after));
-          previewApplications.set(application.localId, after);
+          return item(operation, "unchanged", [], application);
         }
+        const after = updateSessionApplication(application, application.version, changes, nowIso());
+        previewApplications.set(application.localId, after);
+        return item(operation, "update", [], application, after);
       } catch (error) {
-        items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Unsupported update"], application));
+        return item(operation, "unsupported", [error instanceof Error ? error.message : "Unsupported update"], application);
       }
-      continue;
     }
     if (operation.op === "transition_status") {
       if (!canTransitionApplicationStatus(application.status, operation.to as ApplicationStatus)) {
-        items.push(item(operation, "unsupported", [`Invalid status transition ${application.status} -> ${operation.to}`], application));
-      } else {
-        try {
-          const after = transitionSessionStatus(application, {
-            expectedVersion: application.version,
-            to: operation.to,
-            at: operation.at ?? nowIso(),
-            ...(operation.note === undefined ? {} : { note: operation.note }),
-            // Simulation only; UI confirmation is still required before apply.
-            confirmed: true,
-          });
-          if (application.status === "draft" && operation.to === "submitted") {
-            items.push(item(operation, "needs_confirmation", ["Submission requires explicit user confirmation"], application, after));
-          } else {
-            items.push(item(operation, "update", [], application, after));
-          }
-          previewApplications.set(application.localId, after);
-        } catch (error) {
-          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid transition"], application));
-        }
+        return item(operation, "unsupported", [`Invalid status transition ${application.status} -> ${operation.to}`], application);
       }
-      continue;
+      try {
+        const after = transitionSessionStatus(application, {
+          expectedVersion: application.version,
+          to: operation.to,
+          at: operation.at ?? nowIso(),
+          ...(operation.note === undefined ? {} : { note: operation.note }),
+          // Simulation only; UI confirmation is still required before apply.
+          confirmed: true,
+        });
+        if (application.status === "draft" && operation.to === "submitted") {
+          previewApplications.set(application.localId, after);
+          return item(operation, "needs_confirmation", ["Submission requires explicit user confirmation"], application, after);
+        }
+        previewApplications.set(application.localId, after);
+        return item(operation, "update", [], application, after);
+      } catch (error) {
+        return item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid transition"], application);
+      }
     }
     if (operation.op === "append_history") {
       if (application.status === "draft") {
-        items.push(item(operation, "unsupported", ["History cannot be added to a draft"], application));
-      } else if (application.history.some((entry) => entry.id === operation.event.id)) {
-        items.push(item(operation, "unsupported", ["History event ID already exists"], application));
-      } else {
-        try {
-          const event = operation.event;
-          const after = event.kind === "feedback"
-            ? addSessionFeedback(application, {
-                expectedVersion: application.version, id: event.id, at: event.at, text: event.text,
-              })
-            : event.kind === "interview"
-              ? addSessionInterview(application, {
-                  expectedVersion: application.version, id: event.id, at: event.at,
-                  scheduledAt: event.scheduledAt, ...(event.note === undefined ? {} : { note: event.note }),
-                })
-              : addSessionNote(application, {
-                  expectedVersion: application.version, id: event.id, at: event.at, text: event.text,
-                });
-          items.push(item(operation, "update", [], application, after));
-          previewApplications.set(application.localId, after);
-        } catch (error) {
-          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid history event"], application));
-        }
+        return item(operation, "unsupported", ["History cannot be added to a draft"], application);
       }
-      continue;
+      if (application.history.some((entry) => entry.id === operation.event.id)) {
+        return item(operation, "unsupported", ["History event ID already exists"], application);
+      }
+      try {
+        const event = operation.event;
+        const after = event.kind === "feedback"
+          ? addSessionFeedback(application, {
+              expectedVersion: application.version, id: event.id, at: event.at, text: event.text,
+            })
+          : event.kind === "interview"
+            ? addSessionInterview(application, {
+                expectedVersion: application.version, id: event.id, at: event.at,
+                scheduledAt: event.scheduledAt, ...(event.note === undefined ? {} : { note: event.note }),
+              })
+            : addSessionNote(application, {
+                expectedVersion: application.version, id: event.id, at: event.at, text: event.text,
+              });
+        previewApplications.set(application.localId, after);
+        return item(operation, "update", [], application, after);
+      } catch (error) {
+        return item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid history event"], application);
+      }
     }
     if (operation.op === "set_follow_up") {
       try {
         const after = updateSessionApplication(application, application.version, { followUp: operation.followUp }, nowIso());
-        items.push(item(operation, "update", [], application, after));
         previewApplications.set(application.localId, after);
+        return item(operation, "update", [], application, after);
       } catch (error) {
-        items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid follow-up"], application));
+        return item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid follow-up"], application);
       }
-      continue;
     }
     if (operation.op === "add_cover_letter_version") {
       if (operation.version.jobId !== application.job.jobId) {
-        items.push(item(operation, "unsupported", ["Cover-letter version belongs to another job"], application));
-      } else if (!Number.isFinite(Date.parse(operation.version.createdAt))) {
-        items.push(item(operation, "unsupported", ["Invalid cover-letter version timestamp"], application));
-      } else {
-        try {
-          const after = addSessionCoverLetterVersion(application, {
-            expectedVersion: application.version,
-            version: operation.version,
-          });
-          items.push(item(operation, "update", [], application, after));
-          previewApplications.set(application.localId, after);
-        } catch (error) {
-          items.push(item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid cover-letter version"], application));
-        }
+        return item(operation, "unsupported", ["Cover-letter version belongs to another job"], application);
+      }
+      if (!Number.isFinite(Date.parse(operation.version.createdAt))) {
+        return item(operation, "unsupported", ["Invalid cover-letter version timestamp"], application);
+      }
+      try {
+        const after = addSessionCoverLetterVersion(application, {
+          expectedVersion: application.version,
+          version: operation.version,
+        });
+        previewApplications.set(application.localId, after);
+        return item(operation, "update", [], application, after);
+      } catch (error) {
+        return item(operation, "unsupported", [error instanceof Error ? error.message : "Invalid cover-letter version"], application);
       }
     }
+    return item(operation, "unsupported", ["Unsupported operation"], undefined);
+  };
+
+  for (const operation of document.operations) {
+    const target = targetFor(operation);
+    if (target && !storageMatches(storageMode, target)) {
+      items.push(item(operation, "storage_conflict", ["Target storage does not match the active repository"]));
+      continue;
+    }
+    const classified = classifyOperation(operation);
+    if (storageMode === "remote" && PROPOSAL_STATUSES.has(classified.status)) {
+      // Valid write proposal under the RIS mass-import policy: keep the
+      // read-only classification result as the planned status, present the
+      // operation as policy-blocked and never claim a conflict that was not
+      // verified. `unchanged` no-ops fall through unchanged: there is nothing
+      // to write, so they must not be reported as policy-blocked or blocked.
+      items.push({
+        ...classified,
+        status: "blocked",
+        policyBlocked: true,
+        proposedStatus: classified.status,
+        reasons: [RIS_BLOCK_REASON],
+      });
+      continue;
+    }
+    items.push(classified);
   }
   const fingerprint = await sha256Hex(canonicalDocument({
     document,

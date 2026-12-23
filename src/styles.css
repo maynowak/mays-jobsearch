@@ -19772,14 +19772,105 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   min-width: 0;
   background: var(--surface);
   border-top: 1px solid var(--border);
   padding: 8px 0 4px;
 }
-.mocef-preview__blocked-hint { flex-basis: 100%; }
+.mocef-preview__blocked-hint {
+  flex-basis: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+/* JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01 (U04): import result metrics,
+   policy/conflict separation, diagnosis and provenance lines. Presentation
+   only — no width in px, no nowrap, wraps on narrow viewports. */
+.mocef-preview__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.mocef-preview__count {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.mocef-preview__remote-valid {
+  border-left: 3px solid var(--amber-strong);
+  padding-left: 8px;
+  overflow-wrap: anywhere;
+}
+.mocef-pill.is-policy-blocked { border-color: var(--amber-strong); }
+.mocef-preview__item.is-policy-blocked { border-color: var(--amber-strong); }
+.mocef-policy { min-width: 0; }
+.mocef-policy__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  padding-right: 4px;
+  list-style: none;
+  min-width: 0;
+}
+.mocef-policy__cause,
+.mocef-policy__next,
+.mocef-policy__not-compared {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.mocef-policy__list .mocef-policy__cause {
+  color: var(--text);
+  font-weight: 600;
+}
+.mocef-policy__list .mocef-policy__next {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.mocef-conflict-report__diagnosis { margin: 6px 0; overflow-wrap: anywhere; }
+.mocef-conflict-report__next,
+.mocef-conflicts__next { margin: 4px 0; overflow-wrap: anywhere; }
+.mocef-import__provenance,
+.mocef-import__selected-file { margin: 0; overflow-wrap: anywhere; }
+.mocef-preview__only-policy { overflow-wrap: anywhere; }
+/* U04 sticky clearance: the apply bar keeps its sticky contract (above), while
+   the bounded lists and their card/button targets get scroll padding and
+   margins so cards, text and the first conflict report button can always be
+   scrolled or focused clear of the sticky bar. Measured desktop bar height is
+   102px at 1440px and up to 154px at 768px, so 160px padding + 16px margin =
+   176px scroll clearance clears the sticky bar while staying well below the
+   360px bounded list max-height (176 + 44px focus target = 220px < 360px, so
+   focus/scrollIntoView never clips the first conflict report button). */
+.mocef-preview__list,
+.mocef-conflicts__list,
+.mocef-policy__list {
+  scroll-padding-bottom: 160px;
+  scroll-padding-top: 16px;
+}
+.mocef-preview__item,
+.mocef-conflicts__item,
+.mocef-policy__list > li,
+.mocef-conflicts__download,
+.mocef-conflicts__download-all {
+  scroll-margin-bottom: 16px;
+}
+/* U04 scroll cue: thin scrollbar plus a subtle bottom fade on the bounded
+   preview/conflicts lists. The bottom padding keeps the fade over empty space
+   at scroll end so no card or control is permanently hidden. */
+.mocef-preview__list,
+.mocef-conflicts__list {
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand) 45%, var(--border)) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 12px), transparent 100%);
+}
 .mocef-help-backdrop { position: fixed; inset: 0; z-index: 90; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: rgba(2, 12, 24, 0.72); }
 .mocef-help-dialog { width: min(1100px, 96vw); height: auto; min-height: 0; max-height: min(92vh, 100%); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
 .mocef-help-dialog__head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
@@ -19797,6 +19888,30 @@ body:has(.results) .back-to-top span:not([aria-hidden="true"]) {
   .mocef-preview__diff-grid { grid-template-columns: 1fr; }
   .mocef-preview__list,
   .mocef-conflicts__list { max-height: 300px; }
+  /* JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01 mobile correction: on narrow
+     screens the apply bar is laid out in normal flow (non-overlaying) so it
+     cannot cover cards or focus targets at 320/390px or short viewports. The
+     bounded lists keep only small safe focus clearance inside their 300px
+     scrollport so keyboard focus / scrollIntoView never clips the first
+     conflict report button above the list. Desktop values above stay
+     unchanged. */
+  .mocef-preview__list,
+  .mocef-conflicts__list,
+  .mocef-policy__list {
+    scroll-padding-bottom: 12px;
+  }
+  .mocef-preview__item,
+  .mocef-conflicts__item,
+  .mocef-policy__list > li,
+  .mocef-conflicts__download,
+  .mocef-conflicts__download-all {
+    scroll-margin-bottom: 16px;
+  }
+  .mocef-preview__actions {
+    position: static;
+    bottom: auto;
+    z-index: auto;
+  }
   .mocef-preview__actions .letter-btn,
   .mocef-preview__actions .btn-ghost,
   .mocef-conflicts__download,

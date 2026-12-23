@@ -677,14 +677,30 @@ describe("MOCEF_PRIVACY_CONTRACT", () => {
       {
         operationId: "ris-update",
         op: "update",
-        target: { storage: "ris", id: "remote-1" },
-        expectedVersion: 1,
+        target: { storage: "ris", id: existing.localId },
+        expectedVersion: existing.version,
         changes: { notes: "Remote change" },
       },
     ]);
     const remotePreview = await previewMocefImport(doc, repository, "remote");
     expect(remotePreview.items[0].status).toBe("blocked");
+    expect(remotePreview.items[0].policyBlocked).toBe(true);
+    expect(remotePreview.items[0].proposedStatus).toBe("update");
     expect(remotePreview.canApply).toBe(false);
+
+    const unknownDoc = applicationDocument([
+      {
+        operationId: "ris-unknown",
+        op: "update",
+        target: { storage: "ris", id: "remote-1" },
+        expectedVersion: 1,
+        changes: { notes: "Remote unknown" },
+      },
+    ]);
+    const unknownPreview = await previewMocefImport(unknownDoc, repository, "remote");
+    expect(unknownPreview.items[0].status).toBe("unknown_target");
+    expect(unknownPreview.items[0].policyBlocked).toBeUndefined();
+    expect(unknownPreview.canApply).toBe(false);
 
     const sessionPreview = await previewMocefImport(doc, repository, "session");
     expect(sessionPreview.items[0].status).toBe("storage_conflict");
@@ -694,6 +710,7 @@ describe("MOCEF_PRIVACY_CONTRACT", () => {
       code: "mocef_ris_import_blocked",
     });
     expect(await collectAllApplications(repository)).toHaveLength(1);
+    expect((await collectAllApplications(repository))[0].notes).toBe(existing.notes);
 
     const externalDoc = applicationDocument([
       {

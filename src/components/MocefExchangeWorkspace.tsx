@@ -21,6 +21,12 @@ import {
   type MocefPreview,
   type MocefPreviewItem,
 } from "../lib/mocef/preview";
+import {
+  buildMocefImportPresentation,
+  diagnoseConflictSafeReason,
+  MOCEF_POLICY_SAFE_REASON,
+  type MocefImportPresentationItem,
+} from "../lib/mocef/importPresentation";
 import type { MocefApplicationDocument, MocefStorage } from "../lib/mocef/types";
 import { compareMocefPortfolio, type MocefPortfolioComparison, type MocefPortfolioOptionalGroup } from "../lib/mocef/portfolio";
 import {
@@ -95,6 +101,17 @@ const CONFLICT_EXPLANATION_KEYS: Record<string, string> = {
   storage_conflict: "mocef.conflict.explain.storage_conflict",
   unsupported: "mocef.conflict.explain.unsupported",
   blocked: "mocef.conflict.explain.blocked",
+};
+
+// Status-specific safe next action shown inline below the cause so the
+// diagnosis is possible without downloading a conflict report.
+const CONFLICT_NEXT_KEYS: Record<string, string> = {
+  duplicate: "mocef.conflict.next.duplicate",
+  version_conflict: "mocef.conflict.next.version_conflict",
+  unknown_target: "mocef.conflict.next.unknown_target",
+  storage_conflict: "mocef.conflict.next.storage_conflict",
+  unsupported: "mocef.conflict.next.unsupported",
+  generic: "mocef.conflict.next.generic",
 };
 
 const PORTFOLIO_GROUP_KEYS: Record<MocefPortfolioOptionalGroup, string> = {
@@ -178,6 +195,11 @@ function previewSummaryLine(t: Translate, changes: number, blockers: number): st
   return `${t(changesKey, { count: changes })} · ${t(blockersKey, { count: blockers })}`;
 }
 
+// U03: unambiguous DE/EN singular/plural for the separate count metrics.
+function countLine(t: Translate, baseKey: string, count: number): string {
+  return t(`${baseKey}${count === 1 ? "One" : "Other"}`, { count });
+}
+
 // Known preview reasons are localized for display only. Conflict reports keep
 // the contract's raw safe reasons and unknown/dynamic strings pass through
 // unchanged.
@@ -185,7 +207,7 @@ const PREVIEW_REASON_KEYS: Record<string, string> = {
   "An application for this job already exists": "mocef.conflict.reason.duplicate",
   "Target application was not found": "mocef.conflict.reason.unknownTarget",
   "Target storage does not match the active repository": "mocef.conflict.reason.storageConflict",
-  "RIS mass import is blocked; use an individual compatible Write through the existing BFF":
+  "RIS mass import is blocked; existing data stays unchanged":
     "mocef.conflict.reason.risBlocked",
   "Specified version does not match the current application version": "mocef.conflict.reason.versionMismatch",
   "Submission requires explicit user confirmation": "mocef.preview.reason.confirmationRequired",
@@ -278,12 +300,18 @@ function conflictReportInputFor(
 ): MocefConflictReportInput | null {
   const operation = document.operations.find((entry) => entry.operationId === item.operationId);
   if (!operation) return null;
+  // U03: a policy-blocked proposal reports its own allowlist-safe reason so
+  // the report is diagnosable without a download; real conflicts keep the
+  // existing status-based reason.
+  const safeReason = item.policyBlocked === true
+    ? MOCEF_POLICY_SAFE_REASON
+    : `Import blocked (${item.status})`;
   if (operation.op === "create") {
     return {
       storage: fallbackStorage,
       targetId: operation.input.job.jobId,
       operationId: operation.operationId,
-      safeReason: `Import blocked (${item.status})`,
+      safeReason,
     };
   }
   const expectedVersion = Number.isInteger(operation.expectedVersion) ? operation.expectedVersion : undefined;
@@ -294,7 +322,7 @@ function conflictReportInputFor(
     ...(expectedVersion !== undefined ? { expectedVersion } : {}),
     ...(actualVersion !== undefined ? { actualVersion } : {}),
     operationId: operation.operationId,
-    safeReason: `Import blocked (${item.status})`,
+    safeReason,
   };
 }
 
@@ -386,7 +414,12 @@ export default function MocefExchangeWorkspace({
     () => new Set(initialRouteRef.current?.mocefSelectedIds ?? [])
   );
   const [importText, setImportText] = useState("");
+  // U07: explicit import provenance. `selectedFile` is the file the current
+  // content came from; `sourceEdited` turns it into "manually edited" as soon
+  // as the raw Markdown is changed, so the file name is never presented as the
+  // current provenance of edited content.
   const [selectedFile, setSelectedFile] = useState<{ name: string; size: number } | null>(null);
+  const [sourceEdited, setSourceEdited] = useState(false);
   const [preview, setPreview] = useState<MocefPreview | null>(null);
   const [readOnlyConflict, setReadOnlyConflict] = useState<MocefApplicationDocument | null>(null);
   const [portfolioComparison, setPortfolioComparison] = useState<MocefPortfolioComparison | null>(null);
@@ -452,6 +485,7 @@ export default function MocefExchangeWorkspace({
     setImportText("");
     importTextRef.current = "";
     setSelectedFile(null);
+    setSourceEdited(false);
     setPreview(null);
     setReadOnlyConflict(null);
     setPortfolioComparison(null);
@@ -782,6 +816,7 @@ export default function MocefExchangeWorkspace({
     setImportText(file.markdown);
     importTextRef.current = file.markdown;
     setSelectedFile({ name: file.fileName, size: file.size });
+    setSourceEdited(false);
     document.getElementById("mocef-tab-import")?.focus();
     await parseAndPreview(file.markdown);
   };
@@ -848,6 +883,7 @@ export default function MocefExchangeWorkspace({
     setImportText(file.markdown);
     importTextRef.current = file.markdown;
     setSelectedFile({ name: file.name, size: file.size });
+    setSourceEdited(false);
     setBusy(true);
     void parseAndPreview(file.markdown).finally(() => setBusy(false));
   };
@@ -873,6 +909,7 @@ export default function MocefExchangeWorkspace({
     setImportText(file.markdown);
     importTextRef.current = file.markdown;
     setSelectedFile({ name: file.name, size: file.size });
+    setSourceEdited(false);
     void parseAndPreview(file.markdown);
     incomingHandledRef.current?.(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -973,20 +1010,37 @@ export default function MocefExchangeWorkspace({
     () => (preview?.items ?? []).filter((item) => !isBlockingPreview(item)),
     [preview]
   );
-  const conflictGroups = useMemo(() => {
-    const groups: Array<{ status: MocefPreviewItem["status"]; count: number }> = [];
-    for (const item of conflictItems) {
-      const existing = groups.find((entry) => entry.status === item.status);
-      if (existing) existing.count += 1;
-      else groups.push({ status: item.status, count: 1 });
-    }
-    return groups;
-  }, [conflictItems]);
   const reportableConflictCount = useMemo(() => {
     if (!preview) return 0;
     return conflictItems.filter((item) => conflictReportInputFor(preview.document, item, storage) !== null).length;
   }, [preview, conflictItems, storage]);
+  // U02: one common presentation model. Policy-blocked proposals are grouped
+  // separately from real conflicts and every operation is counted in exactly
+  // one metric; unknown statuses fail closed and are never applicable.
+  const presentation = useMemo(() => buildMocefImportPresentation(preview), [preview]);
+  const policyBlockedItems = useMemo(
+    (): MocefImportPresentationItem[] =>
+      (presentation?.items ?? []).filter((entry) => entry.bucket === "policyBlocked"),
+    [presentation]
+  );
+  const realConflictItems = useMemo(
+    () => (presentation?.items ?? []).filter((entry) => entry.bucket === "conflict" || entry.bucket === "unknown"),
+    [presentation]
+  );
+  const conflictGroups = useMemo(() => {
+    const groups: Array<{ status: MocefPreviewItem["status"]; count: number }> = [];
+    for (const item of realConflictItems) {
+      const existing = groups.find((entry) => entry.status === item.item.status);
+      if (existing) existing.count += 1;
+      else groups.push({ status: item.item.status, count: 1 });
+    }
+    return groups;
+  }, [realConflictItems]);
   const readOnlyConflictBody = readOnlyConflict?.conflict ?? null;
+  const readOnlyDiagnosis = useMemo(
+    () => (readOnlyConflictBody ? diagnoseConflictSafeReason(readOnlyConflictBody.safeReason) : null),
+    [readOnlyConflictBody]
+  );
 
   return (
     <section
@@ -1268,11 +1322,27 @@ export default function MocefExchangeWorkspace({
                 <input ref={fileRef} id="mocef-import-markdown-file" className="visually-hidden" type="file" accept=".md,text/markdown,text/plain" onChange={onFile} aria-label={t("mocef.import.file")} />
                 <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>{t("mocef.import.choose")}</button>
               </div>
-              {selectedFile && (
+              {selectedFile && !sourceEdited && (
                 <p className="mocef-hint mocef-import__selected-file" role="status">
                   {t("mocef.import.selectedFile", {
                     name: selectedFile.name,
                     size: formatFileSize(selectedFile.size, fileSizeLocale(lang)),
+                  })}
+                </p>
+              )}
+              {selectedFile && sourceEdited && (
+                <p className="mocef-hint mocef-import__provenance" role="status">
+                  {t("mocef.import.editedFile", {
+                    name: selectedFile.name,
+                    size: formatFileSize(selectedFile.size, fileSizeLocale(lang)),
+                    current: formatFileSize(textByteSize(importText), fileSizeLocale(lang)),
+                  })}
+                </p>
+              )}
+              {!selectedFile && importText.trim() !== "" && (
+                <p className="mocef-hint mocef-import__provenance" role="status">
+                  {t("mocef.import.manualInput", {
+                    size: formatFileSize(textByteSize(importText), fileSizeLocale(lang)),
                   })}
                 </p>
               )}
@@ -1292,6 +1362,10 @@ export default function MocefExchangeWorkspace({
                       const value = event.currentTarget.value;
                       setImportText(value);
                       importTextRef.current = value;
+                      // U07: raw editing makes the file provenance stale and
+                      // immediately invalidates preview/conflict/comparison/
+                      // confirmation/error; a new validation binds a new preview.
+                      setSourceEdited(true);
                       // Typing/pasting marks dirty without prompting per keystroke.
                       invalidatePreview(false);
                     }} rows={8} spellCheck={false} />
@@ -1315,8 +1389,16 @@ export default function MocefExchangeWorkspace({
                   {readOnlyConflictBody.operationId && (
                     <p><strong>{t("mocef.conflict.operationId")}:</strong> {readOnlyConflictBody.operationId}</p>
                   )}
-                  {readOnlyConflictBody.safeReason && (
-                    <p><strong>{t("mocef.conflict.safeReason")}:</strong> {readOnlyConflictBody.safeReason}</p>
+                  {readOnlyDiagnosis?.safeReason && (
+                    <p><strong>{t("mocef.conflict.safeReason")}:</strong> {readOnlyDiagnosis.safeReason}</p>
+                  )}
+                  {readOnlyDiagnosis && (
+                    <>
+                      <p className="mocef-conflict-report__diagnosis">
+                        <strong>{t("mocef.conflict.diagnosis")}:</strong> {t(readOnlyDiagnosis.explainKey)}
+                      </p>
+                      <p className="mocef-hint mocef-conflict-report__next">{t(readOnlyDiagnosis.nextKey)}</p>
+                    </>
                   )}
                   <p className="mocef-hint">{t("mocef.conflict.reportNoApply")}</p>
                 </section>
@@ -1400,26 +1482,68 @@ export default function MocefExchangeWorkspace({
                   (counts.new ?? 0) + (counts.update ?? 0) + (counts.needs_confirmation ?? 0);
                 const beforeCount = preview.beforeCount ?? applications.length;
                 const afterCount = preview.afterCount ?? beforeCount + (counts.new ?? 0);
+                // A file with only unchanged no-ops writes nothing and has no
+                // conflicts or policy blocks; it must not be presented as a
+                // blocked import or policy count in either storage mode.
+                const unchangedOnly =
+                  preview.items.length > 0 &&
+                  effectiveChanges === 0 &&
+                  conflictItems.length === 0 &&
+                  preview.items.every((entry) => entry.status === "unchanged");
                 return (
                 <div className="mocef-preview">
                   <section className="mocef-preview__overview" aria-label={t("mocef.preview.overviewTitle")}>
                     <div className="mocef-preview__overview-head">
                       <strong className="mocef-preview__overview-title">{t("mocef.preview.overviewTitle")}</strong>
-                      <span className={`mocef-preview__readiness ${ready ? "is-ready" : "is-blocked"}`}>
-                        {ready ? t("mocef.preview.ready") : t("mocef.preview.blocked")}
+                      <span className={`mocef-preview__readiness ${ready || unchangedOnly ? "is-ready" : "is-blocked"}`}>
+                        {unchangedOnly
+                          ? t("mocef.preview.status.unchanged")
+                          : ready
+                            ? t("mocef.preview.ready")
+                            : t("mocef.preview.blocked")}
                       </span>
                     </div>
                     <p className="mocef-preview__meta">
                       {previewSummaryLine(t, effectiveChanges, conflictItems.length)}
                     </p>
                     <p className="mocef-preview__stock">
-                      {ready
-                        ? t("mocef.preview.stock.ready", { before: beforeCount, after: afterCount })
+                      {ready || unchangedOnly
+                        ? t("mocef.preview.stock.ready", {
+                            before: beforeCount,
+                            after: unchangedOnly ? beforeCount : afterCount,
+                          })
                         : t("mocef.preview.stock.blocked", { before: beforeCount })}
                     </p>
                     <div className="mocef-preview__summary">
                       {Object.entries(counts).map(([status, count]) => <span key={status} className={`mocef-pill is-${status}`}>{statusLabel(t, status as MocefPreviewItem["status"])}: {count}</span>)}
                     </div>
+                    {presentation && (
+                      <ul className="mocef-preview__counts" aria-label={t("mocef.preview.counts.title")}>
+                        <li className="mocef-preview__count">
+                          {countLine(t, "mocef.preview.counts.recognized", presentation.counts.recognized)}
+                        </li>
+                        <li className="mocef-preview__count">
+                          {countLine(t, "mocef.preview.counts.effective", presentation.counts.effective)}
+                        </li>
+                        <li className="mocef-preview__count">
+                          {countLine(t, "mocef.preview.counts.policyBlocked", presentation.counts.policyBlocked)}
+                        </li>
+                        <li className="mocef-preview__count">
+                          {countLine(t, "mocef.preview.counts.conflict", presentation.counts.conflicts)}
+                        </li>
+                        <li className="mocef-preview__count">
+                          {countLine(t, "mocef.preview.counts.applied", presentation.counts.applied)}
+                        </li>
+                      </ul>
+                    )}
+                    {storageMode === "remote" &&
+                      presentation?.validDocument === true &&
+                      presentation.counts.policyBlocked > 0 &&
+                      presentation.counts.conflicts === 0 && (
+                        <p className="mocef-hint mocef-preview__remote-valid" role="status">
+                          {t("mocef.import.remoteValidFile")}
+                        </p>
+                      )}
                     {(counts.new ?? 0) > 0 && (
                       <p className="mocef-hint mocef-preview__create-defaults">
                         {t("mocef.preview.createDefaults")}
@@ -1434,7 +1558,48 @@ export default function MocefExchangeWorkspace({
                       </section>
                     )}
                   </section>
-                  {conflictItems.length > 0 && (
+                  {policyBlockedItems.length > 0 && (
+                    <section className="mocef-privacy mocef-policy" aria-label={t("mocef.policy.title")}>
+                      <strong>{t("mocef.policy.title")}</strong>
+                      <p className="mocef-warning" role="status">{t("mocef.policy.intro")}</p>
+                      <ul className="mocef-policy__list">
+                        {policyBlockedItems.map((entry) => {
+                          const operation = preview.document.operations.find(
+                            (candidate) => candidate.operationId === entry.operationId
+                          );
+                          const reportInput = conflictReportInputFor(preview.document, entry.item, storage);
+                          const operationTarget = operation && "target" in operation ? operation.target : null;
+                          const target = reportInput
+                            ? { storage: reportInput.storage, id: reportInput.targetId }
+                            : operationTarget;
+                          return (
+                            <li key={entry.operationId} className="mocef-preview__item is-policy-blocked">
+                              <div className="mocef-preview__line">
+                                <strong className="mocef-preview__title">{entry.title}</strong>
+                                <span className="mocef-pill is-policy-blocked">
+                                  {t("mocef.preview.plannedAction", { action: operationLabel(entry.op, t) })}
+                                </span>
+                                {target && <span className="mocef-preview__target">{target.storage}: {target.id}</span>}
+                              </div>
+                              <p className="mocef-policy__cause">{t("mocef.policy.cause")}</p>
+                              <p className="mocef-policy__next">{t("mocef.policy.nextAction")}</p>
+                              <p className="mocef-hint mocef-policy__not-compared">{t("mocef.preview.notCompared")}</p>
+                              {reportInput && (
+                                <button
+                                  type="button"
+                                  className="btn-ghost mocef-conflicts__download"
+                                  onClick={() => downloadConflictReport(entry.item)}
+                                >
+                                  {t("mocef.conflict.download")}
+                                </button>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  )}
+                  {realConflictItems.length > 0 && (
                     <section className="mocef-privacy mocef-conflicts" aria-label={t("mocef.conflict.title")}>
                       <strong>{t("mocef.conflict.title")}</strong>
                       <p className="mocef-warning" role="alert">{t("mocef.conflict.blockedHint")}</p>
@@ -1449,7 +1614,8 @@ export default function MocefExchangeWorkspace({
                         ))}
                       </ul>
                       <ul className="mocef-conflicts__list">
-                        {conflictItems.map((item) => {
+                        {realConflictItems.map((presentationItem) => {
+                          const item = presentationItem.item;
                           const reportInput = conflictReportInputFor(preview.document, item, storage);
                           const operation = preview.document.operations.find((entry) => entry.operationId === item.operationId);
                           const operationTarget = operation && "target" in operation ? operation.target : null;
@@ -1488,6 +1654,7 @@ export default function MocefExchangeWorkspace({
                               )}
                               {!REDUNDANT_CONFLICT_REASON_STATUSES.has(item.status) && [...new Set(item.reasons)].map((reason) => <p className="mocef-conflicts__reason" key={reason}>{localizedPreviewReason(reason, t)}</p>)}
                               <p className="mocef-hint">{t(CONFLICT_EXPLANATION_KEYS[item.status] ?? "mocef.conflict.explain.generic")}</p>
+                              <p className="mocef-hint mocef-conflicts__next">{t(CONFLICT_NEXT_KEYS[item.status] ?? "mocef.conflict.next.generic")}</p>
                               {hasDiff && (
                                 <details className="mocef-preview__details">
                                   <summary>{t("mocef.preview.diff")}</summary>
@@ -1552,13 +1719,15 @@ export default function MocefExchangeWorkspace({
                         );
                       })}
                     </ul>
-                  ) : conflictItems.length > 0 ? (
+                  ) : realConflictItems.length > 0 ? (
                     <p className="mocef-hint mocef-preview__only-conflicts">{t("mocef.preview.onlyConflicts")}</p>
+                  ) : policyBlockedItems.length > 0 ? (
+                    <p className="mocef-hint mocef-preview__only-policy">{t("mocef.preview.onlyPolicyBlocked")}</p>
                   ) : (
                     <p className="mocef-hint mocef-preview__empty">{t("mocef.preview.empty")}</p>
                   )}
                   <div className="mocef-preview__actions">
-                    {!ready && <p className="mocef-hint mocef-preview__blocked-hint">{t("mocef.import.applyBlockedHint")}</p>}
+                    {!ready && !unchangedOnly && <p className="mocef-hint mocef-preview__blocked-hint">{t("mocef.import.applyBlockedHint")}</p>}
                     <label className="mocef-confirm">
                       <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.currentTarget.checked)} />
                       {t("mocef.import.confirm")}
