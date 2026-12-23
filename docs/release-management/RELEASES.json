@@ -871,15 +871,18 @@
         {
           "pr": 182,
           "impact": "PATCH",
-          "note": "MOCEF Import Assistant und Usability U01–U08: Policy-Block vs. echte Konflikte, Diagnose/sichere Aktionen, Layout/Provenienz/Help, sichtbare Bewerbungsauswahl; A01–A08 und synthetische Browserabdeckung; keine RIS-/Consent-/API-Änderung."
+          "note": "MOCEF Import Assistant und Usability U01–U08: Policy-Block vs. echte Konflikte, Diagnose/sichere Aktionen, Layout/Provenienz/Help, sichtbare Bewerbungsauswahl; keine RIS-/Consent-/API-Änderung; finale Produkt-Evidenz 364 Testdateien/4365 Tests PASS, 3/5 skipped; Browser-Harness 77/77 Fälle/3794 Assertions PASS; Consent-Gate 26/267 + 6/148 PASS; Preview-Checks auf c72c07b und Vercel-Build 2.17.4/preview/c72c07b verifiziert; Owner final release approval granted for exact head c72c07b43ab02018801ac223f142640f55da6489; regularly merged as 8d78fc5223d3264c6da43e5fff4d0e9ffb05a465; Main CodeQL/Analysis, Consent- und SEO-Gates erfolgreich; 21 offene Main-Alerts (16 note, 5 warning, 0 HIGH/CRITICAL; neue nicht-blockierende js/useless-comparison-test-Warnungen #180/#181 in ApplicationsSection dokumentiert); automatische Production-Deployments 8794516068/8794546738 SUCCESS mit Footer 2.17.4/production/8d78fc5; authentifizierte Production-QA 8/8 PASS (Remote-Modus, 1440/768/390/320 × DE/EN, synthetisches 2-Create-Dokument 2/0/2/0/0, Apply deaktiviert, 0 API-Writes/Console-/Page-Errors; QA-Account 0 Bewerbungen, loaded-with-data lokal P1 16/16, Browser-Harness 77/77 und Demo abgedeckt); signed tag/GitHub Release v2.17.4; keine Claim-Migration, kein R01-Bypass, keine RIS-/Consent-/Allowlist-/AWS-/Jobsearch-Mutation."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-23-2-17-4-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-23 · rel-2026-12-23-2-17-4 — RELEASE-KANDIDAT: 2.17.3 → 2.17.4 (PATCH; #182 PATCH) — Quelle a47f997a10d3f81a8819b6f8ae26d96c30a2aaed — Freigabe/Ausführung offen"
-      }
+        "auditlog": "2026-12-23 · rel-2026-12-23-2-17-4 — RELEASE-STATUS: released (Tag v2.17.4, GitHub Release veröffentlicht, PR #182 gemergt)"
+      },
+      "releaseCommit": "8d78fc5223d3264c6da43e5fff4d0e9ffb05a465",
+      "tag": "v2.17.4",
+      "githubRelease": "v2.17.4"
     }
   ]
 }

@@ -8,7 +8,7 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397856881
+    "bytes": 397864406
   },
   "reconciliation": {
     "auditlog": {
@@ -144,9 +144,9 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1032,
+      "tokens": 1050,
       "verified": true,
-      "numericRunOrDeploymentIds": 91,
+      "numericRunOrDeploymentIds": 100,
       "uuidFragments": 45,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
@@ -213,6 +213,7 @@
       "488964063": "numericRunOrDeploymentIds",
       "491459791": "numericRunOrDeploymentIds",
       "493373336": "numericRunOrDeploymentIds",
+      "494815228": "numericRunOrDeploymentIds",
       "2272399879": "numericRunOrDeploymentIds",
       "2272420703": "numericRunOrDeploymentIds",
       "2272456550": "numericRunOrDeploymentIds",
@@ -338,6 +339,7 @@
       "1cbba4e": "verified",
       "1cd0eae": "verified",
       "1d1eccd": "verified",
+      "1d7dfe90e2a8eb8051064b198c950bff751320c5": "verified",
       "1d951b2": "crossRepoRis",
       "1d99037": "verified",
       "1ddbcfc": "verified",
@@ -581,6 +583,10 @@
       "51136182542": "numericRunOrDeploymentIds",
       "51136345914": "numericRunOrDeploymentIds",
       "512532f7": "uuidFragments",
+      "51362356130": "numericRunOrDeploymentIds",
+      "51362356418": "numericRunOrDeploymentIds",
+      "51362356719": "numericRunOrDeploymentIds",
+      "51362831885": "numericRunOrDeploymentIds",
       "518d74c": "verified",
       "51d0dbc": "verified",
       "51d97ea": "verified",
@@ -763,6 +769,10 @@
       "87475e1": "verified",
       "8767842625": "numericRunOrDeploymentIds",
       "8767862334": "numericRunOrDeploymentIds",
+      "8780413215": "numericRunOrDeploymentIds",
+      "8780429659": "numericRunOrDeploymentIds",
+      "8794516068": "numericRunOrDeploymentIds",
+      "8794546738": "numericRunOrDeploymentIds",
       "87e08091": "uuidFragments",
       "87ffd48f": "uuidFragments",
       "8892a26": "verified",
@@ -785,6 +795,10 @@
       "8d119ee": "verified",
       "8d4bb71": "verified",
       "8d6cf38e": "verified",
+      "8d78fc5": "verified",
+      "8d78fc52": "verified",
+      "8d78fc5223d3": "verified",
+      "8d78fc5223d3264c6da43e5fff4d0e9ffb05a465": "verified",
       "8d991a7": "verified",
       "8dacb93": "verified",
       "8dd5651": "verified",
@@ -907,6 +921,7 @@
       "abcc0c8": "verified",
       "ac0779c": "verified",
       "ac9bbc1": "verified",
+      "ad3f255160fe4ed8be0ae94456805e27ad2ad8bf": "verified",
       "ad5d70e": "verified",
       "ad73cab11b35e05873324527ee99ed7611f409e3": "verified",
       "ad9646a": "verified",
@@ -1018,6 +1033,9 @@
       "c68a9179": "verified",
       "c68b919": "verified",
       "c701aad": "verified",
+      "c72c07b": "verified",
+      "c72c07b4": "verified",
+      "c72c07b43ab02018801ac223f142640f55da6489": "verified",
       "c74c3e1": "verified",
       "c787fea": "verified",
       "c79e480": "verified",
@@ -1456,7 +1474,7 @@
   },
   "linkCheck": {
     "files": 976,
-    "links": 519,
+    "links": 518,
     "localLinks": 375,
     "broken": [
       {
@@ -17306,8 +17324,8 @@
     },
     {
       "path": "docs/reports/REL-2026-12-23-2-17-4-RELEASE-CANDIDATE.md",
-      "bytes": 10445,
-      "contentHash": "92ba669830b59303",
+      "bytes": 17970,
+      "contentHash": "b4e1a8d04a443be8",
       "title": "REL-2026-12-23-2-17-4 — Release 2.17.4 (PATCH; PR #182) — MOCEF Import Assistant & Usability",
       "category": "release",
       "classification": "auto",
@@ -17323,7 +17341,7 @@
         "2026-12-23 · rel-2026-12-23-2-17-4"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]

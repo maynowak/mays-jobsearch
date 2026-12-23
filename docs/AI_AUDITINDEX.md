@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 887 |
-| Einträge mit Report-Verweis | 839 |
+| Log-Einträge | 888 |
+| Einträge mit Report-Verweis | 840 |
 | Verknüpfte Reports | 830 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -1002,4 +1002,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-22 | rel-2026-12-22-2-17-3 | **RELEASED — PR #180 REGULARLY MERGED — SIGNED TAG v2.17.3 — GITHUB RELEASE PUBLISHED — MAIN CODEQL/ALERTS VERIFIED — AUTOMATIC PRODUCTION DEPLOYMENTS VERIFIED — AUTHENTICATED PRODUCTION QA PASS — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-22-2-17-3-RELEASE-CANDIDATE.md |
 | 2026-12-23 | JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01 | **LOCAL IMPLEMENTATION COMPLETE — ALL PRODUCT/TEST/BROWSER/REVIEW GATES PASS — SIGNED LOCAL CHECKPOINT READY — NO PUSH / NO PR / NO MERGE / NO TAG / NO RELEASE / NO DEPLOYMENT**; Branch `feature/agent-jm-mocef-import-information-and-usability-01`, Worktree `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-mocef-import-information-and-usability-01`, Basis `baa3e90372030feb33399374f2d700066e71d172` (Release 2.17.3 closure), `RELEASE_IMPACT=PATCH_PROPOSED`, `TARGET_VERSION=2.17.4_PROPOSED` not applied; version remains `2.17.3`; `ALLOW_EXTRA_BILLING=false`. | docs/reports/JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01-EXECUTION-LOG.md |
 | 2026-12-23 | rel-2026-12-23-2-17-4 | **RELEASE CANDIDATE 2.17.4 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — DRAFT PR #182 — NO MAIN MERGE / NO TAG / NO GITHUB RELEASE / NO PRODUCTION DEPLOYMENT**; Branch `feature/agent-jm-mocef-import-information-and-usability-01`, Worktree `/home/dci-student/projects/mays-opencode-agents/worktrees/mays-jobsearch/jm-mocef-import-information-and-usability-01`, Basis Main `baa3e90372030feb33399374f2d700066e71d172` (2.17.3 closure), Source-Commit `a47f997a10d3f81a8819b6f8ae26d96c30a2aaed` (GitHub `verified=true`/`reason=valid`, Parent `baa3e903…`, Tree `ff06a58a…`), Ziel `2.17.4` PATCH, `ALLOW_EXTRA_BILLING=false`; keine Produkt-/Security-/Consent-/API-Änderung in der Release-Vorbereitung, keine Gate-Abschwächung, kein Merge/Tag/Release/Deployment. | docs/reports/REL-2026-12-23-2-17-4-RELEASE-CANDIDATE.md |
+| 2026-12-23 | rel-2026-12-23-2-17-4 | **RELEASED — PR #182 REGULARLY MERGED — SIGNED TAG v2.17.4 — GITHUB RELEASE PUBLISHED — MAIN CODEQL/SECURITY AND AUTOMATIC PRODUCTION DEPLOYMENTS VERIFIED — AUTHENTICATED PRODUCTION QA 8/8 PASS — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-23-2-17-4-RELEASE-CANDIDATE.md |
 
