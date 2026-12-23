@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "ec65c4230a2c178c501a4183affcba39b74826b6dceb9e481eff7c03671d198c",
-  "reviewReason": "Prepare release 2.17.4 metadata and model-evidence reconciliation; synchronize report index and SHA evidence"
+  "shaTokenEvidenceSha256": "4b8608bbc27b3ae207d0cc120d32043e278e27cf5f9bcffd81466527e6c9ca32",
+  "reviewReason": "Close release 2.17.4 lifecycle: update release report/notes/changelog/ledger/auditlog and regenerate report index/SHA evidence on docs-only closure branch"
 }
