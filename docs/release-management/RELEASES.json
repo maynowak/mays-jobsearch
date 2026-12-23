@@ -858,6 +858,28 @@
       "releaseCommit": "7873a8b35cb4330343fc273ad0f76f5fb23fbfda",
       "tag": "v2.17.3",
       "githubRelease": "v2.17.3"
+    },
+    {
+      "releaseId": "rel-2026-12-23-2-17-4",
+      "title": "Release 2.17.4",
+      "date": "2026-12-23",
+      "baseVersion": "2.17.3",
+      "version": "2.17.4",
+      "impact": "PATCH",
+      "sourceCommit": "a47f997a10d3f81a8819b6f8ae26d96c30a2aaed",
+      "prs": [
+        {
+          "pr": 182,
+          "impact": "PATCH",
+          "note": "MOCEF Import Assistant und Usability U01–U08: Policy-Block vs. echte Konflikte, Diagnose/sichere Aktionen, Layout/Provenienz/Help, sichtbare Bewerbungsauswahl; A01–A08 und synthetische Browserabdeckung; keine RIS-/Consent-/API-Änderung."
+        }
+      ],
+      "status": "prepared",
+      "releaseApproval": "pending",
+      "trace": {
+        "report": "docs/reports/REL-2026-12-23-2-17-4-RELEASE-CANDIDATE.md",
+        "auditlog": "2026-12-23 · rel-2026-12-23-2-17-4 — RELEASE-KANDIDAT: 2.17.3 → 2.17.4 (PATCH; #182 PATCH) — Quelle a47f997a10d3f81a8819b6f8ae26d96c30a2aaed — Freigabe/Ausführung offen"
+      }
     }
   ]
 }

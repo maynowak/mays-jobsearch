@@ -392,7 +392,12 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     expect(within(versionRow).queryByText(/Expected version 3, current 1/)).toBeNull();
     expect(
       within(versionRow).getByText(
-        "Die Bewerbung wurde nach dem Export geändert. Lade die Bewerbungen neu und starte die Vorschau erneut.",
+        "Die Bewerbung wurde nach dem Export geändert. Sieh dir die aktuellen autorisierten Daten an und exportiere die Datei neu.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(versionRow).getByText(
+        "Öffne die Bewerbung, um die aktuellen autorisierten Daten zu sehen, und exportiere anschließend eine aktualisierte Datei neu.",
       ),
     ).toBeInTheDocument();
     expect(within(versionRow).queryByText(/Es wird nichts überschrieben/)).toBeNull();
@@ -400,7 +405,12 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     const duplicateRow = conflictRows.find((row) => row.textContent?.includes("Duplikat")) as HTMLElement;
     expect(
       within(duplicateRow).getByText(
-        "Bestehende Bewerbung bleibt unverändert. Entferne die doppelte Operation oder passe die Datei an.",
+        "Für diesen Job existiert bereits eine Bewerbung. Öffne und vergleiche das bestehende Ziel; es wird nie stillschweigend ersetzt.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(duplicateRow).getByText(
+        "Öffne die bestehende Bewerbung zum Vergleich; ersetze sie nie stillschweigend.",
       ),
     ).toBeInTheDocument();
     expect(within(duplicateRow).queryByText("Für diese Stelle existiert bereits eine Bewerbung.")).toBeNull();
@@ -409,7 +419,12 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     const unknownRow = conflictRows.find((row) => row.textContent?.includes("Unbekanntes Ziel")) as HTMLElement;
     expect(
       within(unknownRow).getByText(
-        "Prüfe Ziel-ID und Repository oder exportiere die Bewerbung neu; es wird nichts angelegt.",
+        "Die Ziel-Bewerbung wurde nicht gefunden. Prüfe Datenquelle und Ziel-ID in der Datei; es wird nichts angelegt.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(unknownRow).getByText(
+        "Prüfe Datenquelle und ID in der Datei, bevor du erneut importierst.",
       ),
     ).toBeInTheDocument();
     expect(within(unknownRow).queryByText("Die Zielbewerbung wurde nicht gefunden.")).toBeNull();
@@ -557,8 +572,8 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
       {
         operationId: "ux04-remote-update",
         op: "update",
-        target: { storage: "ris", id: "remote-local-1" },
-        expectedVersion: 1,
+        target: { storage: "ris", id: app.localId },
+        expectedVersion: app.version,
         changes: { notes: "Remote must not write" },
       },
       createOperation("ux04-remote-create", "ux04-remote-new-job", "UX04 Remote New Job"),
@@ -577,14 +592,46 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     expect(within(overview).getByText("Import blockiert")).toBeInTheDocument();
     expect(within(overview).getByText("0 wirksame Änderungen · 2 Blocker")).toBeInTheDocument();
     expect(within(overview).getByText("Bestand: 1 (unverändert; Import blockiert)")).toBeInTheDocument();
-    const conflicts = screen.getByRole("region", { name: "Konflikte" });
-    expect(within(conflicts).getByText("Blockiert (2)")).toBeInTheDocument();
-    expect(within(conflicts).getAllByText(/Operation ist für den aktiven Speicher blockiert/)).toHaveLength(2);
-    // Blocked conflict cards rely on meta + explanation; no redundant reason line.
-    expect(within(conflicts).queryByText(/Remote-Massenimport ist blockiert/)).toBeNull();
-    expect(within(conflicts).queryByText(/RIS mass import is blocked/)).toBeNull();
-    expect(within(conflicts).queryByText("Aktualisieren")).toBeInTheDocument();
-    expect(within(conflicts).queryByText("Neu")).toBeInTheDocument();
+    // U01/U02: valid remote proposals are policy-blocked, never real conflicts.
+    const countsList = within(overview).getByRole("list", { name: "Ergebnis des Imports" });
+    expect(within(countsList).getByText("2 erkannte Operationen")).toBeInTheDocument();
+    expect(within(countsList).getByText("0 wirksame Operationen")).toBeInTheDocument();
+    expect(within(countsList).getByText("2 durch Richtlinie blockierte Operationen")).toBeInTheDocument();
+    expect(within(countsList).getByText("0 widersprüchliche oder ungültige Operationen")).toBeInTheDocument();
+    expect(within(countsList).getByText("0 angewendete Operationen")).toBeInTheDocument();
+    expect(
+      within(overview).getByText(
+        "Die Datei ist gültig. Die automatische Übernahme in deinen RIS-Speicher ist derzeit nicht aktiviert. Deine bestehenden Daten bleiben unverändert.",
+      ),
+    ).toHaveAttribute("role", "status");
+    expect(screen.queryByRole("region", { name: "Konflikte" })).toBeNull();
+    expect(
+      screen.getByText(
+        "Alle erkannten Änderungen sind durch die RIS-Richtlinie blockiert; nichts wird angewendet.",
+      ),
+    ).toBeInTheDocument();
+    const policy = screen.getByRole("region", { name: "RIS-Richtlinienblockade" });
+    expect(
+      within(policy).getByText(
+        "Diese Operationen werden als gültige Vorschläge erkannt, aber die automatische Übernahme in deinen RIS-Speicher ist derzeit nicht aktiviert. Es wird nichts angewendet und nichts geändert.",
+      ),
+    ).toBeInTheDocument();
+    const policyRows = within(policy).getAllByRole("listitem");
+    expect(policyRows).toHaveLength(2);
+    for (const row of policyRows) {
+      expect(row).toHaveClass("is-policy-blocked");
+      expect(
+        within(row).getByText(
+          "Ursache: Der automatische RIS-Massenimport ist für diesen Arbeitsbereich derzeit nicht aktiviert.",
+        ),
+      ).toBeInTheDocument();
+      expect(within(row).getByText(/Nächster Schritt: Der autorisierte RIS-Export bleibt verfügbar/)).toBeInTheDocument();
+      expect(within(row).getByText("Nicht verglichen")).toBeInTheDocument();
+    }
+    expect(within(policy).getByText("Geplante Aktion: Aktualisieren")).toBeInTheDocument();
+    expect(within(policy).getByText("Geplante Aktion: Neu")).toBeInTheDocument();
+    expect(within(policy).getByText("ris: ux04-remote-local")).toBeInTheDocument();
+    expect(policy.querySelectorAll(".mocef-conflicts__item")).toHaveLength(0);
     expect(screen.queryByRole("button", { name: "Kontrollierten Workflow öffnen" })).toBeNull();
     const apply = screen.getByRole("button", { name: "Bestätigten Import anwenden" });
     expect(apply).toBeDisabled();
@@ -598,6 +645,55 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview and
     const stored = await base.list();
     expect(stored.items).toHaveLength(1);
     expect(stored.items[0].version).toBe(app.version);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    // A real unknown target stays a real conflict beside the policy section and
+    // suppresses the "valid file" statement.
+    const mixedDocument = changesDocument("ux04-remote-mixed", [
+      {
+        operationId: "ux04-remote-mixed-update",
+        op: "update",
+        target: { storage: "ris", id: app.localId },
+        expectedVersion: app.version,
+        changes: { notes: "Remote must not write" },
+      },
+      {
+        operationId: "ux04-remote-mixed-unknown",
+        op: "update",
+        target: { storage: "ris", id: "ux04-missing-remote" },
+        expectedVersion: 1,
+        changes: { notes: "Unknown remote target" },
+      },
+    ]);
+    pasteAndPreview(serializeApplicationDocument(mixedDocument));
+    expect(await screen.findByText("Unbekanntes Ziel: 1")).toBeInTheDocument();
+    expect(screen.getByText("Blockiert: 1")).toBeInTheDocument();
+    const mixedOverview = screen.getByRole("region", { name: "Importvorschau" });
+    expect(within(mixedOverview).getByText("0 wirksame Änderungen · 2 Blocker")).toBeInTheDocument();
+    const mixedCounts = within(mixedOverview).getByRole("list", { name: "Ergebnis des Imports" });
+    expect(within(mixedCounts).getByText("2 erkannte Operationen")).toBeInTheDocument();
+    expect(within(mixedCounts).getByText("1 durch Richtlinie blockierte Operation")).toBeInTheDocument();
+    expect(within(mixedCounts).getByText("1 widersprüchliche oder ungültige Operation")).toBeInTheDocument();
+    const mixedPolicy = screen.getByRole("region", { name: "RIS-Richtlinienblockade" });
+    expect(within(mixedPolicy).getAllByRole("listitem")).toHaveLength(1);
+    const mixedConflicts = screen.getByRole("region", { name: "Konflikte" });
+    expect(within(mixedConflicts).getByText("Unbekanntes Ziel (1)")).toBeInTheDocument();
+    expect(
+      within(mixedConflicts).getByText(
+        "Die Ziel-Bewerbung wurde nicht gefunden. Prüfe Datenquelle und Ziel-ID in der Datei; es wird nichts angelegt.",
+      ),
+    ).toBeInTheDocument();
+    expect(within(mixedConflicts).queryByText(/RIS-Richtlinienblockade/)).toBeNull();
+    expect(within(mixedConflicts).queryByText(/Geplante Aktion/)).toBeNull();
+    expect(
+      screen.queryByText(
+        "Die Datei ist gültig. Die automatische Übernahme in deinen RIS-Speicher ist derzeit nicht aktiviert. Deine bestehenden Daten bleiben unverändert.",
+      ),
+    ).toBeNull();
+    expect(screen.getByRole("button", { name: "Bestätigten Import anwenden" })).toBeDisabled();
+    expect(updateSpy).not.toHaveBeenCalled();
+    expect(createSpy).not.toHaveBeenCalled();
+    expect((await base.list()).items).toHaveLength(1);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -803,7 +899,11 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview CSS
     expect(actionsRule).toMatch(/z-index:\s*2;/);
     expect(actionsRule).toMatch(/background:\s*var\(--surface\);/);
     expect(actionsRule).toMatch(/border-top:\s*1px solid var\(--border\);/);
+    expect(actionsRule).toMatch(/align-items:\s*flex-start;/);
     expect(actionsRule).toMatch(/padding:\s*8px 0 4px;/);
+    const blockedHintRule = css.match(/\.mocef-preview__blocked-hint\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(blockedHintRule).toMatch(/flex-basis:\s*100%;/);
+    expect(blockedHintRule).toMatch(/overflow-wrap:\s*anywhere;/);
     expect(css).toMatch(
       /@media \(max-width: 700px\)\s*\{[\s\S]*?\.mocef-preview__list,\s*\.mocef-conflicts__list\s*\{[^}]*max-height:\s*300px;/,
     );
@@ -815,6 +915,38 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview CSS
     expect(css).toMatch(/\.mocef-import__raw > summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--brand-dark\);/);
     // Reduced motion remains covered by the existing workspace rule.
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mocef-workspace \*,\s*\.mocef-help-dialog \*\s*\{[^}]*transition:\s*none !important;[^}]*animation:\s*none !important;/s);
+    // Round 05: the intentional policy/conflict separation, counts, diagnosis
+    // and provenance additions wrap on narrow viewports and keep the sticky
+    // actions clear; existing sticky/44px/focus/no-overflow rules stay intact.
+    const countsRule = css.match(/\.mocef-preview__counts\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(countsRule).toMatch(/flex-wrap:\s*wrap;/);
+    expect(countsRule).toMatch(/min-width:\s*0;/);
+    const policyListRule = css.match(/\n\.mocef-policy__list\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(policyListRule).toMatch(/min-width:\s*0;/);
+    expect(policyListRule).toMatch(/padding-right:\s*4px;/);
+    expect(css).toMatch(
+      /\.mocef-preview__list,\s*\.mocef-conflicts__list,\s*\.mocef-policy__list\s*\{[^}]*scroll-padding-bottom:\s*160px;[^}]*scroll-padding-top:\s*16px;/s,
+    );
+    expect(css).toMatch(
+      /\.mocef-preview__item,\s*\.mocef-conflicts__item,\s*\.mocef-policy__list > li,\s*\.mocef-conflicts__download,\s*\.mocef-conflicts__download-all\s*\{[^}]*scroll-margin-bottom:\s*16px;/s,
+    );
+    // Mobile <=700 keeps the static action bar with small 12/16 safe focus clearance.
+    expect(css).toMatch(
+      /@media \(max-width: 700px\)\s*\{[\s\S]*?\.mocef-preview__list,\s*\.mocef-conflicts__list,\s*\.mocef-policy__list\s*\{[^}]*scroll-padding-bottom:\s*12px;/s,
+    );
+    expect(css).toMatch(
+      /@media \(max-width: 700px\)\s*\{[\s\S]*?\.mocef-preview__actions\s*\{[^}]*position:\s*static;/s,
+    );
+    expect(css).toMatch(
+      /\.mocef-policy__cause,\s*\.mocef-policy__next,\s*\.mocef-policy__not-compared\s*\{[^}]*overflow-wrap:\s*anywhere;/s,
+    );
+    expect(css).toMatch(/\.mocef-conflict-report__diagnosis\s*\{[^}]*overflow-wrap:\s*anywhere;/s);
+    expect(css).toMatch(
+      /\.mocef-conflict-report__next,\s*\.mocef-conflicts__next\s*\{[^}]*overflow-wrap:\s*anywhere;/s,
+    );
+    expect(css).toMatch(
+      /\.mocef-import__provenance,\s*\.mocef-import__selected-file\s*\{[^}]*overflow-wrap:\s*anywhere;/s,
+    );
     // The compact preview block does not introduce fixed-width overflow rules.
     const previewBlock = css.slice(css.indexOf(".mocef-preview {"), css.indexOf(".mocef-help-backdrop"));
     expect(previewBlock).not.toMatch(/white-space:\s*nowrap/);
@@ -853,12 +985,22 @@ describe("JM-MOCEF-REAL-WORLD-ROUNDTRIP-01F-IMPORT-UX-04 — compact preview CSS
     const conflicts = screen.getByRole("region", { name: "Conflicts" });
     expect(
       within(conflicts).getByText(
-        "The existing application stays unchanged. Remove the duplicate operation or adjust the file.",
+        "An application for this job already exists. Open and compare the existing target; it is never silently replaced.",
       ),
     ).toBeInTheDocument();
     expect(
       within(conflicts).getByText(
-        "Check the target ID and repository or re-export the application; nothing is created.",
+        "Open the existing application to compare it; never replace it silently.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(conflicts).getByText(
+        "The target application was not found. Check the data source and target ID in the file; nothing is created.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(conflicts).getByText(
+        "Check the data source and the ID in the file before importing again.",
       ),
     ).toBeInTheDocument();
     expect(within(conflicts).queryByText("An application for this job already exists")).toBeNull();

@@ -158,12 +158,15 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
     expect(cardTitles()).toEqual(["Backend Engineer"]);
     expect(searchStatusText()).toContain("1 von 3 Bewerbungen");
     expect(screen.getByRole("button", { name: "Suche löschen" })).toBeInTheDocument();
-    // Search must not change the selected application or list scroll state.
-    expect(document.querySelector(".applications-detail")).toHaveAttribute(
-      "data-application-id",
-      "search-data"
+    // U08: the selection always follows a visible match; the old hidden
+    // selection is never kept behind the list.
+    await waitFor(() =>
+      expect(document.querySelector(".applications-detail")).toHaveAttribute(
+        "data-application-id",
+        "search-backend"
+      )
     );
-    expect(screen.getByRole("heading", { name: "Data Analyst", level: 5 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Backend Engineer", level: 5 })).toBeInTheDocument();
     expect(list.scrollTop).toBe(120);
 
     fireEvent.click(screen.getByRole("button", { name: "Suche löschen" }));
@@ -205,12 +208,25 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
       "Keine Bewerbung passt zu deiner Suche."
     );
     expect(searchStatusText()).toContain("0 von 3 Bewerbungen");
-    // Selected application is retained even when hidden by search/filter.
+    // U08: zero visible results remove the old detail and show an explicit
+    // empty detail state with a reset action (never a stale hidden selection).
+    const emptyDetail = document.querySelector(".applications-detail--empty") as HTMLElement;
+    expect(emptyDetail).not.toBeNull();
+    expect(emptyDetail).not.toHaveAttribute("data-application-id");
+    expect(emptyDetail).toHaveTextContent("Keine Bewerbung in dieser Ansicht");
+    expect(screen.queryByRole("heading", { name: "Data Analyst", level: 5 })).toBeNull();
+    expect(screen.queryByRole("navigation", { name: "Bewerbung wechseln" })).toBeNull();
+    fireEvent.click(within(emptyDetail).getByRole("button", { name: "Filter und Suche zurücksetzen" }));
+    await waitFor(() => expect(listItemCount()).toBe(3));
+    expect(input).toHaveValue("");
+    // U08: reset keeps the active sort (oldest first), so the first visible
+    // application is now Frontend Developer (the previous empty detail had no
+    // selection to restore).
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
       "data-application-id",
-      "search-data"
+      "search-frontend"
     );
-    expect(screen.getByRole("heading", { name: "Data Analyst", level: 5 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Frontend Developer", level: 5 })).toBeInTheDocument();
   });
 
   it("uses only the loaded applications: no list, fetch, mutation or provider calls on search", async () => {
@@ -293,10 +309,12 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
       target: { value: "Entwurf bleibt" },
     });
 
-    // Search change must not alter selection, editing or dirty input.
-    fireEvent.change(input, { target: { value: "siemens" } });
-    await waitFor(() => expect(cardTitles()).toEqual(["Backend Engineer"]));
-    expect(input).toHaveValue("siemens");
+    // U08: a search that keeps the selected application visible applies
+    // immediately without touching editing or the dirty input.
+    fireEvent.change(input, { target: { value: "frontend" } });
+    await waitFor(() => expect(cardTitles()).toEqual(["Frontend Developer"]));
+    expect(input).toHaveValue("frontend");
+    expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(screen.getByRole("dialog", { name: "Bewerbungsdaten bearbeiten" })).toBeInTheDocument();
     expect(screen.getByLabelText("Persönliche Notizen")).toHaveValue("Entwurf bleibt");
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
@@ -305,26 +323,43 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
     );
     expect(screen.getByRole("heading", { name: "Frontend Developer", level: 5 })).toBeInTheDocument();
 
+    // A search that would switch the selection while the draft is dirty is
+    // staged in the existing navigation guard; continue keeps old view,
+    // selection and draft.
+    fireEvent.change(input, { target: { value: "siemens" } });
+    const viewGuard = await screen.findByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
+    expect(input).toHaveValue("frontend");
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "persist-frontend"
+    );
+    expect(screen.getByLabelText("Persönliche Notizen")).toHaveValue("Entwurf bleibt");
+    fireEvent.click(within(viewGuard).getByRole("button", { name: "Weiter bearbeiten" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(input).toHaveValue("frontend");
+    expect(cardTitles()).toEqual(["Frontend Developer"]);
+    expect(screen.getByLabelText("Persönliche Notizen")).toHaveValue("Entwurf bleibt");
+
     // Close the edit mask via the existing dirty guard; query stays intact.
     fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
     const guard = await screen.findByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
     fireEvent.click(within(guard).getByRole("button", { name: "Änderungen verwerfen" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    expect(input).toHaveValue("siemens");
+    expect(input).toHaveValue("frontend");
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
       "data-application-id",
       "persist-frontend"
     );
 
     fireEvent.click(document.querySelector<HTMLButtonElement>('.applications-area-button[data-area="career"]')!);
-    expect(input).toHaveValue("siemens");
+    expect(input).toHaveValue("frontend");
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
       "data-application-id",
       "persist-frontend"
     );
   });
 
-  it("keeps own-letter input untouched when the query changes", async () => {
+  it("guards a query change while own-letter input is dirty: continue keeps, discard applies and drops", async () => {
     const apps = [
       makeApp("own-a", {
         title: "Own A Role",
@@ -339,7 +374,7 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
         coverLetter: "",
       }),
     ];
-    renderSection(apps, "de", true);
+    const { repository } = renderSection(apps, "de", true);
     await waitFor(() => expect(listItemCount()).toBe(2));
     await screen.findByRole("heading", { name: "Own A Role", level: 5 });
 
@@ -351,9 +386,11 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
       target: { value: "Nicht verlieren" },
     });
 
+    // U08: switching selection through search is guarded while dirty.
     fireEvent.change(input, { target: { value: "other" } });
-    await waitFor(() => expect(cardTitles()).toEqual(["Own B Role"]));
-    expect(input).toHaveValue("other");
+    const guard = await screen.findByRole("alertdialog", { name: "Ungespeichertes Anschreiben" });
+    expect(input).toHaveValue("");
+    expect(listItemCount()).toBe(2);
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
       "data-application-id",
       "own-a"
@@ -361,10 +398,30 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
     expect(within(ownLetter).getByRole("textbox", { name: "Dein Anschreibentext" })).toHaveValue(
       "Nicht verlieren"
     );
-    expect(screen.queryByRole("alertdialog")).toBeNull();
+
+    fireEvent.click(within(guard).getByRole("button", { name: "Weiter bearbeiten" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(input).toHaveValue("");
+    expect(listItemCount()).toBe(2);
+    expect(within(ownLetter).getByRole("textbox", { name: "Dein Anschreibentext" })).toHaveValue(
+      "Nicht verlieren"
+    );
+
+    // Discard applies the new view and drops the dirty own-letter draft.
+    fireEvent.change(input, { target: { value: "other" } });
+    const discardGuard = await screen.findByRole("alertdialog", { name: "Ungespeichertes Anschreiben" });
+    fireEvent.click(within(discardGuard).getByRole("button", { name: "Änderungen verwerfen" }));
+    await waitFor(() => expect(cardTitles()).toEqual(["Own B Role"]));
+    expect(input).toHaveValue("other");
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "own-b"
+    );
+    expect(screen.getByRole("heading", { name: "Own B Role", level: 5 })).toBeInTheDocument();
+    expect((await repository.get("own-a"))?.documents.coverLetterDraft).toBe("");
   });
 
-  it("keeps MOCEF markdown input untouched when the query changes", async () => {
+  it("guards a query change while MOCEF markdown input is dirty", async () => {
     const apps = [
       makeApp("md-a", {
         title: "Markdown A Role",
@@ -390,8 +447,21 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — local inventory se
     fireEvent.change(markdown, { target: { value: "Ungespeicherter Markdown-Entwurf" } });
 
     fireEvent.change(input, { target: { value: "other" } });
-    await waitFor(() => expect(cardTitles()).toEqual(["Markdown B Role"]));
-    expect(input).toHaveValue("other");
+    const guard = await screen.findByRole("alertdialog", { name: "Ungespeicherte MOCEF-Eingabe" });
+    expect(within(guard).queryByRole("button", { name: "Speichern und wechseln" })).toBeNull();
+    expect(input).toHaveValue("");
+    expect(cardTitles()).toEqual(["Markdown A Role", "Markdown B Role"]);
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "md-a"
+    );
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(
+      "Ungespeicherter Markdown-Entwurf"
+    );
+
+    fireEvent.click(within(guard).getByRole("button", { name: "Weiter bearbeiten" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(input).toHaveValue("");
     expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue(
       "Ungespeicherter Markdown-Entwurf"
     );
@@ -620,7 +690,7 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — previous/next navi
     ];
   }
 
-  it("follows the current filtered/searched/sorted visible order with boundaries and disabled hidden selection", async () => {
+  it("follows the current filtered/searched/sorted visible order with boundaries and visible-match selection", async () => {
     const { repository } = renderSection(navigationApps());
     await waitFor(() => expect(listItemCount()).toBe(3));
     await screen.findByRole("heading", { name: "Gamma Role", level: 5 });
@@ -670,30 +740,31 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — previous/next navi
     fireEvent.click(next());
     await waitFor(() => expect(screen.getByRole("heading", { name: "Beta Role", level: 5 })).toBeInTheDocument());
 
-    // Selected application hidden by search: both disabled, selection preserved.
+    // U08: search narrows the list and selects the visible match.
     fireEvent.change(searchInput(), { target: { value: "gamma" } });
     await waitFor(() => expect(cardTitles()).toEqual(["Gamma Role"]));
     expect(prev()).toBeDisabled();
     expect(next()).toBeDisabled();
-    expect(pagerPositionText()).toContain("– / 1");
+    expect(pagerPositionText()).toContain("1 / 1");
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
       "data-application-id",
-      "nav-beta"
+      "nav-gamma"
     );
-    expect(screen.getByRole("heading", { name: "Beta Role", level: 5 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Gamma Role", level: 5 })).toBeInTheDocument();
 
-    // Selected application hidden by status filter: both disabled, selection preserved.
+    // Zero visible results remove the old detail and show the explicit empty state.
     fireEvent.change(searchInput(), { target: { value: "" } });
     await waitFor(() => expect(listItemCount()).toBe(3));
-    fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "rejected" } });
-    await waitFor(() => expect(listItemCount()).toBe(0));
-    expect(prev()).toBeDisabled();
-    expect(next()).toBeDisabled();
-    expect(pagerPositionText()).toContain("– / 0");
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
       "data-application-id",
-      "nav-beta"
+      "nav-gamma"
     );
+    fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "rejected" } });
+    await waitFor(() => expect(listItemCount()).toBe(0));
+    expect(screen.queryByRole("heading", { name: "Beta Role", level: 5 })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Gamma Role", level: 5 })).toBeNull();
+    expect(document.querySelector(".applications-detail--empty")).not.toBeNull();
+    expect(screen.queryByRole("navigation", { name: "Bewerbung wechseln" })).toBeNull();
 
     fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "all" } });
     await waitFor(() => expect(listItemCount()).toBe(3));
@@ -703,6 +774,10 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — previous/next navi
     expect(pagerPositionText()).toContain("1 / 1");
     expect(prev()).toBeDisabled();
     expect(next()).toBeDisabled();
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "nav-beta"
+    );
 
     expect(updateSpy).not.toHaveBeenCalled();
     expect(deleteSpy).not.toHaveBeenCalled();
@@ -887,5 +962,197 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — previous/next navi
       "data-application-id",
       "own-two"
     );
+  });
+});
+
+describe("U08 — filter/search view guard with dirty drafts", () => {
+  function guardInventory(): SessionApplicationV1[] {
+    return [
+      makeApp("view-draft", {
+        title: "Draft View Role",
+        company: "Guard GmbH",
+        now: "2026-12-03T10:00:00.000Z",
+        status: "draft",
+        notes: "Startnotiz",
+      }),
+      makeApp("view-submitted", {
+        title: "Submitted View Role",
+        company: "Guard GmbH",
+        now: "2026-12-02T10:00:00.000Z",
+        status: "submitted",
+      }),
+      makeApp("view-rejected", {
+        title: "Rejected View Role",
+        company: "Other AG",
+        now: "2026-12-01T10:00:00.000Z",
+        status: "rejected",
+      }),
+    ];
+  }
+
+  it("stages a select-changing filter change while the edit draft is dirty: continue, discard and save-and-switch", async () => {
+    const { repository } = renderSection(guardInventory());
+    await waitFor(() => expect(listItemCount()).toBe(3));
+    await screen.findByRole("heading", { name: "Draft View Role", level: 5 });
+    const updateSpy = vi.spyOn(repository, "update");
+
+    fireEvent.click(screen.getByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
+    await screen.findByRole("dialog", { name: "Bewerbungsdaten bearbeiten" });
+    fireEvent.change(screen.getByLabelText("Persönliche Notizen"), {
+      target: { value: "Draft bleibt erhalten" },
+    });
+
+    // Continue keeps old view, old selection and the dirty draft.
+    fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "submitted" } });
+    const guardContinue = await screen.findByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("all");
+    expect(cardTitles()).toHaveLength(3);
+    expect(screen.getByLabelText("Persönliche Notizen")).toHaveValue("Draft bleibt erhalten");
+    fireEvent.click(within(guardContinue).getByRole("button", { name: "Weiter bearbeiten" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("all");
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "view-draft"
+    );
+
+    // Discard applies the new view and drops the draft without a write.
+    fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "submitted" } });
+    const guardDiscard = await screen.findByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
+    fireEvent.click(within(guardDiscard).getByRole("button", { name: "Änderungen verwerfen" }));
+    await waitFor(() => expect(cardTitles()).toEqual(["Submitted View Role"]));
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("submitted");
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "view-submitted"
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(updateSpy).not.toHaveBeenCalled();
+    expect((await repository.get("view-draft"))?.notes).toBe("Startnotiz");
+
+    // Reset view, edit dirty again and use save-and-switch for a filter change.
+    fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "all" } });
+    await waitFor(() => expect(listItemCount()).toBe(3));
+    fireEvent.click(screen.getByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
+    await screen.findByRole("dialog", { name: "Bewerbungsdaten bearbeiten" });
+    fireEvent.change(screen.getByLabelText("Persönliche Notizen"), {
+      target: { value: "Gespeichert vor dem Wechsel" },
+    });
+    // U08: only a view change that would switch the selected application is
+    // staged; switching to "draft" hides the edited submitted application.
+    fireEvent.change(screen.getByLabelText("Statusfilter"), { target: { value: "draft" } });
+    const guardSave = await screen.findByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
+    fireEvent.click(within(guardSave).getByRole("button", { name: "Speichern und wechseln" }));
+    await waitFor(() => expect(cardTitles()).toEqual(["Draft View Role"]));
+    await waitFor(() => expect(updateSpy).toHaveBeenCalledTimes(1));
+    expect(screen.getByLabelText("Statusfilter")).toHaveValue("draft");
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "view-draft"
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect((await repository.get("view-submitted"))?.notes).toBe("Gespeichert vor dem Wechsel");
+  });
+
+  it("routes a zero-result search through the dirty guard, removes the old detail and resets cleanly", async () => {
+    const { repository } = renderSection(guardInventory());
+    await waitFor(() => expect(listItemCount()).toBe(3));
+    await screen.findByRole("heading", { name: "Draft View Role", level: 5 });
+    const updateSpy = vi.spyOn(repository, "update");
+
+    fireEvent.click(screen.getByRole("button", { name: "Bewerbungsdaten bearbeiten" }));
+    await screen.findByRole("dialog", { name: "Bewerbungsdaten bearbeiten" });
+    fireEvent.change(screen.getByLabelText("Persönliche Notizen"), {
+      target: { value: "Wird verworfen" },
+    });
+
+    fireEvent.change(searchInput(), { target: { value: "kein-treffer" } });
+    const guard = await screen.findByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
+    // Continue keeps the old non-empty view and detail.
+    fireEvent.click(within(guard).getByRole("button", { name: "Weiter bearbeiten" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(listItemCount()).toBe(3);
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "view-draft"
+    );
+
+    fireEvent.change(searchInput(), { target: { value: "kein-treffer" } });
+    const discard = await screen.findByRole("alertdialog", { name: "Ungespeicherte Änderungen" });
+    fireEvent.click(within(discard).getByRole("button", { name: "Änderungen verwerfen" }));
+    await waitFor(() => expect(listItemCount()).toBe(0));
+    const emptyDetail = document.querySelector(".applications-detail--empty") as HTMLElement;
+    expect(emptyDetail).not.toBeNull();
+    expect(emptyDetail).not.toHaveAttribute("data-application-id");
+    expect(screen.queryByRole("heading", { name: "Draft View Role", level: 5 })).toBeNull();
+    expect(screen.queryByRole("navigation", { name: "Bewerbung wechseln" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Bewerbungsdaten bearbeiten" })).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(updateSpy).not.toHaveBeenCalled();
+
+    fireEvent.click(within(emptyDetail).getByRole("button", { name: "Filter und Suche zurücksetzen" }));
+    await waitFor(() => expect(listItemCount()).toBe(3));
+    expect(searchInput()).toHaveValue("");
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "view-draft"
+    );
+    expect(screen.getByRole("heading", { name: "Draft View Role", level: 5 })).toBeInTheDocument();
+  });
+
+  it("MOCEF dirty view guard: cancel keeps old view and input, confirmed discard applies the new view", async () => {
+    const apps = [
+      makeApp("mocef-a", {
+        title: "Mocef A Role",
+        company: "Mocef Co",
+        now: "2026-12-02T10:00:00.000Z",
+      }),
+      makeApp("mocef-b", {
+        title: "Mocef B Role",
+        company: "Other Co",
+        now: "2026-12-01T10:00:00.000Z",
+      }),
+    ];
+    const confirmSpy = vi.spyOn(window, "confirm");
+    renderSection(apps);
+    await waitFor(() => expect(listItemCount()).toBe(2));
+    await screen.findByRole("heading", { name: "Mocef A Role", level: 5 });
+
+    fireEvent.click(document.querySelector<HTMLButtonElement>('.applications-area-button[data-area="mocef"]')!);
+    await screen.findByRole("tab", { name: "Export" });
+    fireEvent.click(screen.getByRole("tab", { name: "Import-Vorschau" }));
+    fireEvent.change(screen.getByLabelText("MOCEF-Markdown einfügen"), {
+      target: { value: "Ungespeicherter MOCEF-Inhalt" },
+    });
+
+    // Discard with cancelled confirm drops only the staged view.
+    confirmSpy.mockReturnValue(false);
+    fireEvent.change(searchInput(), { target: { value: "other" } });
+    const guard = await screen.findByRole("alertdialog", { name: "Ungespeicherte MOCEF-Eingabe" });
+    fireEvent.click(within(guard).getByRole("button", { name: "Änderungen verwerfen" }));
+    await waitFor(() => expect(confirmSpy).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(searchInput()).toHaveValue("");
+    expect(listItemCount()).toBe(2);
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "mocef-a"
+    );
+    expect(screen.getByLabelText("MOCEF-Markdown einfügen")).toHaveValue("Ungespeicherter MOCEF-Inhalt");
+
+    // Confirmed discard closes MOCEF and applies the staged view.
+    confirmSpy.mockReturnValue(true);
+    fireEvent.change(searchInput(), { target: { value: "other" } });
+    const guard2 = await screen.findByRole("alertdialog", { name: "Ungespeicherte MOCEF-Eingabe" });
+    fireEvent.click(within(guard2).getByRole("button", { name: "Änderungen verwerfen" }));
+    await waitFor(() => expect(cardTitles()).toEqual(["Mocef B Role"]));
+    expect(searchInput()).toHaveValue("other");
+    expect(document.querySelector(".applications-detail")).toHaveAttribute(
+      "data-application-id",
+      "mocef-b"
+    );
+    expect(screen.getByRole("heading", { name: "Mocef B Role", level: 5 })).toBeInTheDocument();
+    expect(document.querySelector(".mocef-workspace--open")).toBeNull();
+    expect(confirmSpy).toHaveBeenCalledTimes(2);
   });
 });

@@ -508,7 +508,7 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — desktop navigator 
     );
   });
 
-  it("maps dots to the visible searched, filtered and sorted list without changing selectedId", async () => {
+  it("maps dots to the visible searched, filtered and sorted list and keeps selection on a visible match", async () => {
     const onChanged = vi.fn();
     const { repository } = renderSection(searchInventory(), { onChanged });
     await waitForLoaded(3);
@@ -531,31 +531,33 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — desktop navigator 
     fireEvent.change(input, { target: { value: "siemens" } });
     await waitFor(() => expect(dotButtons()).toHaveLength(1));
     expect(dotIds()).toEqual(["search-backend"]);
-    expect(detailId()).toBe("search-data");
-    expect(screen.getByRole("heading", { name: "Data Analyst", level: 5 })).toBeInTheDocument();
+    // U08: the hidden selection is replaced by the visible match.
+    await waitFor(() => expect(detailId()).toBe("search-backend"));
+    expect(screen.getByRole("heading", { name: "Backend Engineer", level: 5 })).toBeInTheDocument();
     measurement.refresh();
     await waitFor(() => expect(navigatorRoot()?.style.height).toBe("300px"));
 
     fireEvent.click(screen.getByRole("button", { name: "Suche löschen" }));
     await waitFor(() => expect(dotButtons()).toHaveLength(3));
     expect(dotIds()).toEqual(["search-data", "search-backend", "search-frontend"]);
-    expect(detailId()).toBe("search-data");
+    // Clearing the search keeps the still-visible selection.
+    expect(detailId()).toBe("search-backend");
 
-    // Sort order drives dot order.
+    // Sort order drives dot order without changing the still-visible selection.
     fireEvent.change(screen.getByLabelText("Nach Datum sortieren"), {
       target: { value: "oldest" },
     });
     await waitFor(() =>
       expect(dotIds()).toEqual(["search-frontend", "search-backend", "search-data"])
     );
-    expect(detailId()).toBe("search-data");
+    expect(detailId()).toBe("search-backend");
 
     // Status filter and quick filter narrow the dot set as well.
     fireEvent.change(screen.getByLabelText("Statusfilter"), {
       target: { value: "submitted" },
     });
     await waitFor(() => expect(dotIds()).toEqual(["search-backend"]));
-    expect(detailId()).toBe("search-data");
+    expect(detailId()).toBe("search-backend");
 
     fireEvent.change(screen.getByLabelText("Statusfilter"), {
       target: { value: "all" },
@@ -563,7 +565,8 @@ describe("JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01 — desktop navigator 
     await waitFor(() => expect(dotButtons()).toHaveLength(3));
     fireEvent.click(screen.getByRole("button", { name: "Entwürfe" }));
     await waitFor(() => expect(dotIds()).toEqual(["search-frontend"]));
-    expect(detailId()).toBe("search-data");
+    await waitFor(() => expect(detailId()).toBe("search-frontend"));
+    expect(screen.getByRole("heading", { name: "Frontend Developer", level: 5 })).toBeInTheDocument();
 
     expect(onChanged.mock.calls.length).toBe(callsAfterLoad);
     expect(updateSpy).not.toHaveBeenCalled();

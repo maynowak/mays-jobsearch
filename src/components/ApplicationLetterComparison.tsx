@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { useLang } from "../i18n";
 import type { ModelOption } from "../types";
 import { ApplicationRepositoryError } from "../lib/applications/repositoryTypes";
@@ -37,6 +37,13 @@ interface Props {
   onOpenDraft?: () => void;
 }
 
+// U08: ApplicationsSection can save/discard the pending letter revision from
+// the shared pending-navigation guard without changing behavior here.
+export interface ApplicationLetterComparisonHandle {
+  save: () => void;
+  discard: () => void;
+}
+
 interface Improvement {
   applicationId: string;
   sourceId: Selection;
@@ -72,7 +79,8 @@ function actionErrorLabel(t: (key: string) => string, err: unknown): string {
   return t("letter.improve.error");
 }
 
-export default function ApplicationLetterComparison({
+const ApplicationLetterComparison = forwardRef<ApplicationLetterComparisonHandle, Props>(
+  function ApplicationLetterComparison({
   application,
   models = [],
   defaultModel = null,
@@ -84,7 +92,7 @@ export default function ApplicationLetterComparison({
   onNavigateToOverview,
   onShowApplicationList,
   onOpenDraft,
-}: Props) {
+}: Props, ref) {
   const { t, lang } = useLang();
   const locale = lang === "de" ? "de-DE" : "en-GB";
   const selectFromId = useId();
@@ -387,6 +395,27 @@ export default function ApplicationLetterComparison({
 
   const draftNotSaved = !versions.some(
     (version) => version.content === application.documents.coverLetterDraft
+  );
+
+  // U08: the existing discard action, shared by the preview button and the
+  // imperative handle used by the pending-navigation guard.
+  const discardImprovement = () => {
+    restoreImproveFocusRef.current = true;
+    setImprovement(null);
+    setImproveError("");
+    setActionMessage("");
+    setActionError("");
+    setSavedContent(null);
+    setSavedVersionNumber(null);
+  };
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      save: () => void handleSaveVersion(),
+      discard: discardImprovement,
+    }),
+    [application, busy, improving, improvement, letterLanguage, onSaveVersion, t]
   );
 
   const handleToChange = (value: Selection) => {
@@ -885,15 +914,7 @@ export default function ApplicationLetterComparison({
               <button
                 type="button"
                 className="btn-ghost"
-                onClick={() => {
-                  restoreImproveFocusRef.current = true;
-                  setImprovement(null);
-                  setImproveError("");
-                  setActionMessage("");
-                  setActionError("");
-                  setSavedContent(null);
-                  setSavedVersionNumber(null);
-                }}
+                onClick={discardImprovement}
                 disabled={improving || saving || adopting || busy}
               >
                 {t("letter.improve.discard")}
@@ -976,4 +997,7 @@ export default function ApplicationLetterComparison({
       </section>
     </section>
   );
-}
+  }
+);
+
+export default ApplicationLetterComparison;

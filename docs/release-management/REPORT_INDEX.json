@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2167,
-    "topLevelReports": 828,
+    "reportFilesTotal": 2169,
+    "topLevelReports": 830,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397824691
+    "bytes": 397856881
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 753,
+      "entries": 754,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-22",
-      "reportRefs": 818,
+      "lastEntry": "2026-12-23",
+      "reportRefs": 820,
       "prs": [
         1,
         2,
@@ -111,7 +111,8 @@
         175,
         177,
         178,
-        180
+        180,
+        182
       ]
     },
     "missingReports": [
@@ -143,7 +144,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1027,
+      "tokens": 1032,
       "verified": true,
       "numericRunOrDeploymentIds": 91,
       "uuidFragments": 45,
@@ -878,6 +879,8 @@
       "a401bb8": "verified",
       "a467d63": "verified",
       "a47bf3d": "verified",
+      "a47f997a": "verified",
+      "a47f997a10d3f81a8819b6f8ae26d96c30a2aaed": "verified",
       "a48fe9a": "verified",
       "a5ddc0d": "verified",
       "a6412a4": "verified",
@@ -958,6 +961,8 @@
       "ba016ef08af349e30dc9593d715d66975116c79f": "verified",
       "ba2eb6c": "verified",
       "ba332fef": "verified",
+      "baa3e903": "verified",
+      "baa3e90372030feb33399374f2d700066e71d172": "verified",
       "baac910": "verified",
       "bad2b93": "verified",
       "bb22a46": "verified",
@@ -1204,6 +1209,7 @@
       "fe4aefc": "verified",
       "feb3a492": "verified",
       "fec135c": "verified",
+      "ff06a58a": "verified",
       "fff0a37": "verified"
     }
   },
@@ -1324,6 +1330,7 @@
       "docs/reports/JM-MOCEF-FA03-CAREER-DASHBOARD.md",
       "docs/reports/JM-MOCEF-FA04-PERSONAL-CAREER-KNOWLEDGE.md",
       "docs/reports/JM-MOCEF-FA05-PRODUCT-ACCEPTANCE.md",
+      "docs/reports/JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01-EXECUTION-LOG.md",
       "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01B-CONTRACT-CORRECTION-EXECUTION-LOG.md",
       "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01E-MAIN-SYNCHRONIZATION-AND-ACCEPTANCE.md",
       "docs/reports/JM-MOCEF-ROADMAP-UPDATE-01.md",
@@ -1448,8 +1455,8 @@
     ]
   },
   "linkCheck": {
-    "files": 974,
-    "links": 517,
+    "files": 976,
+    "links": 519,
     "localLinks": 375,
     "broken": [
       {
@@ -9199,6 +9206,30 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01-EXECUTION-LOG.md",
+      "bytes": 21745,
+      "contentHash": "28e49421341751cb",
+      "title": "JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01 — Execution Log",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-23",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        180
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-23 · JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-MOCEF-REAL-WORLD-ROUNDTRIP-01A-ROOT-CAUSE-ANALYSIS.md",
@@ -17269,6 +17300,30 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-23-2-17-4-RELEASE-CANDIDATE.md",
+      "bytes": 10445,
+      "contentHash": "92ba669830b59303",
+      "title": "REL-2026-12-23-2-17-4 — Release 2.17.4 (PATCH; PR #182) — MOCEF Import Assistant & Usability",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-23",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        182
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-23 · rel-2026-12-23-2-17-4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]
