@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "574c138a7a7b4b4a0562d1f998b46675b04d721a9ec43d4289c009edc31320c3",
-  "reviewReason": "Prepare 2.17.5 release candidate report, execution addendum, auditlog and regenerated indexes for PR #184"
+  "shaTokenEvidenceSha256": "39df84f97eedb9c5404f47f142a77996b299940e119d98d26c0571529e516114",
+  "reviewReason": "Close rel-2026-12-24-2-17-5 lifecycle with final release evidence, report, notes and auditlog"
 }

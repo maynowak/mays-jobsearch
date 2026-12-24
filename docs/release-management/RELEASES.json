@@ -896,15 +896,18 @@
         {
           "pr": 184,
           "impact": "PATCH",
-          "note": "MOCEF and Career usability polish: owner-supplied 2.17.4 “Hey, guck mal!” infographic replaces the outdated 2.12.5 roadmap graphic (unchanged PNG + optimized WebP, static illustration version 2.17.4, German-only labels honestly disclosed in EN, aspect-ratio loading placeholder/error fallback, cached-image check, zoom/fullscreen/keyboard preserved, no runtime AI/external image provider); read-only unchanged portfolio no-op excluded from dirty state so filter/area navigation is not blocked, real edited import/preview/workflow input stays guarded, custom discard avoids duplicate native confirm, area switch preserves open preview, no auto apply/delete, fingerprint/identity/repository/consent gates unchanged; export selection rows add title/company/status/application date or created-on without widening export data; Career Dashboard source shares including explicit no-source row all use the displayed filtered total with identical chart/label/tooltip values, explicit legacy/timeline scope labels and honest rounding note; 2.17.4 → 2.17.5 PATCH; evidence: full serial suite 365 files/4369 tests PASS (5 skipped), final browser harness 168/168 PASS, existing regression harness 77/77 cases/3794 assertions PASS, consent gate 26/267 + 6/148 PASS, build/release:verify 6/6 PASS; no API/schema/Consent/RIS/AWS/Terraform change, Remote-MOCEF-Apply blocked; REVIEW_UNVERIFIED for runtime model independence."
+          "note": "MOCEF and Career usability polish: owner-supplied 2.17.4 “Hey, guck mal!” infographic replaces the outdated 2.12.5 roadmap graphic (unchanged PNG + optimized WebP, static illustration version 2.17.4, German-only labels honestly disclosed in EN, aspect-ratio loading placeholder/error fallback, cached-image check, zoom/fullscreen/keyboard preserved, no runtime AI/external image provider); unchanged read-only portfolio no-op excluded from dirty state so filter/area navigation is not blocked, real edited import/preview/workflow input stays guarded, custom discard avoids duplicate native confirm, area switch preserves open preview, no auto apply/delete, fingerprint/identity/repository/consent gates unchanged; export selection rows add title/company/status/application date or created-on without widening export data; Career Dashboard source shares including explicit no-source row all use the displayed filtered total with identical chart/label/tooltip values, explicit legacy/timeline scope labels and honest rounding note; 2.17.4 → 2.17.5 PATCH; product evidence reused: full serial suite 365 files/4369 tests PASS (5 skipped), final browser harness 168/168 PASS, existing regression harness 77/77 cases/3794 assertions PASS, consent gate 26/267 + 6/148 PASS; exact release head 06a0e6df58bde03ed7852ab1740a2d901d17b912 signed verified; Owner final release approval approved; PR #184 regularly merged as 98e7c0791a98cb0b1207b56a063d57679e5816a2; Main CodeQL/Consent/SEO gates success; automatic Production deployments 8815165747/8815180638 success with JS build 2.17.5/98e7c07; production validator 19 URLs PASS; IndexNow automatic run success; authenticated Production QA 17/17 checks PASS (1440/768/390/320 × DE/EN; owner manual login, read-only, 0 API writes/native dialogs/console/page errors; QA account 0 applications, demo synthetic 32 for data features; filled production-data QA NOT_VERIFIED); signed annotated tag v2.17.5 (object 21f0d9d00b8fd1d667a903825b83294e9454927b) and GitHub Release v2.17.5 published; no API/schema/Consent/RIS/AWS/Terraform change; Remote-MOCEF-Apply blocked; REVIEW_UNVERIFIED for runtime model independence."
         }
       ],
-      "status": "prepared",
-      "releaseApproval": "pending",
+      "status": "released",
+      "releaseApproval": "approved",
       "trace": {
         "report": "docs/reports/REL-2026-12-24-2-17-5-RELEASE-CANDIDATE.md",
-        "auditlog": "2026-12-24 · rel-2026-12-24-2-17-5 — RELEASE-KANDIDAT: 2.17.4 → 2.17.5 (PATCH; #184 PATCH) — Quelle 0ba319b7ea34911279f6dfc3e41636995b466d42 — Freigabe/Ausführung offen"
-      }
+        "auditlog": "2026-12-24 · rel-2026-12-24-2-17-5 — RELEASE-STATUS: released (Tag v2.17.5, GitHub Release veröffentlicht, PR #184 gemergt)"
+      },
+      "releaseCommit": "98e7c0791a98cb0b1207b56a063d57679e5816a2",
+      "tag": "v2.17.5",
+      "githubRelease": "v2.17.5"
     }
   ]
 }
