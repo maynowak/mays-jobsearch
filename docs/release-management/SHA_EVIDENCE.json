@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "9e7b2379c775659dc3b63bd2facca746a12dba9aa366e547573e4faa6c765be8",
-  "reviewReason": "Record final browser 168/168 evidence, visual acceptance finding resolution and PR #184 exact-head checks"
+  "shaTokenEvidenceSha256": "574c138a7a7b4b4a0562d1f998b46675b04d721a9ec43d4289c009edc31320c3",
+  "reviewReason": "Prepare 2.17.5 release candidate report, execution addendum, auditlog and regenerated indexes for PR #184"
 }

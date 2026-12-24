@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2170,
-    "topLevelReports": 831,
+    "reportFilesTotal": 2171,
+    "topLevelReports": 832,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397889296
+    "bytes": 397899032
   },
   "reconciliation": {
     "auditlog": {
       "entries": 755,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-23",
-      "reportRefs": 821,
+      "reportRefs": 822,
       "prs": [
         1,
         2,
@@ -145,7 +145,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1054,
+      "tokens": 1056,
       "verified": true,
       "numericRunOrDeploymentIds": 100,
       "uuidFragments": 45,
@@ -265,6 +265,8 @@
       "0a99b1f": "verified",
       "0ab510a": "verified",
       "0b216e5": "verified",
+      "0ba319b7": "verified",
+      "0ba319b7ea34911279f6dfc3e41636995b466d42": "verified",
       "0bd562e": "verified",
       "0bd562e791acbb6636cae9d5e194fe325c926dbe": "verified",
       "0c06450": "verified",
@@ -1478,8 +1480,8 @@
     ]
   },
   "linkCheck": {
-    "files": 977,
-    "links": 518,
+    "files": 978,
+    "links": 519,
     "localLinks": 375,
     "broken": [
       {
@@ -9085,8 +9087,8 @@
     },
     {
       "path": "docs/reports/JM-MOCEF-AND-CAREER-USABILITY-POLISH-01-EXECUTION-LOG.md",
-      "bytes": 24890,
-      "contentHash": "82678fabaf5cf71e",
+      "bytes": 26333,
+      "contentHash": "9d22fb2cf20ec39a",
       "title": "JM-MOCEF-AND-CAREER-USABILITY-POLISH-01 — Execution Log",
       "category": "ux",
       "classification": "auto",
@@ -17371,6 +17373,30 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/REL-2026-12-24-2-17-5-RELEASE-CANDIDATE.md",
+      "bytes": 8293,
+      "contentHash": "d6244ee39205e1dd",
+      "title": "REL-2026-12-24-2-17-5 — Release 2.17.5 (PATCH; PR #184) — MOCEF and Career Usability Polish",
+      "category": "release",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-24",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [
+        184
+      ],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-24 · rel-2026-12-24-2-17-5"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]
