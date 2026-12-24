@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 890 |
-| Einträge mit Report-Verweis | 842 |
+| Log-Einträge | 891 |
+| Einträge mit Report-Verweis | 843 |
 | Verknüpfte Reports | 832 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -1005,4 +1005,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-23 | rel-2026-12-23-2-17-4 | **RELEASED — PR #182 REGULARLY MERGED — SIGNED TAG v2.17.4 — GITHUB RELEASE PUBLISHED — MAIN CODEQL/SECURITY AND AUTOMATIC PRODUCTION DEPLOYMENTS VERIFIED — AUTHENTICATED PRODUCTION QA 8/8 PASS — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-23-2-17-4-RELEASE-CANDIDATE.md |
 | 2026-12-23 | JM-MOCEF-AND-CAREER-USABILITY-POLISH-01 | **LOCAL IMPLEMENTATION COMPLETE — TARGETED/BROWSER/CONSENT/BUILD/AUDIT GATES PASS — CONTROLLED DRAFT PR / OWNER REVIEW PENDING — NO MAIN MERGE / NO TAG / NO RELEASE / NO PRODUCTION DEPLOYMENT**; Branch `feature/agent-jm-mocef-and-career-usability-polish-01`, Worktree `/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jm-mocef-and-career-usability-polish-01`, Basis `3838754307d3534060e2d313e593fdaa5c68e1a4` (Release 2.17.4 closure), `RELEASE_IMPACT=PATCH_PROPOSED`, `TARGET_VERSION=2.17.5_PROPOSED` not applied; version remains `2.17.4`; `ALLOW_EXTRA_BILLING=false`. | docs/reports/JM-MOCEF-AND-CAREER-USABILITY-POLISH-01-EXECUTION-LOG.md |
 | 2026-12-24 | rel-2026-12-24-2-17-5 | **RELEASE CANDIDATE 2.17.5 PREPARED — OWNER FINAL RELEASE APPROVAL PENDING — DRAFT PR #184 — NO MAIN MERGE / NO TAG / NO GITHUB RELEASE / NO PRODUCTION DEPLOYMENT**; Branch `feature/agent-jm-mocef-and-career-usability-polish-01`, Worktree `/home/dci-student/projects/mays-xrepo-orchestration/worktrees/jm-mocef-and-career-usability-polish-01`, Source-Commit `0ba319b7ea34911279f6dfc3e41636995b466d42` (GitHub `verified=true`/`reason=valid`), Basis Main `3838754307d3534060e2d313e593fdaa5c68e1a4` (Release 2.17.4 closure; unchanged), Ziel `2.17.5` PATCH, `ALLOW_EXTRA_BILLING=false`; keine Produkt-/Security-/Consent-/API-Änderung in der Release-Vorbereitung, keine Gate-Abschwächung, kein Merge/Tag/Release/Deployment, keine Remote-MOCEF-Apply-Freigabe. | docs/reports/REL-2026-12-24-2-17-5-RELEASE-CANDIDATE.md |
+| 2026-12-24 | rel-2026-12-24-2-17-5 | **RELEASED — PR #184 REGULARLY MERGED — SIGNED TAG v2.17.5 — GITHUB RELEASE PUBLISHED — MAIN CODEQL/SECURITY AND AUTOMATIC PRODUCTION DEPLOYMENTS VERIFIED — AUTHENTICATED PRODUCTION QA 17/17 CHECKS PASS — LIFECYCLE CLOSURE IN CONTROLLED DOCS-ONLY PR** | docs/reports/REL-2026-12-24-2-17-5-RELEASE-CANDIDATE.md |
 
