@@ -313,6 +313,7 @@ export default function ApplicationsSection({
   const [mocefDirty, setMocefDirty] = useState(false);
   const [mocefOpenRequest, setMocefOpenRequest] = useState(0);
   const [mocefCloseRequest, setMocefCloseRequest] = useState(0);
+  const [mocefConfirmedCloseRequest, setMocefConfirmedCloseRequest] = useState(0);
   const [mocefCollapseRequest, setMocefCollapseRequest] = useState(0);
   const [detailHighlightId, setDetailHighlightId] = useState<string | null>(null);
   const [jumpHighlightArea, setJumpHighlightArea] = useState<WorkspaceArea | null>(null);
@@ -1256,11 +1257,11 @@ export default function ApplicationsSection({
     const pending = pendingNavigationRef.current;
     if (!pending) return;
     if (pending.source === "mocef" && pending.target.kind === "view") {
-      // U08: closing the workspace runs its own discard confirmation; keep the
-      // staged view pending until that result arrives (applied on confirmed
-      // close, dropped on cancel).
+      // P2: the custom pending-navigation dialog already confirmed the
+      // discard; close/reset the workspace without a second native prompt.
+      // Keep the staged view pending until the confirmed close result arrives.
       setPendingNavigation(null);
-      setMocefCloseRequest((value) => value + 1);
+      setMocefConfirmedCloseRequest((value) => value + 1);
       return;
     }
     pendingNavigationRef.current = null;
@@ -2315,6 +2316,7 @@ export default function ApplicationsSection({
         jumpHighlighted={jumpHighlightTarget === "mocef-workspace"}
         openRequest={mocefOpenRequest}
         closeRequest={mocefCloseRequest}
+        confirmedCloseRequest={mocefConfirmedCloseRequest}
         onCloseResult={handleMocefCloseResult}
         collapseRequest={mocefCollapseRequest}
         onCollapseResult={handleMocefCollapsed}

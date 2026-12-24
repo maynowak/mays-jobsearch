@@ -13,6 +13,7 @@ export interface SourcesChartCopy {
   readonly unknownLabel: string;
   readonly knownTotalLabel: string;
   readonly withoutSourceLabel: string;
+  readonly roundingNote: string;
 }
 
 export interface SourcesChartProps {
@@ -49,9 +50,9 @@ function widthStyle(share: number | null): CSSProperties {
 }
 
 /**
- * Horizontal source bars. Shares come from `dashboardAnalytics` and are
- * relative to the known sources only; the unknown-source row keeps its own
- * denominator (filtered applications), so no application is counted twice.
+ * Horizontal source bars. Shares come from `dashboardAnalytics` and every row
+ * (including the explicit no-source row) uses the same denominator: the
+ * displayed filtered application stock. No application is counted twice.
  */
 export default function SourcesChart({
   sources,
@@ -80,7 +81,7 @@ export default function SourcesChart({
         fullLabel: display.label,
         count: source.count,
         share: source.share,
-        denominator: knownTotal,
+        denominator: filteredApplications,
         sourceIndex: index < 5 ? index + 1 : null,
       };
     }),
@@ -104,8 +105,8 @@ export default function SourcesChart({
 
   const note =
     lang === "de"
-      ? `${copy.knownTotalLabel}: ${knownTotal} · ${copy.withoutSourceLabel}: ${unknownSourceApplications} von ${filteredApplications}`
-      : `${copy.knownTotalLabel}: ${knownTotal} · ${copy.withoutSourceLabel}: ${unknownSourceApplications} of ${filteredApplications}`;
+      ? `${copy.knownTotalLabel}: ${knownTotal} · ${copy.withoutSourceLabel}: ${unknownSourceApplications} · alle Anteile von ${filteredApplications} gefilterten Bewerbungen`
+      : `${copy.knownTotalLabel}: ${knownTotal} · ${copy.withoutSourceLabel}: ${unknownSourceApplications} · all shares based on ${filteredApplications} filtered applications`;
 
   return (
     <>
@@ -143,6 +144,7 @@ export default function SourcesChart({
         })}
       </div>
       <p className="career-dashboard__donut-note">{note}</p>
+      <p className="career-dashboard__donut-note career-dashboard__source-rounding">{copy.roundingNote}</p>
     </>
   );
 }

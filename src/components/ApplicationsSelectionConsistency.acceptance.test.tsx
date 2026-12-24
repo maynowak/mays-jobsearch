@@ -359,13 +359,14 @@ describe("JM-MOCEF-IMPORT-INFORMATION-AND-USABILITY-01 — A07 selection, filter
     );
     expect(screen.getByLabelText("Paste MOCEF Markdown")).toHaveValue("Unsaved MOCEF English draft");
 
-    // Confirmed MOCEF discard applies the staged view and closes the workspace.
-    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    // Confirmed MOCEF discard applies the staged view and closes the workspace
+    // directly from the custom guard without a second native confirmation.
+    const confirmSpy = vi.spyOn(window, "confirm");
     fireEvent.change(search, { target: { value: "rejected" } });
     const mocefDiscard = await screen.findByRole("alertdialog", { name: "Unsaved MOCEF input" });
     fireEvent.click(within(mocefDiscard).getByRole("button", { name: "Discard changes" }));
     await waitFor(() => expect(cardTitles()).toEqual(["Rejected Guard Role"]));
-    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy).not.toHaveBeenCalled();
     expect(search).toHaveValue("rejected");
     expect(document.querySelector(".applications-detail")).toHaveAttribute(
       "data-application-id",

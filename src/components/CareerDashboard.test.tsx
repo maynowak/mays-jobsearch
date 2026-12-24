@@ -807,9 +807,9 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
         row.querySelector(".career-dashboard__source-val")?.textContent,
       ]),
     ).toEqual([
-      ["1", "arbeitsagentur", "external", "Bundesagentur für Arbeit: 12 · 37,5 %", "Bundesagentur für Arbeit", "12"],
-      ["2", "manual", "manual", "Manuell erfasst: 11 · 34,4 %", "Manuell erfasst", "11"],
-      ["3", "arbeitnow", "external", "Arbeitnow: 9 · 28,1 %", "Arbeitnow", "9"],
+      ["1", "arbeitsagentur", "external", "Bundesagentur für Arbeit: 12 · 33,3 %", "Bundesagentur für Arbeit", "12"],
+      ["2", "manual", "manual", "Manuell erfasst: 11 · 30,6 %", "Manuell erfasst", "11"],
+      ["3", "arbeitnow", "external", "Arbeitnow: 9 · 25,0 %", "Arbeitnow", "9"],
       [null, null, "unknown", "Ohne Quellenangabe: 4 · 11,1 %", "Ohne Quellenangabe", "4"],
     ]);
     expect(
@@ -820,13 +820,13 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
             ?.getAttribute("style") ?? "",
       ),
     ).toEqual([
-      expect.stringContaining("--cd-source-width: 37.50%"),
-      expect.stringContaining("--cd-source-width: 34.38%"),
-      expect.stringContaining("--cd-source-width: 28.13%"),
+      expect.stringContaining("--cd-source-width: 33.33%"),
+      expect.stringContaining("--cd-source-width: 30.56%"),
+      expect.stringContaining("--cd-source-width: 25.00%"),
       expect.stringContaining("--cd-source-width: 11.11%"),
     ]);
     expect(container.querySelector(".career-dashboard__panel--sources")?.textContent).toContain(
-      "Bestätigte Quellen: 32 · ohne Quellenangabe: 4 von 36",
+      "Mit Quellenangabe: 32 · ohne Quellenangabe: 4 · alle Anteile von 36 gefilterten Bewerbungen",
     );
     expect(container.querySelector(".career-dashboard__panel--sources .career-dashboard__pill")?.textContent).toBe(
       "36 bestätigt",
@@ -838,7 +838,9 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
     // Legacy source footer uses localized labels but keeps raw ids only in data attributes.
     const footer = container.querySelector<HTMLElement>(".career-dashboard__sources");
     expect(footer).not.toBeNull();
-    expect(footer?.textContent).toContain("Quellenverteilung");
+    expect(footer?.textContent).toContain(
+      "Quellenverteilung (gesamter bestätigter Bestand, ohne Zeitraum-/Statusfilter)",
+    );
     expect(footer?.querySelector('[data-source-kind="manual"]')?.textContent).toContain(
       "Manuell erfasst",
     );
@@ -893,7 +895,7 @@ describe("CareerDashboard — exact KPI, legend, donut, timeline, bars and sourc
       container.querySelector<HTMLElement>(".career-dashboard__rejection-panel")?.getAttribute("aria-label"),
     ).toBe("Absagen · kompakt: 6 · 75,0 % · von 8");
     expect(container.querySelector(".career-dashboard__panel--sources")?.textContent).toContain(
-      "Bestätigte Quellen: 7 · ohne Quellenangabe: 1 von 8",
+      "Mit Quellenangabe: 7 · ohne Quellenangabe: 1 · alle Anteile von 8 gefilterten Bewerbungen",
     );
     expect(container.querySelector(".career-dashboard__panel--sources .career-dashboard__pill")?.textContent).toBe(
       "8 bestätigt",
@@ -970,7 +972,7 @@ describe("CareerDashboard — accessible tooltip", () => {
     expect(kpiText).toContain("Beworben");
     expect(kpiText).not.toContain("SMARAGDGRÜN");
     expect(kpiText).not.toContain("submitted");
-    expect(kpiText).toContain("Bestätigter Bestand · exakte Werte, keine gerundeten Anteile");
+    expect(kpiText).toContain("Bestätigter Bestand · exakte Anzahlen, Anteile auf 1 Dezimalstelle gerundet");
     expect(tooltip.querySelector('[data-status="applied"]')).not.toBeNull();
     fireEvent.mouseLeave(kpi);
     expect(tooltip.hidden).toBe(true);
@@ -988,12 +990,12 @@ describe("CareerDashboard — accessible tooltip", () => {
     expect(tooltip.hidden).toBe(true);
 
     // Click/touch activates (pins) tooltips for elements without drill-down.
-    const sourceRow = container.querySelector<HTMLElement>('[aria-label="Manuell erfasst: 11 · 34,4 %"]');
+    const sourceRow = container.querySelector<HTMLElement>('[aria-label="Manuell erfasst: 11 · 30,6 %"]');
     expect(sourceRow).not.toBeNull();
     fireEvent.click(sourceRow as HTMLElement);
     expect(tooltip.hidden).toBe(false);
     expect(tooltip.textContent).toContain("Manuell erfasst");
-    expect(tooltip.textContent).toContain("34,4 % von 32 Bewerbungen");
+    expect(tooltip.textContent).toContain("30,6 % von 36 Bewerbungen");
     expect(tooltip.textContent).not.toContain("manual");
     expect(tooltip.textContent).not.toContain("BESTÄTIGTE QUELLE");
     fireEvent.mouseLeave(sourceRow as HTMLElement);

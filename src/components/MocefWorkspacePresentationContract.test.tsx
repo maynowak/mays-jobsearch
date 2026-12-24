@@ -340,7 +340,7 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-12 compact career KPIs", 
       "Bestand",
       "Ergebnisse",
       "Fristen",
-      "Quellenverteilung",
+      "Quellenverteilung (gesamter bestätigter Bestand, ohne Zeitraum-/Statusfilter)",
     ]) {
       expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     }
@@ -353,9 +353,10 @@ describe("MOCEF_WORKSPACE_PRESENTATION_CONTRACT — UX-12 compact career KPIs", 
 
     // Infographic zoom/pan is preserved.
     render(<LangProvider><MocefHelpDialog onClose={() => undefined} /></LangProvider>);
-    expect(screen.getByRole("status")).toHaveTextContent("Zoom 100%");
+    const zoomStatus = () => screen.getByText(/Zoom \d+%/, { selector: ".mocef-help-dialog__zoom-status" });
+    expect(zoomStatus()).toHaveTextContent("Zoom 100%");
     fireEvent.click(screen.getByRole("button", { name: "Vergrößern" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Zoom 125%");
+    expect(zoomStatus()).toHaveTextContent("Zoom 125%");
     expect(css).toMatch(/\.mocef-help-dialog__zoom-toolbar button\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s);
   });
 });

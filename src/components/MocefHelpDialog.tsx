@@ -1,10 +1,25 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../i18n";
 import HelpDialogFrame from "./HelpDialogFrame";
 
 interface Props {
   onClose: () => void;
 }
+
+// Static help illustration shipped with the 2.17.4 product. The graphic itself
+// is versioned 2.17.4 (not a live display of the running product version).
+// Only the original German-language graphic exists; English UI deliberately
+// reuses it and discloses the German labels instead of faking a translation.
+const MOCEF_HELP_ILLUSTRATION = {
+  src: "/images/mocef/mocef-career-intelligence-overview.webp",
+  original: "docs/assets/mocef/mocef-career-intelligence-overview.png",
+  width: 1672,
+  height: 941,
+  version: "2.17.4",
+  sourceLanguage: "de",
+} as const;
+
+type IllustrationLoadState = "loading" | "loaded" | "error";
 
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 3;
@@ -16,11 +31,20 @@ function clampZoom(value: number): number {
 }
 
 export default function MocefHelpDialog({ onClose }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const imageRef = useRef<HTMLImageElement>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [imageState, setImageState] = useState<IllustrationLoadState>("loading");
   const dragRef = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
+
+  useEffect(() => {
+    // A cached image can already be complete before React attaches onLoad.
+    const image = imageRef.current;
+    if (image && image.complete && image.naturalWidth > 0) {
+      setImageState("loaded");
+    }
+  }, []);
 
   const fullscreen = () => {
     const image = imageRef.current;
@@ -87,6 +111,10 @@ export default function MocefHelpDialog({ onClose }: Props) {
     dragRef.current = null;
   };
 
+  const englishGermanGraphicNote = lang === "en"
+    ? ` ${t("mocef.help.englishGraphicNote")}`
+    : "";
+
   return (
     <HelpDialogFrame
       title={t("mocef.help.title")}
@@ -112,26 +140,49 @@ export default function MocefHelpDialog({ onClose }: Props) {
             </div>
             <div
               className="mocef-help-dialog__stage"
+              data-image-state={imageState}
+              data-illustration-language={MOCEF_HELP_ILLUSTRATION.sourceLanguage}
+              data-illustration-version={MOCEF_HELP_ILLUSTRATION.version}
               tabIndex={0}
               role="group"
               aria-label={t("mocef.help.zoomArea")}
+              aria-busy={imageState === "loading"}
               onKeyDown={onStageKeyDown}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerUp}
             >
+              {imageState === "loading" && (
+                <div className="mocef-help-dialog__placeholder" role="status" aria-live="polite">
+                  <span>{t("mocef.help.imageLoading")}</span>
+                </div>
+              )}
+              {imageState === "error" && (
+                <div className="mocef-help-dialog__placeholder mocef-help-dialog__placeholder--error" role="status">
+                  <span>{t("mocef.help.imageError")}</span>
+                </div>
+              )}
               <img
                 ref={imageRef}
-                src="/images/mocef/mocef-career-intelligence-overview.webp"
-                alt={t("mocef.help.alt")}
+                src={MOCEF_HELP_ILLUSTRATION.src}
+                data-original={MOCEF_HELP_ILLUSTRATION.original}
+                data-illustration-version={MOCEF_HELP_ILLUSTRATION.version}
+                width={MOCEF_HELP_ILLUSTRATION.width}
+                height={MOCEF_HELP_ILLUSTRATION.height}
+                alt={`${t("mocef.help.alt", { version: MOCEF_HELP_ILLUSTRATION.version })}${englishGermanGraphicNote}`}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
+                onLoad={() => setImageState("loaded")}
+                onError={() => setImageState("error")}
                 style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
               />
             </div>
-            <figcaption>{t("mocef.help.caption")}</figcaption>
+            <figcaption>
+              {t("mocef.help.caption", { version: MOCEF_HELP_ILLUSTRATION.version })}
+              {englishGermanGraphicNote}
+            </figcaption>
           </figure>
           <div className="mocef-help-dialog__actions">
             <button type="button" className="btn-ghost" onClick={fullscreen}>{t("mocef.help.fullscreen")}</button>
@@ -143,7 +194,7 @@ export default function MocefHelpDialog({ onClose }: Props) {
                 <li>{t("mocef.help.releasedProduct")}</li>
                 <li>{t("mocef.help.releasedDashboard")}</li>
               </ul>
-              <p className="mocef-help-dialog__note-disclaimer">{t("mocef.help.illustrationNote")}</p>
+              <p className="mocef-help-dialog__note-disclaimer">{t("mocef.help.illustrationNote", { version: MOCEF_HELP_ILLUSTRATION.version })}</p>
             </div>
           </div>
           <div className="mocef-help-dialog__text">

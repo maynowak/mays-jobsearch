@@ -21557,6 +21557,12 @@ button.application-status-badge:focus-visible,
 }
 
 .mocef-help-dialog__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  min-height: 180px;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -21565,14 +21571,54 @@ button.application-status-badge:focus-visible,
   touch-action: none;
 }
 
+/* Reserve the illustration aspect ratio so opening the dialog never jumps. */
+.mocef-help-dialog__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+  background:
+    linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 70%, transparent) 50%, transparent 70%),
+    var(--surface-form);
+  background-size: 220% 100%;
+  animation: mocef-help-shimmer 1.6s ease-in-out infinite;
+}
+
+.mocef-help-dialog__placeholder--error {
+  animation: none;
+  color: var(--amber-strong);
+  background: var(--surface-form);
+}
+
+@keyframes mocef-help-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+.mocef-help-dialog__stage[data-image-state="loading"] img,
+.mocef-help-dialog__stage[data-image-state="error"] img {
+  opacity: 0;
+}
+
 .mocef-help-dialog__stage:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 .mocef-help-dialog__stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
   transform-origin: center center;
-  transition: transform 160ms ease;
+  transition: transform 160ms ease, opacity 120ms ease;
   will-change: transform;
   user-select: none;
 }
@@ -21580,6 +21626,10 @@ button.application-status-badge:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .mocef-help-dialog__stage img {
     transition: none;
+  }
+
+  .mocef-help-dialog__placeholder {
+    animation: none;
   }
 }
 
@@ -22705,9 +22755,10 @@ button.application-status-badge:focus-visible,
 
 .mocef-selection__item {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
   min-width: 0;
   padding: 6px 8px;
   border: 1px solid transparent;
@@ -22720,7 +22771,9 @@ button.application-status-badge:focus-visible,
 }
 
 .mocef-selection__item label {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   cursor: pointer;
@@ -22731,11 +22784,25 @@ button.application-status-badge:focus-visible,
 }
 
 .mocef-selection__meta {
-  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  padding-left: 26px;
   color: var(--muted);
   font-size: var(--text-xs);
-  text-align: right;
+  text-align: left;
   overflow-wrap: anywhere;
+}
+
+.mocef-selection__company,
+.mocef-selection__status,
+.mocef-selection__date {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mocef-selection__status {
+  font-weight: 700;
 }
 
 .mocef-selection input[type="checkbox"],
@@ -23122,7 +23189,6 @@ button.application-status-badge:focus-visible,
   }
 
   .mocef-selection__meta {
-    flex: 1 1 100%;
     width: 100%;
     padding-left: 26px;
     text-align: left;

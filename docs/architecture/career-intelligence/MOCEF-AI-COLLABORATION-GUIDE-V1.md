@@ -51,7 +51,7 @@ Before generating, the AI MUST ask the user which fields may be exported if the 
 
 ## Product illustration
 
-The visual guide for this collaboration model is stored at `public/images/mocef/mocef-career-intelligence-overview.webp` (original: `docs/assets/mocef/mocef-career-intelligence-overview.png`). It is AI-generated product illustration, not evidence of implemented dashboard/career-context functionality; those areas are labelled as roadmap.
+The visual guide for this collaboration model is stored at `public/images/mocef/mocef-career-intelligence-overview.webp` (original: `docs/assets/mocef/mocef-career-intelligence-overview.png`). It is an AI-generated static product illustration versioned 2.17.4 (not a live display of the running product version) showing the current MOCEF flow, read-only portfolio comparison, Career Dashboard and Career Context. The supplied graphic has German labels only; the English UI shows the original German-language illustration and discloses that no English-language graphic exists.
 
 ## Release boundary (2.9.0 vs 2.14.0 planned candidate)
 

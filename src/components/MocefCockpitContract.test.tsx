@@ -116,22 +116,23 @@ describe("MOCEF_COCKPIT_CONTRACT — package 3: infographic zoom/pan", () => {
     const stage = screen.getByRole("group", { name: /Infografik-Ansicht/ });
     const image = screen.getByAltText(/MOCEF-Infografik/);
     expect(stage).toHaveAttribute("tabindex", "0");
-    expect(screen.getByRole("status")).toHaveTextContent("Zoom 100%");
+    const zoomStatus = () => screen.getByText(/Zoom \d+%/, { selector: ".mocef-help-dialog__zoom-status" });
+    expect(zoomStatus()).toHaveTextContent("Zoom 100%");
 
     stage.focus();
     fireEvent.keyDown(stage, { key: "+" });
-    expect(screen.getByRole("status")).toHaveTextContent("Zoom 125%");
+    expect(zoomStatus()).toHaveTextContent("Zoom 125%");
     expect(image.style.transform).toContain("scale(1.25)");
 
     fireEvent.keyDown(stage, { key: "ArrowRight" });
     expect(image.style.transform).toContain("translate(24px, 0px)");
 
     fireEvent.click(screen.getByRole("button", { name: "Vergrößern" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Zoom 150%");
+    expect(zoomStatus()).toHaveTextContent("Zoom 150%");
     fireEvent.click(screen.getByRole("button", { name: "Verkleinern" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Zoom 125%");
+    expect(zoomStatus()).toHaveTextContent("Zoom 125%");
     fireEvent.keyDown(stage, { key: "0" });
-    expect(screen.getByRole("status")).toHaveTextContent("Zoom 100%");
+    expect(zoomStatus()).toHaveTextContent("Zoom 100%");
     expect(image.style.transform).toContain("translate(0px, 0px) scale(1)");
 
     fireEvent.keyDown(document, { key: "Escape" });
