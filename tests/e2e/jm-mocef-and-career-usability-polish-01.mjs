@@ -244,9 +244,15 @@ async function runHelpCase(browser, width, lang, state, evidenceDir) {
       naturalWidth: img.naturalWidth,
       naturalHeight: img.naturalHeight,
       placeholderPresent: Boolean(document.querySelector('.mocef-help-dialog__placeholder')),
+      contained: (() => {
+        const stageBox = stage.getBoundingClientRect();
+        const imgBox = img.getBoundingClientRect();
+        return imgBox.left >= stageBox.left - 1 && imgBox.right <= stageBox.right + 1 && imgBox.top >= stageBox.top - 1 && imgBox.bottom <= stageBox.bottom + 1;
+      })(),
     };
   });
   check(state.checks, `${TASK} P1/A03 ${width}/${lang}: image loaded without layout jump`, loaded.busy === 'false' && !loaded.placeholderPresent && loaded.naturalWidth === 1672 && loaded.naturalHeight === 941 && Math.abs(loaded.width - loading.width) <= 1 && Math.abs(loaded.height - loading.height) <= 1, JSON.stringify({ loading, loaded }));
+  check(state.checks, `${TASK} P1/A01/A10 ${width}/${lang}: infographic stays contained (no horizontal/vertical clipping)`, loaded.contained, JSON.stringify(loaded));
   const overflow = await noOverflow(page);
   check(state.checks, `${TASK} P1/A10 ${width}/${lang}: dialog no horizontal overflow`, overflow <= 0, `overflow=${overflow}`);
 
@@ -261,6 +267,24 @@ async function runHelpCase(browser, width, lang, state, evidenceDir) {
   await page.getByRole('button', { name: lang === 'de' ? 'Bild im Vollbild öffnen' : 'Open image fullscreen' }).click();
   const fullscreenCalls = await page.evaluate(() => window.__fullscreenCalls ?? 0);
   check(state.checks, `${TASK} P1/A02 ${width}/${lang}: keyboard zoom/reset and fullscreen`, /125\s?%/.test(zoomInText) && /100\s?%/.test(zoomResetText) && fullscreenCalls === 1, `${zoomInText} -> ${zoomResetText}, fullscreen=${fullscreenCalls}`);
+
+  // Reset the intentional ArrowRight pan before capturing evidence so the
+  // screenshot shows the full, unshifted infographic.
+  await stageLoc.focus();
+  await page.keyboard.press('0');
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.mocef-help-dialog__stage img');
+    return img?.style.transform === 'translate(0px, 0px) scale(1)';
+  });
+  const resetContained = await page.evaluate(() => {
+    const stage = document.querySelector('.mocef-help-dialog__stage');
+    const img = stage?.querySelector('img');
+    if (!stage || !img) return false;
+    const stageBox = stage.getBoundingClientRect();
+    const imgBox = img.getBoundingClientRect();
+    return imgBox.left >= stageBox.left - 1 && imgBox.right <= stageBox.right + 1 && imgBox.top >= stageBox.top - 1 && imgBox.bottom <= stageBox.bottom + 1;
+  });
+  check(state.checks, `${TASK} P1/A01/A10 ${width}/${lang}: reset view stays contained before screenshot`, resetContained, '');
 
   if (width === 1440 || width === 390) {
     await dialog.screenshot({ path: join(evidenceDir, `help-${lang}-${width}.png`) });

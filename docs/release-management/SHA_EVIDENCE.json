@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "c90d7649047415f143f67230f40feeaf05b8073f339658fea28923f4e00ac989",
-  "reviewReason": "Add JM-MOCEF-AND-CAREER-USABILITY-POLISH-01 execution log and auditlog entry; sync generated report index and SHA evidence for final checkpoint"
+  "shaTokenEvidenceSha256": "9e7b2379c775659dc3b63bd2facca746a12dba9aa366e547573e4faa6c765be8",
+  "reviewReason": "Record final browser 168/168 evidence, visual acceptance finding resolution and PR #184 exact-head checks"
 }
