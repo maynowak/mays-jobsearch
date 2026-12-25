@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no additional model/subagent calls were made |
 | Review verdict | `NOT_REVIEWED` — no independent reviewer was started |
-| Checkpoint and resume point | Signed commit pending; push to existing feature branch pending; no merge/release/deployment |
+| Checkpoint and resume point | Signed checkpoint `eee842c0b371ce0e6626d376dfa10083aa172ada`; signature verified for `maynowak`; pushed fast-forward to `origin/feature/agent-jm-hr-workspace-settings-01`; no merge/release/deployment |
 
 ## Test evidence
 
@@ -42,7 +42,7 @@
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 87efaad58150e737ddde74d75df2c23e55bc6fe9` (before report/commit changes).
+`resume/jm-hr-workspace-isolation-acceptance-01 @ eee842c0b371ce0e6626d376dfa10083aa172ada`; pushed target branch `feature/agent-jm-hr-workspace-settings-01` points to the same SHA.
 
 ### 4. audit scope
 
@@ -83,7 +83,7 @@ Career state retention, Career/HR DOM and accessibility isolation, Return-to-Car
 
 ### 10. Git status
 
-Task source/test/package/report/audit changes only in the isolated worktree; no foreign artifacts. Current remote feature branch remains unchanged at source base until the authorized fast-forward push.
+Clean after signed commit; changes limited to task source/tests/package/report/audit files. No foreign artifacts included.
 
 ### 11. files changed, if any
 
@@ -118,8 +118,8 @@ Task source/test/package/report/audit changes only in the isolated worktree; no 
 
 1. Run the full suite to completion and review the known report-index hash drift — QA/operator.
 2. Obtain independent review if required by owner governance — reviewer.
-3. Sign and push this work to the existing feature branch only; do not merge or deploy — Commander.
+3. Keep the signed checkpoint on the existing feature branch; do not merge or deploy — owner/release governance.
 
 ### 16. current resume point
 
-`After report/index update, run final diff/secret audit, create signed development commit and fast-forward push to feature/agent-jm-hr-workspace-settings-01. No merge/release/deployment.`
+`Checkpoint complete and pushed at eee842c0b371ce0e6626d376dfa10083aa172ada. Remaining optional follow-up: complete the full suite and independent review. No merge/release/deployment.`
