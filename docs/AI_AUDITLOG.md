@@ -13206,3 +13206,12 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Controller: `MAYS-OPENCODE-GO` active; controller validate PASS (20 agents/29 models with unavailable-model warnings); live guard 2 free slots/maxConcurrent 2. Registered controller project path is `/home/dci-student/projects/Mays-Jobsearch`, outside the authorized XREPO workspace, so no managed write was started there. Two P0 agents performed native unmanaged read-only discovery only; both runtime models `MODEL_UNVERIFIED`.
 - Evidence/log: `docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P0-EXECUTION_LOG.md`; `npm run build` PASS, HR focused 83/83 PASS, `git diff --check` PASS.
 - No RIS, AWS, persistence, external HR AI, real people data, PR, main merge, release or deployment action.
+
+2026-12-25 · MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P1 — WS-A DEMO + WS-B JOB DESCRIPTION
+- Status: **WS-A/WS-B IMPLEMENTED / 9 FOCUSED TESTS + BUILD PASS / SHELL INTEGRATION PENDING**.
+- Execution: two native unmanaged workgroups, both actual model `MODEL_UNVERIFIED`; WS-A session `ses_d516d3522ffesSxfKeWgsAsZdv`, WS-B `ses_d516d351effe925jf6hczIYuQt`. No managed run claimed. Controller write path remains unsuitable because configured repo is outside authorized workspace.
+- WS-A: local synthetic HR overview with recruiting activities, positions, process summaries, pending/complete activity toggle, navigation shortcuts and fixture reset; no people identities, API, storage or AI.
+- WS-B: editable description fields, deterministic completeness/ambiguity/repetition analysis via existing `jobDescriptionReview` helpers, source-snippet suggestions, editable preview and explicit confirmation. Exports `toHrRequirementRows(draft)` for WS-C (line-separated mandatory/optional rows with source provenance); category defaults to `other` for WS-C review.
+- Checks: combined P1 focus 4 files / **9 PASS**; `npm run build` PASS; `git diff --check` PASS. Agent-local reported tests WS-A 6/6 and WS-B 3/3.
+- Shared `HrWorkspaceShell`, i18n/CSS/App integration remains Commander-owned and pending. No new dependencies, API, persistence, RIS/AWS, external AI or applicant ranking. No main merge/release/deployment.
+- Log: `docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P1-EXECUTION_LOG.md`.
