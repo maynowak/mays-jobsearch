@@ -25460,3 +25460,179 @@ button.application-status-badge:focus-visible,
     transform: none;
   }
 }
+
+/* =====================================================================
+   JM-HR-WORKSPACE-SETTINGS-01 — Arbeitsbereich (CAREER | HR):
+   reine lokale UI-Präferenz in den Einstellungen. Bestehende Tokens und
+   Klassen werden wiederverwendet; nur scoped Regeln, keine globalen
+   Änderungen. Responsive 320/390/430/768/1440 ohne horizontalen Overflow.
+   ===================================================================== */
+
+.workspace-mode-section {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.workspace-mode-section h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Schmale Viewports (320/390/430): Überschrift und Badge umbrechen. */
+.workspace-mode-section .dashboard-v2__card-heading,
+.hr-workspace-shell .dashboard-v2__card-heading {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.workspace-mode-section__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.workspace-mode-section__legend {
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.workspace-mode-section__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-2);
+}
+
+.workspace-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.workspace-mode-option__input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.workspace-mode-option__body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.workspace-mode-option__label {
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.workspace-mode-option__description {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Aktive Auswahl klar erkennen (Farbe nie allein: Rahmen + Fläche + Radio). */
+.workspace-mode-option--active,
+.workspace-mode-option[data-active='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Tastaturfokus sichtbar — direkt am Radio und an der gesamten Option. */
+.workspace-mode-option__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.workspace-mode-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .workspace-mode-option:hover {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  }
+}
+
+@media (max-width: 560px) {
+  .workspace-mode-section__options {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-mode-option {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-mode-option {
+    transition: none;
+  }
+}
+
+/* Neutraler HR-Shell statt des Karriere-Dashboards. */
+.hr-workspace-shell {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.hr-workspace-shell__card {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 980px;
+}
+
+.hr-workspace-shell h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+  overflow-wrap: anywhere;
+}
+
+.hr-workspace-shell .field-hint {
+  margin-top: 0;
+  max-width: 62ch;
+}
+
+.hr-workspace-shell__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hr-workspace-shell__back {
+  min-height: 44px;
+  min-width: 44px;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .hr-workspace-shell__back {
+    width: 100%;
+  }
+}

@@ -15,6 +15,7 @@ import { deriveStorageConsentOwner } from '../lib/storageConsent';
 import type { PrivacyConsentWiring } from '../lib/privacyConsentWiring';
 import type { ApplicationRepository } from '../lib/applications/repositoryTypes';
 import type { ApplicationStatus } from '../lib/applications/contractTypes';
+import type { WorkspaceMode } from '../lib/workspaceMode';
 
 interface Props {
   cvSection?: ReactNode;
@@ -34,6 +35,9 @@ interface Props {
   careerSummarySourcePending?: boolean;
   onOpenApplicationsStatus?: (status: ApplicationStatus) => void;
   onOpenApplicationsCareer?: () => void;
+  // JM-HR-WORKSPACE-SETTINGS-01: lokale UI-Präferenz an DashboardV2 durchreichen.
+  workspaceMode?: WorkspaceMode;
+  onWorkspaceModeChange?: (mode: WorkspaceMode) => void;
 }
 
 const DashboardV2AuthenticatedPreview = ({
@@ -52,6 +56,8 @@ const DashboardV2AuthenticatedPreview = ({
   careerSummarySourcePending = false,
   onOpenApplicationsStatus,
   onOpenApplicationsCareer,
+  workspaceMode,
+  onWorkspaceModeChange,
 }: Props) => {
   const auth = useAuth();
   const { t } = useLang();
@@ -127,6 +133,8 @@ const DashboardV2AuthenticatedPreview = ({
       careerSummarySourcePending={careerSummarySourcePending}
       onOpenApplicationsStatus={onOpenApplicationsStatus}
       onOpenApplicationsCareer={onOpenApplicationsCareer}
+      workspaceMode={workspaceMode}
+      onWorkspaceModeChange={onWorkspaceModeChange}
     />
   );
 };

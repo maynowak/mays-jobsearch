@@ -17,6 +17,9 @@ import type { ApplicationRepository } from '../lib/applications/repositoryTypes'
 import type { ApplicationStatus } from '../lib/applications/contractTypes';
 import { deriveProfileStatusRows, type ProfileStatusRowId, type ProfileStatusSignals } from '../lib/profileStatus';
 import AccountSection from './AccountSection';
+import WorkspaceModeSection from './WorkspaceModeSection';
+import HrWorkspaceShell from './HrWorkspaceShell';
+import { normalizeWorkspaceMode, type WorkspaceMode } from '../lib/workspaceMode';
 import type { StorageConsentLiveState } from './StorageConsentLive';
 import type { PrivacyConsentWiring } from '../lib/privacyConsentWiring';
 import {
@@ -65,6 +68,11 @@ export interface DashboardV2Props {
   careerSummarySourcePending?: boolean;
   onOpenApplicationsStatus?: (status: ApplicationStatus) => void;
   onOpenApplicationsCareer?: () => void;
+  // JM-HR-WORKSPACE-SETTINGS-01: optionale, rein lokale UI-Präferenz des
+  // Arbeitsbereichs (Standard "CAREER", "HR" optional). Kein Login, keine
+  // Rolle, keine Berechtigung, keine Speicherung — nur eine Anzeigeentscheidung.
+  workspaceMode?: WorkspaceMode;
+  onWorkspaceModeChange?: (mode: WorkspaceMode) => void;
 }
 
 export const DEMO_USER: DashboardUser = {
@@ -123,6 +131,8 @@ const DashboardV2 = ({
   careerSummarySourcePending = false,
   onOpenApplicationsStatus,
   onOpenApplicationsCareer,
+  workspaceMode = 'CAREER',
+  onWorkspaceModeChange,
 }: DashboardV2Props) => {
   const { lang, t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
@@ -347,6 +357,22 @@ const DashboardV2 = ({
     return () => document.body.classList.remove("may-help-open");
   }, [mayOpen]);
 
+  // JM-HR-WORKSPACE-SETTINGS-01: Der HR-Modus ist eine optionale, rein
+  // lokale UI-Präferenz. Sobald er aktiv ist, ersetzt der neutrale Shell das
+  // komplette Karriere-Dashboard (Header, Navigation und Daten) — ohne den
+  // Career-State zu löschen oder Daten abzubrechen. Der Return steht nach
+  // allen Hooks/Effects, damit die Hook-Reihenfolge unverändert bleibt.
+  // activeId bleibt unverändert; „Zurück zu Karriere" landet deshalb wieder
+  // in den Einstellungen, in denen die Wahl getroffen wurde.
+  const normalizedWorkspaceMode = normalizeWorkspaceMode(workspaceMode);
+  if (normalizedWorkspaceMode === 'HR') {
+    return (
+      <HrWorkspaceShell
+        onBackToCareer={() => onWorkspaceModeChange?.('CAREER')}
+      />
+    );
+  }
+
   const closeMay = () => {
     setMayOpen(false);
     mayButtonRef.current?.focus();
@@ -505,7 +531,13 @@ const DashboardV2 = ({
           {activeId === 'cv' && cvSection ? cvSection : activeId === 'applications' && applicationsSection ? applicationsSection : activeId === 'preferences' && preferencesSection ? preferencesSection : activeId === 'settings' ? (
             // JM-ACCOUNT-MANAGEMENT-01 / JM-16: "Mein Konto" steht oben,
             // darunter die unveränderte Datenschutz- und Einwilligungsfläche.
+            // JM-HR-WORKSPACE-SETTINGS-01: darüber die lokale Wahl des
+            // Arbeitsbereichs (UI-Präferenz, ohne Speicherung).
             <>
+              <WorkspaceModeSection
+                mode={normalizedWorkspaceMode}
+                onChange={onWorkspaceModeChange}
+              />
               <AccountSection
                 user={user}
                 identityVerified={storageConsentIdentityVerified}
