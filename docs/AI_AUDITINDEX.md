@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 896 |
-| Einträge mit Report-Verweis | 848 |
-| Verknüpfte Reports | 839 |
+| Log-Einträge | 897 |
+| Einträge mit Report-Verweis | 849 |
+| Verknüpfte Reports | 840 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -1013,4 +1013,5 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-25 | JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01 | **IMPLEMENTED / TARGETED + BROWSER VERIFIED / FULL SUITE NOT VERIFIED** | docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md |
 | 2026-12-25 | MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P0 | **P0 CONTRACT READY / BUILD + FOCUSED REGRESSION PASS / PRODUCT IMPLEMENTATION NOT STARTED**. | docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P0-EXECUTION_LOG.md |
 | 2026-12-25 | MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P1 | **WS-A/WS-B IMPLEMENTED / 9 FOCUSED TESTS + BUILD PASS / SHELL INTEGRATION PENDING**. | docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P1-EXECUTION_LOG.md |
+| 2026-12-25 | MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P2 | **WS-C/WS-D IMPLEMENTED / 21 FOCUSED TESTS + BUILD PASS / SHELL INTEGRATION PENDING**. | docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P2-EXECUTION_LOG.md |
 
