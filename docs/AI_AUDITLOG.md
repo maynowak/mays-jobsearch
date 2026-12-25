@@ -13195,3 +13195,14 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Grenzen: keine Persistenz, RIS/AWS/Cognito/API/HR-AI-Änderung, keine realen Daten; unabhängige Review nicht ausgeführt; Commit/Push nach Abschluss-Gates ausstehend; kein Merge/Release/Deployment.
 - Log: `docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md`
 - Signed commit `eee842c0b371ce0e6626d376dfa10083aa172ada` verified for `maynowak` and pushed fast-forward to `feature/agent-jm-hr-workspace-settings-01`; no merge/release/deployment.
+
+2026-12-25 · MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P0 — CONTRACT AND PIPELINE PLAN
+- Typ: P0-Discovery, Component Inventory, Shared Type Contracts, File Ownership and Pipeline Scheduling.
+- Status: **P0 CONTRACT READY / BUILD + FOCUSED REGRESSION PASS / PRODUCT IMPLEMENTATION NOT STARTED**.
+- Baseline: Jobsearch `feature/agent-jm-hr-workspace-settings-01` reference `b0e02697d49c4666d74877b4cd01b63205184cb3`; local isolated worktree branch `resume/jm-hr-workspace-isolation-acceptance-01`.
+- Reuse: deterministic `jobDescriptionReview` normalization/completeness helpers; existing Card/Badge/DashboardNavigation/mobile switcher; HR in-memory shell/i18n. Existing ManualJobDescriptionPrompt save handler and Career process engine explicitly excluded from reuse.
+- Contract: `src/lib/hrAlphaContracts.ts` defines local synthetic demo, job-description, source-linked requirements and process-step/issue types. No candidate score/ranking, person identity, API, storage or AI field.
+- Ownership/order: Commander owns shared contract, shell/navigation/App/i18n/CSS/integration. WS-A owns HR demo fixtures + overview component; WS-B owns deterministic job-description workspace; WS-C depends on WS-B interface; WS-D owns independent deterministic process workspace. P1 A/B parallel; P2 C/D parallel after B contract gate; integration serialized. Separate signed commit/push per package; no main merge/release.
+- Controller: `MAYS-OPENCODE-GO` active; controller validate PASS (20 agents/29 models with unavailable-model warnings); live guard 2 free slots/maxConcurrent 2. Registered controller project path is `/home/dci-student/projects/Mays-Jobsearch`, outside the authorized XREPO workspace, so no managed write was started there. Two P0 agents performed native unmanaged read-only discovery only; both runtime models `MODEL_UNVERIFIED`.
+- Evidence/log: `docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P0-EXECUTION_LOG.md`; `npm run build` PASS, HR focused 83/83 PASS, `git diff --check` PASS.
+- No RIS, AWS, persistence, external HR AI, real people data, PR, main merge, release or deployment action.
