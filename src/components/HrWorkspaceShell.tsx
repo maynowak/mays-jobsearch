@@ -1,13 +1,25 @@
+import { useState } from 'react';
 import { useLang } from '../i18n';
+import {
+  HR_BACK_TO_CAREER_ITEM_ID,
+  HR_DEFAULT_NAVIGATION_SECTION,
+  HR_NAVIGATION_SECTIONS,
+  resolveHrNavigationSection,
+} from '../lib/hrNavigation';
 import Badge from './ui/Badge';
-import Button from './ui/Button';
 import Card from './ui/Card';
+import DashboardNavigation, {
+  DashboardSectionSwitcher,
+  type DashboardNavigationItem,
+} from './ui/DashboardNavigation';
 
-// JM-HR-WORKSPACE-SETTINGS-01: neutraler Minimal-Shell für den optionalen
-// HR-Anzeigemodus. Der Shell zeigt ausschließlich diesen Modus: keine
-// Karriere-Daten, keine Karriere-Navigation, keine Benutzerinformationen,
-// keine HR-Funktion, kein API-Aufruf, kein Storage. „Zurück zu Karriere"
-// stellt nur die lokale UI-Präferenz wieder her.
+// JM-HR-WORKSPACE-NAVIGATION-01: HR-Arbeitsbereich mit eigener, unabhängiger
+// Navigation (Desktop-Sidebar + mobiler Bereichswechsel). Der aktive Bereich
+// ist reiner lokaler In-Memory-State dieses Shells — keine Persistenz, keine
+// API, keine Rolle/Berechtigung. Es werden ausschließlich HR-Vorschau-Empty-
+// States gezeigt: keine Karriere-Daten, kein Karriere-State, kein Abruf.
+// „Zurück zu Karriere" ist der einzige Button mit diesem Namen und stellt
+// über die bestehende onBackToCareer-Prop nur die lokale UI-Präferenz wieder her.
 
 interface Props {
   onBackToCareer?: () => void;
@@ -15,6 +27,28 @@ interface Props {
 
 const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   const { t } = useLang();
+  const [activeSection, setActiveSection] = useState(
+    HR_DEFAULT_NAVIGATION_SECTION.id
+  );
+
+  const navigationItems: readonly DashboardNavigationItem[] = [
+    ...HR_NAVIGATION_SECTIONS.map((section) => ({
+      id: section.id,
+      label: t(section.labelKey),
+    })),
+    { id: HR_BACK_TO_CAREER_ITEM_ID, label: t('workspace.backToCareer') },
+  ];
+
+  const activeModule = resolveHrNavigationSection(activeSection);
+
+  const handleSelect = (id: string) => {
+    if (id === HR_BACK_TO_CAREER_ITEM_ID) {
+      onBackToCareer?.();
+      return;
+    }
+    setActiveSection(resolveHrNavigationSection(id).id);
+  };
+
   return (
     <div
       className="hr-workspace-shell"
@@ -28,12 +62,53 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
         </div>
         <p className="field-hint">{t('workspace.hr.notice')}</p>
         <p className="field-hint">{t('workspace.hr.dataNote')}</p>
-        <div className="hr-workspace-shell__actions">
-          <Button variant="ghost" className="hr-workspace-shell__back" onClick={onBackToCareer}>
-            {t('workspace.backToCareer')}
-          </Button>
-        </div>
       </Card>
+
+      {/* Responsive-Umschaltung über die bestehenden Dashboard-Klassen:
+          Desktop zeigt die Sidebar, ≤767px den kompakten Bereichswechsel. */}
+      <div className="dashboard-v2__layout hr-workspace-shell__layout">
+        <div className="dashboard-v2__mobile-nav">
+          <DashboardSectionSwitcher
+            items={navigationItems}
+            activeId={activeSection}
+            title={t('workspace.hr.nav.title')}
+            currentLabel={t('workspace.hr.nav.current')}
+            activeLabel={t('workspace.hr.nav.active')}
+            ariaLabel={t('workspace.hr.nav.label')}
+            onSelect={handleSelect}
+          />
+        </div>
+
+        <Card className="dashboard-v2__navigation-card hr-workspace-shell__nav-card">
+          <h2>{t('workspace.hr.nav.title')}</h2>
+          <DashboardNavigation
+            items={navigationItems}
+            activeId={activeSection}
+            ariaLabel={t('workspace.hr.nav.title')}
+            onSelect={handleSelect}
+          />
+        </Card>
+
+        <main
+          className="hr-workspace-shell__main"
+          aria-labelledby="hr-workspace-module-title"
+        >
+          <Card className="hr-workspace-shell__module">
+            <div className="dashboard-v2__card-heading">
+              <h2 id="hr-workspace-module-title">{t(activeModule.labelKey)}</h2>
+              <Badge tone="soon">{t('workspace.hr.module.previewBadge')}</Badge>
+            </div>
+            <p className="field-hint">{t(activeModule.descriptionKey)}</p>
+            <p className="field-hint">{t('workspace.hr.module.previewNote')}</p>
+            <p className="field-hint">{t('workspace.hr.module.noData')}</p>
+            {activeModule.id === 'settings' ? (
+              <p className="field-hint">
+                {t('workspace.hr.module.settingsReturn')}
+              </p>
+            ) : null}
+          </Card>
+        </main>
+      </div>
     </div>
   );
 };

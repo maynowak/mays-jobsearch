@@ -971,7 +971,41 @@ const en: Dict = {
   "workspace.activeWorkspace": "Active workspace",
   "workspace.hr.notice": "This is a prepared local UI mode. HR features will follow later.",
   "workspace.hr.dataNote": "No Career data is displayed or transferred in this mode.",
-  "workspace.backToCareer": "Back to Career",
+  "workspace.backToCareer": "Return to Career",
+  // JM-HR-WORKSPACE-NAVIGATION-01: HR-Navigation (Desktop-Sidebar + mobiler
+  // Bereichswechsel) und die lokalen Empty-States der HR-Module.
+  "workspace.hr.nav.title": "Section navigation",
+  "workspace.hr.nav.label": "Switch HR section",
+  "workspace.hr.nav.current": "Current section",
+  "workspace.hr.nav.active": "current",
+  "workspace.hr.nav.overview": "HR Overview",
+  "workspace.hr.nav.recruiting": "Recruiting",
+  "workspace.hr.nav.processManagement": "Process Management",
+  "workspace.hr.nav.hrIntelligence": "HR Intelligence",
+  "workspace.hr.nav.communication": "Communication",
+  "workspace.hr.nav.dataExchange": "Data Exchange",
+  "workspace.hr.nav.settings": "Settings",
+  "workspace.hr.module.overview":
+    "Start here: an overview of recruiting activity and HR processes is planned for this area. This HR module is upcoming — a local preview with no HR data active.",
+  "workspace.hr.module.recruiting":
+    "Vacancies and candidates will be managed in this area. This HR module is upcoming — a local preview with no HR data active.",
+  "workspace.hr.module.processManagement":
+    "HR workflows and approval steps will be organised in this area. This HR module is upcoming — a local preview with no HR data active.",
+  "workspace.hr.module.hrIntelligence":
+    "HR analyses and insights are planned for this area, without any external HR AI. This HR module is upcoming — a local preview with no HR data active.",
+  "workspace.hr.module.communication":
+    "Messages and templates for applicants and colleagues will live in this area. This HR module is upcoming — a local preview with no HR data active.",
+  "workspace.hr.module.dataExchange":
+    "Imports and exports of HR data will live in this area. This HR module is upcoming — a local preview with no HR data active.",
+  "workspace.hr.module.settings":
+    "HR workspace preferences will be configured in this area. This HR module is upcoming — a local preview with no HR data active.",
+  "workspace.hr.module.previewBadge": "Upcoming",
+  "workspace.hr.module.previewNote":
+    "This HR module is a local preview only. It is not connected to any HR system and follows in a later release.",
+  "workspace.hr.module.noData":
+    "No HR data is active here — nothing is loaded, stored or sent from this preview.",
+  "workspace.hr.module.settingsReturn":
+    "Use “Return to Career” in the navigation to go back to the Career workspace.",
   "dashboard.may.greeting": "Hello, I'm May! I help with your applications.",
   "dashboard.may.button": "Help from May",
   "dashboard.development.title": "Mays Job Matcher is being developed",
@@ -3885,6 +3919,40 @@ const de: Dict = {
   "workspace.hr.notice": "Dies ist ein vorbereiteter lokaler Anzeigemodus. HR-Funktionen folgen später.",
   "workspace.hr.dataNote": "In diesem Modus werden keine Karriere-Daten angezeigt oder übertragen.",
   "workspace.backToCareer": "Zurück zu Karriere",
+  // JM-HR-WORKSPACE-NAVIGATION-01: HR-Navigation (Desktop-Sidebar + mobiler
+  // Bereichswechsel) und die lokalen Empty-States der HR-Module.
+  "workspace.hr.nav.title": "Bereichsnavigation",
+  "workspace.hr.nav.label": "HR-Bereich wechseln",
+  "workspace.hr.nav.current": "Aktueller Bereich",
+  "workspace.hr.nav.active": "aktuell",
+  "workspace.hr.nav.overview": "HR-Übersicht",
+  "workspace.hr.nav.recruiting": "Recruiting",
+  "workspace.hr.nav.processManagement": "Prozessmanagement",
+  "workspace.hr.nav.hrIntelligence": "HR-Intelligenz",
+  "workspace.hr.nav.communication": "Kommunikation",
+  "workspace.hr.nav.dataExchange": "Datenaustausch",
+  "workspace.hr.nav.settings": "Einstellungen",
+  "workspace.hr.module.overview":
+    "Startpunkt: Hier ist eine Übersicht über Recruiting-Aktivitäten und HR-Prozesse geplant. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+  "workspace.hr.module.recruiting":
+    "Hier werden Stellen und Kandidatinnen sowie Kandidaten verwaltet. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+  "workspace.hr.module.processManagement":
+    "Hier werden HR-Workflows und Freigabeschritte organisiert. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+  "workspace.hr.module.hrIntelligence":
+    "Hier sind HR-Analysen und Auswertungen geplant, ohne externe HR-KI. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+  "workspace.hr.module.communication":
+    "Hier liegen Nachrichten und Vorlagen für Bewerberinnen, Bewerber und Kolleginnen, Kollegen. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+  "workspace.hr.module.dataExchange":
+    "Hier liegen Import und Export von HR-Daten. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+  "workspace.hr.module.settings":
+    "Hier werden Einstellungen des HR-Arbeitsbereichs konfiguriert. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+  "workspace.hr.module.previewBadge": "Demnächst",
+  "workspace.hr.module.previewNote":
+    "Dieses HR-Modul ist nur eine lokale Vorschau. Es ist an kein HR-System angebunden und folgt in einer späteren Version.",
+  "workspace.hr.module.noData":
+    "Hier sind keine HR-Daten aktiv — aus dieser Vorschau wird nichts geladen, gespeichert oder gesendet.",
+  "workspace.hr.module.settingsReturn":
+    "Mit „Zurück zu Karriere“ in der Navigation wechselst du zurück zum Karriere-Arbeitsbereich.",
   "dashboard.may.greeting": "Hallo, ich bin May! Ich helfe dir bei deinen Bewerbungen.",
   "dashboard.may.button": "Hilfe von May",
   "dashboard.development.title": "Mays Job Matcher wird weiterentwickelt",

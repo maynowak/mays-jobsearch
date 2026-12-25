@@ -25598,13 +25598,16 @@ button.application-status-badge:focus-visible,
   display: grid;
   gap: var(--space-3);
   min-width: 0;
+  /* Nie breiter als der Inhalt: 320/390/430/768/1440 ohne horizontalen
+     Überlauf, zentriert wie der bestehende Karriere-Shell. */
+  width: min(1180px, 100%);
+  margin-inline: auto;
 }
 
 .hr-workspace-shell__card {
   display: grid;
   gap: var(--space-3);
   min-width: 0;
-  max-width: 980px;
 }
 
 .hr-workspace-shell h1 {

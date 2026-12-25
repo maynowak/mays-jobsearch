@@ -57,17 +57,18 @@ function renderControlledDashboard(
 }
 
 function expectMinimalHrShell() {
-  const hrLandmark =
-    screen.queryByRole('heading', {
+  const hrLandmarks = [
+    ...screen.queryAllByRole('heading', {
       name: /HR|Personalwesen|Human Resources/i,
-    }) ??
-    screen.queryByRole('region', {
+    }),
+    ...screen.queryAllByRole('region', {
       name: /HR|Personalwesen|Human Resources/i,
-    });
+    }),
+  ];
   const hrVisibleText = screen
     .queryAllByText(/HR|Personalwesen|Human Resources/i)
     .some((element) => !element.closest('label, fieldset, [role="radiogroup"]'));
-  expect(Boolean(hrLandmark) || hrVisibleText).toBe(true);
+  expect(hrLandmarks.length > 0 || hrVisibleText).toBe(true);
   expect(document.body.textContent).toMatch(/HR|Personalwesen|Human Resources/i);
 }
 
