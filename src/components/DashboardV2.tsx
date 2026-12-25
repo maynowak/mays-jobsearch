@@ -144,6 +144,9 @@ const DashboardV2 = ({
   const [pendingPrivacySection, setPendingPrivacySection] =
     useState<PrivacySectionId | null>(() => privacySectionFromHash());
   const [pendingMocefFocus, setPendingMocefFocus] = useState(false);
+  const [localWorkspaceMode, setLocalWorkspaceMode] = useState<WorkspaceMode>(
+    () => normalizeWorkspaceMode(workspaceMode)
+  );
   // JM-ACCOUNT-MANAGEMENT-01 / JM-22: Live-Status der Bewerbungsspeicherung
   // für die Zusammenfassung in „Mein Konto“ (keine zweite Abfrage).
   const [applicationConsent, setApplicationConsent] =
@@ -358,20 +361,22 @@ const DashboardV2 = ({
   }, [mayOpen]);
 
   // JM-HR-WORKSPACE-SETTINGS-01: Der HR-Modus ist eine optionale, rein
-  // lokale UI-Präferenz. Sobald er aktiv ist, ersetzt der neutrale Shell das
-  // komplette Karriere-Dashboard (Header, Navigation und Daten) — ohne den
-  // Career-State zu löschen oder Daten abzubrechen. Der Return steht nach
-  // allen Hooks/Effects, damit die Hook-Reihenfolge unverändert bleibt.
-  // activeId bleibt unverändert; „Zurück zu Karriere" landet deshalb wieder
-  // in den Einstellungen, in denen die Wahl getroffen wurde.
-  const normalizedWorkspaceMode = normalizeWorkspaceMode(workspaceMode);
-  if (normalizedWorkspaceMode === 'HR') {
-    return (
-      <HrWorkspaceShell
-        onBackToCareer={() => onWorkspaceModeChange?.('CAREER')}
-      />
-    );
-  }
+  // lokale UI-Präferenz. Beide Root-Bereiche bleiben gemountet, damit lokale
+  // Career-Arbeitszustände beim Wechsel nicht verloren gehen. Der inaktive
+  // Bereich ist nativ hidden und inert: weder sichtbar, im Accessibility-Tree
+  // noch per Tastatur bedienbar. Der Return steht nach allen Hooks/Effects,
+  // damit die Hook-Reihenfolge unverändert bleibt.
+  const normalizedWorkspaceMode = onWorkspaceModeChange
+    ? normalizeWorkspaceMode(workspaceMode)
+    : localWorkspaceMode;
+  const changeWorkspaceMode = (mode: WorkspaceMode) => {
+    if (onWorkspaceModeChange) {
+      onWorkspaceModeChange(mode);
+      return;
+    }
+    setLocalWorkspaceMode(mode);
+  };
+  const isHrWorkspace = normalizedWorkspaceMode === 'HR';
 
   const closeMay = () => {
     setMayOpen(false);
@@ -403,11 +408,13 @@ const DashboardV2 = ({
   ];
 
   return (
-    <div
-      className={`dashboard-v2${activeId === "applications" ? " dashboard-v2--applications" : ""}${workspaceExpandedActive ? " dashboard-v2--workspace-expanded" : ""}`}
-      data-workspace-expanded={workspaceExpandedActive ? "true" : "false"}
-      aria-labelledby="dashboard-v2-title"
-    >
+    <div className="dashboard-v2-workspace-host" data-workspace-mode={normalizedWorkspaceMode}>
+      <div hidden={isHrWorkspace} inert={isHrWorkspace}>
+        <div
+          className={`dashboard-v2${activeId === "applications" ? " dashboard-v2--applications" : ""}${workspaceExpandedActive ? " dashboard-v2--workspace-expanded" : ""}`}
+          data-workspace-expanded={workspaceExpandedActive ? "true" : "false"}
+          aria-labelledby="dashboard-v2-title"
+        >
       <header className="dashboard-v2__header">
         <span className="dashboard-v2__header-waves" aria-hidden="true" />
         <img
@@ -536,7 +543,7 @@ const DashboardV2 = ({
             <>
               <WorkspaceModeSection
                 mode={normalizedWorkspaceMode}
-                onChange={onWorkspaceModeChange}
+                onChange={changeWorkspaceMode}
               />
               <AccountSection
                 user={user}
@@ -689,6 +696,13 @@ const DashboardV2 = ({
             </>
           )}
         </main>
+      </div>
+        </div>
+      </div>
+      <div hidden={!isHrWorkspace} inert={!isHrWorkspace}>
+        <HrWorkspaceShell
+          onBackToCareer={() => changeWorkspaceMode('CAREER')}
+        />
       </div>
     </div>
   );

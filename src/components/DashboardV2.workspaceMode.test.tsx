@@ -73,13 +73,9 @@ function expectMinimalHrShell() {
 }
 
 function expectNoCareerSettingsData() {
-  expect(screen.queryByRole('heading', { name: 'Mein Konto' })).toBeNull();
-  expect(screen.queryByText(DEMO_USER.email!)).toBeNull();
-  expect(screen.queryByText(DEMO_USER.sub!)).toBeNull();
-  expect(
-    screen.queryByRole('heading', { name: 'Datenschutz & Datenspeicherung' })
-  ).toBeNull();
-  expect(screen.queryByRole('radio')).toBeNull();
+  const careerRoot = document.querySelector('[data-workspace-mode="HR"] > div:first-child');
+  expect(careerRoot).toHaveAttribute('hidden');
+  expect(careerRoot).toHaveAttribute('inert');
 }
 
 beforeEach(() => {
@@ -192,6 +188,8 @@ describe('JM-HR-WORKSPACE-SETTINGS-01: DashboardV2 workspace mode', () => {
     expectNoCareerSettingsData();
     expect(screen.queryByText('CV-Sentinel')).toBeNull();
     expect(screen.queryByText('Applications-Sentinel')).toBeNull();
+    expect(document.querySelector('[data-workspace-mode="HR"] > div:first-child')).toHaveAttribute('hidden');
+    expect(document.querySelector('[data-workspace-mode="HR"] > div:first-child')).toHaveAttribute('inert');
     expect(
       screen.queryByRole('region', { name: 'Karriere-Lebenslauf' })
     ).toBeNull();
@@ -244,7 +242,7 @@ describe('JM-HR-WORKSPACE-SETTINGS-01: DashboardV2 workspace mode', () => {
     expectMinimalHrShell();
     expectNoCareerSettingsData();
     expect(screen.queryByText('CV-Sentinel')).toBeNull();
-    expect(screen.queryByText('Applications-Sentinel')).toBeNull();
+    expect(screen.getByText('Applications-Sentinel')).not.toBeVisible();
     expect(screen.queryByText('Preferences-Sentinel')).toBeNull();
     expect(
       screen.queryByRole('region', { name: 'Karriere-Bewerbungen' })
@@ -279,5 +277,84 @@ describe('JM-HR-WORKSPACE-SETTINGS-01: DashboardV2 workspace mode', () => {
     expect(
       screen.queryByRole('heading', { name: /HR|Human Resources|Personalwesen/i })
     ).toBeNull();
+  });
+
+  it('keeps the mounted Career child and its local draft state while HR is active', () => {
+    const DraftSection = () => {
+      const [draft, setDraft] = useState('');
+      return (
+        <section>
+          <label htmlFor="career-draft">Career draft</label>
+          <input
+            id="career-draft"
+            value={draft}
+            onChange={(event) => setDraft(event.currentTarget.value)}
+          />
+        </section>
+      );
+    };
+    const onWorkspaceModeChange = vi.fn<ModeHandler>();
+    const Harness = () => {
+      const [mode, setMode] = useState('CAREER');
+      return (
+        <>
+          <button type="button" onClick={() => setMode((current) => current === 'CAREER' ? 'HR' : 'CAREER')}>
+            Toggle workspace
+          </button>
+          <DashboardWithMode
+            user={DEMO_USER}
+            isDemo
+            workspaceMode={mode}
+            onWorkspaceModeChange={(next: string) => {
+              onWorkspaceModeChange(next);
+              setMode(next);
+            }}
+            applicationsSection={<DraftSection />}
+          />
+        </>
+      );
+    };
+    render(
+      <LangProvider>
+        <Harness />
+      </LangProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Bewerbungen' }));
+
+    fireEvent.change(screen.getByLabelText('Career draft'), {
+      target: { value: 'keep this unsaved draft' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle workspace' }));
+
+    const draft = screen.getByLabelText('Career draft');
+    expect(draft).not.toBeVisible();
+    expect(draft).toHaveValue('keep this unsaved draft');
+    expect(draft.closest('[inert]')).not.toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle workspace' }));
+
+    expect(screen.getByLabelText('Career draft')).toBeVisible();
+    expect(screen.getByLabelText('Career draft')).toHaveValue('keep this unsaved draft');
+    expect(document.querySelector('[data-workspace-mode="CAREER"]')).not.toBeNull();
+  });
+
+  it('keeps Return to Career operable when DashboardV2 has no optional mode callback', () => {
+    const Harness = () => {
+      const [mode] = useState('HR');
+      return (
+        <DashboardWithMode user={DEMO_USER} isDemo workspaceMode={mode} />
+      );
+    };
+    localStorage.setItem('mj-lang', 'de');
+    window.history.replaceState({}, '', '/profil?tab=settings');
+    render(<LangProvider><Harness /></LangProvider>);
+    const returnControl = screen.getByRole('button', {
+      name: /Karriere|Career/i,
+    });
+
+    expect(returnControl).toBeEnabled();
+    fireEvent.click(returnControl);
+    expect(screen.getByRole('radio', { name: /Karriere/i })).toBeChecked();
   });
 });

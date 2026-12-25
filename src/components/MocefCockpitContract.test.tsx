@@ -190,7 +190,8 @@ describe("MOCEF_COCKPIT_CONTRACT — package 4: heading hierarchy and position",
     expect(within(careerSection).getByText("Abschnitt 2 von 3")).toBeInTheDocument();
     expect(within(managementSection).getByText("Abschnitt 3 von 3")).toBeInTheDocument();
 
-    const headings = [...container.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")];
+    const headings = [...container.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")]
+      .filter((heading) => !heading.closest('[hidden]'));
     expect(headings.filter((heading) => heading.tagName === "H1")).toHaveLength(1);
     let previous = 0;
     for (const heading of headings) {

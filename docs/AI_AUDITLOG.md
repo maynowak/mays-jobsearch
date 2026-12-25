@@ -13184,3 +13184,13 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - **Git hygiene:** `AGENTS.md` (modified stale task note) and `NOT_RUN_REPORT.md` (untracked) preserved/unstaged; signed commit and push to `feature/agent-jm-hr-workspace-settings-01` are executed after report authoring; exact SHA/remote evidence in Commander final handoff.
 - Log: docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-EXECUTION-LOG.md
 - Log: docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-FINAL-ACCEPTANCE.md
+
+2026-12-25 · JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01 — CAREER/HR ISOLATION ACCEPTANCE
+- Typ: Career-State-Preservation, Workspace-Isolation, Return-Fallback, Chromium-Responsive-/Keyboard-/i18n-Acceptance, Regression
+- Status: **IMPLEMENTED / TARGETED + BROWSER VERIFIED / FULL SUITE NOT VERIFIED**
+- Source branch: `feature/agent-jm-hr-workspace-settings-01` at reference `87efaad58150e737ddde74d75df2c23e55bc6fe9`; resumed in isolated worktree/branch `resume/jm-hr-workspace-isolation-acceptance-01`; no merge, release or deployment.
+- Umsetzung: Career- und HR-Root bleiben gemountet; inaktive Seite mit nativem `hidden` + `inert` aus Layout, Accessibility-Tree und Tabreihenfolge entfernt; Career-Draft-/Child-State bleibt beim Wechsel im Speicher. Standalone `DashboardV2` erhält einen lokalen In-Memory-Return-Fallback ohne Parent-Callback. HR-Mobile-Selector verwendet einen eigenen ID-Namespace, damit Career-/HR-Navigation ohne doppelte IDs koexistieren.
+- QA: fokussierte Suite **114/114 PASS**; Browser-E2E Chromium bei **320/390/430/768/1440 px**, Keyboard Enter, mobiles Select, DE→EN mit erhaltener HR-Sektion und keine zusätzlichen API-Aufrufe **PASS**; Screenshots synthetisch unter `/tmp/opencode/jm-hr-workspace-isolation-acceptance-01/`; TypeScript/Build PASS; `node --check`, `git diff --check`, `npm run audit:check` PASS.
+- Vollsuite: `npx vitest run --maxWorkers=1` nach 600 Sekunden Timeout **NOT_VERIFIED**; kein Full-Suite-PASS behauptet. Vorherige Runde enthielt zusätzlich einen Report-Index-Evidence-Hash-Drift, nicht durch diese Feature-Änderung behoben.
+- Grenzen: keine Persistenz, RIS/AWS/Cognito/API/HR-AI-Änderung, keine realen Daten; unabhängige Review nicht ausgeführt; Commit/Push nach Abschluss-Gates ausstehend; kein Merge/Release/Deployment.
+- Log: `docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md`

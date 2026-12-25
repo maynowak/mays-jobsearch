@@ -231,7 +231,7 @@ function expectActiveSection(
   expect(activeOption!.textContent).toContain(active.label);
   expect(activeOption!.textContent).toContain(copy.activeLabel);
 
-  const current = document.getElementById('dashboard-section-current');
+  const current = document.getElementById('hr-dashboard-section-current');
   expect(current).not.toBeNull();
   expect(current!.textContent).toContain(copy.currentLabel);
   expect(current!.textContent).toContain(active.label);
@@ -329,7 +329,7 @@ describe.each(['de', 'en'] as const)(
       });
 
       expect(select).toHaveAccessibleName(copy.selectLabel);
-      expect(select.id).toBe('dashboard-section-select');
+      expect(select.id).toBe('hr-dashboard-section-select');
       const label = document.querySelector<HTMLLabelElement>(
         `label[for="${select.id}"]`
       );
@@ -599,7 +599,7 @@ describe('DashboardV2 HR navigation integration', () => {
     expect(
       screen.getByRole('heading', { name: 'Personalwesen (HR)' })
     ).toBeInTheDocument();
-    expect(screen.queryByText('Applications-Sentinel')).toBeNull();
+    expect(screen.getByText('Applications-Sentinel')).not.toBeVisible();
     expect(
       screen.queryByRole('region', { name: 'Karriere-Bewerbungen' })
     ).toBeNull();
@@ -650,9 +650,7 @@ describe('DashboardV2 HR navigation integration', () => {
       </LangProvider>
     );
 
-    const select = screen.getByRole('combobox', {
-      name: 'HR-Bereich wechseln',
-    }) as HTMLSelectElement;
+    const select = screen.getByRole('combobox') as HTMLSelectElement;
     fireEvent.change(select, { target: { value: 'settings' } });
     expect(getModuleHeading()).toHaveTextContent('Einstellungen');
     expect(getModuleMain()).toHaveTextContent(

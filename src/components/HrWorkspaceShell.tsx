@@ -75,6 +75,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
             currentLabel={t('workspace.hr.nav.current')}
             activeLabel={t('workspace.hr.nav.active')}
             ariaLabel={t('workspace.hr.nav.label')}
+            idPrefix="hr-dashboard-section"
             onSelect={handleSelect}
           />
         </div>
