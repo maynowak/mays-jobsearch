@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLang } from '../i18n';
 import {
   HR_BACK_TO_CAREER_ITEM_ID,
   HR_DEFAULT_NAVIGATION_SECTION,
   HR_NAVIGATION_SECTIONS,
+  HR_QUICK_NAVIGATION_GROUPS,
   resolveHrNavigationSection,
 } from '../lib/hrNavigation';
 import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
@@ -46,6 +47,8 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   const [activeSection, setActiveSection] = useState(
     HR_DEFAULT_NAVIGATION_SECTION.id
   );
+  const [activeQuickDestination, setActiveQuickDestination] = useState<string | null>(null);
+  const [pendingTargetId, setPendingTargetId] = useState<string | null>(null);
 
   const navigationItems: readonly DashboardNavigationItem[] = [
     ...HR_NAVIGATION_SECTIONS.map((section) => ({
@@ -57,12 +60,41 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
 
   const activeModule = resolveHrNavigationSection(activeSection);
 
+  useEffect(() => {
+    if (!pendingTargetId) return;
+    const target = document.getElementById(pendingTargetId);
+    if (!target || target.closest('[hidden]')) {
+      setPendingTargetId(null);
+      return;
+    }
+    const focusTarget = target.matches('h1, h2, h3, [tabindex]')
+      ? target
+      : target.querySelector<HTMLElement>('[data-dialog-return-focus], h1, h2, h3, [tabindex]');
+    const reduceMotion = typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView?.({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    focusTarget?.focus({ preventScroll: true });
+    setPendingTargetId(null);
+  }, [activeSection, pendingTargetId]);
+
   const handleSelect = (id: string) => {
     if (id === HR_BACK_TO_CAREER_ITEM_ID) {
       onBackToCareer?.();
       return;
     }
-    setActiveSection(resolveHrNavigationSection(id).id);
+    const sectionId = resolveHrNavigationSection(id).id;
+    setActiveSection(sectionId);
+    const firstDestination = HR_QUICK_NAVIGATION_GROUPS
+      .flatMap((group) => group.destinations)
+      .find((destination) => destination.sectionId === sectionId);
+    setActiveQuickDestination(firstDestination?.id ?? null);
+    setPendingTargetId(null);
+  };
+
+  const handleQuickNavigate = (destinationId: string, sectionId: string, targetId: string) => {
+    setActiveQuickDestination(destinationId);
+    setActiveSection(resolveHrNavigationSection(sectionId).id);
+    setPendingTargetId(targetId);
   };
 
   return (
@@ -118,6 +150,35 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                   ? t('hrAlpha.module.localAlpha') : t('workspace.hr.module.previewBadge')}
               </Badge>
             </div>
+            <nav className="hr-workspace-shell__quick-nav" aria-label={t('workspace.hr.nav.quickAccess')}>
+              <div className="hr-workspace-shell__quick-nav-groups">
+                {HR_QUICK_NAVIGATION_GROUPS.map((group) => (
+                  <details
+                    className="hr-workspace-shell__quick-nav-group"
+                    key={group.id}
+                    open={group.destinations.some((destination) => destination.id === activeQuickDestination)}
+                    data-hr-quick-group={group.id}
+                  >
+                    <summary>{t(group.labelKey)}</summary>
+                    <ul>
+                      {group.destinations.map((destination) => (
+                        <li key={destination.id}>
+                          <button
+                            type="button"
+                            className={`hr-workspace-shell__quick-nav-link${destination.id === activeQuickDestination ? ' hr-workspace-shell__quick-nav-link--active' : ''}`}
+                            data-hr-quick-target={destination.id}
+                            aria-current={destination.id === activeQuickDestination ? 'page' : undefined}
+                            onClick={() => handleQuickNavigate(destination.id, destination.sectionId, destination.targetId)}
+                          >
+                            {t(destination.labelKey)}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </div>
+            </nav>
             <div data-hr-module="overview" tabIndex={-1} hidden={activeSection !== 'overview'} inert={activeSection !== 'overview'}>
               <HrDemoOverview onNavigate={setActiveSection} />
             </div>

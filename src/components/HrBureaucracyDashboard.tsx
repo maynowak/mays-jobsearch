@@ -33,7 +33,7 @@ export default function HrBureaucracyDashboard({ original, proposal, deadlineDra
 
   return (
     <section className="hr-alpha-workspace" data-hr-bureaucracy-dashboard aria-labelledby="hr03-bureaucracy-dashboard-title">
-      <h2 id="hr03-bureaucracy-dashboard-title">{t('hr03.dashboard.heading')}</h2>
+      <h2 id="hr03-bureaucracy-dashboard-title" data-dialog-return-focus tabIndex={-1}>{t('hr03.dashboard.heading')}</h2>
       <p data-hr03-dashboard-provenance>{t('hr03.dashboard.provenanceNotice')}</p>
       <p>{t('hr03.dashboard.localOnly')}</p>
 

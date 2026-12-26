@@ -28,6 +28,7 @@ interface SectionCopy {
 interface LocalizedCopy {
   navTitle: string;
   selectLabel: string;
+  quickAccessLabel: string;
   currentLabel: string;
   activeLabel: string;
   back: string;
@@ -55,6 +56,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
   de: {
     navTitle: 'Bereichsnavigation',
     selectLabel: 'HR-Bereich wechseln',
+    quickAccessLabel: 'Direktzugriff auf HR-Module',
     currentLabel: 'Aktueller Bereich',
     activeLabel: 'aktuell',
     back: 'Zurück zu Karriere',
@@ -118,6 +120,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
   en: {
     navTitle: 'Section navigation',
     selectLabel: 'Switch HR section',
+    quickAccessLabel: 'Quick access to HR modules',
     currentLabel: 'Current section',
     activeLabel: 'current',
     back: 'Return to Career',
@@ -390,6 +393,28 @@ describe.each(['de', 'en'] as const)(
       );
       expect(label).not.toBeNull();
       expect(label).toHaveTextContent(copy.selectLabel);
+    });
+
+    it('provides grouped direct access to all functional panels and focuses the selected panel', () => {
+      renderHrShell(lang);
+      const quickNav = screen.getByRole('navigation', { name: copy.quickAccessLabel });
+      const destinations = Array.from(
+        quickNav.querySelectorAll<HTMLButtonElement>('[data-hr-quick-target]'),
+      );
+      expect(destinations.map((button) => button.dataset.hrQuickTarget)).toEqual([
+        'jobDescription', 'newWork', 'requirements', 'interview', 'processDefinition',
+        'processRedundancy', 'approvalWorkflow', 'deadlineIntelligence', 'bureaucracyDashboard', 'communication',
+      ]);
+      expect(quickNav.querySelectorAll('[data-hr-quick-group]')).toHaveLength(4);
+
+      fireEvent.click(quickNav.querySelector('[data-hr-quick-target="requirements"]')!);
+      expect(document.querySelector('[data-hr-module="hrIntelligence"]')).toBeVisible();
+      expect(document.activeElement).toHaveAttribute('id', 'hr-requirements-title');
+
+      fireEvent.click(quickNav.querySelector('[data-hr-quick-target="bureaucracyDashboard"]')!);
+      expect(document.querySelector('[data-hr-module="processManagement"]')).toBeVisible();
+      expect(document.activeElement).toHaveAttribute('id', 'hr03-bureaucracy-dashboard-title');
+      expect(quickNav.querySelector('[data-hr-quick-target="bureaucracyDashboard"]')).toHaveAttribute('aria-current', 'page');
     });
 
     it('defaults to HR Overview with localized empty state and active indicators', () => {

@@ -976,6 +976,7 @@ const en: Dict = {
   // Bereichswechsel) und die lokalen Empty-States der HR-Module.
   "workspace.hr.nav.title": "Section navigation",
   "workspace.hr.nav.label": "Switch HR section",
+  "workspace.hr.nav.quickAccess": "Quick access to HR modules",
   "workspace.hr.nav.current": "Current section",
   "workspace.hr.nav.active": "current",
   "workspace.hr.nav.overview": "HR Overview",
@@ -4329,6 +4330,7 @@ const de: Dict = {
   // Bereichswechsel) und die lokalen Empty-States der HR-Module.
   "workspace.hr.nav.title": "Bereichsnavigation",
   "workspace.hr.nav.label": "HR-Bereich wechseln",
+  "workspace.hr.nav.quickAccess": "Direktzugriff auf HR-Module",
   "workspace.hr.nav.current": "Aktueller Bereich",
   "workspace.hr.nav.active": "aktuell",
   "workspace.hr.nav.overview": "HR-Übersicht",

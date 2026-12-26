@@ -36,8 +36,8 @@
 
 | Phase / pipeline | Owner / state | Exclusive write scope | Dependencies and gates |
 |---|---|---|---|
-| P1 WS-A Visual Design/Readability | Commander unless authorized free workgroup becomes available; READY | `src/styles.css` HR-scoped visual/layout rules only, associated visual styles tests if needed; no shell/navigation writes | P0 token/pattern discovery; quality gate visual contrast/readability + no global design overrides |
-| P1 WS-B Navigation/Workspace Switching | Commander; READY | `src/lib/hrNavigation.ts`, `src/components/HrWorkspaceShell.tsx`, `src/components/HrWorkspaceNavigation.test.tsx`; may adjust `DashboardV2.workspaceMode.test.tsx` only for navigation contracts | P0; direct module IDs and anchor targets agreed before write; no `styles.css` ownership |
+| P1 WS-A Visual Design/Readability | Commander (free subagent launch rejected); DONE | `src/styles.css` HR-scoped visual/layout rules only | P0 token/pattern discovery; focused build/test PASS; visual pixel/screenshot gate pending |
+| P1 WS-B Navigation/Workspace Switching | Commander (free subagent launch rejected); DONE | `hrNavigation.ts`, `HrWorkspaceShell.tsx`, `HrWorkspaceNavigation.test.tsx`, `DashboardV2.workspaceMode.test.tsx`, shared i18n quick-access label | P0; direct target map fixed; focused 40 tests/build PASS |
 | P2 WS-C Editor/Analysis Experience | Commander; WAITING for P1 | `HrJobDescriptionWorkspace.tsx`/test, `HrRequirementsWorkspace.tsx`/test, `HrInterviewWorkspace.tsx`/test; no i18n or process files | P1 navigation/surface contracts; preserve original and current draft state; focused tests |
 | P2 WS-D Process Management UX | Commander; WAITING for P1 | `HrProcessWorkspace.tsx`/test, `HrProcessRedundancyPanel.tsx`/test, `HrApprovalWorkflowPanel.tsx`/test, `HrDeadlineWorkspace.tsx`/test; no JobDescription/Interview or shell files | P1 navigation/surface contracts; reuse current process/deadline contracts and no separate engine |
 | P3 WS-E Draft/Communication UX | Commander; WAITING for P2 | `HrCommunicationWorkspace.tsx`/test, `src/lib/hrCommunicationTemplates.ts`/test if needed; no shell/i18n CSS ownership | Existing in-memory draft behavior; no new persistence or send path |
@@ -62,7 +62,7 @@
 
 ### 1. current status
 
-`P0 BASELINE/REUSE DISCOVERY COMPLETE; exact independent Preview findings remain UNKNOWN; P1 ownership and scopes documented.`
+`P0 DISCOVERY COMPLETE; P1 WS-A/WS-B IMPLEMENTED AND VERIFIED (40 TESTS + BUILD); exact Preview findings remain UNKNOWN; P2 pending.`
 
 ### 2. audit date/time
 
@@ -83,7 +83,8 @@ Orchestra-03 current implementation, Preview source search, existing Career desi
 - Existing HR modules/design patterns/theme scope — DONE/initial pass.
 - Referenced independent Preview findings — NOT_FOUND; exact findings UNKNOWN.
 - Parallel ownership/dependencies/quality gates — DONE/documented.
-- Product changes — NOT_STARTED.
+- P1 WS-A visual token-based CSS and P1 WS-B grouped direct module nav — DONE locally; signed/pushed checkpoint pending at report update.
+- P2 editor/process UX — NOT_STARTED.
 
 ### 6. actual findings
 
@@ -102,6 +103,7 @@ Orchestra-03 current implementation, Preview source search, existing Career desi
 - `docs/reports/JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md:13-17,60-65,110-123` — earlier isolation/browser/full-suite open gates; not the supplied Preview findings.
 - `src/components/ui/{Card,Badge,Button,DashboardNavigation}.tsx`; `src/components/AtsOverlay.tsx:490-545`; `src/styles.css:1-80`; `src/career-dashboard-themes.css:53-70,375-385` — reuse patterns/tokens/theme scope.
 - `src/lib/hrNavigation.ts:7-67` and `src/components/HrWorkspaceShell.tsx:50-150` — current navigation/module grouping.
+- `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P1-EXECUTION_LOG.md` — P1 40 focused tests/build PASS; visual screenshot/contrast check NOT_RUN.
 - Preview search: no exact `Preview 2.17.5`/`3a7bbf2` independent HR browser artifact found beyond docs-only commit evidence.
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
@@ -114,7 +116,7 @@ Orchestra-03 current implementation, Preview source search, existing Career desi
 
 ### 10. Git status
 
-P0 report/audit/index files added/updated; no product files changed.
+P0 report/audit/index updated; P1 changes summarized in P1 log; current `git status` is authoritative.
 
 ### 11. files changed, if any
 
@@ -140,10 +142,10 @@ P0 report/audit/index files added/updated; no product files changed.
 
 ### 15. recommended next actions
 
-1. Sign/push P0 recovery/ownership report — Commander.
-2. Verify free capacity before P1 dispatch; if blocked, implement sequentially without claiming parallelism — Commander.
-3. If owner requires exact Preview-finding closure, request the missing report/URL; continue only with verified local and task-specific acceptance evidence.
+1. Sign/push P1 checkpoint after report/audit/index gate — Commander.
+2. Proceed P2 WS-C/WS-D with disjoint files; no subagent launched due free quota — Commander.
+3. If owner requires exact Preview-finding closure, request missing report/URL; do not infer findings.
 
 ### 16. current resume point
 
-`P0 report is the recovery source. Resume with signed/pushed P0 checkpoint, then P1 WS-A/WS-B under documented disjoint file ownership. No UX product change yet.`
+`P0 and P1 logs are the recovery source. P1 focused 2 files/40 tests and build PASS. Resume with signed/pushed P1 checkpoint; then P2 editor/process UX. No Preview-finding specifics available.`

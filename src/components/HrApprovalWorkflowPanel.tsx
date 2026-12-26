@@ -119,7 +119,7 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApp
       data-testid="hr-approval-workflow-panel"
       aria-labelledby="hr-approval-workflow-title"
     >
-      <h2 id="hr-approval-workflow-title">{t('hrAlpha.approval.heading')}</h2>
+      <h2 id="hr-approval-workflow-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.approval.heading')}</h2>
       <p data-testid="hr-approval-local-notice">{t('hrAlpha.approval.localOnly')}</p>
       <p data-testid="hr-approval-mode-notice">{t('hrAlpha.approval.modeLocalNote')}</p>
 

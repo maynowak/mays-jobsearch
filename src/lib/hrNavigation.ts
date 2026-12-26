@@ -21,6 +21,20 @@ export interface HrNavigationSection {
   descriptionKey: string;
 }
 
+/** Direct panel navigation targets hosted inside their existing parent modules. */
+export interface HrQuickNavigationDestination {
+  id: string;
+  labelKey: string;
+  sectionId: HrNavigationSectionId;
+  targetId: string;
+}
+
+export interface HrQuickNavigationGroup {
+  id: string;
+  labelKey: string;
+  destinations: readonly HrQuickNavigationDestination[];
+}
+
 export const HR_DEFAULT_NAVIGATION_SECTION: HrNavigationSection = {
   id: 'overview',
   labelKey: 'workspace.hr.nav.overview',
@@ -63,6 +77,44 @@ export const HR_NAVIGATION_SECTIONS: readonly HrNavigationSection[] = [
     id: 'settings',
     labelKey: 'workspace.hr.nav.settings',
     descriptionKey: 'workspace.hr.module.settings',
+  },
+];
+
+/** Compact links to functional panels inside the existing parent sections. */
+export const HR_QUICK_NAVIGATION_GROUPS: readonly HrQuickNavigationGroup[] = [
+  {
+    id: 'recruiting',
+    labelKey: 'workspace.hr.nav.recruiting',
+    destinations: [
+      { id: 'jobDescription', labelKey: 'hrAlpha.job.title', sectionId: 'recruiting', targetId: 'hr-job-workspace-title' },
+      { id: 'newWork', labelKey: 'hrAlpha.work.title', sectionId: 'recruiting', targetId: 'hr-work-intelligence-title' },
+    ],
+  },
+  {
+    id: 'intelligence',
+    labelKey: 'workspace.hr.nav.hrIntelligence',
+    destinations: [
+      { id: 'requirements', labelKey: 'hrAlpha.requirements.title', sectionId: 'hrIntelligence', targetId: 'hr-requirements-title' },
+      { id: 'interview', labelKey: 'hrAlpha.interview.title', sectionId: 'hrIntelligence', targetId: 'hr-interview-title' },
+    ],
+  },
+  {
+    id: 'process',
+    labelKey: 'workspace.hr.nav.processManagement',
+    destinations: [
+      { id: 'processDefinition', labelKey: 'hrAlpha.process.heading', sectionId: 'processManagement', targetId: 'hr-process-title' },
+      { id: 'processRedundancy', labelKey: 'hrAlpha.redundancy.heading', sectionId: 'processManagement', targetId: 'hr03-process-redundancy' },
+      { id: 'approvalWorkflow', labelKey: 'hrAlpha.approval.heading', sectionId: 'processManagement', targetId: 'hr03-approval-workflow' },
+      { id: 'deadlineIntelligence', labelKey: 'hrAlpha.deadline.heading', sectionId: 'processManagement', targetId: 'hr03-deadline-workspace' },
+      { id: 'bureaucracyDashboard', labelKey: 'hr03.dashboard.heading', sectionId: 'processManagement', targetId: 'hr03-bureaucracy-dashboard-title' },
+    ],
+  },
+  {
+    id: 'communication',
+    labelKey: 'workspace.hr.nav.communication',
+    destinations: [
+      { id: 'communication', labelKey: 'hrAlpha.communication.heading', sectionId: 'communication', targetId: 'hr-communication-title' },
+    ],
   },
 ];
 

@@ -817,6 +817,164 @@ body {
   }
 }
 
+/* MAYS-HR-INTELLIGENCE-UX-POLISH-01 — use the existing global light tokens.
+   HR is not inside the Career theme root, so these rules intentionally do not
+   invent a separate HR dark theme or override the site background. */
+.hr-workspace-shell__card,
+.hr-workspace-shell__nav-card,
+.hr-workspace-shell__module--functional {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--shadow);
+}
+
+.hr-workspace-shell__card {
+  background: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
+}
+
+.hr-workspace-shell__module--functional {
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.hr-workspace-shell .hr-alpha-workspace article,
+.hr-workspace-shell .hr-alpha-workspace fieldset {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.875rem);
+  padding: clamp(0.75rem, 1.6vw, 1rem);
+  color: var(--text);
+}
+
+.hr-workspace-shell .hr-alpha-workspace label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hr-workspace-shell .hr-alpha-workspace input:not([type='checkbox']),
+.hr-workspace-shell .hr-alpha-workspace select,
+.hr-workspace-shell .hr-alpha-workspace textarea {
+  min-height: 2.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.625rem;
+  background: var(--surface-form, var(--surface));
+  color: var(--text);
+  opacity: 1;
+}
+
+.hr-workspace-shell .hr-alpha-workspace input::placeholder,
+.hr-workspace-shell .hr-alpha-workspace textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.hr-workspace-shell .hr-alpha-workspace :is(input, select, textarea, button, a):focus-visible,
+.hr-workspace-shell__quick-nav summary:focus-visible,
+.hr-workspace-shell__quick-nav-link:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.hr-workspace-shell__quick-nav {
+  min-width: 0;
+  margin-block: 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.875rem);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hr-workspace-shell__quick-nav-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.hr-workspace-shell__quick-nav-group {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.hr-workspace-shell__quick-nav-group > summary {
+  min-height: 2.75rem;
+  padding: 0.7rem 0.8rem;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hr-workspace-shell__quick-nav-group > ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  list-style: none;
+}
+
+.hr-workspace-shell__quick-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hr-workspace-shell__quick-nav-link:hover {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--surface) 91%, var(--accent) 9%);
+}
+
+.hr-workspace-shell__quick-nav-link--active,
+.hr-workspace-shell__quick-nav-link[aria-current='page'] {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--surface) 86%, var(--accent) 14%);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.hr-workspace-shell__quick-nav-link[aria-current='page']::after {
+  content: '✓';
+  margin-inline-start: 0.5rem;
+  color: var(--brand-dark);
+}
+
+.hr-workspace-shell .hr-alpha-workspace [data-basis='calculated'] {
+  border-inline-start: 4px solid var(--brand-dark);
+}
+
+.hr-workspace-shell .hr-alpha-workspace [data-basis='estimated'] {
+  border-inline-start: 4px solid var(--amber-strong);
+}
+
+.hr-workspace-shell .hr-alpha-workspace [data-basis='unavailable'] {
+  border-inline-start: 4px solid var(--muted);
+}
+
+@media (max-width: 767px) {
+  .hr-workspace-shell__quick-nav-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hr-workspace-shell__module--functional {
+    padding: 1rem;
+  }
+}
+
 .dashboard-v2__features-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
