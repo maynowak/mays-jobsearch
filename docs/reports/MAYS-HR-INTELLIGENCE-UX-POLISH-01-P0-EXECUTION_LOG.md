@@ -51,6 +51,7 @@
 - P2 workspaces retain existing draft contracts; process editor and Deadline/Approval remain on `HrProcessDraft`/`HrDeadlineDraft`; no new engine/contract is planned.
 - Shared `src/i18n.tsx` changes are centralized to Commander after component keys are listed. No simultaneous shared-file edits.
 - P3 WS-E cannot change the confirmed MOCEF boundary: no HR export/import or Career schema changes in this UX task.
+- WS-B grouped subnavigation will use existing `DashboardNavigation`/`DashboardSectionSwitcher` where possible. Deep links target existing landmarks: `hr-job-workspace-title`, `hr-requirements-title`, `hr-work-intelligence-title`, `hr-interview-title`, `hr-process-title`, `hr03-process-redundancy`, `hr03-approval-workflow`, `hr03-deadline-workspace`, `hr03-bureaucracy-dashboard-title`, `hr-communication-title`. Group-nav visual classes must be agreed with WS-A before implementation, then scoped HR-only.
 
 ### Resource and stop conditions
 
