@@ -29,25 +29,21 @@ export function classifyRequirement(text: string): HrRequirementCategory {
 
 const normalized = (value: string): string => value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLocaleLowerCase();
 
-export function analyzeHrRequirements(draft: HrJobDescriptionDraft): HrRequirementsAnalysis {
-  const requirements = toHrRequirementRows(draft).map((row) => ({
-    ...row,
-    category: classifyRequirement(row.text),
-  }));
+const findRequirementIssues = (requirements: readonly HrRequirementItem[]): HrRequirementIssue[] => {
   const issues: HrRequirementIssue[] = [];
   const grouped = new Map<string, HrRequirementItem[]>();
   requirements.forEach((row) => {
     const key = normalized(row.text);
-    grouped.set(key, [...(grouped.get(key) ?? []), row]);
+    if (key) grouped.set(key, [...(grouped.get(key) ?? []), row]);
   });
-  grouped.forEach((items, key) => {
+  grouped.forEach((items) => {
     if (items.length > 1) issues.push({
       id: `duplicate-${items.map(({ id }) => id).join('-')}`,
       kind: 'duplicate',
       explanation: 'This requirement appears more than once. Confirm whether the repeated entry is intentional.',
       sourceText: items.map(({ sourceText }) => sourceText).join('\n'),
       affectedRequirementIds: items.map(({ id }) => id),
-      proposedCorrection: `Review repeated requirement: ${key}`,
+      proposedCorrection: 'Review whether one repeated occurrence can be removed.',
     });
   });
 
@@ -79,7 +75,15 @@ export function analyzeHrRequirements(draft: HrJobDescriptionDraft): HrRequireme
       });
     }
   }
-  return { requirements, issues };
+  return issues;
+};
+
+export function analyzeHrRequirements(draft: HrJobDescriptionDraft): HrRequirementsAnalysis {
+  const requirements = toHrRequirementRows(draft).map((row) => ({
+    ...row,
+    category: classifyRequirement(row.text),
+  }));
+  return { requirements, issues: findRequirementIssues(requirements) };
 }
 
 export function updateHrRequirement(
@@ -87,25 +91,34 @@ export function updateHrRequirement(
   id: string,
   changes: Partial<Pick<HrRequirementItem, 'text' | 'category' | 'importance'>>,
 ): HrRequirementsAnalysis {
-  return {
-    ...analysis,
-    requirements: analysis.requirements.map((item) => item.id === id ? { ...item, ...changes } : item),
-  };
+  const requirements = analysis.requirements.map((item) => item.id === id ? { ...item, ...changes } : item);
+  return { ...analysis, requirements, issues: findRequirementIssues(requirements) };
 }
+
+export type HrRequirementCorrection =
+  | { kind: 'removeDuplicate'; requirementId: string }
+  | { kind: 'replaceText'; requirementId: string; replacementText: string };
 
 export function applyHrRequirementCorrection(
   analysis: HrRequirementsAnalysis,
   issueId: string,
-  confirmed: boolean,
+  correction: HrRequirementCorrection | null,
 ): HrRequirementsAnalysis {
-  if (!confirmed) return analysis;
+  if (!correction) return analysis;
   const issue = analysis.issues.find(({ id }) => id === issueId);
-  if (!issue) return analysis;
+  if (!issue || !issue.affectedRequirementIds.includes(correction.requirementId)) return analysis;
+  if (correction.kind === 'removeDuplicate' && issue.kind !== 'duplicate') return analysis;
+  if (correction.kind === 'replaceText' && (issue.kind !== 'ambiguous' || !correction.replacementText.trim())) return analysis;
+
+  const requirements = correction.kind === 'removeDuplicate'
+    ? analysis.requirements.filter(({ id }) => id !== correction.requirementId)
+    : analysis.requirements.map((item) => item.id === correction.requirementId
+      ? { ...item, text: correction.replacementText.trim() }
+      : item);
   return {
     ...analysis,
-    requirements: analysis.requirements.map((item) => issue.affectedRequirementIds.includes(item.id)
-      ? { ...item, text: issue.proposedCorrection }
-      : item),
+    requirements,
+    issues: findRequirementIssues(requirements),
   };
 }
 
