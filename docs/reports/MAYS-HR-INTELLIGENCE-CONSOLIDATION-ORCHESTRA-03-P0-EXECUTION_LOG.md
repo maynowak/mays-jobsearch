@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no extra billing authorized or claimed |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2-WS-C `f30a921e`; P2-WS-D checkpoint pending; next: sign/push P2, then P3 |
+| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2 `f30a921e`/`d0317c4c`; P3-WS-E report pending checkpoint; next: sign/push WS-E, then P3-WS-F |
 
 ## Pipeline plan and ownership
 
@@ -50,7 +50,7 @@
 
 ### 1. current status
 
-`P0 BASELINE/INTERFACE DISCOVERY COMPLETE; P1/P2 implementation and focused gates PASS; detailed MOCEF matrix assigned to P3 WS-E; P2 WS-D checkpoint pending.`
+`P0 BASELINE/INTERFACE DISCOVERY COMPLETE; P1/P2 implementation and focused gates PASS; P3-WS-E read-only MOCEF matrix complete; P3-WS-F verification pending.`
 
 ### 2. audit date/time
 
@@ -69,17 +69,18 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - Baseline and prior report — DONE.
 - Existing process/deadline/approval contract discovery — DONE (initial pass).
 - P1 dashboard/deadline interface agreement — DONE (documented above).
-- Full MOCEF mechanism/HR field matrix — PARTIAL (Commander discovery pending).
+- Full MOCEF mechanism/HR field matrix — DONE read-only; report `...P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md`.
 - P1 WS-A dashboard and P1 WS-B process consistency — DONE and signed/pushed.
-- P2 WS-C communication draft preservation and WS-D localization/accessibility — DONE locally; P2 WS-D signed/pushed checkpoint pending at report update.
-- Detailed MOCEF field matrix — PENDING under P3 WS-E.
+- P2 WS-C communication draft preservation and WS-D localization/accessibility — DONE and signed/pushed.
+- P3 WS-F integrated workflow/browser verification — PENDING.
 
 ### 6. actual findings
 
 - `[VERIFIED]` Baseline and remote feature branch are aligned at `3a7bbf210541dab3495835e0cf556dfb7744f90c` and clean before P0 edits.
 - `[VERIFIED]` Current deadline workspace seeds from `process` only during initial state creation; changes to source process do not automatically synchronize the draft.
 - `[VERIFIED]` Current deadline contract provides explicit due date, expected duration, dependency IDs, confirmed flag, status and source `stepId`; no approval waiting-duration field exists.
-- `[BLOCKED]` Requested free WS-E discovery model call was rejected due to exhausted free usage; no paid fallback attempted.
+- `[BLOCKED-RESOURCE]` Free WS-E/P1 model calls were rejected due to exhausted free usage; Commander completed read-only discovery and made no paid fallback.
+- `[VERIFIED]` MOCEF supports separate application and Career formats; current strict parser rejects new HR formats, so an HR proposal requires separate schema/validator work and authorization.
 
 ### 7. evidence / file references
 
@@ -90,10 +91,11 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - `src/lib/hrApprovalWorkflow.ts:179-198` — current independent sequential approval suggestion logic.
 - `src/lib/mocef/` — MOCEF implementation paths located; detailed read-only matrix remains pending.
 - P1 reports: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A-EXECUTION_LOG.md` and `...P1-WS-B-EXECUTION_LOG.md`; combined P1 command 6 files / 46 PASS; build PASS.
+- P3 WS-E discovery: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md` — full field matrix/proposal; no tests/build by read-only mandate.
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
 
-`CLASSIFICATION: YELLOW — baseline clean and interfaces documented; detailed MOCEF discovery and all implementation gates remain pending.`
+`CLASSIFICATION: YELLOW — baseline, P1/P2 gates and MOCEF read-only matrix complete; P3 WS-F and final verification remain pending.`
 
 ### 9. Terraform checks actually executed and their results
 
@@ -115,8 +117,8 @@ P0 report/audit/index files updated; P1 product work is documented in separate P
 
 ### 13. open questions
 
-- MOCEF field/category suitability and exact validation/version/conflict boundaries — Commander read-only discovery.
-- Availability of authorized free models for parallel workgroups after exhausted quota — verify before launch; no paid fallback absent approval.
+- Owner policy for exporting raw HR drafts and communication placeholders — requires Privacy/owner approval before any implementation.
+- Whether derived analysis snapshots should be exportable or always recomputed — decide before any separate HR format implementation.
 - Approval waiting-time input availability — unavailable in current contract; must remain clearly unavailable unless a real local input is added.
 
 ### 14. risks
@@ -127,10 +129,10 @@ P0 report/audit/index files updated; P1 product work is documented in separate P
 
 ### 15. recommended next actions
 
-1. Persist/sign/push P0 report and audit checkpoint — Commander.
-2. Complete Commander-owned read-only MOCEF discovery; record P0 matrix — Commander.
-3. Begin P1 only after free-model availability is verified; if none, continue Commander implementation without claiming agent parallelism — Commander.
+1. Sign/push the P3 WS-E discovery report checkpoint — Commander.
+2. Verify P3 WS-F integrated workflows and browser matrix — Commander.
+3. Keep HR MOCEF schema/import/export unimplemented unless separately authorized — owner/Commander.
 
 ### 16. current resume point
 
-`P0, P1 WS-A/WS-B and P2 WS-C/WS-D logs are the recovery source. P1 46 tests and P2 110 tests/build PASS. Resume with P2 signed/pushed checkpoint; then P3 WS-E/WS-F. Detailed MOCEF matrix remains P3 WS-E.`
+`P0, P1, P2 and P3 WS-E logs are the recovery source. P1 46 tests and P2 110 tests/build PASS. Resume by signing/pushing WS-E documentation checkpoint, then perform P3 WS-F integration/E2E. No HR MOCEF code exists.`
