@@ -1,0 +1,169 @@
+import { useMemo, useRef, useState } from 'react';
+import { useLang } from '../i18n';
+import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
+import type { HrWorkDimensionFinding } from '../lib/hrExpansionContracts';
+import { analyzeHrWorkDimensions } from '../lib/hrWorkIntelligence';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
+
+const EMPTY_DRAFT: HrJobDescriptionDraft = {
+  title: '',
+  originalDescription: '',
+  responsibilities: '',
+  requiredQualifications: '',
+  optionalQualifications: '',
+  employmentConditions: '',
+  benefits: '',
+};
+
+type EditableField = Exclude<keyof HrJobDescriptionDraft, 'title' | 'originalDescription'>;
+
+const TARGET_FIELD: Record<HrWorkDimensionFinding['dimension'], EditableField> = {
+  workingTime: 'employmentConditions',
+  remoteHybrid: 'employmentConditions',
+  flexibility: 'employmentConditions',
+  professionalDevelopment: 'benefits',
+  benefits: 'benefits',
+  roleTransparency: 'responsibilities',
+  responsibilityAutonomy: 'responsibilities',
+  collaborationCulture: 'responsibilities',
+};
+
+const FIELD_KEY: Record<EditableField, string> = {
+  responsibilities: 'responsibilities',
+  requiredQualifications: 'required',
+  optionalQualifications: 'optional',
+  employmentConditions: 'conditions',
+  benefits: 'benefits',
+};
+
+interface Props {
+  draft?: HrJobDescriptionDraft;
+  onDraftChange?: (draft: HrJobDescriptionDraft) => void;
+}
+
+const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Props) => {
+  const { t } = useLang();
+  const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
+  const draft = controlledDraft ?? localDraft;
+  const findings = useMemo(() => analyzeHrWorkDimensions(draft), [draft]);
+  const [pending, setPending] = useState<{
+    finding: HrWorkDimensionFinding;
+    proposed: string;
+  } | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useAccessibleDialog(dialogRef, pending !== null, () => setPending(null));
+
+  const targetField = pending ? TARGET_FIELD[pending.finding.dimension] : null;
+  const targetFieldLabel = targetField
+    ? t(`hrAlpha.job.field.${FIELD_KEY[targetField]}`)
+    : '';
+  const proposedText = pending?.proposed.trim() ?? '';
+  const isNonDefault = pending !== null
+    && proposedText.length > 0
+    && proposedText !== pending.finding.suggestion.trim();
+  const canApply = pending !== null && targetField !== null && isNonDefault;
+
+  const applyConfirmedText = () => {
+    if (!pending || !targetField || !canApply) return;
+    const existing = draft[targetField];
+    const nextValue = existing.trim() ? `${existing}\n${proposedText}` : proposedText;
+    const updated: HrJobDescriptionDraft = { ...draft, [targetField]: nextValue };
+    if (onDraftChange) onDraftChange(updated);
+    else if (controlledDraft === undefined) setLocalDraft(updated);
+    setPending(null);
+  };
+
+  return (
+    <section
+      className="hr-alpha-workspace hr-work-intelligence"
+      data-dialog-scope
+      data-hr-work-panel
+      aria-labelledby="hr-work-intelligence-title"
+    >
+      <h2 id="hr-work-intelligence-title" data-dialog-return-focus tabIndex={-1}>
+        {t('hrAlpha.work.title')}
+      </h2>
+      <p>{t('hrAlpha.work.localOnly')}</p>
+      <section aria-label={t('hrAlpha.work.listLabel')}>
+        {findings.map((finding) => (
+          <article
+            key={finding.dimension}
+            data-hr-work-dimension={finding.dimension}
+            data-hr-work-status={finding.status}
+          >
+            <h3>{t(`hrAlpha.work.dimension.${finding.dimension}`)}</h3>
+            <p data-hr-work-status-label>{t(`hrAlpha.work.status.${finding.status}`)}</p>
+            <p>{finding.explanation}</p>
+            <p>
+              {t('hrAlpha.work.sourceLabel')}
+              {' '}
+              {finding.dimension}
+            </p>
+            {finding.sourceText ? (
+              <blockquote data-hr-work-source>{finding.sourceText}</blockquote>
+            ) : (
+              <p data-hr-work-source="">{t('hrAlpha.work.sourceNone')}</p>
+            )}
+            <p>
+              <strong>{t('hrAlpha.work.suggestionLabel')}</strong>
+              {' '}
+              {finding.suggestion}
+            </p>
+            <button
+              type="button"
+              data-hr-work-review={finding.dimension}
+              onClick={() => setPending({ finding, proposed: '' })}
+            >
+              {t('hrAlpha.work.review')}
+            </button>
+          </article>
+        ))}
+      </section>
+      {pending && targetField ? (
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hr-work-confirm-title"
+          tabIndex={-1}
+          data-hr-work-dialog={pending.finding.dimension}
+        >
+          <h3 id="hr-work-confirm-title">{t('hrAlpha.work.confirmTitle')}</h3>
+          <p>{t('hrAlpha.work.confirmBody', { field: targetFieldLabel })}</p>
+          <p data-hr-work-target={targetField}>
+            {t('hrAlpha.work.targetField', { field: targetFieldLabel })}
+          </p>
+          <p data-hr-work-source-ref data-hr-work-source-text={pending.finding.sourceText}>
+            {t('hrAlpha.work.sourceReference', {
+              source: pending.finding.sourceText || t('hrAlpha.work.sourceNone'),
+            })}
+          </p>
+          <p data-hr-work-default-suggestion>{pending.finding.suggestion}</p>
+          <label>
+            {t('hrAlpha.work.proposedLabel')}
+            <textarea
+              data-dialog-initial-focus
+              data-hr-work-proposed
+              value={pending.proposed}
+              onChange={(event) => setPending({ ...pending, proposed: event.target.value })}
+            />
+          </label>
+          <p>{t('hrAlpha.work.proposedHelp')}</p>
+          <button
+            type="button"
+            data-hr-work-apply
+            disabled={!canApply}
+            onClick={applyConfirmedText}
+          >
+            {t('hrAlpha.work.confirmApply')}
+          </button>
+          <button type="button" data-hr-work-cancel onClick={() => setPending(null)}>
+            {t('hrAlpha.work.cancel')}
+          </button>
+        </div>
+      ) : null}
+    </section>
+  );
+};
+
+export default HrWorkIntelligencePanel;
