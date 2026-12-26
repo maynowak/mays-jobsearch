@@ -13,6 +13,8 @@ import HrDemoOverview from './HrDemoOverview';
 import HrJobDescriptionWorkspace from './HrJobDescriptionWorkspace';
 import HrProcessWorkspace from './HrProcessWorkspace';
 import HrRequirementsWorkspace from './HrRequirementsWorkspace';
+import HrInterviewWorkspace from './HrInterviewWorkspace';
+import HrCommunicationWorkspace from './HrCommunicationWorkspace';
 import DashboardNavigation, {
   DashboardSectionSwitcher,
   type DashboardNavigationItem,
@@ -111,8 +113,8 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
           <Card className="hr-workspace-shell__module hr-workspace-shell__module--functional">
             <div className="dashboard-v2__card-heading">
               <h2 id="hr-workspace-module-title">{t(activeModule.labelKey)}</h2>
-              <Badge tone={['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(activeSection) ? 'active' : 'soon'}>
-                {['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(activeSection)
+              <Badge tone={['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection) ? 'active' : 'soon'}>
+                {['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection)
                   ? t('hrAlpha.module.localAlpha') : t('workspace.hr.module.previewBadge')}
               </Badge>
             </div>
@@ -127,8 +129,12 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
             </div>
             <div data-hr-module="hrIntelligence" tabIndex={-1} hidden={activeSection !== 'hrIntelligence'} inert={activeSection !== 'hrIntelligence'}>
               <HrRequirementsWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
+              <HrInterviewWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
             </div>
-            {!['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(activeSection) ? (
+            <div data-hr-module="communication" tabIndex={-1} hidden={activeSection !== 'communication'} inert={activeSection !== 'communication'}>
+              <HrCommunicationWorkspace />
+            </div>
+            {!['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection) ? (
               <>
                 <p className="field-hint">{t(activeModule.descriptionKey)}</p>
                 <p className="field-hint">{t('workspace.hr.module.previewNote')}</p>

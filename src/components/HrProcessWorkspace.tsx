@@ -4,6 +4,9 @@ import type { HrProcessDraft, HrProcessStep } from '../lib/hrAlphaContracts';
 import { analyzeHrProcess, applyHrProcessSuggestion, createHrProcessExample, type HrProcessSuggestionChange } from '../lib/hrProcessAnalysis';
 import type { HrProcessIssue } from '../lib/hrAlphaContracts';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
+import HrProcessRedundancyPanel from './HrProcessRedundancyPanel';
+import HrApprovalWorkflowPanel from './HrApprovalWorkflowPanel';
+import HrDeadlineWorkspace from './HrDeadlineWorkspace';
 
 const cloneDraft = (draft: HrProcessDraft): HrProcessDraft => ({ ...draft, steps: draft.steps.map((step) => ({ ...step, dependsOn: [...step.dependsOn] })) });
 const newStep = (index: number): HrProcessStep => ({ id: `step-${Date.now()}-${index}`, title: '', responsibleRole: '', inputs: '', outputs: '', dependsOn: [], manual: true, approvalRequired: false });
@@ -166,5 +169,8 @@ export default function HrProcessWorkspace() {
     <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>
       {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
     </section>
+    <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={setProposal} embedded />
+    <HrApprovalWorkflowPanel process={original} />
+    <HrDeadlineWorkspace process={original} />
   </section>;
 }

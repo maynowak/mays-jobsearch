@@ -3,6 +3,7 @@ import { useLang } from '../i18n';
 import type { HrJobDescriptionDraft, HrJobDescriptionField } from '../lib/hrAlphaContracts';
 import { analyzeHrJobDescription } from '../lib/hrJobDescriptionAnalysis';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
+import HrWorkIntelligencePanel from './HrWorkIntelligencePanel';
 
 const EMPTY_DRAFT: HrJobDescriptionDraft = {
   title: '', originalDescription: '', responsibilities: '', requiredQualifications: '',
@@ -93,6 +94,13 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
           </label>
         ))}
       </section>
+      <HrWorkIntelligencePanel
+        draft={draft}
+        onDraftChange={(updated) => {
+          if (onDraftChange) onDraftChange(updated);
+          else setLocalDraft(updated);
+        }}
+      />
       {pending ? (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="hr-job-confirm-title" tabIndex={-1}>
           <h3 id="hr-job-confirm-title">{t('hrAlpha.job.confirmTitle')}</h3>

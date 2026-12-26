@@ -16,6 +16,12 @@ export interface HrProcessRedundancyPanelProps {
   proposal: HrProcessDraft;
   /** Local proposal update only — no storage, network or process execution. */
   onProposalChange: (next: HrProcessDraft) => void;
+  /**
+   * When mounted inside an editor that already renders the original/proposal
+   * comparison (HrProcessWorkspace), omit the duplicate editors and show only
+   * the findings. The parent still owns the editable comparison.
+   */
+  embedded?: boolean;
 }
 
 /**
@@ -25,7 +31,7 @@ export interface HrProcessRedundancyPanelProps {
  * an explicit confirmation step. Mandatory approvals and controls are never
  * removed or relaxed here, and nothing is fetched, stored or executed.
  */
-export default function HrProcessRedundancyPanel({ original, proposal, onProposalChange }: HrProcessRedundancyPanelProps) {
+export default function HrProcessRedundancyPanel({ original, proposal, onProposalChange, embedded = false }: HrProcessRedundancyPanelProps) {
   const { t } = useLang();
   const [pendingIssueId, setPendingIssueId] = useState<string | null>(null);
 
@@ -155,24 +161,26 @@ export default function HrProcessRedundancyPanel({ original, proposal, onProposa
     <section className="hr-alpha-workspace" data-testid="hr-redundancy-panel" aria-labelledby="hr-redundancy-title">
       <h2 id="hr-redundancy-title">{t('hrAlpha.redundancy.heading')}</h2>
       <p>{t('hrAlpha.redundancy.localOnly')}</p>
-      <div className="hr-alpha-process__compare">
-        <article data-testid="hr-redundancy-original">
-          <h3>{t('hrAlpha.redundancy.original')}</h3>
-          <p>{t('hrAlpha.process.name')}: {original.name}</p>
-          <p>{t('hrAlpha.process.objective')}: {original.objective}</p>
-          {original.steps.map((step, index) => renderReadOnlyStep(step, index))}
-        </article>
-        <article data-testid="hr-redundancy-proposal">
-          <h3>{t('hrAlpha.redundancy.proposal')}</h3>
-          <label>{t('hrAlpha.process.name')}
-            <input value={proposal.name} onChange={(event) => editProposal({ name: event.target.value })} />
-          </label>
-          <label>{t('hrAlpha.process.objective')}
-            <textarea value={proposal.objective} onChange={(event) => editProposal({ objective: event.target.value })} />
-          </label>
-          {proposal.steps.map((step, index) => renderEditableStep(step, index))}
-        </article>
-      </div>
+      {!embedded ? (
+        <div className="hr-alpha-process__compare">
+          <article data-testid="hr-redundancy-original">
+            <h3>{t('hrAlpha.redundancy.original')}</h3>
+            <p>{t('hrAlpha.process.name')}: {original.name}</p>
+            <p>{t('hrAlpha.process.objective')}: {original.objective}</p>
+            {original.steps.map((step, index) => renderReadOnlyStep(step, index))}
+          </article>
+          <article data-testid="hr-redundancy-proposal">
+            <h3>{t('hrAlpha.redundancy.proposal')}</h3>
+            <label>{t('hrAlpha.process.name')}
+              <input value={proposal.name} onChange={(event) => editProposal({ name: event.target.value })} />
+            </label>
+            <label>{t('hrAlpha.process.objective')}
+              <textarea value={proposal.objective} onChange={(event) => editProposal({ objective: event.target.value })} />
+            </label>
+            {proposal.steps.map((step, index) => renderEditableStep(step, index))}
+          </article>
+        </div>
+      ) : null}
       <section
         className="hr-alpha-process__analysis"
         data-testid="hr-redundancy-issues"

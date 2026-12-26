@@ -113,6 +113,21 @@ try {
     assert.equal(responsive.overflow, false, `no module overflow at ${width}px`);
     assert.equal(responsive.activeModules, 1, `only one HR module is exposed at ${width}px`);
     await page.screenshot({ path: join(screenshotDir, `process-${width}.png`), fullPage: true });
+    await chooseHrModule('hrIntelligence', 'HR-Intelligenz', width);
+    await page.locator('[data-hr-module="hrIntelligence"]').getByRole('heading', { name: 'Interviewvorbereitung' }).waitFor();
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
+      false,
+      `no HR intelligence/interview overflow at ${width}px`,
+    );
+    await chooseHrModule('communication', 'Kommunikation', width);
+    await page.locator('[data-hr-module="communication"]').getByRole('heading', { name: 'HR-Kommunikationsvorlagen' }).waitFor();
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
+      false,
+      `no communication overflow at ${width}px`,
+    );
+    await page.screenshot({ path: join(screenshotDir, `communication-${width}.png`), fullPage: true });
     await chooseHrModule('recruiting', 'Recruiting', width);
     assert.equal(await page.locator('[data-hr-module="recruiting"]').getByLabel('Stellentitel', { exact: true }).inputValue(), 'Synthetic Data Analyst');
     assert.equal(page.url(), routeAtHrEntry, `HR module navigation leaves Career URL untouched at ${width}px`);
@@ -125,6 +140,94 @@ try {
   await page.waitForFunction(() => document.activeElement instanceof HTMLInputElement && document.activeElement.value === 'HR');
   await page.getByRole('radio', { name: /HR/ }).check();
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-hr-module')), 'recruiting', 're-entry focuses the preserved active HR module');
+
+  // MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02: integrated functional modules (DE default, desktop).
+  const recruitingModule = page.locator('[data-hr-module="recruiting"]');
+  await recruitingModule.getByRole('heading', { name: 'New-Work-Intelligenz' }).waitFor();
+  assert.equal(await recruitingModule.locator('[data-hr-work-dimension]').count(), 8, 'all eight work dimensions are reviewed');
+  const originalBeforeWork = await recruitingModule.locator('[data-hr-job-field="originalDescription"] textarea').inputValue();
+  await recruitingModule.locator('[data-hr-work-review="workingTime"]').click();
+  const workDialog = recruitingModule.getByRole('dialog');
+  await workDialog.waitFor();
+  assert.equal(await workDialog.locator('[data-hr-work-apply]').isDisabled(), true, 'confirmed text requires a non-default verified proposal');
+  await workDialog.locator('[data-hr-work-proposed]').fill('Synthetische, bestätigte Arbeitszeit: 32 bis 40 Stunden pro Woche.');
+  await workDialog.locator('[data-hr-work-apply]').click();
+  assert.equal(
+    (await recruitingModule.locator('[data-hr-job-field="employmentConditions"] textarea').inputValue()).includes('Synthetische, bestätigte Arbeitszeit'),
+    true,
+    'explicitly confirmed text is appended to the selected field',
+  );
+  assert.equal(
+    await recruitingModule.locator('[data-hr-job-field="originalDescription"] textarea').inputValue(),
+    originalBeforeWork,
+    'original description stays unchanged after confirmed addition',
+  );
+
+  await chooseHrModule('communication', 'Kommunikation', 1440);
+  const communicationModule = page.locator('[data-hr-module="communication"]');
+  await communicationModule.getByRole('heading', { name: 'HR-Kommunikationsvorlagen' }).waitFor();
+  await communicationModule.locator('[data-hr-communication-template-select]').selectOption('respectfulRejection');
+  const previewSubject = communicationModule.locator('[data-hr-communication-preview-subject]');
+  const previewBody = communicationModule.locator('[data-hr-communication-preview-body]');
+  await previewBody.waitFor();
+  assert.equal((await previewSubject.textContent() ?? '').includes('{{'), false, 'synthetic demo values resolve subject placeholders');
+  assert.equal((await previewBody.textContent() ?? '').includes('{{'), false, 'synthetic demo values resolve body placeholders');
+  await communicationModule.locator('[data-hr-communication-subject-input]').fill('Synthetischer Betreff zur Prüfung');
+  assert.equal(await previewSubject.textContent(), 'Synthetischer Betreff zur Prüfung', 'preview follows the edited subject');
+  await communicationModule.locator('[data-hr-communication-reset]').click();
+  assert.notEqual(await previewSubject.textContent(), 'Synthetischer Betreff zur Prüfung', 'reset restores the template subject');
+  await communicationModule.locator('[data-hr-communication-copy]').click();
+  const copyStatus = communicationModule.locator('[data-hr-communication-copy-status]');
+  await copyStatus.waitFor();
+  assert.equal(
+    ['copied', 'unavailable'].includes(await copyStatus.getAttribute('data-hr-communication-copy-status') ?? ''),
+    true,
+    'local copy reports copied or unavailable gracefully without sending',
+  );
+
+  await chooseHrModule('processManagement', 'Prozessmanagement', 1440);
+  const processModule = page.locator('[data-hr-module="processManagement"]');
+  await processModule.getByRole('heading', { name: 'HR-Prozessintelligenz' }).waitFor();
+  const redundancyPanel = processModule.locator('[data-testid="hr-redundancy-panel"]');
+  await redundancyPanel.getByRole('heading', { name: 'Prozess-Redundanzprüfung' }).waitFor();
+  assert.equal(
+    await redundancyPanel.locator('[data-testid="hr-redundancy-original"], [data-testid="hr-redundancy-proposal"]').count(),
+    0,
+    'embedded redundancy panel reuses the parent comparison editors',
+  );
+  assert.equal(await processModule.locator('.hr-alpha-process__compare').count(), 1, 'process comparison stays single-instance');
+  const approvalPanel = processModule.locator('[data-testid="hr-approval-workflow-panel"]');
+  assert.equal(await approvalPanel.locator('[data-testid="hr-approval-stage"]').count(), 1, 'approval stages derive from approval-required steps');
+  await approvalPanel.locator('[data-testid="hr-approval-mode-parallel-approval"]').click();
+  assert.equal(await approvalPanel.locator('[data-testid="hr-approval-stage"]').first().getAttribute('data-mode'), 'parallel', 'sequential/parallel toggle is local and explainable');
+  const deadlineModule = processModule.locator('[data-hr-deadline-workspace]');
+  await deadlineModule.getByRole('heading', { name: 'Fristen- und Abhängigkeitsanalyse' }).waitFor();
+  assert.equal(await deadlineModule.locator('[data-hr-deadline-badge-kind="confirmed"]').count() >= 1, true, 'confirmed deadlines are explicitly labelled');
+  assert.equal(await deadlineModule.locator('[data-hr-deadline-badge-kind="estimate"]').count() >= 1, true, 'estimated deadlines are explicitly distinguished');
+  await deadlineModule.locator('[data-hr-deadline-due-input="deadline-intake"]').fill('2000-01-01');
+  assert.equal(
+    await deadlineModule.locator('[data-hr-deadline-section="overdue"] [data-hr-deadline-issue]').count() >= 1,
+    true,
+    'overdue activity is detected from explicit ISO dates',
+  );
+
+  await chooseHrModule('hrIntelligence', 'HR-Intelligenz', 1440);
+  const intelligenceModule = page.locator('[data-hr-module="hrIntelligence"]');
+  const interviewWorkspace = intelligenceModule.locator('[data-hr-interview-workspace]');
+  await interviewWorkspace.getByRole('heading', { name: 'Interviewvorbereitung' }).waitFor();
+  await interviewWorkspace.locator('[data-hr-interview-load-example]').click();
+  await interviewWorkspace.locator('[data-hr-interview-question-group="technical"]').waitFor();
+  assert.equal(await interviewWorkspace.locator('[data-hr-interview-question]').count() >= 1, true, 'deterministic interview questions are generated from requirements');
+  assert.equal(await interviewWorkspace.locator('[data-hr-interview-requirement]').count() >= 1, true, 'questions reference their job requirement source');
+  assert.equal(await interviewWorkspace.locator('[data-hr-interview-agenda-item]').count() >= 1, true, 'editable agenda items are offered');
+  const durationMinutes = Number(await interviewWorkspace.locator('[data-hr-interview-suggested-duration]').getAttribute('data-hr-interview-minutes'));
+  assert.equal(durationMinutes > 0, true, 'suggested duration derives from the editable agenda');
+  assert.equal(
+    (await recruitingModule.locator('[data-hr-job-field="originalDescription"] textarea').inputValue()).includes('Synthetic demo role for a frontend developer'),
+    true,
+    'interview example stays synthetic and populates the shared draft',
+  );
+
   await page.setViewportSize({ width: 320, height: 1000 });
   await page.locator('#hr-dashboard-section-select').selectOption('hrIntelligence');
   await page.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();

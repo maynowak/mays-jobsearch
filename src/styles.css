@@ -25722,6 +25722,36 @@ button.application-status-badge:focus-visible,
   box-shadow: var(--shadow-lg, 0 12px 30px rgba(15, 23, 42, 0.16));
 }
 
+/* MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02: scoped responsive layout for
+   new-work, redundancy, interview, approval, communication and deadline
+   modules. Reuses existing hr-alpha tokens/classes; no global overrides. */
+.hr-work-intelligence,
+.hr-alpha-workspace[data-testid='hr-redundancy-panel'],
+.hr-alpha-workspace[data-testid='hr-approval-workflow-panel'],
+.hr-alpha-workspace[data-hr-interview-workspace],
+.hr-alpha-workspace[data-hr-communication-workspace],
+.hr-alpha-workspace[data-hr-deadline-workspace] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hr-alpha-workspace [data-testid='hr-approval-stage-grid'] > article,
+.hr-alpha-workspace [data-hr-deadline-activity],
+.hr-alpha-workspace [data-hr-interview-question],
+.hr-alpha-workspace [data-hr-communication-preview-body] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hr-alpha-workspace [data-hr-communication-preview-body] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hr-alpha-workspace [data-hr-deadline-activity][data-hr-deadline-critical='true'] {
+  border-color: var(--danger, #b91c1c);
+}
+
 @media (max-width: 560px) {
   .hr-workspace-shell__back {
     width: 100%;

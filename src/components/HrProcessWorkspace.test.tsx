@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LangProvider, useLang } from '../i18n';
 import HrProcessWorkspace from './HrProcessWorkspace';
@@ -24,7 +24,8 @@ describe('HrProcessWorkspace', () => {
     expect(screen.getByDisplayValue('Proposal objective only')).toBeInTheDocument();
     expect(screen.getByDisplayValue(/Coordinate a consistent interview/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Add proposal step' }));
-    expect(screen.getAllByRole('group')).toHaveLength(9);
+    const compare = document.querySelector<HTMLElement>('.hr-alpha-process__compare')!;
+    expect(within(compare).getAllByRole('group')).toHaveLength(9);
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(storageSpy.mock.calls.filter(([key]) => key !== 'mj-lang')).toHaveLength(0);
   });
@@ -44,11 +45,12 @@ describe('HrProcessWorkspace', () => {
     expect(screen.getByRole('alertdialog').contains(document.activeElement)).toBe(true);
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(screen.queryByRole('alertdialog')).toBeNull();
-    expect(screen.getAllByDisplayValue('Coordinate availability')).toHaveLength(4);
+    const compare = document.querySelector<HTMLElement>('.hr-alpha-process__compare')!;
+    expect(within(compare).getAllByDisplayValue('Coordinate availability')).toHaveLength(4);
     fireEvent.click(screen.getByRole('button', { name: 'Review proposal change' }));
-    const stagedCount = screen.getAllByDisplayValue('Coordinate availability').length;
+    const stagedCount = within(compare).getAllByDisplayValue('Coordinate availability').length;
     fireEvent.click(screen.getByRole('button', { name: 'Apply to proposal' }));
-    expect(screen.getAllByDisplayValue('Coordinate availability')).toHaveLength(stagedCount - 1);
+    expect(within(compare).getAllByDisplayValue('Coordinate availability')).toHaveLength(stagedCount - 1);
     expect(document.activeElement).toBe(document.getElementById('hr-process-title'));
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(storageSpy.mock.calls.filter(([key]) => key !== 'mj-lang')).toHaveLength(0);

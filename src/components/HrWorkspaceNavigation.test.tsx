@@ -39,6 +39,7 @@ interface LocalizedCopy {
   jobTitle: string;
   processTitle: string;
   requirementsTitle: string;
+  communicationTitle: string;
   titleField: string;
   requiredField: string;
   analyzeRequirements: string;
@@ -66,6 +67,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     jobTitle: 'Stellenbeschreibungs-Editor',
     processTitle: 'HR-Prozessintelligenz',
     requirementsTitle: 'Anforderungsintelligenz',
+    communicationTitle: 'HR-Kommunikationsvorlagen',
     titleField: 'Stellentitel',
     requiredField: 'Erforderliche Qualifikationen',
     analyzeRequirements: 'Anforderungen analysieren',
@@ -127,6 +129,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     jobTitle: 'Job description editor',
     processTitle: 'HR process intelligence',
     requirementsTitle: 'Requirements intelligence',
+    communicationTitle: 'HR communication templates',
     titleField: 'Job title',
     requiredField: 'Required qualifications',
     analyzeRequirements: 'Analyze requirements',
@@ -208,7 +211,7 @@ function getModuleHeading() {
 
 function expectModuleState(copy: LocalizedCopy, section: SectionCopy) {
   const main = getModuleMain();
-  for (const id of ['overview', 'recruiting', 'processManagement', 'hrIntelligence']) {
+  for (const id of ['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication']) {
     const root = main.querySelector<HTMLElement>(`[data-hr-module="${id}"]`);
     expect(root).not.toBeNull();
     expect(root?.hidden).toBe(id !== section.id);
@@ -217,12 +220,12 @@ function expectModuleState(copy: LocalizedCopy, section: SectionCopy) {
   const heading = getModuleHeading();
   expect(heading).toHaveAttribute('id', 'hr-workspace-module-title');
   expect(heading).toHaveTextContent(section.label);
-  if (['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(section.id)) {
+  if (['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(section.id)) {
     const root = main.querySelector<HTMLElement>(`[data-hr-module="${section.id}"]`);
     expect(root).not.toBeNull();
     expect(root).toBeVisible();
     expect(root).not.toHaveAttribute('inert');
-    const functionalTitle = section.id === 'overview' ? copy.demoTitle : section.id === 'recruiting' ? copy.jobTitle : section.id === 'processManagement' ? copy.processTitle : copy.requirementsTitle;
+    const functionalTitle = section.id === 'overview' ? copy.demoTitle : section.id === 'recruiting' ? copy.jobTitle : section.id === 'processManagement' ? copy.processTitle : section.id === 'communication' ? copy.communicationTitle : copy.requirementsTitle;
     expect(root).toHaveTextContent(functionalTitle);
     expect(main).not.toHaveTextContent(copy.previewNoteSnippet);
     return;
