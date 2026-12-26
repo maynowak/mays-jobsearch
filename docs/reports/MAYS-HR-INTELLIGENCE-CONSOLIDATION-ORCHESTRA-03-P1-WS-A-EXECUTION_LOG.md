@@ -23,7 +23,7 @@
 
 Duration estimates use only positive finite `expectedDurationDays` associated with process `stepId` in the supplied deadline draft. Manual processing estimate only sums activities marked manual in the original. Potential savings only considers original manual steps removed or made non-manual in the proposal. Missing duration data and approval waiting time are unavailable. All metric bases are visible in the model and UI.
 
-The panel provides source references and anchors to existing process/redundancy/approval/deadline analysis regions. It is not mounted yet; WS-B/P4 shared process integration and DE/EN string registration remain pending. Keys used: `hr03.dashboard.heading`, `provenanceNotice`, `localOnly`, `summary`, `sources`, `openAnalysis`, `original`, `proposal`, `delta`, `metric.*`, `unit.*`, `basis.*`, `complexity`, `complexity.activities`, `complexity.manual`, `complexity.approvals`, `complexity.dependencies`.
+The panel provides source references and anchors to existing process/redundancy/approval/deadline analysis regions. WS-B now mounts it in `HrProcessWorkspace` and supplies the controlled live deadline draft; DE/EN string registration and browser verification remain pending. Keys used: `hr03.dashboard.heading`, `provenanceNotice`, `localOnly`, `summary`, `sources`, `openAnalysis`, `original`, `proposal`, `delta`, `metric.*`, `unit.*`, `basis.*`, `complexity`, `complexity.activities`, `complexity.manual`, `complexity.approvals`, `complexity.dependencies`.
 
 ## Test evidence
 
@@ -31,13 +31,13 @@ The panel provides source references and anchors to existing process/redundancy/
 |---|---|---|---|
 | 1 | `npx vitest run --maxWorkers=1 src/lib/hrBureaucracyDashboard.test.ts src/components/HrBureaucracyDashboard.test.tsx` | `0` | PASS — 2 files, 5 tests |
 | 2 | `npm run build` | `0` | PASS — TypeScript + Vite; existing warnings only |
-| 3 | `git diff --check` | `NOT_RUN` | Will run at checkpoint |
+| 3 | `git diff --check` | `0` | PASS — executed after WS-B integration |
 
 ## Mandatory audit points
 
 ### 1. current status
 
-`WS-A IMPLEMENTED / FOCUSED TESTS AND BUILD PASS; shared mounting/i18n and WS-B integration pending.`
+`WS-A IMPLEMENTED AND MOUNTED / P1 WS-A+WS-B COMBINED FOCUSED TESTS AND BUILD PASS; DE/EN and browser verification pending.`
 
 ### 2. audit date/time
 

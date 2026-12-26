@@ -12,6 +12,7 @@ import {
   createHrDeadlineExample,
   diffHrIsoDays,
   parseHrIsoDate,
+  reconcileHrDeadlineDraft,
 } from './hrDeadlineIntelligence';
 
 const activity = (patch: Partial<HrDeadlineActivity> & { id: string }): HrDeadlineActivity => ({
@@ -208,6 +209,42 @@ describe('analyzeHrDeadlines', () => {
     expect(source).not.toMatch(/new Date\(\s*\)/);
     expect(source).not.toMatch(/fetch\(/);
     expect(source).not.toMatch(/localStorage|sessionStorage/);
+  });
+});
+
+describe('reconcileHrDeadlineDraft', () => {
+  it('updates only source-derived fields, preserves user edits and keeps orphaned activities', () => {
+    const previous: HrProcessDraft = {
+      name: 'before', objective: 'before', steps: [
+        { id: 'a', title: 'Source A', responsibleRole: 'Role A', inputs: '', outputs: '', dependsOn: [], manual: true, approvalRequired: false },
+        { id: 'b', title: 'Source B', responsibleRole: 'Role B', inputs: '', outputs: '', dependsOn: ['a'], manual: true, approvalRequired: false },
+        { id: 'removed', title: 'Removed source', responsibleRole: 'Old role', inputs: '', outputs: '', dependsOn: [], manual: true, approvalRequired: false },
+      ],
+    };
+    const next: HrProcessDraft = {
+      ...previous,
+      steps: [
+        { ...previous.steps[0]!, title: 'Source A updated', responsibleRole: 'Role A updated' },
+        { ...previous.steps[1]!, title: 'Source B updated', responsibleRole: 'Role B updated', dependsOn: [] },
+        { id: 'new', title: 'New source', responsibleRole: 'New role', inputs: '', outputs: '', dependsOn: ['a'], manual: true, approvalRequired: false },
+      ],
+    };
+    const input: HrDeadlineDraft = {
+      asOfDate: '2026-12-05',
+      activities: [
+        activity({ id: 'deadline-a', stepId: 'a', title: 'Source A', responsibleRole: 'Role A', dueDate: '2026-12-20', expectedDurationDays: 8, dependsOnActivityIds: [], confirmed: true }),
+        activity({ id: 'deadline-b', stepId: 'b', title: 'My edited title', responsibleRole: 'My edited role', dueDate: '2026-12-15', expectedDurationDays: 4, dependsOnActivityIds: ['deadline-ghost'], confirmed: false }),
+        activity({ id: 'deadline-removed', stepId: 'removed', title: 'Removed source', responsibleRole: 'Old role', dueDate: '2026-12-10' }),
+      ],
+    };
+    const before = structuredClone(input);
+    const result = reconcileHrDeadlineDraft(previous, next, input);
+    expect(result.asOfDate).toBe('2026-12-05');
+    expect(result.activities[0]).toMatchObject({ title: 'Source A updated', responsibleRole: 'Role A updated', dueDate: '2026-12-20', expectedDurationDays: 8, confirmed: true });
+    expect(result.activities[1]).toMatchObject({ title: 'My edited title', responsibleRole: 'My edited role', dueDate: '2026-12-15', expectedDurationDays: 4, dependsOnActivityIds: ['deadline-ghost'], confirmed: false });
+    expect(result.activities[2]).toMatchObject({ id: 'deadline-removed', stepId: 'removed', title: 'Removed source' });
+    expect(result.activities[3]).toMatchObject({ id: 'deadline-new', stepId: 'new', title: 'New source', dueDate: '', expectedDurationDays: 0, confirmed: false, dependsOnActivityIds: ['deadline-a'] });
+    expect(input).toEqual(before);
   });
 });
 

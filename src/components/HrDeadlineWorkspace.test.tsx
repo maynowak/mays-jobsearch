@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { HrProcessDraft } from '../lib/hrAlphaContracts';
+import type { HrDeadlineDraft } from '../lib/hrExpansionContracts';
+import { createHrDeadlineExample } from '../lib/hrDeadlineIntelligence';
 import HrDeadlineWorkspace from './HrDeadlineWorkspace';
 
 vi.mock('../i18n', () => ({
@@ -242,6 +244,82 @@ describe('HrDeadlineWorkspace', () => {
     expect(JSON.stringify(PROCESS)).toBe(snapshot);
     expect(PROCESS.steps[0].title).toBe('Draft offer');
     expect(PROCESS.steps[2].dependsOn).toEqual(['approve-offer']);
+  });
+
+  it('synchronizes changed process source fields while preserving edits and retaining removed-step drafts', () => {
+    const process = structuredClone(PROCESS);
+    const { container, rerender } = render(<HrDeadlineWorkspace process={process} />);
+    const due = container.querySelector<HTMLInputElement>('[data-hr-deadline-due-input="deadline-draft-offer"]')!;
+    fireEvent.change(due, { target: { value: '2027-01-03' } });
+    const editedTitle = container.querySelector<HTMLInputElement>('[data-hr-deadline-activity="deadline-approve-offer"] input')!;
+    fireEvent.change(editedTitle, { target: { value: 'User-owned deadline title' } });
+
+    const changed: HrProcessDraft = {
+      ...PROCESS,
+      steps: [
+        { ...PROCESS.steps[0]!, title: 'Draft offer (updated)', responsibleRole: 'Updated HR partner' },
+        { ...PROCESS.steps[1]!, title: 'Approve offer (updated)', responsibleRole: 'Updated manager' },
+        { id: 'new-step', title: 'Archive offer', responsibleRole: 'Coordinator', inputs: '', outputs: '', dependsOn: ['approve-offer'], manual: true, approvalRequired: false },
+      ],
+    };
+    rerender(<HrDeadlineWorkspace process={changed} />);
+
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-due-input="deadline-draft-offer"]')?.value).toBe('2027-01-03');
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-activity="deadline-draft-offer"] input')?.value).toBe('Draft offer (updated)');
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-activity="deadline-approve-offer"] input')?.value).toBe('User-owned deadline title');
+    expect(container.querySelector('[data-hr-deadline-activity="deadline-send-offer"]')?.getAttribute('data-hr-deadline-orphaned')).toBe('true');
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-due-input="deadline-new-step"]')?.value).toBe('');
+  });
+
+  it('keeps invalid dependencies until explicit confirmation and supports cancel', () => {
+    const { container } = renderWorkspace();
+    const dependencies = container.querySelector<HTMLInputElement>('[data-hr-deadline-dependencies-input="deadline-notify"]')!;
+    fireEvent.change(dependencies, { target: { value: 'ghost-activity' } });
+    const resolve = container.querySelector<HTMLButtonElement>('[data-hr-deadline-resolve-dependency="deadline-notify:ghost-activity"]')!;
+    fireEvent.click(resolve);
+    expect(container.querySelector('[data-hr-deadline-resolution-dialog]')).toBeInTheDocument();
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-dependencies-input="deadline-notify"]')?.value).toBe('ghost-activity');
+    fireEvent.click(container.querySelector('[data-hr-deadline-cancel-resolution]')!);
+    expect(container.querySelector('[data-hr-deadline-resolution-dialog]')).toBeNull();
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-dependencies-input="deadline-notify"]')?.value).toBe('ghost-activity');
+
+    fireEvent.click(container.querySelector('[data-hr-deadline-resolve-dependency="deadline-notify:ghost-activity"]')!);
+    fireEvent.click(container.querySelector('[data-hr-deadline-confirm-resolution]')!);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-dependencies-input="deadline-notify"]')?.value).toBe('');
+    expect(sectionCount(container, 'invalidDependency')).toBe(0);
+  });
+
+  it('offers explicit correction for cyclic dependency references', () => {
+    const { container } = renderWorkspace();
+    const intakeDependencies = container.querySelector<HTMLInputElement>('[data-hr-deadline-dependencies-input="deadline-intake"]')!;
+    fireEvent.change(intakeDependencies, { target: { value: 'deadline-schedule' } });
+    const resolveCycleEdge = container.querySelector<HTMLButtonElement>(
+      '[data-hr-deadline-resolve-dependency="deadline-intake:deadline-schedule"]',
+    );
+    expect(resolveCycleEdge).not.toBeNull();
+    fireEvent.click(resolveCycleEdge!);
+    fireEvent.click(container.querySelector('[data-hr-deadline-confirm-resolution]')!);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-dependencies-input="deadline-intake"]')?.value).toBe('');
+    expect(sectionCount(container, 'invalidDependency')).toBe(0);
+  });
+
+  it('keeps orphaned rows until an explicit confirmed removal and supports controlled draft updates', () => {
+    const controlledDraft: HrDeadlineDraft = createHrDeadlineExample(PROCESS);
+    const onDraftChange = vi.fn<(draft: HrDeadlineDraft) => void>();
+    const nextProcess: HrProcessDraft = { ...PROCESS, steps: PROCESS.steps.slice(0, 2) };
+    const { container } = render(
+      <HrDeadlineWorkspace process={nextProcess} draft={{
+        ...controlledDraft,
+        activities: controlledDraft.activities,
+      }} onDraftChange={onDraftChange} />,
+    );
+    const orphan = container.querySelector('[data-hr-deadline-activity="deadline-send-offer"]');
+    expect(orphan).toHaveAttribute('data-hr-deadline-orphaned', 'true');
+    fireEvent.click(container.querySelector('[data-hr-deadline-remove-orphan="deadline-send-offer"]')!);
+    expect(container.querySelector('[data-hr-deadline-activity="deadline-send-offer"]')).toBeInTheDocument();
+    fireEvent.click(container.querySelector('[data-hr-deadline-confirm-resolution]')!);
+    expect(onDraftChange).toHaveBeenCalledOnce();
+    expect(onDraftChange.mock.calls[0]?.[0].activities.some((activity) => activity.id === 'deadline-send-offer')).toBe(false);
   });
 
   it('never calls fetch, browser storage or timers', () => {

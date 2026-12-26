@@ -13309,8 +13309,16 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - No product code modified in P0. No Career MOCEF schema, HR exchange implementation, API/persistence, RIS/AWS/Terraform, main merge, release or deployment.
 - Recovery report: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P0-EXECUTION_LOG.md`.
 2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A — BUREAUCRACY DASHBOARD
-- Status: **WS-A IMPLEMENTED / 5 FOCUSED TESTS + BUILD PASS / WS-B AND SHARED INTEGRATION PENDING**.
+- Status: **WS-A IMPLEMENTED AND MOUNTED / WS-A+WS-B P1 GATES PASS / DE/EN AND BROWSER VERIFICATION PENDING**.
 - Execution: Commander `openai/gpt-6-luna` implemented after both authorized free P1 workgroup launches were rejected with “Free usage limit reached”; no child session was started and no paid fallback was used. Native unmanaged Commander execution; cost status UNKNOWN.
 - Dashboard model consumes original/proposal `HrProcessDraft` and `HrDeadlineDraft`, reuses existing process/redundancy/approval/deadline analyzers, reports 13 metrics, source step refs, complexity deltas; measured values count 0. Durations use explicit expected values only and are marked estimated; approval wait remains unavailable. No data mutation, API/network/storage, process execution or new dependencies.
-- Checks: focused **2 files / 5 PASS**, `npm run build` PASS. Panel is not yet mounted; WS-B owns live deadline state and anchor integration; DE/EN copy pending.
+- Checks: WS-A isolated focused **2 files / 5 PASS**, `npm run build` PASS; after WS-B integration combined P1 **6 files / 46 PASS**, build PASS, `git diff --check` PASS. Panel is mounted and consumes live controlled deadline state; DE/EN copy and browser verification pending.
 - Log: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A-EXECUTION_LOG.md`.
+
+2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-B — PROCESS CONSISTENCY
+- Status: **WS-B IMPLEMENTED / 6 FILES 46 FOCUSED TESTS + BUILD PASS / P1 READY FOR CHECKPOINT**.
+- Execution: Commander `openai/gpt-6-luna` implemented after authorized free WS-B workgroup launch was rejected with “Free usage limit reached”; no child session was started and no paid fallback was used. Native unmanaged Commander execution; cost status UNKNOWN.
+- `reconcileHrDeadlineDraft` preserves user-authored deadline fields and source-associated orphans; syncs only unedited source-derived fields; new rows get blank due date/0 duration. Controlled deadline workspace is owned by process workspace and passes same live draft to dashboard. Invalid unknown/self/cycle dependencies and removed-source activities require explicit accessible confirmation before removal. Approval parallel suggestions are pairwise and exclude direct/transitive dependency pairs. Process original remains read-only; dashboard anchors point to current analysis regions.
+- Checks: combined P1 A+B **6 files / 46 PASS**, build PASS; diff check PASS. New `hr03.deadline.*` localization keys pending WS-D; browser matrix pending final P4.
+- No API/network/storage, new dependency, Career MOCEF change, process execution, RIS/AWS/Terraform, main merge/release/deployment.
+- Log: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-B-EXECUTION_LOG.md`.

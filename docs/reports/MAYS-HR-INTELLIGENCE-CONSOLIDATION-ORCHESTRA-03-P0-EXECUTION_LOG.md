@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no extra billing authorized or claimed |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | P0 report checkpoint pending; next: sign/push P0, then launch P1 only when a permitted free workgroup is available |
+| Checkpoint and resume point | P0 checkpoint `b32aeee4`; P1 WS-A code `86473be9`; P1 WS-B checkpoint pending; next: sign/push P1, then start P2 |
 
 ## Pipeline plan and ownership
 
@@ -50,7 +50,7 @@
 
 ### 1. current status
 
-`P0 DISCOVERY PARTIAL; baseline and shared interfaces recorded; MOCEF detailed field matrix and implementation gates remain pending.`
+`P0 BASELINE/INTERFACE DISCOVERY COMPLETE; detailed MOCEF field matrix remains assigned to P3 WS-E; P1 WS-A/WS-B implementation and focused gates PASS.`
 
 ### 2. audit date/time
 
@@ -70,7 +70,8 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - Existing process/deadline/approval contract discovery — DONE (initial pass).
 - P1 dashboard/deadline interface agreement — DONE (documented above).
 - Full MOCEF mechanism/HR field matrix — PARTIAL (Commander discovery pending).
-- Product implementation — NOT_STARTED.
+- P1 WS-A dashboard aggregation and P1 WS-B process consistency — DONE locally; signed/pushed checkpoint pending at report update.
+- Detailed MOCEF field matrix — PENDING under P3 WS-E.
 
 ### 6. actual findings
 
@@ -87,6 +88,7 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - `src/components/HrDeadlineWorkspace.tsx:25-36` — one-time process-seeded local draft state.
 - `src/lib/hrApprovalWorkflow.ts:179-198` — current independent sequential approval suggestion logic.
 - `src/lib/mocef/` — MOCEF implementation paths located; detailed read-only matrix remains pending.
+- P1 reports: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A-EXECUTION_LOG.md` and `...P1-WS-B-EXECUTION_LOG.md`; combined P1 command 6 files / 46 PASS; build PASS.
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
 
@@ -98,7 +100,7 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 
 ### 10. Git status
 
-P0 report/audit/index files added or updated for checkpoint; no product files changed.
+P0 report/audit/index files updated; P1 product work is documented in separate P1 reports. Current exact changed paths are listed in the latest P1 reports and `git status`.
 
 ### 11. files changed, if any
 
@@ -130,4 +132,4 @@ P0 report/audit/index files added or updated for checkpoint; no product files ch
 
 ### 16. current resume point
 
-`P0 report is the recovery source. Resume with its MOCEF discovery and P1 interface agreement; no code implementation has started.`
+`P0 report plus P1 WS-A/WS-B logs are the recovery source. P1 combined tests/build PASS. Resume with P1 signed/pushed checkpoint; then P2 WS-C/WS-D. Detailed MOCEF matrix remains P3 WS-E.`

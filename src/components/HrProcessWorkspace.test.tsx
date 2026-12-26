@@ -30,6 +30,25 @@ describe('HrProcessWorkspace', () => {
     expect(storageSpy.mock.calls.filter(([key]) => key !== 'mj-lang')).toHaveLength(0);
   });
 
+  it('keeps deadline drafts synchronized with source changes without overwriting user-authored deadline fields', () => {
+    const { container } = renderWorkspace();
+    const compare = container.querySelector<HTMLElement>('.hr-alpha-process__compare')!;
+    const sourceTitle = within(compare).getAllByDisplayValue('Review interview request')[0]!;
+    const dueDate = container.querySelector<HTMLInputElement>('[data-hr-deadline-due-input="deadline-intake"]')!;
+    fireEvent.change(dueDate, { target: { value: '2027-01-05' } });
+    fireEvent.change(sourceTitle, { target: { value: 'Review updated request' } });
+
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-activity="deadline-intake"] input')?.value).toBe('Review updated request');
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-due-input="deadline-intake"]')?.value).toBe('2027-01-05');
+
+    const deadlineTitle = container.querySelector<HTMLInputElement>('[data-hr-deadline-activity="deadline-intake"] input')!;
+    fireEvent.change(deadlineTitle, { target: { value: 'My deadline label' } });
+    const updatedSource = within(compare).getAllByDisplayValue('Review updated request')[0]!;
+    fireEvent.change(updatedSource, { target: { value: 'Review source changed again' } });
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-activity="deadline-intake"] input')?.value).toBe('My deadline label');
+    expect(container.querySelector('[data-hr-bureaucracy-dashboard]')).toBeInTheDocument();
+  });
+
   it('requires explicit confirmation before applying an analysis suggestion to the proposal', () => {
     renderWorkspace();
     const originalSteps = screen.getAllByDisplayValue('Review interview request');

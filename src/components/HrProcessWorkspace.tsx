@@ -4,9 +4,11 @@ import type { HrProcessDraft, HrProcessStep } from '../lib/hrAlphaContracts';
 import { analyzeHrProcess, applyHrProcessSuggestion, createHrProcessExample, type HrProcessSuggestionChange } from '../lib/hrProcessAnalysis';
 import type { HrProcessIssue } from '../lib/hrAlphaContracts';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
+import { createHrDeadlineExample, reconcileHrDeadlineDraft } from '../lib/hrDeadlineIntelligence';
 import HrProcessRedundancyPanel from './HrProcessRedundancyPanel';
 import HrApprovalWorkflowPanel from './HrApprovalWorkflowPanel';
 import HrDeadlineWorkspace from './HrDeadlineWorkspace';
+import HrBureaucracyDashboard from './HrBureaucracyDashboard';
 
 const cloneDraft = (draft: HrProcessDraft): HrProcessDraft => ({ ...draft, steps: draft.steps.map((step) => ({ ...step, dependsOn: [...step.dependsOn] })) });
 const newStep = (index: number): HrProcessStep => ({ id: `step-${Date.now()}-${index}`, title: '', responsibleRole: '', inputs: '', outputs: '', dependsOn: [], manual: true, approvalRequired: false });
@@ -48,6 +50,8 @@ export default function HrProcessWorkspace() {
   });
   const [original, setOriginal] = useState<HrProcessDraft>(buildExample);
   const [proposal, setProposal] = useState<HrProcessDraft>(() => cloneDraft(buildExample()));
+  const [deadlineDraft, setDeadlineDraft] = useState(() => createHrDeadlineExample(original));
+  const deadlineSourceRef = useRef(original);
   const previousExampleRef = useRef(original);
   const [pendingIssue, setPendingIssue] = useState<HrProcessIssue | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -116,6 +120,12 @@ export default function HrProcessWorkspace() {
     setProposal(result.draft);
     setPendingIssue(null);
   };
+  useEffect(() => {
+    const previous = deadlineSourceRef.current;
+    if (previous === original) return;
+    setDeadlineDraft((current) => reconcileHrDeadlineDraft(previous, original, current));
+    deadlineSourceRef.current = original;
+  }, [original]);
   const renderDraftFields = (target: 'original' | 'proposal', draft: HrProcessDraft) => (
     <>
     <label>{t('hrAlpha.process.name')}<input value={draft.name} onChange={(event) => updateDraft(target, { name: event.target.value })} /></label>
@@ -142,12 +152,12 @@ export default function HrProcessWorkspace() {
   return <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-process-title">
     <h2 id="hr-process-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.process.heading')}</h2>
     <p>{t('hrAlpha.process.localOnly')}</p>
-    <button type="button" onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
+    <button type="button" onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setDeadlineDraft(createHrDeadlineExample(example)); deadlineSourceRef.current = example; previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
     <div className="hr-alpha-process__compare">
       <article><h3>{t('hrAlpha.process.original')}</h3>{renderDraftFields('original', original)}</article>
       <article><h3>{t('hrAlpha.process.proposal')}</h3>{renderDraftFields('proposal', proposal)}</article>
     </div>
-    <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
+      <section id="hr03-process-original-analysis" className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
       {analysis.issues.length === 0 && <p>{t('hrAlpha.process.noIssues')}</p>}
       {analysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p>
             <p>{t('hrAlpha.process.affectedSteps')}</p>
@@ -169,8 +179,13 @@ export default function HrProcessWorkspace() {
     <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>
       {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
     </section>
-    <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={setProposal} embedded />
-    <HrApprovalWorkflowPanel process={original} />
-    <HrDeadlineWorkspace process={original} />
+    <div id="hr03-process-redundancy">
+      <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={setProposal} embedded />
+    </div>
+    <div id="hr03-approval-workflow"><HrApprovalWorkflowPanel process={original} /></div>
+    <div id="hr03-deadline-workspace">
+      <HrDeadlineWorkspace process={original} draft={deadlineDraft} onDraftChange={setDeadlineDraft} />
+    </div>
+    <HrBureaucracyDashboard original={original} proposal={proposal} deadlineDraft={deadlineDraft} />
   </section>;
 }

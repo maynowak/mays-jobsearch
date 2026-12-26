@@ -176,26 +176,22 @@ export const analyzeHrApprovalWorkflow = (input: HrApprovalWorkflowInput): HrApp
     });
   }
 
-  const independentSequential = new Set<string>();
   const sequentialStages = stages.filter((stage) => stage.mode === 'sequential');
-  sequentialStages.forEach((stage) => {
-    sequentialStages.forEach((other) => {
-      if (other.id === stage.id) return;
+  const independentPairs: [HrApprovalStage, HrApprovalStage][] = [];
+  sequentialStages.forEach((stage, index) => {
+    sequentialStages.slice(index + 1).forEach((other) => {
       const ordered = closures.get(stage.id)?.has(other.id) || closures.get(other.id)?.has(stage.id);
-      if (!ordered) {
-        independentSequential.add(stage.id);
-        independentSequential.add(other.id);
-      }
+      if (!ordered) independentPairs.push([stage, other]);
     });
   });
-  if (independentSequential.size > 0) {
-    const eligibleIds = stages.filter((stage) => independentSequential.has(stage.id)).map((stage) => stage.id);
+  independentPairs.forEach(([stage, other]) => {
+    const pairIds = [stage.id, other.id];
     suggestions.push({
-      id: 'evaluate-parallel-approval',
-      sourceStageIds: eligibleIds,
-      explanation: `The approval stage(s) ${describe(eligibleIds)} are not ordered relative to each other but are all marked sequential. Review locally whether they could be handled in parallel; any mode change stays local to this panel and keeps every mandatory approval. ${SUGGESTION_DISCLAIMER}`,
+      id: `evaluate-parallel-approval-${stage.sourceStepId}-${other.sourceStepId}`,
+      sourceStageIds: pairIds,
+      explanation: `The approval stages ${describe(pairIds)} have no direct or transitive dependency on each other and are both marked sequential. Review locally whether this independent pair could be prepared in parallel; any mode change stays local to this panel and keeps every mandatory approval. ${SUGGESTION_DISCLAIMER}`,
     });
-  }
+  });
 
   return { stages, missingResponsibilities, potentialBottlenecks, suggestions };
 };

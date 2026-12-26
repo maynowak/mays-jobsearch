@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrProcessDraft } from '../lib/hrAlphaContracts';
 import type {
@@ -7,11 +7,19 @@ import type {
   HrDeadlineDraft,
   HrDeadlineIssueKind,
 } from '../lib/hrExpansionContracts';
-import { analyzeHrDeadlines, createHrDeadlineExample } from '../lib/hrDeadlineIntelligence';
+import { createHrProcessExample } from '../lib/hrProcessAnalysis';
+import { analyzeHrDeadlines, createHrDeadlineExample, reconcileHrDeadlineDraft } from '../lib/hrDeadlineIntelligence';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
 interface HrDeadlineWorkspaceProps {
   process?: HrProcessDraft;
+  draft?: HrDeadlineDraft;
+  onDraftChange?: (draft: HrDeadlineDraft) => void;
 }
+
+type PendingDeadlineResolution =
+  | { kind: 'dependency'; activityId: string; dependencyId: string }
+  | { kind: 'orphan'; activityId: string };
 
 const ISSUE_KINDS: readonly HrDeadlineIssueKind[] = [
   'overdue',
@@ -26,15 +34,34 @@ const ISSUE_KINDS: readonly HrDeadlineIssueKind[] = [
  * persisted, scheduled, notified or sent anywhere. Analysis and suggestions
  * are display-only and never applied automatically.
  */
-export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProps) {
+export default function HrDeadlineWorkspace({ process, draft: controlledDraft, onDraftChange }: HrDeadlineWorkspaceProps) {
   const { t } = useLang();
-  const [draft, setDraft] = useState<HrDeadlineDraft>(() => createHrDeadlineExample(process));
+  const [localDraft, setLocalDraft] = useState<HrDeadlineDraft>(() => createHrDeadlineExample(process ?? createHrProcessExample()));
+  const draft = controlledDraft ?? localDraft;
+  const previousProcessRef = useRef(process ?? createHrProcessExample());
+  const [pendingResolution, setPendingResolution] = useState<PendingDeadlineResolution | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useAccessibleDialog(dialogRef, pendingResolution !== null, () => setPendingResolution(null));
+
+  useEffect(() => {
+    if (controlledDraft !== undefined || !process) return;
+    const previousProcess = previousProcessRef.current;
+    if (previousProcess === process) return;
+    setLocalDraft((current) => reconcileHrDeadlineDraft(previousProcess, process, current));
+    previousProcessRef.current = process;
+  }, [controlledDraft, process]);
+
+  const updateDraft = (update: (current: HrDeadlineDraft) => HrDeadlineDraft) => {
+    const next = update(draft);
+    if (onDraftChange) onDraftChange(next);
+    else setLocalDraft(next);
+  };
   const analysis: HrDeadlineAnalysis = useMemo(() => analyzeHrDeadlines(draft), [draft]);
 
-  const loadExample = () => setDraft(createHrDeadlineExample(process));
+  const loadExample = () => updateDraft(() => createHrDeadlineExample(process));
 
   const updateActivity = (id: string, patch: Partial<HrDeadlineActivity>) => {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
       activities: current.activities.map((activity) =>
         activity.id === id ? { ...activity, ...patch } : activity),
@@ -54,6 +81,22 @@ export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProp
     draft.activities.find((activity) => activity.id === id)?.title ?? id;
 
   const criticalIds = new Set(analysis.criticalDependencyActivityIds);
+  const knownActivityIds = new Set(draft.activities.map((activity) => activity.id));
+  const knownProcessStepIds = process ? new Set(process.steps.map((step) => step.id)) : null;
+  const isCyclicReference = (sourceId: string, dependencyId: string): boolean => {
+    const visited = new Set<string>();
+    const queue = [dependencyId];
+    while (queue.length > 0) {
+      const currentId = queue.shift();
+      if (!currentId) continue;
+      if (currentId === sourceId) return true;
+      if (visited.has(currentId)) continue;
+      visited.add(currentId);
+      const current = draft.activities.find((activity) => activity.id === currentId);
+      if (current) queue.push(...current.dependsOnActivityIds);
+    }
+    return false;
+  };
 
   const renderIssues = (kind: HrDeadlineIssueKind) => {
     const issues = analysis.issues.filter((issue) => issue.kind === kind);
@@ -75,14 +118,14 @@ export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProp
                 <p>{issue.explanation}</p>
                 <p>{t('hrAlpha.deadline.suggestionLabel')}</p>
                 <p>{issue.suggestion}</p>
-                <p>
-                  {t('hrAlpha.deadline.affectedActivities')}
+                <div>
+                  <p>{t('hrAlpha.deadline.affectedActivities')}</p>
                   <ul>
                     {issue.activityIds.map((activityId) => (
                       <li key={activityId}>{activityTitle(activityId)} ({activityId})</li>
                     ))}
                   </ul>
-                </p>
+                </div>
               </li>
             ))}
           </ul>
@@ -95,6 +138,7 @@ export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProp
     <section
       className="hr-alpha-workspace"
       data-hr-deadline-workspace
+      data-dialog-scope
       aria-labelledby="hr-deadline-title"
     >
       <h2 id="hr-deadline-title" data-dialog-return-focus tabIndex={-1}>
@@ -114,7 +158,7 @@ export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProp
             type="date"
             data-hr-deadline-as-of-input
             value={draft.asOfDate}
-            onChange={(event) => setDraft((current) => ({ ...current, asOfDate: event.target.value }))}
+            onChange={(event) => updateDraft((current) => ({ ...current, asOfDate: event.target.value }))}
           />
         </label>
         <p data-hr-deadline-evaluated-as-of={analysis.evaluatedAsOfDate}>
@@ -132,8 +176,21 @@ export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProp
               key={activity.id}
               data-hr-deadline-activity={activity.id}
               data-hr-deadline-critical={criticalIds.has(activity.id) ? 'true' : 'false'}
+              data-hr-deadline-orphaned={knownProcessStepIds && !knownProcessStepIds.has(activity.stepId) ? 'true' : 'false'}
             >
               <legend>{activity.title || activity.id}</legend>
+              {knownProcessStepIds && !knownProcessStepIds.has(activity.stepId) ? (
+                <div data-hr-deadline-orphan-warning>
+                  <p>{t('hr03.deadline.orphanedSource', { title: activity.title || activity.stepId })}</p>
+                  <button
+                    type="button"
+                    data-hr-deadline-remove-orphan={activity.id}
+                    onClick={() => setPendingResolution({ kind: 'orphan', activityId: activity.id })}
+                  >
+                    {t('hr03.deadline.removeOrphanedActivity')}
+                  </button>
+                </div>
+              ) : null}
               <p
                 data-hr-deadline-badge={activity.id}
                 data-hr-deadline-badge-kind={activity.confirmed ? 'confirmed' : 'estimate'}
@@ -212,6 +269,22 @@ export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProp
                   onChange={(event) => updateDependencies(activity.id, event.target.value)}
                 />
               </label>
+              {activity.dependsOnActivityIds
+                .filter((dependencyId) => dependencyId === activity.id
+                  || !knownActivityIds.has(dependencyId)
+                  || isCyclicReference(activity.id, dependencyId))
+                .map((dependencyId) => (
+                  <div key={`${activity.id}-${dependencyId}`} data-hr-deadline-invalid-reference={dependencyId}>
+                    <p>{t('hr03.deadline.invalidDependencyReference', { dependency: dependencyId })}</p>
+                    <button
+                      type="button"
+                      data-hr-deadline-resolve-dependency={`${activity.id}:${dependencyId}`}
+                      onClick={() => setPendingResolution({ kind: 'dependency', activityId: activity.id, dependencyId })}
+                    >
+                      {t('hr03.deadline.resolveDependency')}
+                    </button>
+                  </div>
+                ))}
             </fieldset>
           ))
         )}
@@ -221,6 +294,50 @@ export default function HrDeadlineWorkspace({ process }: HrDeadlineWorkspaceProp
         <h3>{t('hrAlpha.deadline.analysis')}</h3>
         {ISSUE_KINDS.map(renderIssues)}
       </section>
+      {pendingResolution ? (
+        <div
+          ref={dialogRef}
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="hr03-deadline-resolution-title"
+          aria-describedby="hr03-deadline-resolution-body"
+          tabIndex={-1}
+          data-hr-deadline-resolution-dialog
+        >
+          <h3 id="hr03-deadline-resolution-title">{t('hr03.deadline.confirmResolutionTitle')}</h3>
+          <p id="hr03-deadline-resolution-body">
+            {pendingResolution.kind === 'dependency'
+              ? t('hr03.deadline.confirmRemoveDependencyBody', { dependency: pendingResolution.dependencyId })
+              : t('hr03.deadline.confirmRemoveOrphanBody')}
+          </p>
+          <button
+            type="button"
+            data-dialog-initial-focus
+            data-hr-deadline-confirm-resolution
+            onClick={() => {
+              if (pendingResolution.kind === 'dependency') {
+                const activity = draft.activities.find((item) => item.id === pendingResolution.activityId);
+                updateActivity(pendingResolution.activityId, {
+                  dependsOnActivityIds: activity?.dependsOnActivityIds.filter((id) => id !== pendingResolution.dependencyId) ?? [],
+                });
+              } else {
+                updateDraft((current) => ({
+                  ...current,
+                  activities: current.activities.filter((item) => item.id !== pendingResolution.activityId),
+                }));
+              }
+              setPendingResolution(null);
+            }}
+          >
+            {t(pendingResolution.kind === 'dependency'
+              ? 'hr03.deadline.confirmRemoveDependency'
+              : 'hr03.deadline.confirmRemoveActivity')}
+          </button>
+          <button type="button" data-hr-deadline-cancel-resolution onClick={() => setPendingResolution(null)}>
+            {t('hr03.deadline.cancelResolution')}
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

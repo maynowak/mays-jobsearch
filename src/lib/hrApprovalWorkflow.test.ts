@@ -139,7 +139,7 @@ describe('HR approval workflow analysis', () => {
     expect(ids).toContain('clarify-required-inputs');
     expect(ids).toContain('review-sequential-approval-chain');
     expect(ids).toContain('review-approval-fan-out');
-    expect(ids).toContain('evaluate-parallel-approval');
+    expect(ids.some((id) => id.startsWith('evaluate-parallel-approval-'))).toBe(true);
     expect(new Set(ids).size).toBe(ids.length);
 
     result.suggestions.forEach((suggestion) => {
@@ -166,6 +166,23 @@ describe('HR approval workflow analysis', () => {
     expect(result.missingResponsibilities).toEqual([]);
     expect(result.potentialBottlenecks).toEqual([]);
     expect(result.suggestions).toEqual([]);
+  });
+
+  it('only suggests parallelization for pairs with no direct or transitive dependency', () => {
+    const input = draft([
+      step({ id: 'a', title: 'Initial approval', responsibleRole: 'Manager A', inputs: 'Request', approvalRequired: true }),
+      step({ id: 'b', title: 'Dependent approval', responsibleRole: 'Manager B', inputs: 'Decision A', dependsOn: ['a'], approvalRequired: true }),
+      step({ id: 'c', title: 'Independent approval', responsibleRole: 'Finance', inputs: 'Budget', approvalRequired: true }),
+    ]);
+    const suggestions = analyzeHrApprovalWorkflow({ process: input }).suggestions
+      .filter((suggestion) => suggestion.id.startsWith('evaluate-parallel-approval-'));
+    const pairs = suggestions.map((suggestion) => new Set(suggestion.sourceStageIds));
+
+    expect(pairs).toHaveLength(2);
+    expect(pairs.every((pair) => pair.size === 2)).toBe(true);
+    expect(pairs.some((pair) => pair.has('stage:a') && pair.has('stage:b'))).toBe(false);
+    expect(pairs.some((pair) => pair.has('stage:a') && pair.has('stage:c'))).toBe(true);
+    expect(pairs.some((pair) => pair.has('stage:b') && pair.has('stage:c'))).toBe(true);
   });
 
   it('is deterministic and performs no fetch, storage write or execution', () => {

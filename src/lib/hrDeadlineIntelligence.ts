@@ -349,3 +349,58 @@ export function createHrDeadlineExample(process?: HrProcessDraft): HrDeadlineDra
 
   return { asOfDate: EXAMPLE_AS_OF_DATE, activities };
 }
+
+const deadlineActivityId = (stepId: string): string => `deadline-${stepId}`;
+
+const sameIds = (left: readonly string[], right: readonly string[]): boolean =>
+  left.length === right.length && left.every((value, index) => value === right[index]);
+
+/**
+ * Reconcile a deadline draft when its source process changes. User-authored
+ * deadline fields and orphaned activities are retained; only title, role and
+ * dependencies that still exactly match the prior source snapshot are synced.
+ * New steps receive blank dates/zero duration rather than invented estimates.
+ */
+export function reconcileHrDeadlineDraft(
+  previousProcess: HrProcessDraft,
+  nextProcess: HrProcessDraft,
+  draft: HrDeadlineDraft,
+): HrDeadlineDraft {
+  const previousById = new Map(previousProcess.steps.map((step) => [step.id, step]));
+  const nextById = new Map(nextProcess.steps.map((step) => [step.id, step]));
+  const activityByStepId = new Map(draft.activities.map((activity) => [activity.stepId, activity]));
+  const activities = draft.activities.map((activity) => {
+    const previousStep = previousById.get(activity.stepId);
+    const nextStep = nextById.get(activity.stepId);
+    if (!previousStep || !nextStep) return activity;
+    const previousDependencies = previousStep.dependsOn.map(deadlineActivityId);
+    const nextDependencies = nextStep.dependsOn.map(deadlineActivityId);
+    return {
+      ...activity,
+      title: activity.title === previousStep.title ? nextStep.title : activity.title,
+      responsibleRole: activity.responsibleRole === previousStep.responsibleRole
+        ? nextStep.responsibleRole
+        : activity.responsibleRole,
+      dependsOnActivityIds: sameIds(activity.dependsOnActivityIds, previousDependencies)
+        ? nextDependencies
+        : [...activity.dependsOnActivityIds],
+    };
+  });
+
+  nextProcess.steps.forEach((step) => {
+    if (activityByStepId.has(step.id)) return;
+    activities.push({
+      id: deadlineActivityId(step.id),
+      stepId: step.id,
+      title: step.title,
+      responsibleRole: step.responsibleRole,
+      dueDate: '',
+      expectedDurationDays: 0,
+      dependsOnActivityIds: step.dependsOn.map(deadlineActivityId),
+      confirmed: false,
+      status: 'pending',
+    });
+  });
+
+  return { asOfDate: draft.asOfDate, activities };
+}
