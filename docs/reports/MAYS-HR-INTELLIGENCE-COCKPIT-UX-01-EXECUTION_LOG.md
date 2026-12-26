@@ -15,13 +15,13 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no paid fallback authorized or initiated |
 | Review verdict | `NOT_REVIEWED` — independent review is blocked by exhausted free usage |
-| Checkpoint and resume point | Local implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c`; SSH signature is present in commit object, but verification could not run because `gpg.ssh.allowedSignersFile` is not configured; resume with accessibility/full-suite/review gates below |
+| Checkpoint and resume point | Implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c` plus report commit `39044484` (both created with SSH signing; local signature verification is unavailable because `gpg.ssh.allowedSignersFile` is not configured); feature branch pushed, resume with accessibility/full-suite/review gates below |
 
 ## Current outcome
 
 **PARTIAL IMPLEMENTATION / LOCAL HR BROWSER MATRIX PASS / FULL SERIAL SUITE NOT VERIFIED / INDEPENDENT REVIEW BLOCKED / NOT READY FOR OWNER ACCEPTANCE.**
 
-No merge or Preview/Production deployment, release, RIS/AWS/Terraform access, external AI request, new persistence, or HR MOCEF schema/export change occurred. Implementation was committed locally as `6803a220388c4d5372acaf8670d10a3a344c278c`; remote feature branch still points at the baseline because no push has occurred.
+No merge, manual Preview/Production deployment, release, RIS/AWS/Terraform access, external AI request, new persistence, or HR MOCEF schema/export change occurred. Implementation and report were committed as `6803a220388c4d5372acaf8670d10a3a344c278c` and `39044484`, then pushed to the existing feature branch. The push may trigger automatic Vercel Preview builds; their status was not checked and is `UNKNOWN`. No PR exists.
 
 ## Workstream execution matrix
 
@@ -170,7 +170,7 @@ All evidence is under `/tmp/opencode/jm-hr-workspace-isolation-acceptance-01/`; 
 - Security/privacy: local-only in-memory HR draft/agenda state retained; no new API, storage key, external AI, candidate ranking, RIS or MOCEF integration. Existing Career/HR isolation and sensitive question filtering passed in the local browser matrix.
 - Residual risks: pre-change synthetic baseline not captured; missing Preview findings; incomplete cockpit-specific contrast/screen-reader review; no full serial test PASS; one observed unrelated Dashboard V2 test failure; semantic duplicate heuristic may produce false positives and always requires human review; question-pool taxonomy has no separate optional-qualification/practical-scenario buckets.
 - Cost: UNKNOWN. No paid fallback authorized or executed.
-- Release impact: local committed/unpushed feature checkpoint; no merge, preview, production, release, tag, or deployment.
+- Release impact: feature branch checkpoint pushed; no merge, manual deployment, production release, tag, or deployment. Automatic Preview status is `UNKNOWN` and was not verified.
 
 ## Mandatory audit points
 
@@ -184,7 +184,7 @@ All evidence is under `/tmp/opencode/jm-hr-workspace-isolation-acceptance-01/`; 
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 6803a220388c4d5372acaf8670d10a3a344c278c` (local implementation checkpoint; remote remains at `67edf475a42c1285a3c769df8f3a3efe23d68b68`).
+`resume/jm-hr-workspace-isolation-acceptance-01 @ 39044484` (pushed to `origin/feature/agent-jm-hr-workspace-settings-01`; no PR returned).
 
 ### 4. audit scope
 
@@ -236,7 +236,7 @@ HR Requirements/Interview cockpit, deterministic analysis signals, DE/EN strings
 
 ### 10. Git status
 
-At implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c`, the implementation/report/audit files were committed together; the worktree was clean, the feature remote remained at baseline SHA `67edf475a42c1285a3c769df8f3a3efe23d68b68`, and no push was performed. A follow-up report/audit amendment is now pending.
+At HEAD `39044484`, the worktree was clean and local branch matched the feature remote. Implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c` and report commit `39044484` were pushed; there is no PR and no manual deployment. Automatic Preview status is UNKNOWN.
 
 ### 11. files changed, if any
 
@@ -264,7 +264,7 @@ At implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c`, the impleme
 - Full serial regression confidence is incomplete; the run timed out, a non-HR Dashboard test failed, and the release-index test found a protected digest mismatch — regression/governance risk.
 - Semantic overlap is heuristic and may produce false positives — human confirmation required.
 - Cockpit-specific contrast/screen-reader coverage is incomplete — accessibility risk.
-- SSH signature exists on local commit `6803a220…`; signature verification remains unavailable because the allowed-signers trust file is not configured. The commit is not pushed.
+- SSH signing was requested for both commits; local signature verification remains unavailable because the allowed-signers trust file is not configured. The feature branch is pushed, with automatic Preview status UNKNOWN.
 
 ### 15. recommended next actions
 
@@ -276,4 +276,4 @@ At implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c`, the impleme
 
 ### 16. current resume point
 
-`Resume with cockpit-specific accessibility review and independent/full-suite gates; retain local implementation commit `6803a220…` and do not merge. Owner acceptance remains STOPPED. Exact Preview findings remain UNKNOWN.`
+`Resume with cockpit-specific accessibility review and independent/full-suite gates on feature branch HEAD 39044484; do not merge or manually deploy. Owner acceptance remains STOPPED. Exact Preview findings and automatic Preview status remain UNKNOWN.`
