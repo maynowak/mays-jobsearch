@@ -15,13 +15,13 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no paid fallback authorized or initiated |
 | Review verdict | `NOT_REVIEWED` — independent review is blocked by exhausted free usage |
-| Checkpoint and resume point | Uncommitted working-tree checkpoint at base SHA above; resume with the targeted tests and full-suite remediation listed below |
+| Checkpoint and resume point | Local implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c`; SSH signature is present in commit object, but verification could not run because `gpg.ssh.allowedSignersFile` is not configured; resume with accessibility/full-suite/review gates below |
 
 ## Current outcome
 
 **PARTIAL IMPLEMENTATION / LOCAL HR BROWSER MATRIX PASS / FULL SERIAL SUITE NOT VERIFIED / INDEPENDENT REVIEW BLOCKED / NOT READY FOR OWNER ACCEPTANCE.**
 
-No merge, push, Preview/Production deployment, release, RIS/AWS/Terraform access, external AI request, new persistence, or HR MOCEF schema/export change occurred. Current feature branch remote equals baseline HEAD; this work remains local and uncommitted.
+No merge or Preview/Production deployment, release, RIS/AWS/Terraform access, external AI request, new persistence, or HR MOCEF schema/export change occurred. Implementation was committed locally as `6803a220388c4d5372acaf8670d10a3a344c278c`; remote feature branch still points at the baseline because no push has occurred.
 
 ## Workstream execution matrix
 
@@ -170,7 +170,7 @@ All evidence is under `/tmp/opencode/jm-hr-workspace-isolation-acceptance-01/`; 
 - Security/privacy: local-only in-memory HR draft/agenda state retained; no new API, storage key, external AI, candidate ranking, RIS or MOCEF integration. Existing Career/HR isolation and sensitive question filtering passed in the local browser matrix.
 - Residual risks: pre-change synthetic baseline not captured; missing Preview findings; incomplete cockpit-specific contrast/screen-reader review; no full serial test PASS; one observed unrelated Dashboard V2 test failure; semantic duplicate heuristic may produce false positives and always requires human review; question-pool taxonomy has no separate optional-qualification/practical-scenario buckets.
 - Cost: UNKNOWN. No paid fallback authorized or executed.
-- Release impact: local uncommitted branch changes only; no merge, push, preview, production, release, tag, or deployment.
+- Release impact: local committed/unpushed feature checkpoint; no merge, preview, production, release, tag, or deployment.
 
 ## Mandatory audit points
 
@@ -184,7 +184,7 @@ All evidence is under `/tmp/opencode/jm-hr-workspace-isolation-acceptance-01/`; 
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 67edf475a42c1285a3c769df8f3a3efe23d68b68` (uncommitted local changes).
+`resume/jm-hr-workspace-isolation-acceptance-01 @ 6803a220388c4d5372acaf8670d10a3a344c278c` (local implementation checkpoint; remote remains at `67edf475a42c1285a3c769df8f3a3efe23d68b68`).
 
 ### 4. audit scope
 
@@ -236,7 +236,7 @@ HR Requirements/Interview cockpit, deterministic analysis signals, DE/EN strings
 
 ### 10. Git status
 
-Dirty/uncommitted: `src/components/HrInterviewWorkspace.test.tsx`, `src/components/HrInterviewWorkspace.tsx`, `src/components/HrJobDescriptionWorkspace.tsx`, `src/components/HrProcessWorkspace.tsx`, `src/components/HrRequirementsWorkspace.test.tsx`, `src/components/HrRequirementsWorkspace.tsx`, `src/components/HrWorkIntelligencePanel.tsx`, `src/components/HrWorkspaceNavigation.test.tsx`, `src/i18n.tsx`, `src/lib/hrAlphaContracts.ts`, `src/lib/hrRequirementsAnalysis.test.ts`, `src/lib/hrRequirementsAnalysis.ts`, `src/styles.css`, `tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs`; untracked `src/components/HrRequirementsCockpit.tsx`. Local `HEAD` remains base SHA above; no commit/push performed.
+At implementation commit `6803a220388c4d5372acaf8670d10a3a344c278c`, the implementation/report/audit files were committed together; the worktree was clean, the feature remote remained at baseline SHA `67edf475a42c1285a3c769df8f3a3efe23d68b68`, and no push was performed. A follow-up report/audit amendment is now pending.
 
 ### 11. files changed, if any
 
@@ -264,7 +264,7 @@ Dirty/uncommitted: `src/components/HrInterviewWorkspace.test.tsx`, `src/componen
 - Full serial regression confidence is incomplete; the run timed out, a non-HR Dashboard test failed, and the release-index test found a protected digest mismatch — regression/governance risk.
 - Semantic overlap is heuristic and may produce false positives — human confirmation required.
 - Cockpit-specific contrast/screen-reader coverage is incomplete — accessibility risk.
-- Working tree is uncommitted — no signed recovery commit exists yet.
+- SSH signature exists on local commit `6803a220…`; signature verification remains unavailable because the allowed-signers trust file is not configured. The commit is not pushed.
 
 ### 15. recommended next actions
 
@@ -276,4 +276,4 @@ Dirty/uncommitted: `src/components/HrInterviewWorkspace.test.tsx`, `src/componen
 
 ### 16. current resume point
 
-`Resume with cockpit-specific accessibility review and independent/full-suite gates; preserve the current uncommitted working tree. Owner acceptance remains STOPPED. Exact Preview findings remain UNKNOWN.`
+`Resume with cockpit-specific accessibility review and independent/full-suite gates; retain local implementation commit `6803a220…` and do not merge. Owner acceptance remains STOPPED. Exact Preview findings remain UNKNOWN.`
