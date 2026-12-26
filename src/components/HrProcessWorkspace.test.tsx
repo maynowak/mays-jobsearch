@@ -25,7 +25,7 @@ describe('HrProcessWorkspace', () => {
     expect(screen.getByDisplayValue(/Coordinate a consistent interview/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Add proposal step' }));
     const compare = document.querySelector<HTMLElement>('.hr-alpha-process__compare')!;
-    expect(within(compare).getAllByRole('group')).toHaveLength(9);
+    expect(compare.querySelectorAll('fieldset')).toHaveLength(9);
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(storageSpy.mock.calls.filter(([key]) => key !== 'mj-lang')).toHaveLength(0);
   });

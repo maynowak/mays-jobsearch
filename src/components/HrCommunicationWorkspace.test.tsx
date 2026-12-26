@@ -31,6 +31,13 @@ const setClipboard = (value: unknown) => {
   });
 };
 
+const confirmTemplateReset = (container: HTMLElement) => {
+  fireEvent.click(container.querySelector('[data-hr-communication-reset]')!);
+  expect(container.querySelector('[data-hr-communication-reset-dialog]')).toBeInTheDocument();
+  fireEvent.click(container.querySelector('[data-hr-communication-confirm-reset]')!);
+  expect(container.querySelector('[data-hr-communication-reset-dialog]')).toBeNull();
+};
+
 const expectNoNetworkOrStorageWrites = () => {
   expect(fetchSpy).not.toHaveBeenCalled();
   expect(storageSpy.mock.calls.filter(([key]) => key !== 'mj-lang')).toHaveLength(0);
@@ -57,6 +64,8 @@ describe('HrCommunicationWorkspace', () => {
     expect(Array.from(select.options).map((option) => option.value)).toEqual([
       ...HR_COMMUNICATION_TEMPLATE_IDS,
     ]);
+    expect(select.querySelector('optgroup[label="Applicant communication"]')?.children).toHaveLength(6);
+    expect(select.querySelector('optgroup[label="Internal coordination"]')?.children).toHaveLength(1);
     expect(select.value).toBe('applicationAcknowledgement');
     expect(container.querySelector('[data-hr-communication-local-only]')).not.toBeNull();
     expect(container.querySelector('[data-hr-communication-no-send]')).not.toBeNull();
@@ -137,7 +146,7 @@ describe('HrCommunicationWorkspace', () => {
       container.querySelector('[data-hr-communication-preview-subject]')?.textContent,
     ).toBe('Local subject {{roleTitle}}');
 
-    fireEvent.click(container.querySelector('[data-hr-communication-reset]')!);
+    confirmTemplateReset(container);
     expect(subjectInput.value).toBe(createHrCommunicationTemplates('en')[0].subject);
     expect(bodyInput.value).toBe(createHrCommunicationTemplates('en')[0].body);
     expect(candidateInput.value).toBe('Alex Example (Synthetic)');
@@ -172,9 +181,12 @@ describe('HrCommunicationWorkspace', () => {
 
     fireEvent.change(select, { target: { value: 'interviewInvitation' } });
     expect(body.value).toBe('Invitation draft retained locally');
-    fireEvent.click(container.querySelector('[data-hr-communication-reset]')!);
+    confirmTemplateReset(container);
     expect(body.value).toBe(createHrCommunicationTemplates('en').find(({ id }) => id === 'interviewInvitation')?.body);
     expect(container.querySelector('[data-hr-communication-edit-state]')?.getAttribute('data-hr-communication-edit-state')).toBe('original');
+    fireEvent.change(select, { target: { value: 'applicationAcknowledgement' } });
+    expect(subject.value).toBe('Owner-edited acknowledgement subject');
+    expect(candidate.value).toBe('Morgan Synthetic');
     expectNoNetworkOrStorageWrites();
   });
 
@@ -323,7 +335,7 @@ describe('HrCommunicationWorkspace', () => {
       renderHrCommunicationTemplate(enTemplate, createHrCommunicationDemoValues('en')).subject,
     );
 
-    fireEvent.click(container.querySelector('[data-hr-communication-reset]')!);
+    confirmTemplateReset(container);
     expect(subjectInput().value).toBe(enTemplate.subject);
     expect(bodyInput().value).toBe(enTemplate.body);
     expect(

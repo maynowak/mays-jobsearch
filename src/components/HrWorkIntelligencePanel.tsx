@@ -16,6 +16,9 @@ const EMPTY_DRAFT: HrJobDescriptionDraft = {
 };
 
 type EditableField = Exclude<keyof HrJobDescriptionDraft, 'title' | 'originalDescription'>;
+type WorkStatusFilter = 'all' | HrJobWorkStatus;
+
+type HrJobWorkStatus = HrWorkDimensionFinding['status'];
 
 const TARGET_FIELD: Record<HrWorkDimensionFinding['dimension'], EditableField> = {
   workingTime: 'employmentConditions',
@@ -51,6 +54,7 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
     proposed: string;
     suggestionSelected?: boolean;
   } | null>(null);
+  const [statusFilter, setStatusFilter] = useState<WorkStatusFilter>('all');
   const dialogRef = useRef<HTMLDivElement>(null);
   useAccessibleDialog(dialogRef, pending !== null, () => setPending(null));
 
@@ -68,6 +72,14 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
     && targetField !== null
     && proposedText.length > 0
     && (proposedText !== pendingSuggestion.trim() || pending.suggestionSelected === true);
+  const visibleFindings = statusFilter === 'all'
+    ? findings
+    : findings.filter((finding) => finding.status === statusFilter);
+  const counts = {
+    missing: findings.filter((finding) => finding.status === 'missing').length,
+    ambiguous: findings.filter((finding) => finding.status === 'ambiguous').length,
+    mentioned: findings.filter((finding) => finding.status === 'mentioned').length,
+  };
 
   const applyConfirmedText = () => {
     if (!pending || !targetField || !canApply) return;
@@ -90,8 +102,22 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
         {t('hrAlpha.work.title')}
       </h2>
       <p>{t('hrAlpha.work.localOnly')}</p>
+      <nav aria-label={t('hrUx.work.statusFilters')} data-hr-work-status-filters>
+        {(['all', 'missing', 'ambiguous', 'mentioned'] as const).map((filter) => (
+          <button
+            key={filter}
+            type="button"
+            data-hr-work-filter={filter}
+            aria-pressed={statusFilter === filter}
+            onClick={() => setStatusFilter(filter)}
+          >
+            {t(`hrAlpha.work.filter.${filter}`, { count: filter === 'all' ? findings.length : counts[filter] })}
+          </button>
+        ))}
+      </nav>
       <section aria-label={t('hrAlpha.work.listLabel')}>
-        {findings.map((finding) => (
+        {visibleFindings.length === 0 ? <p>{t('hrUx.work.noFindings')}</p> : null}
+        {visibleFindings.map((finding) => (
           <article
             key={finding.dimension}
             data-hr-work-dimension={finding.dimension}

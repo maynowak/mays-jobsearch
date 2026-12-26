@@ -6,6 +6,30 @@ import HrJobDescriptionWorkspace from './HrJobDescriptionWorkspace';
 afterEach(cleanup);
 
 describe('HrJobDescriptionWorkspace', () => {
+  it('separates grouped editing from a read-only preview and states the in-memory draft lifetime', () => {
+    render(
+      <LangProvider>
+        <HrJobDescriptionWorkspace draft={{
+          title: 'Synthetic UX role',
+          originalDescription: 'Synthetic source description.',
+          responsibilities: 'Documented responsibilities.',
+          requiredQualifications: 'TypeScript.',
+          optionalQualifications: '',
+          employmentConditions: '40 hours per week.',
+          benefits: 'Synthetic benefit statement.',
+        }} />
+      </LangProvider>,
+    );
+    const preview = document.querySelector<HTMLDetailsElement>('[data-hr-job-preview]')!;
+    expect(preview.open).toBe(false);
+    expect(screen.getByText(/This draft exists only in memory/)).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Read-only job description preview'));
+    expect(preview.open).toBe(true);
+    expect(preview.querySelectorAll('input, textarea')).toHaveLength(0);
+    expect(preview.querySelector('[data-hr-job-preview-field="originalDescription"] dd')).toHaveTextContent('Synthetic source description.');
+    expect(document.querySelectorAll('[data-hr-job-editor-section]')).toHaveLength(3);
+  });
+
   it('preserves original text and requires explicit confirmation before applying a staged candidate', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const storageSpy = vi.spyOn(Storage.prototype, 'setItem');

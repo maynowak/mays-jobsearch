@@ -62,7 +62,7 @@
 
 ### 1. current status
 
-`P0 DISCOVERY COMPLETE; P1 WS-A/WS-B IMPLEMENTED AND VERIFIED (40 TESTS + BUILD); exact Preview findings remain UNKNOWN; P2 pending.`
+`P0 DISCOVERY COMPLETE; P1 CHECKPOINT PUSHED; P2 WS-C/WS-D IMPLEMENTED AND TARGETED TESTS PASS; exact Preview findings remain UNKNOWN.`
 
 ### 2. audit date/time
 
@@ -83,8 +83,8 @@ Orchestra-03 current implementation, Preview source search, existing Career desi
 - Existing HR modules/design patterns/theme scope — DONE/initial pass.
 - Referenced independent Preview findings — NOT_FOUND; exact findings UNKNOWN.
 - Parallel ownership/dependencies/quality gates — DONE/documented.
-- P1 WS-A visual token-based CSS and P1 WS-B grouped direct module nav — DONE locally; signed/pushed checkpoint pending at report update.
-- P2 editor/process UX — NOT_STARTED.
+- P1 WS-A visual token-based CSS and P1 WS-B grouped direct module nav — DONE and signed/pushed (`d46adccd`).
+- P2 editor/process UX — DONE locally, 9 files / 47 tests PASS; P2 signed/pushed checkpoint pending.
 
 ### 6. actual findings
 
@@ -104,6 +104,7 @@ Orchestra-03 current implementation, Preview source search, existing Career desi
 - `src/components/ui/{Card,Badge,Button,DashboardNavigation}.tsx`; `src/components/AtsOverlay.tsx:490-545`; `src/styles.css:1-80`; `src/career-dashboard-themes.css:53-70,375-385` — reuse patterns/tokens/theme scope.
 - `src/lib/hrNavigation.ts:7-67` and `src/components/HrWorkspaceShell.tsx:50-150` — current navigation/module grouping.
 - `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P1-EXECUTION_LOG.md` — P1 40 focused tests/build PASS; visual screenshot/contrast check NOT_RUN.
+- `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2-EXECUTION_LOG.md` — P2 9 focused files/47 tests/build PASS.
 - Preview search: no exact `Preview 2.17.5`/`3a7bbf2` independent HR browser artifact found beyond docs-only commit evidence.
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
@@ -142,10 +143,10 @@ P0 report/audit/index updated; P1 changes summarized in P1 log; current `git sta
 
 ### 15. recommended next actions
 
-1. Sign/push P1 checkpoint after report/audit/index gate — Commander.
-2. Proceed P2 WS-C/WS-D with disjoint files; no subagent launched due free quota — Commander.
+1. Sign/push P2 checkpoint — Commander.
+2. Proceed P3 WS-E communication and WS-F browser acceptance — Commander; no free child capacity available.
 3. If owner requires exact Preview-finding closure, request missing report/URL; do not infer findings.
 
 ### 16. current resume point
 
-`P0 and P1 logs are the recovery source. P1 focused 2 files/40 tests and build PASS. Resume with signed/pushed P1 checkpoint; then P2 editor/process UX. No Preview-finding specifics available.`
+`P0/P1/P2 logs are the recovery source. P1 40 tests/build PASS, P2 47 tests/build PASS. Resume with signed/pushed P2 checkpoint; then P3. Exact Preview findings remain unavailable.`

@@ -126,38 +126,65 @@ export default function HrProcessWorkspace() {
     setDeadlineDraft((current) => reconcileHrDeadlineDraft(previous, original, current));
     deadlineSourceRef.current = original;
   }, [original]);
-  const renderDraftFields = (target: 'original' | 'proposal', draft: HrProcessDraft) => (
-    <>
-    <label>{t('hrAlpha.process.name')}<input value={draft.name} onChange={(event) => updateDraft(target, { name: event.target.value })} /></label>
-      <label>{t('hrAlpha.process.objective')}<textarea value={draft.objective} onChange={(event) => updateDraft(target, { objective: event.target.value })} /></label>
-      {draft.steps.map((step, index) => <fieldset key={step.id}>
-        <legend>{t('hrAlpha.process.step')} {index + 1}</legend>
-        <label>{t('hrAlpha.process.title')}<input value={step.title} onChange={(event) => updateStep(target, step.id, { title: event.target.value })} /></label>
-        <label>{t('hrAlpha.process.role')}<input value={step.responsibleRole} onChange={(event) => updateStep(target, step.id, { responsibleRole: event.target.value })} /></label>
-        <label>{t('hrAlpha.process.inputs')}<textarea value={step.inputs} onChange={(event) => updateStep(target, step.id, { inputs: event.target.value })} /></label>
-        <label>{t('hrAlpha.process.outputs')}<textarea value={step.outputs} onChange={(event) => updateStep(target, step.id, { outputs: event.target.value })} /></label>
-        <label>{t('hrAlpha.process.dependencies')}<input value={step.dependsOn.join(', ')} onChange={(event) => updateStep(target, step.id, { dependsOn: event.target.value.split(',').map((value) => value.trim()).filter(Boolean) })} /></label>
-        <label><input type="checkbox" checked={step.manual} onChange={(event) => updateStep(target, step.id, { manual: event.target.checked })} />{t('hrAlpha.process.manual')}</label>
-        <label><input type="checkbox" checked={step.approvalRequired} onChange={(event) => updateStep(target, step.id, { approvalRequired: event.target.checked })} />{t('hrAlpha.process.approval')}</label>
-        {target === 'proposal' && <div>
-          <button type="button" onClick={() => moveStep(step.id, -1)} aria-label={t('hrAlpha.process.moveUp')}>↑</button>
-          <button type="button" onClick={() => moveStep(step.id, 1)} aria-label={t('hrAlpha.process.moveDown')}>↓</button>
-          <button type="button" onClick={() => setProposal((current) => ({ ...current, steps: current.steps.filter((item) => item.id !== step.id) }))}>{t('hrAlpha.process.removeStep')}</button>
-        </div>}
-      </fieldset>)}
-      {target === 'proposal' && <button type="button" onClick={addStep}>{t('hrAlpha.process.addStep')}</button>}
-    </>
-  );
+  const renderDraftFields = (target: 'original' | 'proposal', draft: HrProcessDraft) => {
+    const completeSteps = draft.steps.filter((step) =>
+      step.title.trim() && step.responsibleRole.trim() && step.inputs.trim() && step.outputs.trim()).length;
+    const visibleStepTitle = (step: HrProcessStep): string => step.title.trim() || t('hrUx.process.unnamedStep');
+    const visibleDependencies = (step: HrProcessStep): string => step.dependsOn.map((dependencyId) =>
+      draft.steps.find((candidate) => candidate.id === dependencyId)?.title.trim() || t('hrUx.process.unknownDependency'),
+    ).join(', ') || t('hrAlpha.approval.noDependencies');
+    return (
+      <>
+        <p data-hr-process-completion={target}>
+          {t('hrUx.process.progress', { completed: completeSteps, total: draft.steps.length })}
+        </p>
+        <progress
+          value={completeSteps}
+          max={Math.max(1, draft.steps.length)}
+          aria-label={t('hrUx.process.progressLabel')}
+          data-hr-process-progress={target}
+        />
+        <label>{t('hrAlpha.process.name')}<input value={draft.name} onChange={(event) => updateDraft(target, { name: event.target.value })} /></label>
+        <label>{t('hrAlpha.process.objective')}<textarea value={draft.objective} onChange={(event) => updateDraft(target, { objective: event.target.value })} /></label>
+        {draft.steps.map((step, index) => <fieldset key={step.id} className="hr-ux-process-step" data-hr-process-step={step.id}>
+          <legend>{t('hrAlpha.process.step')} {index + 1}</legend>
+          <details className="hr-ux-disclosure hr-ux-process-step__details" open={index === 0}>
+            <summary data-hr-process-step-summary>
+              <strong>{visibleStepTitle(step)}</strong>
+              <span>{t('hrAlpha.process.role')}: {step.responsibleRole.trim() || t('hrUx.process.unassignedRole')}</span>
+              <span>{t('hrAlpha.process.dependencies')}: {visibleDependencies(step)}</span>
+              {step.approvalRequired ? <span data-hr-process-step-approval>{t('hrAlpha.process.approval')}</span> : null}
+            </summary>
+            <label>{t('hrAlpha.process.title')}<input value={step.title} onChange={(event) => updateStep(target, step.id, { title: event.target.value })} /></label>
+            <label>{t('hrAlpha.process.role')}<input value={step.responsibleRole} onChange={(event) => updateStep(target, step.id, { responsibleRole: event.target.value })} /></label>
+            <label>{t('hrAlpha.process.inputs')}<textarea value={step.inputs} onChange={(event) => updateStep(target, step.id, { inputs: event.target.value })} /></label>
+            <label>{t('hrAlpha.process.outputs')}<textarea value={step.outputs} onChange={(event) => updateStep(target, step.id, { outputs: event.target.value })} /></label>
+            <label>{t('hrAlpha.process.dependencies')}<input value={step.dependsOn.join(', ')} onChange={(event) => updateStep(target, step.id, { dependsOn: event.target.value.split(',').map((value) => value.trim()).filter(Boolean) })} /></label>
+            <label><input type="checkbox" checked={step.manual} onChange={(event) => updateStep(target, step.id, { manual: event.target.checked })} />{t('hrAlpha.process.manual')}</label>
+            <label><input type="checkbox" checked={step.approvalRequired} onChange={(event) => updateStep(target, step.id, { approvalRequired: event.target.checked })} />{t('hrAlpha.process.approval')}</label>
+            {target === 'proposal' && <div>
+              <button type="button" onClick={() => moveStep(step.id, -1)} aria-label={t('hrAlpha.process.moveUp')}>↑</button>
+              <button type="button" onClick={() => moveStep(step.id, 1)} aria-label={t('hrAlpha.process.moveDown')}>↓</button>
+              <button type="button" onClick={() => setProposal((current) => ({ ...current, steps: current.steps.filter((item) => item.id !== step.id) }))}>{t('hrAlpha.process.removeStep')}</button>
+            </div>}
+          </details>
+        </fieldset>)}
+        {target === 'proposal' && <button type="button" onClick={addStep}>{t('hrAlpha.process.addStep')}</button>}
+      </>
+    );
+  };
 
   return <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-process-title">
     <h2 id="hr-process-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.process.heading')}</h2>
     <p>{t('hrAlpha.process.localOnly')}</p>
+    <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
     <button type="button" data-hr-process-reset onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setDeadlineDraft(createHrDeadlineExample(example)); setDemoResetGeneration((current) => current + 1); deadlineSourceRef.current = example; previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
     <div className="hr-alpha-process__compare">
       <article><h3>{t('hrAlpha.process.original')}</h3>{renderDraftFields('original', original)}</article>
       <article><h3>{t('hrAlpha.process.proposal')}</h3>{renderDraftFields('proposal', proposal)}</article>
     </div>
       <section id="hr03-process-original-analysis" className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
+      <p data-hr-ux-analysis-state>{t('hrUx.analysis.liveCurrent')}</p>
       {analysis.issues.length === 0 && <p>{t('hrAlpha.process.noIssues')}</p>}
       {analysis.issues.map((issue) => <article key={issue.id} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p>
              <p>{t('hrAlpha.process.affectedSteps')}</p>
@@ -177,6 +204,7 @@ export default function HrProcessWorkspace() {
       </article>)}
     </section>
     <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>
+      <p data-hr-ux-analysis-state>{t('hrUx.analysis.liveCurrent')}</p>
       {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
     </section>
     <div id="hr03-process-redundancy">

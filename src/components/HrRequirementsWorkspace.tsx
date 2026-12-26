@@ -18,13 +18,19 @@ export default function HrRequirementsWorkspace({ draft: controlledDraft, onDraf
   const [localDraft, setLocalDraft] = useState(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
   const [analysis, setAnalysis] = useState(() => analyzeHrRequirements(EMPTY_DRAFT));
+  const [analysedDraftKey, setAnalysedDraftKey] = useState('');
   const [pending, setPending] = useState<{
     issueId: string;
     correction: HrRequirementCorrection;
   } | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   useAccessibleDialog(dialogRef, pending !== null, () => setPending(null));
-  const runAnalysis = () => setAnalysis(analyzeHrRequirements(draft));
+  const currentDraftKey = JSON.stringify(draft);
+  const analysisState = analysedDraftKey === currentDraftKey ? 'current' : analysedDraftKey ? 'stale' : 'notRun';
+  const runAnalysis = () => {
+    setAnalysis(analyzeHrRequirements(draft));
+    setAnalysedDraftKey(currentDraftKey);
+  };
   const edit = (id: string, changes: Parameters<typeof updateHrRequirement>[2]) => setAnalysis((current) => updateHrRequirement(current, id, changes));
   const updateDraft = (updated: HrJobDescriptionDraft) => {
     if (onDraftChange) onDraftChange(updated);
@@ -39,10 +45,16 @@ export default function HrRequirementsWorkspace({ draft: controlledDraft, onDraf
   return <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-requirements-title">
     <h2 id="hr-requirements-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.requirements.title')}</h2>
     <p>{t('hrAlpha.requirements.localOnly')}</p>
-    <label data-hr-requirement-input="required">{t('hrAlpha.requirements.requiredInput')}<textarea value={draft.requiredQualifications} onChange={(event) => updateDraft({ ...draft, requiredQualifications: event.target.value })} /></label>
-    <label data-hr-requirement-input="optional">{t('hrAlpha.requirements.optionalInput')}<textarea value={draft.optionalQualifications} onChange={(event) => updateDraft({ ...draft, optionalQualifications: event.target.value })} /></label>
-    <button type="button" onClick={runAnalysis}>{t('hrAlpha.requirements.analyze')}</button>
+    <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
+    <details className="hr-ux-disclosure" open data-hr-requirement-editor>
+      <summary>{t('hrUx.requirements.sourceEditor')}</summary>
+      <label data-hr-requirement-input="required">{t('hrAlpha.requirements.requiredInput')}<textarea value={draft.requiredQualifications} onChange={(event) => updateDraft({ ...draft, requiredQualifications: event.target.value })} /></label>
+      <label data-hr-requirement-input="optional">{t('hrAlpha.requirements.optionalInput')}<textarea value={draft.optionalQualifications} onChange={(event) => updateDraft({ ...draft, optionalQualifications: event.target.value })} /></label>
+      <button type="button" onClick={runAnalysis}>{t('hrAlpha.requirements.analyze')}</button>
+    </details>
+    <section aria-label={t('hrAlpha.requirements.results')} data-hr-requirements-analysis-state={analysisState}>
     <h3>{t('hrAlpha.requirements.results')}</h3>
+    <p data-hr-ux-analysis-state>{t(`hrUx.analysis.${analysisState}`)}</p>
     {analysis.requirements.map((item) => <article key={item.id}>
       <label>{t('hrAlpha.requirements.text')}<input value={item.text} onChange={(event) => edit(item.id, { text: event.target.value })} /></label>
       <label>{t('hrAlpha.requirements.category')}<select value={item.category} onChange={(event) => edit(item.id, { category: event.target.value as HrRequirementCategory })}>{CATEGORIES.map((category) => <option key={category} value={category}>{t(`hrAlpha.requirements.category.${category}`)}</option>)}</select></label>
@@ -109,5 +121,6 @@ export default function HrRequirementsWorkspace({ draft: controlledDraft, onDraf
       <button type="button" onClick={() => setPending(null)}>{t('hrAlpha.requirements.cancel')}</button>
     </div> : null}
     <p>{t('hrAlpha.requirements.draftUnchanged')}</p>
+    </section>
   </section>;
 }

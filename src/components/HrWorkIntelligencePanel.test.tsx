@@ -170,4 +170,24 @@ describe('HrWorkIntelligencePanel', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
     fetchSpy.mockRestore();
   });
+
+  it('filters missing, ambiguous and mentioned findings without changing the source draft', () => {
+    const filterDraft = { ...BASE_DRAFT, employmentConditions: '40 hours per week; remote possible.' };
+    const snapshot = structuredClone(filterDraft);
+    const { container } = render(
+      <LangProvider>
+        <HrWorkIntelligencePanel draft={filterDraft} onDraftChange={() => {}} />
+      </LangProvider>,
+    );
+    for (const status of ['missing', 'ambiguous', 'mentioned'] as const) {
+      fireEvent.click(container.querySelector(`[data-hr-work-filter="${status}"]`)!);
+      const visible = Array.from(container.querySelectorAll('[data-hr-work-dimension]'));
+      expect(visible.length).toBeGreaterThan(0);
+      expect(visible.every((item) => item.getAttribute('data-hr-work-status') === status)).toBe(true);
+      expect(container.querySelector(`[data-hr-work-filter="${status}"]`)).toHaveAttribute('aria-pressed', 'true');
+    }
+    expect(filterDraft).toEqual(snapshot);
+    fireEvent.click(container.querySelector('[data-hr-work-filter="all"]')!);
+    expect(container.querySelectorAll('[data-hr-work-dimension]')).toHaveLength(8);
+  });
 });

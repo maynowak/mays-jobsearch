@@ -52,21 +52,63 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
     setPending(null);
   };
 
+  const renderField = (field: HrJobDescriptionField, key: string) => (
+    <label key={field} data-hr-job-field={field}>
+      {t(`hrAlpha.job.field.${key}`)}
+      <textarea value={draft[field]} onChange={(event) => update(field, event.target.value)} />
+    </label>
+  );
+
+  const previewFields: readonly { field: HrJobDescriptionField; key: string }[] = [
+    { field: 'originalDescription', key: 'original' },
+    { field: 'responsibilities', key: 'responsibilities' },
+    { field: 'requiredQualifications', key: 'required' },
+    { field: 'optionalQualifications', key: 'optional' },
+    { field: 'employmentConditions', key: 'conditions' },
+    { field: 'benefits', key: 'benefits' },
+  ];
+
   return (
     <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-job-workspace-title">
       <h2 id="hr-job-workspace-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.job.title')}</h2>
       <p>{t('hrAlpha.job.localOnly')}</p>
-      <label>{t('hrAlpha.job.field.title')}
-        <input value={draft.title} onChange={(event) => update('title', event.target.value)} />
-      </label>
-      {FIELD_KEYS.map(({ field, key }) => (
-        <label key={field} data-hr-job-field={field}>
-          {t(`hrAlpha.job.field.${key}`)}
-          <textarea value={draft[field]} onChange={(event) => update(field, event.target.value)} />
+      <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
+      <details className="hr-ux-disclosure" open data-hr-job-editor-section="role">
+        <summary>{t('hrUx.job.group.role')}</summary>
+        <label>{t('hrAlpha.job.field.title')}
+          <input value={draft.title} onChange={(event) => update('title', event.target.value)} />
         </label>
-      ))}
-      <section aria-label={t('hrAlpha.job.analysis')}>
+        {renderField('originalDescription', 'original')}
+      </details>
+      <details className="hr-ux-disclosure" open data-hr-job-editor-section="responsibilities">
+        <summary>{t('hrUx.job.group.responsibilities')}</summary>
+        {renderField('responsibilities', 'responsibilities')}
+        {renderField('requiredQualifications', 'required')}
+        {renderField('optionalQualifications', 'optional')}
+      </details>
+      <details className="hr-ux-disclosure" data-hr-job-editor-section="conditions">
+        <summary>{t('hrUx.job.group.conditions')}</summary>
+        {renderField('employmentConditions', 'conditions')}
+        {renderField('benefits', 'benefits')}
+      </details>
+      <details className="hr-ux-disclosure" data-hr-job-preview>
+        <summary>{t('hrUx.job.previewToggle')}</summary>
+        <section className="hr-alpha-workspace__preview" aria-label={t('hrAlpha.job.preview')}>
+          <h3>{t('hrAlpha.job.preview')}</h3>
+          <h4>{draft.title || t('hrUx.preview.empty')}</h4>
+          <dl>
+            {previewFields.map(({ field, key }) => (
+              <div key={field} data-hr-job-preview-field={field}>
+                <dt>{t(`hrAlpha.job.field.${key}`)}</dt>
+                <dd>{draft[field].trim() || t('hrUx.preview.empty')}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </details>
+      <section aria-label={t('hrAlpha.job.analysis')} data-hr-job-analysis-state="current">
         <h3>{t('hrAlpha.job.analysis')}</h3>
+        <p data-hr-ux-analysis-state>{t('hrUx.analysis.liveCurrent')}</p>
         <p>{t('hrAlpha.job.completeness', { percent: assessment.completenessPercent })}</p>
         {assessment.missingFields.map((field) => <p key={field}>{t('hrAlpha.job.missing', { field: t(`hrAlpha.job.field.${FIELD_KEYS.find((item) => item.field === field)?.key ?? 'original'}`) })}</p>)}
         {assessment.suggestions.map((suggestion) => (
@@ -82,16 +124,6 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
               </button>
             ) : null}
           </article>
-        ))}
-      </section>
-      <section className="hr-alpha-workspace__preview" aria-label={t('hrAlpha.job.preview')}>
-        <h3>{t('hrAlpha.job.preview')}</h3>
-        <h4>{draft.title}</h4>
-        {FIELD_KEYS.map(({ field, key }) => (
-          <label key={field}>
-            {t('hrAlpha.job.previewField', { field: t(`hrAlpha.job.field.${key}`) })}
-            <textarea value={draft[field]} onChange={(event) => update(field, event.target.value)} />
-          </label>
         ))}
       </section>
       <HrWorkIntelligencePanel

@@ -78,6 +78,7 @@ export default function HrInterviewWorkspace({
         {t('hrAlpha.interview.title')}
       </h2>
       <p data-hr-interview-local-only>{t('hrAlpha.interview.localOnly')}</p>
+      <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
       <button type="button" data-hr-interview-load-example onClick={loadExample}>
         {t('hrAlpha.interview.loadExample')}
       </button>

@@ -10,6 +10,7 @@ import {
   createHrCommunicationTemplates,
   renderHrCommunicationTemplate,
 } from '../lib/hrCommunicationTemplates';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
 interface Props {
   initialTemplateId?: HrCommunicationTemplateId;
@@ -46,6 +47,9 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
   };
   const draft = draftsByTemplate[selectedId] ?? defaultDraft;
   const [copyState, setCopyState] = useState<CopyState>('idle');
+  const [resetConfirmationOpen, setResetConfirmationOpen] = useState(false);
+  const resetDialogRef = useRef<HTMLDivElement>(null);
+  useAccessibleDialog(resetDialogRef, resetConfirmationOpen, () => setResetConfirmationOpen(false));
   const previousTemplatesRef = useRef(new Map(templates.map((item) => [item.id, item])));
   const languageRef = useRef(lang);
 
@@ -104,7 +108,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
     setCopyState('idle');
   };
 
-  const resetTemplate = () => {
+  const resetCurrentTemplate = () => {
     setDraftsByTemplate((current) => ({
       ...current,
       [selectedId]: {
@@ -114,6 +118,11 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
       },
     }));
     setCopyState('idle');
+  };
+
+  const requestResetTemplate = () => {
+    if (isEdited) setResetConfirmationOpen(true);
+    else resetCurrentTemplate();
   };
 
   const updatePlaceholder = (name: string, value: string) => {
@@ -139,6 +148,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
     <section
       className="hr-alpha-workspace"
       data-hr-communication-workspace
+      data-dialog-scope
       aria-labelledby="hr-communication-title"
     >
       <h2 id="hr-communication-title" data-dialog-return-focus tabIndex={-1}>
@@ -146,6 +156,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
       </h2>
       <p data-hr-communication-local-only>{t('hrAlpha.communication.localOnly')}</p>
       <p data-hr-communication-no-send>{t('hrAlpha.communication.noSend')}</p>
+      <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
       <p data-hr-communication-edit-state={isEdited ? 'edited' : 'original'}>
         {t(isEdited ? 'hr03.communication.editedDraft' : 'hr03.communication.originalTemplate')}
       </p>
@@ -159,10 +170,14 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
             selectTemplate(event.target.value as HrCommunicationTemplateId)
           }
         >
-          {HR_COMMUNICATION_TEMPLATE_IDS.map((id) => (
-            <option key={id} value={id}>
-              {t(`hrAlpha.communication.templateName.${id}`)}
-            </option>
+          {(['applicant', 'internal'] as const).map((category) => (
+            <optgroup key={category} label={t(`hrAlpha.communication.category.${category}`)}>
+              {HR_COMMUNICATION_TEMPLATE_IDS
+                .filter((id) => templates.find((item) => item.id === id)?.category === category)
+                .map((id) => (
+                  <option key={id} value={id}>{t(`hrAlpha.communication.templateName.${id}`)}</option>
+                ))}
+            </optgroup>
           ))}
         </select>
       </label>
@@ -210,7 +225,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
             <button
               type="button"
               data-hr-communication-reset
-              onClick={resetTemplate}
+              onClick={requestResetTemplate}
             >
               {t('hrAlpha.communication.reset')}
             </button>
@@ -244,6 +259,31 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
           <pre data-hr-communication-preview-body>{rendered.body}</pre>
         </article>
       </div>
+      {resetConfirmationOpen ? (
+        <div
+          ref={resetDialogRef}
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="hr-communication-reset-title"
+          aria-describedby="hr-communication-reset-body"
+          tabIndex={-1}
+          data-hr-communication-reset-dialog
+        >
+          <h3 id="hr-communication-reset-title">{t('hrUx.communication.resetTitle')}</h3>
+          <p id="hr-communication-reset-body">{t('hrUx.communication.resetBody', { template: t(`hrAlpha.communication.templateName.${selectedId}`) })}</p>
+          <button
+            type="button"
+            data-dialog-initial-focus
+            data-hr-communication-confirm-reset
+            onClick={() => { resetCurrentTemplate(); setResetConfirmationOpen(false); }}
+          >
+            {t('hrUx.communication.resetConfirm')}
+          </button>
+          <button type="button" data-hr-communication-cancel-reset onClick={() => setResetConfirmationOpen(false)}>
+            {t('hrUx.communication.resetCancel')}
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }
