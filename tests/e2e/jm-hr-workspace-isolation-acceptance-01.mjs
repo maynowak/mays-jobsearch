@@ -33,12 +33,22 @@ try {
   page.on('request', (request) => {
     if (new URL(request.url()).pathname.startsWith('/api/')) apiRequests.push(request.url());
   });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, '__hrAlphaStorageWrites', { value: [] });
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === window.localStorage) window.__hrAlphaStorageWrites.push(key);
+      return originalSetItem.call(this, key, value);
+    };
+  });
   await page.addInitScript(() => localStorage.setItem('mj-demo-mode-open', 'true'));
   await page.goto(`${baseUrl}/profil`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Einstellungen' }).click();
   await page.getByRole('radio', { name: /Personalwesen \(HR\)/ }).check();
   await page.getByRole('heading', { name: 'Personalwesen (HR)' }).waitFor();
   const requestsAtHrEntry = [...apiRequests];
+  const routeAtHrEntry = page.url();
+  const storageWritesAtHrEntry = await page.evaluate(() => window.__hrAlphaStorageWrites.length);
 
   const widths = [320, 390, 430, 768, 1440];
   const screenshotDir = '/tmp/opencode/jm-hr-workspace-isolation-acceptance-01';
@@ -58,24 +68,73 @@ try {
     await page.screenshot({ path: join(screenshotDir, `hr-${width}.png`), fullPage: true });
   }
 
-  await page.getByRole('button', { name: 'Recruiting' }).focus();
-  await page.keyboard.press('Enter');
-  await page.getByRole('heading', { name: 'Recruiting' }).waitFor();
+  const chooseHrModule = async (id, label, width) => {
+    if (width < 768) {
+      await page.locator('#hr-dashboard-section-select').selectOption(id);
+    } else {
+      const button = page.getByRole('button', { name: label, exact: true });
+      await button.focus();
+      await page.keyboard.press('Enter');
+    }
+  };
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 1000 });
+    if (width < 768) {
+      await page.locator('#hr-dashboard-section-select').selectOption('overview');
+    } else {
+      await page.getByRole('button', { name: 'HR-Übersicht', exact: true }).click();
+    }
+    const overview = page.locator('[data-hr-module="overview"]');
+    await overview.getByRole('heading', { name: 'HR-Übersicht' }).waitFor();
+    await overview.getByRole('button', { name: 'Prozessanalyse öffnen' }).click();
+    await page.getByRole('heading', { name: 'HR-Prozessintelligenz' }).waitFor();
+    await chooseHrModule('recruiting', 'Recruiting', width);
+    const recruiting = page.locator('[data-hr-module="recruiting"]');
+    await recruiting.getByRole('heading', { name: 'Stellenbeschreibungs-Editor' }).waitFor();
+    await recruiting.getByLabel('Stellentitel', { exact: true }).fill('Synthetic Data Analyst');
+    await recruiting.locator('[data-hr-job-field="requiredQualifications"] textarea').fill('Python\n5 years experience');
+    await chooseHrModule('hrIntelligence', 'HR-Intelligenz', width);
+    const requirements = page.locator('[data-hr-module="hrIntelligence"]');
+    await requirements.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();
+    const requiredInput = requirements.locator('[data-hr-requirement-input="required"] textarea');
+    await requiredInput.waitFor();
+    await requirements.getByRole('button', { name: 'Anforderungen analysieren' }).click();
+    assert.equal(await requirements.getByLabel('Anforderungstext').first().inputValue(), 'Python');
+    await assert.equal(await requiredInput.inputValue(), 'Python\n5 years experience');
+    await chooseHrModule('processManagement', 'Prozessmanagement', width);
+    await page.locator('[data-hr-module="processManagement"]')
+      .getByRole('heading', { name: 'HR-Prozessintelligenz' }).waitFor();
+    const responsive = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      activeModules: [...document.querySelectorAll('[data-hr-module]')].filter((node) => !node.hidden).length,
+    }));
+    assert.equal(responsive.overflow, false, `no module overflow at ${width}px`);
+    assert.equal(responsive.activeModules, 1, `only one HR module is exposed at ${width}px`);
+    await page.screenshot({ path: join(screenshotDir, `process-${width}.png`), fullPage: true });
+    await chooseHrModule('recruiting', 'Recruiting', width);
+    assert.equal(await page.locator('[data-hr-module="recruiting"]').getByLabel('Stellentitel', { exact: true }).inputValue(), 'Synthetic Data Analyst');
+    assert.equal(page.url(), routeAtHrEntry, `HR module navigation leaves Career URL untouched at ${width}px`);
+  }
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('button', { name: 'Zurück zu Karriere' }).focus();
-  await page.getByRole('button', { name: 'Zurück zu Karriere' }).click();
+  await page.keyboard.press('Enter');
   await page.getByRole('radio', { name: /Karriere|Career/ }).waitFor();
   await page.getByRole('radio', { name: /HR/ }).check();
   await page.setViewportSize({ width: 320, height: 1000 });
-  await page.getByRole('combobox').selectOption('hrIntelligence');
-  await page.getByRole('heading', { name: 'HR-Intelligenz' }).waitFor();
+  await page.locator('#hr-dashboard-section-select').selectOption('hrIntelligence');
+  await page.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('heading', { name: 'HR Intelligence' }).waitFor();
   await page.getByRole('button', { name: 'Return to Career' }).waitFor();
   await page.setViewportSize({ width: 320, height: 1000 });
-  await page.getByRole('combobox').selectOption('back-to-career');
+  await page.locator('#hr-dashboard-section-select').selectOption('back-to-career');
   await page.getByRole('radio', { name: /Career/ }).waitFor();
   assert.deepEqual(apiRequests, requestsAtHrEntry, 'workspace switching and language changes make no additional API requests');
+  const extraStorageWrites = await page.evaluate((start) => window.__hrAlphaStorageWrites.slice(start), storageWritesAtHrEntry);
+  assert.equal(extraStorageWrites.every((key) => key === 'mj-lang'), true, 'HR modules introduce no storage keys (existing language preference may update)');
   console.log(`PASS HR workspace isolation/browser matrix: ${widths.join(', ')}px; keyboard; DE/EN; no additional API requests`);
 } finally {
   await browser?.close();

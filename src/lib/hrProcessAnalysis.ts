@@ -47,13 +47,25 @@ export const analyzeHrProcess = (draft: HrProcessDraft): HrProcessAnalysis => {
   return { issues, proposedSteps: draft.steps.map((step) => ({ ...step, dependsOn: [...step.dependsOn] })) };
 };
 
-export const createHrProcessExample = (): HrProcessDraft => ({
-  name: 'Synthetic candidate interview coordination',
-  objective: 'Coordinate a consistent interview and decision while keeping candidate information limited to the hiring team.',
-  steps: [
-    { id: 'intake', title: 'Review interview request', responsibleRole: 'Recruiting coordinator', inputs: 'Role, availability, interview plan', outputs: 'Complete coordination request', dependsOn: [], manual: true, approvalRequired: false },
-    { id: 'schedule', title: 'Coordinate interview availability', responsibleRole: 'Recruiting coordinator', inputs: 'Complete request, panel availability', outputs: 'Proposed interview slot', dependsOn: ['intake'], manual: true, approvalRequired: false },
-    { id: 'approval', title: 'Confirm interview panel', responsibleRole: 'Hiring manager', inputs: 'Proposed slot, panel roles', outputs: 'Confirmed panel', dependsOn: ['schedule'], manual: true, approvalRequired: true },
-    { id: 'notify', title: 'Send interview confirmation', responsibleRole: 'Recruiting coordinator', inputs: 'Confirmed panel, candidate availability', outputs: 'Interview confirmation', dependsOn: ['approval'], manual: true, approvalRequired: false },
-  ],
+export interface HrProcessExampleCopy {
+  name: string;
+  objective: string;
+  steps: readonly Omit<HrProcessStep, 'id' | 'dependsOn' | 'manual' | 'approvalRequired'>[];
+}
+
+export const createHrProcessExample = (copy?: HrProcessExampleCopy): HrProcessDraft => ({
+  name: copy?.name ?? 'Synthetic candidate interview coordination',
+  objective: copy?.objective ?? 'Coordinate a consistent interview and decision while keeping candidate information limited to the hiring team.',
+  steps: (copy?.steps ?? [
+    { title: 'Review interview request', responsibleRole: 'Recruiting coordinator', inputs: 'Role, availability, interview plan', outputs: 'Complete coordination request' },
+    { title: 'Coordinate interview availability', responsibleRole: 'Recruiting coordinator', inputs: 'Complete request, panel availability', outputs: 'Proposed interview slot' },
+    { title: 'Confirm interview panel', responsibleRole: 'Hiring manager', inputs: 'Proposed slot, panel roles', outputs: 'Confirmed panel' },
+    { title: 'Send interview confirmation', responsibleRole: 'Recruiting coordinator', inputs: 'Confirmed panel, candidate availability', outputs: 'Interview confirmation' },
+  ]).map((step, index) => ({
+    ...step,
+    id: ['intake', 'schedule', 'approval', 'notify'][index] ?? `step-${index + 1}`,
+    dependsOn: index === 0 ? [] : [['intake'], ['schedule'], ['approval']][index - 1] ?? [],
+    manual: true,
+    approvalRequired: index === 2,
+  })),
 });

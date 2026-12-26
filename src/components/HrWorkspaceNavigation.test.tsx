@@ -35,6 +35,18 @@ interface LocalizedCopy {
   previewNoteSnippet: string;
   noDataSnippet: string;
   settingsReturnSnippet: string;
+  demoTitle: string;
+  jobTitle: string;
+  processTitle: string;
+  requirementsTitle: string;
+  titleField: string;
+  requiredField: string;
+  analyzeRequirements: string;
+  technicalCategory: string;
+  processName: string;
+  processExampleName: string;
+  originalTitle: string;
+  proposalTitle: string;
   sections: readonly SectionCopy[];
 }
 
@@ -50,6 +62,18 @@ const COPY: Record<LangCode, LocalizedCopy> = {
       'Dieses HR-Modul ist nur eine lokale Vorschau.',
     noDataSnippet: 'Hier sind keine HR-Daten aktiv',
     settingsReturnSnippet: 'Karriere-Arbeitsbereich',
+    demoTitle: 'HR-Übersicht',
+    jobTitle: 'Stellenbeschreibungs-Editor',
+    processTitle: 'HR-Prozessintelligenz',
+    requirementsTitle: 'Anforderungsintelligenz',
+    titleField: 'Stellentitel',
+    requiredField: 'Erforderliche Qualifikationen',
+    analyzeRequirements: 'Anforderungen analysieren',
+    technicalCategory: 'Fachliche Kompetenzen',
+    processName: 'Prozessname',
+    processExampleName: 'Synthetische Interviewkoordination',
+    originalTitle: 'Originalprozess',
+    proposalTitle: 'Verbesserungsvorschlag',
     sections: [
       {
         id: 'overview',
@@ -99,6 +123,18 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     previewNoteSnippet: 'This HR module is a local preview only.',
     noDataSnippet: 'No HR data is active here',
     settingsReturnSnippet: 'Career workspace',
+    demoTitle: 'HR overview',
+    jobTitle: 'Job description editor',
+    processTitle: 'HR process intelligence',
+    requirementsTitle: 'Requirements intelligence',
+    titleField: 'Job title',
+    requiredField: 'Required qualifications',
+    analyzeRequirements: 'Analyze requirements',
+    technicalCategory: 'Technical competencies',
+    processName: 'Process name',
+    processExampleName: 'Synthetic interview coordination',
+    originalTitle: 'Original process',
+    proposalTitle: 'Improvement proposal',
     sections: [
       {
         id: 'overview',
@@ -167,14 +203,30 @@ function getModuleMain() {
 }
 
 function getModuleHeading() {
-  return within(getModuleMain()).getByRole('heading', { level: 2 });
+  return document.getElementById('hr-workspace-module-title') as HTMLElement;
 }
 
 function expectModuleState(copy: LocalizedCopy, section: SectionCopy) {
   const main = getModuleMain();
-  const heading = within(main).getByRole('heading', { level: 2 });
+  for (const id of ['overview', 'recruiting', 'processManagement', 'hrIntelligence']) {
+    const root = main.querySelector<HTMLElement>(`[data-hr-module="${id}"]`);
+    expect(root).not.toBeNull();
+    expect(root?.hidden).toBe(id !== section.id);
+    expect(root?.hasAttribute('inert')).toBe(id !== section.id);
+  }
+  const heading = getModuleHeading();
   expect(heading).toHaveAttribute('id', 'hr-workspace-module-title');
   expect(heading).toHaveTextContent(section.label);
+  if (['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(section.id)) {
+    const root = main.querySelector<HTMLElement>(`[data-hr-module="${section.id}"]`);
+    expect(root).not.toBeNull();
+    expect(root).toBeVisible();
+    expect(root).not.toHaveAttribute('inert');
+    const functionalTitle = section.id === 'overview' ? copy.demoTitle : section.id === 'recruiting' ? copy.jobTitle : section.id === 'processManagement' ? copy.processTitle : copy.requirementsTitle;
+    expect(root).toHaveTextContent(functionalTitle);
+    expect(main).not.toHaveTextContent(copy.previewNoteSnippet);
+    return;
+  }
   expect(main).toHaveTextContent(section.descriptionSnippet);
   expect(main).toHaveTextContent(copy.previewBadge);
   expect(main).toHaveTextContent(copy.previewNoteSnippet);
@@ -384,6 +436,45 @@ describe.each(['de', 'en'] as const)(
         expectModuleState(copy, section);
         expectActiveSection(copy, nav, select, section.id);
       }
+    });
+
+    it('shares the local job draft with requirements analysis and preserves it when modules are revisited', () => {
+      const fetchSpy = vi.fn();
+      const storageSpy = vi.spyOn(Storage.prototype, 'setItem');
+      vi.stubGlobal('fetch', fetchSpy);
+      renderHrShell(lang);
+      storageSpy.mockClear();
+      const nav = getNavigation(copy);
+      fireEvent.click(within(nav).getByRole('button', { name: copy.sections.find((item) => item.id === 'recruiting')!.label }));
+      const jobTitle = screen.getByLabelText(copy.titleField);
+      fireEvent.change(jobTitle, { target: { value: 'Synthetic data analyst' } });
+      fireEvent.change(screen.getByLabelText(copy.requiredField), {
+        target: { value: 'Python\n5 years experience\nBachelor degree' },
+      });
+
+      fireEvent.click(within(nav).getByRole('button', { name: copy.sections.find((item) => item.id === 'hrIntelligence')!.label }));
+      fireEvent.click(screen.getByRole('button', { name: copy.analyzeRequirements }));
+      expect(screen.getByDisplayValue('Python')).toBeInTheDocument();
+      expect(screen.getAllByRole('option', { name: copy.technicalCategory }).some((option) => (option as HTMLOptionElement).selected)).toBe(true);
+
+      fireEvent.click(within(nav).getByRole('button', { name: copy.sections.find((item) => item.id === 'recruiting')!.label }));
+      expect(screen.getByLabelText(copy.titleField)).toHaveValue('Synthetic data analyst');
+      expect(screen.getByLabelText(copy.requiredField)).toHaveValue('Python\n5 years experience\nBachelor degree');
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(storageSpy).not.toHaveBeenCalled();
+      storageSpy.mockRestore();
+      fetchSpy.mockRestore();
+    });
+
+    it('shows functional HR process controls instead of the previous process placeholder', () => {
+      renderHrShell(lang);
+      const nav = getNavigation(copy);
+      fireEvent.click(within(nav).getByRole('button', { name: copy.sections.find((item) => item.id === 'processManagement')!.label }));
+      expect(screen.getByRole('heading', { name: copy.processTitle })).toBeVisible();
+      expect(screen.getAllByLabelText(copy.processName)[0]).toHaveValue(copy.processExampleName);
+      expect(screen.getByRole('heading', { name: copy.sections.find((item) => item.id === 'processManagement')!.label })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: copy.originalTitle })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: copy.proposalTitle })).toBeInTheDocument();
     });
 
     it('invokes onBackToCareer from the single desktop Return to Career button without changing the active module', () => {

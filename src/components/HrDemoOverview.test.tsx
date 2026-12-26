@@ -17,27 +17,27 @@ afterEach(() => {
 describe('HrDemoOverview', () => {
   it('labels overview content synthetic and local-only', () => {
     renderOverview();
-    expect(screen.getByText('hrAlpha.demo.syntheticNotice')).toBeTruthy();
-    expect(screen.getByText('hrAlpha.demo.localOnly')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'hrAlpha.demo.positions' })).toBeTruthy();
+    expect(screen.getByText('Synthetic demonstration data only')).toBeTruthy();
+    expect(screen.getByText('This overview is temporary and local to this tab. It is not connected to an HR system.')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Example open positions' })).toBeTruthy();
     expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0);
   });
 
   it('navigates through typed targets from activities and shortcuts', () => {
     const navigate = renderOverview();
-    fireEvent.click(screen.getAllByRole('button', { name: 'hrAlpha.demo.openActivity' })[0]);
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.demo.shortcutRecruiting' }));
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.demo.openProcesses' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Open tool' })[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Open job description editor' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open process analysis' }));
     expect(navigate.mock.calls.map(([target]) => target)).toEqual(['recruiting', 'recruiting', 'processManagement']);
   });
 
   it('resets local activity interaction to fixture state', () => {
     renderOverview();
-    const done = screen.getAllByRole('button', { name: 'hrAlpha.demo.completeActivity' })[0];
+    const done = screen.getAllByRole('button', { name: 'Mark complete' })[0];
     fireEvent.click(done);
-    expect(screen.getByRole('button', { name: 'hrAlpha.demo.reopenActivity' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.demo.reset' }));
-    expect(screen.getAllByRole('button', { name: 'hrAlpha.demo.completeActivity' })).toHaveLength(3);
+    expect(screen.getByRole('button', { name: 'Reopen activity' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset demo' }));
+    expect(screen.getAllByRole('button', { name: 'Mark complete' })).toHaveLength(3);
   });
 
   it('does not fetch or use browser storage', () => {
@@ -45,8 +45,8 @@ describe('HrDemoOverview', () => {
     vi.stubGlobal('fetch', fetch);
     renderOverview();
     const storageSpy = vi.spyOn(Storage.prototype, 'setItem');
-    fireEvent.click(screen.getAllByRole('button', { name: 'hrAlpha.demo.completeActivity' })[0]);
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.demo.reset' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Mark complete' })[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset demo' }));
     expect(fetch).not.toHaveBeenCalled();
     expect(storageSpy).not.toHaveBeenCalled();
   });

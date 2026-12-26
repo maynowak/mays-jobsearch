@@ -6,8 +6,13 @@ import {
   HR_NAVIGATION_SECTIONS,
   resolveHrNavigationSection,
 } from '../lib/hrNavigation';
+import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
 import Badge from './ui/Badge';
 import Card from './ui/Card';
+import HrDemoOverview from './HrDemoOverview';
+import HrJobDescriptionWorkspace from './HrJobDescriptionWorkspace';
+import HrProcessWorkspace from './HrProcessWorkspace';
+import HrRequirementsWorkspace from './HrRequirementsWorkspace';
 import DashboardNavigation, {
   DashboardSectionSwitcher,
   type DashboardNavigationItem,
@@ -27,6 +32,15 @@ interface Props {
 
 const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   const { t } = useLang();
+  const [jobDescriptionDraft, setJobDescriptionDraft] = useState<HrJobDescriptionDraft>({
+    title: '',
+    originalDescription: '',
+    responsibilities: '',
+    requiredQualifications: '',
+    optionalQualifications: '',
+    employmentConditions: '',
+    benefits: '',
+  });
   const [activeSection, setActiveSection] = useState(
     HR_DEFAULT_NAVIGATION_SECTION.id
   );
@@ -80,7 +94,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
           />
         </div>
 
-        <Card className="dashboard-v2__navigation-card hr-workspace-shell__nav-card">
+      <Card className="dashboard-v2__navigation-card hr-workspace-shell__nav-card">
           <h2>{t('workspace.hr.nav.title')}</h2>
           <DashboardNavigation
             items={navigationItems}
@@ -94,18 +108,37 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
           className="hr-workspace-shell__main"
           aria-labelledby="hr-workspace-module-title"
         >
-          <Card className="hr-workspace-shell__module">
+          <Card className="hr-workspace-shell__module hr-workspace-shell__module--functional">
             <div className="dashboard-v2__card-heading">
               <h2 id="hr-workspace-module-title">{t(activeModule.labelKey)}</h2>
-              <Badge tone="soon">{t('workspace.hr.module.previewBadge')}</Badge>
+              <Badge tone={['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(activeSection) ? 'active' : 'soon'}>
+                {['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(activeSection)
+                  ? t('hrAlpha.module.localAlpha') : t('workspace.hr.module.previewBadge')}
+              </Badge>
             </div>
-            <p className="field-hint">{t(activeModule.descriptionKey)}</p>
-            <p className="field-hint">{t('workspace.hr.module.previewNote')}</p>
-            <p className="field-hint">{t('workspace.hr.module.noData')}</p>
-            {activeModule.id === 'settings' ? (
-              <p className="field-hint">
-                {t('workspace.hr.module.settingsReturn')}
-              </p>
+            <div data-hr-module="overview" hidden={activeSection !== 'overview'} inert={activeSection !== 'overview'}>
+              <HrDemoOverview onNavigate={setActiveSection} />
+            </div>
+            <div data-hr-module="recruiting" hidden={activeSection !== 'recruiting'} inert={activeSection !== 'recruiting'}>
+              <HrJobDescriptionWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
+            </div>
+            <div data-hr-module="processManagement" hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
+              <HrProcessWorkspace />
+            </div>
+            <div data-hr-module="hrIntelligence" hidden={activeSection !== 'hrIntelligence'} inert={activeSection !== 'hrIntelligence'}>
+              <HrRequirementsWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
+            </div>
+            {!['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(activeSection) ? (
+              <>
+                <p className="field-hint">{t(activeModule.descriptionKey)}</p>
+                <p className="field-hint">{t('workspace.hr.module.previewNote')}</p>
+                <p className="field-hint">{t('workspace.hr.module.noData')}</p>
+                {activeModule.id === 'settings' ? (
+                  <p className="field-hint">
+                    {t('workspace.hr.module.settingsReturn')}
+                  </p>
+                ) : null}
+              </>
             ) : null}
           </Card>
         </main>

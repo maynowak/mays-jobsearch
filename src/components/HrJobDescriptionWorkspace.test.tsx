@@ -11,17 +11,21 @@ describe('HrJobDescriptionWorkspace', () => {
     const storageSpy = vi.spyOn(Storage.prototype, 'setItem');
     render(<LangProvider><HrJobDescriptionWorkspace /></LangProvider>);
     storageSpy.mockClear();
-    const original = screen.getByLabelText('hrAlpha.job.field.original');
+    const original = screen.getByLabelText('Original description');
     fireEvent.change(original, { target: { value: 'Our flexible role remains as written.' } });
     expect(original).toHaveValue('Our flexible role remains as written.');
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.job.stageSuggestion' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Review suggestion' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Apply confirmed replacement' })).toBeDisabled();
     expect(original).toHaveValue('Our flexible role remains as written.');
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.job.cancel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(original).toHaveValue('Our flexible role remains as written.');
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.job.stageSuggestion' }));
-    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.job.confirmApply' }));
-    expect(original).toHaveValue('Our  role remains as written.');
+    fireEvent.click(screen.getByRole('button', { name: 'Review suggestion' }));
+    fireEvent.change(screen.getByLabelText('Proposed replacement'), {
+      target: { value: 'hours and work location are mutually agreed' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Apply confirmed replacement' }));
+    expect(original).toHaveValue('Our hours and work location are mutually agreed role remains as written.');
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(storageSpy).not.toHaveBeenCalled();
     fetchSpy.mockRestore();

@@ -25634,8 +25634,103 @@ button.application-status-badge:focus-visible,
   text-align: left;
 }
 
+.hr-workspace-shell__module--functional,
+.hr-alpha-demo,
+.hr-alpha-workspace {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.hr-alpha-demo__header,
+.hr-alpha-demo__grid,
+.hr-alpha-demo__shortcuts,
+.hr-alpha-process__compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.hr-alpha-demo__header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.hr-alpha-demo__shortcuts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.hr-alpha-demo h3,
+.hr-alpha-demo h2,
+.hr-alpha-workspace h2,
+.hr-alpha-workspace h3,
+.hr-alpha-workspace h4,
+.hr-alpha-workspace h5 {
+  margin-block: 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.hr-workspace-shell .hr-alpha-workspace label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  margin-block: 0.5rem;
+}
+
+.hr-workspace-shell .hr-alpha-workspace input:not([type='checkbox']),
+.hr-workspace-shell .hr-alpha-workspace select,
+.hr-workspace-shell .hr-alpha-workspace textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hr-workspace-shell .hr-alpha-workspace textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.hr-alpha-workspace article,
+.hr-alpha-workspace fieldset {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hr-alpha-workspace__preview,
+.hr-alpha-process__analysis {
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.35));
+  border-radius: var(--radius-lg, 0.75rem);
+}
+
+.hr-alpha-process__compare {
+  align-items: start;
+}
+
+.hr-alpha-process__compare > article {
+  min-width: 0;
+}
+
+.hr-alpha-workspace [role='dialog'],
+.hr-alpha-workspace [role='alertdialog'] {
+  padding: var(--space-3);
+  border: 1px solid var(--border-strong, rgba(148, 163, 184, 0.55));
+  border-radius: var(--radius-lg, 0.75rem);
+  background: var(--surface-raised, #fff);
+  box-shadow: var(--shadow-lg, 0 12px 30px rgba(15, 23, 42, 0.16));
+}
+
 @media (max-width: 560px) {
   .hr-workspace-shell__back {
     width: 100%;
+  }
+
+  .hr-alpha-demo__header,
+  .hr-alpha-demo__grid,
+  .hr-alpha-demo__shortcuts,
+  .hr-alpha-process__compare {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

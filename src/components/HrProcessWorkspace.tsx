@@ -8,8 +8,18 @@ const newStep = (index: number): HrProcessStep => ({ id: `step-${Date.now()}-${i
 
 export default function HrProcessWorkspace() {
   const { t } = useLang();
-  const [original, setOriginal] = useState<HrProcessDraft>(() => createHrProcessExample());
-  const [proposal, setProposal] = useState<HrProcessDraft>(() => cloneDraft(createHrProcessExample()));
+  const buildExample = () => createHrProcessExample({
+    name: t('hrAlpha.process.example.name'),
+    objective: t('hrAlpha.process.example.objective'),
+    steps: [
+      { title: t('hrAlpha.process.example.step.intake'), responsibleRole: t('hrAlpha.process.example.role.coordinator'), inputs: t('hrAlpha.process.example.input.request'), outputs: t('hrAlpha.process.example.output.request') },
+      { title: t('hrAlpha.process.example.step.schedule'), responsibleRole: t('hrAlpha.process.example.role.coordinator'), inputs: t('hrAlpha.process.example.input.availability'), outputs: t('hrAlpha.process.example.output.slot') },
+      { title: t('hrAlpha.process.example.step.approval'), responsibleRole: t('hrAlpha.process.example.role.manager'), inputs: t('hrAlpha.process.example.input.panel'), outputs: t('hrAlpha.process.example.output.panel') },
+      { title: t('hrAlpha.process.example.step.notify'), responsibleRole: t('hrAlpha.process.example.role.coordinator'), inputs: t('hrAlpha.process.example.input.confirm'), outputs: t('hrAlpha.process.example.output.confirm') },
+    ],
+  });
+  const [original, setOriginal] = useState<HrProcessDraft>(buildExample);
+  const [proposal, setProposal] = useState<HrProcessDraft>(() => cloneDraft(buildExample()));
   const [pendingIssue, setPendingIssue] = useState<string | null>(null);
   const analysis = useMemo(() => analyzeHrProcess(original), [original]);
   const proposedAnalysis = useMemo(() => analyzeHrProcess(proposal), [proposal]);
@@ -43,7 +53,7 @@ export default function HrProcessWorkspace() {
   };
   const renderDraftFields = (target: 'original' | 'proposal', draft: HrProcessDraft) => (
     <>
-      <label>{t('hrAlpha.process.name')}<input value={draft.name} onChange={(event) => updateDraft(target, { name: event.target.value })} /></label>
+    <label>{t('hrAlpha.process.name')}<input value={draft.name} onChange={(event) => updateDraft(target, { name: event.target.value })} /></label>
       <label>{t('hrAlpha.process.objective')}<textarea value={draft.objective} onChange={(event) => updateDraft(target, { objective: event.target.value })} /></label>
       {draft.steps.map((step, index) => <fieldset key={step.id}>
         <legend>{t('hrAlpha.process.step')} {index + 1}</legend>
@@ -64,23 +74,23 @@ export default function HrProcessWorkspace() {
     </>
   );
 
-  return <section aria-labelledby="hr-process-title">
+  return <section className="hr-alpha-workspace" aria-labelledby="hr-process-title">
     <h2 id="hr-process-title">{t('hrAlpha.process.heading')}</h2>
     <p>{t('hrAlpha.process.localOnly')}</p>
-    <button type="button" onClick={() => { const example = createHrProcessExample(); setOriginal(example); setProposal(cloneDraft(example)); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
-    <div>
+    <button type="button" onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
+    <div className="hr-alpha-process__compare">
       <article><h3>{t('hrAlpha.process.original')}</h3>{renderDraftFields('original', original)}</article>
       <article><h3>{t('hrAlpha.process.proposal')}</h3>{renderDraftFields('proposal', proposal)}</article>
     </div>
-    <section aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
+    <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
       {analysis.issues.length === 0 && <p>{t('hrAlpha.process.noIssues')}</p>}
-      {analysis.issues.map((issue) => <article key={issue.id}><strong>{issue.kind}</strong><p>{issue.explanation}</p><p>{issue.suggestion}</p>
-        <button type="button" onClick={() => setPendingIssue(issue.id)}>{t('hrAlpha.process.applyToProposal')}</button>
+      {analysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p>
+        {issue.kind !== 'potentialBottleneck' && <button type="button" onClick={() => setPendingIssue(issue.id)}>{t('hrAlpha.process.applyToProposal')}</button>}
         {pendingIssue === issue.id && <div role="alertdialog" aria-label={t('hrAlpha.process.confirmTitle')}><p>{t('hrAlpha.process.confirmText')}</p><button type="button" onClick={() => applySuggestion(issue.id)}>{t('hrAlpha.process.confirmApply')}</button><button type="button" onClick={() => setPendingIssue(null)}>{t('hrAlpha.process.cancel')}</button></div>}
       </article>)}
     </section>
-    <section aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>
-      {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id}><strong>{issue.kind}</strong><p>{issue.explanation}</p><p>{issue.suggestion}</p></article>)}
+    <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>
+      {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
     </section>
   </section>;
 }

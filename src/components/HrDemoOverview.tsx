@@ -20,10 +20,10 @@ export default function HrDemoOverview({ onNavigate }: Props) {
   };
 
   return (
-    <main className="hr-alpha-demo" aria-label={t('hrAlpha.demo.title')}>
+    <section className="hr-alpha-demo" aria-labelledby="hr-alpha-demo-title">
       <header className="hr-alpha-demo__header">
         <div>
-          <h1>{t('hrAlpha.demo.title')}</h1>
+          <h3 id="hr-alpha-demo-title">{t('hrAlpha.demo.title')}</h3>
           <p>{t('hrAlpha.demo.syntheticNotice')}</p>
         </div>
         <Button variant="ghost" onClick={reset}>{t('hrAlpha.demo.reset')}</Button>
@@ -80,6 +80,6 @@ export default function HrDemoOverview({ onNavigate }: Props) {
         <Button onClick={() => onNavigate('recruiting')}>{t('hrAlpha.demo.shortcutRecruiting')}</Button>
         <Button variant="ghost" onClick={() => onNavigate('hrIntelligence')}>{t('hrAlpha.demo.shortcutInsights')}</Button>
       </nav>
-    </main>
+    </section>
   );
 }

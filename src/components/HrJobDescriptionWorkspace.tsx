@@ -8,6 +8,11 @@ const EMPTY_DRAFT: HrJobDescriptionDraft = {
   optionalQualifications: '', employmentConditions: '', benefits: '',
 };
 
+interface Props {
+  draft?: HrJobDescriptionDraft;
+  onDraftChange?: (draft: HrJobDescriptionDraft) => void;
+}
+
 const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
   { field: 'originalDescription', key: 'original' },
   { field: 'responsibilities', key: 'responsibilities' },
@@ -17,22 +22,31 @@ const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
   { field: 'benefits', key: 'benefits' },
 ];
 
-const HrJobDescriptionWorkspace = () => {
+const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Props) => {
   const { t } = useLang();
-  const [draft, setDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
-  const [pending, setPending] = useState<{ field: HrJobDescriptionField; value: string } | null>(null);
+  const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
+  const draft = controlledDraft ?? localDraft;
+  const [pending, setPending] = useState<{
+    field: HrJobDescriptionField;
+    source: string;
+    proposed: string;
+  } | null>(null);
   const assessment = useMemo(() => analyzeHrJobDescription(draft), [draft]);
-  const update = (field: keyof HrJobDescriptionDraft, value: string) => setDraft((current) => ({ ...current, [field]: value }));
+  const update = (field: keyof HrJobDescriptionDraft, value: string) => {
+    const updated = { ...draft, [field]: value };
+    if (onDraftChange) onDraftChange(updated);
+    else setLocalDraft(updated);
+  };
 
   return (
-    <section aria-labelledby="hr-job-workspace-title">
+    <section className="hr-alpha-workspace" aria-labelledby="hr-job-workspace-title">
       <h2 id="hr-job-workspace-title">{t('hrAlpha.job.title')}</h2>
       <p>{t('hrAlpha.job.localOnly')}</p>
       <label>{t('hrAlpha.job.field.title')}
         <input value={draft.title} onChange={(event) => update('title', event.target.value)} />
       </label>
       {FIELD_KEYS.map(({ field, key }) => (
-        <label key={field}>
+        <label key={field} data-hr-job-field={field}>
           {t(`hrAlpha.job.field.${key}`)}
           <textarea value={draft[field]} onChange={(event) => update(field, event.target.value)} />
         </label>
@@ -43,26 +57,43 @@ const HrJobDescriptionWorkspace = () => {
         {assessment.missingFields.map((field) => <p key={field}>{t('hrAlpha.job.missing', { field: t(`hrAlpha.job.field.${FIELD_KEYS.find((item) => item.field === field)?.key ?? 'original'}`) })}</p>)}
         {assessment.suggestions.map((suggestion) => (
           <article key={suggestion.id}>
-            <p>{suggestion.explanation}</p>
+            <p>{t(`hrAlpha.job.suggestion.${suggestion.kind}`, {
+              field: t(`hrAlpha.job.field.${FIELD_KEYS.find((item) => item.field === suggestion.field)?.key ?? 'original'}`),
+              phrase: suggestion.sourceText,
+            })}</p>
             {suggestion.sourceText ? <blockquote>{suggestion.sourceText}</blockquote> : null}
             {suggestion.kind === 'ambiguous-wording' ? (
-              <button type="button" onClick={() => setPending({ field: suggestion.field, value: suggestion.sourceText })}>
+              <button type="button" onClick={() => setPending({ field: suggestion.field, source: suggestion.sourceText, proposed: '' })}>
                 {t('hrAlpha.job.stageSuggestion')}
               </button>
             ) : null}
           </article>
         ))}
       </section>
-      <section aria-label={t('hrAlpha.job.preview')}>
+      <section className="hr-alpha-workspace__preview" aria-label={t('hrAlpha.job.preview')}>
         <h3>{t('hrAlpha.job.preview')}</h3>
         <h4>{draft.title}</h4>
-        {FIELD_KEYS.map(({ field, key }) => <div key={field}><h5>{t(`hrAlpha.job.field.${key}`)}</h5><p>{draft[field]}</p></div>)}
+        {FIELD_KEYS.map(({ field, key }) => (
+          <label key={field}>
+            {t('hrAlpha.job.previewField', { field: t(`hrAlpha.job.field.${key}`) })}
+            <textarea value={draft[field]} onChange={(event) => update(field, event.target.value)} />
+          </label>
+        ))}
       </section>
       {pending ? (
         <div role="dialog" aria-modal="true" aria-labelledby="hr-job-confirm-title">
           <h3 id="hr-job-confirm-title">{t('hrAlpha.job.confirmTitle')}</h3>
-          <p>{t('hrAlpha.job.confirmBody', { text: pending.value })}</p>
-          <button type="button" onClick={() => { update(pending.field, draft[pending.field].replace(pending.value, '')); setPending(null); }}>{t('hrAlpha.job.confirmApply')}</button>
+          <p>{t('hrAlpha.job.confirmBody', { text: pending.source })}</p>
+          <label>{t('hrAlpha.job.proposedReplacement')}
+            <textarea
+              value={pending.proposed}
+              onChange={(event) => setPending({ ...pending, proposed: event.target.value })}
+            />
+          </label>
+          <button type="button" disabled={!pending.proposed.trim()} onClick={() => {
+            update(pending.field, draft[pending.field].replace(pending.source, pending.proposed.trim()));
+            setPending(null);
+          }}>{t('hrAlpha.job.confirmApply')}</button>
           <button type="button" onClick={() => setPending(null)}>{t('hrAlpha.job.cancel')}</button>
         </div>
       ) : null}
