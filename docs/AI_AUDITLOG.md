@@ -13300,3 +13300,11 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Full serial repository suite stays **NOT_VERIFIED** after prior 600-second timeout and stale release-management report-index/evidence-hash test; not bypassed or represented as pass. Requires separate authorized release-governance decision.
 - No dependencies, product APIs, persistence, RIS/AWS/Terraform, external HR AI, real applicant data, automated personnel decisions, main merge, release or deployment.
 - Final report: `docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-FINAL-REPORT.md`; P0–P4 logs remain linked in the reports directory.
+2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P0 — PREPARATION / INTERFACE AGREEMENT
+- Status: **P0 PARTIAL — CLEAN BASELINE AND P1 INTERFACE AGREED; DETAILED MOCEF DISCOVERY PENDING**.
+- Baseline: local and remote `feature/agent-jm-hr-workspace-settings-01` both at `3a7bbf210541dab3495835e0cf556dfb7744f90c`, clean before P0 documentation changes. Prior Orchestra 02 final report reviewed.
+- P1 interface: dashboard consumes `original`/`proposal: HrProcessDraft` and `deadlineDraft: HrDeadlineDraft`; reuses existing process, redundancy, approval and deadline analyzers. WS-B owns controlled deadline state/synchronization and tests; no new parallel analyzer. Values must be explicitly classified calculated/estimated/unavailable; no measured values without source measurements.
+- Planned workgroups: P1 WS-A dashboard new files; WS-B process/deadline consistency files; P2 WS-C communication draft state; WS-D localization/accessibility; P3 WS-E MOCEF read-only matrix; WS-F cross-module integration. Shared shell/i18n/styles are serialized to Commander integration. Independent implementations must have disjoint ownership.
+- Free-model WS-E discovery call was rejected with “Free usage limit reached”; no paid fallback was attempted. Native unmanaged workgroups remain subject to model availability and no-extra-billing guard.
+- No product code modified in P0. No Career MOCEF schema, HR exchange implementation, API/persistence, RIS/AWS/Terraform, main merge, release or deployment.
+- Recovery report: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P0-EXECUTION_LOG.md`.
