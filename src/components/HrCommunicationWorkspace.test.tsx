@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LangProvider, useLang } from '../i18n';
 import type { HrCommunicationTemplateId } from '../lib/hrExpansionContracts';
 import {
-  HR_COMMUNICATION_DEMO_VALUES,
   HR_COMMUNICATION_TEMPLATE_IDS,
+  createHrCommunicationDemoValues,
   createHrCommunicationTemplates,
   renderHrCommunicationTemplate,
 } from '../lib/hrCommunicationTemplates';
@@ -67,7 +67,7 @@ describe('HrCommunicationWorkspace', () => {
     ).toBe('applicant');
 
     const template = createHrCommunicationTemplates('en')[0];
-    const expected = renderHrCommunicationTemplate(template, HR_COMMUNICATION_DEMO_VALUES);
+    const expected = renderHrCommunicationTemplate(template, createHrCommunicationDemoValues('en'));
     expect(
       container.querySelector('[data-hr-communication-preview-subject]')?.textContent,
     ).toBe(expected.subject);
@@ -78,7 +78,7 @@ describe('HrCommunicationWorkspace', () => {
       container.querySelector<HTMLInputElement>(
         '[data-hr-communication-placeholder-input="candidateName"]',
       )?.value,
-    ).toBe('Alex Beispiel (Synthetic)');
+    ).toBe('Alex Example (Synthetic)');
     expectNoNetworkOrStorageWrites();
 
     fireEvent.change(select, { target: { value: 'respectfulRejection' } });
@@ -88,7 +88,7 @@ describe('HrCommunicationWorkspace', () => {
     )!;
     const expectedRejection = renderHrCommunicationTemplate(
       rejection,
-      HR_COMMUNICATION_DEMO_VALUES,
+      createHrCommunicationDemoValues('en'),
     );
     expect(
       container.querySelector('[data-hr-communication-preview-subject]')?.textContent,
@@ -119,7 +119,7 @@ describe('HrCommunicationWorkspace', () => {
     fireEvent.change(bodyInput, { target: { value: 'Edited body for {{candidateName}}' } });
     expect(
       container.querySelector('[data-hr-communication-preview-body]')?.textContent,
-    ).toBe('Edited body for Alex Beispiel (Synthetic)');
+    ).toBe('Edited body for Alex Example (Synthetic)');
 
     const candidateInput = container.querySelector<HTMLInputElement>(
       '[data-hr-communication-placeholder-input="candidateName"]',
@@ -140,11 +140,41 @@ describe('HrCommunicationWorkspace', () => {
     fireEvent.click(container.querySelector('[data-hr-communication-reset]')!);
     expect(subjectInput.value).toBe(createHrCommunicationTemplates('en')[0].subject);
     expect(bodyInput.value).toBe(createHrCommunicationTemplates('en')[0].body);
-    expect(candidateInput.value).toBe('Alex Beispiel (Synthetic)');
+    expect(candidateInput.value).toBe('Alex Example (Synthetic)');
     expect(roleInput.value).toBe('Frontend Developer (Synthetic Demo Role)');
     expect(
       container.querySelector('[data-hr-communication-preview-body]')?.textContent,
     ).not.toContain('{{');
+    expectNoNetworkOrStorageWrites();
+  });
+
+  it('preserves independent edited drafts across template switches and marks original versus edited templates', () => {
+    const { container } = renderWorkspace();
+    const select = container.querySelector<HTMLSelectElement>('[data-hr-communication-template-select]')!;
+    const subject = container.querySelector<HTMLTextAreaElement>('[data-hr-communication-subject-input]')!;
+    const body = container.querySelector<HTMLTextAreaElement>('[data-hr-communication-body-input]')!;
+    const candidate = container.querySelector<HTMLInputElement>('[data-hr-communication-placeholder-input="candidateName"]')!;
+
+    expect(container.querySelector('[data-hr-communication-edit-state]')?.getAttribute('data-hr-communication-edit-state')).toBe('original');
+    fireEvent.change(subject, { target: { value: 'Owner-edited acknowledgement subject' } });
+    fireEvent.change(candidate, { target: { value: 'Morgan Synthetic' } });
+    expect(container.querySelector('[data-hr-communication-edit-state]')?.getAttribute('data-hr-communication-edit-state')).toBe('edited');
+
+    fireEvent.change(select, { target: { value: 'interviewInvitation' } });
+    expect(subject.value).toBe(createHrCommunicationTemplates('en').find(({ id }) => id === 'interviewInvitation')?.subject);
+    expect(container.querySelector('[data-hr-communication-edit-state]')?.getAttribute('data-hr-communication-edit-state')).toBe('original');
+    fireEvent.change(body, { target: { value: 'Invitation draft retained locally' } });
+
+    fireEvent.change(select, { target: { value: 'applicationAcknowledgement' } });
+    expect(subject.value).toBe('Owner-edited acknowledgement subject');
+    expect(candidate.value).toBe('Morgan Synthetic');
+    expect(container.querySelector('[data-hr-communication-edit-state]')?.getAttribute('data-hr-communication-edit-state')).toBe('edited');
+
+    fireEvent.change(select, { target: { value: 'interviewInvitation' } });
+    expect(body.value).toBe('Invitation draft retained locally');
+    fireEvent.click(container.querySelector('[data-hr-communication-reset]')!);
+    expect(body.value).toBe(createHrCommunicationTemplates('en').find(({ id }) => id === 'interviewInvitation')?.body);
+    expect(container.querySelector('[data-hr-communication-edit-state]')?.getAttribute('data-hr-communication-edit-state')).toBe('original');
     expectNoNetworkOrStorageWrites();
   });
 
@@ -216,7 +246,7 @@ describe('HrCommunicationWorkspace', () => {
     const template = createHrCommunicationTemplates('en').find(
       ({ id }) => id === 'internalCoordination',
     )!;
-    const expected = renderHrCommunicationTemplate(template, HR_COMMUNICATION_DEMO_VALUES);
+    const expected = renderHrCommunicationTemplate(template, createHrCommunicationDemoValues('en'));
     expect(
       container.querySelector('[data-hr-communication-preview-subject]')?.textContent,
     ).toBe(expected.subject);
@@ -259,8 +289,10 @@ describe('HrCommunicationWorkspace', () => {
       container.querySelector('[data-hr-communication-preview-body]')?.textContent;
 
     expect(subjectInput().value).toBe(deTemplate.subject);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-communication-placeholder-input="candidateName"]')?.value)
+      .toBe(createHrCommunicationDemoValues('de').candidateName);
     expect(previewSubject()).toBe(
-      renderHrCommunicationTemplate(deTemplate, HR_COMMUNICATION_DEMO_VALUES).subject,
+      renderHrCommunicationTemplate(deTemplate, createHrCommunicationDemoValues('de')).subject,
     );
 
     fireEvent.click(container.querySelector('[data-test-language-switch]')!);
@@ -268,8 +300,10 @@ describe('HrCommunicationWorkspace', () => {
       expect(subjectInput().value).toBe(enTemplate.subject);
     });
     expect(bodyInput().value).toBe(enTemplate.body);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-communication-placeholder-input="candidateName"]')?.value)
+      .toBe(createHrCommunicationDemoValues('en').candidateName);
     expect(previewSubject()).toBe(
-      renderHrCommunicationTemplate(enTemplate, HR_COMMUNICATION_DEMO_VALUES).subject,
+      renderHrCommunicationTemplate(enTemplate, createHrCommunicationDemoValues('en')).subject,
     );
 
     fireEvent.click(container.querySelector('[data-test-language-switch]')!);
@@ -286,7 +320,7 @@ describe('HrCommunicationWorkspace', () => {
     expect(bodyInput().value).toBe('Eigener lokaler Text');
     expect(previewBody()).toBe('Eigener lokaler Text');
     expect(previewSubject()).toBe(
-      renderHrCommunicationTemplate(enTemplate, HR_COMMUNICATION_DEMO_VALUES).subject,
+      renderHrCommunicationTemplate(enTemplate, createHrCommunicationDemoValues('en')).subject,
     );
 
     fireEvent.click(container.querySelector('[data-hr-communication-reset]')!);
@@ -296,7 +330,7 @@ describe('HrCommunicationWorkspace', () => {
       container.querySelector<HTMLInputElement>(
         '[data-hr-communication-placeholder-input="candidateName"]',
       )?.value,
-    ).toBe('Alex Beispiel (Synthetic)');
+    ).toBe('Alex Example (Synthetic)');
     expectNoNetworkOrStorageWrites();
   });
 });

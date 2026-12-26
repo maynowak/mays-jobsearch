@@ -339,6 +339,33 @@ describe('JM-HR-WORKSPACE-SETTINGS-01: DashboardV2 workspace mode', () => {
     expect(document.querySelector('[data-workspace-mode="CAREER"]')).not.toBeNull();
   });
 
+  it('preserves communication drafts across HR module navigation and Career/HR mode switching', () => {
+    const modeChanges = vi.fn<ModeHandler>();
+    const { container } = renderControlledDashboard('CAREER', modeChanges);
+    fireEvent.click(screen.getByRole('radio', { name: /Personalwesen \(HR\)/ }));
+
+    const sectionSelect = container.querySelector<HTMLSelectElement>('#hr-dashboard-section-select')!;
+    fireEvent.change(sectionSelect, { target: { value: 'communication' } });
+    const communication = container.querySelector<HTMLElement>('[data-hr-module="communication"]')!;
+    const subject = communication.querySelector<HTMLTextAreaElement>('[data-hr-communication-subject-input]')!;
+    fireEvent.change(subject, { target: { value: 'Owner-authored communication draft' } });
+    expect(subject.value).toBe('Owner-authored communication draft');
+
+    fireEvent.change(sectionSelect, { target: { value: 'processManagement' } });
+    expect(communication).toHaveAttribute('hidden');
+    fireEvent.change(sectionSelect, { target: { value: 'communication' } });
+    expect(communication.querySelector<HTMLTextAreaElement>('[data-hr-communication-subject-input]')?.value)
+      .toBe('Owner-authored communication draft');
+
+    fireEvent.click(screen.getByRole('button', { name: /Karriere|Career/i }));
+    expect(communication.closest('[inert]')).not.toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: /Personalwesen \(HR\)/ }));
+    fireEvent.change(sectionSelect, { target: { value: 'communication' } });
+    expect(communication.querySelector<HTMLTextAreaElement>('[data-hr-communication-subject-input]')?.value)
+      .toBe('Owner-authored communication draft');
+    expect(modeChanges.mock.calls.map(([mode]) => mode)).toEqual(['HR', 'CAREER', 'HR']);
+  });
+
   it('keeps Return to Career operable when DashboardV2 has no optional mode callback', () => {
     const Harness = () => {
       const [mode] = useState('HR');

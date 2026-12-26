@@ -4,6 +4,7 @@ import {
   HR_COMMUNICATION_DEMO_VALUES,
   HR_COMMUNICATION_PLACEHOLDERS,
   HR_COMMUNICATION_TEMPLATE_IDS,
+  createHrCommunicationDemoValues,
   createHrCommunicationTemplates,
   renderHrCommunicationTemplate,
   renderHrCommunicationText,
@@ -114,14 +115,18 @@ describe('hrCommunicationTemplates', () => {
     }
 
     for (const lang of ['de', 'en'] as const) {
+      const localizedValues = createHrCommunicationDemoValues(lang);
+      expect(Object.keys(localizedValues)).toEqual(Object.keys(HR_COMMUNICATION_DEMO_VALUES));
       for (const template of createHrCommunicationTemplates(lang)) {
-        const rendered = renderHrCommunicationTemplate(template, HR_COMMUNICATION_DEMO_VALUES);
+        const rendered = renderHrCommunicationTemplate(template, localizedValues);
         expect(rendered.subject).not.toContain('{{');
         expect(rendered.body).not.toContain('{{');
-        expect(rendered.body).toContain('Alex Beispiel (Synthetic)');
+        expect(rendered.body).toContain(localizedValues.candidateName);
         expect(rendered.subject).toContain('Frontend Developer (Synthetic Demo Role)');
       }
     }
+    expect(createHrCommunicationDemoValues('en').status).toBe('Application documents reviewed (Synthetic)');
+    expect(createHrCommunicationDemoValues('de').status).toBe('Unterlagen vollständig geprüft (Synthetic)');
   });
 
   it('substitutes placeholders literally and leaves missing or blank values visibly unresolved', () => {

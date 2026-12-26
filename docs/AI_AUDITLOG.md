@@ -13322,3 +13322,10 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Checks: combined P1 A+B **6 files / 46 PASS**, build PASS; diff check PASS. New `hr03.deadline.*` localization keys pending WS-D; browser matrix pending final P4.
 - No API/network/storage, new dependency, Career MOCEF change, process execution, RIS/AWS/Terraform, main merge/release/deployment.
 - Log: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-B-EXECUTION_LOG.md`.
+2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P2-WS-C — COMMUNICATION DRAFT PRESERVATION
+- Status: **WS-C IMPLEMENTED / 3 FILES 30 FOCUSED TESTS + BUILD PASS / WS-D ACCESSIBILITY/LOCALIZATION PENDING**.
+- Execution: Commander `openai/gpt-6-luna` implemented after no free subagent slot was available; no paid fallback. Native unmanaged Commander execution; cost status UNKNOWN.
+- Added per-template in-memory draft maps for subject/body/placeholders; edits survive template switching, HR navigation, and Career/HR mode switching (regression test). Reset restores current template and its synthetic placeholders; original-vs-edited state is surfaced. Synthetic demo values have DE/EN variants; untouched template fields and untouched demo values localize, user edits are retained. Clipboard preview and local-only boundary unchanged.
+- Checks: **3 files / 30 PASS**, build PASS, diff check PASS. New keys `hr03.communication.editedDraft` and `hr03.communication.originalTemplate` remain to be added by WS-D.
+- No API/network/storage, send integration, new dependency, Career/MOCEF contract change, RIS/AWS/Terraform, main merge/release/deployment.
+- Log: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P2-WS-C-EXECUTION_LOG.md`.

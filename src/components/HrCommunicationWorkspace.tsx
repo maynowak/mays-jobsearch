@@ -5,8 +5,8 @@ import type {
   HrCommunicationTemplateId,
 } from '../lib/hrExpansionContracts';
 import {
-  HR_COMMUNICATION_DEMO_VALUES,
   HR_COMMUNICATION_TEMPLATE_IDS,
+  createHrCommunicationDemoValues,
   createHrCommunicationTemplates,
   renderHrCommunicationTemplate,
 } from '../lib/hrCommunicationTemplates';
@@ -18,6 +18,7 @@ interface Props {
 interface EditableTemplateFields {
   subject: string;
   body: string;
+  values: Record<string, string>;
 }
 
 type CopyState = 'idle' | 'copied' | 'unavailable';
@@ -37,33 +38,61 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
       : HR_COMMUNICATION_TEMPLATE_IDS[0],
   );
   const template = findTemplate(templates, selectedId);
-  const [fields, setFields] = useState<EditableTemplateFields>(() => ({
+  const [draftsByTemplate, setDraftsByTemplate] = useState<Partial<Record<HrCommunicationTemplateId, EditableTemplateFields>>>({});
+  const defaultDraft: EditableTemplateFields = {
     subject: template.subject,
     body: template.body,
-  }));
-  const [values, setValues] = useState<Record<string, string>>(() => ({
-    ...HR_COMMUNICATION_DEMO_VALUES,
-  }));
+    values: { ...createHrCommunicationDemoValues(lang) },
+  };
+  const draft = draftsByTemplate[selectedId] ?? defaultDraft;
   const [copyState, setCopyState] = useState<CopyState>('idle');
-  const previousTemplateRef = useRef<HrCommunicationTemplate>(template);
-  const languageAtTemplateRef = useRef(lang);
+  const previousTemplatesRef = useRef(new Map(templates.map((item) => [item.id, item])));
+  const languageRef = useRef(lang);
 
   useEffect(() => {
-    if (languageAtTemplateRef.current === lang) return;
-    const next = findTemplate(createHrCommunicationTemplates(lang), selectedId);
-    const previous = previousTemplateRef.current;
-    setFields((current) => ({
-      subject: current.subject === previous.subject ? next.subject : current.subject,
-      body: current.body === previous.body ? next.body : current.body,
-    }));
-    previousTemplateRef.current = next;
-    languageAtTemplateRef.current = lang;
+    if (languageRef.current === lang) return;
+    const previousLanguage = languageRef.current;
+    const nextTemplates = createHrCommunicationTemplates(lang);
+    const nextById = new Map(nextTemplates.map((item) => [item.id, item]));
+    const previousValues = createHrCommunicationDemoValues(previousLanguage);
+    const nextValues = createHrCommunicationDemoValues(lang);
+    setDraftsByTemplate((current) => {
+      const localized = { ...current };
+      HR_COMMUNICATION_TEMPLATE_IDS.forEach((id) => {
+        const existing = current[id];
+        const previous = previousTemplatesRef.current.get(id);
+        const next = nextById.get(id);
+        if (!existing || !previous || !next) return;
+        localized[id] = {
+          subject: existing.subject === previous.subject ? next.subject : existing.subject,
+          body: existing.body === previous.body ? next.body : existing.body,
+          values: Object.fromEntries(Object.entries(existing.values).map(([name, value]) => [
+            name,
+            value === previousValues[name] ? (nextValues[name] ?? value) : value,
+          ])),
+        };
+      });
+      return localized;
+    });
+    previousTemplatesRef.current = nextById;
+    languageRef.current = lang;
     setCopyState('idle');
-  }, [lang, selectedId]);
+  }, [lang, templates]);
+
+  const updateDraft = (patch: Partial<EditableTemplateFields>) => {
+    setDraftsByTemplate((current) => ({
+      ...current,
+      [selectedId]: { ...(current[selectedId] ?? defaultDraft), ...patch },
+    }));
+  };
+
+  const isEdited = draft.subject !== template.subject
+    || draft.body !== template.body
+    || Object.entries(createHrCommunicationDemoValues(lang)).some(([name, value]) => draft.values[name] !== value);
 
   const rendered = renderHrCommunicationTemplate(
-    { ...template, subject: fields.subject, body: fields.body },
-    values,
+    { ...template, subject: draft.subject, body: draft.body },
+    draft.values,
   );
 
   useEffect(() => {
@@ -71,25 +100,24 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
   }, [rendered.subject, rendered.body]);
 
   const selectTemplate = (id: HrCommunicationTemplateId) => {
-    const next = findTemplate(createHrCommunicationTemplates(lang), id);
     setSelectedId(id);
-    previousTemplateRef.current = next;
-    languageAtTemplateRef.current = lang;
-    setFields({ subject: next.subject, body: next.body });
     setCopyState('idle');
   };
 
   const resetTemplate = () => {
-    const fresh = findTemplate(createHrCommunicationTemplates(lang), selectedId);
-    previousTemplateRef.current = fresh;
-    languageAtTemplateRef.current = lang;
-    setFields({ subject: fresh.subject, body: fresh.body });
-    setValues({ ...HR_COMMUNICATION_DEMO_VALUES });
+    setDraftsByTemplate((current) => ({
+      ...current,
+      [selectedId]: {
+        subject: template.subject,
+        body: template.body,
+        values: { ...createHrCommunicationDemoValues(lang) },
+      },
+    }));
     setCopyState('idle');
   };
 
   const updatePlaceholder = (name: string, value: string) => {
-    setValues((current) => ({ ...current, [name]: value }));
+    updateDraft({ values: { ...draft.values, [name]: value } });
   };
 
   const copyRenderedTemplate = async () => {
@@ -118,6 +146,9 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
       </h2>
       <p data-hr-communication-local-only>{t('hrAlpha.communication.localOnly')}</p>
       <p data-hr-communication-no-send>{t('hrAlpha.communication.noSend')}</p>
+      <p data-hr-communication-edit-state={isEdited ? 'edited' : 'original'}>
+        {t(isEdited ? 'hr03.communication.editedDraft' : 'hr03.communication.originalTemplate')}
+      </p>
 
       <label>
         {t('hrAlpha.communication.template')}
@@ -147,10 +178,8 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
             <textarea
               data-hr-communication-subject-input
               rows={2}
-              value={fields.subject}
-              onChange={(event) =>
-                setFields((current) => ({ ...current, subject: event.target.value }))
-              }
+              value={draft.subject}
+              onChange={(event) => updateDraft({ subject: event.target.value })}
             />
           </label>
           <label>
@@ -158,10 +187,8 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
             <textarea
               data-hr-communication-body-input
               rows={10}
-              value={fields.body}
-              onChange={(event) =>
-                setFields((current) => ({ ...current, body: event.target.value }))
-              }
+              value={draft.body}
+              onChange={(event) => updateDraft({ body: event.target.value })}
             />
           </label>
 
@@ -173,7 +200,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
                 type="text"
                 data-hr-communication-placeholder-input={name}
                 placeholder={`{{${name}}}`}
-                value={values[name] ?? ''}
+                value={draft.values[name] ?? ''}
                 onChange={(event) => updatePlaceholder(name, event.target.value)}
               />
             </label>

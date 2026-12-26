@@ -338,18 +338,39 @@ const TEMPLATE_CONTENT: Readonly<
  * Clearly synthetic demonstration values. They are prefilled in the local
  * workspace preview and must never be treated as real candidate data.
  */
-export const HR_COMMUNICATION_DEMO_VALUES: Readonly<Record<string, string>> = {
-  candidateName: 'Alex Beispiel (Synthetic)',
-  roleTitle: 'Frontend Developer (Synthetic Demo Role)',
-  companyName: 'Beispielwerk Demo GmbH (Synthetic)',
-  interviewDate: '2026-12-15 (Synthetic)',
-  interviewTime: '10:00 (Synthetic)',
-  contactName: 'Jordan Muster (Synthetic)',
-  missingItems: 'Arbeitszeugnis (Synthetic), Qualifikationsnachweis (Synthetic)',
-  status: 'Unterlagen vollständig geprüft (Synthetic)',
-  nextStep: 'Rückmeldung nach Abschluss der Prüfung (Synthetic)',
-  deadline: '2026-12-12 (Synthetic)',
+const DEMO_VALUES: Readonly<Record<HrCommunicationLanguage, Readonly<Record<string, string>>>> = {
+  de: {
+    candidateName: 'Alex Beispiel (Synthetic)',
+    roleTitle: 'Frontend Developer (Synthetic Demo Role)',
+    companyName: 'Beispielwerk Demo GmbH (Synthetic)',
+    interviewDate: '2026-12-15 (Synthetic)',
+    interviewTime: '10:00 (Synthetic)',
+    contactName: 'Jordan Muster (Synthetic)',
+    missingItems: 'Arbeitszeugnis (Synthetic), Qualifikationsnachweis (Synthetic)',
+    status: 'Unterlagen vollständig geprüft (Synthetic)',
+    nextStep: 'Rückmeldung nach Abschluss der Prüfung (Synthetic)',
+    deadline: '2026-12-12 (Synthetic)',
+  },
+  en: {
+    candidateName: 'Alex Example (Synthetic)',
+    roleTitle: 'Frontend Developer (Synthetic Demo Role)',
+    companyName: 'Example Studio Demo Ltd. (Synthetic)',
+    interviewDate: '2026-12-15 (Synthetic)',
+    interviewTime: '10:00 (Synthetic)',
+    contactName: 'Jordan Sample (Synthetic)',
+    missingItems: 'Reference letter (Synthetic), qualification evidence (Synthetic)',
+    status: 'Application documents reviewed (Synthetic)',
+    nextStep: 'Response after the review is complete (Synthetic)',
+    deadline: '2026-12-12 (Synthetic)',
+  },
 };
+
+export const createHrCommunicationDemoValues = (
+  lang: HrCommunicationLanguage,
+): Readonly<Record<string, string>> => ({ ...DEMO_VALUES[lang] });
+
+/** Backwards-compatible DE synthetic values for existing helper consumers/tests. */
+export const HR_COMMUNICATION_DEMO_VALUES: Readonly<Record<string, string>> = createHrCommunicationDemoValues('de');
 
 export const createHrCommunicationTemplates = (
   lang: HrCommunicationLanguage,
