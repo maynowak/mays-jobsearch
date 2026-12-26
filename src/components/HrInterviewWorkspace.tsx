@@ -3,7 +3,6 @@ import { useLang } from '../i18n';
 import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
 import type {
   HrInterviewAgendaItem,
-  HrInterviewPlan,
   HrInterviewQuestionCategory,
 } from '../lib/hrExpansionContracts';
 import { buildHrInterviewPlan, createHrInterviewExample } from '../lib/hrInterviewAssistant';
@@ -31,26 +30,19 @@ interface Props {
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
 }
 
-interface AgendaDraftState {
-  plan: HrInterviewPlan;
-  items: readonly HrInterviewAgendaItem[];
-}
-
 export default function HrInterviewWorkspace({
   draft: controlledDraft,
   onDraftChange,
 }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
   const plan = useMemo(() => {
     const requirements = analyzeHrRequirements(draft);
-    return buildHrInterviewPlan({ jobDescription: draft, requirements });
-  }, [draft]);
-  const [agendaDraft, setAgendaDraft] = useState<AgendaDraftState | null>(null);
-  const agenda = agendaDraft && agendaDraft.plan === plan
-    ? agendaDraft.items
-    : plan.agenda;
+    return buildHrInterviewPlan({ jobDescription: draft, requirements }, lang);
+  }, [draft, lang]);
+  const [agendaOverrides, setAgendaOverrides] = useState<Record<string, Partial<Pick<HrInterviewAgendaItem, 'title' | 'durationMinutes'>>>>({});
+  const agenda = plan.agenda.map((item) => ({ ...item, ...agendaOverrides[item.id] }));
   const suggestedDurationMinutes = agenda.reduce(
     (total, item) => total + (
       Number.isFinite(item.durationMinutes) ? Math.max(0, item.durationMinutes) : 0
@@ -64,19 +56,16 @@ export default function HrInterviewWorkspace({
   };
 
   const loadExample = () => {
-    const example = createHrInterviewExample();
+    const example = createHrInterviewExample(lang);
     updateDraft({ ...example.jobDescription });
+    setAgendaOverrides({});
   };
 
   const updateAgendaItem = (
     id: string,
     changes: Partial<Pick<HrInterviewAgendaItem, 'title' | 'durationMinutes'>>,
   ) => {
-    setAgendaDraft((current) => {
-      const base = current && current.plan === plan ? current.items : plan.agenda;
-      const items = base.map((item) => item.id === id ? { ...item, ...changes } : item);
-      return { plan, items };
-    });
+    setAgendaOverrides((current) => ({ ...current, [id]: { ...current[id], ...changes } }));
   };
 
   return (

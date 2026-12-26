@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no extra billing authorized or claimed |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | P0 checkpoint `b32aeee4`; P1 WS-A code `86473be9`; P1 WS-B checkpoint pending; next: sign/push P1, then start P2 |
+| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2-WS-C `f30a921e`; P2-WS-D checkpoint pending; next: sign/push P2, then P3 |
 
 ## Pipeline plan and ownership
 
@@ -50,7 +50,7 @@
 
 ### 1. current status
 
-`P0 BASELINE/INTERFACE DISCOVERY COMPLETE; detailed MOCEF field matrix remains assigned to P3 WS-E; P1 WS-A/WS-B implementation and focused gates PASS.`
+`P0 BASELINE/INTERFACE DISCOVERY COMPLETE; P1/P2 implementation and focused gates PASS; detailed MOCEF matrix assigned to P3 WS-E; P2 WS-D checkpoint pending.`
 
 ### 2. audit date/time
 
@@ -70,7 +70,8 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - Existing process/deadline/approval contract discovery — DONE (initial pass).
 - P1 dashboard/deadline interface agreement — DONE (documented above).
 - Full MOCEF mechanism/HR field matrix — PARTIAL (Commander discovery pending).
-- P1 WS-A dashboard aggregation and P1 WS-B process consistency — DONE locally; signed/pushed checkpoint pending at report update.
+- P1 WS-A dashboard and P1 WS-B process consistency — DONE and signed/pushed.
+- P2 WS-C communication draft preservation and WS-D localization/accessibility — DONE locally; P2 WS-D signed/pushed checkpoint pending at report update.
 - Detailed MOCEF field matrix — PENDING under P3 WS-E.
 
 ### 6. actual findings
@@ -132,4 +133,4 @@ P0 report/audit/index files updated; P1 product work is documented in separate P
 
 ### 16. current resume point
 
-`P0 report plus P1 WS-A/WS-B logs are the recovery source. P1 combined tests/build PASS. Resume with P1 signed/pushed checkpoint; then P2 WS-C/WS-D. Detailed MOCEF matrix remains P3 WS-E.`
+`P0, P1 WS-A/WS-B and P2 WS-C/WS-D logs are the recovery source. P1 46 tests and P2 110 tests/build PASS. Resume with P2 signed/pushed checkpoint; then P3 WS-E/WS-F. Detailed MOCEF matrix remains P3 WS-E.`

@@ -78,7 +78,7 @@ export default function HrDeadlineWorkspace({ process, draft: controlledDraft, o
   };
 
   const activityTitle = (id: string): string =>
-    draft.activities.find((activity) => activity.id === id)?.title ?? id;
+    draft.activities.find((activity) => activity.id === id)?.title || t('hr03.common.unnamedStep');
 
   const criticalIds = new Set(analysis.criticalDependencyActivityIds);
   const knownActivityIds = new Set(draft.activities.map((activity) => activity.id));
@@ -112,22 +112,24 @@ export default function HrDeadlineWorkspace({ process, draft: controlledDraft, o
           <p data-hr-deadline-no-issues={kind}>{t('hrAlpha.deadline.noIssues')}</p>
         ) : (
           <ul>
-            {issues.map((issue) => (
-              <li key={issue.id} data-hr-deadline-issue={issue.id} data-hr-deadline-issue-kind={issue.kind}>
-                <strong>{t(`hrAlpha.deadline.section.${issue.kind}`)}</strong>
-                <p>{issue.explanation}</p>
-                <p>{t('hrAlpha.deadline.suggestionLabel')}</p>
-                <p>{issue.suggestion}</p>
-                <div>
-                  <p>{t('hrAlpha.deadline.affectedActivities')}</p>
-                  <ul>
-                    {issue.activityIds.map((activityId) => (
-                      <li key={activityId}>{activityTitle(activityId)} ({activityId})</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
+            {issues.map((issue) => {
+              const labels = issue.activityIds.map(activityTitle);
+              const dates = issue.activityIds
+                .map((id) => draft.activities.find((activity) => activity.id === id)?.dueDate)
+                .filter((date): date is string => Boolean(date));
+              return (
+                <li key={issue.id} data-hr-deadline-issue={issue.id} data-hr-deadline-issue-kind={issue.kind}>
+                  <strong>{t(`hrAlpha.deadline.section.${issue.kind}`)}</strong>
+                  <p>{t(`hr03.deadline.explanation.${issue.kind}`, { activities: labels.join(', '), date: dates[0] ?? '' })}</p>
+                  <p>{t('hrAlpha.deadline.suggestionLabel')}</p>
+                  <p>{t(`hr03.deadline.suggestion.${issue.kind}`, { activities: labels.join(', '), date: dates[0] ?? '' })}</p>
+                  <div>
+                    <p>{t('hrAlpha.deadline.affectedActivities')}</p>
+                    <ul>{labels.map((title, index) => <li key={`${issue.id}-${index}`}>{title}</li>)}</ul>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
@@ -178,7 +180,7 @@ export default function HrDeadlineWorkspace({ process, draft: controlledDraft, o
               data-hr-deadline-critical={criticalIds.has(activity.id) ? 'true' : 'false'}
               data-hr-deadline-orphaned={knownProcessStepIds && !knownProcessStepIds.has(activity.stepId) ? 'true' : 'false'}
             >
-              <legend>{activity.title || activity.id}</legend>
+              <legend>{activity.title.trim() || t('hr03.common.unnamedStep')}</legend>
               {knownProcessStepIds && !knownProcessStepIds.has(activity.stepId) ? (
                 <div data-hr-deadline-orphan-warning>
                   <p>{t('hr03.deadline.orphanedSource', { title: activity.title || activity.stepId })}</p>

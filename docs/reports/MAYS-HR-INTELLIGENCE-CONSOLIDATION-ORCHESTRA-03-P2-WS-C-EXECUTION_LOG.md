@@ -26,7 +26,7 @@
 - `DashboardV2` keeps `HrWorkspaceShell` mounted while Career/HR mode is hidden/inert, so local communication drafts survive module and Career/HR switching without persistence. A focused regression covers this roundtrip.
 - No sending, network/API, browser persistence, external integration, new dependency or Career/MOCEF contract changes.
 
-New localization keys needed by WS-D: `hr03.communication.editedDraft`, `hr03.communication.originalTemplate`.
+WS-D added and parity-checked `hr03.communication.editedDraft` and `hr03.communication.originalTemplate` in both dictionaries.
 
 ## Test evidence
 

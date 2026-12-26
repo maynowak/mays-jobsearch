@@ -17,8 +17,8 @@ describe('HrBureaucracyDashboard', () => {
       </LangProvider>,
     );
 
-    expect(screen.getByRole('heading', { name: 'hr03.dashboard.heading' })).toBeInTheDocument();
-    expect(screen.getByText('hr03.dashboard.provenanceNotice')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bureaucracy dashboard' })).toBeInTheDocument();
+    expect(screen.getByText(/No measured-time data is available/)).toBeInTheDocument();
     expect(document.querySelectorAll('[data-hr03-dashboard-metric]')).toHaveLength(13);
     expect(document.querySelector('[data-hr03-dashboard-metric="approvalWaitingTimeDays"]')).toHaveAttribute('data-basis', 'unavailable');
     expect(document.querySelector('[data-hr03-dashboard-side="original"]')).toBeInTheDocument();

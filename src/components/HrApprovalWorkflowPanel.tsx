@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrProcessDraft } from '../lib/hrAlphaContracts';
 import type { HrApprovalMode, HrApprovalStage } from '../lib/hrExpansionContracts';
@@ -24,6 +24,9 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApp
   const [localModes, setLocalModes] = useState<Readonly<Record<string, HrApprovalMode>>>(() => ({
     ...(modeByStepId ?? {}),
   }));
+  useEffect(() => {
+    setLocalModes({ ...(modeByStepId ?? {}) });
+  }, [modeByStepId]);
 
   const analysis = useMemo(
     () => analyzeHrApprovalWorkflow({ process, modeByStepId: localModes }),
@@ -31,16 +34,24 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApp
   );
 
   const stageById = new Map<string, HrApprovalStage>(analysis.stages.map((stage) => [stage.id, stage]));
-  const label = (stage: HrApprovalStage): string => stage.title.trim() || stage.id;
+  const label = (stage: HrApprovalStage): string => stage.title.trim() || t('hr03.common.unnamedStep');
   const stageLabel = (id: string): string => {
     const stage = stageById.get(id);
-    return stage ? `${label(stage)} (${id})` : id;
+    return stage ? label(stage) : t('hr03.common.unnamedStep');
   };
   const dependencyTitles = (stage: HrApprovalStage): string =>
     stage.dependsOnStageIds.map((id) => stageLabel(id)).join(', ');
 
   const setStageMode = (sourceStepId: string, mode: HrApprovalMode): void => {
     setLocalModes((previous) => ({ ...previous, [sourceStepId]: mode }));
+  };
+
+  const suggestionKey = (id: string): string => {
+    if (id.startsWith('evaluate-parallel-approval-')) return 'hr03.approval.suggestion.parallelPair';
+    if (id === 'assign-missing-responsibility') return 'hr03.approval.suggestion.missingResponsibility';
+    if (id === 'clarify-required-inputs') return 'hr03.approval.suggestion.missingInputs';
+    if (id === 'review-sequential-approval-chain') return 'hr03.approval.suggestion.sequentialChain';
+    return 'hr03.approval.suggestion.fanOut';
   };
 
   const renderStage = (stage: HrApprovalStage, index: number) => (
@@ -52,7 +63,7 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApp
       data-mode={stage.mode}
     >
       <h4>{t('hrAlpha.approval.stage', { index: index + 1 })}</h4>
-      <p data-testid="hr-approval-stage-title">{stage.title.trim() || stage.id}</p>
+      <p data-testid="hr-approval-stage-title">{label(stage)}</p>
       <p>
         {t('hrAlpha.approval.role')}:{' '}
         {stage.responsibleRole.trim() || t('hrAlpha.approval.valueMissing')}
@@ -64,11 +75,11 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApp
         {t('hrAlpha.approval.dependencies')}:{' '}
         {stage.dependsOnStageIds.length > 0 ? dependencyTitles(stage) : t('hrAlpha.approval.noDependencies')}
       </p>
-      <p>{t('hrAlpha.approval.sourceStep')}: {stage.sourceStepId}</p>
+      <p>{t('hrAlpha.approval.sourceStep')}: {label(stage)}</p>
       <p data-testid="hr-approval-stage-mode" data-mode={stage.mode}>
         {stage.mode === 'parallel' ? t('hrAlpha.approval.modeParallel') : t('hrAlpha.approval.modeSequential')}
       </p>
-      <div role="group" aria-label={t('hrAlpha.approval.modeToggle', { title: stage.title.trim() || stage.id })}>
+      <div role="group" aria-label={t('hrAlpha.approval.modeToggle', { title: label(stage) })}>
         <button
           type="button"
           data-testid={`hr-approval-mode-sequential-${stage.sourceStepId}`}
@@ -151,7 +162,7 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApp
                 data-testid="hr-approval-suggestion"
                 data-suggestion-id={suggestion.id}
               >
-                <p>{suggestion.explanation}</p>
+                <p>{t(suggestionKey(suggestion.id))}</p>
                 <p>{t('hrAlpha.approval.suggestionSources')}</p>
                 <ul data-testid="hr-approval-suggestion-sources">
                   {suggestion.sourceStageIds.map((id) => (

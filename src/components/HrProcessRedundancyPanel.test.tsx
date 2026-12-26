@@ -101,13 +101,12 @@ describe('HrProcessRedundancyPanel', () => {
     expect(kinds).toContain('missingResponsibility');
 
     const duplicate = issueOfKind('duplicateActivity');
-    expect(within(duplicate).getByText(/Screen applications \(dup-a\)/)).toBeInTheDocument();
-    expect(within(duplicate).getByText(/Screen applications \(dup-b\)/)).toBeInTheDocument();
-    expect(within(duplicate).getAllByText('Screen applications')).toHaveLength(2);
+    expect(duplicate.querySelector('[data-source-step-id="dup-a"]')).toHaveTextContent('Screen applications');
+    expect(duplicate.querySelector('[data-source-step-id="dup-b"]')).toHaveTextContent('Screen applications');
     expect(within(duplicate).getByTestId('hr-redundancy-potential-note')).toBeInTheDocument();
 
     const ownerless = issueOfKind('missingResponsibility');
-    expect(within(ownerless).getByText(/Book the interview room \(ownerless\)/)).toBeInTheDocument();
+    expect(ownerless.querySelector('[data-source-step-id="ownerless"]')).toHaveTextContent('Book the interview room');
     expect(within(ownerless).getByTestId('hr-redundancy-potential-note')).toBeInTheDocument();
     expect(within(ownerless).getAllByRole('listitem')).toHaveLength(2);
 
@@ -127,6 +126,8 @@ describe('HrProcessRedundancyPanel', () => {
     const review = screen.getByTestId('hr-redundancy-review');
     fireEvent.click(review);
     const confirm = screen.getByTestId('hr-redundancy-confirm');
+    expect(confirm).toHaveAttribute('role', 'alertdialog');
+    expect(confirm.contains(document.activeElement)).toBe(true);
     expect(within(confirm).getAllByRole('listitem')).toHaveLength(1);
     expect(onProposalChange).not.toHaveBeenCalled();
 

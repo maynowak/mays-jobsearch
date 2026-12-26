@@ -26,7 +26,7 @@
 - Added stable dashboard anchors: `#hr03-process-original-analysis`, `#hr03-process-redundancy`, `#hr03-approval-workflow`, `#hr03-deadline-workspace`; dashboard integrated under Process Intelligence.
 - Corrected invalid paragraph/list nesting in deadline issue sources.
 
-New locale keys (Commander/WS-D owns dictionaries): `hr03.deadline.orphanedSource`, `hr03.deadline.removeOrphanedActivity`, `hr03.deadline.invalidDependencyReference`, `hr03.deadline.resolveDependency`, `hr03.deadline.confirmResolutionTitle`, `hr03.deadline.confirmRemoveDependencyBody`, `hr03.deadline.confirmRemoveOrphanBody`, `hr03.deadline.confirmRemoveDependency`, `hr03.deadline.confirmRemoveActivity`, `hr03.deadline.cancelResolution`.
+WS-D added these locale keys in EN and DE: `hr03.deadline.orphanedSource`, `hr03.deadline.removeOrphanedActivity`, `hr03.deadline.invalidDependencyReference`, `hr03.deadline.resolveDependency`, `hr03.deadline.confirmResolutionTitle`, `hr03.deadline.confirmRemoveDependencyBody`, `hr03.deadline.confirmRemoveOrphanBody`, `hr03.deadline.confirmRemoveDependency`, `hr03.deadline.confirmRemoveActivity`, `hr03.deadline.cancelResolution`.
 
 ## Test evidence
 

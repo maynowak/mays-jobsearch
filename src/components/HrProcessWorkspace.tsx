@@ -74,8 +74,7 @@ export default function HrProcessWorkspace() {
     }
     return t('hrAlpha.process.changePreview.removeDependencies', {
       step: change.stepTitle,
-      id: change.stepId,
-      dependencies: change.removedDependencyIds?.join(', ') ?? '',
+      count: change.removedDependencyIds?.length ?? 0,
     });
   };
 
@@ -159,9 +158,9 @@ export default function HrProcessWorkspace() {
     </div>
       <section id="hr03-process-original-analysis" className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
       {analysis.issues.length === 0 && <p>{t('hrAlpha.process.noIssues')}</p>}
-      {analysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p>
-            <p>{t('hrAlpha.process.affectedSteps')}</p>
-        <ul>{issue.affectedStepIds.map((id) => <li key={id}>{original.steps.find((step) => step.id === id)?.title ?? id} ({id})</li>)}</ul>
+      {analysis.issues.map((issue) => <article key={issue.id} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p>
+             <p>{t('hrAlpha.process.affectedSteps')}</p>
+        <ul>{issue.affectedStepIds.map((id) => <li key={id} data-process-step-id={id}>{original.steps.find((step) => step.id === id)?.title || t('hr03.common.unnamedStep')}</li>)}</ul>
         <p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p>
         {issue.kind !== 'potentialBottleneck' && <button type="button" disabled={!applyHrProcessSuggestion(proposal, issue, t('hrAlpha.process.defaultOwner')).applied} onClick={() => setPendingIssue(issue)}>{t('hrAlpha.process.applyToProposal')}</button>}
         {pendingIssue?.id === issue.id && suggestionPreview ? (
@@ -177,7 +176,7 @@ export default function HrProcessWorkspace() {
       </article>)}
     </section>
     <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>
-      {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
+      {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
     </section>
     <div id="hr03-process-redundancy">
       <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={setProposal} embedded />

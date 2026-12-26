@@ -68,6 +68,10 @@ describe('HrWorkIntelligencePanel', () => {
     fireEvent.change(proposed!, { target: { value: '   ' } });
     expect(apply?.disabled).toBe(true);
 
+    fireEvent.click(dialog.querySelector('[data-hr-work-use-suggestion]')!);
+    expect(proposed?.value).toBe(defaultSuggestion);
+    expect(apply?.disabled).toBe(false);
+
     const confirmedText = 'Confirmed: fixed weekly schedule agreed in writing.';
     fireEvent.change(proposed!, { target: { value: ` ${confirmedText} ` } });
     expect(apply?.disabled).toBe(false);

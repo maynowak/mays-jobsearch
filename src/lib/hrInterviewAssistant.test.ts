@@ -63,6 +63,31 @@ describe('buildHrInterviewPlan', () => {
     expect(technical.some(({ question }) => question.includes('Cloud technologies and AWS'))).toBe(true);
   });
 
+  it('localizes generated questions, follow-ups, objective, agenda and safety warning to German', () => {
+    const inputs = createHrInterviewExample('de');
+    const plan = buildHrInterviewPlan(inputs, 'de');
+    expect(inputs.jobDescription.title).toContain('synthetische Demo');
+    expect(plan.objective).toContain('Strukturierter Interviewleitfaden');
+    expect(plan.agenda[0]?.title).toBe('Begrüßung und Rollenüberblick');
+    expect(plan.questions.every((item) => !item.question.startsWith('How would you') && !item.question.startsWith('Tell us about'))).toBe(true);
+    expect(plan.questions.some((item) => item.followUps.some((followUp) => followUp.startsWith('Welches') || followUp.startsWith('Was')))).toBe(true);
+
+    const sensitive: HrJobDescriptionDraft = {
+      ...EMPTY_DRAFT,
+      requiredQualifications: 'No migration background required\nNo family planning questions are allowed\nExperience with database migration is useful\nSicheres Auftreten im Kundengespräch\nArbeit im Gesundheitswesen',
+    };
+    const warningPlan = buildHrInterviewPlan({
+      jobDescription: sensitive,
+      requirements: analyzeHrRequirements(sensitive),
+    }, 'de');
+    expect(warningPlan.safetyWarnings.length).toBeGreaterThan(0);
+    expect(warningPlan.safetyWarnings.every((warning) => warning.explanation.includes('Diese Anforderung wird'))).toBe(true);
+    expect(warningPlan.safetyWarnings.map((warning) => warning.sourceText).join('\n')).toContain('No migration background required');
+    expect(warningPlan.safetyWarnings.map((warning) => warning.sourceText).join('\n')).not.toContain('database migration');
+    expect(warningPlan.safetyWarnings.map((warning) => warning.sourceText).join('\n')).not.toContain('Sicheres Auftreten');
+    expect(warningPlan.safetyWarnings.map((warning) => warning.sourceText).join('\n')).not.toContain('Gesundheitswesen');
+  });
+
   it('returns a deterministic plan and keeps agenda duration equal to the sum of item durations', () => {
     const inputs = createHrInterviewExample();
     const snapshot = JSON.stringify(inputs);

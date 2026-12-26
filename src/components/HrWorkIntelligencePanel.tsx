@@ -49,6 +49,7 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
   const [pending, setPending] = useState<{
     finding: HrWorkDimensionFinding;
     proposed: string;
+    suggestionSelected?: boolean;
   } | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   useAccessibleDialog(dialogRef, pending !== null, () => setPending(null));
@@ -58,10 +59,15 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
     ? t(`hrAlpha.job.field.${FIELD_KEY[targetField]}`)
     : '';
   const proposedText = pending?.proposed.trim() ?? '';
-  const isNonDefault = pending !== null
+  const pendingSuggestion = pending
+    ? t(`hr03.work.suggestion.${pending.finding.status}`, {
+      dimension: t(`hrAlpha.work.dimension.${pending.finding.dimension}`),
+    })
+    : '';
+  const canApply = pending !== null
+    && targetField !== null
     && proposedText.length > 0
-    && proposedText !== pending.finding.suggestion.trim();
-  const canApply = pending !== null && targetField !== null && isNonDefault;
+    && (proposedText !== pendingSuggestion.trim() || pending.suggestionSelected === true);
 
   const applyConfirmedText = () => {
     if (!pending || !targetField || !canApply) return;
@@ -93,11 +99,15 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
           >
             <h3>{t(`hrAlpha.work.dimension.${finding.dimension}`)}</h3>
             <p data-hr-work-status-label>{t(`hrAlpha.work.status.${finding.status}`)}</p>
-            <p>{finding.explanation}</p>
+            <p data-hr-work-explanation>
+              {t(`hr03.work.finding.${finding.status}`, {
+                dimension: t(`hrAlpha.work.dimension.${finding.dimension}`),
+              })}
+            </p>
             <p>
               {t('hrAlpha.work.sourceLabel')}
               {' '}
-              {finding.dimension}
+              {t(`hrAlpha.work.dimension.${finding.dimension}`)}
             </p>
             {finding.sourceText ? (
               <blockquote data-hr-work-source>{finding.sourceText}</blockquote>
@@ -107,7 +117,9 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
             <p>
               <strong>{t('hrAlpha.work.suggestionLabel')}</strong>
               {' '}
-              {finding.suggestion}
+              {t(`hr03.work.suggestion.${finding.status}`, {
+                dimension: t(`hrAlpha.work.dimension.${finding.dimension}`),
+              })}
             </p>
             <button
               type="button"
@@ -138,14 +150,21 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
               source: pending.finding.sourceText || t('hrAlpha.work.sourceNone'),
             })}
           </p>
-          <p data-hr-work-default-suggestion>{pending.finding.suggestion}</p>
-          <label>
+      <p data-hr-work-default-suggestion>{pendingSuggestion}</p>
+            <button
+              type="button"
+              data-hr-work-use-suggestion
+              onClick={() => setPending({ ...pending, proposed: pendingSuggestion, suggestionSelected: true })}
+            >
+              {t('hr03.work.useSuggestion')}
+            </button>
+            <label>
             {t('hrAlpha.work.proposedLabel')}
             <textarea
               data-dialog-initial-focus
               data-hr-work-proposed
               value={pending.proposed}
-              onChange={(event) => setPending({ ...pending, proposed: event.target.value })}
+              onChange={(event) => setPending({ ...pending, proposed: event.target.value, suggestionSelected: false })}
             />
           </label>
           <p>{t('hrAlpha.work.proposedHelp')}</p>

@@ -51,7 +51,7 @@ export default function HrBureaucracyDashboard({ original, proposal, deadlineDra
                   <ul>
                     {item.sourceSteps.map((step) => (
                       <li key={step.id} data-source-step-id={step.id}>
-                        {step.title}{step.responsibleRole.trim() ? ` — ${step.responsibleRole}` : ''}
+                        {step.title || t('hr03.common.unnamedStep')}{step.responsibleRole.trim() ? ` — ${step.responsibleRole}` : ''}
                       </li>
                     ))}
                   </ul>

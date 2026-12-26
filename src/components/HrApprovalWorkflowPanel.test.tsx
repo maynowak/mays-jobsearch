@@ -63,7 +63,7 @@ describe('HrApprovalWorkflowPanel', () => {
     expect(screen.getAllByTestId('hr-approval-stage')).toHaveLength(2);
 
     const screenCard = stageCard('screen');
-    expect(within(screenCard).getByText(/Screen applications/)).toBeInTheDocument();
+    expect(within(screenCard).getByTestId('hr-approval-stage-title')).toHaveTextContent('Screen applications');
     expect(within(screenCard).getByText(/Recruiter/)).toBeInTheDocument();
     expect(within(screenCard).getByTestId('hr-approval-stage-inputs')).toHaveTextContent('Applications');
     // `intake` is not an approval stage, so there is no approval-stage dependency.
@@ -75,7 +75,7 @@ describe('HrApprovalWorkflowPanel', () => {
     const panelCard = stageCard('panel');
     expect(within(panelCard).getByText(/Hiring manager/)).toBeInTheDocument();
     expect(within(panelCard).getByTestId('hr-approval-stage-dependencies')).toHaveTextContent('Screen applications');
-    expect(within(panelCard).getByTestId('hr-approval-stage-dependencies')).toHaveTextContent('stage:screen');
+    expect(within(panelCard).getByTestId('hr-approval-stage-dependencies')).not.toHaveTextContent('stage:screen');
 
     // Non-approval steps never become stage cards.
     const renderedStepIds = screen.getAllByTestId('hr-approval-stage').map((node) => node.getAttribute('data-source-step-id'));
@@ -121,6 +121,20 @@ describe('HrApprovalWorkflowPanel', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it('resynchronizes locally displayed approval modes when the source mode prop changes', () => {
+    const process = twoStageProcess();
+    const view = renderPanel(process, { panel: 'parallel' });
+    expect(stageCard('panel').getAttribute('data-mode')).toBe('parallel');
+    view.rerender(
+      <LangProvider>
+        <HrApprovalWorkflowPanel process={process} modeByStepId={{ panel: 'sequential' }} />
+      </LangProvider>,
+    );
+    expect(stageCard('panel').getAttribute('data-mode')).toBe('sequential');
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(storageSpy.mock.calls.filter(([key]) => key !== 'mj-lang')).toHaveLength(0);
+  });
+
   it('shows missing responsibilities, bottlenecks and explainable suggestions with their source stages', () => {
     const process = draft([
       step({ id: 's1', title: 'Screen applications', responsibleRole: 'Recruiter', inputs: 'Applications', approvalRequired: true }),
@@ -131,7 +145,8 @@ describe('HrApprovalWorkflowPanel', () => {
     renderPanel(process);
 
     const missing = screen.getByTestId('hr-approval-missing-responsibilities');
-    expect(within(missing).getByText(/Final sign-off \(stage:ownerless\)/)).toBeInTheDocument();
+    expect(within(missing).getByText('Final sign-off')).toBeInTheDocument();
+    expect(missing.querySelector('[data-stage-id="stage:ownerless"]')).toBeInTheDocument();
 
     const bottlenecks = screen.getByTestId('hr-approval-bottlenecks');
     const bottleneckIds = within(bottlenecks).getAllByTestId('hr-approval-bottlenecks-item').map((node) => node.getAttribute('data-stage-id'));
@@ -146,9 +161,9 @@ describe('HrApprovalWorkflowPanel', () => {
     const missingSuggestion = screen
       .getAllByTestId('hr-approval-suggestion')
       .find((node) => node.getAttribute('data-suggestion-id') === 'assign-missing-responsibility')!;
-    expect(within(missingSuggestion).getByTestId('hr-approval-suggestion-sources')).toHaveTextContent('stage:ownerless');
-    expect(missingSuggestion.textContent).toContain('never executed automatically');
-    expect(missingSuggestion.textContent).toContain('never removes, relaxes or replaces a mandatory approval');
+    expect(within(missingSuggestion).getByTestId('hr-approval-suggestion-sources').querySelector('[data-stage-id="stage:ownerless"]')).toHaveTextContent('Final sign-off');
+    expect(missingSuggestion.textContent).toContain('Assign and verify an accountable role');
+    expect(screen.getByTestId('hr-approval-local-notice')).toHaveTextContent('No approval is executed');
   });
 
   it('renders an explicit empty state when the process has no approval stage', () => {

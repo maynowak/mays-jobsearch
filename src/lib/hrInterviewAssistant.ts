@@ -15,6 +15,7 @@ import type {
 import { analyzeHrRequirements } from './hrRequirementsAnalysis';
 
 type MainQuestionCategory = Exclude<HrInterviewQuestionCategory, 'followUp'>;
+export type HrInterviewLanguage = 'de' | 'en';
 
 const QUESTION_CATEGORIES: readonly HrInterviewQuestionCategory[] = [
   'technical',
@@ -69,7 +70,7 @@ const SAFETY_RULES: readonly SafetyRule[] = [
     kind: 'familyStatus',
     label: 'marital or family status, pregnancy or family planning',
     explanation: 'Marital or family status, pregnancy and family planning are protected personal matters and must not be part of an interview criterion.',
-    pattern: /\b(?:marital\s+status|married|unmarried|divorced|widowed|spouse|family\s+status|family\s+planning|children|childless|pregnan(?:t|cy)|parental\s+leave|maternity|paternity|verheiratet|ledig|geschieden|verwitwet|familienstand|ehepartner|ehemann|ehefrau|kinder|kinderlos|kinderwunsch|kinderbetreuung|schwanger|schwangerschaft|familienplanung|elternzeit|mutterschutz|vaterschaft|alleinerziehend|elternschaft)\b/iu,
+    pattern: /\b(?:marital\s+status|married|unmarried|divorced|widowed|spouse|family\s+status|family\s+planning|children|childless|pregnan(?:t|cy)|parental\s+leave|maternity|paternity|childcare\s+(?:responsibilit\w*|availability|arrangements?)|verheiratet|ledig|geschieden|verwitwet|familienstand|ehepartner|ehemann|ehefrau|kinder|kinderlos|kinderwunsch|schwanger|schwangerschaft|familienplanung|elternzeit|mutterschutz|vaterschaft|alleinerziehend|elternschaft)\b/iu,
   },
   {
     kind: 'religion',
@@ -81,19 +82,19 @@ const SAFETY_RULES: readonly SafetyRule[] = [
     kind: 'ethnicityNationality',
     label: 'ethnicity, nationality, citizenship or origin',
     explanation: 'Ethnicity, nationality, citizenship and origin are protected personal characteristics and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|migration|native\s+speaker|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprachler|muttersprache|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
+    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|native\s+speaker|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprachler|muttersprache|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
   },
   {
     kind: 'disabilityHealth',
     label: 'disability or health',
     explanation: 'Disability and health are protected personal data and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:disability|disabled|handicap(?:ped)?|impairment|health|healthy|illness|disease|sick(?:ness)?|medical|mental\s+health|physical\s+health|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesundheit\w*|gesund\w*|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*)\b/iu,
+    pattern: /\b(?:disability|disabled|handicap(?:ped)?|impairment|health|healthy|illness|disease|sick(?:ness)?|medical|mental\s+health|physical\s+health|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesund(?:e|er|es|heit|heitsdaten|heitszustand)|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*)\b/iu,
   },
   {
     kind: 'photoAppearance',
     label: 'photo or appearance',
     explanation: 'Photos and appearance are inappropriate personal criteria and must not be requested or assessed in an interview.',
-    pattern: /\b(?:photo(?:graph)?|picture|portrait|headshot|appearance|auftreten|erscheinungsbild|attractive|good[- ]looking|presentable|bewerbungsfoto|bewerbungsbild|passbild|foto|lichtbild|aussehen|attraktiv|gepflegt)\b/iu,
+    pattern: /\b(?:photo(?:graph)?|picture|portrait|headshot|appearance|erscheinungsbild|attractive|good[- ]looking|presentable|bewerbungsfoto|bewerbungsbild|passbild|foto|lichtbild|aussehen|attraktiv|gepflegt)\b/iu,
   },
   {
     kind: 'sexualOrientation',
@@ -121,69 +122,108 @@ const detectSensitiveRules = (requirement: HrRequirementItem): readonly SafetyRu
 const requirementSourceText = (requirement: HrRequirementItem): string =>
   requirement.sourceText || requirement.originalText || requirement.text;
 
-const mainQuestionText = (category: MainQuestionCategory, requirementText: string): string => {
+const SAFETY_LABELS: Readonly<Record<HrInterviewLanguage, Readonly<Record<string, string>>>> = {
+  en: {
+    age: 'age', gender: 'gender', familyStatus: 'marital/family status or pregnancy', religion: 'religion or belief',
+    ethnicityNationality: 'ethnicity/nationality/origin', disabilityHealth: 'disability or health',
+    photoAppearance: 'photo or appearance', sexualOrientation: 'sexual orientation or gender identity',
+    otherSensitive: 'other sensitive personal information',
+  },
+  de: {
+    age: 'Alter', gender: 'Geschlecht', familyStatus: 'Familienstand/Familienplanung oder Schwangerschaft', religion: 'Religion oder Weltanschauung',
+    ethnicityNationality: 'ethnische Herkunft/Staatsangehörigkeit/Herkunft', disabilityHealth: 'Behinderung oder Gesundheit',
+    photoAppearance: 'Foto oder Aussehen', sexualOrientation: 'sexuelle Orientierung oder Geschlechtsidentität',
+    otherSensitive: 'weitere sensible personenbezogene Angaben',
+  },
+};
+
+const SAFETY_EXPLANATION: Readonly<Record<HrInterviewLanguage, string>> = {
+  en: 'This requirement is excluded from interview question generation because it may concern a protected or otherwise sensitive personal characteristic. Review it with the appropriate human owner; this is not legal advice.',
+  de: 'Diese Anforderung wird von der Fragenerzeugung ausgeschlossen, weil sie ein geschütztes oder anderweitig sensibles persönliches Merkmal betreffen kann. Bitte mit der zuständigen Person prüfen; dies ist keine Rechtsberatung.',
+};
+
+const mainQuestionText = (
+  category: MainQuestionCategory,
+  requirementText: string,
+  lang: HrInterviewLanguage,
+): string => {
+  if (lang === 'de') {
+    switch (category) {
+      case 'technical': return `Wie würden Sie ${requirementText} in dieser Rolle anwenden? Beschreiben Sie ein konkretes Beispiel und Ihre Entscheidungen.`;
+      case 'professionalExperience': return `Welche konkreten Aufgaben und Ergebnisse aus Ihrer Berufserfahrung belegen ${requirementText}?`;
+      case 'competency': return `Schildern Sie eine Situation, in der Sie ${requirementText} gezeigt haben. Wie sind Sie vorgegangen und was war das Ergebnis?`;
+    }
+  }
   switch (category) {
-    case 'technical':
-      return `How would you apply ${requirementText} in this role? Describe a practical example and the decisions you made.`;
-    case 'professionalExperience':
-      return `Which concrete responsibilities and results from your professional experience demonstrate ${requirementText}?`;
-    case 'competency':
-      return `Tell us about a situation where you demonstrated ${requirementText}. How did you act, and what was the outcome?`;
+    case 'technical': return `How would you apply ${requirementText} in this role? Describe a practical example and the decisions you made.`;
+    case 'professionalExperience': return `Which concrete responsibilities and results from your professional experience demonstrate ${requirementText}?`;
+    case 'competency': return `Tell us about a situation where you demonstrated ${requirementText}. How did you act, and what was the outcome?`;
   }
 };
 
-const mainFollowUps = (category: MainQuestionCategory, requirementText: string): readonly string[] => {
+const mainFollowUps = (
+  category: MainQuestionCategory,
+  requirementText: string,
+  lang: HrInterviewLanguage,
+): readonly string[] => {
+  if (lang === 'de') {
+    switch (category) {
+      case 'technical': return [`Welches konkrete Beispiel zeigt Ihre Arbeit mit ${requirementText} am besten?`, 'Welche Abwägungen haben Sie getroffen und was war das Ergebnis?'];
+      case 'professionalExperience': return [`Was war Ihr konkreter Beitrag im Zusammenhang mit ${requirementText}?`, 'Welches messbare Ergebnis oder welche Erkenntnis können Sie nennen?'];
+      case 'competency': return [`Was haben Sie in der Situation mit ${requirementText} Schritt für Schritt getan?`, 'Wie haben Kolleg:innen reagiert und was würden Sie anders machen?'];
+    }
+  }
   switch (category) {
-    case 'technical':
-      return [
-        `Which concrete example best illustrates your work with ${requirementText}?`,
-        'What trade-offs did you weigh, and what was the outcome?',
-      ];
-    case 'professionalExperience':
-      return [
-        `What was your specific contribution related to ${requirementText}?`,
-        'Which measurable result or lesson can you share?',
-      ];
-    case 'competency':
-      return [
-        `What did you do step by step in that situation involving ${requirementText}?`,
-        'How did colleagues respond, and what would you do differently?',
-      ];
+    case 'technical': return [`Which concrete example best illustrates your work with ${requirementText}?`, 'What trade-offs did you weigh, and what was the outcome?'];
+    case 'professionalExperience': return [`What was your specific contribution related to ${requirementText}?`, 'Which measurable result or lesson can you share?'];
+    case 'competency': return [`What did you do step by step in that situation involving ${requirementText}?`, 'How did colleagues respond, and what would you do differently?'];
   }
 };
 
-const followUpQuestionText = (category: MainQuestionCategory, requirementText: string): string => {
+const followUpQuestionText = (
+  category: MainQuestionCategory,
+  requirementText: string,
+  lang: HrInterviewLanguage,
+): string => {
+  if (lang === 'de') {
+    switch (category) {
+      case 'technical': return `Welche technische Entscheidung zu ${requirementText} war besonders anspruchsvoll und wie haben Sie sie überprüft?`;
+      case 'professionalExperience': return `Welcher Aspekt von ${requirementText} zeigt Ihren persönlichen Beitrag am besten und was war das Ergebnis?`;
+      case 'competency': return `Welche Situation zeigt ${requirementText} am besten und was haben Sie daraus gelernt?`;
+    }
+  }
   switch (category) {
-    case 'technical':
-      return `Which technical decision related to ${requirementText} was most demanding, and how did you validate it?`;
-    case 'professionalExperience':
-      return `Which detail of ${requirementText} best shows your personal contribution, and what was the result?`;
-    case 'competency':
-      return `Which situation best demonstrates ${requirementText}, and what did you learn from it?`;
+    case 'technical': return `Which technical decision related to ${requirementText} was most demanding, and how did you validate it?`;
+    case 'professionalExperience': return `Which detail of ${requirementText} best shows your personal contribution, and what was the result?`;
+    case 'competency': return `Which situation best demonstrates ${requirementText}, and what did you learn from it?`;
   }
 };
 
 const buildSafetyWarning = (
   requirement: HrRequirementItem,
   rules: readonly SafetyRule[],
+  lang: HrInterviewLanguage,
 ): HrInterviewSafetyWarning => ({
   id: `interview-safety-${requirement.id}`,
   requirementId: requirement.id,
   sourceText: requirementSourceText(requirement),
-  explanation: `Sensitive or discriminatory wording detected (${rules.map(({ label }) => label).join('; ')}). ${rules.map(({ explanation }) => explanation).join(' ')} This requirement is excluded from interview question generation and needs human review.`,
+  explanation: lang === 'de'
+    ? `Sensible oder diskriminierungsrelevante Formulierung erkannt (${rules.map(({ kind }) => SAFETY_LABELS.de[kind] ?? kind).join('; ')}). ${SAFETY_EXPLANATION.de}`
+    : `Sensitive or discriminatory wording detected (${rules.map(({ kind }) => SAFETY_LABELS.en[kind] ?? kind).join('; ')}). ${SAFETY_EXPLANATION.en}`,
 });
 
 const buildQuestionForRequirement = (
   requirement: HrRequirementItem,
   category: MainQuestionCategory,
+  lang: HrInterviewLanguage,
 ): HrInterviewQuestion => {
   const sourceText = requirementSourceText(requirement);
   const requirementText = requirement.text.trim();
   return {
     id: `interview-question-${category}-${requirement.id}`,
     category,
-    question: mainQuestionText(category, requirementText),
-    followUps: mainFollowUps(category, requirementText),
+    question: mainQuestionText(category, requirementText, lang),
+    followUps: mainFollowUps(category, requirementText, lang),
     requirementId: requirement.id,
     requirementSourceText: sourceText,
   };
@@ -192,20 +232,41 @@ const buildQuestionForRequirement = (
 const buildFollowUpQuestionForRequirement = (
   requirement: HrRequirementItem,
   category: MainQuestionCategory,
+  lang: HrInterviewLanguage,
 ): HrInterviewQuestion => {
   const sourceText = requirementSourceText(requirement);
   const requirementText = requirement.text.trim();
   return {
     id: `interview-question-followUp-${requirement.id}`,
     category: 'followUp',
-    question: followUpQuestionText(category, requirementText),
+    question: followUpQuestionText(category, requirementText, lang),
     followUps: [],
     requirementId: requirement.id,
     requirementSourceText: sourceText,
   };
 };
 
-const buildFallbackQuestions = (): readonly HrInterviewQuestion[] => [
+const buildFallbackQuestions = (lang: HrInterviewLanguage): readonly HrInterviewQuestion[] => lang === 'de' ? [
+  {
+    id: 'interview-question-generic-technical', category: 'technical',
+    question: 'Welche fachlichen Kenntnisse sind für diese Rolle relevant und wie würden Sie sie praktisch einsetzen?',
+    followUps: ['Welches konkrete Beispiel zeigt Ihre Vorgehensweise?', 'Welche Abwägungen haben Sie getroffen und was war das Ergebnis?'],
+  },
+  {
+    id: 'interview-question-generic-professionalExperience', category: 'professionalExperience',
+    question: 'Welche Teile Ihrer Berufserfahrung sind für diese Rolle besonders relevant?',
+    followUps: ['Was war Ihr konkreter Beitrag?', 'Welches messbare Ergebnis oder welche Erkenntnis können Sie nennen?'],
+  },
+  {
+    id: 'interview-question-generic-competency', category: 'competency',
+    question: 'Schildern Sie eine Situation, in der Sie mit anderen ein Problem gelöst haben. Wie sind Sie vorgegangen und was war das Ergebnis?',
+    followUps: ['Was haben Sie Schritt für Schritt getan?', 'Wie haben Kolleg:innen reagiert und was würden Sie anders machen?'],
+  },
+  {
+    id: 'interview-question-generic-followUp', category: 'followUp',
+    question: 'Welchen Teil der Rolle oder der dokumentierten Anforderungen möchten Sie noch klären?', followUps: [],
+  },
+] : [
   {
     id: 'interview-question-generic-technical',
     category: 'technical',
@@ -241,10 +302,10 @@ const buildFallbackQuestions = (): readonly HrInterviewQuestion[] => [
   },
 ];
 
-const buildAgenda = (questions: readonly HrInterviewQuestion[]): readonly HrInterviewAgendaItem[] => {
+const buildAgenda = (questions: readonly HrInterviewQuestion[], lang: HrInterviewLanguage): readonly HrInterviewAgendaItem[] => {
   const intro: HrInterviewAgendaItem = {
     id: 'interview-agenda-introduction',
-    title: 'Introduction and role overview',
+    title: lang === 'de' ? 'Begrüßung und Rollenüberblick' : 'Introduction and role overview',
     durationMinutes: 5,
     questionIds: [],
   };
@@ -256,7 +317,15 @@ const buildAgenda = (questions: readonly HrInterviewQuestion[]): readonly HrInte
     const minutesPerQuestion = category === 'followUp' ? 5 : 10;
     return [{
       id: `interview-agenda-${category}`,
-      title: category === 'followUp'
+      title: lang === 'de'
+        ? category === 'followUp'
+          ? 'Nachfragen'
+          : category === 'technical'
+            ? 'Fachliche Fragen'
+            : category === 'professionalExperience'
+              ? 'Berufserfahrung'
+              : 'Kompetenzfragen'
+        : category === 'followUp'
         ? 'Follow-up questions'
         : category === 'technical'
           ? 'Technical questions'
@@ -269,7 +338,7 @@ const buildAgenda = (questions: readonly HrInterviewQuestion[]): readonly HrInte
   });
   const close: HrInterviewAgendaItem = {
     id: 'interview-agenda-close',
-    title: 'Wrap-up and next steps',
+    title: lang === 'de' ? 'Abschluss und nächste Schritte' : 'Wrap-up and next steps',
     durationMinutes: 5,
     questionIds: [],
   };
@@ -283,14 +352,17 @@ const buildAgenda = (questions: readonly HrInterviewQuestion[]): readonly HrInte
  * No network, AI provider, persistence, applicant scoring, ranking or profiling
  * is used.
  */
-export function buildHrInterviewPlan(inputs: HrInterviewInputs): HrInterviewPlan {
+export function buildHrInterviewPlan(
+  inputs: HrInterviewInputs,
+  lang: HrInterviewLanguage = 'en',
+): HrInterviewPlan {
   const safetyWarnings: HrInterviewSafetyWarning[] = [];
   const safeRequirements: HrRequirementItem[] = [];
 
   for (const requirement of inputs.requirements.requirements) {
     const rules = detectSensitiveRules(requirement);
     if (rules.length > 0) {
-      safetyWarnings.push(buildSafetyWarning(requirement, rules));
+      safetyWarnings.push(buildSafetyWarning(requirement, rules, lang));
     } else {
       safeRequirements.push(requirement);
     }
@@ -299,24 +371,26 @@ export function buildHrInterviewPlan(inputs: HrInterviewInputs): HrInterviewPlan
   const mainQuestions = MAIN_CATEGORIES.flatMap((category) =>
     safeRequirements
       .filter((requirement) => QUESTION_CATEGORY_BY_REQUIREMENT[requirement.category] === category)
-      .map((requirement) => buildQuestionForRequirement(requirement, category)),
+      .map((requirement) => buildQuestionForRequirement(requirement, category, lang)),
   );
   const followUpQuestions = MAIN_CATEGORIES.flatMap((category) =>
     safeRequirements
       .filter((requirement) => QUESTION_CATEGORY_BY_REQUIREMENT[requirement.category] === category)
-      .map((requirement) => buildFollowUpQuestionForRequirement(requirement, category)),
+      .map((requirement) => buildFollowUpQuestionForRequirement(requirement, category, lang)),
   );
   const derivedQuestions = [...mainQuestions, ...followUpQuestions];
-  const questions = derivedQuestions.length > 0 ? derivedQuestions : buildFallbackQuestions();
+  const questions = derivedQuestions.length > 0 ? derivedQuestions : buildFallbackQuestions(lang);
 
-  const agenda = buildAgenda(questions);
+  const agenda = buildAgenda(questions, lang);
   const suggestedDurationMinutes = agenda.reduce(
     (total, item) => total + item.durationMinutes,
     0,
   );
   const title = inputs.jobDescription.title.trim();
-  const roleLabel = title ? ` for ${title}` : '';
-  const objective = `Structured interview guide${roleLabel}: explore role-related technical competencies, professional experience and collaboration competencies consistently against the documented requirements, without evaluating personal characteristics.`;
+  const roleLabel = title ? (lang === 'de' ? ` für ${title}` : ` for ${title}`) : '';
+  const objective = lang === 'de'
+    ? `Strukturierter Interviewleitfaden${roleLabel}: fachliche Kompetenzen, Berufserfahrung und Zusammenarbeit einheitlich anhand der dokumentierten Anforderungen besprechen, ohne persönliche Merkmale zu bewerten.`
+    : `Structured interview guide${roleLabel}: explore role-related technical competencies, professional experience and collaboration competencies consistently against the documented requirements, without evaluating personal characteristics.`;
 
   return {
     objective,
@@ -331,19 +405,25 @@ export function buildHrInterviewPlan(inputs: HrInterviewInputs): HrInterviewPlan
  * Synthetic demo role and its requirements analysis. Each call returns fresh
  * objects; no real person, applicant record or external data is included.
  */
-export function createHrInterviewExample(): HrInterviewInputs {
+export function createHrInterviewExample(lang: HrInterviewLanguage = 'en'): HrInterviewInputs {
   const jobDescription: HrJobDescriptionDraft = {
-    title: 'Frontend Developer (Synthetic Demo)',
-    originalDescription:
-      'Synthetic demo role for a frontend developer who builds accessible web applications with TypeScript and React and collaborates in an agile team. This example contains no real person or applicant data.',
-    responsibilities:
-      'Build and maintain accessible React user interfaces.\nCollaborate with design and backend colleagues.\nReview code and document technical decisions.',
-    requiredQualifications:
-      'TypeScript and React\n3 years of professional experience in frontend development\nCommunication and collaboration with cross-functional teams\nBachelor degree in Computer Science or equivalent qualification',
-    optionalQualifications:
-      'Cloud technologies and AWS\nTeamwork and stakeholder communication',
-    employmentConditions: 'Full-time, hybrid with two remote days per week.',
-    benefits: 'Training budget and Deutschlandticket.',
+    title: lang === 'de' ? 'Frontend-Entwickler:in (synthetische Demo)' : 'Frontend Developer (Synthetic Demo)',
+    originalDescription: lang === 'de'
+      ? 'Synthetische Demo-Stelle für barrierearme Webanwendungen mit TypeScript und React sowie Zusammenarbeit im agilen Team. Dieses Beispiel enthält keine echten Personen- oder Bewerbungsdaten.'
+      : 'Synthetic demo role for a frontend developer who builds accessible web applications with TypeScript and React and collaborates in an agile team. This example contains no real person or applicant data.',
+    responsibilities: lang === 'de'
+      ? 'Barrierearme React-Oberflächen entwickeln und pflegen.\nMit Design- und Backend-Kolleg:innen zusammenarbeiten.\nCode prüfen und technische Entscheidungen dokumentieren.'
+      : 'Build and maintain accessible React user interfaces.\nCollaborate with design and backend colleagues.\nReview code and document technical decisions.',
+    requiredQualifications: lang === 'de'
+      ? 'TypeScript und React\n3 Jahre Berufserfahrung in der Frontend-Entwicklung\nKommunikation und Zusammenarbeit mit bereichsübergreifenden Teams\nAbschluss in Informatik oder gleichwertige Qualifikation'
+      : 'TypeScript and React\n3 years of professional experience in frontend development\nCommunication and collaboration with cross-functional teams\nBachelor degree in Computer Science or equivalent qualification',
+    optionalQualifications: lang === 'de'
+      ? 'Cloud-Technologien und AWS\nTeamarbeit und Kommunikation mit Beteiligten'
+      : 'Cloud technologies and AWS\nTeamwork and stakeholder communication',
+    employmentConditions: lang === 'de'
+      ? 'Vollzeit, hybrid mit zwei Tagen mobiler Arbeit pro Woche.'
+      : 'Full-time, hybrid with two remote days per week.',
+    benefits: lang === 'de' ? 'Weiterbildungsbudget und Deutschlandticket.' : 'Training budget and Deutschlandticket.',
   };
   const requirements: HrRequirementsAnalysis = analyzeHrRequirements(jobDescription);
   return { jobDescription, requirements };

@@ -60,7 +60,7 @@ describe('HrProcessWorkspace', () => {
     fireEvent.click(applyButton);
     expect(screen.getByRole('alertdialog')).toBeInTheDocument();
     expect(screen.getByRole('alertdialog')).toHaveAttribute('aria-modal', 'true');
-    expect(screen.getByText('Remove duplicate step “Coordinate availability” (ID schedule) from the proposal.')).toBeInTheDocument();
+    expect(screen.getByText('Remove duplicate step “Coordinate availability” from the proposal.')).toBeInTheDocument();
     expect(screen.getByRole('alertdialog').contains(document.activeElement)).toBe(true);
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(screen.queryByRole('alertdialog')).toBeNull();

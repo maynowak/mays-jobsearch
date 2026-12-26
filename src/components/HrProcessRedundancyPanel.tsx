@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLang } from '../i18n';
 import type { HrProcessDraft, HrProcessStep } from '../lib/hrAlphaContracts';
 import type { HrRedundancyIssue } from '../lib/hrExpansionContracts';
@@ -8,6 +8,7 @@ import {
   HR_REDUNDANCY_TRANSFORMABLE_KINDS,
   type HrRedundancyProposalChange,
 } from '../lib/hrProcessRedundancy';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
 export interface HrProcessRedundancyPanelProps {
   /** Read-only source process; this panel never writes to it. */
@@ -34,6 +35,8 @@ export interface HrProcessRedundancyPanelProps {
 export default function HrProcessRedundancyPanel({ original, proposal, onProposalChange, embedded = false }: HrProcessRedundancyPanelProps) {
   const { t } = useLang();
   const [pendingIssueId, setPendingIssueId] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useAccessibleDialog(dialogRef, pendingIssueId !== null, () => setPendingIssueId(null));
 
   const findings = useMemo(() => analyzeHrProcessRedundancy(original), [original]);
   const provisionalOwner = t('hrAlpha.redundancy.provisionalOwner');
@@ -46,18 +49,17 @@ export default function HrProcessRedundancyPanel({ original, proposal, onProposa
 
   const describeChange = (change: HrRedundancyProposalChange) => {
     if (change.action === 'removeDuplicateStep') {
-      return t('hrAlpha.redundancy.changePreview.removeDuplicateStep', { title: change.stepTitle, id: change.stepId });
+      return t('hrAlpha.redundancy.changePreview.removeDuplicateStep', { title: change.stepTitle });
     }
     return t('hrAlpha.redundancy.changePreview.assignProvisionalOwner', {
       role: change.assignedRole ?? '',
       title: change.stepTitle,
-      id: change.stepId,
     });
   };
 
   const stepTitle = (draft: HrProcessDraft, id: string): string => {
     const step = draft.steps.find((candidate) => candidate.id === id);
-    return step ? (step.title.trim() || id) : id;
+    return step?.title.trim() || t('hr03.common.unnamedStep');
   };
 
   const renderReadOnlyStep = (step: HrProcessStep, index: number) => (
@@ -119,12 +121,20 @@ export default function HrProcessRedundancyPanel({ original, proposal, onProposa
       );
     } else if (preview && preview.applied) {
       review = (
-        <div data-testid="hr-redundancy-confirm">
-          <h4>{t('hrAlpha.redundancy.confirmTitle')}</h4>
+        <div
+          ref={dialogRef}
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="hr-redundancy-confirm-title"
+          tabIndex={-1}
+          data-testid="hr-redundancy-confirm"
+        >
+          <h4 id="hr-redundancy-confirm-title">{t('hrAlpha.redundancy.confirmTitle')}</h4>
           <p>{t('hrAlpha.redundancy.confirmText')}</p>
           <ul>{preview.changes.map((change) => <li key={`${change.action}-${change.stepId}`}>{describeChange(change)}</li>)}</ul>
           <button
             type="button"
+            data-dialog-initial-focus
             data-testid="hr-redundancy-confirm-apply"
             onClick={() => { onProposalChange(preview.draft); setPendingIssueId(null); }}
           >
@@ -148,7 +158,7 @@ export default function HrProcessRedundancyPanel({ original, proposal, onProposa
         <p>{t(`hrAlpha.redundancy.issueExplain.${issue.kind}`, { count: issue.sourceStepIds.length })}</p>
         <p data-testid="hr-redundancy-potential-note">{t('hrAlpha.redundancy.potentialNote')}</p>
         <p>{t('hrAlpha.redundancy.sourceSteps')}</p>
-        <ul>{issue.sourceStepIds.map((id) => <li key={id}>{stepTitle(original, id)} ({id})</li>)}</ul>
+        <ul>{issue.sourceStepIds.map((id) => <li key={id} data-source-step-id={id}>{stepTitle(original, id)}</li>)}</ul>
         <p>{t('hrAlpha.redundancy.sourceText')}</p>
         <ul>{issue.sourceText.map((text, index) => <li key={`${issue.id}-source-${index}`}>{text}</li>)}</ul>
         <p>{t(`hrAlpha.redundancy.issueSuggestion.${issue.kind}`)}</p>
@@ -158,8 +168,8 @@ export default function HrProcessRedundancyPanel({ original, proposal, onProposa
   };
 
   return (
-    <section className="hr-alpha-workspace" data-testid="hr-redundancy-panel" aria-labelledby="hr-redundancy-title">
-      <h2 id="hr-redundancy-title">{t('hrAlpha.redundancy.heading')}</h2>
+    <section className="hr-alpha-workspace" data-testid="hr-redundancy-panel" data-dialog-scope aria-labelledby="hr-redundancy-title">
+      <h2 id="hr-redundancy-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.redundancy.heading')}</h2>
       <p>{t('hrAlpha.redundancy.localOnly')}</p>
       {!embedded ? (
         <div className="hr-alpha-process__compare">

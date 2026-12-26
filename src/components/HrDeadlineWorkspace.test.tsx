@@ -107,7 +107,7 @@ describe('HrDeadlineWorkspace', () => {
     );
 
     const criticalSection = container.querySelector('[data-hr-deadline-section="criticalDependency"]');
-    expect(criticalSection?.textContent).toContain('critical chain');
+    expect(criticalSection?.textContent).toContain('hr03.deadline.explanation.criticalDependency');
     expect(criticalSection?.textContent).toContain('hrAlpha.deadline.suggestionLabel');
     expect(criticalSection?.textContent).toContain('hrAlpha.deadline.affectedActivities');
 
@@ -185,9 +185,7 @@ describe('HrDeadlineWorkspace', () => {
     );
     fireEvent.change(notifyDependencies!, { target: { value: 'ghost-activity' } });
     expect(sectionCount(container, 'invalidDependency')).toBe(1);
-    expect(container.querySelector('[data-hr-deadline-section="invalidDependency"]')?.textContent).toContain(
-      'ghost-activity',
-    );
+    expect(container.querySelector('[data-hr-deadline-invalid-reference="ghost-activity"]')?.textContent).toContain('ghost-activity');
 
     // Duration edit re-evaluates the conflict section.
     const approvalDuration = container.querySelector<HTMLInputElement>(
@@ -229,7 +227,10 @@ describe('HrDeadlineWorkspace', () => {
       'deadline-send-offer',
     ]);
     expect(container.textContent).toContain('Draft offer');
-    expect(container.textContent).toContain('HR business partner');
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-activity="deadline-draft-offer"] input')?.value)
+      .toBe('Draft offer');
+    expect(Array.from(container.querySelectorAll<HTMLInputElement>('[data-hr-deadline-activity="deadline-draft-offer"] input'))[1]?.value)
+      .toBe('HR business partner');
 
     const titleInput = container.querySelector<HTMLInputElement>(
       '[data-hr-deadline-activity="deadline-draft-offer"] input',

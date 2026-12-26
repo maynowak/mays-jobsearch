@@ -5,7 +5,7 @@ import { analyzeHrApprovalWorkflow } from './hrApprovalWorkflow';
 import { analyzeHrProcessRedundancy } from './hrProcessRedundancy';
 import { analyzeHrDeadlines } from './hrDeadlineIntelligence';
 
-export type HrBureaucracyValueBasis = 'calculated' | 'estimated' | 'unavailable';
+export type HrBureaucracyValueBasis = 'measured' | 'estimated' | 'calculated' | 'unavailable';
 export type HrBureaucracyMetricUnit = 'activities' | 'findings' | 'days';
 
 export interface HrBureaucracyMetric {
@@ -70,7 +70,7 @@ const metric = (
   basis,
   sourceSteps: uniqueSteps(sourceSteps).map(({ id: stepId, title, responsibleRole }) => ({
     id: stepId,
-    title: title.trim() || stepId,
+    title: title.trim(),
     responsibleRole,
   })),
 });
@@ -144,8 +144,6 @@ export function buildHrBureaucracyDashboardModel(
     ...original.steps.filter((step) => approvalBottleneckStepIds.has(step.id)),
   ]);
 
-  const durationValues = deadlineDraft.activities.filter((activity) =>
-    Number.isFinite(activity.expectedDurationDays) && activity.expectedDurationDays > 0);
   const manualStepsWithDuration = original.steps.filter((step) =>
     step.manual && Number.isFinite(deadlineByStepId.get(step.id)?.expectedDurationDays)
     && (deadlineByStepId.get(step.id)?.expectedDurationDays ?? 0) > 0);
@@ -159,7 +157,7 @@ export function buildHrBureaucracyDashboardModel(
     return (!proposedStep || !proposedStep.manual)
       && (deadlineByStepId.get(step.id)?.expectedDurationDays ?? 0) > 0;
   });
-  const estimatedPotentialSavingsDays = durationValues.length > 0
+  const estimatedPotentialSavingsDays = manualStepsWithDuration.length > 0
     ? manualTimeChangeSteps.reduce((total, step) => total + (deadlineByStepId.get(step.id)?.expectedDurationDays ?? 0), 0)
     : null;
   const originalComplexity = complexityOf(original);
