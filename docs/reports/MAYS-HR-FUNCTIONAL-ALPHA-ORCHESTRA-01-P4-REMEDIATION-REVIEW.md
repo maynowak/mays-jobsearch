@@ -45,6 +45,17 @@ The final independent review found **no remaining blocker** and returned `PASS-W
 | 7 | Full suite `npx vitest run --maxWorkers=1` | timed out after 600 seconds | **NOT_VERIFIED**; prior attempt showed report-index evidence-hash mismatch. Existing checks were not weakened and evidence was not reaccepted. |
 | 8 | Independent read-only re-review | completed | **PASS-WITH-NOTES**, session above; runtime model unverified. Reviewer reported no blockers after P4 fixes. |
 
+## Read-only Evidence-Hash-Mismatch Investigation
+
+The release-management hash failure is **stale-index evidence drift**, not a failed hash algorithm and not permission to change the trust anchor silently:
+
+- Trusted `docs/release-management/SHA_EVIDENCE.json`: `39df84f97eedb9c5404f47f142a77996b299940e119d98d26c0571529e516114`.
+- Current generated evidence hash (read-only `node scripts/release-management/build-report-index.mjs`): `a510ba896e0585696e4e47e0d5418627aa58f970e02aaf9a8604e8f5f4cb71fe`.
+- Stored snapshot contains 1,075 SHA-token evidence entries; current reconciliation contains 1,082. The seven additions are verified commit references in the newly recorded HR task history; none were removed or reclassified.
+- Stored report index covers 832 top-level reports and ends at audit entry date `2026-12-23`; generated inventory has 842 top-level reports (+10 HR workspace/alpha reports) and audit entry date `2026-12-26`.
+- Read-only `node scripts/release-management/validate-report-index.mjs` reports the hash mismatch and ten unindexed new reports. `tests/release-management/report-index.test.mjs` asserts the stale committed index has no drift; it fails until the index and trust anchor receive the normal explicit release-governance update.
+- No `--write`, `--accept-evidence`, historical report edit, trust-anchor edit, bypass or weakening was performed. Closure requires the release-management owner to review the 7 new verified SHA references and 10-report inventory, then authorize the established explicit write/accept workflow and its regression checks. This is outside the product-alpha implementation gate.
+
 ## Required audit points
 
 ### 1. current status
