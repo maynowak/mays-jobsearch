@@ -14,7 +14,7 @@
 | Execution mode | Commander direct edits + native unmanaged independent review; no managed run claimed |
 | Cost status | `UNKNOWN`; review routed with requested allowlisted DeepSeek Free, runtime model not attested |
 | Independent review verdict | `PASS-WITH-NOTES` on P4 re-review; prior review had `FAIL`, P4 fixes addressed findings |
-| Checkpoint and resume point | P4 changes pending signed checkpoint/push; full suite remains `NOT_VERIFIED` |
+| Checkpoint and resume point | P4 signed source commit `1e74446245ef5cf9cf02e3b0b4a82b5803295170` plus signed requirements follow-up `80d35ca45a7c824874388fb4b40dd31bc459166e`; both signature-verified and fast-forward pushed. Full suite remains `NOT_VERIFIED`. |
 
 ## Review finding disposition
 
@@ -57,7 +57,7 @@ The final independent review found **no remaining blocker** and returned `PASS-W
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 5e26ae9c8d1711dbd2ce766df12a33c6a08a9cea` before P4 checkpoint.
+`resume/jm-hr-workspace-isolation-acceptance-01 @ 5e26ae9c8d1711dbd2ce766df12a33c6a08a9cea` before P4 checkpoint; final remote is `80d35ca45a7c824874388fb4b40dd31bc459166e`.
 
 ### 4. audit scope
 
@@ -100,7 +100,7 @@ P4 findings F1–F5 and follow-up review across HR requirements/process analyzer
 
 ### 10. Git status
 
-P4 code/test changes only plus this report and audit/index; verify before staging. P3 checkpoint remains pushed at `5e26ae9c`.
+Clean after signed P4 checkpoints; P4 source checkpoint `1e744462` and verified requirements follow-up `80d35ca4` are pushed. No unrelated files included.
 
 ### 11. files changed, if any
 
@@ -150,4 +150,4 @@ P4 code/test changes only plus this report and audit/index; verify before stagin
 
 ### 16. current resume point
 
-`P4 review PASS-WITH-NOTES and final focused/build/browser gates PASS. Commit and fast-forward push P4 to feature/agent-jm-hr-workspace-settings-01. Full suite remains NOT_VERIFIED; no main merge/release/deployment.`
+`P4 review PASS-WITH-NOTES and final focused/build/browser gates PASS. P4 signed checkpoints `1e74446245ef5cf9cf02e3b0b4a82b5803295170` and `80d35ca45a7c824874388fb4b40dd31bc459166e` are signature-verified and pushed to feature/agent-jm-hr-workspace-settings-01. Full suite remains NOT_VERIFIED; no main merge/release/deployment.`
