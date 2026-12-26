@@ -45,10 +45,11 @@
 `src/lib/hrExpansionContracts.ts` defines:
 - eight new-work dimensions and source-referenced `missing`/`mentioned`/`ambiguous` findings;
 - interview questions/categories/follow-ups/requirement source references and editable agenda/duration;
+- interview safety warnings linked to a source requirement (sensitive/discriminatory criteria are excluded from question generation and surfaced for human review);
 - process-redundancy issue categories and source-step references;
 - approval-stage role/input/dependency and sequential/parallel model;
 - seven local communication template IDs, subject/body/placeholders;
-- ISO-date deadline activity, expected duration, explicit-confirmed date marker and local analysis results.
+- ISO-date deadline activity, expected duration, explicit-confirmed date marker, pending/complete status and local analysis results.
 
 No applicant identity or score, external capability, persistence adapter, message-send operation or process-execution method is defined.
 

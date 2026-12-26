@@ -51,6 +51,14 @@ export interface HrInterviewPlan {
   questions: readonly HrInterviewQuestion[];
   agenda: readonly HrInterviewAgendaItem[];
   suggestedDurationMinutes: number;
+  safetyWarnings: readonly HrInterviewSafetyWarning[];
+}
+
+export interface HrInterviewSafetyWarning {
+  id: string;
+  requirementId: string;
+  sourceText: string;
+  explanation: string;
 }
 
 export interface HrInterviewInputs {
@@ -136,6 +144,7 @@ export interface HrDeadlineActivity {
   expectedDurationDays: number;
   dependsOnActivityIds: readonly string[];
   confirmed: boolean;
+  status: 'pending' | 'complete';
 }
 
 export interface HrDeadlineDraft {
@@ -161,4 +170,5 @@ export interface HrDeadlineIssue {
 export interface HrDeadlineAnalysis {
   issues: readonly HrDeadlineIssue[];
   evaluatedAsOfDate: string;
+  criticalDependencyActivityIds: readonly string[];
 }
