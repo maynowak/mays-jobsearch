@@ -65,7 +65,7 @@ export default function HrBureaucracyDashboard({ original, proposal, deadlineDra
 
       <section aria-label={t('hr03.dashboard.complexity')} data-hr03-dashboard-complexity>
         <h3>{t('hr03.dashboard.complexity')}</h3>
-        <div className="hr-alpha-process__compare">
+        <div className="hr03-dashboard__complexity-compare">
           {[['original', model.originalComplexity], ['proposal', model.proposalComplexity]].map(([side, complexity]) => {
             const value = complexity as typeof model.originalComplexity;
             return (

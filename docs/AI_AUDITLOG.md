@@ -13344,3 +13344,11 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Full category matrix covers all ten required HR categories and source/derived fields, required/optional state, temporary memory, sensitivity, export/import suitability and existing contracts in report. Proposed independent `mays.hr-workspace-exchange` envelope is discovery-only; HR imports/exports and Career schema changes remain unimplemented.
 - Checks: read-only file inspection/grep only; no tests/build run. P3 WS-F browser/integration verification remains next.
 - Log: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md`.
+2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-F — INTEGRATED WORKFLOWS / BROWSER VERIFICATION
+- Status: **WS-F IMPLEMENTED / 16 FILES 111 FOCUSED TESTS + BUILD + BROWSER MATRIX PASS / P4 REVIEW PENDING**.
+- Execution: Commander `openai/gpt-6-luna`; no free workgroup slot available and no paid fallback. Native unmanaged Commander execution; cost status UNKNOWN.
+- Verified recruiting and process flows in local Chromium: 8 work dimensions and explicit confirmation; live dashboard 13 metrics/provenance; process comparison single instance; local approval mode; confirmed/estimated dates; user deadline edits survive process source edits; invalid deadline references cancel/confirm; demo reset restores deadline and approval mode; interview questions reference requirements and DE/EN agenda edits persist; communication templates preserve drafts, preview and local copy; Career/HR isolation and no additional APIs/new storage.
+- P3 integration correction: Dashboard complexity layout has independent `.hr03-dashboard__complexity-compare` class, avoiding false duplicate-editor detection while retaining responsive grid.
+- Checks: focused **16 files / 111 PASS**, build PASS, `npm run test:e2e:hr-workspace-isolation-01` PASS (320/390/430/768/1440, keyboard, DE/EN), diff check PASS.
+- No HR MOCEF schema/import/export implementation, API/persistence, RIS/AWS/Terraform, main merge/release/deployment.
+- Log: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-F-INTEGRATION-EXECUTION_LOG.md`.

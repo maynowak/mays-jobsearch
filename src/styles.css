@@ -25645,7 +25645,8 @@ button.application-status-badge:focus-visible,
 .hr-alpha-demo__header,
 .hr-alpha-demo__grid,
 .hr-alpha-demo__shortcuts,
-.hr-alpha-process__compare {
+.hr-alpha-process__compare,
+.hr03-dashboard__complexity-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);

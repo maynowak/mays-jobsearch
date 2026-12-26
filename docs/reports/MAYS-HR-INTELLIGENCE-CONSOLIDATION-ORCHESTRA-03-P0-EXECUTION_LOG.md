@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no extra billing authorized or claimed |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2 `f30a921e`/`d0317c4c`; P3-WS-E report pending checkpoint; next: sign/push WS-E, then P3-WS-F |
+| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2 `f30a921e`/`d0317c4c`; P3-WS-E `f2cbff3c`; P3-WS-F checkpoint pending; next: sign/push WS-F, then P4 |
 
 ## Pipeline plan and ownership
 
@@ -50,7 +50,7 @@
 
 ### 1. current status
 
-`P0 BASELINE/INTERFACE DISCOVERY COMPLETE; P1/P2 implementation and focused gates PASS; P3-WS-E read-only MOCEF matrix complete; P3-WS-F verification pending.`
+`P0/P1/P2/P3 implementation/discovery complete; P3 focused/browser/build gates PASS; P4 independent review pending.`
 
 ### 2. audit date/time
 
@@ -72,7 +72,7 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - Full MOCEF mechanism/HR field matrix — DONE read-only; report `...P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md`.
 - P1 WS-A dashboard and P1 WS-B process consistency — DONE and signed/pushed.
 - P2 WS-C communication draft preservation and WS-D localization/accessibility — DONE and signed/pushed.
-- P3 WS-F integrated workflow/browser verification — PENDING.
+- P3 WS-F integrated workflow/browser verification — DONE locally; signed/pushed checkpoint pending at report update.
 
 ### 6. actual findings
 
@@ -92,10 +92,11 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - `src/lib/mocef/` — MOCEF implementation paths located; detailed read-only matrix remains pending.
 - P1 reports: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A-EXECUTION_LOG.md` and `...P1-WS-B-EXECUTION_LOG.md`; combined P1 command 6 files / 46 PASS; build PASS.
 - P3 WS-E discovery: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md` — full field matrix/proposal; no tests/build by read-only mandate.
+- P3 WS-F integration: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-F-INTEGRATION-EXECUTION_LOG.md` — focused 16 files / 111 PASS, build and E2E PASS.
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
 
-`CLASSIFICATION: YELLOW — baseline, P1/P2 gates and MOCEF read-only matrix complete; P3 WS-F and final verification remain pending.`
+`CLASSIFICATION: YELLOW — P0–P3 gates pass; P4 independent review and P5 final report remain pending.`
 
 ### 9. Terraform checks actually executed and their results
 
@@ -129,10 +130,10 @@ P0 report/audit/index files updated; P1 product work is documented in separate P
 
 ### 15. recommended next actions
 
-1. Sign/push the P3 WS-E discovery report checkpoint — Commander.
-2. Verify P3 WS-F integrated workflows and browser matrix — Commander.
+1. Sign/push P3 WS-F integration checkpoint — Commander.
+2. Obtain an independent read-only review only if authorized free capacity is available; otherwise document blocker — Commander.
 3. Keep HR MOCEF schema/import/export unimplemented unless separately authorized — owner/Commander.
 
 ### 16. current resume point
 
-`P0, P1, P2 and P3 WS-E logs are the recovery source. P1 46 tests and P2 110 tests/build PASS. Resume by signing/pushing WS-E documentation checkpoint, then perform P3 WS-F integration/E2E. No HR MOCEF code exists.`
+`P0, P1, P2, P3 WS-E and WS-F logs are the recovery source. P1 46 tests, P2 110 tests, and P3 111 tests/build/E2E PASS. Resume by signing/pushing WS-F, then P4 review/final QA. No HR MOCEF code exists.`

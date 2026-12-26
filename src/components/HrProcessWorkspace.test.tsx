@@ -49,6 +49,19 @@ describe('HrProcessWorkspace', () => {
     expect(container.querySelector('[data-hr-bureaucracy-dashboard]')).toBeInTheDocument();
   });
 
+  it('resets process, deadline draft and local approval-mode edits together', () => {
+    const { container } = renderWorkspace();
+    fireEvent.click(container.querySelector('[data-testid="hr-approval-mode-parallel-approval"]')!);
+    expect(container.querySelector('[data-testid="hr-approval-stage"]')?.getAttribute('data-mode')).toBe('parallel');
+    fireEvent.change(container.querySelector('[data-hr-deadline-due-input="deadline-intake"]')!, {
+      target: { value: '2027-01-08' },
+    });
+
+    fireEvent.click(container.querySelector('[data-hr-process-reset]')!);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-deadline-due-input="deadline-intake"]')?.value).toBe('2026-11-24');
+    expect(container.querySelector('[data-testid="hr-approval-stage"]')?.getAttribute('data-mode')).toBe('sequential');
+  });
+
   it('requires explicit confirmation before applying an analysis suggestion to the proposal', () => {
     renderWorkspace();
     const originalSteps = screen.getAllByDisplayValue('Review interview request');

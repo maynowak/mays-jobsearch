@@ -51,6 +51,7 @@ export default function HrProcessWorkspace() {
   const [original, setOriginal] = useState<HrProcessDraft>(buildExample);
   const [proposal, setProposal] = useState<HrProcessDraft>(() => cloneDraft(buildExample()));
   const [deadlineDraft, setDeadlineDraft] = useState(() => createHrDeadlineExample(original));
+  const [demoResetGeneration, setDemoResetGeneration] = useState(0);
   const deadlineSourceRef = useRef(original);
   const previousExampleRef = useRef(original);
   const [pendingIssue, setPendingIssue] = useState<HrProcessIssue | null>(null);
@@ -151,7 +152,7 @@ export default function HrProcessWorkspace() {
   return <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-process-title">
     <h2 id="hr-process-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.process.heading')}</h2>
     <p>{t('hrAlpha.process.localOnly')}</p>
-    <button type="button" onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setDeadlineDraft(createHrDeadlineExample(example)); deadlineSourceRef.current = example; previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
+    <button type="button" data-hr-process-reset onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setDeadlineDraft(createHrDeadlineExample(example)); setDemoResetGeneration((current) => current + 1); deadlineSourceRef.current = example; previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
     <div className="hr-alpha-process__compare">
       <article><h3>{t('hrAlpha.process.original')}</h3>{renderDraftFields('original', original)}</article>
       <article><h3>{t('hrAlpha.process.proposal')}</h3>{renderDraftFields('proposal', proposal)}</article>
@@ -181,7 +182,7 @@ export default function HrProcessWorkspace() {
     <div id="hr03-process-redundancy">
       <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={setProposal} embedded />
     </div>
-    <div id="hr03-approval-workflow"><HrApprovalWorkflowPanel process={original} /></div>
+    <div id="hr03-approval-workflow"><HrApprovalWorkflowPanel key={demoResetGeneration} process={original} /></div>
     <div id="hr03-deadline-workspace">
       <HrDeadlineWorkspace process={original} draft={deadlineDraft} onDraftChange={setDeadlineDraft} />
     </div>
