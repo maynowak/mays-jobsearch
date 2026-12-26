@@ -70,7 +70,7 @@ export default function HrBureaucracyDashboard({ original, proposal, deadlineDra
             const value = complexity as typeof model.originalComplexity;
             return (
               <article key={side as string} data-hr03-dashboard-side={side as string}>
-                <h4>{t(`hr03.dashboard.${side as string}`)}</h4>
+                <h4>{t(side === 'original' ? 'hr03.dashboard.originalComplexity' : 'hr03.dashboard.proposalComplexity')}</h4>
                 <dl>
                   <div><dt>{t('hr03.dashboard.complexity.activities')}</dt><dd>{value.activityCount}</dd></div>
                   <div><dt>{t('hr03.dashboard.complexity.manual')}</dt><dd>{value.manualActivityCount}</dd></div>

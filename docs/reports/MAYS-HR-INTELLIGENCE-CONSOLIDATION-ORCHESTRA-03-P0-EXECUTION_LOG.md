@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no extra billing authorized or claimed |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2 `f30a921e`/`d0317c4c`; P3-WS-E `f2cbff3c`; P3-WS-F checkpoint pending; next: sign/push WS-F, then P4 |
+| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2 `f30a921e`/`d0317c4c`; P3 `f2cbff3c`/`6b402b65`; P4 gates pass, review blocked; next: P5 correction/final report checkpoint |
 
 ## Pipeline plan and ownership
 
@@ -50,7 +50,7 @@
 
 ### 1. current status
 
-`P0/P1/P2/P3 implementation/discovery complete; P3 focused/browser/build gates PASS; P4 independent review pending.`
+`P0–P3 complete; P4 focused/build/browser gates PASS; independent review BLOCKED by exhausted free usage; P5 final report/checkpoint pending.`
 
 ### 2. audit date/time
 
@@ -72,7 +72,7 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - Full MOCEF mechanism/HR field matrix — DONE read-only; report `...P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md`.
 - P1 WS-A dashboard and P1 WS-B process consistency — DONE and signed/pushed.
 - P2 WS-C communication draft preservation and WS-D localization/accessibility — DONE and signed/pushed.
-- P3 WS-F integrated workflow/browser verification — DONE locally; signed/pushed checkpoint pending at report update.
+- P3 WS-F integrated workflow/browser verification — DONE and signed/pushed.
 
 ### 6. actual findings
 
@@ -89,14 +89,14 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - `src/components/HrProcessWorkspace.tsx:49-56,78-93,172-174` — process state/analyzers and current panel mounts.
 - `src/components/HrDeadlineWorkspace.tsx:25-36` — one-time process-seeded local draft state.
 - `src/lib/hrApprovalWorkflow.ts:179-198` — current independent sequential approval suggestion logic.
-- `src/lib/mocef/` — MOCEF implementation paths located; detailed read-only matrix remains pending.
+- `src/lib/mocef/` — MOCEF mechanism evidence and full HR field matrix are in the P3 WS-E report.
 - P1 reports: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A-EXECUTION_LOG.md` and `...P1-WS-B-EXECUTION_LOG.md`; combined P1 command 6 files / 46 PASS; build PASS.
 - P3 WS-E discovery: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md` — full field matrix/proposal; no tests/build by read-only mandate.
 - P3 WS-F integration: `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-F-INTEGRATION-EXECUTION_LOG.md` — focused 16 files / 111 PASS, build and E2E PASS.
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
 
-`CLASSIFICATION: YELLOW — P0–P3 gates pass; P4 independent review and P5 final report remain pending.`
+`CLASSIFICATION: YELLOW — local gates P0–P4 pass, but independent review is blocked and P5 final checkpoint remains pending.`
 
 ### 9. Terraform checks actually executed and their results
 
@@ -130,10 +130,10 @@ P0 report/audit/index files updated; P1 product work is documented in separate P
 
 ### 15. recommended next actions
 
-1. Sign/push P3 WS-F integration checkpoint — Commander.
-2. Obtain an independent read-only review only if authorized free capacity is available; otherwise document blocker — Commander.
+1. Sign/push P5 correction and final report — Commander.
+2. Obtain an independent read-only review only if authorized free capacity becomes available; otherwise retain blocker — Commander/owner.
 3. Keep HR MOCEF schema/import/export unimplemented unless separately authorized — owner/Commander.
 
 ### 16. current resume point
 
-`P0, P1, P2, P3 WS-E and WS-F logs are the recovery source. P1 46 tests, P2 110 tests, and P3 111 tests/build/E2E PASS. Resume by signing/pushing WS-F, then P4 review/final QA. No HR MOCEF code exists.`
+`P0–P4 logs are the recovery source. P4 29/222 tests, build and E2E PASS; independent review BLOCKED. Resume with P5 report/corrective checkpoint. No HR MOCEF code exists.`
