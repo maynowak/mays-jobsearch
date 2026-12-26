@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no extra billing authorized or claimed |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2 `f30a921e`/`d0317c4c`; P3 `f2cbff3c`/`6b402b65`; P4 gates pass, review blocked; next: P5 correction/final report checkpoint |
+| Checkpoint and resume point | P0 `b32aeee4`; P1 `86473be9`/`72b2bff3`; P2 `f30a921e`/`d0317c4c`; P3 `f2cbff3c`/`6b402b65`; P5 correction `fa0bd4a8`; final report pending documentation checkpoint |
 
 ## Pipeline plan and ownership
 
@@ -50,7 +50,7 @@
 
 ### 1. current status
 
-`P0–P3 complete; P4 focused/build/browser gates PASS; independent review BLOCKED by exhausted free usage; P5 final report/checkpoint pending.`
+`P0–P5 implementation and local verification complete; independent review BLOCKED by exhausted free usage; final report document is written and pending signed/pushed checkpoint.`
 
 ### 2. audit date/time
 
@@ -73,6 +73,8 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 - P1 WS-A dashboard and P1 WS-B process consistency — DONE and signed/pushed.
 - P2 WS-C communication draft preservation and WS-D localization/accessibility — DONE and signed/pushed.
 - P3 WS-F integrated workflow/browser verification — DONE and signed/pushed.
+- P4 focused/build/browser verification — DONE/PASS; independent review — BLOCKED/NOT_RUN due free quota.
+- P5 confirmed heading/layout corrections and consolidated final report — DONE locally; docs checkpoint pending.
 
 ### 6. actual findings
 
@@ -96,7 +98,7 @@ Previous Orchestra 02 report, existing HR contracts/analyzers, MOCEF file-path d
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
 
-`CLASSIFICATION: YELLOW — local gates P0–P4 pass, but independent review is blocked and P5 final checkpoint remains pending.`
+`CLASSIFICATION: YELLOW — local implementation gates pass; independent review remains blocked and no release approval is implied.`
 
 ### 9. Terraform checks actually executed and their results
 
@@ -130,10 +132,10 @@ P0 report/audit/index files updated; P1 product work is documented in separate P
 
 ### 15. recommended next actions
 
-1. Sign/push P5 correction and final report — Commander.
+1. Sign/push final report/audit documentation checkpoint — Commander.
 2. Obtain an independent read-only review only if authorized free capacity becomes available; otherwise retain blocker — Commander/owner.
 3. Keep HR MOCEF schema/import/export unimplemented unless separately authorized — owner/Commander.
 
 ### 16. current resume point
 
-`P0–P4 logs are the recovery source. P4 29/222 tests, build and E2E PASS; independent review BLOCKED. Resume with P5 report/corrective checkpoint. No HR MOCEF code exists.`
+`P0–P5 reports are the recovery source. Final P4 29/222 tests, build and E2E PASS; P5 correction signed/pushed; independent review BLOCKED. Final documentation checkpoint remains. No HR MOCEF code exists.`
