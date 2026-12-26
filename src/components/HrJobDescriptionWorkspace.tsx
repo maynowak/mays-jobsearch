@@ -28,6 +28,9 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
   const { t } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
+  const draftStateKey = JSON.stringify(draft) === JSON.stringify(EMPTY_DRAFT)
+    ? 'hrUx.draft.unchanged'
+    : 'hrUx.draft.edited';
   const [pending, setPending] = useState<{
     field: HrJobDescriptionField;
     source: string;
@@ -73,6 +76,7 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
       <h2 id="hr-job-workspace-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.job.title')}</h2>
       <p>{t('hrAlpha.job.localOnly')}</p>
       <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
+      <p data-hr-ux-draft-state={draftStateKey.endsWith('edited') ? 'edited' : 'unchanged'}>{t(draftStateKey)}</p>
       <details className="hr-ux-disclosure" open data-hr-job-editor-section="role">
         <summary>{t('hrUx.job.group.role')}</summary>
         <label>{t('hrAlpha.job.field.title')}

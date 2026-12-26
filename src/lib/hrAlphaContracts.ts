@@ -87,11 +87,20 @@ export interface HrRequirementItem {
 
 export interface HrRequirementIssue {
   id: string;
-  kind: 'duplicate' | 'potentialContradiction' | 'ambiguous';
+  kind:
+    | 'duplicate'
+    | 'semanticDuplicate'
+    | 'partialOverlap'
+    | 'mandatoryOptionalOverlap'
+    | 'contradictoryExperience'
+    | 'contradictoryWorkingArrangement'
+    | 'potentialContradiction'
+    | 'ambiguous';
   explanation: string;
   sourceText: string;
   affectedRequirementIds: readonly string[];
   proposedCorrection: string;
+  reviewStatus: 'requiresReview' | 'reviewed';
 }
 
 export interface HrRequirementsAnalysis {

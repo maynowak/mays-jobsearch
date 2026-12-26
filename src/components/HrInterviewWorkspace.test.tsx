@@ -104,6 +104,42 @@ describe('HrInterviewWorkspace', () => {
     expect(agendaQuestionIds?.split(' ').length).toBeGreaterThan(0);
   });
 
+  it('keeps the full question pool separate from a selectable, reorderable agenda with duration modes', () => {
+    const { container } = render(<HrInterviewWorkspace />);
+    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.interview.loadExample' }));
+
+    const poolCount = container.querySelectorAll('[data-hr-interview-question]').length;
+    const selectedCount = Array.from(container.querySelectorAll('[data-hr-interview-agenda-questions]'))
+      .reduce((total, item) => total + (item.getAttribute('data-hr-interview-agenda-question-ids')?.split(' ').filter(Boolean).length ?? 0), 0);
+    expect(poolCount).toBeGreaterThan(selectedCount);
+
+    const mode = container.querySelector<HTMLSelectElement>('[data-hr-interview-mode]');
+    fireEvent.change(mode!, { target: { value: 'short' } });
+    expect(container.querySelector('[data-hr-interview-mode-target]')?.getAttribute('data-hr-interview-mode-target')).toBe('15');
+    expect(container.querySelector('[data-hr-interview-suggested-duration]')?.getAttribute('data-hr-interview-duration-conflict')).toBe('true');
+    fireEvent.change(mode!, { target: { value: 'individual' } });
+    const individual = container.querySelector<HTMLInputElement>('[data-hr-interview-individual-minutes]');
+    fireEvent.change(individual!, { target: { value: '35' } });
+    expect(container.querySelector('[data-hr-interview-mode-target]')?.getAttribute('data-hr-interview-mode-target')).toBe('35');
+    fireEvent.change(mode!, { target: { value: 'pool' } });
+    expect(container.querySelector('[data-hr-interview-mode-target]')?.getAttribute('data-hr-interview-mode-target')).toBe('unbounded');
+
+    const technicalQuestions = container.querySelectorAll<HTMLElement>('[data-hr-interview-question-group="technical"] [data-hr-interview-question]');
+    expect(technicalQuestions.length).toBeGreaterThan(1);
+    const secondQuestionId = technicalQuestions[1].getAttribute('data-hr-interview-question');
+    fireEvent.click(technicalQuestions[1].querySelector('button[data-hr-interview-agenda-toggle]')!);
+    const technicalAgenda = container.querySelector('[data-hr-interview-agenda-questions="interview-agenda-technical"]');
+    expect(technicalAgenda?.getAttribute('data-hr-interview-agenda-question-ids')?.split(' ')).toContain(secondQuestionId);
+    fireEvent.click(container.querySelector(`[data-hr-interview-agenda-question="${secondQuestionId}"] [data-hr-interview-agenda-question-move="up"]`)!);
+    expect(technicalAgenda?.getAttribute('data-hr-interview-agenda-question-ids')?.split(' ')[0]).toBe(secondQuestionId);
+
+    const technicalAgendaItem = container.querySelector('[data-hr-interview-agenda-item="interview-agenda-technical"]')!;
+    fireEvent.click(technicalAgendaItem.querySelector('[data-hr-interview-agenda-move="up"]')!);
+    expect(container.querySelector('[data-hr-interview-agenda-item]')?.getAttribute('data-hr-interview-agenda-item')).toBe('interview-agenda-technical');
+    fireEvent.click(screen.getByRole('button', { name: 'hrUx.interview.resetAgenda' }));
+    expect(container.querySelector('[data-hr-interview-agenda-item]')?.getAttribute('data-hr-interview-agenda-item')).toBe('interview-agenda-introduction');
+  });
+
   it('excludes sensitive requirements from rendered questions and displays safety warnings', () => {
     const draft: HrJobDescriptionDraft = {
       ...BASE_DRAFT,

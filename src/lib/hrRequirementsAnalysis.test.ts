@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { HrJobDescriptionDraft } from './hrAlphaContracts';
-import { analyzeHrRequirements, applyHrRequirementCorrection, updateHrRequirement } from './hrRequirementsAnalysis';
+import {
+  analyzeHrRequirements,
+  applyHrRequirementCorrection,
+  findHrWorkingArrangementConflicts,
+  updateHrRequirement,
+} from './hrRequirementsAnalysis';
 
 const draft: HrJobDescriptionDraft = {
   title: 'Engineer', originalDescription: '', responsibilities: '',
@@ -18,16 +23,38 @@ describe('HR requirements analysis', () => {
     const result = analyzeHrRequirements({ ...draft, requiredQualifications: 'Python\n5 years experience\nBachelor degree\nTeam player\nCan travel' });
     expect(result.requirements.map(({ category }) => category)).toEqual(['technicalCompetency', 'professionalExperience', 'education', 'socialCompetency', 'other', 'technicalCompetency', 'technicalCompetency']);
   });
-  it('detects duplicates and flags overlap only as potential contradiction', () => {
+  it('detects exact duplicates and labels mandatory/optional overlap as a human-review signal', () => {
     const result = analyzeHrRequirements(draft);
     expect(result.issues.some(({ kind }) => kind === 'duplicate')).toBe(true);
-    expect(result.issues.some(({ kind }) => kind === 'potentialContradiction')).toBe(true);
-    expect(result.issues.filter(({ kind }) => kind === 'potentialContradiction').every(({ explanation }) => /potential/i.test(explanation))).toBe(true);
+    expect(result.issues.some(({ kind }) => kind === 'mandatoryOptionalOverlap')).toBe(true);
+    expect(result.issues.filter(({ kind }) => kind === 'mandatoryOptionalOverlap').every(({ explanation, reviewStatus }) => /may|potential/i.test(explanation) && reviewStatus === 'requiresReview')).toBe(true);
   });
   it('marks ambiguous language with source and a concrete suggestion', () => {
     const issue = analyzeHrRequirements(draft).issues.find(({ kind }) => kind === 'ambiguous');
     expect(issue).toMatchObject({ kind: 'ambiguous', sourceText: 'Team player' });
     expect(issue?.proposedCorrection).toContain('observable');
+  });
+
+  it('classifies deterministic overlaps and experience-duration conflicts as review signals', () => {
+    const result = analyzeHrRequirements({
+      ...draft,
+      requiredQualifications: 'At least 5 years of Python cloud operations experience\nStrong Python cloud operations background\nAt least 5 years of cloud security operations experience\nAt least 5 years of relevant professional experience\nAt least 2 years of relevant professional experience',
+      optionalQualifications: '',
+    });
+    expect(result.issues.some(({ kind }) => kind === 'semanticDuplicate')).toBe(true);
+    expect(result.issues.some(({ kind }) => kind === 'partialOverlap')).toBe(true);
+    expect(result.issues.every(({ reviewStatus }) => reviewStatus === 'requiresReview')).toBe(true);
+  });
+
+  it('flags explicit working-arrangement conflicts without a legal conclusion', () => {
+    const issues = findHrWorkingArrangementConflicts({
+      ...draft,
+      employmentConditions: 'Fully remote; must be on-site every day. Full-time and part-time available.',
+    });
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toMatchObject({ kind: 'contradictoryWorkingArrangement', reviewStatus: 'requiresReview' });
+    expect(issues[0].sourceText).toContain('Fully remote');
+    expect(issues[0].explanation).toMatch(/potential issue|not a legal conclusion/i);
   });
   it('edits analysis results without altering original provenance and requires confirmation for a correction', () => {
     const result = analyzeHrRequirements(draft);

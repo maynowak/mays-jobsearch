@@ -44,6 +44,7 @@ interface LocalizedCopy {
   titleField: string;
   requiredField: string;
   analyzeRequirements: string;
+  requirementsView: string;
   technicalCategory: string;
   processName: string;
   processExampleName: string;
@@ -73,6 +74,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     titleField: 'Stellentitel',
     requiredField: 'Erforderliche Qualifikationen',
     analyzeRequirements: 'Anforderungen analysieren',
+    requirementsView: 'Anforderungen',
     technicalCategory: 'Fachliche Kompetenzen',
     processName: 'Prozessname',
     processExampleName: 'Synthetische Interviewkoordination',
@@ -136,6 +138,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     titleField: 'Job title',
     requiredField: 'Required qualifications',
     analyzeRequirements: 'Analyze requirements',
+    requirementsView: 'Requirements',
     technicalCategory: 'Technical competencies',
     processName: 'Process name',
     processExampleName: 'Synthetic interview coordination',
@@ -481,6 +484,7 @@ describe.each(['de', 'en'] as const)(
       });
 
       fireEvent.click(within(nav).getByRole('button', { name: copy.sections.find((item) => item.id === 'hrIntelligence')!.label }));
+      fireEvent.click(screen.getByRole('tab', { name: copy.requirementsView }));
       fireEvent.click(screen.getByRole('button', { name: copy.analyzeRequirements }));
       expect(screen.getByDisplayValue('Python')).toBeInTheDocument();
       expect(screen.getAllByRole('option', { name: copy.technicalCategory }).some((option) => (option as HTMLOptionElement).selected)).toBe(true);

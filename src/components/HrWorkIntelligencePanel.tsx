@@ -102,6 +102,7 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
         {t('hrAlpha.work.title')}
       </h2>
       <p>{t('hrAlpha.work.localOnly')}</p>
+      <p data-hr-work-unapplied>{t('hrUx.work.unapplied')}</p>
       <nav aria-label={t('hrUx.work.statusFilters')} data-hr-work-status-filters>
         {(['all', 'missing', 'ambiguous', 'mentioned'] as const).map((filter) => (
           <button

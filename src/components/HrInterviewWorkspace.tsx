@@ -37,18 +37,44 @@ export default function HrInterviewWorkspace({
   const { t, lang } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
+  const draftStateKey = JSON.stringify(draft) === JSON.stringify(EMPTY_DRAFT)
+    ? 'hrUx.draft.unchanged'
+    : 'hrUx.draft.edited';
   const plan = useMemo(() => {
     const requirements = analyzeHrRequirements(draft);
     return buildHrInterviewPlan({ jobDescription: draft, requirements }, lang);
   }, [draft, lang]);
   const [agendaOverrides, setAgendaOverrides] = useState<Record<string, Partial<Pick<HrInterviewAgendaItem, 'title' | 'durationMinutes'>>>>({});
-  const agenda = plan.agenda.map((item) => ({ ...item, ...agendaOverrides[item.id] }));
+  const [agendaSelections, setAgendaSelections] = useState<Record<string, string[]>>({});
+  const [agendaOrder, setAgendaOrder] = useState<string[]>([]);
+  const [interviewMode, setInterviewMode] = useState<'short' | 'initial' | 'standard' | 'technical' | 'individual' | 'pool'>('standard');
+  const [individualMinutes, setIndividualMinutes] = useState(45);
+  const defaultQuestionIds = (item: HrInterviewAgendaItem): string[] => item.questionIds.slice(0, 1);
+  const agenda = plan.agenda.map((item) => {
+    const questionIds = agendaSelections[item.id] ?? defaultQuestionIds(item);
+    const defaultDuration = item.questionIds.length === 0
+      ? item.durationMinutes
+      : questionIds.length * (item.id.endsWith('followUp') ? 5 : 10);
+    return { ...item, questionIds, durationMinutes: agendaOverrides[item.id]?.durationMinutes ?? defaultDuration, ...agendaOverrides[item.id] };
+  }).sort((left, right) => {
+    if (agendaOrder.length === 0) return 0;
+    const leftIndex = agendaOrder.indexOf(left.id);
+    const rightIndex = agendaOrder.indexOf(right.id);
+    return (leftIndex < 0 ? plan.agenda.findIndex((item) => item.id === left.id) : leftIndex)
+      - (rightIndex < 0 ? plan.agenda.findIndex((item) => item.id === right.id) : rightIndex);
+  });
   const suggestedDurationMinutes = agenda.reduce(
     (total, item) => total + (
       Number.isFinite(item.durationMinutes) ? Math.max(0, item.durationMinutes) : 0
     ),
     0,
   );
+  const modeTargetMinutes = interviewMode === 'short' ? 15
+    : interviewMode === 'initial' ? 30
+      : interviewMode === 'standard' ? 45
+        : interviewMode === 'technical' ? 60
+          : interviewMode === 'individual' ? individualMinutes : null;
+  const durationConflict = modeTargetMinutes !== null && suggestedDurationMinutes > modeTargetMinutes;
 
   const updateDraft = (updated: HrJobDescriptionDraft) => {
     if (onDraftChange) onDraftChange(updated);
@@ -59,6 +85,8 @@ export default function HrInterviewWorkspace({
     const example = createHrInterviewExample(lang);
     updateDraft({ ...example.jobDescription });
     setAgendaOverrides({});
+    setAgendaSelections({});
+    setAgendaOrder([]);
   };
 
   const updateAgendaItem = (
@@ -66,6 +94,50 @@ export default function HrInterviewWorkspace({
     changes: Partial<Pick<HrInterviewAgendaItem, 'title' | 'durationMinutes'>>,
   ) => {
     setAgendaOverrides((current) => ({ ...current, [id]: { ...current[id], ...changes } }));
+  };
+
+  const toggleAgendaQuestion = (questionId: string, agendaId: string) => {
+    const agendaItem = plan.agenda.find((item) => item.id === agendaId);
+    if (!agendaItem) return;
+    const currentIds = agendaSelections[agendaId] ?? defaultQuestionIds(agendaItem);
+    setAgendaSelections((current) => ({
+      ...current,
+      [agendaId]: currentIds.includes(questionId)
+        ? currentIds.filter((id) => id !== questionId)
+        : [...currentIds, questionId],
+    }));
+  };
+
+  const moveAgendaItem = (id: string, offset: -1 | 1) => {
+    const ids = agenda.map((item) => item.id);
+    const from = ids.indexOf(id);
+    const to = from + offset;
+    if (from < 0 || to < 0 || to >= ids.length) return;
+    [ids[from], ids[to]] = [ids[to], ids[from]];
+    setAgendaOrder(ids);
+  };
+
+  const moveAgendaQuestion = (agendaId: string, questionId: string, offset: -1 | 1) => {
+    const item = plan.agenda.find((candidate) => candidate.id === agendaId);
+    if (!item) return;
+    const ids = [...(agendaSelections[agendaId] ?? defaultQuestionIds(item))];
+    const from = ids.indexOf(questionId);
+    const to = from + offset;
+    if (from < 0 || to < 0 || to >= ids.length) return;
+    [ids[from], ids[to]] = [ids[to], ids[from]];
+    setAgendaSelections((current) => ({ ...current, [agendaId]: ids }));
+  };
+
+  const resetAgenda = () => {
+    setAgendaOverrides({});
+    setAgendaSelections({});
+    setAgendaOrder([]);
+  };
+
+  const selectedQuestionIdsFor = (category: HrInterviewQuestionCategory): string[] => {
+    const agendaId = `interview-agenda-${category}`;
+    const item = plan.agenda.find((candidate) => candidate.id === agendaId);
+    return agendaSelections[agendaId] ?? (item ? defaultQuestionIds(item) : []);
   };
 
   return (
@@ -79,6 +151,7 @@ export default function HrInterviewWorkspace({
       </h2>
       <p data-hr-interview-local-only>{t('hrAlpha.interview.localOnly')}</p>
       <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
+      <p data-hr-ux-draft-state={draftStateKey.endsWith('edited') ? 'edited' : 'unchanged'}>{t(draftStateKey)}</p>
       <button type="button" data-hr-interview-load-example onClick={loadExample}>
         {t('hrAlpha.interview.loadExample')}
       </button>
@@ -86,11 +159,26 @@ export default function HrInterviewWorkspace({
       <section aria-label={t('hrAlpha.interview.objective')} data-hr-interview-objective>
         <h3>{t('hrAlpha.interview.objective')}</h3>
         <p>{plan.objective}</p>
+        <label>{t('hrUx.interview.mode')}
+          <select data-hr-interview-mode value={interviewMode} onChange={(event) => setInterviewMode(event.target.value as typeof interviewMode)}>
+            {(['short', 'initial', 'standard', 'technical', 'individual', 'pool'] as const).map((mode) => (
+              <option key={mode} value={mode}>{t(`hrUx.interview.mode.${mode}`)}</option>
+            ))}
+          </select>
+        </label>
+        {interviewMode === 'individual' ? <label>{t('hrUx.interview.individualMinutes')}
+          <input type="number" min={5} step={5} data-hr-interview-individual-minutes value={individualMinutes} onChange={(event) => setIndividualMinutes(Math.max(5, Number(event.target.value) || 5))} />
+        </label> : null}
+        <p data-hr-interview-mode-target={modeTargetMinutes ?? 'unbounded'}>
+          {modeTargetMinutes === null ? t('hrUx.interview.unboundedPool') : t('hrUx.interview.modeTarget', { minutes: modeTargetMinutes })}
+        </p>
         <p
           data-hr-interview-suggested-duration
           data-hr-interview-minutes={suggestedDurationMinutes}
+          data-hr-interview-duration-conflict={durationConflict}
         >
           {t('hrAlpha.interview.suggestedDuration', { minutes: suggestedDurationMinutes })}
+          {durationConflict ? ` — ${t('hrUx.interview.durationConflict')}` : ''}
         </p>
       </section>
 
@@ -114,6 +202,14 @@ export default function HrInterviewWorkspace({
                   data-hr-interview-category={question.category}
                 >
                   <p data-hr-interview-question-text>{question.question}</p>
+                  <button
+                    type="button"
+                    data-hr-interview-agenda-toggle={question.id}
+                    aria-pressed={selectedQuestionIdsFor(question.category).includes(question.id)}
+                    onClick={() => toggleAgendaQuestion(question.id, `interview-agenda-${question.category}`)}
+                  >
+                    {t(selectedQuestionIdsFor(question.category).includes(question.id) ? 'hrUx.interview.removeFromAgenda' : 'hrUx.interview.addToAgenda')}
+                  </button>
                   {question.requirementId ? (
                     <p
                       data-hr-interview-requirement={question.requirementId}
@@ -145,8 +241,11 @@ export default function HrInterviewWorkspace({
 
       <section aria-label={t('hrAlpha.interview.agenda')} data-hr-interview-agenda>
         <h3>{t('hrAlpha.interview.agenda')}</h3>
+        <button type="button" data-hr-interview-agenda-reset onClick={resetAgenda}>{t('hrUx.interview.resetAgenda')}</button>
         {agenda.map((item) => (
           <article key={item.id} data-hr-interview-agenda-item={item.id}>
+            <button type="button" data-hr-interview-agenda-move="up" disabled={agenda[0]?.id === item.id} onClick={() => moveAgendaItem(item.id, -1)}>{t('hrUx.interview.moveUp')}</button>
+            <button type="button" data-hr-interview-agenda-move="down" disabled={agenda.at(-1)?.id === item.id} onClick={() => moveAgendaItem(item.id, 1)}>{t('hrUx.interview.moveDown')}</button>
             <label>
               {t('hrAlpha.interview.agendaTitle')}
               <input
@@ -177,6 +276,17 @@ export default function HrInterviewWorkspace({
             >
               {t('hrAlpha.interview.agendaQuestions', { count: item.questionIds.length })}
             </p>
+            <ol data-hr-interview-agenda-question-list>
+              {item.questionIds.map((questionId) => {
+                const question = plan.questions.find((candidate) => candidate.id === questionId);
+                if (!question) return null;
+                return <li key={questionId} data-hr-interview-agenda-question={questionId}>
+                  <span>{question.question}</span>
+                  <button type="button" data-hr-interview-agenda-question-move="up" disabled={item.questionIds[0] === questionId} onClick={() => moveAgendaQuestion(item.id, questionId, -1)}>{t('hrUx.interview.moveUp')}</button>
+                  <button type="button" data-hr-interview-agenda-question-move="down" disabled={item.questionIds.at(-1) === questionId} onClick={() => moveAgendaQuestion(item.id, questionId, 1)}>{t('hrUx.interview.moveDown')}</button>
+                </li>;
+              })}
+            </ol>
           </article>
         ))}
       </section>

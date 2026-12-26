@@ -820,9 +820,9 @@ body {
 /* MAYS-HR-INTELLIGENCE-UX-POLISH-01 — use the existing global light tokens.
    HR is not inside the Career theme root, so these rules intentionally do not
    invent a separate HR dark theme or override the site background. */
-.hr-workspace-shell__card,
-.hr-workspace-shell__nav-card,
-.hr-workspace-shell__module--functional {
+.hr-workspace-shell .hr-workspace-shell__card,
+.hr-workspace-shell .hr-workspace-shell__nav-card,
+.hr-workspace-shell .hr-workspace-shell__module--functional {
   background: var(--surface);
   color: var(--text);
   border-color: var(--border);
@@ -831,7 +831,7 @@ body {
   box-shadow: var(--shadow);
 }
 
-.hr-workspace-shell__card {
+.hr-workspace-shell .hr-workspace-shell__card {
   background: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
 }
 
@@ -25875,6 +25875,125 @@ button.application-status-badge:focus-visible,
   color: var(--brand-dark);
 }
 
+.hr-workspace-shell [data-hr-requirements-tabs] {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 0.25rem 0 0.5rem;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: thin;
+}
+
+.hr-workspace-shell [data-hr-requirements-tabs] > [role='tab'] {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 650;
+}
+
+.hr-workspace-shell [data-hr-requirements-tabs] > [role='tab'][aria-selected='true'] {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--brand-dark) 12%, var(--surface));
+  box-shadow: inset 0 -2px 0 var(--brand-dark);
+}
+
+.hr-workspace-shell [data-hr-requirements-tabs] > [role='tab']:focus-visible,
+.hr-workspace-shell [data-hr-requirements-cockpit] button:focus-visible,
+.hr-workspace-shell [data-hr-requirements-cockpit] input:focus-visible,
+.hr-workspace-shell [data-hr-requirements-cockpit] select:focus-visible,
+.hr-workspace-shell [data-hr-requirements-cockpit] textarea:focus-visible {
+  outline: 3px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.hr-workspace-shell .hr-req-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.hr-workspace-shell .hr-req-summary-grid > article,
+.hr-workspace-shell [data-hr-requirements-conflicts] > article,
+.hr-workspace-shell [data-hr-requirements-review-items] > article,
+.hr-workspace-shell [data-hr-requirement-card] {
+  min-width: 0;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.875rem);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hr-workspace-shell .hr-req-summary-grid > article > p {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.hr-workspace-shell .hr-ux-analysis-header,
+.hr-workspace-shell .hr-ux-requirement-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hr-workspace-shell [data-hr-requirements-conflicts] > article,
+.hr-workspace-shell [data-hr-requirements-review-items] > article {
+  margin-block: 0.75rem;
+}
+
+.hr-workspace-shell [data-hr-requirement-related] {
+  padding-inline-start: 1.25rem;
+}
+
+.hr-workspace-shell [data-hr-requirement-card] > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.hr-workspace-shell [data-hr-requirement-card] > summary > strong {
+  flex: 1 1 16rem;
+  overflow-wrap: anywhere;
+}
+
+.hr-workspace-shell [data-hr-requirements-cockpit] blockquote {
+  margin-inline: 0;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid var(--brand-dark);
+  background: color-mix(in srgb, var(--surface) 92%, var(--text) 8%);
+  overflow-wrap: anywhere;
+}
+
+.hr-workspace-shell [data-hr-requirements-cockpit] [role='tabpanel'][hidden] {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .hr-workspace-shell .hr-req-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hr-workspace-shell .hr-req-summary-grid > article,
+  .hr-workspace-shell [data-hr-requirements-conflicts] > article,
+  .hr-workspace-shell [data-hr-requirements-review-items] > article,
+  .hr-workspace-shell [data-hr-requirement-card] {
+    padding: 0.75rem;
+  }
+}
+
 .hr-workspace-shell .hr-alpha-workspace progress {
   display: block;
   width: 100%;
@@ -25969,6 +26088,33 @@ button.application-status-badge:focus-visible,
 .hr-alpha-workspace [data-hr-communication-preview-body] {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] button,
+.hr-alpha-workspace[data-hr-interview-workspace] select,
+.hr-alpha-workspace[data-hr-interview-workspace] input {
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] [data-hr-interview-agenda-question-list] {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.5rem;
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] [data-hr-interview-agenda-question-list] > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .hr-alpha-workspace[data-hr-interview-workspace] [data-hr-interview-agenda-question-list] > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .hr-alpha-workspace [data-hr-communication-preview-body] {

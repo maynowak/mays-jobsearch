@@ -3,12 +3,26 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
+import { createServer } from 'node:net';
 import { chromium } from 'playwright';
 
-const port = 5187;
+const port = await new Promise((resolve, reject) => {
+  const probe = createServer();
+  probe.once('error', reject);
+  probe.listen(0, '127.0.0.1', () => {
+    const address = probe.address();
+    if (!address || typeof address === 'string') {
+      probe.close();
+      reject(new Error('Could not allocate a local Vite port'));
+      return;
+    }
+    probe.close((error) => error ? reject(error) : resolve(address.port));
+  });
+});
 const baseUrl = `http://127.0.0.1:${port}`;
-const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', String(port)], {
-  stdio: 'ignore',
+const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', String(port), '--bypass-lock'], {
+  stdio: 'inherit',
+  detached: process.platform !== 'win32',
 });
 let browser;
 
@@ -22,17 +36,24 @@ try {
         break;
       }
     } catch {
-      await delay(250);
     }
+    if (!ready) await delay(250);
   }
   assert.equal(ready, true, 'Vite development server should become ready');
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
   const apiRequests = [];
+  const externalRequests = [];
+  const consoleErrors = [];
+  const pageErrors = [];
   page.on('request', (request) => {
-    if (new URL(request.url()).pathname.startsWith('/api/')) apiRequests.push(request.url());
+    const requestUrl = new URL(request.url());
+    if (requestUrl.pathname.startsWith('/api/')) apiRequests.push(request.url());
+    if (['http:', 'https:'].includes(requestUrl.protocol) && requestUrl.origin !== baseUrl) externalRequests.push(request.url());
   });
+  page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.addInitScript(() => {
     Object.defineProperty(window, '__hrAlphaStorageWrites', { value: [] });
     const originalSetItem = Storage.prototype.setItem;
@@ -51,7 +72,7 @@ try {
   const routeAtHrEntry = page.url();
   const storageWritesAtHrEntry = await page.evaluate(() => window.__hrAlphaStorageWrites.length);
 
-  const widths = [320, 390, 430, 768, 1440];
+  const widths = [320, 390, 430, 768, 1024, 1440];
   const screenshotDir = '/tmp/opencode/jm-hr-workspace-isolation-acceptance-01';
   await mkdir(screenshotDir, { recursive: true });
   for (const width of widths) {
@@ -79,6 +100,17 @@ try {
     }
   };
 
+  const chooseHrQuickTarget = async (id, parentId, targetId) => {
+    const button = page.locator(`[data-hr-quick-target="${id}"]`);
+    const group = button.locator('xpath=ancestor::details[1]');
+    if (!(await group.evaluate((details) => details.open))) await group.locator('summary').click();
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction((expectedId) => document.activeElement?.id === expectedId, targetId);
+    assert.equal(await page.locator(`[data-hr-module="${parentId}"]`).isVisible(), true, `quick target ${id} activates its parent section`);
+    assert.equal(await button.getAttribute('aria-current'), 'page', `quick target ${id} is visibly active`);
+  };
+
   for (const width of widths) {
     await page.setViewportSize({ width, height: 1000 });
     if (width < 768) {
@@ -93,19 +125,97 @@ try {
     await chooseHrModule('recruiting', 'Recruiting', width);
     const recruiting = page.locator('[data-hr-module="recruiting"]');
     await recruiting.getByRole('heading', { name: 'Stellenbeschreibungs-Editor' }).waitFor();
+    assert.equal(await recruiting.locator('[data-hr-job-editor-section]').count(), 3, 'job editor has grouped collapsible sections');
     await recruiting.getByLabel('Stellentitel', { exact: true }).fill('Synthetic Data Analyst');
     await recruiting.locator('[data-hr-job-field="requiredQualifications"] textarea').fill('Python\n5 years experience');
+    const jobPreview = recruiting.locator('[data-hr-job-preview]');
+    assert.equal(await jobPreview.locator('textarea, input').count(), 0, 'job preview is read-only, not a second editor');
+    await jobPreview.locator('summary').click();
+    assert.equal((await jobPreview.locator('dd').count()) >= 1, true, 'read-only job preview renders source fields');
+    assert.equal(await recruiting.locator('[data-hr-ux-draft-state]').getAttribute('data-hr-ux-draft-state'), 'edited');
     await chooseHrModule('hrIntelligence', 'HR-Intelligenz', width);
     const requirements = page.locator('[data-hr-module="hrIntelligence"]');
     await requirements.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();
+    await requirements.getByRole('tab', { name: 'Anforderungen', exact: true }).click();
     const requiredInput = requirements.locator('[data-hr-requirement-input="required"] textarea');
     await requiredInput.waitFor();
     await requirements.getByRole('button', { name: 'Anforderungen analysieren' }).click();
+    assert.equal(await requirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'current');
     assert.equal(await requirements.getByLabel('Anforderungstext').first().inputValue(), 'Python');
     await assert.equal(await requiredInput.inputValue(), 'Python\n5 years experience');
+
+    if (width === 1440) {
+      const analyzeScenario = async (required, optional = '') => {
+        await requiredInput.fill(required);
+        await requirements.locator('[data-hr-requirement-input="optional"] textarea').fill(optional);
+        await requirements.getByRole('button', { name: 'Anforderungen analysieren' }).click();
+      };
+
+      // Synthetic scenario 1 — Cloud & DevOps Engineer.
+      await analyzeScenario('AWS\nKubernetes\nTerraform\n5 years experience operating cloud platforms', 'Azure certification preferred');
+      assert.equal(await requirements.locator('[data-hr-requirements-metric="total"] p').textContent(), '5', 'cloud scenario summary derives five source rows');
+      assert.equal(await requirements.locator('[data-hr-requirements-metric="mandatory"] p').textContent(), '4', 'cloud scenario mandatory count matches source rows');
+      assert.equal(await requirements.locator('[data-hr-requirements-metric="optional"] p').textContent(), '1', 'cloud scenario optional count matches source rows');
+      await requirements.getByRole('tab', { name: 'Übersicht', exact: true }).click();
+      await page.screenshot({ path: join(screenshotDir, 'scenario-cloud-summary-1440.png') });
+
+      // Synthetic scenario 2 — exact duplicates and conflicting experience thresholds.
+      await requirements.getByRole('tab', { name: 'Anforderungen', exact: true }).click();
+      await analyzeScenario('Python\nPython\nAt least 5 years of relevant professional experience\nAt least 2 years of relevant professional experience');
+      await requirements.getByRole('tab', { name: 'Konflikte', exact: true }).click();
+      const conflictPanel = requirements.locator('[data-hr-requirements-conflicts]');
+      assert.equal(await conflictPanel.locator('[data-hr-requirement-issue-kind="duplicate"]').count(), 1, 'duplicate scenario identifies exact duplicate wording');
+      assert.equal(await conflictPanel.locator('[data-hr-requirement-issue-kind="contradictoryExperience"]').count(), 1, 'duplicate scenario flags differing experience durations for human review');
+      assert.equal(await conflictPanel.locator('[data-hr-requirement-issue-kind="contradictoryWorkingArrangement"]').count(), 0, 'no invented work-arrangement issue');
+      await page.screenshot({ path: join(screenshotDir, 'scenario-conflicts-1440.png') });
+
+      // Synthetic scenario 3 — sensitive requirements are warned and excluded from interview questions.
+      const sensitiveLines = [
+        'Must be under 30 years old', 'Female candidates only', 'No children and no family planning',
+        'Christian religion required', 'Ethnic origin required', 'Must be in good health with no disability',
+        'Pregnancy status required', 'Application photo required',
+      ];
+      await requirements.getByRole('tab', { name: 'Anforderungen', exact: true }).click();
+      await analyzeScenario(['TypeScript and React', ...sensitiveLines].join('\n'));
+      const interview = requirements.locator('[data-hr-interview-workspace]');
+      assert.equal(await interview.locator('[data-hr-interview-safety-warning]').count(), 8, 'sensitive scenario retains eight visible human-review warnings');
+      const generatedQuestionText = await interview.locator('[data-hr-interview-question-text]').allTextContents();
+      assert.equal(generatedQuestionText.join(' ').match(/under 30|female candidates|no children|family planning|christian religion|ethnic origin|good health|pregnancy status|application photo/iu), null, 'flagged source wording is isolated from generated questions');
+      assert.equal(await interview.locator('[data-hr-interview-question]').count() > 0, true, 'safe job-related questions remain available');
+      await interview.locator('[data-hr-interview-safety]').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(screenshotDir, 'scenario-sensitive-warnings-1440.png') });
+      await interview.locator('[data-hr-interview-questions]').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(screenshotDir, 'scenario-sensitive-question-pool-1440.png') });
+
+      // Synthetic scenario 4 — New Work competency findings remain status-filterable and confirm-only.
+      await chooseHrModule('recruiting', 'Recruiting', width);
+      const newWork = page.locator('[data-hr-module="recruiting"]');
+      await newWork.locator('[data-hr-job-editor-section="conditions"] summary').click();
+      await newWork.locator('[data-hr-job-field="responsibilities"] textarea').fill('Asynchronous collaboration across distributed teams; clear ownership and autonomy.');
+      await newWork.locator('[data-hr-job-field="employmentConditions"] textarea').fill('Hybrid with flexible hours and two remote days per week.');
+      await newWork.locator('[data-hr-job-field="benefits"] textarea').fill('Learning budget and professional development.');
+      assert.equal(await newWork.locator('[data-hr-work-dimension]').count(), 8, 'New Work scenario evaluates the full eight-dimension matrix');
+      await newWork.locator('[data-hr-work-filter="mentioned"]').click();
+      assert.equal(await newWork.locator('[data-hr-work-dimension]').count() > 0, true, 'New Work scenario filter uses actual source mentions');
+      for (const status of await newWork.locator('[data-hr-work-dimension]').evaluateAll((items) => items.map((item) => item.getAttribute('data-hr-work-status')))) {
+        assert.equal(status, 'mentioned', 'New Work filter contains only mentioned dimensions');
+      }
+      await page.screenshot({ path: join(screenshotDir, 'scenario-new-work-1440.png') });
+      await newWork.locator('[data-hr-work-filter="all"]').click();
+    }
     await chooseHrModule('processManagement', 'Prozessmanagement', width);
     await page.locator('[data-hr-module="processManagement"]')
       .getByRole('heading', { name: 'HR-Prozessintelligenz' }).waitFor();
+    const processModule = page.locator('[data-hr-module="processManagement"]');
+    const processDashboard = processModule.locator('[data-hr-bureaucracy-dashboard]');
+    await processDashboard.getByRole('heading', { name: 'Bürokratie-Dashboard' }).waitFor();
+    assert.equal(await processDashboard.locator('[data-hr03-dashboard-metric]').count(), 13, 'dashboard exposes all 13 calculated/estimated/unavailable measures');
+    assert.equal(await processDashboard.locator('[data-hr03-dashboard-metric="approvalWaitingTimeDays"]').getAttribute('data-basis'), 'unavailable');
+    assert.equal(await processDashboard.locator('[data-hr03-dashboard-metric="estimatedManualProcessingDays"]').getAttribute('data-basis'), 'estimated');
+    assert.equal(await processDashboard.locator('[data-hr03-dashboard-metric="totalActivities"]').getAttribute('data-basis'), 'calculated');
+    assert.equal(await processDashboard.locator('a[href="#hr03-process-redundancy"]').count() > 0, true, 'dashboard links to redundancy analysis');
+    assert.equal(await processModule.locator('[data-hr-process-step]').count(), 8, 'original/proposal process steps are grouped');
+    assert.equal(await processModule.locator('[data-hr-process-completion]').count(), 2, 'original/proposal definition progress is visible');
     const responsive = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth > window.innerWidth,
       activeModules: [...document.querySelectorAll('[data-hr-module]')].filter((node) => !node.hidden).length,
@@ -113,6 +223,7 @@ try {
     assert.equal(responsive.overflow, false, `no module overflow at ${width}px`);
     assert.equal(responsive.activeModules, 1, `only one HR module is exposed at ${width}px`);
     await page.screenshot({ path: join(screenshotDir, `process-${width}.png`), fullPage: true });
+    await page.screenshot({ path: join(screenshotDir, `dashboard-${width}.png`), fullPage: true });
     await chooseHrModule('hrIntelligence', 'HR-Intelligenz', width);
     await page.locator('[data-hr-module="hrIntelligence"]').getByRole('heading', { name: 'Interviewvorbereitung' }).waitFor();
     assert.equal(
@@ -141,10 +252,94 @@ try {
   await page.getByRole('radio', { name: /HR/ }).check();
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-hr-module')), 'recruiting', 're-entry focuses the preserved active HR module');
 
+  // HR18: every grouped quick-navigation target selects the parent and focuses its existing landmark.
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const quickTargets = [
+    ['jobDescription', 'recruiting', 'hr-job-workspace-title'],
+    ['requirements', 'hrIntelligence', 'hr-requirements-title'],
+    ['newWork', 'recruiting', 'hr-work-intelligence-title'],
+    ['interview', 'hrIntelligence', 'hr-interview-title'],
+    ['processDefinition', 'processManagement', 'hr-process-title'],
+    ['processRedundancy', 'processManagement', 'hr-redundancy-title'],
+    ['approvalWorkflow', 'processManagement', 'hr-approval-workflow-title'],
+    ['deadlineIntelligence', 'processManagement', 'hr-deadline-title'],
+    ['bureaucracyDashboard', 'processManagement', 'hr03-bureaucracy-dashboard-title'],
+    ['communication', 'communication', 'hr-communication-title'],
+  ];
+  for (const [id, parentId, targetId] of quickTargets) {
+    await chooseHrQuickTarget(id, parentId, targetId);
+    await page.screenshot({ path: join(screenshotDir, `quick-${id}-1440.png`), fullPage: true });
+  }
+  await chooseHrQuickTarget('jobDescription', 'recruiting', 'hr-job-workspace-title');
+  const titleField = page.locator('[data-hr-module="recruiting"] input').first();
+  await titleField.focus();
+  await page.keyboard.press('Tab');
+  const contrast = await page.evaluate(() => {
+    const parseRgb = (value) => {
+      const match = value.match(/rgba?\(([^)]+)\)/i);
+      if (!match) return null;
+      return match[1].split(',').slice(0, 3).map((part) => Number.parseFloat(part.trim()));
+    };
+    const luminance = (rgb) => {
+      const channels = rgb.map((value) => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    };
+    const ratio = (foreground, background) => {
+      const a = luminance(foreground);
+      const b = luminance(background);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    };
+    const surface = document.querySelector('.hr-workspace-shell__module--functional');
+    const heading = surface?.querySelector('#hr-workspace-module-title');
+    const input = surface?.querySelector('[data-hr-job-field="title"] input') ?? surface?.querySelector('input');
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const surfaceStyle = surface ? getComputedStyle(surface) : null;
+    const headingStyle = heading ? getComputedStyle(heading) : null;
+    const inputStyle = input ? getComputedStyle(input) : null;
+    const focusStyle = active ? getComputedStyle(active) : null;
+    const surfaceRgb = surfaceStyle ? parseRgb(surfaceStyle.backgroundColor) : null;
+    const headingRgb = headingStyle ? parseRgb(headingStyle.color) : null;
+    const inputBg = inputStyle ? parseRgb(inputStyle.backgroundColor) : null;
+    const inputFg = inputStyle ? parseRgb(inputStyle.color) : null;
+    const inputBorder = inputStyle ? parseRgb(inputStyle.borderTopColor) : null;
+    const focusColor = focusStyle ? parseRgb(focusStyle.outlineColor) : null;
+    const focusBackground = focusStyle ? parseRgb(focusStyle.backgroundColor) : null;
+    return {
+      surfaceOpaque: (() => {
+        const alpha = surfaceStyle?.backgroundColor.match(/rgba\([^)]*,\s*([0-9.]+)\s*\)/i)?.[1];
+        return alpha === undefined || Number(alpha) >= 0.99;
+      })(),
+      headingRatio: surfaceRgb && headingRgb ? ratio(headingRgb, surfaceRgb) : 0,
+      inputTextRatio: inputBg && inputFg ? ratio(inputFg, inputBg) : 0,
+      inputBorderRatio: inputBg && inputBorder ? ratio(inputBorder, inputBg) : 0,
+      focusRatio: focusColor && focusBackground ? ratio(focusColor, focusBackground) : 0,
+      focusStyle: focusStyle?.outlineStyle ?? 'none',
+      insideCareerTheme: Boolean(surface?.closest('[data-career-theme]')),
+    };
+  });
+  assert.equal(contrast.surfaceOpaque, true, 'HR working surface is opaque');
+  assert.equal(contrast.headingRatio >= 4.5, true, `HR heading contrast >= 4.5:1 (${contrast.headingRatio})`);
+  assert.equal(contrast.inputTextRatio >= 4.5, true, `HR input text contrast >= 4.5:1 (${contrast.inputTextRatio})`);
+  assert.equal(contrast.inputBorderRatio >= 3, true, `HR input border contrast >= 3:1 (${contrast.inputBorderRatio})`);
+  assert.notEqual(contrast.focusStyle, 'none', 'keyboard focus indicator is visible');
+  assert.equal(contrast.focusRatio >= 3, true, `HR focus outline contrast >= 3:1 (${contrast.focusRatio})`);
+  assert.equal(contrast.insideCareerTheme, false, 'HR uses global site surface, not a separate Career theme');
+  await page.screenshot({ path: join(screenshotDir, 'hr-contrast-1440.png'), fullPage: true });
+
   // MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02: integrated functional modules (DE default, desktop).
   const recruitingModule = page.locator('[data-hr-module="recruiting"]');
   await recruitingModule.getByRole('heading', { name: 'New-Work-Intelligenz' }).waitFor();
   assert.equal(await recruitingModule.locator('[data-hr-work-dimension]').count(), 8, 'all eight work dimensions are reviewed');
+  await recruitingModule.locator('[data-hr-work-filter="missing"]').click();
+  const missingFindings = recruitingModule.locator('[data-hr-work-dimension]');
+  assert.equal(await missingFindings.count() > 0, true, 'missing-information filter returns findings');
+  for (const status of await missingFindings.evaluateAll((items) => items.map((item) => item.getAttribute('data-hr-work-status')))) {
+    assert.equal(status, 'missing', 'status filter shows only missing findings');
+  }
+  await recruitingModule.locator('[data-hr-work-filter="all"]').click();
   const originalBeforeWork = await recruitingModule.locator('[data-hr-job-field="originalDescription"] textarea').inputValue();
   await recruitingModule.locator('[data-hr-work-review="workingTime"]').click();
   const workDialog = recruitingModule.getByRole('dialog');
@@ -184,6 +379,10 @@ try {
   assert.equal(await communicationModule.locator('[data-hr-communication-body-input]').inputValue(), 'Synthetischer Eingangsbestätigungsentwurf', 'per-template body draft is preserved');
   await communicationModule.locator('[data-hr-communication-template-select]').selectOption('respectfulRejection');
   await communicationModule.locator('[data-hr-communication-reset]').click();
+  const resetDialog = communicationModule.locator('[data-hr-communication-reset-dialog]');
+  await resetDialog.waitFor();
+  assert.equal((await resetDialog.textContent() ?? '').includes('Entwürfe anderer Vorlagen bleiben erhalten'), true, 'reset scope is explicit');
+  await resetDialog.locator('[data-hr-communication-confirm-reset]').click();
   assert.notEqual(await previewSubject.textContent(), 'Synthetischer Betreff zur Prüfung', 'reset restores the template subject');
   await communicationModule.locator('[data-hr-communication-copy]').click();
   const copyStatus = communicationModule.locator('[data-hr-communication-copy-status]');
@@ -277,6 +476,8 @@ try {
   await page.getByRole('heading', { name: 'HR Intelligence' }).waitFor();
   assert.equal(await agendaTitle.inputValue(), 'Synthetische Agenda bleibt erhalten', 'DE/EN switch preserves edited interview agenda');
   assert.equal(await interviewWorkspace.locator('[data-hr-interview-question-text]').first().textContent().then((text) => text?.includes('How would') ?? false), true, 'generated interview questions use English after language switch');
+  await intelligenceModule.getByRole('tab', { name: 'Requirements', exact: true }).click();
+  await page.screenshot({ path: join(screenshotDir, 'requirements-EN-1440.png') });
   await chooseHrModule('communication', 'Communication', 1440);
   await communicationModule.locator('[data-hr-communication-subject-input]').fill('Draft survives Career and HR switches');
   await page.getByRole('button', { name: 'Return to Career' }).waitFor();
@@ -298,5 +499,9 @@ try {
   console.log(`PASS HR workspace isolation/browser matrix: ${widths.join(', ')}px; keyboard; DE/EN; no additional API requests`);
 } finally {
   await browser?.close();
-  server.kill('SIGTERM');
+  if (process.platform !== 'win32') {
+    try { process.kill(-server.pid, 'SIGTERM'); } catch { server.kill('SIGTERM'); }
+  } else {
+    server.kill('SIGTERM');
+  }
 }

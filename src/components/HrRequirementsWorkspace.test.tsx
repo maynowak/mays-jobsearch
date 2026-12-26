@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import HrRequirementsWorkspace from './HrRequirementsWorkspace';
 
@@ -13,9 +13,11 @@ describe('HrRequirementsWorkspace', () => {
 
   it('applies an explicit replacement to one analysis row and preserves source text', () => {
     render(<HrRequirementsWorkspace />);
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.requirements' }));
     fireEvent.change(screen.getAllByLabelText('hrAlpha.requirements.requiredInput')[0], { target: { value: 'Team player' } });
     fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.requirements.analyze' }));
-    expect(screen.getByText('hrAlpha.requirements.originalText')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.conflicts' }));
+    expect(screen.getAllByText(/hrUx\.requirements\.issueKind\.ambiguous/).length).toBeGreaterThan(0);
     const stage = screen.getByRole('button', { name: 'hrAlpha.requirements.stageCorrection' });
     stage.focus();
     fireEvent.click(stage);
@@ -34,15 +36,17 @@ describe('HrRequirementsWorkspace', () => {
     fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.requirements.confirmApply' }));
     expect(screen.getByDisplayValue('Describe observable collaboration behaviors')).toBeInTheDocument();
     expect(screen.getByLabelText('hrAlpha.requirements.requiredInput')).toHaveValue('Team player');
-    expect(screen.getByText('hrAlpha.requirements.originalText')).toBeInTheDocument();
+    expect(screen.getByText(/hrUx\.requirements\.originalSource/)).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('removes only one confirmed duplicate analysis row and keeps the source unchanged', () => {
     render(<HrRequirementsWorkspace />);
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.requirements' }));
     const source = screen.getAllByLabelText('hrAlpha.requirements.requiredInput')[0];
     fireEvent.change(source, { target: { value: 'Python\nPython' } });
     fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.requirements.analyze' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.conflicts' }));
     expect(screen.getAllByDisplayValue('Python')).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.requirements.removeDuplicate' }));
     expect(screen.getByText('hrAlpha.requirements.confirmRemoveDuplicate')).toBeInTheDocument();
@@ -50,6 +54,20 @@ describe('HrRequirementsWorkspace', () => {
     fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.requirements.confirmRemove' }));
     expect(screen.getAllByDisplayValue('Python')).toHaveLength(1);
     expect(source).toHaveValue('Python\nPython');
+  });
+
+  it('updates the human-review queue only after the user marks a finding reviewed', () => {
+    render(<HrRequirementsWorkspace />);
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.requirements' }));
+    fireEvent.change(screen.getAllByLabelText('hrAlpha.requirements.requiredInput')[0], { target: { value: 'Team player' } });
+    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.requirements.analyze' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.review' }));
+    const finding = document.querySelector('[data-hr-requirements-review-items] [data-hr-requirement-issue-kind="ambiguous"]');
+    expect(finding).toHaveAttribute('data-review-status', 'requiresReview');
+    fireEvent.click(within(finding as HTMLElement).getByRole('button', { name: 'hrUx.requirements.markReviewed' }));
+    expect(document.querySelector('[data-hr-requirements-review-items] [data-hr-requirement-issue-kind="ambiguous"]')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.overview' }));
+    expect(document.querySelector('[data-hr-requirements-metric="review"] p')).toHaveTextContent('0');
   });
 
   it('does not call fetch or browser storage', () => {
