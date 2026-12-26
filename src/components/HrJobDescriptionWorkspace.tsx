@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrJobDescriptionDraft, HrJobDescriptionField } from '../lib/hrAlphaContracts';
 import { analyzeHrJobDescription } from '../lib/hrJobDescriptionAnalysis';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
 const EMPTY_DRAFT: HrJobDescriptionDraft = {
   title: '', originalDescription: '', responsibilities: '', requiredQualifications: '',
@@ -31,16 +32,28 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
     source: string;
     proposed: string;
   } | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useAccessibleDialog(dialogRef, pending !== null, () => setPending(null));
   const assessment = useMemo(() => analyzeHrJobDescription(draft), [draft]);
   const update = (field: keyof HrJobDescriptionDraft, value: string) => {
     const updated = { ...draft, [field]: value };
     if (onDraftChange) onDraftChange(updated);
     else setLocalDraft(updated);
   };
+  const applyPendingReplacement = () => {
+    if (!pending || !pending.proposed.trim()) return;
+    const currentText = draft[pending.field];
+    if (!currentText.includes(pending.source)) {
+      setPending(null);
+      return;
+    }
+    update(pending.field, currentText.replace(pending.source, pending.proposed.trim()));
+    setPending(null);
+  };
 
   return (
-    <section className="hr-alpha-workspace" aria-labelledby="hr-job-workspace-title">
-      <h2 id="hr-job-workspace-title">{t('hrAlpha.job.title')}</h2>
+    <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-job-workspace-title">
+      <h2 id="hr-job-workspace-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.job.title')}</h2>
       <p>{t('hrAlpha.job.localOnly')}</p>
       <label>{t('hrAlpha.job.field.title')}
         <input value={draft.title} onChange={(event) => update('title', event.target.value)} />
@@ -81,19 +94,17 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
         ))}
       </section>
       {pending ? (
-        <div role="dialog" aria-modal="true" aria-labelledby="hr-job-confirm-title">
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="hr-job-confirm-title" tabIndex={-1}>
           <h3 id="hr-job-confirm-title">{t('hrAlpha.job.confirmTitle')}</h3>
           <p>{t('hrAlpha.job.confirmBody', { text: pending.source })}</p>
           <label>{t('hrAlpha.job.proposedReplacement')}
             <textarea
+              data-dialog-initial-focus
               value={pending.proposed}
               onChange={(event) => setPending({ ...pending, proposed: event.target.value })}
             />
           </label>
-          <button type="button" disabled={!pending.proposed.trim()} onClick={() => {
-            update(pending.field, draft[pending.field].replace(pending.source, pending.proposed.trim()));
-            setPending(null);
-          }}>{t('hrAlpha.job.confirmApply')}</button>
+          <button type="button" disabled={!pending.proposed.trim()} onClick={applyPendingReplacement}>{t('hrAlpha.job.confirmApply')}</button>
           <button type="button" onClick={() => setPending(null)}>{t('hrAlpha.job.cancel')}</button>
         </div>
       ) : null}

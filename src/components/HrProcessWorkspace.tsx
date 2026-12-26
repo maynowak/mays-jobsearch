@@ -1,13 +1,38 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrProcessDraft, HrProcessStep } from '../lib/hrAlphaContracts';
-import { analyzeHrProcess, createHrProcessExample } from '../lib/hrProcessAnalysis';
+import { analyzeHrProcess, applyHrProcessSuggestion, createHrProcessExample, type HrProcessSuggestionChange } from '../lib/hrProcessAnalysis';
+import type { HrProcessIssue } from '../lib/hrAlphaContracts';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
 const cloneDraft = (draft: HrProcessDraft): HrProcessDraft => ({ ...draft, steps: draft.steps.map((step) => ({ ...step, dependsOn: [...step.dependsOn] })) });
 const newStep = (index: number): HrProcessStep => ({ id: `step-${Date.now()}-${index}`, title: '', responsibleRole: '', inputs: '', outputs: '', dependsOn: [], manual: true, approvalRequired: false });
 
+const localizeUneditedFields = (current: HrProcessDraft, previous: HrProcessDraft, next: HrProcessDraft): HrProcessDraft => {
+  const previousSteps = new Map(previous.steps.map((step) => [step.id, step]));
+  const nextSteps = new Map(next.steps.map((step) => [step.id, step]));
+  return {
+    ...current,
+    name: current.name === previous.name ? next.name : current.name,
+    objective: current.objective === previous.objective ? next.objective : current.objective,
+    steps: current.steps.map((step) => {
+      const before = previousSteps.get(step.id);
+      const after = nextSteps.get(step.id);
+      if (!before || !after) return step;
+      return {
+        ...step,
+        title: step.title === before.title ? after.title : step.title,
+        responsibleRole: step.responsibleRole === before.responsibleRole ? after.responsibleRole : step.responsibleRole,
+        inputs: step.inputs === before.inputs ? after.inputs : step.inputs,
+        outputs: step.outputs === before.outputs ? after.outputs : step.outputs,
+      };
+    }),
+  };
+};
+
 export default function HrProcessWorkspace() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const [languageAtExample, setLanguageAtExample] = useState(lang);
   const buildExample = () => createHrProcessExample({
     name: t('hrAlpha.process.example.name'),
     objective: t('hrAlpha.process.example.objective'),
@@ -20,9 +45,42 @@ export default function HrProcessWorkspace() {
   });
   const [original, setOriginal] = useState<HrProcessDraft>(buildExample);
   const [proposal, setProposal] = useState<HrProcessDraft>(() => cloneDraft(buildExample()));
-  const [pendingIssue, setPendingIssue] = useState<string | null>(null);
+  const previousExampleRef = useRef(original);
+  const [pendingIssue, setPendingIssue] = useState<HrProcessIssue | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useAccessibleDialog(dialogRef, pendingIssue !== null, () => setPendingIssue(null));
   const analysis = useMemo(() => analyzeHrProcess(original), [original]);
   const proposedAnalysis = useMemo(() => analyzeHrProcess(proposal), [proposal]);
+  const suggestionPreview = pendingIssue
+    ? applyHrProcessSuggestion(proposal, pendingIssue, t('hrAlpha.process.defaultOwner'))
+    : null;
+  const describeChange = (change: HrProcessSuggestionChange) => {
+    if (change.action === 'removeDuplicate') {
+      return t('hrAlpha.process.changePreview.removeDuplicate', { step: change.stepTitle, id: change.stepId });
+    }
+    if (change.action === 'assignOwner') {
+      return t('hrAlpha.process.changePreview.assignOwner', {
+        step: change.stepTitle,
+        id: change.stepId,
+        role: change.assignedRole ?? '',
+      });
+    }
+    return t('hrAlpha.process.changePreview.removeDependencies', {
+      step: change.stepTitle,
+      id: change.stepId,
+      dependencies: change.removedDependencyIds?.join(', ') ?? '',
+    });
+  };
+
+  useEffect(() => {
+    if (languageAtExample === lang) return;
+    const example = buildExample();
+    const previous = previousExampleRef.current;
+    setOriginal((current) => localizeUneditedFields(current, previous, example));
+    setProposal((current) => localizeUneditedFields(current, previous, example));
+    previousExampleRef.current = example;
+    setLanguageAtExample(lang);
+  }, [languageAtExample, lang, t]);
   const updateDraft = (target: 'original' | 'proposal', patch: Partial<HrProcessDraft>) => {
     const update = (draft: HrProcessDraft) => ({ ...draft, ...patch });
     if (target === 'original') setOriginal(update); else setProposal(update);
@@ -31,24 +89,28 @@ export default function HrProcessWorkspace() {
     const setter = target === 'original' ? setOriginal : setProposal;
     setter((draft) => ({ ...draft, steps: draft.steps.map((step) => step.id === id ? { ...step, ...patch } : step) }));
   };
-  const addStep = () => setProposal((draft) => ({ ...draft, steps: [...draft.steps, newStep(draft.steps.length)] }));
-  const moveStep = (id: string, direction: -1 | 1) => setProposal((draft) => {
-    const index = draft.steps.findIndex((step) => step.id === id);
+  const addStep = () => {
+    setProposal((draft) => ({ ...draft, steps: [...draft.steps, newStep(draft.steps.length)] }));
+  };
+  const moveStep = (id: string, direction: -1 | 1) => {
+    const index = proposal.steps.findIndex((step) => step.id === id);
     const next = index + direction;
-    if (index < 0 || next < 0 || next >= draft.steps.length) return draft;
-    const steps = [...draft.steps];
-    [steps[index], steps[next]] = [steps[next], steps[index]];
-    return { ...draft, steps };
-  });
+    if (index < 0 || next < 0 || next >= proposal.steps.length) return;
+    setProposal((draft) => {
+      const currentIndex = draft.steps.findIndex((step) => step.id === id);
+      const currentNext = currentIndex + direction;
+      if (currentIndex < 0 || currentNext < 0 || currentNext >= draft.steps.length) return draft;
+      const steps = [...draft.steps];
+      [steps[currentIndex], steps[currentNext]] = [steps[currentNext], steps[currentIndex]];
+      return { ...draft, steps };
+    });
+  };
   const applySuggestion = (issueId: string) => {
     const issue = analysis.issues.find((item) => item.id === issueId);
     if (!issue) return;
-    setProposal((draft) => ({
-      ...draft,
-      steps: issue.kind === 'duplicateActivity' && issue.affectedStepIds.length > 1
-        ? draft.steps.filter((step) => step.id !== issue.affectedStepIds[issue.affectedStepIds.length - 1])
-        : draft.steps.map((step) => issue.affectedStepIds.includes(step.id) && issue.kind === 'missingOwner' ? { ...step, responsibleRole: t('hrAlpha.process.defaultOwner') } : step),
-    }));
+    const result = applyHrProcessSuggestion(proposal, issue, t('hrAlpha.process.defaultOwner'));
+    if (!result.applied) return;
+    setProposal(result.draft);
     setPendingIssue(null);
   };
   const renderDraftFields = (target: 'original' | 'proposal', draft: HrProcessDraft) => (
@@ -74,19 +136,31 @@ export default function HrProcessWorkspace() {
     </>
   );
 
-  return <section className="hr-alpha-workspace" aria-labelledby="hr-process-title">
-    <h2 id="hr-process-title">{t('hrAlpha.process.heading')}</h2>
+  return <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-process-title">
+    <h2 id="hr-process-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.process.heading')}</h2>
     <p>{t('hrAlpha.process.localOnly')}</p>
-    <button type="button" onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
+    <button type="button" onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
     <div className="hr-alpha-process__compare">
       <article><h3>{t('hrAlpha.process.original')}</h3>{renderDraftFields('original', original)}</article>
       <article><h3>{t('hrAlpha.process.proposal')}</h3>{renderDraftFields('proposal', proposal)}</article>
     </div>
     <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
       {analysis.issues.length === 0 && <p>{t('hrAlpha.process.noIssues')}</p>}
-      {analysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p>
-        {issue.kind !== 'potentialBottleneck' && <button type="button" onClick={() => setPendingIssue(issue.id)}>{t('hrAlpha.process.applyToProposal')}</button>}
-        {pendingIssue === issue.id && <div role="alertdialog" aria-label={t('hrAlpha.process.confirmTitle')}><p>{t('hrAlpha.process.confirmText')}</p><button type="button" onClick={() => applySuggestion(issue.id)}>{t('hrAlpha.process.confirmApply')}</button><button type="button" onClick={() => setPendingIssue(null)}>{t('hrAlpha.process.cancel')}</button></div>}
+      {analysis.issues.map((issue) => <article key={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p>
+            <p>{t('hrAlpha.process.affectedSteps')}</p>
+        <ul>{issue.affectedStepIds.map((id) => <li key={id}>{original.steps.find((step) => step.id === id)?.title ?? id} ({id})</li>)}</ul>
+        <p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p>
+        {issue.kind !== 'potentialBottleneck' && <button type="button" disabled={!applyHrProcessSuggestion(proposal, issue, t('hrAlpha.process.defaultOwner')).applied} onClick={() => setPendingIssue(issue)}>{t('hrAlpha.process.applyToProposal')}</button>}
+        {pendingIssue?.id === issue.id && suggestionPreview ? (
+          <div ref={dialogRef} role="alertdialog" aria-modal="true" aria-labelledby="hr-process-confirm-title" aria-describedby="hr-process-confirm-text" tabIndex={-1}>
+            <h4 id="hr-process-confirm-title">{t('hrAlpha.process.confirmTitle')}</h4>
+            {suggestionPreview.applied ? (
+              <ul id="hr-process-confirm-text">{suggestionPreview.changes.map((change) => <li key={`${change.action}-${change.stepId}`}>{describeChange(change)}</li>)}</ul>
+            ) : <p id="hr-process-confirm-text">{t('hrAlpha.process.staleSuggestion')}</p>}
+            <button type="button" data-dialog-initial-focus disabled={!suggestionPreview.applied} onClick={() => applySuggestion(issue.id)}>{t('hrAlpha.process.confirmApply')}</button>
+            <button type="button" onClick={() => setPendingIssue(null)}>{t('hrAlpha.process.cancel')}</button>
+          </div>
+        ) : null}
       </article>)}
     </section>
     <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>

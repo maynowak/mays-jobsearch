@@ -357,4 +357,27 @@ describe('JM-HR-WORKSPACE-SETTINGS-01: DashboardV2 workspace mode', () => {
     fireEvent.click(returnControl);
     expect(screen.getByRole('radio', { name: /Karriere/i })).toBeChecked();
   });
+
+  it('moves focus into HR on entry and restores the workspace choice on return', () => {
+    const onWorkspaceModeChange = vi.fn<ModeHandler>();
+    renderControlledDashboard('CAREER', onWorkspaceModeChange);
+    const hrChoice = screen.getByRole('radio', { name: /Personalwesen \(HR\)/ });
+    hrChoice.focus();
+    fireEvent.click(hrChoice);
+
+    const hrModule = document.querySelector('[data-hr-module="overview"]');
+    expect(document.activeElement).toBe(hrModule);
+    expect(hrModule).toHaveAttribute('tabindex', '-1');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Prozessmanagement' }));
+    const processModule = document.querySelector('[data-hr-module="processManagement"]');
+    expect(processModule).toBeVisible();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Zurück zu Karriere' }));
+    expect(screen.getByRole('radio', { name: /Karriere/i })).toBeChecked();
+    expect(document.activeElement).toBe(hrChoice);
+    fireEvent.click(hrChoice);
+    expect(document.activeElement).toBe(processModule);
+    expect(processModule).toBeVisible();
+  });
 });

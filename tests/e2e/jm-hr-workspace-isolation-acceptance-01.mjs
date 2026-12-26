@@ -46,6 +46,7 @@ try {
   await page.getByRole('button', { name: 'Einstellungen' }).click();
   await page.getByRole('radio', { name: /Personalwesen \(HR\)/ }).check();
   await page.getByRole('heading', { name: 'Personalwesen (HR)' }).waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-hr-module')), 'overview', 'focus enters the active HR module');
   const requestsAtHrEntry = [...apiRequests];
   const routeAtHrEntry = page.url();
   const storageWritesAtHrEntry = await page.evaluate(() => window.__hrAlphaStorageWrites.length);
@@ -121,7 +122,9 @@ try {
   await page.getByRole('button', { name: 'Zurück zu Karriere' }).focus();
   await page.keyboard.press('Enter');
   await page.getByRole('radio', { name: /Karriere|Career/ }).waitFor();
+  await page.waitForFunction(() => document.activeElement instanceof HTMLInputElement && document.activeElement.value === 'HR');
   await page.getByRole('radio', { name: /HR/ }).check();
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-hr-module')), 'recruiting', 're-entry focuses the preserved active HR module');
   await page.setViewportSize({ width: 320, height: 1000 });
   await page.locator('#hr-dashboard-section-select').selectOption('hrIntelligence');
   await page.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();

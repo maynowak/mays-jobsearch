@@ -10,6 +10,7 @@ export interface HrDemoActivity {
   titleKey: string;
   detailKey: string;
   status: HrDemoActivityStatus;
+  statusBeforeCompletion?: Exclude<HrDemoActivityStatus, 'complete'>;
   target: HrAlphaNavigationTarget;
 }
 
@@ -121,6 +122,7 @@ export interface HrProcessIssue {
   explanation: string;
   affectedStepIds: readonly string[];
   suggestion: string;
+  missingDependencyIds?: readonly string[];
 }
 
 export interface HrProcessAnalysis {

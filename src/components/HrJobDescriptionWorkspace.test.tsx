@@ -14,13 +14,18 @@ describe('HrJobDescriptionWorkspace', () => {
     const original = screen.getByLabelText('Original description');
     fireEvent.change(original, { target: { value: 'Our flexible role remains as written.' } });
     expect(original).toHaveValue('Our flexible role remains as written.');
-    fireEvent.click(screen.getByRole('button', { name: 'Review suggestion' }));
+    const stage = screen.getByRole('button', { name: 'Review suggestion' });
+    stage.focus();
+    fireEvent.click(stage);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
     expect(screen.getByRole('button', { name: 'Apply confirmed replacement' })).toBeDisabled();
     expect(original).toHaveValue('Our flexible role remains as written.');
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(stage);
     expect(original).toHaveValue('Our flexible role remains as written.');
-    fireEvent.click(screen.getByRole('button', { name: 'Review suggestion' }));
+    fireEvent.click(stage);
     fireEvent.change(screen.getByLabelText('Proposed replacement'), {
       target: { value: 'hours and work location are mutually agreed' },
     });

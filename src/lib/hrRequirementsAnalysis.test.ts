@@ -34,8 +34,49 @@ describe('HR requirements analysis', () => {
     const item = result.requirements[0];
     const edited = updateHrRequirement(result, item.id, { text: 'TypeScript (expert)', category: 'other', importance: 'optional' });
     expect(edited.requirements[0]).toMatchObject({ text: 'TypeScript (expert)', originalText: 'TypeScript', sourceText: 'TypeScript', category: 'other', importance: 'optional' });
-    const issue = result.issues[0];
-    expect(applyHrRequirementCorrection(result, issue.id, false)).toBe(result);
-    expect(applyHrRequirementCorrection(result, issue.id, true)).not.toBe(result);
+    expect(applyHrRequirementCorrection(result, 'unknown', null)).toBe(result);
+    const duplicate = result.issues.find(({ kind }) => kind === 'duplicate');
+    expect(duplicate).toBeDefined();
+    const duplicateTargetId = duplicate!.affectedRequirementIds.at(-1)!;
+    const removed = applyHrRequirementCorrection(result, duplicate!.id, {
+      kind: 'removeDuplicate',
+      requirementId: duplicateTargetId,
+    });
+    expect(removed.requirements.find(({ id }) => id === duplicateTargetId)).toBeUndefined();
+    expect(removed.issues.some(({ id }) => id === duplicate!.id)).toBe(false);
+
+    const ambiguous = result.issues.find(({ kind }) => kind === 'ambiguous');
+    const ambiguousTargetId = ambiguous!.affectedRequirementIds[0];
+    const corrected = applyHrRequirementCorrection(result, ambiguous!.id, {
+      kind: 'replaceText',
+      requirementId: ambiguousTargetId,
+      replacementText: 'Observable collaboration behavior',
+    });
+    expect(corrected.requirements.find(({ id }) => id === ambiguousTargetId)).toMatchObject({
+      text: 'Observable collaboration behavior',
+      originalText: 'Team player',
+      sourceText: 'Team player',
+    });
+  });
+
+  it('recomputes issue targets after correction and manual result edits', () => {
+    const result = analyzeHrRequirements({
+      ...draft,
+      requiredQualifications: 'Team player\nTeam player',
+      optionalQualifications: '',
+    });
+    const duplicate = result.issues.find(({ kind }) => kind === 'duplicate')!;
+    const firstId = duplicate.affectedRequirementIds[0];
+    const ambiguous = result.issues.find(({ kind, affectedRequirementIds }) => kind === 'ambiguous' && affectedRequirementIds.includes(firstId))!;
+    const corrected = applyHrRequirementCorrection(result, ambiguous.id, {
+      kind: 'replaceText',
+      requirementId: firstId,
+      replacementText: 'Observable collaboration behavior',
+    });
+    expect(corrected.issues.some(({ kind }) => kind === 'duplicate')).toBe(false);
+    expect(corrected.issues.some(({ kind, affectedRequirementIds }) => kind === 'ambiguous' && affectedRequirementIds.includes(firstId))).toBe(false);
+    const remaining = corrected.requirements.find(({ id }) => id === duplicate.affectedRequirementIds[1])!;
+    const manuallyEdited = updateHrRequirement(corrected, remaining.id, { text: 'Collaborates across teams' });
+    expect(manuallyEdited.issues.some(({ kind }) => kind === 'ambiguous')).toBe(false);
   });
 });

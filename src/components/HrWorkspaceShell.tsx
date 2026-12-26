@@ -116,16 +116,16 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                   ? t('hrAlpha.module.localAlpha') : t('workspace.hr.module.previewBadge')}
               </Badge>
             </div>
-            <div data-hr-module="overview" hidden={activeSection !== 'overview'} inert={activeSection !== 'overview'}>
+            <div data-hr-module="overview" tabIndex={-1} hidden={activeSection !== 'overview'} inert={activeSection !== 'overview'}>
               <HrDemoOverview onNavigate={setActiveSection} />
             </div>
-            <div data-hr-module="recruiting" hidden={activeSection !== 'recruiting'} inert={activeSection !== 'recruiting'}>
+            <div data-hr-module="recruiting" tabIndex={-1} hidden={activeSection !== 'recruiting'} inert={activeSection !== 'recruiting'}>
               <HrJobDescriptionWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
             </div>
-            <div data-hr-module="processManagement" hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
+            <div data-hr-module="processManagement" tabIndex={-1} hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
               <HrProcessWorkspace />
             </div>
-            <div data-hr-module="hrIntelligence" hidden={activeSection !== 'hrIntelligence'} inert={activeSection !== 'hrIntelligence'}>
+            <div data-hr-module="hrIntelligence" tabIndex={-1} hidden={activeSection !== 'hrIntelligence'} inert={activeSection !== 'hrIntelligence'}>
               <HrRequirementsWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
             </div>
             {!['overview', 'recruiting', 'processManagement', 'hrIntelligence'].includes(activeSection) ? (

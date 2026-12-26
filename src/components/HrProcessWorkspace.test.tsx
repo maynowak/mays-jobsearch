@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LangProvider } from '../i18n';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LangProvider, useLang } from '../i18n';
 import HrProcessWorkspace from './HrProcessWorkspace';
 
 const storageSpy = vi.spyOn(Storage.prototype, 'setItem');
@@ -8,6 +8,8 @@ const fetchSpy = vi.spyOn(globalThis, 'fetch');
 const renderWorkspace = () => render(<LangProvider><HrProcessWorkspace /></LangProvider>);
 
 describe('HrProcessWorkspace', () => {
+  afterEach(cleanup);
+
   beforeEach(() => {
     localStorage.setItem('mj-lang', 'en');
     storageSpy.mockClear();
@@ -31,13 +33,52 @@ describe('HrProcessWorkspace', () => {
     renderWorkspace();
     const originalSteps = screen.getAllByDisplayValue('Review interview request');
     fireEvent.change(originalSteps[0], { target: { value: 'Coordinate availability' } });
-    const applyButtons = screen.getAllByRole('button', { name: 'Review proposal change' });
-    fireEvent.click(applyButtons[0]);
+    fireEvent.change(originalSteps[1], { target: { value: 'Coordinate availability' } });
+    const applyButton = screen.getByRole('button', { name: 'Review proposal change' });
+    expect(applyButton).toBeEnabled();
+    applyButton.focus();
+    fireEvent.click(applyButton);
     expect(screen.getByRole('alertdialog')).toBeInTheDocument();
+    expect(screen.getByRole('alertdialog')).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByText('Remove duplicate step “Coordinate availability” (ID schedule) from the proposal.')).toBeInTheDocument();
+    expect(screen.getByRole('alertdialog').contains(document.activeElement)).toBe(true);
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.getAllByDisplayValue('Coordinate availability')).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Review proposal change' }));
     const stagedCount = screen.getAllByDisplayValue('Coordinate availability').length;
     fireEvent.click(screen.getByRole('button', { name: 'Apply to proposal' }));
     expect(screen.getAllByDisplayValue('Coordinate availability')).toHaveLength(stagedCount - 1);
+    expect(document.activeElement).toBe(document.getElementById('hr-process-title'));
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(storageSpy.mock.calls.filter(([key]) => key !== 'mj-lang')).toHaveLength(0);
+  });
+
+  it('does not apply an original duplicate issue to an already-diverged proposal', () => {
+    renderWorkspace();
+    const originalNames = screen.getAllByDisplayValue('Review interview request');
+    fireEvent.change(originalNames[0], { target: { value: 'Coordinate availability' } });
+    fireEvent.change(originalNames[1], { target: { value: 'Unique proposal activity' } });
+    const staleSuggestion = screen.getByRole('button', { name: 'Review proposal change' });
+    expect(staleSuggestion).toBeDisabled();
+    expect(screen.getByDisplayValue('Unique proposal activity')).toBeInTheDocument();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('localizes a pristine synthetic example on language change and preserves edited process data', async () => {
+    const LanguageButton = () => {
+      const { lang, setLang } = useLang();
+      return <button type="button" onClick={() => setLang(lang === 'en' ? 'de' : 'en')}>Switch language</button>;
+    };
+    render(<LangProvider><LanguageButton /><HrProcessWorkspace /></LangProvider>);
+    expect(screen.getAllByDisplayValue('Synthetic interview coordination')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language' }));
+    expect(await screen.findAllByDisplayValue('Synthetische Interviewkoordination')).toHaveLength(2);
+    const editedName = screen.getAllByLabelText('Prozessname')[1];
+    fireEvent.change(editedName, { target: { value: 'Eigener Vorschlag' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language' }));
+    expect(await screen.findByDisplayValue('Eigener Vorschlag')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Process name')[1]).toHaveValue('Eigener Vorschlag');
   });
 });

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { LangProvider } from '../i18n';
 import HrDemoOverview from './HrDemoOverview';
 import type { HrAlphaNavigationTarget } from '../lib/hrAlphaContracts';
@@ -38,6 +38,17 @@ describe('HrDemoOverview', () => {
     expect(screen.getByRole('button', { name: 'Reopen activity' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Reset demo' }));
     expect(screen.getAllByRole('button', { name: 'Mark complete' })).toHaveLength(3);
+  });
+
+  it('restores an in-progress activity to its original status when reopened', () => {
+    renderOverview();
+    const activity = screen.getByRole('heading', { name: 'Prepare an example interview plan' }).closest('li');
+    expect(activity).not.toBeNull();
+    expect(within(activity as HTMLElement).getByText('In progress')).toBeInTheDocument();
+    fireEvent.click(within(activity as HTMLElement).getByRole('button', { name: 'Mark complete' }));
+    expect(within(activity as HTMLElement).getByText('Complete')).toBeInTheDocument();
+    fireEvent.click(within(activity as HTMLElement).getByRole('button', { name: 'Reopen activity' }));
+    expect(within(activity as HTMLElement).getByText('In progress')).toBeInTheDocument();
   });
 
   it('does not fetch or use browser storage', () => {

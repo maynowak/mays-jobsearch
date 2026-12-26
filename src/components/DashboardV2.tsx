@@ -144,6 +144,9 @@ const DashboardV2 = ({
   const [pendingPrivacySection, setPendingPrivacySection] =
     useState<PrivacySectionId | null>(() => privacySectionFromHash());
   const [pendingMocefFocus, setPendingMocefFocus] = useState(false);
+  const careerWorkspaceRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const previousWorkspaceModeRef = useRef<WorkspaceMode>(normalizeWorkspaceMode(workspaceMode));
   const [localWorkspaceMode, setLocalWorkspaceMode] = useState<WorkspaceMode>(
     () => normalizeWorkspaceMode(workspaceMode)
   );
@@ -370,6 +373,9 @@ const DashboardV2 = ({
     ? normalizeWorkspaceMode(workspaceMode)
     : localWorkspaceMode;
   const changeWorkspaceMode = (mode: WorkspaceMode) => {
+    if (mode === 'HR' && document.activeElement instanceof HTMLElement && careerWorkspaceRef.current?.contains(document.activeElement)) {
+      returnFocusRef.current = document.activeElement;
+    }
     if (onWorkspaceModeChange) {
       onWorkspaceModeChange(mode);
       return;
@@ -377,6 +383,21 @@ const DashboardV2 = ({
     setLocalWorkspaceMode(mode);
   };
   const isHrWorkspace = normalizedWorkspaceMode === 'HR';
+
+  useEffect(() => {
+    const previous = previousWorkspaceModeRef.current;
+    if (previous === normalizedWorkspaceMode) return;
+    previousWorkspaceModeRef.current = normalizedWorkspaceMode;
+    if (normalizedWorkspaceMode === 'HR') {
+      document.querySelector<HTMLElement>('[data-hr-module]:not([hidden])')?.focus({ preventScroll: true });
+      return;
+    }
+    const target = returnFocusRef.current
+      ?? careerWorkspaceRef.current?.querySelector<HTMLElement>('#workspace-mode-section input[type="radio"]')
+      ?? careerWorkspaceRef.current?.querySelector<HTMLElement>('#dashboard-v2-title');
+    returnFocusRef.current = null;
+    target?.focus({ preventScroll: true });
+  }, [normalizedWorkspaceMode]);
 
   const closeMay = () => {
     setMayOpen(false);
@@ -409,7 +430,7 @@ const DashboardV2 = ({
 
   return (
     <div className="dashboard-v2-workspace-host" data-workspace-mode={normalizedWorkspaceMode}>
-      <div hidden={isHrWorkspace} inert={isHrWorkspace}>
+      <div ref={careerWorkspaceRef} hidden={isHrWorkspace} inert={isHrWorkspace}>
         <div
           className={`dashboard-v2${activeId === "applications" ? " dashboard-v2--applications" : ""}${workspaceExpandedActive ? " dashboard-v2--workspace-expanded" : ""}`}
           data-workspace-expanded={workspaceExpandedActive ? "true" : "false"}
@@ -426,7 +447,7 @@ const DashboardV2 = ({
         />
         <div className="dashboard-v2__header-copy">
           {isDemo ? <Badge tone="neutral">{t('dashboard.demoMode')}</Badge> : <Badge tone="active">{t('dashboard.active')}</Badge>}
-          <h1 id="dashboard-v2-title">{t('profile.title')}</h1>
+          <h1 id="dashboard-v2-title" tabIndex={-1}>{t('profile.title')}</h1>
           <p>{t('dashboard.subtitle')}</p>
         </div>
         <div className="dashboard-v2__header-actions">

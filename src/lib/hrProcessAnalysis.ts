@@ -40,12 +40,95 @@ export const analyzeHrProcess = (draft: HrProcessDraft): HrProcessAnalysis => {
     }
     const missing = step.dependsOn.filter((id) => !draft.steps.some((candidate) => candidate.id === id));
     if (missing.length) {
-      issues.push({ id: `dependency-${step.id}`, kind: 'dependency', explanation: `“${step.title}” depends on unknown step id(s): ${missing.join(', ')}.`, affectedStepIds: [step.id], suggestion: 'Remove or correct the dependency in the proposal.' });
+      issues.push({
+        id: `dependency-${step.id}`,
+        kind: 'dependency',
+        explanation: `“${step.title}” depends on unknown step id(s): ${missing.join(', ')}.`,
+        affectedStepIds: [step.id],
+        suggestion: 'Remove or correct the dependency in the proposal.',
+        missingDependencyIds: missing,
+      });
     }
   });
 
   return { issues, proposedSteps: draft.steps.map((step) => ({ ...step, dependsOn: [...step.dependsOn] })) };
 };
+
+export interface HrProcessSuggestionChange {
+  stepId: string;
+  stepTitle: string;
+  action: 'removeDuplicate' | 'assignOwner' | 'removeDependencies';
+  assignedRole?: string;
+  removedDependencyIds?: readonly string[];
+}
+
+export interface HrProcessSuggestionApplication {
+  draft: HrProcessDraft;
+  applied: boolean;
+  changes: readonly HrProcessSuggestionChange[];
+}
+
+/**
+ * Revalidate a proposal change at confirmation time. A stale analysis issue
+ * never deletes or overwrites a proposal step that no longer needs the change.
+ */
+export function applyHrProcessSuggestion(
+  draft: HrProcessDraft,
+  issue: HrProcessIssue,
+  defaultOwner: string,
+): HrProcessSuggestionApplication {
+  if (issue.kind === 'duplicateActivity') {
+    const candidates = draft.steps.filter((step) => issue.affectedStepIds.includes(step.id));
+    const groups = new Map<string, HrProcessStep[]>();
+    candidates.forEach((step) => {
+      const key = normalize(step.title);
+      if (key) groups.set(key, [...(groups.get(key) ?? []), step]);
+    });
+    const duplicateGroup = [...groups.values()].find((steps) => steps.length > 1);
+    if (!duplicateGroup) return { draft, applied: false, changes: [] };
+    const target = duplicateGroup[duplicateGroup.length - 1];
+    return {
+      draft: { ...draft, steps: draft.steps.filter((step) => step.id !== target.id) },
+      applied: true,
+      changes: [{ stepId: target.id, stepTitle: target.title, action: 'removeDuplicate' }],
+    };
+  }
+
+  if (issue.kind === 'missingOwner') {
+    const targets = draft.steps.filter((step) => issue.affectedStepIds.includes(step.id) && !step.responsibleRole.trim());
+    if (targets.length === 0) return { draft, applied: false, changes: [] };
+    const ids = new Set(targets.map(({ id }) => id));
+    return {
+      draft: { ...draft, steps: draft.steps.map((step) => ids.has(step.id) ? { ...step, responsibleRole: defaultOwner } : step) },
+      applied: true,
+      changes: targets.map(({ id, title }) => ({ stepId: id, stepTitle: title, action: 'assignOwner' as const, assignedRole: defaultOwner })),
+    };
+  }
+
+  if (issue.kind === 'dependency') {
+    const stepIds = new Set(draft.steps.map(({ id }) => id));
+    const referencedMissingIds = new Set(issue.missingDependencyIds ?? []);
+    const targets = draft.steps
+      .filter((step) => issue.affectedStepIds.includes(step.id))
+      .map((step) => ({
+        step,
+        missing: step.dependsOn.filter((id) => referencedMissingIds.has(id) && !stepIds.has(id)),
+      }))
+      .filter(({ missing }) => missing.length > 0);
+    if (targets.length === 0) return { draft, applied: false, changes: [] };
+    const missingByStepId = new Map(targets.map(({ step, missing }) => [step.id, new Set(missing)]));
+    return {
+      draft: { ...draft, steps: draft.steps.map((step) => {
+        const missingIds = missingByStepId.get(step.id);
+        return missingIds ? { ...step, dependsOn: step.dependsOn.filter((id) => !missingIds.has(id)) } : step;
+      }) },
+      applied: true,
+      changes: targets.map(({ step, missing }) => ({ stepId: step.id, stepTitle: step.title, action: 'removeDependencies' as const, removedDependencyIds: missing })),
+    };
+  }
+
+  return { draft, applied: false, changes: [] };
+}
 
 export interface HrProcessExampleCopy {
   name: string;

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrJobDescriptionDraft, HrRequirementCategory, HrRequirementImportance } from '../lib/hrAlphaContracts';
-import { analyzeHrRequirements, applyHrRequirementCorrection, updateHrRequirement } from '../lib/hrRequirementsAnalysis';
+import { analyzeHrRequirements, applyHrRequirementCorrection, updateHrRequirement, type HrRequirementCorrection } from '../lib/hrRequirementsAnalysis';
+import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
 const EMPTY_DRAFT: HrJobDescriptionDraft = { title: '', originalDescription: '', responsibilities: '', requiredQualifications: '', optionalQualifications: '', employmentConditions: '', benefits: '' };
 const CATEGORIES: readonly HrRequirementCategory[] = ['technicalCompetency', 'professionalExperience', 'education', 'socialCompetency', 'other'];
@@ -17,16 +18,26 @@ export default function HrRequirementsWorkspace({ draft: controlledDraft, onDraf
   const [localDraft, setLocalDraft] = useState(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
   const [analysis, setAnalysis] = useState(() => analyzeHrRequirements(EMPTY_DRAFT));
-  const [pendingIssue, setPendingIssue] = useState<string | null>(null);
+  const [pending, setPending] = useState<{
+    issueId: string;
+    correction: HrRequirementCorrection;
+  } | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useAccessibleDialog(dialogRef, pending !== null, () => setPending(null));
   const runAnalysis = () => setAnalysis(analyzeHrRequirements(draft));
   const edit = (id: string, changes: Parameters<typeof updateHrRequirement>[2]) => setAnalysis((current) => updateHrRequirement(current, id, changes));
   const updateDraft = (updated: HrJobDescriptionDraft) => {
     if (onDraftChange) onDraftChange(updated);
     else setLocalDraft(updated);
   };
+  const confirmCorrection = () => {
+    if (!pending) return;
+    setAnalysis((current) => applyHrRequirementCorrection(current, pending.issueId, pending.correction));
+    setPending(null);
+  };
 
-  return <section aria-labelledby="hr-requirements-title">
-    <h2 id="hr-requirements-title">{t('hrAlpha.requirements.title')}</h2>
+  return <section className="hr-alpha-workspace" data-dialog-scope aria-labelledby="hr-requirements-title">
+    <h2 id="hr-requirements-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.requirements.title')}</h2>
     <p>{t('hrAlpha.requirements.localOnly')}</p>
     <label data-hr-requirement-input="required">{t('hrAlpha.requirements.requiredInput')}<textarea value={draft.requiredQualifications} onChange={(event) => updateDraft({ ...draft, requiredQualifications: event.target.value })} /></label>
     <label data-hr-requirement-input="optional">{t('hrAlpha.requirements.optionalInput')}<textarea value={draft.optionalQualifications} onChange={(event) => updateDraft({ ...draft, optionalQualifications: event.target.value })} /></label>
@@ -44,13 +55,58 @@ export default function HrRequirementsWorkspace({ draft: controlledDraft, onDraf
       <p>{t(`hrAlpha.requirements.issueExplain.${issue.kind}`)}</p>
       <blockquote>{issue.sourceText}</blockquote>
       <p>{t(`hrAlpha.requirements.correctionSuggestion.${issue.kind}`)}</p>
-      <button type="button" onClick={() => setPendingIssue(issue.id)}>{t('hrAlpha.requirements.stageCorrection')}</button>
+      {issue.kind === 'duplicate' ? (
+        <button type="button" onClick={() => setPending({
+          issueId: issue.id,
+          correction: { kind: 'removeDuplicate', requirementId: issue.affectedRequirementIds.at(-1)! },
+        })}>{t('hrAlpha.requirements.removeDuplicate')}</button>
+      ) : issue.kind === 'ambiguous' ? (
+        <button type="button" onClick={() => setPending({
+          issueId: issue.id,
+          correction: { kind: 'replaceText', requirementId: issue.affectedRequirementIds[0], replacementText: '' },
+        })}>{t('hrAlpha.requirements.stageCorrection')}</button>
+      ) : null}
     </article>)}
-    {pendingIssue ? <div role="dialog" aria-modal="true" aria-labelledby="hr-requirements-confirm-title">
+    {pending ? <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="hr-requirements-confirm-title" tabIndex={-1}>
       <h3 id="hr-requirements-confirm-title">{t('hrAlpha.requirements.confirmTitle')}</h3>
-      <p>{t('hrAlpha.requirements.confirmBody')}</p>
-      <button type="button" onClick={() => { setAnalysis((current) => applyHrRequirementCorrection(current, pendingIssue, true)); setPendingIssue(null); }}>{t('hrAlpha.requirements.confirmApply')}</button>
-      <button type="button" onClick={() => setPendingIssue(null)}>{t('hrAlpha.requirements.cancel')}</button>
+      {pending.correction.kind === 'removeDuplicate' ? (
+        <>
+          <p>{t('hrAlpha.requirements.confirmRemoveDuplicate')}</p>
+          {(() => {
+            const target = analysis.requirements.find(({ id }) => id === pending.correction.requirementId);
+            return target ? <blockquote>{t('hrAlpha.requirements.confirmTarget', {
+              field: t(`hrAlpha.requirements.sourceField.${target.sourceField}`),
+              importance: t(`hrAlpha.requirements.importance.${target.importance}`),
+              text: target.text,
+            })}</blockquote> : null;
+          })()}
+          <button type="button" data-dialog-initial-focus onClick={confirmCorrection}>{t('hrAlpha.requirements.confirmRemove')}</button>
+        </>
+      ) : (
+        <>
+          <p>{t('hrAlpha.requirements.confirmReplace', { text: analysis.requirements.find(({ id }) => id === pending.correction.requirementId)?.text ?? '' })}</p>
+          <label>{t('hrAlpha.requirements.proposedText')}
+            <textarea
+              data-dialog-initial-focus
+              value={pending.correction.replacementText}
+              onChange={(event) => {
+                const correction = pending.correction;
+                if (correction.kind !== 'replaceText') return;
+                setPending({
+                  issueId: pending.issueId,
+                  correction: {
+                    kind: 'replaceText',
+                    requirementId: correction.requirementId,
+                    replacementText: event.target.value,
+                  },
+                });
+              }}
+            />
+          </label>
+          <button type="button" disabled={!pending.correction.replacementText.trim()} onClick={confirmCorrection}>{t('hrAlpha.requirements.confirmApply')}</button>
+        </>
+      )}
+      <button type="button" onClick={() => setPending(null)}>{t('hrAlpha.requirements.cancel')}</button>
     </div> : null}
     <p>{t('hrAlpha.requirements.draftUnchanged')}</p>
   </section>;

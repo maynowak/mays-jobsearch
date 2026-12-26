@@ -67,7 +67,13 @@ export default function HrDemoOverview({ onNavigate }: Props) {
                   <Badge tone={activity.status === 'pending' ? 'soon' : 'active'}>{t(statusKey(activity.status))}</Badge>
                   <Button variant="ghost" onClick={() => setSnapshot((current) => ({
                     ...current,
-                    activities: current.activities.map((item) => item.id === activity.id ? { ...item, status: item.status === 'complete' ? 'pending' : 'complete' } : item),
+                    activities: current.activities.map((item) => {
+                      if (item.id !== activity.id) return item;
+                      if (item.status === 'complete') {
+                        return { ...item, status: item.statusBeforeCompletion ?? 'pending', statusBeforeCompletion: undefined };
+                      }
+                      return { ...item, statusBeforeCompletion: item.status, status: 'complete' };
+                    }),
                   }))}>{t(activity.status === 'complete' ? 'hrAlpha.demo.reopenActivity' : 'hrAlpha.demo.completeActivity')}</Button>
                   <Button variant="ghost" onClick={() => onNavigate(activity.target)}>{t('hrAlpha.demo.openActivity')}</Button>
                 </Card>
