@@ -35,7 +35,7 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("zeigt die deutsche Positionierung und beide CTAs", () => {
     renderPage();
     expect(screen.getByText("MAY'S JOB MATCHER")).toBeTruthy();
-    expect(screen.getByText("Finde Jobs,")).toBeTruthy();
+    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
     expect(screen.getByText("die wirklich zu dir passen.")).toBeTruthy();
     expect(
       screen.getByText(/Entdecke Stellen aus mehreren Quellen, definiere eigene Suchprofile/)
@@ -47,7 +47,7 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("zeigt die englische Positionierung und beide CTAs", () => {
     window.localStorage.setItem("mj-lang", "en");
     renderPage();
-    expect(screen.getByText("Find jobs")).toBeTruthy();
+    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
     expect(screen.getByText("that really fit you.")).toBeTruthy();
     expect(
       screen.getByText(/Discover jobs from multiple sources, define your own search profiles/)
@@ -237,12 +237,12 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("EN/DE-Schalter wechselt die Sprache und merkt sie sich", () => {
     renderPage();
     fireEvent.click(screen.getByText("EN"));
-    expect(screen.getByText("Find jobs")).toBeTruthy();
+    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
     expect(screen.getByText("How it works", { selector: "h2" })).toBeTruthy();
     expect(screen.getByText("Ready for your next career move?", { selector: "h2" })).toBeTruthy();
     expect(window.localStorage.getItem("mj-lang")).toBe("en");
     fireEvent.click(screen.getByText("DE"));
-    expect(screen.getByText("Finde Jobs,")).toBeTruthy();
+    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
     expect(screen.getByText("So funktioniert's", { selector: "h2" })).toBeTruthy();
     expect(screen.getByText("Bereit für deinen nächsten Karriereschritt?", { selector: "h2" })).toBeTruthy();
     expect(window.localStorage.getItem("mj-lang")).toBe("de");
