@@ -997,16 +997,16 @@ const en: Dict = {
   "workspace.hr.module.communication":
     "Messages and templates for applicants and colleagues will live in this area. This HR module is upcoming — a local preview with no HR data active.",
   "workspace.hr.module.dataExchange":
-    "Imports and exports of HR data will live in this area. This HR module is upcoming — a local preview with no HR data active.",
+    "HR data exchange is not implemented. No HR import or export actions are available in this area.",
   "workspace.hr.module.settings":
-    "HR workspace preferences will be configured in this area. This HR module is upcoming — a local preview with no HR data active.",
-  "workspace.hr.module.previewBadge": "Upcoming",
+    "HR workspace settings are not implemented. Account preferences remain available in the Career workspace.",
+  "workspace.hr.module.previewBadge": "Not implemented",
   "workspace.hr.module.previewNote":
-    "This HR module is a local preview only. It is not connected to any HR system and follows in a later release.",
+    "This section is a labeled placeholder with no functional controls. It is not connected to an HR system.",
   "workspace.hr.module.noData":
-    "No HR data is active here — nothing is loaded, stored or sent from this preview.",
+    "No HR data is loaded, stored or sent from this placeholder.",
   "workspace.hr.module.settingsReturn":
-    "Use “Return to Career” in the navigation to go back to the Career workspace.",
+    "HR settings are unavailable here. Use “Return to Career” to access existing account settings.",
   "hrAlpha.module.localAlpha": "Local alpha · synthetic data",
   "hrAlpha.demo.title": "HR overview",
   "hrAlpha.demo.syntheticNotice": "Synthetic demonstration data only",
@@ -1464,6 +1464,8 @@ const en: Dict = {
   "hrUx.requirements.metric.sensitive": "Sensitive requirements",
   "hrUx.requirements.metric.review": "Awaiting human review",
   "hrUx.requirements.inspect": "Inspect",
+  "hrUx.requirements.reanalyze": "Re-analyze current source",
+  "hrUx.requirements.staleDetails": "The displayed requirement findings were produced from an earlier source draft. They cannot be applied or marked reviewed until analysis is refreshed.",
   "hrUx.requirements.empty": "No requirements match this filter.",
   "hrUx.requirements.conflictsHeading": "Conflict and redundancy findings",
   "hrUx.requirements.noConflicts": "No conflict or redundancy findings in the current analysis.",
@@ -4462,16 +4464,16 @@ const de: Dict = {
   "workspace.hr.module.communication":
     "Hier liegen Nachrichten und Vorlagen für Bewerberinnen, Bewerber und Kolleginnen, Kollegen. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
   "workspace.hr.module.dataExchange":
-    "Hier liegen Import und Export von HR-Daten. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
+    "Der HR-Datenaustausch ist nicht implementiert. In diesem Bereich gibt es keine HR-Import- oder Exportaktionen.",
   "workspace.hr.module.settings":
-    "Hier werden Einstellungen des HR-Arbeitsbereichs konfiguriert. Dieses HR-Modul folgt später — lokale Vorschau, keine HR-Daten sind aktiv.",
-  "workspace.hr.module.previewBadge": "Demnächst",
+    "Einstellungen für den HR-Arbeitsbereich sind nicht implementiert. Kontoeinstellungen bleiben im Karriere-Arbeitsbereich verfügbar.",
+  "workspace.hr.module.previewBadge": "Nicht implementiert",
   "workspace.hr.module.previewNote":
-    "Dieses HR-Modul ist nur eine lokale Vorschau. Es ist an kein HR-System angebunden und folgt in einer späteren Version.",
+    "Dieser Bereich ist ein gekennzeichneter Platzhalter ohne funktionale Steuerelemente. Er ist nicht mit einem HR-System verbunden.",
   "workspace.hr.module.noData":
-    "Hier sind keine HR-Daten aktiv — aus dieser Vorschau wird nichts geladen, gespeichert oder gesendet.",
+    "Aus diesem Platzhalter werden keine HR-Daten geladen, gespeichert oder gesendet.",
   "workspace.hr.module.settingsReturn":
-    "Mit „Zurück zu Karriere“ in der Navigation wechselst du zurück zum Karriere-Arbeitsbereich.",
+    "HR-Einstellungen sind hier nicht verfügbar. Nutze „Zurück zu Karriere“, um die vorhandenen Kontoeinstellungen zu öffnen.",
   "hrAlpha.module.localAlpha": "Lokale Alpha · synthetische Daten",
   "hrAlpha.demo.title": "HR-Übersicht",
   "hrAlpha.demo.syntheticNotice": "Ausschließlich synthetische Beispieldaten",
@@ -4929,6 +4931,8 @@ const de: Dict = {
   "hrUx.requirements.metric.sensitive": "Sensible Anforderungen",
   "hrUx.requirements.metric.review": "Warten auf menschliche Prüfung",
   "hrUx.requirements.inspect": "Prüfen",
+  "hrUx.requirements.reanalyze": "Aktuelle Quelle neu analysieren",
+  "hrUx.requirements.staleDetails": "Die angezeigten Anforderungsbefunde stammen aus einem älteren Quellentwurf. Sie können erst nach der Aktualisierung übernommen oder als geprüft markiert werden.",
   "hrUx.requirements.empty": "Keine Anforderungen entsprechen diesem Filter.",
   "hrUx.requirements.conflictsHeading": "Konflikt- und Redundanzbefunde",
   "hrUx.requirements.noConflicts": "In der aktuellen Analyse gibt es keine Konflikt- oder Redundanzbefunde.",

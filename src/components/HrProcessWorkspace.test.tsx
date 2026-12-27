@@ -67,6 +67,8 @@ describe('HrProcessWorkspace', () => {
     const originalSteps = screen.getAllByDisplayValue('Review interview request');
     fireEvent.change(originalSteps[0], { target: { value: 'Coordinate availability' } });
     fireEvent.change(originalSteps[1], { target: { value: 'Coordinate availability' } });
+    expect(Array.from(document.querySelectorAll('[data-hr-ux-analysis-state]'))
+      .every((status) => status.textContent?.includes('Analysis recalculates from this local draft.'))).toBe(true);
     const applyButton = screen.getByRole('button', { name: 'Review proposal change' });
     expect(applyButton).toBeEnabled();
     applyButton.focus();

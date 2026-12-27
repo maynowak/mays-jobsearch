@@ -54,11 +54,22 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
   const currentDraftKey = JSON.stringify(draft);
   const analysisState = !analysedDraftKey ? 'notRun' : analysedDraftKey === currentDraftKey ? 'current' : 'stale';
   const workingArrangementIssues = useMemo(() => findHrWorkingArrangementConflicts(draft), [draft]);
-  const interviewPlan = useMemo(() => buildHrInterviewPlan({ jobDescription: draft, requirements: analysis }, lang), [analysis, draft, lang]);
+  // Interview eligibility must always use current source text. While the
+  // requirements review is stale/not-run, never pass its old rows downstream.
+  const interviewRequirements = useMemo(
+    () => analysisState === 'current' ? analysis : analyzeHrRequirements(draft),
+    [analysis, analysisState, draft],
+  );
+  const interviewPlan = useMemo(() => buildHrInterviewPlan({ jobDescription: draft, requirements: interviewRequirements }, lang), [draft, interviewRequirements, lang]);
   const allIssues = [...analysis.issues, ...workingArrangementIssues];
   const requirementById = new Map(analysis.requirements.map((requirement) => [requirement.id, requirement]));
-  const externalStatus = (item: HrRequirementIssue): 'requiresReview' | 'reviewed' =>
-    externalReviewStatuses[item.id] ?? item.reviewStatus;
+  const issueReviewKey = (item: HrRequirementIssue): string => `${item.id}\u0000${item.sourceText}`;
+  const safetyReviewKey = (id: string, sourceText: string): string => `${id}\u0000${sourceText}`;
+  const issueIsStale = (item: HrRequirementIssue): boolean =>
+    analysisState !== 'current' && analysis.issues.some((candidate) => candidate.id === item.id);
+  const externalStatus = (item: HrRequirementIssue): 'requiresReview' | 'reviewed' => issueIsStale(item)
+    ? 'requiresReview'
+    : externalReviewStatuses[issueReviewKey(item)] ?? item.reviewStatus;
   const reviewIds = new Set<string>();
   allIssues.forEach((item) => {
     if (externalStatus(item) !== 'requiresReview') return;
@@ -66,7 +77,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
     else item.affectedRequirementIds.forEach((id) => reviewIds.add(id));
   });
   interviewPlan.safetyWarnings.forEach((warning) => {
-    if (safetyReviewStatuses[warning.id] !== 'reviewed') reviewIds.add(warning.requirementId);
+    if (safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] !== 'reviewed') reviewIds.add(warning.requirementId);
   });
 
   const duplicateCount = allIssues.filter((item) => ['duplicate', 'semanticDuplicate', 'partialOverlap'].includes(item.kind)).length;
@@ -100,6 +111,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
     setAnalysis(next);
     setAnalysedDraftKey(currentDraftKey);
     setExternalReviewStatuses({});
+    setSafetyReviewStatuses({});
   };
   const editRequirement = (id: string, changes: Parameters<typeof updateHrRequirement>[2]) =>
     setAnalysis((current) => updateHrRequirement(current, id, changes));
@@ -108,11 +120,15 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
     if (analysis.issues.some((item) => item.id === issue.id)) {
       setAnalysis((current) => setHrRequirementIssueReviewStatus(current, issue.id, nextStatus));
     } else {
-      setExternalReviewStatuses((current) => ({ ...current, [issue.id]: nextStatus }));
+      setExternalReviewStatuses((current) => ({ ...current, [issueReviewKey(issue)]: nextStatus }));
     }
   };
   const confirmCorrection = () => {
     if (!pending) return;
+    if (analysisState !== 'current') {
+      setPending(null);
+      return;
+    }
     setAnalysis((current) => applyHrRequirementCorrection(current, pending.issueId, pending.correction));
     setPending(null);
   };
@@ -136,7 +152,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
   };
 
   const renderIssue = (item: HrRequirementIssue) => (
-    <article key={item.id} data-hr-requirement-issue-kind={item.kind} data-review-status={externalStatus(item)}>
+    <article key={item.id} data-hr-requirement-issue-kind={item.kind} data-review-status={externalStatus(item)} data-issue-stale={issueIsStale(item)}>
       <header className="hr-ux-requirement-card__header">
         <h4>{t(`hrUx.requirements.issueKind.${item.kind}`)}</h4>
         <span className={`ui-badge ${externalStatus(item) === 'reviewed' ? 'ui-badge-active' : 'ui-badge-soon'}`}>
@@ -155,17 +171,17 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
       <blockquote>{item.sourceText}</blockquote>
       <p data-hr-requirement-suggestion>{t(issueSuggestionKey(item.kind))}</p>
       {item.kind === 'duplicate' && item.affectedRequirementIds.length > 0 ? (
-        <button type="button" data-hr-requirement-stage-correction={item.id} onClick={() => setPending({
+        <button type="button" data-hr-requirement-stage-correction={item.id} disabled={issueIsStale(item)} onClick={() => setPending({
           issueId: item.id,
           correction: { kind: 'removeDuplicate', requirementId: item.affectedRequirementIds.at(-1)! },
         })}>{t('hrAlpha.requirements.removeDuplicate')}</button>
       ) : item.kind === 'ambiguous' && item.affectedRequirementIds[0] ? (
-        <button type="button" data-hr-requirement-stage-correction={item.id} onClick={() => setPending({
+        <button type="button" data-hr-requirement-stage-correction={item.id} disabled={issueIsStale(item)} onClick={() => setPending({
           issueId: item.id,
           correction: { kind: 'replaceText', requirementId: item.affectedRequirementIds[0], replacementText: '' },
         })}>{t('hrAlpha.requirements.stageCorrection')}</button>
       ) : null}
-      <button type="button" data-hr-requirement-review={item.id} onClick={() => setIssueReviewed(item)}>
+      <button type="button" data-hr-requirement-review={item.id} disabled={issueIsStale(item)} onClick={() => setIssueReviewed(item)}>
         {t(externalStatus(item) === 'reviewed' ? 'hrUx.requirements.markNeedsReview' : 'hrUx.requirements.markReviewed')}
       </button>
     </article>
@@ -199,10 +215,15 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
         ))}
       </div>
 
+      <div role="status" data-hr-requirements-freshness={analysisState}>
+        <p data-hr-requirements-analysis-state={analysisState}>{t(`hrUx.analysis.${analysisState}`)}</p>
+        {analysisState === 'stale' ? <p>{t('hrUx.requirements.staleDetails')}</p> : null}
+        {analysisState !== 'current' ? <button type="button" data-hr-requirements-reanalyze onClick={runAnalysis}>{t('hrUx.requirements.reanalyze')}</button> : null}
+      </div>
+
       <section id="hr-requirements-panel-overview" role="tabpanel" aria-labelledby="hr-requirements-tab-overview" hidden={activeView !== 'overview'} data-hr-requirements-summary>
         <header className="hr-ux-analysis-header">
           <h3>{t('hrUx.requirements.summary')}</h3>
-          <span data-hr-requirements-analysis-state={analysisState}>{t(`hrUx.analysis.${analysisState}`)}</span>
         </header>
         <div className="hr-req-summary-grid">
           {summaryMetrics.map(([id, value]) => (
@@ -237,7 +258,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
           {filteredRequirements.map((item, index) => {
             const relatedIssues = allIssues.filter((candidate) => candidate.affectedRequirementIds.includes(item.id));
             const needsReview = relatedIssues.some((candidate) => externalStatus(candidate) === 'requiresReview')
-              || interviewPlan.safetyWarnings.some((warning) => warning.requirementId === item.id && safetyReviewStatuses[warning.id] !== 'reviewed');
+              || interviewPlan.safetyWarnings.some((warning) => warning.requirementId === item.id && safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] !== 'reviewed');
             return (
               <details key={item.id} className="hr-ux-disclosure" open={index === 0} data-hr-requirement-card={item.id}>
                 <summary>
@@ -273,12 +294,15 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
         <h3>{t('hrUx.requirements.reviewHeading')} ({reviewIds.size})</h3>
         {allIssues.filter((item) => externalStatus(item) === 'requiresReview').map(renderIssue)}
         {interviewPlan.safetyWarnings.map((warning) => (
-          <article key={warning.id} data-hr-requirement-safety-warning={warning.requirementId} data-review-status={safetyReviewStatuses[warning.id] ?? 'requiresReview'}>
+          <article key={warning.id} data-hr-requirement-safety-warning={warning.requirementId} data-review-status={safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] ?? 'requiresReview'}>
             <h4>{t('hrAlpha.interview.safety')}</h4>
             <p>{warning.explanation}</p>
             <blockquote>{warning.sourceText}</blockquote>
-            <button type="button" data-hr-requirement-safety-review={warning.id} onClick={() => setSafetyReviewStatuses((current) => ({ ...current, [warning.id]: current[warning.id] === 'reviewed' ? 'requiresReview' : 'reviewed' }))}>
-              {t(safetyReviewStatuses[warning.id] === 'reviewed' ? 'hrUx.requirements.markNeedsReview' : 'hrUx.requirements.markReviewed')}
+            <button type="button" data-hr-requirement-safety-review={warning.id} onClick={() => setSafetyReviewStatuses((current) => {
+              const key = safetyReviewKey(warning.id, warning.sourceText);
+              return { ...current, [key]: current[key] === 'reviewed' ? 'requiresReview' : 'reviewed' };
+            })}>
+              {t(safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] === 'reviewed' ? 'hrUx.requirements.markNeedsReview' : 'hrUx.requirements.markReviewed')}
             </button>
           </article>
         ))}
@@ -297,7 +321,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
                 text: target.text,
               })}</blockquote> : null;
             })()}
-            <button type="button" data-dialog-initial-focus onClick={confirmCorrection}>{t('hrAlpha.requirements.confirmRemove')}</button>
+            <button type="button" data-dialog-initial-focus disabled={analysisState !== 'current'} onClick={confirmCorrection}>{t('hrAlpha.requirements.confirmRemove')}</button>
           </>
         ) : (
           <>
@@ -308,7 +332,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
                 if (correction.kind === 'replaceText') setPending({ issueId: pending.issueId, correction: { kind: 'replaceText', requirementId: correction.requirementId, replacementText: event.target.value } });
               }} />
             </label>
-            <button type="button" disabled={!pending.correction.replacementText.trim()} onClick={confirmCorrection}>{t('hrAlpha.requirements.confirmApply')}</button>
+            <button type="button" disabled={analysisState !== 'current' || !pending.correction.replacementText.trim()} onClick={confirmCorrection}>{t('hrAlpha.requirements.confirmApply')}</button>
           </>
         )}
         <button type="button" onClick={() => setPending(null)}>{t('hrAlpha.requirements.cancel')}</button>

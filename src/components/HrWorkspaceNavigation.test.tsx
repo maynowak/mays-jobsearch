@@ -61,11 +61,10 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     currentLabel: 'Aktueller Bereich',
     activeLabel: 'aktuell',
     back: 'Zurück zu Karriere',
-    previewBadge: 'Demnächst',
-    previewNoteSnippet:
-      'Dieses HR-Modul ist nur eine lokale Vorschau.',
-    noDataSnippet: 'Hier sind keine HR-Daten aktiv',
-    settingsReturnSnippet: 'Karriere-Arbeitsbereich',
+    previewBadge: 'Nicht implementiert',
+    previewNoteSnippet: 'Dieser Bereich ist ein gekennzeichneter Platzhalter',
+    noDataSnippet: 'Aus diesem Platzhalter werden keine HR-Daten geladen',
+    settingsReturnSnippet: 'HR-Einstellungen sind hier nicht verfügbar',
     demoTitle: 'HR-Übersicht',
     jobTitle: 'Stellenbeschreibungs-Editor',
     processTitle: 'HR-Prozessintelligenz',
@@ -110,12 +109,12 @@ const COPY: Record<LangCode, LocalizedCopy> = {
       {
         id: 'dataExchange',
         label: 'Datenaustausch',
-        descriptionSnippet: 'Import und Export von HR-Daten',
+        descriptionSnippet: 'Der HR-Datenaustausch ist nicht implementiert',
       },
       {
         id: 'settings',
         label: 'Einstellungen',
-        descriptionSnippet: 'Einstellungen des HR-Arbeitsbereichs',
+        descriptionSnippet: 'Einstellungen für den HR-Arbeitsbereich sind nicht implementiert',
       },
     ],
   },
@@ -126,10 +125,10 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     currentLabel: 'Current section',
     activeLabel: 'current',
     back: 'Return to Career',
-    previewBadge: 'Upcoming',
-    previewNoteSnippet: 'This HR module is a local preview only.',
-    noDataSnippet: 'No HR data is active here',
-    settingsReturnSnippet: 'Career workspace',
+    previewBadge: 'Not implemented',
+    previewNoteSnippet: 'This section is a labeled placeholder',
+    noDataSnippet: 'No HR data is loaded, stored or sent from this placeholder',
+    settingsReturnSnippet: 'HR settings are unavailable here',
     demoTitle: 'HR overview',
     jobTitle: 'Job description editor',
     processTitle: 'HR process intelligence',
@@ -174,12 +173,12 @@ const COPY: Record<LangCode, LocalizedCopy> = {
       {
         id: 'dataExchange',
         label: 'Data Exchange',
-        descriptionSnippet: 'Imports and exports of HR data',
+        descriptionSnippet: 'HR data exchange is not implemented',
       },
       {
         id: 'settings',
         label: 'Settings',
-        descriptionSnippet: 'HR workspace preferences will be configured',
+        descriptionSnippet: 'HR workspace settings are not implemented',
       },
     ],
   },
@@ -234,8 +233,13 @@ function expectModuleState(copy: LocalizedCopy, section: SectionCopy) {
     const functionalTitle = section.id === 'overview' ? copy.demoTitle : section.id === 'recruiting' ? copy.jobTitle : section.id === 'processManagement' ? copy.processTitle : section.id === 'communication' ? copy.communicationTitle : copy.requirementsTitle;
     expect(root).toHaveTextContent(functionalTitle);
     expect(main).not.toHaveTextContent(copy.previewNoteSnippet);
+    expect(main.querySelector('[data-hr-module-placeholder]')).toBeNull();
     return;
   }
+  const placeholder = main.querySelector<HTMLElement>(`[data-hr-module-placeholder="${section.id}"]`);
+  expect(placeholder).not.toBeNull();
+  expect(placeholder).toHaveAttribute('data-hr-module-placeholder-status', 'notImplemented');
+  expect(placeholder?.querySelectorAll('button, input, select, textarea')).toHaveLength(0);
   expect(main).toHaveTextContent(section.descriptionSnippet);
   expect(main).toHaveTextContent(copy.previewBadge);
   expect(main).toHaveTextContent(copy.previewNoteSnippet);

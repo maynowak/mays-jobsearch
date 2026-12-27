@@ -70,6 +70,27 @@ describe('HrRequirementsWorkspace', () => {
     expect(document.querySelector('[data-hr-requirements-metric="review"] p')).toHaveTextContent('0');
   });
 
+  it('marks prior findings stale after a source edit and requires explicit re-analysis before review/apply', () => {
+    render(<HrRequirementsWorkspace />);
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.requirements' }));
+    const source = screen.getAllByLabelText('hrAlpha.requirements.requiredInput')[0];
+    fireEvent.change(source, { target: { value: 'Team player' } });
+    fireEvent.click(screen.getByRole('button', { name: 'hrAlpha.requirements.analyze' }));
+    expect(document.querySelector('[data-hr-requirements-analysis-state]')).toHaveAttribute('data-hr-requirements-analysis-state', 'current');
+
+    fireEvent.change(source, { target: { value: 'Python' } });
+    expect(document.querySelector('[data-hr-requirements-analysis-state]')).toHaveAttribute('data-hr-requirements-analysis-state', 'stale');
+    fireEvent.click(screen.getByRole('tab', { name: 'hrUx.requirements.view.conflicts' }));
+    const staleIssue = document.querySelector('[data-hr-requirements-conflicts] [data-hr-requirement-issue-kind="ambiguous"]');
+    expect(staleIssue).toHaveAttribute('data-issue-stale', 'true');
+    expect(within(staleIssue as HTMLElement).getByRole('button', { name: 'hrAlpha.requirements.stageCorrection' })).toBeDisabled();
+    expect(within(staleIssue as HTMLElement).getByRole('button', { name: 'hrUx.requirements.markReviewed' })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'hrUx.requirements.reanalyze' }));
+    expect(document.querySelector('[data-hr-requirements-analysis-state]')).toHaveAttribute('data-hr-requirements-analysis-state', 'current');
+    expect(document.querySelector('[data-hr-requirements-conflicts] [data-hr-requirement-issue-kind="ambiguous"]')).toBeNull();
+  });
+
   it('does not call fetch or browser storage', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const getSpy = vi.spyOn(Storage.prototype, 'getItem');

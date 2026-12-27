@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no paid fallback authorized or initiated |
 | Review verdict | `NOT_REVIEWED` — independent review is reserved for P5 and remains resource-blocked |
-| Checkpoint and resume point | P2 focused suites/build pass; commit/push pending. Continue with P3 only after this P2 package checkpoint. |
+| Checkpoint and resume point | P2 implementation/report checkpoint `59fd9a023c4102d8f19ae59684eaa007234c520a` was pushed; local SSH signature verification is unavailable because `gpg.ssh.allowedSignersFile` is not configured. Continue with P3. |
 
 ## Orchestration and file ownership
 
@@ -58,7 +58,7 @@ The requested paired agents were not started: prior authorized free-model calls 
 
 ### 1. current status
 
-`P2 HR-02/HR-03 IMPLEMENTED / 16 FOCUSED TESTS + BUILD PASS / VISUAL BROWSER GATE RESERVED FOR P5 / P2 CHECKPOINT PENDING.`
+`P2 HR-02/HR-03 IMPLEMENTED / 16 FOCUSED TESTS + BUILD PASS / P2 CHECKPOINT PUSHED / VISUAL BROWSER GATE RESERVED FOR P5.`
 
 ### 2. audit date/time
 
@@ -66,7 +66,7 @@ The requested paired agents were not started: prior authorized free-model calls 
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 38aef4fcf8dd568142c9b2a36e269db0e3182d2b` at P2 work start; remote feature branch matched this SHA.
+`resume/jm-hr-workspace-isolation-acceptance-01 @ 59fd9a023c4102d8f19ae59684eaa007234c520a` at P2 checkpoint; pushed to the remote feature branch.
 
 ### 4. audit scope
 
@@ -106,7 +106,7 @@ P2 HR background/readability styling and deterministic communication template va
 
 ### 10. Git status
 
-P2 product changes and P1 report/audit correction are local and uncommitted at the P2 report checkpoint; current status is authoritative. No destructive/reset/stash operation occurred.
+P2 code/report commit `59fd9a023c4102d8f19ae59684eaa007234c520a` was pushed to the feature branch after a fresh remote SHA check. Worktree was clean at that checkpoint; no destructive/reset/stash operation occurred.
 
 ### 11. files changed, if any
 
@@ -137,10 +137,10 @@ P2 product changes and P1 report/audit correction are local and uncommitted at t
 
 ### 15. recommended next actions
 
-1. Commit and push P2 after fresh remote SHA check — Commander; do not merge or manually deploy.
-2. Proceed to P3 only after P2 checkpoint, sequentially if no authorized agent capacity is available — Commander.
-3. Reserve browser visual/contrast checks for P5 — Commander.
+1. Continue P3 after the pushed P2 checkpoint — Commander; sequential because no authorized free agent capacity is available.
+2. Reserve browser visual/contrast checks for P5 — Commander.
+3. Keep the owner acceptance, no-main-merge and no-manual-deployment boundaries unchanged — Commander.
 
 ### 16. current resume point
 
-`P2 implementation and targeted tests/build pass. Commit/push the P2 package, then begin P3; paired agents remain unavailable and no paid fallback is authorized.`
+`P2 checkpoint is pushed at 59fd9a023c4102d8f19ae59684eaa007234c520a. Begin P3 sequentially; paired agents remain unavailable and no paid fallback is authorized.`

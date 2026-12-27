@@ -59,6 +59,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   ];
 
   const activeModule = resolveHrNavigationSection(activeSection);
+  const isFunctionalActiveModule = ['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection);
 
   useEffect(() => {
     if (!pendingTargetId) return;
@@ -145,8 +146,11 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
           <Card className="hr-workspace-shell__module hr-workspace-shell__module--functional">
             <div className="dashboard-v2__card-heading">
               <h2 id="hr-workspace-module-title">{t(activeModule.labelKey)}</h2>
-              <Badge tone={['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection) ? 'active' : 'soon'}>
-                {['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection)
+              <Badge
+                tone={isFunctionalActiveModule ? 'active' : 'soon'}
+                data-hr-module-placeholder-status={isFunctionalActiveModule ? undefined : 'notImplemented'}
+              >
+                {isFunctionalActiveModule
                   ? t('hrAlpha.module.localAlpha') : t('workspace.hr.module.previewBadge')}
               </Badge>
             </div>
@@ -195,17 +199,24 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
             <div data-hr-module="communication" tabIndex={-1} hidden={activeSection !== 'communication'} inert={activeSection !== 'communication'}>
               <HrCommunicationWorkspace />
             </div>
-            {!['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection) ? (
-              <>
+            {!isFunctionalActiveModule ? (
+              <section
+                className="hr-workspace-shell__placeholder"
+                role="status"
+                aria-label={t('workspace.hr.module.previewBadge')}
+                data-hr-module-placeholder={activeSection}
+                data-hr-module-placeholder-status="notImplemented"
+              >
+                <p data-hr-module-placeholder-label>{t('workspace.hr.module.previewBadge')}</p>
                 <p className="field-hint">{t(activeModule.descriptionKey)}</p>
                 <p className="field-hint">{t('workspace.hr.module.previewNote')}</p>
                 <p className="field-hint">{t('workspace.hr.module.noData')}</p>
                 {activeModule.id === 'settings' ? (
-                  <p className="field-hint">
+                  <p className="field-hint" data-hr-settings-alternative>
                     {t('workspace.hr.module.settingsReturn')}
                   </p>
                 ) : null}
-              </>
+              </section>
             ) : null}
           </Card>
         </main>
