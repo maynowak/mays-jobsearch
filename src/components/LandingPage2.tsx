@@ -5,6 +5,7 @@ import MatchPulse from "./MatchPulse";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import { useLang } from "../i18n";
+import { setDemoMode } from "../lib/demoMode";
 
 // ---------------------------------------------------------------------------
 // PRODUKTIONS-LANDINGPAGE — diese Komponente rendert "/" (Root-Domain).
@@ -62,13 +63,15 @@ interface Lp2Copy {
   finalTitle: string;
   finalText: string;
   finalButton: string;
+  demoButtonLabel: string;
 }
 
 const STRINGS: Record<Lp2Lang, Lp2Copy> = {
   de: {
     eyebrow: "MAY'S JOB MATCHER",
-    titleA: "Finde Jobs,",
+    titleA: "Mays Jobsearch",
     titleAccent: "die wirklich zu dir passen.",
+    demoButtonLabel: "Demo ausprobieren",
     subtitle:
       "Entdecke Stellen aus mehreren Quellen, definiere eigene Suchprofile und vergleiche Anforderungen mit deinen Qualifikationen – auf Wunsch mit KI-Unterstützung.",
     findJobs: "Jetzt passende Jobs finden",
@@ -144,8 +147,9 @@ const STRINGS: Record<Lp2Lang, Lp2Copy> = {
   },
   en: {
     eyebrow: "MAY'S JOB MATCHER",
-    titleA: "Find jobs",
+    titleA: "Mays Jobsearch",
     titleAccent: "that really fit you.",
+    demoButtonLabel: "Try the demo",
     subtitle:
       "Discover jobs from multiple sources, define your own search profiles and compare requirements with your skills – with optional AI support.",
     findJobs: "Find matching jobs now",
@@ -255,8 +259,6 @@ export default function LandingPage2(): React.ReactElement {
           <p className="lp2-kicker">{t.eyebrow}</p>
           <h1 className="lp2-title">
             {t.titleA}
-            <br />
-            <span className="lp2-title-accent">{t.titleAccent}</span>{" "}
             <MatchPulse label={t.matchPulseLabel} />
           </h1>
           <p className="lp2-subtitle">{t.subtitle}</p>
@@ -267,6 +269,12 @@ export default function LandingPage2(): React.ReactElement {
             <a className="lp2-cta-secondary" href="#lp2-how">
               {t.learnMore}
             </a>
+            <button className="lp2-cta-demo" aria-label={t.demoButtonLabel} onClick={() => {
+              setDemoMode(true);
+              window.location.href = '/profil';
+            }}>
+              ▶{t.demoButtonLabel}
+            </button>
           </div>
           <p className="lp2-hero-note">{t.heroNote}</p>
         </div>
