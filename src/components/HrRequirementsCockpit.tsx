@@ -31,12 +31,13 @@ type PendingCorrection = { issueId: string; correction: HrRequirementCorrection 
 interface Props {
   draft?: HrJobDescriptionDraft;
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
+  onOpenInterview?: () => void;
 }
 
 const issueExplanationKey = (kind: HrRequirementIssue['kind']): string => `hrUx.requirements.issue.${kind}.explanation`;
 const issueSuggestionKey = (kind: HrRequirementIssue['kind']): string => `hrUx.requirements.issue.${kind}.suggestion`;
 
-export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftChange }: Props) {
+export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftChange, onOpenInterview }: Props) {
   const { lang, t } = useLang();
   const [localDraft, setLocalDraft] = useState(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
@@ -145,20 +146,25 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
     tabRefs.current[nextIndex]?.focus();
   };
   const focusInterviewWorkspace = () => {
+    if (onOpenInterview) {
+      onOpenInterview();
+      return;
+    }
     const target = document.getElementById('hr-interview-title');
     if (!target) return;
     target.scrollIntoView?.({ block: 'start' });
     target.focus({ preventScroll: true });
   };
 
-  const renderIssue = (item: HrRequirementIssue) => (
-    <article key={item.id} data-hr-requirement-issue-kind={item.kind} data-review-status={externalStatus(item)} data-issue-stale={issueIsStale(item)}>
-      <header className="hr-ux-requirement-card__header">
-        <h4>{t(`hrUx.requirements.issueKind.${item.kind}`)}</h4>
+  const renderIssue = (item: HrRequirementIssue, open = true) => (
+    <details key={item.id} className="hr-ux-disclosure hr-ux-requirement-issue" open={open} data-hr-requirement-issue-kind={item.kind} data-review-status={externalStatus(item)} data-issue-stale={issueIsStale(item)}>
+      <summary className="hr-ux-requirement-card__header">
+        <strong>{t(`hrUx.requirements.issueKind.${item.kind}`)}</strong>
         <span className={`ui-badge ${externalStatus(item) === 'reviewed' ? 'ui-badge-active' : 'ui-badge-soon'}`}>
           {t(externalStatus(item) === 'reviewed' ? 'hrUx.requirements.reviewStatus.reviewed' : 'hrUx.requirements.reviewStatus.requiresReview')}
         </span>
-      </header>
+      </summary>
+      <div className="hr-ux-requirement-issue__details">
       <p>{t(issueExplanationKey(item.kind))}</p>
       {item.affectedRequirementIds.length > 0 ? (
         <ul data-hr-requirement-related>
@@ -184,7 +190,8 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
       <button type="button" data-hr-requirement-review={item.id} disabled={issueIsStale(item)} onClick={() => setIssueReviewed(item)}>
         {t(externalStatus(item) === 'reviewed' ? 'hrUx.requirements.markNeedsReview' : 'hrUx.requirements.markReviewed')}
       </button>
-    </article>
+      </div>
+    </details>
   );
 
   return (
@@ -281,7 +288,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
 
       <section id="hr-requirements-panel-conflicts" role="tabpanel" aria-labelledby="hr-requirements-tab-conflicts" hidden={activeView !== 'conflicts'} data-hr-requirements-conflicts>
         <h3>{t('hrUx.requirements.conflictsHeading')} ({allIssues.length})</h3>
-        {allIssues.length === 0 ? <p>{t('hrUx.requirements.noConflicts')}</p> : allIssues.map(renderIssue)}
+        {allIssues.length === 0 ? <p>{t('hrUx.requirements.noConflicts')}</p> : allIssues.map((item, index) => renderIssue(item, index === 0))}
       </section>
 
       <section id="hr-requirements-panel-interview" role="tabpanel" aria-labelledby="hr-requirements-tab-interview" hidden={activeView !== 'interview'} data-hr-requirements-interview-handoff>
@@ -292,7 +299,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
 
       <section id="hr-requirements-panel-review" role="tabpanel" aria-labelledby="hr-requirements-tab-review" hidden={activeView !== 'review'} data-hr-requirements-review-items>
         <h3>{t('hrUx.requirements.reviewHeading')} ({reviewIds.size})</h3>
-        {allIssues.filter((item) => externalStatus(item) === 'requiresReview').map(renderIssue)}
+        {allIssues.filter((item) => externalStatus(item) === 'requiresReview').map((item) => renderIssue(item, true))}
         {interviewPlan.safetyWarnings.map((warning) => (
           <article key={warning.id} data-hr-requirement-safety-warning={warning.requirementId} data-review-status={safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] ?? 'requiresReview'}>
             <h4>{t('hrAlpha.interview.safety')}</h4>

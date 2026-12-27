@@ -32,6 +32,7 @@ interface LocalizedCopy {
   currentLabel: string;
   activeLabel: string;
   back: string;
+  backToTop: string;
   previewBadge: string;
   previewNoteSnippet: string;
   noDataSnippet: string;
@@ -61,6 +62,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     currentLabel: 'Aktueller Bereich',
     activeLabel: 'aktuell',
     back: 'Zurück zu Karriere',
+    backToTop: 'Nach oben',
     previewBadge: 'Nicht implementiert',
     previewNoteSnippet: 'Dieser Bereich ist ein gekennzeichneter Platzhalter',
     noDataSnippet: 'Aus diesem Platzhalter werden keine HR-Daten geladen',
@@ -125,6 +127,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     currentLabel: 'Current section',
     activeLabel: 'current',
     back: 'Return to Career',
+    backToTop: 'Back to top',
     previewBadge: 'Not implemented',
     previewNoteSnippet: 'This section is a labeled placeholder',
     noDataSnippet: 'No HR data is loaded, stored or sent from this placeholder',
@@ -418,13 +421,26 @@ describe.each(['de', 'en'] as const)(
       expect(document.querySelector('[data-hr-module="hrIntelligence"]')).toBeVisible();
       expect(document.activeElement).toHaveAttribute('id', 'hr-requirements-title');
 
+      fireEvent.click(document.querySelector('[data-hr-requirements-view="interview"]')!);
+      fireEvent.click(document.querySelector('[data-hr-requirements-open-interview]')!);
+      expect(document.querySelector('[data-hr-panel-disclosure="interview"]')).toHaveAttribute('open');
+      expect(document.activeElement).toHaveAttribute('id', 'hr-interview-title');
+
+      fireEvent.click(quickNav.querySelector('[data-hr-quick-target="interview"]')!);
+      expect(document.querySelector('[data-hr-panel-disclosure="interview"]')).toHaveAttribute('open');
+      expect(document.activeElement).toHaveAttribute('id', 'hr-interview-title');
+
+      fireEvent.click(quickNav.querySelector('[data-hr-quick-target="newWork"]')!);
+      expect(document.querySelector('[data-hr-panel-disclosure="newWork"]')).toHaveAttribute('open');
+      expect(document.activeElement).toHaveAttribute('id', 'hr-work-intelligence-title');
+
       fireEvent.click(quickNav.querySelector('[data-hr-quick-target="bureaucracyDashboard"]')!);
       expect(document.querySelector('[data-hr-module="processManagement"]')).toBeVisible();
       expect(document.activeElement).toHaveAttribute('id', 'hr03-bureaucracy-dashboard-title');
       expect(quickNav.querySelector('[data-hr-quick-target="bureaucracyDashboard"]')).toHaveAttribute('aria-current', 'page');
     });
 
-    it('defaults to HR Overview with localized empty state and active indicators', () => {
+  it('defaults to HR Overview with localized empty state and active indicators', () => {
       renderHrShell(lang);
       const nav = getNavigation(copy);
       const select = getMobileSelect(copy);
@@ -652,6 +668,14 @@ describe('HR workspace localization and non-persistence', () => {
     expect(enText).not.toContain(COPY.de.navTitle);
     expect(deText).not.toContain(COPY.en.back);
     expect(deText).not.toContain(COPY.en.navTitle);
+  });
+
+  it.each(['de', 'en'] as const)('provides an accessible HR Back-to-Top link without changing the route (%s)', (lang) => {
+    const copy = COPY[lang];
+    renderHrShell(lang);
+    const backToTop = screen.getByRole('link', { name: copy.backToTop });
+    expect(backToTop).toHaveAttribute('href', '#hr-workspace-shell-title');
+    expect(backToTop).toHaveAttribute('data-hr-back-to-top');
   });
 
   it('does not call fetch or write browser storage during HR navigation and Return to Career actions', () => {

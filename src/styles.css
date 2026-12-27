@@ -900,7 +900,7 @@ body {
 
 .hr-workspace-shell__quick-nav-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   align-items: start;
   gap: 0.625rem;
   min-width: 0;
@@ -962,6 +962,51 @@ body {
   content: '✓';
   margin-inline-start: 0.5rem;
   color: var(--brand-dark);
+}
+
+.hr-workspace-shell__panel-disclosure {
+  margin-block: 0.75rem;
+}
+
+.hr-workspace-shell__panel-disclosure > summary {
+  font-size: var(--text-md, 1rem);
+}
+
+.hr-workspace-shell__back-to-top {
+  position: sticky;
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0 0 auto;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hr-workspace-shell__back-to-top:hover {
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent) 8%);
+}
+
+@media (min-width: 1024px) {
+  .hr-workspace-shell .hr-workspace-shell__layout {
+    grid-template-columns: minmax(13rem, 0.24fr) minmax(0, 1.76fr);
+    gap: clamp(1rem, 1.8vw, 1.75rem);
+  }
+
+  .hr-workspace-shell .hr-workspace-shell__nav-card {
+    top: calc(var(--navbar-height, 60px) + var(--space-3));
+  }
 }
 
 .hr-workspace-shell .hr-alpha-workspace [data-basis='calculated'] {
@@ -26106,6 +26151,56 @@ button.application-status-badge:focus-visible,
 .hr-alpha-workspace[data-hr-interview-workspace] input {
   min-height: 2.75rem;
   max-width: 100%;
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] .hr-ux-interview-question-group {
+  margin-block: 0.75rem;
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] .hr-ux-interview-question-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem;
+  margin-block: 0.625rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.875rem);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] .hr-ux-interview-question-card > .hr-ux-interview-question {
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] .hr-ux-interview-question-card > .hr-ux-interview-question > summary {
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.hr-alpha-workspace[data-hr-interview-workspace] .hr-ux-interview-question-card > .hr-ux-interview-question > summary > span {
+  display: block;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.hr-workspace-shell .hr-ux-requirement-issue {
+  margin-block: 0.75rem;
+}
+
+.hr-workspace-shell .hr-ux-requirement-issue__details {
+  padding-block-start: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .hr-alpha-workspace[data-hr-interview-workspace] .hr-ux-interview-question-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .hr-alpha-workspace[data-hr-interview-workspace] [data-hr-interview-agenda-question-list] {

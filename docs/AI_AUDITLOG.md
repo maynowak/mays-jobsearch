@@ -13418,14 +13418,22 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - No RIS, MOCEF, external AI, new persistence, automatic send, main merge, manual deployment, or release.
 - Report: `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2-READABILITY-COMMUNICATION-EXECUTION_LOG.md`.
 2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P3 — ANALYSIS FRESHNESS + WORKSPACE STATUS
-- Status: **HR-04/HR-05 IMPLEMENTED / 4 FILES 43 FOCUSED TESTS + BUILD PASS / LOCAL SIGNED COMMIT `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` / PUSH PENDING**.
+- Status: **HR-04/HR-05 IMPLEMENTED / 4 FILES 43 FOCUSED TESTS + BUILD PASS / PUSHED CHECKPOINT `e7e0592931fe9512726ad194a8d8ddbece2b0256`**.
 - Execution: P3 Agent A/B scopes were written sequentially by Commander `openai/gpt-6-luna` because the previously exhausted free-model capacity is unavailable; no agent session, paid fallback, or repeated provider retry.
 - Requirements freshness: source edits mark the prior analysis stale across cockpit views. Old findings cannot be marked reviewed or staged/applied until explicit re-analysis. Fresh interview eligibility is recomputed from current source when cockpit results are stale/not-run; review state is bound to the exact warning/source wording. Process and deadline analyses already recompute synchronously from current state and clearly label that live-current behavior; regression tests confirm it.
 - Workspace status: Data Exchange and Settings remain in the existing navigation but now carry “Not implemented” status, explicit unavailable copy, and a placeholder region with no form controls/actions. No MOCEF/data exchange or HR settings persistence was implemented.
 - Checks: focused **4 files / 43 PASS**, `npm run build` PASS, `git diff --check` PASS. Browser matrix is still reserved for P5.
-- P3 implementation/report checkpoint `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` was created locally after the listed gates; remote push is pending a fresh remote SHA check.
+- P3 code commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` and report/audit commit `e7e0592931fe9512726ad194a8d8ddbece2b0256` were pushed after a fresh remote SHA check; no PR or manual deployment.
 - No RIS/backend/AWS/Terraform, external AI, candidate ranking, persistence, main merge, manual deployment, or release.
 - Report: `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P3-FRESHNESS-STATUS-EXECUTION_LOG.md`.
+2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P4 — COMPACT HR WORKSPACE + DIRECT NAVIGATION
+- Status: **HR-06A/HR-06B IMPLEMENTED / 8 FOCUSED FILES 78 PASS + BUILD + LOCAL SIX-WIDTH BROWSER MATRIX PASS / P4 CHECKPOINT PENDING**.
+- Execution: No paired free agents were started because prior free-model capacity is exhausted. Commander `openai/gpt-6-luna` implemented P4-A then P4-B sequentially under the recorded shell/panel ownership contract; no paid fallback or repeated provider retry.
+- HR-06A: desktop HR layout proportion adjusted inside the HR root; existing sticky sidebar/direct targets preserved; responsive quick groups compacted; shell opens New Work/Interview panels before focusing existing target landmarks; a semantic sticky-in-flow Back-to-Top link targets the HR heading.
+- HR-06B: conflict cards, question categories/questions, process original source and communication placeholder inputs use native progressive disclosures. The complete question pool/agenda and analysis remain available; safety warnings remain review-visible; New Work and Interview are collapsed by default.
+- Checks: focused **8 files / 78 PASS**, build PASS, `node --check`/`git diff --check` PASS, `npm run test:e2e:hr-workspace-isolation-01` PASS at 320/390/430/768/1024/1440, keyboard, synthetic cases, direct navigation, Back-to-Top, Career/HR isolation and no extra API/storage. Browser English cockpit check is at 1440 only; P5 must still run full DE/EN × viewport matrix and access/contrast review.
+- No Career global layout/theme changes, MOCEF/RIS/backend, external AI, candidate ranking, persistence, main merge, manual deployment or release.
+- Report: `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P4-WORKSPACE-COMPACT-EXECUTION_LOG.md`.
 2026-12-26 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2 — EDITOR/ANALYSIS + PROCESS MANAGEMENT UX
 - Status: **WS-C/WS-D IMPLEMENTED / 9 FILES 47 FOCUSED TESTS + BUILD PASS / P3/P4 BROWSER ACCEPTANCE PENDING**.
 - Execution: Commander `openai/gpt-6-luna` implemented sequentially after free workgroup quota was exhausted; no paid fallback and no agent session claimed.

@@ -246,20 +246,22 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
             />
           </label>
 
-          <h4>{t('hrAlpha.communication.placeholders')}</h4>
-          {template.placeholders.map((name) => (
-            <label key={name}>
-              {t(`hrAlpha.communication.placeholder.${name}`)}
-              <input
-                type="text"
-                data-hr-communication-placeholder-input={name}
-                aria-invalid={validation.missingRequiredValues.includes(name)}
-                placeholder={`{{${name}}}`}
-                value={draft.values[name] ?? ''}
-                onChange={(event) => updatePlaceholder(name, event.target.value)}
-              />
-            </label>
-          ))}
+          <details className="hr-ux-disclosure" data-hr-communication-placeholder-editor>
+            <summary>{t('hrAlpha.communication.placeholders')}</summary>
+            {template.placeholders.map((name) => (
+              <label key={name}>
+                {t(`hrAlpha.communication.placeholder.${name}`)}
+                <input
+                  type="text"
+                  data-hr-communication-placeholder-input={name}
+                  aria-invalid={validation.missingRequiredValues.includes(name)}
+                  placeholder={`{{${name}}}`}
+                  value={draft.values[name] ?? ''}
+                  onChange={(event) => updatePlaceholder(name, event.target.value)}
+                />
+              </label>
+            ))}
+          </details>
 
           <div>
             <button

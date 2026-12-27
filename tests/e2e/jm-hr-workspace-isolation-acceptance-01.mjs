@@ -177,6 +177,7 @@ try {
       ];
       await requirements.getByRole('tab', { name: 'Anforderungen', exact: true }).click();
       await analyzeScenario(['TypeScript and React', ...sensitiveLines].join('\n'));
+      await requirements.locator('[data-hr-panel-disclosure="interview"] > summary').click();
       const interview = requirements.locator('[data-hr-interview-workspace]');
       assert.equal(await interview.locator('[data-hr-interview-safety-warning]').count(), 8, 'sensitive scenario retains eight visible human-review warnings');
       const generatedQuestionText = await interview.locator('[data-hr-interview-question-text]').allTextContents();
@@ -190,6 +191,7 @@ try {
       // Synthetic scenario 4 — New Work competency findings remain status-filterable and confirm-only.
       await chooseHrModule('recruiting', 'Recruiting', width);
       const newWork = page.locator('[data-hr-module="recruiting"]');
+      await newWork.locator('[data-hr-panel-disclosure="newWork"] > summary').click();
       await newWork.locator('[data-hr-job-editor-section="conditions"] summary').click();
       await newWork.locator('[data-hr-job-field="responsibilities"] textarea').fill('Asynchronous collaboration across distributed teams; clear ownership and autonomy.');
       await newWork.locator('[data-hr-job-field="employmentConditions"] textarea').fill('Hybrid with flexible hours and two remote days per week.');
@@ -225,6 +227,8 @@ try {
     await page.screenshot({ path: join(screenshotDir, `process-${width}.png`), fullPage: true });
     await page.screenshot({ path: join(screenshotDir, `dashboard-${width}.png`), fullPage: true });
     await chooseHrModule('hrIntelligence', 'HR-Intelligenz', width);
+    const interviewPanel = page.locator('[data-hr-panel-disclosure="interview"]');
+    if (!(await interviewPanel.evaluate((details) => details.open))) await interviewPanel.locator(':scope > summary').click();
     await page.locator('[data-hr-module="hrIntelligence"]').getByRole('heading', { name: 'Interviewvorbereitung' }).waitFor();
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
@@ -270,6 +274,11 @@ try {
     await chooseHrQuickTarget(id, parentId, targetId);
     await page.screenshot({ path: join(screenshotDir, `quick-${id}-1440.png`), fullPage: true });
   }
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const backToTop = page.locator('[data-hr-back-to-top]');
+  assert.equal(await backToTop.getAttribute('href'), '#hr-workspace-shell-title', 'Back-to-Top targets the HR shell heading');
+  await backToTop.click();
+  await page.waitForFunction(() => window.scrollY < 120);
   await chooseHrQuickTarget('jobDescription', 'recruiting', 'hr-job-workspace-title');
   const titleField = page.locator('[data-hr-module="recruiting"] input').first();
   await titleField.focus();
@@ -331,6 +340,7 @@ try {
 
   // MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02: integrated functional modules (DE default, desktop).
   const recruitingModule = page.locator('[data-hr-module="recruiting"]');
+  await chooseHrQuickTarget('newWork', 'recruiting', 'hr-work-intelligence-title');
   await recruitingModule.getByRole('heading', { name: 'New-Work-Intelligenz' }).waitFor();
   assert.equal(await recruitingModule.locator('[data-hr-work-dimension]').count(), 8, 'all eight work dimensions are reviewed');
   await recruitingModule.locator('[data-hr-work-filter="missing"]').click();
@@ -422,6 +432,7 @@ try {
   assert.equal(await deadlineModule.locator('[data-hr-deadline-badge-kind="estimate"]').count() >= 1, true, 'estimated deadlines are explicitly distinguished');
   const dueInput = deadlineModule.locator('[data-hr-deadline-due-input="deadline-intake"]');
   await dueInput.fill('2027-01-08');
+  await processModule.locator('[data-hr-process-source-details] > summary').click();
   const originalStepTitle = processModule.locator('.hr-alpha-process__compare > article').first().locator('fieldset input').first();
   await originalStepTitle.fill('Synthetically updated intake source');
   assert.equal(await deadlineModule.locator('[data-hr-deadline-activity="deadline-intake"] input').first().inputValue(), 'Synthetically updated intake source', 'deadline source-derived title synchronizes');
@@ -451,6 +462,8 @@ try {
 
   await chooseHrModule('hrIntelligence', 'HR-Intelligenz', 1440);
   const intelligenceModule = page.locator('[data-hr-module="hrIntelligence"]');
+  const interviewDisclosure = intelligenceModule.locator('[data-hr-panel-disclosure="interview"]');
+  if (!(await interviewDisclosure.evaluate((details) => details.open))) await interviewDisclosure.locator(':scope > summary').click();
   const interviewWorkspace = intelligenceModule.locator('[data-hr-interview-workspace]');
   await interviewWorkspace.getByRole('heading', { name: 'Interviewvorbereitung' }).waitFor();
   await interviewWorkspace.locator('[data-hr-interview-load-example]').click();

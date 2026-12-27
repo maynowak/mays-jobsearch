@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no paid fallback authorized or initiated |
 | Review verdict | `NOT_REVIEWED` — independent review is reserved for P5 and remains resource-blocked |
-| Checkpoint and resume point | P3 code/report commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` created with SSH signing; push pending. Continue with P4 only after P3 checkpoint. |
+| Checkpoint and resume point | P3 code commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` and report/audit commit `e7e0592931fe9512726ad194a8d8ddbece2b0256` were pushed; local SSH signature verification is unavailable because `gpg.ssh.allowedSignersFile` is not configured. Resume at P4. |
 
 ## Orchestration and ownership
 
@@ -58,7 +58,7 @@ Requested Agent A/Agent B capacity remained unavailable based on prior free-mode
 
 ### 1. current status
 
-`P3 HR-04/HR-05 IMPLEMENTED / 43 FOCUSED TESTS + BUILD PASS / COMMITTED LOCALLY / P3 PUSH PENDING / BROWSER ACCEPTANCE RESERVED FOR P5.`
+`P3 HR-04/HR-05 IMPLEMENTED / 43 FOCUSED TESTS + BUILD PASS / COMMITTED AND PUSHED / BROWSER ACCEPTANCE RESERVED FOR P5.`
 
 ### 2. audit date/time
 
@@ -66,7 +66,7 @@ Requested Agent A/Agent B capacity remained unavailable based on prior free-mode
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` (P3 checkpoint; push pending).
+`resume/jm-hr-workspace-isolation-acceptance-01 @ e7e0592931fe9512726ad194a8d8ddbece2b0256` (pushed to `origin/feature/agent-jm-hr-workspace-settings-01`).
 
 ### 4. audit scope
 
@@ -110,7 +110,7 @@ Requirements analysis freshness and re-analysis actions; current-source intervie
 
 ### 10. Git status
 
-P3 code/tests/report commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` was created locally after the listed gates; a report/audit follow-up is pending before push. No reset, stash, checkout, merge or deployment occurred.
+P3 code commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` and report/audit follow-up `e7e0592931fe9512726ad194a8d8ddbece2b0256` were pushed after a fresh remote SHA check. No reset, stash, checkout, merge or manual deployment occurred; automatic Preview status is UNKNOWN.
 
 ### 11. files changed, if any
 
@@ -143,10 +143,10 @@ P3 code/tests/report commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` was creat
 
 ### 15. recommended next actions
 
-1. Push P3 after fresh remote SHA check — Commander; no main merge or manual deploy.
-2. Begin P4 with the shared navigation/layout contract first; A/B remain sequential unless authorized free capacity becomes available — Commander.
-3. Keep P5 browser matrix, screenshot, accessibility, network/storage and independent-review gates open — Commander.
+1. Continue P4 with the shared navigation/layout contract — Commander; paired capacity is unavailable.
+2. Keep P5 browser matrix, screenshot, accessibility, network/storage and independent-review gates open — Commander.
+3. Keep the owner acceptance/no-main-merge/no-manual-deployment boundaries unchanged — Commander.
 
 ### 16. current resume point
 
-`P3 focused tests/build pass; local commit 1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4 is created, push next, then begin P4 sequentially. Do not merge or manually deploy.`
+`P3 checkpoint is pushed at e7e0592931fe9512726ad194a8d8ddbece2b0256; P4 is the next sequential work package. Do not merge or manually deploy.`

@@ -198,19 +198,48 @@ export default function HrInterviewWorkspace({
           const questions = plan.questions.filter((question) => question.category === category);
           if (questions.length === 0) return null;
           return (
-            <section
+            <details
+              className="hr-ux-disclosure hr-ux-interview-question-group"
               key={category}
               data-hr-interview-question-group={category}
               aria-label={t(`hrAlpha.interview.category.${category}`)}
+              open={category === 'technical'}
             >
-              <h4>{t(`hrAlpha.interview.category.${category}`)}</h4>
+              <summary>
+                <strong>{t(`hrAlpha.interview.category.${category}`)}</strong>
+                <span>{questions.length}</span>
+              </summary>
               {questions.map((question) => (
-                <article
-                  key={question.id}
-                  data-hr-interview-question={question.id}
-                  data-hr-interview-category={question.category}
-                >
-                  <p data-hr-interview-question-text>{question.question}</p>
+                <article key={question.id} className="hr-ux-interview-question-card">
+                  <details
+                    className="hr-ux-disclosure hr-ux-interview-question"
+                    data-hr-interview-question={question.id}
+                    data-hr-interview-category={question.category}
+                  >
+                    <summary><span data-hr-interview-question-text>{question.question}</span></summary>
+                    {question.requirementId ? (
+                      <p
+                        data-hr-interview-requirement={question.requirementId}
+                        data-hr-requirement-id={question.requirementId}
+                        data-hr-requirement-source={question.requirementSourceText ?? ''}
+                      >
+                        {t('hrAlpha.interview.requirementSource', {
+                          requirementId: question.requirementId,
+                          sourceText: question.requirementSourceText ?? '',
+                        })}
+                      </p>
+                    ) : null}
+                    {question.followUps.length > 0 ? (
+                      <div data-hr-interview-follow-ups>
+                        <h5>{t('hrAlpha.interview.followUps')}</h5>
+                        <ul>
+                          {question.followUps.map((followUp, index) => (
+                            <li key={`${question.id}-follow-up-${index}`}>{followUp}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </details>
                   <button
                     type="button"
                     data-hr-interview-agenda-toggle={question.id}
@@ -219,31 +248,9 @@ export default function HrInterviewWorkspace({
                   >
                     {t(selectedQuestionIdsFor(question.category).includes(question.id) ? 'hrUx.interview.removeFromAgenda' : 'hrUx.interview.addToAgenda')}
                   </button>
-                  {question.requirementId ? (
-                    <p
-                      data-hr-interview-requirement={question.requirementId}
-                      data-hr-requirement-id={question.requirementId}
-                      data-hr-requirement-source={question.requirementSourceText ?? ''}
-                    >
-                      {t('hrAlpha.interview.requirementSource', {
-                        requirementId: question.requirementId,
-                        sourceText: question.requirementSourceText ?? '',
-                      })}
-                    </p>
-                  ) : null}
-                  {question.followUps.length > 0 ? (
-                    <div data-hr-interview-follow-ups>
-                      <h5>{t('hrAlpha.interview.followUps')}</h5>
-                      <ul>
-                        {question.followUps.map((followUp, index) => (
-                          <li key={`${question.id}-follow-up-${index}`}>{followUp}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
                 </article>
               ))}
-            </section>
+            </details>
           );
         })}
       </section>

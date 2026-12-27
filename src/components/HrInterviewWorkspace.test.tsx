@@ -127,7 +127,7 @@ describe('HrInterviewWorkspace', () => {
     const technicalQuestions = container.querySelectorAll<HTMLElement>('[data-hr-interview-question-group="technical"] [data-hr-interview-question]');
     expect(technicalQuestions.length).toBeGreaterThan(1);
     const secondQuestionId = technicalQuestions[1].getAttribute('data-hr-interview-question');
-    fireEvent.click(technicalQuestions[1].querySelector('button[data-hr-interview-agenda-toggle]')!);
+    fireEvent.click(technicalQuestions[1].parentElement?.querySelector('button[data-hr-interview-agenda-toggle]')!);
     const technicalAgenda = container.querySelector('[data-hr-interview-agenda-questions="interview-agenda-technical"]');
     expect(technicalAgenda?.getAttribute('data-hr-interview-agenda-question-ids')?.split(' ')).toContain(secondQuestionId);
     fireEvent.click(container.querySelector(`[data-hr-interview-agenda-question="${secondQuestionId}"] [data-hr-interview-agenda-question-move="up"]`)!);
@@ -181,12 +181,11 @@ describe('HrInterviewWorkspace', () => {
       '[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"]',
     );
     expect(previousProfessionalQuestion).not.toBeNull();
-    const toggle = previousProfessionalQuestion?.querySelector<HTMLButtonElement>('[data-hr-interview-agenda-toggle]');
+    const toggle = previousProfessionalQuestion?.parentElement?.querySelector<HTMLButtonElement>('[data-hr-interview-agenda-toggle]');
     expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    const previousQuestionId = toggle?.getAttribute('data-hr-interview-agenda-toggle');
     fireEvent.click(toggle!);
-    fireEvent.click(container.querySelector<HTMLButtonElement>(
-      '[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"] [data-hr-interview-agenda-toggle]',
-    )!);
+    fireEvent.click(container.querySelector<HTMLButtonElement>(`[data-hr-interview-agenda-toggle="${previousQuestionId}"]`)!);
 
     rerender(<HrInterviewWorkspace draft={sensitiveDraft} />);
     expect(container.querySelector('[data-hr-interview-safety-source="Nur Bewerbende unter 30 Jahren"]')).not.toBeNull();

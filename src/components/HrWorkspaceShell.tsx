@@ -49,6 +49,8 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   );
   const [activeQuickDestination, setActiveQuickDestination] = useState<string | null>(null);
   const [pendingTargetId, setPendingTargetId] = useState<string | null>(null);
+  const [newWorkPanelOpen, setNewWorkPanelOpen] = useState(false);
+  const [interviewPanelOpen, setInterviewPanelOpen] = useState(false);
 
   const navigationItems: readonly DashboardNavigationItem[] = [
     ...HR_NAVIGATION_SECTIONS.map((section) => ({
@@ -85,6 +87,8 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
     }
     const sectionId = resolveHrNavigationSection(id).id;
     setActiveSection(sectionId);
+    setNewWorkPanelOpen(false);
+    setInterviewPanelOpen(false);
     const firstDestination = HR_QUICK_NAVIGATION_GROUPS
       .flatMap((group) => group.destinations)
       .find((destination) => destination.sectionId === sectionId);
@@ -95,8 +99,12 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   const handleQuickNavigate = (destinationId: string, sectionId: string, targetId: string) => {
     setActiveQuickDestination(destinationId);
     setActiveSection(resolveHrNavigationSection(sectionId).id);
+    setNewWorkPanelOpen(destinationId === 'newWork');
+    setInterviewPanelOpen(destinationId === 'interview');
     setPendingTargetId(targetId);
   };
+
+  const openInterviewPanel = () => handleQuickNavigate('interview', 'hrIntelligence', 'hr-interview-title');
 
   return (
     <div
@@ -187,14 +195,25 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
               <HrDemoOverview onNavigate={setActiveSection} />
             </div>
             <div data-hr-module="recruiting" tabIndex={-1} hidden={activeSection !== 'recruiting'} inert={activeSection !== 'recruiting'}>
-              <HrJobDescriptionWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
+              <HrJobDescriptionWorkspace
+                draft={jobDescriptionDraft}
+                onDraftChange={setJobDescriptionDraft}
+                workIntelligenceOpen={newWorkPanelOpen}
+              />
             </div>
             <div data-hr-module="processManagement" tabIndex={-1} hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
               <HrProcessWorkspace />
             </div>
             <div data-hr-module="hrIntelligence" tabIndex={-1} hidden={activeSection !== 'hrIntelligence'} inert={activeSection !== 'hrIntelligence'}>
-              <HrRequirementsWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
-              <HrInterviewWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
+              <HrRequirementsWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} onOpenInterview={openInterviewPanel} />
+              <details
+                className="hr-ux-disclosure hr-workspace-shell__panel-disclosure"
+                open={interviewPanelOpen}
+                data-hr-panel-disclosure="interview"
+              >
+                <summary>{t('hrAlpha.interview.title')}</summary>
+                <HrInterviewWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
+              </details>
             </div>
             <div data-hr-module="communication" tabIndex={-1} hidden={activeSection !== 'communication'} inert={activeSection !== 'communication'}>
               <HrCommunicationWorkspace />
@@ -221,6 +240,9 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
           </Card>
         </main>
       </div>
+      <a className="hr-workspace-shell__back-to-top" href="#hr-workspace-shell-title" data-hr-back-to-top>
+        {t('hrUx.nav.backToTop')}
+      </a>
     </div>
   );
 };

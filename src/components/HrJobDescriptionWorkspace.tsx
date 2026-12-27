@@ -13,6 +13,7 @@ const EMPTY_DRAFT: HrJobDescriptionDraft = {
 interface Props {
   draft?: HrJobDescriptionDraft;
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
+  workIntelligenceOpen?: boolean;
 }
 
 const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
@@ -24,7 +25,7 @@ const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
   { field: 'benefits', key: 'benefits' },
 ];
 
-const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Props) => {
+const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, workIntelligenceOpen = false }: Props) => {
   const { t } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
@@ -130,13 +131,20 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange }: Pr
           </article>
         ))}
       </section>
-      <HrWorkIntelligencePanel
-        draft={draft}
-        onDraftChange={(updated) => {
-          if (onDraftChange) onDraftChange(updated);
-          else setLocalDraft(updated);
-        }}
-      />
+      <details
+        className="hr-ux-disclosure hr-workspace-shell__panel-disclosure"
+        open={workIntelligenceOpen}
+        data-hr-panel-disclosure="newWork"
+      >
+        <summary>{t('hrAlpha.work.title')}</summary>
+        <HrWorkIntelligencePanel
+          draft={draft}
+          onDraftChange={(updated) => {
+            if (onDraftChange) onDraftChange(updated);
+            else setLocalDraft(updated);
+          }}
+        />
+      </details>
       {pending ? (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="hr-job-confirm-title" tabIndex={-1}>
           <h3 id="hr-job-confirm-title">{t('hrAlpha.job.confirmTitle')}</h3>

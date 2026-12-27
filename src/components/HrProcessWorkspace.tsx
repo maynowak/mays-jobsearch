@@ -180,11 +180,21 @@ export default function HrProcessWorkspace() {
     <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
     <button type="button" data-hr-process-reset onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setDeadlineDraft(createHrDeadlineExample(example)); setDemoResetGeneration((current) => current + 1); deadlineSourceRef.current = example; previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
     <div className="hr-alpha-process__compare">
-      <article data-hr-process-source-state="original"><h3>{t('hrAlpha.process.original')}</h3><p>{t('hrUx.process.originalReadOnly')}</p>{renderDraftFields('original', original)}</article>
+      <article data-hr-process-source-state="original">
+        <h3>{t('hrAlpha.process.original')}</h3>
+        <p>{t('hrUx.process.originalReadOnly')}</p>
+        <details className="hr-ux-disclosure hr-ux-process-source-details" data-hr-process-source-details>
+          <summary>{t('hrUx.process.expandOriginal')}</summary>
+          {renderDraftFields('original', original)}
+        </details>
+      </article>
       <article data-hr-ux-proposal-state={JSON.stringify(original) === JSON.stringify(proposal) ? 'unchanged' : 'edited'}>
         <h3>{t('hrAlpha.process.proposal')}</h3>
         <p data-hr-process-proposal-status>{t(JSON.stringify(original) === JSON.stringify(proposal) ? 'hrUx.process.proposalUnchanged' : 'hrUx.process.proposalEdited')}</p>
-        {renderDraftFields('proposal', proposal)}
+        <details className="hr-ux-disclosure hr-ux-process-proposal-details" open data-hr-process-proposal-details>
+          <summary>{t('hrUx.process.expandProposal')}</summary>
+          {renderDraftFields('proposal', proposal)}
+        </details>
       </article>
     </div>
       <section id="hr03-process-original-analysis" className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
