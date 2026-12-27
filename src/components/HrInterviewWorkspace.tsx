@@ -40,10 +40,11 @@ export default function HrInterviewWorkspace({
   const draftStateKey = JSON.stringify(draft) === JSON.stringify(EMPTY_DRAFT)
     ? 'hrUx.draft.unchanged'
     : 'hrUx.draft.edited';
+  const [planGeneration, setPlanGeneration] = useState(0);
   const plan = useMemo(() => {
     const requirements = analyzeHrRequirements(draft);
     return buildHrInterviewPlan({ jobDescription: draft, requirements }, lang);
-  }, [draft, lang]);
+  }, [draft, lang, planGeneration]);
   const [agendaOverrides, setAgendaOverrides] = useState<Record<string, Partial<Pick<HrInterviewAgendaItem, 'title' | 'durationMinutes'>>>>({});
   const [agendaSelections, setAgendaSelections] = useState<Record<string, string[]>>({});
   const [agendaOrder, setAgendaOrder] = useState<string[]>([]);
@@ -163,6 +164,9 @@ export default function HrInterviewWorkspace({
       <p data-hr-ux-draft-state={draftStateKey.endsWith('edited') ? 'edited' : 'unchanged'}>{t(draftStateKey)}</p>
       <button type="button" data-hr-interview-load-example onClick={loadExample}>
         {t('hrAlpha.interview.loadExample')}
+      </button>
+      <button type="button" data-hr-interview-regenerate onClick={() => setPlanGeneration((current) => current + 1)}>
+        {t('hrUx.interview.regenerate')}
       </button>
 
       <section aria-label={t('hrAlpha.interview.objective')} data-hr-interview-objective>

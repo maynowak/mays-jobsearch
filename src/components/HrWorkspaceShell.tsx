@@ -199,6 +199,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                 draft={jobDescriptionDraft}
                 onDraftChange={setJobDescriptionDraft}
                 workIntelligenceOpen={newWorkPanelOpen}
+                onWorkIntelligenceToggle={setNewWorkPanelOpen}
               />
             </div>
             <div data-hr-module="processManagement" tabIndex={-1} hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
@@ -210,6 +211,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                 className="hr-ux-disclosure hr-workspace-shell__panel-disclosure"
                 open={interviewPanelOpen}
                 data-hr-panel-disclosure="interview"
+                onToggle={(event) => setInterviewPanelOpen(event.currentTarget.open)}
               >
                 <summary>{t('hrAlpha.interview.title')}</summary>
                 <HrInterviewWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />

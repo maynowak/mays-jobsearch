@@ -111,6 +111,56 @@ try {
     assert.equal(await button.getAttribute('aria-current'), 'page', `quick target ${id} is visibly active`);
   };
 
+  const switchLanguage = async (language) => {
+    const directButton = page.getByRole('button', { name: language.toUpperCase(), exact: true });
+    if (await directButton.isVisible()) {
+      await directButton.click();
+      return;
+    }
+    await page.locator('button.burger').click();
+    await page.locator('.mobile-lang').getByRole('button', { name: language.toUpperCase(), exact: true }).click();
+    await page.keyboard.press('Escape');
+  };
+
+  const inspectHrSurfaceContrast = async () => page.evaluate(() => {
+    const parseRgb = (value) => {
+      const match = value.match(/rgba?\(([^)]+)\)/i);
+      if (!match) return null;
+      return match[1].split(',').slice(0, 3).map((part) => Number.parseFloat(part.trim()));
+    };
+    const luminance = (rgb) => {
+      const channels = rgb.map((value) => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    };
+    const ratio = (foreground, background) => {
+      const first = luminance(foreground);
+      const second = luminance(background);
+      return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+    };
+    const surface = document.querySelector('.hr-workspace-shell__module--functional');
+    const heading = surface?.querySelector('#hr-workspace-module-title');
+    const input = surface?.querySelector('[data-hr-job-field="title"] input') ?? surface?.querySelector('input');
+    const surfaceStyle = surface ? getComputedStyle(surface) : null;
+    const headingStyle = heading ? getComputedStyle(heading) : null;
+    const inputStyle = input ? getComputedStyle(input) : null;
+    const surfaceRgb = surfaceStyle ? parseRgb(surfaceStyle.backgroundColor) : null;
+    const headingRgb = headingStyle ? parseRgb(headingStyle.color) : null;
+    const inputBg = inputStyle ? parseRgb(inputStyle.backgroundColor) : null;
+    const inputFg = inputStyle ? parseRgb(inputStyle.color) : null;
+    const inputBorder = inputStyle ? parseRgb(inputStyle.borderTopColor) : null;
+    const alpha = surfaceStyle?.backgroundColor.match(/rgba\([^)]*,\s*([0-9.]+)\s*\)/i)?.[1];
+    return {
+      surfaceOpaque: alpha === undefined || Number(alpha) >= 0.99,
+      headingRatio: surfaceRgb && headingRgb ? ratio(headingRgb, surfaceRgb) : 0,
+      inputTextRatio: inputBg && inputFg ? ratio(inputFg, inputBg) : 0,
+      inputBorderRatio: inputBg && inputBorder ? ratio(inputBorder, inputBg) : 0,
+      insideCareerTheme: Boolean(surface?.closest('[data-career-theme]')),
+    };
+  });
+
   for (const width of widths) {
     await page.setViewportSize({ width, height: 1000 });
     if (width < 768) {
@@ -133,6 +183,12 @@ try {
     await jobPreview.locator('summary').click();
     assert.equal((await jobPreview.locator('dd').count()) >= 1, true, 'read-only job preview renders source fields');
     assert.equal(await recruiting.locator('[data-hr-ux-draft-state]').getAttribute('data-hr-ux-draft-state'), 'edited');
+    const responsiveContrast = await inspectHrSurfaceContrast();
+    assert.equal(responsiveContrast.surfaceOpaque, true, `HR surface is opaque at ${width}px`);
+    assert.equal(responsiveContrast.headingRatio >= 4.5, true, `HR heading contrast >= 4.5:1 at ${width}px (${responsiveContrast.headingRatio})`);
+    assert.equal(responsiveContrast.inputTextRatio >= 4.5, true, `HR input text contrast >= 4.5:1 at ${width}px (${responsiveContrast.inputTextRatio})`);
+    assert.equal(responsiveContrast.inputBorderRatio >= 3, true, `HR input border contrast >= 3:1 at ${width}px (${responsiveContrast.inputBorderRatio})`);
+    assert.equal(responsiveContrast.insideCareerTheme, false, `HR remains outside Career theme at ${width}px`);
     await chooseHrModule('hrIntelligence', 'HR-Intelligenz', width);
     const requirements = page.locator('[data-hr-module="hrIntelligence"]');
     await requirements.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();
@@ -148,6 +204,7 @@ try {
       const analyzeScenario = async (required, optional = '') => {
         await requiredInput.fill(required);
         await requirements.locator('[data-hr-requirement-input="optional"] textarea').fill(optional);
+        assert.equal(await requirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'stale', 'source edit marks prior findings outdated before reconciliation');
         await requirements.getByRole('button', { name: 'Anforderungen analysieren' }).click();
       };
 
@@ -171,18 +228,32 @@ try {
 
       // Synthetic scenario 3 — sensitive requirements are warned and excluded from interview questions.
       const sensitiveLines = [
-        'Must be under 30 years old', 'Female candidates only', 'No children and no family planning',
+        'Nur Bewerbende unter 30 Jahren', 'Wir suchen junge Mitarbeitende', 'Maximal 35 Jahre alt',
+        'Female candidates only', 'No children and no family planning',
         'Christian religion required', 'Ethnic origin required', 'Must be in good health with no disability',
         'Pregnancy status required', 'Application photo required',
       ];
       await requirements.getByRole('tab', { name: 'Anforderungen', exact: true }).click();
       await analyzeScenario(['TypeScript and React', ...sensitiveLines].join('\n'));
+      await requirements.getByRole('button', { name: 'Anforderungen analysieren' }).click();
       await requirements.locator('[data-hr-panel-disclosure="interview"] > summary').click();
       const interview = requirements.locator('[data-hr-interview-workspace]');
-      assert.equal(await interview.locator('[data-hr-interview-safety-warning]').count(), 8, 'sensitive scenario retains eight visible human-review warnings');
+      await interview.locator('[data-hr-interview-regenerate]').click();
+      assert.equal(await interview.locator('[data-hr-interview-safety-warning]').count(), 10, 'sensitive scenario retains ten visible human-review warnings');
       const generatedQuestionText = await interview.locator('[data-hr-interview-question-text]').allTextContents();
-      assert.equal(generatedQuestionText.join(' ').match(/under 30|female candidates|no children|family planning|christian religion|ethnic origin|good health|pregnancy status|application photo/iu), null, 'flagged source wording is isolated from generated questions');
+      assert.equal(generatedQuestionText.join(' ').match(/unter 30|junge Mitarbeitende|maximal 35|female candidates|no children|family planning|christian religion|ethnic origin|good health|pregnancy status|application photo/iu), null, 'flagged source wording is isolated from generated questions');
       assert.equal(await interview.locator('[data-hr-interview-question]').count() > 0, true, 'safe job-related questions remain available');
+      const ageAgendaEvidence = await interview.evaluate((root) => {
+        const flaggedIds = new Set([...root.querySelectorAll('[data-hr-interview-safety-warning]')]
+          .filter((warning) => /unter 30|junge Mitarbeitende|maximal 35/iu.test(warning.getAttribute('data-hr-interview-safety-source') ?? ''))
+          .map((warning) => warning.getAttribute('data-hr-interview-safety-warning')));
+        const sourceByQuestion = new Map([...root.querySelectorAll('[data-hr-interview-question]')]
+          .map((question) => [question.getAttribute('data-hr-interview-question'), question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id')]));
+        const agendaIds = [...root.querySelectorAll('[data-hr-interview-agenda-question-ids]')]
+          .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean));
+        return { flaggedIds: [...flaggedIds], leakedAgendaIds: agendaIds.filter((questionId) => flaggedIds.has(sourceByQuestion.get(questionId))) };
+      });
+      assert.equal(ageAgendaEvidence.leakedAgendaIds.length, 0, 'age-sensitive question IDs are absent from the operational agenda after regeneration');
       await interview.locator('[data-hr-interview-safety]').scrollIntoViewIfNeeded();
       await page.screenshot({ path: join(screenshotDir, 'scenario-sensitive-warnings-1440.png') });
       await interview.locator('[data-hr-interview-questions]').scrollIntoViewIfNeeded();
@@ -246,6 +317,81 @@ try {
     await chooseHrModule('recruiting', 'Recruiting', width);
     assert.equal(await page.locator('[data-hr-module="recruiting"]').getByLabel('Stellentitel', { exact: true }).inputValue(), 'Synthetic Data Analyst');
     assert.equal(page.url(), routeAtHrEntry, `HR module navigation leaves Career URL untouched at ${width}px`);
+
+    // P5 language matrix — exercise the same responsive HR surfaces in English.
+    await switchLanguage('en');
+    await page.getByRole('heading', { name: 'Human Resources (HR)' }).waitFor();
+    await chooseHrModule('hrIntelligence', 'HR Intelligence', width);
+    const englishRequirements = page.locator('[data-hr-module="hrIntelligence"]');
+    await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, `English requirements cockpit has no overflow at ${width}px`);
+    await page.screenshot({ path: join(screenshotDir, `requirements-en-${width}.png`) });
+
+    if (width === 1440) {
+      const englishAgeLines = [
+        'Only applicants under 30',
+        'We are looking for young employees',
+        'Maximum age 35 years old',
+      ];
+      const englishRequiredInput = englishRequirements.locator('[data-hr-requirement-input="required"] textarea');
+      await englishRequiredInput.fill(['TypeScript and React', ...englishAgeLines].join('\n'));
+      assert.equal(await englishRequirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'stale', 'English source edits mark prior findings outdated');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      const englishInterview = englishRequirements.locator('[data-hr-interview-workspace]');
+      await englishInterview.locator('[data-hr-interview-regenerate]').click();
+      assert.equal(await englishInterview.locator('[data-hr-interview-safety-warning]').count(), 3, 'English age criteria retain human-review warnings after repeated analysis');
+      const englishQuestionText = await englishInterview.locator('[data-hr-interview-question-text]').allTextContents();
+      assert.equal(englishQuestionText.join(' ').match(/applicants under 30|young employees|maximum age 35/iu), null, 'English age criteria do not enter generated question text');
+      const englishAgendaIsolation = await englishInterview.evaluate((root) => {
+        const flaggedIds = new Set([...root.querySelectorAll('[data-hr-interview-safety-warning]')]
+          .filter((warning) => /applicants under 30|young employees|maximum age 35/iu.test(warning.getAttribute('data-hr-interview-safety-source') ?? ''))
+          .map((warning) => warning.getAttribute('data-hr-interview-safety-warning')));
+        const sourceByQuestion = new Map([...root.querySelectorAll('[data-hr-interview-question]')]
+          .map((question) => [question.getAttribute('data-hr-interview-question'), question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id')]));
+        const agendaIds = [...root.querySelectorAll('[data-hr-interview-agenda-question-ids]')]
+          .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean));
+        return { flaggedQuestionIds: [...sourceByQuestion].filter(([, requirementId]) => flaggedIds.has(requirementId)).map(([questionId]) => questionId), leakedAgendaIds: agendaIds.filter((questionId) => flaggedIds.has(sourceByQuestion.get(questionId))) };
+      });
+      assert.equal(englishAgendaIsolation.flaggedQuestionIds.length, 0, 'English age requirements produce no interview question');
+      assert.equal(englishAgendaIsolation.leakedAgendaIds.length, 0, 'English age-linked question IDs are absent from the agenda');
+      await page.screenshot({ path: join(screenshotDir, 'scenario-age-safety-en-1440.png') });
+    }
+
+    await chooseHrModule('communication', 'Communication', width);
+    const englishCommunication = page.locator('[data-hr-module="communication"]');
+    await englishCommunication.getByRole('heading', { name: 'HR communication templates' }).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, `English communication editor has no overflow at ${width}px`);
+    await page.screenshot({ path: join(screenshotDir, `communication-en-${width}.png`), fullPage: true });
+    if (width === 1440) {
+      const placeholderEditor = englishCommunication.locator('[data-hr-communication-placeholder-editor]');
+      if (!(await placeholderEditor.evaluate((details) => details.open))) await placeholderEditor.locator(':scope > summary').click();
+      await englishCommunication.locator('[data-hr-communication-subject-input]').fill('Hello {{candidateName}} {{candidateNam}}');
+      await englishCommunication.locator('[data-hr-communication-placeholder-input="candidateName"]').fill('');
+      assert.equal(await englishCommunication.locator('[data-hr-communication-unknown-placeholder="candidateNam"]').count(), 1, 'unknown communication variable is identified in English');
+      assert.equal(await englishCommunication.locator('[data-hr-communication-missing-value="candidateName"]').count(), 1, 'missing required communication value is identified in English');
+      assert.equal(await englishCommunication.locator('[data-hr-communication-copy]').isDisabled(), true, 'unresolved communication draft cannot be copied');
+      await englishCommunication.locator('[data-hr-communication-placeholder-input="candidateName"]').fill('Synthetic Candidate');
+      await englishCommunication.locator('[data-hr-communication-subject-input]').fill('Hello {{candidateName}}');
+      assert.equal(await englishCommunication.locator('[data-hr-communication-validation]').getAttribute('data-hr-communication-ready-to-copy'), 'true', 'resolved communication draft becomes copy-ready');
+      await page.screenshot({ path: join(screenshotDir, 'communication-validation-en-1440.png') });
+    }
+
+    await chooseHrModule('dataExchange', 'Data Exchange', width);
+    const dataExchangePlaceholder = page.locator('[data-hr-module-placeholder="dataExchange"]');
+    await dataExchangePlaceholder.waitFor();
+    assert.equal(await dataExchangePlaceholder.getAttribute('data-hr-module-placeholder-status'), 'notImplemented', 'Data Exchange remains explicitly nonfunctional');
+    assert.equal(await dataExchangePlaceholder.locator('button, input, select, textarea').count(), 0, 'Data Exchange placeholder exposes no actions');
+    await chooseHrModule('settings', 'Settings', width);
+    const settingsPlaceholder = page.locator('[data-hr-module-placeholder="settings"]');
+    await settingsPlaceholder.waitFor();
+    assert.equal(await settingsPlaceholder.locator('[data-hr-settings-alternative]').count(), 1, 'unavailable Settings points back to existing Career account settings');
+    assert.equal(await settingsPlaceholder.locator('button, input, select, textarea').count(), 0, 'Settings placeholder exposes no actions');
+    await page.screenshot({ path: join(screenshotDir, `settings-placeholder-en-${width}.png`) });
+    await switchLanguage('de');
+    await page.getByRole('heading', { name: 'Personalwesen (HR)' }).waitFor();
+    await chooseHrModule('recruiting', 'Recruiting', width);
   }
 
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -485,7 +631,7 @@ try {
   await page.locator('#hr-dashboard-section-select').selectOption('hrIntelligence');
   await page.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await switchLanguage('en');
   await page.getByRole('heading', { name: 'HR Intelligence' }).waitFor();
   assert.equal(await agendaTitle.inputValue(), 'Synthetische Agenda bleibt erhalten', 'DE/EN switch preserves edited interview agenda');
   assert.equal(await interviewWorkspace.locator('[data-hr-interview-question-text]').first().textContent().then((text) => text?.includes('How would') ?? false), true, 'generated interview questions use English after language switch');
@@ -509,6 +655,9 @@ try {
   assert.deepEqual(apiRequests, requestsAtHrEntry, 'workspace switching and language changes make no additional API requests');
   const extraStorageWrites = await page.evaluate((start) => window.__hrAlphaStorageWrites.slice(start), storageWritesAtHrEntry);
   assert.equal(extraStorageWrites.every((key) => key === 'mj-lang'), true, 'HR modules introduce no storage keys (existing language preference may update)');
+  assert.deepEqual(externalRequests, [], 'HR workspace makes no external HTTP(S) requests');
+  assert.deepEqual(consoleErrors, [], 'HR browser matrix has no console errors');
+  assert.deepEqual(pageErrors, [], 'HR browser matrix has no uncaught page errors');
   console.log(`PASS HR workspace isolation/browser matrix: ${widths.join(', ')}px; keyboard; DE/EN; no additional API requests`);
 } finally {
   await browser?.close();

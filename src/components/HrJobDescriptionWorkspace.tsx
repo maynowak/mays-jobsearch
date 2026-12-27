@@ -14,6 +14,7 @@ interface Props {
   draft?: HrJobDescriptionDraft;
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
   workIntelligenceOpen?: boolean;
+  onWorkIntelligenceToggle?: (open: boolean) => void;
 }
 
 const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
@@ -25,7 +26,7 @@ const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
   { field: 'benefits', key: 'benefits' },
 ];
 
-const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, workIntelligenceOpen = false }: Props) => {
+const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, workIntelligenceOpen = false, onWorkIntelligenceToggle }: Props) => {
   const { t } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
@@ -135,6 +136,7 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, work
         className="hr-ux-disclosure hr-workspace-shell__panel-disclosure"
         open={workIntelligenceOpen}
         data-hr-panel-disclosure="newWork"
+        onToggle={(event) => onWorkIntelligenceToggle?.(event.currentTarget.open)}
       >
         <summary>{t('hrAlpha.work.title')}</summary>
         <HrWorkIntelligencePanel

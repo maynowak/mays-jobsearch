@@ -188,6 +188,7 @@ describe('HrInterviewWorkspace', () => {
     fireEvent.click(container.querySelector<HTMLButtonElement>(`[data-hr-interview-agenda-toggle="${previousQuestionId}"]`)!);
 
     rerender(<HrInterviewWorkspace draft={sensitiveDraft} />);
+    fireEvent.click(container.querySelector('[data-hr-interview-regenerate]')!);
     expect(container.querySelector('[data-hr-interview-safety-source="Nur Bewerbende unter 30 Jahren"]')).not.toBeNull();
     expect(container.querySelector('[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"]')).toBeNull();
     const selectedAgendaIds = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
