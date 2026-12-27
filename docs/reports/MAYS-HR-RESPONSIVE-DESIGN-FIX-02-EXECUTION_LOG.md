@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN` |
 | Review verdict | `PASS-WITH-NOTES` — local visual gates pass; owner visual acceptance remains pending |
-| Checkpoint and resume point | Base checkpoint `f2ebccf7…`; resume on the feature branch with this execution log and `/tmp/opencode/mays-hr-responsive-design-fix-02/` screenshots |
+| Checkpoint and resume point | Signed checkpoint `4ce3b0dc60b105eab655104b0e2ceeeac84d5706`, pushed and verified at the same remote SHA; resume on this feature branch with `/tmp/opencode/mays-hr-responsive-design-fix-02/` screenshots |
 
 ## Test evidence
 
@@ -25,15 +25,15 @@
 | 2 | `npm run build` | 0 | PASS — TypeScript and Vite production build; pre-existing large-chunk warning remains |
 | 3 | `node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` | 0 | PASS — existing 320/390/430/768/1024/1440 browser matrix, keyboard, DE/EN, Career/HR isolation and no additional API requests |
 | 4 | `node tests/e2e/mays-hr-responsive-design-fix-02.mjs` | 0 | PASS — 11 viewport widths, exact 1650px face-layer transition, geometry continuity and screenshots |
-| 5 | `npm run audit:check` | 0 | PASS before adding this report; rerun after report/index update before checkpoint |
-| 6 | `git diff --check` | 0 | PASS before report/index update; rerun after documentation edits before checkpoint |
+| 5 | `npm run audit:check` | 0 | PASS after report and audit-index update — 925 entries, 0 new findings |
+| 6 | `git diff --check` | 0 | PASS after all report/index/log edits |
 | 7 | Full serial test suite | n/a | NOT_RUN — outside the targeted acceptance; known Dashboard V2 timing and protected evidence-hash findings remain untouched |
 
 ## Mandatory audit points
 
 ### 1. current status
 
-`IMPLEMENTED / TARGETED TESTS + BUILD + EXISTING HR BROWSER ACCEPTANCE + 11-WIDTH VISUAL E2E PASS / OWNER VISUAL ACCEPTANCE PENDING`
+`IMPLEMENTED / TARGETED TESTS + BUILD + EXISTING HR BROWSER ACCEPTANCE + 11-WIDTH VISUAL E2E PASS / FEATURE CHECKPOINT PUSHED / OWNER VISUAL ACCEPTANCE PENDING`
 
 ### 2. audit date/time
 
@@ -41,7 +41,7 @@
 
 ### 3. current Git branch and HEAD
 
-Started on `feature/agent-jm-hr-workspace-settings-01 @ f2ebccf7b85d58b1ddbdf439a22e2862c18aee63`; remote branch resolved to the same SHA. The requested implementation checkpoint is pending commit/push.
+`feature/agent-jm-hr-workspace-settings-01 @ 4ce3b0dc60b105eab655104b0e2ceeeac84d5706`; `git ls-remote origin refs/heads/feature/agent-jm-hr-workspace-settings-01` returned the same SHA.
 
 ### 4. audit scope
 
@@ -79,7 +79,7 @@ HR-only background composition, opaque workspace mask, sidebar/content sizing, l
 
 ### 10. Git status
 
-At implementation verification: modified `src/styles.css`; untracked `tests/e2e/mays-hr-responsive-design-fix-02.mjs`. No unrelated target-worktree changes. Report and audit-index entries are being added for this checkpoint.
+After the checkpoint push: clean; local HEAD and remote feature-branch SHA both equal `4ce3b0dc60b105eab655104b0e2ceeeac84d5706`. No unrelated target-worktree changes.
 
 ### 11. files changed, if any
 
@@ -107,8 +107,8 @@ At implementation verification: modified `src/styles.css`; untracked `tests/e2e/
 ### 15. recommended next actions
 
 1. Owner reviews the screenshots and supplies the reference pair if a direct comparison is needed.
-2. Commit and push the verified development checkpoint to `feature/agent-jm-hr-workspace-settings-01`; verify the remote SHA. Stop before merge or deployment.
+2. Stop before merge, release or manual deployment; owner visual acceptance remains pending.
 
 ### 16. current resume point
 
-Run the final `npm run audit:check` and `git diff --check`, create the feature-branch checkpoint, push the branch, and verify `origin/feature/agent-jm-hr-workspace-settings-01` equals the pushed HEAD. Owner acceptance remains open.
+Development checkpoint `4ce3b0dc60b105eab655104b0e2ceeeac84d5706` is pushed and remote-verified. Resume only for owner screenshot comparison/visual acceptance; no merge or deployment.
