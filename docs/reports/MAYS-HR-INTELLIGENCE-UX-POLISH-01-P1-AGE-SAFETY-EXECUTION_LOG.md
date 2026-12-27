@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no paid fallback authorized or initiated |
 | Review verdict | `NOT_REVIEWED` — no independent reviewer was started; prior free capacity is exhausted |
-| Checkpoint and resume point | P1 code/test/build locally verified; commit/push pending. Continue only after the P1 checkpoint is committed/pushed; no paired UX work before then. |
+| Checkpoint and resume point | P1 signed commit `c1f2c00a`; push pending. Continue only after the P1 checkpoint is pushed; no paired UX work before then. |
 
 ## P1 result
 
@@ -51,7 +51,7 @@ The age rule recognized English `under 30`, generic `years old`, and several age
 
 ### 1. current status
 
-`P1 CRITICAL INTERVIEW AGE SAFETY IMPLEMENTED / 17 FOCUSED TESTS + BUILD PASS / COMMIT AND PUSH CHECKPOINT PENDING.`
+`P1 CRITICAL INTERVIEW AGE SAFETY IMPLEMENTED / 17 FOCUSED TESTS + BUILD PASS / COMMITTED LOCALLY / PUSH PENDING.`
 
 ### 2. audit date/time
 
@@ -59,7 +59,7 @@ The age rule recognized English `under 30`, generic `years old`, and several age
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 219260c32ef2500bf57ff620a118b20aead686e2` before the P1 checkpoint commit; tracks `origin/feature/agent-jm-hr-workspace-settings-01`.
+`resume/jm-hr-workspace-isolation-acceptance-01 @ c1f2c00a` (P1 code/report checkpoint; tracks `origin/feature/agent-jm-hr-workspace-settings-01`).
 
 ### 4. audit scope
 
@@ -104,7 +104,7 @@ Age-related HR requirement screening at interview eligibility, deterministic que
 
 ### 10. Git status
 
-P1 changes are local and uncommitted at the current checkpoint; no checkout, reset, stash, merge, or push occurred in this step. See current `git status --short --branch`.
+P1 code, focused tests and report are committed locally as `c1f2c00a`; remote push remains pending. No checkout, reset, stash, merge, or deployment occurred.
 
 ### 11. files changed, if any
 
@@ -133,10 +133,10 @@ P1 changes are local and uncommitted at the current checkpoint; no checkout, res
 
 ### 15. recommended next actions
 
-1. Commit and push this verified P1 work package to `feature/agent-jm-hr-workspace-settings-01` — Commander; recheck remote SHA before push.
+1. Push the verified P1 work package to `feature/agent-jm-hr-workspace-settings-01` — Commander; recheck remote SHA before push.
 2. Do not start P2 paired UX work until the P1 checkpoint is pushed — Commander.
 3. If free-agent capacity remains unavailable, continue sequentially and mark paired execution unavailable; do not invoke paid fallback — Commander.
 
 ### 16. current resume point
 
-`P1 code is locally verified; commit/push the P1 checkpoint, then begin P2 sequentially or with authorized free agents if capacity becomes available. Do not merge or deploy.`
+`P1 code is locally committed as c1f2c00a; push the checkpoint, then begin P2 sequentially or with authorized free agents if capacity becomes available. Do not merge or deploy.`
