@@ -47,7 +47,7 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("zeigt die englische Positionierung und beide CTAs", () => {
     window.localStorage.setItem("mj-lang", "en");
     renderPage();
-    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
+    expect(screen.getByText("Find jobs")).toBeTruthy();
     expect(screen.getByText("that really fit you.")).toBeTruthy();
     expect(
       screen.getByText(/Discover jobs from multiple sources, define your own search profiles/)
@@ -237,7 +237,7 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("EN/DE-Schalter wechselt die Sprache und merkt sie sich", () => {
     renderPage();
     fireEvent.click(screen.getByText("EN"));
-    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
+    expect(screen.getByText("Find jobs")).toBeTruthy();
     expect(screen.getByText("How it works", { selector: "h2" })).toBeTruthy();
     expect(screen.getByText("Ready for your next career move?", { selector: "h2" })).toBeTruthy();
     expect(window.localStorage.getItem("mj-lang")).toBe("en");
