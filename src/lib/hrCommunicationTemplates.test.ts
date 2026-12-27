@@ -8,6 +8,7 @@ import {
   createHrCommunicationTemplates,
   renderHrCommunicationTemplate,
   renderHrCommunicationText,
+  validateHrCommunicationTemplate,
 } from './hrCommunicationTemplates';
 
 const EXPECTED_IDS: readonly HrCommunicationTemplateId[] = [
@@ -154,6 +155,30 @@ describe('hrCommunicationTemplates', () => {
     expect(rendered.body).toBe(template.body);
     expect(rendered.body).toContain('{{candidateName}}');
     expect(rendered.body).toContain('{{contactName}}');
+  });
+
+  it('validates unknown variables and missing values before a template is copy-ready', () => {
+    const [template] = createHrCommunicationTemplates('en');
+    const values = createHrCommunicationDemoValues('en');
+    expect(validateHrCommunicationTemplate(template, values)).toMatchObject({
+      unknownPlaceholders: [],
+      missingRequiredValues: [],
+      unresolvedPlaceholders: [],
+      readyToCopy: true,
+    });
+
+    const incomplete = {
+      ...template,
+      subject: 'Hello {{candidateName}} — {{roleTtile}}',
+      body: 'We will contact you about {{roleTitle}}.',
+    };
+    const result = validateHrCommunicationTemplate(incomplete, { ...values, candidateName: '  ' });
+    expect(result).toEqual({
+      unknownPlaceholders: ['roleTtile'],
+      missingRequiredValues: ['candidateName'],
+      unresolvedPlaceholders: ['candidateName', 'roleTtile'],
+      readyToCopy: false,
+    });
   });
 
   it('uses respectful, neutral and non-discriminatory wording for respectful rejection', () => {

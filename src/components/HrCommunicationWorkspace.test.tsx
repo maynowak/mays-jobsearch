@@ -157,6 +157,34 @@ describe('HrCommunicationWorkspace', () => {
     expectNoNetworkOrStorageWrites();
   });
 
+  it('blocks copying until required values and edited template variables validate', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    setClipboard({ writeText });
+    const { container } = renderWorkspace();
+    const subject = container.querySelector<HTMLTextAreaElement>('[data-hr-communication-subject-input]')!;
+    const candidate = container.querySelector<HTMLInputElement>('[data-hr-communication-placeholder-input="candidateName"]')!;
+    const copy = container.querySelector<HTMLButtonElement>('[data-hr-communication-copy]')!;
+
+    fireEvent.change(subject, { target: { value: 'Hello {{candidateName}} / {{candidateNam}}' } });
+    fireEvent.change(candidate, { target: { value: ' ' } });
+    expect(container.querySelector('[data-hr-communication-unknown-placeholder="candidateNam"]')).not.toBeNull();
+    expect(container.querySelector('[data-hr-communication-missing-value="candidateName"]')).not.toBeNull();
+    expect(copy).toBeDisabled();
+    fireEvent.click(copy);
+    expect(writeText).not.toHaveBeenCalled();
+
+    fireEvent.change(candidate, { target: { value: 'Sam Synthetic' } });
+    expect(container.querySelector('[data-hr-communication-missing-value="candidateName"]')).toBeNull();
+    expect(copy).toBeDisabled();
+    fireEvent.change(subject, { target: { value: 'Hello {{candidateName}}' } });
+    expect(container.querySelector('[data-hr-communication-validation]')?.getAttribute('data-hr-communication-ready-to-copy')).toBe('true');
+    expect(copy).toBeEnabled();
+    fireEvent.click(copy);
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    expect(writeText.mock.calls[0][0]).not.toContain('{{');
+    expectNoNetworkOrStorageWrites();
+  });
+
   it('preserves independent edited drafts across template switches and marks original versus edited templates', () => {
     const { container } = renderWorkspace();
     const select = container.querySelector<HTMLSelectElement>('[data-hr-communication-template-select]')!;

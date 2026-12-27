@@ -9,6 +9,7 @@ import {
   createHrCommunicationDemoValues,
   createHrCommunicationTemplates,
   renderHrCommunicationTemplate,
+  validateHrCommunicationTemplate,
 } from '../lib/hrCommunicationTemplates';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
@@ -98,6 +99,10 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
     { ...template, subject: draft.subject, body: draft.body },
     draft.values,
   );
+  const validation = validateHrCommunicationTemplate(
+    { ...template, subject: draft.subject, body: draft.body },
+    draft.values,
+  );
 
   useEffect(() => {
     setCopyState('idle');
@@ -130,6 +135,10 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
   };
 
   const copyRenderedTemplate = async () => {
+    if (!validation.readyToCopy) {
+      setCopyState('idle');
+      return;
+    }
     const text = `${rendered.subject}\n\n${rendered.body}`;
     const clipboard = typeof navigator === 'undefined' ? undefined : navigator.clipboard;
     if (!clipboard || typeof clipboard.writeText !== 'function') {
@@ -160,6 +169,36 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
       <p data-hr-communication-edit-state={isEdited ? 'edited' : 'original'}>
         {t(isEdited ? 'hr03.communication.editedDraft' : 'hr03.communication.originalTemplate')}
       </p>
+      <section
+        data-hr-communication-validation
+        data-hr-communication-ready-to-copy={validation.readyToCopy}
+        aria-live="polite"
+        aria-label={t('hrUx.communication.validation.heading')}
+      >
+        <h3>{t('hrUx.communication.validation.heading')}</h3>
+        {validation.readyToCopy ? <p>{t('hrUx.communication.validation.ready')}</p> : null}
+        {!validation.readyToCopy ? (
+          <div role="alert" data-hr-communication-validation-errors>
+            <ul>
+              {validation.unknownPlaceholders.map((name) => (
+                <li key={`unknown-${name}`} data-hr-communication-unknown-placeholder={name}>
+                  {t('hrUx.communication.validation.unknown', { placeholder: name })}
+                </li>
+              ))}
+              {validation.missingRequiredValues.map((name) => (
+                <li key={`missing-${name}`} data-hr-communication-missing-value={name}>
+                  {t('hrUx.communication.validation.missing', { placeholder: t(`hrAlpha.communication.placeholder.${name}`) })}
+                </li>
+              ))}
+              {validation.unresolvedPlaceholders.map((name) => (
+                <li key={`unresolved-${name}`} data-hr-communication-unresolved-placeholder={name}>
+                  {t('hrUx.communication.validation.unresolved', { placeholder: name })}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </section>
 
       <label>
         {t('hrAlpha.communication.template')}
@@ -214,6 +253,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
               <input
                 type="text"
                 data-hr-communication-placeholder-input={name}
+                aria-invalid={validation.missingRequiredValues.includes(name)}
                 placeholder={`{{${name}}}`}
                 value={draft.values[name] ?? ''}
                 onChange={(event) => updatePlaceholder(name, event.target.value)}
@@ -232,6 +272,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
             <button
               type="button"
               data-hr-communication-copy
+              disabled={!validation.readyToCopy}
               onClick={() => {
                 void copyRenderedTemplate();
               }}

@@ -824,6 +824,7 @@ body {
 .hr-workspace-shell .hr-workspace-shell__nav-card,
 .hr-workspace-shell .hr-workspace-shell__module--functional {
   background: var(--surface);
+  background-image: none;
   color: var(--text);
   border-color: var(--border);
   backdrop-filter: none;
@@ -833,6 +834,7 @@ body {
 
 .hr-workspace-shell .hr-workspace-shell__card {
   background: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
+  background-image: none;
 }
 
 .hr-workspace-shell__module--functional {
@@ -842,6 +844,7 @@ body {
 .hr-workspace-shell .hr-alpha-workspace article,
 .hr-workspace-shell .hr-alpha-workspace fieldset {
   background: var(--surface);
+  background-image: none;
   border: 1px solid var(--border);
   border-radius: var(--radius, 0.875rem);
   padding: clamp(0.75rem, 1.6vw, 1rem);
@@ -860,8 +863,16 @@ body {
   border: 1px solid var(--muted);
   border-radius: 0.625rem;
   background: var(--surface-form, var(--surface));
+  background-image: none;
   color: var(--text);
   opacity: 1;
+}
+
+.hr-workspace-shell .hr-alpha-workspace .ui-badge {
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  font-size: var(--text-sm, 0.875rem);
+  line-height: 1.25;
 }
 
 .hr-workspace-shell .hr-alpha-workspace input::placeholder,

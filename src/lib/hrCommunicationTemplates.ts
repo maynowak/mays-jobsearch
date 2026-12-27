@@ -399,6 +399,13 @@ export interface RenderedHrCommunicationTemplate {
   body: string;
 }
 
+export interface HrCommunicationTemplateValidation {
+  unknownPlaceholders: readonly string[];
+  missingRequiredValues: readonly string[];
+  unresolvedPlaceholders: readonly string[];
+  readyToCopy: boolean;
+}
+
 export const renderHrCommunicationTemplate = (
   template: HrCommunicationTemplate,
   values: Readonly<Record<string, string | undefined>>,
@@ -406,3 +413,39 @@ export const renderHrCommunicationTemplate = (
   subject: renderHrCommunicationText(template.subject, values),
   body: renderHrCommunicationText(template.body, values),
 });
+
+const placeholderNamesIn = (text: string): string[] => Array.from(
+  text.matchAll(/\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g),
+  (match) => match[1],
+);
+
+/** Fail-closed validation for the local communication preview/copy action. */
+export const validateHrCommunicationTemplate = (
+  template: HrCommunicationTemplate,
+  values: Readonly<Record<string, string | undefined>>,
+): HrCommunicationTemplateValidation => {
+  const declared = new Set(template.placeholders);
+  const authoredNames = [
+    ...placeholderNamesIn(template.subject),
+    ...placeholderNamesIn(template.body),
+  ];
+  const unknownPlaceholders = [...new Set(authoredNames.filter((name) => !declared.has(name)))];
+  const usedDeclaredNames = [...new Set(authoredNames.filter((name) => declared.has(name)))];
+  const missingRequiredValues = usedDeclaredNames.filter((name) => {
+    const value = values[name];
+    return typeof value !== 'string' || value.trim() === '';
+  });
+  const rendered = renderHrCommunicationTemplate(template, values);
+  const unresolvedPlaceholders = [...new Set([
+    ...placeholderNamesIn(rendered.subject),
+    ...placeholderNamesIn(rendered.body),
+  ])];
+  return {
+    unknownPlaceholders,
+    missingRequiredValues,
+    unresolvedPlaceholders,
+    readyToCopy: unknownPlaceholders.length === 0
+      && missingRequiredValues.length === 0
+      && unresolvedPlaceholders.length === 0,
+  };
+};
