@@ -167,6 +167,36 @@ describe('HrInterviewWorkspace', () => {
     expect(container.querySelector('[data-hr-interview-safety-source="Must be under 30 years old"]')).not.toBeNull();
   });
 
+  it('re-screens changed requirements and removes newly ineligible questions from an existing agenda', () => {
+    const safeDraft: HrJobDescriptionDraft = {
+      ...BASE_DRAFT,
+      requiredQualifications: 'TypeScript and React\n3 years professional experience',
+    };
+    const sensitiveDraft: HrJobDescriptionDraft = {
+      ...safeDraft,
+      requiredQualifications: 'TypeScript and React\nNur Bewerbende unter 30 Jahren',
+    };
+    const { container, rerender } = render(<HrInterviewWorkspace draft={safeDraft} />);
+    const previousProfessionalQuestion = container.querySelector<HTMLElement>(
+      '[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"]',
+    );
+    expect(previousProfessionalQuestion).not.toBeNull();
+    const toggle = previousProfessionalQuestion?.querySelector<HTMLButtonElement>('[data-hr-interview-agenda-toggle]');
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(toggle!);
+    fireEvent.click(container.querySelector<HTMLButtonElement>(
+      '[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"] [data-hr-interview-agenda-toggle]',
+    )!);
+
+    rerender(<HrInterviewWorkspace draft={sensitiveDraft} />);
+    expect(container.querySelector('[data-hr-interview-safety-source="Nur Bewerbende unter 30 Jahren"]')).not.toBeNull();
+    expect(container.querySelector('[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"]')).toBeNull();
+    const selectedAgendaIds = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+      .map((item) => item.getAttribute('data-hr-interview-agenda-question-ids') ?? '')
+      .join(' ');
+    expect(selectedAgendaIds).not.toContain('interview-question-professionalExperience-requiredQualifications-2');
+  });
+
   it('preserves the original draft and updates controlled drafts only through onDraftChange', () => {
     const original: HrJobDescriptionDraft = { ...BASE_DRAFT };
     const snapshot = JSON.stringify(original);

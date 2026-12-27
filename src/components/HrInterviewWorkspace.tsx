@@ -51,7 +51,12 @@ export default function HrInterviewWorkspace({
   const [individualMinutes, setIndividualMinutes] = useState(45);
   const defaultQuestionIds = (item: HrInterviewAgendaItem): string[] => item.questionIds.slice(0, 1);
   const agenda = plan.agenda.map((item) => {
-    const questionIds = agendaSelections[item.id] ?? defaultQuestionIds(item);
+    // Keep selections only when the current safety-screened plan still exposes
+    // that question. A source edit can make a previously selected requirement
+    // ineligible; stale IDs must not leak into the operational agenda.
+    const currentlyEligibleQuestionIds = new Set(item.questionIds);
+    const questionIds = (agendaSelections[item.id] ?? defaultQuestionIds(item))
+      .filter((id) => currentlyEligibleQuestionIds.has(id));
     const defaultDuration = item.questionIds.length === 0
       ? item.durationMinutes
       : questionIds.length * (item.id.endsWith('followUp') ? 5 : 10);
@@ -99,7 +104,9 @@ export default function HrInterviewWorkspace({
   const toggleAgendaQuestion = (questionId: string, agendaId: string) => {
     const agendaItem = plan.agenda.find((item) => item.id === agendaId);
     if (!agendaItem) return;
-    const currentIds = agendaSelections[agendaId] ?? defaultQuestionIds(agendaItem);
+    const eligibleIds = new Set(agendaItem.questionIds);
+    const currentIds = (agendaSelections[agendaId] ?? defaultQuestionIds(agendaItem))
+      .filter((id) => eligibleIds.has(id));
     setAgendaSelections((current) => ({
       ...current,
       [agendaId]: currentIds.includes(questionId)
@@ -120,7 +127,9 @@ export default function HrInterviewWorkspace({
   const moveAgendaQuestion = (agendaId: string, questionId: string, offset: -1 | 1) => {
     const item = plan.agenda.find((candidate) => candidate.id === agendaId);
     if (!item) return;
-    const ids = [...(agendaSelections[agendaId] ?? defaultQuestionIds(item))];
+    const eligibleIds = new Set(item.questionIds);
+    const ids = [...(agendaSelections[agendaId] ?? defaultQuestionIds(item))]
+      .filter((id) => eligibleIds.has(id));
     const from = ids.indexOf(questionId);
     const to = from + offset;
     if (from < 0 || to < 0 || to >= ids.length) return;

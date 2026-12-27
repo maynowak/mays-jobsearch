@@ -58,7 +58,7 @@ const SAFETY_RULES: readonly SafetyRule[] = [
     kind: 'age',
     label: 'age',
     explanation: 'Age is a protected personal characteristic and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:age|aged|date\s+of\s+birth|birth\s*date|born|years?\s+old|jahre?\s+alt|geburtsdatum|geburtsjahr|lebensalter|altersgrenze|altersbeschr(?:ä|ae)nkung|jünger|jüngste|young|younger|youthful|older)\b|\b(?:under|below|over|above|max(?:imum)?\.?|min(?:imum)?\.?)\s+\d{1,2}\b(?!\s*(?:years?|jahre?|months?|monate?|weeks?|wochen?|days?|tage?|hours?|stunden?|projects?|projekte?|people|mitarbeit|percent|%))|\bbetween\s+\d{1,2}\s+and\s+\d{1,2}\b|\b\d{1,2}\s*(?:-|–|to|bis)\s*\d{1,2}\s*(?:years?|jahre?)\s*(?:old|alt)\b|\b(?:older|younger)\s+than\s+\d{1,2}\b/iu,
+    pattern: /\b(?:age|aged|date\s+of\s+birth|birth\s*date|born|years?\s+old|jahre?\s+alt|geburtsdatum|geburtsjahr|lebensalter|altersgrenze|altersbeschr(?:ä|ae)nkung|jünger|jüngste|jung(?:e|en|er|es)?|young|younger|youthful|older)\b|(?:älter|aelter)\s+als\s+\d{1,2}\b|\b(?:under|below|over|above|max(?:imum)?\.?|min(?:imum)?\.?|maximal|höchstens|hoechstens)\s+\d{1,2}\b(?!\s*(?:years?|jahre?|months?|monate?|weeks?|wochen?|days?|tage?|hours?|stunden?|projects?|projekte?|people|mitarbeit|percent|%))|\bzwischen\s+\d{1,2}\s+und\s+\d{1,2}\s+jahre?n\b|\bbetween\s+\d{1,2}\s+and\s+\d{1,2}\b|\b\d{1,2}\s*(?:-|–|to|bis)\s*\d{1,2}\s*(?:years?|jahre?)\s*(?:old|alt)\b|\b(?:older|younger)\s+than\s+\d{1,2}\b|\b(?:bewerbende(?:n|r)?|bewerber(?:innen)?|kandidat(?:en|innen)?|mitarbeitende(?:n|r)?|mitarbeiter(?:innen)?)\b[^.!?\n]{0,60}\b(?:unter|über|ueber|maximal|höchstens|hoechstens|mindestens|ab)\s+\d{1,2}\s+jahre?n\b(?!\s+(?:berufs|projekt)?erfahrung\b)|\b(?:applicants?|candidates?|employees?|workers?)\s+(?:must\s+be\s+)?(?:under|below|over|above)\s+\d{1,2}\s+years?\b/iu,
   },
   {
     kind: 'gender',
@@ -110,13 +110,27 @@ const SAFETY_RULES: readonly SafetyRule[] = [
   },
 ];
 
+const AGE_NEUTRAL_CLAUSES: readonly RegExp[] = [
+  /^(?:no age (?:limit|restriction|barrier)(?: whatsoever)?|age is not (?:a )?(?:criterion|requirement))$/iu,
+  /^(?:all ages (?:are )?welcome|applicants of all ages (?:are )?welcome)$/iu,
+  /^(?:keine altersgrenze|keine altersbeschr(?:ä|ae)nkung|altersunabhängig)$/iu,
+  /^(?:bewerbende(?:n)? jeden alters willkommen|alle altersgruppen willkommen)$/iu,
+];
+
+const isExplicitlyAgeNeutralNotice = (value: string): boolean => {
+  const clauses = value.normalize('NFKC').trim().split(/[;,!.?]+/u).map((clause) => clause.trim()).filter(Boolean);
+  return clauses.length > 0 && clauses.every((clause) => AGE_NEUTRAL_CLAUSES.some((pattern) => pattern.test(clause)));
+};
+
 const detectSensitiveRules = (requirement: HrRequirementItem): readonly SafetyRule[] => {
-  const inspectedText = [
+  const inspectedFields = [
     requirement.text,
     requirement.originalText,
     requirement.sourceText,
-  ].join('\n');
-  return SAFETY_RULES.filter((rule) => rule.pattern.test(inspectedText));
+  ];
+  return SAFETY_RULES.filter((rule) => rule.kind === 'age'
+    ? inspectedFields.some((value) => !isExplicitlyAgeNeutralNotice(value) && rule.pattern.test(value))
+    : inspectedFields.some((value) => rule.pattern.test(value)));
 };
 
 const requirementSourceText = (requirement: HrRequirementItem): string =>
@@ -228,6 +242,21 @@ const buildQuestionForRequirement = (
     requirementSourceText: sourceText,
   };
 };
+
+export type HrInterviewRequirementEligibility =
+  | { eligible: true; safetyWarning: null }
+  | { eligible: false; safetyWarning: HrInterviewSafetyWarning };
+
+/** Shared fail-closed eligibility boundary used before any question or agenda is built. */
+export function assessHrInterviewRequirementEligibility(
+  requirement: HrRequirementItem,
+  lang: HrInterviewLanguage = 'en',
+): HrInterviewRequirementEligibility {
+  const rules = detectSensitiveRules(requirement);
+  return rules.length === 0
+    ? { eligible: true, safetyWarning: null }
+    : { eligible: false, safetyWarning: buildSafetyWarning(requirement, rules, lang) };
+}
 
 const buildFollowUpQuestionForRequirement = (
   requirement: HrRequirementItem,
@@ -360,9 +389,9 @@ export function buildHrInterviewPlan(
   const safeRequirements: HrRequirementItem[] = [];
 
   for (const requirement of inputs.requirements.requirements) {
-    const rules = detectSensitiveRules(requirement);
-    if (rules.length > 0) {
-      safetyWarnings.push(buildSafetyWarning(requirement, rules, lang));
+    const eligibility = assessHrInterviewRequirementEligibility(requirement, lang);
+    if (!eligibility.eligible) {
+      safetyWarnings.push(eligibility.safetyWarning);
     } else {
       safeRequirements.push(requirement);
     }

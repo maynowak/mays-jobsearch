@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { HrJobDescriptionDraft } from './hrAlphaContracts';
 import {
+  assessHrInterviewRequirementEligibility,
   buildHrInterviewPlan,
   createHrInterviewExample,
 } from './hrInterviewAssistant';
@@ -170,6 +171,73 @@ describe('buildHrInterviewPlan', () => {
     expect(plan.questions.some(({ category }) => category === 'competency')).toBe(true);
     expect(plan.questions.some(({ category }) => category === 'followUp')).toBe(true);
     expect(JSON.stringify(inputs)).toBe(snapshot);
+  });
+
+  it('blocks German and English age criteria at the shared eligibility boundary', () => {
+    const flaggedPhrases = [
+      'Nur Bewerbende unter 30 Jahren',
+      'Wir suchen junge Mitarbeitende',
+      'Maximal 35 Jahre alt',
+      'Only applicants under 30',
+      'We are looking for young employees',
+      'Maximum age 35 years old',
+      'Nicht älter als 35',
+      'No applicants over 35',
+    ];
+
+    for (const phrase of flaggedPhrases) {
+      const draft: HrJobDescriptionDraft = { ...EMPTY_DRAFT, requiredQualifications: phrase };
+      const requirements = analyzeHrRequirements(draft);
+      const assessment = assessHrInterviewRequirementEligibility(requirements.requirements[0], 'de');
+      const plan = buildHrInterviewPlan({ jobDescription: draft, requirements }, 'de');
+      expect(assessment.eligible, phrase).toBe(false);
+      expect(assessment.safetyWarning?.sourceText, phrase).toBe(phrase);
+      expect(plan.safetyWarnings.some(({ sourceText }) => sourceText === phrase), phrase).toBe(true);
+      expect(plan.questions.some(({ requirementSourceText }) => requirementSourceText === phrase), phrase).toBe(false);
+      const agendaQuestions = new Set(plan.agenda.flatMap(({ questionIds }) => questionIds));
+      expect(plan.questions.filter(({ requirementSourceText }) => requirementSourceText === phrase)
+        .some(({ id }) => agendaQuestions.has(id)), phrase).toBe(false);
+    }
+  });
+
+  it('does not flag explicit age-neutral notices or legitimate experience-duration contexts', () => {
+    const allowedPhrases = [
+      'Keine Altersgrenze, Bewerbende jeden Alters willkommen',
+      'No age restriction; applicants of all ages welcome',
+      'At least 5 years of professional experience',
+      'Under 5 years of professional experience is sufficient',
+      '20 years of professional experience with cloud platforms',
+    ];
+    for (const phrase of allowedPhrases) {
+      const draft: HrJobDescriptionDraft = { ...EMPTY_DRAFT, requiredQualifications: phrase };
+      const requirements = analyzeHrRequirements(draft);
+      expect(assessHrInterviewRequirementEligibility(requirements.requirements[0]).eligible, phrase).toBe(true);
+      expect(buildHrInterviewPlan({ jobDescription: draft, requirements }).safetyWarnings, phrase).toHaveLength(0);
+    }
+  });
+
+  it('re-screens a changed requirement before regenerated downstream questions and agenda', () => {
+    const safeDraft: HrJobDescriptionDraft = {
+      ...EMPTY_DRAFT,
+      requiredQualifications: 'TypeScript and React\n3 years professional experience',
+    };
+    const sensitiveDraft = {
+      ...safeDraft,
+      requiredQualifications: 'TypeScript and React\nNur Bewerbende unter 30 Jahren',
+    };
+    const safePlan = buildHrInterviewPlan({ jobDescription: safeDraft, requirements: analyzeHrRequirements(safeDraft) }, 'de');
+    expect(safePlan.questions.some(({ requirementSourceText }) => requirementSourceText === '3 years professional experience')).toBe(true);
+
+    const regenerated = buildHrInterviewPlan({
+      jobDescription: sensitiveDraft,
+      requirements: analyzeHrRequirements(sensitiveDraft),
+    }, 'de');
+    const flaggedQuestionIds = new Set(regenerated.questions
+      .filter(({ requirementSourceText }) => requirementSourceText === 'Nur Bewerbende unter 30 Jahren')
+      .map(({ id }) => id));
+    expect(regenerated.safetyWarnings.some(({ sourceText }) => sourceText === 'Nur Bewerbende unter 30 Jahren')).toBe(true);
+    expect(flaggedQuestionIds.size).toBe(0);
+    expect(regenerated.agenda.flatMap(({ questionIds }) => questionIds).some((id) => flaggedQuestionIds.has(id))).toBe(false);
   });
 
   it('uses deterministic generic questions without requirement references when no safe requirement exists', () => {
