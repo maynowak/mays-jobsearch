@@ -26244,3 +26244,123 @@ button.application-status-badge:focus-visible,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* MAYS-HR-RESPONSIVE-DESIGN-FIX-02 — keep the paired digital faces as
+   viewport decoration, while giving HR its own opaque, fluid working mask.
+   This is scoped to the HR mode so the shared Career command center stays
+   unchanged. The mask grows continuously; only the artwork stacking plane
+   changes at the exact 1650px composition breakpoint. */
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .dashboard-v2-workspace-host {
+  width: min(1500px, calc(100vw - clamp(32px, 12vw, 240px)));
+  margin-inline: auto;
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  padding: clamp(0.75rem, 1.6vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: clamp(1rem, 1.8vw, 1.5rem);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::before,
+.container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::after {
+  z-index: 0;
+  opacity: 0.78;
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__layout {
+  grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__layout {
+    grid-template-columns: minmax(17rem, 17rem) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__layout {
+    grid-template-columns: minmax(19rem, 19rem) minmax(0, 1fr);
+  }
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__card,
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__nav-card,
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__module--functional,
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__quick-nav,
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__quick-nav-group {
+  background-color: var(--surface);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__card .dashboard-v2__card-heading,
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__module--functional > .dashboard-v2__card-heading {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell [data-hr-module],
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell [data-hr-module-placeholder],
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell :is(h1, h2, h3)[id],
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) #hr-workspace-shell-title,
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) #hr-workspace-module-title {
+  scroll-margin-block-start: calc(var(--navbar-height, 74px) + 1rem);
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .ui-dashboard-navigation__button {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-align: left;
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .ui-dashboard-navigation__button > span:first-child {
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__nav-card .aurora-sidebar-item {
+  min-width: 0;
+  background-color: color-mix(in srgb, var(--surface) 96%, var(--accent) 4%);
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__nav-card .aurora-sidebar-item.aurora-sidebar-active {
+  background-color: color-mix(in srgb, var(--surface) 84%, var(--accent) 16%);
+}
+
+@media (min-width: 1650px) {
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::before,
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::after {
+    /* One-pixel boundary activation: both faces sit beneath the larger HR
+       mask and remain visible only in the outer side gutters. */
+    z-index: 1;
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 767px) {
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .dashboard-v2-workspace-host {
+    width: 100%;
+  }
+
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell {
+    padding: 0.75rem;
+  }
+
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
