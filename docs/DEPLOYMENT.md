@@ -48,19 +48,22 @@ Report-/Doku-Commits ohne neues Deployment). Der Footer friert die Identität de
 Artefakts ein und wechselt nicht, wenn Git danach weiterverändert wird. Keine Secrets in
 Build-Informationen aufnehmen.
 
-## Current Production (2026-11-25)
+## Current Production (2026-12-27, Wave B validated)
 
 | Wert | Stand |
 | --- | --- |
-| `origin/main` / Production-SHA | `df1fe01983487b6badcc29653a3f8474f10a5938` |
-| Version | `2.2.0` |
-| `mays-jobsearch` Deployment | `dpl_GXVGsTs1u98y2952bCqGUVuCtBgE` — READY |
-| `mays-job-matcher` Deployment | `dpl_BrrdddUMvZ21YyUTWn8z6RidGVPr` — READY |
+| `origin/main` / Production-SHA | `5ad627eaaf4287553759372afe8165bd567e2f36` |
+| Version | `2.17.5` |
+| `mays-jobsearch` Deployment | READY (Bundle enthält `2.17.5` / `5ad627e`, HTTP 200 beide Domains) |
+| `mays-job-matcher` Deployment | READY (Bundle enthält `2.17.5` / `5ad627e`, HTTP 200 beide Domains) |
 | Domains | `www.mays-job-matcher.app`, `mays-jobsearch.vercel.app` |
-| Footer | `Version 2.2.0 · production · main · df1fe01` |
+| Footer | `Version 2.17.5 · production · main · 5ad627e` |
+
+Wave B validierte Produktion: beide Domains HTTP 200; served Bundles (`main-CbVUbTfJ.js` / `main-D4p3CL0s.js`) enthalten `2.17.5` / `5ad627e`; CodeQL und automatische Production-Deployments PASS; 168/168 Browser-Harness-Checks und 17/17 read-only Production-QA-Checks bestanden; gefüllte Produktionsdaten-QA und frische Consent-Mutations-E2E sind `NOT_VERIFIED`.
 
 Beide Deployments wurden durch die Git-/Vercel-Automatisierung nach dem Merge
-von PR #66 erzeugt. Kein manuelles `vercel --prod` war beteiligt.
+von PR #185 erzeugt. Zusätzlich wurde in Wave B eine bounded production
+verfügbarkeit gecheckt; keine neuen Terraform-/RIS-/AWS-Aktionen.
 
 ## Deploy
 

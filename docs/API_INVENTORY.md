@@ -1,6 +1,6 @@
 # API Inventory
 
-**Stand**: 2026-10-02 — gegen den Code validiert (HEAD `3cd58b8`, Branch `main`; Vor-Stand 2026-09-25 @ `0abbd59`).
+**Stand**: 2026-12-27 — Welle B validiert gegen `5ad627e` (`v2.17.5`); Inventur basiert auf Quellcode-Validierung und Wellen-Report; vorheriger Stand `3cd58b8` / `2026-10-02` bleibt als historischer Referenzpunkt erhalten; Wellendifferenz beträgt ca. 2 Monate; neue Einträge und Statusaktualisierungen folgen in Wellendifferenzierung Wellendokumentation.
 
 ## Source of Truth
 

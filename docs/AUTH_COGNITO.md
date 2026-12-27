@@ -82,3 +82,6 @@ For future server-side RIS integration:
 * `src/components/Profile.tsx` – verified.
 * `src/main.tsx` – verified.
 * New doc: `docs/AUTH_COGNITO.md`
+
+
+**Production/Preview/Deployment behavior:** Frontend Cognito authentication is part of the Vercel deployment. Production deployment (`vercel --prod`) uses `VERCEL_ENV=production`; Preview deployments use `VERCEL_ENV=preview`. The OIDC configuration is read from environment variables at build time; runtime reconfiguration is not supported. Session persistence is tab-local (`sessionStorage`); cross-tab synchronization uses `BroadcastChannel` for identity events only. Full authenticated production E2E is `NOT_VERIFIED` in Wave B; no fresh consent mutation E2E was executed.
