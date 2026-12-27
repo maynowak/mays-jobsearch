@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no paid fallback authorized or initiated |
 | Review verdict | `NOT_REVIEWED` — independent review is reserved for P5 and remains resource-blocked |
-| Checkpoint and resume point | P3 targeted suites/build pass; commit/push pending. Continue with P4 only after P3 checkpoint. |
+| Checkpoint and resume point | P3 code/report commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` created with SSH signing; push pending. Continue with P4 only after P3 checkpoint. |
 
 ## Orchestration and ownership
 
@@ -58,7 +58,7 @@ Requested Agent A/Agent B capacity remained unavailable based on prior free-mode
 
 ### 1. current status
 
-`P3 HR-04/HR-05 IMPLEMENTED / 43 FOCUSED TESTS + BUILD PASS / P3 CHECKPOINT PENDING / BROWSER ACCEPTANCE RESERVED FOR P5.`
+`P3 HR-04/HR-05 IMPLEMENTED / 43 FOCUSED TESTS + BUILD PASS / COMMITTED LOCALLY / P3 PUSH PENDING / BROWSER ACCEPTANCE RESERVED FOR P5.`
 
 ### 2. audit date/time
 
@@ -66,7 +66,7 @@ Requested Agent A/Agent B capacity remained unavailable based on prior free-mode
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ 59fd9a023c4102d8f19ae59684eaa007234c520a` at P3 work start; remote feature branch matched this SHA.
+`resume/jm-hr-workspace-isolation-acceptance-01 @ 1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` (P3 checkpoint; push pending).
 
 ### 4. audit scope
 
@@ -110,7 +110,7 @@ Requirements analysis freshness and re-analysis actions; current-source intervie
 
 ### 10. Git status
 
-P3 code/tests and report are local/uncommitted at this checkpoint, along with the P1 report/audit correction and P2 report/audit checkpoint metadata. No reset, stash, checkout, merge or deployment occurred.
+P3 code/tests/report commit `1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4` was created locally after the listed gates; a report/audit follow-up is pending before push. No reset, stash, checkout, merge or deployment occurred.
 
 ### 11. files changed, if any
 
@@ -143,10 +143,10 @@ P3 code/tests and report are local/uncommitted at this checkpoint, along with th
 
 ### 15. recommended next actions
 
-1. Commit and push P3 after a fresh remote SHA check — Commander; no main merge or manual deploy.
+1. Push P3 after fresh remote SHA check — Commander; no main merge or manual deploy.
 2. Begin P4 with the shared navigation/layout contract first; A/B remain sequential unless authorized free capacity becomes available — Commander.
 3. Keep P5 browser matrix, screenshot, accessibility, network/storage and independent-review gates open — Commander.
 
 ### 16. current resume point
 
-`P3 focused tests/build pass; commit/push P3, then begin P4 sequentially. Do not merge or manually deploy.`
+`P3 focused tests/build pass; local commit 1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4 is created, push next, then begin P4 sequentially. Do not merge or manually deploy.`
