@@ -25,7 +25,7 @@ const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port'
   stdio: 'inherit',
   detached: process.platform !== 'win32',
 });
-const screenshotDir = '/tmp/opencode/mays-hr-face-layer-correction-03';
+const screenshotDir = '/tmp/opencode/mays-hr-dual-layout-design-04/wide';
 const widths = [320, 390, 430, 768, 1024, 1280, 1440, 1649, 1650, 1651, 1920];
 const evidenceWidths = new Set([1440, 1649, 1650, 1651, 1920]);
 const requests = [];
@@ -81,6 +81,8 @@ try {
 
   await page.getByRole('radio', { name: /Personalwesen \(HR\)/ }).check();
   await page.getByRole('heading', { name: 'Personalwesen (HR)' }).waitFor();
+  await page.getByRole('radio', { name: 'Breit', exact: true }).check();
+  assert.equal(await page.locator('.hr-workspace-shell').getAttribute('data-hr-layout'), 'wide');
   await page.evaluate(() => { window.__hrResponsiveStorageWrites.length = 0; });
   const requestsAtHrEntry = [...requests];
   const routeAtHrEntry = page.url();
@@ -146,7 +148,7 @@ try {
           const shell = document.querySelector('.hr-workspace-shell');
           if (!shell) return null;
           const style = getComputedStyle(shell);
-          return { z: style.zIndex, isolation: style.isolation };
+          return { layout: shell.getAttribute('data-hr-layout'), z: style.zIndex, isolation: style.isolation };
         })(),
         labelsFit: navLabels.every((label) => label.scrollWidth <= label.clientWidth + 1),
         labelMetrics: navLabels.map((label) => ({ text: label.textContent?.trim(), client: label.clientWidth, scroll: label.scrollWidth })),
@@ -164,16 +166,11 @@ try {
     assert.match(layout.faceRight?.image ?? '', /jm-profile-dual-right\.webp/, `right digital face remains present at ${width}px`);
     assert.equal(layout.faceLeft?.pointerEvents, 'none', `left face stays noninteractive at ${width}px`);
     assert.equal(layout.faceRight?.pointerEvents, 'none', `right face stays noninteractive at ${width}px`);
+    assert.equal(layout.workspaceStacking?.layout, 'wide', `wide layout remains selected at ${width}px`);
     assert.equal(layout.moduleBackgroundAlpha, 1, `HR working panel stays opaque at ${width}px`);
-    if (width < 1650) {
-      assert.equal(layout.faceLeft?.z, '4', `below-breakpoint face plane is in front of the HR mask at ${width}px`);
-      assert.equal(layout.faceRight?.z, '4', `below-breakpoint right face is in front of the HR mask at ${width}px`);
-      assert.equal(layout.workspaceStacking?.z, 'auto', `below-breakpoint HR mask does not trap the foreground face plane at ${width}px`);
-    } else {
-      assert.equal(layout.faceLeft?.z, '1', `1650px+ face plane sits below the workspace mask at ${width}px`);
-      assert.equal(layout.faceRight?.z, '1', `1650px+ right face plane sits below the workspace mask at ${width}px`);
-      assert.equal(layout.workspaceStacking?.z, '3', `1650px+ HR mask remains above both faces at ${width}px`);
-    }
+    assert.equal(layout.faceLeft?.z, '1', `wide layout keeps the left face behind the HR mask at ${width}px`);
+    assert.equal(layout.faceRight?.z, '1', `wide layout keeps the right face behind the HR mask at ${width}px`);
+    assert.equal(layout.workspaceStacking?.z, '3', `wide HR mask remains above both faces at ${width}px`);
 
     await selectModule('recruiting', 'Recruiting', width);
     const titleInput = page.getByLabel('Stellentitel', { exact: true });
@@ -254,7 +251,7 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__hrResponsiveStorageWrites), [], 'HR navigation makes no storage writes');
   assert.deepEqual(consoleErrors, [], 'no browser console errors');
   assert.deepEqual(pageErrors, [], 'no uncaught page errors');
-  console.log(`PASS MAYS-HR-FACE-LAYER-CORRECTION-03: ${widths.join(', ')}px; face foreground below 1650px and behind mask from 1650px; form/nav interaction; screenshots: ${screenshotDir}`);
+  console.log(`PASS MAYS-HR-DUAL-LAYOUT-DESIGN-04 wide: ${widths.join(', ')}px; both faces behind mask at every width; form/nav interaction; screenshots: ${screenshotDir}`);
 } finally {
   if (browser) await browser.close();
   if (process.platform === 'win32') server.kill();

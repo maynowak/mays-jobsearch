@@ -969,6 +969,9 @@ const en: Dict = {
   "workspace.hint":
     "This is a local UI choice in this browser tab. It is never a login, role or permission and does not change your access.",
   "workspace.activeWorkspace": "Active workspace",
+  "workspace.hr.layout.label": "HR workspace layout",
+  "workspace.hr.layout.compact": "Compact",
+  "workspace.hr.layout.wide": "Wide",
   "workspace.hr.notice": "Local HR alpha tools use synthetic data only and are not connected to an HR system.",
   "workspace.hr.dataNote": "No Career data is displayed or transferred in this mode.",
   "workspace.backToCareer": "Return to Career",
@@ -4440,6 +4443,9 @@ const de: Dict = {
   "workspace.hint":
     "Das ist eine lokale Anzeigewahl in diesem Browser-Tab. Sie ist nie eine Anmeldung, eine Rolle oder eine Berechtigung und ändert deinen Zugang nicht.",
   "workspace.activeWorkspace": "Aktiver Arbeitsbereich",
+  "workspace.hr.layout.label": "HR-Workspace-Layout",
+  "workspace.hr.layout.compact": "Kompakt",
+  "workspace.hr.layout.wide": "Breit",
   "workspace.hr.notice": "Lokale HR-Alpha-Tools verwenden nur synthetische Daten und sind nicht mit einem HR-System verbunden.",
   "workspace.hr.dataNote": "In diesem Modus werden keine Karriere-Daten angezeigt oder übertragen.",
   "workspace.backToCareer": "Zurück zu Karriere",

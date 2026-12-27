@@ -440,7 +440,7 @@ describe.each(['de', 'en'] as const)(
       expect(quickNav.querySelector('[data-hr-quick-target="bureaucracyDashboard"]')).toHaveAttribute('aria-current', 'page');
     });
 
-  it('defaults to HR Overview with localized empty state and active indicators', () => {
+    it('defaults to HR Overview with localized empty state and active indicators', () => {
       renderHrShell(lang);
       const nav = getNavigation(copy);
       const select = getMobileSelect(copy);
@@ -452,6 +452,29 @@ describe.each(['de', 'en'] as const)(
       expectModuleState(copy, overview);
       expectActiveSection(copy, nav, select, 'overview');
       expect(document.body.textContent).not.toMatch(/workspace\./);
+    });
+
+    it('offers accessible compact and wide layout radios without persisting the choice', () => {
+      renderHrShell(lang);
+      const layoutLabel = lang === 'de' ? 'HR-Workspace-Layout' : 'HR workspace layout';
+      const compactLabel = lang === 'de' ? 'Kompakt' : 'Compact';
+      const wideLabel = lang === 'de' ? 'Breit' : 'Wide';
+      const group = screen.getByRole('group', { name: layoutLabel });
+      const compact = within(group).getByRole('radio', { name: compactLabel });
+      const wide = within(group).getByRole('radio', { name: wideLabel });
+      const shell = document.querySelector('.hr-workspace-shell');
+      const storageSpy = vi.spyOn(Storage.prototype, 'setItem');
+      storageSpy.mockClear();
+
+      expect(compact).toBeChecked();
+      expect(wide).not.toBeChecked();
+      expect(shell).toHaveAttribute('data-hr-layout', 'compact');
+
+      fireEvent.click(wide);
+      expect(wide).toBeChecked();
+      expect(shell).toHaveAttribute('data-hr-layout', 'wide');
+      expect(storageSpy).not.toHaveBeenCalled();
+      storageSpy.mockRestore();
     });
 
     it('switches through every module from the desktop navigation and clears the previous active state', () => {

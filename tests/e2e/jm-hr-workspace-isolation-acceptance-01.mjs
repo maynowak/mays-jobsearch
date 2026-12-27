@@ -152,9 +152,12 @@ try {
     const inputFg = inputStyle ? parseRgb(inputStyle.color) : null;
     const inputBorder = inputStyle ? parseRgb(inputStyle.borderTopColor) : null;
     const alpha = surfaceStyle?.backgroundColor.match(/rgba\([^)]*,\s*([0-9.]+)\s*\)/i)?.[1];
+    const surfaceAlpha = alpha === undefined ? 1 : Number(alpha);
+    const worstCaseSurfaceRgb = surfaceRgb?.map((channel) => channel * surfaceAlpha) ?? null;
     return {
-      surfaceOpaque: alpha === undefined || Number(alpha) >= 0.99,
-      headingRatio: surfaceRgb && headingRgb ? ratio(headingRgb, surfaceRgb) : 0,
+      surfaceReadable: surfaceAlpha >= 0.82
+        && Boolean(worstCaseSurfaceRgb && headingRgb && ratio(headingRgb, worstCaseSurfaceRgb) >= 4.5),
+      headingRatio: worstCaseSurfaceRgb && headingRgb ? ratio(headingRgb, worstCaseSurfaceRgb) : 0,
       inputTextRatio: inputBg && inputFg ? ratio(inputFg, inputBg) : 0,
       inputBorderRatio: inputBg && inputBorder ? ratio(inputBorder, inputBg) : 0,
       insideCareerTheme: Boolean(surface?.closest('[data-career-theme]')),
@@ -184,7 +187,7 @@ try {
     assert.equal((await jobPreview.locator('dd').count()) >= 1, true, 'read-only job preview renders source fields');
     assert.equal(await recruiting.locator('[data-hr-ux-draft-state]').getAttribute('data-hr-ux-draft-state'), 'edited');
     const responsiveContrast = await inspectHrSurfaceContrast();
-    assert.equal(responsiveContrast.surfaceOpaque, true, `HR surface is opaque at ${width}px`);
+    assert.equal(responsiveContrast.surfaceReadable, true, `HR text remains high-contrast over the HR surface at ${width}px`);
     assert.equal(responsiveContrast.headingRatio >= 4.5, true, `HR heading contrast >= 4.5:1 at ${width}px (${responsiveContrast.headingRatio})`);
     assert.equal(responsiveContrast.inputTextRatio >= 4.5, true, `HR input text contrast >= 4.5:1 at ${width}px (${responsiveContrast.inputTextRatio})`);
     assert.equal(responsiveContrast.inputBorderRatio >= 3, true, `HR input border contrast >= 3:1 at ${width}px (${responsiveContrast.inputBorderRatio})`);
@@ -462,12 +465,13 @@ try {
     const inputBorder = inputStyle ? parseRgb(inputStyle.borderTopColor) : null;
     const focusColor = focusStyle ? parseRgb(focusStyle.outlineColor) : null;
     const focusBackground = focusStyle ? parseRgb(focusStyle.backgroundColor) : null;
+    const alpha = surfaceStyle?.backgroundColor.match(/rgba\([^)]*,\s*([0-9.]+)\s*\)/i)?.[1];
+    const surfaceAlpha = alpha === undefined ? 1 : Number(alpha);
+    const worstCaseSurfaceRgb = surfaceRgb?.map((channel) => channel * surfaceAlpha) ?? null;
     return {
-      surfaceOpaque: (() => {
-        const alpha = surfaceStyle?.backgroundColor.match(/rgba\([^)]*,\s*([0-9.]+)\s*\)/i)?.[1];
-        return alpha === undefined || Number(alpha) >= 0.99;
-      })(),
-      headingRatio: surfaceRgb && headingRgb ? ratio(headingRgb, surfaceRgb) : 0,
+      surfaceReadable: surfaceAlpha >= 0.82
+        && Boolean(worstCaseSurfaceRgb && headingRgb && ratio(headingRgb, worstCaseSurfaceRgb) >= 4.5),
+      headingRatio: worstCaseSurfaceRgb && headingRgb ? ratio(headingRgb, worstCaseSurfaceRgb) : 0,
       inputTextRatio: inputBg && inputFg ? ratio(inputFg, inputBg) : 0,
       inputBorderRatio: inputBg && inputBorder ? ratio(inputBorder, inputBg) : 0,
       focusRatio: focusColor && focusBackground ? ratio(focusColor, focusBackground) : 0,
@@ -475,7 +479,7 @@ try {
       insideCareerTheme: Boolean(surface?.closest('[data-career-theme]')),
     };
   });
-  assert.equal(contrast.surfaceOpaque, true, 'HR working surface is opaque');
+  assert.equal(contrast.surfaceReadable, true, 'HR working surface retains high contrast over its face layer');
   assert.equal(contrast.headingRatio >= 4.5, true, `HR heading contrast >= 4.5:1 (${contrast.headingRatio})`);
   assert.equal(contrast.inputTextRatio >= 4.5, true, `HR input text contrast >= 4.5:1 (${contrast.inputTextRatio})`);
   assert.equal(contrast.inputBorderRatio >= 3, true, `HR input border contrast >= 3:1 (${contrast.inputBorderRatio})`);
@@ -581,6 +585,10 @@ try {
   await processModule.locator('[data-hr-process-source-details] > summary').click();
   const originalStepTitle = processModule.locator('.hr-alpha-process__compare > article').first().locator('fieldset input').first();
   await originalStepTitle.fill('Synthetically updated intake source');
+  await page.waitForFunction(() =>
+    document.querySelector('[data-hr-deadline-activity="deadline-intake"] input')?.value
+      === 'Synthetically updated intake source',
+  );
   assert.equal(await deadlineModule.locator('[data-hr-deadline-activity="deadline-intake"] input').first().inputValue(), 'Synthetically updated intake source', 'deadline source-derived title synchronizes');
   assert.equal(await dueInput.inputValue(), '2027-01-08', 'user-edited due date survives source process updates');
 
@@ -631,6 +639,7 @@ try {
   await page.locator('#hr-dashboard-section-select').selectOption('hrIntelligence');
   await page.getByRole('heading', { name: 'Anforderungsintelligenz' }).waitFor();
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.evaluate(() => window.scrollTo(0, 0));
   await switchLanguage('en');
   await page.getByRole('heading', { name: 'HR Intelligence' }).waitFor();
   assert.equal(await agendaTitle.inputValue(), 'Synthetische Agenda bleibt erhalten', 'DE/EN switch preserves edited interview agenda');

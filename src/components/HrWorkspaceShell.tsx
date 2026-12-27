@@ -35,6 +35,7 @@ interface Props {
 
 const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   const { t } = useLang();
+  const [layoutVariant, setLayoutVariant] = useState<'compact' | 'wide'>('compact');
   const [jobDescriptionDraft, setJobDescriptionDraft] = useState<HrJobDescriptionDraft>({
     title: '',
     originalDescription: '',
@@ -111,12 +112,36 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
       className="hr-workspace-shell"
       aria-labelledby="hr-workspace-shell-title"
       data-workspace-mode="HR"
+      data-hr-layout={layoutVariant}
     >
       <Card variant="primary" className="hr-workspace-shell__card">
         <div className="dashboard-v2__card-heading">
           <h1 id="hr-workspace-shell-title">{t('workspace.hr.label')}</h1>
           <Badge tone="active">{t('workspace.activeWorkspace')}</Badge>
         </div>
+        <fieldset className="hr-workspace-layout-select">
+          <legend>{t('workspace.hr.layout.label')}</legend>
+          <label className="hr-workspace-layout-select__option" data-active={layoutVariant === 'compact'}>
+            <input
+              type="radio"
+              name="hr-workspace-layout"
+              value="compact"
+              checked={layoutVariant === 'compact'}
+              onChange={() => setLayoutVariant('compact')}
+            />
+            <span>{t('workspace.hr.layout.compact')}</span>
+          </label>
+          <label className="hr-workspace-layout-select__option" data-active={layoutVariant === 'wide'}>
+            <input
+              type="radio"
+              name="hr-workspace-layout"
+              value="wide"
+              checked={layoutVariant === 'wide'}
+              onChange={() => setLayoutVariant('wide')}
+            />
+            <span>{t('workspace.hr.layout.wide')}</span>
+          </label>
+        </fieldset>
         <p className="field-hint">{t('workspace.hr.notice')}</p>
         <p className="field-hint">{t('workspace.hr.dataNote')}</p>
       </Card>
