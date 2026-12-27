@@ -26341,11 +26341,32 @@ button.application-status-badge:focus-visible,
   background-color: color-mix(in srgb, var(--surface) 84%, var(--accent) 16%);
 }
 
+@media (max-width: 1649px) {
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::before,
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::after {
+    /* Owner design: the existing faces cross the outer white mask below
+       1650px. Their noninteractive art may sit over mask padding/gutters, but
+       dedicated foreground cards, controls and the demo banner remain above. */
+    z-index: 4;
+  }
+
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell {
+    z-index: auto;
+    isolation: auto;
+  }
+
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__card,
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__layout,
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .demo-banner {
+    position: relative;
+    z-index: 5;
+  }
+}
+
 @media (min-width: 1650px) {
   .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::before,
   .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'])::after {
-    /* One-pixel boundary activation: both faces sit beneath the larger HR
-       mask and remain visible only in the outer side gutters. */
+    /* At the exact owner breakpoint the faces return behind the full HR mask. */
     z-index: 1;
     opacity: 0.9;
   }

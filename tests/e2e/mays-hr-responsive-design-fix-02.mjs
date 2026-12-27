@@ -25,9 +25,9 @@ const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port'
   stdio: 'inherit',
   detached: process.platform !== 'win32',
 });
-const screenshotDir = '/tmp/opencode/mays-hr-responsive-design-fix-02';
+const screenshotDir = '/tmp/opencode/mays-hr-face-layer-correction-03';
 const widths = [320, 390, 430, 768, 1024, 1280, 1440, 1649, 1650, 1651, 1920];
-const evidenceWidths = new Set([1440, 1649, 1650, 1920]);
+const evidenceWidths = new Set([1440, 1649, 1650, 1651, 1920]);
 const requests = [];
 const externalRequests = [];
 const consoleErrors = [];
@@ -142,6 +142,12 @@ try {
         headerOverlap: intersects(navbar, workspace) || intersects(demoBanner, workspace),
         faceLeft: before ? { image: before.backgroundImage, position: before.position, z: before.zIndex, pointerEvents: before.pointerEvents } : null,
         faceRight: after ? { image: after.backgroundImage, position: after.position, z: after.zIndex, pointerEvents: after.pointerEvents } : null,
+        workspaceStacking: (() => {
+          const shell = document.querySelector('.hr-workspace-shell');
+          if (!shell) return null;
+          const style = getComputedStyle(shell);
+          return { z: style.zIndex, isolation: style.isolation };
+        })(),
         labelsFit: navLabels.every((label) => label.scrollWidth <= label.clientWidth + 1),
         labelMetrics: navLabels.map((label) => ({ text: label.textContent?.trim(), client: label.clientWidth, scroll: label.scrollWidth })),
         moduleBackground: moduleStyle?.backgroundColor ?? '',
@@ -160,12 +166,21 @@ try {
     assert.equal(layout.faceRight?.pointerEvents, 'none', `right face stays noninteractive at ${width}px`);
     assert.equal(layout.moduleBackgroundAlpha, 1, `HR working panel stays opaque at ${width}px`);
     if (width < 1650) {
-      assert.equal(layout.faceLeft?.z, '0', `below-breakpoint face plane at ${width}px`);
-      assert.equal(layout.faceRight?.z, '0', `below-breakpoint right face plane at ${width}px`);
+      assert.equal(layout.faceLeft?.z, '4', `below-breakpoint face plane is in front of the HR mask at ${width}px`);
+      assert.equal(layout.faceRight?.z, '4', `below-breakpoint right face is in front of the HR mask at ${width}px`);
+      assert.equal(layout.workspaceStacking?.z, 'auto', `below-breakpoint HR mask does not trap the foreground face plane at ${width}px`);
     } else {
       assert.equal(layout.faceLeft?.z, '1', `1650px+ face plane sits below the workspace mask at ${width}px`);
       assert.equal(layout.faceRight?.z, '1', `1650px+ right face plane sits below the workspace mask at ${width}px`);
+      assert.equal(layout.workspaceStacking?.z, '3', `1650px+ HR mask remains above both faces at ${width}px`);
     }
+
+    await selectModule('recruiting', 'Recruiting', width);
+    const titleInput = page.getByLabel('Stellentitel', { exact: true });
+    await titleInput.fill(`Synthetic HR visual check ${width}`);
+    assert.equal(await titleInput.inputValue(), `Synthetic HR visual check ${width}`, `HR form input remains usable at ${width}px`);
+    await selectModule('overview', 'HR-Übersicht', width);
+
     if (width >= 768) {
       assert.ok((layout.nav?.width ?? 0) >= 240, `desktop HR sidebar is readable at ${width}px`);
       assert.ok((layout.main?.width ?? 0) >= 360, `main HR content gets useful width at ${width}px`);
@@ -239,7 +254,7 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__hrResponsiveStorageWrites), [], 'HR navigation makes no storage writes');
   assert.deepEqual(consoleErrors, [], 'no browser console errors');
   assert.deepEqual(pageErrors, [], 'no uncaught page errors');
-  console.log(`PASS MAYS-HR-RESPONSIVE-DESIGN-FIX-02: ${widths.join(', ')}px; 1650px face-layer transition; 1651px geometry continuity; DE; screenshots: ${screenshotDir}`);
+  console.log(`PASS MAYS-HR-FACE-LAYER-CORRECTION-03: ${widths.join(', ')}px; face foreground below 1650px and behind mask from 1650px; form/nav interaction; screenshots: ${screenshotDir}`);
 } finally {
   if (browser) await browser.close();
   if (process.platform === 'win32') server.kill();
