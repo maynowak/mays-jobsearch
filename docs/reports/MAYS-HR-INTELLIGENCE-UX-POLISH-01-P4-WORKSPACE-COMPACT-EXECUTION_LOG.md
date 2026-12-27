@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN`; no paid fallback authorized or initiated |
 | Review verdict | `NOT_REVIEWED` — independent review is reserved for P5 and remains resource-blocked |
-| Checkpoint and resume point | P4 local implementation gates pass; commit/push pending. Continue with P5 browser acceptance and independent review only after the P4 checkpoint. |
+| Checkpoint and resume point | P4 signed code/report checkpoint `ed58f4652dcd37afac83fea8d5790b82eb053972` created locally; push pending. Continue with P5 only after the P4 feature checkpoint is pushed. |
 
 ## P4 planning graph and shared interface contract
 
@@ -85,7 +85,7 @@
 
 ### 1. current status
 
-`P4 HR-06A/HR-06B IMPLEMENTED / 8 FOCUSED FILES 78 PASS + BUILD + LOCAL SIX-WIDTH BROWSER MATRIX PASS / P4 CHECKPOINT PENDING / P5 INDEPENDENT REVIEW BLOCKED.`
+`P4 HR-06A/HR-06B IMPLEMENTED / 8 FOCUSED FILES 78 PASS + BUILD + LOCAL SIX-WIDTH BROWSER MATRIX PASS / LOCAL COMMIT ED58F465 / PUSH PENDING / P5 INDEPENDENT REVIEW BLOCKED.`
 
 ### 2. audit date/time
 
@@ -93,7 +93,7 @@
 
 ### 3. current Git branch and HEAD
 
-`resume/jm-hr-workspace-isolation-acceptance-01 @ e7e0592931fe9512726ad194a8d8ddbece2b0256` at P4 start; remote feature branch matched this SHA.
+`resume/jm-hr-workspace-isolation-acceptance-01 @ ed58f4652dcd37afac83fea8d5790b82eb053972` (local P4 checkpoint; push pending to the existing feature branch).
 
 ### 4. audit scope
 
@@ -133,7 +133,7 @@ HR workspace width/navigation/subpanel visibility/Back-to-Top and compact Requir
 
 ### 10. Git status
 
-P4 changes are local and uncommitted at this checkpoint; the feature remote remains at P3 checkpoint `e7e0592931fe9512726ad194a8d8ddbece2b0256`. No merge or manual deployment occurred.
+P4 code/report commit `ed58f4652dcd37afac83fea8d5790b82eb053972` was created locally after the listed gates; a report/audit follow-up is pending before push. No merge or manual deployment occurred.
 
 ### 11. files changed, if any
 
@@ -164,10 +164,10 @@ P4 changes are local and uncommitted at this checkpoint; the feature remote rema
 
 ### 15. recommended next actions
 
-1. Commit and push P4 after a fresh remote SHA check — Commander; do not merge or manually deploy.
+1. Push P4 after a fresh remote SHA check — Commander; do not merge or manually deploy.
 2. Begin P5 browser acceptance with the requested exact German age criteria, repeat/regenerate case, six widths and DE/EN — Commander.
 3. Keep independent review `REVIEW_BLOCKED` until an authorized free reviewer is available; no paid fallback — owner/governance.
 
 ### 16. current resume point
 
-`P4-A/P4-B implementation and local gates pass from e7e0592931fe9512726ad194a8d8ddbece2b0256; commit/push P4, then perform P5. No main merge or manual deployment.`
+`P4-A/P4-B implementation and local gates pass; local commit ed58f4652dcd37afac83fea8d5790b82eb053972 is created, push next, then perform P5. No main merge or manual deployment.`

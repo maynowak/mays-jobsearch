@@ -13427,11 +13427,12 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - No RIS/backend/AWS/Terraform, external AI, candidate ranking, persistence, main merge, manual deployment, or release.
 - Report: `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P3-FRESHNESS-STATUS-EXECUTION_LOG.md`.
 2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P4 — COMPACT HR WORKSPACE + DIRECT NAVIGATION
-- Status: **HR-06A/HR-06B IMPLEMENTED / 8 FOCUSED FILES 78 PASS + BUILD + LOCAL SIX-WIDTH BROWSER MATRIX PASS / P4 CHECKPOINT PENDING**.
+- Status: **HR-06A/HR-06B IMPLEMENTED / 8 FOCUSED FILES 78 PASS + BUILD + LOCAL SIX-WIDTH BROWSER MATRIX PASS / LOCAL SIGNED COMMIT `ed58f4652dcd37afac83fea8d5790b82eb053972` / PUSH PENDING**.
 - Execution: No paired free agents were started because prior free-model capacity is exhausted. Commander `openai/gpt-6-luna` implemented P4-A then P4-B sequentially under the recorded shell/panel ownership contract; no paid fallback or repeated provider retry.
 - HR-06A: desktop HR layout proportion adjusted inside the HR root; existing sticky sidebar/direct targets preserved; responsive quick groups compacted; shell opens New Work/Interview panels before focusing existing target landmarks; a semantic sticky-in-flow Back-to-Top link targets the HR heading.
 - HR-06B: conflict cards, question categories/questions, process original source and communication placeholder inputs use native progressive disclosures. The complete question pool/agenda and analysis remain available; safety warnings remain review-visible; New Work and Interview are collapsed by default.
 - Checks: focused **8 files / 78 PASS**, build PASS, `node --check`/`git diff --check` PASS, `npm run test:e2e:hr-workspace-isolation-01` PASS at 320/390/430/768/1024/1440, keyboard, synthetic cases, direct navigation, Back-to-Top, Career/HR isolation and no extra API/storage. Browser English cockpit check is at 1440 only; P5 must still run full DE/EN × viewport matrix and access/contrast review.
+- P4 code/report checkpoint `ed58f4652dcd37afac83fea8d5790b82eb053972` was created locally after the listed gates; remote push is pending a fresh remote SHA check.
 - No Career global layout/theme changes, MOCEF/RIS/backend, external AI, candidate ranking, persistence, main merge, manual deployment or release.
 - Report: `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P4-WORKSPACE-COMPACT-EXECUTION_LOG.md`.
 2026-12-26 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2 — EDITOR/ANALYSIS + PROCESS MANAGEMENT UX
