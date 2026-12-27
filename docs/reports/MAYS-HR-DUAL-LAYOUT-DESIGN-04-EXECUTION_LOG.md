@@ -15,7 +15,7 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN` |
 | Review verdict | `PASS-WITH-NOTES` — variants and local evidence pass; owner screenshot comparison/acceptance pending |
-| Checkpoint and resume point | Implementation commit `3bfcc75962c073b844e55d877405d6e05702ffae`; push command succeeded; remote `ls-remote` verification temporarily failed because DNS could not resolve `github.com` |
+| Checkpoint and resume point | Implementation commit `3bfcc75962c073b844e55d877405d6e05702ffae`; documentation checkpoint `2fd97b356c5954800e8a141672cce33de7a8dc4c`; both pushed; `git ls-remote` confirmed remote at `2fd97b35…` |
 
 ## Test evidence
 
@@ -34,7 +34,7 @@
 
 ### 1. current status
 
-`IMPLEMENTED / COMPACT + WIDE HR LAYOUTS / 88 FOCUSED TESTS + BOTH LAYOUT BROWSER MATRICES + EXISTING HR BROWSER ACCEPTANCE + BUILD PASS / PUSH COMMAND SUCCEEDED / REMOTE LS-REMOTE RETRY REQUIRED / OWNER VISUAL ACCEPTANCE PENDING`
+`IMPLEMENTED / COMPACT + WIDE HR LAYOUTS / 88 FOCUSED TESTS + BOTH LAYOUT BROWSER MATRICES + EXISTING HR BROWSER ACCEPTANCE + BUILD PASS / PUSHED AND REMOTE-VERIFIED / OWNER VISUAL ACCEPTANCE PENDING`
 
 ### 2. audit date/time
 
@@ -42,7 +42,7 @@
 
 ### 3. current Git branch and HEAD
 
-`feature/agent-jm-hr-workspace-settings-01 @ 3bfcc75962c073b844e55d877405d6e05702ffae`; push output advanced the remote branch from `2bbe5412` to `3bfcc759`. Immediately afterward, `git ls-remote` failed with temporary DNS resolution failure; local `origin/feature/agent-jm-hr-workspace-settings-01` tracking ref equals `3bfcc759…`.
+Implementation commit `3bfcc75962c073b844e55d877405d6e05702ffae`; documentation checkpoint at report writing `2fd97b356c5954800e8a141672cce33de7a8dc4c`. Final `git ls-remote origin refs/heads/feature/agent-jm-hr-workspace-settings-01` and local `HEAD` both returned `2fd97b356c5954800e8a141672cce33de7a8dc4c` after the DNS retry succeeded.
 
 ### 4. audit scope
 
@@ -86,7 +86,7 @@ HR-only local layout selection, compact/wide dimensions and face composition; DE
 
 ### 10. Git status
 
-At implementation commit, working tree was clean. `git push` returned success. The post-push direct remote check was blocked by temporary `github.com` DNS resolution failure; local upstream tracking ref equals implementation HEAD. Retry `git ls-remote` before declaring the remote SHA independently verified.
+At the final remote check, local HEAD and `git ls-remote` both equaled `2fd97b356c5954800e8a141672cce33de7a8dc4c`; worktree was clean. The first remote check had failed transiently on DNS, and the retry succeeded.
 
 ### 11. files changed, if any
 
@@ -120,10 +120,9 @@ At implementation commit, working tree was clean. `git push` returned success. T
 
 ### 15. recommended next actions
 
-1. Retry `git ls-remote origin refs/heads/feature/agent-jm-hr-workspace-settings-01` and confirm SHA `3bfcc75962c073b844e55d877405d6e05702ffae` — network/DNS available.
-2. Owner compares compact screenshots to the source reference and gives visual acceptance — owner.
-3. Stop before main merge, release or manual deployment.
+1. Owner compares compact screenshots to the source reference and gives visual acceptance — owner.
+2. Stop before main merge, release or manual deployment.
 
 ### 16. current resume point
 
-Implementation commit `3bfcc75962c073b844e55d877405d6e05702ffae` is locally clean and push returned success. First resume action is remote `ls-remote` verification; then wait for owner visual acceptance.
+Implementation commit `3bfcc75962c073b844e55d877405d6e05702ffae` and documentation checkpoint `2fd97b356c5954800e8a141672cce33de7a8dc4c` are pushed; remote SHA independently verified. Resume only for owner screenshot comparison/visual acceptance.
