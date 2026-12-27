@@ -5,8 +5,13 @@ CV-Workspace in einer Anwendung.
 
 - **Production:** https://www.mays-job-matcher.app/
 - **Zweite Domain:** https://mays-jobsearch.vercel.app/
-- **Aktueller Stand:** `df1fe01` · Version 2.2.0 · `production · main`
+- **Aktueller Stand:** `5ad627e` · Version 2.17.5 · `production · main` (Stand 2026-12-27)
 - **Repository:** https://github.com/maynowak/mays-jobsearch
+
+> Production-Verifikation am 2026-12-27 über die ausgelieferten Bundles beider
+> Domains (`2.17.5` / `5ad627e`). Remote-MOCEF-Apply ist blockiert; der
+> HR-Arbeitsbereich und strukturierte CV-Dauerprofile sind nicht allgemein
+> production-verifiziert. Details in den verlinkten Statusdokumenten.
 
 ## Schnelleinstieg
 
@@ -25,6 +30,8 @@ CV-Workspace in einer Anwendung.
 - [Deployment](https://github.com/maynowak/mays-jobsearch/blob/main/docs/DEPLOYMENT.md)
 - [Testing/Development](https://github.com/maynowak/mays-jobsearch/blob/main/docs/DEVELOPMENT_WORKFLOW.md)
 - [Changelog](https://github.com/maynowak/mays-jobsearch/blob/main/docs/CHANGELOG.md)
+- [MOCEF/Career-Architektur](../architecture/career-intelligence/README.md)
+- [HR-Entwicklungsstatus](../HR_DEVELOPMENT_STATUS.md)
 - [AI-Auditlog](https://github.com/maynowak/mays-jobsearch/blob/main/docs/AI_AUDITLOG.md)
 
 > Dieses Wiki ist als GitHub-Wiki-kompatible Struktur vorbereitet, aber nicht

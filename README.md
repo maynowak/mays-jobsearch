@@ -10,8 +10,12 @@ serverseitig.
 
 - **Production:** [www.mays-job-matcher.app](https://www.mays-job-matcher.app/)
 - **Zweite Production-Domain:** [mays-jobsearch.vercel.app](https://mays-jobsearch.vercel.app/)
-- **Aktueller Production-Stand:** `df1fe01` (`Version 2.2.0 · production · main`)
+- **Aktueller Production-Stand:** `5ad627e` (`Version 2.17.5 · production · main`, Stand 2026-12-27)
 - **Repository:** [maynowak/mays-jobsearch](https://github.com/maynowak/mays-jobsearch)
+
+Der Stand `5ad627e` wurde am 2026-12-27 auf beiden Production-Domains über die
+ausgelieferten Bundles (`2.17.5` / `5ad627e`) bestätigt. Die ausführliche
+Release-Historie steht im [Changelog](docs/CHANGELOG.md).
 
 > KI-Ergebnisse sind Vorschläge. Prüfe Bewertungen, Anschreiben und importierte
 > CV-Daten immer an der Originalanzeige bzw. am eigenen Dokument.
@@ -68,7 +72,8 @@ echten Kontodaten.
   bestätigter Speicherung angezeigt.
 - Session- oder RIS-Konto-Speicherung, abhängig von Login, Capability und
   Einwilligung.
-- Bewerbungsexport und Löschung.
+- Bewerbungsexport und Löschung im verfügbaren Speichermodus; RIS-Löschpfade
+  gelten nur im Rahmen der freigegebenen RIS-Funktionen.
 
 ### Eigene Anschreiben und KI-Unterstützung
 
@@ -82,8 +87,10 @@ echten Kontodaten.
 
 ### CV-Import und strukturierter CV-Editor
 
-- PDF-Import im Browser: Das PDF wird **nicht hochgeladen**; die Textextraktion
-  erfolgt lokal mit `pdfjs-dist`.
+- PDF-Import im Browser: Für die lokale Textextraktion wird das PDF **nicht
+  hochgeladen**; die Extraktion erfolgt lokal mit `pdfjs-dist`. Eine optionale
+  dauerhafte Ablage von CV/PDF in RIS läuft über die BFF und nur nach Login,
+  serverseitiger Freigabe und passender Einwilligung.
 - Importvorschau mit erkannten Abschnitten, Prüfkandidaten, manuellen
   Zuordnungen, Filtern und Pagination.
 - **Alle Abschnitte aufklappen/einklappen** mit sichtbarem Radar.
@@ -95,12 +102,24 @@ echten Kontodaten.
 - **Radar** und **Turbo-Hände** unterstützen Navigation und Scrollen; beide
   bleiben bei aufgeklappten Abschnitten verfügbar.
 
+### MOCEF, Career und HR-Arbeitsbereich
+
+- **MOCEF-Bewerbungsaustausch:** Export ausgewählter oder autorisierter
+  Bewerbungen als Markdown, MOCEF/1-Parser, Vorschau und sessionlokaler
+  Import/Apply sind verfügbar. **Remote-MOCEF-Apply bleibt blockiert**;
+  vollständige QA mit gefüllten Produktionsdaten ist nicht verifiziert.
+- **Career:** Career-Zusammenfassung, Career Dashboard, Career Context und
+  read-only Portfolio-Vergleich sind verfügbar.
+- **HR-Arbeitsbereich:** nur lokaler, nicht gemergter Entwicklungsstand
+  (`IMPLEMENTED_LOCAL`); nicht in Production. Siehe
+  [HR-Entwicklungsstatus](docs/HR_DEVELOPMENT_STATUS.md).
+
 ### Speicherung: Session versus RIS
 
 | Modus | Verhalten |
 | --- | --- |
-| Session | Daten bleiben im Arbeitsspeicher der aktuellen Sitzung und gehen bei einem Reload verloren. |
-| RIS-Konto | Dauerhafte Speicherung über die serverseitige RIS-BFF, nur nach Login, serverseitiger Testfreigabe und passender Einwilligung. |
+| Session | Daten bleiben primär im Arbeitsspeicher des Tabs. Bestimmte abgeleitete Session-Daten können tab-lokal bis zu 12 Stunden wiederhergestellt werden (`sessionStorage`, nur Reload/Back-Forward); Roh-PDFs, extrahierte CV-Texte, Anschreibentexte, Tokens und Bewerbungsdaten sind ausgeschlossen. |
+| RIS-Konto | Dauerhafte Speicherung über die serverseitige RIS-BFF, nur nach Login, serverseitiger Freigabe/Test-Allowlist und passender Einwilligung; Funktionen können je nach RIS-Konfiguration deaktiviert sein. |
 
 Die App entscheidet nicht allein anhand eines UI-Flags: Der Browser prüft die
 Remote-Capability über die BFF; fehlende oder abgelehnte Berechtigungen halten
@@ -110,10 +129,16 @@ die App im Session-Modus. Session-Daten werden nicht automatisch in das Konto
 ### Datenschutz und Einwilligungen
 
 - Separate Einwilligungen für Anwendungs-, CV- und Suchprofil-Speicherung.
-- Einwilligungsstatus, Widerruf und Löschung sind im Profil sichtbar.
-- Keine CV-PDFs auf dem Server; nur extrahierter Text für die jeweilige
-  Analyse.
-- Keine Secrets oder Tokens im Browser-Bundle.
+- Einwilligungsstatus und – soweit freigeschaltet – Widerruf sind im Profil
+  sichtbar; Löschwege hängen vom RIS-Vertrag und der Freigabe ab.
+- Lokale CV-Textextraktion ohne PDF-Upload; eine optionale dauerhafte Ablage
+  von CV/PDF in RIS erfolgt nur über die BFF nach Login, serverseitiger Freigabe
+  und passender Einwilligung.
+- Keine Secrets oder Partner-Credentials im Browser-Bundle; OIDC-Tokens bleiben
+  tab-lokal im `sessionStorage`.
+- Eine sofortige physische Löschung oder ein Backup-Purge wird nicht
+  zugesichert; vollständige Lösch-, Export- und Aufbewahrungsverträge sind nicht
+  production-verifiziert.
 - Details: [Datenschutz](https://www.mays-job-matcher.app/datenschutz),
   [Datenschutzprinzipien](https://www.mays-job-matcher.app/datenschutzprinzipien),
   [Security & Privacy](docs/wiki/Security-and-Privacy.md).
@@ -187,14 +212,13 @@ npm run dev          # Vite-Dev-Server
   synthetischen Daten und gemockten `/api/**`-Antworten.
 - **Serielle Vollsuite:** `npx vitest run --maxWorkers=1`.
 - **Build-Gate:** `npm run build` (TypeScript + Production-Bundle).
-- **CI:** GitHub CodeQL und Vercel Preview/Deployment-Checks.
-- **Release-Nachweis PR #66:** 2.113 Vitest PASS / 5 skipped, Build und CodeQL
-  PASS, 42 Production-Smoke-Checks, beide Vercel-Projekte READY.
-
-Bekannte Test-Altlast: `cv-builder-workflow-02a` erwartet einen veralteten
-Buttontext („Lebenslauf speichern“ statt „Entwurf übernehmen“) und schlägt
-bereits auf der vorherigen Main-Basis fehl. Das ist keine Produktregression;
-die Korrektur ist als Wartungsaufgabe vorgemerkt.
+- **CI:** GitHub CodeQL, Consent-Regression-Gate, SEO-Gates und
+  Vercel-Preview/Deployment-Checks.
+- **Release-Nachweis `v2.17.5`:** 365 Testdateien / 4.369 Tests PASS, 5 skipped,
+  0 Fehler in der seriellen Vitest-Vollsuite; Build, CodeQL und automatische
+  Production-Deployments PASS; 168/168 Browser-Harness-Checks und 17/17
+  read-only Production-QA-Checks laut Releasebericht bestanden. Gefüllte
+  Produktionsdaten-QA und frische Consent-Mutations-E2E sind nicht verifiziert.
 
 Mehr: [Testing](docs/wiki/Testing.md), [docs/DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md).
 
@@ -253,26 +277,39 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 
 ## Roadmap
 
-**Production-Basis:** `df1fe01983487b6badcc29653a3f8474f10a5938`
+**Production-Basis:** `5ad627eaaf4287553759372afe8165bd567e2f36` · Version
+`2.17.5` (Release-Commit `98e7c0791a98cb0b1207b56a063d57679e5816a2`, Tag
+`v2.17.5`). Live-Bundles beider Production-Domains: `2.17.5` / `5ad627e`.
 
-Abgeschlossen und production-verifiziert:
+In 2.17.5 production-verifiziert:
 
-- Application Save UX
-- Application Edit + eigenes Anschreiben
-- Profile Layout Consistency
-- CV Import Expanded View
-- CV Editor Expanded View
-- Consolidated UX Release (PR #66)
+- Jobsuche, Matching, ATS-Anforderungsabdeckung, responsive Suche und
+  sessionbasierte Merkliste.
+- CV-Workspace: Import/Parser/Mapping, strukturierter Editor, PDF-Export und
+  Session-Speicherung.
+- Bewerbungsverwaltung, MOCEF-Anwendungsaustausch (Export, Vorschau,
+  sessionlokaler Import/Apply), Career-Zusammenfassung, Career Dashboard, Career
+  Context und read-only Portfolio-Vergleich.
+- Consent-/Datenschutz-Center, öffentliche Rechtsseiten und SEO-Inhalte
+  bestehender öffentlicher Seiten; Suche-Indexierung und SEO-Phasen B–G bleiben
+  offen bzw. nicht verifiziert.
 
-Offene Arbeitspakete:
+Auf `main` vorhanden, aber **nicht allgemein production-verifiziert** oder
+bewusst blockiert:
 
-1. `JM-COVER-LETTER-MODEL-FAILURE-SESSION-UX-01`
-2. `JM-JOB-APPLICATION-MATCHING-01`
-3. `JM-APPLICATION-LOADING-STATE-01`
-4. CV-Builder Legacy E2E Maintenance
+- Dauerhafte RIS-Speicherung von Builder-PDFs und Remote-Bewerbungsschreibzugriffe
+  (`MERGED_NOT_PRODUCTION_VERIFIED`; reale RIS-/Consent-E2E ausstehend).
+- Konto-Verwaltung und opt-in-Kontolöschung (`MERGED_NOT_PRODUCTION_VERIFIED`,
+  standardmäßig deaktiviert); vollständige physische Löschung, Export- und
+  Aufbewahrungsverträge sind `BLOCKED`/nicht verifiziert.
+- Remote-MOCEF-Apply ist `BLOCKED`; gefüllte Produktionsdaten-QA ist
+  `NOT_VERIFIED`.
+- Strukturierte CV-Dauerprofile sind nur `PREVIEW_VERIFIED` (Branch, nicht
+  gemergt); der HR-Arbeitsbereich ist nur `IMPLEMENTED_LOCAL` (nicht gemergt,
+  nicht deployed).
 
-Die vollständige, historisch gewachsene Roadmap steht in
-[docs/ROADMAP.md](docs/ROADMAP.md).
+Die ausführliche, historisch gewachsene Roadmap in
+[docs/ROADMAP.md](docs/ROADMAP.md) wird separat abgeglichen.
 
 ---
 
@@ -291,6 +328,8 @@ Die vollständige, historisch gewachsene Roadmap steht in
 | [docs/AUTH_COGNITO.md](docs/AUTH_COGNITO.md) | Authentifizierung |
 | [docs/ATS_JOB_SOURCES.md](docs/ATS_JOB_SOURCES.md) | Jobquellen und ATS-Kontext |
 | [docs/wiki/Home.md](docs/wiki/Home.md) | Wiki-Vorbereitung mit Navigation |
+| [docs/architecture/career-intelligence/README.md](docs/architecture/career-intelligence/README.md) | MOCEF-/Career-Architektur, Betriebsgrenzen und Status |
+| [docs/HR_DEVELOPMENT_STATUS.md](docs/HR_DEVELOPMENT_STATUS.md) | Entwicklungsstand des nicht gemergten HR-Arbeitsbereichs |
 | [docs/AI_AUDITLOG.md](docs/AI_AUDITLOG.md) | AI-/Privacy-/Release-Auditlog |
 | [docs/DOCUMENTATION_CONSISTENCY_REPORT.md](docs/DOCUMENTATION_CONSISTENCY_REPORT.md) | Konsistenzprüfung dieser Dokumentation |
 
