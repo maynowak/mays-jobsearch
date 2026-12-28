@@ -26406,7 +26406,7 @@ button.application-status-badge:focus-visible,
   .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__module--functional {
     /* Softly reveals the existing right-face layer through the white content
        surface, without dimming foreground text or controls. */
-    background-color: rgba(255, 255, 255, 0.82);
+    background-color: rgba(255, 255, 255, 0.86);
     -webkit-backdrop-filter: blur(14px) saturate(1.08);
     backdrop-filter: blur(14px) saturate(1.08);
   }

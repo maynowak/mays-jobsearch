@@ -169,7 +169,7 @@ try {
     assert.equal(metrics.faceRight?.pointer, 'none');
     assert.equal(metrics.shellZ, width < 1650 ? '3' : 'auto', `compact mask stacking follows the Career breakpoint at ${width}px`);
     if (width >= 1650) {
-      assert.ok(metrics.moduleAlpha > 0.8 && metrics.moduleAlpha < 0.84, `compact content surface is softly translucent at ${width}px`);
+      assert.ok(metrics.moduleAlpha > 0.84 && metrics.moduleAlpha < 0.88, `compact content surface matches Career's translucent fill at ${width}px`);
       assert.match(metrics.moduleBackdrop, /blur\(14px\)/, `compact right-face overlap is softened at ${width}px`);
     } else {
       assert.equal(metrics.moduleAlpha, 1, `compact content stays masked below 1650px at ${width}px`);

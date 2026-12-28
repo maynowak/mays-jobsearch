@@ -13488,3 +13488,8 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Reference: owner Image 1 was viewed in the conversation; screenshots visually follow the original left/back below and right/front at-and-above-1650 direction. Owner visual acceptance remains pending.
 - Git: code + evidence commit `edd04a11` pushed; final report/log/index documentation commit follows. No main merge, release, Preview verification or manual deployment.
 - Log: `docs/reports/MAYS-JM-FACE-COMPOSITION-05-EXECUTION_LOG.md`.
+2026-12-28 · MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01 — CAREER/HR COMPACT GLASS FILL
+- Status: **HR COMPACT DESKTOP MAIN SURFACE NOW MATCHES CAREER `rgba(255,255,255,0.86)` + 14PX BLUR / COMPACT E2E + EXISTING HR BROWSER ACCEPTANCE + BUILD PASS / OWNER ACCEPTANCE PENDING**.
+- Scope: compact HR main card only at 1650px+; below 1650 compact remains opaque/masked; HR wide remains unchanged and always behind the mask. No behavior, navigation, persistence, API or Career functionality change.
+- Evidence: compact dual-layout matrix 11 widths PASS; existing HR/Career isolation browser PASS; production build PASS. Refreshed screenshots `docs/evidence/MAYS-JM-FACE-COMPOSITION-05/hr-compact/process-{1650,1651,1920}.png` visibly match the Career fill at the face-forward widths.
+- Report: `docs/reports/MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01.md`.
