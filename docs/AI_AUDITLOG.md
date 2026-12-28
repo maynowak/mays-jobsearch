@@ -13478,3 +13478,13 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Boundaries: compact selector is local UI state only; no Career behavior, API, backend, permission, storage, consent, RIS/AWS/Terraform, merge, release or manual deployment change. Original owner screenshot is unavailable locally; direct screenshot comparison not claimed. Existing full-suite Dashboard V2 timing/protected evidence-hash findings remain untouched. Auto Preview status not inspected.
 - Git: implementation commit `3bfcc75962c073b844e55d877405d6e05702ffae`; docs checkpoint `2fd97b356c5954800e8a141672cce33de7a8dc4c`; both pushed. Initial `git ls-remote` failed transiently on DNS; retry succeeded and confirmed remote HEAD `2fd97b356c5954800e8a141672cce33de7a8dc4c`.
 - Log: `docs/reports/MAYS-HR-DUAL-LAYOUT-DESIGN-04-EXECUTION_LOG.md`.
+2026-12-28 · MAYS-JM-FACE-COMPOSITION-05 — CAREER/COMPACT RESPONSIVE FACES + WIDE HR MASK-BACK
+- Typ: Shared Career/HR-compact face composition, HR-wide behind-mask invariant, 3-mode Chromium visual evidence.
+- Status: **IMPLEMENTED / 88 FOCUSED TESTS + BOTH 11-WIDTH LAYOUT E2ES + EXISTING HR ACCEPTANCE + BUILD PASS / 15 SCREENSHOTS COMMITTED / OWNER ACCEPTANCE PENDING**.
+- Baseline: `feature/agent-jm-hr-workspace-settings-01 @ 02f47fb6cc0b7e11543029da19b29935f08b7a6d`.
+- Design: Career and HR compact use `z0` side/back faces below 1650px and soft glass foreground from `min-width:1650px`; Career host/cards are re-layered above the face with translucent foreground surfaces. HR compact uses Career width/sidebar tokens and the same face switch. HR wide keeps faces at `z1` behind its opaque `z3` mask at all widths.
+- Evidence: selected real Chromium screenshots for Career overview, HR compact Process Management and HR wide Process Management at 1440/1649/1650/1651/1920 are committed under `docs/evidence/MAYS-JM-FACE-COMPOSITION-05/{career,hr-compact,hr-wide}/`. Full screenshots exist under `/tmp/opencode/mays-jm-face-composition-05/`.
+- Checks: focused 6 files / 88 PASS; Career+compact E2E and wide E2E PASS at 11 widths; existing HR/Career isolation E2E PASS; `npm run build` PASS; no full serial suite. No new persistence, API, backend, permission, consent, or Career functional behavior.
+- Reference: owner Image 1 was viewed in the conversation; screenshots visually follow the original left/back below and right/front at-and-above-1650 direction. Owner visual acceptance remains pending.
+- Git: code + evidence commit `edd04a11` pushed; final report/log/index documentation commit follows. No main merge, release, Preview verification or manual deployment.
+- Log: `docs/reports/MAYS-JM-FACE-COMPOSITION-05-EXECUTION_LOG.md`.
