@@ -13506,3 +13506,12 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Open owner decisions: OD-01 persistence/lifetime, OD-02 first export categories, OD-03 relations/conflicts, OD-04 document template priorities, OD-05 output formats, OD-06 visualization. No decision inferred; no HR schema/API/storage/backend/permission change.
 - Evidence: `docs/reports/MAYS-HR-DATA-FOUNDATION-DEV-01-EXECUTION_LOG.md`; existing P3 WS-E MOCEF discovery report was rechecked against current source. No product tests/build were run because DEV-01 is discovery-only; audit index check passed after report.
 - Log: `docs/reports/MAYS-HR-DATA-FOUNDATION-DEV-01-EXECUTION_LOG.md`.
+2026-12-28 · MAYS-HR-EXCHANGE-CONTRACT-01 — INDEPENDENT HR MOCEF V1 CONTRACT
+- Status: **CONTRACT/TYPES/SCHEMA/PURE VALIDATOR-SERIALIZER IMPLEMENTED / 7 NEW + 83 EXISTING MOCEF REGRESSION TESTS PASS / BUILD PASS / OWNER REVIEW REQUIRED / NO PRODUCT UI**.
+- Baseline: `feature/agent-jm-hr-workspace-settings-01 @ bd64e44fc654076a3c8d5ccdf84fd2906c5ff141` (DEV-01 report pushed and remote-verified).
+- Contract: separate `mays.hr-workspace-exchange` v1 types/schema/registry; all nine HR categories, selected fields, missing-data and provenance, relationships, document/diagram/AI metadata. JSON/Markdown pure parser/serializer reuses strict JSON and stable stringify. Registry remains `published:false`; Career/Application MOCEF sources and behavior unchanged.
+- Safety: no UI, HR apply, persistence, API, backend, permission, RIS, external AI or document/diagram adapters. AI transport fields are inert metadata; tests verify HR format does not pass Career parser. Placeholder values remain potentially personal and require owner selection policy.
+- Execution: schema interface was shared in the Commander session, then validator/tests integrated sequentially because shared contract files required serialized writes, the existing managed Mays profile was not active, and no new agents/governance were authorized.
+- Evidence: contract tests 7/7; Career MOCEF regression selection 11 files / 83 PASS; `npm run build` PASS; Draft 2020-12 schema check with synthetic valid/invalid instance PASS; `npm run audit:check` PASS. Full serial suite NOT_RUN.
+- Commit `3f3a19dc26d4aeec2b129905a72ee3b1927369c3` pushed and remote-verified. No merge, release or manual deployment.
+- Report: `docs/reports/MAYS-HR-EXCHANGE-CONTRACT-01-EXECUTION_LOG.md`.
