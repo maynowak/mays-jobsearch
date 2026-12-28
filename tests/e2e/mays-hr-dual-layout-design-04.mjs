@@ -25,7 +25,8 @@ const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port'
   stdio: 'inherit',
   detached: process.platform !== 'win32',
 });
-const screenshotDir = '/tmp/opencode/mays-hr-dual-layout-design-04/compact';
+const screenshotDir = '/tmp/opencode/mays-jm-face-composition-05/compact';
+const careerScreenshotDir = '/tmp/opencode/mays-jm-face-composition-05/career';
 const widths = [320, 390, 430, 768, 1024, 1280, 1440, 1649, 1650, 1651, 1920];
 const evidenceWidths = new Set([1440, 1649, 1650, 1651, 1920]);
 const requests = [];
@@ -36,6 +37,7 @@ let browser;
 
 try {
   await mkdir(screenshotDir, { recursive: true });
+  await mkdir(careerScreenshotDir, { recursive: true });
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt += 1) {
     try {
@@ -68,6 +70,31 @@ try {
   });
   await page.addInitScript(() => localStorage.setItem('mj-demo-mode-open', 'true'));
   await page.goto(`${baseUrl}/profil`, { waitUntil: 'networkidle' });
+  for (const width of evidenceWidths) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
+    const careerComposition = await page.evaluate(() => {
+      const root = document.querySelector('.layout-profile-command');
+      const host = document.querySelector('.dashboard-v2-workspace-host');
+      return {
+        mode: host?.getAttribute('data-workspace-mode'),
+        hostZ: host ? getComputedStyle(host).zIndex : '',
+        leftZ: root ? getComputedStyle(root, '::before').zIndex : '',
+        rightZ: root ? getComputedStyle(root, '::after').zIndex : '',
+      };
+    });
+    assert.equal(careerComposition.mode, 'CAREER', `Career workspace remains active at ${width}px`);
+    assert.equal(careerComposition.leftZ, width < 1650 ? '0' : '4', `Career left face composition at ${width}px`);
+    assert.equal(careerComposition.rightZ, width < 1650 ? '0' : '4', `Career right face composition at ${width}px`);
+    assert.equal(careerComposition.hostZ, width < 1650 ? 'auto' : '5', `Career content stays foreground at ${width}px`);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join(careerScreenshotDir, `career-${width}.png`) });
+    await page.getByRole('button', { name: 'Mein Profil', exact: true }).click();
+    await page.getByRole('heading', { name: 'Persönliche Daten' }).waitFor();
+    await page.getByRole('button', { name: 'Übersicht', exact: true }).click();
+    await page.locator('.dashboard-v2__profile-card').waitFor();
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('button', { name: 'Einstellungen' }).click();
   await page.getByRole('radio', { name: /Personalwesen \(HR\)/ }).check();
   await page.getByRole('heading', { name: 'Personalwesen (HR)' }).waitFor();
@@ -136,16 +163,16 @@ try {
 
     assert.equal(metrics.overflow, false, `compact layout has no horizontal overflow at ${width}px`);
     assert.equal(metrics.variant, 'compact', `compact variant remains active at ${width}px`);
-    assert.equal(metrics.faceLeft?.z, '4', `compact left face stays above mask at ${width}px`);
-    assert.equal(metrics.faceRight?.z, '4', `compact right face stays above mask at ${width}px`);
+    assert.equal(metrics.faceLeft?.z, width < 1650 ? '0' : '4', `compact left face follows the Career breakpoint at ${width}px`);
+    assert.equal(metrics.faceRight?.z, width < 1650 ? '0' : '4', `compact right face follows the Career breakpoint at ${width}px`);
     assert.equal(metrics.faceLeft?.pointer, 'none');
     assert.equal(metrics.faceRight?.pointer, 'none');
-    assert.equal(metrics.shellZ, 'auto', `compact mask allows face layers above its white surface at ${width}px`);
-    if (width >= 1280) {
+    assert.equal(metrics.shellZ, width < 1650 ? '3' : 'auto', `compact mask stacking follows the Career breakpoint at ${width}px`);
+    if (width >= 1650) {
       assert.ok(metrics.moduleAlpha > 0.8 && metrics.moduleAlpha < 0.84, `compact content surface is softly translucent at ${width}px`);
       assert.match(metrics.moduleBackdrop, /blur\(14px\)/, `compact right-face overlap is softened at ${width}px`);
     } else {
-      assert.equal(metrics.moduleAlpha, 1, `narrow compact forms keep a fully opaque reading surface at ${width}px`);
+      assert.equal(metrics.moduleAlpha, 1, `compact content stays masked below 1650px at ${width}px`);
     }
     if (width >= 768) {
       assert.ok((metrics.nav?.width ?? 0) >= 210, `Career-proportioned compact sidebar at ${width}px`);
@@ -187,7 +214,7 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__hrDualLayoutStorageWrites), [], 'layout choice is in-memory and not persisted');
   assert.deepEqual(consoleErrors, [], 'no browser console errors');
   assert.deepEqual(pageErrors, [], 'no uncaught page errors');
-  console.log(`PASS MAYS-HR-DUAL-LAYOUT-DESIGN-04 compact: ${widths.join(', ')}px; Career-proportioned dimensions; soft face overlap; form/keyboard/nav/isolation; screenshots: ${screenshotDir}`);
+  console.log(`PASS MAYS-JM-FACE-COMPOSITION-05 Career + compact: ${widths.join(', ')}px; shared 1650px face rule; soft foreground at 1650px+; form/keyboard/nav/isolation; screenshots: ${careerScreenshotDir}, ${screenshotDir}`);
 } finally {
   if (browser) await browser.close();
   if (process.platform === 'win32') server.kill();

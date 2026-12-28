@@ -25,7 +25,7 @@ const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port'
   stdio: 'inherit',
   detached: process.platform !== 'win32',
 });
-const screenshotDir = '/tmp/opencode/mays-hr-dual-layout-design-04/wide';
+const screenshotDir = '/tmp/opencode/mays-jm-face-composition-05/wide';
 const widths = [320, 390, 430, 768, 1024, 1280, 1440, 1649, 1650, 1651, 1920];
 const evidenceWidths = new Set([1440, 1649, 1650, 1651, 1920]);
 const requests = [];
@@ -251,7 +251,7 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__hrResponsiveStorageWrites), [], 'HR navigation makes no storage writes');
   assert.deepEqual(consoleErrors, [], 'no browser console errors');
   assert.deepEqual(pageErrors, [], 'no uncaught page errors');
-  console.log(`PASS MAYS-HR-DUAL-LAYOUT-DESIGN-04 wide: ${widths.join(', ')}px; both faces behind mask at every width; form/nav interaction; screenshots: ${screenshotDir}`);
+  console.log(`PASS MAYS-JM-FACE-COMPOSITION-05 wide: ${widths.join(', ')}px; both faces behind mask at every width; form/nav interaction; screenshots: ${screenshotDir}`);
 } finally {
   if (browser) await browser.close();
   if (process.platform === 'win32') server.kill();

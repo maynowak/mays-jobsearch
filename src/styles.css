@@ -26281,10 +26281,8 @@ button.application-status-badge:focus-visible,
 
 .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'] .hr-workspace-shell[data-hr-layout='compact'])::before,
 .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'] .hr-workspace-shell[data-hr-layout='compact'])::after {
-  /* Compact is the Career-proportioned, original-design composition: the
-     existing faces stay above the outer mask and softly show through the HR
-     content surface. */
-  z-index: 4;
+  /* Compact shares Career's below-breakpoint side/back composition. */
+  z-index: 0;
   opacity: 0.78;
 }
 
@@ -26300,8 +26298,8 @@ button.application-status-badge:focus-visible,
 }
 
 .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] {
-  z-index: auto;
-  isolation: auto;
+  z-index: 3;
+  isolation: isolate;
 }
 
 .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__layout {
@@ -26392,11 +26390,45 @@ button.application-status-badge:focus-visible,
   backdrop-filter: none;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1650px) {
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'] .hr-workspace-shell[data-hr-layout='compact'])::before,
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR'] .hr-workspace-shell[data-hr-layout='compact'])::after {
+    /* Compact HR shares the Career face-forward composition at 1650px+. */
+    z-index: 4;
+    opacity: 0.78;
+  }
+
+  .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] {
+    z-index: auto;
+    isolation: auto;
+  }
+
   .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__module--functional {
-  /* Softly reveals the existing right-face layer through the white content
-     surface, like the compact Career design, without dimming foreground text. */
+    /* Softly reveals the existing right-face layer through the white content
+       surface, without dimming foreground text or controls. */
     background-color: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    backdrop-filter: blur(14px) saturate(1.08);
+  }
+
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='CAREER'])::before,
+  .container.layout-dashboard.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='CAREER'])::after {
+    /* Career's shared mask uses the same face-forward composition at 1650px+. */
+    z-index: 4;
+    opacity: 0.78;
+  }
+
+  .layout-profile-command .dashboard-v2-workspace-host[data-workspace-mode='CAREER'] {
+    position: relative;
+    z-index: 5;
+  }
+
+  .layout-profile-command .dashboard-v2-workspace-host[data-workspace-mode='CAREER'] .dashboard-v2__profile-card,
+  .layout-profile-command .dashboard-v2-workspace-host[data-workspace-mode='CAREER'] .dashboard-v2__development-card,
+  .layout-profile-command .dashboard-v2-workspace-host[data-workspace-mode='CAREER'] .dashboard-v2__features-card {
+    /* A soft glass surface reveals both existing faces; foreground content
+       remains above it and long privacy/account surfaces keep their opacity. */
+    background: rgba(255, 255, 255, 0.86);
     -webkit-backdrop-filter: blur(14px) saturate(1.08);
     backdrop-filter: blur(14px) saturate(1.08);
   }
