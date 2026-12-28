@@ -142,6 +142,7 @@ try {
       const root = document.querySelector('.layout-profile-command');
       const shell = document.querySelector('.hr-workspace-shell');
       const content = document.querySelector('.hr-workspace-shell__module--functional');
+      const navigation = document.querySelector('.hr-workspace-shell__nav-card');
       const left = root ? getComputedStyle(root, '::before') : null;
       const right = root ? getComputedStyle(root, '::after') : null;
       const shellStyle = shell ? getComputedStyle(shell) : null;
@@ -156,8 +157,11 @@ try {
         faceLeft: left ? { src: left.backgroundImage, z: left.zIndex, pointer: left.pointerEvents } : null,
         faceRight: right ? { src: right.backgroundImage, z: right.zIndex, pointer: right.pointerEvents } : null,
         shellZ: shellStyle?.zIndex,
+        maskBackground: shellStyle?.backgroundColor ?? '',
         moduleAlpha: alpha === undefined ? 1 : Number(alpha),
         moduleBackdrop: contentStyle?.backdropFilter ?? '',
+        navigationBackdrop: navigation ? getComputedStyle(navigation).backdropFilter : '',
+        navigationBackground: navigation ? getComputedStyle(navigation).backgroundImage : '',
       };
     });
 
@@ -168,6 +172,9 @@ try {
     assert.equal(metrics.faceLeft?.pointer, 'none');
     assert.equal(metrics.faceRight?.pointer, 'none');
     assert.equal(metrics.shellZ, width < 1650 ? '3' : 'auto', `compact mask stacking follows the Career breakpoint at ${width}px`);
+    assert.match(metrics.maskBackground, /rgba\(0, 0, 0, 0\)/, `compact outer workspace layer lets the Career-style left glass reveal its face at ${width}px`);
+    assert.match(metrics.navigationBackdrop, /blur\(16px\)/, `compact navigation retains Career Aurora glass at ${width}px`);
+    assert.match(metrics.navigationBackground, /linear-gradient/, `compact navigation softly reveals the left face at ${width}px`);
     if (width >= 1650) {
       assert.ok(metrics.moduleAlpha > 0.84 && metrics.moduleAlpha < 0.88, `compact content surface matches Career's translucent fill at ${width}px`);
       assert.match(metrics.moduleBackdrop, /blur\(14px\)/, `compact right-face overlap is softened at ${width}px`);

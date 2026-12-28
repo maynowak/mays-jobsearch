@@ -26300,6 +26300,7 @@ button.application-status-badge:focus-visible,
 .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] {
   z-index: 3;
   isolation: isolate;
+  background: transparent;
 }
 
 .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__layout {
@@ -26471,6 +26472,39 @@ button.application-status-badge:focus-visible,
 
 .layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__nav-card .aurora-sidebar-item.aurora-sidebar-active {
   background-color: color-mix(in srgb, var(--surface) 84%, var(--accent) 16%);
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__nav-card {
+  /* Match the Career sidebar's Aurora glass so the left face can read softly
+     through the navigation card when the compact face layer is foreground. */
+  border-color: rgba(34, 211, 238, 0.38);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.90), rgba(232, 249, 255, 0.76)),
+    radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.20), transparent 46%);
+  box-shadow:
+    0 16px 38px rgba(8, 47, 73, 0.12),
+    0 0 18px rgba(34, 211, 238, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__nav-card .aurora-sidebar-item {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__nav-card .aurora-sidebar-item:hover {
+  background: rgba(224, 249, 255, 0.78);
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell[data-hr-layout='compact'] .hr-workspace-shell__nav-card .aurora-sidebar-item.aurora-sidebar-active {
+  background:
+    linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(224, 249, 255, 0.52)),
+    rgba(255, 255, 255, 0.48);
+  box-shadow:
+    inset 3px 0 0 color-mix(in srgb, var(--brand-dark) 75%, var(--text)),
+    0 6px 18px rgba(14, 165, 233, 0.13);
 }
 
 @media (max-width: 767px) {

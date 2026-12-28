@@ -13493,3 +13493,9 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Scope: compact HR main card only at 1650px+; below 1650 compact remains opaque/masked; HR wide remains unchanged and always behind the mask. No behavior, navigation, persistence, API or Career functionality change.
 - Evidence: compact dual-layout matrix 11 widths PASS; existing HR/Career isolation browser PASS; production build PASS. Refreshed screenshots `docs/evidence/MAYS-JM-FACE-COMPOSITION-05/hr-compact/process-{1650,1651,1920}.png` visibly match the Career fill at the face-forward widths.
 - Report: `docs/reports/MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01.md`.
+2026-12-28 · MAYS-JM-FACE-COMPOSITION-05-NAV-GLASS-ALIGNMENT-02 — HR COMPACT NAVIGATION
+- Status: **HR COMPACT NAV GLASS ALIGNED TO CAREER / LEFT FACE VISIBLE THROUGH NAV / COMPACT E2E + EXISTING HR BROWSER + BUILD + AUDIT PASS / SCREENSHOTS REFRESHED / OWNER ACCEPTANCE PENDING**.
+- Match: reuses Career navigation’s Aurora glass gradients, 16px backdrop blur and translucent item/active states. HR compact main surface remains aligned at `.86` + 14px blur. HR wide remains unchanged/opaque behind the mask.
+- Evidence: updated five HR-compact Process screenshots at 1440/1649/1650/1651/1920 under `docs/evidence/MAYS-JM-FACE-COMPOSITION-05/hr-compact/`; compact E2E asserts nav blur/background and face layer at 11 widths; existing HR isolation/browser acceptance and production build pass; audit check no new findings.
+- No Career behavior, navigation/form logic, persistence, API, permission, consent, HR-wide layout, merge, release or manual deployment change.
+- Report: `docs/reports/MAYS-JM-FACE-COMPOSITION-05-NAV-GLASS-ALIGNMENT-02.md`.
