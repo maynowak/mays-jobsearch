@@ -55,7 +55,8 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Scope: Jobsearch-local demo/session/HR state, OIDC client lifecycle, Jobsearch RIS BFF code and public contract only; no external RIS/AWS or production data access
 - Corrections: invalidate only explicitly reset HR dataset selections and identity-key the local HR shell; no auth provider/token, API, backend, persistence or export change
 - Evidence: local unit groups 126/218/144 PASS; `npm run test:e2e:hr-workspace-isolation-01`, build, `npm run audit:check` and `git diff --check` PASS; test inventory 4,310 declarations / 396 files, full suite not completed
-- Open: remote RIS owner isolation, at-rest encryption and deployed TLS remain UNKNOWN because external RIS/AWS was not inspected; full suite remains incomplete; no push/release
+- Git: functional commit `8509565b40e84e553ab276e79a1b501baa691bb4` (`feat: add local HR data workspace lifecycle safeguards`), 24 paths / +1,947 −35; local branch one ahead of origin. No push.
+- Open: remote RIS owner isolation, at-rest encryption and deployed TLS remain UNKNOWN because external RIS/AWS was not inspected; full suite remains incomplete; no release/deployment
 - Report: `docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md`
 
 2026-01-07 · 07-FLIGHT-BUGFIX-CLICK-NOTES — REKONSTRUIERT AUS REPORT

@@ -23,14 +23,14 @@
 
 Initial reproduction confirmed lifecycle gaps: an explicit process-example reset left selected `hr-process-original` in the Data Workspace preview; an in-place OIDC `(iss, sub)` change left a synthetic user-A HR draft in the still-mounted dashboard. Both were corrected with narrow dataset invalidation and an identity-bound HR-shell remount and passed synthetic regressions.
 
-No authentication provider/token configuration, external system, real user profile or production data was accessed. No commit/push/release/deployment was performed.
+No authentication provider/token configuration, external system, real user profile or production data was accessed. Local functional commit `8509565b40e84e553ab276e79a1b501baa691bb4` was created after scoped tests and secret/diff review. No push, merge, release or deployment was performed.
 
 ## 2. Verified repository baseline
 
 - Branch: `feature/agent-jm-hr-workspace-settings-01`.
-- Local HEAD and `origin/feature/agent-jm-hr-workspace-settings-01`: `9764ff423bb1807519837b3d3be97de515f96d6f`.
+- Starting local HEAD and `origin/feature/agent-jm-hr-workspace-settings-01`: `9764ff423bb1807519837b3d3be97de515f96d6f`.
 - All changes present before this mission were inventoried and preserved. They include the HR workspace, the prior recovery report, the prior DEV-02 execution report, and audit-log/index changes.
-- No reset, clean, rebase, force-push, merge, commit or push performed.
+- No reset, clean, rebase, force-push, merge or push performed. One local functional commit was created after acceptance gates; see Git closure below.
 - The earlier full-suite record remains incomplete: its static inventory was `4,306` current tests / `396` files; the 600-second serial run only summarized `1,142` cases before tool timeout (1,130 pass, 6 fail, 6 skipped). Final static discovery after this mission’s test additions is `4,310` declarations / `396` files (`vitest list --staticParse`; declaration count does not expand all parameterized cases). No complete full-suite run occurred in this mission; no `FULL_SUITE_PASS` is claimed. Earlier exact baseline comparison found the specific compared failures on baseline.
 
 ## 3. Search demo-data lifecycle
@@ -176,7 +176,7 @@ E2E is local-development acceptance, not a production website/authentication tes
 - `npm run build` — **PASS** (`tsc -b && vite build`); existing Vite native-config and large-chunk warnings remain.
 - `npx vitest list --staticParse --staticParseConcurrency=2 --json=/tmp/opencode/mays-hr-acceptance-current-final-inventory.json` — command completed; parsed inventory **4,310 declarations / 396 files**. This is discovery only, not a test execution.
 - `npm run audit:check` — **PASS**, 935 index entries, 887 report-linked, 0 orphan reports, 0 new findings. `git diff --check` — **PASS**.
-- Final Git: branch `feature/agent-jm-hr-workspace-settings-01`, HEAD and remote ref both `9764ff423bb1807519837b3d3be97de515f96d6f`; all changes remain uncommitted/unpushed.
+- Functional commit: `8509565b40e84e553ab276e79a1b501baa691bb4`, branch `feature/agent-jm-hr-workspace-settings-01`; remote remains at baseline `9764ff423bb1807519837b3d3be97de515f96d6f`; local branch is one ahead and no push was performed.
 - Full Vitest suite: **INCOMPLETE / NOT PASS**. Prior `npm test -- --run` and 600-second serial run timed out; no full-suite completion is claimed. Prior classified baseline failures remain separate from this targeted run.
 
 ## 12. Regressions and residual risks
@@ -191,7 +191,7 @@ E2E is local-development acceptance, not a production website/authentication tes
 
 ## 13. Changed files and Git closure
 
-Candidate local work-package scope (24 paths; all existing changes preserved):
+Functional commit `8509565b40e84e553ab276e79a1b501baa691bb4` scope: 24 paths, 1,947 insertions / 35 deletions; all existing work-package changes preserved. No push.
 
 - `docs/AI_AUDITINDEX.md`, `docs/AI_AUDITLOG.md` — report entries.
 - `docs/architecture/hr-intelligence/schemas/MAYS-HR-MOCEF-WORKSPACE-EXCHANGE-V1.schema.json` — HR-only draft schema fields.
@@ -202,7 +202,7 @@ Candidate local work-package scope (24 paths; all existing changes preserved):
 - `src/lib/hrWorkspaceData.ts`, `src/lib/hrWorkspaceData.test.ts`, `src/lib/mocef/hr/types.ts`, `src/lib/mocef/hr/validator.ts` — local adapter and HR-only draft contract support.
 - `tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` — synthetic local browser/reload acceptance.
 
-No package dependency, auth provider/token configuration, API/BFF, backend, persistence, cryptography, deployment or production data changed. High-confidence secret-pattern scan across 24 changed paths found no matches; manual data review found synthetic fixtures only and no real profile data. Commit is authorized by this Step-A Git-closure instruction after focused gates; push/merge/release/deployment remain blocked pending separate owner authorization. Commit SHA is to be recorded after local commit.
+No package dependency, auth provider/token configuration, API/BFF, backend, persistence, cryptography, deployment or production data changed. High-confidence secret-pattern scan across 24 changed paths found no matches; manual data review found synthetic fixtures only and no real profile data. Local commit `8509565b40e84e553ab276e79a1b501baa691bb4` (`feat: add local HR data workspace lifecycle safeguards`) contains 24 paths, 1,947 insertions and 35 deletions. The branch is one local commit ahead of origin. No push/merge/release/deployment; these require separate owner authorization.
 
 ## 14. Owner decisions, if required
 
