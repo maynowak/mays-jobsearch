@@ -1,5 +1,7 @@
 # MOCEF Format Specification v1
 
+> **Implementation status note (Wave B, 2026-12-27):** This document is a retained MOCEF v1 design baseline from the original 2.8.0/2.9.0 architecture work; it does not mean the feature is unimplemented. MOCEF/1 parser, export, preview, session-only atomic import/apply, read-only portfolio comparison, Career Dashboard and Career Context are implemented and verified in production baseline `v2.17.5` / `5ad627e`. **Remote-MOCEF-Apply and all remote writes remain BLOCKED.** Normative rules and limitations below remain the design baseline and require separate review where current behavior differs. See [MOCEF implementation status](README.md).
+
 **Status:** Normative draft for owner review. Keywords: MUST, MUST NOT, SHOULD, MAY (RFC 2119 style).
 **Schema IDs:** `https://mays.app/schemas/mocef/application-exchange/v1`, `https://mays.app/schemas/mocef/career-context/v1`.
 **Media type:** `text/markdown; variant=mocef; version=1` (future registration; no server implementation in this mission).

@@ -1,5 +1,7 @@
 # MOCEF AI Collaboration Guide v1
 
+> **Implementation status note (Wave B, 2026-12-27):** This document is a retained MOCEF v1 design baseline from the original 2.8.0/2.9.0 architecture work; it does not mean the feature is unimplemented. MOCEF/1 parser, export, preview, session-only atomic import/apply, read-only portfolio comparison, Career Dashboard and Career Context are implemented and verified in production baseline `v2.17.5` / `5ad627e`. **Remote-MOCEF-Apply and all remote writes remain BLOCKED.** Normative rules and limitations below remain the design baseline and require separate review where current behavior differs. See [MOCEF implementation status](README.md).
+
 ## Purpose
 
 Any AI chat can create or update MOCEF documents without knowing the internal React, BFF or RIS architecture. The AI works only with user-provided or user-authorized facts. It returns a Markdown draft; it never executes an import, sends an application, changes a status or deletes data by itself.
@@ -53,10 +55,10 @@ Before generating, the AI MUST ask the user which fields may be exported if the 
 
 The visual guide for this collaboration model is stored at `public/images/mocef/mocef-career-intelligence-overview.webp` (original: `docs/assets/mocef/mocef-career-intelligence-overview.png`). It is an AI-generated static product illustration versioned 2.17.4 (not a live display of the running product version) showing the current MOCEF flow, read-only portfolio comparison, Career Dashboard and Career Context. The supplied graphic has German labels only; the English UI shows the original German-language illustration and discloses that no English-language graphic exists.
 
-## Release boundary (2.9.0 vs 2.14.0 planned candidate)
+## Release boundary (2.9.0 baseline and 2.14.0 design record)
 
-In 2.9.0 the assistant may prepare session MOCEF changes; all remote write operations remain blocked. The planned 2.14.0 sequential Application Workflow candidate uses the existing create/edit forms and RIS single-item services, with per-item review and non-atomic partial success. A file never authorizes an automatic save.
+In the original 2.9.0 baseline the assistant prepares session MOCEF changes; all remote write operations remain blocked. The 2.14.0 sequential Application Workflow design uses the existing create/edit forms and RIS single-item services, with per-item review and non-atomic partial success; it remains a design record for a separately gated future remote path and is not enabled in 2.17.5. A file never authorizes an automatic save.
 
 ## Human review gate
 
-The UI/importer (future) MUST show a preview, schema validation, operation count, target/version conflicts, redaction summary and explicit confirmation. The AI's output is never automatically applied.
+The importer MUST show a preview, schema validation, operation count, target/version conflicts, redaction summary and explicit confirmation. The AI's output is never automatically applied.

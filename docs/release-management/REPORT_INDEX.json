@@ -1550,9 +1550,9 @@
     ]
   },
   "linkCheck": {
-    "files": 1024,
-    "links": 519,
-    "localLinks": 375,
+    "files": 1028,
+    "links": 543,
+    "localLinks": 398,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
@@ -1691,6 +1691,7 @@
       "DESIGN-SYSTEM-06-REPORT.md",
       "DESIGN-SYSTEM-07-REPORT.md",
       "GIT_LOG.txt",
+      "MAYS-JM-DOC-WAVE-C-EXECUTION-REPORT.md",
       "ROOT_CAUSE_ASSESSMENT.md",
       "step24g_append.md"
     ],

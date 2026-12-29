@@ -1,14 +1,14 @@
-# MOCEF Application Workflow v1 — 2.14.0 Scope (planned candidate)
+# MOCEF Application Workflow v1 — 2.14.0 Scope
 
-- **Status:** owner-approved architecture correction; implementation starts after 2.9.0.
-- **Product version:** 2.14.0 planned candidate (not part of 2.9.0; 2.13.0 is the planned SEO pilot; 2.12.0 was Public Product Pages & SEO).
+- **Status:** historical owner-approved architecture correction for the 2.14.0 scope. MOCEF exchange is implemented and verified in production baseline `v2.17.5` (`5ad627e`, 2026-12-27), but **all MOCEF remote writes/apply remain blocked**. Session import/apply is available; the remote sequential workflow described below is not enabled.
+- **Product version:** originally a 2.14.0 planned candidate; current verified production baseline is 2.17.5.
 - **Purpose:** orchestrate existing application create/edit services instead of introducing a RIS batch API.
 
 ## 1. Owner decision
 
 MOCEF imports become a controlled sequential application workflow. The workflow uses the existing application forms, domain validation, repository/BFF storage, authentication, ownership, GRANTED application-storage consent and `expectedVersion` checks. It does not add a new RIS batch contract, change RIS internals, or depend on the RIS upgrade pipeline.
 
-The 2.9.0 restriction is explicit and temporary: **all MOCEF remote write operations are blocked in 2.9.0**. Authorized RIS export and session import remain available. The restriction is not a statement that RIS integration is unable to support individual writes.
+The original 2.9.0 restriction was explicit: **all MOCEF remote write operations are blocked in 2.9.0**. Authorized RIS export and session import remained available. In the verified 2.17.5 baseline, **Remote-MOCEF-Apply remains blocked**; the design below is an architecture record for a separately gated future path, not an enabled production capability. The restriction is not a statement that RIS integration is unable to support individual writes.
 
 ## 2. Flow
 
@@ -45,6 +45,8 @@ No UI click simulation is used. The workflow calls the same services as manual e
 
 ## 5. RIS rules
 
+> **Current boundary (verified 2.17.5):** These are design rules for a separately authorized future remote path. Remote-MOCEF-Apply is `BLOCKED`, no remote batch API is enabled, and authorized RIS export plus session import remain the available paths.
+
 - Use existing authenticated RIS BFF operations only.
 - Re-check owner, consent and `expectedVersion` before each write.
 - Use the idempotency behavior of the actual API contract; do not invent new guarantees.
@@ -52,6 +54,6 @@ No UI click simulation is used. The workflow calls the same services as manual e
 - The RIS path is **not atomic**. Session `runBatch` all-or-nothing remains limited to the in-memory session repository.
 - No new RIS batch API, no AWS/Terraform/Cognito mutation, no RIS upgrade work.
 
-## 6. Compatibility and release
+## 6. Compatibility and release status
 
-2.9.0 stays session-only and keeps remote writes blocked. The workflow is built as an independent module and remains a non-binding 2.14.0 candidate until its own architecture, security and acceptance gates are passed. The existing 2.9.0 schema remains draft-for-review until full contract conformance is demonstrated.
+Session-only import/apply and the remote-write block continue as governance boundaries in the verified 2.17.5 baseline. This document remains a historical 2.14.0 architecture record for the controlled sequential workflow; it does not enable remote writes. The remote target contract and Remote-MOCEF-Apply remain `PLANNED` / `BLOCKED` and require separate owner, security and privacy approval. MOCEF schema conformance and release evidence are recorded in [the MOCEF overview](README.md) and the [2.17.5 release report](../../reports/REL-2026-12-24-2-17-5-RELEASE-CANDIDATE.md).
