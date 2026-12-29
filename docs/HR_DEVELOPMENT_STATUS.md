@@ -1,11 +1,11 @@
 # HR-Arbeitsbereich — Entwicklungsstatus
 
-**Status:** `IMPLEMENTED_LOCAL` — Draft-PR #186 offen und blockiert; nicht gemergt, keine HR-Funktion in Production; Preview-Build vorhanden, Preview-/Production-Funktionsakzeptanz `NOT_TESTED`
-**Stand:** 2026-12-29 (UTC)
+**Status:** `IMPLEMENTED_LOCAL` — Draft-PR #186 offen, nicht gemergt; keine HR-Funktion in Production; Preview-Build vorhanden, Preview-/Production-Funktionsakzeptanz `NOT_TESTED`; unabhängiges Review/Approval ausstehend
+**Stand:** 2026-12-29 (UTC) — aktualisiert nach read-only PR-/Branch-Prüfung
 **Production-Baseline:** `5ad627eaaf4287553759372afe8165bd567e2f36` (`main`, `v2.17.5`)
-**HR-Branch:** `feature/agent-jm-hr-workspace-settings-01` → Remote `origin/feature/agent-jm-hr-workspace-settings-01` at `e482d049c12dd5f622dafc66e2f53d157b989454` (lokaler Arbeitsbranch `resume/jm-hr-workspace-isolation-acceptance-01`)
-**Abstand zur Production-Baseline:** `5ad627e` ist Merge-Base; `0` behind / `60` ahead (`60` Commits, `144` Dateien, `+24,876 / −30`)
-**PR:** [#186](https://github.com/maynowak/mays-jobsearch/pull/186) — `OPEN`, `Draft`, `mergeable: MERGEABLE`, `mergeStateStatus: BLOCKED`; 0 Reviews/Approve, keine Labels; aktualisiert `2026-12-29T09:31:58Z`
+**HR-Branch:** `feature/agent-jm-hr-workspace-settings-01` → Remote `origin/feature/agent-jm-hr-workspace-settings-01` at `758b519c581d660a7d70dd8fffdf1ea690f388f5` (letzter Commit `release(hr): prepare 2.18.0 release metadata`; lokaler Arbeitsbranch `resume/jm-hr-workspace-isolation-acceptance-01` unverändert)
+**Abstand zur Production-Baseline:** `5ad627e` ist Merge-Base; `0` behind / `64` ahead (`64` Commits, `150` Dateien, `+25,975 / −57`, `git rev-list --left-right --count`/`diff --stat` read-only)
+**PR:** [#186](https://github.com/maynowak/mays-jobsearch/pull/186) — `OPEN`, `Draft`, `mergeable: MERGEABLE`, `mergeStateStatus: CLEAN`; 0 Reviews/Approve, keine Labels; aktualisiert `2026-12-29T14:17:31Z` (letzte read-only Sichtung)
 **HR-Worktree:** `worktrees/jm-hr-workspace-isolation-acceptance-01` (nur referenziert; Dokumentationsänderung in Wave C verändert keine HR-Implementierung)
 **Boundary:** Dieses Dokument beschreibt ausschließlich den Entwicklungsstand. Es ändert keine HR-Implementierung, keinen Runtime-Code, keine Arbeitsbereichs-/Consent-/RIS-Verträge und keine HR-Tests. Es ist keine Produkt-, Sicherheits- oder Release-Freigabe.
 
@@ -22,32 +22,31 @@ Laut HR-Branch-Berichten umfasst der Entwicklungsstand einen separaten HR-Worksp
 
 Die lokale UI-/Modus-Umschaltung ist **keine Autorisierungsgrenze**. Sie ersetzt keine serverseitige Rechte-, Consent- oder Datenschutzprüfung.
 
-## 2. Verifizierter Stand am PR-Head `e482d049`
+## 2. Verifizierter Stand am aktuellen PR-Head `758b519c`
 
-| Prüfung | Ergebnis (Evidenzstand 2026-12-29) |
+| Prüfung | Ergebnis (Evidenzstand 2026-12-29, read-only GitHub-/Git-Prüfung der Docs-Mission) |
 | --- | --- |
-| Fokussierte HR-/MOCEF-/Audit-/Komponenten-Ziele | **627 Tests PASS** in 4 gezielten Vitest-Läufen (`64` Dateiaufrufe, `58` eindeutige Dateien); kein Ersatz für die volle Repository-Suite |
-| Production-Build | **PASS** |
-| HR-Browser-Akzeptanz (synthetisch) | **PASS** bei 320/390/430/768/1024/1440 px, DE/EN, Tastatur/Fokus; lokaler synthetischer Lauf ohne echte HR-Daten |
-| `npm run audit:check` | **PASS** |
-| API-Syntaxprüfung `node --check api/**/*.mjs` | **PASS** (keine API-Änderung durch HR; Regressionsprüfung) |
-| Volle Repository-Suite auf dem PR-Head | **FAIL** — CI-Workflowschritt `Run tests` (`npm test -- --run`): `399` Dateien = `395` passed + `1` failed + `3` skipped; `4,634` Tests = `4,628` passed + `1` failed + `5` skipped; Dauer `308.46 s`; einziger Fehler: `tests/release-management/report-index.test.mjs` → `real repository integration` → `committed index is in sync with the repository and validates PASS` (`SHA EVIDENCE: FAIL — evidence hash mismatch (generated index is not trusted)`; actual `bba8…` vs trusted `39df…` im CI-Log) |
-| CodeQL Analysis (`javascript-typescript`) | **FAIL / BLOCKED** — Job `52490626378` / `162387584772` scheiterte im vorgelagerten Schritt `Run tests`; `Perform CodeQL Analysis` wurde übersprungen. Kein CodeQL-Sicherheitsbefund und kein Sicherheitsurteil; der Fehler ist kein bestätigter Code-Security-Fund |
-| Consent regression gate | **PASS** — Run `52490626291`, Job `162387583977` (`1m44s`) |
-| PR release classification | **FAIL** — `release impact UNCLASSIFIED — classification unresolved (blocks the gate)` und `changelog entry for PR #186 is missing (required by the classification)`; Klassifikation/Changelog/Version sind eine menschliche Review-/Owner-Entscheidung und wurden nicht selbst vergeben |
-| Vercel Preview Deployments | **PASS** (Vercel-Checks für Preview; kein Production-Deployment). Preview-/Production-Funktionsakzeptanz bleibt `NOT_TESTED` |
+| Fokussierte HR-/MOCEF-/Audit-/Komponenten-Ziele | Branch-Evidenz aus dem HR-Arbeitsstand bleibt referenziert; in dieser Docs-Mission **nicht neu ausgeführt** |
+| Production-Build / lokale HR-Akzeptanz | Branch-Evidenz aus dem HR-Arbeitsstand bleibt referenziert; keine HR-Laufzeitprüfung in dieser Docs-Mission |
+| GitHub `PR release classification` | **PASS** (sichtbarer aktueller Check, 44 s) |
+| CodeQL Analysis (`javascript-typescript`) | **PASS** (sichtbarer Check, 8m50s) |
+| CodeQL / Consent regression gate | **PASS** (sichtbare Checks) |
+| Vercel Preview Deployments | **PASS** für Preview-Deployments; Preview-/Production-Funktionsakzeptanz bleibt `NOT_TESTED`; **kein** Production-Deployment durch diese Mission |
+| Volle Repository-Suite | Kein neuer Vollsuite-Lauf in dieser Docs-Mission; frühere CI-/Branch-Evidenz bleibt historisch referenziert und wird nicht mit neuen Zahlen vermischt |
 | Manueller Screenreader | `NOT_RUN` |
-| Unabhängiges Review / Merge | **NOT_REVIEWED / REVIEW_BLOCKED** — keine Approvals am PR, kein unabhängiges Review abgeschlossen; **kein Merge, kein Release, kein Production-Deployment** |
+| Unabhängiges Review / Merge | **NOT_REVIEWED / REVIEW_BLOCKED** — 0 Reviews/Approvals am PR, kein unabhängiges Review abgeschlossen; **kein Merge, kein Release, kein Production-Deployment** |
 
-**Hinweis zur Abgrenzung:** `FULL_SUITE_PASS` wird für `e482d049` ausdrücklich **nicht** behauptet: Der CI-Lauf hat die volle Suite ausgeführt und ist an genau einem Report-Index-Test gescheitert. Die fokussierten HR-Tests (627 PASS) belegen die HR-Funktionsakzeptanz, ersetzen aber nicht die volle Suite. Es werden keine Testzahlen aus verschiedenen Läufen kombiniert.
+**Historischer HR-CI-Stand `e482d049` (vor den Nachfolge-Commits `841a1840`, `65827e18`, `758b519c`):** Der damalige Lauf verzeichnete einen Report-Index-/SHA-Evidence-Fehler und eine offene Release-Klassifikation; diese Punkte sind keine aktuelle Aussage über `758b519c`, werden aber als datierte Evidenz nicht umgeschrieben. Die aktuelle PR-Head-Prüfung ist ausschließlich die read-only Sichtung oben; HR bleibt `IMPLEMENTED_LOCAL` und nicht production-verifiziert.
+
+**Hinweis zur Abgrenzung:** Die HR-Evidenz liegt auf dem HR-Branch/Worktree; diese Docs-Mission hat den HR-Branch nicht verändert, nicht gemergt und keine HR-Implementierung geprüft. Es werden keine Testzahlen aus verschiedenen Läufen kombiniert.
 
 ## 3. Bewusste Grenzen und offene Punkte
 
 - **Keine Production-Verfügbarkeit:** Der HR-Arbeitsbereich ist nicht gemergt und nicht in Production. Preview-Builds sind keine Production-Freigabe.
 - **Kein Sicherheits-/Datenschutz-Review:** Der HR-Modus verwendet lokale, synthetische Daten; die Isolierung wurde browserbasiert geprüft, ist aber kein Server-Autorisierungs- oder Datenschutzvertrag. Es gibt keine Aussage zu echten HR-/Bewerberdaten, Aufbewahrung, Löschung oder Rechteprüfung.
 - **Keine neuen Verträge:** Kein HR-MOCEF-Schema, keine HR-API, keine neue Persistenz und keine RIS-/AWS-/Cognito-/Terraform-Änderung wurden durch den HR-Branch freigegeben. Die MOCEF-Reuse-Untersuchung war Discovery-only.
-- **Gate-Remediation Report-Index:** Die minimale technische Korrektur ist nicht das Ändern einer Testerwartung, sondern das kontrollierte Neugenerieren von `REPORT_INDEX` und der zugehörigen SHA-Evidenz mit explizit dokumentierter Accept-Entscheidung (z. B. `node scripts/release-management/build-report-index.mjs --write --accept-evidence "<Reason>"`) nach Owner-/Review-Prüfung; anschließend müssen volle Suite und CodeQL erneut laufen. Das ist ein separater Gate-Schritt und nicht in dieser Dokumentationswelle umgesetzt.
-- **Release-Klassifikation:** `UNCLASSIFIED` sowie fehlender Changelog-Eintrag bleiben offen, bis ein menschlicher Reviewer/Owner die Impact-/Changelog-/Version-Entscheidung trifft. Keine automatische Einstufung aus Dateinamen oder Commit-Text.
+- **Gate-Remediation Report-Index (historischer `e482d049`-Befund):** Der frühere Report-Index-/SHA-Evidence-Fehler und die damalige Gate-Empfehlung (`build-report-index.mjs --write --accept-evidence ...` nach Owner-/Review-Prüfung) sind datierte Evidenz des Vorstands `e482d049`; sie sind keine Aussage mehr über den aktuellen PR-Head `758b519c`. Die aktuelle read-only PR-Sichtung oben zeigt `PR release classification`, CodeQL/CodeQL Analysis, Consent und Vercel Preview PASS; eine eigene volle Suite wurde in dieser Dokumentationsrunde nicht ausgeführt und wird nicht als PASS behauptet.
+- **Release-Klassifikation (historischer Kontext):** Am Stand `e482d049` waren Impact/Changelog offen; mit `758b519c` liegt der Release-Metadata-Commit vor und der sichtbare `PR release classification`-Check ist PASS. Die Owner-/Independent-Review-/Merge-Freigabe bleibt davon unberührt und ausstehend; keine automatische Freigabe.
 - **Keine stillschweigende Veröffentlichung:** Jede Integration in `main`, Preview-/Production-Veröffentlichung oder Ableitung von Benutzeranleitungen benötigt eine separate Owner-/Review-/Release-Entscheidung.
 
 ## 4. Quellen und Referenzen

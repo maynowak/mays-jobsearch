@@ -13,4 +13,6 @@
 - [Deployment](Deployment)
 - [Security & Privacy](Security-and-Privacy)
 - [Roadmap](Roadmap)
+- [Dokumentations-Lebenszyklus](../DOCUMENTATION_LIFECYCLE.md)
+- [Dokumentationsarchiv](../DOCUMENTATION_ARCHIVE_REGISTER.md)
 - [FAQ](FAQ)

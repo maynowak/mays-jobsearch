@@ -27,6 +27,8 @@ CV-Workspace in einer Anwendung.
 - [Architektur](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ARCHITECTURE.md)
 - [Benutzerhandbuch](../USER_GUIDE.md)
 - [Roadmap](https://github.com/maynowak/mays-jobsearch/blob/main/docs/ROADMAP.md)
+- [Dokumentations-Lebenszyklus](../DOCUMENTATION_LIFECYCLE.md)
+- [Dokumentationsarchiv](../DOCUMENTATION_ARCHIVE_REGISTER.md)
 - [Deployment](https://github.com/maynowak/mays-jobsearch/blob/main/docs/DEPLOYMENT.md)
 - [Testing/Development](https://github.com/maynowak/mays-jobsearch/blob/main/docs/DEVELOPMENT_WORKFLOW.md)
 - [Changelog](https://github.com/maynowak/mays-jobsearch/blob/main/docs/CHANGELOG.md)

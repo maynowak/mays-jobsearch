@@ -6,9 +6,9 @@ My Job Matcher Projekt. Der Ablauf ist in der Praxis verifiziert (siehe
 
 ---
 
-## 0. Current gates and commands (2026-11-25)
+## 0. Current gates and commands (2026-12-29, reconciled)
 
-**Production basis:** `df1fe01` · Version 2.2.0.
+**Verified production basis:** `5ad627e` · Version 2.17.5 (main `5ad627eaaf4287553759372afe8165bd567e2f36`; historical gate sections below retain their dated provenance). The workflow/gate rules themselves are unchanged by this documentation reconciliation.
 
 ```bash
 npm ci

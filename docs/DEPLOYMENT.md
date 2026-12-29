@@ -144,7 +144,7 @@ Live-URLs:
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash REST token (same uses as above) | `api/_lib/cache.mjs`, `api/_lib/alerts.mjs` | Required for caching and alerts | Yes |
 | `RESEND_API_KEY` | Resend authentication for the daily digest emails | `api/cron/digest.mjs` | Required for digest emails | Yes |
 | `DIGEST_FROM` | Sender address (verified Resend domain) | `api/cron/digest.mjs` | Required for digest emails | No |
-| `CRON_SECRET` | Protects `/api/cron/digest` (Bearer auth) | `api/cron/digest.mjs` | Optional (cron also trusts `x-vercel-cron`) | Yes |
+| `CRON_SECRET` | Protects `/api/cron/digest` (Bearer-only, constant-time); missing secret fails closed with 503 | `api/cron/digest.mjs` | Required for digest invocation (`x-vercel-cron` is not a trust boundary) | Yes |
 | `OPENROUTER_MONTHLY_MAX_REQUESTS` | OpenRouter request-count backstop for the cost guard (default `1000`/month) | `api/_lib/config.mjs` / `api/_lib/usage.mjs` | Optional (safe default) | No |
 | `EDENAI_MONTHLY_MAX_REQUESTS` | EdenAI request-count backstop (default `200`/month) | `api/_lib/config.mjs` / `api/_lib/usage.mjs` | Optional (safe default) | No |
 | `APIFY_MONTHLY_MAX_RUNS` | Apify Actor-run backstop for the cost guard (default `100`/month) | `api/_lib/config.mjs` / `api/_lib/usage.mjs` | Optional (safe default) | No |
@@ -269,7 +269,7 @@ Defined in `vercel.json`:
 
 - path: `/api/cron/digest`
 - schedule: `0 7 * * *` (daily 07:00 UTC)
-- protected via `Authorization: Bearer <CRON_SECRET>` or the `x-vercel-cron` header
+- protected exclusively via `Authorization: Bearer <CRON_SECRET>` (constant-time compare); `x-vercel-cron` is not accepted as a trust boundary; missing secret returns `503 missing_config` (fail-closed); delivery pauses unless `ALERTS_DIGEST_ENABLED=true`
 
 ## Function runtime
 
@@ -345,10 +345,9 @@ The action remains disabled for general users until a separate rollout
 approval. A completed request does not prove physical deletion of S3 versions,
 backups, logs or PITR history.
 
-## CI/CD
+## Historische CI/CD-Altnotiz (überholt)
 
-- Not automated — deployments are performed explicitly via the CLI (see above).
-- Recommended: push to GitHub → import in Vercel → auto-deploy on push.
+> Die frühere Notiz „CI/CD nicht automatisiert; Deployments nur explizit via CLI“ ist **überholt**. Aktuell gilt: automatische Production-Deployments auf `main` sind über `vercel.json` (`git.deploymentEnabled.main: true`) aktiv; `docs/**` und `release-notes/**` sind deaktiviert; manuelles `vercel --prod` bleibt eine Freigabe-Ausnahme. Maßgeblich sind die aktuellen Abschnitte oben und `vercel.json`.
 
 ## Rollback (Guest Model A)
 
@@ -364,10 +363,6 @@ backups, logs or PITR history.
 - A rollback must not silently allow TheirStack, JobsPipe or unknown paid
   providers.
 
-#Domain
+## Historische Domain-/CI-CD-Altnotiz (überholt)
 
-- Custom domain not yet configured.
-
-#CI/CD
-
-- Planned (GitHub + Vercel auto-deploy).
+> Die früheren Stubs „Custom domain not yet configured“ und „CI/CD: Planned“ sind **überholt**. Beide Production-Domains sind in den aktuellen Abschnitten oben dokumentiert; automatische Main-Deployments sind aktiv, `docs/**`/`release-notes/**` bleiben deaktiviert. Dieser Block bleibt nur als historischer Hinweis erhalten.

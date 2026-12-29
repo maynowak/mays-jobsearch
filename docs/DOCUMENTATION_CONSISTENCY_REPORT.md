@@ -1,8 +1,16 @@
 # Documentation Consistency Report
 
-**Stand:** 2026-11-25 · **Production-Basis:** `df1fe01983487b6badcc29653a3f8474f10a5938`
-**Branch:** `docs/jm-documentation-consolidation-01`
-**Status:** READY FOR DOCUMENTATION REVIEW
+> **Historical baseline note (2026-12-29):** This report documents the 2026-11-25
+> consolidation at `df1fe01` / `2.2.0`. It is retained as dated evidence and is
+> not the current release or documentation state. Current verified production
+> is `5ad627eaaf4287553759372afe8165bd567e2f36` / `2.17.5`; current
+> lifecycle, archive and reconciliation governance is in
+> [`DOCUMENTATION_LIFECYCLE.md`](DOCUMENTATION_LIFECYCLE.md), and current
+> status matrices are referenced from the Wave documentation package.
+
+**Historical stand:** 2026-11-25 · **Historical production basis:** `df1fe01983487b6badcc29653a3f8474f10a5938`
+**Historical branch:** `docs/jm-documentation-consolidation-01`
+**Historical status:** READY FOR DOCUMENTATION REVIEW
 
 ## 1. Umfang und Methode
 
