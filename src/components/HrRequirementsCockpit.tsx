@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useLang } from '../i18n';
 import type {
   HrJobDescriptionDraft,
@@ -16,6 +16,7 @@ import {
 } from '../lib/hrRequirementsAnalysis';
 import { buildHrInterviewPlan } from '../lib/hrInterviewAssistant';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
+import type { HrRequirementsWorkspaceSnapshot } from '../lib/hrWorkspaceData';
 
 const EMPTY_DRAFT: HrJobDescriptionDraft = {
   title: '', originalDescription: '', responsibilities: '', requiredQualifications: '',
@@ -32,12 +33,13 @@ interface Props {
   draft?: HrJobDescriptionDraft;
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
   onOpenInterview?: () => void;
+  onSnapshotChange?: (snapshot: HrRequirementsWorkspaceSnapshot) => void;
 }
 
 const issueExplanationKey = (kind: HrRequirementIssue['kind']): string => `hrUx.requirements.issue.${kind}.explanation`;
 const issueSuggestionKey = (kind: HrRequirementIssue['kind']): string => `hrUx.requirements.issue.${kind}.suggestion`;
 
-export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftChange, onOpenInterview }: Props) {
+export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftChange, onOpenInterview, onSnapshotChange }: Props) {
   const { lang, t } = useLang();
   const [localDraft, setLocalDraft] = useState(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
@@ -80,6 +82,17 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
   interviewPlan.safetyWarnings.forEach((warning) => {
     if (safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] !== 'reviewed') reviewIds.add(warning.requirementId);
   });
+
+  useEffect(() => {
+    onSnapshotChange?.({
+      analysis,
+      analysisState,
+      reviewedIssueIds: analysis.issues.filter((issue) => externalStatus(issue) === 'reviewed').map((issue) => issue.id),
+      reviewedSafetyRequirementIds: interviewPlan.safetyWarnings
+        .filter((warning) => safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] === 'reviewed')
+        .map((warning) => warning.requirementId),
+    });
+  }, [analysis, analysisState, externalReviewStatuses, interviewPlan, onSnapshotChange, safetyReviewStatuses]);
 
   const duplicateCount = allIssues.filter((item) => ['duplicate', 'semanticDuplicate', 'partialOverlap'].includes(item.kind)).length;
   const contradictionCount = allIssues.filter((item) => [

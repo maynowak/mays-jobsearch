@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrProcessDraft, HrProcessStep } from '../lib/hrAlphaContracts';
+import type { HrProcessWorkspaceSnapshot } from '../lib/hrWorkspaceData';
 import { analyzeHrProcess, applyHrProcessSuggestion, createHrProcessExample, type HrProcessSuggestionChange } from '../lib/hrProcessAnalysis';
 import type { HrProcessIssue } from '../lib/hrAlphaContracts';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
@@ -9,6 +10,7 @@ import HrProcessRedundancyPanel from './HrProcessRedundancyPanel';
 import HrApprovalWorkflowPanel from './HrApprovalWorkflowPanel';
 import HrDeadlineWorkspace from './HrDeadlineWorkspace';
 import HrBureaucracyDashboard from './HrBureaucracyDashboard';
+import type { HrApprovalWorkflowAnalysis } from '../lib/hrExpansionContracts';
 
 const cloneDraft = (draft: HrProcessDraft): HrProcessDraft => ({ ...draft, steps: draft.steps.map((step) => ({ ...step, dependsOn: [...step.dependsOn] })) });
 const newStep = (index: number): HrProcessStep => ({ id: `step-${Date.now()}-${index}`, title: '', responsibleRole: '', inputs: '', outputs: '', dependsOn: [], manual: true, approvalRequired: false });
@@ -35,7 +37,12 @@ const localizeUneditedFields = (current: HrProcessDraft, previous: HrProcessDraf
   };
 };
 
-export default function HrProcessWorkspace() {
+interface Props {
+  onSnapshotChange?: (snapshot: HrProcessWorkspaceSnapshot) => void;
+  onDatasetsReset?: (datasetIds: string[]) => void;
+}
+
+export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }: Props) {
   const { lang, t } = useLang();
   const [languageAtExample, setLanguageAtExample] = useState(lang);
   const buildExample = () => createHrProcessExample({
@@ -51,6 +58,10 @@ export default function HrProcessWorkspace() {
   const [original, setOriginal] = useState<HrProcessDraft>(buildExample);
   const [proposal, setProposal] = useState<HrProcessDraft>(() => cloneDraft(buildExample()));
   const [deadlineDraft, setDeadlineDraft] = useState(() => createHrDeadlineExample(original));
+  const [originalEdited, setOriginalEdited] = useState(false);
+  const [proposalEdited, setProposalEdited] = useState(false);
+  const [deadlineEdited, setDeadlineEdited] = useState(false);
+  const [approvalSnapshot, setApprovalSnapshot] = useState<HrApprovalWorkflowAnalysis | null>(null);
   const [demoResetGeneration, setDemoResetGeneration] = useState(0);
   const deadlineSourceRef = useRef(original);
   const previousExampleRef = useRef(original);
@@ -90,14 +101,47 @@ export default function HrProcessWorkspace() {
   }, [languageAtExample, lang, t]);
   const updateDraft = (target: 'original' | 'proposal', patch: Partial<HrProcessDraft>) => {
     const update = (draft: HrProcessDraft) => ({ ...draft, ...patch });
-    if (target === 'original') setOriginal(update); else setProposal(update);
+    if (target === 'original') {
+      setOriginal(update);
+      setOriginalEdited(true);
+    } else {
+      setProposal(update);
+      setProposalEdited(true);
+    }
   };
   const updateStep = (target: 'original' | 'proposal', id: string, patch: Partial<HrProcessStep>) => {
     const setter = target === 'original' ? setOriginal : setProposal;
     setter((draft) => ({ ...draft, steps: draft.steps.map((step) => step.id === id ? { ...step, ...patch } : step) }));
+    if (target === 'original') setOriginalEdited(true); else setProposalEdited(true);
   };
   const addStep = () => {
     setProposal((draft) => ({ ...draft, steps: [...draft.steps, newStep(draft.steps.length)] }));
+    setProposalEdited(true);
+  };
+  const removeProposalStep = (id: string) => {
+    setProposal((current) => ({ ...current, steps: current.steps.filter((item) => item.id !== id) }));
+    setProposalEdited(true);
+  };
+  const resetExample = () => {
+    const example = buildExample();
+    setOriginal(example);
+    setProposal(cloneDraft(example));
+    setDeadlineDraft(createHrDeadlineExample(example));
+    setOriginalEdited(false);
+    setProposalEdited(false);
+    setDeadlineEdited(false);
+    setDemoResetGeneration((current) => current + 1);
+    deadlineSourceRef.current = example;
+    previousExampleRef.current = example;
+    setLanguageAtExample(lang);
+    setPendingIssue(null);
+    onDatasetsReset?.([
+      'hr-process-original',
+      'hr-process-proposal',
+      'hr-deadlines-current',
+      'hr-approval-current',
+      'hr-report-bureaucracy-current',
+    ]);
   };
   const moveStep = (id: string, direction: -1 | 1) => {
     const index = proposal.steps.findIndex((step) => step.id === id);
@@ -111,6 +155,7 @@ export default function HrProcessWorkspace() {
       [steps[currentIndex], steps[currentNext]] = [steps[currentNext], steps[currentIndex]];
       return { ...draft, steps };
     });
+    setProposalEdited(true);
   };
   const applySuggestion = (issueId: string) => {
     const issue = analysis.issues.find((item) => item.id === issueId);
@@ -118,6 +163,7 @@ export default function HrProcessWorkspace() {
     const result = applyHrProcessSuggestion(proposal, issue, t('hrAlpha.process.defaultOwner'));
     if (!result.applied) return;
     setProposal(result.draft);
+    setProposalEdited(true);
     setPendingIssue(null);
   };
   useEffect(() => {
@@ -126,6 +172,17 @@ export default function HrProcessWorkspace() {
     setDeadlineDraft((current) => reconcileHrDeadlineDraft(previous, original, current));
     deadlineSourceRef.current = original;
   }, [original]);
+  useEffect(() => {
+    onSnapshotChange?.({
+      original,
+      proposal,
+      deadlineDraft,
+      approval: approvalSnapshot,
+      originalEdited,
+      proposalEdited,
+      deadlineEdited,
+    });
+  }, [approvalSnapshot, deadlineDraft, deadlineEdited, onSnapshotChange, original, originalEdited, proposal, proposalEdited]);
   const renderDraftFields = (target: 'original' | 'proposal', draft: HrProcessDraft) => {
     const completeSteps = draft.steps.filter((step) =>
       step.title.trim() && step.responsibleRole.trim() && step.inputs.trim() && step.outputs.trim()).length;
@@ -165,7 +222,7 @@ export default function HrProcessWorkspace() {
             {target === 'proposal' && <div>
               <button type="button" onClick={() => moveStep(step.id, -1)} aria-label={t('hrAlpha.process.moveUp')}>↑</button>
               <button type="button" onClick={() => moveStep(step.id, 1)} aria-label={t('hrAlpha.process.moveDown')}>↓</button>
-              <button type="button" onClick={() => setProposal((current) => ({ ...current, steps: current.steps.filter((item) => item.id !== step.id) }))}>{t('hrAlpha.process.removeStep')}</button>
+              <button type="button" onClick={() => removeProposalStep(step.id)}>{t('hrAlpha.process.removeStep')}</button>
             </div>}
           </details>
         </fieldset>)}
@@ -178,7 +235,7 @@ export default function HrProcessWorkspace() {
     <h2 id="hr-process-title" data-dialog-return-focus tabIndex={-1}>{t('hrAlpha.process.heading')}</h2>
     <p>{t('hrAlpha.process.localOnly')}</p>
     <p data-hr-ux-draft-lifetime>{t('hrUx.draft.inMemoryLifetime')}</p>
-    <button type="button" data-hr-process-reset onClick={() => { const example = buildExample(); setOriginal(example); setProposal(cloneDraft(example)); setDeadlineDraft(createHrDeadlineExample(example)); setDemoResetGeneration((current) => current + 1); deadlineSourceRef.current = example; previousExampleRef.current = example; setLanguageAtExample(lang); setPendingIssue(null); }}>{t('hrAlpha.process.reset')}</button>
+    <button type="button" data-hr-process-reset onClick={resetExample}>{t('hrAlpha.process.reset')}</button>
     <div className="hr-alpha-process__compare">
       <article data-hr-process-source-state="original">
         <h3>{t('hrAlpha.process.original')}</h3>
@@ -222,11 +279,11 @@ export default function HrProcessWorkspace() {
       {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
     </section>
     <div id="hr03-process-redundancy">
-      <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={setProposal} embedded />
+      <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={(draft) => { setProposal(draft); setProposalEdited(true); }} embedded />
     </div>
-    <div id="hr03-approval-workflow"><HrApprovalWorkflowPanel key={demoResetGeneration} process={original} /></div>
+    <div id="hr03-approval-workflow"><HrApprovalWorkflowPanel key={demoResetGeneration} process={original} onSnapshotChange={setApprovalSnapshot} /></div>
     <div id="hr03-deadline-workspace">
-      <HrDeadlineWorkspace process={original} draft={deadlineDraft} onDraftChange={setDeadlineDraft} />
+      <HrDeadlineWorkspace process={original} draft={deadlineDraft} onDraftChange={(draft) => { setDeadlineDraft(draft); setDeadlineEdited(true); }} />
     </div>
     <HrBureaucracyDashboard original={original} proposal={proposal} deadlineDraft={deadlineDraft} />
   </section>;

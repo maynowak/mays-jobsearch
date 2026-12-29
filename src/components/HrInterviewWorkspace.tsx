@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
 import type {
@@ -7,6 +7,7 @@ import type {
 } from '../lib/hrExpansionContracts';
 import { buildHrInterviewPlan, createHrInterviewExample } from '../lib/hrInterviewAssistant';
 import { analyzeHrRequirements } from '../lib/hrRequirementsAnalysis';
+import type { HrInterviewWorkspaceSnapshot } from '../lib/hrWorkspaceData';
 
 const EMPTY_DRAFT: HrJobDescriptionDraft = {
   title: '',
@@ -28,11 +29,15 @@ const QUESTION_CATEGORIES: readonly HrInterviewQuestionCategory[] = [
 interface Props {
   draft?: HrJobDescriptionDraft;
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
+  onSnapshotChange?: (snapshot: HrInterviewWorkspaceSnapshot) => void;
+  onDatasetsReset?: (datasetIds: string[]) => void;
 }
 
 export default function HrInterviewWorkspace({
   draft: controlledDraft,
   onDraftChange,
+  onSnapshotChange,
+  onDatasetsReset,
 }: Props) {
   const { t, lang } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
@@ -51,7 +56,7 @@ export default function HrInterviewWorkspace({
   const [interviewMode, setInterviewMode] = useState<'short' | 'initial' | 'standard' | 'technical' | 'individual' | 'pool'>('standard');
   const [individualMinutes, setIndividualMinutes] = useState(45);
   const defaultQuestionIds = (item: HrInterviewAgendaItem): string[] => item.questionIds.slice(0, 1);
-  const agenda = plan.agenda.map((item) => {
+  const agenda = useMemo(() => plan.agenda.map((item) => {
     // Keep selections only when the current safety-screened plan still exposes
     // that question. A source edit can make a previously selected requirement
     // ineligible; stale IDs must not leak into the operational agenda.
@@ -68,7 +73,7 @@ export default function HrInterviewWorkspace({
     const rightIndex = agendaOrder.indexOf(right.id);
     return (leftIndex < 0 ? plan.agenda.findIndex((item) => item.id === left.id) : leftIndex)
       - (rightIndex < 0 ? plan.agenda.findIndex((item) => item.id === right.id) : rightIndex);
-  });
+  }), [agendaOverrides, agendaOrder, agendaSelections, plan]);
   const suggestedDurationMinutes = agenda.reduce(
     (total, item) => total + (
       Number.isFinite(item.durationMinutes) ? Math.max(0, item.durationMinutes) : 0
@@ -81,6 +86,15 @@ export default function HrInterviewWorkspace({
         : interviewMode === 'technical' ? 60
           : interviewMode === 'individual' ? individualMinutes : null;
   const durationConflict = modeTargetMinutes !== null && suggestedDurationMinutes > modeTargetMinutes;
+  const agendaEdited = Object.keys(agendaOverrides).length > 0
+    || Object.keys(agendaSelections).length > 0
+    || agendaOrder.length > 0
+    || interviewMode !== 'standard'
+    || individualMinutes !== 45;
+
+  useEffect(() => {
+    onSnapshotChange?.({ plan, agenda, mode: interviewMode, suggestedDurationMinutes, edited: agendaEdited });
+  }, [agenda, agendaEdited, interviewMode, onSnapshotChange, plan, suggestedDurationMinutes]);
 
   const updateDraft = (updated: HrJobDescriptionDraft) => {
     if (onDraftChange) onDraftChange(updated);
@@ -93,6 +107,12 @@ export default function HrInterviewWorkspace({
     setAgendaOverrides({});
     setAgendaSelections({});
     setAgendaOrder([]);
+    onDatasetsReset?.([
+      'hr-job-description-current',
+      'hr-requirements-current',
+      'hr-new-work-current',
+      'hr-interview-current',
+    ]);
   };
 
   const updateAgendaItem = (
@@ -142,6 +162,7 @@ export default function HrInterviewWorkspace({
     setAgendaOverrides({});
     setAgendaSelections({});
     setAgendaOrder([]);
+    onDatasetsReset?.(['hr-interview-current']);
   };
 
   const selectedQuestionIdsFor = (category: HrInterviewQuestionCategory): string[] => {

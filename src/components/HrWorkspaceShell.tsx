@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLang } from '../i18n';
 import {
   HR_BACK_TO_CAREER_ITEM_ID,
@@ -8,6 +8,13 @@ import {
   resolveHrNavigationSection,
 } from '../lib/hrNavigation';
 import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
+import type {
+  HrCommunicationWorkspaceSnapshot,
+  HrInterviewWorkspaceSnapshot,
+  HrProcessWorkspaceSnapshot,
+  HrRequirementsWorkspaceSnapshot,
+} from '../lib/hrWorkspaceData';
+import { buildHrWorkspaceReadModel } from '../lib/hrWorkspaceData';
 import Badge from './ui/Badge';
 import Card from './ui/Card';
 import HrDemoOverview from './HrDemoOverview';
@@ -16,6 +23,7 @@ import HrProcessWorkspace from './HrProcessWorkspace';
 import HrRequirementsWorkspace from './HrRequirementsWorkspace';
 import HrInterviewWorkspace from './HrInterviewWorkspace';
 import HrCommunicationWorkspace from './HrCommunicationWorkspace';
+import HrDataWorkspace from './HrDataWorkspace';
 import DashboardNavigation, {
   DashboardSectionSwitcher,
   type DashboardNavigationItem,
@@ -45,6 +53,21 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
     employmentConditions: '',
     benefits: '',
   });
+  const [requirementsSnapshot, setRequirementsSnapshot] = useState<HrRequirementsWorkspaceSnapshot | undefined>();
+  const [interviewSnapshot, setInterviewSnapshot] = useState<HrInterviewWorkspaceSnapshot | undefined>();
+  const [processSnapshot, setProcessSnapshot] = useState<HrProcessWorkspaceSnapshot | undefined>();
+  const [communicationSnapshot, setCommunicationSnapshot] = useState<HrCommunicationWorkspaceSnapshot | undefined>();
+  const [selectionResetRequest, setSelectionResetRequest] = useState({ generation: 0, datasetIds: [] as string[] });
+  const invalidateResetDatasets = (datasetIds: string[]) => {
+    setSelectionResetRequest((current) => ({ generation: current.generation + 1, datasetIds }));
+  };
+  const hrWorkspaceData = useMemo(() => buildHrWorkspaceReadModel({
+    jobDescription: jobDescriptionDraft,
+    requirements: requirementsSnapshot,
+    interview: interviewSnapshot,
+    process: processSnapshot,
+    communication: communicationSnapshot,
+  }), [jobDescriptionDraft, requirementsSnapshot, interviewSnapshot, processSnapshot, communicationSnapshot]);
   const [activeSection, setActiveSection] = useState(
     HR_DEFAULT_NAVIGATION_SECTION.id
   );
@@ -62,7 +85,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   ];
 
   const activeModule = resolveHrNavigationSection(activeSection);
-  const isFunctionalActiveModule = ['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(activeSection);
+  const isFunctionalActiveModule = ['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication', 'dataExchange'].includes(activeSection);
 
   useEffect(() => {
     if (!pendingTargetId) return;
@@ -228,10 +251,15 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
               />
             </div>
             <div data-hr-module="processManagement" tabIndex={-1} hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
-              <HrProcessWorkspace />
+              <HrProcessWorkspace onSnapshotChange={setProcessSnapshot} onDatasetsReset={invalidateResetDatasets} />
             </div>
             <div data-hr-module="hrIntelligence" tabIndex={-1} hidden={activeSection !== 'hrIntelligence'} inert={activeSection !== 'hrIntelligence'}>
-              <HrRequirementsWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} onOpenInterview={openInterviewPanel} />
+              <HrRequirementsWorkspace
+                draft={jobDescriptionDraft}
+                onDraftChange={setJobDescriptionDraft}
+                onOpenInterview={openInterviewPanel}
+                onSnapshotChange={setRequirementsSnapshot}
+              />
               <details
                 className="hr-ux-disclosure hr-workspace-shell__panel-disclosure"
                 open={interviewPanelOpen}
@@ -239,11 +267,24 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                 onToggle={(event) => setInterviewPanelOpen(event.currentTarget.open)}
               >
                 <summary>{t('hrAlpha.interview.title')}</summary>
-                <HrInterviewWorkspace draft={jobDescriptionDraft} onDraftChange={setJobDescriptionDraft} />
+                <HrInterviewWorkspace
+                  draft={jobDescriptionDraft}
+                  onDraftChange={setJobDescriptionDraft}
+                  onSnapshotChange={setInterviewSnapshot}
+                  onDatasetsReset={invalidateResetDatasets}
+                />
               </details>
             </div>
             <div data-hr-module="communication" tabIndex={-1} hidden={activeSection !== 'communication'} inert={activeSection !== 'communication'}>
-              <HrCommunicationWorkspace />
+              <HrCommunicationWorkspace onSnapshotChange={setCommunicationSnapshot} onDatasetsReset={invalidateResetDatasets} />
+            </div>
+            <div data-hr-module="dataExchange" tabIndex={-1} hidden={activeSection !== 'dataExchange'} inert={activeSection !== 'dataExchange'}>
+              <HrDataWorkspace
+                datasets={hrWorkspaceData.datasets}
+                relationships={hrWorkspaceData.relationships}
+                onNavigate={handleSelect}
+                selectionResetRequest={selectionResetRequest}
+              />
             </div>
             {!isFunctionalActiveModule ? (
               <section

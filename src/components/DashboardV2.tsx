@@ -73,6 +73,8 @@ export interface DashboardV2Props {
   // Rolle, keine Berechtigung, keine Speicherung — nur eine Anzeigeentscheidung.
   workspaceMode?: WorkspaceMode;
   onWorkspaceModeChange?: (mode: WorkspaceMode) => void;
+  /** Resets only the local HR shell when the authenticated OIDC identity changes. */
+  workspaceIdentityKey?: string;
 }
 
 export const DEMO_USER: DashboardUser = {
@@ -133,6 +135,7 @@ const DashboardV2 = ({
   onOpenApplicationsCareer,
   workspaceMode = 'CAREER',
   onWorkspaceModeChange,
+  workspaceIdentityKey,
 }: DashboardV2Props) => {
   const { lang, t } = useLang();
   const [activeId, setActiveId] = useState(initialDashboardTab);
@@ -722,6 +725,7 @@ const DashboardV2 = ({
       </div>
       <div hidden={!isHrWorkspace} inert={!isHrWorkspace}>
         <HrWorkspaceShell
+          key={workspaceIdentityKey ?? (effectiveDemo ? 'demo' : 'anonymous')}
           onBackToCareer={() => changeWorkspaceMode('CAREER')}
         />
       </div>

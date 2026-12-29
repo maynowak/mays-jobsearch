@@ -94,8 +94,11 @@ export interface HrRequirementExchangeIssue {
 }
 
 export interface HrRequirementsContent {
+  analysisState?: "notRun" | "current" | "stale";
   requirements?: HrRequirementExchangeItem[];
   issues?: HrRequirementExchangeIssue[];
+  reviewedIssueIds?: string[];
+  reviewedSafetyRequirementIds?: string[];
 }
 
 export interface HrNewWorkFinding {
@@ -138,6 +141,8 @@ export interface HrInterviewContent {
   agendaItems?: HrInterviewAgendaItem[];
   questions?: HrInterviewQuestion[];
   safetyWarnings?: HrInterviewSafetyWarning[];
+  mode?: "short" | "initial" | "standard" | "technical" | "individual" | "pool";
+  suggestedDurationMinutes?: number;
 }
 
 export interface HrProcessStepContent {
@@ -209,7 +214,8 @@ export interface HrReportMetricContent {
   id: string;
   label: string;
   value: number | string | null;
-  basis: "calculated" | "estimated" | "unavailable";
+  unit?: "activities" | "findings" | "days";
+  basis: "measured" | "estimated" | "calculated" | "unavailable";
   sourceDatasetIds: string[];
 }
 

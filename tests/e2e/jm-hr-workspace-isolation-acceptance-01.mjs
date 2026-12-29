@@ -382,10 +382,21 @@ try {
     }
 
     await chooseHrModule('dataExchange', 'Data Exchange', width);
-    const dataExchangePlaceholder = page.locator('[data-hr-module-placeholder="dataExchange"]');
-    await dataExchangePlaceholder.waitFor();
-    assert.equal(await dataExchangePlaceholder.getAttribute('data-hr-module-placeholder-status'), 'notImplemented', 'Data Exchange remains explicitly nonfunctional');
-    assert.equal(await dataExchangePlaceholder.locator('button, input, select, textarea').count(), 0, 'Data Exchange placeholder exposes no actions');
+    const dataWorkspace = page.locator('[data-hr-module="dataExchange"] [data-hr-data-workspace]');
+    await dataWorkspace.waitFor();
+    assert.equal(await dataWorkspace.locator('[data-hr-data-category]').count(), 9, 'Data Workspace exposes all nine HR topics');
+    assert.equal(await dataWorkspace.locator('[data-hr-data-workspace-local-only]').count(), 1, 'Data Workspace identifies local-only behavior');
+    assert.equal(await dataWorkspace.locator('[data-hr-data-workspace-no-export]').count(), 1, 'Data Workspace has no export/apply action');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, `Data Workspace has no overflow at ${width}px`);
+    await page.screenshot({ path: join(screenshotDir, `data-workspace-en-${width}.png`), fullPage: true });
+    if (width === 1440) {
+      await dataWorkspace.locator('[data-hr-data-category="HR-PROC"]').click();
+      const process = dataWorkspace.locator('[data-hr-dataset="hr-process-original"]');
+      await process.locator('input[type="checkbox"]').check();
+      assert.equal(await dataWorkspace.locator('[data-hr-data-preview-dataset="hr-process-original"]').count(), 1, 'selecting an available process dataset renders a local provenance preview');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'selected local preview has no overflow');
+      await page.screenshot({ path: join(screenshotDir, 'data-workspace-selected-process-en-1440.png'), fullPage: true });
+    }
     await chooseHrModule('settings', 'Settings', width);
     const settingsPlaceholder = page.locator('[data-hr-module-placeholder="settings"]');
     await settingsPlaceholder.waitFor();
@@ -667,6 +678,25 @@ try {
   assert.deepEqual(externalRequests, [], 'HR workspace makes no external HTTP(S) requests');
   assert.deepEqual(consoleErrors, [], 'HR browser matrix has no console errors');
   assert.deepEqual(pageErrors, [], 'HR browser matrix has no uncaught page errors');
+  // Session lifecycle: demo activation is tab-scoped; HR drafts and selections
+  // are component memory and must not survive a document reload.
+  await page.getByRole('radio', { name: /HR/ }).check();
+  await page.locator('#hr-dashboard-section-select').selectOption('recruiting');
+  const reloadJobTitle = page.locator('[data-hr-module="recruiting"] label').filter({ has: page.locator('input') }).locator('input').first();
+  await reloadJobTitle.fill('Synthetic HR reload draft');
+  await page.locator('#hr-dashboard-section-select').selectOption('dataExchange');
+  const reloadDataWorkspace = page.locator('[data-hr-module="dataExchange"] [data-hr-data-workspace]');
+  await reloadDataWorkspace.locator('[data-hr-data-category="HR-PROC"]').click();
+  await reloadDataWorkspace.locator('[data-hr-dataset="hr-process-original"] input[type="checkbox"]').check();
+  assert.equal(await reloadDataWorkspace.locator('[data-hr-data-preview-dataset="hr-process-original"]').count(), 1, 'synthetic HR dataset is selected before reload');
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('mj-demo-mode-open')), 'true', 'existing demo activation survives same-tab reload');
+  await page.getByRole('radio', { name: /HR/ }).check();
+  await page.locator('#hr-dashboard-section-select').selectOption('dataExchange');
+  const reloadedWorkspace = page.locator('[data-hr-module="dataExchange"] [data-hr-data-workspace]');
+  assert.equal(await reloadedWorkspace.locator('[data-hr-data-selection-empty]').count(), 1, 'local HR selection is cleared by reload');
+  await page.locator('#hr-dashboard-section-select').selectOption('recruiting');
+  assert.equal(await page.locator('[data-hr-module="recruiting"] input').first().inputValue(), '', 'local HR draft is cleared by reload');
   console.log(`PASS HR workspace isolation/browser matrix: ${widths.join(', ')}px; keyboard; DE/EN; no additional API requests`);
 } finally {
   await browser?.close();

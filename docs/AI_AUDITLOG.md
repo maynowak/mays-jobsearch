@@ -37,6 +37,26 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 ===========================================
 ## EINTRÄGE (chronologisch)
 
+2026-12-28 · MAYS-HR-DATA-WORKSPACE-02 — LOCAL HR DATA WORKSPACE / FOCUSED + BROWSER GATES PASS
+- Typ: Implementation / execution gate
+- Status: **PARTIAL** — 138 focused tests, build, six-width synthetic browser E2E, `git diff --check` and audit-index check pass; full suite timed out after failures across other suites; owner/privacy decision and commit/push pending
+- Scope: local HR module adapters and selection/preview UI only; no export/apply/persistence/external requests/RIS/AWS/deployment
+- Report: `docs/reports/MAYS-HR-DATA-WORKSPACE-02-EXECUTION_LOG.md`
+2026-12-28 · MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01 — BASELINE CLASSIFICATION / COMMUNICATION PRIVACY REVIEW
+- Typ: Acceptance Recovery / analysis gate
+- Status: **READY_FOR_OWNER_DECISION** — six specific test failures reproduced on baseline; full suite still timed out without final summary; local communication content can include personal/confidential data and is currently shown directly after selection
+- Baseline: `feature/agent-jm-hr-workspace-settings-01 @ 9764ff423bb1807519837b3d3be97de515f96d6f`; uncommitted workspace changes preserved; no code, commit or push
+- Evidence: static discovery 4,306 tests/396 files current vs 4,302/395 on baseline; targeted 12-file current/baseline comparisons, isolated ManualSearch baseline repro, two 600-s/300-s full-run timeouts, source-flow review and synthetic screenshot inspection
+- Privacy recommendation: Option B, mask communication content by default and reveal only per concrete dataset via ephemeral local action; do not implement before owner decision
+- Report: `docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md`
+2026-12-29 · MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE — OWNER DEMO DECISION APPLIED / FUNCTIONAL GATES RE-RUN
+- Typ: Functional acceptance / data lifecycle and security gate
+- Status: **FUNCTIONAL ACCEPTANCE PASS / SECURITY EVIDENCE PARTIAL / FULL SUITE INCOMPLETE / RELEASE NOT GRANTED** — owner decision keeps HR local-alpha fixtures independently available with synthetic provenance; dataset-scoped source-reset invalidation and identity-bound local HR shell pass; lifecycle 126 PASS, auth/BFF 218 PASS, HR/MOCEF 144 PASS (groups overlap); browser reload E2E/build/audit/diff pass
+- Scope: Jobsearch-local demo/session/HR state, OIDC client lifecycle, Jobsearch RIS BFF code and public contract only; no external RIS/AWS or production data access
+- Corrections: invalidate only explicitly reset HR dataset selections and identity-key the local HR shell; no auth provider/token, API, backend, persistence or export change
+- Evidence: local unit groups 126/218/144 PASS; `npm run test:e2e:hr-workspace-isolation-01`, build, `npm run audit:check` and `git diff --check` PASS; test inventory 4,310 declarations / 396 files, full suite not completed
+- Open: remote RIS owner isolation, at-rest encryption and deployed TLS remain UNKNOWN because external RIS/AWS was not inspected; full suite remains incomplete; no push/release
+- Report: `docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md`
 
 2026-01-07 · 07-FLIGHT-BUGFIX-CLICK-NOTES — REKONSTRUIERT AUS REPORT
 - Typ: Nachtrag

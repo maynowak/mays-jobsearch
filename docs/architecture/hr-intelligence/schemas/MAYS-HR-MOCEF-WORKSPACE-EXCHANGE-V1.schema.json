@@ -137,8 +137,11 @@
       "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-REQ" }, "content": {
         "type": "object", "minProperties": 1, "additionalProperties": false,
         "properties": {
+          "analysisState": { "enum": ["notRun", "current", "stale"] },
           "requirements": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/requirementItem" } },
-          "issues": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/requirementIssue" } }
+          "issues": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/requirementIssue" } },
+          "reviewedIssueIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+          "reviewedSafetyRequirementIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
         }
       } } } ], "unevaluatedProperties": false
     },
@@ -158,7 +161,9 @@
           "objective": { "$ref": "#/$defs/text" },
           "agendaItems": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "title", "durationMinutes", "questionIds"], "properties": { "id": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" }, "durationMinutes": { "type": "number", "minimum": 0 }, "questionIds": { "type": "array", "items": { "$ref": "#/$defs/id" } } } } },
           "questions": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "category", "question", "followUps"], "properties": { "id": { "$ref": "#/$defs/id" }, "category": { "enum": ["technical", "professionalExperience", "competency", "followUp"] }, "question": { "$ref": "#/$defs/text" }, "followUps": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "requirementId": { "$ref": "#/$defs/id" }, "requirementSourceText": { "$ref": "#/$defs/text" } } } },
-          "safetyWarnings": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "requirementId", "sourceText", "explanation"], "properties": { "id": { "$ref": "#/$defs/id" }, "requirementId": { "$ref": "#/$defs/id" }, "sourceText": { "$ref": "#/$defs/text" }, "explanation": { "$ref": "#/$defs/text" } } } }
+          "safetyWarnings": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "requirementId", "sourceText", "explanation"], "properties": { "id": { "$ref": "#/$defs/id" }, "requirementId": { "$ref": "#/$defs/id" }, "sourceText": { "$ref": "#/$defs/text" }, "explanation": { "$ref": "#/$defs/text" } } } },
+          "mode": { "enum": ["short", "initial", "standard", "technical", "individual", "pool"] },
+          "suggestedDurationMinutes": { "type": "number", "minimum": 0 }
         }
       } } } ], "unevaluatedProperties": false
     },
@@ -203,7 +208,7 @@
         "type": "object", "minProperties": 1, "additionalProperties": false,
         "properties": { "notes": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "metrics": { "type": "array", "maxItems": 500, "items": {
           "type": "object", "additionalProperties": false, "required": ["id", "label", "value", "basis", "sourceDatasetIds"],
-          "properties": { "id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/text" }, "value": { "type": ["number", "string", "null"] }, "basis": { "enum": ["calculated", "estimated", "unavailable"] }, "sourceDatasetIds": { "type": "array", "items": { "$ref": "#/$defs/id" } } }
+          "properties": { "id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/text" }, "value": { "type": ["number", "string", "null"] }, "unit": { "enum": ["activities", "findings", "days"] }, "basis": { "enum": ["measured", "estimated", "calculated", "unavailable"] }, "sourceDatasetIds": { "type": "array", "items": { "$ref": "#/$defs/id" } } }
         } } }
       } } } ], "unevaluatedProperties": false
     },

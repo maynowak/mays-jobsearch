@@ -171,8 +171,10 @@ function validateNewWorkContent(content: JsonRecord, path: string): void {
 }
 
 function validateInterviewContent(content: JsonRecord, path: string): void {
-  checkKeys(content, ["objective", "agendaItems", "questions", "safetyWarnings"], path);
+  checkKeys(content, ["objective", "agendaItems", "questions", "safetyWarnings", "mode", "suggestedDurationMinutes"], path);
   optionalString(content.objective, `${path}.objective`);
+  if (content.mode !== undefined) enumValue(content.mode, ["short", "initial", "standard", "technical", "individual", "pool"] as const, `${path}.mode`);
+  if (content.suggestedDurationMinutes !== undefined) numberValue(content.suggestedDurationMinutes, `${path}.suggestedDurationMinutes`, 0);
   if (content.agendaItems !== undefined) {
     for (const [index, item] of objectArray(content.agendaItems, `${path}.agendaItems`).entries()) {
       const itemPath = `${path}.agendaItems[${index}]`;
@@ -309,12 +311,13 @@ function validateReportContent(content: JsonRecord, path: string): void {
   if (content.metrics === undefined) return;
   for (const [index, metric] of objectArray(content.metrics, `${path}.metrics`).entries()) {
     const metricPath = `${path}.metrics[${index}]`;
-    checkKeys(metric, ["id", "label", "value", "basis", "sourceDatasetIds"], metricPath);
+    checkKeys(metric, ["id", "label", "value", "unit", "basis", "sourceDatasetIds"], metricPath);
     stringValue(metric.id, `${metricPath}.id`, { max: 200 });
     stringValue(metric.label, `${metricPath}.label`);
     if (metric.value !== null && typeof metric.value !== "string") numberValue(metric.value, `${metricPath}.value`);
     if (typeof metric.value === "string") stringValue(metric.value, `${metricPath}.value`, { allowEmpty: true });
-    enumValue(metric.basis, ["calculated", "estimated", "unavailable"] as const, `${metricPath}.basis`);
+    if (metric.unit !== undefined) enumValue(metric.unit, ["activities", "findings", "days"] as const, `${metricPath}.unit`);
+    enumValue(metric.basis, ["measured", "estimated", "calculated", "unavailable"] as const, `${metricPath}.basis`);
     stringArray(metric.sourceDatasetIds, `${metricPath}.sourceDatasetIds`);
   }
 }
@@ -324,9 +327,12 @@ function validateContent(category: HrMocefCategory, value: unknown, path: string
   switch (category) {
     case "HR-JOB": validateJobContent(content, path); break;
     case "HR-REQ":
-      checkKeys(content, ["requirements", "issues"], path);
+      checkKeys(content, ["analysisState", "requirements", "issues", "reviewedIssueIds", "reviewedSafetyRequirementIds"], path);
+      if (content.analysisState !== undefined) enumValue(content.analysisState, ["notRun", "current", "stale"] as const, `${path}.analysisState`);
       if (content.requirements !== undefined) validateRequirementItems(content.requirements, `${path}.requirements`);
       if (content.issues !== undefined) validateRequirementIssues(content.issues, `${path}.issues`);
+      if (content.reviewedIssueIds !== undefined) stringArray(content.reviewedIssueIds, `${path}.reviewedIssueIds`);
+      if (content.reviewedSafetyRequirementIds !== undefined) stringArray(content.reviewedSafetyRequirementIds, `${path}.reviewedSafetyRequirementIds`);
       break;
     case "HR-NW": validateNewWorkContent(content, path); break;
     case "HR-INT": validateInterviewContent(content, path); break;

@@ -12,9 +12,12 @@ import {
   validateHrCommunicationTemplate,
 } from '../lib/hrCommunicationTemplates';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
+import type { HrCommunicationWorkspaceSnapshot } from '../lib/hrWorkspaceData';
 
 interface Props {
   initialTemplateId?: HrCommunicationTemplateId;
+  onSnapshotChange?: (snapshot: HrCommunicationWorkspaceSnapshot) => void;
+  onDatasetsReset?: (datasetIds: string[]) => void;
 }
 
 interface EditableTemplateFields {
@@ -31,7 +34,7 @@ const findTemplate = (
 ): HrCommunicationTemplate =>
   templates.find((template) => template.id === id) ?? templates[0];
 
-export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
+export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshotChange, onDatasetsReset }: Props) {
   const { lang, t } = useLang();
   const templates = useMemo(() => createHrCommunicationTemplates(lang), [lang]);
   const [selectedId, setSelectedId] = useState<HrCommunicationTemplateId>(
@@ -47,6 +50,23 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
     values: { ...createHrCommunicationDemoValues(lang) },
   };
   const draft = draftsByTemplate[selectedId] ?? defaultDraft;
+  const workspaceTemplates = useMemo(() => HR_COMMUNICATION_TEMPLATE_IDS.map((id) => {
+    const source = findTemplate(templates, id);
+    const current = draftsByTemplate[id] ?? {
+      subject: source.subject,
+      body: source.body,
+      values: { ...createHrCommunicationDemoValues(lang) },
+    };
+    return {
+      template: source,
+      subject: current.subject,
+      body: current.body,
+      placeholderValues: { ...current.values },
+      edited: current.subject !== source.subject
+        || current.body !== source.body
+        || Object.entries(createHrCommunicationDemoValues(lang)).some(([name, value]) => current.values[name] !== value),
+    };
+  }), [draftsByTemplate, lang, templates]);
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const [resetConfirmationOpen, setResetConfirmationOpen] = useState(false);
   const resetDialogRef = useRef<HTMLDivElement>(null);
@@ -108,6 +128,10 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
     setCopyState('idle');
   }, [rendered.subject, rendered.body]);
 
+  useEffect(() => {
+    onSnapshotChange?.({ templates: workspaceTemplates, selectedTemplateId: selectedId });
+  }, [onSnapshotChange, selectedId, workspaceTemplates]);
+
   const selectTemplate = (id: HrCommunicationTemplateId) => {
     setSelectedId(id);
     setCopyState('idle');
@@ -123,6 +147,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId }: Props) {
       },
     }));
     setCopyState('idle');
+    onDatasetsReset?.([`hr-communication-${selectedId}`]);
   };
 
   const requestResetTemplate = () => {

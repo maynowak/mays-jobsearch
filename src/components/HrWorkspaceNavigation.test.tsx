@@ -6,6 +6,7 @@ import {
   render,
   screen,
   within,
+  waitFor,
 } from '@testing-library/react';
 import { LangProvider } from '../i18n';
 import type { WorkspaceMode } from '../lib/workspaceMode';
@@ -42,6 +43,7 @@ interface LocalizedCopy {
   processTitle: string;
   requirementsTitle: string;
   communicationTitle: string;
+  dataWorkspaceTitle: string;
   titleField: string;
   requiredField: string;
   analyzeRequirements: string;
@@ -72,6 +74,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     processTitle: 'HR-Prozessintelligenz',
     requirementsTitle: 'Anforderungsintelligenz',
     communicationTitle: 'HR-Kommunikationsvorlagen',
+    dataWorkspaceTitle: 'HR-Datenarbeitsbereich',
     titleField: 'Stellentitel',
     requiredField: 'Erforderliche Qualifikationen',
     analyzeRequirements: 'Anforderungen analysieren',
@@ -137,6 +140,7 @@ const COPY: Record<LangCode, LocalizedCopy> = {
     processTitle: 'HR process intelligence',
     requirementsTitle: 'Requirements intelligence',
     communicationTitle: 'HR communication templates',
+    dataWorkspaceTitle: 'HR Data Workspace',
     titleField: 'Job title',
     requiredField: 'Required qualifications',
     analyzeRequirements: 'Analyze requirements',
@@ -219,7 +223,8 @@ function getModuleHeading() {
 
 function expectModuleState(copy: LocalizedCopy, section: SectionCopy) {
   const main = getModuleMain();
-  for (const id of ['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication']) {
+  const functionalIds = ['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication', 'dataExchange'];
+  for (const id of functionalIds) {
     const root = main.querySelector<HTMLElement>(`[data-hr-module="${id}"]`);
     expect(root).not.toBeNull();
     expect(root?.hidden).toBe(id !== section.id);
@@ -228,12 +233,12 @@ function expectModuleState(copy: LocalizedCopy, section: SectionCopy) {
   const heading = getModuleHeading();
   expect(heading).toHaveAttribute('id', 'hr-workspace-module-title');
   expect(heading).toHaveTextContent(section.label);
-  if (['overview', 'recruiting', 'processManagement', 'hrIntelligence', 'communication'].includes(section.id)) {
+  if (functionalIds.includes(section.id)) {
     const root = main.querySelector<HTMLElement>(`[data-hr-module="${section.id}"]`);
     expect(root).not.toBeNull();
     expect(root).toBeVisible();
     expect(root).not.toHaveAttribute('inert');
-    const functionalTitle = section.id === 'overview' ? copy.demoTitle : section.id === 'recruiting' ? copy.jobTitle : section.id === 'processManagement' ? copy.processTitle : section.id === 'communication' ? copy.communicationTitle : copy.requirementsTitle;
+    const functionalTitle = section.id === 'overview' ? copy.demoTitle : section.id === 'recruiting' ? copy.jobTitle : section.id === 'processManagement' ? copy.processTitle : section.id === 'communication' ? copy.communicationTitle : section.id === 'dataExchange' ? copy.dataWorkspaceTitle : copy.requirementsTitle;
     expect(root).toHaveTextContent(functionalTitle);
     expect(main).not.toHaveTextContent(copy.previewNoteSnippet);
     expect(main.querySelector('[data-hr-module-placeholder]')).toBeNull();
@@ -452,6 +457,133 @@ describe.each(['de', 'en'] as const)(
       expectModuleState(copy, overview);
       expectActiveSection(copy, nav, select, 'overview');
       expect(document.body.textContent).not.toMatch(/workspace\./);
+    });
+
+    it('opens the read-only HR Data Workspace with real category and record selection', async () => {
+      renderHrShell(lang);
+      const nav = getNavigation(copy);
+      const dataExchange = copy.sections.find((section) => section.id === 'dataExchange');
+      expect(dataExchange).toBeDefined();
+      if (!dataExchange) return;
+      fireEvent.click(within(nav).getByRole('button', { name: dataExchange.label }));
+      expectModuleState(copy, dataExchange);
+      const workspace = screen.getByRole('region', { name: copy.dataWorkspaceTitle });
+      const topics = [...workspace.querySelectorAll<HTMLButtonElement>('[data-hr-data-category]')];
+      expect(topics).toHaveLength(9);
+      expect(workspace).toHaveTextContent(copy.dataWorkspaceTitle);
+      expect(workspace).toHaveTextContent(lang === 'de' ? 'MOCEF-Export ist hier nicht aktiviert' : 'MOCEF export is not enabled here');
+
+      const jobTopic = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-JOB"]');
+      expect(jobTopic).not.toBeNull();
+      expect(jobTopic).toHaveAttribute('data-hr-data-available-count', '0');
+      fireEvent.click(jobTopic!);
+      expect(workspace.querySelector('[data-hr-data-empty-category="HR-JOB"]')).toBeInTheDocument();
+      expect(workspace).toHaveTextContent(lang === 'de' ? 'erzeugt keine Beispieldatensätze' : 'does not create sample records');
+
+      const processTopic = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-PROC"]');
+      expect(processTopic).not.toBeNull();
+      await waitFor(() => expect(processTopic).toHaveAttribute('data-hr-data-available-count', '2'));
+      fireEvent.click(processTopic!);
+      const processDataset = workspace.querySelector<HTMLElement>('[data-hr-dataset="hr-process-original"]');
+      expect(processDataset).not.toBeNull();
+      fireEvent.click(processDataset!.querySelector('input[type="checkbox"]')!);
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"]')).toBeInTheDocument();
+      const fieldCheckboxes = [...workspace.querySelectorAll<HTMLInputElement>('.hr-data-workspace__fields input[type="checkbox"]')];
+      expect(fieldCheckboxes).toHaveLength(4);
+      fireEvent.click(fieldCheckboxes[0]);
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"] dl dt')).not.toHaveTextContent('Source');
+      const processTopicAgain = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-PROC"]');
+      expect(processTopicAgain).not.toBeNull();
+      fireEvent.click(processTopicAgain!);
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"]')).not.toBeInTheDocument();
+
+      fireEvent.click(within(workspace).getByRole('button', { name: lang === 'de' ? 'Auswahl zurücksetzen' : 'Clear selection' }));
+      expect(workspace.querySelector('[data-hr-data-selection-empty]')).toBeInTheDocument();
+    });
+
+    it('clears selection for reset HR source datasets', async () => {
+      renderHrShell(lang);
+      const nav = getNavigation(copy);
+      const dataExchange = copy.sections.find((section) => section.id === 'dataExchange');
+      const processManagement = copy.sections.find((section) => section.id === 'processManagement');
+      expect(dataExchange).toBeDefined();
+      expect(processManagement).toBeDefined();
+      if (!dataExchange || !processManagement) return;
+
+      fireEvent.click(within(nav).getByRole('button', { name: dataExchange.label }));
+      const workspace = screen.getByRole('region', { name: copy.dataWorkspaceTitle });
+      const processTopic = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-PROC"]');
+      expect(processTopic).not.toBeNull();
+      await waitFor(() => expect(processTopic).toHaveAttribute('data-hr-data-available-count', '2'));
+      fireEvent.click(processTopic!);
+      const sourceDataset = workspace.querySelector<HTMLElement>('[data-hr-dataset="hr-process-original"]');
+      expect(sourceDataset).not.toBeNull();
+      fireEvent.click(sourceDataset!.querySelector('input[type="checkbox"]')!);
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"]')).toBeInTheDocument();
+
+      fireEvent.click(within(nav).getByRole('button', { name: processManagement.label }));
+      fireEvent.click(document.querySelector('[data-hr-process-reset]')!);
+      fireEvent.click(within(nav).getByRole('button', { name: dataExchange.label }));
+
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"]')).not.toBeInTheDocument();
+      expect(workspace.querySelector('[data-hr-data-selection-empty]')).toBeInTheDocument();
+    });
+
+    it('clears the interview dataset selection when its agenda is restored', async () => {
+      renderHrShell(lang);
+      const nav = getNavigation(copy);
+      const dataExchange = copy.sections.find((section) => section.id === 'dataExchange');
+      const hrIntelligence = copy.sections.find((section) => section.id === 'hrIntelligence');
+      expect(dataExchange).toBeDefined();
+      expect(hrIntelligence).toBeDefined();
+      if (!dataExchange || !hrIntelligence) return;
+
+      fireEvent.click(within(nav).getByRole('button', { name: dataExchange.label }));
+      const workspace = screen.getByRole('region', { name: copy.dataWorkspaceTitle });
+      const interviewTopic = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-INT"]');
+      expect(interviewTopic).not.toBeNull();
+      await waitFor(() => expect(interviewTopic).toHaveAttribute('data-hr-data-available-count', '1'));
+      fireEvent.click(interviewTopic!);
+      const interviewDataset = workspace.querySelector<HTMLElement>('[data-hr-dataset="hr-interview-current"]');
+      expect(interviewDataset).not.toBeNull();
+      fireEvent.click(interviewDataset!.querySelector('input[type="checkbox"]')!);
+
+      fireEvent.click(within(nav).getByRole('button', { name: hrIntelligence.label }));
+      const interviewDisclosure = document.querySelector<HTMLDetailsElement>('[data-hr-panel-disclosure="interview"]');
+      expect(interviewDisclosure).not.toBeNull();
+      if (!interviewDisclosure?.open) fireEvent.click(interviewDisclosure!.querySelector('summary')!);
+      fireEvent.click(document.querySelector('[data-hr-interview-agenda-reset]')!);
+      fireEvent.click(within(nav).getByRole('button', { name: dataExchange.label }));
+
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-interview-current"]')).not.toBeInTheDocument();
+      expect(workspace.querySelector('[data-hr-data-selection-empty]')).toBeInTheDocument();
+    });
+
+    it('clears only a reset communication template from the Data Workspace selection', async () => {
+      renderHrShell(lang);
+      const nav = getNavigation(copy);
+      const dataExchange = copy.sections.find((section) => section.id === 'dataExchange');
+      const communication = copy.sections.find((section) => section.id === 'communication');
+      expect(dataExchange).toBeDefined();
+      expect(communication).toBeDefined();
+      if (!dataExchange || !communication) return;
+
+      fireEvent.click(within(nav).getByRole('button', { name: dataExchange.label }));
+      const workspace = screen.getByRole('region', { name: copy.dataWorkspaceTitle });
+      const communicationTopic = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-COM"]');
+      expect(communicationTopic).not.toBeNull();
+      await waitFor(() => expect(communicationTopic).toHaveAttribute('data-hr-data-available-count', '7'));
+      fireEvent.click(communicationTopic!);
+      const communicationDataset = workspace.querySelector<HTMLElement>('[data-hr-dataset="hr-communication-applicationAcknowledgement"]');
+      expect(communicationDataset).not.toBeNull();
+      fireEvent.click(communicationDataset!.querySelector('input[type="checkbox"]')!);
+
+      fireEvent.click(within(nav).getByRole('button', { name: communication.label }));
+      fireEvent.click(document.querySelector('[data-hr-communication-reset]')!);
+      fireEvent.click(within(nav).getByRole('button', { name: dataExchange.label }));
+
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-communication-applicationAcknowledgement"]')).not.toBeInTheDocument();
+      expect(workspace.querySelector('[data-hr-data-selection-empty]')).toBeInTheDocument();
     });
 
     it('offers accessible compact and wide layout radios without persisting the choice', () => {

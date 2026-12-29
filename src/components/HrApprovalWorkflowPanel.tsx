@@ -9,6 +9,7 @@ export interface HrApprovalWorkflowPanelProps {
   process: HrProcessDraft;
   /** Optional initial approval modes; local UI state starts from this prop. */
   modeByStepId?: Readonly<Record<string, HrApprovalMode>>;
+  onSnapshotChange?: (analysis: ReturnType<typeof analyzeHrApprovalWorkflow>) => void;
 }
 
 /**
@@ -19,7 +20,7 @@ export interface HrApprovalWorkflowPanelProps {
  * Suggestions are displayed for human review and are never executed here;
  * mandatory approvals are never removed or relaxed.
  */
-export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApprovalWorkflowPanelProps) {
+export default function HrApprovalWorkflowPanel({ process, modeByStepId, onSnapshotChange }: HrApprovalWorkflowPanelProps) {
   const { t } = useLang();
   const [localModes, setLocalModes] = useState<Readonly<Record<string, HrApprovalMode>>>(() => ({
     ...(modeByStepId ?? {}),
@@ -32,6 +33,9 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId }: HrApp
     () => analyzeHrApprovalWorkflow({ process, modeByStepId: localModes }),
     [process, localModes],
   );
+  useEffect(() => {
+    onSnapshotChange?.(analysis);
+  }, [analysis, onSnapshotChange]);
 
   const stageById = new Map<string, HrApprovalStage>(analysis.stages.map((stage) => [stage.id, stage]));
   const label = (stage: HrApprovalStage): string => stage.title.trim() || t('hr03.common.unnamedStep');
