@@ -153,6 +153,9 @@ const DashboardV2 = ({
   const [localWorkspaceMode, setLocalWorkspaceMode] = useState<WorkspaceMode>(
     () => normalizeWorkspaceMode(workspaceMode)
   );
+  const [hrWorkspaceMounted, setHrWorkspaceMounted] = useState<boolean>(
+    () => normalizeWorkspaceMode(workspaceMode) === 'HR'
+  );
   // JM-ACCOUNT-MANAGEMENT-01 / JM-22: Live-Status der Bewerbungsspeicherung
   // für die Zusammenfassung in „Mein Konto“ (keine zweite Abfrage).
   const [applicationConsent, setApplicationConsent] =
@@ -386,6 +389,16 @@ const DashboardV2 = ({
     setLocalWorkspaceMode(mode);
   };
   const isHrWorkspace = normalizedWorkspaceMode === 'HR';
+  // Mount the HR shell only once HR is actually selected; after first use it
+  // stays mounted so local HR/Career state and focus restoration survive
+  // workspace switches without rendering the hidden HR tree on initial Career.
+  const shouldMountHrWorkspace = isHrWorkspace || hrWorkspaceMounted;
+
+  useEffect(() => {
+    if (isHrWorkspace && !hrWorkspaceMounted) {
+      setHrWorkspaceMounted(true);
+    }
+  }, [isHrWorkspace, hrWorkspaceMounted]);
 
   useEffect(() => {
     const previous = previousWorkspaceModeRef.current;
@@ -723,12 +736,14 @@ const DashboardV2 = ({
       </div>
         </div>
       </div>
-      <div hidden={!isHrWorkspace} inert={!isHrWorkspace}>
-        <HrWorkspaceShell
-          key={workspaceIdentityKey ?? (effectiveDemo ? 'demo' : 'anonymous')}
-          onBackToCareer={() => changeWorkspaceMode('CAREER')}
-        />
-      </div>
+      {shouldMountHrWorkspace ? (
+        <div hidden={!isHrWorkspace} inert={!isHrWorkspace}>
+          <HrWorkspaceShell
+            key={workspaceIdentityKey ?? (effectiveDemo ? 'demo' : 'anonymous')}
+            onBackToCareer={() => changeWorkspaceMode('CAREER')}
+          />
+        </div>
+      ) : null}
     </div>
   );
 };
