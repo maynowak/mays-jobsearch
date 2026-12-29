@@ -9,12 +9,12 @@
 
 | Metric | Count |
 | --- | ---: |
-| Report files (docs/reports, recursive) | 2171 |
-| Top-level reports (classified) | 832 |
+| Report files (docs/reports, recursive) | 2216 |
+| Top-level reports (classified) | 877 |
 | Nested reports | 4 |
 | Assets | 1335 |
 | Orphaned assets (referenced by no markdown) | 910 |
-| Bytes | 397906501 |
+| Bytes | 398403146 |
 
 ## Classification by category
 
@@ -23,24 +23,24 @@
 | bugfix | 8 |
 | design | 8 |
 | diagnosis | 13 |
-| docs | 23 |
-| execution | 233 |
+| docs | 24 |
+| execution | 267 |
 | feature | 119 |
 | privacy-ris | 69 |
 | release | 88 |
 | security | 21 |
-| unclassified | 64 |
-| ux | 172 |
+| unclassified | 71 |
+| ux | 175 |
 | verification | 14 |
 
 ## Classification states & era
 
 | State | Reports | | Era | Reports |
 | --- | ---: | --- | --- | ---: |
-| baseline | 611 | | auditlog-era | 832 |
-| auto | 157 | | pre-auditlog | 0 |
+| baseline | 611 | | auditlog-era | 877 |
+| auto | 195 | | pre-auditlog | 0 |
 | verified | 0 | |  |  |
-| unclassified | 64 | |  |  |
+| unclassified | 71 | |  |  |
 
 ## Reconciliation vs 01A historical baseline
 
@@ -52,7 +52,7 @@
 | Duplicate report content | 0 | 0 | unchanged |
 | Broken documentation links | 24 | 32 | historical exceptions (by class below) |
 | Unresolved SHA tokens | 6 | 6 | historical exception (listed below) |
-| Top-level reports | 832 | 611 | live count; baseline 611 is historical evidence only |
+| Top-level reports | 877 | 611 | live count; baseline 611 is historical evidence only |
 
 ### Missing report references (historical, 01A)
 
@@ -84,7 +84,7 @@
 - Regressions (must be empty): 0
 - Historical exceptions acknowledged: 12
 - Resolved since 01A baseline: 0
-- Unclassified reports (need reliable evidence): 64
+- Unclassified reports (need reliable evidence): 71
   - docs/reports/27-01-OC-NATIVE-CONFIG-02-TASK-COMMANDER-INTEGRATION.md
   - docs/reports/27-02-OC-NATIVE-CONFIG-02-ACCEPTANCE-BLOCKED.md
   - docs/reports/28-01-OC-NATIVE-CONFIG-03-INTEGRATION-PREPARATION.md
@@ -101,6 +101,8 @@
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md
   - docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01M-COLLAPSIBLE-CAREER-SECTIONS-EXECUTION-LOG.md
   - docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md
+  - docs/reports/JM-HR-WORKSPACE-SETTINGS-01-EXECUTION-LOG.md
+  - docs/reports/JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md
   - docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md
   - docs/reports/JM-MAINTENANCE-01.md
   - docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md
@@ -149,6 +151,11 @@
   - docs/reports/JM-SEO-PRODUCT-PAGES-03.md
   - docs/reports/JM-SEO-PRODUCT-PAGES-04.md
   - docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md
+  - docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md
+  - docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md
+  - docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P4-REMEDIATION-REVIEW.md
+  - docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-FINAL-REPORT.md
+  - docs/reports/MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01.md
 - Accounted reports from release-management tasks: 86
   - docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md
   - docs/reports/26-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-INTEGRATION-EXECUTION_LOG.md
