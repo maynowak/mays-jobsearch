@@ -1,11 +1,11 @@
 # MAYS-JM-DOC-DESIGN-SYSTEM-RECONCILIATION.md
 
-**Task:** `MAYS-JM-DOCUMENTATION-LIFECYCLE-ORCHESTRA-01` · **Wave C — DOC-06 Design System Reconciliation**  
-**Date:** 2026-12-27 (UTC)  
-**Status:** `DOC-06_RECONCILIATION_COMPLETE` — 19/19 items accounted for; historical evidence preserved; living design system updated  
-**Worktree:** `worktrees/jm-doc-lifecycle-wave-b` / branch `docs/jm-doc-lifecycle-wave-b-01`  
-**Commander model:** `opencode/deepseek-v4.1-flash-free` (DeepSeek V4.1 Flash 1214 Free); sequential execution  
-**Preserved:** `DESIGN-SYSTEM-02-REPORT.md` blob `8c0882579eb47f6c82293f74b826cf46f2f06b1a` (2026-09-18) unchanged  
+**Task:** `MAYS-JM-DOCUMENTATION-LIFECYCLE-ORCHESTRA-01` · **Wave C — DOC-06 Design System Reconciliation**
+**Date:** 2026-12-27 (UTC); status/count correction 2026-12-29 (UTC)
+**Status:** `DOC-06_RECONCILIATION_CORRECTED` — 19/19 items accounted for with the declared status vocabulary; historical evidence preserved; living design system referenced
+**Branch:** `docs/jm-doc-lifecycle-wave-b-01` (correction worktree: `worktrees/jm-doc-lifecycle-wave-c-03`)
+**Commander model:** `opencode/deepseek-v4.1-flash-free` (DeepSeek V4.1 Flash 1214 Free); sequential execution
+**Preserved:** `DESIGN-SYSTEM-02-REPORT.md` blob `8c0882579eb47f6c82293f74b826cf46f2f06b1a` (2026-09-18) unchanged
 
 ---
 
@@ -17,12 +17,15 @@ All **19** historical design-system items (DS01–DS19) from `DESIGN-SYSTEM-02-R
 
 | Status | Count |
 |---|---:|
-| `RESOLVED` | 5 |
-| `PARTIALLY_RESOLVED` | 5 |
-| `OPEN` | 3 |
-| `NOT_APPLICABLE` | 4 |
-| `NOT_VERIFIED` | 3 |
+| `RESOLVED` | 1 |
+| `PARTIALLY_RESOLVED` | 8 |
+| `OPEN` | 0 |
+| `NOT_APPLICABLE` | 5 |
+| `NOT_VERIFIED` | 5 |
 | `SUPERSEDED` | 0 |
+| **Total** | **19** |
+
+The counts are computed from the 19 item sections below. The five items previously labeled `PARTIALLY_RESOLVED` (DS02, DS05, DS09, DS11, DS13) are classified as `PARTIALLY_RESOLVED`: the relevant standard is documented in part, but each retains a listed follow-up or incomplete token/accessibility aspect. No item uses a status outside the declared vocabulary.
 
 ---
 
@@ -70,7 +73,7 @@ All **19** historical design-system items (DS01–DS19) from `DESIGN-SYSTEM-02-R
 
 **Accessibility implications:** Color contrast for badge states; focus states not explicitly documented; color-dependent meaning requires text alternative
 
-**Current status:** `IMPLEMENTED_STANDARD`
+**Current status:** `PARTIALLY_RESOLVED`
 
 **Recommended future task:** Formalize badge variant token set; add accessibility contrast validations and focus states
 
@@ -142,7 +145,7 @@ All **19** historical design-system items (DS01–DS19) from `DESIGN-SYSTEM-02-R
 
 **Accessibility implications:** Focus ring and error styling support accessibility; color contrast for error states should be validated
 
-**Current status:** `IMPLEMENTED_STANDARD`
+**Current status:** `PARTIALLY_RESOLVED`
 
 **Recommended future task:** Formalize HTML form structure guidelines; add explicit accessible structure annotations
 
@@ -238,7 +241,7 @@ All **19** historical design-system items (DS01–DS19) from `DESIGN-SYSTEM-02-R
 
 **Accessibility implications:** Color-dependent score meaning requires text alternative; contrast validations needed
 
-**Current status:** `IMPLEMENTED_STANDARD`
+**Current status:** `PARTIALLY_RESOLVED`
 
 **Recommended future task:** Formalize rank number display conventions; add explicit text alternative for score meaning; validate color contrast
 
@@ -286,7 +289,7 @@ All **19** historical design-system items (DS01–DS19) from `DESIGN-SYSTEM-02-R
 
 **Accessibility implications:** Hover state must have sufficient color contrast; disabled state uses Opacity and cursor: not-allowed; focus state documented for buttons
 
-**Current status:** `IMPLEMENTED_STANDARD`
+**Current status:** `PARTIALLY_RESOLVED`
 
 **Recommended future task:** Explicitly document link styles separately from button styles; add visited/hover/focus link states; expand disabled styling to links
 
@@ -334,7 +337,7 @@ All **19** historical design-system items (DS01–DS19) from `DESIGN-SYSTEM-02-R
 
 **Accessibility implications:** Line-height 1.5 and system‑ui stack support readability; heading hierarchy supports screenreader navigation; sparsam einsetzen für Hervorhebungen limits decorative use
 
-**Current status:** `IMPLEMENTED_STANDARD`
+**Current status:** `PARTIALLY_RESOLVED`
 
 **Recommended future task:** Formalize type scale using rem/em relative units; add explicit size steps (h1–h6, body, caption); add line-height and letter-spacing scales
 
@@ -555,8 +558,9 @@ Per Wave C authorization, no runtime, CSS, or JavaScript changes are performed. 
 
 ## 6. Validation
 
-- All 19/19 design-system items accounted for with classified status
-- Historical blob preserved byte-identically
-- No runtime, CSS, or JavaScript changes performed per Wave C scope
-- Reconciliation evidence traced to `DESIGN-SYSTEM-02-REPORT.md` and living `DESIGN_SYSTEM.md`
-- Design debt register documents all outstanding items with priorities and recommended actions
+- All 19/19 design-system items accounted for using only the six declared status values; counts above sum to 19 (`RESOLVED=1`, `PARTIALLY_RESOLVED=8`, `OPEN=0`, `NOT_APPLICABLE=5`, `NOT_VERIFIED=5`, `SUPERSEDED=0`).
+- Historical `DESIGN-SYSTEM-02-REPORT.md` blob `8c0882579eb47f6c82293f74b826cf46f2f06b1a` preserved byte-identically.
+- No runtime, CSS, or JavaScript changes performed per Wave C scope.
+- Reconciliation evidence traced to `DESIGN-SYSTEM-02-REPORT.md` and living `DESIGN_SYSTEM.md`.
+- The debt register is `MAYS-JM-DOC-DESIGN-DEBT-REGISTER.md` and contains 12 prioritized items, mirrored in the `Known design debt` section of `docs/DESIGN_SYSTEM.md`.
+- Automated validation is self-check evidence only; independent re-review is recorded outside this self-report (task `MAYS-JOBSEARCH-MAIN-CONSOLIDATION-03`) and Owner acceptance remains pending.

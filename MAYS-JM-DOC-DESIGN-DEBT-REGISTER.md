@@ -4,7 +4,7 @@
 **Task:** `MAYS-JM-DOCUMENTATION-LIFECYCLE-ORCHESTRA-01` · **Wave C — Design Debt Register**
 
 
-Prioritized register of remaining design-system improvements.
+Prioritized register of **12** remaining design-system improvements (derived from, and a subset of, the 19 DS01–DS19 items reconciled in `MAYS-JM-DOC-DESIGN-SYSTEM-RECONCILIATION.md`). The condensed list is mirrored in `docs/DESIGN_SYSTEM.md` under **Known design debt**.
 
 
 | Task ID | Existing Evidence | User-Facing Impact | Technical Impact | Dependencies | Priority | Scope | Visual Acceptance | Workspace | Wave |

@@ -16,7 +16,7 @@ Die reale Vercel-Strategie unterscheidet drei Umgebungen:
 |---|---|---|---|
 | Development | `vercel dev` | `development` | lokale Runtime, interne Tests |
 | Preview | `vercel deploy` | `preview` | öffentliche Abnahme-Umgebung |
-| Production | `vercel --prod` | `production` | Live-Betrieb |
+| Production | `main`-Merge (Git-Integration); manuelles `vercel --prod` nur Ausnahme mit Freigabe | `production` | Live-Betrieb |
 
 **Development ≠ Preview ≠ Production.** Jede Umgebung hat eine eigene `VERCEL_ENV`-Bezeichnung
 und eigene Deployment-Artefakte.
@@ -62,8 +62,29 @@ Build-Informationen aufnehmen.
 Wave B validierte Produktion: beide Domains HTTP 200; served Bundles (`main-CbVUbTfJ.js` / `main-D4p3CL0s.js`) enthalten `2.17.5` / `5ad627e`; CodeQL und automatische Production-Deployments PASS; 168/168 Browser-Harness-Checks und 17/17 read-only Production-QA-Checks bestanden; gefüllte Produktionsdaten-QA und frische Consent-Mutations-E2E sind `NOT_VERIFIED`.
 
 Beide Deployments wurden durch die Git-/Vercel-Automatisierung nach dem Merge
-von PR #185 erzeugt. Zusätzlich wurde in Wave B eine bounded production
-verfügbarkeit gecheckt; keine neuen Terraform-/RIS-/AWS-Aktionen.
+von PR #185 erzeugt. Zusätzlich wurde in Wave B eine begrenzte
+Production-Verfügbarkeit geprüft; keine neuen Terraform-/RIS-/AWS-Aktionen.
+
+### Freigabegrenzen und automatische Produktion
+
+- **Merge nach `main`:** Ein genehmigter Merge/Push nach `main` löst wegen
+  `git.deploymentEnabled.main: true` automatisch die Production-Deployments
+  der verbundenen Projekte aus. Das ist der normale Weg; `main` auf
+  Feature-/PR-Branches ist Preview-only.
+- **Doku-/Release-Notes-Branches:** `git.deploymentEnabled` ist für
+  `docs/**` und `release-notes/**` deaktiviert. Solche Branches erzeugen
+  keine Production-Deployments und sind nicht Teil des Production-Main-Flows.
+- **Merge-Freigabe ist keine Produktionsabnahme:** Ein Merge autorisiert nicht
+  automatisch Release-/Tag-Veröffentlichung oder die Feststellung
+  „Production akzeptiert“. Nach dem automatischen Deployment müssen beide
+  Projekte READY, Deployment-IDs, Footer-SHA und Smoke-/Read-only-Checks
+  getrennt verifiziert werden.
+- **Manuelles `vercel --prod`:** Nur ausdrücklich freigegebene Ausnahme (z. B.
+  Hotfix-/Env-Redeploy oder Rollback), nie der normale Main-Merge-Weg.
+- **Rollback:** Ein Rollback/Promote ist eine eigene freigabepflichtige Aktion;
+  er wird nicht automatisch durch einen Merge ausgelöst und nicht in dieser
+  Dokumentationswelle ausgeführt. Ein Rollback muss die zuvor verifizierte
+  Deployment-ID/Commit-SHA und die Freigabe dokumentieren.
 
 ## Deploy
 
@@ -77,7 +98,9 @@ Projekte. Nach jedem Merge:
 4. Public Smoke und – falls verfügbar – authentifizierte Read-only-E2E
    ausführen.
 
-Manuelles Deployment ist nur mit ausdrücklicher Freigabe zulässig:
+**Ausnahme — manuelles Production-Deployment (nur mit ausdrücklicher Freigabe):**
+Der normale Main-Merge benötigt keine manuellen CLI-Befehle. Nur für eine
+freigegebene Ausnahme (z. B. Hotfix oder Rollback) gilt:
 
 ```bash
 npm i -g vercel
@@ -146,7 +169,7 @@ The `/api/usage` diagnostics endpoint is **disabled (HTTP 403) until this token 
 # generate a random secret once, e.g.:
 openssl rand -hex 32          # or: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 vercel env add USAGE_DIAGNOSTICS_TOKEN   # select Production
-vercel --prod --scope maymilly            # redeploy so the variable is used
+vercel --prod --scope maymilly            # Ausnahme mit Freigabe: neues Production-Deployment, damit die geänderte Variable wirkt
 ```
 
 Then read the diagnostics with:
@@ -237,7 +260,7 @@ Activation implication: setting `RIS_CONSENT_NOTICE_VERSION=1.0` while RIS keeps
 
 ```bash
 vercel env add OPENROUTER_API_KEY   # then choose production / preview / development
-vercel --prod --scope maymilly      # redeploy so the variable is used
+vercel --prod --scope maymilly      # Ausnahme mit Freigabe: neues Production-Deployment, damit die geänderte Variable wirkt
 ```
 
 ## Cron
