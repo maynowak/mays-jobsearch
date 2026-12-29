@@ -1,11 +1,13 @@
 # CV Builder
 
+> **Stand 2026-12-29 (R-314):** Abgeglichen mit `main` `5ad627ea` / `v2.17.5`. Lokale Browser-Extraktion und optionale durable RIS-Speicherung sind getrennte Pfade; RIS-Speicherung erfordert Login, Allowlist, Capability-/Consent-Gates. Keine Runtime-/Consent-Änderung.
+
 Der CV-Workspace kombiniert Importvorschau und strukturierten Editor.
 
 ## Import
 
 1. **PDF importieren** wählen.
-2. PDF lokal im Browser analysieren lassen (die Datei wird nicht hochgeladen).
+2. PDF lokal im Browser analysieren lassen (für die lokale Extraktion wird die Datei nicht hochgeladen; optionale dauerhafte RIS-CV/PDF-Speicherung ist ein separater, einwilligungsgebundener Pfad über `/api/ris/cvs`; die rechtliche Abgrenzung für generierte PDFs bleibt offen).
 3. **Lebenslauf analysiert** abwarten.
 4. Erkannte Abschnitte und Prüfliste kontrollieren.
 5. **Angaben übernehmen** → **Auswahl übernehmen**.

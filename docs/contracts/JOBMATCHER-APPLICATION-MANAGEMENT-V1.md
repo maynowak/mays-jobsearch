@@ -1,7 +1,8 @@
 # Job Matcher Application Management Contract v1
 
-**Status:** SPECIFIED / PROPOSED — no UI, API, persistence, RIS, AWS or Cognito implementation
-**Date:** 2026-11-02
+**Historical Status (2026-11-02):** SPECIFIED / PROPOSED — target contract at that date
+**Current implementation status (2026-12-29, R-018):** Partially implemented/superseded as an implementation baseline: session application management UI and repository contracts exist (`src/lib/applications/`), RIS remote application repository/BFF exists (`api/_lib/ris/applicationsHandler.mjs`, `/api/ris/applications`) behind default-off `RIS_APPLICATION_STORAGE_ENABLED=true`, verified identity and server allowlist/consent gates; authenticated production flows, retention and full physical erasure remain `NOT_VERIFIED`/blocked where documented. This file remains a target/specification contract, not proof that every requirement below is implemented. No runtime or contract execution change was made by this documentation update.
+**Date:** 2026-11-02 (historical); status reconciled 2026-12-29
 **Scope:** `maynowak/mays-jobsearch`
 **Handoff:** APP-02
 

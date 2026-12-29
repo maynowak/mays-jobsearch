@@ -1,8 +1,9 @@
 # Job Matcher Profile Data Contract v1
 
-**Status:** SPECIFIED / PROPOSED — not implemented, not deployed
+**Historical Status (2026-10-31):** SPECIFIED / PROPOSED — target contract at that date
+**Current implementation status (2026-12-29, R-019):** Partially implemented/not a complete current data-model definition: session profile/CV state exists, and RIS BFF routes exist for CVs (`/api/ris/cvs`) and search profiles (`/api/ris/search-profiles`) behind separate default-off flags and consent/allowlist gates; exact remote data schema/limits and production verification remain governed by current docs/API_INVENTORY.md, docs/ARCHITECTURE.md and Privacy/Legal decisions. This document is a target specification baseline, not proof of full implementation. No runtime change by this update.
 **Owner:** Job Matcher product contract
-**Date:** 2026-10-31
+**Date:** 2026-10-31 (historical); status reconciled 2026-12-29
 
 This document defines the Job Matcher-owned, persistence-neutral profile
 contract. It does not expose React state, browser `File` objects, CV hashes as
