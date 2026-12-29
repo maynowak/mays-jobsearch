@@ -35,8 +35,11 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("zeigt die deutsche Positionierung und beide CTAs", () => {
     renderPage();
     expect(screen.getByText("MAY'S JOB MATCHER")).toBeTruthy();
-    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
+    const h1 = screen.getByRole("heading", { level: 1, name: "Mays Jobsearch" });
+    expect(h1.textContent?.trim()).toBe("Mays Jobsearch");
     expect(screen.getByText("die wirklich zu dir passen.")).toBeTruthy();
+    expect(document.querySelector(".lp2-title-accent .mp")).toBeTruthy();
+    expect(h1.contains(document.querySelector(".lp2-title-accent"))).toBe(false);
     expect(
       screen.getByText(/Entdecke Stellen aus mehreren Quellen, definiere eigene Suchprofile/)
     ).toBeTruthy();
@@ -47,8 +50,11 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("zeigt die englische Positionierung und beide CTAs", () => {
     window.localStorage.setItem("mj-lang", "en");
     renderPage();
-    expect(screen.getByText("Mays Jobsearch")).toBeTruthy();
+    const h1 = screen.getByRole("heading", { level: 1, name: "Mays Jobsearch" });
+    expect(h1.textContent?.trim()).toBe("Mays Jobsearch");
     expect(screen.getByText("that really fit you.")).toBeTruthy();
+    expect(document.querySelector(".lp2-title-accent .mp")).toBeTruthy();
+    expect(h1.contains(document.querySelector(".lp2-title-accent"))).toBe(false);
     expect(
       screen.getByText(/Discover jobs from multiple sources, define your own search profiles/)
     ).toBeTruthy();
@@ -68,6 +74,12 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
   it("hat eine klare Überschriftenhierarchie und benannte Abschnitte", () => {
     renderPage();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    const h1 = screen.getByRole("heading", { level: 1, name: "Mays Jobsearch" });
+    expect(h1.textContent?.trim()).toBe("Mays Jobsearch");
+    expect(document.querySelector(".lp2-title-accent")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      "die wirklich zu dir passen."
+    );
+    expect(h1.contains(document.querySelector(".lp2-title-accent"))).toBe(false);
     expect(
       screen.getByRole("heading", { level: 2, name: "So funktioniert's" })
     ).toBeTruthy();
@@ -206,6 +218,7 @@ describe("LandingPage2 (JM-MARKETING-02 positioning)", () => {
     renderPage();
     const pulse = document.querySelector(".mp") as HTMLElement;
     expect(pulse).toBeTruthy();
+    expect(document.querySelector(".lp2-title-accent .mp")).toBe(pulse);
     expect(pulse.getAttribute("aria-label")).toBe(
       "KI-Puls auslösen und Job-Stream aktualisieren"
     );

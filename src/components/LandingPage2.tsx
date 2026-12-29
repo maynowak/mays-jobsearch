@@ -257,12 +257,11 @@ export default function LandingPage2(): React.ReactElement {
         <Navbar route="landing" glass />
         <div className="lp2-hero-content">
           <p className="lp2-kicker">{t.eyebrow}</p>
-          <h1 className="lp2-title">
-            {t.titleA}{" "}
-            <br />
-            <span className="lp2-title-accent">{t.titleAccent}</span>{" "}
+          <h1 className="lp2-title">{t.titleA}</h1>
+          <p className="lp2-title-accent">
+            {t.titleAccent}{" "}
             <MatchPulse label={t.matchPulseLabel} />
-          </h1>
+          </p>
           <p className="lp2-subtitle">{t.subtitle}</p>
           <div className="lp2-cta-row">
             <a className="lp2-cta-primary" href="/search">
