@@ -133,6 +133,6 @@ describe("SEO build gate", () => {
     const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
     const { findings, info } = validateHtml({ route: "/", html, origin: ORIGIN });
     expect(findings).toEqual([]);
-    expect(info.h1).toBe("Finde Jobs, die wirklich zu dir passen.");
+    expect(info.h1).toBe("Mays Jobsearch");
   });
 });

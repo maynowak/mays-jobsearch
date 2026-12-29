@@ -55,8 +55,11 @@ describe("Landing page at root path", () => {
       </LangProvider>
     );
     expect(document.querySelectorAll(".lp2-title")).toHaveLength(1);
-    expect(document.querySelector(".lp2-title")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "Find jobs that really fit you."
+    const title = document.querySelector(".lp2-title");
+    expect(title?.tagName).toBe("H1");
+    expect(title?.textContent?.replace(/\s+/g, " ").trim()).toBe("Mays Jobsearch");
+    expect(document.querySelector(".lp2-title-accent")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      "that really fit you."
     );
   });
 });
