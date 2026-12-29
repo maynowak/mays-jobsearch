@@ -85,6 +85,11 @@ function parseReply(buffer) {
 function redisCommand(args) {
   return new Promise((resolve, reject) => {
     const socket = connect(redisPort, "127.0.0.1");
+    // Bound each probe so a stalled TCP connect/read cannot block the 50-step
+    // readiness loop until the outer 60s beforeAll hook timeout.
+    socket.setTimeout(500, () => {
+      socket.destroy(new Error("redis command timed out"));
+    });
     let buffer = Buffer.alloc(0);
     socket.on("connect", () => socket.write(respEncode(args)));
     socket.on("data", (chunk) => {

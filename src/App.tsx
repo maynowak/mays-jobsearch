@@ -59,6 +59,7 @@ import {
   type CvBuilderWorkspaceReturnPayload,
   type CvBuilderWorkspaceReturnStatus,
 } from "./lib/cvBuilder/workspaceHandoff";
+import type { WorkspaceMode } from "./lib/workspaceMode";
 import CvConsentGate from "./components/CvConsentGate";
 import CvProcessingStatus from "./components/CvProcessingStatus";
 import CvProcessingSteps from "./components/CvProcessingSteps";
@@ -810,6 +811,12 @@ const isSearch = window.location.pathname === "/search";
     }
   }, [cvStorageEnabled, persistentCvStorage.consent?.consent?.status]);
   const previousAuthProfileKeyRef = useRef<string | null | undefined>(undefined);
+  // JM-HR-WORKSPACE-SETTINGS-01: lokaler Arbeitsbereichs-Modus als reine
+  // UI-Präferenz pro Tab. CAREER ist der Standard; es gibt keine Speicherung
+  // (kein localStorage/sessionStorage/Cookie/DB/Remote) und keine Wirkung auf
+  // Login, Rolle, Berechtigung oder Mandant. Beim Schließen des Tabs fällt
+  // der Zustand automatisch wieder auf CAREER zurück.
+  const [workspaceMode, setWorkspaceMode] = useState<WorkspaceMode>("CAREER");
   // JM-PROFILE-UI-HARDENING-05: async operations capture this epoch and must not
   // apply late results after a user switch/logout.
   const sessionEpochRef = useRef(0);
@@ -920,6 +927,10 @@ const isSearch = window.location.pathname === "/search";
       setFoundJobs([]);
       setWatchlist([]);
       setPhase("idle");
+      // JM-HR-WORKSPACE-SETTINGS-01: der Arbeitsbereichs-Modus gehört zur
+      // Identität dieser Sitzung. Kontowechsel/Logout kehren ohne das
+      // bestehende Reset anzutasten zum sicheren Standard CAREER zurück.
+      setWorkspaceMode("CAREER");
     }
     previousAuthProfileKeyRef.current = authProfileKey;
     // JM-PROFILE-LOADING-UX-01: Statusdaten gehören erst ab hier zum neuen Konto.
@@ -5540,12 +5551,14 @@ const isSearch = window.location.pathname === "/search";
             careerSummarySynthetic={false}
             onOpenApplicationsStatus={handleOpenApplicationsStatus}
             onOpenApplicationsCareer={handleOpenApplicationsCareer}
+            workspaceMode={workspaceMode}
+            onWorkspaceModeChange={setWorkspaceMode}
           />
         </main>
-        {cvProcessingUI}
-        {cvBuilderUi}
-        {letterModalNode}
-        {applicationHandoffNode}
+        {workspaceMode === 'CAREER' && cvProcessingUI}
+        {workspaceMode === 'CAREER' && cvBuilderUi}
+        {workspaceMode === 'CAREER' && letterModalNode}
+        {workspaceMode === 'CAREER' && applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5573,12 +5586,14 @@ const isSearch = window.location.pathname === "/search";
             careerSummarySynthetic={false}
             onOpenApplicationsStatus={handleOpenApplicationsStatus}
             onOpenApplicationsCareer={handleOpenApplicationsCareer}
+            workspaceMode={workspaceMode}
+            onWorkspaceModeChange={setWorkspaceMode}
           />
         </main>
-        {cvProcessingUI}
-        {cvBuilderUi}
-        {letterModalNode}
-        {applicationHandoffNode}
+        {workspaceMode === 'CAREER' && cvProcessingUI}
+        {workspaceMode === 'CAREER' && cvBuilderUi}
+        {workspaceMode === 'CAREER' && letterModalNode}
+        {workspaceMode === 'CAREER' && applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );
@@ -5707,6 +5722,8 @@ const isSearch = window.location.pathname === "/search";
         careerSummarySynthetic
         onOpenApplicationsStatus={handleOpenApplicationsStatus}
         onOpenApplicationsCareer={handleOpenApplicationsCareer}
+        workspaceMode={workspaceMode}
+        onWorkspaceModeChange={setWorkspaceMode}
       />
     ) : (
       // Authentifizierter Benutzer oder anonymer Benutzer ohne Demo-Modus
@@ -5746,6 +5763,8 @@ const isSearch = window.location.pathname === "/search";
           onSearchWithdraw: persistentSearchProfiles.withdrawConsent,
           onSearchReload: persistentSearchProfiles.refresh,
         }}
+        workspaceMode={workspaceMode}
+        onWorkspaceModeChange={setWorkspaceMode}
       />
     );
 
@@ -5764,10 +5783,10 @@ const isSearch = window.location.pathname === "/search";
           <DemoBanner />
           {profileDashboard}
         </main>
-        {cvProcessingUI}
-        {cvBuilderUi}
-        {letterModalNode}
-        {applicationHandoffNode}
+        {workspaceMode === 'CAREER' && cvProcessingUI}
+        {workspaceMode === 'CAREER' && cvBuilderUi}
+        {workspaceMode === 'CAREER' && letterModalNode}
+        {workspaceMode === 'CAREER' && applicationHandoffNode}
         <Footer />
       </ErrorBoundary>
     );

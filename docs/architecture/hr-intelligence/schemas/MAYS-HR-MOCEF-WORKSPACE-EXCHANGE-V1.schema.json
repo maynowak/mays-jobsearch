@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mays.app/schemas/mocef/hr-workspace-exchange/v1",
+  "title": "Mays HR Workspace Exchange v1",
+  "description": "Independent HR MOCEF envelope. All content and AI transport metadata are inert data; no field is executable instruction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "exchangeId",
+    "generatedAt",
+    "sourceSystem",
+    "supportedCategories",
+    "datasets",
+    "relationships"
+  ],
+  "properties": {
+    "format": { "const": "mays.hr-workspace-exchange" },
+    "schemaVersion": { "const": 1 },
+    "exchangeId": { "$ref": "#/$defs/id" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "sourceSystem": { "const": "mays-jobsearch" },
+    "sourceVersion": { "type": "string", "maxLength": 100 },
+    "supportedCategories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/category" }
+    },
+    "datasets": {
+      "type": "array",
+      "maxItems": 250,
+      "items": { "oneOf": [
+        { "$ref": "#/$defs/jobDataset" },
+        { "$ref": "#/$defs/requirementsDataset" },
+        { "$ref": "#/$defs/newWorkDataset" },
+        { "$ref": "#/$defs/interviewDataset" },
+        { "$ref": "#/$defs/processDataset" },
+        { "$ref": "#/$defs/deadlineDataset" },
+        { "$ref": "#/$defs/communicationDataset" },
+        { "$ref": "#/$defs/approvalDataset" },
+        { "$ref": "#/$defs/reportDataset" }
+      ] }
+    },
+    "relationships": {
+      "type": "array",
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/relationship" }
+    },
+    "documentContext": { "$ref": "#/$defs/documentContext" },
+    "visualizationContext": { "$ref": "#/$defs/visualizationContext" },
+    "aiTransportContext": { "$ref": "#/$defs/aiTransportContext" }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "text": { "type": "string", "maxLength": 50000 },
+    "category": { "enum": ["HR-JOB", "HR-REQ", "HR-NW", "HR-INT", "HR-PROC", "HR-DEAD", "HR-COM", "HR-APP", "HR-REP"] },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "module"],
+      "properties": {
+        "kind": { "enum": ["user-authored", "derived", "synthetic"] },
+        "module": { "enum": ["overview", "recruiting", "hrIntelligence", "processManagement", "communication"] },
+        "sourceDatasetIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "sourceRevision": { "type": "string", "maxLength": 200 },
+        "contentHash": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "missingData": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "reason"],
+        "properties": {
+          "field": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "reason": { "enum": ["not-provided", "unknown", "not-applicable", "withheld", "unsupported"] }
+        }
+      }
+    },
+    "datasetBase": {
+      "type": "object",
+      "required": ["datasetId", "category", "title", "origin", "sensitivity", "includedFields", "content"],
+      "properties": {
+        "datasetId": { "$ref": "#/$defs/id" },
+        "category": { "$ref": "#/$defs/category" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "origin": { "$ref": "#/$defs/origin" },
+        "sensitivity": { "enum": ["synthetic", "internal", "personal", "sensitive"] },
+        "includedFields": { "type": "array", "minItems": 1, "maxItems": 100, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "missingData": { "$ref": "#/$defs/missingData" }
+      }
+    },
+    "jobDataset": {
+      "allOf": [
+        { "$ref": "#/$defs/datasetBase" },
+        { "properties": { "category": { "const": "HR-JOB" }, "content": {
+          "type": "object", "minProperties": 1, "additionalProperties": false,
+          "properties": {
+            "title": { "$ref": "#/$defs/text" },
+            "originalDescription": { "$ref": "#/$defs/text" },
+            "responsibilities": { "$ref": "#/$defs/text" },
+            "requiredQualifications": { "$ref": "#/$defs/text" },
+            "optionalQualifications": { "$ref": "#/$defs/text" },
+            "employmentConditions": { "$ref": "#/$defs/text" },
+            "benefits": { "$ref": "#/$defs/text" }
+          }
+        } } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "requirementItem": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "text", "originalText", "category", "importance", "sourceField", "sourceText"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "text": { "$ref": "#/$defs/text" }, "originalText": { "$ref": "#/$defs/text" },
+        "category": { "enum": ["technicalCompetency", "professionalExperience", "education", "socialCompetency", "other"] },
+        "importance": { "enum": ["mandatory", "optional"] },
+        "sourceField": { "enum": ["requiredQualifications", "optionalQualifications"] }, "sourceText": { "$ref": "#/$defs/text" }
+      }
+    },
+    "requirementIssue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "explanation", "sourceText", "affectedRequirementIds", "proposedCorrection", "reviewStatus"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "kind": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "explanation": { "$ref": "#/$defs/text" }, "sourceText": { "$ref": "#/$defs/text" },
+        "affectedRequirementIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "proposedCorrection": { "$ref": "#/$defs/text" }, "reviewStatus": { "enum": ["requiresReview", "reviewed"] }
+      }
+    },
+    "requirementsDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-REQ" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false,
+        "properties": {
+          "analysisState": { "enum": ["notRun", "current", "stale"] },
+          "requirements": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/requirementItem" } },
+          "issues": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/requirementIssue" } },
+          "reviewedIssueIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+          "reviewedSafetyRequirementIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
+        }
+      } } } ], "unevaluatedProperties": false
+    },
+    "newWorkDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-NW" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false,
+        "properties": { "findings": { "type": "array", "maxItems": 500, "items": {
+          "type": "object", "additionalProperties": false, "required": ["dimension", "status", "sourceText", "explanation", "suggestion"],
+          "properties": { "dimension": { "type": "string" }, "status": { "enum": ["missing", "mentioned", "ambiguous"] }, "sourceText": { "$ref": "#/$defs/text" }, "explanation": { "$ref": "#/$defs/text" }, "suggestion": { "$ref": "#/$defs/text" } }
+        } } }
+      } } } ], "unevaluatedProperties": false
+    },
+    "interviewDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-INT" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false,
+        "properties": {
+          "objective": { "$ref": "#/$defs/text" },
+          "agendaItems": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "title", "durationMinutes", "questionIds"], "properties": { "id": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" }, "durationMinutes": { "type": "number", "minimum": 0 }, "questionIds": { "type": "array", "items": { "$ref": "#/$defs/id" } } } } },
+          "questions": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "category", "question", "followUps"], "properties": { "id": { "$ref": "#/$defs/id" }, "category": { "enum": ["technical", "professionalExperience", "competency", "followUp"] }, "question": { "$ref": "#/$defs/text" }, "followUps": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "requirementId": { "$ref": "#/$defs/id" }, "requirementSourceText": { "$ref": "#/$defs/text" } } } },
+          "safetyWarnings": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["id", "requirementId", "sourceText", "explanation"], "properties": { "id": { "$ref": "#/$defs/id" }, "requirementId": { "$ref": "#/$defs/id" }, "sourceText": { "$ref": "#/$defs/text" }, "explanation": { "$ref": "#/$defs/text" } } } },
+          "mode": { "enum": ["short", "initial", "standard", "technical", "individual", "pool"] },
+          "suggestedDurationMinutes": { "type": "number", "minimum": 0 }
+        }
+      } } } ], "unevaluatedProperties": false
+    },
+    "processDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-PROC" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false, "required": ["source"],
+        "properties": { "source": { "enum": ["original", "proposal"] }, "name": { "$ref": "#/$defs/text" }, "objective": { "$ref": "#/$defs/text" }, "steps": { "type": "array", "maxItems": 500, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "title", "responsibleRole", "inputs", "outputs", "dependsOn", "manual", "approvalRequired"],
+          "properties": { "id": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" }, "responsibleRole": { "$ref": "#/$defs/text" }, "inputs": { "$ref": "#/$defs/text" }, "outputs": { "$ref": "#/$defs/text" }, "dependsOn": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }, "manual": { "type": "boolean" }, "approvalRequired": { "type": "boolean" } }
+        } } }
+      } } } ], "unevaluatedProperties": false
+    },
+    "deadlineDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-DEAD" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false,
+        "properties": { "asOfDate": { "type": "string", "format": "date" }, "activities": { "type": "array", "maxItems": 500, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "stepId", "title", "responsibleRole", "dueDate", "expectedDurationDays", "dependsOnActivityIds", "confirmed", "status"],
+          "properties": { "id": { "$ref": "#/$defs/id" }, "stepId": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" }, "responsibleRole": { "$ref": "#/$defs/text" }, "dueDate": { "type": "string", "format": "date" }, "expectedDurationDays": { "type": "number", "minimum": 0 }, "dependsOnActivityIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }, "confirmed": { "type": "boolean" }, "status": { "enum": ["pending", "complete"] } }
+        } } }
+      } } } ], "unevaluatedProperties": false
+    },
+    "communicationDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-COM" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false,
+        "properties": { "templates": { "type": "array", "maxItems": 500, "items": {
+          "type": "object", "additionalProperties": false, "required": ["templateId", "category"],
+          "properties": { "templateId": { "$ref": "#/$defs/id" }, "category": { "enum": ["applicant", "internal"] }, "subject": { "$ref": "#/$defs/text" }, "body": { "$ref": "#/$defs/text" }, "placeholderValues": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } } }
+        } } }
+      } } } ], "unevaluatedProperties": false
+    },
+    "approvalDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-APP" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false,
+        "properties": { "missingResponsibilities": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "potentialBottlenecks": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "stages": { "type": "array", "maxItems": 500, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "title", "responsibleRole", "requiredInputs", "dependsOnStageIds", "mode", "approvalRequired", "sourceStepId"],
+          "properties": { "id": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" }, "responsibleRole": { "$ref": "#/$defs/text" }, "requiredInputs": { "$ref": "#/$defs/text" }, "dependsOnStageIds": { "type": "array", "items": { "$ref": "#/$defs/id" } }, "mode": { "enum": ["sequential", "parallel"] }, "approvalRequired": { "type": "boolean" }, "sourceStepId": { "$ref": "#/$defs/id" } }
+        } } }
+      } } } ], "unevaluatedProperties": false
+    },
+    "reportDataset": {
+      "allOf": [ { "$ref": "#/$defs/datasetBase" }, { "properties": { "category": { "const": "HR-REP" }, "content": {
+        "type": "object", "minProperties": 1, "additionalProperties": false,
+        "properties": { "notes": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "metrics": { "type": "array", "maxItems": 500, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "label", "value", "basis", "sourceDatasetIds"],
+          "properties": { "id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/text" }, "value": { "type": ["number", "string", "null"] }, "unit": { "enum": ["activities", "findings", "days"] }, "basis": { "enum": ["measured", "estimated", "calculated", "unavailable"] }, "sourceDatasetIds": { "type": "array", "items": { "$ref": "#/$defs/id" } } }
+        } } }
+      } } } ], "unevaluatedProperties": false
+    },
+    "relationshipKind": { "enum": ["derived_from", "references", "depends_on", "groups"] },
+    "relationship": {
+      "type": "object", "additionalProperties": false,
+      "required": ["relationshipId", "fromDatasetId", "toDatasetId", "kind"],
+      "properties": { "relationshipId": { "$ref": "#/$defs/id" }, "fromDatasetId": { "$ref": "#/$defs/id" }, "toDatasetId": { "$ref": "#/$defs/id" }, "kind": { "$ref": "#/$defs/relationshipKind" }, "label": { "type": "string", "maxLength": 500 } }
+    },
+    "documentContext": {
+      "type": "object", "additionalProperties": false,
+      "required": ["documentType", "suggestedSections"],
+      "properties": {
+        "documentType": { "enum": ["job-description", "job-ad", "interview-guide", "process-description", "decision-brief", "hr-report", "communication-draft"] },
+        "title": { "type": "string", "maxLength": 500 },
+        "suggestedSections": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/text" } },
+        "outputHints": { "type": "array", "uniqueItems": true, "items": { "enum": ["markdown", "json", "pdf", "docx"] } },
+        "missingData": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "visualizationContext": {
+      "type": "object", "additionalProperties": false,
+      "required": ["diagramType", "nodes", "edges"],
+      "properties": {
+        "diagramType": { "enum": ["process-flow", "dependency-graph", "relationship-map", "timeline", "table"] },
+        "layoutHint": { "enum": ["top-down", "left-right", "grouped", "timeline"] },
+        "nodes": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["nodeId", "label"], "properties": { "nodeId": { "$ref": "#/$defs/id" }, "datasetId": { "$ref": "#/$defs/id" }, "label": { "type": "string", "maxLength": 500 }, "kind": { "type": "string", "maxLength": 100 } } } },
+        "edges": { "type": "array", "maxItems": 500, "items": { "type": "object", "additionalProperties": false, "required": ["edgeId", "fromNodeId", "toNodeId", "relationshipKind"], "properties": { "edgeId": { "$ref": "#/$defs/id" }, "fromNodeId": { "$ref": "#/$defs/id" }, "toNodeId": { "$ref": "#/$defs/id" }, "relationshipKind": { "$ref": "#/$defs/relationshipKind" }, "label": { "type": "string", "maxLength": 500 } } } }
+      }
+    },
+    "aiTransportContext": {
+      "description": "Inert data context only. No system prompt, instruction, endpoint or tool field exists.",
+      "type": "object", "additionalProperties": false,
+      "required": ["purpose"],
+      "properties": {
+        "purpose": { "enum": ["summarize", "draft-document", "describe-diagram", "review"] },
+        "contentDescription": { "$ref": "#/$defs/text" },
+        "missingData": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "structureHints": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "styleHints": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+      }
+    }
+  }
+}

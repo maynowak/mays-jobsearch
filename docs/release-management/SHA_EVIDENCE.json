@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "39df84f97eedb9c5404f47f142a77996b299940e119d98d26c0571529e516114",
-  "reviewReason": "Close rel-2026-12-24-2-17-5 lifecycle with final release evidence, report, notes and auditlog"
+  "shaTokenEvidenceSha256": "bba8da7fd7063e990bf613268b0b564fed4f19312604b61930501ca4264ca10d",
+  "reviewReason": "MVC-04 reviewed PR #186 evidence delta: 45 added reports + auditlog additions only; +44 SHA tokens (41 reachable commits, 3 historical hash fragments), 0 changed/removed; no tampering"
 }

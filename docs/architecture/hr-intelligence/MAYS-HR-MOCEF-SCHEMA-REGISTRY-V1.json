@@ -1,0 +1,19 @@
+{
+  "registryVersion": 1,
+  "published": false,
+  "entries": [
+    {
+      "schemaId": "https://mays.app/schemas/mocef/hr-workspace-exchange/v1",
+      "path": "schemas/MAYS-HR-MOCEF-WORKSPACE-EXCHANGE-V1.schema.json",
+      "format": "mays.hr-workspace-exchange",
+      "schemaVersion": 1,
+      "status": "draft-for-owner-review",
+      "owner": "Mays Jobsearch / HR Intelligence",
+      "maxBytes": 1048576,
+      "maxDatasets": 250,
+      "maxRelationships": 500,
+      "compatibleReaders": ["hr-mocef-validator/1"],
+      "canonicalExamples": ["../../../src/lib/mocef/hr/fixtures.ts"]
+    }
+  ]
+}

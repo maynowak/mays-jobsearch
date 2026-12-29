@@ -1,6 +1,7 @@
 import { useAuth } from 'react-oidc-context';
 import { useLang } from '../i18n';
 import { signIn, signOut } from '../lib/authFlow';
+import { deriveAuthProfileKey } from '../lib/authIdentity';
 import DashboardV2, { type DashboardUser } from './DashboardV2';
 import ProfileStatusOverview from './ProfileStatusOverview';
 import {
@@ -15,6 +16,7 @@ import { deriveStorageConsentOwner } from '../lib/storageConsent';
 import type { PrivacyConsentWiring } from '../lib/privacyConsentWiring';
 import type { ApplicationRepository } from '../lib/applications/repositoryTypes';
 import type { ApplicationStatus } from '../lib/applications/contractTypes';
+import type { WorkspaceMode } from '../lib/workspaceMode';
 
 interface Props {
   cvSection?: ReactNode;
@@ -34,6 +36,9 @@ interface Props {
   careerSummarySourcePending?: boolean;
   onOpenApplicationsStatus?: (status: ApplicationStatus) => void;
   onOpenApplicationsCareer?: () => void;
+  // JM-HR-WORKSPACE-SETTINGS-01: lokale UI-Präferenz an DashboardV2 durchreichen.
+  workspaceMode?: WorkspaceMode;
+  onWorkspaceModeChange?: (mode: WorkspaceMode) => void;
 }
 
 const DashboardV2AuthenticatedPreview = ({
@@ -52,6 +57,8 @@ const DashboardV2AuthenticatedPreview = ({
   careerSummarySourcePending = false,
   onOpenApplicationsStatus,
   onOpenApplicationsCareer,
+  workspaceMode,
+  onWorkspaceModeChange,
 }: Props) => {
   const auth = useAuth();
   const { t } = useLang();
@@ -94,6 +101,7 @@ const DashboardV2AuthenticatedPreview = ({
   }
 
   const profile = auth.user?.profile;
+  const workspaceIdentityKey = deriveAuthProfileKey(true, profile);
   const storageConsentIdentityVerified = Boolean(deriveStorageConsentOwner(true, profile));
   const user: DashboardUser = {
     sub: typeof profile?.sub === 'string' ? profile.sub : undefined,
@@ -127,6 +135,9 @@ const DashboardV2AuthenticatedPreview = ({
       careerSummarySourcePending={careerSummarySourcePending}
       onOpenApplicationsStatus={onOpenApplicationsStatus}
       onOpenApplicationsCareer={onOpenApplicationsCareer}
+      workspaceMode={workspaceMode}
+      onWorkspaceModeChange={onWorkspaceModeChange}
+      workspaceIdentityKey={workspaceIdentityKey ?? 'auth:unverified'}
     />
   );
 };

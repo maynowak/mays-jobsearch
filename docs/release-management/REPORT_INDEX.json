@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2171,
-    "topLevelReports": 832,
+    "reportFilesTotal": 2216,
+    "topLevelReports": 877,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 397906501
+    "bytes": 398403146
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 755,
+      "entries": 799,
       "firstEntry": "2026-01-07",
-      "lastEntry": "2026-12-23",
-      "reportRefs": 822,
+      "lastEntry": "2026-12-29",
+      "reportRefs": 867,
       "prs": [
         1,
         2,
@@ -145,10 +145,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1075,
+      "tokens": 1119,
       "verified": true,
       "numericRunOrDeploymentIds": 110,
-      "uuidFragments": 45,
+      "uuidFragments": 48,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -208,6 +208,7 @@
       "36893273": "verified",
       "37428012": "verified",
       "38387543": "verified",
+      "39044484": "verified",
       "40123366": "numericRunOrDeploymentIds",
       "44685382": "verified",
       "75606740": "verified",
@@ -224,6 +225,7 @@
       "2465458319": "numericRunOrDeploymentIds",
       "00363977ede1417c4992933b2639ac442a70a4b0": "crossRepoRis",
       "005a372": "verified",
+      "0060a5c0": "uuidFragments",
       "00799939": "verified",
       "0089623": "verified",
       "01458a3": "verified",
@@ -235,6 +237,7 @@
       "025b0347": "verified",
       "02a5107": "verified",
       "02e5166": "verified",
+      "02f47fb6cc0b7e11543029da19b29935f08b7a6d": "verified",
       "03cf068c": "verified",
       "041e7e7": "verified",
       "048563a": "verified",
@@ -243,6 +246,7 @@
       "049edda": "verified",
       "04a5d9a": "verified",
       "04a5d9a5": "verified",
+      "04c37b045d592127f7724aaaac9e3ebf46520a18": "verified",
       "04f00f4": "verified",
       "060c86d": "verified",
       "0649c5f": "verified",
@@ -297,7 +301,9 @@
       "11815ad": "verified",
       "11ca542": "verified",
       "11fccfe": "verified",
+      "1260b723b4e75235de42e9ac8d0fd4ca9a3a8dc4": "verified",
       "12a5c0e8": "uuidFragments",
+      "12d076c2e91adde0b2465d408bdc2f113ef605f3": "verified",
       "12d547f6": "verified",
       "1306855a": "verified",
       "138297e": "verified",
@@ -327,6 +333,7 @@
       "16f504aa": "uuidFragments",
       "171679e": "verified",
       "177428c": "verified",
+      "1785f910": "verified",
       "1796403358590": "numericRunOrDeploymentIds",
       "1796403358599": "numericRunOrDeploymentIds",
       "1796403358617": "numericRunOrDeploymentIds",
@@ -339,6 +346,7 @@
       "189170c": "verified",
       "19c2cbe6": "verified",
       "1a80250": "verified",
+      "1a99d755bbb098ba5b20e638e3ecaf1fc9caad0d": "verified",
       "1abe3b9": "verified",
       "1b5c68b": "verified",
       "1b80950": "verified",
@@ -355,6 +363,7 @@
       "1ddbcfc": "verified",
       "1e016e2": "verified",
       "1e6dd34": "unresolved",
+      "1e74446245ef5cf9cf02e3b0b4a82b5803295170": "verified",
       "1ed3312": "verified",
       "1f9cb23": "verified",
       "1fae4857": "verified",
@@ -393,6 +402,7 @@
       "2b4b520": "verified",
       "2b8cc42": "crossRepoRis",
       "2ba7463": "verified",
+      "2bbe54129a51bd2df0572e40e0f8e36b7818c271": "verified",
       "2bf6d79": "verified",
       "2c05a28": "verified",
       "2c8529e1": "verified",
@@ -405,6 +415,7 @@
       "2ec64af6": "verified",
       "2edd04e": "verified",
       "2f5c427": "verified",
+      "2fd97b356c5954800e8a141672cce33de7a8dc4c": "verified",
       "2fe65fd1": "uuidFragments",
       "301cd2e": "verified",
       "30668ff": "crossRepoRis",
@@ -450,14 +461,19 @@
       "383cbfd6": "verified",
       "38967ab": "verified",
       "38a6238": "verified",
+      "38aef4fcf8dd568142c9b2a36e269db0e3182d2b": "verified",
       "38d0a7e": "crossRepoRis",
       "3962e917": "verified",
       "396d8d8": "verified",
+      "39df84f9": "uuidFragments",
       "3a0e53b0": "verified",
+      "3a7bbf2": "verified",
+      "3a7bbf210541dab3495835e0cf556dfb7744f90c": "verified",
       "3aa3062": "verified",
       "3b58518": "verified",
       "3b68393": "verified",
       "3ba0ad39": "verified",
+      "3bfcc75962c073b844e55d877405d6e05702ffae": "verified",
       "3bfe391": "verified",
       "3c16695": "verified",
       "3c468e4": "verified",
@@ -469,6 +485,7 @@
       "3e10171": "verified",
       "3e60010": "verified",
       "3ed915b": "crossRepoRis",
+      "3f3a19dc26d4aeec2b129905a72ee3b1927369c3": "verified",
       "3f56568": "verified",
       "3fe9663": "verified",
       "40356e6": "verified",
@@ -556,7 +573,9 @@
       "4bfd08f": "crossRepoRis",
       "4c1f614": "verified",
       "4c4a4d4": "verified",
+      "4c9dcc93f9f7f6446716fadabf0aeaf75c1713ff": "verified",
       "4cc1d60b": "verified",
+      "4ce3b0dc60b105eab655104b0e2ceeeac84d5706": "verified",
       "4d29141": "verified",
       "4d9e8e7": "verified",
       "4e2b640": "verified",
@@ -632,8 +651,10 @@
       "57ca9fe": "verified",
       "59cbb64": "verified",
       "59d996d5": "uuidFragments",
+      "59fd9a023c4102d8f19ae59684eaa007234c520a": "verified",
       "5a58413": "verified",
       "5a964a4": "verified",
+      "5ad627eaaf4287553759372afe8165bd567e2f36": "verified",
       "5bf44d3": "verified",
       "5c557d7": "verified",
       "5c729b6": "verified",
@@ -653,6 +674,7 @@
       "5fa3bd75": "verified",
       "5fed573": "verified",
       "5ff6850": "verified",
+      "60a325737a47327ad44b381e5b06407bcb3d6914": "verified",
       "60a3f63": "verified",
       "60bc72d": "crossRepoRis",
       "626d53f": "verified",
@@ -669,7 +691,9 @@
       "66cf5b38650d15ecab2046275a247989a8cb55ba": "verified",
       "67913ec": "verified",
       "67af66a": "verified",
+      "6803a220388c4d5372acaf8670d10a3a344c278c": "verified",
       "680dc59": "verified",
+      "6847f3a3": "verified",
       "68aca2a": "verified",
       "68ae5de": "verified",
       "68d26264": "verified",
@@ -738,6 +762,7 @@
       "7ba58b5": "verified",
       "7ba790c": "verified",
       "7baee3ce": "uuidFragments",
+      "7c13d6ff0256c8c23c2bf3b1d818484eb2ad0eb8": "verified",
       "7c27ec7": "verified",
       "7d079cb6": "verified",
       "7d55648": "verified",
@@ -758,6 +783,7 @@
       "802e1440": "verified",
       "803daf3": "verified",
       "80c1c5d": "verified",
+      "80d35ca45a7c824874388fb4b40dd31bc459166e": "verified",
       "8141e1b": "verified",
       "8149877463": "numericRunOrDeploymentIds",
       "8149884710": "numericRunOrDeploymentIds",
@@ -774,6 +800,7 @@
       "847db1c": "verified",
       "847db1cc5ba7a7bdecd5a3c3007338ce1435f48e": "verified",
       "84ac3f0": "verified",
+      "8509565b40e84e553ab276e79a1b501baa691bb4": "verified",
       "85cf61e": "verified",
       "86b2878": "verified",
       "8722aed9": "uuidFragments",
@@ -791,6 +818,7 @@
       "8794516068": "numericRunOrDeploymentIds",
       "8794546738": "numericRunOrDeploymentIds",
       "87e08091": "uuidFragments",
+      "87efaad58150e737ddde74d75df2c23e55bc6fe9": "verified",
       "87ffd48f": "uuidFragments",
       "8814749474": "numericRunOrDeploymentIds",
       "8814765398": "numericRunOrDeploymentIds",
@@ -859,6 +887,7 @@
       "9643dd1": "verified",
       "96e5c8d": "verified",
       "971830e": "verified",
+      "9764ff423bb1807519837b3d3be97de515f96d6f": "verified",
       "97a60df": "crossRepoRis",
       "982d4c1": "verified",
       "982e752": "verified",
@@ -888,6 +917,7 @@
       "9e039a2": "verified",
       "9e90e53": "verified",
       "9ebe784": "verified",
+      "9ebf2fe5011dd32bc134a4c7a04ea66afa6a38d3": "verified",
       "9eecf83": "verified",
       "9f00388": "unresolved",
       "9f0e3a1": "verified",
@@ -921,6 +951,7 @@
       "a47f997a": "verified",
       "a47f997a10d3f81a8819b6f8ae26d96c30a2aaed": "verified",
       "a48fe9a": "verified",
+      "a510ba89": "uuidFragments",
       "a5ddc0d": "verified",
       "a6412a4": "verified",
       "a658523": "verified",
@@ -937,6 +968,7 @@
       "a8f28f2": "verified",
       "a8f7c94": "verified",
       "a9d163bae2acc6ba55fbd6631718ae9afc7893e4": "verified",
+      "a9e2754d00f8b5de7f56a2740f551378e35f45b8": "verified",
       "aa57500": "verified",
       "aa87d4c0": "verified",
       "aa9b7fe": "verified",
@@ -963,6 +995,7 @@
       "b0b5ff20": "verified",
       "b0b5ff204c91e999c4607c198d61382b1cdd8bfb": "verified",
       "b0ce857": "verified",
+      "b0e02697d49c4666d74877b4cd01b63205184cb3": "verified",
       "b1f8ddf": "crossRepoRis",
       "b229bf3": "verified",
       "b23635b": "crossRepoRis",
@@ -1011,10 +1044,12 @@
       "bb5a648b": "verified",
       "bb5a648b2ad69cc8dbb1ad6076f7780997d44d8f": "verified",
       "bbc521a": "verified",
+      "bbce4583": "verified",
       "bc68866": "verified",
       "bc92abf": "verified",
       "bcd503c": "verified",
       "bd2c406": "verified",
+      "bd64e44fc654076a3c8d5ccdf84fd2906c5ff141": "verified",
       "bd6640ad": "uuidFragments",
       "bd6d0090fa406d4c437b91678b832b5d732fdf62": "verified",
       "bd94cdc": "verified",
@@ -1034,6 +1069,7 @@
       "c186619": "verified",
       "c1cb1f8": "verified",
       "c1dcca2": "crossRepoMaysOrders",
+      "c1f2c00a": "verified",
       "c246868": "verified",
       "c28c668": "crossRepoRis",
       "c294ddf": "verified",
@@ -1165,6 +1201,7 @@
       "e76f976": "verified",
       "e79f517": "verified",
       "e7c69bbe": "verified",
+      "e7e0592931fe9512726ad194a8d8ddbece2b0256": "verified",
       "e843ed8": "verified",
       "e84eaf40": "uuidFragments",
       "e894229": "verified",
@@ -1194,16 +1231,21 @@
       "ed503a5": "verified",
       "ed503a59": "verified",
       "ed503a59624c348dec68345f5128f2c4bc70db88": "verified",
+      "ed58f4652dcd37afac83fea8d5790b82eb053972": "verified",
       "ed5c461": "verified",
+      "edd04a11": "verified",
       "ee2ce6f": "verified",
       "eeade3f": "verified",
       "eebd3af": "verified",
       "eedd8f2": "verified",
+      "eee842c0": "verified",
+      "eee842c0b371ce0e6626d376dfa10083aa172ada": "verified",
       "ef10bd8": "verified",
       "ef111ae": "verified",
       "ef24e3a": "verified",
       "ef370d0": "verified",
       "efc4634": "verified",
+      "f0bb9cce": "verified",
       "f0bbf1b": "verified",
       "f148b3f": "verified",
       "f1922a0": "verified",
@@ -1211,6 +1253,7 @@
       "f1cf2f4": "verified",
       "f292861929c25ee1f0ee78401d709f52fdefebad": "verified",
       "f2af08e": "verified",
+      "f2ebccf7b85d58b1ddbdf439a22e2862c18aee63": "verified",
       "f36def7": "verified",
       "f4060a7": "verified",
       "f4a8e84": "verified",
@@ -1232,6 +1275,7 @@
       "f9d36c91": "verified",
       "f9d36c91db1ef9af3517bf66e53e46578b13a76c": "verified",
       "f9d66e82": "uuidFragments",
+      "fa0bd4a85970e6ce9d29c3d46ea5caed0c589e47": "verified",
       "fa6bcc0356c1": "uuidFragments",
       "fa745be": "verified",
       "fa7ec7e5": "verified",
@@ -1360,6 +1404,8 @@
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01L-CORRECTION-01-RECONCILIATION-AND-RECOVERY-ADDENDUM.md",
       "docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01M-COLLAPSIBLE-CAREER-SECTIONS-EXECUTION-LOG.md",
       "docs/reports/JM-CAREER-INTELLIGENCE-ARCHITECTURE-01.md",
+      "docs/reports/JM-HR-WORKSPACE-SETTINGS-01-EXECUTION-LOG.md",
+      "docs/reports/JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md",
       "docs/reports/JM-JOB-SEARCH-EXPERIENCE-01-D4-D5-D6-DISCOVERY.md",
       "docs/reports/JM-MAINTENANCE-01.md",
       "docs/reports/JM-MAINTENANCE-VERCEL-02B-EXECUTION-LOG.md",
@@ -1407,7 +1453,12 @@
       "docs/reports/JM-SEO-PRODUCT-PAGES-02.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-03.md",
       "docs/reports/JM-SEO-PRODUCT-PAGES-04.md",
-      "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md"
+      "docs/reports/JM-SEO-SEARCH-CONSOLE-REDIRECT-INDEXING-01.md",
+      "docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md",
+      "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md",
+      "docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P4-REMEDIATION-REVIEW.md",
+      "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-FINAL-REPORT.md",
+      "docs/reports/MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01.md"
     ],
     "accountedReportsPresent": [
       "docs/reports/24-01-JM-AUDIT-GOVERNANCE-QUALITY-GATE-01-EXECUTION_LOG.md",
@@ -1499,7 +1550,7 @@
     ]
   },
   "linkCheck": {
-    "files": 978,
+    "files": 1024,
     "links": 519,
     "localLinks": 375,
     "broken": [
@@ -8572,6 +8623,116 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md",
+      "bytes": 8374,
+      "contentHash": "b02b719dcd96e06f",
+      "title": "JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-25",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-EXECUTION-LOG.md",
+      "bytes": 13580,
+      "contentHash": "e2fdad856a01e38d",
+      "title": "JM-HR-WORKSPACE-NAVIGATION-01 — Execution Log",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-25",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · JM-HR-WORKSPACE-NAVIGATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-FINAL-ACCEPTANCE.md",
+      "bytes": 14366,
+      "contentHash": "821dba3b1d4711cc",
+      "title": "JM-HR-WORKSPACE-NAVIGATION-01 — Final Acceptance Report",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-25",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · JM-HR-WORKSPACE-NAVIGATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-HR-WORKSPACE-SETTINGS-01-EXECUTION-LOG.md",
+      "bytes": 21719,
+      "contentHash": "e63817ed75bd7bfa",
+      "title": "JM-HR-WORKSPACE-SETTINGS-01 — Execution Log (BLOCKED)",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-24",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · JM-HR-WORKSPACE-SETTINGS-01"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md",
+      "bytes": 15448,
+      "contentHash": "d165ef5c02a0c4bf",
+      "title": "JM-HR-WORKSPACE-SETTINGS-01 — HR Intelligence Workspace Settings Foundation",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · JM-HR-WORKSPACE-SETTINGS-01"
+      ],
+      "assetRefCount": 1,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-JOB-DETAILS-TRANSLATION-HOTFIX-01-PRODUCTION.md",
@@ -15749,6 +15910,884 @@
       "assetRefCount": 0,
       "hasDeployEvidence": false,
       "flags": []
+    },
+    {
+      "path": "docs/reports/MAYS-HR-DATA-FOUNDATION-DEV-01-EXECUTION_LOG.md",
+      "bytes": 10589,
+      "contentHash": "e8ab1dfea5e9307d",
+      "title": "MAYS-HR-DATA-FOUNDATION-DEV-01 — Read-only Discovery",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-28",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-28 · MAYS-HR-DATA-FOUNDATION-DEV-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md",
+      "bytes": 18370,
+      "contentHash": "a2ce35b73267e590",
+      "title": "MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": "** `READY_FOR_OWNER_DECISION`",
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-28 · MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": []
+    },
+    {
+      "path": "docs/reports/MAYS-HR-DATA-WORKSPACE-02-EXECUTION_LOG.md",
+      "bytes": 11371,
+      "contentHash": "ab35ff903dbb5a99",
+      "title": "MAYS-HR-DATA-WORKSPACE-02 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-28",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-28 · MAYS-HR-DATA-WORKSPACE-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md",
+      "bytes": 27513,
+      "contentHash": "01923d1b51e722ac",
+      "title": "MAYS-HR-DATA-WORKSPACE-02 — Functional Acceptance, Data Lifecycle & Profile Security",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-29",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-29 · MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-DUAL-LAYOUT-DESIGN-04-EXECUTION_LOG.md",
+      "bytes": 9076,
+      "contentHash": "d1de3ebbbcb55dec",
+      "title": "MAYS-HR-DUAL-LAYOUT-DESIGN-04 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-DUAL-LAYOUT-DESIGN-04"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-EXCHANGE-CONTRACT-01-EXECUTION_LOG.md",
+      "bytes": 10356,
+      "contentHash": "24d164203c024d7b",
+      "title": "MAYS-HR-EXCHANGE-CONTRACT-01 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-28",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-28 · MAYS-HR-EXCHANGE-CONTRACT-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FACE-LAYER-CORRECTION-03-EXECUTION_LOG.md",
+      "bytes": 6924,
+      "contentHash": "5e3eb5eee8c97728",
+      "title": "MAYS-HR-FACE-LAYER-CORRECTION-03 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-FACE-LAYER-CORRECTION-03"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P0-EXECUTION_LOG.md",
+      "bytes": 11093,
+      "contentHash": "3b64dc0c6be91a3a",
+      "title": "MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01 — P0 Contract and Pipeline Plan",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-25",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P1-EXECUTION_LOG.md",
+      "bytes": 6429,
+      "contentHash": "9905f12aba4f7fd0",
+      "title": "MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01 — P1 WS-A / WS-B",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-25",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P2-EXECUTION_LOG.md",
+      "bytes": 7093,
+      "contentHash": "539fd0844ea9e8bf",
+      "title": "MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01 — P2 WS-C / WS-D",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-25",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-25 · MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P2"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P3-EXECUTION_LOG.md",
+      "bytes": 9893,
+      "contentHash": "85927b7601e067c3",
+      "title": "MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01 — P3 Integration and P4 QA",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P3-P4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P4-REMEDIATION-REVIEW.md",
+      "bytes": 12513,
+      "contentHash": "4ca7116bf1d850a5",
+      "title": "MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01 — P4 Remediation and Independent Review",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": "2026-12-23",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-ALPHA-ORCHESTRA-01-P4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-FINAL-REPORT.md",
+      "bytes": 8859,
+      "contentHash": "37a65916a373f5f6",
+      "title": "MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02 — Final Report",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P5"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P0-EXECUTION_LOG.md",
+      "bytes": 11441,
+      "contentHash": "4a7c34a30a107d61",
+      "title": "MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02 — P0 Preparation",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P1-EXECUTION_LOG.md",
+      "bytes": 7140,
+      "contentHash": "3aa30ba29f6b78d5",
+      "title": "MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02 — P1 WS-A / WS-B",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P2-EXECUTION_LOG.md",
+      "bytes": 7005,
+      "contentHash": "46ce6a4727bc0aad",
+      "title": "MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02 — P2 WS-C / WS-D",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P2"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P3-EXECUTION_LOG.md",
+      "bytes": 7276,
+      "contentHash": "1224325377e7ae56",
+      "title": "MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02 — P3 WS-E / WS-F",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P4-EXECUTION_LOG.md",
+      "bytes": 10680,
+      "contentHash": "2196a30b5dd944f7",
+      "title": "MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02 — P4 Shared Integration & Independent Review",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-FUNCTIONAL-EXPANSION-ORCHESTRA-02-P4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-COCKPIT-UX-01-EXECUTION_LOG.md",
+      "bytes": 27415,
+      "contentHash": "392f42e705c91761",
+      "title": "MAYS-HR-INTELLIGENCE-COCKPIT-UX-01 — Execution Log / Partial Checkpoint",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-COCKPIT-UX-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-FINAL-REPORT.md",
+      "bytes": 14792,
+      "contentHash": "1be43f9763d23274",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — Final Report",
+      "category": "docs",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P5"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P0-EXECUTION_LOG.md",
+      "bytes": 11702,
+      "contentHash": "e6410c382d7396dc",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P0 Preparation",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A-EXECUTION_LOG.md",
+      "bytes": 6518,
+      "contentHash": "ad82995bcfb3077c",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P1 WS-A Dashboard",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-A"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-B-EXECUTION_LOG.md",
+      "bytes": 7929,
+      "contentHash": "f1ff187c796fa951",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P1 WS-B Process Consistency",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P1-WS-B"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P2-WS-C-EXECUTION_LOG.md",
+      "bytes": 6716,
+      "contentHash": "67126892869192c1",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P2 WS-C Communication Draft Preservation",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P2-WS-C"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P2-WS-D-EXECUTION_LOG.md",
+      "bytes": 10772,
+      "contentHash": "537cf09fbb46c691",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P2 WS-D Localization & Accessibility",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P2-WS-D"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-E-MOCEF-DISCOVERY-EXECUTION_LOG.md",
+      "bytes": 19675,
+      "contentHash": "3e0bfafa14770d6a",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P3 WS-E MOCEF Reuse Discovery",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-E"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-F-INTEGRATION-EXECUTION_LOG.md",
+      "bytes": 8770,
+      "contentHash": "f010d98e70f9c38a",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P3 WS-F Integrated HR Workflows",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P3-WS-F"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P4-EXECUTION_LOG.md",
+      "bytes": 6688,
+      "contentHash": "9e6d51d887331b6d",
+      "title": "MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03 — P4 Final QA / Review Gate",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-P4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P0-EXECUTION_LOG.md",
+      "bytes": 13659,
+      "contentHash": "2d3d6429c24398eb",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P0 Preparation",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P0"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P1-AGE-SAFETY-EXECUTION_LOG.md",
+      "bytes": 10141,
+      "contentHash": "d71ff9745401babb",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P1 Critical Interview Age Safety",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P1-AGE-SAFETY"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P1-EXECUTION_LOG.md",
+      "bytes": 7304,
+      "contentHash": "fe9b450a35d849cf",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P1 Visual Design & Navigation",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P1"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2-EXECUTION_LOG.md",
+      "bytes": 7516,
+      "contentHash": "e0b5c5a9e0e5f144",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P2 Editor / Analysis and Process UX",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-26",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-26 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2-READABILITY-COMMUNICATION-EXECUTION_LOG.md",
+      "bytes": 10031,
+      "contentHash": "2a68cdca48e721be",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P2 Readability & Communication Validation",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P2"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P3-FRESHNESS-STATUS-EXECUTION_LOG.md",
+      "bytes": 11143,
+      "contentHash": "f59390192483ae72",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P3 Analysis Freshness & Workspace Status",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P3"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P4-WORKSPACE-COMPACT-EXECUTION_LOG.md",
+      "bytes": 14141,
+      "contentHash": "0baa9f135e94d0bd",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P4 Workspace and Compact Working Views",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P4"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P5-P6-ACCEPTANCE-REGRESSION-EXECUTION_LOG.md",
+      "bytes": 16461,
+      "contentHash": "4479f58136233df7",
+      "title": "MAYS-HR-INTELLIGENCE-UX-POLISH-01 — P5 Browser Acceptance & P6 Regression Investigation",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-INTELLIGENCE-UX-POLISH-01-P5-P6"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-HR-RESPONSIVE-DESIGN-FIX-02-EXECUTION_LOG.md",
+      "bytes": 7229,
+      "contentHash": "3f56a63a927f8b20",
+      "title": "MAYS-HR-RESPONSIVE-DESIGN-FIX-02 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-27",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-27 · MAYS-HR-RESPONSIVE-DESIGN-FIX-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-JM-FACE-COMPOSITION-05-EXECUTION_LOG.md",
+      "bytes": 7504,
+      "contentHash": "de6382d456073e81",
+      "title": "MAYS-JM-FACE-COMPOSITION-05 — Execution Log",
+      "category": "execution",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-28",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-28 · MAYS-JM-FACE-COMPOSITION-05"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-JM-FACE-COMPOSITION-05-NAV-GLASS-ALIGNMENT-02.md",
+      "bytes": 1786,
+      "contentHash": "0430b23eba0751da",
+      "title": "MAYS-JM-FACE-COMPOSITION-05 — HR Navigation Glass Alignment",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-28 · MAYS-JM-FACE-COMPOSITION-05-NAV-GLASS-ALIGNMENT-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01.md",
+      "bytes": 1645,
+      "contentHash": "f193519f92629ae6",
+      "title": "MAYS-JM-FACE-COMPOSITION-05 — Career/HR Surface Alignment",
+      "category": "unclassified",
+      "classification": "unclassified",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-28 · MAYS-JM-FACE-COMPOSITION-05-SURFACE-ALIGNMENT-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/MAYS-JOBSEARCH-PROFILE-API-01A-EXECUTION_LOG.md",
