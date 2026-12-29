@@ -663,4 +663,37 @@ The endpoint accepts only `Authorization: Bearer <CRON_SECRET>` (constant-time c
 
 ### MOCEF (2.9.0)
 
-`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. All remote writes remain explicitly blocked; authorized RIS export and session import remain available. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp` (AI-generated static version 2.17.4 illustration, German labels only, no runtime AI call).
+`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. Remote writes originating from the MOCEF import/apply workflow remain explicitly blocked. Existing authorized individual BFF/RIS write operations are unaffected; authorized RIS export and session import remain available. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp` (AI-generated static version 2.17.4 illustration, German labels only, no runtime AI call).
+
+### MOCEF Selective Apply — target scope (`PLANNED`)
+
+This section records the Owner's product target only. It is not evidence of
+current implementation, activation, production availability or a delivery
+commitment; no delivery date or version is promised.
+
+#### TARGET_SCOPE — `PLANNED`
+
+- Import analysis and preview.
+- Categorization and conflict identification.
+- Individual change proposals.
+- Individual user acceptance, modification or rejection.
+- Authorized individual persistence of confirmed changes through existing
+  authorized data-processing and persistence functions.
+- No automatic or blanket mass persistence into RIS.
+
+Confirmed individual changes remain subject to all applicable authentication,
+authorization, validation and consent requirements.
+
+#### CURRENT_IMPLEMENTATION_STATUS
+
+- Remote MOCEF Apply: `BLOCKED`.
+- Remote MOCEF Writes: `BLOCKED`.
+- Selective MOCEF persistence into RIS: `NOT_VERIFIED` / `PLANNED`.
+- Existing authorized individual BFF/RIS operations: unchanged.
+- General RIS write restriction: not introduced.
+
+The Selective Apply target does not lift the existing Remote-MOCEF-Apply block,
+create new permissions or consent, or change existing BFF/RIS behavior. Any
+implementation requires separate authorization, evidence and verification.
+Historical design baseline remains unchanged:
+[MOCEF Import & Conflict Strategy v1](architecture/career-intelligence/MOCEF-IMPORT-CONFLICT-STRATEGY-V1.md).

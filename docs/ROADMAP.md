@@ -49,6 +49,22 @@ This document defines the project phases and the sprint backlog aligned with the
 | Marketing / SEO phases B–G | `PLANNED` | Planning/measurement documents only; no automated monitoring or indexing claims verified here. |
 | Design-system living specification | `PARTIAL` / `NOT_VERIFIED` debt | 19/19 historical items reconciled in `MAYS-JM-DOC-DESIGN-SYSTEM-RECONCILIATION.md`; unresolved debt stays in `MAYS-JM-DOC-DESIGN-DEBT-REGISTER.md`; no CSS/runtime changes. |
 
+### MOCEF Selective Apply — target scope (`PLANNED`)
+
+**TARGET_SCOPE — `PLANNED`:** user-controlled selective data processing for
+MOCEF: import analysis and preview, categorization and conflict identification,
+individual change proposals, individual user acceptance/modification/rejection,
+and authorized individual persistence of confirmed changes through existing
+authorized data-processing and persistence functions; no automatic mass
+persistence into RIS. This is a product target only; no implementation
+commitment, version or delivery date is promised.
+
+**CURRENT_IMPLEMENTATION_STATUS:** Remote MOCEF Apply `BLOCKED`; Remote MOCEF
+Writes `BLOCKED`; selective MOCEF persistence into RIS `NOT_VERIFIED` /
+`PLANNED`; existing authorized individual BFF/RIS operations unchanged; no
+general RIS write restriction introduced. See `docs/ARCHITECTURE.md`
+`MOCEF Selective Apply — target scope (PLANNED)`.
+
 ### Blocked / unresolved dependencies
 
 | Area | Status | Blocker / decision |
