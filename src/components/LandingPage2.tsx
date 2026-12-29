@@ -69,7 +69,7 @@ interface Lp2Copy {
 const STRINGS: Record<Lp2Lang, Lp2Copy> = {
   de: {
     eyebrow: "MAY'S JOB MATCHER",
-    titleA: "Finde Jobs,",
+    titleA: "Mays Jobsearch",
     titleAccent: "die wirklich zu dir passen.",
     demoButtonLabel: "Demo ausprobieren",
     subtitle:
@@ -147,7 +147,7 @@ const STRINGS: Record<Lp2Lang, Lp2Copy> = {
   },
   en: {
     eyebrow: "MAY'S JOB MATCHER",
-    titleA: "Find jobs",
+    titleA: "Mays Jobsearch",
     titleAccent: "that really fit you.",
     demoButtonLabel: "Try the demo",
     subtitle:
@@ -258,9 +258,7 @@ export default function LandingPage2(): React.ReactElement {
         <div className="lp2-hero-content">
           <p className="lp2-kicker">{t.eyebrow}</p>
           <h1 className="lp2-title">
-            {t.titleA}{" "}
-            <br />
-            <span className="lp2-title-accent">{t.titleAccent}</span>{" "}
+            {t.titleA}
             <MatchPulse label={t.matchPulseLabel} />
           </h1>
           <p className="lp2-subtitle">{t.subtitle}</p>
