@@ -52,13 +52,13 @@ Die lokale UI-/Modus-Umschaltung ist **keine Autorisierungsgrenze**. Sie ersetzt
 
 ## 4. Quellen und Referenzen
 
-Die HR-Evidenz liegt auf dem HR-Branch/Worktree und ist nicht Teil des Production-Repository-Stands `5ad627e`:
+Die HR-Evidenz liegt auf dem HR-Branch/Worktree und ist nicht Teil des Production-Repository-Stands `5ad627e`. Die folgenden Berichtsnamen sind daher ausschließlich branch-lokale Quellen des HR-Branches (dort unter dessen Berichtsverzeichnis) und keine Pfade dieses Docs-Branches:
 
-- `docs/reports/JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md`
-- `docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md`
-- `docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-FINAL-REPORT.md`
-- `docs/reports/MAYS-HR-INTELLIGENCE-UX-POLISH-01-P5-P6-ACCEPTANCE-REGRESSION-EXECUTION-LOG.md`
-- `docs/reports/MAYS-JOBSEARCH-MAIN-CONSOLIDATION-02.md` (lokaler MVC-02-Bericht im HR-Worktree)
-- weitere HR-Berichte unter `docs/reports/` des HR-Branches.
+- `JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md`
+- `JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md`
+- `MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-FINAL-REPORT.md`
+- `MAYS-HR-INTELLIGENCE-UX-POLISH-01-P5-P6-ACCEPTANCE-REGRESSION-EXECUTION-LOG.md`
+- `MAYS-JOBSEARCH-MAIN-CONSOLIDATION-02.md` (lokaler MVC-02-Bericht im HR-Worktree)
+- weitere HR-Berichte im HR-Branch.
 
 Aktueller, für dieses Dokument maßgeblicher Produktions- und Dokumentationsstand: siehe [README](../README.md), [Benutzerhandbuch](USER_GUIDE.md) und [MOCEF-/Career-Architektur](architecture/career-intelligence/README.md).
