@@ -13,7 +13,7 @@
 - Documentation branch: `docs/jm-doc-lifecycle-wave-b-01`; baseline branch head before correction = `6a2d59a50cbd06155f405cc831cca9bd6e24cbd7` (matches `origin/docs/jm-doc-lifecycle-wave-b-01`).
 - Correction worktree: `worktrees/jm-doc-lifecycle-wave-c-03` (clean baseline checkout; existing dirty worktree `worktrees/jm-doc-lifecycle-wave-b` was not touched).
 - Baseline branch diff `5ad627ea...6a2d59a5` (actual `git diff --name-status`): **22 Markdown paths — 4 added, 18 modified**.
-- Correction pass `5ad627ea` working-tree diff: **only Markdown** in the eight correction files listed in §2; no runtime, CSS, TypeScript, API, test, dependency, Terraform, AWS, Cognito or RIS changes.
+- Correction pass diff `6a2d59a5..HEAD` (local correction commits): **only Markdown** in the eight correction files listed in §2; the combined branch diff `5ad627ea...HEAD` remains the 22 Markdown paths (4 added, 18 modified) documented in §2.1. No runtime, CSS, TypeScript, API, test, dependency, Terraform, AWS, Cognito or RIS changes.
 - Historical design-system source `DESIGN-SYSTEM-02-REPORT.md` blob `8c0882579eb47f6c82293f74b826cf46f2f06b1a` remained byte-identical (verified against baseline and working tree; the historical file was not edited).
 
 ## 2. Actual File Inventory
@@ -81,7 +81,7 @@ Note: no total-suite test count is claimed for the documentation branch in this 
 | AC-C07 | HR development separated from production | `PASS (self-check)` | `docs/HR_DEVELOPMENT_STATUS.md` states Draft PR #186 blocked, not production; exact CI test failure/CodeQL-blocked/classification-owner-decision recorded; no full-suite PASS claimed. |
 | AC-C08 | All 19 historical DS items classified/reconciled | `PASS (self-check)` | 19/19 items, declared vocabulary only, counts `1/8/0/5/5/0 = 19`, historical blob preserved; `IMPLEMENTED_STANDARD` removed. |
 | AC-C09 | Implemented vs proposed standards separated | `PASS (self-check)` | `docs/API_INVENTORY.md` mismatches/open decisions and `docs/DESIGN_SYSTEM.md` Known design debt (12 items) explicit; no implementation claim for open items. |
-| AC-C10 | Historical artifacts and scope boundaries preserved | `PASS (self-check)` | `DESIGN-SYSTEM-02-REPORT.md` blob unchanged; correction is eight Markdown files only; no runtime/RIS/AWS/Terraform/Cognito change; no push/PR/merge/release/deploy. |
+| AC-C10 | Historical artifacts and scope boundaries preserved | `PASS (self-check)` | `DESIGN-SYSTEM-02-REPORT.md` blob unchanged; correction diff vs `6a2d59a5` is eight Markdown files only (full branch vs `main`: 22 Markdown files per §2.1); no runtime/RIS/AWS/Terraform/Cognito change; no push/PR/merge/release/deploy. |
 
 ## 6. Status Distinction
 

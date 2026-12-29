@@ -25,7 +25,7 @@ All **19** historical design-system items (DS01–DS19) from `DESIGN-SYSTEM-02-R
 | `SUPERSEDED` | 0 |
 | **Total** | **19** |
 
-The counts are computed from the 19 item sections below. The five items previously labeled `PARTIALLY_RESOLVED` (DS02, DS05, DS09, DS11, DS13) are classified as `PARTIALLY_RESOLVED`: the relevant standard is documented in part, but each retains a listed follow-up or incomplete token/accessibility aspect. No item uses a status outside the declared vocabulary.
+The counts are computed from the 19 item sections below. At `6a2d59a5`, DS02, DS05, DS09, DS11 and DS13 carried the undeclared label `IMPLEMENTED_STANDARD`; they are now classified as `PARTIALLY_RESOLVED` because the relevant standard is documented in part, but each retains a listed follow-up or incomplete token/accessibility aspect. (DS01, DS14 and DS18 already carried `PARTIALLY_RESOLVED` at `6a2d59a5` and remain so; the other items keep their declared statuses.) No current item uses a status outside the declared vocabulary.
 
 ---
 
