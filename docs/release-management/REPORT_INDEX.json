@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398683008
+    "bytes": 398690757
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 824,
+      "entries": 825,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-30",
       "reportRefs": 869,
@@ -148,10 +148,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1173,
+      "tokens": 1176,
       "verified": true,
       "numericRunOrDeploymentIds": 111,
-      "uuidFragments": 66,
+      "uuidFragments": 69,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -292,6 +292,7 @@
       "0df5f3a": "verified",
       "0eaba37": "verified",
       "0eb3fe96a7e506e5c08e53816b7cc1c27b4e48f3": "crossRepoRis",
+      "0f479118": "uuidFragments",
       "0f59406": "verified",
       "0f68857": "verified",
       "0fa6941": "verified",
@@ -462,6 +463,7 @@
       "364cfb4": "verified",
       "364cfb4f": "verified",
       "364cfb4f2cb159e74809401d609d3dce3bcb28e7": "verified",
+      "368672c9": "uuidFragments",
       "36ad888e": "uuidFragments",
       "36b2626": "verified",
       "36ca447": "verified",
@@ -1000,6 +1002,7 @@
       "a665e4d": "verified",
       "a67d384a": "verified",
       "a69325b": "verified",
+      "a6bd3c1a": "uuidFragments",
       "a738122f": "verified",
       "a77df49": "verified",
       "a7d0ede": "verified",
@@ -16873,8 +16876,8 @@
     },
     {
       "path": "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md",
-      "bytes": 211514,
-      "contentHash": "5e23cd1d4c402f67",
+      "bytes": 219263,
+      "contentHash": "14268c82bbd0c928",
       "title": "MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01",
       "category": "unclassified",
       "classification": "unclassified",

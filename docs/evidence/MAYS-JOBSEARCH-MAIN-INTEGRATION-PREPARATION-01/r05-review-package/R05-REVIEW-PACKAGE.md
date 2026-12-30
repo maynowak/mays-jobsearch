@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-30T10:30:43Z · **Mission:** `MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01` · **Phase:** `RESUME_7_R05_REVIEW_PREPARATION` · **Target release:** `2.18.0`
 
-**Status:** `HUMAN_REVIEW_PATH_AUTHORIZED_OD_R05_01 / REVIEWER_ASSIGNMENT_PENDING / REVIEW_EXECUTION_NOT_YET_AUTHORIZED` · **Reviewer:** `UNASSIGNED` · **R05_STATUS:** `WAITING_FOR_OWNER` · **Production security acceptance:** `NOT_GRANTED`
+**Status:** `REFRESHED_FOR_NEW_TARGET_AWAITING_OWNER_CONFIRMATION / 42 CASES NOT_RUN / OD-R05-01 UNCHANGED` · **Reviewer:** `UNASSIGNED` · **R05_STATUS:** `WAITING_FOR_OWNER` · **Execution:** `NOT_YET_AUTHORIZED` · **Production security acceptance:** `NOT_GRANTED`
 
 > This package prepares evidence for an independent R05 review. It contains **no fabricated review verdict, findings, reviewer identity, model attestation or independence claim**. The review has **not** been executed.
 
@@ -10,14 +10,14 @@
 
 | Item | Value |
 | --- | --- |
-| Reviewed integration commit SHA (`reviewed_commit_sha`) | `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` |
-| Remote integration head | `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` (`integration/jm-main-preparation-01`) |
-| Local evidence snapshot commit (docs-only child, unpushed) | `9e43d74381a4adc4fa569b95a0242f77060d642e` |
+| Reviewed integration commit SHA (`reviewed_commit_sha`, proposed new target; Owner confirmation pending) | `368672c941757c622619c4a97632d0237239af7d` |
+| Remote integration head (unchanged until authorized push) | `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` (`integration/jm-main-preparation-01`) |
+| New local integration/evidence snapshot (signed merge; final docs-only child pending handoff) | `368672c941757c622619c4a97632d0237239af7d` |
 | Main baseline | `5ad627eaaf4287553759372afe8165bd567e2f36` (unchanged) |
 | Target release / package version | `2.18.0` / `2.18.0` |
-| Preview commit bound | `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` (full SHA verified in both preview bundles) |
+| Preview commit bound (historical b1d4 target; F09-F12 preview is `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d` per source evidence) | `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` / `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d` |
 
-**Binding rule:** `reviewed_commit_sha` is `b1d4f45f…`; `9e43d743…` is a docs/evidence-only local child that packages the review evidence and does not change product code, tests, build configuration, deployment configuration or release metadata. Any change to the product/integration commit invalidates this package and requires new Owner authorization and a new exact-HEAD review.
+**Binding rule:** Proposed product/integration review target is now `368672c941757c622619c4a97632d0237239af7d` (signed local merge of `0f479118970e756034badd17732bcfd36ca1fc4c` + `a6bd3c1ab61954063dc027edc9a831ce9aa632f6`), replacing the previous target `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; old b1d4 evidence remains historically preserved. The final local signed docs/evidence checkpoint is a docs-only child of `368672c941757c622619c4a97632d0237239af7d` and remains unpushed. R05 rebinding requires explicit Owner confirmation; any product change invalidates scope and requires new Owner authorization/review.
 
 ## 2. PR ancestry and integration history
 
@@ -209,4 +209,28 @@ REVIEWER_SUBSTITUTION: PROHIBITED
 R05_REVIEWER: UNASSIGNED
 R05_STATUS: WAITING_FOR_OWNER
 NEXT_CHECKPOINT: OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION
+```
+
+---
+
+## Resume 8 Target Rebind Preparation
+
+**Date:** 2026-12-30T13:17:00Z · **Phase:** `RESUME_8_F09_F12_INTEGRATION_REFRESH` · **Previous target:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` (historical evidence retained) · **Proposed new target:** `368672c941757c622619c4a97632d0237239af7d` · **Target release:** `2.18.0` · **Owner confirmation:** `PENDING`.
+
+- F09/F10/F11/F12 implementation, tests, original 45-input matrix, 17-input exploratory matrix, preview evidence and integration conflict resolution were merged into local integration commit `368672c941757c622619c4a97632d0237239af7d` (parents `0f479118970e756034badd17732bcfd36ca1fc4c` + `a6bd3c1ab61954063dc027edc9a831ce9aa632f6`; signed/verified). Remote integration remains `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` until separately authorized push.
+- New diff vs main: **230 files, +35,728/−393**; new F09-F12 delta vs previous integration: 22 files/+1,674/−33. All new product changes are included in this review package and are subject to R05.
+- Merged-target validation: original 90/90, exploratory 34/34, total 124/124; HR/workspace 30 files/433 tests; MOCEF HR validator 7/7; DE/EN REVIEW localization and stale-state PASS; browser isolation PASS; build PASS; release:verify 6/6; readiness PASS; report index/audit/diff PASS.
+- R05 governance unchanged: **all 42 cases remain `NOT_RUN` (0 executed)**; `R05_REVIEWER=UNASSIGNED`; `R05_STATUS=WAITING_FOR_OWNER`; `REVIEW_EXECUTION=NOT_YET_AUTHORIZED`; OD-R05-01 remains unchanged and historically preserved; no automatic R05 attestation/verdict; final rebinding of R05 target requires explicit Owner confirmation.
+- Old b1d4f45f… package/evidence and review attempts remain preserved historically; prior previews/OD-R05-01 artifacts are unchanged.
+
+```text
+R05_PACKAGE_STATUS: REFRESHED_FOR_NEW_TARGET_AWAITING_OWNER_CONFIRMATION
+R05_REVIEW_TARGET: 368672c941757c622619c4a97632d0237239af7d (proposed; old b1d4f45f7b676dacd8760c1a4f1795a610b5d6da historical)
+R05_REVIEWER: UNASSIGNED
+R05_EXECUTED: 0/42
+R05_CASES_PREPARED: 42
+R05_CASES_TOTAL: 42
+R05_STATUS: WAITING_FOR_OWNER
+OD_R05_01: UNCHANGED
+FINAL_REBINDING_OWNER_CONFIRMATION: PENDING
 ```

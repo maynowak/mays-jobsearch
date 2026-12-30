@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "1b40357de3187fed20e30c231d0e3a7816906680c99f5c1603aef2867fded920",
-  "reviewReason": "Resume 8: integrate F09-F12 HR safety remediation into local integration with preserved integration/R05 evidence"
+  "shaTokenEvidenceSha256": "9536324b27bffe414986b8c74f963689e9cc42dfb77753222965d00330953f38",
+  "reviewReason": "Resume 8: merged F09-F12 integration with canonical audit resolution and refreshed R05 package target"
 }

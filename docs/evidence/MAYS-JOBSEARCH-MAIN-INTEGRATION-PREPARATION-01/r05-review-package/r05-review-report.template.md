@@ -1,6 +1,8 @@
 # R05 Independent Review Report — TEMPLATE ONLY
 
-**Status:** `PENDING_INDEPENDENT_REVIEW` · **Human review path authorized by OD-R05-01; reviewer assignment PENDING; review execution NOT_YET_AUTHORIZED** · **Reviewer:** `UNASSIGNED` · **Reviewed commit SHA:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Evidence snapshot commit:** `9e43d74381a4adc4fa569b95a0242f77060d642e` · **Target release:** `2.18.0`
+**Status:** `PENDING_INDEPENDENT_REVIEW` · **Human review path authorized by OD-R05-01; proposed target refreshed to 368672c9…; Owner target confirmation PENDING; reviewer assignment PENDING; review execution NOT_YET_AUTHORIZED** · **Reviewer:** `UNASSIGNED` · **Reviewed commit SHA:** `368672c941757c622619c4a97632d0237239af7d` · **Evidence snapshot commit:** `368672c941757c622619c4a97632d0237239af7d` · **Target release:** `2.18.0`
+
+> **Resume 8 target note:** proposed review target is `368672c941757c622619c4a97632d0237239af7d` (previous `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` historical evidence preserved); Owner confirmation of rebinding is pending; all 42 cases remain NOT_RUN and reviewer remains UNASSIGNED.
 
 > This is an unfilled template. It is not a review report, finding list, verdict or independence attestation. OD-R05-01 (OWNER_DECISION) authorizes the independent human review path only for organizational preparation and later execution after explicit reviewer assignment; it is not an exception from R05 acceptance criteria. The named authorized independent reviewer must complete and attest every field before any R05 evidence exists.
 
@@ -11,7 +13,7 @@
 - `reviewer.model` (required; `UNASSIGNED`/null now; OD-R05-01 authorizes the human review path; later assignment/execution documentation must explicitly record the human attestation representation e.g. `human:<reviewer-id>/attestation` without silently changing the contract):
 - `independence_evidence` (required; written attestation no implementer/Commander/PR-author/delegate/conflict role):
 - `read_only_attestation` (required; no edits/tests/network mutation/secrets/production data/deployment actions):
-- `exact_head_attestation` (required; `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` confirmed at review start and end; evidence snapshot `9e43d74381a4adc4fa569b95a0242f77060d642e` docs-only):
+- `exact_head_attestation` (required; `368672c941757c622619c4a97632d0237239af7d` confirmed at review start and end; evidence snapshot `368672c941757c622619c4a97632d0237239af7d` docs-only):
 - `review.report` (required; this completed signed/attributed report at an existing evidence path):
 
 ## Required result fields (not filled)
@@ -20,7 +22,7 @@
 - `findings`: NOT_COLLECTED — no findings fabricated; finding schema requires Finding-ID, test case, severity (`BLOCKER`/`HIGH`/`MEDIUM`/`LOW`/`INFO`), observation, expected behavior, evidence reference, affected component, recommended action and status
 - `reviewer.model`: UNASSIGNED
 - `independence_evidence`: PENDING_REVIEWER_ATTESTATION
-- `reviewed_commit_sha`: `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`
+- `reviewed_commit_sha`: `368672c941757c622619c4a97632d0237239af7d`
 - `review_scope`: record all 42 R05 cases and PASS/FAIL/BLOCKED/NOT_RUN counts; exact HEAD; Owner decision `PENDING`; owner date blank; R05_STATUS `WAITING_FOR_OWNER`
 - `recommendation`: PENDING_INDEPENDENT_REVIEW (not PASS/FAIL/CONDITIONAL)
 - `signature_or_attestation`: PENDING
@@ -42,8 +44,8 @@ DECISION: AUTHORIZE_HUMAN_REVIEW_PATH
 REVIEWER_ASSIGNMENT: PENDING
 REVIEW_EXECUTION: NOT_YET_AUTHORIZED
 R05_REVIEW_TEMPLATE_STATUS: TEMPLATE_ONLY / NOT_EXECUTED
-REVIEW_TARGET_SHA: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
-EVIDENCE_SNAPSHOT_SHA: 9e43d74381a4adc4fa569b95a0242f77060d642e
+REVIEW_TARGET_SHA: 368672c941757c622619c4a97632d0237239af7d
+EVIDENCE_SNAPSHOT_SHA: 368672c941757c622619c4a97632d0237239af7d
 REVIEWER: UNASSIGNED
 REVIEW_EXECUTION_AUTHORIZED: false
 R05_STATUS: WAITING_FOR_OWNER

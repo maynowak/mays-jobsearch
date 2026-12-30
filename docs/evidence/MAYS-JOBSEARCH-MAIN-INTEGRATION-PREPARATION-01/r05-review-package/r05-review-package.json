@@ -7,7 +7,7 @@
   "phase": "RESUME_7_R05_REVIEW_PREPARATION",
   "targetRelease": "2.18.0",
   "status": {
-    "reviewPackageStatus": "HUMAN_REVIEW_PATH_AUTHORIZED_OD_R05_01 / REVIEWER_ASSIGNMENT_PENDING / REVIEW_EXECUTION_NOT_YET_AUTHORIZED",
+    "reviewPackageStatus": "REFRESHED_FOR_NEW_TARGET_AWAITING_OWNER_CONFIRMATION / 42 CASES NOT_RUN / OD-R05-01 UNCHANGED",
     "reviewExecution": "NOT_YET_AUTHORIZED",
     "r05Status": "WAITING_FOR_OWNER",
     "r05Reviewer": "UNASSIGNED",
@@ -20,18 +20,21 @@
   "reviewTarget": {
     "repository": "maynowak/mays-jobsearch",
     "integrationBranch": "integration/jm-main-preparation-01",
-    "reviewedCommitSha": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
+    "reviewedCommitSha": "368672c941757c622619c4a97632d0237239af7d",
     "remoteIntegrationHead": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
-    "evidenceSnapshotCommitSha": "9e43d74381a4adc4fa569b95a0242f77060d642e",
-    "evidenceSnapshotParentSha": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
-    "evidenceSnapshotScope": "docs/evidence only; no product/test/config change",
+    "evidenceSnapshotCommitSha": "368672c941757c622619c4a97632d0237239af7d",
+    "evidenceSnapshotParentSha": "0f479118970e756034badd17732bcfd36ca1fc4c",
+    "evidenceSnapshotScope": "merged integration commit including F09-F12 product/test/evidence and preserved integration/R05 evidence; final docs-only checkpoint child follows unpushed",
     "mainBaselineSha": "5ad627eaaf4287553759372afe8165bd567e2f36",
     "targetRelease": "2.18.0",
     "packageVersion": "2.18.0",
     "previewCommitShaBound": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
-    "bindingNote": "Product/integration review target is b1d4f45f… (remote integration HEAD and exact preview commit). Local evidence snapshot 9e43d743… is a docs-only child and is not pushed; any HEAD change invalidates scope and requires new Owner authorization/review.",
-    "latestDocsOnlyEvidenceCommit": "acaecb8f6459864828b184ef598caadb432f5de8",
-    "decisionCheckpointNote": "OD-R05-01 decision evidence checkpoint is created as a signed docs-only local child of acaecb8f… and remains unpushed; product review target stays b1d4f45f…"
+    "bindingNote": "Proposed product/integration review target is 368672c9… (signed merge of 0f479118… and source a6bd3c1a…). Previous target b1d4f45f… and its evidence remain historically preserved. Remote integration remains b1d4f45f… (no push). Final rebinding requires explicit Owner confirmation; final local evidence checkpoint is a docs-only unpushed child; any product change invalidates scope.",
+    "latestDocsOnlyEvidenceCommit": "0f479118970e756034badd17732bcfd36ca1fc4c",
+    "decisionCheckpointNote": "OD-R05-01 decision evidence preserved historically; Resume 8 local merge/evidence checkpoint follows as signed docs-only child of 368672c9… and remains unpushed; new R05 target requires Owner confirmation.",
+    "previousReviewTarget": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
+    "previousEvidenceSnapshotCommitSha": "9e43d74381a4adc4fa569b95a0242f77060d642e",
+    "previousLatestDocsOnlyEvidenceCommit": "acaecb8f6459864828b184ef598caadb432f5de8"
   },
   "prAncestry": [
     {
@@ -111,9 +114,9 @@
   "baselineAndDiff": {
     "command": "git diff --stat 5ad627eaaf4287553759372afe8165bd567e2f36..b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
     "baseSha": "5ad627eaaf4287553759372afe8165bd567e2f36",
-    "targetSha": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
-    "fileCount": 216,
-    "insertions": 32222,
+    "targetSha": "368672c941757c622619c4a97632d0237239af7d",
+    "fileCount": 230,
+    "insertions": 35728,
     "deletions": 393,
     "priorIntegrationBaselineAt4f67": {
       "fileCount": 204,
@@ -125,32 +128,63 @@
       "productAreas": [
         "HR Workspace & Settings (PR #186)",
         "Landingpage C00-B (PR #188)",
-        "HR interview safety remediation F01/F02/F06/F07/F08",
         "Docs Wave C and metadata (PR #187)",
+        "HR interview safety remediation F01/F02/F06/F07/F08",
+        "HR interview safety follow-up F09/F10/F11/F12",
         "shared release 2.18.0 version/changelog/package metadata"
       ],
-      "apiSummary": "No api/** changes; no new productive RIS endpoint/client/network path; browser smoke observed only existing GET /api/models at HR entry with 0 additional requests and 0 writes.",
+      "apiSummary": "No api/** changes; F09-F12 changes limited to existing HR safety/eligibility, MOCEF local HR warning validator optional classification, HR tests/E2E and evidence; no new productive RIS/API path.",
       "storageIsolationSummary": "No new DB/S3/DynamoDB/cookie/localStorage/sessionStorage path for HR; local in-memory drafts/selections; existing E2E isolation evidence valid.",
       "landingSummary": "Landingpage C00-B exact H1 separated from tagline; DE/EN and navigation preserved per existing browser evidence and Resume 6 preview smoke.",
       "docsSummary": "Docs Wave C documentation plus HR safety report/evidence and integration report; canonical report index and audit index updated.",
       "outOfScopeConfigCheck": "No .github/, api/, terraform, vercel.json, package dependency or consent/security/IAM/KMS/TLS configuration changes in diff; package.json/lock version metadata 2.18.0 only."
     },
     "conflictResolution": {
-      "mergeCommit": "a4500cf5ddee214cd54db81365a9a35258292e9d",
+      "mergeCommit": "368672c941757c622619c4a97632d0237239af7d",
       "parents": [
-        "4f67a43f02e1cb40be19b51372e464c8c81825a2",
-        "fa9f53bbc35563779e14bf657f6f50485392ec26"
+        "0f479118970e756034badd17732bcfd36ca1fc4c",
+        "a6bd3c1ab61954063dc027edc9a831ce9aa632f6"
       ],
       "resolvedArtifacts": [
         "docs/AI_AUDITLOG.md",
         "docs/AI_AUDITINDEX.md",
         "docs/release-management/REPORT_INDEX.json",
         "docs/release-management/REPORT_INDEX.md",
-        "docs/release-management/SHA_EVIDENCE.json",
-        "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md"
+        "docs/release-management/SHA_EVIDENCE.json"
       ],
-      "summary": "All 15 integration audit entries preserved and combined with 4 HR entries; canonical audit/report index regeneration; dirty integration evidence preserved byte-identically in /tmp/opencode/resume5-preserve before merge; report history retained."
-    }
+      "summary": "Combined audit entries: base 955 + integration-local 3 + source 2 = 960; all entries preserved with no duplicates; audit/report indexes regenerated exclusively with existing generators; pre-merge evidence backup at /tmp/opencode/resume8-premerge; product/report/test/evidence files merged automatically."
+    },
+    "historicalAtPreviousTarget": {
+      "target": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
+      "fileCount": 216,
+      "insertions": 32222,
+      "deletions": 393,
+      "note": "Historical R05 package evidence retained unchanged; old target b1d4f45f… evidence preserved."
+    },
+    "previousIntegrationBaselineAt4f67": {
+      "fileCount": 204,
+      "insertions": 27838,
+      "deletions": 391,
+      "note": "Historical baseline preserved."
+    },
+    "historicalConflictResolutions": [
+      {
+        "mergeCommit": "a4500cf5ddee214cd54db81365a9a35258292e9d",
+        "parents": [
+          "4f67a43f02e1cb40be19b51372e464c8c81825a2",
+          "fa9f53bbc35563779e14bf657f6f50485392ec26"
+        ],
+        "resolvedArtifacts": [
+          "docs/AI_AUDITLOG.md",
+          "docs/AI_AUDITINDEX.md",
+          "docs/release-management/REPORT_INDEX.json",
+          "docs/release-management/REPORT_INDEX.md",
+          "docs/release-management/SHA_EVIDENCE.json",
+          "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md"
+        ],
+        "summary": "All 15 integration audit entries preserved and combined with 4 HR entries; canonical audit/report index regeneration; dirty integration evidence preserved byte-identically in /tmp/opencode/resume5-preserve before merge; report history retained."
+      }
+    ]
   },
   "hrSafetyRemediation": {
     "branch": "feature/jm-hr-interview-safety-remediation-01",
@@ -184,10 +218,34 @@
         "severity": "LOW",
         "summary": "Editable preview inherited documented LOW finding; untouched by safety remediation",
         "status": "KNOWN_OPEN_LOW"
+      },
+      "F09": {
+        "severity": "HIGH",
+        "summary": "wheelchair/no-wheelchair/hearing-loss/German-parents sources blocked through existing SAFETY_RULES/eligibility; 0 questions/agenda/toggles",
+        "status": "FIXED_AND_VERIFIED"
+      },
+      "F10": {
+        "severity": "HIGH",
+        "summary": "mixed semicolon/and professional + personal exclusions classified BLOCK/REVIEW; narrow context stripping; no sentence-wide bypass",
+        "status": "FIXED_AND_VERIFIED"
+      },
+      "F11": {
+        "severity": "MEDIUM",
+        "summary": "narrow health analytics platforms/accessible health dashboards professional contexts allowed; false-positive blocks removed",
+        "status": "FIXED_AND_VERIFIED"
+      },
+      "F12": {
+        "severity": "REVIEW",
+        "summary": "ambiguous physical/accommodation and origin/upbringing wording classified REVIEW with localized human-review hint; excluded from automatic questions/agenda/manual toggles",
+        "status": "FIXED_AND_VERIFIED"
       }
     },
     "keyFiles": [
       "src/lib/hrInterviewAssistant.ts",
+      "src/lib/hrExpansionContracts.ts",
+      "src/components/HrInterviewWorkspace.tsx",
+      "src/lib/mocef/hr/types.ts",
+      "src/lib/mocef/hr/validator.ts",
       "src/i18n.tsx",
       "src/lib/hrInterviewAssistant.test.ts",
       "src/components/HrInterviewWorkspace.test.tsx",
@@ -221,18 +279,39 @@
       "acceptance": "20/20 PASS",
       "unitTestFile": "src/lib/hrInterviewAssistant.test.ts",
       "unitTestCount": 131
+    },
+    "followUpPhase": "FOLLOW_UP_F09_F10_F11_F12",
+    "exploratoryMatrix": {
+      "id": "JM-HR-INTERVIEW-SAFETY-EXPLORATORY-MATRIX-17",
+      "path": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/exploratory-matrix-17.json",
+      "sourcePage": 6,
+      "inputs": 17,
+      "languages": [
+        "de",
+        "en"
+      ],
+      "runs": 34,
+      "expectedBlock": 6,
+      "expectedReview": 7,
+      "expectedAllow": 4,
+      "execution": "34/34 PASS",
+      "sourcePdfPath": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/Mays-Jobsearch-HR-Integration-Retest-2026-12-30.pdf",
+      "sourcePdfSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
     }
   },
   "testEvidence": {
     "hrMatrix": {
       "command": "npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts",
-      "result": "PASS — 1 file / 131 tests; 45/45 inputs; 90/90 DE/EN combinations; acceptance 20/20",
-      "source": "Resume 5 local integration validation; unchanged code reused in Resume 6"
+      "result": "PASS — 1 file / 168 tests; original 45×2=90 + exploratory 17×2=34 = 124/124 matrix combos; acceptance 20/20",
+      "source": "Resume 8 merged integration validation"
     },
     "hrWorkspace": {
       "command": "npx vitest run --maxWorkers=1 <HR/workspace test files>",
-      "result": "PASS — 30 files / 387 tests",
-      "note": "Includes 26 Hr/hr test files plus workspace mode tests; prior report scope 29 files/381 tests was narrower; current run evidence preserved."
+      "result": "PASS — 30 files / 433 tests"
+    },
+    "mocefHrValidator": {
+      "command": "npx vitest run --maxWorkers=1 src/lib/mocef/hr/validator.test.ts",
+      "result": "PASS — 1 file / 7 tests; optional classification compatibility"
     },
     "build": {
       "command": "npm run build",
@@ -242,56 +321,21 @@
       "command": "node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs",
       "result": "PASS — 320/390/430/768/1024/1440 px; keyboard; DE/EN; no additional API requests"
     },
-    "fullSuite": {
-      "command": "npx vitest run --maxWorkers=2",
-      "result": "395 files passed / 3 skipped; 4,753 tests passed / 11 skipped; duration 476.31s; 1 environmental suite failure ip-quota-parallel beforeAll 60s local Docker hook timeout (6 tests skipped)",
-      "historicalBaseline": "Prior integration at 4f67: 396 files passed/3 skipped, 4,629 tests passed/5 skipped; superseded by combined current evidence"
-    },
-    "redisRetry": {
-      "command": "npx vitest run --maxWorkers=1 tests/integration/ip-quota-parallel.test.mjs",
-      "result": "PASS — 1 file / 6 tests"
-    },
-    "combinedProductEvidence": {
+    "historicalFullSuite": {
       "result": "396 files passed / 3 skipped; 4,759 tests passed / 5 skipped; no product/test failure",
       "note": "Combined from full-suite run plus focused Redis retry; first serial full-suite attempt exceeded 900s and is recorded as not completed."
     },
+    "scopeNote": "F09-F12 changes are localized to existing HR safety/eligibility, MOCEF HR validator compatibility, HR tests/E2E and evidence; historical full-suite evidence is preserved as historical baseline and was not rerun for this scoped follow-up.",
     "consentRegressionGate": {
       "command": "npm run test:consent-regression",
       "result": "PASS — all scenarios, zero failures/writes"
     },
     "releaseGates": {
-      "releaseVerify": {
-        "command": "npm run release:verify",
-        "result": "PASS — 6/6 (version consistency, build metadata, release readiness, report index, reference integrity, SEO build artifacts)"
-      },
-      "releaseCheck": {
-        "command": "npm run release:check",
-        "result": "PASS — version 2.18.0, footer/changelog ordering and coverage"
-      },
-      "releaseMetadata": {
-        "command": "npm run release:metadata",
-        "result": "PASS — package/lock/footer/build metadata 2.18.0"
-      },
-      "releaseReadiness": {
-        "command": "npm run release:readiness",
-        "result": "PASS — ledger integrity/consistency 0 findings"
-      },
-      "reportIndexTest": {
-        "command": "npx vitest run --maxWorkers=1 tests/release-management/report-index.test.mjs",
-        "result": "PASS — 30/30"
-      },
-      "reportIndex": {
-        "reportsTopLevel": 879,
-        "nested": 4,
-        "assets": 1335,
-        "orphaned": 910,
-        "validation": "PASS — regressions=0, historical exceptions=12, unclassified=73; drift none"
-      },
-      "audit": {
-        "command": "npm run audit:check",
-        "result": "PASS — 956 entries (Resume 6 snapshot; final checkpoint count updated by canonical index), 908 with report, 879 linked, 0 orphan, 0 new findings"
-      },
-      "scopeAndConfigCheck": "No .github/, api/, vercel.json, terraform, dependency graph, or security/IAM/KMS/TLS configuration changes in integration diff; package version 2.18.0."
+      "releaseVerify": "PASS — 6/6 on merged target",
+      "releaseReadiness": "PASS",
+      "reportIndex": "PASS — canonical",
+      "audit": "PASS — final merged log",
+      "diffCheck": "PASS"
     }
   },
   "browserEvidence": {
@@ -404,9 +448,9 @@
       "note": "These are pre-existing external RIS/AWS/security workstream residuals; no automatic risk acceptance or PASS reclassification by 2.18.0 or R05 preparation."
     },
     "releaseBlockers": [
-      "R05 independent review not executed; reviewer UNASSIGNED; Owner decision/nomination required.",
-      "PR #186/#187/#188 remain OPEN Draft, 0 reviews; release approvals/classifications and changelog/Owner gates remain pending (current read-only check rollup: #186 includes PR release classification FAILURE entry; #187 mergeState UNSTABLE and Vercel Deployments PENDING; #188 checks success but Draft/0 reviews).",
-      "Final human release approval, merge approval, and production deployment/rollback decisions remain NOT_AUTHORIZED; integration push/evidence push already governed separately; no main merge or production deployment authorized.",
+      "R05 independent review not executed; reviewer UNASSIGNED; new R05 target 368672c9… awaiting explicit Owner rebind confirmation; 42 cases remain NOT_RUN.",
+      "PR #186/#187/#188 remain OPEN Draft, 0 reviews; release approvals/classifications and changelog/Owner gates remain pending.",
+      "Final human release approval, merge approval, production deployment and rollback decisions remain NOT_AUTHORIZED; integration push is not authorized in Resume 8.",
       "Pre-existing external security residuals remain documented and not accepted; production security acceptance NOT_GRANTED.",
       "F05 editable preview documented LOW remains untouched by HR safety remediation."
     ]
@@ -550,7 +594,7 @@
     "r05Status": "WAITING_FOR_OWNER",
     "r05ReviewExecutionAuthorized": false,
     "reviewerSubstitutionAuthorized": false,
-    "ownerDecision": "OD-R05-01 — AUTHORIZE_HUMAN_REVIEW_PATH",
+    "ownerDecision": "OD-R05-01 — AUTHORIZE_HUMAN_REVIEW_PATH (unchanged)",
     "ownerDate": null,
     "productionSecurityAcceptance": "NOT_GRANTED",
     "mainMergeAuthorized": false,
@@ -564,7 +608,10 @@
     "selfAttestation": "PROHIBITED",
     "reviewerSubstitution": "PROHIBITED",
     "nextCheckpoint": "OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION",
-    "ownerAcceptanceOfReviewVerdict": "PENDING"
+    "ownerAcceptanceOfReviewVerdict": "PENDING",
+    "r05ReviewTargetStatus": "PROPOSED_AWAITING_OWNER_CONFIRMATION",
+    "r05ReviewTargetPrevious": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
+    "r05ReviewTargetProposed": "368672c941757c622619c4a97632d0237239af7d"
   },
   "reviewArtifacts": {
     "status": "TEMPLATE_ONLY / PENDING_INDEPENDENT_REVIEW / NO FINDINGS OR VERDICT FABRICATED",
@@ -572,7 +619,7 @@
     "review.report": {
       "status": "PENDING_INDEPENDENT_REVIEW",
       "artifact": null,
-      "note": "PENDING_INDEPENDENT_REVIEW; OD-R05-01 human review path authorized for organizational preparation and later execution after explicit reviewer assignment; no report or verdict exists."
+      "note": "PENDING_INDEPENDENT_REVIEW; package refreshed for proposed target 368672c9… awaiting Owner confirmation; OD-R05-01 unchanged; no report or verdict exists."
     },
     "findings": {
       "status": "NOT_COLLECTED",
@@ -588,11 +635,12 @@
       "status": "PENDING_REVIEWER_ATTESTATION",
       "value": null
     },
-    "reviewed_commit_sha": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
-    "evidence_snapshot_commit_sha": "9e43d74381a4adc4fa569b95a0242f77060d642e",
+    "reviewed_commit_sha": "368672c941757c622619c4a97632d0237239af7d",
+    "evidence_snapshot_commit_sha": "368672c941757c622619c4a97632d0237239af7d",
     "reviewerIdentity": "UNASSIGNED",
     "readOnlyAttestation": null,
-    "exactHeadAttestation": null
+    "exactHeadAttestation": null,
+    "previous_reviewed_commit_sha": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da"
   },
   "r05TestCases": [
     {
@@ -1103,7 +1151,7 @@
   "evidenceHashes": {
     "report": {
       "path": "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md",
-      "sha256": "5e23cd1d4c402f673b80c655ac3c342ac72aba15448927d68069576d52468d74",
+      "sha256": "14268c82bbd0c9283349ebda7b59e8b2bdfaa3155b04e4f527f6a08eefcd4888",
       "purpose": "Primary mission report with Resume 1-7 evidence and historical blockers"
     },
     "hrReport": {
@@ -1191,13 +1239,33 @@
     },
     "r05ReviewPackageMarkdown": {
       "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md",
-      "sha256": "85c9979360b0b5a02e0b711a7aacce3665eeb8be43b8b9bde196091e4954ad49",
+      "sha256": "e8d9e5de2ad5b057065a8279f04173e7721263a708ff7e6db68105909e1110c2",
       "purpose": "Human-readable R05 package updated with OD-R05-01"
     },
     "r05ReviewReportTemplate": {
       "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/r05-review-report.template.md",
-      "sha256": "7162d8703d11051d4603f6da822f57692f33fdfa9edee3f8ac5fb8c996b9ad34",
+      "sha256": "839abda0b3b3aadf232149b5c6c8c2373fb32f64df9d1e6ce1648dcb69134453",
       "purpose": "Unfilled R05 report template updated with OD-R05-01 human path state"
+    },
+    "retestPdf": {
+      "path": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/Mays-Jobsearch-HR-Integration-Retest-2026-12-30.pdf",
+      "sha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29",
+      "purpose": "F09-F12 original retest report page 6 source"
+    },
+    "exploratoryMatrix17": {
+      "path": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/exploratory-matrix-17.json",
+      "sha256": "ee73917869e930e30ce79fdad6eacdb89ee9f13b80d4c92d487f741865c2275e",
+      "purpose": "F09-F12 exploratory 17-input/34-run matrix source metadata"
+    },
+    "previewF09F12Result": {
+      "path": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f09-f12-browser-result.json",
+      "sha256": "3f00938482900c4c9255fccc5a08f97348b68b7929b19599bc3c72880a27b4a2",
+      "purpose": "F09-F12 preview UI matrix and manual toggle acceptance result"
+    },
+    "previewF09F12Screenshot": {
+      "path": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f09-f12-warnings-1440.png",
+      "sha256": "436ee9b43bca1ee6f0ede8be9151986163c0e2bdb431d9db3fa919619022f122",
+      "purpose": "F09-F12 preview warnings screenshot"
     }
   },
   "ownerDecision": {
@@ -1221,5 +1289,23 @@
     "reviewerSubstitution": "PROHIBITED",
     "nextCheckpoint": "OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION",
     "decisionDocument": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md"
+  },
+  "reviewTargetRebind": {
+    "status": "PREPARED_AWAITING_OWNER_CONFIRMATION",
+    "previousTarget": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
+    "proposedTarget": "368672c941757c622619c4a97632d0237239af7d",
+    "reason": "F09-F12 HR safety implementation, tests, evidence and preview-acceptance artifacts integrated into local integration branch; previous product state b1d4 is no longer current local product state.",
+    "newProductChangesIncluded": [
+      "F09/F10/F11/F12 HR interview safety rules/classification",
+      "HR REVIEW localization/UI classification",
+      "MOCEF HR optional warning classification compatibility",
+      "F09-F12 unit/component/browser tests and evidence",
+      "F09-F12 exploratory matrix and preview acceptance evidence"
+    ],
+    "oldEvidencePreserved": true,
+    "historicalPackageTarget": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
+    "finalDocsCheckpoint": "signed docs-only child of merge commit; unpushed; final SHA in handoff",
+    "ownerConfirmation": "PENDING",
+    "r05ExecutionAuthorized": false
   }
 }

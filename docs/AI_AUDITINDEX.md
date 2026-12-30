@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 960 |
-| Einträge mit Report-Verweis | 912 |
+| Log-Einträge | 961 |
+| Einträge mit Report-Verweis | 913 |
 | Verknüpfte Reports | 879 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -28,6 +28,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02 | **PARTIAL** — 138 focused tests, build, six-width synthetic browser E2E, `git diff --check` and audit-index check pass; full suite timed out after failures across other suites; owner/privacy decision and commit/push pending | docs/reports/MAYS-HR-DATA-WORKSPACE-02-EXECUTION_LOG.md |
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01 | **READY_FOR_OWNER_DECISION** — six specific test failures reproduced on baseline; full suite still timed out without final summary; local communication content can include personal/confidential data and is currently shown directly after selection | docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md |
 | 2026-12-29 | MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE | **FUNCTIONAL ACCEPTANCE PASS / SECURITY EVIDENCE PARTIAL / FULL SUITE INCOMPLETE / RELEASE NOT GRANTED** — owner decision keeps HR local-alpha fixtures independently available with synthetic provenance; dataset-scoped source-reset invalidation and identity-bound local HR shell pass; lifecycle 126 PASS, auth/BFF 218 PASS, HR/MOCEF 144 PASS (groups overlap); browser reload E2E/build/audit/diff pass | docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md |
+| 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **LOCAL INTEGRATION MERGED / VALIDATION PASS / R05 TARGET REFRESHED AWAITING OWNER CONFIRMATION / NO PUSH** — source F09-F12 implementation and preview evidence merged with all previous integration/OD-R05-01/R05-package history; no main merge, integration push, release, tag or deployment | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **HUMAN_REVIEW_PATH_AUTHORIZED / REVIEWER_ASSIGNMENT PENDING / REVIEW_NOT_YET_AUTHORIZED / R05 WAITING_FOR_OWNER** — Owner decision OD-R05-01 authorizes independent human reviewer path for organizational preparation and later execution only after explicit reviewer assignment; not an exception from existing R05 acceptance criteria; no review verdict, findings, reviewer identity or PASS claimed | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **PACKAGE PREPARED / 42 OF 42 CASES MAPPED, 0 EXECUTED / REVIEW NOT AUTHORIZED / R05 WAITING_FOR_OWNER** — exact target `b1d4f45f…`; evidence snapshot `9e43d743…` preflight verified as docs/evidence-only signed child; remote integration and main unchanged; no model calls, no reviewer substitution, no self-attestation, no push | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **PUSHED / PREVIEW SMOKE PASS / EXACT-HEAD VERIFIED / NO MAIN OR PRODUCTION ACTION** — integration branch fast-forwarded to `b1d4f45f…`; both automatic Vercel previews READY/success and exact full commit SHA plus version 2.18.0 verified in deployed bundles; synthetic demo smoke PASS; no R05 acceptance, main merge, release, tag or production deployment | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |

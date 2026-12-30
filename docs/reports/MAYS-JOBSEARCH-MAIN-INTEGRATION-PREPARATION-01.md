@@ -1551,3 +1551,92 @@ R05_REVIEWER: UNASSIGNED
 R05_STATUS: WAITING_FOR_OWNER
 NEXT_CHECKPOINT: OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION
 ```
+
+---
+
+## Resume 8 — Controlled F09/F10/F11/F12 Integration Refresh
+
+**Date:** 2026-12-30 · **Phase:** `RESUME_8_F09_F12_INTEGRATION_REFRESH` · **Target release:** `2.18.0` · **Previous local integration head:** `0f479118970e756034badd17732bcfd36ca1fc4c` · **Remote integration base:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Source branch:** `feature/jm-hr-interview-safety-f09-f12-01` · **Signed local integration merge commit:** `368672c941757c622619c4a97632d0237239af7d`.
+
+### Preflight and controlled local merge
+
+- Preflight PASS: remote integration exact `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; local integration HEAD exact `0f479118970e756034badd17732bcfd36ca1fc4c`; local evidence commits `9e43d743…`, `acaecb8f…`, `0f479118…` present and SSH-signed/valid; source local exact `a6bd3c1ab61954063dc027edc9a831ce9aa632f6`; source remote exact `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d`; source implementation `3145b5a18f54de8487b7c440ae9c1ab816402026` and evidence commits signed/valid; both worktrees clean; source base `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` and integration base ancestry verified; no unexpected out-of-scope changes.
+- Local merge used explicit `--no-ff` history with parents `0f479118970e756034badd17732bcfd36ca1fc4c` + `a6bd3c1ab61954063dc027edc9a831ce9aa632f6`. Signed merge commit: **`368672c941757c622619c4a97632d0237239af7d`** (SSH signature verified). No integration push, main merge, production deployment, release, tag, PR update or R05 execution.
+- Source commits included in full: `3145b5a1…` (F09-F12 implementation), `fe4ef6ca…` (local evidence checkpoint), `a6bd3c1a…` (final local preview evidence checkpoint). Source remote remains `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d`; local source remains `a6bd3c1ab61954063dc027edc9a831ce9aa632f6`.
+- Preserved integration history/evidence: HR Workspace & Settings, Docs Wave C, Landingpage C00-B, F01/F02/F06/F07/F08, original 45-input matrix, OD-R05-01, prior R05 package/reviewer-unassigned state, Resume 6 preview evidence, Resume 7 package and audit/evidence history.
+
+### Conflict resolution and canonical indexes
+
+- Conflicts occurred only in the five expected generated audit/index files: `docs/AI_AUDITLOG.md`, `docs/AI_AUDITINDEX.md`, `docs/release-management/REPORT_INDEX.json`, `docs/release-management/REPORT_INDEX.md`, `docs/release-management/SHA_EVIDENCE.json`; product/report/test/evidence files merged automatically.
+- `docs/AI_AUDITLOG.md`: deterministic combination of both inserted entry blocks — base 955 + integration-local 3 (Resume6, Resume7, OD-R05-01) + source 2 (F09 implementation, F09 preview) = **960 entries**, zero dropped/duplicate entries; all 5 new entries preserved.
+- `docs/AI_AUDITINDEX.md`: regenerated exclusively with `npm run audit:index`; final audit check after Resume8 documentation: see below. Report index regenerated exclusively with `scripts/release-management/build-report-index.mjs --write` and reviewed `--accept-evidence` for merged evidence; no manual counters.
+- Pre-merge integration files backed up under `/tmp/opencode/resume8-premerge/` (hashes recorded during operation); worktree clean after merge.
+
+### Validation on merged commit
+
+| Gate | Result |
+| --- | --- |
+| Original matrix | **90/90 PASS** — 45 original rows × DE/EN unchanged |
+| Exploratory matrix | **34/34 PASS** — 17 new rows × DE/EN from retest PDF page 6 |
+| Total matrix | **124/124 PASS** — `src/lib/hrInterviewAssistant.test.ts` 168 tests |
+| HR/workspace regression | **PASS — 30 files / 433 tests** |
+| MOCEF HR validator | **PASS — 1 file / 7 tests** |
+| DE/EN REVIEW localization + stale-state | PASS — included in focused HR/workspace and browser E2E |
+| Browser isolation | **PASS** — 320/390/430/768/1024/1440px, keyboard, DE/EN, no additional API requests |
+| Build | **PASS** — `tsc -b && vite build` (existing chunk-size warnings only) |
+| Release verification | **PASS — `release:verify` 6/6**; `release:readiness` PASS; version 2.18.0 |
+| Report index | PASS — canonical, validation regressions=0/historical=12/unclassified=73; drift none |
+| Audit | PASS — final merged log check; `git diff --check` PASS |
+| Contract compatibility | PASS — optional warning classification accepted; legacy warning without field accepted; unknown values rejected; REVIEW UI/analysis fail-closed; no persistence/export/API/RIS/storage changes |
+
+### R05 governance refresh (old evidence retained; Owner confirmation required)
+
+- Previous review target `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` is no longer the current product state. New local product/integration target: **`368672c941757c622619c4a97632d0237239af7d`**; comparison vs `main` is **230 files, +35,728/−393** (previous b1d4 target: 216 files, +32,222/−393; F09–F12 changes: 22 files, +1,674/−33 vs 0f479).
+- `R05-REVIEW-PACKAGE.md`, `r05-review-package.json` and `r05-review-report.template.md` updated for new target and new review diff while retaining previous `b1d4f45f…` package/evidence historically. All **42 R05 cases remain `NOT_RUN` (0 executed)**; reviewer remains `UNASSIGNED`; `R05_STATUS=WAITING_FOR_OWNER`; OD-R05-01 remains unchanged; no automatic attestation/approval; final rebinding remains pending explicit Owner confirmation.
+- Old Review-ticket/evidence files and OD-R05-01 decision artifact remain preserved; no R05 execution, no reviewer identity/finding/verdict fabricated; R05 execution unauthorized.
+
+### Stop state
+
+```text
+PHASE:
+RESUME_8_F09_F12_INTEGRATION_REFRESH
+
+PREVIOUS_LOCAL_INTEGRATION_HEAD:
+0f479118970e756034badd17732bcfd36ca1fc4c
+
+NEW_LOCAL_INTEGRATION_HEAD:
+368672c941757c622619c4a97632d0237239af7d (signed merge commit; final signed docs-only evidence checkpoint follows as direct child and final handoff HEAD)
+
+SOURCE_COMMITS_INCLUDED:
+3145b5a18f54de8487b7c440ae9c1ab816402026
+fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d
+a6bd3c1ab61954063dc027edc9a831ce9aa632f6
+
+SOURCE_SIGNING_STATUS: PASS — all source commits and merge commit SSH signed and verified
+
+CHANGED_FILES: 22 paths vs 0f479 in merge (9 source product/test files, 8 source evidence files, 3 source/docs updates, 5 conflict-resolved generated files + integration report/R05 docs at checkpoint); see git diff
+
+CONFLICT_RESOLUTION: 5 files — combined audit log 960 entries (base 955 + integration 3 + source 2), canonical audit/report indexes regenerated; no dropped entries; pre-merge backup /tmp/opencode/resume8-premerge
+
+ORIGINAL_MATRIX: 90/90 PASS
+EXPLORATORY_MATRIX: 34/34 PASS
+TOTAL_MATRIX: 124/124 PASS
+
+HR_REGRESSION: PASS — 30 files / 433 tests
+CONTRACT_COMPATIBILITY: PASS — MOCEF HR validator 7/7; optional classification compatibility; no persistence/export/API/RIS/storage changes
+BROWSER_E2E: PASS — 320/390/430/768/1024/1440px; keyboard; DE/EN; no additional API requests
+BUILD: PASS
+
+RELEASE_GATES: PASS — release:verify 6/6; release:readiness PASS; diff check PASS
+REPORT_INDEX: PASS — 879 top-level / 4 nested / 1,335 assets / 910 orphaned; regressions=0/historical=12/unclassified=73; drift none
+AUDIT_STATUS: PASS — canonical audit index; final merged entries preserved (report/audit final counts recorded at checkpoint)
+
+R05_PACKAGE_STATUS: REFRESHED_FOR_NEW_TARGET_AWAITING_OWNER_CONFIRMATION / 42 CASES NOT_RUN / OD-R05-01 UNCHANGED
+R05_REVIEW_TARGET: 368672c941757c622619c4a97632d0237239af7d (proposed; old b1d4f45f7b676dacd8760c1a4f1795a610b5d6da historical evidence retained; Owner confirmation required)
+R05_REVIEWER: UNASSIGNED
+R05_EXECUTED: 0/42
+
+REMOTE_INTEGRATION_HEAD: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da — UNCHANGED
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 — UNCHANGED
+NEXT_ACTION: OWNER_REVIEW_AND_INTEGRATION_PUSH_AUTHORIZATION
+```
