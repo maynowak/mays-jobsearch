@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "c21b6fcca8a689a39818b48f557bc0829f189e44b7adf1226f6b58b4ddbf911f",
-  "reviewReason": "OD-R05-02A: short auditlog token references; full target/revision retained in report and package"
+  "shaTokenEvidenceSha256": "84b624873cb3c34105dcd8a4cc9033653b6a6ba28c8b814564300ab6e6861fed",
+  "reviewReason": "Resume 9: record actual pushed integration head 9a72dab7, OD-R05-02A target containment and synthetic preview smoke acceptance"
 }

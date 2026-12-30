@@ -1158,7 +1158,7 @@
   "evidenceHashes": {
     "report": {
       "path": "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md",
-      "sha256": "1940c73092260c2f8c517071edad0599a9bcdccda74017352e0942b0df4e74f0",
+      "sha256": "baf8a375c28aa0fea0a992e28d77e3588d729c14b416cef765f40867fc5edecb",
       "purpose": "Primary mission report with Resume 1-7 evidence and historical blockers"
     },
     "hrReport": {
@@ -1278,6 +1278,16 @@
       "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-02A-REVIEW-TARGET-CONFIRMATION.md",
       "sha256": "2ebbbcba161a89af7a29e16ff69a4f4c8281a032faefe789dcca576973d878e3",
       "purpose": "Owner decision OD-R05-02A confirming R05 product target and evidence revision"
+    },
+    "resume9PreviewResult": {
+      "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/resume9-preview-browser-result.json",
+      "sha256": "7a24bc4a8f02a15ef718f16b80aec24269ebb7459a56db64332f456ad39f7a1c",
+      "purpose": "Resume 9 preview smoke result for actual pushed integration HEAD"
+    },
+    "resume9PreviewScreenshot": {
+      "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/resume9-preview-safety-warnings-1440.png",
+      "sha256": "de285c2bbf337058356877299a6c1c84110d4ef1757f102af5eb7e42367028b7",
+      "purpose": "Resume 9 preview safety warnings screenshot"
     }
   },
   "ownerDecision": {

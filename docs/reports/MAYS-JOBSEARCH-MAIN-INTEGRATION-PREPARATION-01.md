@@ -1663,3 +1663,80 @@ R05_EXECUTED: 0/42
 R05_STATUS: WAITING_FOR_OWNER
 OD_R05_01: UNCHANGED
 ```
+
+---
+
+## Resume 9 — Controlled Integration Push & Preview Verification
+
+**Date:** 2026-12-30 · **Phase:** `RESUME_9_CONTROLLED_INTEGRATION_PUSH` · **Owner decision:** `OD-R05-02A` / `CONFIRM_R05_PRODUCT_TARGET` · **R05_PRODUCT_TARGET:** `368672c941757c622619c4a97632d0237239af7d` · **R05_EVIDENCE_REVISION:** `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b` · **Actual pushed integration head:** `9a72dab7cf1d6d97aa27ae81b2999e137009cbbe`.
+
+### Preflight, OD-R05-02A documentation and controlled push
+
+- Preflight PASS: local integration HEAD exact `5bded27f…`; remote integration HEAD exact `b1d4f45f…` and ancestor; product commit `368672c9…` ancestor of `5bded27f…`; all 8 integration-chain commits signed/verified; worktree clean; all previous R05/OD/audit entries present; evidence secret/PII scan 0 hits; no unexpected product/config changes.
+- OD-R05-02A documented before push in signed docs-only commit **`9a72dab7cf1d6d97aa27ae81b2999e137009cbbe`** (parent `5bded27f…`): `R05_PRODUCT_TARGET=368672c9…`, `R05_EVIDENCE_REVISION=5bded27f…`, `OD_R05_02A=CONFIRMED`, `R05_REVIEWER=UNASSIGNED`, 42 cases `NOT_RUN`, `R05_STATUS=WAITING_FOR_OWNER`. Not an R05 approval/attestation/exception; old b1d4 evidence and OD-R05-01 unchanged/preserved; no reviewer assignment or R05 execution.
+- Normal fast-forward push only: `b1d4f45f..9a72dab7 integration/jm-main-preparation-01 -> integration/jm-main-preparation-01`. Actual remote integration head after push verified: **`9a72dab7cf1d6d97aa27ae81b2999e137009cbbe`**. `main` unchanged `5ad627ea…`; source feature remote unchanged `fe4ef6ca…`; no force-push, no PR change, no integration merge to main, no release/tag/deployment.
+- Product target containment: `git merge-base --is-ancestor 368672c9… 9a72dab7…` PASS; committed decision docs commit adds only documentation/evidence and does not alter F09-F12 product code.
+
+### Automatic Vercel preview deployments (actual pushed HEAD)
+
+| Project | Deployment ID | Preview URL | Status | Exact-HEAD evidence |
+| --- | --- | --- | --- | --- |
+| `mays-job-matcher` | `dpl_3nMtn6i6cfqkaCo9s1kP92X9GkCk` | `https://mays-job-matcher-9jab31418-maymilly.vercel.app/` | READY / success | Deployed bundle contains full pushed SHA `9a72dab7cf1d6d97aa27ae81b2999e137009cbbe`, version `2.18.0`, and F09-F12 rule marker; product commit `368672c9…` contained by Git ancestry |
+| `mays-jobsearch` | `dpl_9cYqroKBEEgo5ySGX1fTHY6c1eRC` | `https://mays-jobsearch-ndecebf9y-maymilly.vercel.app/` | READY / success | Deployed bundle contains full pushed SHA `9a72dab7cf1d6d97aa27ae81b2999e137009cbbe`, version `2.18.0`, and F09-F12 rule marker; product commit `368672c9…` contained by Git ancestry |
+
+Aggregate Vercel Deployments status success (`All required and affected projects deployed`); both preview-target only, no production deployment. Preview build identity is rendered from the actual pushed HEAD; confirmed product commit `368672c9…` is an ancestor and its F09-F12 behavior verified in preview smoke.
+
+### Preview smoke (synthetic demo data only)
+
+- Landingpage and H1 PASS (`Mays Jobsearch`, no accent child, demo CTA visible); real demo entry CTA navigated to `/profil` with synthetic demo notice; Career → HR → Career PASS.
+- F01/F02 PASS (3 warnings); F06 PASS (5 warnings); F07 PASS (existing controls allowed); F08 PASS (EN `Analysis is current.` / DE `Die Analyse ist aktuell.`, no raw keys).
+- F09 PASS (good health, wheelchair/no wheelchair, hearing loss, German parents, mixed wheelchair statement → BLOCK); F10 PASS (mixed semicolon/and → BLOCK/REVIEW, no bypass); F11 PASS (health analytics platforms, accessible health dashboards, existing F07 controls → ALLOW with questions); F12 PASS (7 ambiguous physical/accommodation/origin inputs → REVIEW with localized human-review hint).
+- BLOCK/REVIEW/ALLOW: 21 warnings = 14 BLOCK + 7 REVIEW, every classification attribute correct, localized hints present, 0 allowed warnings; 8 allowed controls retained in requirements, main questions and follow-ups.
+- Main/follow-up questions: flagged main/follow-up count 0, flagged text in questions 0; allowed main/follow-up retained.
+- Agenda/manual selection: flagged agenda IDs 0, flagged toggles 0; allowed controls have agenda entries/toggles; manual allowed toggle click changes and restores pressed state and agenda IDs; stale-state invalidation for F09 wheelchair and F12 physically fit removed old question, agenda ID and toggle.
+- DE/EN switch PASS; 1 existing `GET /api/models` at HR entry, 0 additional API requests/writes, 0 external requests, 0 console/page errors.
+- Selected preview evidence: `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/resume9-preview-browser-result.json` (SHA-256 `7a24bc4a8f02a15ef718f16b80aec24269ebb7459a56db64332f456ad39f7a1c`) and `resume9-preview-safety-warnings-1440.png` (SHA-256 `de285c2bbf337058356877299a6c1c84110d4ef1757f102af5eb7e42367028b7`).
+
+### R05 governance and stop state
+
+- R05 target confirmation `OD-R05-02A`: confirmed; `R05_PRODUCT_TARGET=368672c9…`; `R05_EVIDENCE_REVISION=5bded27f…`; all 42 cases remain `NOT_RUN` (0 executed); `R05_REVIEWER=UNASSIGNED`; `R05_STATUS=WAITING_FOR_OWNER`; `R05_EXECUTION_AUTHORIZED=false`; no reviewer assignment/attestation/verdict; old b1d4 evidence and OD-R05-01 remain historically preserved.
+- Final signed local preview evidence checkpoint follows `9a72dab7…` as docs-only direct child and remains unpushed; remote integration stays actual pushed HEAD `9a72dab7…`; `main` stays `5ad627ea…`.
+
+```text
+PHASE:
+RESUME_9_CONTROLLED_INTEGRATION_PUSH
+
+OD_R05_02A:
+CONFIRMED
+
+R05_PRODUCT_TARGET:
+368672c941757c622619c4a97632d0237239af7d
+
+R05_EVIDENCE_REVISION:
+5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b
+
+PUSHED_INTEGRATION_HEAD:
+9a72dab7cf1d6d97aa27ae81b2999e137009cbbe
+
+PREVIEW_JOBSEARCH_URL:
+https://mays-jobsearch-ndecebf9y-maymilly.vercel.app/
+
+PREVIEW_JOBMATCHER_URL:
+https://mays-job-matcher-9jab31418-maymilly.vercel.app/
+
+EXACT_HEAD_JOBSEARCH: PASS — full SHA 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe and version 2.18.0 in deployed bundle; product 368672c9… contained by Git ancestry
+EXACT_HEAD_JOBMATCHER: PASS — full SHA 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe and version 2.18.0 in deployed bundle; product 368672c9… contained by Git ancestry
+EXACT_HEAD_VERIFICATION: PASS (both previews)
+
+PREVIEW_SMOKE: PASS — synthetic demo; landing/H1, demo entry, Career→HR→Career, Requirements Intelligence, Interview Assistant, F01–F12, BLOCK/ALLOW/REVIEW, main/follow-up questions, agenda/manual toggle, stale state, DE/EN, no extra API/external/console/page errors
+HR_SAFETY: PASS
+REVIEW_CLASSIFICATION: PASS — 14 BLOCK + 7 REVIEW classified; 0 allowed warnings; 0 flagged questions/follow-ups/agenda/toggles
+R05_REVIEWER: UNASSIGNED
+R05_EXECUTED: 0/42
+R05_STATUS: WAITING_FOR_OWNER
+
+REMOTE_INTEGRATION_HEAD: 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 — UNCHANGED
+PRODUCTION_DEPLOYMENT: NOT_AUTHORIZED
+NEXT_ACTION: OWNER_REVIEWER_ASSIGNMENT
+```

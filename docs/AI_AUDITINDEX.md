@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 962 |
-| Einträge mit Report-Verweis | 914 |
+| Log-Einträge | 963 |
+| Einträge mit Report-Verweis | 915 |
 | Verknüpfte Reports | 879 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -28,6 +28,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02 | **PARTIAL** — 138 focused tests, build, six-width synthetic browser E2E, `git diff --check` and audit-index check pass; full suite timed out after failures across other suites; owner/privacy decision and commit/push pending | docs/reports/MAYS-HR-DATA-WORKSPACE-02-EXECUTION_LOG.md |
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01 | **READY_FOR_OWNER_DECISION** — six specific test failures reproduced on baseline; full suite still timed out without final summary; local communication content can include personal/confidential data and is currently shown directly after selection | docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md |
 | 2026-12-29 | MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE | **FUNCTIONAL ACCEPTANCE PASS / SECURITY EVIDENCE PARTIAL / FULL SUITE INCOMPLETE / RELEASE NOT GRANTED** — owner decision keeps HR local-alpha fixtures independently available with synthetic provenance; dataset-scoped source-reset invalidation and identity-bound local HR shell pass; lifecycle 126 PASS, auth/BFF 218 PASS, HR/MOCEF 144 PASS (groups overlap); browser reload E2E/build/audit/diff pass | docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md |
+| 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **PUSHED / ACTUAL-HEAD VERIFIED / PREVIEW SMOKE PASS / OD-R05-02A CONFIRMED / R05 STILL WAITING_FOR_OWNER** — actual remote integration `9a72dab7…`; both previews READY/success with full pushed SHA and version 2.18.0; confirmed product target `368672c9…` contained by ancestry and F09-F12 behavior verified; no main merge/release/tag/production deployment | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **OD-R05-02A CONFIRMED / TARGET REBIND CONFIRMED / 42 CASES NOT_RUN / R05 STILL WAITING_FOR_OWNER** — product target `368672c9…` and evidence revision `5bded27f…` confirmed; previous b1d4 target evidence historically retained; not an R05 approval, attestation, reviewer assignment or release authorization | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **LOCAL INTEGRATION MERGED / VALIDATION PASS / R05 TARGET REFRESHED AWAITING OWNER CONFIRMATION / NO PUSH** — source F09-F12 implementation and preview evidence merged with all previous integration/OD-R05-01/R05-package history; no main merge, integration push, release, tag or deployment | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **HUMAN_REVIEW_PATH_AUTHORIZED / REVIEWER_ASSIGNMENT PENDING / REVIEW_NOT_YET_AUTHORIZED / R05 WAITING_FOR_OWNER** — Owner decision OD-R05-01 authorizes independent human reviewer path for organizational preparation and later execution only after explicit reviewer assignment; not an exception from existing R05 acceptance criteria; no review verdict, findings, reviewer identity or PASS claimed | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
