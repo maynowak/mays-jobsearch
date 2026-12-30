@@ -1377,3 +1377,92 @@ RELEASE_AUTHORIZED: false
 TAG_AUTHORIZED: false
 PRODUCTION_DEPLOYMENT_AUTHORIZED: false
 ```
+
+---
+
+## Resume 6 — Controlled Integration Push & Preview Verification
+
+**Date:** 2026-12-30 · **Phase:** `RESUME_6_CONTROLLED_INTEGRATION_PUSH` · **Owner approval:** `INTEGRATION_BRANCH_PUSH_AND_PREVIEW_ONLY` · **Integration branch:** `integration/jm-main-preparation-01` · **Target release:** `2.18.0`.
+
+### Controlled push and remote verification
+
+- Preflight PASS: local integration HEAD exactly `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; remote integration HEAD before push exactly `4f67a43f02e1cb40be19b51372e464c8c81825a2` and ancestor of local HEAD; worktree clean; integration commits `a4500cf5…` and `b1d4f45f…` verified SSH signed/valid; PR heads #186 `758b519c…`, #187 `8b4bb7ea…`, #188 `503e85c3…` and all source commits contained; no unexpected release/security/deployment configuration changes; package version `2.18.0`; changed evidence text scan found no secret values/PII.
+- Push was normal fast-forward only: `4f67a43f..b1d4f45f integration/jm-main-preparation-01 -> integration/jm-main-preparation-01`. No force-push, no other branch push, no PR creation/update, no `main` merge.
+- Post-push remote refs verified: **remote integration HEAD `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`**; **`main` unchanged `5ad627eaaf4287553759372afe8165bd567e2f36`**; feature branch remote unchanged `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`.
+
+### Automatic Vercel preview deployments (exact HEAD binding)
+
+| Project | Deployment ID | Preview URL | Status | Exact-HEAD evidence |
+| --- | --- | --- | --- | --- |
+| `mays-job-matcher` | `dpl_7VH1Tbo8RWNsfBLLEv5BXXFScFYV` | `https://mays-job-matcher-2e4bvwqfu-maymilly.vercel.app/` (alias `https://mays-job-matcher-git-integration-jm-main-prepar-6edba8-maymilly.vercel.app/`) | READY / success | Deployed bundle contains full commit SHA `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` and version `2.18.0` |
+| `mays-jobsearch` | `dpl_CEQMHVSUWLEUNiiuFfcDAATWQ7gs` | `https://mays-jobsearch-ci39856dn-maymilly.vercel.app/` (alias `https://mays-jobsearch-git-integration-jm-main-preparation-01-maymilly.vercel.app/`) | READY / success | Deployed bundle contains full commit SHA `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` and version `2.18.0` |
+
+Aggregate Vercel Deployments status is success (`All required and affected projects deployed`); both deployments are preview-target only, not production.
+
+### Preview smoke test (synthetic demo data only)
+
+| Check | Result |
+| --- | --- |
+| Landingpage and H1 | PASS — `https://mays-job-matcher-2e4bvwqfu-maymilly.vercel.app/` served; H1 text exactly `Mays Jobsearch`, no `.lp2-title-accent` child; demo CTA visible |
+| Demo entry | PASS — `Demo ausprobieren` navigated to `/profil`; `Demo-Modus` and synthetic-data notice visible; no real account/data |
+| Career → HR → Career | PASS — initial Career mode `CAREER`; Settings HR selection entered `HR` with HR heading; `Return to Career` restored `CAREER` |
+| HR Requirements Intelligence | PASS — HR Intelligence/Requirements module reachable; requirement input/analyze flow functional |
+| Interview Assistant | PASS — quick target entered Interview Assistant, regenerate produced allowed questions and safety boundary |
+| F01/F02 | PASS — 3 sensitive warnings (`No disabilities`, `German native speakers only`, `Native speakers of German only`); 0 flagged main/follow-up questions, agenda IDs or manual toggles |
+| F06 | PASS — 5 additional sensitive warnings (`Candidates must be able-bodied`, `Keine gesundheitlichen Einschränkungen`, `Only native Germans may apply`, `German-speaking natives only`, `Applicants must be native in German`); 0 flagged questions/follow-ups/agenda/toggles |
+| F07 | PASS — 3 professional controls (`Experience supporting accessibility and disability inclusion`, `Knowledge of disability inclusion policies`, `Experience with health data systems`) allowed with zero warnings, present in requirements and generated question text |
+| F08 DE/EN | PASS — EN `Analysis is current.` and DE `Die Analyse ist aktuell.`; state `current`; no literal `hrUx.analysis` key |
+| Mixed description | PASS — 8 sensitive warnings retained alongside 7 allowed technical/C1/F07 controls; allowed questions/agenda/toggles retained (14 toggles); flagged counts 0 |
+| Stale-state invalidation | PASS — safe `3 years professional experience` question/agenda removed after replacing source with `Candidates must be able-bodied`; new warning present, stale requirement absent from questions/agenda |
+| Additional API requests | PASS — 1 existing `GET /api/models` at HR entry; 0 additional API requests during HR interactions and Career return; 0 writes; 0 external requests |
+| Browser errors | PASS — 0 console errors, 0 page errors |
+
+**Selected final preview evidence (committed after preview verification; local checkpoint not pushed):**
+- `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/resume6-preview-landing-1440.png`
+- `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/resume6-preview-hr-safety-warnings-1440.png`
+- `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/resume6-preview-smoke-result.json`
+
+### Regression reuse and evidence boundaries
+
+- Prior Resume 5 regression evidence remains valid and is reused without a blanket full-suite rerun: HR matrix 131 tests / 45 inputs / 90 DE/EN combinations / acceptance 20/20; HR/workspace 30 files / 387 tests; build PASS; local browser isolation PASS; release:verify 6/6; audit PASS; combined full-suite evidence 396 files / 4,759 tests passed, 3 files / 5 tests skipped (environmental Redis hook timeout resolved by focused 6/6 PASS). No implementation/test/config change occurred since that evidence.
+- No R05 attestation, independent review, release acceptance, main merge, production deployment, release or tag is claimed or authorized.
+- Local evidence checkpoint is created as a signed direct child of `b1d4f45f…` and is not pushed; remote integration remains `b1d4f45f…`.
+
+```text
+PHASE:
+RESUME_6_CONTROLLED_INTEGRATION_PUSH
+
+INTEGRATION_SHA:
+b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
+
+REMOTE_INTEGRATION_HEAD:
+b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
+
+PREVIEW_JOBSEARCH_URL:
+https://mays-jobsearch-ci39856dn-maymilly.vercel.app/
+
+PREVIEW_JOBMATCHER_URL:
+https://mays-job-matcher-2e4bvwqfu-maymilly.vercel.app/
+
+DEPLOYMENT_JOBSEARCH_ID:
+dpl_CEQMHVSUWLEUNiiuFfcDAATWQ7gs
+
+DEPLOYMENT_JOBMATCHER_ID:
+dpl_7VH1Tbo8RWNsfBLLEv5BXXFScFYV
+
+EXACT_HEAD_JOBSEARCH: PASS — full SHA b1d4f45f7b676dacd8760c1a4f1795a610b5d6da and version 2.18.0 verified in deployed bundle
+EXACT_HEAD_JOBMATCHER: PASS — full SHA b1d4f45f7b676dacd8760c1a4f1795a610b5d6da and version 2.18.0 verified in deployed bundle
+EXACT_HEAD_VERIFICATION: PASS (both previews)
+
+PREVIEW_SMOKE: PASS — synthetic demo; landing/H1, demo entry, Career→HR→Career, Requirements Intelligence, Interview Assistant, F01/F02/F06/F07, F08 DE/EN, stale invalidation, no unexpected API requests, no browser errors
+HR_SAFETY: PASS — F01/F02 3 warnings; F06 5 warnings; F07 3 allowed; 0 flagged questions/follow-ups/agenda/toggles
+REGRESSION_REUSE: PASS — Resume 5 evidence retained (90/90 matrix, 131 matrix tests, 30 HR/workspace files/387 tests, build, browser isolation, release gates, combined full suite 396 files/4759 tests); no full-suite rerun per Owner instruction
+
+MAIN_HEAD: UNCHANGED — 5ad627eaaf4287553759372afe8165bd567e2f36
+R05_REVIEWER: UNASSIGNED
+R05_STATUS: WAITING_FOR_OWNER
+PRODUCTION_DEPLOYMENT: NOT_AUTHORIZED
+RELEASE_AUTHORIZED: false
+TAG_AUTHORIZED: false
+NEXT_ACTION: INDEPENDENT_R05_REVIEW
+```

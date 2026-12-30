@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "5415c69cae798bb0f2b3c62de0662d0ac135fc18a7c033d13927df9362e6b8be",
-  "reviewReason": "Resume 5: short merge SHA in auditlog avoids unresolved token; full SHA retained in report"
+  "shaTokenEvidenceSha256": "4809624fe7b28c0cc38dfda2184e97fb5332b0d1b9472d874ea8a19ed2d28e72",
+  "reviewReason": "Resume 6: record controlled integration push and exact-HEAD Vercel preview smoke evidence"
 }
