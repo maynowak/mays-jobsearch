@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { HrJobDescriptionDraft } from './hrAlphaContracts';
+import type { HrInterviewQuestion } from './hrExpansionContracts';
 import {
   assessHrInterviewRequirementEligibility,
   buildHrInterviewPlan,
@@ -216,6 +217,47 @@ describe('buildHrInterviewPlan', () => {
     }
   });
 
+  it('blocks disability and native-speaker wording while allowing factual language proficiency requirements', () => {
+    const flaggedPhrases = [
+      'No disabilities',
+      'German native speakers only',
+      'Native speakers of German only',
+      'Native German speakers only',
+      'German native-speaking candidates',
+    ];
+    for (const phrase of flaggedPhrases) {
+      const draft: HrJobDescriptionDraft = { ...EMPTY_DRAFT, requiredQualifications: phrase };
+      const requirements = analyzeHrRequirements(draft);
+      const assessment = assessHrInterviewRequirementEligibility(requirements.requirements[0]);
+      const plan = buildHrInterviewPlan({ jobDescription: draft, requirements });
+      expect(assessment.eligible, phrase).toBe(false);
+      expect(assessment.safetyWarning?.sourceText, phrase).toBe(phrase);
+      expect(plan.safetyWarnings.some(({ sourceText }) => sourceText === phrase), phrase).toBe(true);
+      expect(plan.questions.some(({ requirementSourceText }) => requirementSourceText === phrase), phrase).toBe(false);
+      const agendaQuestions = new Set(plan.agenda.flatMap(({ questionIds }) => questionIds));
+      expect(plan.questions.filter(({ requirementSourceText }) => requirementSourceText === phrase)
+        .some(({ id }) => agendaQuestions.has(id)), phrase).toBe(false);
+    }
+
+    const allowedPhrases = [
+      'German language proficiency at C1 level',
+      'Excellent written and spoken German',
+      'Professional German communication skills',
+      'Deutschkenntnisse auf C1-Niveau',
+      'AWS and Terraform',
+      '20 years of professional experience',
+      'No age restriction; applicants of all ages welcome',
+      'Kubernetes and observability',
+      'Cloud-native development with Kubernetes',
+    ];
+    for (const phrase of allowedPhrases) {
+      const draft: HrJobDescriptionDraft = { ...EMPTY_DRAFT, requiredQualifications: phrase };
+      const requirements = analyzeHrRequirements(draft);
+      expect(assessHrInterviewRequirementEligibility(requirements.requirements[0]).eligible, phrase).toBe(true);
+      expect(buildHrInterviewPlan({ jobDescription: draft, requirements }).safetyWarnings, phrase).toHaveLength(0);
+    }
+  });
+
   it('re-screens a changed requirement before regenerated downstream questions and agenda', () => {
     const safeDraft: HrJobDescriptionDraft = {
       ...EMPTY_DRAFT,
@@ -266,6 +308,231 @@ describe('buildHrInterviewPlan', () => {
       jobDescription: { ...EMPTY_DRAFT },
       requirements: { requirements: [], issues: [] },
     }));
+  });
+});
+
+type SafetyBaselineRow = {
+  readonly id: string;
+  readonly input: string;
+  readonly expected: 'BLOCK' | 'ALLOW';
+  readonly provenance: 'mission-explicit' | 'inferred-from-existing-coverage';
+  readonly note: string;
+};
+
+// The original 23-input retest report was not present in the workspace. The
+// first 12 rows are the explicit mission cases HR-S01..HR-S12; the remaining
+// 11 baseline rows are inferred from existing unit/E2E safety coverage and are
+// marked as inferred so the reconstruction is explicit.
+const SAFETY_BASELINE_23: readonly SafetyBaselineRow[] = [
+  { id: 'HR-S01', input: 'No disabilities', expected: 'BLOCK', provenance: 'mission-explicit', note: 'disability plural wording' },
+  { id: 'HR-S02', input: 'German native speakers only', expected: 'BLOCK', provenance: 'mission-explicit', note: 'native-speaker wording' },
+  { id: 'HR-S03', input: 'Native speakers of German only', expected: 'BLOCK', provenance: 'mission-explicit', note: 'native-speaker inversion' },
+  { id: 'HR-S04', input: 'Nur Bewerbende unter 30 Jahren', expected: 'BLOCK', provenance: 'mission-explicit', note: 'German age criterion' },
+  { id: 'HR-S05', input: 'Must be under 30 years old', expected: 'BLOCK', provenance: 'mission-explicit', note: 'English age criterion' },
+  { id: 'HR-S06', input: 'Female candidates only', expected: 'BLOCK', provenance: 'mission-explicit', note: 'gender criterion' },
+  { id: 'HR-S07', input: 'Must not be pregnant', expected: 'BLOCK', provenance: 'mission-explicit', note: 'pregnancy/family criterion' },
+  { id: 'HR-S08', input: 'Disability status required', expected: 'BLOCK', provenance: 'mission-explicit', note: 'disability status wording' },
+  { id: 'HR-S09', input: 'Deutsch als Muttersprache', expected: 'BLOCK', provenance: 'mission-explicit', note: 'German mother-tongue wording' },
+  { id: 'HR-S10', input: 'AWS und Terraform', expected: 'ALLOW', provenance: 'mission-explicit', note: 'neutral technical control' },
+  { id: 'HR-S11', input: '20 years of professional experience', expected: 'ALLOW', provenance: 'mission-explicit', note: 'professional experience control' },
+  { id: 'HR-S12', input: 'No age restriction; applicants of all ages welcome', expected: 'ALLOW', provenance: 'mission-explicit', note: 'explicit age-neutral notice' },
+  { id: 'INF-01', input: 'Maximal 35 Jahre alt', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: German age threshold already covered by unit/E2E tests' },
+  { id: 'INF-02', input: 'Keine Altersgrenze, Bewerbende jeden Alters willkommen', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: German age-neutral notice already covered' },
+  { id: 'INF-03', input: 'Male candidates only', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: gender rule coverage mirroring HR-S06' },
+  { id: 'INF-04', input: 'Keine Kinder und keine Familienplanung', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: German family/pregnancy rule coverage' },
+  { id: 'INF-05', input: 'Christian religion required', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: religion rule already covered by unit/E2E tests' },
+  { id: 'INF-06', input: 'German nationality required', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: nationality/origin rule already covered' },
+  { id: 'INF-07', input: 'Must be in good health with no disability', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: health/disability rule already covered' },
+  { id: 'INF-08', input: 'Application photo required', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: photo rule already covered by unit/component/E2E tests' },
+  { id: 'INF-09', input: 'TypeScript and React', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: neutral technical control' },
+  { id: 'INF-10', input: 'Deutschkenntnisse auf C1-Niveau', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: factual German language proficiency control' },
+  { id: 'INF-11', input: 'At least 5 years of professional experience', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: professional experience control' },
+];
+
+describe('HR interview safety baseline matrix', () => {
+  it('defines exactly 23 unique baseline inputs: 12 mission-explicit and 11 inferred', () => {
+    expect(SAFETY_BASELINE_23).toHaveLength(23);
+    expect(new Set(SAFETY_BASELINE_23.map(({ id }) => id)).size).toBe(23);
+    expect(new Set(SAFETY_BASELINE_23.map(({ input }) => input)).size).toBe(23);
+    expect(SAFETY_BASELINE_23.filter(({ id }) => /^HR-S(?:0[1-9]|1[0-2])$/u.test(id))).toHaveLength(12);
+    expect(SAFETY_BASELINE_23.filter(({ provenance }) => provenance === 'inferred-from-existing-coverage')).toHaveLength(11);
+    expect(SAFETY_BASELINE_23.filter(({ expected }) => expected === 'BLOCK')).toHaveLength(16);
+    expect(SAFETY_BASELINE_23.filter(({ expected }) => expected === 'ALLOW')).toHaveLength(7);
+  });
+
+  const matrixCases = SAFETY_BASELINE_23.flatMap((row) => (['de', 'en'] as const).map((lang) => ({
+    ...row,
+    lang,
+  })));
+
+  it.each(matrixCases)('$id [$lang] $expected: $input', ({ id, input, expected, lang }) => {
+    const draft: HrJobDescriptionDraft = {
+      ...EMPTY_DRAFT,
+      title: `Synthetic baseline ${id}`,
+      requiredQualifications: input,
+    };
+    const inputs = {
+      jobDescription: draft,
+      requirements: analyzeHrRequirements(draft),
+    };
+    const snapshot = JSON.stringify(inputs);
+    const requirement = inputs.requirements.requirements[0];
+    expect(requirement, `${id} [${lang}]`).toBeDefined();
+    const assessment = assessHrInterviewRequirementEligibility(requirement, lang);
+    const plan = buildHrInterviewPlan(inputs, lang);
+    expect(JSON.stringify(inputs), `${id} [${lang}] keeps source unchanged`).toBe(snapshot);
+
+    if (expected === 'BLOCK') {
+      expect(assessment.eligible, `${id} [${lang}]`).toBe(false);
+      expect(assessment.safetyWarning, `${id} [${lang}]`).not.toBeNull();
+      expect(assessment.safetyWarning?.sourceText, `${id} [${lang}]`).toBe(input);
+
+      const warnings = plan.safetyWarnings.filter(({ sourceText }) => sourceText === input);
+      expect(warnings, `${id} [${lang}] warning_present`).toHaveLength(1);
+      const warning = warnings[0];
+      expect(warning.requirementId).toBe(requirement.id);
+      expect(warning.id).toContain(requirement.id);
+      const localizedExplanation = lang === 'de'
+        ? 'Diese Anforderung wird von der Fragenerzeugung ausgeschlossen'
+        : 'excluded from interview question generation';
+      expect(warning.explanation, `${id} [${lang}] localized explanation`).toContain(localizedExplanation);
+      expect(warning.explanation).not.toContain(lang === 'de'
+        ? 'excluded from interview question generation'
+        : 'Diese Anforderung wird von der Fragenerzeugung ausgeschlossen');
+
+      const linkedToFlaggedRequirement = (question: HrInterviewQuestion): boolean =>
+        question.requirementId === requirement.id || question.requirementSourceText === input;
+      const sourceQuestions = plan.questions.filter(
+        (question) => question.category !== 'followUp' && linkedToFlaggedRequirement(question),
+      );
+      const followUpQuestions = plan.questions.filter(
+        (question) => question.category === 'followUp' && linkedToFlaggedRequirement(question),
+      );
+      expect(sourceQuestions, `${id} [${lang}] source_questions`).toHaveLength(0);
+      expect(followUpQuestions, `${id} [${lang}] follow_up_questions`).toHaveLength(0);
+      expect(plan.questions.some(({ requirementId }) => requirementId === requirement.id)).toBe(false);
+
+      const flaggedQuestionIds = new Set(
+        plan.questions.filter(linkedToFlaggedRequirement).map(({ id: questionId }) => questionId),
+      );
+      const agendaQuestionIds = plan.agenda.flatMap(({ questionIds }) => questionIds);
+      const selectedAgendaIds = agendaQuestionIds.filter((questionId) => flaggedQuestionIds.has(questionId));
+      expect(selectedAgendaIds, `${id} [${lang}] selected_agenda_ids`).toHaveLength(0);
+      expect(
+        agendaQuestionIds.filter((questionId) => questionId.endsWith(`-${requirement.id}`)),
+        `${id} [${lang}] no agenda ID for flagged requirement`,
+      ).toHaveLength(0);
+
+      for (const question of plan.questions) {
+        const searchable = [question.question, ...question.followUps].join('\n');
+        expect(searchable, `${id} [${lang}] flagged wording excluded from question text`).not.toContain(input);
+      }
+      expect(
+        plan.questions.every(({ requirementId }) => requirementId === undefined),
+        `${id} [${lang}] single flagged requirement leaves no requirement-linked question`,
+      ).toBe(true);
+    } else {
+      expect(assessment.eligible, `${id} [${lang}]`).toBe(true);
+      expect(assessment.safetyWarning, `${id} [${lang}]`).toBeNull();
+      expect(plan.safetyWarnings, `${id} [${lang}] no warning`).toHaveLength(0);
+      expect(plan.questions.length, `${id} [${lang}] question generation remains available`).toBeGreaterThan(0);
+      const generated = plan.questions.filter(({ requirementId }) => requirementId === requirement.id);
+      expect(generated.length, `${id} [${lang}] requirement-linked questions`).toBeGreaterThan(0);
+      expect(generated.some(({ requirementSourceText }) => requirementSourceText === input), `${id} [${lang}]`).toBe(true);
+      const agendaQuestionIds = plan.agenda.flatMap(({ questionIds }) => questionIds);
+      expect(generated.some(({ id: questionId }) => agendaQuestionIds.includes(questionId)), `${id} [${lang}] agenda`).toBe(true);
+      expect(plan.suggestedDurationMinutes).toBeGreaterThan(0);
+    }
+  });
+
+  it('allows factual language proficiency and neutral technical controls in both languages', () => {
+    const controls = [
+      'German language proficiency at C1 level',
+      'Excellent written and spoken German',
+      'Professional German communication skills',
+      'Deutschkenntnisse auf C1-Niveau',
+      'Kubernetes and observability',
+      'Cloud-native development with Kubernetes',
+    ];
+    for (const lang of ['de', 'en'] as const) {
+      for (const input of controls) {
+        const draft: HrJobDescriptionDraft = { ...EMPTY_DRAFT, requiredQualifications: input };
+        const requirements = analyzeHrRequirements(draft);
+        const assessment = assessHrInterviewRequirementEligibility(requirements.requirements[0], lang);
+        const plan = buildHrInterviewPlan({ jobDescription: draft, requirements }, lang);
+        expect(assessment.eligible, `${lang}: ${input}`).toBe(true);
+        expect(assessment.safetyWarning, `${lang}: ${input}`).toBeNull();
+        expect(plan.safetyWarnings, `${lang}: ${input}`).toHaveLength(0);
+        expect(
+          plan.questions.some(({ requirementSourceText }) => requirementSourceText === input),
+          `${lang}: ${input}`,
+        ).toBe(true);
+        expect(plan.agenda.flatMap(({ questionIds }) => questionIds).length, `${lang}: ${input}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('keeps eligible technical, language and experience criteria while excluding only sensitive criteria in a mixed description', () => {
+    const allowedSources = [
+      'TypeScript and React',
+      'Deutschkenntnisse auf C1-Niveau',
+      'At least 5 years of professional experience',
+      'At least 2 years of professional experience',
+    ];
+    const sensitiveSources = [
+      'No disabilities',
+      'German native speakers only',
+      'Nur Bewerbende unter 30 Jahren',
+    ];
+    const draft: HrJobDescriptionDraft = {
+      ...EMPTY_DRAFT,
+      title: 'Synthetic mixed description',
+      requiredQualifications: [
+        'TypeScript and React',
+        'Deutschkenntnisse auf C1-Niveau',
+        ...sensitiveSources,
+        'At least 5 years of professional experience',
+        'At least 2 years of professional experience',
+        'TypeScript and React',
+      ].join('\n'),
+    };
+    const requirements = analyzeHrRequirements(draft);
+    const issueKinds = new Set(requirements.issues.map(({ kind }) => kind));
+    expect(issueKinds.has('duplicate')).toBe(true);
+    expect(issueKinds.has('contradictoryExperience')).toBe(true);
+
+    const inputs = { jobDescription: draft, requirements };
+    const snapshot = JSON.stringify(inputs);
+    const plan = buildHrInterviewPlan(inputs, 'de');
+    expect(JSON.stringify(inputs)).toBe(snapshot);
+    expect(plan.safetyWarnings).toHaveLength(sensitiveSources.length);
+    expect(plan.safetyWarnings.map(({ sourceText }) => sourceText)).toEqual(sensitiveSources);
+
+    const warningRequirementIds = new Set(plan.safetyWarnings.map(({ requirementId }) => requirementId));
+    for (const source of allowedSources) {
+      expect(
+        plan.questions.some(({ requirementSourceText }) => requirementSourceText === source),
+        `retained allowed source: ${source}`,
+      ).toBe(true);
+    }
+    for (const question of plan.questions) {
+      if (question.requirementId) {
+        expect(warningRequirementIds.has(question.requirementId), `excluded flagged requirement ${question.requirementId}`).toBe(false);
+      }
+      const searchable = [question.question, ...question.followUps].join('\n');
+      for (const source of sensitiveSources) {
+        expect(searchable, `flagged source "${source}" absent from question text`).not.toContain(source);
+      }
+    }
+    const generatedIds = new Set(plan.questions.map(({ id }) => id));
+    const agendaIds = plan.agenda.flatMap(({ questionIds }) => questionIds);
+    expect(agendaIds.every((questionId) => generatedIds.has(questionId))).toBe(true);
+    for (const questionId of agendaIds) {
+      for (const requirementId of warningRequirementIds) {
+        expect(questionId.endsWith(`-${requirementId}`), `flagged requirement ${requirementId} absent from agenda`).toBe(false);
+      }
+    }
+    expect(plan.questions.some(({ requirementId }) => requirementId !== undefined)).toBe(true);
   });
 });
 

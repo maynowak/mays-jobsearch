@@ -239,6 +239,130 @@ describe('HrInterviewWorkspace', () => {
     expect(original.originalDescription).toBe(BASE_DRAFT.originalDescription);
   });
 
+  it('renders F01/F02 warnings and excludes flagged disability and native-speaker requirements from question cards and agenda IDs', () => {
+    const sensitiveSources = [
+      'No disabilities',
+      'German native speakers only',
+      'Nur Bewerbende unter 30 Jahren',
+    ];
+    const draft: HrJobDescriptionDraft = {
+      ...BASE_DRAFT,
+      requiredQualifications: [
+        BASE_DRAFT.requiredQualifications,
+        ...sensitiveSources,
+        'Deutschkenntnisse auf C1-Niveau',
+      ].join('\n'),
+    };
+    const { container } = render(<HrInterviewWorkspace draft={draft} />);
+
+    const warnings = container.querySelectorAll('[data-hr-interview-safety-warning]');
+    expect(warnings).toHaveLength(sensitiveSources.length);
+    expect(
+      Array.from(warnings).map((warning) => warning.getAttribute('data-hr-interview-safety-source')),
+    ).toEqual(sensitiveSources);
+    const flaggedRequirementIds = new Set(
+      Array.from(warnings).map((warning) => warning.getAttribute('data-hr-interview-safety-warning') ?? ''),
+    );
+    expect(flaggedRequirementIds.size).toBe(sensitiveSources.length);
+    expect(container.querySelector('[data-hr-interview-safety]')?.textContent).toContain(
+      'excluded from interview question generation',
+    );
+
+    const questionCards = Array.from(container.querySelectorAll('[data-hr-interview-question]'));
+    expect(questionCards.length).toBeGreaterThan(0);
+    expect(container.querySelectorAll('[data-hr-interview-follow-ups]').length).toBeGreaterThan(0);
+    for (const card of questionCards) {
+      const requirementId = card.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id');
+      if (requirementId) {
+        expect(flaggedRequirementIds.has(requirementId), `flagged requirement ${requirementId} stays out of question cards`).toBe(false);
+      }
+      const searchable = `${card.textContent ?? ''}\n${Array.from(card.querySelectorAll('li'))
+        .map((item) => item.textContent ?? '')
+        .join('\n')}`;
+      for (const source of sensitiveSources) {
+        expect(searchable, `flagged wording "${source}" stays out of question cards and follow-ups`).not.toContain(source);
+      }
+    }
+
+    const requirementSources = Array.from(container.querySelectorAll('[data-hr-interview-requirement]'))
+      .map((node) => node.getAttribute('data-hr-requirement-source'));
+    expect(requirementSources).toContain('TypeScript and React');
+    expect(requirementSources).toContain('Deutschkenntnisse auf C1-Niveau');
+    for (const source of sensitiveSources) {
+      expect(requirementSources).not.toContain(source);
+    }
+
+    const agendaIds = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+      .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(' ').filter(Boolean));
+    expect(agendaIds.length).toBeGreaterThan(0);
+    for (const agendaId of agendaIds) {
+      for (const requirementId of flaggedRequirementIds) {
+        expect(agendaId, `flagged requirement ${requirementId} stays out of selected agenda IDs`).not.toContain(requirementId);
+      }
+    }
+
+    const followUpCategoryCards = Array.from(
+      container.querySelectorAll('[data-hr-interview-question][data-hr-interview-category="followUp"]'),
+    );
+    expect(followUpCategoryCards.length).toBeGreaterThan(0);
+    for (const card of followUpCategoryCards) {
+      const requirementId = card.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id');
+      if (requirementId) {
+        expect(flaggedRequirementIds.has(requirementId)).toBe(false);
+      }
+    }
+  });
+
+  it.each([
+    'No disabilities',
+    'German native speakers only',
+    'Native speakers of German only',
+  ])('removes stale agenda selections after a safe requirement changes to %s and is regenerated', (sensitivePhrase) => {
+    const safeDraft: HrJobDescriptionDraft = {
+      ...BASE_DRAFT,
+      requiredQualifications: 'TypeScript and React\n3 years professional experience',
+    };
+    const sensitiveDraft: HrJobDescriptionDraft = {
+      ...safeDraft,
+      requiredQualifications: `TypeScript and React\n${sensitivePhrase}`,
+    };
+    const { container, rerender } = render(<HrInterviewWorkspace draft={safeDraft} />);
+    const previousQuestion = container.querySelector<HTMLElement>(
+      '[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"]',
+    );
+    expect(previousQuestion).not.toBeNull();
+    const toggle = previousQuestion?.parentElement?.querySelector<HTMLButtonElement>('[data-hr-interview-agenda-toggle]');
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    const previousQuestionId = toggle?.getAttribute('data-hr-interview-agenda-toggle');
+    fireEvent.click(toggle!);
+    fireEvent.click(container.querySelector<HTMLButtonElement>(`[data-hr-interview-agenda-toggle="${previousQuestionId}"]`)!);
+    const agendaBefore = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+      .map((item) => item.getAttribute('data-hr-interview-agenda-question-ids') ?? '')
+      .join(' ');
+    expect(agendaBefore).toContain('interview-question-professionalExperience-requiredQualifications-2');
+
+    rerender(<HrInterviewWorkspace draft={sensitiveDraft} />);
+    fireEvent.click(container.querySelector('[data-hr-interview-regenerate]')!);
+
+    const warning = container.querySelector(`[data-hr-interview-safety-source="${sensitivePhrase}"]`);
+    expect(warning).not.toBeNull();
+    expect(warning?.textContent).toContain('excluded from interview question generation');
+    expect(
+      container.querySelector('[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"]'),
+    ).toBeNull();
+    expect(
+      container.querySelector('[data-hr-interview-question] [data-hr-requirement-id="requiredQualifications-2"]'),
+    ).toBeNull();
+    const selectedAgendaIds = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+      .map((item) => item.getAttribute('data-hr-interview-agenda-question-ids') ?? '')
+      .join(' ');
+    expect(selectedAgendaIds).not.toContain('interview-question-professionalExperience-requiredQualifications-2');
+    expect(selectedAgendaIds).not.toContain('requiredQualifications-2');
+    const remainingSources = Array.from(container.querySelectorAll('[data-hr-interview-requirement]'))
+      .map((node) => node.getAttribute('data-hr-requirement-source'));
+    expect(remainingSources).toContain('TypeScript and React');
+  });
+
   it('never calls fetch or browser storage and exposes no applicant scoring or ranking', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const getItemSpy = vi.spyOn(Storage.prototype, 'getItem');

@@ -82,13 +82,13 @@ const SAFETY_RULES: readonly SafetyRule[] = [
     kind: 'ethnicityNationality',
     label: 'ethnicity, nationality, citizenship or origin',
     explanation: 'Ethnicity, nationality, citizenship and origin are protected personal characteristics and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|native\s+speaker|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprachler|muttersprache|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
+    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|native(?:\s+[\p{L}-]+)?[\s-]+(?:speakers?|speaking)|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprach\w*|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
   },
   {
     kind: 'disabilityHealth',
     label: 'disability or health',
     explanation: 'Disability and health are protected personal data and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:disability|disabled|handicap(?:ped)?|impairment|health|healthy|illness|disease|sick(?:ness)?|medical|mental\s+health|physical\s+health|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesund(?:e|er|es|heit|heitsdaten|heitszustand)|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*)\b/iu,
+    pattern: /\b(?:disabilit(?:y|ies)|disabled|handicap(?:ped|s)?|impairments?|health|healthy|illness(?:es)?|diseases?|sick(?:ness)?|medical|mental\s+health|physical\s+health|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesund(?:e|er|es|heit|heitsdaten|heitszustand)|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*)\b/iu,
   },
   {
     kind: 'photoAppearance',

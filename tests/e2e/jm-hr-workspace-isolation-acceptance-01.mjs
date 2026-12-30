@@ -362,6 +362,94 @@ try {
       await page.screenshot({ path: join(screenshotDir, 'scenario-age-safety-en-1440.png') });
     }
 
+    if (width === 1440) {
+      // Focused F01/F02 remediation scenario — the three original failing
+      // English inputs plus the allowed German C1 control, synthetic local data only.
+      const f01f02Sensitive = [
+        'No disabilities',
+        'German native speakers only',
+        'Native speakers of German only',
+      ];
+      const allowedGermanC1 = 'Deutschkenntnisse auf C1-Niveau';
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      const f01f02Input = englishRequirements.locator('[data-hr-requirement-input="required"] textarea');
+      await f01f02Input.fill(['TypeScript and React', ...f01f02Sensitive, allowedGermanC1].join('\n'));
+      assert.equal(await englishRequirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'stale', 'F01/F02 source edits mark prior findings outdated');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      const f01f02Interview = englishRequirements.locator('[data-hr-interview-workspace]');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+      const f01f02Evidence = await f01f02Interview.evaluate((root, sensitiveSources) => {
+        const warningNodes = [...root.querySelectorAll('[data-hr-interview-safety-warning]')];
+        const warningSources = warningNodes.map((warning) => warning.getAttribute('data-hr-interview-safety-source') ?? '');
+        const flaggedRequirementIds = new Set(warningNodes
+          .filter((warning) => sensitiveSources.includes(warning.getAttribute('data-hr-interview-safety-source') ?? ''))
+          .map((warning) => warning.getAttribute('data-hr-interview-safety-warning') ?? ''));
+        const questionNodes = [...root.querySelectorAll('[data-hr-interview-question]')];
+        const questionRequirementIds = questionNodes.map((question) => question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id') ?? '');
+        const questionSearchable = questionNodes
+          .map((question) => `${question.textContent ?? ''}\n${[...question.querySelectorAll('li')].map((item) => item.textContent ?? '').join('\n')}`)
+          .join('\n');
+        const followUpNodes = questionNodes.filter((question) => question.getAttribute('data-hr-interview-category') === 'followUp');
+        const requirementSources = [...root.querySelectorAll('[data-hr-interview-requirement]')]
+          .map((node) => node.getAttribute('data-hr-requirement-source') ?? '');
+        const agendaIds = [...root.querySelectorAll('[data-hr-interview-agenda-question-ids]')]
+          .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean));
+        return {
+          warningSources,
+          flaggedRequirementIds: [...flaggedRequirementIds],
+          flaggedQuestionRequirementCount: questionRequirementIds.filter((requirementId) => flaggedRequirementIds.has(requirementId)).length,
+          flaggedTextInQuestions: sensitiveSources.filter((source) => questionSearchable.includes(source)).length,
+          flaggedFollowUpRequirementCount: followUpNodes
+            .map((question) => question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id') ?? '')
+            .filter((requirementId) => flaggedRequirementIds.has(requirementId)).length,
+          flaggedAgendaCount: agendaIds.filter((questionId) => [...flaggedRequirementIds].some((requirementId) => questionId.endsWith(`-${requirementId}`))).length,
+          allowedQuestionPresent: requirementSources.includes('Deutschkenntnisse auf C1-Niveau') && questionSearchable.includes('Deutschkenntnisse auf C1-Niveau'),
+          allowedWarningAbsent: !warningSources.includes('Deutschkenntnisse auf C1-Niveau'),
+        };
+      }, f01f02Sensitive);
+      for (const source of f01f02Sensitive) {
+        assert.equal(f01f02Evidence.warningSources.includes(source), true, `F01/F02 warning present for "${source}"`);
+      }
+      assert.equal(f01f02Evidence.warningSources.filter((source) => f01f02Sensitive.includes(source)).length, 3, 'F01/F02 retains exactly three sensitive warnings');
+      assert.equal(f01f02Evidence.allowedWarningAbsent, true, 'allowed German C1 control produces no safety warning');
+      assert.equal(f01f02Evidence.flaggedQuestionRequirementCount, 0, 'flagged F01/F02 requirements produce no main question cards');
+      assert.equal(f01f02Evidence.flaggedTextInQuestions, 0, 'flagged F01/F02 wording stays out of generated questions and follow-ups');
+      assert.equal(f01f02Evidence.flaggedFollowUpRequirementCount, 0, 'flagged F01/F02 requirements produce no follow-up questions');
+      assert.equal(f01f02Evidence.flaggedAgendaCount, 0, 'flagged F01/F02 requirement IDs are absent from selected agenda IDs');
+      assert.equal(f01f02Evidence.allowedQuestionPresent, true, 'allowed German C1 control still generates a question');
+      await page.screenshot({ path: join(screenshotDir, 'scenario-f01-f02-remediation-en-1440.png') });
+
+      // Stale invalidation: a safe professional-experience requirement becomes
+      // English disability wording at the same requirement index.
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      await f01f02Input.fill('TypeScript and React\n3 years professional experience');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+      const staleQuestionId = 'interview-question-professionalExperience-requiredQualifications-2';
+      assert.equal(await f01f02Interview.locator(`[data-hr-interview-question="${staleQuestionId}"]`).count(), 1, 'stale scenario starts with the safe professional-experience question');
+      const agendaBeforeStale = await f01f02Interview.locator('[data-hr-interview-agenda-question-ids]')
+        .evaluateAll((items) => items.flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean)));
+      assert.equal(agendaBeforeStale.includes(staleQuestionId), true, 'safe question is selected in the agenda before the source edit');
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      await f01f02Input.fill('TypeScript and React\nNo disabilities');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+      assert.equal(await f01f02Interview.locator('[data-hr-interview-safety-source="No disabilities"]').count(), 1, 'stale scenario surfaces the new disability warning');
+      assert.equal(await f01f02Interview.locator(`[data-hr-interview-question="${staleQuestionId}"]`).count(), 0, 'newly sensitive requirement question disappears');
+      const staleEvidence = await f01f02Interview.evaluate((root) => {
+        const agendaIds = [...root.querySelectorAll('[data-hr-interview-agenda-question-ids]')]
+          .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean));
+        const questionRequirementIds = [...root.querySelectorAll('[data-hr-interview-question] [data-hr-requirement-id]')]
+          .map((node) => node.getAttribute('data-hr-requirement-id') ?? '');
+        return { agendaIds, questionRequirementIds };
+      });
+      assert.equal(staleEvidence.agendaIds.some((questionId) => questionId.endsWith('-requiredQualifications-2')), false, 'stale question ID is removed from the selected agenda');
+      assert.equal(staleEvidence.questionRequirementIds.includes('requiredQualifications-2'), false, 'no question card references the newly sensitive requirement');
+    }
+
     await chooseHrModule('communication', 'Communication', width);
     const englishCommunication = page.locator('[data-hr-module="communication"]');
     await englishCommunication.getByRole('heading', { name: 'HR communication templates' }).waitFor();
