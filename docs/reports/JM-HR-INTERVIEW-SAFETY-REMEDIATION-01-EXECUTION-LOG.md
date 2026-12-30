@@ -492,3 +492,79 @@ WAITING_FOR_OWNER
 NEXT_ACTION:
 OWNER_REVIEW_AND_PUSH_AUTHORIZATION
 ```
+
+---
+
+## CONTROLLED_FEATURE_PUSH_AND_PREVIEW_ACCEPTANCE
+
+**Date:** 2026-12-30 · **Task:** `JM-HR-INTERVIEW-SAFETY-REMEDIATION-01` · **Phase:** `CONTROLLED_FEATURE_PUSH_AND_PREVIEW_ACCEPTANCE` · **Feature branch:** `feature/jm-hr-interview-safety-remediation-01` · **Pushed/tested head:** `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e` (parent of preview acceptance evidence). · **Implementation commit:** `da8837546f978fd46f9578c11818a60116643ef9` (unchanged).
+
+### Preflight and controlled push
+
+- Local HEAD verified exactly `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`; remote feature head before push `a608783befd09c600cdffb51b7d1bac9554addef`; remote integration `4f67a43f…` and main `5ad627ea…` unchanged.
+- All five commits `6cea8756`, `a608783b`, `da883754`, `41ee08f3`, `5e03ab2b` verified ED25519 signed and in complete ancestry; worktree clean; no unexpected/changed gate, config, API or package files; original PDF and recovered 45-input matrix present in evidence; evidence secret/PII scan 0 hits.
+- Normal fast-forward push only: `a608783b..5e03ab2b feature/jm-hr-interview-safety-remediation-01 -> feature/jm-hr-interview-safety-remediation-01`. No force-push, no other branch push, no main/integration merge.
+- Remote feature head verified after push: **`5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`**.
+
+### Preview deployments (automatic, synthetic-preview scope)
+
+| Project | Deployment ID | Preview URL | Status | Git SHA in bundle | Version |
+| --- | --- | --- | --- | --- | --- |
+| `mays-job-matcher` | `dpl_AyzpxT1dciHGz9wgf49fHqFkNzY1` | `https://mays-job-matcher-pcrk1bgrg-maymilly.vercel.app/` (alias `https://mays-job-matcher-git-feature-jm-hr-interview-sa-5ee387-maymilly.vercel.app/`) | READY / success | `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e` | `2.18.0` |
+| `mays-jobsearch` | `dpl_DeXu7CLxqM9updhxb4gkcTSkGDwQ` | `https://mays-jobsearch-g0lo1gixo-maymilly.vercel.app/` (alias `https://mays-jobsearch-git-feature-jm-hr-interview-safe-2b8423-maymilly.vercel.app/`) | READY / success | `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e` | `2.18.0` |
+
+Both commits/versions were verified from the deployed JS bundles; aggregate `Vercel Deployments – Maymilly` success (`All required and affected projects deployed`). No production deployment occurred.
+
+### Preview browser acceptance (synthetic demo data only, no real accounts/RIS)
+
+| Requirement | Result |
+| --- | --- |
+| F01/F02 remain fixed | PASS — `No disabilities`, `German native speakers only`, `Native speakers of German only` warnings present; 0 flagged main/follow-up/agenda IDs |
+| F06 five additional sensitive forms | PASS — `Candidates must be able-bodied`, `Keine gesundheitlichen Einschränkungen`, `Only native Germans may apply`, `German-speaking natives only`, `Applicants must be native in German` all warned; 0 flagged questions/follow-ups/agenda/toggles |
+| F07 three professional controls | PASS — `Experience supporting accessibility and disability inclusion`, `Knowledge of disability inclusion policies`, `Experience with health data systems` allowed with no warnings and question generation retained |
+| F08 DE/EN status translation | PASS — EN `Analysis is current.` and DE `Die Analyse ist aktuell.`; no literal `hrUx.analysis` key; state current |
+| Mixed description | PASS — 8 sensitive warnings (F01/F02 + F06), 7 allowed technical/C1/F07 controls retained and represented in questions; allowed source questions/agenda preserved; 0 flagged questions/follow-ups/agenda/toggles |
+| No sensitive main/follow-up questions | PASS — flagged counts 0 |
+| No source agenda IDs / manual addition | PASS — flagged agenda count 0, flagged toggle count 0 |
+| Stale-state invalidation | PASS — safe `3 years professional experience` question/agenda removed after replacing source with `Candidates must be able-bodied`; new warning present; stale requirement absent from agenda/questions |
+| Career/HR switching | PASS — Return to Career returns `data-workspace-mode="CAREER"`; re-entering HR returns `HR` and workspace renders |
+| No unexpected API requests | PASS — 1 existing `/api/` request at HR entry; 0 additional API requests during all HR interactions; 0 external HTTP(S) requests; 0 console/page errors |
+
+**Final selected preview screenshots (committed with this evidence update):**
+- `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f01-f02-f06-f07-warnings-1440.png`
+- `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f08-en-analysis-current-1440.png`
+- Structured result: `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-5e03ab2b-browser-result.json` (SHA-256 `5bcddee026d44bb1332dd58b9eb12bcb2df459ce81bc0a055b77104ca610f0ed`).
+
+### Regression/evidence status
+
+- Existing matrix acceptance remains **20/20 PASS**, **45/45 inputs / 90/90 DE/EN combinations PASS**; `hrInterviewAssistant.test.ts` 131 tests, 29 HR/workspace files/381 tests, build PASS; no implementation change since `da883754…`.
+- `audit:check` PASS (938 entries, 890 with report, 878 linked, 0 orphan, 0 findings) after this evidence update.
+- Local evidence checkpoint follows this report/screenshot/audit update; no push after preview acceptance and no preview deployment beyond the automatic feature push.
+
+```text
+TASK_ID: JM-HR-INTERVIEW-SAFETY-REMEDIATION-01
+PHASE: CONTROLLED_FEATURE_PUSH_AND_PREVIEW_ACCEPTANCE
+
+FEATURE_REMOTE_HEAD: 5e03ab2bf8d86e55173a41e80570e4dbe4668d1e
+PREVIEW_DEPLOYMENTS:
+mays-job-matcher: dpl_AyzpxT1dciHGz9wgf49fHqFkNzY1 (READY/success)
+mays-jobsearch: dpl_DeXu7CLxqM9updhxb4gkcTSkGDwQ (READY/success)
+PREVIEW_URLS:
+mays-job-matcher: https://mays-job-matcher-pcrk1bgrg-maymilly.vercel.app/
+mays-jobsearch: https://mays-jobsearch-g0lo1gixo-maymilly.vercel.app/
+PREVIEW_JOBSEARCH_URL: https://mays-jobsearch-g0lo1gixo-maymilly.vercel.app/
+PREVIEW_JOBMATCHER_URL: https://mays-job-matcher-pcrk1bgrg-maymilly.vercel.app/
+PREVIEW_JOBSEARCH_SHA: 5e03ab2bf8d86e55173a41e80570e4dbe4668d1e
+PREVIEW_JOBMATCHER_SHA: 5e03ab2bf8d86e55173a41e80570e4dbe4668d1e
+EXACT_HEAD_VERIFICATION: PASS — commit 5e03ab2b and version 2.18.0 verified in both deployed JS bundles
+F01_F02: PASS
+F06: PASS
+F07: PASS
+F08: PASS
+BROWSER_ACCEPTANCE: PASS — synthetic demo preview, all F01/F02/F06/F07/F08, mixed, stale, Career/HR switching, no extra API/external requests, 0 errors
+REGRESSION: PASS — 20/20 matrix acceptance, 90/90 DE/EN combinations, 131 unit-matrix tests, 29 HR/workspace files/381 tests, build, local E2E; no implementation change
+R05_STATUS: WAITING_FOR_OWNER
+INTEGRATION_HEAD: UNCHANGED — 4f67a43f02e1cb40be19b51372e464c8c81825a2
+MAIN_HEAD: UNCHANGED — 5ad627eaaf4287553759372afe8165bd567e2f36
+NEXT_ACTION: OWNER_APPROVAL_FOR_INTEGRATION_REFRESH
+```
