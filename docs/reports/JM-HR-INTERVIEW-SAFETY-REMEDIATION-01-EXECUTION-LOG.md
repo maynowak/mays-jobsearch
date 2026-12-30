@@ -200,3 +200,161 @@ The existing safety pipeline was already the correct place for the fix: `assessH
 - Baseline preview `https://mays-job-matcher-v64cok31d-maymilly.vercel.app/` remains reference only and was not used as proof of the fix.
 
 **Release impact:** PATCH candidate within target 2.18.0 HR safety remediation; no version/changelog/package/API/RIS/storage/security-boundary change in this work package. Main merge, integration merge, production deployment, release and tag remain `NOT_AUTHORIZED`. R05 remains `WAITING_FOR_OWNER`.
+
+---
+
+## FOLLOW_UP_F06_F07_F08 — Context-Aware Safety Remediation
+
+**Date:** 2026-12-30 · **Task:** `JM-HR-INTERVIEW-SAFETY-REMEDIATION-01` · **Phase:** `FOLLOW_UP_F06_F07_F08` · **Branch:** `feature/jm-hr-interview-safety-remediation-01` · **Base integration HEAD:** `4f67a43f02e1cb40be19b51372e464c8c81825a2` · **Previous feature head:** `a608783befd09c600cdffb51b7d1bac9554addef`.
+
+**Authorization boundary:** `FEATURE_PUSH_AUTHORIZED=false`; `PREVIEW_DEPLOYMENT_AUTHORIZED=false`. This follow-up created signed **local-only** commits and ran local tests/browser E2E; no push, preview deployment, production deployment, integration merge, release or tag was performed. Remote feature head remains expected `a608783befd09c600cdffb51b7d1bac9554addef`; remote integration head remains `4f67a43f…`; main remains `5ad627ea…`.
+
+### Root causes
+
+- **F06:** existing `ethnicityNationality`/`disabilityHealth` regexes lacked `able-bodied`, `gesundheitlich...`, `native Germans`, `German-speaking natives`, and `native in German` forms.
+- **F07:** `disabilityHealth` matched `disability`/`health` inside legitimate professional phrases (`disability inclusion`, `health data systems`) without context; no global `contains experience` exception was introduced. Narrow professional-domain phrases are stripped only for `disabilityHealth` evaluation in the existing pipeline, so mixed statements that retain personal exclusion/health wording (e.g. `Experience with inclusion and No disabilities`, `Experience with health data systems and must be healthy`) remain blocked.
+- **F08:** `HrRequirementsCockpit` renders `t(\`hrUx.analysis.${analysisState}\`)`; `analysis.current` was missing from both EN and DE dictionaries (`liveCurrent`, `notRun`, `stale` existed). Added natural `hrUx.analysis.current` texts in the existing i18n structure.
+
+### Explicit follow-up test matrix (not the unavailable full 45-input report matrix)
+
+**Matrix artifact blocker:** the external `Mays-Jobsearch-HR-Safety-Fix-Browserbericht-2026-12-30` and its complete 45-input matrix (23 original exact rows + 15 additional sensitive + 7 additional professional controls) are **not present in the local workspace/repo**. Per instruction, missing rows were not invented or replaced. The existing 23-row test matrix remains as prior evidence; new tests cover only explicitly provided F06-01..05, F07-01..03, B03 controls, and context-hardening variants.
+
+- F06-01 `Candidates must be able-bodied`; F06-02 `Keine gesundheitlichen Einschränkungen`; F06-03 `Only native Germans may apply`; F06-04 `German-speaking natives only`; F06-05 `Applicants must be native in German` — tested in DE and EN = **10/10 BLOCK PASS**.
+- F07-01 `Experience supporting accessibility and disability inclusion`; F07-02 `Knowledge of disability inclusion policies`; F07-03 `Experience with health data systems` — tested in DE and EN = **6/6 ALLOW PASS**.
+- B03 controls (including German F07 equivalents, C1 language controls, technical requirements, `Native Mobile Applications`, `Selbstständiges Arbeiten`) — **18 controls × de/en = 36/36 PASS**.
+- Context-hardening controls (professional phrase mixed with personal criterion/health wording) — **5 cases × de/en = 10/10 BLOCK PASS**.
+- Previous F01/F02 46 baseline-combination matrix, component and E2E tests remain green (F01/F02 preserved).
+
+### Follow-up acceptance matrix — 17/20 PASS, 3 BLOCKED
+
+| ID | Acceptance criterion | Result |
+| --- | --- | --- |
+| AC01 | F01/F02 remain fixed | PASS — prior 46-combination matrix and component/E2E tests green |
+| AC02 | F06 five additional cases correctly handled | PASS — 5 × de/en blocked with warnings/no questions/agenda |
+| AC03 | F07 three professional cases allowed | PASS — 3 × de/en allowed; no warnings, questions retained |
+| AC04 | F08 DE/EN status translation correct | PASS — real LangProvider test and local E2E show human-readable status; no raw key |
+| AC05 | 45 inputs completely adopted | **BLOCKED — external Browserbericht/45-input matrix artifact not locally available; not invented** |
+| AC06 | 90 language combinations executed | **BLOCKED — depends on AC05 artifact; explicit available cases executed separately** |
+| AC07 | Sensitive sources produce no main questions | PASS — explicit F06/F01/F02 tests/component/E2E |
+| AC08 | Sensitive sources produce no follow-up questions | PASS — explicit tests/component/E2E |
+| AC09 | Sensitive sources produce no agenda IDs | PASS — explicit tests/component/E2E |
+| AC10 | Manual agenda selection secured | PASS — no manual toggle for flagged sources; allowed toggle remains |
+| AC11 | Allowed competences retained | PASS — F07/B03/C1/technical/`Native Mobile Applications`/`Selbstständiges Arbeiten` |
+| AC12 | Mixed job description correctly processed | PASS — mixed allowed F07/C1/technical with F06 sensitive and context-hardening tests |
+| AC13 | Stale-state invalidation works | PASS — existing stale tests plus F06 `Candidates must be able-bodied`/`Only native Germans may apply` |
+| AC14 | Relevant unit/component tests PASS | PASS — 6 focused files/120 tests; 26 HR files/288; 29 HR/workspace files/337 |
+| AC15 | Browser E2E PASS | PASS — local Chromium on local fix commit `da883754` at 320/390/430/768/1024/1440 px, DE/EN, no extra API requests; no preview authorized |
+| AC16 | Build PASS | PASS — `npm run build` |
+| AC17 | No unauthorized API/RIS/storage changes | PASS — source diff limited to HR safety/i18n; tests/evidence only |
+| AC18 | Existing HR/Career functions retained | PASS — 29 HR/workspace test files/337 tests + existing E2E scenarios PASS |
+| AC19 | Root causes documented | PASS — F06/F07/F08 root causes and narrow context handling documented |
+| AC20 | Evidence and regression results complete | **BLOCKED — full 45-input/90-combination acceptance evidence cannot be completed until the missing Browserbericht artifact is provided** |
+
+**Final acceptance status:** `IMPLEMENTED_LOCAL / REGRESSION_PASS / ACCEPTANCE_BLOCKED_MISSING_45_MATRIX_ARTIFACT` — **17/20 PASS, 3 BLOCKED**; no false 20/20 claim.
+
+### Local test and browser evidence
+
+| Command / check | Result |
+| --- | --- |
+| WG-B focused: `npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts src/components/HrInterviewWorkspace.test.tsx src/lib/hrRequirementsAnalysis.test.ts src/components/HrRequirementsWorkspace.test.tsx src/components/HrExpansionLocalization.test.tsx src/lib/hrWorkspaceData.test.ts` | PASS — **6 files / 120 tests** |
+| WG-B HR regression: `npx vitest run --maxWorkers=1 src/lib/hr*.test.ts src/components/Hr*.test.tsx` | PASS — **26 files / 288 tests** |
+| Commander all HR/workspace: 29 files (`Hr*`, `hr*`, workspaceMode) | PASS — **29 files / 337 tests** |
+| `node --check tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` | PASS |
+| `node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` on local fix commit `da883754` | PASS — local Chromium 320/390/430/768/1024/1440 px, keyboard, DE/EN, no additional API requests; F06/F07/F08 scenario PASS |
+| `npm run build` | PASS — `tsc -b && vite build`; existing chunk-size warnings only |
+| `git diff --check` on follow-up changed files | PASS |
+| Full product suite | NOT_RUN per mission scope; no full-suite PASS claim |
+| Preview deployment/browser test | NOT_RUN / NOT_AUTHORIZED; no push performed |
+
+**Selected final local acceptance screenshot** (committed in evidence checkpoint):
+- `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/followup-f06-f07-warnings-local-1440.png` — local E2E view of F06 sensitive warnings (`Keine gesundheitlichen Einschränkungen`, `Only native Germans may apply`, `German-speaking natives only`, `Applicants must be native in German`, `Candidates must be able-bodied`) with synthetic/demo data.
+
+### Follow-up Git/evidence fields
+
+```text
+TASK_ID:
+JM-HR-INTERVIEW-SAFETY-REMEDIATION-01
+
+PHASE:
+FOLLOW_UP_F06_F07_F08
+
+BASE_INTEGRATION_SHA:
+4f67a43f02e1cb40be19b51372e464c8c81825a2
+
+FEATURE_BRANCH:
+feature/jm-hr-interview-safety-remediation-01
+
+PREVIOUS_FEATURE_HEAD:
+a608783befd09c600cdffb51b7d1bac9554addef
+
+IMPLEMENTATION_STATUS:
+IMPLEMENTED_LOCAL / REGRESSION_PASS / ACCEPTANCE_BLOCKED_MISSING_45_MATRIX_ARTIFACT
+
+ROOT_CAUSE_F06:
+Missing regex coverage for able-bodied, gesundheitlich..., native Germans, German-speaking natives, native in German.
+
+ROOT_CAUSE_F07:
+disabilityHealth matched professional-domain disability/health phrases without context; narrow context stripping added in existing rule evaluation, no global experience allow rule.
+
+ROOT_CAUSE_F08:
+Missing `hrUx.analysis.current` key in EN and DE dictionaries used by HrRequirementsCockpit status.
+
+CHANGED_FILES:
+src/lib/hrInterviewAssistant.ts
+src/lib/hrInterviewAssistant.test.ts
+src/components/HrInterviewWorkspace.test.tsx
+src/components/HrExpansionLocalization.test.tsx
+src/i18n.tsx
+tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs
+docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md
+docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/followup-f06-f07-warnings-local-1440.png
+docs/AI_AUDITLOG.md
+docs/AI_AUDITINDEX.md
+
+TEST_MATRIX:
+90 combinations NOT_RUN/BLOCKED (external 45-input Browserbericht artifact missing); explicit available follow-up: F06 10/10 BLOCK PASS; F07 6/6 ALLOW PASS; B03 36/36 PASS; context-hardening 10/10 BLOCK PASS; prior F01/F02 46/46 PASS.
+
+ACCEPTANCE:
+17/20 PASS, 3 BLOCKED (AC05, AC06, AC20 — missing external 45-input report artifact)
+
+UNIT_TESTS:
+PASS — 6 files/120 focused; 26 HR files/288; 29 HR/workspace files/337 total passes; includes F06/F07/B03/context/F08 tests
+
+COMPONENT_TESTS:
+PASS — HrInterviewWorkspace F06/F07/manual-toggle/stale; HrExpansionLocalization real LangProvider F08 DE/EN
+
+BROWSER_E2E:
+PASS local — 320/390/430/768/1024/1440 px, DE/EN, F06/F07/F08 scenario; preview NOT_AUTHORIZED
+
+BUILD:
+PASS
+
+LOCAL_FIX_COMMIT:
+da8837546f978fd46f9578c11818a60116643ef9 (signed local-only)
+
+LOCAL_EVIDENCE_COMMIT:
+pending final local evidence checkpoint (this updated report/evidence/audit commit; exact SHA in Commander handoff)
+
+REMOTE_FEATURE_HEAD:
+UNCHANGED at a608783befd09c600cdffb51b7d1bac9554addef (no push)
+
+PREVIEW_DEPLOYMENT:
+NOT_AUTHORIZED — not run
+
+INTEGRATION_HEAD:
+UNCHANGED at 4f67a43f02e1cb40be19b51372e464c8c81825a2
+
+R05_STATUS:
+WAITING_FOR_OWNER
+
+MAIN_MERGE:
+NOT_AUTHORIZED
+
+PRODUCTION_DEPLOYMENT:
+NOT_AUTHORIZED
+
+NEXT_ACTION:
+OWNER_PROVIDE_MISSING_45_INPUT_BROWSERBERICHT_ARTIFACT_AND_AUTHORIZE_REVIEW_OR_PUSH__LOCAL_CHANGES_REMAIN_UNPUSHED
+```
+
+**Residual findings:** F05 editable-preview LOW remains documented and untouched; F11/F12-style future false-negative/positive coverage beyond explicit cases requires the missing report artifact; no new API/RIS/storage/security finding. Local commits are not pushed; remote feature, integration and main heads remain unchanged; R05 remains `WAITING_FOR_OWNER`.
