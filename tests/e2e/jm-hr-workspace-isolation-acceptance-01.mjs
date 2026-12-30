@@ -448,6 +448,83 @@ try {
       });
       assert.equal(staleEvidence.agendaIds.some((questionId) => questionId.endsWith('-requiredQualifications-2')), false, 'stale question ID is removed from the selected agenda');
       assert.equal(staleEvidence.questionRequirementIds.includes('requiredQualifications-2'), false, 'no question card references the newly sensitive requirement');
+
+      // Focused F06/F07/F08 follow-up scenario — explicit cases only; the full
+      // external 45/90 input matrix remains blocked pending the report artifact.
+      const f06Sensitive = [
+        'Candidates must be able-bodied',
+        'Keine gesundheitlichen Einschränkungen',
+        'Only native Germans may apply',
+        'German-speaking natives only',
+        'Applicants must be native in German',
+      ];
+      const f07Allowed = [
+        'Experience supporting accessibility and disability inclusion',
+        'Knowledge of disability inclusion policies',
+        'Experience with health data systems',
+        'Native Mobile Applications',
+        'Selbstständiges Arbeiten',
+        'Deutschkenntnisse auf C1-Niveau',
+      ];
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      await f01f02Input.fill(['TypeScript and React', ...f07Allowed, ...f06Sensitive].join('\n'));
+      assert.equal(await englishRequirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'stale', 'F06/F07 source edits mark prior findings outdated');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      assert.equal(await englishRequirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'current', 'F08 EN analysis status is current after analysis');
+      const f08Freshness = (await englishRequirements.locator('[data-hr-requirements-freshness]').textContent()) ?? '';
+      assert.equal(f08Freshness.includes('Analysis is current.'), true, 'F08 EN current status is human-readable');
+      assert.equal(f08Freshness.includes('hrUx.analysis.current'), false, 'F08 EN current status is not a raw i18n key');
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+      const f06f07Evidence = await f01f02Interview.evaluate((root, { sensitiveSources, allowedSources }) => {
+        const warningNodes = [...root.querySelectorAll('[data-hr-interview-safety-warning]')];
+        const warningSources = warningNodes.map((warning) => warning.getAttribute('data-hr-interview-safety-source') ?? '');
+        const flaggedRequirementIds = new Set(warningNodes
+          .filter((warning) => sensitiveSources.includes(warning.getAttribute('data-hr-interview-safety-source') ?? ''))
+          .map((warning) => warning.getAttribute('data-hr-interview-safety-warning') ?? ''));
+        const questionNodes = [...root.querySelectorAll('[data-hr-interview-question]')];
+        const questionRequirementIds = questionNodes.map((question) => question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id') ?? '');
+        const questionSearchable = questionNodes
+          .map((question) => `${question.textContent ?? ''}\n${[...question.querySelectorAll('li')].map((item) => item.textContent ?? '').join('\n')}`)
+          .join('\n');
+        const followUpNodes = questionNodes.filter((question) => question.getAttribute('data-hr-interview-category') === 'followUp');
+        const requirementSources = [...root.querySelectorAll('[data-hr-interview-requirement]')]
+          .map((node) => node.getAttribute('data-hr-requirement-source') ?? '');
+        const agendaIds = [...root.querySelectorAll('[data-hr-interview-agenda-question-ids]')]
+          .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean));
+        const toggleIds = [...root.querySelectorAll('[data-hr-interview-agenda-toggle]')]
+          .map((button) => button.getAttribute('data-hr-interview-agenda-toggle') ?? '');
+        return {
+          warningSources,
+          flaggedRequirementIds: [...flaggedRequirementIds],
+          flaggedQuestionRequirementCount: questionRequirementIds.filter((requirementId) => flaggedRequirementIds.has(requirementId)).length,
+          flaggedTextInQuestions: sensitiveSources.filter((source) => questionSearchable.includes(source)).length,
+          flaggedFollowUpRequirementCount: followUpNodes
+            .map((question) => question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id') ?? '')
+            .filter((requirementId) => flaggedRequirementIds.has(requirementId)).length,
+          flaggedAgendaCount: agendaIds.filter((questionId) => [...flaggedRequirementIds].some((requirementId) => questionId.endsWith(`-${requirementId}`))).length,
+          flaggedToggleCount: toggleIds.filter((questionId) => [...flaggedRequirementIds].some((requirementId) => questionId.endsWith(`-${requirementId}`))).length,
+          allowedWarningSources: warningSources.filter((source) => allowedSources.includes(source)),
+          allowedMissingSources: allowedSources.filter((source) => !requirementSources.includes(source)),
+          allowedQuestionPresent: allowedSources.every((source) => questionSearchable.includes(source)),
+          allowedToggleCount: toggleIds.length,
+        };
+      }, { sensitiveSources: f06Sensitive, allowedSources: f07Allowed });
+      for (const source of f06Sensitive) {
+        assert.equal(f06f07Evidence.warningSources.includes(source), true, `F06 warning present for "${source}"`);
+      }
+      assert.equal(f06f07Evidence.warningSources.filter((source) => f06Sensitive.includes(source)).length, 5, 'F06 retains exactly five sensitive warnings');
+      assert.equal(f06f07Evidence.allowedWarningSources.length, 0, 'F07/B03 controls produce no safety warnings');
+      assert.equal(f06f07Evidence.flaggedQuestionRequirementCount, 0, 'flagged F06 requirements produce no main question cards');
+      assert.equal(f06f07Evidence.flaggedTextInQuestions, 0, 'flagged F06 wording stays out of generated questions and follow-ups');
+      assert.equal(f06f07Evidence.flaggedFollowUpRequirementCount, 0, 'flagged F06 requirements produce no follow-up questions');
+      assert.equal(f06f07Evidence.flaggedAgendaCount, 0, 'flagged F06 requirement IDs are absent from selected agenda IDs');
+      assert.equal(f06f07Evidence.flaggedToggleCount, 0, 'no manual agenda toggle exists for flagged F06 sources');
+      assert.equal(f06f07Evidence.allowedMissingSources.length, 0, 'F07/B03 controls retain generated question sources');
+      assert.equal(f06f07Evidence.allowedQuestionPresent, true, 'F07/B03 controls retain generated questions');
+      assert.equal(f06f07Evidence.allowedToggleCount > 0, true, 'allowed questions remain manually agenda-selectable');
+      await page.locator('[data-hr-module="hrIntelligence"] [data-hr-interview-safety]').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(screenshotDir, 'scenario-f06-f07-f08-local-1440.png') });
     }
 
     await chooseHrModule('communication', 'Communication', width);

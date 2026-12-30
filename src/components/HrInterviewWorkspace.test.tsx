@@ -313,10 +313,114 @@ describe('HrInterviewWorkspace', () => {
     }
   });
 
+  it('renders F06 warnings, blocks F06 question/agenda/toggle paths, and keeps allowed F07 controls generated', () => {
+    const sensitiveSources = [
+      'Candidates must be able-bodied',
+      'Keine gesundheitlichen Einschränkungen',
+      'Only native Germans may apply',
+      'German-speaking natives only',
+      'Applicants must be native in German',
+    ];
+    const allowedSources = [
+      'TypeScript and React',
+      'Deutschkenntnisse auf C1-Niveau',
+      'Experience supporting accessibility and disability inclusion',
+      'Knowledge of disability inclusion policies',
+      'Experience with health data systems',
+      'Native Mobile Applications',
+      'Selbstständiges Arbeiten',
+      'Inklusionskompetenz',
+    ];
+    const draft: HrJobDescriptionDraft = {
+      ...BASE_DRAFT,
+      requiredQualifications: [...allowedSources, ...sensitiveSources].join('\n'),
+    };
+    const { container } = render(<HrInterviewWorkspace draft={draft} />);
+
+    const warnings = container.querySelectorAll('[data-hr-interview-safety-warning]');
+    expect(warnings).toHaveLength(sensitiveSources.length);
+    expect(
+      Array.from(warnings).map((warning) => warning.getAttribute('data-hr-interview-safety-source')),
+    ).toEqual(sensitiveSources);
+    const flaggedRequirementIds = new Set(
+      Array.from(warnings).map((warning) => warning.getAttribute('data-hr-interview-safety-warning') ?? ''),
+    );
+    expect(flaggedRequirementIds.size).toBe(sensitiveSources.length);
+    expect(container.querySelector('[data-hr-interview-safety]')?.textContent).toContain(
+      'excluded from interview question generation',
+    );
+
+    const questionCards = Array.from(container.querySelectorAll('[data-hr-interview-question]'));
+    expect(questionCards.length).toBeGreaterThan(0);
+    for (const card of questionCards) {
+      const requirementId = card.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id');
+      if (requirementId) {
+        expect(flaggedRequirementIds.has(requirementId), `flagged requirement ${requirementId} stays out of question cards`).toBe(false);
+      }
+      const searchable = `${card.textContent ?? ''}\n${Array.from(card.querySelectorAll('li'))
+        .map((item) => item.textContent ?? '')
+        .join('\n')}`;
+      for (const source of sensitiveSources) {
+        expect(searchable, `flagged wording "${source}" stays out of question cards and follow-ups`).not.toContain(source);
+      }
+    }
+
+    const requirementSources = Array.from(container.querySelectorAll('[data-hr-interview-requirement]'))
+      .map((node) => node.getAttribute('data-hr-requirement-source'));
+    for (const source of allowedSources) {
+      expect(requirementSources, `allowed F07/B03 source generated: ${source}`).toContain(source);
+    }
+    for (const source of sensitiveSources) {
+      expect(requirementSources).not.toContain(source);
+    }
+
+    const agendaIds = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+      .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(' ').filter(Boolean));
+    expect(agendaIds.length).toBeGreaterThan(0);
+    for (const agendaId of agendaIds) {
+      for (const requirementId of flaggedRequirementIds) {
+        expect(agendaId, `flagged requirement ${requirementId} stays out of selected agenda IDs`).not.toContain(requirementId);
+      }
+    }
+    const agendaToggles = Array.from(container.querySelectorAll('[data-hr-interview-agenda-toggle]'))
+      .map((button) => button.getAttribute('data-hr-interview-agenda-toggle') ?? '');
+    expect(agendaToggles.length).toBeGreaterThan(0);
+    for (const toggleId of agendaToggles) {
+      for (const requirementId of flaggedRequirementIds) {
+        expect(toggleId, `no manual agenda toggle for flagged requirement ${requirementId}`).not.toContain(requirementId);
+      }
+    }
+    for (const card of Array.from(container.querySelectorAll('[data-hr-interview-question][data-hr-interview-category="followUp"]'))) {
+      const requirementId = card.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id');
+      if (requirementId) {
+        expect(flaggedRequirementIds.has(requirementId)).toBe(false);
+      }
+    }
+
+    const f07Source = 'Experience supporting accessibility and disability inclusion';
+    const f07Question = container.querySelector(
+      `[data-hr-interview-requirement][data-hr-requirement-source="${f07Source}"]`,
+    )?.closest('[data-hr-interview-question]');
+    expect(f07Question).not.toBeNull();
+    const f07QuestionId = f07Question?.getAttribute('data-hr-interview-question');
+    const f07Toggle = container.querySelector<HTMLButtonElement>(
+      `[data-hr-interview-agenda-toggle="${f07QuestionId}"]`,
+    );
+    expect(f07Toggle).not.toBeNull();
+    if (f07Toggle?.getAttribute('aria-pressed') !== 'true') {
+      fireEvent.click(f07Toggle!);
+    }
+    const agendaWithF07 = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+      .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(' ').filter(Boolean));
+    expect(agendaWithF07).toContain(f07QuestionId);
+  });
+
   it.each([
     'No disabilities',
     'German native speakers only',
     'Native speakers of German only',
+    'Candidates must be able-bodied',
+    'Only native Germans may apply',
   ])('removes stale agenda selections after a safe requirement changes to %s and is regenerated', (sensitivePhrase) => {
     const safeDraft: HrJobDescriptionDraft = {
       ...BASE_DRAFT,
