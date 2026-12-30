@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2219,
-    "topLevelReports": 880,
+    "reportFilesTotal": 2220,
+    "topLevelReports": 881,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398784649
+    "bytes": 398797128
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 830,
+      "entries": 831,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-30",
-      "reportRefs": 870,
+      "reportRefs": 871,
       "prs": [
         1,
         2,
@@ -148,10 +148,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1188,
+      "tokens": 1193,
       "verified": true,
-      "numericRunOrDeploymentIds": 111,
-      "uuidFragments": 76,
+      "numericRunOrDeploymentIds": 112,
+      "uuidFragments": 80,
       "crossRepoRis": 44,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -209,6 +209,7 @@
       "13337825": "numericRunOrDeploymentIds",
       "20251002": "numericRunOrDeploymentIds",
       "28338835": "numericRunOrDeploymentIds",
+      "36180017": "numericRunOrDeploymentIds",
       "36893273": "verified",
       "37428012": "verified",
       "38387543": "verified",
@@ -286,6 +287,7 @@
       "0c1067b": "verified",
       "0ceb8f8a": "verified",
       "0d1c15b": "verified",
+      "0d526607": "uuidFragments",
       "0d9ef8d": "verified",
       "0dae59c7": "uuidFragments",
       "0dd97d6": "verified",
@@ -348,6 +350,7 @@
       "1796403358617": "numericRunOrDeploymentIds",
       "1796589427570": "numericRunOrDeploymentIds",
       "1796845394891": "numericRunOrDeploymentIds",
+      "17a7e193": "uuidFragments",
       "17ff9eac": "verified",
       "182c0d7": "verified",
       "18312ad": "verified",
@@ -417,6 +420,7 @@
       "2c195d8c": "verified",
       "2c8529e1": "verified",
       "2cba196": "verified",
+      "2d87a061": "uuidFragments",
       "2e38c495": "uuidFragments",
       "2e5cd418": "verified",
       "2e6bef2": "verified",
@@ -587,6 +591,7 @@
       "4b26de4": "verified",
       "4b498a4": "verified",
       "4b570f2": "unresolved",
+      "4b5ef54f": "uuidFragments",
       "4b74695": "verified",
       "4b8b7878": "verified",
       "4b9eac8": "verified",
@@ -1624,7 +1629,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1037,
+    "files": 1038,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -8739,6 +8744,28 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-02-LAYOUT-USABILITY.md",
+      "bytes": 12479,
+      "contentHash": "080165b11c4578cc",
+      "title": "JM-HR-UX-SEARCH-NAVIGATION-02 — HR Search Layout & Usability Corrections",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": null,
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-30 · JM-HR-UX-SEARCH-NAVIGATION-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]

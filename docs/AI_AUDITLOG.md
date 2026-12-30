@@ -85,6 +85,14 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - R05: product target `368672c9…`; R05 UNCHANGED (`WAITING_FOR_OWNER`, 0/42, reviewer UNASSIGNED); no R05 modification/execution
 - Report: `docs/reports/JM-HR-UX-SEARCH-NAVIGATION-01-DISCOVERY-AND-PLAN.md` (§14 appended; history preserved)
 - Next action: OWNER_REVIEW_AND_POST_2_18_0_INTEGRATION_DECISION
+2026-12-30 · JM-HR-UX-SEARCH-NAVIGATION-02 — HR SEARCH LAYOUT & USABILITY CORRECTIONS
+- Typ: Owner-authorized local layout/usability correction / compact UI / normalization / micro-UX / local acceptance
+- Status: **IMPLEMENTED / VERIFIED LOCAL / OWNER REVIEW PENDING / L01-L18 PASS / UX01-16 RERUN PASS** — mobile single-column HR layout repaired, sticky-header search scroll margins added, quick-navigation/sidebar containment and long-label wrapping fixed, compact collapsible search controls implemented, deterministisch Umlaut-/Digraph-/ß-Faltung plus original-position highlighting, DE/EN explanations and singular/plural labels corrected, duplicate search-clear icon removed
+- Tests/browser: 30 HR/MOCEF files 404/404 PASS; original matrix 90/90 + exploratory 34/34 = 124/124 (168 safety tests); MOCEF HR validator 7/7; new L matrix 18/18 PASS; responsive DE 6/6 + EN 6/6 PASS; UX01-16 rerun 16/16 PASS; build PASS; existing HR browser acceptance PASS
+- Evidence: `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/{browser,results}` with 7 final synthetic screenshots, layout-acceptance.json, responsive-matrix.json, ux01-16-rerun.json, regression-results.json; evidence text/secret scan clean
+- Git: signed local code commits `4b5ef54f…` (normalization/highlighting), `2d87a061…` (layout/navigation/compact UX), `36180017…`, `17a7e193…`, `0d526607…` (label/heading/quick-nav polish); final evidence/docs commits follow; no push/merge/deploy/release/tag; remote feature `1162a4bd…`, integration `9a72dab7…`, main `5ad627ea…` unchanged; R05 target/status unchanged
+- Report: `docs/reports/JM-HR-UX-SEARCH-NAVIGATION-02-LAYOUT-USABILITY.md`
+- Next action: OWNER_REVIEW_AND_CONTROLLED_FEATURE_PUSH
 2026-12-30 · MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 — RESUME 9 / CONTROLLED INTEGRATION PUSH & PREVIEW VERIFICATION
 - Typ: Owner-authorized integration push / automatic Vercel preview verification / synthetic preview smoke
 - Status: **PUSHED / ACTUAL-HEAD VERIFIED / PREVIEW SMOKE PASS / OD-R05-02A CONFIRMED / R05 STILL WAITING_FOR_OWNER** — actual remote integration `9a72dab7…`; both previews READY/success with full pushed SHA and version 2.18.0; confirmed product target `368672c9…` contained by ancestry and F09-F12 behavior verified; no main merge/release/tag/production deployment
