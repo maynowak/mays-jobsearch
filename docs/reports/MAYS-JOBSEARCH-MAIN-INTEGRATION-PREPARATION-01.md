@@ -1523,3 +1523,31 @@ REMOTE_INTEGRATION_HEAD: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da (UNCHANGED)
 PRODUCTION_SECURITY_ACCEPTANCE: NOT_GRANTED
 NEXT_ACTION: OWNER_REVIEWER_DECISION
 ```
+
+---
+
+## OD-R05-01 — Independent Human Reviewer Authorization
+
+**Date:** 2026-12-30 · **Owner decision:** `OD-R05-01` · **Decision:** `AUTHORIZE_HUMAN_REVIEW_PATH` · **Review target:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Target release:** `2.18.0`.
+
+- The Owner authorizes use of an independent human reviewer as a permissible R05 review path, solely for organizational preparation and later execution after explicit reviewer assignment. This decision is **not an exception from existing R05 acceptance criteria**.
+- Binding conditions recorded in `OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md`: independent from implementation/Commander self-review; identity/verifiable reviewer ID and independence documented; existing 42-case package provided; all 42 cases reviewed or non-executability justified with traceability; findings include severity/component/reproducible evidence; fixed integration commit `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; PASS only when R05 criteria fulfilled.
+- Governance state: `REVIEWER_ASSIGNMENT=PENDING`, `REVIEW_EXECUTION=NOT_YET_AUTHORIZED`, `R05_CASES_TOTAL=42`, `R05_CASES_EXECUTED=0`, `SELF_ATTESTATION=PROHIBITED`, `REVIEWER_SUBSTITUTION=PROHIBITED`, `ALLOW_EXTRA_BILLING=false`, `MAIN_MERGE_AUTHORIZED=false`, `PRODUCTION_DEPLOYMENT_AUTHORIZED=false`, `RELEASE_AUTHORIZED=false`, `TAG_AUTHORIZED=false`, `R05_REVIEWER=UNASSIGNED`, `R05_STATUS=WAITING_FOR_OWNER`.
+- Package updated with decision artifact `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md`, package JSON/Markdown and unfilled report template. Human reviewer `reviewer.model` representation must be explicitly documented in later assignment/execution authorization (e.g. `human:<reviewer-id>/attestation`) without silently changing the R05 contract.
+- No review verdict, finding, reviewer identity or PASS is fabricated. No model calls, reviewer substitution, self-attestation, push, PR update, main merge, release, tag or deployment occurred. Local signed docs-only decision checkpoint follows Resume-7 checkpoint `acaecb8f6459864828b184ef598caadb432f5de8` and remains unpushed; remote integration remains `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`, `main` remains `5ad627eaaf4287553759372afe8165bd567e2f36`.
+- **Next checkpoint:** `OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION`. Until then `R05_STATUS=WAITING_FOR_OWNER`.
+
+```text
+OWNER_DECISION: OD-R05-01
+DECISION: AUTHORIZE_HUMAN_REVIEW_PATH
+R05_REVIEW_TARGET: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
+REVIEWER_ASSIGNMENT: PENDING
+REVIEW_EXECUTION: NOT_YET_AUTHORIZED
+R05_CASES_TOTAL: 42
+R05_CASES_EXECUTED: 0
+SELF_ATTESTATION: PROHIBITED
+REVIEWER_SUBSTITUTION: PROHIBITED
+R05_REVIEWER: UNASSIGNED
+R05_STATUS: WAITING_FOR_OWNER
+NEXT_CHECKPOINT: OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION
+```

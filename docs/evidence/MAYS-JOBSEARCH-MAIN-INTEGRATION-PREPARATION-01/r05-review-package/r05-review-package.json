@@ -7,8 +7,8 @@
   "phase": "RESUME_7_R05_REVIEW_PREPARATION",
   "targetRelease": "2.18.0",
   "status": {
-    "reviewPackageStatus": "PREPARED_FOR_INDEPENDENT_R05_REVIEW",
-    "reviewExecution": "NOT_AUTHORIZED",
+    "reviewPackageStatus": "HUMAN_REVIEW_PATH_AUTHORIZED_OD_R05_01 / REVIEWER_ASSIGNMENT_PENDING / REVIEW_EXECUTION_NOT_YET_AUTHORIZED",
+    "reviewExecution": "NOT_YET_AUTHORIZED",
     "r05Status": "WAITING_FOR_OWNER",
     "r05Reviewer": "UNASSIGNED",
     "r05CasesPrepared": 42,
@@ -29,7 +29,9 @@
     "targetRelease": "2.18.0",
     "packageVersion": "2.18.0",
     "previewCommitShaBound": "b1d4f45f7b676dacd8760c1a4f1795a610b5d6da",
-    "bindingNote": "Product/integration review target is b1d4f45f… (remote integration HEAD and exact preview commit). Local evidence snapshot 9e43d743… is a docs-only child and is not pushed; any HEAD change invalidates scope and requires new Owner authorization/review."
+    "bindingNote": "Product/integration review target is b1d4f45f… (remote integration HEAD and exact preview commit). Local evidence snapshot 9e43d743… is a docs-only child and is not pushed; any HEAD change invalidates scope and requires new Owner authorization/review.",
+    "latestDocsOnlyEvidenceCommit": "acaecb8f6459864828b184ef598caadb432f5de8",
+    "decisionCheckpointNote": "OD-R05-01 decision evidence checkpoint is created as a signed docs-only local child of acaecb8f… and remains unpushed; product review target stays b1d4f45f…"
   },
   "prAncestry": [
     {
@@ -506,14 +508,36 @@
       {
         "candidate": "named independent human reviewer (R05 exception)",
         "model": "human:<name>/attestation (requires explicit Owner-approved mapping because no truthful model exists)",
-        "availabilityRecorded": "No named qualified independent human nominated; no Owner exception approved; no manual adapter in contract",
+        "availabilityRecorded": "Owner authorized independent human reviewer path under OD-R05-01; no reviewer nominated/assigned; identity and independence documentation pending; later execution requires separate assignment/authorization",
         "independentFromCommander": "must attest no implementer/Commander/PR-author/delegate role",
         "r05EligibleNow": false,
-        "pathStatus": "PREPARED_AWAITING_OWNER_APPROVAL_AND_NOMINATION"
+        "pathStatus": "AUTHORIZED_PATH_OD_R05_01 / REVIEWER_ASSIGNMENT_PENDING / EXECUTION_NOT_YET_AUTHORIZED"
       }
     ],
-    "independenceStatus": "NO_CURRENTLY_AUTHORIZED_INDEPENDENT_REVIEWER_AVAILABLE — reviewer-01/02 models blocked/disabled/non-independent; muse path closed with evidence; human exception not nominated/approved; no self-attestation or substitution permitted.",
-    "noNewModelCalls": true
+    "independenceStatus": "HUMAN_REVIEW_PATH_AUTHORIZED_BY_OD_R05_01; REVIEWER_ASSIGNMENT_PENDING; NO_REVIEWER_ASSIGNED; INDEPENDENCE_NOT_YET_DOCUMENTED",
+    "noNewModelCalls": true,
+    "humanReviewPath": {
+      "ownerDecision": "OD-R05-01",
+      "status": "AUTHORIZED_AS_PERMISSIBLE_R05_PATH",
+      "authorizedScope": "organizational preparation and later execution after explicit reviewer assignment",
+      "isExceptionToCriteria": false,
+      "reviewerAssignment": "PENDING",
+      "reviewerIdentity": null,
+      "reviewerId": null,
+      "qualification": null,
+      "independenceAttestation": null,
+      "reviewExecution": "NOT_YET_AUTHORIZED",
+      "reviewerModelRepresentation": "TO_BE_DOCUMENTED_IN_ASSIGNMENT_EXECUTION_AUTHORIZATION (e.g. human:<reviewer-id>/attestation); no contract change made",
+      "conditions": [
+        "Reviewer must not have participated in implementation or Commander self-review.",
+        "Reviewer identity or verifiable reviewer identifier and independence must be documented.",
+        "Reviewer receives the existing R05 package with 42 cases.",
+        "All 42 cases must actually be reviewed or identified as non-executable with traceable justification.",
+        "Findings must document severity, affected component and reproducible evidence.",
+        "Review must explicitly refer to the fixed integration commit.",
+        "PASS may be declared only when R05 acceptance criteria are fulfilled."
+      ]
+    }
   },
   "reviewStatus": {
     "r05TestSpecification": "PREPARED / REFRESHED_FOR_CURRENT_TARGET_IN_PACKAGE",
@@ -526,13 +550,21 @@
     "r05Status": "WAITING_FOR_OWNER",
     "r05ReviewExecutionAuthorized": false,
     "reviewerSubstitutionAuthorized": false,
-    "ownerDecision": "PENDING",
+    "ownerDecision": "OD-R05-01 — AUTHORIZE_HUMAN_REVIEW_PATH",
     "ownerDate": null,
     "productionSecurityAcceptance": "NOT_GRANTED",
     "mainMergeAuthorized": false,
     "productionDeploymentAuthorized": false,
     "releaseAuthorized": false,
-    "tagAuthorized": false
+    "tagAuthorized": false,
+    "ownerDecisionDate": "2026-12-30",
+    "ownerDecisionScope": "organizational preparation and later execution after explicit reviewer assignment only; not an exception from R05 acceptance criteria",
+    "reviewerAssignment": "PENDING",
+    "reviewExecution": "NOT_YET_AUTHORIZED",
+    "selfAttestation": "PROHIBITED",
+    "reviewerSubstitution": "PROHIBITED",
+    "nextCheckpoint": "OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION",
+    "ownerAcceptanceOfReviewVerdict": "PENDING"
   },
   "reviewArtifacts": {
     "status": "TEMPLATE_ONLY / PENDING_INDEPENDENT_REVIEW / NO FINDINGS OR VERDICT FABRICATED",
@@ -540,7 +572,7 @@
     "review.report": {
       "status": "PENDING_INDEPENDENT_REVIEW",
       "artifact": null,
-      "note": "To be completed and attested by an Owner-authorized independent reviewer at exact reviewed_commit_sha."
+      "note": "PENDING_INDEPENDENT_REVIEW; OD-R05-01 human review path authorized for organizational preparation and later execution after explicit reviewer assignment; no report or verdict exists."
     },
     "findings": {
       "status": "NOT_COLLECTED",
@@ -550,7 +582,7 @@
     "reviewer.model": {
       "status": "UNASSIGNED",
       "value": null,
-      "note": "No model call or binding performed; human exception mapping requires explicit Owner approval."
+      "note": "HUMAN_REVIEWER_PATH_AUTHORIZED_OD_R05_01; reviewer assignment pending. Human reviewer.model representation must be explicitly documented in assignment/execution authorization (e.g. human:<reviewer-id>/attestation) without silently changing the contract; no value fabricated."
     },
     "independence_evidence": {
       "status": "PENDING_REVIEWER_ATTESTATION",
@@ -1071,7 +1103,7 @@
   "evidenceHashes": {
     "report": {
       "path": "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md",
-      "sha256": "b220881124117206bec1f3a31d5423a2ad7751c47e69c77ba6188469c8e5561b",
+      "sha256": "5e23cd1d4c402f673b80c655ac3c342ac72aba15448927d68069576d52468d74",
       "purpose": "Primary mission report with Resume 1-7 evidence and historical blockers"
     },
     "hrReport": {
@@ -1151,6 +1183,43 @@
       "jsonSha256": "1333782538f3f7a56253b5e58ec1e59b8432387caea2810c8bc32cac88bc849a",
       "purpose": "Known pre-existing external security residual evidence matrix V1.2 (workspace copy; report references preserved)",
       "workspaceFile": "security evidence matrix V1.2 (workspace copy; not added to repository diff)"
+    },
+    "odR05Decision": {
+      "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md",
+      "sha256": "63675dbf66361aac18cbfee264f7f44f6565f8a5918c82c0028f36feb9dfeaa5",
+      "purpose": "Owner decision OD-R05-01 authorizing independent human review path"
+    },
+    "r05ReviewPackageMarkdown": {
+      "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md",
+      "sha256": "85c9979360b0b5a02e0b711a7aacce3665eeb8be43b8b9bde196091e4954ad49",
+      "purpose": "Human-readable R05 package updated with OD-R05-01"
+    },
+    "r05ReviewReportTemplate": {
+      "path": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/r05-review-report.template.md",
+      "sha256": "7162d8703d11051d4603f6da822f57692f33fdfa9edee3f8ac5fb8c996b9ad34",
+      "purpose": "Unfilled R05 report template updated with OD-R05-01 human path state"
     }
+  },
+  "ownerDecision": {
+    "decisionId": "OD-R05-01",
+    "decision": "AUTHORIZE_HUMAN_REVIEW_PATH",
+    "recordedAt": "2026-12-30T10:34:43Z",
+    "authorizedScope": "organizational preparation and later execution after explicit reviewer assignment only",
+    "isExceptionToR05AcceptanceCriteria": false,
+    "conditions": [
+      "Reviewer must not have participated in implementation or Commander self-review.",
+      "Reviewer identity or verifiable reviewer identifier and independence must be documented.",
+      "Reviewer receives the existing R05 package with 42 cases.",
+      "All 42 cases must actually be reviewed or identified as non-executable with traceable justification.",
+      "Findings must document severity, affected component and reproducible evidence.",
+      "Review must explicitly refer to the fixed integration commit.",
+      "PASS may be declared only when R05 acceptance criteria are fulfilled."
+    ],
+    "assignmentStatus": "PENDING",
+    "reviewExecutionStatus": "NOT_YET_AUTHORIZED",
+    "selfAttestation": "PROHIBITED",
+    "reviewerSubstitution": "PROHIBITED",
+    "nextCheckpoint": "OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION",
+    "decisionDocument": "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md"
   }
 }

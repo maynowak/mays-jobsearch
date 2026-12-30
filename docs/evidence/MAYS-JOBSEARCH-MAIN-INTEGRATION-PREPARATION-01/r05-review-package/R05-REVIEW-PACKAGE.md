@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-30T10:30:43Z · **Mission:** `MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01` · **Phase:** `RESUME_7_R05_REVIEW_PREPARATION` · **Target release:** `2.18.0`
 
-**Status:** `PREPARED_FOR_INDEPENDENT_R05_REVIEW` · **Execution:** `NOT_AUTHORIZED` · **Reviewer:** `UNASSIGNED` · **R05_STATUS:** `WAITING_FOR_OWNER` · **Production security acceptance:** `NOT_GRANTED`
+**Status:** `HUMAN_REVIEW_PATH_AUTHORIZED_OD_R05_01 / REVIEWER_ASSIGNMENT_PENDING / REVIEW_EXECUTION_NOT_YET_AUTHORIZED` · **Reviewer:** `UNASSIGNED` · **R05_STATUS:** `WAITING_FOR_OWNER` · **Production security acceptance:** `NOT_GRANTED`
 
 > This package prepares evidence for an independent R05 review. It contains **no fabricated review verdict, findings, reviewer identity, model attestation or independence claim**. The review has **not** been executed.
 
@@ -181,4 +181,32 @@ LOCAL_CHECKPOINT: created as signed direct child of 9e43d74381a4adc4fa569b95a024
 MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 (UNCHANGED)
 REMOTE_INTEGRATION_HEAD: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da (UNCHANGED)
 NEXT_ACTION: OWNER_REVIEWER_DECISION
+```
+
+---
+
+## OD-R05-01 Human Reviewer Authorization Update
+
+**Recorded:** 2026-12-30T10:34:43Z · **Owner decision:** `OD-R05-01` · **Decision:** `AUTHORIZE_HUMAN_REVIEW_PATH` · **Review target:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Target release:** `2.18.0`.
+
+- The Owner authorizes use of an independent human reviewer as a permissible R05 review path. This authorizes **only organizational preparation and later execution after explicit reviewer assignment**; it is **not an exception from existing R05 acceptance criteria**.
+- `REVIEWER_ASSIGNMENT=PENDING`; `REVIEW_EXECUTION=NOT_YET_AUTHORIZED`; `R05_CASES_TOTAL=42`; `R05_CASES_EXECUTED=0`; `SELF_ATTESTATION=PROHIBITED`; `REVIEWER_SUBSTITUTION=PROHIBITED`; `R05_STATUS=WAITING_FOR_OWNER`; `R05_REVIEWER=UNASSIGNED`.
+- Binding conditions: (1) reviewer not involved in implementation or Commander self-review; (2) identity/verifiable reviewer ID and independence documented; (3) existing 42-case R05 package provided; (4) all 42 cases reviewed or non-executability justified with traceability; (5) findings include severity, affected component and reproducible evidence; (6) review explicitly refers to fixed integration commit `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; (7) PASS only when R05 acceptance criteria are fulfilled.
+- Human `reviewer.model` field must be represented in the later assignment/execution authorization (e.g. `human:<reviewer-id>/attestation`) without silently modifying the contract. No reviewer is assigned and no model call is involved.
+- Full decision record: `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md`.
+- Decision documentation checkpoint follows `acaecb8f6459864828b184ef598caadb432f5de8` as a signed docs-only local child; product review target remains `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`, remote integration remains `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`, main remains `5ad627eaaf4287553759372afe8165bd567e2f36`.
+
+```text
+OWNER_DECISION: OD-R05-01
+DECISION: AUTHORIZE_HUMAN_REVIEW_PATH
+REVIEW_TARGET_SHA: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
+REVIEWER_ASSIGNMENT: PENDING
+REVIEW_EXECUTION: NOT_YET_AUTHORIZED
+R05_CASES_TOTAL: 42
+R05_CASES_EXECUTED: 0
+SELF_ATTESTATION: PROHIBITED
+REVIEWER_SUBSTITUTION: PROHIBITED
+R05_REVIEWER: UNASSIGNED
+R05_STATUS: WAITING_FOR_OWNER
+NEXT_CHECKPOINT: OWNER_REVIEWER_ASSIGNMENT_AND_EXECUTION_AUTHORIZATION
 ```

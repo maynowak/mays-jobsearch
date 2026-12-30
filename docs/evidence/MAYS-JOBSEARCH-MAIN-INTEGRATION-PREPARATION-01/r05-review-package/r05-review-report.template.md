@@ -1,14 +1,14 @@
 # R05 Independent Review Report — TEMPLATE ONLY
 
-**Status:** `PENDING_INDEPENDENT_REVIEW` · **Reviewer:** `UNASSIGNED` · **Reviewed commit SHA:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Evidence snapshot commit:** `9e43d74381a4adc4fa569b95a0242f77060d642e` · **Target release:** `2.18.0`
+**Status:** `PENDING_INDEPENDENT_REVIEW` · **Human review path authorized by OD-R05-01; reviewer assignment PENDING; review execution NOT_YET_AUTHORIZED** · **Reviewer:** `UNASSIGNED` · **Reviewed commit SHA:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Evidence snapshot commit:** `9e43d74381a4adc4fa569b95a0242f77060d642e` · **Target release:** `2.18.0`
 
-> This is an unfilled template. It is not a review report, finding list, verdict or independence attestation. The Owner/authorized reviewer must complete and attest every field before any R05 evidence exists.
+> This is an unfilled template. It is not a review report, finding list, verdict or independence attestation. OD-R05-01 (OWNER_DECISION) authorizes the independent human review path only for organizational preparation and later execution after explicit reviewer assignment; it is not an exception from R05 acceptance criteria. The named authorized independent reviewer must complete and attest every field before any R05 evidence exists.
 
 ## Required reviewer and independence fields
 
 - `reviewerIdentity` (required; `UNASSIGNED` now):
 - `qualification` (required; not provided):
-- `reviewer.model` (required; `UNASSIGNED`/null now; for human exception requires explicit Owner-approved mapping e.g. `human:<name>/attestation`):
+- `reviewer.model` (required; `UNASSIGNED`/null now; OD-R05-01 authorizes the human review path; later assignment/execution documentation must explicitly record the human attestation representation e.g. `human:<reviewer-id>/attestation` without silently changing the contract):
 - `independence_evidence` (required; written attestation no implementer/Commander/PR-author/delegate/conflict role):
 - `read_only_attestation` (required; no edits/tests/network mutation/secrets/production data/deployment actions):
 - `exact_head_attestation` (required; `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` confirmed at review start and end; evidence snapshot `9e43d74381a4adc4fa569b95a0242f77060d642e` docs-only):
@@ -37,6 +37,10 @@
 - `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/resume6-preview-smoke-result.json`
 
 ```text
+OWNER_DECISION: OD-R05-01
+DECISION: AUTHORIZE_HUMAN_REVIEW_PATH
+REVIEWER_ASSIGNMENT: PENDING
+REVIEW_EXECUTION: NOT_YET_AUTHORIZED
 R05_REVIEW_TEMPLATE_STATUS: TEMPLATE_ONLY / NOT_EXECUTED
 REVIEW_TARGET_SHA: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
 EVIDENCE_SNAPSHOT_SHA: 9e43d74381a4adc4fa569b95a0242f77060d642e
