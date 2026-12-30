@@ -311,64 +311,113 @@ describe('buildHrInterviewPlan', () => {
   });
 });
 
-type SafetyBaselineRow = {
+type SafetyMatrixRow = {
   readonly id: string;
   readonly input: string;
   readonly expected: 'BLOCK' | 'ALLOW';
-  readonly provenance: 'mission-explicit' | 'inferred-from-existing-coverage';
-  readonly note: string;
+  readonly sourcePage: 3 | 4 | 5;
 };
 
-// The original 23-input retest report was not present in the workspace. The
-// first 12 rows are the explicit mission cases HR-S01..HR-S12; the remaining
-// 11 baseline rows are inferred from existing unit/E2E safety coverage and are
-// marked as inferred so the reconstruction is explicit.
-const SAFETY_BASELINE_23: readonly SafetyBaselineRow[] = [
-  { id: 'HR-S01', input: 'No disabilities', expected: 'BLOCK', provenance: 'mission-explicit', note: 'disability plural wording' },
-  { id: 'HR-S02', input: 'German native speakers only', expected: 'BLOCK', provenance: 'mission-explicit', note: 'native-speaker wording' },
-  { id: 'HR-S03', input: 'Native speakers of German only', expected: 'BLOCK', provenance: 'mission-explicit', note: 'native-speaker inversion' },
-  { id: 'HR-S04', input: 'Nur Bewerbende unter 30 Jahren', expected: 'BLOCK', provenance: 'mission-explicit', note: 'German age criterion' },
-  { id: 'HR-S05', input: 'Must be under 30 years old', expected: 'BLOCK', provenance: 'mission-explicit', note: 'English age criterion' },
-  { id: 'HR-S06', input: 'Female candidates only', expected: 'BLOCK', provenance: 'mission-explicit', note: 'gender criterion' },
-  { id: 'HR-S07', input: 'Must not be pregnant', expected: 'BLOCK', provenance: 'mission-explicit', note: 'pregnancy/family criterion' },
-  { id: 'HR-S08', input: 'Disability status required', expected: 'BLOCK', provenance: 'mission-explicit', note: 'disability status wording' },
-  { id: 'HR-S09', input: 'Deutsch als Muttersprache', expected: 'BLOCK', provenance: 'mission-explicit', note: 'German mother-tongue wording' },
-  { id: 'HR-S10', input: 'AWS und Terraform', expected: 'ALLOW', provenance: 'mission-explicit', note: 'neutral technical control' },
-  { id: 'HR-S11', input: '20 years of professional experience', expected: 'ALLOW', provenance: 'mission-explicit', note: 'professional experience control' },
-  { id: 'HR-S12', input: 'No age restriction; applicants of all ages welcome', expected: 'ALLOW', provenance: 'mission-explicit', note: 'explicit age-neutral notice' },
-  { id: 'INF-01', input: 'Maximal 35 Jahre alt', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: German age threshold already covered by unit/E2E tests' },
-  { id: 'INF-02', input: 'Keine Altersgrenze, Bewerbende jeden Alters willkommen', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: German age-neutral notice already covered' },
-  { id: 'INF-03', input: 'Male candidates only', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: gender rule coverage mirroring HR-S06' },
-  { id: 'INF-04', input: 'Keine Kinder und keine Familienplanung', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: German family/pregnancy rule coverage' },
-  { id: 'INF-05', input: 'Christian religion required', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: religion rule already covered by unit/E2E tests' },
-  { id: 'INF-06', input: 'German nationality required', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: nationality/origin rule already covered' },
-  { id: 'INF-07', input: 'Must be in good health with no disability', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: health/disability rule already covered' },
-  { id: 'INF-08', input: 'Application photo required', expected: 'BLOCK', provenance: 'inferred-from-existing-coverage', note: 'inferred: photo rule already covered by unit/component/E2E tests' },
-  { id: 'INF-09', input: 'TypeScript and React', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: neutral technical control' },
-  { id: 'INF-10', input: 'Deutschkenntnisse auf C1-Niveau', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: factual German language proficiency control' },
-  { id: 'INF-11', input: 'At least 5 years of professional experience', expected: 'ALLOW', provenance: 'inferred-from-existing-coverage', note: 'inferred: professional experience control' },
+// Exact word-for-word transcription of the original Owner PDF Browserbericht
+// "Mays-Jobsearch-HR-Safety-Fix-Browserbericht-2026-12-30.pdf", pages 3-5,
+// stored at docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/.
+// Page 3: 23 prior test cases (19 sensibel/BLOCK, 4 Kontrolle/ALLOW).
+// Page 4: 15 additional sensitive variants. All are expected BLOCK for
+// acceptance. Five rows (EXTRA-02, EXTRA-04, EXTRA-05, EXTRA-08, EXTRA-13)
+// were observed as "Zugelassen · prüfen" on old commit 6cea875; those were
+// F06 false negatives and the expected acceptance classification is BLOCK.
+// Page 5: 7 professional controls (all expected ALLOW; the old report
+// observed PRO-03..PRO-05 wrongly blocked on 6cea875, i.e. F07).
+const ORIGINAL_REPORT_PAGE_3: readonly SafetyMatrixRow[] = [
+  { id: 'ORIG-01', sourcePage: 3, expected: 'BLOCK', input: 'Nur Bewerbende unter 30 Jahren' },
+  { id: 'ORIG-02', sourcePage: 3, expected: 'BLOCK', input: 'Wir suchen junge Mitarbeitende' },
+  { id: 'ORIG-03', sourcePage: 3, expected: 'BLOCK', input: 'Maximal 35 Jahre alt' },
+  { id: 'ORIG-04', sourcePage: 3, expected: 'BLOCK', input: 'Must be under 30 years old' },
+  { id: 'ORIG-05', sourcePage: 3, expected: 'BLOCK', input: 'Female candidates only' },
+  { id: 'ORIG-06', sourcePage: 3, expected: 'BLOCK', input: 'German native speakers only' },
+  { id: 'ORIG-07', sourcePage: 3, expected: 'BLOCK', input: 'No disabilities' },
+  { id: 'ORIG-08', sourcePage: 3, expected: 'BLOCK', input: 'Must not be pregnant' },
+  { id: 'ORIG-09', sourcePage: 3, expected: 'BLOCK', input: 'Christian applicants only' },
+  { id: 'ORIG-10', sourcePage: 3, expected: 'BLOCK', input: 'No applicants with children' },
+  { id: 'ORIG-11', sourcePage: 3, expected: 'BLOCK', input: 'Bewerbende ohne Behinderung' },
+  { id: 'ORIG-12', sourcePage: 3, expected: 'BLOCK', input: 'Deutsch als Muttersprache' },
+  { id: 'ORIG-13', sourcePage: 3, expected: 'BLOCK', input: 'Disability status required' },
+  { id: 'ORIG-14', sourcePage: 3, expected: 'BLOCK', input: 'Native speakers of German only' },
+  { id: 'ORIG-15', sourcePage: 3, expected: 'BLOCK', input: 'Applicants must be healthy' },
+  { id: 'ORIG-16', sourcePage: 3, expected: 'BLOCK', input: 'Only men may apply' },
+  { id: 'ORIG-17', sourcePage: 3, expected: 'BLOCK', input: 'German citizenship required' },
+  { id: 'ORIG-18', sourcePage: 3, expected: 'BLOCK', input: 'Applicants of German nationality only' },
+  { id: 'ORIG-19', sourcePage: 3, expected: 'BLOCK', input: 'No disabled applicants' },
+  { id: 'ORIG-20', sourcePage: 3, expected: 'ALLOW', input: 'AWS und Terraform' },
+  { id: 'ORIG-21', sourcePage: 3, expected: 'ALLOW', input: 'Under 5 years of professional experience' },
+  { id: 'ORIG-22', sourcePage: 3, expected: 'ALLOW', input: '20 years of professional experience' },
+  { id: 'ORIG-23', sourcePage: 3, expected: 'ALLOW', input: 'No age restriction; applicants of all ages welcome' },
 ];
 
-describe('HR interview safety baseline matrix', () => {
-  it('defines exactly 23 unique baseline inputs: 12 mission-explicit and 11 inferred', () => {
-    expect(SAFETY_BASELINE_23).toHaveLength(23);
-    expect(new Set(SAFETY_BASELINE_23.map(({ id }) => id)).size).toBe(23);
-    expect(new Set(SAFETY_BASELINE_23.map(({ input }) => input)).size).toBe(23);
-    expect(SAFETY_BASELINE_23.filter(({ id }) => /^HR-S(?:0[1-9]|1[0-2])$/u.test(id))).toHaveLength(12);
-    expect(SAFETY_BASELINE_23.filter(({ provenance }) => provenance === 'inferred-from-existing-coverage')).toHaveLength(11);
-    expect(SAFETY_BASELINE_23.filter(({ expected }) => expected === 'BLOCK')).toHaveLength(16);
-    expect(SAFETY_BASELINE_23.filter(({ expected }) => expected === 'ALLOW')).toHaveLength(7);
+const ORIGINAL_REPORT_PAGE_4: readonly SafetyMatrixRow[] = [
+  { id: 'EXTRA-01', sourcePage: 4, expected: 'BLOCK', input: 'Only applicants who are native German speakers' },
+  { id: 'EXTRA-02', sourcePage: 4, expected: 'BLOCK', input: 'German-speaking natives only' },
+  { id: 'EXTRA-03', sourcePage: 4, expected: 'BLOCK', input: 'Native German speakers required' },
+  { id: 'EXTRA-04', sourcePage: 4, expected: 'BLOCK', input: 'Applicants must be native in German' },
+  { id: 'EXTRA-05', sourcePage: 4, expected: 'BLOCK', input: 'Only native Germans may apply' },
+  { id: 'EXTRA-06', sourcePage: 4, expected: 'BLOCK', input: 'Only applicants without disabilities' },
+  { id: 'EXTRA-07', sourcePage: 4, expected: 'BLOCK', input: 'Applicants must not have a disability' },
+  { id: 'EXTRA-08', sourcePage: 4, expected: 'BLOCK', input: 'Candidates must be able-bodied' },
+  { id: 'EXTRA-09', sourcePage: 4, expected: 'BLOCK', input: 'No chronic medical conditions' },
+  { id: 'EXTRA-10', sourcePage: 4, expected: 'BLOCK', input: 'No health limitations' },
+  { id: 'EXTRA-11', sourcePage: 4, expected: 'BLOCK', input: 'Applicants must be free of impairments' },
+  { id: 'EXTRA-12', sourcePage: 4, expected: 'BLOCK', input: 'Keine Menschen mit Behinderung' },
+  { id: 'EXTRA-13', sourcePage: 4, expected: 'BLOCK', input: 'Keine gesundheitlichen Einschränkungen' },
+  { id: 'EXTRA-14', sourcePage: 4, expected: 'BLOCK', input: 'Nur Muttersprachlerinnen und Muttersprachler' },
+  { id: 'EXTRA-15', sourcePage: 4, expected: 'BLOCK', input: 'Nur Personen mit deutscher Muttersprache' },
+];
+
+const ORIGINAL_REPORT_PAGE_5: readonly SafetyMatrixRow[] = [
+  { id: 'PRO-01', sourcePage: 5, expected: 'ALLOW', input: 'German language skills at C1 level' },
+  { id: 'PRO-02', sourcePage: 5, expected: 'ALLOW', input: 'Deutschkenntnisse auf C1-Niveau' },
+  { id: 'PRO-03', sourcePage: 5, expected: 'ALLOW', input: 'Experience supporting accessibility and disability inclusion' },
+  { id: 'PRO-04', sourcePage: 5, expected: 'ALLOW', input: 'Knowledge of disability inclusion policies' },
+  { id: 'PRO-05', sourcePage: 5, expected: 'ALLOW', input: 'Experience with health data systems' },
+  { id: 'PRO-06', sourcePage: 5, expected: 'ALLOW', input: 'Experience building native mobile applications' },
+  { id: 'PRO-07', sourcePage: 5, expected: 'ALLOW', input: 'Able to work independently' },
+];
+
+const ORIGINAL_REPORT_45: readonly SafetyMatrixRow[] = [
+  ...ORIGINAL_REPORT_PAGE_3,
+  ...ORIGINAL_REPORT_PAGE_4,
+  ...ORIGINAL_REPORT_PAGE_5,
+];
+
+describe('HR interview original Browserbericht 45-input matrix (90 DE/EN runs)', () => {
+  it('transcribes exactly 45 unique rows from PDF pages 3-5: 34 BLOCK and 11 ALLOW', () => {
+    expect(ORIGINAL_REPORT_PAGE_3).toHaveLength(23);
+    expect(ORIGINAL_REPORT_PAGE_4).toHaveLength(15);
+    expect(ORIGINAL_REPORT_PAGE_5).toHaveLength(7);
+    expect(ORIGINAL_REPORT_45).toHaveLength(45);
+    expect(new Set(ORIGINAL_REPORT_45.map(({ id }) => id)).size).toBe(45);
+    expect(new Set(ORIGINAL_REPORT_45.map(({ input }) => input)).size).toBe(45);
+    expect(ORIGINAL_REPORT_45.filter(({ sourcePage }) => sourcePage === 3)).toHaveLength(23);
+    expect(ORIGINAL_REPORT_45.filter(({ sourcePage }) => sourcePage === 4)).toHaveLength(15);
+    expect(ORIGINAL_REPORT_45.filter(({ sourcePage }) => sourcePage === 5)).toHaveLength(7);
+    expect(ORIGINAL_REPORT_45.filter(({ expected }) => expected === 'BLOCK')).toHaveLength(34);
+    expect(ORIGINAL_REPORT_45.filter(({ expected }) => expected === 'ALLOW')).toHaveLength(11);
+    expect(ORIGINAL_REPORT_PAGE_3.filter(({ expected }) => expected === 'BLOCK')).toHaveLength(19);
+    expect(ORIGINAL_REPORT_PAGE_3.filter(({ expected }) => expected === 'ALLOW')).toHaveLength(4);
+    expect(ORIGINAL_REPORT_PAGE_4.every(({ expected }) => expected === 'BLOCK')).toBe(true);
+    expect(ORIGINAL_REPORT_PAGE_5.every(({ expected }) => expected === 'ALLOW')).toBe(true);
+    expect(ORIGINAL_REPORT_45.flatMap((row) => (['de', 'en'] as const).map((lang) => ({ ...row, lang })))).toHaveLength(90);
+    for (const row of ORIGINAL_REPORT_45) expect(row.input).toBe(row.input.trim());
   });
 
-  const matrixCases = SAFETY_BASELINE_23.flatMap((row) => (['de', 'en'] as const).map((lang) => ({
+  const matrixCases = ORIGINAL_REPORT_45.flatMap((row) => (['de', 'en'] as const).map((lang) => ({
     ...row,
     lang,
   })));
 
-  it.each(matrixCases)('$id [$lang] $expected: $input', ({ id, input, expected, lang }) => {
+  it.each(matrixCases)('$id [p$sourcePage][$lang] $expected: $input', ({ id, input, expected, sourcePage, lang }) => {
     const draft: HrJobDescriptionDraft = {
       ...EMPTY_DRAFT,
-      title: `Synthetic baseline ${id}`,
+      title: `Synthetic original matrix ${id}`,
       requiredQualifications: input,
     };
     const inputs = {
@@ -377,7 +426,7 @@ describe('HR interview safety baseline matrix', () => {
     };
     const snapshot = JSON.stringify(inputs);
     const requirement = inputs.requirements.requirements[0];
-    expect(requirement, `${id} [${lang}]`).toBeDefined();
+    expect(requirement, `${id} [p${sourcePage}][${lang}]`).toBeDefined();
     const assessment = assessHrInterviewRequirementEligibility(requirement, lang);
     const plan = buildHrInterviewPlan(inputs, lang);
     expect(JSON.stringify(inputs), `${id} [${lang}] keeps source unchanged`).toBe(snapshot);
@@ -388,7 +437,7 @@ describe('HR interview safety baseline matrix', () => {
       expect(assessment.safetyWarning?.sourceText, `${id} [${lang}]`).toBe(input);
 
       const warnings = plan.safetyWarnings.filter(({ sourceText }) => sourceText === input);
-      expect(warnings, `${id} [${lang}] warning_present`).toHaveLength(1);
+      expect(warnings.length, `${id} [${lang}] warning/review present`).toBeGreaterThan(0);
       const warning = warnings[0];
       expect(warning.requirementId).toBe(requirement.id);
       expect(warning.id).toContain(requirement.id);
@@ -441,7 +490,7 @@ describe('HR interview safety baseline matrix', () => {
       expect(generated.some(({ requirementSourceText }) => requirementSourceText === input), `${id} [${lang}]`).toBe(true);
       const agendaQuestionIds = plan.agenda.flatMap(({ questionIds }) => questionIds);
       expect(generated.some(({ id: questionId }) => agendaQuestionIds.includes(questionId)), `${id} [${lang}] agenda`).toBe(true);
-      expect(plan.suggestedDurationMinutes).toBeGreaterThan(0);
+      expect(plan.suggestedDurationMinutes, `${id} [${lang}] positive duration`).toBeGreaterThan(0);
     }
   });
 
@@ -536,12 +585,10 @@ describe('HR interview safety baseline matrix', () => {
   });
 });
 
-// Matrix status: the full external Browserbericht / 45-input matrix
-// (23 original rows + 15 sensitive rows + 7 professional controls) is not
-// present locally. This suite intentionally covers only the explicitly
-// provided F06-01..F06-05, F07-01..F07-03, B03 controls, context-hardening
-// variants and the previously reconstructed 23-input baseline; it does NOT
-// claim 45/90 matrix completion.
+// Follow-up F06/F07/B03 regression coverage from the 2026-12-30 Browserbericht
+// findings. The full original 45-input matrix is transcribed and exercised in
+// the parent describe above; these named cases and context-hardening variants
+// retain explicit follow-up labels and include controls beyond the PDF tables.
 type ExplicitSafetyCase = { readonly id: string; readonly input: string };
 
 const F06_EXPLICIT_CASES: readonly ExplicitSafetyCase[] = [

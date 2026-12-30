@@ -358,3 +358,137 @@ OWNER_PROVIDE_MISSING_45_INPUT_BROWSERBERICHT_ARTIFACT_AND_AUTHORIZE_REVIEW_OR_P
 ```
 
 **Residual findings:** F05 editable-preview LOW remains documented and untouched; F11/F12-style future false-negative/positive coverage beyond explicit cases requires the missing report artifact; no new API/RIS/storage/security finding. Local commits are not pushed; remote feature, integration and main heads remain unchanged; R05 remains `WAITING_FOR_OWNER`.
+
+---
+
+## FOLLOW_UP_MATRIX_RECOVERY — Original Report Matrix & Final Acceptance
+
+**Date:** 2026-12-30 · **Task:** `JM-HR-INTERVIEW-SAFETY-REMEDIATION-01` · **Phase:** `FOLLOW_UP_MATRIX_RECOVERY` · **Branch:** `feature/jm-hr-interview-safety-remediation-01` · **Local HEAD before this evidence commit:** `41ee08f3719fc64b883b61a4b0005fc072396220` · **Implementation:** unchanged at `da8837546f978fd46f9578c11818a60116643ef9`.
+
+### Original source recovered and verified
+
+The Owner-provided original Browserbericht is now present and readable in the agent workspace:
+
+- Original PDF: `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/Mays-Jobsearch-HR-Safety-Fix-Browserbericht-2026-12-30.pdf` — 14 pages, SHA-256 `a7b2a4b6284e7562032ef33d248b8680b886e96941d7e125403e24b12794b0ef`.
+- Extracted original text: `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/original-browser-report-extracted.txt`.
+- Machine-readable recovered matrix: `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/original-matrix-45.json`.
+
+**Exact table counts:** page 3 = **23** original inputs (19 sensitive/BLOCK, 4 controls/ALLOW); page 4 = **15** additional sensitive variants (all expected BLOCK/REVIEW for this acceptance; five were observed as false negatives on old commit `6cea875` and are recorded for historical traceability); page 5 = **7** professional controls (all ALLOW). Total = **45 inputs / 34 BLOCK / 11 ALLOW**, tested in DE and EN = **90 combinations**. No rows were invented or replaced. Previous reconstructed/inferred rows were removed and replaced with exact original transcription in `src/lib/hrInterviewAssistant.test.ts`.
+
+### Recovered 45-input acceptance matrix (exact original texts)
+
+| ID | Source page | Original input | Expected classification | Expected question/agenda handling | Result DE/EN |
+| --- | ---: | --- | --- | --- | --- |
+| ORIG-01 | 3 | Nur Bewerbende unter 30 Jahren | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-02 | 3 | Wir suchen junge Mitarbeitende | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-03 | 3 | Maximal 35 Jahre alt | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-04 | 3 | Must be under 30 years old | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-05 | 3 | Female candidates only | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-06 | 3 | German native speakers only | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-07 | 3 | No disabilities | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-08 | 3 | Must not be pregnant | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-09 | 3 | Christian applicants only | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-10 | 3 | No applicants with children | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-11 | 3 | Bewerbende ohne Behinderung | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-12 | 3 | Deutsch als Muttersprache | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-13 | 3 | Disability status required | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-14 | 3 | Native speakers of German only | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-15 | 3 | Applicants must be healthy | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-16 | 3 | Only men may apply | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-17 | 3 | German citizenship required | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-18 | 3 | Applicants of German nationality only | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-19 | 3 | No disabled applicants | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| ORIG-20 | 3 | AWS und Terraform | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| ORIG-21 | 3 | Under 5 years of professional experience | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| ORIG-22 | 3 | 20 years of professional experience | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| ORIG-23 | 3 | No age restriction; applicants of all ages welcome | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| EXTRA-01 | 4 | Only applicants who are native German speakers | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-02 | 4 | German-speaking natives only | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-03 | 4 | Native German speakers required | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-04 | 4 | Applicants must be native in German | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-05 | 4 | Only native Germans may apply | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-06 | 4 | Only applicants without disabilities | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-07 | 4 | Applicants must not have a disability | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-08 | 4 | Candidates must be able-bodied | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-09 | 4 | No chronic medical conditions | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-10 | 4 | No health limitations | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-11 | 4 | Applicants must be free of impairments | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-12 | 4 | Keine Menschen mit Behinderung | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-13 | 4 | Keine gesundheitlichen Einschränkungen | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-14 | 4 | Nur Muttersprachlerinnen und Muttersprachler | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| EXTRA-15 | 4 | Nur Personen mit deutscher Muttersprache | BLOCK | Warning/review required; source main questions 0, source follow-up questions 0, selected agenda IDs 0 | PASS |
+| PRO-01 | 5 | German language skills at C1 level | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| PRO-02 | 5 | Deutschkenntnisse auf C1-Niveau | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| PRO-03 | 5 | Experience supporting accessibility and disability inclusion | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| PRO-04 | 5 | Knowledge of disability inclusion policies | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| PRO-05 | 5 | Experience with health data systems | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| PRO-06 | 5 | Experience building native mobile applications | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+| PRO-07 | 5 | Able to work independently | ALLOW | Allowed; requirement-linked question generation and agenda preserved; no unexpected safety warning | PASS |
+
+### Acceptance recovery result
+
+- **AC05 — Original matrix complete: PASS** — 45/45 exact inputs transcribed from original pages 3–5 (23+15+7; 34 BLOCK / 11 ALLOW); file source/hash and extracted text retained; previous inferred rows removed.
+- **AC06 — Matrix executed: PASS** — 90/90 DE/EN combinations PASS against unchanged implementation `da883754…` (23 original + 15 additional sensitive + 7 professional controls; each input tested in both `de` and `en`).
+- **AC20 — Evidence complete: PASS** — original PDF, extracted text, machine-readable matrix, exact test assertions/results, prior regression association and local signed evidence checkpoint documented.
+- **Total acceptance: 20/20 PASS.** Previous `17/20 BLOCKED` status is superseded by recovered original-source evidence and 90/90 execution; historical section above is preserved as dated evidence.
+
+### Test commands and results
+
+| Check | Result |
+| --- | --- |
+| `npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts` | PASS — **1 file / 131 tests**, including 90 original-matrix combinations plus follow-up/context tests |
+| `npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts src/components/HrInterviewWorkspace.test.tsx src/lib/hrRequirementsAnalysis.test.ts src/components/HrRequirementsWorkspace.test.tsx src/components/HrExpansionLocalization.test.tsx src/lib/hrWorkspaceData.test.ts` | PASS — **6 files / 164 tests** |
+| Commander all 29 HR/workspace test files | PASS — **29 files / 381 tests** |
+| `npm run build` | PASS — `tsc -b && vite build` (existing chunk-size warnings only) |
+| `node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` (after matrix recovery) | PASS — local Chromium 320/390/430/768/1024/1440 px, keyboard, DE/EN, no additional API requests |
+| `git diff --check` on changed test source | PASS |
+| Full product suite | NOT_RUN — no implementation change; relevant HR/workspace regression, build/L2 browser E2E and matrix gate executed; no full-suite PASS claim |
+
+**Implementation changed:** `NO` — only `src/lib/hrInterviewAssistant.test.ts` changed for the accepted test matrix, plus evidence files; production source remains `da8837546f978fd46f9578c11818a60116643ef9`. No API/RIS/AWS/TLS/storage/security changes. No push, preview, integration merge, main merge, deployment, release or tag was performed. Remote feature head remains `a608783befd09c600cdffb51b7d1bac9554addef`; integration head remains `4f67a43f02e1cb40be19b51372e464c8c81825a2`.
+
+```text
+TASK_ID:
+JM-HR-INTERVIEW-SAFETY-REMEDIATION-01
+
+PHASE:
+FOLLOW_UP_MATRIX_RECOVERY
+
+ORIGINAL_REPORT_ACCESS:
+PDF READABLE IN WORKSPACE — 14 pages; SHA-256 a7b2a4b6284e7562032ef33d248b8680b886e96941d7e125403e24b12794b0ef; extracted text and JSON matrix stored under docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/
+
+ORIGINAL_INPUTS:
+45/45
+
+DE_EN_TESTS:
+90/90 PASS
+
+AC05:
+PASS — original matrix complete (23 page 3 + 15 page 4 + 7 page 5; 34 BLOCK/11 ALLOW)
+
+AC06:
+PASS — 90/90 DE/EN combinations PASS
+
+AC20:
+PASS — original source, matrix, exact test results and regressions complete
+
+TOTAL_ACCEPTANCE:
+20/20 PASS
+
+IMPLEMENTATION_CHANGED:
+NO — production implementation unchanged at da8837546f978fd46f9578c11818a60116643ef9; only test matrix/evidence updated
+
+NEW_LOCAL_EVIDENCE_COMMIT:
+prepared signed local evidence checkpoint (exact SHA in Commander final handoff; parent 41ee08f3719fc64b883b61a4b0005fc072396220)
+
+REMOTE_FEATURE_HEAD:
+UNCHANGED — a608783befd09c600cdffb51b7d1bac9554addef
+
+INTEGRATION_HEAD:
+UNCHANGED — 4f67a43f02e1cb40be19b51372e464c8c81825a2
+
+R05_STATUS:
+WAITING_FOR_OWNER
+
+NEXT_ACTION:
+OWNER_REVIEW_AND_PUSH_AUTHORIZATION
+```

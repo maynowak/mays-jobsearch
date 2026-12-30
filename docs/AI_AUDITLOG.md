@@ -59,6 +59,14 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Open: remote RIS owner isolation, at-rest encryption and deployed TLS remain UNKNOWN because external RIS/AWS was not inspected; full suite remains incomplete; no release/deployment
 - Report: `docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md`
 
+2026-12-30 · JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 — FOLLOW_UP_MATRIX_RECOVERY / ORIGINAL 45-INPUT ACCEPTANCE
+- Typ: Resume mission / original source recovery / full matrix acceptance / local evidence checkpoint
+- Status: **20/20 ACCEPTANCE PASS; ORIGINAL_INPUTS=45/45; DE_EN_TESTS=90/90 PASS; IMPLEMENTATION_CHANGED=NO** — no production source change; F01/F02/F06/F07/F08 preserved; no push/preview/integration/main merge/deploy/release/tag
+- Original source: Owner PDF `Mays-Jobsearch-HR-Safety-Fix-Browserbericht-2026-12-30.pdf` copied into workspace evidence dir, readable 14 pages, SHA-256 `a7b2a4b6284e7562032ef33d248b8680b886e96941d7e125403e24b12794b0ef`; extracted text and `original-matrix-45.json` stored alongside; exact rows from PDF pages 3 (23: 19 BLOCK/4 ALLOW), 4 (15 sensitive BLOCK/REVIEW), 5 (7 professional ALLOW) = 45 inputs, 34 BLOCK/11 ALLOW.
+- Matrix/tests: previous inferred 23-row matrix replaced by exact source transcription; 90-combination DE/EN matrix executed PASS; `hrInterviewAssistant.test.ts` 131 tests PASS; focused 6 files/164 tests PASS; Commander all HR/workspace 29 files/381 tests PASS; `npm run build` PASS; local Chromium E2E PASS at 320/390/430/768/1024/1440 px, DE/EN; `git diff --check` source PASS; full product suite NOT_RUN (no implementation change).
+- Acceptance: AC05 PASS (45/45 original), AC06 PASS (90/90), AC20 PASS (source/matrix/results/evidence complete), total **20/20 PASS**; previous 17/20 blocked status superseded; F08 `hrUx.analysis.current`/F06/F07 fixes remain from `da883754`.
+- Git: local evidence commit follows signed fix commit `da883754…` and prior evidence `41ee08f3…`; remote feature head remains `a608783befd09c600cdffb51b7d1bac9554addef`; integration `4f67a43f…`, main `5ad627ea…` unchanged; preview NOT_AUTHORIZED; R05 WAITING_FOR_OWNER.
+- Report: `docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md` (`FOLLOW_UP_MATRIX_RECOVERY` appended; history preserved); evidence files under `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/`.
 2026-12-30 · JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 — FOLLOW_UP_F06_F07_F08 / CONTEXT-AWARE SAFETY REMEDIATION
 - Typ: Follow-up implementation / targeted safety context / i18n fix / local regression and browser acceptance
 - Status: **IMPLEMENTED_LOCAL / REGRESSION_PASS / ACCEPTANCE_BLOCKED_MISSING_45_MATRIX_ARTIFACT** — F06/F07/F08 fixed locally; F01/F02 preserved; 17/20 PASS, 3 BLOCKED (AC05/AC06/AC20); no push/preview/integration/main merge/deploy/release/tag

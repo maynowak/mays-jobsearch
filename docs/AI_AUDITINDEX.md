@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 937 |
-| Einträge mit Report-Verweis | 889 |
+| Log-Einträge | 938 |
+| Einträge mit Report-Verweis | 890 |
 | Verknüpfte Reports | 878 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -28,6 +28,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02 | **PARTIAL** — 138 focused tests, build, six-width synthetic browser E2E, `git diff --check` and audit-index check pass; full suite timed out after failures across other suites; owner/privacy decision and commit/push pending | docs/reports/MAYS-HR-DATA-WORKSPACE-02-EXECUTION_LOG.md |
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01 | **READY_FOR_OWNER_DECISION** — six specific test failures reproduced on baseline; full suite still timed out without final summary; local communication content can include personal/confidential data and is currently shown directly after selection | docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md |
 | 2026-12-29 | MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE | **FUNCTIONAL ACCEPTANCE PASS / SECURITY EVIDENCE PARTIAL / FULL SUITE INCOMPLETE / RELEASE NOT GRANTED** — owner decision keeps HR local-alpha fixtures independently available with synthetic provenance; dataset-scoped source-reset invalidation and identity-bound local HR shell pass; lifecycle 126 PASS, auth/BFF 218 PASS, HR/MOCEF 144 PASS (groups overlap); browser reload E2E/build/audit/diff pass | docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md |
+| 2026-12-30 | JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 | **20/20 ACCEPTANCE PASS; ORIGINAL_INPUTS=45/45; DE_EN_TESTS=90/90 PASS; IMPLEMENTATION_CHANGED=NO** — no production source change; F01/F02/F06/F07/F08 preserved; no push/preview/integration/main merge/deploy/release/tag | docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md |
 | 2026-12-30 | JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 | **IMPLEMENTED_LOCAL / REGRESSION_PASS / ACCEPTANCE_BLOCKED_MISSING_45_MATRIX_ARTIFACT** — F06/F07/F08 fixed locally; F01/F02 preserved; 17/20 PASS, 3 BLOCKED (AC05/AC06/AC20); no push/preview/integration/main merge/deploy/release/tag | docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md |
 | 2026-12-30 | JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 | **IMPLEMENTED / VERIFIED LOCAL / SIGNED FEATURE COMMIT PUSHED / PREVIEW VERIFIED** — F01/F02 high findings fixed; 46/46 baseline matrix combinations PASS; 305 HR/workspace tests PASS; local E2E and exact-commit preview browser acceptance PASS; 18/18 acceptance criteria PASS; final R05 remains WAITING_FOR_OWNER and release/main/deploy remain NOT_AUTHORIZED | docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md |
 | 2026-01-07 | 07-FLIGHT-BUGFIX-CLICK-NOTES | NOT_STATED | docs/reports/07-FLIGHT-BUGFIX-CLICK-NOTES-EXECUTION_LOG.md |
