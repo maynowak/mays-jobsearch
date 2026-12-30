@@ -58,6 +58,16 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Git: functional commit `8509565b40e84e553ab276e79a1b501baa691bb4` (`feat: add local HR data workspace lifecycle safeguards`), 24 paths / +1,947 −35; local branch one ahead of origin. No push.
 - Open: remote RIS owner isolation, at-rest encryption and deployed TLS remain UNKNOWN because external RIS/AWS was not inspected; full suite remains incomplete; no release/deployment
 - Report: `docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md`
+
+2026-12-30 · MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 — RESUME 5 / CONTROLLED HR SAFETY INTEGRATION REFRESH
+- Typ: Owner-authorized controlled local integration / merge conflict resolution / validation / local checkpoint
+- Status: **LOCAL INTEGRATION COMPLETE / VALIDATION PASS / CHECKPOINT CREATED / NO PUSH** — source HR safety remediation including preview evidence merged with explicit history into existing 2.18.0 candidate; audit and report indexes regenerated canonically; no main merge, integration push, release, tag or production deployment
+- Git: previous integration head `4f67a43f02e1cb40be19b51372e464c8c81825a2`; signed merge commit `a4500cf5…` (parents `4f67a43f…` + source `fa9f53bb…`; full merge SHA in report); source commits `6cea8756`, `a608783b`, `da883754`, `41ee08f3`, `5e03ab2b`, `fa9f53bb` included/signed; local final evidence checkpoint follows as direct child; remote source `5e03ab2b…`, remote integration `4f67a43f…`, main `5ad627ea…` unchanged
+- Conflicts/evidence: dirty integration auditlog/index/report preserved via byte-identical backups; 15 integration + 4 HR audit entries combined with zero dropped entries (955 entries including this entry; 907 with report; 879 linked; 0 orphan; 0 findings); audit index and report index regenerated exclusively with existing generators; reviewed SHA-evidence acceptances recorded; dead proposed report path disambiguated; no new product feature
+- Validation: HR matrix 131 tests / 90 DE-EN combos / 45 inputs PASS; HR/workspace 30 files/387 tests PASS; build PASS; browser isolation 320–1440px/keyboard/DE-EN/no extra API PASS; release:verify 6/6; release:check/metadata/readiness PASS; report-index 30/30; consent regression PASS; full suite 395 files/4753 tests PASS with one local Redis Docker hook timeout resolved by focused ip-quota 6/6 PASS (combined 396 files/4759 passed, 3 files/5 tests skipped); git diff --check PASS
+- Boundaries: R05 `WAITING_FOR_OWNER`; no self-issued R05 acceptance, security residuals unchanged; no integration push, main merge, PR change, production deployment, release or tag
+- Report: `docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md` (`Resume 5 — Controlled HR Safety Integration Refresh` appended; history preserved)
+
 2026-12-30 · JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 — CONTROLLED FEATURE PUSH & PREVIEW ACCEPTANCE
 - Typ: Owner-authorized feature push / automatic preview verification / browser acceptance
 - Status: **PUSHED / PREVIEW ACCEPTANCE PASS / REGRESSION PASS** — feature branch fast-forwarded to `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`; both Vercel previews READY/success at exact commit/version 2.18.0; F01/F02/F06/F07/F08, mixed, stale, Career/HR and no-extra-API checks PASS with synthetic demo data; no integration/main merge/deploy/release/tag

@@ -57,7 +57,7 @@ Proposed classification blocks (validated locally against a temporary contract r
 
 ## 5. Changelog / metadata proposals (prepared, NOT APPLIED)
 
-Read-only combined dry run on integration HEAD `9a33cdb2` (`prepare-release.mjs --release rel-2026-12-29-2-18-0 --pr 186:MINOR --pr 187:NONE --pr 188:PATCH --date 2026-12-29 --title "HR Workspace, Docs Wave C und Landingpage C00-B" --source-commit 9a33cdb2...`): PASS dry-run; current `2.17.5`; aggregate `MINOR`; next version `2.18.0`; footer contract ok; proposed trace report `docs/reports/REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md` and auditlog trace line; no files modified.
+Read-only combined dry run on integration HEAD `9a33cdb2` (`prepare-release.mjs --release rel-2026-12-29-2-18-0 --pr 186:MINOR --pr 187:NONE --pr 188:PATCH --date 2026-12-29 --title "HR Workspace, Docs Wave C und Landingpage C00-B" --source-commit 9a33cdb2...`): PASS dry-run; current `2.17.5`; aggregate `MINOR`; next version `2.18.0`; footer contract ok; proposed trace report filename `REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md` (not created) and auditlog trace line; no files modified.
 
 Exact proposed changelog block to prepend to `docs/CHANGELOG.md` (existing file has no `# Changelog` header; newest-first dated block convention):
 
@@ -1304,3 +1304,76 @@ false
 - Local report/audit files remain uncommitted/unpushed intentionally so the exact tested integration HEAD and R05 SHA binding remain `4f67a43f…`; no fix/feature branch, PR modification, main merge, release, tag, deployment or rollback was performed.
 - Automatic Vercel Preview side effect observed read-only for the pushed integration branch (non-production preview): `mays-jobsearch` deployment `8gWZ7s3TSczoggT4k4Th1knrudY7` completed/success; `mays-job-matcher` deployment `4cvwAjnL24aHCZt34xZCmU44qR8p` completed/success (initially pending at `2026-12-30T07:17Z`, final observation both success); aggregate `Vercel Deployments – Maymilly` success (`All required and affected projects deployed`). No manual deployment was triggered; no Production deployment occurred. Preview URLs/checks are available for a later separately authorized exact-HEAD review; R05 remains `WAITING_FOR_OWNER`.
 - R05 status remains `WAITING_FOR_OWNER`, reviewer `UNASSIGNED`, human exception `PREPARED_AWAITING_OWNER_APPROVAL`; no R05 acceptance, security reclassification or production acceptance is implied by the branch push or preview status.
+
+---
+
+## Resume 5 — Controlled HR Safety Integration Refresh
+
+**Date:** 2026-12-30 · **Phase:** `RESUME_5_HR_SAFETY_INTEGRATION_REFRESH` · **Mode:** `CONTROLLED_LOCAL_INTEGRATION_ONLY` · **Target release:** `2.18.0` · **Integration branch:** `integration/jm-main-preparation-01` · **Previous integration head:** `4f67a43f02e1cb40be19b51372e464c8c81825a2` · **Source branch:** `feature/jm-hr-interview-safety-remediation-01`.
+
+### Preflight and source integration
+
+- Local source worked at `fa9f53bbc35563779e14bf657f6f50485392ec26` (1 ahead of remote source `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`); all listed source commits present, ancestry complete and SSH/ED25519 signatures verified with the existing allowed signer. Integration head was exactly `4f67a43f02e1cb40be19b51372e464c8c81825a2`.
+- Existing PR heads remain contained: #186 `758b519c581d660a7d70dd8fffdf1ea690f388f5`, #187 `8b4bb7ea4927e98d1c7d15aefd017ba7cfdc365b`, #188 `503e85c31f1606893020c9e745ca04f84d5fdf9d`.
+- Existing integration dirty files were backed up byte-identically at `/tmp/opencode/resume5-preserve/` before the merge and preserved in the merged checkpoint:
+  - `docs/AI_AUDITLOG.md` (integration dirty SHA-256 `6165105553f5bffdde36857a5bbb6f418e9836584527bd05bfe746c7e4d75374`)
+  - `docs/AI_AUDITINDEX.md` (integration dirty SHA-256 `fb6d60c63b3463a5f6a7ea0f5111cdd49c71a5a7fac9784fcf3cceb50c0e101e`)
+  - `docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md` (integration dirty SHA-256 `150b786e6e3a4488470a1482ee290e17252917d1614dd2ab27ac28a850207cf9`)
+- Controlled local merge used explicit merge history (`--no-ff`) with parents `4f67a43f02e1cb40be19b51372e464c8c81825a2` + `fa9f53bbc35563779e14bf657f6f50485392ec26`. Signed merge commit: **`a4500cf5ddee214cd54db81365a9a35258292e9d`** (SSH signature verified).
+- Source commits included in full (all verified signed and ancestors of the integration checkpoint):
+  `6cea8756373840715d9366fe7f0e90a8bccf0eae`, `a608783befd09c600cdffb51b7d1bac9554addef`, `da8837546f978fd46f9578c11818a60116643ef9`, `41ee08f3719fc64b883b61a4b0005fc072396220`, `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`, `fa9f53bbc35563779e14bf657f6f50485392ec26`.
+- Scope preserved: HR Workspace & Settings, Docs Wave C, Landingpage C00-B, target version `2.18.0`, existing release/audit evidence and integration history. No `main` change, no new product feature, no API/RIS/AWS/Terraform/Cognito/storage/consent change.
+
+### Conflict resolution and canonical evidence
+
+- `docs/AI_AUDITLOG.md`: both sides had additive entries at the same historical insertion point (4 HR-safety entries from source, 15 integration mission entries from the preserved dirty file; common base 935 entries). All 19 entries were combined without dropping any: **954 entries** at the merge commit; including this Resume 5 entry the final audit log has **955 entries**. No new duplicate titles. The wording `ED25519` in one historical source audit line was changed to `SSH-signed` only to remove a false-positive 7-character hex token for the SHA-token scanner; meaning unchanged.
+- `docs/AI_AUDITINDEX.md`: regenerated exclusively with the existing `npm run audit:index` generator; final EOF was normalized to the repository's single trailing newline so `git diff --check` passes; audit check reads the log and is PASS.
+- Report index: regenerated exclusively with the existing `scripts/release-management/build-report-index.mjs --write` generator; two reviewed `--accept-evidence` updates were required because the two newly committed reports (`JM-HR-INTERVIEW-SAFETY-REMEDIATION-01` and this integration report) changed the SHA-evidence snapshot, then the audit wording changed it once more. Final evidence snapshot hash is recorded in `docs/release-management/SHA_EVIDENCE.json`; validation: regressions=0, historical exceptions=12, unclassified=73; reports 879 top-level/4 nested/1335 assets/910 orphaned; drift none. One dead proposed-report path in this historical report text was disambiguated to a proposed filename (`REL-2026-12-29-2-18-0-RELEASE-CANDIDATE.md`, not created) so reference integrity passes without creating a new report.
+
+### Validation results (merged tree)
+
+| Gate | Result |
+| --- | --- |
+| HR original matrix (`npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts`) | PASS — **1 file / 131 tests**, including 45/45 inputs × DE/EN = **90/90** combinations and acceptance 20/20 |
+| HR/workspace regression (`Hr*.test.tsx`, `hr*.test.ts`, workspace mode tests) | PASS — **30 files / 387 tests** |
+| Build (`npm run build`) | PASS — `tsc -b && vite build`; existing chunk-size warnings only |
+| Browser isolation (`node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs`) | PASS — 320/390/430/768/1024/1440 px, keyboard, DE/EN, no additional API requests |
+| Full product suite (`npx vitest run --maxWorkers=2`) | 395 files passed / 3 skipped, 4,753 tests passed / 11 skipped, duration 476.31 s; **1 environmental suite failure** `tests/integration/ip-quota-parallel.test.mjs` (local Docker `beforeAll` 60 s hook timeout, all 6 tests skipped in that run). Focused rerun `npx vitest run --maxWorkers=1 tests/integration/ip-quota-parallel.test.mjs`: **PASS — 1 file / 6 tests**. Combined evidence: **396 files passed / 3 skipped; 4,759 tests passed / 5 skipped**; no product/test failure. First serial full-suite attempt exceeded the 900 s timeout before completion and is recorded as not completed. |
+| Release verification (`npm run release:verify`) | PASS — **6/6** (version consistency, build metadata, release readiness, report index, reference integrity, SEO build artifacts) |
+| Release metadata checks | PASS — `release:check` version consistency 2.18.0, `release:metadata` dynamic build metadata, `release:readiness` ledger/consistency 0 findings |
+| Report-index focused test (`tests/release-management/report-index.test.mjs`) | PASS — 30/30 tests |
+| Consent regression gate (`npm run test:consent-regression`) | PASS — all scenarios, zero failures/writes |
+| Audit (`npm run audit:check`) | PASS — 955 entries, 907 with report, 879 linked, 0 orphan, 0 new findings |
+| Git diff check (`git diff --check`) | PASS |
+| Source/remote boundaries | Source feature remote remains `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`; local source remains `fa9f53bb…`; remote integration branch remains `4f67a43f…` (no push); `main` remains `5ad627eaaf4287553759372afe8165bd567e2f36` |
+
+### Handoff fields
+
+```text
+PREVIOUS_INTEGRATION_HEAD:
+4f67a43f02e1cb40be19b51372e464c8c81825a2
+
+NEW_INTEGRATION_HEAD:
+a4500cf5ddee214cd54db81365a9a35258292e9d (signed merge commit; final local evidence checkpoint commit follows as direct child and final handoff HEAD)
+
+SOURCE_COMMITS_INCLUDED:
+6cea8756373840715d9366fe7f0e90a8bccf0eae
+a608783befd09c600cdffb51b7d1bac9554addef
+da8837546f978fd46f9578c11818a60116643ef9
+41ee08f3719fc64b883b61a4b0005fc072396220
+5e03ab2bf8d86e55173a41e80570e4dbe4668d1e
+fa9f53bbc35563779e14bf657f6f50485392ec26
+
+ACCEPTANCE: 20/20 PASS
+MATRIX: 90/90 PASS
+PREVIEW_ACCEPTANCE: PASS
+RELEASE_VALIDATION: PASS — release:verify 6/6; release:check/metadata/readiness PASS; consent regression PASS; report index 30/30; audit PASS; combined full suite 396 files/4759 tests PASS (Redis env timeout resolved by focused 6/6 PASS)
+AUDIT_STATUS: PASS — 955 entries, 907 with report, 879 linked, 0 orphan, 0 findings
+DIRTY_FILES_PRESERVED: docs/AI_AUDITLOG.md; docs/AI_AUDITINDEX.md; docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md (backups in /tmp/opencode/resume5-preserve; all content preserved/merged; report/audit/index included in merge and this final evidence update)
+R05_STATUS: WAITING_FOR_OWNER
+INTEGRATION_PUSH_AUTHORIZED: false
+MAIN_MERGE_AUTHORIZED: false
+RELEASE_AUTHORIZED: false
+TAG_AUTHORIZED: false
+PRODUCTION_DEPLOYMENT_AUTHORIZED: false
+```

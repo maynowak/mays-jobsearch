@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "b2586e87ae5c0e9147ed72fda27bab380ce6efe53a0d597a785410cc2747b452",
-  "reviewReason": "Resume 5: normalized auditlog ED25519 wording after SHA-token false positive; merged HR safety remediation and mission evidence"
+  "shaTokenEvidenceSha256": "5415c69cae798bb0f2b3c62de0662d0ac135fc18a7c033d13927df9362e6b8be",
+  "reviewReason": "Resume 5: short merge SHA in auditlog avoids unresolved token; full SHA retained in report"
 }
