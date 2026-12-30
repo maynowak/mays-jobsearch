@@ -75,6 +75,16 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Git: implementation commits `c413584a…` (WP1), `4660b546…` (WP2), `5e6a00b7…` (WP3), `b707becf…` (hardening); test/evidence commit `e705ae6e…`; docs commit follows; signed local checkpoints only, no push; remote feature UNCHANGED_OR_NOT_CREATED; remote integration `9a72dab7…` and main `5ad627ea…` unchanged; R05 UNCHANGED (`WAITING_FOR_OWNER`, 0/42)
 - Report: `docs/reports/JM-HR-UX-SEARCH-NAVIGATION-01-DISCOVERY-AND-PLAN.md` (§13 appended; discovery history preserved)
 - Next action: OWNER_REVIEW_AND_FEATURE_PUSH_AUTHORIZATION
+2026-12-30 · JM-HR-UX-SEARCH-NAVIGATION-01 — CONTROLLED FEATURE PUSH & PREVIEW ACCEPTANCE
+- Typ: Controlled feature push / automatic Vercel preview verification / full synthetic preview browser acceptance
+- Status: **PUSHED / ACTUAL-HEAD VERIFIED / BOTH PREVIEWS READY & EXACT-HEAD / UX 16/16 ON BOTH / SAFETY 124/124 PASS** — feature remote `1162a4bd33df7fc713b756357a334887100cabca`; both previews READY at exact full SHA and version 2.18.0; no integration/main merge, release, tag or production deployment
+- Git: preflight HEAD `1162a4bd…` clean; six feature commits signed; only feature branch pushed non-force; remote feature `1162a4bd33df7fc713b756357a334887100cabca`; remote integration `9a72dab7…` and main `5ad627ea…` unchanged; discovery `f602451f…` unchanged
+- Previews: `mays-jobsearch` `dpl_9hbGftteBPxBiNyaDyBEx1KLFSJ1` → `https://mays-jobsearch-276xk6o5p-maymilly.vercel.app/`; `mays-job-matcher` `dpl_2881uLYG5iQobW6C6mDYbvPLvQ1i` → `https://mays-job-matcher-fdirwhy57-maymilly.vercel.app/`; both READY, full SHA + version 2.18.0 + HR-search marker verified in deployed bundles
+- Browser acceptance: full synthetic UX01–UX16 (+UX03b/UX05b) PASS on both previews; 11/11 HR area filters; DE/EN; 320/390/430/768/1024/1440; 0 additional API/external requests, 0 new storage writes, 0 console/page errors; evidence `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/` (two result JSONs, deployment JSON, outputs, 6 selected synthetic screenshots)
+- Safety regression: `npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts` 168/168 PASS; original matrix 90/90 + exploratory 34/34 = 124/124; evidence secret/PII scan clean
+- R05: product target `368672c9…`; R05 UNCHANGED (`WAITING_FOR_OWNER`, 0/42, reviewer UNASSIGNED); no R05 modification/execution
+- Report: `docs/reports/JM-HR-UX-SEARCH-NAVIGATION-01-DISCOVERY-AND-PLAN.md` (§14 appended; history preserved)
+- Next action: OWNER_REVIEW_AND_POST_2_18_0_INTEGRATION_DECISION
 2026-12-30 · MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 — RESUME 9 / CONTROLLED INTEGRATION PUSH & PREVIEW VERIFICATION
 - Typ: Owner-authorized integration push / automatic Vercel preview verification / synthetic preview smoke
 - Status: **PUSHED / ACTUAL-HEAD VERIFIED / PREVIEW SMOKE PASS / OD-R05-02A CONFIRMED / R05 STILL WAITING_FOR_OWNER** — actual remote integration `9a72dab7…`; both previews READY/success with full pushed SHA and version 2.18.0; confirmed product target `368672c9…` contained by ancestry and F09-F12 behavior verified; no main merge/release/tag/production deployment

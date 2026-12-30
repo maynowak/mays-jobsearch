@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398777923
+    "bytes": 398784649
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 829,
+      "entries": 830,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-30",
       "reportRefs": 870,
@@ -148,7 +148,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1185,
+      "tokens": 1188,
       "verified": true,
       "numericRunOrDeploymentIds": 111,
       "uuidFragments": 76,
@@ -304,6 +304,8 @@
       "113fea0": "verified",
       "115ea57": "verified",
       "1161f1c": "verified",
+      "1162a4bd": "verified",
+      "1162a4bd33df7fc713b756357a334887100cabca": "verified",
       "116b15d": "verified",
       "11815ad": "verified",
       "11ca542": "verified",
@@ -1328,6 +1330,7 @@
       "f59aa4b": "verified",
       "f5c4352": "verified",
       "f5dd90a": "verified",
+      "f602451f": "verified",
       "f6067c3": "verified",
       "f64f9276": "verified",
       "f66bf21b": "uuidFragments",
@@ -8720,8 +8723,8 @@
     },
     {
       "path": "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-01-DISCOVERY-AND-PLAN.md",
-      "bytes": 78382,
-      "contentHash": "9d1ab9d55cf2a553",
+      "bytes": 85108,
+      "contentHash": "4294c6e09ca7808a",
       "title": "JM-HR-UX-SEARCH-NAVIGATION-01 — HR Workspace Search & Navigation",
       "category": "ux",
       "classification": "auto",
@@ -8735,7 +8738,7 @@
         "2026-12-30 · JM-HR-UX-SEARCH-NAVIGATION-01"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
+      "hasDeployEvidence": true,
       "flags": [
         "no-status-marker"
       ]

@@ -1,0 +1,100 @@
+{
+  "taskId": "JM-HR-UX-SEARCH-NAVIGATION-01",
+  "phase": "CONTROLLED_FEATURE_PUSH_AND_PREVIEW_ACCEPTANCE",
+  "status": "PASS",
+  "remoteFeatureHead": "1162a4bd33df7fc713b756357a334887100cabca",
+  "exactHeadVerification": "PASS \u2014 both automatic Vercel previews deployed from feature branch at full SHA 1162a4bd33df7fc713b756357a334887100cabca",
+  "version": "2.18.0",
+  "deployments": [
+    {
+      "project": "mays-jobsearch",
+      "deploymentId": "dpl_9hbGftteBPxBiNyaDyBEx1KLFSJ1",
+      "previewUrl": "https://mays-jobsearch-276xk6o5p-maymilly.vercel.app/",
+      "branchAliasUrl": "https://mays-jobsearch-git-feature-jm-hr-ux-search-navi-a31567-maymilly.vercel.app/",
+      "deploymentState": "READY",
+      "fullGitSha": "1162a4bd33df7fc713b756357a334887100cabca",
+      "version": "2.18.0",
+      "target": "preview",
+      "branch": "feature/jm-hr-ux-search-navigation-01",
+      "bundleShaVerified": true,
+      "bundleVersionVerified": true,
+      "searchMarkerVerified": true,
+      "browserAcceptance": "PASS",
+      "uxAcceptance": "16/16",
+      "searchableAreas": "11/11",
+      "extraApiRequestsDuringSearch": 0,
+      "externalRequestsDuringSearch": 0,
+      "storageWritesDuringSearch": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "resultPath": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-browser-result.json",
+      "screenshots": [
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-desktop-search.png",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-safety-filter.png",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-de-en.png"
+      ]
+    },
+    {
+      "project": "mays-job-matcher",
+      "deploymentId": "dpl_2881uLYG5iQobW6C6mDYbvPLvQ1i",
+      "previewUrl": "https://mays-job-matcher-fdirwhy57-maymilly.vercel.app/",
+      "branchAliasUrl": "https://mays-job-matcher-git-feature-jm-hr-ux-search-na-c4e9a1-maymilly.vercel.app/",
+      "deploymentState": "READY",
+      "fullGitSha": "1162a4bd33df7fc713b756357a334887100cabca",
+      "version": "2.18.0",
+      "target": "preview",
+      "branch": "feature/jm-hr-ux-search-navigation-01",
+      "bundleShaVerified": true,
+      "bundleVersionVerified": true,
+      "searchMarkerVerified": true,
+      "browserAcceptance": "PASS",
+      "uxAcceptance": "16/16",
+      "searchableAreas": "11/11",
+      "extraApiRequestsDuringSearch": 0,
+      "externalRequestsDuringSearch": 0,
+      "storageWritesDuringSearch": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "resultPath": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-browser-result.json",
+      "screenshots": [
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-desktop-search.png",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-mobile-search.png",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-grouped-results.png"
+      ]
+    }
+  ],
+  "safetyRegression": {
+    "command": "npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts",
+    "testsPassed": 168,
+    "originalMatrix": "90/90",
+    "exploratoryMatrix": "34/34",
+    "totalMatrix": "124/124",
+    "status": "PASS"
+  },
+  "browserAcceptanceSummary": {
+    "projectCount": 2,
+    "bothPass": true,
+    "syntheticDataOnly": true,
+    "viewports": [
+      320,
+      390,
+      430,
+      768,
+      1024,
+      1440
+    ],
+    "languages": [
+      "de",
+      "en"
+    ],
+    "areas": 11,
+    "uxCases": "16/16 each",
+    "extraRequests": 0,
+    "storageWrites": 0,
+    "consolePageErrors": 0
+  },
+  "remoteIntegrationHead": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+  "mainHead": "5ad627eaaf4287553759372afe8165bd567e2f36",
+  "r05ProductTarget": "368672c941757c622619c4a97632d0237239af7d",
+  "r05Status": "UNCHANGED"
+}

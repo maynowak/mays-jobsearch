@@ -610,3 +610,71 @@ R05_PRODUCT_TARGET: 368672c941757c622619c4a97632d0237239af7d
 R05_STATUS: UNCHANGED (WAITING_FOR_OWNER; 0/42 executed; reviewer UNASSIGNED)
 NEXT_ACTION: OWNER_REVIEW_AND_FEATURE_PUSH_AUTHORIZATION
 ```
+---
+
+## 14. Controlled Feature Push & Preview Acceptance — Resume
+
+**Date:** 2026-12-30 · **Task:** `JM-HR-UX-SEARCH-NAVIGATION-01` · **Phase:** `CONTROLLED_FEATURE_PUSH_AND_PREVIEW_ACCEPTANCE` · **Feature branch:** `feature/jm-hr-ux-search-navigation-01` · **Pushed/tested head:** `1162a4bd33df7fc713b756357a334887100cabca` · **Last product commit:** `b707becfc045b742db733e98469ae3e33b3f6768` · **Commander:** `opencode-go/deepseek-v4.1-flash`.
+
+### 14.1 Preflight and controlled push
+
+- Preflight HEAD verified exactly `1162a4bd33df7fc713b756357a334887100cabca`; working tree clean.
+- All six feature commits verified as signed (`c413584a…`, `4660b546…`, `5e6a00b7…`, `b707becf…`, `e705ae6e…`, `1162a4bd…`); discovery checkpoint `f602451f…` and product target `368672c9…` verified ancestors.
+- No product/source changes after `b707becf…`; post-product changes are test/evidence/report/audit/index only. Discovery worktree remained clean at `f602451f…`.
+- Evidence text scan for secrets/e-mail patterns and `git diff --check` were clean; no sensitive data or new dependencies detected.
+- Normal non-force push created only `feature/jm-hr-ux-search-navigation-01`; remote feature head is exactly `1162a4bd33df7fc713b756357a334887100cabca`.
+- Remote integration remained `9a72dab7cf1d6d97aa27ae81b2999e137009cbbe`; remote `main` remained `5ad627eaaf4287553759372afe8165bd567e2f36`; no merge/PR/release/tag/deployment action.
+
+### 14.2 Automatic Vercel previews — exact-head verification
+
+Both projects generated automatic previews from the pushed feature head and reached `READY`; both deployed bundles contain the full pushed SHA `1162a4bd33df7fc713b756357a334887100cabca`, version `2.18.0`, and the HR search marker.
+
+| Project | Deployment ID | Preview URL | Status | Full Git SHA | Version | Bundle verification |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mays-jobsearch` | `dpl_9hbGftteBPxBiNyaDyBEx1KLFSJ1` | `https://mays-jobsearch-276xk6o5p-maymilly.vercel.app/` (branch alias `https://mays-jobsearch-git-feature-jm-hr-ux-search-navi-a31567-maymilly.vercel.app/`) | `READY` | `1162a4bd33df7fc713b756357a334887100cabca` | `2.18.0` | exact full SHA + version + HR-search marker verified in deployed JS bundle |
+| `mays-job-matcher` | `dpl_2881uLYG5iQobW6C6mDYbvPLvQ1i` | `https://mays-job-matcher-fdirwhy57-maymilly.vercel.app/` (branch alias `https://mays-job-matcher-git-feature-jm-hr-ux-search-na-c4e9a1-maymilly.vercel.app/`) | `READY` | `1162a4bd33df7fc713b756357a334887100cabca` | `2.18.0` | exact full SHA + version + HR-search marker verified in deployed JS bundle |
+
+Combined machine-readable deployment evidence: `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-deployments.json`.
+
+### 14.3 Preview browser acceptance (synthetic only)
+
+A full browser acceptance run was executed against **both** preview URLs on the exact deployed head using synthetic demo data only. Both runs exercised UX01–UX16 plus UX03b (12-result cap/expand) and UX05b (interview/communication/process/overview targets), DE/EN, and viewports `320/390/430/768/1024/1440`.
+
+| Project | Result file | Output | UX | Areas | Requests/storage | Errors |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mays-jobsearch` | `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-browser-result.json` | `preview-jobsearch-output.txt` | **16/16 PASS** (+UX03b, UX05b) | **11/11** area filters | 0 additional API, 0 external, 0 new storage writes | 0 console, 0 page |
+| `mays-job-matcher` | `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-browser-result.json` | `preview-jobmatcher-output.txt` | **16/16 PASS** (+UX03b, UX05b) | **11/11** area filters | 0 additional API, 0 external, 0 new storage writes | 0 console, 0 page |
+
+Selected preview screenshots (all synthetic, PII/secret-scanned):
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-desktop-search.png`
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-safety-filter.png`
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobsearch-de-en.png`
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-desktop-search.png`
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-mobile-search.png`
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/preview/preview-jobmatcher-grouped-results.png`
+
+### 14.4 Safety regression and final gates
+
+- Safety regression on the exact pushed state: `npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts` → **168/168 tests PASS**; original matrix **90/90**, exploratory matrix **34/34**, total **124/124**.
+- Preview acceptance confirmed: search field visible; 11 area filters; grouped results; counts; 10-row cap + expand; BLOCK/REVIEW/ALLOW filters; direct navigation; focus and temporary highlight; source editing; stale-state handling; DE/EN; Career/HR isolation; responsive 320–1440; no extra requests/storage; no browser errors.
+- Evidence text scan clean; PNGs are synthetic screenshots only; no PII/secrets added.
+- Final local signed evidence checkpoint follows this report (docs/evidence/audit/index only, not pushed); remote feature head remains `1162a4bd…`, so both existing previews remain exact-head valid. No new preview was triggered.
+
+```text
+TASK_ID: JM-HR-UX-SEARCH-NAVIGATION-01
+PHASE: CONTROLLED_FEATURE_PUSH_AND_PREVIEW_ACCEPTANCE
+FEATURE_REMOTE_HEAD: 1162a4bd33df7fc713b756357a334887100cabca
+PREVIEW_JOBSEARCH: PASS — dpl_9hbGftteBPxBiNyaDyBEx1KLFSJ1 / https://mays-jobsearch-276xk6o5p-maymilly.vercel.app/ / READY / full SHA 1162a4bd33df7fc713b756357a334887100cabca / version 2.18.0
+PREVIEW_JOBMATCHER: PASS — dpl_2881uLYG5iQobW6C6mDYbvPLVQ1i / https://mays-job-matcher-fdirwhy57-maymilly.vercel.app/ / READY / full SHA 1162a4bd33df7fc713b756357a334887100cabca / version 2.18.0
+EXACT_HEAD_VERIFICATION: PASS — both preview bundles contain exact full SHA, version 2.18.0 and HR-search marker
+UX_ACCEPTANCE: 16/16 PASS on both previews (+UX03b/UX05b)
+HR_SEARCH_AREAS: 11/11
+SAFETY_REGRESSION: 124/124 PASS (90 original + 34 exploratory; 168 tests)
+BROWSER_ACCEPTANCE: PASS on both previews — synthetic only, DE/EN, 320–1440, 0 extra requests/storage, 0 console/page errors
+FINAL_EVIDENCE_COMMIT: local signed docs/evidence checkpoint following 1162a4bd… (not pushed; exact SHA in Commander final handoff)
+REMOTE_INTEGRATION_HEAD: 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36
+R05_PRODUCT_TARGET: 368672c941757c622619c4a97632d0237239af7d
+R05_STATUS: UNCHANGED (WAITING_FOR_OWNER; 0/42; reviewer UNASSIGNED)
+NEXT_ACTION: OWNER_REVIEW_AND_POST_2_18_0_INTEGRATION_DECISION
+```
