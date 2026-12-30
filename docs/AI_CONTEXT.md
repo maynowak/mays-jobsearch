@@ -6,15 +6,24 @@
 
 A job search assistant with AI-powered matching, cover-letter generation and daily digest alerts.
 
-## Current Project Status (Production 2026-11-25: `df1fe01`)
+## Current Project Status (Production 2026-12-29: `5ad627e` / `2.17.5`)
 
+Verifizierte Production-Basis ist `main` at `5ad627eaaf4287553759372afe8165bd567e2f36`
+(`Version 2.17.5`, signed tag `v2.17.5`; live bundle evidence 2026-12-27).
 Aktuelle Production-Funktionen zusätzlich zu den untenstehenden Basis-Fähigkeiten:
 Profil-Shell mit sechs Bereichen, Bewerbungsverwaltung mit Dirty-State-Dialog und
 eigenem Anschreiben ohne KI, CV-Import/Editor mit Radar, Turbo-Händen,
 Expand/Collapse und unabhängigem Screenshot-Modus, Session-/RIS-Speicherung mit
-Capability- und Consent-Gates. Release-Nachweis:
-`docs/reports/JM-UX-CONSOLIDATED-RELEASE-01-PRODUCTION.md`; offene Pakete:
-`docs/ROADMAP.md`.
+Capability- und Consent-Gates, Jobdetails/Übersetzung, ATS-Matching-Qualität,
+Career/MOCEF-Oberflächen und SEO-D02-Inhalte. Grenzen: Remote-MOCEF-Apply ist
+`BLOCKED`; optionales CV-PDF-RIS-Speichern, „Mein Konto", opt-in-Konto-Löschung
+und Tab-Session-Kontinuität sind nicht vollständig production-verifiziert;
+frische Produktions-Consent-Mutationen sind `NOT_VERIFIED`. HR-Arbeitsbereich
+(`IMPLEMENTED_LOCAL`, PR #186 Draft) und strukturierte CV-Dauerprofile
+(`PREVIEW_VERIFIED`) sind nicht in Production. Aktuelle Status-/Konflikt- und
+Historienregeln: `docs/ROADMAP.md`, `docs/DOCUMENTATION_LIFECYCLE.md` und die
+Wave-Dokumentation. Die frühere Angabe „Production 2026-11-25: `df1fe01`“ bleibt
+als historischer Stand in den datierten Berichten erhalten.
 
 ### Historischer Stand (2026-10-02)
 

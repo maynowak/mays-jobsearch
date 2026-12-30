@@ -26,7 +26,7 @@ Aktueller Funktionsbestand: **12 Funktionseinstiege** (`10` direkt unter `api/`,
 | POST | `/api/ats-analysis` | none (Legacy-UI-Endpoint) | keine URL-Version; flache Antwort | `api/ats-analysis.mjs` (Legacy-Dispatch) → `api/_lib/ats.mjs` / `api/_lib/analysis/service.mjs` | `tests/api/ats-analysis.test.js`, `tests/api/ats-extraction.test.js`, `tests/api/ats-model-selection.test.mjs` |
 | POST | `/api/cv-improvement` und Sub-Dispatcher `/apply`, `/reanalyze`, `/match-impact` via `req.url` | none | Antwort-`meta.version = "v1"` (nicht URL) | `api/cv-improvement.mjs` | `tests/api/cv-improvement-api.test.mjs`, `tests/api/cv-improvement-module.test.mjs`, `tests/api/cv-improvement-match-impact.test.mjs` |
 | GET | `/api/usage` | **Token**: Header `x-usage-token` oder `Authorization: Bearer` (gegen `USAGE_DIAGNOSTICS_TOKEN`) | keine | `api/usage.mjs` → `api/_lib/usage.mjs` | — |
-| POST | `/api/cron/digest` | Vercel-Cron-Header `x-vercel-cron` oder `Authorization: Bearer $CRON_SECRET`; **offen, wenn `CRON_SECRET` nicht gesetzt ist** | keine | `api/cron/digest.mjs` (Vercel Cron täglich 07:00 UTC) | `tests/api/cron-digest-security.test.mjs` |
+| POST (auch GET erlaubt) | `/api/cron/digest` | **Nur** `Authorization: Bearer $CRON_SECRET` (konstante Zeit); `x-vercel-cron` ist keine Auth-Grenze; fehlender Secret → **503 `missing_config` (fail-closed)** | keine | `api/cron/digest.mjs` (Vercel Cron täglich 07:00 UTC; pausiert bei `ALERTS_DIGEST_ENABLED != "true"`) | `tests/api/cron-digest-security.test.mjs` |
 
 Hinweis: `GET /api/alerts` liefert nur `{ count }` und wird vom Frontend nicht verwendet.
 
@@ -137,9 +137,9 @@ RIS-Tests: `tests/api/ris-applications.test.mjs`, `tests/api/ris-applications-se
 - Auth: `x-usage-token` Header oder `Authorization: Bearer` vs. `USAGE_DIAGNOSTICS_TOKEN` (Constant-Time-Compare).
 - 200 → Usage-Snapshot (Zähler inkl. Credit-/Job-Source-Zähler). Errors: 401 `unauthorized`, 403 `forbidden` (Endpoint deaktiviert ohne Token-Env), 405 `method`, 500 `internal`.
 
-### `POST /api/cron/digest`
-- Auth: Vercel-Cron (`x-vercel-cron`-Header), sonst optional `Bearer $CRON_SECRET`; **ohne gesetztes `CRON_SECRET` ist der Endpoint öffentlich aufrufbar** (offener Sicherheitsbefund).
-- 200 → `{ ok: true, checked, sent, skipped, errors[] }`. Errors: 401 `unauthorized`, 405 `method`, 500 `missing_config`/`internal`.
+### `POST /api/cron/digest` (GET ebenfalls erlaubt)
+- Auth: **nur** `Authorization: Bearer $CRON_SECRET` im Constant-Time-Vergleich; `x-vercel-cron` wird nicht als Vertrauensgrenze akzeptiert (`api/cron/digest.mjs:56-62`). Fehlt `CRON_SECRET`, antwortet der Handler **503 `missing_config`** (fail-closed, `:125-131`); `tests/api/cron-digest-security.test.mjs` deckt 503 bei fehlendem Secret und 401 für Header-only ab.
+- 200 → bei deaktiviertem Digest (`ALERTS_DIGEST_ENABLED !== "true"`) `{ ok: true, paused: true, checked: 0, sent: 0, skipped: 0, errors: 0 }`; sonst `{ ok: true, checked, sent, skipped, errors[] }`. Errors: 400 `bad_request`, 401 `unauthorized`, 405 `method`, 409 `busy`, 503 `missing_config`/`unavailable`, 500 `internal`.
 
 ### Analysis API v1 Vertrag (aus dem Code)
 - `ANALYSIS_API_ENABLED=true` erforderlich; Secret `ANALYSIS_SERVICE_SECRET`, Consent-Secret `ANALYSIS_CONSENT_SECRET`, Consent-Notice-Version `ANALYSIS_CONSENT_NOTICE_VERSION`; optional Issuer/Audience/Clock-Skew für Service- und Consent-Token (Defaults `ris`, `mays-jobsearch-analysis`, 30 s). Fehlende Konfiguration → `503 analysis_disabled`/`analysis_not_configured`/`consent_not_configured`.
@@ -195,10 +195,10 @@ Client-Fehlerhandling: `ApiError { message, status?, code? }`; Retries nur via `
 | Legacy-Error-/Response-Format | `API_DOCUMENTATION_STANDARD.md`: `{ error: { code, message, details }, meta: { requestId } }` / `{ data, meta }` | Legacy-Handler flach `{ error: string, code: string }`, überwiegend flache Responses; cv-improvement-Subpfade nutzen Envelope | STANDARD ≠ IST | Legacy-Handler unter `api/` |
 | Analysis-v1 existiert | frühere Inventur: „keine versionierten Analyse-Routen/keine OpenAPI-Datei“ | Vier implementierte `/api/analysis/v1/*`-Routen mit Rewrites, Service-Token, Consent-Token, Envelope und `docs/api/openapi-analysis-v1.yaml` | Historische Aussage überholt (dokumentiert) | `vercel.json`; `api/_lib/analysis/*`; `tests/api/analysis-v1-foundation.test.mjs`; OpenAPI-Datei |
 | RIS-BFF existiert | frühere Inventur: keine RIS-Routen | Sieben `/api/ris/*`-Routen über `api/ris/router.mjs`, sieben Rewrites, Redirect `/api/ris/router → /404` | Historische Aussage überholt (dokumentiert) | `vercel.json`; `api/ris/router.mjs`; `tests/api/ris-*.test.mjs` |
-| Auth pauschal „none“ | alte Inventory: „keine Authentifizierung“ | `/api/usage` Token, `/api/cron/digest` Cron/Secret, `/api/match`/`/api/job-details` Session-Cookie, RIS Bearer + Allowlist, Analysis Service-/Consent-Token | Dokumentation korrigiert | Handler + `api/_lib/ris/config.mjs`; `api/_lib/analysis/security.mjs` |
+| Auth pauschal „none“ | alte Inventory: „keine Authentifizierung“ | `/api/usage` Token, `/api/cron/digest` ausschließlich Bearer `CRON_SECRET` fail-closed, `/api/match`/`/api/job-details` Session-Cookie, RIS Bearer + Allowlist, Analysis Service-/Consent-Token | Dokumentation korrigiert | Handler + `api/_lib/ris/config.mjs`; `api/_lib/analysis/security.mjs` |
 | OpenAPI / `request_schema.json` | früher: keine OpenAPI-Datei | `docs/api/openapi-analysis-v1.yaml` existiert für Analysis v1; eine vollständige OpenAPI für alle Legacy-/RIS-Routen fehlt weiterhin | Teilweise aufgelöst | Repository-Suche |
 | `API_CONTRACT.md` „Current State“ | 12 Function-Dateien, 14 Schnittstellen, keine RIS-/Analysis-Erwähnung | 12 Funktionseinstiege plus 4 Analysis-v1- und 7 RIS-BFF-Rewrite-Routen; Abschnitt ist TARGET-Baseline und nicht aktuelle Inventur | DOKUMENTATIONS-DRIFT | diese Inventur; `git ls-tree`; `vercel.json` |
-| Cron ohne Secret | Docs beschreiben `x-vercel-cron`/Bearer | Ohne `CRON_SECRET` ist `isAuthorized` öffentlich (`true`) | OFFENER SICHERHEITSBEFUND | `api/cron/digest.mjs`; `tests/api/cron-digest-security.test.mjs` |
+| Cron-Auth / fehlender Secret | frühere Doku beschrieb `x-vercel-cron`/optional Bearer | Handler prüft nur Bearer `CRON_SECRET`; ohne Secret `503 missing_config` (fail-closed), `x-vercel-cron` wird ignoriert | Dokumentation korrigiert; kein offener Befund | `api/cron/digest.mjs:56-62,125-131`; `tests/api/cron-digest-security.test.mjs:64,75-78` |
 
 Weitere noch nicht implementierte Standardelemente: `X-API-Key`-Auth (nur Standard-Doku), `GET /api/versions` Discovery, `X-API-Version`/Deprecation-Header und einheitliche Envelope-/Fehlerstruktur für alle Legacy- und RIS-Routen. Diese sind **keine** Aussage über die bestehende Analysis-v1-Envelope.
 
@@ -215,7 +215,7 @@ Weitere noch nicht implementierte Standardelemente: `X-API-Key`-Auth (nur Standa
 ## Unresolved / Requires Decision
 
 1. **`/api/v1/cv-improvement*` vs. tatsächlichem Routing:** Client ruft `v1`-URLs, Server hat keine `api/v1/`-Dateien und keinen Rewrite. Unit-Tests rufen den Handler direkt. Entscheidung nötig (Routing ergänzen oder Client auf unversioned umstellen) — nicht in dieser Dokumentationswelle behoben.
-2. **`/api/cron/digest` ohne `CRON_SECRET` ist öffentlich** aufrufbar. Sicherheitsrelevante Entscheidung nötig — nicht in dieser Welle behoben.
+2. **Cron-Auth ist fail-closed dokumentiert (kein offener Befund):** `/api/cron/digest` akzeptiert nur Bearer `CRON_SECRET`; fehlendes Secret → 503 `missing_config`, `x-vercel-cron` ist keine Vertrauensgrenze; Digest pausiert ohne `ALERTS_DIGEST_ENABLED=true`.
 3. **Mehrere Response-Formate koexistieren:** flache Legacy-Antworten, cv-improvement-Subpfad-Envelope, Analysis-v1-Envelope `{ schemaVersion, requestId, data, warnings }` und flache RIS-BFF-Antworten. Einheitlicher API-Standard bleibt offen.
 4. **RIS-/Consent-Betriebsflags:** Alle RIS-Routen sind default-off (`..._ENABLED=true` nötig) und verlangen serverseitige Allowlist/Konfiguration. Dokumentierte Präsenz ist keine Aktivierungsfreigabe.
 5. **Allgemeine Migration:** `docs/API_MIGRATION_PLAN.md` bleibt Draft; außerhalb dieser Inventur keine Änderungen an Runtime/Proxy/Verträgen.

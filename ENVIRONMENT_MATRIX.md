@@ -1,8 +1,19 @@
 # Vercel Development/Preview Test-Environment Matrix
 # ==================================================
 # Environment Variable and API Dependencies Matrix
-# Based on codebase analysis of mays-job-matcher v2.0.0
+# Historical basis: codebase analysis of mays-job-matcher v2.0.0
+# Reconciled status: 2026-12-29 against main 5ad627ea / v2.17.5
 # ==================================================
+#
+# Status note (R-001): This file is a historical environment overview, not an
+# exhaustive/current environment-variable inventory or deployment verification.
+# Canonical deployment/environment guidance is docs/DEPLOYMENT.md; current
+# API/RIS environment requirements are listed in docs/API_INVENTORY.md and
+# docs/AUTH_COGNITO.md. No production environment values were read or verified
+# in this documentation correction. Secret names below are names only; never
+# commit secret values. Section headings duplicated from the original are kept
+# as historical structure where harmless; stale endpoint claims are corrected
+# in section 7.
 
 # Legend:
 # - : Required for basic function
@@ -95,12 +106,20 @@
 - Never commit .env files to git (already gitignored)
 - Use .env.example to document required vars for new contributors
 
-## 7. API Endpoints Overview
-- GET /api/jobs : Fetch job listings (requires OPENROUTER_API_KEY)
-- POST /api/match : AI matching endpoint (requires OPENROUTER_API_KEY)
-- POST /api/cover-letter : Cover letter generation (requires OPENROUTER_API_KEY)
-- GET /api/model : Model endpoint
-- GET /api/model : Model endpoint
-- POST /api/alerts : Alert management
-- GET /api/model : Model endpoint
+## 7. API Endpoints Overview (historisch; korrigiert 2026-12-29)
+
+Die frühere Liste war unvollständig/teilweise falsch. Kanonisch ist
+`docs/API_INVENTORY.md`; aktuelle Übersicht:
+
+- `GET /api/jobs` — Jobquellen; benötigt keinen `OPENROUTER_API_KEY` für das Abrufen (optionale KI-Funktionen sind getrennt).
+- `POST /api/match`, `POST /api/cover-letter`, `POST /api/profile` — AI/Provider-Router; benötigen konfigurierte Provider-Keys (z. B. `OPENROUTER_API_KEY`/`EDENAI_API_KEY`), aber keine Produktionswerte in dieser Matrix.
+- `GET /api/models` — Modellkatalog; der frühere Pfad `/api/model` existiert nicht mehr.
+- `POST /api/job-details`, `POST /api/ats-analysis`, `POST /api/cv-improvement` — Jobdetails/Übersetzung und ATS/CV-Analyse.
+- `GET /api/alerts`, `POST /api/alerts`, `DELETE /api/alerts` — Alerts; `GET /api/cron/digest`/`POST /api/cron/digest` — Cron-Digest, **nur** Bearer `CRON_SECRET` (fehlend → `503 missing_config`, fail-closed; `x-vercel-cron` keine Vertrauensgrenze, pausiert ohne `ALERTS_DIGEST_ENABLED=true`).
+- `GET /api/usage` — Token-geschützt (`USAGE_DIAGNOSTICS_TOKEN`).
+- `POST /api/analysis/v1/{cv/parse,ats/requirements,ats/analyze,match}` — Analysis-v1 mit Service-/Consent-Token.
+- `GET/POST/PATCH/DELETE/PUT` unter `/api/ris/*` — RIS-BFF (Applications, CVs, Search-Profiles, Consents, Erasure), **default-off** je `*_ENABLED=true` und serverseitige Allowlist; RIS ist externes Repository.
+- SPA-Rewrites (`/search`, `/cv-builder/workspace`, `/profil`, `/anmelden`, `/registrieren`, `/auth/callback`, `/email-bestaetigen`, `/landingspage2`) sind keine API-Endpunkte.
+
+Keine Runtime- oder Env-Änderung durch diese Doku-Korrektur.
 

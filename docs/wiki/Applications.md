@@ -1,5 +1,7 @@
 # Applications
 
+> **Stand 2026-12-29 (R-312):** Abgeglichen mit `main` `5ad627ea` / `v2.17.5`; Session- und RIS-Speicherung bleiben getrennt (RIS nur mit Login, Allowlist, serverseitiger Capability und passender Einwilligung). Authentifizierte Produktionsflüsse für Konto-/Bewerbungsdetails und physische Löschung/Voll-Export bleiben `NOT_VERIFIED` bzw. blockiert; keine Runtime-Änderung.
+
 Die Bewerbungsverwaltung liegt unter **Profil → Bewerbungen**.
 
 ## Anlegen

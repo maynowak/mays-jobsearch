@@ -1,5 +1,7 @@
 # Testing
 
+> **Stand 2026-12-29 (R-320):** Abgeglichen mit `main` `5ad627ea` / `v2.17.5`; erforderliche CI-Checks sind `CodeQL`, `CodeQL Analysis`, `PR release classification`, `Consent regression gate` plus signierte Commits; `main`-Merge löst automatische Vercel-Production-Deployments aus, `docs/**`-Zweige haben keine Git-Preview-Deployments. Keine Test-/Runtime-Änderung.
+
 ## Suiten
 
 - **Vitest/Testing Library:** Komponenten, Hooks, Libs; `npm test`.

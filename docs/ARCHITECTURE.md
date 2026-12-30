@@ -69,12 +69,18 @@ Vercel Functions (api/*.mjs)
         └── Resend API                       (POST /api/cron/digest)
 ```
 
-## Current application architecture (2026-11-25)
+## Current application architecture (2026-12-29, reconciled)
 
-The repository contains the production application at `df1fe01`
-(`Version 2.2.0`). This section describes the current UI, BFF and persistence
-boundaries; the older deep-dive sections below remain valid for the matching
-and job-source pipeline.
+The verified production baseline is `main` at `5ad627eaaf4287553759372afe8165bd567e2f36`
+(`Version 2.17.5`, deployed bundle `2.17.5 / 5ad627e`; see
+[`docs/DEPLOYMENT.md`](DEPLOYMENT.md) and [`docs/API_INVENTORY.md`](API_INVENTORY.md)).
+The historical `2026-11-25` section described the older `df1fe01` / `2.2.0`
+application; it remains preserved as history rather than current production
+truth. This section describes the current UI, BFF and persistence boundaries.
+The older deep-dive sections below are legacy matching/job-source context only;
+they are not the complete current route/API inventory and superseded statements
+below about profile caching are marked/corrected. Canonical current API/route
+inventory: [`docs/API_INVENTORY.md`](API_INVENTORY.md).
 
 ### Routes and shell
 
@@ -195,7 +201,7 @@ Rules:
 Flow:
 
 1. The user either fills the manual search form (`SearchForm`) or uploads a CV (`CvUpload`).
-2. For a CV upload, `CvUpload` extracts the text in the browser (PDF.js), hashes it, checks the profile cache, and only calls `/api/profile` on a cache miss.
+2. For a CV upload, `CvUpload` extracts the text in the browser (PDF.js), hashes it and calls `/api/profile`; there is no server-side CV profile cache (see below and `tests/api/profile-no-cache.test.mjs`).
 3. `App` calls `fetchJobs` (`GET /api/jobs?skills=&targetRole=&city=`), which combines both job sources.
 4. `App` calls `fetchMatches` (`POST /api/match`) with the profile + the combined jobs; the function evaluates at most 10 preselected candidates.
 5. `Results` renders the scored candidate `MatchCard`s; the list is paginated (default page size 20) and no second `/api/match` request is needed.
@@ -587,13 +593,15 @@ Low-level Apify API client: `startApifyRun`, `waitForRun`, `readDataset`.
 | Route | Method | Purpose |
 |---|---|---|
 | `/api/jobs` | GET | Combined, filtered jobs from all enabled job sources |
-| `/api/profile` | POST | Extract structured search profile from CV text (cached by hash) |
+| `/api/profile` | POST | Extract structured search profile from CV text (no server-side cache) |
 | `/api/models` | GET | Free model catalogue + default/fallback/recommended |
 | `/api/match` | POST | AI scores max 10 preselected candidates; meta distinguishes found/evaluated/displayed |
 | `/api/cover-letter` | POST | AI cover letter for one job |
 | `/api/alerts` | POST / DELETE / GET | Manage digest subscriptions |
-| `/api/cron/digest` | POST | Daily email digest (cron protected) |
+| `/api/cron/digest` | GET / POST | Daily email digest (bearer-only `CRON_SECRET`, fail-closed) |
 | `/api/usage` | GET | Protected usage counters + configured limits (`USAGE_DIAGNOSTICS_TOKEN`; no secrets in the response) |
+
+> **Legacy endpoint summary (not complete):** this table covers the older matching/job-source endpoints only. Current routes also include `/api/job-details`, `/api/ats-analysis`, `/api/cv-improvement`, the four Analysis-v1 rewrites and seven RIS-BFF routes; see [`docs/API_INVENTORY.md`](API_INVENTORY.md) for the canonical full inventory.
 
 ## Data contracts
 
@@ -619,7 +627,7 @@ Low-level Apify API client: `startApifyRun`, `waitForRun`, `readDataset`.
 { skills[], experienceLevel, targetRoles[], location }
 ```
 
-(returns the cached profile on hash hit).
+(no server-side cache; every request runs AI extraction).
 
 ### `/api/models` → `{ models[], providers[], defaultModel, fallbackModel, recommendedModel, fallbackMaxAttempts }`
 
@@ -651,8 +659,41 @@ All configuration arrives as environment variables (see `docs/DEPLOYMENT.md`).
 
 `vercel.json` schedules `/api/cron/digest` daily at 07:00 UTC.
 
-The endpoint checks the `Authorization: Bearer <CRON_SECRET>` header (or `x-vercel-cron`).
+The endpoint accepts only `Authorization: Bearer <CRON_SECRET>` (constant-time compare); `x-vercel-cron` is not a trust boundary. A missing `CRON_SECRET` fails closed with `503 missing_config`; digest delivery pauses unless `ALERTS_DIGEST_ENABLED=true` (`api/cron/digest.mjs`; `tests/api/cron-digest-security.test.mjs`).
 
 ### MOCEF (2.9.0)
 
-`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. All remote writes remain explicitly blocked; authorized RIS export and session import remain available. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp` (AI-generated static version 2.17.4 illustration, German labels only, no runtime AI call).
+`src/lib/mocef/` contains the browser-local Markdown engine, export/preview/apply orchestration and strict limits. It consumes the existing ApplicationV1/session repository and RIS BFF; it does not add persistence or a serverless route. Remote writes originating from the MOCEF import/apply workflow remain explicitly blocked. Existing authorized individual BFF/RIS write operations are unaffected; authorized RIS export and session import remain available. See `docs/architecture/career-intelligence/` and the illustrated help at `/images/mocef/mocef-career-intelligence-overview.webp` (AI-generated static version 2.17.4 illustration, German labels only, no runtime AI call).
+
+### MOCEF Selective Apply — target scope (`PLANNED`)
+
+This section records the Owner's product target only. It is not evidence of
+current implementation, activation, production availability or a delivery
+commitment; no delivery date or version is promised.
+
+#### TARGET_SCOPE — `PLANNED`
+
+- Import analysis and preview.
+- Categorization and conflict identification.
+- Individual change proposals.
+- Individual user acceptance, modification or rejection.
+- Authorized individual persistence of confirmed changes through existing
+  authorized data-processing and persistence functions.
+- No automatic or blanket mass persistence into RIS.
+
+Confirmed individual changes remain subject to all applicable authentication,
+authorization, validation and consent requirements.
+
+#### CURRENT_IMPLEMENTATION_STATUS
+
+- Remote MOCEF Apply: `BLOCKED`.
+- Remote MOCEF Writes: `BLOCKED`.
+- Selective MOCEF persistence into RIS: `NOT_VERIFIED` / `PLANNED`.
+- Existing authorized individual BFF/RIS operations: unchanged.
+- General RIS write restriction: not introduced.
+
+The Selective Apply target does not lift the existing Remote-MOCEF-Apply block,
+create new permissions or consent, or change existing BFF/RIS behavior. Any
+implementation requires separate authorization, evidence and verification.
+Historical design baseline remains unchanged:
+[MOCEF Import & Conflict Strategy v1](architecture/career-intelligence/MOCEF-IMPORT-CONFLICT-STRATEGY-V1.md).
