@@ -1466,3 +1466,60 @@ RELEASE_AUTHORIZED: false
 TAG_AUTHORIZED: false
 NEXT_ACTION: INDEPENDENT_R05_REVIEW
 ```
+
+---
+
+## Resume 7 — Independent R05 Review Preparation
+
+**Date:** 2026-12-30 · **Phase:** `RESUME_7_R05_REVIEW_PREPARATION` · **Target release:** `2.18.0` · **Review target SHA:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Local evidence snapshot:** `9e43d74381a4adc4fa569b95a0242f77060d642e` · **Main baseline:** `5ad627eaaf4287553759372afe8165bd567e2f36`.
+
+### Preflight and boundaries
+
+- Preflight PASS: local integration worktree clean at `9e43d74381a4adc4fa569b95a0242f77060d642e` (signed docs/evidence-only direct child of `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`, parent verified, SSH signature valid); remote `integration/jm-main-preparation-01` exactly `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; `main` unchanged `5ad627eaaf4287553759372afe8165bd567e2f36`; feature remote unchanged `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`; all three PR heads #186/#187/#188 remain ancestors of `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`.
+- Evidence commit content verification: only `docs/` files (audit, report index, report, screenshots/result JSON); **no product code, product tests, build/config, release metadata or deployment configuration changes**. No product source changes were made in this preparation.
+- No push, no main merge, no production deployment, no release/tag, no PR update, no model call, no provider retry, no registry/allowlist/governance-config change, no new agent/reviewer execution, no reviewer substitution and no R05 self-attestation.
+
+### R05 review package prepared
+
+Artifacts under `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/`:
+
+- `R05-REVIEW-PACKAGE.md` — consolidated review package with exact target/base binding, PR ancestry, integration history/conflicts, HR remediation and original 45/90 matrix, test/release/audit gates, both preview evidence and smoke, residuals/blockers, reviewer-independence assessment, artifact contract and full 42-case matrix.
+- `r05-review-package.json` — machine-readable package: 42/42 R05 cases mapped by group A(7)/B(8)/C(5)/D(7)/E(7)/F(8), all `NOT_RUN`; package evidence manifest and hashes; no fabricated results.
+- `r05-review-report.template.md` — unfilled structured report template; explicitly `TEMPLATE_ONLY / NOT_EXECUTED`, with placeholders for `review.report`, `findings`, `reviewer.model`, `independence_evidence`, `reviewed_commit_sha` and exact-HEAD/read-only attestations.
+
+Package coverage includes: exact integration target `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; main baseline `5ad627eaaf4287553759372afe8165bd567e2f36`; complete integration diff `216 files, +32,222/−393` (and historical `4f67a43f…` 204-file baseline); PR heads #186 `758b519c…`, #187 `8b4bb7ea…`, #188 `503e85c3…`; HR safety F01/F02/F06/F07/F08 with source commits and F05 open-low note; original 14-page PDF/matrix with 45 inputs (34 BLOCK / 11 ALLOW), 90 DE/EN combinations and 131 matrix tests; HR/workspace 30 files/387 tests; build/browser isolation; combined full-suite evidence 396 files/4,759 tests passed/3 files/5 tests skipped including documented local Redis hook timeout and focused 6/6 retry; release:verify 6/6, release:check/metadata/readiness, consent regression, report-index 30/30, audit PASS; both integration previews bound to full SHA `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`/2.18.0 and Resume-6 synthetic smoke; known residuals/release blockers; existing R05 infrastructure hashes and prior availability evidence.
+
+### Reviewer independence assessment (read-only; no calls)
+
+- Existing configuration is unchanged from prior assessment (hashes: `agents.registry.json` `1120898a…`, `allowlist.json` `46cdfc05…`, `routines.json` `30cfb00e…`, `model-catalog.json` `de86c315…`). R05 (`review.execute`, `AGENT_REQUIRED`, read-only) requires `review.report`, `findings`, `reviewer.model`, evidenced independence and no blocking findings.
+- `reviewer-01`: primary `opencode-go/claude-haiku-5-5` (prior recorded provider block `reasoning_extraction`); fallback `opencode-go/deepseek-v4.1-flash` is the implementing Commander model (not independent); fallback `opencode-go/gpt-6-luna` had recorded workspace model-access disabled. `reviewer-02`: primary `opencode-go/gpt-6-luna` (recorded workspace disabled); fallback `opencode-go/claude-haiku-5-5` (provider-blocked); fallback `opencode/deepseek-v4.1-flash-free` is same model family as Commander (not independent). Both roles remain read-only.
+- `opencode-go/muse-ember-1.1`: provider-visible/model-distinct per prior assessment but absent from allowlist/model-catalog/reviewer roles and billing eligibility unverified; Owner path is `CLOSED_WITH_EVIDENCE`; prior V1.2 session is not R05 evidence. No further investigation or call performed.
+- Named independent human exception: prepared but no named qualified independent human, no Owner approval and no manual adapter; explicit Owner-approved mapping of `reviewer.model` (e.g. `human:<name>/attestation`) would be required. `R05_REVIEWER=UNASSIGNED`.
+- **Independence result:** `NO_CURRENTLY_AUTHORIZED_INDEPENDENT_REVIEWER_AVAILABLE`; no self-attestation, silent exception or substitution.
+
+### Artifact contract and stop state
+
+- `review.report`: `PENDING_INDEPENDENT_REVIEW` (template only); `findings`: `NOT_COLLECTED` empty items only (no PASS/no-findings claim); `reviewer.model`: `UNASSIGNED` null; `independence_evidence`: `PENDING_REVIEWER_ATTESTATION`; `reviewed_commit_sha`: `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; evidence snapshot `9e43d74381a4adc4fa569b95a0242f77060d642e`.
+- All 42 R05 cases are prepared/mapped; execution = `NOT_RUN`; `REVIEW_EXECUTION=NOT_AUTHORIZED`.
+- Local signed documentation checkpoint is created as a direct child of `9e43d74381a4adc4fa569b95a0242f77060d642e` after this report/audit update and stays unpushed; remote integration remains `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`.
+
+```text
+PHASE: RESUME_7_R05_REVIEW_PREPARATION
+REVIEW_TARGET_SHA: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
+EVIDENCE_SNAPSHOT_SHA: 9e43d74381a4adc4fa569b95a0242f77060d642e
+REVIEW_PACKAGE_STATUS: PREPARED_FOR_INDEPENDENT_R05_REVIEW
+R05_CASES_PREPARED: 42
+R05_CASES_TOTAL: 42
+R05_CASES_EXECUTED: 0
+REVIEWER_CANDIDATES: reviewer-01/02 read-only roles; Claude Haiku provider-blocked, gpt-6-luna workspace-access disabled, DeepSeek same as implementing Commander/not independent; Muse path closed with evidence (billing unverified, not registered); named independent human reviewer not nominated/approved
+INDEPENDENCE_STATUS: NO_CURRENTLY_AUTHORIZED_INDEPENDENT_REVIEWER_AVAILABLE
+REVIEW_EXECUTION: NOT_AUTHORIZED
+R05_STATUS: WAITING_FOR_OWNER
+R05_REVIEWER: UNASSIGNED
+EVIDENCE_STATUS: R05_REVIEW_PACKAGE_PREPARED / TEMPLATE_ONLY / NO_REVIEW_VERDICT
+LOCAL_CHECKPOINT: signed docs-only child of 9e43d74381a4adc4fa569b95a0242f77060d642e (unpushed; SHA in final handoff)
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 (UNCHANGED)
+REMOTE_INTEGRATION_HEAD: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da (UNCHANGED)
+PRODUCTION_SECURITY_ACCEPTANCE: NOT_GRANTED
+NEXT_ACTION: OWNER_REVIEWER_DECISION
+```
