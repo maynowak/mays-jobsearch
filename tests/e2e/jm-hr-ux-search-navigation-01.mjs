@@ -20,7 +20,7 @@ const port = await new Promise((resolve, reject) => {
   });
 });
 const baseUrl = `http://127.0.0.1:${port}`;
-const evidenceDir = join(process.cwd(), 'docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01');
+const evidenceDir = process.env.EVIDENCE_DIR ?? join(process.cwd(), 'docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01');
 await mkdir(evidenceDir, { recursive: true });
 const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', String(port), '--bypass-lock'], {
   stdio: 'inherit',
@@ -88,6 +88,11 @@ try {
       return input?.value === expected && summary && summary.textContent.trim().length > 0;
     }, query);
   };
+  const selectAreaFilter = async (area) => {
+    const panel = page.locator('[data-hr-search-area-filters]');
+    if (!(await panel.isVisible())) await page.locator('[data-hr-search-filter-toggle]').click();
+    await page.locator(`[data-hr-search-area-filter="${area}"]`).click();
+  };
   const readSearch = async () => page.evaluate(() => {
     const summary = document.querySelector('[data-hr-search-summary]')?.textContent?.trim() || '';
     const groups = [...document.querySelectorAll('[data-hr-search-group]')].map((group) => ({
@@ -107,7 +112,7 @@ try {
     return { summary, groups, results, marks };
   });
   const parseSummary = (summary, language = 'de') => {
-    const pattern = language === 'de' ? /(\d+) Treffer in (\d+) Bereichen/ : /(\d+) matches in (\d+) areas/;
+    const pattern = language === 'de' ? /(\d+) Treffer · (\d+) Bereiche?/ : /(\d+) match(?:es)? · (\d+) areas?/;
     const match = summary.match(pattern);
     assert.ok(match, `summary should be localized and parseable: ${summary}`);
     return { total: Number(match[1]), areas: Number(match[2]) };
@@ -201,7 +206,7 @@ try {
   pass('UX04', 'Results are grouped by HR area with visible labels/counts and maximum 10 initial rows per group');
 
   // UX03 show-more limit on a group with >10 matches.
-  await page.locator('[data-hr-search-area-filter="requirements"]').click();
+  await selectAreaFilter('requirements');
   await runSearch('SuchbegriffAlpha');
   const capped = await readSearch();
   assert.equal(capped.groups.length, 1);
@@ -214,7 +219,7 @@ try {
   const expanded = await readSearch();
   assert.equal(expanded.results.length, capped.groups[0].count);
   pass('UX03b', `Group cap 10 expands to all ${capped.groups[0].count} matching requirement rows with matching count`);
-  await page.locator('[data-hr-search-area-filter="all"]').click();
+  await selectAreaFilter('all');
 
   // UX05/06/07/09: navigate to editable job source, preserve content, then edit via existing field and re-index.
   await runSearch('Überstundenausgleich');
@@ -284,7 +289,7 @@ try {
 
   // UX10 stale-state plus UX05 requirement source navigation.
   await page.locator('[data-hr-search-safety-filter="all"]').click();
-  await page.locator('[data-hr-search-area-filter="all"]').click();
+  await selectAreaFilter('all');
   await quickNav('jobDescription');
   const requiredBeforeStale = await requiredField.inputValue();
   await requiredField.fill(`${requiredBeforeStale}\nVeraltetAltBegriff`);
@@ -381,19 +386,19 @@ try {
   assert.match(await search.getAttribute('aria-label'), /Search HR workspace/);
   await runSearch('überstundenausgleich');
   const english = await readSearch();
-  assert.match(english.summary, /matches in \d+ areas/);
+  assert.match(english.summary, /match(?:es)? · \d+ areas?/);
   assert.ok(english.results.some((result) => result.id === 'jobDescription:field:benefits'));
   assert.ok(english.groups.some((group) => group.label.includes('Job description')));
   assert.equal((await page.locator('body').textContent()).includes('hrSearch.'), false, 'no raw search i18n keys');
   await search.screenshot({ path: join(evidenceDir, 'de-en.png') });
   await chooseLanguage('de');
   await page.waitForFunction(() => document.querySelector('[data-hr-search-input]')?.getAttribute('placeholder') === 'HR durchsuchen …');
-  assert.match((await readSearch()).summary, /Treffer in \d+ Bereichen/);
+  assert.match((await readSearch()).summary, /Treffer · \d+ Bereiche?/);
   pass('UX13', 'German/English search UI labels, placeholders, summaries and group labels localize; umlaut-insensitive query works');
 
   // UX14: keyboard navigation, focus visibility, clear with Escape.
   await page.locator('[data-hr-search-safety-filter="all"]').click();
-  await page.locator('[data-hr-search-area-filter="all"]').click();
+  await selectAreaFilter('all');
   await searchInput.fill('');
   await searchInput.focus();
   await page.keyboard.type('TypeScript');
@@ -473,7 +478,7 @@ try {
     pageErrors,
     screenshots: ['desktop-search.png', 'grouped-results.png', 'safety-filter.png', 'direct-navigation.png', 'direct-navigation-requirement.png', 'mobile-search.png', 'de-en.png'],
   };
-  await writeFile(join(evidenceDir, 'browser-e2e-result.json'), `${JSON.stringify(result, null, 2)}\n`);
+  await writeFile(join(evidenceDir, process.env.RESULT_FILENAME ?? 'browser-e2e-result.json'), `${JSON.stringify(result, null, 2)}\n`);
   console.log('ACCEPTANCE_RESULT ' + JSON.stringify(acceptance));
   console.log('E2E_STATUS PASS');
 } finally {

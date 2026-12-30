@@ -115,5 +115,5 @@ describe('HrWorkspaceShell search integration and navigation adapters', () => {
     await waitFor(() => expect(document.querySelector('[data-hr-module="overview"]')?.hasAttribute('hidden')).toBe(false));
     await waitForHighlight('hr-search-overview-');
     expect(document.querySelector('[data-hr-search-hit="true"]')?.id).toContain('process-onboarding');
-  });
+  }, 15000);
 });

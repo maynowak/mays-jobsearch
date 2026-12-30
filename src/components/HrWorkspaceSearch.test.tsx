@@ -5,6 +5,7 @@ import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
 import { createHrDemoSnapshot } from '../lib/hrDemoData';
 import { createHrSearchIndex } from '../lib/hrSearchIndex';
 import HrWorkspaceSearch from './HrWorkspaceSearch';
+import HighlightedText from './HighlightedText';
 
 const t = (key: string, values?: Record<string, string | number>): string =>
   values ? `${key} ${Object.values(values).join(' ')}` : key;
@@ -49,7 +50,7 @@ describe('HrWorkspaceSearch', () => {
     expect(input).toHaveAttribute('type', 'search');
     expect(input).toHaveAttribute('placeholder', 'Search HR …');
     expect(screen.getByText('Search runs locally in this tab only. No data is sent or saved.')).toBeInTheDocument();
-    expect(screen.getByText('Enter a search term to search current local HR content.')).toBeInTheDocument();
+    expect(screen.getByText('Enter a term to search local HR content.')).toBeInTheDocument();
   });
 
   it('groups matches by area, shows counts, highlights terms, limits each group and expands on demand', async () => {
@@ -59,11 +60,12 @@ describe('HrWorkspaceSearch', () => {
     render(<LangProvider><HrWorkspaceSearch index={index} onSelectResult={onSelectResult} /></LangProvider>);
     let input = screen.getByLabelText('Search local HR content');
     fireEvent.change(input, { target: { value: 'needle' } });
+    fireEvent.click(document.querySelector('[data-hr-search-filter-toggle]')!);
     fireEvent.click(document.querySelector('[data-hr-search-area-filter="requirements"]')!);
     input = screen.getByLabelText('Search local HR content');
     expect(input).toHaveValue('needle');
     await waitFor(() => {
-      expect(screen.getByText('12 matches in 1 areas')).toBeInTheDocument();
+      expect(screen.getByText('12 matches · 1 area')).toBeInTheDocument();
     });
     const group = document.querySelector('[data-hr-search-group="requirements"]');
     expect(group?.getAttribute('data-hr-search-group-count')).toBe('12');
@@ -102,6 +104,7 @@ describe('HrWorkspaceSearch', () => {
     expect(allowResults.every((item) => item.getAttribute('data-hr-search-safety') === 'ALLOW')).toBe(true);
 
     fireEvent.click(document.querySelector('[data-hr-search-safety-filter="all"]')!);
+    fireEvent.click(document.querySelector('[data-hr-search-filter-toggle]')!);
     fireEvent.click(document.querySelector('[data-hr-search-area-filter="requirements"]')!);
     const areaResults = Array.from(document.querySelectorAll<HTMLElement>('[data-hr-search-result]'));
     expect(areaResults.length).toBeGreaterThan(0);
@@ -122,7 +125,7 @@ describe('HrWorkspaceSearch', () => {
 
     fireEvent.keyDown(input, { key: 'Escape' });
     expect(input).toHaveValue('');
-    expect(screen.getByText('Enter a search term to search current local HR content.')).toBeInTheDocument();
+    expect(screen.getByText('Enter a term to search local HR content.')).toBeInTheDocument();
 
     fireEvent.change(input, { target: { value: 'needle' } });
     fireEvent.keyDown(input, { key: 'ArrowDown' });
@@ -135,6 +138,88 @@ describe('HrWorkspaceSearch', () => {
     expect(document.activeElement).toBe(input);
   });
 
+  it('renders a compact search with collapsible area filters and result overview while preserving the query', async () => {
+    localStorage.setItem('mj-lang', 'en');
+    const index = makeIndex(priorityJob);
+    render(<LangProvider><HrWorkspaceSearch index={index} onSelectResult={vi.fn()} /></LangProvider>);
+    const input = screen.getByLabelText('Search local HR content');
+    const areaPanel = document.querySelector('[data-hr-search-area-filters]') as HTMLElement;
+    const resultsPanel = document.querySelector('[data-hr-search-results]') as HTMLElement;
+    const resultBody = document.getElementById('hr-search-results-body') as HTMLElement;
+    expect(areaPanel.hidden).toBe(true);
+    expect(resultsPanel.hidden).toBe(true);
+    expect(screen.getByRole('button', { name: 'BLOCK' })).toBeVisible();
+
+    fireEvent.change(input, { target: { value: 'needle' } });
+    await waitFor(() => {
+      expect(document.querySelector('[data-hr-search-summary]')?.textContent).toMatch(/^\d+ matches · \d+ areas$/);
+    });
+    const unfilteredSummary = document.querySelector('[data-hr-search-summary]')?.textContent ?? '';
+    expect(resultsPanel.hidden).toBe(false);
+    expect(resultBody.hidden).toBe(false);
+    fireEvent.click(document.querySelector('[data-hr-search-results-toggle]')!);
+    expect(resultBody.hidden).toBe(true);
+    expect(input).toHaveValue('needle');
+    expect(document.querySelector('[data-hr-search-summary]')?.textContent).toBe(unfilteredSummary);
+    fireEvent.click(document.querySelector('[data-hr-search-results-toggle]')!);
+    expect(resultBody.hidden).toBe(false);
+
+    fireEvent.click(document.querySelector('[data-hr-search-filter-toggle]')!);
+    expect(areaPanel.hidden).toBe(false);
+    expect(input).toHaveValue('needle');
+    fireEvent.click(document.querySelector('[data-hr-search-area-filter="requirements"]')!);
+    expect(areaPanel.hidden).toBe(true);
+    expect(document.querySelector('[data-hr-search-filter-toggle]')?.textContent).toContain('Requirements Intelligence');
+    expect(input).toHaveValue('needle');
+    await waitFor(() => expect(screen.getByText('12 matches · 1 area')).toBeInTheDocument());
+  });
+
+  it('uses singular/plural UI labels for match and area counts in English and German', async () => {
+    localStorage.setItem('mj-lang', 'en');
+    const index = makeIndex(priorityJob);
+    render(<LangProvider><HrWorkspaceSearch index={index} onSelectResult={vi.fn()} /></LangProvider>);
+    let input = screen.getByLabelText('Search local HR content');
+    fireEvent.click(document.querySelector('[data-hr-search-filter-toggle]')!);
+    fireEvent.click(document.querySelector('[data-hr-search-area-filter="jobDescription"]')!);
+    fireEvent.change(input, { target: { value: 'needle' } });
+    await waitFor(() => expect(screen.getByText('1 match · 1 area')).toBeInTheDocument());
+    fireEvent.click(document.querySelector('[data-hr-search-filter-toggle]')!);
+    fireEvent.click(document.querySelector('[data-hr-search-area-filter="requirements"]')!);
+    await waitFor(() => expect(screen.getByText('12 matches · 1 area')).toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Show 2 more matches' })).toBeInTheDocument();
+    cleanup();
+
+    localStorage.setItem('mj-lang', 'de');
+    render(<LangProvider><HrWorkspaceSearch index={index} onSelectResult={vi.fn()} /></LangProvider>);
+    input = screen.getByLabelText('Lokale HR-Inhalte durchsuchen');
+    fireEvent.click(document.querySelector('[data-hr-search-filter-toggle]')!);
+    fireEvent.click(document.querySelector('[data-hr-search-area-filter="jobDescription"]')!);
+    fireEvent.change(input, { target: { value: 'needle' } });
+    await waitFor(() => expect(screen.getByText('1 Treffer · 1 Bereich')).toBeInTheDocument());
+    fireEvent.click(document.querySelector('[data-hr-search-filter-toggle]')!);
+    fireEvent.click(document.querySelector('[data-hr-search-area-filter="requirements"]')!);
+    await waitFor(() => expect(screen.getByText('12 Treffer · 1 Bereich')).toBeInTheDocument());
+    expect(screen.getByRole('button', { name: '2 weitere Treffer anzeigen' })).toBeInTheDocument();
+  });
+
+  it('highlights folded German variants at their original text positions without changing spelling', () => {
+    localStorage.setItem('mj-lang', 'en');
+    render(
+      <LangProvider>
+        <div data-testid="folded-highlight">
+          <HighlightedText
+            text="Überstundenausgleich und Straße"
+            terms={['uberstundenausgleich', 'strasse']}
+            highlightMode="hr-search"
+          />
+        </div>
+      </LangProvider>,
+    );
+    const marks = Array.from(document.querySelectorAll('mark.search-highlight')).map((mark) => mark.textContent);
+    expect(marks).toEqual(['Überstundenausgleich', 'Straße']);
+    expect(screen.getByTestId('folded-highlight').textContent).toBe('Überstundenausgleich und Straße');
+  });
+
   it('renders localized German labels and result text without raw i18n keys', () => {
     localStorage.setItem('mj-lang', 'de');
     const index = makeIndex(priorityJob);
@@ -143,7 +228,7 @@ describe('HrWorkspaceSearch', () => {
     const input = screen.getByLabelText('Lokale HR-Inhalte durchsuchen');
     expect(input).toHaveAttribute('placeholder', 'HR durchsuchen …');
     fireEvent.change(input, { target: { value: 'Python' } });
-    expect(screen.getByText(/Treffer in \d+ Bereichen/)).toBeInTheDocument();
+    expect(screen.getByText(/\d+ Treffer · \d+ Bereiche?/)).toBeInTheDocument();
     expect(document.body.textContent).not.toContain('hrSearch.');
   });
 });
