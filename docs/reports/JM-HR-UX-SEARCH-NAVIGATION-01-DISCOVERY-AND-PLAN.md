@@ -1,5 +1,7 @@
 # JM-HR-UX-SEARCH-NAVIGATION-01 — HR Workspace Search & Navigation
 
+> **Implementation update (2026-12-30):** Owner approved WP0 (`IMPLEMENTATION_AUTHORIZED: true`). WP1–WP4 were implemented and verified locally on `feature/jm-hr-ux-search-navigation-01`; see **§13 Implementation WP1–WP4 — Acceptance Evidence**. The discovery sections below are preserved as the historical baseline; their `PLANNED / NOT_RUN` and `IMPLEMENTATION_NOT_AUTHORIZED` statements describe the discovery checkpoint only. No push, integration/main merge, release, tag, deployment or R05 change was performed.
+
 ## Discovery and Implementation Plan
 
 | Field | Value |
@@ -430,4 +432,181 @@ GIT_BRANCH: discovery/jm-hr-ux-search-navigation-01
 LOCAL_CHECKPOINT: signed docs-only commit follows; no push
 R05_IMPACT: NONE
 NEXT_ACTION: OWNER_REVIEW_AND_IMPLEMENTATION_AUTHORIZATION
+```
+---
+
+## 13. Implementation WP1–WP4 — Acceptance Evidence
+
+**Date:** 2026-12-30 · **Task:** `JM-HR-UX-SEARCH-NAVIGATION-01` · **Phase:** `IMPLEMENTATION_WP1_WP4` · **Implementation branch:** `feature/jm-hr-ux-search-navigation-01` · **Worktree:** `worktrees/jm-hr-ux-search-navigation-01-impl` (separate from the preserved discovery worktree).
+
+### 13.1 Owner authorization and Git baseline
+
+| Field | Value |
+| --- | --- |
+| Owner decision | `WP0_APPROVED`; `IMPLEMENTATION_AUTHORIZED: true`; `IMPLEMENTATION_COMMIT_AUTHORIZED: true` |
+| Discovery checkpoint | `f602451f3a28bb688fd6c97b905a1130e0f06a2e` (verified ancestor; discovery branch/worktree preserved) |
+| Confirmed R05 product target | `368672c941757c622619c4a97632d0237239af7d` (verified ancestor; this is target confirmation only, not R05 approval) |
+| Current remote integration | `9a72dab7cf1d6d97aa27ae81b2999e137009cbbe` (unchanged) |
+| Current remote main | `5ad627eaaf4287553759372afe8165bd567e2f36` (unchanged) |
+| Remote feature head | **UNCHANGED_OR_NOT_CREATED** — `FEATURE_PUSH_AUTHORIZED: false`; no push performed |
+| Other boundaries | `NEW_BACKEND_API: false`, `NEW_DATABASE: false`, `NEW_PERSISTENCE: false`, `EXTERNAL_SEARCH_SERVICE: false`, `NEW_ANALYTICS: false`, `RIS_EXTENSION: false`, `R05_MODIFICATION_AUTHORIZED: false`, `R05_EXECUTION_AUTHORIZED: false` |
+| Release/deployment | `INTEGRATION_MERGE_AUTHORIZED: false`, `MAIN_MERGE_AUTHORIZED: false`, `PRODUCTION_DEPLOYMENT_AUTHORIZED: false`, `RELEASE_AUTHORIZED: false`, `TAG_AUTHORIZED: false` |
+
+The implementation branch was created from the exact discovery checkpoint in a separate worktree. The pre-existing discovery worktree remains on `discovery/jm-hr-ux-search-navigation-01` and was not reset or modified.
+
+### 13.2 Implemented architecture and Owner decisions (OD-01…OD-15)
+
+| Decision | Implemented behavior |
+| --- | --- |
+| OD-01 / OD-02 / OD-03 / OD-04 | Searchable areas are the 11 existing HR content areas: `overview`, `jobDescription`, `newWork`, `requirements`, `interview`, `process`, `redundancy`, `approval`, `deadline`, `bureaucracy`, `communication`. HR Overview is included through a read-only snapshot callback (`onSnapshotChange` from the existing local snapshot state). Data Exchange payloads and Settings are not indexed. |
+| OD-05 | Inline labelled search bar in the HR shell top area with an explicit accessible expand/collapse results overview (not a second navigation system). |
+| OD-06 | Communication template titles, subjects and template texts are indexed; personal/demo placeholder values are deliberately excluded and covered by a regression test. |
+| OD-07 | Maximum 10 result rows per area initially; “show more” expands to all matches with correct totals. |
+| OD-08 | Deterministic relevance score, then HR area order, then title/ID tie-breakers; no fuzzy/AI ranking and no user-supplied regular expressions. |
+| OD-09 | Result snippets safely highlight matched terms with existing `HighlightedText`; navigated target receives a temporary selection/outline highlight that expires after `HR_SEARCH_HIGHLIGHT_MS = 5000` ms. |
+| OD-10 | Read-only safety filter `all / BLOCK / REVIEW / ALLOW`; only existing classifications from `assessHrInterviewRequirementEligibility` / safety warnings are used. Unclassified content is never relabeled `ALLOW`. |
+| OD-11 | Navigation only: search selection activates the section, opens required disclosure/tab, resets hiding filters, scrolls/focuses the existing source/target and highlights it. No auto-apply, auto-analysis, question generation, agenda selection, safety mutation or content change. |
+| OD-12 / OD-13 | No new persistence, no new API/network request, no external service, no analytics and no new dependency. Search state is tab-local React memory only. |
+| OD-14 / OD-15 | No release/tag/deployment; R05 target and R05 workflow remain unchanged. |
+
+#### WP1 — pure search index and query model
+
+- New `src/lib/hrSearchIndex.ts`: deterministic client-side index builder and pure query functions:
+  - `createHrSearchIndex(input)` derives current data from the existing HR draft/snapshots/analyzers: overview snapshot; seven job fields and job assessment suggestions; New Work findings; requirements, issues and safety warnings from the shared safety/eligibility pipeline; interview objective, source-linked questions with follow-ups, agenda and safety warnings; process original/proposal steps and issues; redundancy findings; approval stages/suggestions; deadline activities/issues; bureaucracy metrics; communication templates/subjects/bodies.
+  - Stable IDs and source IDs; no duplicate records; search excludes Data Exchange, Settings, empty/not-present content and communication placeholder values.
+  - `normalizeHrSearchText` uses NFKC + locale lowercasing + whitespace normalization; handles German umlauts, multi-word AND matching, partial terms, special characters and empty queries without dynamic regular expressions.
+  - Results contain `id`, `area`, `sectionId`, `sourceId`, `title`, bounded `snippet`, `matchCount`, deterministic `score`, optional `safetyClassification` and `navigationTarget` (`section`, `anchor`, optional `quickTargetId`/`disclosureId`/`tabId`/`focusId`).
+  - `searchHrIndex(index, query, filters)` provides deterministic sorting, count groups and filter semantics. `HR_SEARCH_INITIAL_GROUP_LIMIT = 10`, `HR_SEARCH_HIGHLIGHT_MS = 5000`.
+
+#### WP2 — search UI, filters and accessibility
+
+- New `src/components/HrWorkspaceSearch.tsx`:
+  - `section role="search"` with labelled `type="search"` input, local-only hint, reset button using existing `FieldClear`, accessible expandable results region with `aria-expanded`/`aria-controls`.
+  - Area filter chips for all 11 HR areas plus “All areas”; safety filters `All / BLOCK / REVIEW / ALLOW`; each exposes a unique area-filter accessible name to avoid collisions with existing HR navigation buttons.
+  - Results grouped by HR area in fixed order with visible group counts and per-result safety badges only when classified; snippets and titles rendered through existing safe `HighlightedText` (`<mark>` React nodes, no HTML injection).
+  - Initial 10-row cap per area and per-area expand/collapse button; debounced polite live-region summary announcement (not on every keystroke); ArrowDown moves focus to first result; Escape clears query/filters and returns focus to input.
+- `src/i18n.tsx`: DE/EN `hrSearch.*` keys for labels, placement, filters, area labels, safety labels, result summaries and show-more/fewer controls. No raw keys in rendered DOM.
+- `src/styles.css`: local HR search tokens/layout, focus-visible outline, reduced-motion handling for temporary highlight, responsive wrapping and mobile touch targets; no Career style changes.
+
+#### WP3 — navigation, focus and source editing adapters
+
+- `src/components/HrWorkspaceShell.tsx`: builds memoized search index from current state; places search above existing layout; owns read-only `HrSearchNavigationRequest`; maps result to existing section/quick target/disclosure/flags; schedules reveal/focus after child tab/filter state updates; opens ancestor `<details>`; focuses explicit target or first existing focusable/heading; selects query term in editable input/textarea when present; applies temporary `data-hr-search-hit` for 5 s; clears highlight timer on unmount/new navigation. When requirement analysis is stale, requirement results fall back safely to the existing requirements heading instead of highlighting a stale card; after existing Analyze refresh, exact requirement card/input navigation works.
+- Read-only anchor/snapshot adapters added using existing component behavior:
+  - `HrDemoOverview.tsx`: optional `onSnapshotChange` callback and stable DOM IDs on existing synthetic position/process/activity cards.
+  - `HrJobDescriptionWorkspace.tsx`: stable IDs on existing title/fields/suggestion/stage controls; forwards navigation request to existing Work panel.
+  - `HrWorkIntelligencePanel.tsx`: resets existing status filter to `all` when a New Work search target is selected; stable IDs on existing dimension/review controls.
+  - `HrRequirementsCockpit.tsx`: responds to navigation request by selecting existing tab (`requirements`/`conflicts`/`review`), resetting existing requirement filter, opening existing cards and focusing existing requirement input; unique IDs for conflicts/review issue copies and safety warning cards.
+  - `HrInterviewWorkspace.tsx`: stable IDs on existing objective/question details/summary/agenda/safety cards; no agenda mutation added.
+  - `HrProcessWorkspace.tsx`, `HrProcessRedundancyPanel.tsx`, `HrApprovalWorkflowPanel.tsx`, `HrDeadlineWorkspace.tsx`, `HrBureaucracyDashboard.tsx`: stable IDs on existing fields/steps/issues/stages/activities/metrics; no new editing logic.
+  - `HrCommunicationWorkspace.tsx`: selects the existing template from a communication result and focuses existing subject/body/template controls; never writes placeholder values or existing source content.
+- Safety boundary preserved: search only reads existing `BLOCK`/`REVIEW`/`ALLOW`; source editing remains through existing fields; clicking safety results does not create interview questions, agenda IDs or manual toggles and does not mutate safety classification.
+
+#### WP4 — verification and evidence
+
+- New tests: `src/lib/hrSearchIndex.test.ts`, `src/components/HrWorkspaceSearch.test.tsx`, `src/components/HrWorkspaceSearchNavigation.test.tsx`; new browser E2E `tests/e2e/jm-hr-ux-search-navigation-01.mjs`.
+- Final browser evidence committed under `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/`:
+  - `browser-e2e-result.json` (SHA-256 `482e87f1a695768c5d7869ac6fccc89bb572861de87d776f9b94f71c8bdcde5c`; `codeHead` = `b707becfc045b742db733e98469ae3e33b3f6768`, `status: PASS`, 16/16 acceptance cases, DE/EN, viewports `320/390/430/768/1024/1440`, 0 API/external requests, 0 storage writes during search, 0 console/page errors).
+  - `browser-e2e-output.txt` (SHA-256 `0b5ddb11cbb7d1634527ba190d3fc6a0c8784f4e9598dd4ef8da8f32e71c0e2e`; PASS lines and final `E2E_STATUS PASS`).
+  - Selected final screenshots: `desktop-search.png`, `grouped-results.png`, `safety-filter.png`, `direct-navigation.png`, `direct-navigation-requirement.png`, `mobile-search.png`, `de-en.png` (all synthetic demo data only; no real PII).
+
+### 13.3 Acceptance matrix — 16/16 PASS
+
+All 16 required cases were executed in the final Chromium run on code head `b707becf…` with synthetic demo data. Additional checks `UX03b` (12-result group cap/expand) and `UX05b` (interview/communication/process/overview navigation) were also PASS and are mapped below.
+
+| ID | Result | Evidence from final browser E2E |
+| --- | --- | --- |
+| UX01 | PASS | Inline search landmark, labelled search field, local-only hint and visible filters at 1440px. |
+| UX02 | PASS | Cross-area searches return synthetic matches across HR areas (TypeScript, Python, Cloud, Interview, Accessibility, Bewerbung). |
+| UX03 | PASS | Summary total equals sum of group counts; each group shows actual match count; group cap 10 expands to all 12 matching requirement rows with matching count (`UX03b`). |
+| UX04 | PASS | Results grouped by HR area with visible labels/counts and maximum 10 initial rows per group. |
+| UX05 | PASS | Direct jump activates recruiting and focuses/selects benefits field; interview, communication, process and overview results activate sections, open disclosures, focus and highlight targets (`UX05b`). |
+| UX06 | PASS | Safe snippet marks and destination selection/outline appear, then destination highlight disappears after 5 seconds. |
+| UX07 | PASS | Matched editable job field stays unchanged on navigation and remains editable through the existing input; requirement input focus/navigation also verified. |
+| UX08 | PASS | BLOCK/REVIEW/ALLOW filters show only classified records and never relabel unclassified records. |
+| UX09 | PASS | Editing the source field immediately updates the local search index (`SonderZusatz` found after edit). |
+| UX10 | PASS | Stale requirement analysis is excluded/fallback-safe; existing Analyze refresh restores exact requirement-card navigation. |
+| UX11 | PASS | No new `/api` or external requests and no new localStorage writes during search, filter, navigation and edit checks. |
+| UX12 | PASS | Career remains default/visible without HR search; HR shell is hidden/inert in Career, no API/storage change, HR re-entry works. |
+| UX13 | PASS | German/English labels, placeholders, summaries and area labels localize; umlaut-insensitive query (`überstundenausgleich`) works; no raw `hrSearch.*` keys. |
+| UX14 | PASS | ArrowDown/Enter result access, visible focus outline, Escape clears and restores input focus; keyboard result activation verified. |
+| UX15 | PASS | 320/390/430/768/1024/1440 show no document/search overflow; mobile controls visible and touch-friendly. |
+| UX16 | PASS | BLOCK safety warning navigates read-only; no auto-generated question/agenda entry and no classification mutation; existing safety matrices preserved. |
+
+### 13.4 Regression and quality gates
+
+| Gate | Command / scope | Result |
+| --- | --- | --- |
+| WP1 tests | `npx vitest run --maxWorkers=1 src/lib/hrSearchIndex.test.ts` | **9/9 PASS** |
+| WP2 tests | `npx vitest run --maxWorkers=1 src/components/HrWorkspaceSearch.test.tsx` | **5/5 PASS** |
+| WP3 tests | `npx vitest run --maxWorkers=1 src/components/HrWorkspaceSearchNavigation.test.tsx` | **1/1 PASS** (full HR component rerun later 123/123 PASS) |
+| HR + MOCEF regression | 30 HR/MOCEF test files (`src/lib/hr*.test.ts`, `src/components/Hr*.test.tsx`, `src/lib/mocef/hr/validator.test.ts`), serial `--maxWorkers=1` | **30 files / 400 tests PASS** |
+| Original safety matrix | `src/lib/hrInterviewAssistant.test.ts` original 45-input / 90 DE-EN matrix | **90/90 PASS** (within 168/168 safety tests PASS) |
+| Exploratory safety matrix | same suite, separately versioned 17-input / 34 DE-EN matrix | **34/34 PASS** (total matrix **124/124**, existing evidence preserved) |
+| MOCEF HR validator | `npx vitest run --maxWorkers=1 src/lib/mocef/hr/validator.test.ts` | **7/7 PASS** |
+| Build | `npm run build` (`tsc -b && vite build`) | **PASS** |
+| New browser E2E | `E2E_CODE_HEAD=$(git rev-parse HEAD) node tests/e2e/jm-hr-ux-search-navigation-01.mjs` | **PASS** — UX01–UX16 + UX03b/UX05b; 0 console/page errors; 0 extra API/external requests; 0 storage writes during search |
+| Existing HR browser acceptance | `node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` | **PASS** — 320/390/430/768/1024/1440 px, keyboard, DE/EN, no additional API requests; search filter accessible names made unique so existing navigation selectors remain unambiguous |
+| Audit/diff | `git diff --check`; secret audit; `npm run audit:check` | **PASS** (no new audit findings; docs/report index recorded below) |
+| Release verification | `npm run release:verify` | **PASS** (6/6 checks; report index regenerated with reviewed evidence snapshot below) |
+
+**Browser E2E invocation detail:** the final run was executed on `b707becfc045b742db733e98469ae3e33b3f6768`; final log summary is `E2E_STATUS PASS`; the machine-readable result file was written by that run and committed in `e705ae6e94278b8f0c0b2c566c25bd729e26f499`. Vite dev warnings about config loader/chunk sizes are pre-existing tool output, not browser console errors.
+
+### 13.5 Changed files and signed commits
+
+**Implementation/evidence diff from discovery checkpoint `f602451f…` to test/evidence commit `e705ae6e…`:** 29 paths, +2,565/−38 (code/test/evidence only; no dependency or lockfile changes).
+
+- New library/index: `src/lib/hrSearchIndex.ts`, `src/lib/hrSearchIndex.test.ts`
+- New UI/component tests: `src/components/HrWorkspaceSearch.tsx`, `src/components/HrWorkspaceSearch.test.tsx`, `src/components/HrWorkspaceSearchNavigation.test.tsx`
+- Modified shell/adapters: `src/components/HrWorkspaceShell.tsx`, `HrDemoOverview.tsx`, `HrJobDescriptionWorkspace.tsx`, `HrWorkIntelligencePanel.tsx`, `HrRequirementsCockpit.tsx`, `HrInterviewWorkspace.tsx`, `HrProcessWorkspace.tsx`, `HrProcessRedundancyPanel.tsx`, `HrApprovalWorkflowPanel.tsx`, `HrDeadlineWorkspace.tsx`, `HrBureaucracyDashboard.tsx`, `HrCommunicationWorkspace.tsx`, `src/i18n.tsx`, `src/styles.css`
+- New E2E/evidence: `tests/e2e/jm-hr-ux-search-navigation-01.mjs`, `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-01/*` (7 final screenshots + result JSON + PASS output)
+- Documentation (this commit): `docs/reports/JM-HR-UX-SEARCH-NAVIGATION-01-DISCOVERY-AND-PLAN.md`, `docs/AI_AUDITLOG.md`, `docs/AI_AUDITINDEX.md`, `docs/release-management/REPORT_INDEX.*` / evidence snapshot as regenerated by the existing release tooling
+
+**Signed local commits:**
+
+| Commit | Purpose |
+| --- | --- |
+| `c413584a449513dffad3882cc9633deec28936c0` | `feat(hr): add workspace search index` (WP1) |
+| `4660b546eac9d1c8f91604b8a3040933a7c51593` | `feat(hr): add grouped search interface` (WP2) |
+| `5e6a00b727b381b55b07eaf1b1c6f9a66f469c75` | `feat(hr): add search result navigation` (WP3) |
+| `b707becfc045b742db733e98469ae3e33b3f6768` | `fix(hr): harden search result disclosure and stale navigation` |
+| `e705ae6e94278b8f0c0b2c566c25bd729e26f499` | `test(hr): verify search navigation acceptance` (WP4 E2E/evidence) |
+| docs commit following `e705ae6e…` | `docs(hr): record search navigation evidence` (this report/audit/index) |
+
+### 13.6 Final implementation status
+
+```text
+TASK_ID: JM-HR-UX-SEARCH-NAVIGATION-01
+PHASE: IMPLEMENTATION_WP1_WP4
+IMPLEMENTATION_STATUS: IMPLEMENTED / VERIFIED LOCAL / OWNER REVIEW PENDING
+DISCOVERY_CHECKPOINT: f602451f3a28bb688fd6c97b905a1130e0f06a2e
+FEATURE_BRANCH: feature/jm-hr-ux-search-navigation-01
+WP1_SEARCH_INDEX: PASS
+WP2_SEARCH_UI: PASS
+WP3_NAVIGATION: PASS
+WP4_ACCEPTANCE: PASS
+SEARCHABLE_AREAS: 11 (overview, jobDescription, newWork, requirements, interview, process, redundancy, approval, deadline, bureaucracy, communication)
+RESULT_COUNT_VALIDATION: PASS (total = sum of area counts; 10-per-area cap + expand; 12-result requirement group verified)
+SAFETY_FILTERS: PASS (BLOCK/REVIEW/ALLOW; unclassified never ALLOW; no mutation)
+STALE_STATE: PASS (fresh current draft indexed; stale UI excluded/fallback-safe; refresh restores exact card)
+ACCESSIBILITY: PASS (role=search, labels, focus-visible, keyboard, debounced live region, safe marks)
+RESPONSIVE: PASS (320/390/430/768/1024/1440, no overflow, touch-friendly mobile)
+ACCEPTANCE: 16/16 PASS
+HR_REGRESSION: 30 files / 400 tests PASS (includes MOCEF HR validator 7/7)
+ORIGINAL_SAFETY_MATRIX: 90/90 PASS
+EXPLORATORY_SAFETY_MATRIX: 34/34 PASS
+MOCEF_COMPATIBILITY: PASS
+BROWSER_E2E: PASS (synthetic only; DE/EN; 0 extra requests/storage; 0 console/page errors)
+BUILD: PASS
+RELEASE_VERIFICATION: PASS
+CHANGED_FILES: 29 implementation/evidence paths + docs report/audit/index updates
+SIGNED_COMMITS: c413584a…, 4660b546…, 5e6a00b7…, b707becf…, e705ae6e…, docs commit following e705ae6e…
+FINAL_LOCAL_HEAD: docs commit following e705ae6e… (reported in Commander final handoff)
+AUDIT_STATUS: PASS (no new findings; see docs/AI_AUDITINDEX.md)
+REPORT_INDEX_STATUS: updated with existing release tooling; drift/regressions checked
+REMOTE_FEATURE_HEAD: UNCHANGED_OR_NOT_CREATED
+REMOTE_INTEGRATION_HEAD: 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36
+R05_PRODUCT_TARGET: 368672c941757c622619c4a97632d0237239af7d
+R05_STATUS: UNCHANGED (WAITING_FOR_OWNER; 0/42 executed; reviewer UNASSIGNED)
+NEXT_ACTION: OWNER_REVIEW_AND_FEATURE_PUSH_AUTHORIZATION
 ```

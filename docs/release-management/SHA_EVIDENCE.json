@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "c730043fae671cfb1ec5ab6de10bea8e1a8317777cfda48f8cdb353b1f34b7c4",
-  "reviewReason": "JM-HR-UX-SEARCH-NAVIGATION-01: add discovery and implementation plan report (documentation-only)"
+  "shaTokenEvidenceSha256": "d920de3210bdee5c3b07bcac3f13f12fa30ac6b0d2af8e4ecabb4f452968eefb",
+  "reviewReason": "JM-HR-UX-SEARCH-NAVIGATION-01: record implementation evidence, report, audit entry, tests and synthetic screenshots"
 }
