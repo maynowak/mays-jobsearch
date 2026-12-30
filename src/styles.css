@@ -26776,13 +26776,18 @@ button.application-status-badge:focus-visible,
   font-size: 0.88rem;
 }
 
-.hr-workspace-shell__module--functional .dashboard-v2__card-heading h2 {
+.hr-workspace-shell__module--functional .dashboard-v2__card-heading h2,
+.hr-workspace-shell .hr-alpha-workspace h2 {
   max-width: 100%;
   font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.35rem);
   line-height: 1.25;
   overflow-wrap: break-word;
   word-break: normal;
   hyphens: auto;
+}
+
+.layout-profile-command:has(.dashboard-v2-workspace-host[data-workspace-mode='HR']) .hr-workspace-shell__nav-card .ui-dashboard-navigation__button {
+  font-size: 0.92rem;
 }
 
 .hr-workspace-shell__quick-nav {
