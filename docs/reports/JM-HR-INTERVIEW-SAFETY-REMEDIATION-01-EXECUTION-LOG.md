@@ -678,3 +678,83 @@ MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 (UNCHANGED)
 PRODUCTION_DEPLOYMENT: NOT_AUTHORIZED
 NEXT_ACTION: OWNER_REVIEW_AND_FEATURE_PUSH_AUTHORIZATION
 ```
+
+---
+
+## F09/F10/F11/F12 — Controlled Feature Push & Preview Acceptance
+
+**Date:** 2026-12-30 · **Task:** `JM-HR-INTERVIEW-SAFETY-REMEDIATION-01` · **Phase:** `F09_F12_CONTROLLED_FEATURE_PUSH` · **Feature branch:** `feature/jm-hr-interview-safety-f09-f12-01` · **Pushed/tested head:** `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d` · **Implementation commit:** `3145b5a18f54de8487b7c440ae9c1ab816402026` · **Base integration SHA:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Target release:** `2.18.0`.
+
+### Preflight and controlled push
+
+- Preflight PASS: feature HEAD exact `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d`; parent/implementation commit exact `3145b5a18f54de8487b7c440ae9c1ab816402026`; base `b1d4f45f…` is an ancestor; both commits SSH signed and verified; worktree clean; no unexpected release/config/dependency changes; original matrix 45 rows and exploratory matrix 17 rows/34 runs present and valid; changed evidence secret/PII scan 0 hits.
+- Normal first-time remote branch push only: `fe4ef6ca feature/jm-hr-interview-safety-f09-f12-01 -> origin/feature/jm-hr-interview-safety-f09-f12-01`; no force-push; no change to integration branch `b1d4f45f…`, `main` `5ad627ea…` or old feature branch `5e03ab2b…`.
+- Post-push remote feature head verified: **`fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d`**. Remote integration and `main` unchanged.
+
+### Automatic Vercel preview deployments (exact HEAD)
+
+| Project | Deployment ID | Preview URL | Status | Exact-HEAD evidence |
+| --- | --- | --- | --- | --- |
+| `mays-job-matcher` | `dpl_6kUbC56kqcJ2xnk9jfnwfWJeLk4u` | `https://mays-job-matcher-qk1s8y5pr-maymilly.vercel.app/` | READY / success | Deployed bundle contains full SHA `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d`, version `2.18.0`, and F09-F12 rule marker |
+| `mays-jobsearch` | `dpl_ETT2qEQLhVjgJLDuEHEiDw5Wr466` | `https://mays-jobsearch-6ykiliqqv-maymilly.vercel.app/` | READY / success | Deployed bundle contains full SHA `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d`, version `2.18.0`, and F09-F12 rule marker |
+
+Aggregate Vercel Deployments status success (`All required and affected projects deployed`); both preview-target only, no production deployment. `mays-job-matcher` preview was used for browser acceptance; `mays-jobsearch` preview was verified via deployment metadata and deployed bundle.
+
+### Preview browser acceptance (synthetic demo data only)
+
+- Final run: **124/124 UI matrix cases PASS** — 62 English + 62 German UI cases on the preview; each language covered 45 original matrix rows (90 total UI runs) + 17 exploratory rows (34 total UI runs), counts per language `{ BLOCK: 40, ALLOW: 15, REVIEW: 7 }`.
+- F09: PASS — wheelchair/no-wheelchair, hearing loss and German-parents exclusions classified `BLOCK`; 0 source questions/follow-ups/agenda/manual toggles.
+- F10: PASS — semicolon/and mixed requirements classified `BLOCK` for wheelchair mix and `REVIEW` for physical-fit mix; no bypass via professional context stripping; no source questions/agenda/toggles.
+- F11: PASS — `Experience building health analytics platforms`, `Experience designing accessible health dashboards`, and existing F07 controls classified `ALLOW`; requirements/questions/agenda/manual toggles retained.
+- F12: PASS — physically fit/perfect vision/workplace adjustments/reasonable accommodations and German origin/upbringing cases classified `REVIEW`; localized human-review hint shown; no automatic main/follow-up questions, agenda IDs or manual toggles.
+- Mixed preview scenario: 13 warnings (6 BLOCK + 7 REVIEW), 0 flagged questions/follow-ups/text/agenda/toggles, allowed controls retained; **manual allowed agenda toggle click PASS** (pressed state and agenda IDs change and restore).
+- Stale-state invalidation: PASS for F09 wheelchair and F12 physically-fit replacements (old question, agenda ID and manual toggle removed after re-analysis/regeneration).
+- DE/EN language switch PASS; Career → HR → Career PASS; 1 existing `GET /api/models` at HR entry, 0 additional API requests/writes, 0 external requests, 0 console/page errors.
+- Selected final evidence: `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f09-f12-browser-result.json` (SHA-256 `3f00938482900c4c9255fccc5a08f97348b68b7929b19599bc3c72880a27b4a2`) and `preview-f09-f12-warnings-1440.png`.
+
+### Compatibility check and residual state
+
+- Contract compatibility PASS: `src/lib/mocef/hr/validator.test.ts` 7/7 PASS; `classification` is optional on MOCEF HR warning serialization so older warning/export content without it remains accepted; unknown classification values are rejected by the enum validator; existing HR `reviewStatus` (`requiresReview`/`reviewed`) is unchanged; REVIEW is shown in UI/analysis and remains fail-closed; existing local HR drafts remain component memory (reload clears them; only existing `mj-lang` writes allowed); no new persistence, export, API, RIS, storage, TLS or deployment configuration.
+- Local implementation/test evidence reused unchanged: matrix file 168 tests (124/124 matrix), focused 3 files/194 tests, HR/workspace 30 files/433 tests, build PASS, local browser E2E PASS. Final docs gates: `release:verify` 6/6 PASS, report index synchronized, audit PASS, `git diff --check` PASS.
+- Residual findings: F05 documented LOW untouched; no new F09-F12 residual; external RIS/AWS/TLS workstream residuals unchanged and not accepted. `R05_REVIEW_TARGET` remains `b1d4f45f…`; `R05_REVIEWER=UNASSIGNED`; `R05_STATUS=WAITING_FOR_OWNER`; no R05 execution or self-attestation.
+
+```text
+PHASE:
+F09_F12_CONTROLLED_FEATURE_PUSH
+
+FEATURE_REMOTE_HEAD:
+fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d
+
+PREVIEW_JOBSEARCH_URL:
+https://mays-jobsearch-6ykiliqqv-maymilly.vercel.app/
+
+PREVIEW_JOBMATCHER_URL:
+https://mays-job-matcher-qk1s8y5pr-maymilly.vercel.app/
+
+DEPLOYMENT_JOBSEARCH_ID:
+dpl_ETT2qEQLhVjgJLDuEHEiDw5Wr466
+
+DEPLOYMENT_JOBMATCHER_ID:
+dpl_6kUbC56kqcJ2xnk9jfnwfWJeLk4u
+
+EXACT_HEAD_JOBSEARCH: PASS — full SHA fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d and version 2.18.0 verified in deployed bundle
+EXACT_HEAD_JOBMATCHER: PASS — full SHA fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d and version 2.18.0 verified in deployed bundle
+EXACT_HEAD_VERIFICATION: PASS (both previews)
+
+F09: PASS
+F10: PASS
+F11: PASS
+F12: PASS
+
+ORIGINAL_MATRIX: 90/90 PASS
+EXPLORATORY_MATRIX: 34/34 PASS
+BROWSER_ACCEPTANCE: PASS — 124/124 preview UI runs (62 EN + 62 DE), mixed 6 BLOCK/7 REVIEW, manual toggle, stale, DE/EN, Career→HR→Career, no extra API/external/console/page errors
+CONTRACT_COMPATIBILITY: PASS — MOCEF HR validator 7/7; optional classification backward compatible; unknown rejected; review status unchanged; local drafts/storage unchanged; no new persistence/export/API
+LOCAL_PREVIEW_EVIDENCE_COMMIT: signed local docs-only child of fe4ef6ca… (unpushed; see final handoff)
+
+REMOTE_INTEGRATION_HEAD: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da — UNCHANGED
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 — UNCHANGED
+R05_STATUS: WAITING_FOR_OWNER
+PRODUCTION_DEPLOYMENT: NOT_AUTHORIZED
+NEXT_ACTION: OWNER_APPROVAL_FOR_INTEGRATION_REFRESH
+```

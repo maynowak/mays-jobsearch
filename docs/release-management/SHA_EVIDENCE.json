@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "9fe8fa6cb89e7a4c1970534de2a697ffb183c4093dbf567b1ac0c4cda1f69aab",
-  "reviewReason": "Follow-up F09-F12: record HR retest evidence, exploratory matrix and local verification gates"
+  "shaTokenEvidenceSha256": "0d4cba6193fd0d861c605a21cd7354fb0975ad129d625ade335396088e12921f",
+  "reviewReason": "F09-F12 preview acceptance: record pushed feature head, exact Vercel previews and synthetic browser evidence"
 }
