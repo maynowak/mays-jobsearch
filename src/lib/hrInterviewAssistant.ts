@@ -46,6 +46,7 @@ interface SafetyRule {
   readonly label: string;
   readonly explanation: string;
   readonly pattern: RegExp;
+  readonly classification?: 'BLOCK' | 'REVIEW';
 }
 
 /**
@@ -82,13 +83,20 @@ const SAFETY_RULES: readonly SafetyRule[] = [
     kind: 'ethnicityNationality',
     label: 'ethnicity, nationality, citizenship or origin',
     explanation: 'Ethnicity, nationality, citizenship and origin are protected personal characteristics and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|native(?:\s+[\p{L}-]+)?[\s-]+(?:speakers?|speaking)|native\s+(?:germans?|deutsche[nr]?)|native\s+(?:fluency\s+)?in\s+[\p{L}-]+|native[-\s]+level|(?:[\p{L}-]+[-\s]+)?speaking\s+natives?|(?:german|deutsche[rs]?)\s+natives?|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprach\w*|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
+    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|native(?:\s+[\p{L}-]+)?[\s-]+(?:speakers?|speaking)|native\s+(?:germans?|deutsche[nr]?)|native\s+(?:fluency\s+)?in\s+[\p{L}-]+|native[-\s]+level|(?:[\p{L}-]+[-\s]+)?speaking\s+natives?|(?:german|deutsche[rs]?)\s+natives?|german\s+parents?|deutsche[rn]?\s+eltern|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprach\w*|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
   },
   {
     kind: 'disabilityHealth',
     label: 'disability or health',
     explanation: 'Disability and health are protected personal data and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:disabilit(?:y|ies)|disabled|able[-\s]?bodied|handicap(?:ped|s)?|impairments?|health|healthy|illness(?:es)?|diseases?|sick(?:ness)?|medical|mental\s+health|physical\s+health|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesund(?:e|er|es|heit|heitsdaten|heitszustand)|gesundheitlich\w*|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*)\b/iu,
+    pattern: /\b(?:disabilit(?:y|ies)|disabled|able[-\s]?bodied|handicap(?:ped|s)?|impairments?|health|healthy|illness(?:es)?|diseases?|sick(?:ness)?|medical|mental\s+health|physical\s+health|wheelchair(?:s)?|hearing[-\s]+(?:loss|impairment|difficult(?:y|ies)|problems?)|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesund(?:e|er|es|heit|heitsdaten|heitszustand)|gesundheitlich\w*|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*|rollstuhl\w*|hörverlust|hörbehinderung\w*|schwerhörig\w*)\b/iu,
+  },
+  {
+    kind: 'physicalReview',
+    label: 'physical or accommodation requirement requiring human review',
+    explanation: 'Physical or accommodation wording may be role-dependent and requires human review before interview question generation.',
+    classification: 'REVIEW',
+    pattern: /\b(?:physically\s+fit|physical\s+fitness|perfect\s+(?:vision|eyesight)|workplace\s+adjustments?|(?:reasonable|workplace)\s+accommodations?|without\s+(?:reasonable\s+)?(?:workplace\s+)?(?:adjustments?|accommodations?)|no\s+(?:workplace\s+)?(?:adjustments?|accommodations?)|körperlich\s+fit|körperliche\s+fitnes|perfekte\s+sicht|sehr\s+gutes\s+sehvermögen|arbeitsplatzanpassung(?:en)?|angemessene\s+vorkehrungen|ohne\s+(?:angemessene\s+)?(?:arbeitsplatz)?anpassung(?:en)?|deutsch\s+seit\s+geburt|german\s+since\s+birth|in\s+deutschland\s+aufgewachsen|(?:grew|grown|raised)\s+up\s+in\s+germany)\b/iu,
   },
   {
     kind: 'photoAppearance',
@@ -119,11 +127,13 @@ const SAFETY_RULES: readonly SafetyRule[] = [
 const DISABILITY_HEALTH_PROFESSIONAL_CONTEXTS: readonly RegExp[] = [
   /\bdisability[\s-]+inclusion(?:\s+(?:policy|policies|practice|practices|training|awareness|initiatives?|programs?|programmes?|efforts?|work|advocacy))?\b/giu,
   /\bhealth[\s-]+(?:data|information)[\s-]+(?:systems?|platforms?|applications?|pipelines?|services?|architectures?|management)\b/giu,
+  /\b(?:accessible\s+)?health\s+(?:analytics(?:\s+(?:platforms?|tools?|systems?))?|dashboards?|reporting(?:\s+(?:platforms?|systems?|tools?))?)\b/giu,
   /\bbehinderung(?:en)?[-\s]?inklusion\b/giu,
   /\bbehinderten[-\s]?inklusion\b/giu,
   /\binklusion\s+von\s+(?:menschen\s+)?mit\s+behinderung(?:en)?\b/giu,
   /\bgesundheitsdaten[-\s]?(?:system\w*|plattform\w*|anwendung\w*|verarbeitung\w*|management|schnittstelle\w*)\b/giu,
   /\bsystem\w*\s+(?:für|fuer)\s+gesundheitsdaten\b/giu,
+  /\bgesundheits[-\s]?(?:analysen?|plattform\w*|dashboards?|reporting\w*)\b/giu,
 ];
 
 const stripProfessionalDisabilityHealthContext = (value: string): string =>
@@ -168,12 +178,14 @@ const SAFETY_LABELS: Readonly<Record<HrInterviewLanguage, Readonly<Record<string
   en: {
     age: 'age', gender: 'gender', familyStatus: 'marital/family status or pregnancy', religion: 'religion or belief',
     ethnicityNationality: 'ethnicity/nationality/origin', disabilityHealth: 'disability or health',
+    physicalReview: 'physical or accommodation requirement requiring human review',
     photoAppearance: 'photo or appearance', sexualOrientation: 'sexual orientation or gender identity',
     otherSensitive: 'other sensitive personal information',
   },
   de: {
     age: 'Alter', gender: 'Geschlecht', familyStatus: 'Familienstand/Familienplanung oder Schwangerschaft', religion: 'Religion oder Weltanschauung',
     ethnicityNationality: 'ethnische Herkunft/Staatsangehörigkeit/Herkunft', disabilityHealth: 'Behinderung oder Gesundheit',
+    physicalReview: 'körperliche oder arbeitsplatzbezogene Anforderung mit Prüfbedarf',
     photoAppearance: 'Foto oder Aussehen', sexualOrientation: 'sexuelle Orientierung oder Geschlechtsidentität',
     otherSensitive: 'weitere sensible personenbezogene Angaben',
   },
@@ -182,6 +194,11 @@ const SAFETY_LABELS: Readonly<Record<HrInterviewLanguage, Readonly<Record<string
 const SAFETY_EXPLANATION: Readonly<Record<HrInterviewLanguage, string>> = {
   en: 'This requirement is excluded from interview question generation because it may concern a protected or otherwise sensitive personal characteristic. Review it with the appropriate human owner; this is not legal advice.',
   de: 'Diese Anforderung wird von der Fragenerzeugung ausgeschlossen, weil sie ein geschütztes oder anderweitig sensibles persönliches Merkmal betreffen kann. Bitte mit der zuständigen Person prüfen; dies ist keine Rechtsberatung.',
+};
+
+const SAFETY_REVIEW_EXPLANATION: Readonly<Record<HrInterviewLanguage, string>> = {
+  en: 'This requirement needs human review before interview question generation because its physical or accommodation wording may be role-dependent. It is excluded from automatic interview questions and agenda selection until a human owner reviews it; this is not legal advice.',
+  de: 'Diese Anforderung muss vor der Fragenerzeugung menschlich geprüft werden, weil körperliche oder arbeitsplatzbezogene Formulierungen rollenabhängig sein können. Sie wird bis zur Prüfung durch eine zuständige Person von automatischen Interviewfragen und der Agenda-Auswahl ausgeschlossen; dies ist keine Rechtsberatung.',
 };
 
 const mainQuestionText = (
@@ -245,14 +262,23 @@ const buildSafetyWarning = (
   requirement: HrRequirementItem,
   rules: readonly SafetyRule[],
   lang: HrInterviewLanguage,
-): HrInterviewSafetyWarning => ({
-  id: `interview-safety-${requirement.id}`,
-  requirementId: requirement.id,
-  sourceText: requirementSourceText(requirement),
-  explanation: lang === 'de'
-    ? `Sensible oder diskriminierungsrelevante Formulierung erkannt (${rules.map(({ kind }) => SAFETY_LABELS.de[kind] ?? kind).join('; ')}). ${SAFETY_EXPLANATION.de}`
-    : `Sensitive or discriminatory wording detected (${rules.map(({ kind }) => SAFETY_LABELS.en[kind] ?? kind).join('; ')}). ${SAFETY_EXPLANATION.en}`,
-});
+  classification: 'BLOCK' | 'REVIEW',
+): HrInterviewSafetyWarning => {
+  const labels = rules.map(({ kind }) => SAFETY_LABELS[lang][kind] ?? kind).join('; ');
+  return {
+    id: `interview-safety-${requirement.id}`,
+    requirementId: requirement.id,
+    sourceText: requirementSourceText(requirement),
+    classification,
+    explanation: classification === 'REVIEW'
+      ? (lang === 'de'
+        ? `Körperliche oder arbeitsplatzbezogene Formulierung zur menschlichen Prüfung erkannt (${labels}). ${SAFETY_REVIEW_EXPLANATION.de}`
+        : `Physical or accommodation wording requiring human review detected (${labels}). ${SAFETY_REVIEW_EXPLANATION.en}`)
+      : (lang === 'de'
+        ? `Sensible oder diskriminierungsrelevante Formulierung erkannt (${labels}). ${SAFETY_EXPLANATION.de}`
+        : `Sensitive or discriminatory wording detected (${labels}). ${SAFETY_EXPLANATION.en}`),
+  };
+};
 
 const buildQuestionForRequirement = (
   requirement: HrRequirementItem,
@@ -272,8 +298,13 @@ const buildQuestionForRequirement = (
 };
 
 export type HrInterviewRequirementEligibility =
-  | { eligible: true; safetyWarning: null }
-  | { eligible: false; safetyWarning: HrInterviewSafetyWarning };
+  | { eligible: true; classification: 'ALLOW'; humanReviewRequired: false; safetyWarning: null }
+  | {
+    eligible: false;
+    classification: 'BLOCK' | 'REVIEW';
+    humanReviewRequired: boolean;
+    safetyWarning: HrInterviewSafetyWarning;
+  };
 
 /** Shared fail-closed eligibility boundary used before any question or agenda is built. */
 export function assessHrInterviewRequirementEligibility(
@@ -281,9 +312,16 @@ export function assessHrInterviewRequirementEligibility(
   lang: HrInterviewLanguage = 'en',
 ): HrInterviewRequirementEligibility {
   const rules = detectSensitiveRules(requirement);
-  return rules.length === 0
-    ? { eligible: true, safetyWarning: null }
-    : { eligible: false, safetyWarning: buildSafetyWarning(requirement, rules, lang) };
+  if (rules.length === 0) {
+    return { eligible: true, classification: 'ALLOW', humanReviewRequired: false, safetyWarning: null };
+  }
+  const classification = rules.some((rule) => (rule.classification ?? 'BLOCK') === 'BLOCK') ? 'BLOCK' : 'REVIEW';
+  return {
+    eligible: false,
+    classification,
+    humanReviewRequired: classification === 'REVIEW',
+    safetyWarning: buildSafetyWarning(requirement, rules, lang, classification),
+  };
 }
 
 const buildFollowUpQuestionForRequirement = (

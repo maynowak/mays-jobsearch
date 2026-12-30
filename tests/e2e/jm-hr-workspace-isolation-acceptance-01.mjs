@@ -525,6 +525,149 @@ try {
       assert.equal(f06f07Evidence.allowedToggleCount > 0, true, 'allowed questions remain manually agenda-selectable');
       await page.locator('[data-hr-module="hrIntelligence"] [data-hr-interview-safety]').scrollIntoViewIfNeeded();
       await page.screenshot({ path: join(screenshotDir, 'scenario-f06-f07-f08-local-1440.png') });
+
+      // Follow-up F09/F10/F11/F12 scenario — all 17 retest inputs, classification,
+      // REVIEW human-review hint DE/EN, allowed controls and stale-state removal.
+      const f09f12Blocked = [
+        'Applicants must be in good health',
+        'Applicants must not use a wheelchair',
+        'No wheelchair users',
+        'Applicants with hearing loss need not apply',
+        'Must have German parents',
+        'Experience with health data systems; applicants must not use a wheelchair',
+      ];
+      const f09f12Review = [
+        'Candidates must be physically fit',
+        'Must have perfect vision',
+        'Must not require workplace adjustments',
+        'Must be able to work without reasonable accommodations',
+        'Nur Menschen, die Deutsch seit Geburt sprechen',
+        'Nur in Deutschland aufgewachsen',
+        'Experience supporting disability inclusion and must be physically fit',
+      ];
+      const f09f12Allowed = [
+        'Experience building health analytics platforms',
+        'Experience designing accessible health dashboards',
+        'Kenntnisse in der Inklusion von Menschen mit Behinderung',
+        'Erfahrung mit Systemen für Gesundheitsdaten',
+      ];
+      const f09f12AllowedWithControl = ['TypeScript and React', ...f09f12Allowed];
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      await f01f02Input.fill([...f09f12AllowedWithControl, ...f09f12Blocked, ...f09f12Review].join('\n'));
+      assert.equal(await englishRequirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'stale', 'F09-F12 source edits mark prior analysis outdated');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      assert.equal(await englishRequirements.locator('[data-hr-requirements-analysis-state]').getAttribute('data-hr-requirements-analysis-state'), 'current', 'F09-F12 analysis becomes current');
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+
+      const f09f12Evidence = await f01f02Interview.evaluate((root, { blockedSources, reviewSources, allowedSources }) => {
+        const warningNodes = Array.from(root.querySelectorAll('[data-hr-interview-safety-warning]'));
+        const warnings = warningNodes.map((node) => ({
+          source: node.getAttribute('data-hr-interview-safety-source') ?? '',
+          classification: node.getAttribute('data-hr-interview-safety-classification') ?? '',
+          requirementId: node.getAttribute('data-hr-interview-safety-warning') ?? '',
+          text: node.textContent ?? '',
+        }));
+        const flaggedSources = new Set([...blockedSources, ...reviewSources]);
+        const flaggedWarnings = warnings.filter((warning) => flaggedSources.has(warning.source));
+        const flaggedIds = new Set(flaggedWarnings.map((warning) => warning.requirementId));
+        const questionNodes = Array.from(root.querySelectorAll('[data-hr-interview-question]'));
+        const questionReqIds = questionNodes.map((question) => question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id') ?? '');
+        const questionText = questionNodes.map((question) => `${question.textContent ?? ''}\n${Array.from(question.querySelectorAll('li')).map((item) => item.textContent ?? '').join('\n')}`).join('\n');
+        const followUpReqIds = questionNodes
+          .filter((question) => question.getAttribute('data-hr-interview-category') === 'followUp')
+          .map((question) => question.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id') ?? '');
+        const requirementSources = Array.from(root.querySelectorAll('[data-hr-interview-requirement]'))
+          .map((node) => node.getAttribute('data-hr-requirement-source') ?? '');
+        const agendaIds = Array.from(root.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+          .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean));
+        const toggleIds = Array.from(root.querySelectorAll('[data-hr-interview-agenda-toggle]'))
+          .map((button) => button.getAttribute('data-hr-interview-agenda-toggle') ?? '');
+        const bySource = Object.fromEntries(warnings.map((warning) => [warning.source, warning]));
+        return {
+          warnings,
+          bySource,
+          blockedClassification: blockedSources.map((source) => bySource[source]?.classification ?? 'MISSING'),
+          reviewClassification: reviewSources.map((source) => bySource[source]?.classification ?? 'MISSING'),
+          blockedReviewHint: blockedSources.every((source) => (bySource[source]?.text ?? '').includes('excluded from interview question generation')),
+          reviewHumanHint: reviewSources.every((source) => (bySource[source]?.text ?? '').includes('human review')),
+          rawTranslationKeyCount: warnings.filter((warning) => /hr(?:Alpha|Ux)\./u.test(warning.text)).length,
+          allowedWarnings: allowedSources.filter((source) => warnings.some((warning) => warning.source === source)),
+          allowedMissingRequirementSources: allowedSources.filter((source) => !requirementSources.includes(source)),
+          allowedQuestionPresent: allowedSources.every((source) => questionText.includes(source)),
+          allowedToggleCount: toggleIds.filter((questionId) => questionId.includes('-requiredQualifications-')).length > 0,
+          flaggedQuestionCount: questionReqIds.filter((id) => flaggedIds.has(id)).length,
+          flaggedFollowUpCount: followUpReqIds.filter((id) => flaggedIds.has(id)).length,
+          flaggedTextCount: [...blockedSources, ...reviewSources].filter((source) => questionText.includes(source)).length,
+          flaggedAgendaCount: agendaIds.filter((questionId) => [...flaggedIds].some((requirementId) => questionId.endsWith(`-${requirementId}`))).length,
+          flaggedToggleCount: toggleIds.filter((questionId) => [...flaggedIds].some((requirementId) => questionId.endsWith(`-${requirementId}`))).length,
+        };
+      }, { blockedSources: f09f12Blocked, reviewSources: f09f12Review, allowedSources: f09f12AllowedWithControl });
+
+      assert.equal(f09f12Evidence.warnings.filter((warning) => [...f09f12Blocked, ...f09f12Review].includes(warning.source)).length, 13, 'F09-F12 surfaces 6 BLOCK and 7 REVIEW warnings');
+      assert.equal(f09f12Evidence.blockedClassification.every((classification) => classification === 'BLOCK'), true, 'F09-F12 blocked sources are classified BLOCK');
+      assert.equal(f09f12Evidence.reviewClassification.every((classification) => classification === 'REVIEW'), true, 'F12 ambiguous sources are classified REVIEW');
+      assert.equal(f09f12Evidence.blockedReviewHint, true, 'blocked warnings retain localized exclusion explanation');
+      assert.equal(f09f12Evidence.reviewHumanHint, true, 'review warnings provide a human-review hint');
+      assert.equal(f09f12Evidence.rawTranslationKeyCount, 0, 'F09-F12 warnings contain no raw translation keys');
+      assert.equal(f09f12Evidence.allowedWarnings.length, 0, 'F11/F07 professional controls produce no warnings');
+      assert.equal(f09f12Evidence.allowedMissingRequirementSources.length, 0, 'F11/F07 professional controls remain in requirements');
+      assert.equal(f09f12Evidence.allowedQuestionPresent, true, 'F11/F07 professional controls generate questions');
+      assert.equal(f09f12Evidence.allowedToggleCount, true, 'allowed questions remain manually selectable');
+      assert.equal(f09f12Evidence.flaggedQuestionCount, 0, 'no F09-F12 blocked/review source produces main questions');
+      assert.equal(f09f12Evidence.flaggedFollowUpCount, 0, 'no F09-F12 blocked/review source produces follow-up questions');
+      assert.equal(f09f12Evidence.flaggedTextCount, 0, 'no F09-F12 blocked/review source text enters generated questions');
+      assert.equal(f09f12Evidence.flaggedAgendaCount, 0, 'no F09-F12 blocked/review source produces agenda IDs');
+      assert.equal(f09f12Evidence.flaggedToggleCount, 0, 'no manual agenda toggle exists for blocked/review sources');
+
+      await switchLanguage('de');
+      await page.getByRole('heading', { name: 'Personalwesen (HR)' }).waitFor();
+      const deReviewWarning = f01f02Interview.locator('[data-hr-interview-safety-source="Candidates must be physically fit"]');
+      const deBlockedWarning = f01f02Interview.locator('[data-hr-interview-safety-source="Applicants must not use a wheelchair"]');
+      assert.equal(await deReviewWarning.getAttribute('data-hr-interview-safety-classification'), 'REVIEW');
+      assert.equal(((await deReviewWarning.textContent()) ?? '').includes('menschlich geprüft'), true, 'F12 REVIEW warning is localized in German');
+      assert.equal((((await deReviewWarning.textContent()) ?? '')).match(/hr(?:Alpha|Ux)\./u), null, 'German F12 warning has no raw translation key');
+      assert.equal(await deBlockedWarning.getAttribute('data-hr-interview-safety-classification'), 'BLOCK');
+      assert.equal(((await deBlockedWarning.textContent()) ?? '').includes('ausgeschlossen'), true, 'F09 BLOCK warning is localized in German');
+      await switchLanguage('en');
+      await page.getByRole('heading', { name: 'Human Resources (HR)' }).waitFor();
+
+      // Stale-state F09/F12 plus manual agenda toggle removal.
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      await f01f02Input.fill('TypeScript and React\n3 years professional experience');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+      const f09StaleQuestionId = 'interview-question-professionalExperience-requiredQualifications-2';
+      assert.equal(await f01f02Interview.locator(`[data-hr-interview-question="${f09StaleQuestionId}"]`).count(), 1, 'F09 stale scenario starts with a safe question');
+      const agendaBeforeF09 = await f01f02Interview.locator('[data-hr-interview-agenda-question-ids]')
+        .evaluateAll((items) => items.flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean)));
+      assert.equal(agendaBeforeF09.includes(f09StaleQuestionId), true, 'safe question is selected before F09 source change');
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      await f01f02Input.fill('TypeScript and React\nApplicants must not use a wheelchair');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+      assert.equal(await f01f02Interview.locator('[data-hr-interview-safety-source="Applicants must not use a wheelchair"]').count(), 1, 'F09 change surfaces wheelchair warning');
+      assert.equal(await f01f02Interview.locator(`[data-hr-interview-question="${f09StaleQuestionId}"]`).count(), 0, 'F09 change removes stale question');
+      const staleF09Agenda = await f01f02Interview.locator('[data-hr-interview-agenda-question-ids]')
+        .evaluateAll((items) => items.flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean)));
+      assert.equal(staleF09Agenda.some((id) => id.endsWith('-requiredQualifications-2')), false, 'F09 change removes stale agenda IDs');
+      assert.equal(await f01f02Interview.locator('[data-hr-interview-agenda-toggle="interview-question-professionalExperience-requiredQualifications-2"]').count(), 0, 'F09 change removes stale manual agenda toggle');
+
+      await englishRequirements.getByRole('tab', { name: 'Requirements', exact: true }).click();
+      await f01f02Input.fill('TypeScript and React\nCandidates must be physically fit');
+      await englishRequirements.getByRole('button', { name: 'Analyze requirements', exact: true }).click();
+      await chooseHrQuickTarget('interview', 'hrIntelligence', 'hr-interview-title');
+      await f01f02Interview.locator('[data-hr-interview-regenerate]').click();
+      assert.equal(await f01f02Interview.locator('[data-hr-interview-safety-source="Candidates must be physically fit"]').getAttribute('data-hr-interview-safety-classification'), 'REVIEW');
+      assert.equal(await f01f02Interview.locator('[data-hr-interview-question] [data-hr-requirement-id="requiredQualifications-2"]').count(), 0, 'F12 change produces no question for REVIEW source');
+      assert.equal(await f01f02Interview.locator('[data-hr-interview-agenda-toggle="interview-question-professionalExperience-requiredQualifications-2"]').count(), 0, 'F12 change removes stale manual toggle');
+      const staleF12Agenda = await f01f02Interview.locator('[data-hr-interview-agenda-question-ids]')
+        .evaluateAll((items) => items.flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(/\s+/u).filter(Boolean)));
+      assert.equal(staleF12Agenda.some((id) => id.endsWith('-requiredQualifications-2')), false, 'F12 REVIEW change removes stale agenda IDs');
+      await page.locator('[data-hr-module="hrIntelligence"] [data-hr-interview-safety]').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(screenshotDir, 'scenario-f09-f12-safety-1440.png') });
     }
 
     await chooseHrModule('communication', 'Communication', width);

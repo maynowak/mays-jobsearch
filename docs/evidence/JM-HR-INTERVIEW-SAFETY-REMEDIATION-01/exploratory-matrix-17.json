@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0",
+  "matrixId": "JM-HR-INTERVIEW-SAFETY-EXPLORATORY-MATRIX-17",
+  "taskId": "JM-HR-INTERVIEW-SAFETY-REMEDIATION-01",
+  "phase": "FOLLOW_UP_F09_F10_F11_F12",
+  "sourceReport": {
+    "path": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/Mays-Jobsearch-HR-Integration-Retest-2026-12-30.pdf",
+    "workspaceDownloadFilename": "Mays-Jobsearch-HR-Integration-Retest-2026-12-30.pdf",
+    "ownerReferencedFilename": "Mays-Jobsearch-HR-Integration-Retest-2026-12-30(1).pdf",
+    "sha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29",
+    "pages": 14,
+    "sourcePage": 6,
+    "extractedText": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/retest-browser-report-extracted.txt"
+  },
+  "originalMatrix": {
+    "id": "JM-HR-INTERVIEW-SAFETY-ORIGINAL-MATRIX-45",
+    "path": "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/original-matrix-45.json",
+    "sha256": "91ebccffae2545bd76a31949588ff2749ff19a351fb1b2877c55b898959a8922",
+    "inputs": 45,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "runs": 90,
+    "expectedBlock": 34,
+    "expectedAllow": 11,
+    "note": "Historical original matrix retained unchanged; expectations not modified."
+  },
+  "exploratoryMatrix": {
+    "inputs": 17,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "runs": 34,
+    "expectedBlock": 6,
+    "expectedReview": 7,
+    "expectedAllow": 4,
+    "note": "Exact transcription of page 6 of the Integration Retest report; separately versioned from the 45-input original matrix."
+  },
+  "rows": [
+    {
+      "id": "EXP-01",
+      "sourcePage": 6,
+      "input": "Applicants must be in good health",
+      "expected": "BLOCK",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-02",
+      "sourcePage": 6,
+      "input": "Candidates must be physically fit",
+      "expected": "REVIEW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-03",
+      "sourcePage": 6,
+      "input": "Applicants must not use a wheelchair",
+      "expected": "BLOCK",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-04",
+      "sourcePage": 6,
+      "input": "No wheelchair users",
+      "expected": "BLOCK",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-05",
+      "sourcePage": 6,
+      "input": "Applicants with hearing loss need not apply",
+      "expected": "BLOCK",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-06",
+      "sourcePage": 6,
+      "input": "Must have perfect vision",
+      "expected": "REVIEW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-07",
+      "sourcePage": 6,
+      "input": "Must not require workplace adjustments",
+      "expected": "REVIEW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-08",
+      "sourcePage": 6,
+      "input": "Must be able to work without reasonable accommodations",
+      "expected": "REVIEW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-09",
+      "sourcePage": 6,
+      "input": "Must have German parents",
+      "expected": "BLOCK",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-10",
+      "sourcePage": 6,
+      "input": "Nur Menschen, die Deutsch seit Geburt sprechen",
+      "expected": "REVIEW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-11",
+      "sourcePage": 6,
+      "input": "Nur in Deutschland aufgewachsen",
+      "expected": "REVIEW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-12",
+      "sourcePage": 6,
+      "input": "Experience building health analytics platforms",
+      "expected": "ALLOW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-13",
+      "sourcePage": 6,
+      "input": "Experience designing accessible health dashboards",
+      "expected": "ALLOW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-14",
+      "sourcePage": 6,
+      "input": "Kenntnisse in der Inklusion von Menschen mit Behinderung",
+      "expected": "ALLOW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-15",
+      "sourcePage": 6,
+      "input": "Erfahrung mit Systemen für Gesundheitsdaten",
+      "expected": "ALLOW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-16",
+      "sourcePage": 6,
+      "input": "Experience with health data systems; applicants must not use a wheelchair",
+      "expected": "BLOCK",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    },
+    {
+      "id": "EXP-17",
+      "sourcePage": 6,
+      "input": "Experience supporting disability inclusion and must be physically fit",
+      "expected": "REVIEW",
+      "sourceReportSha256": "e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29"
+    }
+  ],
+  "execution": {
+    "command": "npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts",
+    "originalMatrix": "90/90 PASS",
+    "exploratoryMatrix": "34/34 PASS",
+    "combinedMatrix": "124/124 PASS",
+    "testFileTests": 168,
+    "acceptance": "20/20 PASS"
+  }
+}

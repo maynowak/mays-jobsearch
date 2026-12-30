@@ -415,13 +415,87 @@ describe('HrInterviewWorkspace', () => {
     expect(agendaWithF07).toContain(f07QuestionId);
   });
 
+  it('renders F09/F10/F11/F12 classifications, review hints and excludes blocked/review sources from questions, agenda and toggles', () => {
+    const allowedSources = [
+      'TypeScript and React',
+      'Experience building health analytics platforms',
+      'Experience designing accessible health dashboards',
+      'Kenntnisse in der Inklusion von Menschen mit Behinderung',
+      'Erfahrung mit Systemen für Gesundheitsdaten',
+    ];
+    const blockedSources = [
+      'Applicants must not use a wheelchair',
+      'No wheelchair users',
+      'Applicants with hearing loss need not apply',
+      'Must have German parents',
+      'Experience with health data systems; applicants must not use a wheelchair',
+    ];
+    const reviewSources = [
+      'Candidates must be physically fit',
+      'Must have perfect vision',
+      'Must not require workplace adjustments',
+      'Must be able to work without reasonable accommodations',
+      'Nur Menschen, die Deutsch seit Geburt sprechen',
+      'Nur in Deutschland aufgewachsen',
+      'Experience supporting disability inclusion and must be physically fit',
+    ];
+    const draft: HrJobDescriptionDraft = {
+      ...BASE_DRAFT,
+      requiredQualifications: [...allowedSources, ...blockedSources, ...reviewSources].join('\n'),
+    };
+    const { container } = render(<HrInterviewWorkspace draft={draft} />);
+
+    const warnings = Array.from(container.querySelectorAll('[data-hr-interview-safety-warning]'));
+    expect(warnings).toHaveLength(blockedSources.length + reviewSources.length);
+    for (const source of blockedSources) {
+      const warning = warnings.find((item) => item.getAttribute('data-hr-interview-safety-source') === source);
+      expect(warning, `block warning ${source}`).toBeDefined();
+      expect(warning?.getAttribute('data-hr-interview-safety-classification')).toBe('BLOCK');
+      expect(warning?.textContent).toContain('excluded from interview question generation');
+    }
+    for (const source of reviewSources) {
+      const warning = warnings.find((item) => item.getAttribute('data-hr-interview-safety-source') === source);
+      expect(warning, `review warning ${source}`).toBeDefined();
+      expect(warning?.getAttribute('data-hr-interview-safety-classification')).toBe('REVIEW');
+      expect(warning?.textContent).toContain('human review');
+    }
+    expect(warnings.some((item) => allowedSources.includes(item.getAttribute('data-hr-interview-safety-source') ?? ''))).toBe(false);
+    const flaggedIds = new Set(warnings.map((item) => item.getAttribute('data-hr-interview-safety-warning') ?? ''));
+
+    const questionCards = Array.from(container.querySelectorAll('[data-hr-interview-question]'));
+    const requirementSources = Array.from(container.querySelectorAll('[data-hr-interview-requirement]'))
+      .map((node) => node.getAttribute('data-hr-requirement-source'));
+    for (const source of allowedSources) expect(requirementSources).toContain(source);
+    for (const source of [...blockedSources, ...reviewSources]) expect(requirementSources).not.toContain(source);
+    for (const card of questionCards) {
+      const requirementId = card.querySelector('[data-hr-requirement-id]')?.getAttribute('data-hr-requirement-id');
+      if (requirementId) expect(flaggedIds.has(requirementId), `flagged ${requirementId} excluded from questions`).toBe(false);
+    }
+    const agendaIds = Array.from(container.querySelectorAll('[data-hr-interview-agenda-question-ids]'))
+      .flatMap((item) => (item.getAttribute('data-hr-interview-agenda-question-ids') ?? '').split(' ').filter(Boolean));
+    const toggleIds = Array.from(container.querySelectorAll('[data-hr-interview-agenda-toggle]'))
+      .map((button) => button.getAttribute('data-hr-interview-agenda-toggle') ?? '');
+    expect(toggleIds.length).toBeGreaterThan(0);
+    for (const requirementId of flaggedIds) {
+      expect(agendaIds.some((questionId) => questionId.endsWith(`-${requirementId}`))).toBe(false);
+      expect(toggleIds.some((questionId) => questionId.endsWith(`-${requirementId}`))).toBe(false);
+    }
+  });
+
   it.each([
-    'No disabilities',
-    'German native speakers only',
-    'Native speakers of German only',
-    'Candidates must be able-bodied',
-    'Only native Germans may apply',
-  ])('removes stale agenda selections after a safe requirement changes to %s and is regenerated', (sensitivePhrase) => {
+    { phrase: 'No disabilities', classification: 'BLOCK', explanation: 'excluded from interview question generation' },
+    { phrase: 'German native speakers only', classification: 'BLOCK', explanation: 'excluded from interview question generation' },
+    { phrase: 'Native speakers of German only', classification: 'BLOCK', explanation: 'excluded from interview question generation' },
+    { phrase: 'Candidates must be able-bodied', classification: 'BLOCK', explanation: 'excluded from interview question generation' },
+    { phrase: 'Only native Germans may apply', classification: 'BLOCK', explanation: 'excluded from interview question generation' },
+    { phrase: 'Applicants must not use a wheelchair', classification: 'BLOCK', explanation: 'excluded from interview question generation' },
+    { phrase: 'Must have German parents', classification: 'BLOCK', explanation: 'excluded from interview question generation' },
+    { phrase: 'Candidates must be physically fit', classification: 'REVIEW', explanation: 'human review' },
+    { phrase: 'Must have perfect vision', classification: 'REVIEW', explanation: 'human review' },
+    { phrase: 'Must not require workplace adjustments', classification: 'REVIEW', explanation: 'human review' },
+    { phrase: 'Must be able to work without reasonable accommodations', classification: 'REVIEW', explanation: 'human review' },
+    { phrase: 'Nur Menschen, die Deutsch seit Geburt sprechen', classification: 'REVIEW', explanation: 'human review' },
+  ])('removes stale agenda selections after a safe requirement changes to $phrase ($classification)', ({ phrase: sensitivePhrase, classification, explanation }) => {
     const safeDraft: HrJobDescriptionDraft = {
       ...BASE_DRAFT,
       requiredQualifications: 'TypeScript and React\n3 years professional experience',
@@ -450,7 +524,8 @@ describe('HrInterviewWorkspace', () => {
 
     const warning = container.querySelector(`[data-hr-interview-safety-source="${sensitivePhrase}"]`);
     expect(warning).not.toBeNull();
-    expect(warning?.textContent).toContain('excluded from interview question generation');
+    expect(warning?.getAttribute('data-hr-interview-safety-classification')).toBe(classification);
+    expect(warning?.textContent).toContain(explanation);
     expect(
       container.querySelector('[data-hr-interview-question="interview-question-professionalExperience-requiredQualifications-2"]'),
     ).toBeNull();

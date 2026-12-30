@@ -342,6 +342,7 @@ export default function HrInterviewWorkspace({
             key={warning.id}
             data-hr-interview-safety-warning={warning.requirementId}
             data-hr-interview-safety-source={warning.sourceText}
+            data-hr-interview-safety-classification={warning.classification}
           >
             <p
               data-hr-interview-safety-source-text
