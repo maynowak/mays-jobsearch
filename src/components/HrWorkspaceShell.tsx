@@ -12,6 +12,7 @@ import { createHrDemoSnapshot } from '../lib/hrDemoData';
 import {
   HR_SEARCH_HIGHLIGHT_MS,
   createHrSearchIndex,
+  findHrSearchTermRanges,
   normalizeHrSearchText,
   type HrSearchNavigationRequest,
   type HrSearchResult,
@@ -169,13 +170,9 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
       anchor.scrollIntoView?.({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       if (target instanceof HTMLElement) target.focus({ preventScroll: true });
       if ((target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) && query) {
-        const lowerValue = target.value.toLocaleLowerCase();
         const terms = normalizeHrSearchText(query).split(' ').filter(Boolean);
-        const matchedTerm = terms.find((term) => lowerValue.includes(term));
-        if (matchedTerm) {
-          const start = lowerValue.indexOf(matchedTerm);
-          target.setSelectionRange(start, start + matchedTerm.length);
-        }
+        const match = findHrSearchTermRanges(target.value, terms)[0];
+        if (match) target.setSelectionRange(match.start, match.end);
       }
       anchor.setAttribute('data-hr-search-hit', 'true');
       searchHighlightTimerRef.current = window.setTimeout(() => {

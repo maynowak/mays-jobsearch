@@ -9,6 +9,7 @@ import {
   HR_SEARCH_AREAS,
   HR_SEARCH_INITIAL_GROUP_LIMIT,
   createHrSearchIndex,
+  findHrSearchTermRanges,
   hrSearchTemplateIdFromSourceId,
   normalizeHrSearchText,
   searchHrIndex,
@@ -127,7 +128,52 @@ describe('HR search index', () => {
     expect(searchHrIndex(index, '.NET').total).toBeGreaterThan(0);
     expect(searchHrIndex(index, '   ').total).toBe(0);
     expect(searchHrIndex(index, '').groups).toEqual([]);
-    expect(normalizeHrSearchText('  ÄÖÜ  ß  ')).toBe('äöü ß');
+    expect(normalizeHrSearchText('  ÄÖÜ  ß  ')).toBe('aou ss');
+  });
+
+  it('folds German umlaut/digraph/ß variants identically without mutating source text and maps highlight positions correctly', () => {
+    expect(normalizeHrSearchText('Überstundenausgleich')).toBe(normalizeHrSearchText('Ueberstundenausgleich'));
+    expect(normalizeHrSearchText('Überstundenausgleich')).toBe(normalizeHrSearchText('Uberstundenausgleich'));
+    expect(normalizeHrSearchText('Änderung')).toBe(normalizeHrSearchText('Aenderung'));
+    expect(normalizeHrSearchText('Änderung')).toBe(normalizeHrSearchText('Anderung'));
+    expect(normalizeHrSearchText('Öffentlich')).toBe(normalizeHrSearchText('Oeffentlich'));
+    expect(normalizeHrSearchText('Öffentlich')).toBe(normalizeHrSearchText('Offentlich'));
+    expect(normalizeHrSearchText('Straße')).toBe(normalizeHrSearchText('Strasse'));
+
+    const variantDraft: HrJobDescriptionDraft = {
+      ...baseJob,
+      benefits: 'Überstundenausgleich, Änderung, Öffentlich und Straße',
+    };
+    const index = makeIndex({ jobDescription: variantDraft });
+    for (const query of ['Überstundenausgleich', 'Ueberstundenausgleich', 'Uberstundenausgleich']) {
+      const response = searchHrIndex(index, query);
+      expect(response.total).toBeGreaterThan(0);
+      expect(response.results.some((result) => result.id === 'jobDescription:field:benefits')).toBe(true);
+      const benefit = response.results.find((result) => result.id === 'jobDescription:field:benefits');
+      expect(benefit?.snippet).toContain('Überstundenausgleich');
+      expect(benefit?.snippet).not.toContain('Uberstundenausgleich');
+    }
+    for (const query of ['Änderung', 'Aenderung', 'Anderung']) {
+      expect(searchHrIndex(index, query).total).toBe(searchHrIndex(index, 'Änderung').total);
+      expect(searchHrIndex(index, query).total).toBeGreaterThan(0);
+    }
+    for (const query of ['Öffentlich', 'Oeffentlich', 'Offentlich']) {
+      expect(searchHrIndex(index, query).total).toBe(searchHrIndex(index, 'Öffentlich').total);
+      expect(searchHrIndex(index, query).total).toBeGreaterThan(0);
+    }
+    for (const query of ['Straße', 'Strasse']) {
+      expect(searchHrIndex(index, query).total).toBe(searchHrIndex(index, 'Straße').total);
+      expect(searchHrIndex(index, query).total).toBeGreaterThan(0);
+    }
+    expect(searchHrIndex(index, 'uberstunden').total).toBeGreaterThan(0);
+    expect(searchHrIndex(index, 'anderung offentlich').total).toBeGreaterThan(0);
+    expect(findHrSearchTermRanges('Die Änderung und Straße', ['anderung', 'strasse'])).toEqual([
+      { start: 4, end: 12 },
+      { start: 17, end: 23 },
+    ]);
+    expect(findHrSearchTermRanges('Überstundenausgleich', ['uberstundenausgleich'])).toEqual([
+      { start: 0, end: 'Überstundenausgleich'.length },
+    ]);
   });
 
   it('deduplicates repeated occurrences per record and returns deterministic relevance, area and source ordering', () => {

@@ -162,8 +162,145 @@ const JOB_FIELDS: readonly { field: HrJobDescriptionField; key: string }[] = [
 
 const normalizeWhitespace = (value: string): string => value.replace(/\s+/gu, ' ').trim();
 
-export const normalizeHrSearchText = (value: string): string =>
-  normalizeWhitespace(value.normalize('NFKC').toLocaleLowerCase());
+export interface HrSearchTextRange {
+  readonly start: number;
+  readonly end: number;
+}
+
+interface FoldedHrSearchCharacter {
+  readonly value: string;
+  readonly start: number;
+  readonly end: number;
+}
+
+const foldedCharacterCache = new Map<string, string>();
+const foldRawCharacter = (rawCharacter: string): string => {
+  const cached = foldedCharacterCache.get(rawCharacter);
+  if (cached !== undefined) return cached;
+  const folded = rawCharacter
+    .normalize('NFKC')
+    .toLocaleLowerCase()
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '');
+  foldedCharacterCache.set(rawCharacter, folded);
+  return folded;
+};
+
+/**
+ * Deterministic search-only folding for German variants. It never changes
+ * source texts; it only maps search input/index content to a canonical form
+ * where Ü/ue/u, Ä/ae/a, Ö/oe/o and ß/ss compare equal.
+ */
+const foldHrSearchText = (rawValue: string): {
+  readonly text: string;
+  readonly spans: readonly HrSearchTextRange[];
+} => {
+  const characters: FoldedHrSearchCharacter[] = [];
+  let index = 0;
+  while (index < rawValue.length) {
+    const codePoint = rawValue.codePointAt(index) ?? 0;
+    const rawCharacter = String.fromCodePoint(codePoint);
+    const nextIndex = index + rawCharacter.length;
+    if (/\s/u.test(rawCharacter)) {
+      if (characters.length > 0 && characters[characters.length - 1]?.value !== ' ') {
+        characters.push({ value: ' ', start: index, end: nextIndex });
+      }
+      index = nextIndex;
+      continue;
+    }
+    const baseFolded = foldRawCharacter(rawCharacter);
+    if (!baseFolded) {
+      index = nextIndex;
+      continue;
+    }
+    // Fold German digraph spellings (ae/oe/ue) into the same canonical base
+    // as ä/ö/ü. This is the inverse variant needed for Ueber/Uber/Über.
+    if (index + rawCharacter.length < rawValue.length
+      && (baseFolded === 'a' || baseFolded === 'o' || baseFolded === 'u')) {
+      const nextCodePoint = rawValue.codePointAt(nextIndex) ?? 0;
+      const nextCharacter = String.fromCodePoint(nextCodePoint);
+      const nextFolded = foldRawCharacter(nextCharacter);
+      if (nextFolded === 'e') {
+        characters.push({
+          value: baseFolded,
+          start: index,
+          end: nextIndex + nextCharacter.length,
+        });
+        index = nextIndex + nextCharacter.length;
+        continue;
+      }
+    }
+    if (baseFolded === 'ß') {
+      characters.push({ value: 's', start: index, end: nextIndex });
+      characters.push({ value: 's', start: index, end: nextIndex });
+    } else {
+      for (const foldedCharacter of baseFolded) {
+        characters.push({ value: foldedCharacter, start: index, end: nextIndex });
+      }
+    }
+    index = nextIndex;
+  }
+  let first = 0;
+  let last = characters.length;
+  while (first < last && characters[first]?.value === ' ') first += 1;
+  while (last > first && characters[last - 1]?.value === ' ') last -= 1;
+  const trimmed = characters.slice(first, last);
+  return {
+    text: trimmed.map((character) => character.value).join(''),
+    spans: trimmed.map((character) => ({ start: character.start, end: character.end })),
+  };
+};
+
+export const normalizeHrSearchText = (value: string): string => value
+  .normalize('NFKC')
+  .toLocaleLowerCase()
+  .normalize('NFKD')
+  .replace(/\p{M}/gu, '')
+  .replace(/ß/gu, 'ss')
+  .replace(/ae/gu, 'a')
+  .replace(/oe/gu, 'o')
+  .replace(/ue/gu, 'u')
+  .replace(/\s+/gu, ' ')
+  .trim();
+
+/** Finds normalized search-term matches and returns original text positions. */
+export const findHrSearchTermRanges = (
+  text: string,
+  terms: readonly string[],
+): HrSearchTextRange[] => {
+  const folded = foldHrSearchText(text);
+  const normalizedTerms = [...new Set(
+    terms.map((term) => normalizeHrSearchText(term)).filter(Boolean),
+  )].sort((left, right) => right.length - left.length);
+  const ranges: HrSearchTextRange[] = [];
+  for (const term of normalizedTerms) {
+    let from = 0;
+    for (;;) {
+      const found = folded.text.indexOf(term, from);
+      if (found < 0) break;
+      const firstSpan = folded.spans[found];
+      const lastSpan = folded.spans[found + term.length - 1];
+      if (firstSpan && lastSpan) {
+        ranges.push({ start: firstSpan.start, end: lastSpan.end });
+      }
+      from = found + term.length;
+    }
+  }
+  ranges.sort((left, right) => left.start - right.start || right.end - left.end);
+  const merged: HrSearchTextRange[] = [];
+  for (const range of ranges) {
+    const previous = merged[merged.length - 1];
+    if (previous && range.start <= previous.end) {
+      merged[merged.length - 1] = {
+        start: previous.start,
+        end: Math.max(previous.end, range.end),
+      };
+    } else {
+      merged.push(range);
+    }
+  }
+  return merged;
+};
 
 const usefulText = (...parts: readonly (string | null | undefined)[]): string => {
   const seen = new Set<string>();
@@ -279,7 +416,12 @@ export function createHrSearchIndex(input: HrSearchIndexInput): HrSearchIndex {
   const jobAssessment = analyzeHrJobDescription(jobDescription);
   for (const suggestion of jobAssessment.suggestions) {
     const fieldKey = JOB_FIELDS.find(({ field }) => field === suggestion.field)?.key ?? 'original';
-    const text = usefulText(suggestion.sourceText, suggestion.explanation, suggestion.proposedText);
+    const fieldLabel = t(`hrAlpha.job.field.${fieldKey}`);
+    const localizedSuggestion = t(`hrAlpha.job.suggestion.${suggestion.kind}`, {
+      field: fieldLabel,
+      phrase: suggestion.sourceText,
+    });
+    const text = usefulText(suggestion.sourceText, localizedSuggestion);
     if (!suggestion.sourceText.trim() || !text) continue;
     add({
       id: `jobDescription:suggestion:${suggestion.id}`,
@@ -358,8 +500,6 @@ export function createHrSearchIndex(input: HrSearchIndexInput): HrSearchIndex {
       title: `${kindLabel} · ${normalizeWhitespace(issue.sourceText).slice(0, 90)}`,
       text: usefulText(
         issue.sourceText,
-        issue.explanation,
-        issue.proposedCorrection,
         t(`hrUx.requirements.issue.${issue.kind}.explanation`),
         t(`hrUx.requirements.issue.${issue.kind}.suggestion`),
       ),
@@ -498,8 +638,6 @@ export function createHrSearchIndex(input: HrSearchIndexInput): HrSearchIndex {
           sourceId: `process-issue:${side}:${issue.id}`,
           title: `${t(`hrAlpha.process.issueKind.${issue.kind}`)} · ${side === 'original' ? t('hrAlpha.process.original') : t('hrAlpha.process.proposal')}`,
           text: usefulText(
-            issue.explanation,
-            issue.suggestion,
             t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length }),
             t(`hrAlpha.process.issueSuggestion.${issue.kind}`),
             affectedTitles.join(' '),
@@ -523,8 +661,6 @@ export function createHrSearchIndex(input: HrSearchIndexInput): HrSearchIndex {
         sourceId: `redundancy:${redundancy.id}`,
         title: t(`hrAlpha.redundancy.issueKind.${redundancy.kind}`),
         text: usefulText(
-          redundancy.explanation,
-          redundancy.suggestion,
           redundancy.sourceText.join(' '),
           redundancy.sourceStepIds.map((id) => stepTitle(process.original, id)).join(' '),
           t(`hrAlpha.redundancy.issueExplain.${redundancy.kind}`, { count: redundancy.sourceStepIds.length }),
@@ -561,6 +697,13 @@ export function createHrSearchIndex(input: HrSearchIndexInput): HrSearchIndex {
         }),
       });
     }
+    const approvalSuggestionKey = (id: string): string => {
+      if (id.startsWith('evaluate-parallel-approval-')) return 'hr03.approval.suggestion.parallelPair';
+      if (id === 'assign-missing-responsibility') return 'hr03.approval.suggestion.missingResponsibility';
+      if (id === 'clarify-required-inputs') return 'hr03.approval.suggestion.missingInputs';
+      if (id === 'review-sequential-approval-chain') return 'hr03.approval.suggestion.sequentialChain';
+      return 'hr03.approval.suggestion.fanOut';
+    };
     for (const suggestion of approval.suggestions) {
       const sourceTitles = suggestion.sourceStageIds
         .map((id) => approval.stages.find((stage) => stage.id === id)?.title)
@@ -571,7 +714,7 @@ export function createHrSearchIndex(input: HrSearchIndexInput): HrSearchIndex {
         sectionId: 'processManagement',
         sourceId: `approval-suggestion:${suggestion.id}`,
         title: t('hrAlpha.approval.suggestionsHeading'),
-        text: usefulText(suggestion.explanation, sourceTitles.join(' ')),
+        text: usefulText(t(approvalSuggestionKey(suggestion.id)), sourceTitles.join(' ')),
         navigationTarget: commonNavigation('processManagement', `hr-search-approval-suggestions`, {
           quickTargetId: 'approvalWorkflow',
         }),
@@ -611,8 +754,6 @@ export function createHrSearchIndex(input: HrSearchIndexInput): HrSearchIndex {
         sourceId: `deadline-issue:${issue.id}`,
         title: t(`hrAlpha.deadline.section.${issue.kind}`),
         text: usefulText(
-          issue.explanation,
-          issue.suggestion,
           affected,
           t(`hr03.deadline.explanation.${issue.kind}`, { activities: affected, date: process.deadlineDraft.asOfDate }),
           t(`hr03.deadline.suggestion.${issue.kind}`, { activities: affected }),
@@ -714,13 +855,12 @@ const countOccurrences = (text: string, term: string): number => {
 };
 
 const sliceSnippet = (raw: string, terms: readonly string[]): string => {
-  const normalized = normalizeHrSearchText(raw);
-  if (!normalized) return '';
-  const foundTerm = terms.find((term) => normalized.includes(term));
-  if (!foundTerm) return raw.length > 160 ? `${raw.slice(0, 157)}…` : raw;
-  const index = normalized.indexOf(foundTerm);
-  const start = Math.max(0, index - 45);
-  const end = Math.min(raw.length, index + foundTerm.length + 90);
+  if (!raw) return '';
+  const matches = findHrSearchTermRanges(raw, terms);
+  if (matches.length === 0) return raw.length > 160 ? `${raw.slice(0, 157)}…` : raw;
+  const first = matches[0];
+  const start = Math.max(0, (first?.start ?? 0) - 45);
+  const end = Math.min(raw.length, (first?.end ?? 0) + 90);
   const prefix = start > 0 ? '…' : '';
   const suffix = end < raw.length ? '…' : '';
   return `${prefix}${raw.slice(start, end).trim()}${suffix}`;
