@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2218,
-    "topLevelReports": 879,
+    "reportFilesTotal": 2219,
+    "topLevelReports": 880,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398699541
+    "bytes": 398757796
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 827,
+      "entries": 828,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-30",
-      "reportRefs": 869,
+      "reportRefs": 870,
       "prs": [
         1,
         2,
@@ -148,10 +148,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1178,
+      "tokens": 1179,
       "verified": true,
       "numericRunOrDeploymentIds": 111,
-      "uuidFragments": 70,
+      "uuidFragments": 71,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -897,6 +897,7 @@
       "8f4ea9c": "verified",
       "8fbd5ce5": "verified",
       "8fc3fa2": "verified",
+      "8fc5d1f1": "uuidFragments",
       "8ff4c4b": "verified",
       "907d4464": "verified",
       "90b1a63": "verified",
@@ -1614,7 +1615,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1036,
+    "files": 1037,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -8707,6 +8708,28 @@
       ],
       "assetRefCount": 0,
       "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
+    },
+    {
+      "path": "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-01-DISCOVERY-AND-PLAN.md",
+      "bytes": 58255,
+      "contentHash": "0617076b2ef75e39",
+      "title": "JM-HR-UX-SEARCH-NAVIGATION-01 — HR Workspace Search & Navigation",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-30",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-30 · JM-HR-UX-SEARCH-NAVIGATION-01"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": false,
       "flags": [
         "no-status-marker"
       ]
