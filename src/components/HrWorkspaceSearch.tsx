@@ -128,6 +128,7 @@ export default function HrWorkspaceSearch({ index, onSelectResult }: Props) {
             type="button"
             className="hr-search__chip"
             aria-pressed={areaFilter === AREA_ALL}
+            aria-label={t('hrSearch.areaFilterOption', { area: t('hrSearch.filter.allAreas') })}
             data-hr-search-area-filter={AREA_ALL}
             onClick={() => setAreaFilter(AREA_ALL)}
           >
@@ -139,6 +140,7 @@ export default function HrWorkspaceSearch({ index, onSelectResult }: Props) {
               type="button"
               className="hr-search__chip"
               aria-pressed={areaFilter === area}
+              aria-label={t('hrSearch.areaFilterOption', { area: t(HR_SEARCH_AREA_LABEL_KEYS[area]) })}
               data-hr-search-area-filter={area}
               onClick={() => setAreaFilter(area)}
             >
@@ -163,22 +165,27 @@ export default function HrWorkspaceSearch({ index, onSelectResult }: Props) {
         </div>
       </div>
 
-      <details
+      <div
         id="hr-search-results"
         className="hr-search__results"
-        open={resultsOpen}
-        onToggle={(event) => setResultsOpen(event.currentTarget.open)}
         data-hr-search-results
+        data-expanded={resultsOpen}
       >
-        <summary>
+        <button
+          type="button"
+          className="hr-search__results-toggle"
+          aria-expanded={resultsOpen}
+          aria-controls="hr-search-results-body"
+          onClick={() => setResultsOpen((current) => !current)}
+        >
           <span>{t('hrSearch.resultsHeading')}</span>
           {hasQuery ? (
             <span data-hr-search-summary>
               {t('hrSearch.resultSummary', { count: response.total, areas: response.areaCount })}
             </span>
           ) : null}
-        </summary>
-        <div ref={resultsRef} className="hr-search__result-body">
+        </button>
+        <div id="hr-search-results-body" ref={resultsRef} className="hr-search__result-body" hidden={!resultsOpen}>
           {!hasQuery ? <p className="hr-search__empty">{t('hrSearch.emptyPrompt')}</p> : null}
           {hasQuery && response.total === 0 ? (
             <p className="hr-search__empty" data-hr-search-no-results>{t('hrSearch.noResults')}</p>
@@ -249,7 +256,7 @@ export default function HrWorkspaceSearch({ index, onSelectResult }: Props) {
             );
           }) : null}
         </div>
-      </details>
+      </div>
       <p className="hr-search__live" role="status" aria-live="polite" aria-atomic="true" data-hr-search-announcement>
         {announcedSummary}
       </p>

@@ -141,7 +141,12 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
     const { query, result } = searchNavigationRequest;
     const revealTimer = window.setTimeout(() => {
       clearSearchHighlight();
-      const anchor = document.getElementById(result.navigationTarget.anchor)
+      const requirementsFreshness = document.querySelector('[data-hr-requirements-freshness]')
+        ?.getAttribute('data-hr-requirements-freshness');
+      const staleRequirementTarget = result.area === 'requirements'
+        && !result.sourceId.startsWith('safety:')
+        && requirementsFreshness !== 'current';
+      const anchor = (staleRequirementTarget ? null : document.getElementById(result.navigationTarget.anchor))
         ?? (result.area === 'requirements' ? document.getElementById('hr-requirements-title') : null);
       if (!anchor) return;
       let parentDetails = anchor.closest('details');

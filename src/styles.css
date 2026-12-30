@@ -26791,8 +26791,10 @@ button.application-status-badge:focus-visible,
 }
 .hr-search__chip[aria-pressed='true'] { border-color: var(--brand-dark); background: color-mix(in srgb, var(--surface) 84%, var(--accent) 16%); font-weight: 700; }
 .hr-search__results { margin-block-start: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.6rem; }
-.hr-search__results > summary,
+.hr-search__results-toggle,
 .hr-search__group > summary { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; font-weight: 700; }
+.hr-search__results-toggle { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; }
+.hr-search__result-body[hidden] { display: none; }
 .hr-search__group { border: 1px solid var(--border); border-radius: 0.75rem; margin-block: 0.5rem; padding: 0.35rem 0.65rem; background: var(--surface); }
 .hr-search__group-count { border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.5rem; font-size: var(--text-sm, 0.875rem); }
 .hr-search__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
