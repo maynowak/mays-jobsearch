@@ -201,9 +201,9 @@ export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }
           aria-label={t('hrUx.process.progressLabel')}
           data-hr-process-progress={target}
         />
-        <label>{t('hrAlpha.process.name')}<input value={draft.name} onChange={(event) => updateDraft(target, { name: event.target.value })} /></label>
-        <label>{t('hrAlpha.process.objective')}<textarea value={draft.objective} onChange={(event) => updateDraft(target, { objective: event.target.value })} /></label>
-        {draft.steps.map((step, index) => <fieldset key={step.id} className="hr-ux-process-step" data-hr-process-step={step.id}>
+        <label>{t('hrAlpha.process.name')}<input id={`hr-search-process-${target}-name`} value={draft.name} onChange={(event) => updateDraft(target, { name: event.target.value })} /></label>
+        <label>{t('hrAlpha.process.objective')}<textarea id={`hr-search-process-${target}-objective`} value={draft.objective} onChange={(event) => updateDraft(target, { objective: event.target.value })} /></label>
+        {draft.steps.map((step, index) => <fieldset key={step.id} id={`hr-search-process-${target}-step-${step.id}`} className="hr-ux-process-step" data-hr-process-step={step.id}>
           <legend>{t('hrAlpha.process.step')} {index + 1}</legend>
           <details className="hr-ux-disclosure hr-ux-process-step__details" open={index === 0}>
             <summary data-hr-process-step-summary>
@@ -257,7 +257,7 @@ export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }
       <section id="hr03-process-original-analysis" className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.originalAnalysis')}><h3>{t('hrAlpha.process.originalAnalysis')}</h3>
       <p data-hr-ux-analysis-state>{t('hrUx.analysis.liveCurrent')}</p>
       {analysis.issues.length === 0 && <p>{t('hrAlpha.process.noIssues')}</p>}
-      {analysis.issues.map((issue) => <article key={issue.id} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p>
+      {analysis.issues.map((issue) => <article key={issue.id} id={`hr-search-process-issue-original-${issue.id}`} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p>
              <p>{t('hrAlpha.process.affectedSteps')}</p>
         <ul>{issue.affectedStepIds.map((id) => <li key={id} data-process-step-id={id}>{original.steps.find((step) => step.id === id)?.title || t('hr03.common.unnamedStep')}</li>)}</ul>
         <p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p>
@@ -276,7 +276,7 @@ export default function HrProcessWorkspace({ onSnapshotChange, onDatasetsReset }
     </section>
     <section className="hr-alpha-process__analysis" aria-label={t('hrAlpha.process.proposalAnalysis')}><h3>{t('hrAlpha.process.proposalAnalysis')}</h3>
       <p data-hr-ux-analysis-state>{t('hrUx.analysis.liveCurrent')}</p>
-      {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
+      {proposedAnalysis.issues.length === 0 ? <p>{t('hrAlpha.process.noIssues')}</p> : proposedAnalysis.issues.map((issue) => <article key={issue.id} id={`hr-search-process-issue-proposal-${issue.id}`} data-process-issue-id={issue.id}><strong>{t(`hrAlpha.process.issueKind.${issue.kind}`)}</strong><p>{t(`hrAlpha.process.issueExplain.${issue.kind}`, { count: issue.affectedStepIds.length })}</p><p>{t(`hrAlpha.process.issueSuggestion.${issue.kind}`)}</p></article>)}
     </section>
     <div id="hr03-process-redundancy">
       <HrProcessRedundancyPanel original={original} proposal={proposal} onProposalChange={(draft) => { setProposal(draft); setProposalEdited(true); }} embedded />

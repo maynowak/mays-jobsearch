@@ -38,6 +38,7 @@ export default function HrWorkspaceSearch({ index, onSelectResult }: Props) {
     [areaFilter, index, query, safetyFilter],
   );
   const hasQuery = response.normalizedQuery.length > 0;
+  const highlightTerms = useMemo(() => [...response.terms], [response.terms]);
 
   useEffect(() => {
     setResultsOpen(hasQuery);
@@ -213,10 +214,10 @@ export default function HrWorkspaceSearch({ index, onSelectResult }: Props) {
                         onClick={() => onSelectResult(result, query.trim())}
                       >
                         <span className="hr-search__result-title">
-                          <HighlightedText text={result.title} terms={response.terms} />
+                          <HighlightedText text={result.title} terms={highlightTerms} />
                         </span>
                         <span className="hr-search__result-snippet">
-                          <HighlightedText text={result.snippet} terms={response.terms} />
+                          <HighlightedText text={result.snippet} terms={highlightTerms} />
                         </span>
                         {result.safetyClassification ? (
                           <Badge

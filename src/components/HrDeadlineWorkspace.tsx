@@ -118,7 +118,7 @@ export default function HrDeadlineWorkspace({ process, draft: controlledDraft, o
                 .map((id) => draft.activities.find((activity) => activity.id === id)?.dueDate)
                 .filter((date): date is string => Boolean(date));
               return (
-                <li key={issue.id} data-hr-deadline-issue={issue.id} data-hr-deadline-issue-kind={issue.kind}>
+                <li key={issue.id} id={`hr-search-deadline-issue-${issue.id}`} data-hr-deadline-issue={issue.id} data-hr-deadline-issue-kind={issue.kind}>
                   <strong>{t(`hrAlpha.deadline.section.${issue.kind}`)}</strong>
                   <p>{t(`hr03.deadline.explanation.${issue.kind}`, { activities: labels.join(', '), date: dates[0] ?? '' })}</p>
                   <p>{t('hrAlpha.deadline.suggestionLabel')}</p>
@@ -176,6 +176,7 @@ export default function HrDeadlineWorkspace({ process, draft: controlledDraft, o
           draft.activities.map((activity) => (
             <fieldset
               key={activity.id}
+              id={`hr-search-deadline-activity-${activity.id}`}
               data-hr-deadline-activity={activity.id}
               data-hr-deadline-critical={criticalIds.has(activity.id) ? 'true' : 'false'}
               data-hr-deadline-orphaned={knownProcessStepIds && !knownProcessStepIds.has(activity.stepId) ? 'true' : 'false'}

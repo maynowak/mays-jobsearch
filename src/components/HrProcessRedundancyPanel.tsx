@@ -153,7 +153,7 @@ export default function HrProcessRedundancyPanel({ original, proposal, onProposa
       );
     }
     return (
-      <article key={issue.id} data-testid="hr-redundancy-issue" data-kind={issue.kind}>
+      <article key={issue.id} id={`hr-search-redundancy-${issue.id}`} data-testid="hr-redundancy-issue" data-kind={issue.kind}>
         <strong>{t(`hrAlpha.redundancy.issueKind.${issue.kind}`)}</strong>
         <p>{t(`hrAlpha.redundancy.issueExplain.${issue.kind}`, { count: issue.sourceStepIds.length })}</p>
         <p data-testid="hr-redundancy-potential-note">{t('hrAlpha.redundancy.potentialNote')}</p>

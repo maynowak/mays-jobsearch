@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrJobDescriptionDraft, HrJobDescriptionField } from '../lib/hrAlphaContracts';
+import type { HrSearchNavigationRequest } from '../lib/hrSearchIndex';
 import { analyzeHrJobDescription } from '../lib/hrJobDescriptionAnalysis';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 import HrWorkIntelligencePanel from './HrWorkIntelligencePanel';
@@ -15,6 +16,7 @@ interface Props {
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
   workIntelligenceOpen?: boolean;
   onWorkIntelligenceToggle?: (open: boolean) => void;
+  searchNavigationRequest?: HrSearchNavigationRequest | null;
 }
 
 const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
@@ -26,7 +28,7 @@ const FIELD_KEYS: readonly { field: HrJobDescriptionField; key: string }[] = [
   { field: 'benefits', key: 'benefits' },
 ];
 
-const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, workIntelligenceOpen = false, onWorkIntelligenceToggle }: Props) => {
+const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, workIntelligenceOpen = false, onWorkIntelligenceToggle, searchNavigationRequest }: Props) => {
   const { t } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
@@ -60,7 +62,7 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, work
   const renderField = (field: HrJobDescriptionField, key: string) => (
     <label key={field} data-hr-job-field={field}>
       {t(`hrAlpha.job.field.${key}`)}
-      <textarea value={draft[field]} onChange={(event) => update(field, event.target.value)} />
+      <textarea id={`hr-search-job-field-${field}`} value={draft[field]} onChange={(event) => update(field, event.target.value)} />
     </label>
   );
 
@@ -82,7 +84,7 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, work
       <details className="hr-ux-disclosure" open data-hr-job-editor-section="role">
         <summary>{t('hrUx.job.group.role')}</summary>
         <label>{t('hrAlpha.job.field.title')}
-          <input value={draft.title} onChange={(event) => update('title', event.target.value)} />
+          <input id="hr-search-job-field-title" value={draft.title} onChange={(event) => update('title', event.target.value)} />
         </label>
         {renderField('originalDescription', 'original')}
       </details>
@@ -118,14 +120,14 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, work
         <p>{t('hrAlpha.job.completeness', { percent: assessment.completenessPercent })}</p>
         {assessment.missingFields.map((field) => <p key={field}>{t('hrAlpha.job.missing', { field: t(`hrAlpha.job.field.${FIELD_KEYS.find((item) => item.field === field)?.key ?? 'original'}`) })}</p>)}
         {assessment.suggestions.map((suggestion) => (
-          <article key={suggestion.id}>
+          <article key={suggestion.id} id={`hr-search-job-suggestion-${suggestion.id}`}>
             <p>{t(`hrAlpha.job.suggestion.${suggestion.kind}`, {
               field: t(`hrAlpha.job.field.${FIELD_KEYS.find((item) => item.field === suggestion.field)?.key ?? 'original'}`),
               phrase: suggestion.sourceText,
             })}</p>
             {suggestion.sourceText ? <blockquote>{suggestion.sourceText}</blockquote> : null}
             {suggestion.kind === 'ambiguous-wording' ? (
-              <button type="button" onClick={() => setPending({ field: suggestion.field, source: suggestion.sourceText, proposed: '' })}>
+              <button type="button" id={`hr-search-job-stage-${suggestion.id}`} onClick={() => setPending({ field: suggestion.field, source: suggestion.sourceText, proposed: '' })}>
                 {t('hrAlpha.job.stageSuggestion')}
               </button>
             ) : null}
@@ -141,6 +143,7 @@ const HrJobDescriptionWorkspace = ({ draft: controlledDraft, onDraftChange, work
         <summary>{t('hrAlpha.work.title')}</summary>
         <HrWorkIntelligencePanel
           draft={draft}
+          searchNavigationRequest={searchNavigationRequest}
           onDraftChange={(updated) => {
             if (onDraftChange) onDraftChange(updated);
             else setLocalDraft(updated);

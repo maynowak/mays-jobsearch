@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
 import type { HrWorkDimensionFinding } from '../lib/hrExpansionContracts';
+import type { HrSearchNavigationRequest } from '../lib/hrSearchIndex';
 import { analyzeHrWorkDimensions } from '../lib/hrWorkIntelligence';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 
@@ -42,9 +43,10 @@ const FIELD_KEY: Record<EditableField, string> = {
 interface Props {
   draft?: HrJobDescriptionDraft;
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
+  searchNavigationRequest?: HrSearchNavigationRequest | null;
 }
 
-const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Props) => {
+const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange, searchNavigationRequest }: Props) => {
   const { t } = useLang();
   const [localDraft, setLocalDraft] = useState<HrJobDescriptionDraft>(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
@@ -57,6 +59,10 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
   const [statusFilter, setStatusFilter] = useState<WorkStatusFilter>('all');
   const dialogRef = useRef<HTMLDivElement>(null);
   useAccessibleDialog(dialogRef, pending !== null, () => setPending(null));
+
+  useEffect(() => {
+    if (searchNavigationRequest?.result.area === 'newWork') setStatusFilter('all');
+  }, [searchNavigationRequest]);
 
   const targetField = pending ? TARGET_FIELD[pending.finding.dimension] : null;
   const targetFieldLabel = targetField
@@ -121,6 +127,7 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
         {visibleFindings.map((finding) => (
           <article
             key={finding.dimension}
+            id={`hr-search-work-${finding.dimension}`}
             data-hr-work-dimension={finding.dimension}
             data-hr-work-status={finding.status}
           >
@@ -150,6 +157,7 @@ const HrWorkIntelligencePanel = ({ draft: controlledDraft, onDraftChange }: Prop
             </p>
             <button
               type="button"
+              id={`hr-search-work-review-${finding.dimension}`}
               data-hr-work-review={finding.dimension}
               onClick={() => setPending({ finding, proposed: '' })}
             >

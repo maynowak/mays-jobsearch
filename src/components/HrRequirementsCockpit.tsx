@@ -17,6 +17,7 @@ import {
 import { buildHrInterviewPlan } from '../lib/hrInterviewAssistant';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 import type { HrRequirementsWorkspaceSnapshot } from '../lib/hrWorkspaceData';
+import type { HrSearchNavigationRequest } from '../lib/hrSearchIndex';
 
 const EMPTY_DRAFT: HrJobDescriptionDraft = {
   title: '', originalDescription: '', responsibilities: '', requiredQualifications: '',
@@ -34,12 +35,13 @@ interface Props {
   onDraftChange?: (draft: HrJobDescriptionDraft) => void;
   onOpenInterview?: () => void;
   onSnapshotChange?: (snapshot: HrRequirementsWorkspaceSnapshot) => void;
+  searchNavigationRequest?: HrSearchNavigationRequest | null;
 }
 
 const issueExplanationKey = (kind: HrRequirementIssue['kind']): string => `hrUx.requirements.issue.${kind}.explanation`;
 const issueSuggestionKey = (kind: HrRequirementIssue['kind']): string => `hrUx.requirements.issue.${kind}.suggestion`;
 
-export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftChange, onOpenInterview, onSnapshotChange }: Props) {
+export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftChange, onOpenInterview, onSnapshotChange, searchNavigationRequest }: Props) {
   const { lang, t } = useLang();
   const [localDraft, setLocalDraft] = useState(EMPTY_DRAFT);
   const draft = controlledDraft ?? localDraft;
@@ -82,6 +84,14 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
   interviewPlan.safetyWarnings.forEach((warning) => {
     if (safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] !== 'reviewed') reviewIds.add(warning.requirementId);
   });
+
+  useEffect(() => {
+    const request = searchNavigationRequest;
+    if (!request || request.result.area !== 'requirements') return;
+    const tabId = request.result.navigationTarget.tabId;
+    if (tabId && (VIEWS as readonly string[]).includes(tabId)) setActiveView(tabId as CockpitView);
+    setRequirementFilter('all');
+  }, [searchNavigationRequest]);
 
   useEffect(() => {
     onSnapshotChange?.({
@@ -169,8 +179,8 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
     target.focus({ preventScroll: true });
   };
 
-  const renderIssue = (item: HrRequirementIssue, open = true) => (
-    <details key={item.id} className="hr-ux-disclosure hr-ux-requirement-issue" open={open} data-hr-requirement-issue-kind={item.kind} data-review-status={externalStatus(item)} data-issue-stale={issueIsStale(item)}>
+  const renderIssue = (item: HrRequirementIssue, open = true, idPrefix: 'conflicts' | 'review' = 'conflicts') => (
+    <details key={item.id} id={`hr-search-issue-${idPrefix}-${item.id}`} className="hr-ux-disclosure hr-ux-requirement-issue" open={open} data-hr-requirement-issue-kind={item.kind} data-review-status={externalStatus(item)} data-issue-stale={issueIsStale(item)}>
       <summary className="hr-ux-requirement-card__header">
         <strong>{t(`hrUx.requirements.issueKind.${item.kind}`)}</strong>
         <span className={`ui-badge ${externalStatus(item) === 'reviewed' ? 'ui-badge-active' : 'ui-badge-soon'}`}>
@@ -280,7 +290,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
             const needsReview = relatedIssues.some((candidate) => externalStatus(candidate) === 'requiresReview')
               || interviewPlan.safetyWarnings.some((warning) => warning.requirementId === item.id && safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] !== 'reviewed');
             return (
-              <details key={item.id} className="hr-ux-disclosure" open={index === 0} data-hr-requirement-card={item.id}>
+              <details key={item.id} id={`hr-search-requirement-${item.id}`} className="hr-ux-disclosure" open={index === 0} data-hr-requirement-card={item.id}>
                 <summary>
                   <strong>{item.originalText || item.text}</strong>
                   <span>{t(`hrAlpha.requirements.category.${item.category}`)}</span>
@@ -289,7 +299,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
                 </summary>
                 <p>{t('hrUx.requirements.originalSource')}: {item.originalText}</p>
                 <p>{t('hrAlpha.requirements.source', { field: t(`hrAlpha.requirements.sourceField.${item.sourceField}`), text: item.sourceText })}</p>
-                <label>{t('hrAlpha.requirements.text')}<input data-hr-requirement-edit={item.id} value={item.text} onChange={(event) => editRequirement(item.id, { text: event.target.value })} /></label>
+                <label>{t('hrAlpha.requirements.text')}<input id={`hr-search-requirement-input-${item.id}`} data-hr-requirement-edit={item.id} value={item.text} onChange={(event) => editRequirement(item.id, { text: event.target.value })} /></label>
                 <label>{t('hrAlpha.requirements.category')}<select value={item.category} onChange={(event) => editRequirement(item.id, { category: event.target.value as HrRequirementCategory })}>{CATEGORIES.map((category) => <option key={category} value={category}>{t(`hrAlpha.requirements.category.${category}`)}</option>)}</select></label>
                 <label>{t('hrAlpha.requirements.importance')}<select value={item.importance} onChange={(event) => editRequirement(item.id, { importance: event.target.value as HrRequirementImportance })}>{IMPORTANCE.map((importance) => <option key={importance} value={importance}>{t(`hrAlpha.requirements.importance.${importance}`)}</option>)}</select></label>
                 {relatedIssues.map((issue) => <p key={issue.id} data-hr-requirement-card-issue={issue.kind}>{t(`hrUx.requirements.issueKind.${issue.kind}`)}</p>)}
@@ -301,7 +311,7 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
 
       <section id="hr-requirements-panel-conflicts" role="tabpanel" aria-labelledby="hr-requirements-tab-conflicts" hidden={activeView !== 'conflicts'} data-hr-requirements-conflicts>
         <h3>{t('hrUx.requirements.conflictsHeading')} ({allIssues.length})</h3>
-        {allIssues.length === 0 ? <p>{t('hrUx.requirements.noConflicts')}</p> : allIssues.map((item, index) => renderIssue(item, index === 0))}
+        {allIssues.length === 0 ? <p>{t('hrUx.requirements.noConflicts')}</p> : allIssues.map((item, index) => renderIssue(item, index === 0, 'conflicts'))}
       </section>
 
       <section id="hr-requirements-panel-interview" role="tabpanel" aria-labelledby="hr-requirements-tab-interview" hidden={activeView !== 'interview'} data-hr-requirements-interview-handoff>
@@ -312,9 +322,9 @@ export default function HrRequirementsCockpit({ draft: controlledDraft, onDraftC
 
       <section id="hr-requirements-panel-review" role="tabpanel" aria-labelledby="hr-requirements-tab-review" hidden={activeView !== 'review'} data-hr-requirements-review-items>
         <h3>{t('hrUx.requirements.reviewHeading')} ({reviewIds.size})</h3>
-        {allIssues.filter((item) => externalStatus(item) === 'requiresReview').map((item) => renderIssue(item, true))}
+        {allIssues.filter((item) => externalStatus(item) === 'requiresReview').map((item) => renderIssue(item, true, 'review'))}
         {interviewPlan.safetyWarnings.map((warning) => (
-          <article key={warning.id} data-hr-requirement-safety-warning={warning.requirementId} data-review-status={safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] ?? 'requiresReview'}>
+          <article key={warning.id} id={`hr-search-safety-warning-${warning.requirementId}`} tabIndex={-1} data-hr-requirement-safety-warning={warning.requirementId} data-review-status={safetyReviewStatuses[safetyReviewKey(warning.id, warning.sourceText)] ?? 'requiresReview'}>
             <h4>{t('hrAlpha.interview.safety')}</h4>
             <p>{warning.explanation}</p>
             <blockquote>{warning.sourceText}</blockquote>

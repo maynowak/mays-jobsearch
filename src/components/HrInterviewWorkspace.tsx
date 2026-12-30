@@ -190,7 +190,7 @@ export default function HrInterviewWorkspace({
         {t('hrUx.interview.regenerate')}
       </button>
 
-      <section aria-label={t('hrAlpha.interview.objective')} data-hr-interview-objective>
+      <section id="hr-search-interview-objective" aria-label={t('hrAlpha.interview.objective')} data-hr-interview-objective>
         <h3>{t('hrAlpha.interview.objective')}</h3>
         <p>{plan.objective}</p>
         <label>{t('hrUx.interview.mode')}
@@ -238,10 +238,11 @@ export default function HrInterviewWorkspace({
                 <article key={question.id} className="hr-ux-interview-question-card">
                   <details
                     className="hr-ux-disclosure hr-ux-interview-question"
+                    id={`hr-search-interview-question-${question.id}`}
                     data-hr-interview-question={question.id}
                     data-hr-interview-category={question.category}
                   >
-                    <summary><span data-hr-interview-question-text>{question.question}</span></summary>
+                    <summary id={`hr-search-interview-summary-${question.id}`}><span data-hr-interview-question-text>{question.question}</span></summary>
                     {question.requirementId ? (
                       <p
                         data-hr-interview-requirement={question.requirementId}
@@ -284,12 +285,13 @@ export default function HrInterviewWorkspace({
         <h3>{t('hrAlpha.interview.agenda')}</h3>
         <button type="button" data-hr-interview-agenda-reset onClick={resetAgenda}>{t('hrUx.interview.resetAgenda')}</button>
         {agenda.map((item) => (
-          <article key={item.id} data-hr-interview-agenda-item={item.id}>
+          <article key={item.id} id={`hr-search-interview-agenda-${item.id}`} data-hr-interview-agenda-item={item.id}>
             <button type="button" data-hr-interview-agenda-move="up" disabled={agenda[0]?.id === item.id} onClick={() => moveAgendaItem(item.id, -1)}>{t('hrUx.interview.moveUp')}</button>
             <button type="button" data-hr-interview-agenda-move="down" disabled={agenda.at(-1)?.id === item.id} onClick={() => moveAgendaItem(item.id, 1)}>{t('hrUx.interview.moveDown')}</button>
             <label>
               {t('hrAlpha.interview.agendaTitle')}
               <input
+                id={`hr-search-interview-agenda-title-${item.id}`}
                 data-hr-interview-agenda-title-input={item.id}
                 value={item.title}
                 onChange={(event) => updateAgendaItem(item.id, { title: event.target.value })}
@@ -340,6 +342,8 @@ export default function HrInterviewWorkspace({
         {plan.safetyWarnings.map((warning) => (
           <article
             key={warning.id}
+            id={`hr-search-interview-safety-${warning.requirementId}`}
+            tabIndex={-1}
             data-hr-interview-safety-warning={warning.requirementId}
             data-hr-interview-safety-source={warning.sourceText}
             data-hr-interview-safety-classification={warning.classification}

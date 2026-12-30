@@ -61,6 +61,7 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId, onSnaps
   const renderStage = (stage: HrApprovalStage, index: number) => (
     <article
       key={stage.id}
+      id={`hr-search-approval-${stage.sourceStepId}`}
       data-testid="hr-approval-stage"
       data-stage-id={stage.id}
       data-source-step-id={stage.sourceStepId}
@@ -159,7 +160,7 @@ export default function HrApprovalWorkflowPanel({ process, modeByStepId, onSnaps
         {analysis.suggestions.length === 0 ? (
           <p data-testid="hr-approval-suggestions-none">{t('hrAlpha.approval.suggestionsNone')}</p>
         ) : (
-          <div data-testid="hr-approval-suggestions">
+          <div id="hr-search-approval-suggestions" data-testid="hr-approval-suggestions">
             {analysis.suggestions.map((suggestion) => (
               <article
                 key={suggestion.id}

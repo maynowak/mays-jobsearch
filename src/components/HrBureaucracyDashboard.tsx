@@ -41,7 +41,7 @@ export default function HrBureaucracyDashboard({ original, proposal, deadlineDra
         <h3>{t('hr03.dashboard.summary')}</h3>
         <div className="hr-alpha-demo__shortcuts">
           {model.metrics.map((item) => (
-            <article key={item.id} data-hr03-dashboard-metric={item.id} data-basis={item.basis}>
+            <article key={item.id} id={`hr-search-bureaucracy-${item.id}`} data-hr03-dashboard-metric={item.id} data-basis={item.basis}>
               <h4>{t(metricLabelKey(item.id))}</h4>
               <p data-hr03-dashboard-value>{formatValue(item)} {item.value !== null ? t(`hr03.dashboard.unit.${item.unit}`) : ''}</p>
               <p data-hr03-dashboard-basis>{t(`hr03.dashboard.basis.${item.basis}`)}</p>

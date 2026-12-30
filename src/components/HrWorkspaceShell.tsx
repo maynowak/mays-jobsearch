@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../i18n';
 import {
   HR_BACK_TO_CAREER_ITEM_ID,
@@ -7,7 +7,15 @@ import {
   HR_QUICK_NAVIGATION_GROUPS,
   resolveHrNavigationSection,
 } from '../lib/hrNavigation';
-import type { HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
+import type { HrDemoSnapshot, HrJobDescriptionDraft } from '../lib/hrAlphaContracts';
+import { createHrDemoSnapshot } from '../lib/hrDemoData';
+import {
+  HR_SEARCH_HIGHLIGHT_MS,
+  createHrSearchIndex,
+  normalizeHrSearchText,
+  type HrSearchNavigationRequest,
+  type HrSearchResult,
+} from '../lib/hrSearchIndex';
 import type {
   HrCommunicationWorkspaceSnapshot,
   HrInterviewWorkspaceSnapshot,
@@ -24,6 +32,7 @@ import HrRequirementsWorkspace from './HrRequirementsWorkspace';
 import HrInterviewWorkspace from './HrInterviewWorkspace';
 import HrCommunicationWorkspace from './HrCommunicationWorkspace';
 import HrDataWorkspace from './HrDataWorkspace';
+import HrWorkspaceSearch from './HrWorkspaceSearch';
 import DashboardNavigation, {
   DashboardSectionSwitcher,
   type DashboardNavigationItem,
@@ -42,7 +51,7 @@ interface Props {
 }
 
 const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [layoutVariant, setLayoutVariant] = useState<'compact' | 'wide'>('compact');
   const [jobDescriptionDraft, setJobDescriptionDraft] = useState<HrJobDescriptionDraft>({
     title: '',
@@ -57,6 +66,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   const [interviewSnapshot, setInterviewSnapshot] = useState<HrInterviewWorkspaceSnapshot | undefined>();
   const [processSnapshot, setProcessSnapshot] = useState<HrProcessWorkspaceSnapshot | undefined>();
   const [communicationSnapshot, setCommunicationSnapshot] = useState<HrCommunicationWorkspaceSnapshot | undefined>();
+  const [overviewSnapshot, setOverviewSnapshot] = useState<HrDemoSnapshot>(createHrDemoSnapshot);
   const [selectionResetRequest, setSelectionResetRequest] = useState({ generation: 0, datasetIds: [] as string[] });
   const invalidateResetDatasets = (datasetIds: string[]) => {
     setSelectionResetRequest((current) => ({ generation: current.generation + 1, datasetIds }));
@@ -75,6 +85,18 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
   const [pendingTargetId, setPendingTargetId] = useState<string | null>(null);
   const [newWorkPanelOpen, setNewWorkPanelOpen] = useState(false);
   const [interviewPanelOpen, setInterviewPanelOpen] = useState(false);
+  const [searchNavigationRequest, setSearchNavigationRequest] = useState<HrSearchNavigationRequest | null>(null);
+  const searchRequestCounter = useRef(0);
+  const searchHighlightTimerRef = useRef<number | null>(null);
+
+  const searchIndex = useMemo(() => createHrSearchIndex({
+    lang,
+    t,
+    overview: overviewSnapshot,
+    jobDescription: jobDescriptionDraft,
+    process: processSnapshot,
+    communication: communicationSnapshot,
+  }), [communicationSnapshot, jobDescriptionDraft, lang, overviewSnapshot, processSnapshot, t]);
 
   const navigationItems: readonly DashboardNavigationItem[] = [
     ...HR_NAVIGATION_SECTIONS.map((section) => ({
@@ -104,6 +126,75 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
     setPendingTargetId(null);
   }, [activeSection, pendingTargetId]);
 
+  const clearSearchHighlight = () => {
+    if (searchHighlightTimerRef.current !== null) {
+      window.clearTimeout(searchHighlightTimerRef.current);
+      searchHighlightTimerRef.current = null;
+    }
+    document.querySelectorAll('[data-hr-search-hit="true"]').forEach((element) => {
+      element.removeAttribute('data-hr-search-hit');
+    });
+  };
+
+  useEffect(() => {
+    if (!searchNavigationRequest) return undefined;
+    const { query, result } = searchNavigationRequest;
+    const revealTimer = window.setTimeout(() => {
+      clearSearchHighlight();
+      const anchor = document.getElementById(result.navigationTarget.anchor)
+        ?? (result.area === 'requirements' ? document.getElementById('hr-requirements-title') : null);
+      if (!anchor) return;
+      let parentDetails = anchor.closest('details');
+      while (parentDetails) {
+        parentDetails.open = true;
+        parentDetails = parentDetails.parentElement?.closest('details') ?? null;
+      }
+      const explicitFocus = result.navigationTarget.focusId
+        ? document.getElementById(result.navigationTarget.focusId)
+        : null;
+      const anchorFocusable = anchor.matches('input, textarea, select, button, summary, [tabindex]')
+        ? anchor
+        : null;
+      const innerFocusable = anchor.querySelector<HTMLElement>(
+        'input:not([type="checkbox"]):not([type="radio"]), textarea, select, button, summary, [tabindex], h1, h2, h3, h4, h5, h6',
+      );
+      const target = explicitFocus ?? anchorFocusable ?? innerFocusable ?? anchor;
+      const reduceMotion = typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      anchor.scrollIntoView?.({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+      if ((target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) && query) {
+        const lowerValue = target.value.toLocaleLowerCase();
+        const terms = normalizeHrSearchText(query).split(' ').filter(Boolean);
+        const matchedTerm = terms.find((term) => lowerValue.includes(term));
+        if (matchedTerm) {
+          const start = lowerValue.indexOf(matchedTerm);
+          target.setSelectionRange(start, start + matchedTerm.length);
+        }
+      }
+      anchor.setAttribute('data-hr-search-hit', 'true');
+      searchHighlightTimerRef.current = window.setTimeout(() => {
+        anchor.removeAttribute('data-hr-search-hit');
+        searchHighlightTimerRef.current = null;
+      }, HR_SEARCH_HIGHLIGHT_MS);
+    }, 0);
+    return () => window.clearTimeout(revealTimer);
+  }, [searchNavigationRequest]);
+
+  useEffect(() => () => {
+    if (searchHighlightTimerRef.current !== null) window.clearTimeout(searchHighlightTimerRef.current);
+  }, []);
+
+  const handleSearchSelect = (result: HrSearchResult, query: string) => {
+    const target = result.navigationTarget;
+    searchRequestCounter.current += 1;
+    setActiveSection(resolveHrNavigationSection(target.section).id);
+    setActiveQuickDestination(target.quickTargetId ?? null);
+    setNewWorkPanelOpen(target.disclosureId === 'newWork');
+    setInterviewPanelOpen(target.disclosureId === 'interview');
+    setSearchNavigationRequest({ requestId: searchRequestCounter.current, query, result });
+  };
+
   const handleSelect = (id: string) => {
     if (id === HR_BACK_TO_CAREER_ITEM_ID) {
       onBackToCareer?.();
@@ -118,9 +209,13 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
       .find((destination) => destination.sectionId === sectionId);
     setActiveQuickDestination(firstDestination?.id ?? null);
     setPendingTargetId(null);
+    setSearchNavigationRequest(null);
+    clearSearchHighlight();
   };
 
   const handleQuickNavigate = (destinationId: string, sectionId: string, targetId: string) => {
+    setSearchNavigationRequest(null);
+    clearSearchHighlight();
     setActiveQuickDestination(destinationId);
     setActiveSection(resolveHrNavigationSection(sectionId).id);
     setNewWorkPanelOpen(destinationId === 'newWork');
@@ -168,6 +263,8 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
         <p className="field-hint">{t('workspace.hr.notice')}</p>
         <p className="field-hint">{t('workspace.hr.dataNote')}</p>
       </Card>
+
+      <HrWorkspaceSearch index={searchIndex} onSelectResult={handleSearchSelect} />
 
       {/* Responsive-Umschaltung über die bestehenden Dashboard-Klassen:
           Desktop zeigt die Sidebar, ≤767px den kompakten Bereichswechsel. */}
@@ -240,7 +337,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
               </div>
             </nav>
             <div data-hr-module="overview" tabIndex={-1} hidden={activeSection !== 'overview'} inert={activeSection !== 'overview'}>
-              <HrDemoOverview onNavigate={setActiveSection} />
+              <HrDemoOverview onNavigate={setActiveSection} onSnapshotChange={setOverviewSnapshot} />
             </div>
             <div data-hr-module="recruiting" tabIndex={-1} hidden={activeSection !== 'recruiting'} inert={activeSection !== 'recruiting'}>
               <HrJobDescriptionWorkspace
@@ -248,6 +345,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                 onDraftChange={setJobDescriptionDraft}
                 workIntelligenceOpen={newWorkPanelOpen}
                 onWorkIntelligenceToggle={setNewWorkPanelOpen}
+                searchNavigationRequest={searchNavigationRequest}
               />
             </div>
             <div data-hr-module="processManagement" tabIndex={-1} hidden={activeSection !== 'processManagement'} inert={activeSection !== 'processManagement'}>
@@ -259,6 +357,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                 onDraftChange={setJobDescriptionDraft}
                 onOpenInterview={openInterviewPanel}
                 onSnapshotChange={setRequirementsSnapshot}
+                searchNavigationRequest={searchNavigationRequest}
               />
               <details
                 className="hr-ux-disclosure hr-workspace-shell__panel-disclosure"
@@ -276,7 +375,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
               </details>
             </div>
             <div data-hr-module="communication" tabIndex={-1} hidden={activeSection !== 'communication'} inert={activeSection !== 'communication'}>
-              <HrCommunicationWorkspace onSnapshotChange={setCommunicationSnapshot} onDatasetsReset={invalidateResetDatasets} />
+              <HrCommunicationWorkspace onSnapshotChange={setCommunicationSnapshot} onDatasetsReset={invalidateResetDatasets} searchNavigationRequest={searchNavigationRequest} />
             </div>
             <div data-hr-module="dataExchange" tabIndex={-1} hidden={activeSection !== 'dataExchange'} inert={activeSection !== 'dataExchange'}>
               <HrDataWorkspace

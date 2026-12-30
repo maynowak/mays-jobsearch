@@ -13,11 +13,13 @@ import {
 } from '../lib/hrCommunicationTemplates';
 import { useAccessibleDialog } from '../lib/useAccessibleDialog';
 import type { HrCommunicationWorkspaceSnapshot } from '../lib/hrWorkspaceData';
+import { hrSearchTemplateIdFromSourceId, type HrSearchNavigationRequest } from '../lib/hrSearchIndex';
 
 interface Props {
   initialTemplateId?: HrCommunicationTemplateId;
   onSnapshotChange?: (snapshot: HrCommunicationWorkspaceSnapshot) => void;
   onDatasetsReset?: (datasetIds: string[]) => void;
+  searchNavigationRequest?: HrSearchNavigationRequest | null;
 }
 
 interface EditableTemplateFields {
@@ -34,7 +36,7 @@ const findTemplate = (
 ): HrCommunicationTemplate =>
   templates.find((template) => template.id === id) ?? templates[0];
 
-export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshotChange, onDatasetsReset }: Props) {
+export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshotChange, onDatasetsReset, searchNavigationRequest }: Props) {
   const { lang, t } = useLang();
   const templates = useMemo(() => createHrCommunicationTemplates(lang), [lang]);
   const [selectedId, setSelectedId] = useState<HrCommunicationTemplateId>(
@@ -132,6 +134,15 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
     onSnapshotChange?.({ templates: workspaceTemplates, selectedTemplateId: selectedId });
   }, [onSnapshotChange, selectedId, workspaceTemplates]);
 
+  useEffect(() => {
+    if (!searchNavigationRequest || searchNavigationRequest.result.area !== 'communication') return;
+    const templateId = hrSearchTemplateIdFromSourceId(searchNavigationRequest.result.sourceId);
+    if (templateId && HR_COMMUNICATION_TEMPLATE_IDS.includes(templateId)) {
+      setSelectedId(templateId);
+      setCopyState('idle');
+    }
+  }, [searchNavigationRequest]);
+
   const selectTemplate = (id: HrCommunicationTemplateId) => {
     setSelectedId(id);
     setCopyState('idle');
@@ -228,6 +239,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
       <label>
         {t('hrAlpha.communication.template')}
         <select
+          id="hr-search-communication-template"
           data-hr-communication-template-select
           value={template.id}
           onChange={(event) =>
@@ -255,6 +267,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
           <label>
             {t('hrAlpha.communication.subject')}
             <textarea
+              id="hr-search-communication-subject"
               data-hr-communication-subject-input
               rows={2}
               value={draft.subject}
@@ -264,6 +277,7 @@ export default function HrCommunicationWorkspace({ initialTemplateId, onSnapshot
           <label>
             {t('hrAlpha.communication.body')}
             <textarea
+              id="hr-search-communication-body"
               data-hr-communication-body-input
               rows={10}
               value={draft.body}
