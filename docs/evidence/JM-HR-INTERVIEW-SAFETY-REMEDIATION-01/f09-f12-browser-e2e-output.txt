@@ -1,0 +1,11 @@
+npm notice run mays-job-matcher@2.18.0 dev
+npm notice run vite --host 127.0.0.1 --port 44021 --bypass-lock
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./src/lib/bingVerification" without a file extension (vite.config.ts:5:40). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+12:02:25 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.0  ready in 265 ms
+
+  ➜  Local:   http://127.0.0.1:44021/
+PASS HR workspace isolation/browser matrix: 320, 390, 430, 768, 1024, 1440px; keyboard; DE/EN; no additional API requests

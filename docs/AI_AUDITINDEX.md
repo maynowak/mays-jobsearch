@@ -15,8 +15,8 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 955 |
-| Einträge mit Report-Verweis | 907 |
+| Log-Einträge | 956 |
+| Einträge mit Report-Verweis | 908 |
 | Verknüpfte Reports | 879 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
@@ -28,6 +28,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02 | **PARTIAL** — 138 focused tests, build, six-width synthetic browser E2E, `git diff --check` and audit-index check pass; full suite timed out after failures across other suites; owner/privacy decision and commit/push pending | docs/reports/MAYS-HR-DATA-WORKSPACE-02-EXECUTION_LOG.md |
 | 2026-12-28 | MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01 | **READY_FOR_OWNER_DECISION** — six specific test failures reproduced on baseline; full suite still timed out without final summary; local communication content can include personal/confidential data and is currently shown directly after selection | docs/reports/MAYS-HR-DATA-WORKSPACE-02-ACCEPTANCE-RECOVERY-01.md |
 | 2026-12-29 | MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE | **FUNCTIONAL ACCEPTANCE PASS / SECURITY EVIDENCE PARTIAL / FULL SUITE INCOMPLETE / RELEASE NOT GRANTED** — owner decision keeps HR local-alpha fixtures independently available with synthetic provenance; dataset-scoped source-reset invalidation and identity-bound local HR shell pass; lifecycle 126 PASS, auth/BFF 218 PASS, HR/MOCEF 144 PASS (groups overlap); browser reload E2E/build/audit/diff pass | docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md |
+| 2026-12-30 | JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 | **IMPLEMENTED / VERIFIED LOCAL / UNPUSHED / 20-OF-20 ACCEPTANCE PASS** — F09/F10/F11/F12 fixed in existing HR safety pipeline; original 90/90 matrix retained; 34/34 exploratory matrix; 124/124 total matrix; no push/integration/main merge/release/tag/deployment | docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **LOCAL INTEGRATION COMPLETE / VALIDATION PASS / CHECKPOINT CREATED / NO PUSH** — source HR safety remediation including preview evidence merged with explicit history into existing 2.18.0 candidate; audit and report indexes regenerated canonically; no main merge, integration push, release, tag or production deployment | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 | **PUSHED / PREVIEW ACCEPTANCE PASS / REGRESSION PASS** — feature branch fast-forwarded to `5e03ab2bf8d86e55173a41e80570e4dbe4668d1e`; both Vercel previews READY/success at exact commit/version 2.18.0; F01/F02/F06/F07/F08, mixed, stale, Career/HR and no-extra-API checks PASS with synthetic demo data; no integration/main merge/deploy/release/tag | docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md |
 | 2026-12-30 | JM-HR-INTERVIEW-SAFETY-REMEDIATION-01 | **20/20 ACCEPTANCE PASS; ORIGINAL_INPUTS=45/45; DE_EN_TESTS=90/90 PASS; IMPLEMENTATION_CHANGED=NO** — no production source change; F01/F02/F06/F07/F08 preserved; no push/preview/integration/main merge/deploy/release/tag | docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md |

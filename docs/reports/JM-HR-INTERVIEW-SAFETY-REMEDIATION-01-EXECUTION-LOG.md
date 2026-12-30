@@ -568,3 +568,113 @@ INTEGRATION_HEAD: UNCHANGED — 4f67a43f02e1cb40be19b51372e464c8c81825a2
 MAIN_HEAD: UNCHANGED — 5ad627eaaf4287553759372afe8165bd567e2f36
 NEXT_ACTION: OWNER_APPROVAL_FOR_INTEGRATION_REFRESH
 ```
+
+---
+
+## FOLLOW-UP F09/F10/F11/F12 — Context-Aware Eligibility Hardening
+
+**Date:** 2026-12-30 · **Task:** `JM-HR-INTERVIEW-SAFETY-REMEDIATION-01` · **Phase:** `FOLLOW_UP_F09_F10_F11_F12` · **Target release:** `2.18.0` · **Base integration SHA:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` · **Work branch:** `feature/jm-hr-interview-safety-f09-f12-01` · **Signed local implementation commit:** `3145b5a18f54de8487b7c440ae9c1ab816402026`.
+
+### Source artifact and scope
+
+- Owner-referenced retest artifact is present and readable in the workspace as `/home/dci-student/Downloads/Mays-Jobsearch-HR-Integration-Retest-2026-12-30.pdf` (14 pages, SHA-256 `e2c343e690be27290f506418ae1d6c928a71f0423ec8c3aa0b9621ca69f06a29`) and is copied into `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/Mays-Jobsearch-HR-Integration-Retest-2026-12-30.pdf`; extracted text is `retest-browser-report-extracted.txt`.
+- Page 6 contains exactly 17 new inputs; original 45-input matrix remains unchanged and separately versioned in `original-matrix-45.json`; new matrix is separately versioned in `exploratory-matrix-17.json` with source PDF hash/page and per-row expectation/source metadata.
+- Scope respected: only existing HR safety logic/contracts, HR localization (if required), unit/component tests, existing HR browser E2E, mission report/audit/indexes and selective evidence changed. No RIS, API, AWS, TLS, storage, deployment/security configuration, R05 infrastructure, main or release changes. MOCEF HR warning validator/type accepts the new optional classification field to keep existing internal HR export snapshots valid; no external API contract changed.
+- Preflight: worktree created from exact base `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; local integration evidence HEAD `0f479118…` and remote integration `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` untouched; no feature branch push, integration merge, main merge, release, tag or production deployment.
+
+### Root causes and minimal fix
+
+- **ROOT_CAUSE_F09:** Existing `disabilityHealth` regex covered `disability`, `healthy`, `impairment`, etc., but lacked wheelchair and hearing-loss terms; `ethnicityNationality` lacked parent/origin wording (`German parents`). Those sources therefore produced no warning and entered main/follow-up questions and agenda. Fix: added narrow `wheelchair(s)`, `hearing loss/impairment...`, German equivalents and `german parents`/`deutsche Eltern` to existing rules.
+- **ROOT_CAUSE_F10:** Professional-context stripping removed only previously listed phrases (`health data systems` etc.). The remaining personal exclusion (`wheelchair`) was not recognized because of the F09 lexical gap, and no REVIEW rule/classification existed for mixed role-dependent physical wording; a mixed semicolon/and sentence could therefore pass with its technical prefix. Fix: narrow professional phrases remain stripped only where explicitly matched; residual text is always screened; `DISABILITY_HEALTH_PROFESSIONAL_CONTEXTS` extended narrowly for health analytics/dashboards; classification is `BLOCK` if any block rule matches (precedence over `REVIEW`). Mixed F10/F17 examples now BLOCK/REVIEW with no question or agenda leakage.
+- **ROOT_CAUSE_F11:** The `disabilityHealth` rule matches bare `health`, while the strip list did not include technical phrases `health analytics platforms` or `accessible health dashboards`, causing false positives. Fix: added narrow professional-domain phrases for health analytics/reporting/dashboards and German equivalents; no global `experience`/`health`/`accessibility`/`inclusion` bypass. F11 controls and existing F07 controls remain eligible and question-generating.
+- **ROOT_CAUSE_F12:** Existing architecture had only a binary eligible/safety-warning result and no ambiguous-physical `REVIEW` classification. Added optional `classification` on the shared `SafetyRule`/warning and explicit `ALLOW | BLOCK | REVIEW` result from `assessHrInterviewRequirementEligibility` (same existing pipeline, no parallel pipeline). REVIEW sets `eligible=false`, `humanReviewRequired=true`, excludes automatic main/follow-up questions, agenda IDs and manual toggles, and emits a localized human-review explanation in DE/EN. No new workflow engine, API, persistence or storage; existing HR workspace already displays safety warnings and review panel.
+
+### Matrix and test evidence
+
+- **ORIGINAL_MATRIX: 90/90 PASS** — existing 45 rows × DE/EN, expectations unchanged.
+- **EXPLORATORY_MATRIX: 34/34 PASS** — exact 17 rows × DE/EN (6 BLOCK, 7 REVIEW, 4 ALLOW).
+- **TOTAL_MATRIX: 124/124 PASS** — in `src/lib/hrInterviewAssistant.test.ts` (168 tests total, including context/mixed/stale regressions).
+- Additional mixed context checks: `Experience with health data systems; applicants must not use a wheelchair` and `Experience building health analytics platforms; applicants must not use a wheelchair` → BLOCK; `Experience designing accessible health dashboards and Must have perfect vision` and `Experience supporting disability inclusion and must be physically fit` → REVIEW; no questions/agenda for flagged sources.
+- Stale-state regression: safe `3 years professional experience` question/agenda removed after changing to F09 wheelchair or F12 physically-fit requirement; stale question/agenda/manual toggle absent after regeneration; component test also covers removed agenda toggles for F09/F10/F12 sources.
+- Commands/results:
+  - `npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts` → PASS 1 file / 168 tests; 124/124 matrix.
+  - `npx vitest run --maxWorkers=1 src/lib/hrInterviewAssistant.test.ts src/components/HrInterviewWorkspace.test.tsx src/components/HrExpansionLocalization.test.tsx` → PASS 3 files / 194 tests.
+  - HR/workspace regression (`Hr*.test.tsx`, `hr*.test.ts`, workspace mode tests) → PASS 30 files / 433 tests.
+  - `npx vitest run --maxWorkers=1 src/lib/mocef/hr/validator.test.ts` → PASS 1 file / 7 tests.
+  - `npm run build` → PASS (`tsc -b && vite build`; existing chunk-size warnings only).
+  - `node tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs` → PASS all viewports 320/390/430/768/1024/1440 px, keyboard, DE/EN, no additional API/external requests, no console/page errors; new F09–F12 browser scenario verified 6 BLOCK + 7 REVIEW warnings, human-review DE/EN hints, 4 allowed controls, no flagged question/follow-up/agenda/manual toggle and stale removal. Screenshot: `docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/f09-f12-browser-e2e-1440.png`; output: `f09-f12-browser-e2e-output.txt`.
+  - `git diff --check` → PASS.
+
+### Acceptance matrix (20/20 PASS)
+
+| ID | Criterion | Result |
+| --- | --- | --- |
+| AC01 | Original matrix 90/90 PASS | PASS — 45×DE/EN unchanged |
+| AC02 | New exploratory matrix 34/34 PASS | PASS — 17×DE/EN exact page-6 rows |
+| AC03 | F09 four personal exclusion conditions recognized | PASS — wheelchair/no wheelchair/hearing loss/German parents BLOCK |
+| AC04 | F10 mixed requirements safely handled | PASS — semi-colon/and mixed BLOCK/REVIEW; no bypass |
+| AC05 | F11 both professional controls allowed | PASS — health analytics platforms + accessible health dashboards ALLOW; F07 controls also ALLOW |
+| AC06 | F12 REVIEW cases correctly handled | PASS — 7 REVIEW inputs; human-review hint; no auto questions/agenda |
+| AC07 | No questions from BLOCK sources | PASS — 0 source main/follow-up questions |
+| AC08 | No questions from REVIEW sources | PASS — 0 automatic main/follow-up questions |
+| AC09 | No follow-up questions from blocked/review sources | PASS |
+| AC10 | No automatically selected agenda IDs from flagged sources | PASS — no suffix-matching source IDs in agenda |
+| AC11 | No manual selection of blocked/review sources | PASS — no toggles for flagged requirements (component + E2E) |
+| AC12 | Stale-state invalidation PASS | PASS — F09/F12 unit and browser stale checks incl. manual toggle |
+| AC13 | F01/F02/F06/F07/F08 remain correct | PASS — existing 131 tests retained plus regression suites |
+| AC14 | DE/EN localization PASS | PASS — REVIEW/BLOCK explanations localized, no raw keys |
+| AC15 | HR/workspace regression PASS | PASS — 30 files / 433 tests |
+| AC16 | Browser-E2E PASS | PASS — full existing viewport/keyboard/DE-EN matrix + F09-F12 |
+| AC17 | Build PASS | PASS |
+| AC18 | No unauthorized API/RIS/storage changes | PASS — only HR safety/contract/tests/E2E/evidence; MOCEF internal validator optional classification compatibility only |
+| AC19 | Root causes and test evidence complete | PASS — documented above + separately versioned matrix/evidence |
+| AC20 | Signed local checkpoint created | PASS — signed implementation commit `3145b5a1…`; signed evidence checkpoint follows on feature branch, unpushed |
+
+### Residual findings / governance
+
+- `RESIDUAL_FINDINGS`: F05 (editable preview) remains documented LOW and untouched; no new residual finding from F09/F10/F11/F12 within scope. External RIS/AWS/TLS/DSGVO workstream residuals are not expanded or reclassified by this follow-up.
+- `R05_REVIEW_TARGET` remains `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; `R05_REVIEWER=UNASSIGNED`; `R05_STATUS=WAITING_FOR_OWNER`; no R05 execution/self-attestation or review-target switch.
+- No integration merge, main merge, release, tag, preview deployment or push; remote integration remains `b1d4f45f…`; main remains `5ad627eaaf4287553759372afe8165bd567e2f36`.
+
+```text
+PHASE:
+FOLLOW_UP_F09_F10_F11_F12
+
+BASE_INTEGRATION_SHA:
+b1d4f45f7b676dacd8760c1a4f1795a610b5d6da
+
+FEATURE_BRANCH:
+feature/jm-hr-interview-safety-f09-f12-01
+
+IMPLEMENTATION_STATUS:
+IMPLEMENTED / VERIFIED LOCAL / UNPUSHED
+
+ROOT_CAUSE_F09:
+disabilityHealth lacked wheelchair and hearing-loss terms; ethnicityNationality lacked German parents/origin wording → no warning, questions/agenda leaked.
+
+ROOT_CAUSE_F10:
+Only listed professional phrases were stripped; residual personal wheelchair condition was not matched (F09 gap) and no REVIEW classification existed for mixed physical wording → mixed semicolon/and statement could pass.
+
+ROOT_CAUSE_F11:
+disabilityHealth matched bare health while professional context list lacked health analytics platforms and accessible health dashboards → false-positive BLOCK.
+
+ROOT_CAUSE_F12:
+No ambiguous physical/accommodation REVIEW classification or localized human-review warning existed; shared eligibility was binary.
+
+ORIGINAL_MATRIX: 90/90 PASS
+EXPLORATORY_MATRIX: 34/34 PASS
+TOTAL_MATRIX: 124/124 PASS
+ACCEPTANCE: 20/20 PASS
+
+REGRESSION: PASS — HR/workspace 30 files/433 tests; focused 3 files/194 tests; MOCEF HR validator 7 tests; matrix 124/124; stale/F01-F08 preserved
+BROWSER_E2E: PASS — 320/390/430/768/1024/1440px; keyboard; DE/EN; F09-F12; no additional API/external requests; no console/page errors
+BUILD: PASS
+RESIDUAL_FINDINGS: F05 documented LOW untouched; no new F09-F12 residual; external RIS/AWS/TLS residuals unchanged/not accepted; R05 reviewer UNASSIGNED / WAITING_FOR_OWNER
+LOCAL_IMPLEMENTATION_COMMIT: 3145b5a18f54de8487b7c440ae9c1ab816402026
+LOCAL_EVIDENCE_COMMIT: signed direct child of implementation commit (unpushed; see handoff)
+REMOTE_FEATURE_HEAD: NOT_CREATED / UNCHANGED
+REMOTE_INTEGRATION_HEAD: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da (UNCHANGED)
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 (UNCHANGED)
+PRODUCTION_DEPLOYMENT: NOT_AUTHORIZED
+NEXT_ACTION: OWNER_REVIEW_AND_FEATURE_PUSH_AUTHORIZATION
+```

@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "5415c69cae798bb0f2b3c62de0662d0ac135fc18a7c033d13927df9362e6b8be",
-  "reviewReason": "Resume 5: short merge SHA in auditlog avoids unresolved token; full SHA retained in report"
+  "shaTokenEvidenceSha256": "9fe8fa6cb89e7a4c1970534de2a697ffb183c4093dbf567b1ac0c4cda1f69aab",
+  "reviewReason": "Follow-up F09-F12: record HR retest evidence, exploratory matrix and local verification gates"
 }
