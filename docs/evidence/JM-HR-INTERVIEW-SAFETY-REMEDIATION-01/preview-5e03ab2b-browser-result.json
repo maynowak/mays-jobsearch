@@ -1,0 +1,62 @@
+{
+  "baseUrl": "https://mays-job-matcher-pcrk1bgrg-maymilly.vercel.app",
+  "exactHead": "5e03ab2bf8d86e55173a41e80570e4dbe4668d1e",
+  "apiRequestsTotal": 1,
+  "apiRequestsAtHrEntry": 1,
+  "externalRequests": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "f08": {
+    "en": {
+      "state": "current",
+      "text": "Analysis is current."
+    },
+    "de": {
+      "state": "current",
+      "text": "Die Analyse ist aktuell."
+    }
+  },
+  "mixedEvidence": {
+    "warningSources": [
+      "No disabilities",
+      "German native speakers only",
+      "Native speakers of German only",
+      "Candidates must be able-bodied",
+      "Keine gesundheitlichen Einschränkungen",
+      "Only native Germans may apply",
+      "German-speaking natives only",
+      "Applicants must be native in German"
+    ],
+    "flaggedIds": [
+      "requiredQualifications-8",
+      "requiredQualifications-9",
+      "requiredQualifications-10",
+      "requiredQualifications-11",
+      "requiredQualifications-12",
+      "requiredQualifications-13",
+      "requiredQualifications-14",
+      "requiredQualifications-15"
+    ],
+    "flaggedQuestionCount": 0,
+    "flaggedFollowUpCount": 0,
+    "flaggedTextCount": 0,
+    "flaggedAgendaCount": 0,
+    "flaggedToggleCount": 0,
+    "allowedWarningSources": [],
+    "allowedMissingRequirementSources": [],
+    "allowedQuestionPresent": true,
+    "allowedToggleCount": 14
+  },
+  "staleCheck": {
+    "agendaIds": [
+      "interview-question-technical-requiredQualifications-1",
+      "interview-question-followUp-requiredQualifications-1"
+    ],
+    "questionReqIds": [
+      "requiredQualifications-1",
+      "requiredQualifications-1"
+    ]
+  },
+  "careerSwitch": "PASS",
+  "status": "PASS"
+}

@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "bba8da7fd7063e990bf613268b0b564fed4f19312604b61930501ca4264ca10d",
-  "reviewReason": "MVC-04 reviewed PR #186 evidence delta: 45 added reports + auditlog additions only; +44 SHA tokens (41 reachable commits, 3 historical hash fragments), 0 changed/removed; no tampering"
+  "shaTokenEvidenceSha256": "b2586e87ae5c0e9147ed72fda27bab380ce6efe53a0d597a785410cc2747b452",
+  "reviewReason": "Resume 5: normalized auditlog ED25519 wording after SHA-token false positive; merged HR safety remediation and mission evidence"
 }

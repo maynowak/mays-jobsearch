@@ -12,6 +12,7 @@ import HrCommunicationWorkspace from './HrCommunicationWorkspace';
 import HrDeadlineWorkspace from './HrDeadlineWorkspace';
 import HrInterviewWorkspace from './HrInterviewWorkspace';
 import HrProcessRedundancyPanel from './HrProcessRedundancyPanel';
+import HrRequirementsWorkspace from './HrRequirementsWorkspace';
 import HrWorkIntelligencePanel from './HrWorkIntelligencePanel';
 
 afterEach(cleanup);
@@ -82,5 +83,33 @@ describe('HR expansion DE/EN localization and draft preservation', () => {
     expect(dueDate.value).toBe('2027-01-08');
     expect(container.querySelector<HTMLInputElement>('[data-hr-communication-placeholder-input="candidateName"]')?.value)
       .toBe('Alex Beispiel (Synthetic)');
+  });
+
+  it('renders the F08 current analysis status in DE and EN without raw i18n keys', () => {
+    localStorage.setItem('mj-lang', 'de');
+    const { container } = render(
+      <LangProvider>
+        <LanguageSwitch />
+        <HrRequirementsWorkspace />
+      </LangProvider>,
+    );
+
+    const status = () => container.querySelector('[data-hr-requirements-analysis-state]');
+    expect(status()).toHaveAttribute('data-hr-requirements-analysis-state', 'notRun');
+    fireEvent.click(container.querySelector('[data-hr-requirements-reanalyze]')!);
+    expect(status()).toHaveAttribute('data-hr-requirements-analysis-state', 'current');
+    expect(container.querySelector('[data-hr-requirements-freshness]')?.textContent).toContain('Die Analyse ist aktuell.');
+    expect(container.textContent).not.toContain('hrUx.analysis.current');
+
+    fireEvent.click(container.querySelector('[data-locale-switch]')!);
+    expect(status()).toHaveAttribute('data-hr-requirements-analysis-state', 'current');
+    expect(container.querySelector('[data-hr-requirements-freshness]')?.textContent).toContain('Analysis is current.');
+    expect(container.textContent).not.toContain('hrUx.analysis.current');
+    expect(container.textContent).not.toContain('hrUx.analysis.');
+
+    fireEvent.click(container.querySelector('[data-locale-switch]')!);
+    expect(status()).toHaveAttribute('data-hr-requirements-analysis-state', 'current');
+    expect(container.querySelector('[data-hr-requirements-freshness]')?.textContent).toContain('Die Analyse ist aktuell.');
+    expect(container.textContent).not.toContain('hrUx.analysis.');
   });
 });

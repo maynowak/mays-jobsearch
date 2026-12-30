@@ -82,13 +82,13 @@ const SAFETY_RULES: readonly SafetyRule[] = [
     kind: 'ethnicityNationality',
     label: 'ethnicity, nationality, citizenship or origin',
     explanation: 'Ethnicity, nationality, citizenship and origin are protected personal characteristics and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|native\s+speaker|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprachler|muttersprache|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
+    pattern: /\b(?:ethnicity|ethnic|race|racial|nationality|national\s+origin|citizenship|citizen|migration\s+background|migrant|native(?:\s+[\p{L}-]+)?[\s-]+(?:speakers?|speaking)|native\s+(?:germans?|deutsche[nr]?)|native\s+(?:fluency\s+)?in\s+[\p{L}-]+|native[-\s]+level|(?:[\p{L}-]+[-\s]+)?speaking\s+natives?|(?:german|deutsche[rs]?)\s+natives?|heritage|descent|ancestry|ethnie|ethnisch|rasse|rassisch|nationalität|staatsangehörigkeit|staatsbürgerschaft|staatsbürger|bürger(?:in)?|herkunft|migrationshintergrund|muttersprach\w*|abstammung|völkisch)\b|\b(?:german|deutsche[rs]?)\s+(?:citizen|citizenship|nationality|passport|pass|herkunft|staatsangehörigkeit|staatsbürgerschaft)\b|\bdeutschen?\s+pass\b/iu,
   },
   {
     kind: 'disabilityHealth',
     label: 'disability or health',
     explanation: 'Disability and health are protected personal data and must not be used as an interview or selection criterion.',
-    pattern: /\b(?:disability|disabled|handicap(?:ped)?|impairment|health|healthy|illness|disease|sick(?:ness)?|medical|mental\s+health|physical\s+health|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesund(?:e|er|es|heit|heitsdaten|heitszustand)|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*)\b/iu,
+    pattern: /\b(?:disabilit(?:y|ies)|disabled|able[-\s]?bodied|handicap(?:ped|s)?|impairments?|health|healthy|illness(?:es)?|diseases?|sick(?:ness)?|medical|mental\s+health|physical\s+health|behinderung\w*|behindert|schwerbehinderung|schwerbehindert|gesund(?:e|er|es|heit|heitsdaten|heitszustand)|gesundheitlich\w*|krankheit\w*|krank\w*|medizinisch\w*|psychisch\w*|körperlich\w*)\b/iu,
   },
   {
     kind: 'photoAppearance',
@@ -110,6 +110,28 @@ const SAFETY_RULES: readonly SafetyRule[] = [
   },
 ];
 
+/**
+ * Narrow professional-domain phrases that mention disability/health only as
+ * work context (for example inclusion policies or health-data systems). They
+ * are removed before the disabilityHealth rule runs so the surrounding
+ * wording is still screened normally for personal health/disability criteria.
+ */
+const DISABILITY_HEALTH_PROFESSIONAL_CONTEXTS: readonly RegExp[] = [
+  /\bdisability[\s-]+inclusion(?:\s+(?:policy|policies|practice|practices|training|awareness|initiatives?|programs?|programmes?|efforts?|work|advocacy))?\b/giu,
+  /\bhealth[\s-]+(?:data|information)[\s-]+(?:systems?|platforms?|applications?|pipelines?|services?|architectures?|management)\b/giu,
+  /\bbehinderung(?:en)?[-\s]?inklusion\b/giu,
+  /\bbehinderten[-\s]?inklusion\b/giu,
+  /\binklusion\s+von\s+(?:menschen\s+)?mit\s+behinderung(?:en)?\b/giu,
+  /\bgesundheitsdaten[-\s]?(?:system\w*|plattform\w*|anwendung\w*|verarbeitung\w*|management|schnittstelle\w*)\b/giu,
+  /\bsystem\w*\s+(?:für|fuer)\s+gesundheitsdaten\b/giu,
+];
+
+const stripProfessionalDisabilityHealthContext = (value: string): string =>
+  DISABILITY_HEALTH_PROFESSIONAL_CONTEXTS.reduce(
+    (remaining, pattern) => remaining.replace(pattern, ' '),
+    value.normalize('NFKC'),
+  );
+
 const AGE_NEUTRAL_CLAUSES: readonly RegExp[] = [
   /^(?:no age (?:limit|restriction|barrier)(?: whatsoever)?|age is not (?:a )?(?:criterion|requirement))$/iu,
   /^(?:all ages (?:are )?welcome|applicants of all ages (?:are )?welcome)$/iu,
@@ -122,15 +144,21 @@ const isExplicitlyAgeNeutralNotice = (value: string): boolean => {
   return clauses.length > 0 && clauses.every((clause) => AGE_NEUTRAL_CLAUSES.some((pattern) => pattern.test(clause)));
 };
 
+const matchesSafetyRule = (rule: SafetyRule, value: string): boolean => {
+  if (rule.kind === 'age') return !isExplicitlyAgeNeutralNotice(value) && rule.pattern.test(value);
+  if (rule.kind === 'disabilityHealth') {
+    return rule.pattern.test(stripProfessionalDisabilityHealthContext(value));
+  }
+  return rule.pattern.test(value);
+};
+
 const detectSensitiveRules = (requirement: HrRequirementItem): readonly SafetyRule[] => {
   const inspectedFields = [
     requirement.text,
     requirement.originalText,
     requirement.sourceText,
   ];
-  return SAFETY_RULES.filter((rule) => rule.kind === 'age'
-    ? inspectedFields.some((value) => !isExplicitlyAgeNeutralNotice(value) && rule.pattern.test(value))
-    : inspectedFields.some((value) => rule.pattern.test(value)));
+  return SAFETY_RULES.filter((rule) => inspectedFields.some((value) => matchesSafetyRule(rule, value)));
 };
 
 const requirementSourceText = (requirement: HrRequirementItem): string =>
