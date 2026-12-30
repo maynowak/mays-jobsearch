@@ -3,19 +3,19 @@
   "generator": "scripts/release-management/build-report-index.mjs",
   "scope": "docs/reports/** (recursive) + outside-scope artifacts + docs link check",
   "counts": {
-    "reportFilesTotal": 2220,
-    "topLevelReports": 881,
+    "reportFilesTotal": 2221,
+    "topLevelReports": 882,
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398803110
+    "bytes": 398817431
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 832,
+      "entries": 833,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-30",
-      "reportRefs": 871,
+      "reportRefs": 872,
       "prs": [
         1,
         2,
@@ -148,10 +148,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1195,
+      "tokens": 1196,
       "verified": true,
       "numericRunOrDeploymentIds": 112,
-      "uuidFragments": 80,
+      "uuidFragments": 81,
       "crossRepoRis": 44,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -728,6 +728,7 @@
       "675f21d0": "verified",
       "67913ec": "verified",
       "67af66a": "verified",
+      "67b03a32": "uuidFragments",
       "6803a220388c4d5372acaf8670d10a3a344c278c": "verified",
       "680dc59": "verified",
       "6847f3a3": "verified",
@@ -1631,7 +1632,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1038,
+    "files": 1039,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -8769,6 +8770,28 @@
       "assetRefCount": 0,
       "hasDeployEvidence": true,
       "flags": []
+    },
+    {
+      "path": "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-INTEGRATION-READINESS.md",
+      "bytes": 14321,
+      "contentHash": "17b2b0dabd39db4e",
+      "title": "JM-HR-UX-SEARCH-NAVIGATION — Evidence Closure & Integration Readiness",
+      "category": "ux",
+      "classification": "auto",
+      "status": null,
+      "firstDate": "2026-12-30",
+      "era": "auditlog-era",
+      "lastCommit": null,
+      "prs": [],
+      "auditlogReferenced": true,
+      "auditlogEntries": [
+        "2026-12-30 · JM-HR-UX-SEARCH-NAVIGATION-02"
+      ],
+      "assetRefCount": 0,
+      "hasDeployEvidence": true,
+      "flags": [
+        "no-status-marker"
+      ]
     },
     {
       "path": "docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md",

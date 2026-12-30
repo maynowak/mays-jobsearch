@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 968 |
-| Einträge mit Report-Verweis | 920 |
-| Verknüpfte Reports | 881 |
+| Log-Einträge | 969 |
+| Einträge mit Report-Verweis | 921 |
+| Verknüpfte Reports | 882 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -33,6 +33,7 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-30 | JM-HR-UX-SEARCH-NAVIGATION-01 | **PUSHED / ACTUAL-HEAD VERIFIED / BOTH PREVIEWS READY & EXACT-HEAD / UX 16/16 ON BOTH / SAFETY 124/124 PASS** — feature remote `1162a4bd33df7fc713b756357a334887100cabca`; both previews READY at exact full SHA and version 2.18.0; no integration/main merge, release, tag or production deployment | docs/reports/JM-HR-UX-SEARCH-NAVIGATION-01-DISCOVERY-AND-PLAN.md |
 | 2026-12-30 | JM-HR-UX-SEARCH-NAVIGATION-02 | **IMPLEMENTED / VERIFIED LOCAL / OWNER REVIEW PENDING / L01-L18 PASS / UX01-16 RERUN PASS** — mobile single-column HR layout repaired, sticky-header search scroll margins added, quick-navigation/sidebar containment and long-label wrapping fixed, compact collapsible search controls implemented, deterministisch Umlaut-/Digraph-/ß-Faltung plus original-position highlighting, DE/EN explanations and singular/plural labels corrected, duplicate search-clear icon removed | docs/reports/JM-HR-UX-SEARCH-NAVIGATION-02-LAYOUT-USABILITY.md |
 | 2026-12-30 | JM-HR-UX-SEARCH-NAVIGATION-02 | **PUSHED / BOTH PREVIEWS READY & EXACT-HEAD / L01-L18 18/18 EACH / UX01-16 16/16 EACH / REGRESSION PASS** — feature remote `828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67`; both previews READY at exact full SHA and version 2.18.0; no integration/main merge, release, tag or production deployment | docs/reports/JM-HR-UX-SEARCH-NAVIGATION-02-LAYOUT-USABILITY.md |
+| 2026-12-30 | JM-HR-UX-SEARCH-NAVIGATION-02 | **EVIDENCE CLOSURE COMPLETE / READY FOR OWNER INTEGRATION DECISION** — bestehende Evidenz konsolidiert und validiert (keine neuen Tests als neu ausgeführt behauptet); L01-L18 18/18 je Preview, UX01-16 16/16 je Preview, DE/EN 12/12 je Preview, Safety 124/124, HR 404/404, MOCEF 7/7, Build PASS, Release 6/6, Browserfehler 0, zusätzliche Requests 0, suchbedingte Storage-Schreibvorgänge 0 | docs/reports/JM-HR-UX-SEARCH-NAVIGATION-INTEGRATION-READINESS.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **PUSHED / ACTUAL-HEAD VERIFIED / PREVIEW SMOKE PASS / OD-R05-02A CONFIRMED / R05 STILL WAITING_FOR_OWNER** — actual remote integration `9a72dab7…`; both previews READY/success with full pushed SHA and version 2.18.0; confirmed product target `368672c9…` contained by ancestry and F09-F12 behavior verified; no main merge/release/tag/production deployment | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **OD-R05-02A CONFIRMED / TARGET REBIND CONFIRMED / 42 CASES NOT_RUN / R05 STILL WAITING_FOR_OWNER** — product target `368672c9…` and evidence revision `5bded27f…` confirmed; previous b1d4 target evidence historically retained; not an R05 approval, attestation, reviewer assignment or release authorization | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
 | 2026-12-30 | MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 | **LOCAL INTEGRATION MERGED / VALIDATION PASS / R05 TARGET REFRESHED AWAITING OWNER CONFIRMATION / NO PUSH** — source F09-F12 implementation and preview evidence merged with all previous integration/OD-R05-01/R05-package history; no main merge, integration push, release, tag or deployment | docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md |
