@@ -1,8 +1,8 @@
 # R05 Independent Review Report — TEMPLATE ONLY
 
-**Status:** `PENDING_INDEPENDENT_REVIEW` · **Human review path authorized by OD-R05-01; proposed target refreshed to 368672c9…; Owner target confirmation PENDING; reviewer assignment PENDING; review execution NOT_YET_AUTHORIZED** · **Reviewer:** `UNASSIGNED` · **Reviewed commit SHA:** `368672c941757c622619c4a97632d0237239af7d` · **Evidence snapshot commit:** `368672c941757c622619c4a97632d0237239af7d` · **Target release:** `2.18.0`
+**Status:** `PENDING_INDEPENDENT_REVIEW` · **Human review path authorized by OD-R05-01; proposed target refreshed to 368672c9…; Owner target confirmed by OD-R05-02A; reviewer assignment PENDING; review execution NOT_YET_AUTHORIZED** · **Reviewer:** `UNASSIGNED` · **Reviewed commit SHA:** `368672c941757c622619c4a97632d0237239af7d` · **Evidence snapshot commit:** `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b` · **Target release:** `2.18.0`
 
-> **Resume 8 target note:** proposed review target is `368672c941757c622619c4a97632d0237239af7d` (previous `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` historical evidence preserved); Owner confirmation of rebinding is pending; all 42 cases remain NOT_RUN and reviewer remains UNASSIGNED.
+> **OD-R05-02A target note:** product target `368672c941757c622619c4a97632d0237239af7d` and evidence revision `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b` are confirmed under OD-R05-02A (previous `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` evidence historically preserved); this is not R05 approval; all 42 cases remain NOT_RUN, reviewer UNASSIGNED and review execution NOT_YET_AUTHORIZED.
 
 > This is an unfilled template. It is not a review report, finding list, verdict or independence attestation. OD-R05-01 (OWNER_DECISION) authorizes the independent human review path only for organizational preparation and later execution after explicit reviewer assignment; it is not an exception from R05 acceptance criteria. The named authorized independent reviewer must complete and attest every field before any R05 evidence exists.
 
@@ -13,7 +13,7 @@
 - `reviewer.model` (required; `UNASSIGNED`/null now; OD-R05-01 authorizes the human review path; later assignment/execution documentation must explicitly record the human attestation representation e.g. `human:<reviewer-id>/attestation` without silently changing the contract):
 - `independence_evidence` (required; written attestation no implementer/Commander/PR-author/delegate/conflict role):
 - `read_only_attestation` (required; no edits/tests/network mutation/secrets/production data/deployment actions):
-- `exact_head_attestation` (required; `368672c941757c622619c4a97632d0237239af7d` confirmed at review start and end; evidence snapshot `368672c941757c622619c4a97632d0237239af7d` docs-only):
+- `exact_head_attestation` (required; `368672c941757c622619c4a97632d0237239af7d` confirmed at review start and end; evidence revision `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b` docs-only):
 - `review.report` (required; this completed signed/attributed report at an existing evidence path):
 
 ## Required result fields (not filled)

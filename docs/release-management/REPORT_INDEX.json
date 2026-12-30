@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398690757
+    "bytes": 398692475
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 825,
+      "entries": 826,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-30",
       "reportRefs": 869,
@@ -148,10 +148,10 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1176,
+      "tokens": 1177,
       "verified": true,
       "numericRunOrDeploymentIds": 111,
-      "uuidFragments": 69,
+      "uuidFragments": 70,
       "crossRepoRis": 43,
       "crossRepoMaysOrders": 1,
       "contentHashAbbreviations": 3,
@@ -678,6 +678,7 @@
       "5a964a4": "verified",
       "5ad627ea": "verified",
       "5ad627eaaf4287553759372afe8165bd567e2f36": "verified",
+      "5bded27f": "uuidFragments",
       "5bf44d3": "verified",
       "5c557d7": "verified",
       "5c729b6": "verified",
@@ -1612,7 +1613,7 @@
     ]
   },
   "linkCheck": {
-    "files": 1035,
+    "files": 1036,
     "links": 576,
     "localLinks": 423,
     "broken": [
@@ -16876,8 +16877,8 @@
     },
     {
       "path": "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md",
-      "bytes": 219263,
-      "contentHash": "14268c82bbd0c928",
+      "bytes": 220981,
+      "contentHash": "1940c73092260c2f",
       "title": "MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01",
       "category": "unclassified",
       "classification": "unclassified",

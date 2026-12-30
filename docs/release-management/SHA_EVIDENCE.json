@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "shaTokenEvidenceSha256": "9536324b27bffe414986b8c74f963689e9cc42dfb77753222965d00330953f38",
-  "reviewReason": "Resume 8: merged F09-F12 integration with canonical audit resolution and refreshed R05 package target"
+  "shaTokenEvidenceSha256": "c21b6fcca8a689a39818b48f557bc0829f189e44b7adf1226f6b58b4ddbf911f",
+  "reviewReason": "OD-R05-02A: short auditlog token references; full target/revision retained in report and package"
 }

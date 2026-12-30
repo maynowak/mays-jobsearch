@@ -59,6 +59,12 @@ Dieses Log ist **kein** Index. Die Übersicht der Reports steht ausschließlich 
 - Open: remote RIS owner isolation, at-rest encryption and deployed TLS remain UNKNOWN because external RIS/AWS was not inspected; full suite remains incomplete; no release/deployment
 - Report: `docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md`
 
+2026-12-30 · MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 — OD-R05-02A / REVIEW TARGET CONFIRMATION
+- Typ: Owner decision / R05 target rebinding confirmation / docs-only local checkpoint
+- Status: **OD-R05-02A CONFIRMED / TARGET REBIND CONFIRMED / 42 CASES NOT_RUN / R05 STILL WAITING_FOR_OWNER** — product target `368672c9…` and evidence revision `5bded27f…` confirmed; previous b1d4 target evidence historically retained; not an R05 approval, attestation, reviewer assignment or release authorization
+- Decision: `368672c9…` product target; `5bded27f…` evidence revision; OD-R05-01 unchanged; R05_REVIEWER=UNASSIGNED; R05_CASES=42 NOT_RUN; R05_EXECUTED=0/42; R05_STATUS=WAITING_FOR_OWNER; R05_EXECUTION_AUTHORIZED=false; R05_REVIEWER_ASSIGNMENT=false; MAIN_MERGE_AUTHORIZED=false; PRODUCTION_DEPLOYMENT_AUTHORIZED=false; RELEASE_AUTHORIZED=false; TAG_AUTHORIZED=false
+- Evidence: `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-02A-REVIEW-TARGET-CONFIRMATION.md`; package JSON/Markdown/template and report updated; old OD-R05-01/b1d4 evidence preserved; signed docs-only local decision commit follows 5bded27f… and is not pushed yet; actual pushed HEAD/previews follow under Resume 9
+- Report: `docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md` (`OD-R05-02A — Review Target Confirmation` appended; history preserved)
 2026-12-30 · MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01 — RESUME 8 / F09-F12 CONTROLLED INTEGRATION REFRESH
 - Typ: Owner-authorized controlled local integration / conflict resolution / validation / R05 target refresh preparation
 - Status: **LOCAL INTEGRATION MERGED / VALIDATION PASS / R05 TARGET REFRESHED AWAITING OWNER CONFIRMATION / NO PUSH** — source F09-F12 implementation and preview evidence merged with all previous integration/OD-R05-01/R05-package history; no main merge, integration push, release, tag or deployment

@@ -1640,3 +1640,26 @@ REMOTE_INTEGRATION_HEAD: b1d4f45f7b676dacd8760c1a4f1795a610b5d6da — UNCHANGED
 MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36 — UNCHANGED
 NEXT_ACTION: OWNER_REVIEW_AND_INTEGRATION_PUSH_AUTHORIZATION
 ```
+
+---
+
+## OD-R05-02A — Review Target Confirmation
+
+**Date:** 2026-12-30 · **Owner decision:** `OD-R05-02A` · **Decision:** `CONFIRM_R05_PRODUCT_TARGET` · **R05_PRODUCT_TARGET:** `368672c941757c622619c4a97632d0237239af7d` · **R05_EVIDENCE_REVISION:** `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b` · **Previous target:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` (historical evidence retained).
+
+- Owner confirms the R05 product target `368672c941757c622619c4a97632d0237239af7d` and evidence revision/checkpoint `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b`. This is a reviewer-target binding confirmation only — **not** an R05 approval, attestation, reviewer assignment, exception to acceptance criteria or release/main/production authorization.
+- `R05_REVIEWER=UNASSIGNED`; `R05_CASES=42 NOT_RUN`; `R05_EXECUTED=0/42`; `R05_STATUS=WAITING_FOR_OWNER`; `R05_EXECUTION_AUTHORIZED=false`; `R05_REVIEWER_ASSIGNMENT=false`; OD-R05-01 remains unchanged.
+- Package updated: `OD-R05-02A-REVIEW-TARGET-CONFIRMATION.md`, `R05-REVIEW-PACKAGE.md`, `r05-review-package.json`, `r05-review-report.template.md`; all previous b1d4/OD-R05-01 evidence historically preserved.
+- This documentation is a signed local docs-only decision commit after `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b`; no push yet at recording. Actual pushed integration HEAD and exact-head preview verification follow under Resume 9 authorization.
+
+```text
+OD_R05_02A: CONFIRMED
+DECISION: CONFIRM_R05_PRODUCT_TARGET
+R05_PRODUCT_TARGET: 368672c941757c622619c4a97632d0237239af7d
+R05_EVIDENCE_REVISION: 5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b
+R05_REVIEWER: UNASSIGNED
+R05_CASES: 42 NOT_RUN
+R05_EXECUTED: 0/42
+R05_STATUS: WAITING_FOR_OWNER
+OD_R05_01: UNCHANGED
+```

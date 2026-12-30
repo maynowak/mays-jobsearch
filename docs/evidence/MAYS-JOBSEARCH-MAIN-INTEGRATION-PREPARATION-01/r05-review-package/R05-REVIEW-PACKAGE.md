@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-30T10:30:43Z · **Mission:** `MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01` · **Phase:** `RESUME_7_R05_REVIEW_PREPARATION` · **Target release:** `2.18.0`
 
-**Status:** `REFRESHED_FOR_NEW_TARGET_AWAITING_OWNER_CONFIRMATION / 42 CASES NOT_RUN / OD-R05-01 UNCHANGED` · **Reviewer:** `UNASSIGNED` · **R05_STATUS:** `WAITING_FOR_OWNER` · **Execution:** `NOT_YET_AUTHORIZED` · **Production security acceptance:** `NOT_GRANTED`
+**Status:** `TARGET_REBIND_CONFIRMED_OD_R05_02A / 42 CASES NOT_RUN / OD-R05-01 UNCHANGED / AWAITING REVIEWER ASSIGNMENT` · **Reviewer:** `UNASSIGNED` · **R05_STATUS:** `WAITING_FOR_OWNER` · **Execution:** `NOT_YET_AUTHORIZED` · **Production security acceptance:** `NOT_GRANTED`
 
 > This package prepares evidence for an independent R05 review. It contains **no fabricated review verdict, findings, reviewer identity, model attestation or independence claim**. The review has **not** been executed.
 
@@ -10,14 +10,14 @@
 
 | Item | Value |
 | --- | --- |
-| Reviewed integration commit SHA (`reviewed_commit_sha`, proposed new target; Owner confirmation pending) | `368672c941757c622619c4a97632d0237239af7d` |
+| Reviewed integration commit SHA (`reviewed_commit_sha`; confirmed by OD-R05-02A) | `368672c941757c622619c4a97632d0237239af7d` |
 | Remote integration head (unchanged until authorized push) | `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` (`integration/jm-main-preparation-01`) |
-| New local integration/evidence snapshot (signed merge; final docs-only child pending handoff) | `368672c941757c622619c4a97632d0237239af7d` |
+| R05 evidence revision/checkpoint (confirmed by OD-R05-02A; docs-only checkpoint) | `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b` |
 | Main baseline | `5ad627eaaf4287553759372afe8165bd567e2f36` (unchanged) |
 | Target release / package version | `2.18.0` / `2.18.0` |
 | Preview commit bound (historical b1d4 target; F09-F12 preview is `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d` per source evidence) | `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` / `fe4ef6ca46f3e31dfc7b7483304dac04089c7a9d` |
 
-**Binding rule:** Proposed product/integration review target is now `368672c941757c622619c4a97632d0237239af7d` (signed local merge of `0f479118970e756034badd17732bcfd36ca1fc4c` + `a6bd3c1ab61954063dc027edc9a831ce9aa632f6`), replacing the previous target `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da`; old b1d4 evidence remains historically preserved. The final local signed docs/evidence checkpoint is a docs-only child of `368672c941757c622619c4a97632d0237239af7d` and remains unpushed. R05 rebinding requires explicit Owner confirmation; any product change invalidates scope and requires new Owner authorization/review.
+**Binding rule:** OD-R05-02A confirms product review target `368672c941757c622619c4a97632d0237239af7d` with R05 evidence revision/checkpoint `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b`; previous target `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` evidence remains historically preserved. The OD-R05-02A documentation commit is a signed docs-only local child of `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b`; actual pushed integration HEAD and matching previews are verified separately. This is not R05 approval; any product change invalidates scope and requires new Owner authorization/review.
 
 ## 2. PR ancestry and integration history
 
@@ -233,4 +233,27 @@ R05_CASES_TOTAL: 42
 R05_STATUS: WAITING_FOR_OWNER
 OD_R05_01: UNCHANGED
 FINAL_REBINDING_OWNER_CONFIRMATION: PENDING
+```
+
+---
+
+## OD-R05-02A Review Target Confirmation
+
+**Date:** 2026-12-30T13:24:14Z · **Decision:** `OD-R05-02A` / `CONFIRM_R05_PRODUCT_TARGET` · **R05_PRODUCT_TARGET:** `368672c941757c622619c4a97632d0237239af7d` · **R05_EVIDENCE_REVISION:** `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b` · **Previous target:** `b1d4f45f7b676dacd8760c1a4f1795a610b5d6da` (historical evidence retained) · **Target release:** `2.18.0` · **Reviewer:** `UNASSIGNED`.
+
+- Owner confirms product review target `368672c941757c622619c4a97632d0237239af7d` and evidence revision/checkpoint `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b`. This is **not** an R05 approval, attestation, reviewer assignment, exception to acceptance criteria or release authorization.
+- All 42 R05 cases remain `NOT_RUN` (0 executed); `R05_REVIEWER=UNASSIGNED`; `R05_STATUS=WAITING_FOR_OWNER`; `R05_EXECUTION_AUTHORIZED=false`; `R05_REVIEWER_ASSIGNMENT=false`; OD-R05-01 remains unchanged and historically preserved.
+- Decision record: `docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-02A-REVIEW-TARGET-CONFIRMATION.md`.
+- Documentation of this decision is a signed docs-only local commit after `5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b`; actual pushed integration HEAD and previews are verified separately; no automatic R05 execution, main merge, release, tag or production deployment.
+
+```text
+OD_R05_02A: CONFIRMED
+DECISION: CONFIRM_R05_PRODUCT_TARGET
+R05_PRODUCT_TARGET: 368672c941757c622619c4a97632d0237239af7d
+R05_EVIDENCE_REVISION: 5bded27f1d8cb4b28f5939ef3e2c3b4c8b9b294b
+R05_REVIEWER: UNASSIGNED
+R05_CASES: 42 NOT_RUN
+R05_EXECUTED: 0/42
+R05_STATUS: WAITING_FOR_OWNER
+OD_R05_01: UNCHANGED
 ```
