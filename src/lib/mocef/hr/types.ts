@@ -133,6 +133,7 @@ export interface HrInterviewSafetyWarning {
   id: string;
   requirementId: string;
   sourceText: string;
+  classification?: "BLOCK" | "REVIEW";
   explanation: string;
 }
 

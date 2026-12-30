@@ -200,10 +200,13 @@ function validateInterviewContent(content: JsonRecord, path: string): void {
   if (content.safetyWarnings !== undefined) {
     for (const [index, item] of objectArray(content.safetyWarnings, `${path}.safetyWarnings`).entries()) {
       const itemPath = `${path}.safetyWarnings[${index}]`;
-      checkKeys(item, ["id", "requirementId", "sourceText", "explanation"], itemPath);
+      checkKeys(item, ["id", "requirementId", "sourceText", "classification", "explanation"], itemPath);
       stringValue(item.id, `${itemPath}.id`, { max: 200 });
       stringValue(item.requirementId, `${itemPath}.requirementId`, { max: 200 });
       stringValue(item.sourceText, `${itemPath}.sourceText`);
+      if (item.classification !== undefined) {
+        enumValue(item.classification, ["BLOCK", "REVIEW"] as const, `${itemPath}.classification`);
+      }
       stringValue(item.explanation, `${itemPath}.explanation`);
     }
   }

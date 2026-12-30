@@ -85,6 +85,40 @@ describe('HR expansion DE/EN localization and draft preservation', () => {
       .toBe('Alex Beispiel (Synthetic)');
   });
 
+  it('renders F12 REVIEW warnings in DE and EN without raw i18n keys', () => {
+    localStorage.setItem('mj-lang', 'de');
+    const draft = {
+      ...createHrInterviewExample('de').jobDescription,
+      requiredQualifications: 'Candidates must be physically fit\nApplicants must not use a wheelchair',
+    };
+    const { container } = render(
+      <LangProvider>
+        <LanguageSwitch />
+        <HrInterviewWorkspace draft={draft} />
+      </LangProvider>,
+    );
+
+    const reviewWarning = () => container.querySelector('[data-hr-interview-safety-source="Candidates must be physically fit"]');
+    const blockWarning = () => container.querySelector('[data-hr-interview-safety-source="Applicants must not use a wheelchair"]');
+    expect(reviewWarning()?.getAttribute('data-hr-interview-safety-classification')).toBe('REVIEW');
+    expect(blockWarning()?.getAttribute('data-hr-interview-safety-classification')).toBe('BLOCK');
+    expect(reviewWarning()?.textContent).toContain('menschlich geprüft');
+    expect(reviewWarning()?.textContent).toContain('Agenda-Auswahl');
+    expect(container.textContent).not.toContain('hrAlpha.');
+    expect(container.textContent).not.toContain('hrUx.');
+
+    fireEvent.click(container.querySelector('[data-locale-switch]')!);
+    expect(reviewWarning()?.getAttribute('data-hr-interview-safety-classification')).toBe('REVIEW');
+    expect(reviewWarning()?.textContent).toContain('human review');
+    expect(reviewWarning()?.textContent).toContain('agenda selection');
+    expect(container.textContent).not.toContain('hrAlpha.');
+    expect(container.textContent).not.toContain('hrUx.');
+
+    fireEvent.click(container.querySelector('[data-locale-switch]')!);
+    expect(reviewWarning()?.textContent).toContain('menschlich geprüft');
+
+  });
+
   it('renders the F08 current analysis status in DE and EN without raw i18n keys', () => {
     localStorage.setItem('mj-lang', 'de');
     const { container } = render(

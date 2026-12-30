@@ -54,10 +54,13 @@ export interface HrInterviewPlan {
   safetyWarnings: readonly HrInterviewSafetyWarning[];
 }
 
+export type HrInterviewSafetyClassification = 'BLOCK' | 'REVIEW';
+
 export interface HrInterviewSafetyWarning {
   id: string;
   requirementId: string;
   sourceText: string;
+  classification: HrInterviewSafetyClassification;
   explanation: string;
 }
 
