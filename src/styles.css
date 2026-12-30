@@ -26767,7 +26767,7 @@ button.application-status-badge:focus-visible,
 }
 
 .hr-workspace-shell__quick-nav-groups {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 
 .hr-workspace-shell__quick-nav-link {
