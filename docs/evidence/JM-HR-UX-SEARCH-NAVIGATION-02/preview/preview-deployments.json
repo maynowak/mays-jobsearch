@@ -1,0 +1,229 @@
+{
+  "taskId": "JM-HR-UX-SEARCH-NAVIGATION-02",
+  "phase": "CONTROLLED_PUSH_AND_PREVIEW_ACCEPTANCE",
+  "status": "PASS",
+  "remoteFeatureHead": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+  "localTestedProductCodeHead": "0d52660762b82913a2ac87b567b09d327a0ac3ee",
+  "exactHeadVerification": "PASS \u2014 both automatic Vercel previews deployed from feature branch at full SHA 828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67 and verified in delivered JS bundles",
+  "version": "2.18.0",
+  "deployments": [
+    {
+      "project": "mays-jobsearch",
+      "deploymentId": "dpl_GMg5Ws3cwEEMZS6ktV1WbLVcw4wi",
+      "previewUrl": "https://mays-jobsearch-iiauu9t5j-maymilly.vercel.app/",
+      "branchAliasUrl": "https://mays-jobsearch-git-feature-jm-hr-ux-search-navi-a31567-maymilly.vercel.app/",
+      "deploymentState": "READY",
+      "fullGitSha": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+      "version": "2.18.0",
+      "target": "preview",
+      "branch": "feature/jm-hr-ux-search-navigation-01",
+      "bundleShaVerified": true,
+      "bundleVersionVerified": true,
+      "layoutMarkersVerified": true,
+      "layoutAcceptance": "18/18 PASS",
+      "searchAcceptance": "16/16 PASS (+UX03b/UX05b)",
+      "responsiveMatrix": "12/12 PASS (6 widths x DE/EN)",
+      "browserErrors": 0,
+      "additionalApiRequests": 0,
+      "externalRequests": 0,
+      "storageWritesDuringSearchNavigation": 0,
+      "languagePreferenceWritesDuringDeliberateSwitch": [
+        "mj-lang",
+        "mj-lang",
+        "mj-lang",
+        "mj-lang",
+        "mj-lang"
+      ],
+      "evidenceDir": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobsearch/",
+      "layoutAcceptanceDetails": {
+        "L01": "Sticky main navbar never covers search card, search label/input or focus target after scroll/focus; scroll-margin-top holds",
+        "L02": "All four safety filters are fully visible inside the compact search card and below the main navigation",
+        "L03": "Quick-navigation groups, links and sidebar buttons remain fully inside their containers (no scrollWidth/rect overflow)",
+        "L04": "Open communication submenu contains the active tile inside its group/card and does not overlap neighboring groups",
+        "L05": "Long German navigation labels (HR-Kommunikationsvorlagen, Fristen- und Abh\u00e4ngigkeitsanalyse) wrap within container without clipping",
+        "L06": "Compact closed search card is 182px high with visible safety filters and empty state; previous ~388px card was reduced",
+        "L07": "Results overview and area filters expand/collapse independently; query and visible count are preserved and content stays in flow",
+        "L08": "\u00dcberstundenausgleich/Ueberstundenausgleich/Uberstundenausgleich and \u00c4nderung/Aenderung/Anderung, \u00d6ffentlich/Oeffentlich/Offentlich, Stra\u00dfe/Strasse return identical result sets",
+        "L09": "Multiword (\u00e4nderung offentlich) and partial (berstunden) search still match deterministically",
+        "L10": "Highlighting marks original text characters (\u00dcberstundenausgleich, Stra\u00dfe, \u00c4nderung, \u00d6ffentlich) at correct positions without replacing source spellings",
+        "L11": "German UI shows German localized explanation, English UI shows English explanation; source texts stay original and no mixed-language analyzer strings remain",
+        "L12": "Singular/plural labels verified: 1 Treffer/1 Bereich/2+ Treffer/Bereiche and 1 match/1 area/2+ matches/areas",
+        "L13": "Exactly one accessible FieldClear \u00d7 control is visible; native WebKit duplicate search cancel button is hidden",
+        "L14": "Keyboard: ArrowDown/Enter activates a result, focus-visible outline is visible, Escape clears and returns focus, Tab reaches filter toggle",
+        "L17": "Direct result navigation focuses/selects the original source term at destination and sets temporary highlight",
+        "L18": "BLOCK/REVIEW search results stay read-only; no auto-generated question/agenda entries and source text remains unchanged (matrix regression separately)",
+        "L15": "Mobile 320/390/430 touch targets and communication template selection work; compact search and quick-nav remain usable",
+        "L16": "No horizontal document/search/navigation overflow at 320/390/430/768/1024/1440 in DE and EN"
+      },
+      "layoutNetwork": {
+        "apiRequestsDuringSearch": 0,
+        "externalRequestsDuringSearch": 0
+      },
+      "layoutStorage": {
+        "storageBaselineAfterSetup": 5,
+        "storageWritesDuringL01ToL10": 0,
+        "languageSwitchStorageWrites": [
+          "mj-lang",
+          "mj-lang",
+          "mj-lang",
+          "mj-lang",
+          "mj-lang"
+        ],
+        "matrixRowStorageWrites": 0,
+        "searchAndNavigationStorageWrites": 0
+      },
+      "layoutConsoleErrors": [],
+      "layoutPageErrors": [],
+      "uxNetwork": {
+        "apiRequestsDuringSearch": 0,
+        "externalRequestsDuringSearch": 0
+      },
+      "uxStorageWritesDuringSearch": 0,
+      "uxLanguagePreferenceWrites": 2,
+      "uxConsoleErrors": [],
+      "uxPageErrors": []
+    },
+    {
+      "project": "mays-job-matcher",
+      "deploymentId": "dpl_HGGVrw5Fjm9YuK2i2QGbyZKEVKQb",
+      "previewUrl": "https://mays-job-matcher-yluz6b7ck-maymilly.vercel.app/",
+      "branchAliasUrl": "https://mays-job-matcher-git-feature-jm-hr-ux-search-na-c4e9a1-maymilly.vercel.app/",
+      "deploymentState": "READY",
+      "fullGitSha": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+      "version": "2.18.0",
+      "target": "preview",
+      "branch": "feature/jm-hr-ux-search-navigation-01",
+      "bundleShaVerified": true,
+      "bundleVersionVerified": true,
+      "layoutMarkersVerified": true,
+      "layoutAcceptance": "18/18 PASS",
+      "searchAcceptance": "16/16 PASS (+UX03b/UX05b)",
+      "responsiveMatrix": "12/12 PASS (6 widths x DE/EN)",
+      "browserErrors": 0,
+      "additionalApiRequests": 0,
+      "externalRequests": 0,
+      "storageWritesDuringSearchNavigation": 0,
+      "languagePreferenceWritesDuringDeliberateSwitch": [
+        "mj-lang",
+        "mj-lang",
+        "mj-lang",
+        "mj-lang",
+        "mj-lang"
+      ],
+      "evidenceDir": "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobmatcher/",
+      "layoutAcceptanceDetails": {
+        "L01": "Sticky main navbar never covers search card, search label/input or focus target after scroll/focus; scroll-margin-top holds",
+        "L02": "All four safety filters are fully visible inside the compact search card and below the main navigation",
+        "L03": "Quick-navigation groups, links and sidebar buttons remain fully inside their containers (no scrollWidth/rect overflow)",
+        "L04": "Open communication submenu contains the active tile inside its group/card and does not overlap neighboring groups",
+        "L05": "Long German navigation labels (HR-Kommunikationsvorlagen, Fristen- und Abh\u00e4ngigkeitsanalyse) wrap within container without clipping",
+        "L06": "Compact closed search card is 182px high with visible safety filters and empty state; previous ~388px card was reduced",
+        "L07": "Results overview and area filters expand/collapse independently; query and visible count are preserved and content stays in flow",
+        "L08": "\u00dcberstundenausgleich/Ueberstundenausgleich/Uberstundenausgleich and \u00c4nderung/Aenderung/Anderung, \u00d6ffentlich/Oeffentlich/Offentlich, Stra\u00dfe/Strasse return identical result sets",
+        "L09": "Multiword (\u00e4nderung offentlich) and partial (berstunden) search still match deterministically",
+        "L10": "Highlighting marks original text characters (\u00dcberstundenausgleich, Stra\u00dfe, \u00c4nderung, \u00d6ffentlich) at correct positions without replacing source spellings",
+        "L11": "German UI shows German localized explanation, English UI shows English explanation; source texts stay original and no mixed-language analyzer strings remain",
+        "L12": "Singular/plural labels verified: 1 Treffer/1 Bereich/2+ Treffer/Bereiche and 1 match/1 area/2+ matches/areas",
+        "L13": "Exactly one accessible FieldClear \u00d7 control is visible; native WebKit duplicate search cancel button is hidden",
+        "L14": "Keyboard: ArrowDown/Enter activates a result, focus-visible outline is visible, Escape clears and returns focus, Tab reaches filter toggle",
+        "L17": "Direct result navigation focuses/selects the original source term at destination and sets temporary highlight",
+        "L18": "BLOCK/REVIEW search results stay read-only; no auto-generated question/agenda entries and source text remains unchanged (matrix regression separately)",
+        "L15": "Mobile 320/390/430 touch targets and communication template selection work; compact search and quick-nav remain usable",
+        "L16": "No horizontal document/search/navigation overflow at 320/390/430/768/1024/1440 in DE and EN"
+      },
+      "layoutNetwork": {
+        "apiRequestsDuringSearch": 0,
+        "externalRequestsDuringSearch": 0
+      },
+      "layoutStorage": {
+        "storageBaselineAfterSetup": 5,
+        "storageWritesDuringL01ToL10": 0,
+        "languageSwitchStorageWrites": [
+          "mj-lang",
+          "mj-lang",
+          "mj-lang",
+          "mj-lang",
+          "mj-lang"
+        ],
+        "matrixRowStorageWrites": 0,
+        "searchAndNavigationStorageWrites": 0
+      },
+      "layoutConsoleErrors": [],
+      "layoutPageErrors": [],
+      "uxNetwork": {
+        "apiRequestsDuringSearch": 0,
+        "externalRequestsDuringSearch": 0
+      },
+      "uxStorageWritesDuringSearch": 0,
+      "uxLanguagePreferenceWrites": 2,
+      "uxConsoleErrors": [],
+      "uxPageErrors": []
+    }
+  ],
+  "regression": {
+    "safety": "124/124 (90/90 original + 34/34 exploratory; 168 tests)",
+    "hrComponentTests": "30 files / 404 tests PASS",
+    "mocef": "7/7 PASS",
+    "build": "PASS",
+    "releaseVerification": "6/6 PASS",
+    "audit": "PASS (0 new findings)",
+    "reportIndex": "PASS (in sync)",
+    "secretScan": "PASS"
+  },
+  "remoteIntegrationHead": "9a72dab7cf1d6d97aa27ae81b2999e137009cbbe",
+  "mainHead": "5ad627eaaf4287553759372afe8165bd567e2f36",
+  "r05ProductTarget": "368672c941757c622619c4a97632d0237239af7d",
+  "r05Status": "UNCHANGED",
+  "postPreviewRegression": {
+    "safety": {
+      "testsPassed": 168,
+      "original": "90/90",
+      "exploratory": "34/34",
+      "total": "124/124",
+      "status": "PASS"
+    },
+    "hrComponentTests": {
+      "files": 30,
+      "testsPassed": 404,
+      "status": "PASS"
+    },
+    "mocefHrValidator": {
+      "testsPassed": 7,
+      "status": "PASS"
+    },
+    "build": {
+      "command": "npm run build",
+      "status": "PASS"
+    },
+    "releaseVerification": {
+      "command": "npm run release:verify",
+      "steps": "6/6",
+      "status": "PASS"
+    },
+    "auditCheck": {
+      "command": "npm run audit:check",
+      "newFindings": 0,
+      "status": "PASS"
+    },
+    "reportIndex": {
+      "command": "node scripts/release-management/build-report-index.mjs",
+      "reports": "881 top-level / 4 nested",
+      "assets": 1335,
+      "regressions": 0,
+      "drift": "none",
+      "status": "PASS"
+    },
+    "secretScan": {
+      "status": "PASS"
+    },
+    "diffCheck": {
+      "status": "PASS"
+    }
+  },
+  "headDistinction": {
+    "testedProductCodeHead": "0d52660762b82913a2ac87b567b09d327a0ac3ee",
+    "pushedRemoteFeatureHead": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+    "localFinalEvidenceCheckpoint": "docs-only signed checkpoint following 828f6b41; exact SHA in Commander final handoff",
+    "productChangesAfterPreviewAcceptance": false
+  }
+}

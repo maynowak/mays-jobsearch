@@ -156,3 +156,79 @@ R05_PRODUCT_TARGET: 368672c941757c622619c4a97632d0237239af7d
 R05_STATUS: UNCHANGED
 NEXT_ACTION: OWNER_REVIEW_AND_CONTROLLED_FEATURE_PUSH
 ```
+
+
+## 7. Controlled Feature Push & Dual Preview Acceptance
+
+**Date:** 2026-12-30 · **Phase:** `CONTROLLED_PUSH_AND_PREVIEW_ACCEPTANCE` · **Tested/pushed product head:** `828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67` · **Tested product code commit:** `0d52660762b82913a2ac87b567b09d327a0ac3ee`.
+
+### 7.1 Preflight and controlled push
+
+- Local HEAD verified exactly `828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67`; worktree clean.
+- Seven new commits since prior remote `1162a4bd…` verified signed; ancestry from prior remote, local evidence base, discovery and product target verified.
+- No product/source changes after tested code head `0d526607…`; changes after it are evidence/report/audit/index only.
+- Evidence scan for secrets/e-mail patterns and `git diff --check` clean; discovery worktree unchanged at `f602451f…`.
+- Normal fast-forward push updated only `feature/jm-hr-ux-search-navigation-01` from `1162a4bd…` to `828f6b41…`; no force, no merge. Remote integration `9a72dab7…` and main `5ad627ea…` unchanged.
+
+### 7.2 Automatic Vercel previews — exact head verification
+
+| Project | Deployment ID | Preview URL | Status | Full Git SHA | Version | Bundle check |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mays-jobsearch` | `dpl_GMg5Ws3cwEEMZS6ktV1WbLVcw4wi` | `https://mays-jobsearch-iiauu9t5j-maymilly.vercel.app/` | `READY` | `828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67` | `2.18.0` | full SHA, version and corrected search/layout markers verified in delivered JS bundle |
+| `mays-job-matcher` | `dpl_HGGVrw5Fjm9YuK2i2QGbyZKEVKQb` | `https://mays-job-matcher-yluz6b7ck-maymilly.vercel.app/` | `READY` | `828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67` | `2.18.0` | full SHA, version and corrected search/layout markers verified in delivered JS bundle |
+
+Combined machine-readable deployment evidence: `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/preview-deployments.json`.
+
+### 7.3 Browser acceptance on both previews (synthetic data only)
+
+| Project | Layout L01–L18 | Existing UX01–UX16 | DE/EN responsive matrix | Extra API/external requests | Browser errors | Search/navigation storage writes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mays-jobsearch` | **18/18 PASS** | **16/16 PASS** (+UX03b/UX05b) | **12/12 PASS** (6 widths × DE/EN) | 0 / 0 | 0 | **0** (only existing `mj-lang` preference writes on deliberate language switch) |
+| `mays-job-matcher` | **18/18 PASS** | **16/16 PASS** (+UX03b/UX05b) | **12/12 PASS** (6 widths × DE/EN) | 0 / 0 | 0 | **0** (only existing `mj-lang` preference writes on deliberate language switch) |
+
+Verified on both deployed previews: open/closed compact search, all safety filters visible, grouped counts and 10-row cap/expand, BLOCK/REVIEW/ALLOW filters, direct source navigation/focus/temporary highlight, umlaut/digraph/ß variants and original-position highlighting, DE/EN explanations and plural labels, single accessible clear icon, keyboard/focus, long German labels, communication template selection, quick-nav containment/no overlap, overflows at `320/390/430/768/1024/1440`, and no extra API/external requests or browser errors.
+
+Preview evidence:
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/preview-deployments.json`
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobsearch/{layout-acceptance.json,responsive-matrix.json,ux-result.json,layout-output.txt,ux-output.txt,screenshots/}`
+- `docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobmatcher/{layout-acceptance.json,responsive-matrix.json,ux-result.json,layout-output.txt,ux-output.txt,screenshots/}`
+
+### 7.4 Post-preview regression re-check
+
+- Safety: **168/168 tests PASS**, matrix **124/124** (90 original + 34 exploratory).
+- HR/MOCEF component regression: **30 files / 404 tests PASS**; MOCEF HR validator **7/7 PASS**.
+- Build: **PASS** (`npm run build`).
+- Release verification: **PASS 6/6** (`npm run release:verify`).
+- Audit check: **PASS** (0 new findings); report index **PASS** (881 top-level / 4 nested / 1335 assets, regressions=0, drift none); secret scan/diff check **PASS**.
+- No product code changes after preview acceptance; final evidence checkpoint below is docs/evidence/audit/index only.
+
+```text
+TASK_ID: JM-HR-UX-SEARCH-NAVIGATION-02
+PHASE: CONTROLLED_PUSH_AND_PREVIEW_ACCEPTANCE
+STATUS: PASS — BOTH PREVIEWS EXACT-HEAD VERIFIED / L01-L18 18/18 EACH / UX01-16 16/16 EACH
+FEATURE_REMOTE_HEAD: 828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67
+JOBSEARCH_PREVIEW: dpl_GMg5Ws3cwEEMZS6ktV1WbLVcw4wi / https://mays-jobsearch-iiauu9t5j-maymilly.vercel.app/ / READY / full SHA 828f6b41… / version 2.18.0
+JOBMATCHER_PREVIEW: dpl_HGGVrw5Fjm9YuK2i2QGbyZKEVKQb / https://mays-job-matcher-yluz6b7ck-maymilly.vercel.app/ / READY / full SHA 828f6b41… / version 2.18.0
+EXACT_SHA_VERIFICATION: PASS on both previews (full SHA + version + layout/search markers in delivered JS bundles)
+LAYOUT_ACCEPTANCE: 18/18 per preview
+SEARCH_ACCEPTANCE: 16/16 per preview (+UX03b/UX05b)
+RESPONSIVE_DE_EN: 12/12 per preview (6 widths x DE/EN)
+SAFETY_REGRESSION: 124/124 PASS (168 tests)
+HR_REGRESSION: 30 files / 404 tests PASS
+MOCEF_VALIDATION: 7/7 PASS
+BUILD: PASS
+RELEASE_VERIFICATION: PASS (6/6)
+AUDIT: PASS (0 new findings)
+REPORT_INDEX: PASS (881 top-level / 4 nested / 1335 assets, no drift)
+SECRET_SCAN: PASS
+BROWSER_ERRORS: 0 per preview
+ADDITIONAL_API_REQUESTS: 0 per preview
+STORAGE_WRITES: 0 during search/navigation per preview; only existing mj-lang preference writes on deliberate DE/EN switch
+FINAL_EVIDENCE_CHECKPOINT: local signed docs/evidence checkpoint following 828f6b41… (not pushed; exact SHA in Commander final handoff)
+TESTED_PRODUCT_HEAD: 0d52660762b82913a2ac87b567b09d327a0ac3ee (product code; pushed remote head 828f6b41…)
+REMOTE_INTEGRATION_HEAD: 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe
+MAIN_HEAD: 5ad627eaaf4287553759372afe8165bd567e2f36
+R05_PRODUCT_TARGET: 368672c941757c622619c4a97632d0237239af7d
+R05_STATUS: UNCHANGED
+NEXT_ACTION: OWNER_REVIEW_AND_POST_2_18_0_INTEGRATION_DECISION
+```

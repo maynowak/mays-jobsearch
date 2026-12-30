@@ -8,11 +8,11 @@
     "nestedReports": 4,
     "assets": 1335,
     "orphanedAssets": 910,
-    "bytes": 398797128
+    "bytes": 398803110
   },
   "reconciliation": {
     "auditlog": {
-      "entries": 831,
+      "entries": 832,
       "firstEntry": "2026-01-07",
       "lastEntry": "2026-12-30",
       "reportRefs": 871,
@@ -148,7 +148,7 @@
     "unreferencedCount": 14,
     "duplicates": [],
     "shaTokenClasses": {
-      "tokens": 1193,
+      "tokens": 1195,
       "verified": true,
       "numericRunOrDeploymentIds": 112,
       "uuidFragments": 80,
@@ -834,6 +834,8 @@
       "81db09a": "verified",
       "823b715": "verified",
       "824e03f": "verified",
+      "828f6b41": "verified",
+      "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67": "verified",
       "829f603": "verified",
       "82ad877c": "uuidFragments",
       "82c81c1": "verified",
@@ -8750,13 +8752,13 @@
     },
     {
       "path": "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-02-LAYOUT-USABILITY.md",
-      "bytes": 12479,
-      "contentHash": "080165b11c4578cc",
+      "bytes": 18461,
+      "contentHash": "b7221df373b8d210",
       "title": "JM-HR-UX-SEARCH-NAVIGATION-02 — HR Search Layout & Usability Corrections",
       "category": "ux",
       "classification": "auto",
-      "status": null,
-      "firstDate": null,
+      "status": "PASS — BOTH PREVIEWS EXACT-HEAD VERIFIED / L01-L18 18/18 EACH / UX01-16 16/16 EACH",
+      "firstDate": "2026-12-30",
       "era": "auditlog-era",
       "lastCommit": null,
       "prs": [],
@@ -8765,10 +8767,8 @@
         "2026-12-30 · JM-HR-UX-SEARCH-NAVIGATION-02"
       ],
       "assetRefCount": 0,
-      "hasDeployEvidence": false,
-      "flags": [
-        "no-status-marker"
-      ]
+      "hasDeployEvidence": true,
+      "flags": []
     },
     {
       "path": "docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md",
