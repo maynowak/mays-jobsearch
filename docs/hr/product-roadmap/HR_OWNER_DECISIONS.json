@@ -1,11 +1,38 @@
 {
   "schemaVersion": 1,
   "taskId": "M-HR-PRODUCT-ROADMAP-01",
-  "executionMode": "DISCOVERY_AND_PLANNING_ONLY",
+  "phase": "OWNER_DECISIONS_AND_WAVE_A",
+  "executionMode": "CONTROLLED_DOCUMENTATION_ONLY",
   "generatedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
   "statusLegend": {
     "OPEN": "No Owner decision recorded in the repository; roadmap must not treat it as approved.",
-    "PENDING_OWNER": "Decision is prepared and awaiting explicit Owner disposition."
+    "PENDING_OWNER": "Decision is prepared and awaiting explicit Owner disposition.",
+    "APPROVED": "Explicit Owner decision recorded with traceable Owner evidence; approval scope is limited to the written decision."
+  },
+  "ownerDecisionEvidence": {
+    "source": "Owner directive: M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition",
+    "phase": "OWNER_DECISIONS_AND_WAVE_A",
+    "approvedBy": "Owner",
+    "approvedAt": "2026-12-31",
+    "approvedDecisions": ["OD-HR-01", "OD-HR-05", "OD-HR-12"],
+    "pendingDecisions": ["OD-HR-02", "OD-HR-03", "OD-HR-04", "OD-HR-06", "OD-HR-07", "OD-HR-08", "OD-HR-09", "OD-HR-10", "OD-HR-11"],
+    "constraints": {
+      "MAX_CONCURRENT_WORKSTREAMS": 2,
+      "ALLOW_EXTRA_BILLING": false,
+      "PRODUCT_CODE_CHANGES": false,
+      "NEW_BACKEND": false,
+      "RIS_EXTENSION": false,
+      "AWS_OPERATIONS": false,
+      "LOCAL_DOCUMENTATION_CHANGES": true,
+      "GIT_PUSH": false,
+      "MERGE": false,
+      "RELEASE": false,
+      "TAG": false,
+      "PRODUCTION_DEPLOYMENT": false,
+      "R05_STATUS": "WAITING_FOR_OWNER",
+      "R05_TARGET_CHANGE": false
+    }
   },
   "decisions": [
     {
@@ -18,7 +45,10 @@
         "Zielbild nicht bestätigen; keine HR-Weiterentwicklung"
       ],
       "recommendation": "Zielbild A mit dem dokumentierten Scope bestätigen; Wave A zunächst nur als Spezifikations-/Entscheidungsarbeit freigeben.",
-      "status": "PENDING_OWNER",
+      "status": "APPROVED",
+      "ownerDecision": "A_LOCAL_HR_ASSISTANT",
+      "approvedAt": "2026-12-31",
+      "ownerEvidence": "Owner directive: M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition: OD-HR-01 status APPROVED, decision A_LOCAL_HR_ASSISTANT.",
       "priority": "P0",
       "blockingFor": ["Wave A", "Wave B", "HR release scope"],
       "relatedFeatures": ["HR-WM-01", "HR-NAV-01", "HR-JOB-01", "HR-REQ-01", "HR-WORK-01", "HR-INT-01", "HR-INT-SAFE-01", "HR-PROC-01", "HR-RED-01", "HR-APPR-01", "HR-DEAD-01", "HR-BUR-01", "HR-COMM-01", "HR-SEARCH-01", "HR-DATA-01"],
@@ -85,7 +115,10 @@
         "Persistenz für Target A beauftragen (würde Scope/Architektur verändern; nicht durch bestehende Roadmap abgedeckt)"
       ],
       "recommendation": "In-Memory-only bestätigen und in Produkt-/Demo-Hinweisen eindeutig kommunizieren.",
-      "status": "PENDING_OWNER",
+      "status": "APPROVED",
+      "ownerDecision": "IN_MEMORY_ONLY_FOR_TARGET_A",
+      "approvedAt": "2026-12-31",
+      "ownerEvidence": "Owner directive: M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition: OD-HR-05 status APPROVED, decision IN_MEMORY_ONLY_FOR_TARGET_A.",
       "priority": "P0",
       "blockingFor": ["Wave A scope", "Target A acceptance criteria", "Wave D"],
       "relatedFeatures": ["HR-WM-01", "HR-JOB-01", "HR-OVERVIEW-01", "HR-DATA-01", "HR-BACKEND-01"],
@@ -204,7 +237,12 @@
         "AI-Frage aus der Roadmap ausklammern"
       ],
       "recommendation": "Bestätigen; AI bleibt außerhalb von Target A und ist für B/C nur als separater, datenschutz-/kostenfreigegebener Baustein denkbar.",
-      "status": "PENDING_OWNER",
+      "status": "APPROVED",
+      "ownerDecision": "EXISTING_DETERMINISTIC_ANALYSIS_ONLY",
+      "approvedAt": "2026-12-31",
+      "externalAiCalls": false,
+      "additionalAiBilling": false,
+      "ownerEvidence": "Owner directive: M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition: OD-HR-12 status APPROVED, decision EXISTING_DETERMINISTIC_ANALYSIS_ONLY, external_ai_calls false, additional_ai_billing false.",
       "priority": "P1",
       "blockingFor": ["Wave A scope", "Wave E/F"],
       "relatedFeatures": ["HR-AI-01", "HR-INT-01", "HR-INT-SAFE-01", "HR-COMM-01"],

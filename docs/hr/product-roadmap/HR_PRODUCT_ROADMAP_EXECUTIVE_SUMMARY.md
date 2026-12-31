@@ -3,16 +3,21 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
+| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
 | Mission | `HR_PRODUCT_STRATEGY_AND_ROADMAP` |
-| Ausführungsmodus | `DISCOVERY_AND_PLANNING_ONLY` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` (vorherige Discovery-Baseline bleibt Evidenz) |
 | Commander / tatsächliches Modell | `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash) |
-| Tatsächliche Ausführungsform | Sequenzielle Discovery/Planung durch den Commander; **keine** Subagenten/Managed Task-/Mission-Loops gestartet (max. 2 Workstreams nicht ausgeschöpft; `ALLOW_EXTRA_BILLING=false`, keine Zusatzkosten) |
+| Tatsächliche Ausführungsform | Sequenzielle Dokumentation/Validierung durch den Commander; **keine** Subagenten/Managed Task-/Mission-Loops gestartet; `ALLOW_EXTRA_BILLING=false`, keine Zusatzkosten |
 | Datum | 2026-12-31 |
 | Basis | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
 | Dokumentations-Branch | `docs/m-hr-product-roadmap-01` (lokal, kein Push) |
-| Produktziel A | `PROPOSED_NOT_APPROVED` |
+| Produktziel A | `APPROVED` — `A_LOCAL_HR_ASSISTANT` (`OD-HR-01`) |
+| Datenmodell Target A | `IN_MEMORY_ONLY_FOR_TARGET_A` (`OD-HR-05`) |
+| Analyse-/AI-Modell Target A | `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` (`OD-HR-12`; `external_ai_calls: false`, `additional_ai_billing: false`) |
 | Produktziel B | `OPTIONAL` / `NOT_AUTHORIZED` |
 | Produktziel C | `FUTURE_OPTION` / `NOT_AUTHORIZED` |
+| Wave A | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` — [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) |
+| Wave B–F | `PLANNED_NOT_AUTHORIZED` |
 | Produktcodeänderungen | Keine |
 | RIS-/AWS-/Terraform-Änderungen | Keine |
 | R05 | `WAITING_FOR_OWNER` — 0/42, Reviewer `UNASSIGNED`, Ziel `368672c941757c622619c4a97632d0237239af7d` unverändert |
@@ -20,9 +25,9 @@
 
 ## 1. Kurzfazit
 
-Der HR-Arbeitsbereich ist ein umfangreicher, lokal geprüfter **Local HR Assistant**-Prototyp, aber **kein Production-Produkt**: `main`/Production (2.17.5) enthält keinen HR-Arbeitsbereich; der Entwicklungsstand liegt auf Feature-/Integrationsbranches mit Preview-Version `2.18.0`, ohne R05-Abnahme, ohne Merge und ohne Production-Deployment. Die bestehende Substanz ist für **Zielbild A — Local HR Assistant** geeignet, sofern der Owner den Scope bestätigt und die In-Memory-/Safety-/No-AI-Grenzen ausdrücklich mitträgt. Zielbild B (Team Workspace) und C (Recruiting/ATS) sind vollständig unautorisierte Planungs- bzw. Langfristoptionen.
+Der HR-Arbeitsbereich ist ein umfangreicher, lokal geprüfter **Local HR Assistant**-Prototyp, aber **kein Production-Produkt**: `main`/Production (2.17.5) enthält keinen HR-Arbeitsbereich; der Entwicklungsstand liegt auf Feature-/Integrationsbranches mit Preview-Version `2.18.0`, ohne R05-Abnahme, ohne Merge und ohne Production-Deployment. Der Owner hat **Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory-only (`IN_MEMORY_ONLY_FOR_TARGET_A`) und die bestehende deterministische Analyse ohne externe AI (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) ausdrücklich genehmigt** (OD-HR-01/05/12, 2026-12-31). Die verbindliche Wave-A-Produktspezifikation ist erstellt und wartet auf Owner-Validierung. Zielbild B (Team Workspace) und C (Recruiting/ATS) bleiben vollständig unautorisierte Planungs- bzw. Langfristoptionen.
 
-**Kernempfehlung:** Zielbild A bestätigen, Wave A als Produktspezifikation beauftragen, in Wave B nur gezielte offene Qualitäts-/A11y-Punkte prüfen (kein Fix ohne reproduzierten Befund und separate Freigabe) und Wave C ausschließlich als Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe behandeln.
+**Kernempfehlung:** Wave-A-Deliverables durch den Owner validieren; danach ausschließlich separat autorisierte Wave B (gezielte Qualitäts-/A11y-Prüfung, kein Fix ohne reproduzierten Befund) und Wave C (Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe) erwägen. Keine Implementierung ohne neue Freigabe.
 
 ## 2. Inventar und Ist-Klassifikation
 
@@ -40,7 +45,7 @@ Details: [`HR_FEATURE_INVENTORY.json`](HR_FEATURE_INVENTORY.json) · [`HR_FEATUR
 
 ## 3. Produktzielbilder
 
-- **A — Local HR Assistant (`PROPOSED_NOT_APPROVED`):** lokale deterministische Assistenz für Stellenentwürfe, Anforderungsanalyse, Interviewvorbereitung, Prozess-/Freigabe-/Fristendenken, Kommunikationsvorlagen, HR-Suche und lokale Datenvorschau. Keine Bewerberakten, kein Ranking/Scoring, keine automatische Bewertung, keine echten Freigabe-/Versandprozesse, keine dauerhafte Speicherung, keine HR-Systemintegration, keine externe AI. Details: [`HR_PRODUCT_VISION.md`](HR_PRODUCT_VISION.md).
+- **A — Local HR Assistant (`APPROVED` — `A_LOCAL_HR_ASSISTANT`):** lokale deterministische Assistenz für Stellenentwürfe, Anforderungsanalyse, Interviewvorbereitung, Prozess-/Freigabe-/Fristendenken, Kommunikationsvorlagen, HR-Suche und lokale Datenvorschau. Keine Bewerberakten, kein Ranking/Scoring, keine automatische Bewertung, keine echten Freigabe-/Versandprozesse, keine dauerhafte Speicherung (`IN_MEMORY_ONLY_FOR_TARGET_A`), keine HR-Systemintegration, keine externe AI (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`). Details: [`HR_PRODUCT_VISION.md`](HR_PRODUCT_VISION.md) · [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md).
 - **B — HR Team Workspace (`OPTIONAL_NOT_AUTHORIZED`):** würde Persistenz, Organisationen/Teams, Rollen/Berechtigungen, Aufgaben, gemeinsame Entwürfe, Status-/Audithistorie und echte Freigaben erfordern; nur Planungsvariante Wave D, separate Architektur-/Rechts-/Sicherheitsprüfung, keine RIS-Erweiterung.
 - **C — Recruiting & ATS Platform (`FUTURE_OPTION_NOT_AUTHORIZED`):** Bewerberakten, Pipeline, Kommunikationshistorie, Termine, ATS/HRIS-Integrationen und mandantenfähiger Betrieb; langfristige Option Wave F, ausdrücklich nicht autorisiert.
 
@@ -58,7 +63,7 @@ Bestehende Preview-Evidenz: Layout L01–L18 **18/18 je Preview**, Suche UX01–
 
 | Wave | Ziel | Status | Aufwand |
 | --- | --- | --- | --- |
-| A | Product Definition (Target A, Scope, Akzeptanzkriterien, Entscheidungen) | `PLANNED_READY_FOR_OWNER_REVIEW` | S |
+| A | Product Definition (Target A, Scope, Akzeptanzkriterien, Entscheidungen) | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` | S |
 | B | Product Quality (gezielte UX-/A11y-Prüfung, Evidenzkonsolidierung) | `PLANNED_NOT_AUTHORIZED` | S |
 | C | Release Readiness (Abhängigkeiten, Version/Checkliste; keine R05-Ausführung) | `PLANNED_NOT_AUTHORIZED` | S |
 | D | Optional Team Workspace (nur Planungsvariante) | `PLANNED_NOT_AUTHORIZED` | XL |
@@ -67,72 +72,57 @@ Bestehende Preview-Evidenz: Layout L01–L18 **18/18 je Preview**, Suche UX01–
 
 Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.md`](HR_ROADMAP_WAVES_A_F.md) · [`HR_ROADMAP.json`](HR_ROADMAP.json).
 
-**Offene Owner-Entscheidungen:** 12 (`OD-HR-01`–`OD-HR-12`), alle `PENDING_OWNER`; keine Entscheidung vorweggenommen. Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json).
+**Owner-Entscheidungen:** **3 `APPROVED`** (`OD-HR-01` `A_LOCAL_HR_ASSISTANT`, `OD-HR-05` `IN_MEMORY_ONLY_FOR_TARGET_A`, `OD-HR-12` `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`). Keine weiteren Genehmigungen. Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json).
 
 ## 7. Validierung (lokal, ohne Produkt-/Browser-Volltests)
 
 | Prüfung | Ergebnis |
 | --- | --- |
-| Dokumentationskonsistenz / JSON-Syntax | **PASS** — 3/3 JSON valide; 24 Features, Statuszählung konsistent; 12/12 Entscheidungen `PENDING_OWNER`; alle referenzierten `OD-HR-*`-IDs aufgelöst; 0 fehlende Pflichtfelder; relative Markdown-Links gültig |
-| Feature-Status-Abgleich gegen Quellcode/Evidenz | **PASS (Discovery)** — Quell-/Evidenzprüfung im Feature-Baum; Status in JSON/MD konsistent; bestehende Evidenz referenziert, nicht neu ausgeführt |
-| Roadmap-Abhängigkeiten | **PASS** — A → B → C; D/E/F optional/separat; R05 separat; Wave-Steckbriefe vollständig |
-| Owner-Entscheidungen vollständig | **PASS** — 12/12 dokumentiert, alle `PENDING_OWNER`; keine Entscheidung vorweggenommen |
-| Keine Produktcode-/RIS-/Release-Änderungen | **PASS** — Änderungen ausschließlich `docs/hr/product-roadmap/**` plus generierter `docs/release-management/REPORT_INDEX.json` (LinkCheck-Zählerstände für die neuen Dokumente); kein Produktcode, keine RIS/AWS/Terraform-Datei |
-| `npm run release:check` | **PASS** — Version 2.18.0/konsistenz, Footer, Changelog 48 Einträge |
-| `npm run release:references` | **PASS** — keine neuen Link-/Referenzregressions; 24 gebrochene historische/externe Links als historische Ausnahmen; `new: 0` |
+| Dokumentationskonsistenz / JSON-Syntax | **PASS** — 3/3 JSON valide; 24 Features/Statuszählung unverändert; 3 Entscheidungen `APPROVED` (`OD-HR-01/05/12`), 9 `PENDING_OWNER`; alle referenzierten `OD-HR-*`-IDs aufgelöst; 0 fehlende Pflichtfelder; relative Markdown-Links gültig; Wave-A-Spezifikation mit `WA-AC-01..18` vorhanden |
+| Feature-Status-Abgleich / unveränderte Klassifikation | **PASS** — `HR_FEATURE_INVENTORY.json` und `.md` gegenüber `593cf63d…` unverändert (24 Einträge: 14/2/1/1/3/3/0); bestehende Evidenz referenziert, nicht neu ausgeführt |
+| Roadmap-Abhängigkeiten | **PASS** — Wave A `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`; A → B → C; D/E/F optional/separat und unverändert `PLANNED_NOT_AUTHORIZED`; R05 separat |
+| Owner-Entscheidungen / Historie | **PASS** — 3/3 Genehmigungen mit Owner-Evidenz dokumentiert; 9 verbleibende Entscheidungen weiter `PENDING_OWNER`; keine stillschweigende Ausweitung |
+| Keine Produktcode-/RIS-/Release-Änderungen | **PASS** — Änderungen ausschließlich `docs/hr/product-roadmap/**` plus generierter `docs/release-management/REPORT_INDEX.json` (LinkCheck-Zählerstände); kein Produktcode, keine RIS/AWS/Terraform-Datei |
+| `npm run release:check` | **PASS** — Version 2.18.0/Konsistenz, Footer, Changelog 48 Einträge |
+| `npm run release:references` | **PASS** — keine neuen Link-/Referenzregressionen; `new: 0` |
 | `npm run audit:check` | **PASS** — 969 Einträge, 0 neue/known findings, 0 orphans |
-| `npm run release:verify` | **PASS 6/6** — version consistency, build metadata, release readiness, report index (nach `build-report-index --write`), reference integrity, SEO build artifacts (nach `npm run build`, `dist/` ignoriert) |
-| Build | **PASS** — `npm run build` erfolgreich (nur zur SEO-Build-Artefaktprüfung; keine neue Produktakzeptanz-Behauptung; `dist/` ist gitignored) |
+| `npm run release:verify` | **PASS 6/6** — version consistency, build metadata, release readiness, report index (nach `build-report-index --write`), reference integrity, SEO build artifacts (unveränderte bestehende `dist/`-Artefakte; kein neuer Produkt-Build) |
+| Build / Produkt-/Browser-Tests | **NICHT AUSGEFÜHRT** in dieser Phase (keine Produktänderung; `CONTROLLED_DOCUMENTATION_ONLY`); keine neuen Browser-/Produkttests, kein neuer Build |
 | Secret-Scan | **PASS** — 0 Treffer in `docs/hr/product-roadmap/**` |
 | Git-Diff-Check | **PASS** — `git diff --check` ohne Whitespace-Fehler |
-| Produkt-/Browser-Tests | **NICHT AUSGEFÜHRT** in dieser Mission (keine Produktänderung); bestehende Evidenz nur referenziert |
 | Lokaler signierter Checkpoint | nach Validierung erstellt; **kein Push**; exakter SHA im finalen Handoff |
-
-> **In dieser Mission wurden keine vollständigen Browser- oder Produkttests ausgeführt** (keine Produktänderung; nur Dokumentation/Planung). Der lokale Build diente ausschließlich der bestehenden `release:verify`-Artefaktprüfung und erzeugt nur ignoriertes `dist/`.
 
 ## 8. Aktueller Statusblock
 
 ```text
 TASK_ID: M-HR-PRODUCT-ROADMAP-01
-EXECUTION_MODE: DISCOVERY_AND_PLANNING_ONLY
+PHASE: OWNER_DECISIONS_AND_WAVE_A
+EXECUTION_MODE: CONTROLLED_DOCUMENTATION_ONLY
 CURRENT_BRANCH: docs/m-hr-product-roadmap-01 (local, unpushed)
-CURRENT_HEAD: baseline a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef -> local docs checkpoint (exact SHA in final handoff)
+CURRENT_HEAD: 593cf63df32958b136587ba01a69cd7ef839ba4b baseline -> local signed docs-only checkpoint (exact SHA in final handoff)
 
-PRODUCT_TARGET_A: PROPOSED_NOT_APPROVED
-PRODUCT_TARGET_B: OPTIONAL
-PRODUCT_TARGET_C: FUTURE_OPTION
+OWNER_DECISIONS_APPROVED:
+- OD-HR-01: APPROVED (A_LOCAL_HR_ASSISTANT)
+- OD-HR-05: APPROVED (IN_MEMORY_ONLY_FOR_TARGET_A)
+- OD-HR-12: APPROVED (EXISTING_DETERMINISTIC_ANALYSIS_ONLY; external_ai_calls false; additional_ai_billing false)
+OTHER_OWNER_DECISIONS: 9 PENDING_OWNER (OD-HR-02/03/04/06/07/08/09/10/11)
 
-FEATURES_INVENTORIED: 24
-FEATURES_IMPLEMENTED: 14 (IMPLEMENTED_AND_TESTED)
-FEATURES_PARTIAL: 2
-FEATURES_DEMO_ONLY: 1
-FEATURES_PLACEHOLDER: 1
-FEATURES_NOT_VERIFIED: 0
-FEATURES_DOCUMENTED_ONLY: 3 (informativ)
-FEATURES_NOT_IMPLEMENTED: 3 (informativ)
+PRODUCT_TARGET: A_LOCAL_HR_ASSISTANT
+DATA_MODEL: IN_MEMORY_ONLY
+AI_MODEL: EXISTING_DETERMINISTIC_ANALYSIS_ONLY
 
-ARCHITECTURE_REUSE: REUSE_FIRST — bestehende React/In-Memory-Shell, Contracts, UI/i18n/Tests; keine neue Service-/Persistenzschicht in Target A
-GAP_ANALYSIS: 24-Feature-Matrix + 4 Gap-Kategorien; keine neuen Sicherheitsbefunde
-UX_RESIDUALS: F05 LOW; Back-to-Top/Demo-Reset OBSERVED_NOT_REPRODUCED; manueller Screenreader NOT_RUN
+WAVE_A: PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION
+WAVES_B_F: NOT_AUTHORIZED
+FEATURES_INVENTORIED: 24 (classification unchanged: 14/2/1/1/3/3/0)
 
-ROADMAP_WAVE_A: PLANNED_READY_FOR_OWNER_REVIEW
-ROADMAP_WAVE_B: PLANNED_NOT_AUTHORIZED
-ROADMAP_WAVE_C: PLANNED_NOT_AUTHORIZED
-ROADMAP_WAVE_D: PLANNED_NOT_AUTHORIZED
-ROADMAP_WAVE_E: PLANNED_NOT_AUTHORIZED
-ROADMAP_WAVE_F: PLANNED_NOT_AUTHORIZED
-
-OWNER_DECISIONS_REQUIRED: 12 (OD-HR-01..OD-HR-12, all PENDING_OWNER)
-
-DOCUMENTATION_VALIDATION: PASS — JSON/Referenzen/Konsistenz; release:check PASS, release:references PASS (0 new), audit:check PASS, release:verify 6/6 PASS
+DOCUMENTATION_VALIDATION: PASS — JSON/Referenzen/Konsistenz; unveränderte Feature-Klassifikation; release:check PASS; release:references PASS (0 new); audit:check PASS; release:verify 6/6 PASS
 SECRET_SCAN: PASS — 0 Treffer
 GIT_DIFF_CHECK: PASS — nur Docs (docs/hr/product-roadmap/** + generierter REPORT_INDEX.json), keine Produktcode-/RIS-/Release-Änderung
-
-LOCAL_CHECKPOINT: signed local docs-only commit after validation; exact SHA in final handoff
+LOCAL_SIGNED_CHECKPOINT: signed local docs-only commit after validation; exact SHA in final handoff
 PUSH_STATUS: NOT_AUTHORIZED
 
-R05_STATUS: WAITING_FOR_OWNER (0/42, UNASSIGNED, target 368672c941757c622619c4a97632d0237239af7d)
+R05_STATUS: WAITING_FOR_OWNER (0/42, UNASSIGNED, target 368672c941757c622619c4a97632d0237239af7d unchanged)
 MAIN_STATUS: UNCHANGED (5ad627eaaf4287553759372afe8165bd567e2f36)
 RELEASE_STATUS: NOT_AUTHORIZED
-NEXT_ACTION: OWNER_REVIEW_OF_HR_PRODUCT_ROADMAP
+NEXT_ACTION: OWNER_REVIEW_OF_WAVE_A_DELIVERABLES
 ```

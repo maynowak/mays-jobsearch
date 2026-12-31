@@ -3,9 +3,11 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Ausführungsmodus | `DISCOVERY_AND_PLANNING_ONLY` |
+| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` (Architekturanalyse aus Discovery-Baseline) |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
+| Owner-Status | `OD-HR-01` APPROVED (`A_LOCAL_HR_ASSISTANT`), `OD-HR-05` APPROVED (`IN_MEMORY_ONLY_FOR_TARGET_A`), `OD-HR-12` APPROVED (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) |
 | Architekturprinzipien | `REUSE_FIRST`, `NO_DUPLICATE_SERVICES`, `NO_PARALLEL_AUTH_SYSTEM`, `NO_UNAUTHORIZED_RIS_EXTENSION`, `NO_UNCONTROLLED_PERSISTENCE`, `NO_UNNECESSARY_API_COSTS` |
 
 > **Planungsgrenze:** Dieses Dokument beschreibt Wiederverwendung und Architekturvarianten. Es implementiert keine Architektur und autorisiert weder Persistenz noch Backend, RIS-Erweiterung, AWS/Terraform oder Produktcode.

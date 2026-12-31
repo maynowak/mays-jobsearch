@@ -3,17 +3,21 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Ausführungsmodus | `DISCOVERY_AND_PLANNING_ONLY` |
+| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` (vorherige Discovery bleibt Baseline-Evidenz) |
 | Commander / Modell | `opencode-go/deepseek-v4.1-flash` |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
-| Produktziel A | `PROPOSED_NOT_APPROVED` |
+| Produktziel A | `APPROVED` — `A_LOCAL_HR_ASSISTANT` (`OD-HR-01`) |
+| Datenmodell Target A | `IN_MEMORY_ONLY_FOR_TARGET_A` (`OD-HR-05`) |
+| Analyse-/AI-Modell Target A | `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` (`OD-HR-12`; `external_ai_calls: false`, `additional_ai_billing: false`) |
 | Produktziel B | `OPTIONAL_NOT_AUTHORIZED` |
 | Produktziel C | `FUTURE_OPTION_NOT_AUTHORIZED` |
+| Wave A | `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION` — Spezifikation: [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) |
 | R05 | `WAITING_FOR_OWNER` — 0/42, Reviewer `UNASSIGNED`, Ziel unverändert |
 | Produkt-/Merge-/Release-Status | Keine Produktimplementierung, kein Merge, kein Release, kein Tag, kein Push |
 
-> **Evidenzgrenze:** Dieses Dokument ist eine Discovery-/Planungsvision. Es ändert keine HR-, Career-, RIS-, API-, Vertrags- oder Release-Struktur. Alle Aussagen zum Ist-Zustand beruhen auf dem geprüften Branch-Baum und den referenzierten bestehenden Berichten/Tests; in dieser Mission wurden keine Produkt- oder Browser-Tests neu ausgeführt.
+> **Evidenzgrenze:** Dieses Dokument beschreibt die Produktvision und ist durch die Owner-Entscheidungen OD-HR-01/05/12 vom 2026-12-31 für Zielbild A präzisiert; die verbindliche Spezifikation steht in `HR_WAVE_A_PRODUCT_SPECIFICATION.md`. Es ändert keine HR-, Career-, RIS-, API-, Vertrags- oder Release-Struktur. Alle Aussagen zum Ist-Zustand beruhen auf dem geprüften Branch-Baum und den referenzierten bestehenden Berichten/Tests; in dieser Mission wurden keine Produkt- oder Browser-Tests neu ausgeführt.
 
 ## 1. Ausgangspunkt
 
@@ -38,7 +42,7 @@ Ein **lokaler HR-Vorbereitungsassistent** für HR-Fachkräfte und kleine Recruit
 
 **Nutzenversprechen:** „HR-Arbeit strukturieren und prüfen, lokal im Browser, ohne Daten an ein HR-System zu senden und ohne Menschen automatisch zu bewerten.“
 
-### 3.2 Verbindlicher Ist-Kern (Kandidaten für Target A)
+### 3.2 Verbindlicher Ist-Kern (Target A — durch OD-HR-01/05/12 bestätigt; Implementierungsgrenzen unverändert)
 
 | Baustein | Vorhandener Stand (Klassifikation) | Rolle in Target A |
 | --- | --- | --- |
@@ -85,14 +89,16 @@ Zielbild A umfasst **nicht**:
 - **Kommunikation:** Platzhalterwerte können personenbezogene Daten enthalten; sie werden nicht in der HR-Suche indexiert, nicht gesendet, nicht gespeichert und nicht in Data Exchange exportiert.
 - **Freitext:** Nutzer können versehentlich vertrauliche/personenbezogene Inhalte eingeben; lokale Hinweise und Datenminimierung sind Teil der Produktgrenze, technische Durchsetzung außerhalb des Browsers existiert nicht, weil kein Server existiert.
 
-### 3.5 Akzeptanzkriterien für Zielbild A (Vorschlag, nicht freigegeben)
+### 3.5 Akzeptanzkriterien für Zielbild A (verbindlich durch Wave A)
 
-1. Owner bestätigt Zielbild A und die Target-A-Grenzen (OD-HR-01/OD-HR-05/OD-HR-12).
-2. Jede beworbene Funktion hat einen im Inventar belegten Status und keine unzulässige Produktbehauptung.
+Die vollständigen, prüfbaren Akzeptanzkriterien `WA-AC-01` bis `WA-AC-18` stehen in [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md). Die drei Scope-Entscheidungen sind bestätigt (OD-HR-01/05/12); die fachliche Owner-Validierung der Wave-A-Deliverables steht noch aus. Kernanforderungen:
+
+1. Owner hat Zielbild A als `A_LOCAL_HR_ASSISTANT` bestätigt; Datenmodell `IN_MEMORY_ONLY_FOR_TARGET_A`; Analyse `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` ohne externe AI-Aufrufe/zusätzliche AI-Abrechnung.
+2. Jede beworbene Funktion hat einen im Inventar belegten, unveränderten Status und keine unzulässige Produktbehauptung.
 3. Lokale In-Memory-Lebensdauer, fehlende Persistenz und fehlende externe Wirkung sind in UI/Doku sichtbar.
-4. Safety-Filter und menschliche Bestätigung sind als nicht-autonome Assistenz dokumentiert; F05 ist bewertet.
+4. Safety-Filter und menschliche Bestätigung sind als nicht-autonome Assistenz dokumentiert; F05 bleibt als offener LOW-Restpunkt (OD-HR-06) geführt.
 5. Offene UX-Punkte (inkl. Back-to-Top/Demo-Reset und manuelle Screenreader-Prüfung) sind dokumentiert, reproduziert oder als Restpunkt entschieden.
-6. Es existieren keine HR-Funktionen in `main`/Production ohne separate Freigabe; R05 bleibt unangetastet.
+6. Es existieren keine HR-Funktionen in `main`/Production und keine Wave-B–F-Freigabe ohne separate Owner-Entscheidung; R05 bleibt unangetastet.
 
 ## 4. Zielbild B — HR Team Workspace (optional)
 
@@ -124,24 +130,24 @@ Mögliche langfristige Themen: Bewerberakten, Recruiting-Pipeline, Kommunikation
 | Personenbezug | keine Bewerberakten; freie Entwürfe können PII enthalten | Team-/HR-Daten, Rollen, Audit | Bewerberdaten, Pipeline, Kommunikation |
 | Automatisierung | deterministische Hinweise, keine autonomen Entscheidungen | Freigabe-/Aufgabenworkflows nach Design | operative Recruiting-Prozesse |
 | Externe Systeme | keine | optionale Integrationen | ATS/HRIS/Kalender/Kommunikation |
-| Status | `PROPOSED_NOT_APPROVED` | `OPTIONAL_NOT_AUTHORIZED` | `FUTURE_OPTION_NOT_AUTHORIZED` |
-| Nächster Schritt | Wave A Produktspezifikation | OD-HR-02 | OD-HR-03 / separate Charta |
+| Status | `APPROVED` (`A_LOCAL_HR_ASSISTANT`); Wave-A-Spezifikation pending Owner-Validierung | `OPTIONAL_NOT_AUTHORIZED` | `FUTURE_OPTION_NOT_AUTHORIZED` |
+| Nächster Schritt | Owner-Review der Wave-A-Deliverables | OD-HR-02 | OD-HR-03 / separate Charta |
 
 ## 7. Offene Owner-Entscheidungen
 
 Alle Entscheidungen mit Optionen, Empfehlung und Blockierwirkung stehen in [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) und [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json). Kurzreferenz:
 
-- **OD-HR-01** Zielbild A bestätigen (`PENDING_OWNER`)
+- **OD-HR-01** Zielbild A bestätigen — **APPROVED** (`A_LOCAL_HR_ASSISTANT`, 2026-12-31)
 - **OD-HR-02** Zielbild B optional/zurückstellen (`PENDING_OWNER`)
 - **OD-HR-03** Zielbild C nicht autorisiert (`PENDING_OWNER`)
 - **OD-HR-04** HR-Settings-Platzhalter (`PENDING_OWNER`)
-- **OD-HR-05** In-Memory-only-Grenze (`PENDING_OWNER`)
+- **OD-HR-05** In-Memory-only-Grenze — **APPROVED** (`IN_MEMORY_ONLY_FOR_TARGET_A`, 2026-12-31)
 - **OD-HR-06** F05-Restpunkt (`PENDING_OWNER`)
 - **OD-HR-07** Back-to-Top/Demo-Reset-Reproduktion (`PENDING_OWNER`)
 - **OD-HR-08** MOCEF-Vertrag/Export-Scope (`PENDING_OWNER`)
 - **OD-HR-09** Versions-/Release-Fahrzeug (`PENDING_OWNER`)
 - **OD-HR-10** R05-Reviewer/Ziel (`PENDING_OWNER`)
 - **OD-HR-11** Integration/main/Production (`PENDING_OWNER`)
-- **OD-HR-12** AI-Grenze (`PENDING_OWNER`)
+- **OD-HR-12** AI-Grenze — **APPROVED** (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`, 2026-12-31)
 
 **Keine dieser Entscheidungen ist durch dieses Dokument vorweggenommen.**

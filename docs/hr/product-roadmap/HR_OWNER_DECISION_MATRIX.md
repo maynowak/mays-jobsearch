@@ -3,30 +3,53 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Ausführungsmodus | `DISCOVERY_AND_PLANNING_ONLY` |
+| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
 | Maschinenlesbar | [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json) |
-| Entscheidungsstatus | Alle 12 Entscheidungen `PENDING_OWNER` — **keine Zustimmung impliziert** |
+| Entscheidungsstatus | **3 `APPROVED`** (`OD-HR-01`, `OD-HR-05`, `OD-HR-12`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`) |
 
-> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen und Empfehlungen. Es setzt keine Entscheidung voraus. Wo „Empfehlung“ steht, ist dies eine Empfehlung des Commanders, keine Owner-Freigabe.
+> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die drei ausdrücklich erteilten Owner-Freigaben. Alle anderen Entscheidungen sind weiterhin offen; keine Zustimmung wird impliziert.
 
 ## 1. Entscheidungsmatrix
 
 | ID | Entscheidung | Optionen (Kurzform) | Empfehlung | Status | Prio | Blockiert | Betroffene Features / Waves |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `OD-HR-01` | Zielbild A (Local HR Assistant) als Produktziel und Scope bestätigen | A bestätigen; A mit geändertem Scope bestätigen; nicht bestätigen | A mit dokumentiertem Scope bestätigen; Wave A als Spezifikation beauftragen | `PENDING_OWNER` | P0 | Wave A/B/C, HR-Release-Scope | alle Target-A-Features; Wave A/B/C |
+| `OD-HR-01` | Zielbild A (Local HR Assistant) als Produktziel und Scope bestätigen | A bestätigen; A mit geändertem Scope bestätigen; nicht bestätigen | A mit dokumentiertem Scope bestätigen; Wave A als Spezifikation beauftragen | `APPROVED` — `A_LOCAL_HR_ASSISTANT` (2026-12-31) | P0 | Wave A/B/C, HR-Release-Scope | alle Target-A-Features; Wave A/B/C |
 | `OD-HR-02` | Zielbild B (HR Team Workspace) weiterverfolgen oder zurückstellen | Zurückstellen/optional; Planungsauftrag B (keine Implementierung); verwerfen | Vorläufig zurückstellen; keine Persistenz-/Backend-Freigabe | `PENDING_OWNER` | P2 | Wave D | HR-BACKEND-01, HR-COLLAB-01, HR-AI-01; Wave D |
 | `OD-HR-03` | Zielbild C (Recruiting/ATS) abgrenzen | Nicht autorisierte Langfristoption bestätigen; separate Produktcharta/Discovery; entfernen | Als nicht autorisierte Langfristoption bestätigen | `PENDING_OWNER` | P3 | Wave F | HR-ATS-01; Wave F |
 | `OD-HR-04` | HR-internen Einstellungen-Platzhalter beibehalten oder spezifizieren | Platzhalter behalten/Text klären; HR-Settings später spezifizieren; Eintrag entfernen | Platzhalter behalten, Text klären, keine Settings-Funktion versprechen | `PENDING_OWNER` | P2 | Wave A/B | HR-SETTINGS-01, HR-WM-01, HR-NAV-01; Wave A/B |
-| `OD-HR-05` | Persistenzgrenze von Target A bestätigen (In-Memory only) | In-Memory-only bestätigen; Persistenz beauftragen (Scope-Änderung) | In-Memory-only bestätigen und klar kommunizieren | `PENDING_OWNER` | P0 | Wave A/B/D | HR-WM-01, HR-JOB-01, HR-OVERVIEW-01, HR-DATA-01, HR-BACKEND-01; Wave A/B/D |
+| `OD-HR-05` | Persistenzgrenze von Target A bestätigen (In-Memory only) | In-Memory-only bestätigen; Persistenz beauftragen (Scope-Änderung) | In-Memory-only bestätigen und klar kommunizieren | `APPROVED` — `IN_MEMORY_ONLY_FOR_TARGET_A` (2026-12-31) | P0 | Wave A/B/D | HR-WM-01, HR-JOB-01, HR-OVERVIEW-01, HR-DATA-01, HR-BACKEND-01; Wave A/B/D |
 | `OD-HR-06` | F05 (editierbare Vorschau, LOW) bewerten | Als akzeptierten Restpunkt belassen/gezielt prüfen; Korrektur in Wave B; vor Target A schließen | In Wave B gezielt reproduzieren/bewerten; kein Fix ohne Befund | `PENDING_OWNER` | P1 | Wave B, Target-A-Abnahme | HR-INT-01, HR-INT-SAFE-01; Wave B |
 | `OD-HR-07` | Back-to-Top/Demo-Reset-Überdeckung + Demo-Reset-Abgrenzung | Gezielter Reproduktionstest/Textklarheit; als Restpunkt schließen; Sofort-Layoutänderung (nicht empfohlen) | Gezielter Reproduktionstest in Wave B; kein Layoutfix ohne Reproduktion; lokale Reset-Abgrenzung dokumentieren | `PENDING_OWNER` | P2 | Wave B UX-Gate | HR-NAV-01, HR-OVERVIEW-01, HR-SEARCH-01; Wave B |
 | `OD-HR-08` | HR-MOCEF-Vertrag und späteren Export/Import-/Doku-/Viz-Scope | Draft/unpubliziert lassen; spätere Export-Planung; jetzt freigeben (nicht empfohlen) | Draft/unpubliziert lassen; kein Export/Import in Target A; spätere Entscheidung mit Redaktions-/Konfliktregeln | `PENDING_OWNER` | P2 | Wave E, Data-Workspace-Export, MOCEF-Publikation | HR-DATA-01, HR-MOCEF-01, HR-DOC-01, HR-VIZ-01; Wave A/E |
 | `OD-HR-09` | Versions-/Release-Fahrzeug | Noch nicht festlegen; Aufnahme in 2.18.0-Kandidat nach R05; eigenständiges HR-Release-Fahrzeug | Jetzt nicht festlegen; 2.18.0-Previews sind keine Aufnahmefreigabe; nach R05/Wave A/B entscheiden | `PENDING_OWNER` | P2 | Wave C, Release-Vorbereitung | HR-WM-01, HR-NAV-01, HR-MOCEF-01; Wave C |
 | `OD-HR-10` | Unabhängige R05-Reviewperson und Ausführung | Reviewer/in gemäß OD-R05-01 benennen + R05 autorisieren; weiter WAITING_FOR_OWNER; Selbstbewertung (unzulässig) | Unabhängige Person benennen; R05 nur nach Unabhängigkeitsbestätigung autorisieren; keine Selbstbewertung | `PENDING_OWNER` | P0 | Wave C, Integration, Release | R05-Paket; Wave C |
 | `OD-HR-11` | Integration, main-Merge, Production-Deployment | Jetzt nicht autorisieren; Integrations-Merge nach R05; Main/Production jetzt (nicht empfohlen) | Jetzt keine Freigabe; getrennte spätere Gates nach R05/Review | `PENDING_OWNER` | P0 | Wave C, Release, Production | HR-WM-01, HR-NAV-01; Wave C |
-| `OD-HR-12` | AI-Grenze: Target A deterministisch lokal | Bestätigen: Target A ohne externe AI, B/C nur separat; externe AI in A (nicht empfohlen); AI ausklammern | Bestätigen; AI nicht Teil von Target A; B/C nur mit separater Datenschutz-/Consent-/Kosten-/Sicherheitsfreigabe | `PENDING_OWNER` | P1 | Wave A/E/F | HR-AI-01, HR-INT-01, HR-INT-SAFE-01, HR-COMM-01; Wave A/E/F |
+| `OD-HR-12` | AI-Grenze: Target A deterministisch lokal | Bestätigen: Target A ohne externe AI, B/C nur separat; externe AI in A (nicht empfohlen); AI ausklammern | Bestätigen; AI nicht Teil von Target A; B/C nur mit separater Datenschutz-/Consent-/Kosten-/Sicherheitsfreigabe | `APPROVED` — `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`; `external_ai_calls: false`; `additional_ai_billing: false` (2026-12-31) | P1 | Wave A/E/F | HR-AI-01, HR-INT-01, HR-INT-SAFE-01, HR-COMM-01; Wave A/E/F |
+
+## 1.1 Genehmigte Owner-Entscheidungen — Evidenz
+
+**Quelle:** Owner-Direktive `M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition`, Phase `OWNER_DECISIONS_AND_WAVE_A`, Datum **2026-12-31**.
+
+```yaml
+OD-HR-01:
+  status: APPROVED
+  decision: A_LOCAL_HR_ASSISTANT
+
+OD-HR-05:
+  status: APPROVED
+  decision: IN_MEMORY_ONLY_FOR_TARGET_A
+
+OD-HR-12:
+  status: APPROVED
+  decision: EXISTING_DETERMINISTIC_ANALYSIS_ONLY
+  external_ai_calls: false
+  additional_ai_billing: false
+```
+
+**Ausdrücklich weiter offen (`PENDING_OWNER`):** `OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`. Es gibt keine weiteren Genehmigungen.
 
 ## 2. Bestehende, nicht zu überschreibende Entscheidungen und Gates
 
@@ -38,8 +61,8 @@ Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenzi
 
 ## 3. Empfohlene Owner-Antwortreihenfolge
 
-1. **Zuerst:** `OD-HR-01` (Zielbild A), `OD-HR-05` (In-Memory-only), `OD-HR-12` (AI-Grenze) — definieren den Target-A-Scope.
-2. **Danach:** `OD-HR-04` (Settings-Platzhalter), `OD-HR-06` (F05), `OD-HR-07` (Back-to-Top/Demo-Reset) — schließen Wave-A/B-Entscheidungen.
+1. **Bereits erledigt:** `OD-HR-01` (Zielbild A), `OD-HR-05` (In-Memory-only), `OD-HR-12` (AI-Grenze) — **APPROVED am 2026-12-31**; definieren den Target-A-Scope.
+2. **Nächste offene Entscheidungen:** `OD-HR-04` (Settings-Platzhalter), `OD-HR-06` (F05), `OD-HR-07` (Back-to-Top/Demo-Reset) — schließen Wave-A/B-Entscheidungen.
 3. **Unabhängig davon, aber vor jedem Release:** `OD-HR-08` (MOCEF/Export), `OD-HR-09` (Version/Release-Fahrzeug), `OD-HR-10` (R05-Reviewperson), `OD-HR-11` (Integration/Main/Production).
 4. **Nur falls B/C gewünscht:** `OD-HR-02`, `OD-HR-03`.
 
@@ -47,15 +70,15 @@ Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenzi
 
 | ID | Owner-Entscheidung | Datum | Begründung / Scope | Status nach Entscheidung |
 | --- | --- | --- | --- | --- |
-| `OD-HR-01` |  |  |  | `PENDING_OWNER` |
+| `OD-HR-01` | `A_LOCAL_HR_ASSISTANT` | 2026-12-31 | Owner-Direktive `M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition` | `APPROVED` |
 | `OD-HR-02` |  |  |  | `PENDING_OWNER` |
 | `OD-HR-03` |  |  |  | `PENDING_OWNER` |
 | `OD-HR-04` |  |  |  | `PENDING_OWNER` |
-| `OD-HR-05` |  |  |  | `PENDING_OWNER` |
+| `OD-HR-05` | `IN_MEMORY_ONLY_FOR_TARGET_A` | 2026-12-31 | Owner-Direktive `M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition` | `APPROVED` |
 | `OD-HR-06` |  |  |  | `PENDING_OWNER` |
 | `OD-HR-07` |  |  |  | `PENDING_OWNER` |
 | `OD-HR-08` |  |  |  | `PENDING_OWNER` |
 | `OD-HR-09` |  |  |  | `PENDING_OWNER` |
 | `OD-HR-10` |  |  |  | `PENDING_OWNER` |
 | `OD-HR-11` |  |  |  | `PENDING_OWNER` |
-| `OD-HR-12` |  |  |  | `PENDING_OWNER` |
+| `OD-HR-12` | `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` (`external_ai_calls: false`, `additional_ai_billing: false`) | 2026-12-31 | Owner-Direktive `M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition` | `APPROVED` |

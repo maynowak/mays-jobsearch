@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "taskId": "M-HR-PRODUCT-ROADMAP-01",
-  "executionMode": "DISCOVERY_AND_PLANNING_ONLY",
+  "phase": "OWNER_DECISIONS_AND_WAVE_A",
+  "executionMode": "CONTROLLED_DOCUMENTATION_ONLY",
   "generatedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
   "baseline": {
     "branch": "feature/jm-hr-ux-search-navigation-01",
     "head": "a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef",
@@ -13,9 +15,13 @@
     "r05ProductTarget": "368672c941757c622619c4a97632d0237239af7d"
   },
   "roadmapState": {
-    "targetA": "PROPOSED_NOT_APPROVED",
+    "targetA": "APPROVED_LOCAL_HR_ASSISTANT",
     "targetB": "OPTIONAL_NOT_AUTHORIZED",
     "targetC": "FUTURE_OPTION_NOT_AUTHORIZED",
+    "approvedOwnerDecisions": ["OD-HR-01", "OD-HR-05", "OD-HR-12"],
+    "pendingOwnerDecisions": ["OD-HR-02", "OD-HR-03", "OD-HR-04", "OD-HR-06", "OD-HR-07", "OD-HR-08", "OD-HR-09", "OD-HR-10", "OD-HR-11"],
+    "waveAStatus": "PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION",
+    "waveAProductSpecification": "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
     "productImplementation": "NOT_AUTHORIZED",
     "r05": "WAITING_FOR_OWNER",
     "main": "UNCHANGED",
@@ -26,8 +32,15 @@
     {
       "waveId": "A",
       "name": "Product Definition",
-      "status": "PLANNED_READY_FOR_OWNER_REVIEW",
+      "status": "PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION",
       "objective": "Zielbild A (Local HR Assistant) als verbindliches Produktziel und präzisen Funktionsumfang definieren, Demo-/In-Memory-Grenzen und Akzeptanzkriterien festlegen sowie die notwendigen Owner-Entscheidungen vorbereiten.",
+      "deliverables": ["docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"],
+      "ownerDecisionStatus": {
+        "OD-HR-01": "APPROVED",
+        "OD-HR-04": "PENDING_OWNER",
+        "OD-HR-05": "APPROVED",
+        "OD-HR-12": "APPROVED"
+      },
       "scope": [
         "Zielbild A und Nicht-Ziele spezifizieren (lokale deterministische Assistenz ohne Persistenz, Kandidatenranking, automatische Personenbewertung, echte Freigaben/Versand oder HR-Systemintegration).",
         "Funktionsumfang aus HR_FEATURE_INVENTORY auf Target A abgleichen; Demo-/Synthetikgrenzen und sichtbare Hinweise festlegen.",
@@ -56,7 +69,7 @@
       "effortEstimate": "S",
       "ownerDecisions": ["OD-HR-01", "OD-HR-04", "OD-HR-05", "OD-HR-12"],
       "entryGate": "Roadmap-Paket vollständig lokal validiert; Owner-Review begonnen.",
-      "exitGate": "Zielbild A mit Scope und Akzeptanzkriterien durch Owner bestätigt; relevante Wave-A-Entscheidungen dokumentiert."
+      "exitGate": "Wave-A-Spezifikation erstellt und lokal validiert; Target A durch OD-HR-01 bestätigt; In-Memory und deterministische Analyse durch OD-HR-05/12 bestätigt; fachliche Owner-Validierung der Wave-A-Deliverables ausstehend; OD-HR-04 weiter PENDING_OWNER."
     },
     {
       "waveId": "B",

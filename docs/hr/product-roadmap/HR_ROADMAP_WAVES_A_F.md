@@ -3,14 +3,15 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Ausführungsmodus | `DISCOVERY_AND_PLANNING_ONLY` |
+| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
 | Maschinenlesbar | [`HR_ROADMAP.json`](HR_ROADMAP.json) |
-| Planungsstatus | A `PLANNED_READY_FOR_OWNER_REVIEW`; B–F `PLANNED_NOT_AUTHORIZED` |
+| Planungsstatus | A `PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`; B–F `PLANNED_NOT_AUTHORIZED` |
 | Aufwand | Relative Schätzung `S/M/L/XL`; **keine Termine, keine Versions- oder Budgetzusage** |
 
-> **Verbindliche Grenzen:** Diese Roadmap ist ein Vorschlag. Sie enthält keine Produktimplementierungsfreigabe, keine automatische Release-Freigabe, keine R05-Ausführung und keine RIS-/AWS-Änderung. Zielbild A ist `PROPOSED_NOT_APPROVED`; B ist `OPTIONAL_NOT_AUTHORIZED`; C ist `FUTURE_OPTION_NOT_AUTHORIZED`. Jede Umsetzung benötigt eine separate Owner-Freigabe.
+> **Verbindliche Grenzen:** Zielbild A ist durch `OD-HR-01` als `A_LOCAL_HR_ASSISTANT` **APPROVED**; In-Memory-only durch `OD-HR-05`; bestehende deterministische Analyse ohne externe AI durch `OD-HR-12` bestätigt. Die verbindliche Spezifikation ist [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md) (`PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`). B–F bleiben `PLANNED_NOT_AUTHORIZED`; es gibt keine Produktimplementierungs-, Merge-, Release-, R05- oder RIS-/AWS-Freigabe. Jede Umsetzung benötigt eine separate Owner-Freigabe.
 
 ## 1. Abhängigkeitsübersicht
 
@@ -30,32 +31,36 @@ Wave D/E/F sind **keine** automatischen Folgewellen von A und dürfen nicht als 
 
 ```text
 WAVE_ID: A
+STATUS: PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION
 OBJECTIVE: Zielbild A (Local HR Assistant) als Produktziel und präzisen Funktionsumfang definieren, Demo-/In-Memory-Grenzen und Akzeptanzkriterien festlegen und die notwendigen Owner-Entscheidungen vorbereiten.
 SCOPE:
 - Zielbild A und Nicht-Ziele spezifizieren (lokal, deterministisch, flüchtig; keine Bewerberakten, kein Ranking, keine automatische Bewertung, keine echten Freigaben/Versandprozesse, keine HR-Systemintegration, keine Persistenz, keine externe AI).
 - Funktionsumfang mit HR_FEATURE_INVENTORY.json abgleichen; Demo-/Synthetikgrenzen und sichtbare Hinweise festlegen.
 - Akzeptanzkriterien inkl. Safety-/Datenschutzgrenzen und menschlicher Letztentscheidung definieren.
-- Offene Entscheidungen OD-HR-01/04/05/12 vorbereiten.
+- Owner-Entscheidungen OD-HR-01/05/12 mit Evidenz dokumentieren; OD-HR-04 bleibt offen.
+DELIVERABLES:
+- docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md
+- Abgleich in HR_OWNER_DECISIONS.json, HR_OWNER_DECISION_MATRIX.md, HR_ROADMAP.json und HR_PRODUCT_VISION.md
 OUT_OF_SCOPE:
 - Produktcode, neue Features, Tests oder Browserläufe.
-- Persistenz, Backend, Rollen, Teamfunktionen, ATS.
+- Persistenz, Backend, Rollen, Teamfunktionen, ATS, externe AI.
 - R05-Ausführung, Merge, Release, Tag, Deployment, RIS-/AWS-Änderung.
-DEPENDENCIES: M-HR-PRODUCT-ROADMAP-01 Abschluss; OD-HR-01/04/05/12; bestehende HR-Evidenz.
+DEPENDENCIES: M-HR-PRODUCT-ROADMAP-01 Abschluss; OD-HR-01/05/12 APPROVED; OD-HR-04 PENDING_OWNER; bestehende HR-Evidenz.
 REUSE_COMPONENTS: HR_PRODUCT_VISION, HR_FEATURE_INVENTORY, HR_GAP_ANALYSIS, HR_ARCHITECTURE_REUSE, HR_UX_ACCESSIBILITY_REGISTER, bestehende HR-Berichte/Governance.
 ACCEPTANCE_CRITERIA:
-- Owner bestätigt/verwirft Zielbild A explizit.
-- Scope, Nicht-Ziele, Datenlebensdauer und Sicherheitsgrenzen sind eindeutig.
-- Akzeptanzkriterien unterscheiden Produktlücke, Implementierungsqualität, Sicherheitsbefund und offene Produktentscheidung.
+- Owner hat Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory (`IN_MEMORY_ONLY_FOR_TARGET_A`) und deterministische Analyse (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) bestätigt (OD-HR-01/05/12 APPROVED).
+- Scope, Nicht-Ziele, Datenlebensdauer und Sicherheitsgrenzen sind eindeutig dokumentiert.
+- Akzeptanzkriterien WA-AC-01..WA-AC-18 sind prüfbar und trennen Produktlücke, Implementierungsqualität, Sicherheitsbefund und offene Produktentscheidung.
 - Demo-/Synthetikdaten und Kommunikationsgrenzen sind nicht irreführend.
-- Offene Entscheidungen sind vollständig mit Empfehlung/Status dokumentiert.
-TEST_STRATEGY: Dokumenten-/Traceability-Review; Abgleich gegen JSON-Inventar und Entscheidungen; keine Produkttests.
-SECURITY_IMPACT: Keine technische Änderung; definiert Local-Only- und Safety-Grenzen.
-DATA_IMPACT: Keine Datenänderung; bestätigt In-Memory-only.
+- Offene Entscheidungen (OD-HR-02/03/04/06/07/08/09/10/11) sind weiter PENDING_OWNER; keine stillschweigende Ausweitung.
+TEST_STRATEGY: Dokumenten-/Traceability-Review; Abgleich gegen JSON-Inventar und Entscheidungen; lokale Doku-Validierung; keine Produkttests.
+SECURITY_IMPACT: Keine technische Änderung; definiert Local-Only-, No-AI- und Safety-Grenzen.
+DATA_IMPACT: Keine Datenänderung; In-Memory-only bestätigt.
 UX_IMPACT: Definiert sichtbare Hinweise, Settings-/Demo-Erwartungen und Nutzergrenzen.
 EFFORT_ESTIMATE: S
-OWNER_DECISIONS: OD-HR-01, OD-HR-04, OD-HR-05, OD-HR-12
+OWNER_DECISIONS: OD-HR-01 APPROVED, OD-HR-05 APPROVED, OD-HR-12 APPROVED, OD-HR-04 PENDING_OWNER
 ENTRY_GATE: Roadmap-Paket lokal validiert; Owner-Review begonnen.
-EXIT_GATE: Target A mit Scope/Akzeptanzkriterien durch Owner bestätigt; zugehörige Entscheidungen protokolliert.
+EXIT_GATE: Spezifikation erstellt und lokal validiert; fachliche Owner-Validierung der Wave-A-Deliverables ausstehend; danach separate Entscheidung über Wave B/C.
 ```
 
 ## 3. Wave B — Product Quality
@@ -225,4 +230,4 @@ EXIT_GATE: Go/No-Go-Entscheidung mit eigenem Budget, Recht/Compliance, Architekt
 - Layoutänderung ohne reproduzierten UX-Befund.
 - Unklare Baseline oder Abweichung von den dokumentierten Git-Referenzen.
 
-**Aktueller Status:** Discovery/Planung abgeschlossen; keine dieser Waves ist implementiert oder freigegeben. Nächster Schritt: Owner-Review der Roadmap und Entscheidungen, insbesondere OD-HR-01.
+**Aktueller Status:** Wave A Produktdefinition ist erstellt und lokal validiert (`PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION`); Zielbild A/In-Memory/deterministische Analyse sind durch OD-HR-01/05/12 genehmigt. Keine Wave ist implementiert oder zur Umsetzung freigegeben; Wave B–F bleiben `PLANNED_NOT_AUTHORIZED`. Nächster Schritt: Owner-Review der Wave-A-Deliverables.

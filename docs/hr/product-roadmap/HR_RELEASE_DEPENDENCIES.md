@@ -3,7 +3,8 @@
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-PRODUCT-ROADMAP-01` |
-| Ausführungsmodus | `DISCOVERY_AND_PLANNING_ONLY` |
+| Phase | `OWNER_DECISIONS_AND_WAVE_A` |
+| Ausführungsmodus | `CONTROLLED_DOCUMENTATION_ONLY` |
 | Datum | 2026-12-31 |
 | Aktueller Dokumentations-Worktree | `docs/m-hr-product-roadmap-01` (lokal, kein Push) |
 | Verifizierte Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
@@ -52,7 +53,7 @@
 ```text
 [Discovery M-HR-PRODUCT-ROADMAP-01]  (dieses Paket, nur Doku)
           │
-          ├─→ G1 Target A Owner-Entscheidung (OD-HR-01/05/12)                  [PENDING]
+          ├─→ G1 Target A Owner-Entscheidung (OD-HR-01/05/12)                  [APPROVED; Wave-A-Deliverables pending Owner-Validierung]
           ├─→ G2 Wave B Qualitätsprüfung (F05, Back-to-Top/Demo-Reset, A11y)   [NOT_AUTHORIZED]
           │
           └─→ G3 R05 (unabhängige Reviewerperson; 42 Fälle; Ziel 368672c9)     [WAITING_FOR_OWNER]
@@ -70,7 +71,7 @@ Kein Gate wird durch dieses Dokument als bestanden erklärt. Feature-Tests und P
 | Gate | Erforderliche Evidenz / Entscheidung | Status | Verantwortlich |
 | --- | --- | --- | --- |
 | G0 Discovery/Planung | Roadmap-Paket konsistent, Quelle/Evidenz verlinkt, keine Produktänderung | lokal validiert (siehe Executive Summary) | Commander |
-| G1 Produktziel A | Explizite Owner-Entscheidung OD-HR-01/05/12; Scope/Akzeptanzkriterien eingefroren | `PENDING_OWNER` | Owner |
+| G1 Produktziel A | OD-HR-01/05/12 **APPROVED** (`A_LOCAL_HR_ASSISTANT`, `IN_MEMORY_ONLY_FOR_TARGET_A`, `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); Wave-A-Spezifikation erstellt, Owner-Validierung der Deliverables ausstehend; OD-HR-04/06/07 weiter offen | `APPROVED / WAVE_A_PENDING_OWNER_VALIDATION` | Owner |
 | G2 Qualitätsgate | Wave B: F05, Back-to-Top/Demo-Reset, manuelle A11y/Keyboard, Evidenz konsolidiert; Korrekturen nur separat | `PLANNED_NOT_AUTHORIZED` | Owner/QA |
 | G3 R05 | Unabhängige Reviewperson benannt; 42 Fälle tatsächlich geprüft; Findings/Report; Owner-Akzeptanz; Ziel unverändert | `WAITING_FOR_OWNER` (0/42, UNASSIGNED) | Owner/Reviewer |
 | G4 Unabhängige Reviews | PR-/Integrationsreview, offene Findings geklärt; Abgrenzung HR-Suche/UX zu R05-Ziel geklärt | offen | Owner/Review |
@@ -95,8 +96,8 @@ Kein Gate wird durch dieses Dokument als bestanden erklärt. Feature-Tests und P
 | Remote-/Production-Sicherheitsresiduals | laut R05-Paket `UNKNOWN`/`PARTIAL`; Production Security Acceptance `NOT_GRANTED` | Keine Production-Freigabe; keine Umdeutung durch Feature-Tests |
 | PR #186 / Reviews | OPEN, Draft, 0 Reviews; Klassifikation/Changelog/Approval offen | Kein Merge/Release ohne separate Klärung |
 | HR-Feature vs. R05-Ziel | Feature 20 Commits vor R05-Ziel (Produktänderungen HR-Suche/UX nicht enthalten) | R05-Wirkung nicht stillschweigend ausdehnen; separate Scope-/Release-Entscheidung |
-| Keine Persistenz | Target-A-Grenze (Vorschlag) | Entwürfe gehen bei Reload/Unmount verloren; klar kommunizieren (OD-HR-05) |
-| Externe AI/Kosten | Target A ohne externe AI; `NO_UNNECESSARY_API_COSTS` | Keine AI-/API-Freigabe in Target A; B/C nur separat (OD-HR-12) |
+| Keine Persistenz | Target-A-Grenze durch `OD-HR-05` **APPROVED** (`IN_MEMORY_ONLY_FOR_TARGET_A`) | Entwürfe gehen bei Reload/Unmount verloren; klar kommunizieren; jede Persistenz wäre separate B-Entscheidung |
+| Externe AI/Kosten | Target A durch `OD-HR-12` **APPROVED** (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`; `external_ai_calls: false`; `additional_ai_billing: false`) | Keine AI-/API-Freigabe in Target A; B/C nur separat |
 
 ## 7. Stop-Bedingungen
 
@@ -106,7 +107,10 @@ Sofort stoppen und eskalieren bei: unerwarteten Produktcodeänderungen; unautori
 
 ```text
 TASK_ID: M-HR-PRODUCT-ROADMAP-01
-EXECUTION_MODE: DISCOVERY_AND_PLANNING_ONLY
+EXECUTION_MODE: CONTROLLED_DOCUMENTATION_ONLY
+PHASE: OWNER_DECISIONS_AND_WAVE_A
+OWNER_DECISIONS_APPROVED: OD-HR-01, OD-HR-05, OD-HR-12
+WAVE_A: PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION
 BASELINE_FEATURE_HEAD: a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef
 MAIN_STATUS: UNCHANGED (5ad627eaaf4287553759372afe8165bd567e2f36, 2.17.5)
 INTEGRATION_STATUS: UNCHANGED (9a72dab7cf1d6d97aa27ae81b2999e137009cbbe, 2.18.0)
