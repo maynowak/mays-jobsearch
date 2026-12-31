@@ -199,7 +199,59 @@
       "INDEPENDENT_REVIEW/NOT_COMPLETED",
       "PRODUCTION_ACCEPTANCE/NOT_GRANTED"
     ],
-    "mocefW3Discovery": "FUTURE_SEPARATE_AUTHORIZATION"
+    "mocefW3Discovery": "FUTURE_SEPARATE_AUTHORIZATION",
+    "mocefW3ReadinessTaskId": "M-HR-MOCEF-W3-READINESS-01",
+    "mocefW3Readiness": "DOCS_ONLY_COMPLETE",
+    "mocefW3Implementation": "NOT_AUTHORIZED",
+    "mocefW3ImplementationAuthorized": false,
+    "mocefW3OwnerDecisions": [
+      {
+        "decisionId": "OD-HR-MOCEF-W3-01",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-02",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-03",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-04",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-05",
+        "status": "PENDING_OWNER"
+      }
+    ],
+    "mocefW3OwnerDecisionsStatus": "PENDING_OWNER",
+    "mocefW3Acceptance": {
+      "total": 24,
+      "proposedNotExecuted": 24,
+      "executed": 0
+    },
+    "mocefW3AccessibilityPlan": {
+      "proposedCriteria": 12,
+      "proposedNotExecuted": 12,
+      "manualScreenreader": "NOT_RUN",
+      "wcagClaim": false
+    },
+    "mocefW3ReadinessDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_READINESS_REPORT.md",
+    "mocefW3OwnerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_PROPOSAL.md",
+    "mocefW3NextAction": "OWNER_REVIEW_OF_W3_READINESS_AND_SEMANTIC_REFERENCE_POLICY",
+    "mocefW3Residuals": [
+      "W2-AC-18/PARTIAL",
+      "W2-A11Y-10/NOT_RUN",
+      "MANUAL_SCREENREADER/NOT_COMPLETED",
+      "MOCEF-GAP-05/OPEN",
+      "MOCEF-W1-RES-01/OPEN",
+      "MOCEF-W1-FIND-02/OPEN",
+      "MOCEF-W1-FIND-03/OPEN",
+      "INDEPENDENT_REVIEW/NOT_COMPLETED",
+      "PRODUCTION_ACCEPTANCE/NOT_GRANTED"
+    ]
   },
   "waves": [
     {

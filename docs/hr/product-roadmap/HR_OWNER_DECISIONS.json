@@ -1245,5 +1245,80 @@
     "reviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_TARGETED_CORRECTION_REVIEW_REPORT.md",
     "preparationDocument": "docs/hr/product-roadmap/mocef-functional-completion/w2-targeted-correction/MOCEF_W2_TARGETED_CORRECTION_PREPARATION.md",
     "nextAction": "M-HR-MOCEF-W3-READINESS-01"
+  },
+  "mocefW3ReadinessTaskId": "M-HR-MOCEF-W3-READINESS-01",
+  "mocefW3Readiness": {
+    "taskId": "M-HR-MOCEF-W3-READINESS-01",
+    "parentTaskId": "M-HR-MOCEF-FUNCTIONAL-COMPLETION-01",
+    "phase": "W3_IMPORT_READINESS",
+    "executionMode": "DOCS_ONLY_DISCOVERY_AND_PLANNING",
+    "status": "DOCS_ONLY_COMPLETE",
+    "w3ReadinessAuthorized": true,
+    "w3Implementation": "NOT_AUTHORIZED",
+    "w3ImplementationAuthorized": false,
+    "w4Implementation": "NOT_AUTHORIZED",
+    "w5Implementation": "NOT_AUTHORIZED",
+    "w6CareerStorageReuse": "FUTURE_DISCOVERY_ONLY",
+    "w3Acceptance": {
+      "total": 24,
+      "proposedNotExecuted": 24,
+      "executed": 0
+    },
+    "w3AccessibilityPlan": {
+      "proposedCriteria": 12,
+      "proposedNotExecuted": 12,
+      "manualScreenreader": "NOT_RUN",
+      "wcagClaim": false
+    },
+    "w3OwnerDecisions": [
+      {
+        "decisionId": "OD-HR-MOCEF-W3-01",
+        "title": "W3 Implementation Scope",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-02",
+        "title": "Semantic Reference Integrity (MOCEF-GAP-05)",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-03",
+        "title": "File Safety & Resource Limits",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-04",
+        "title": "Preview Privacy & State Lifecycle",
+        "status": "PENDING_OWNER"
+      },
+      {
+        "decisionId": "OD-HR-MOCEF-W3-05",
+        "title": "Invalid Document Handling",
+        "status": "PENDING_OWNER"
+      }
+    ],
+    "w3OwnerDecisionsStatus": "PENDING_OWNER",
+    "productDecisionsUnchanged": {
+      "total": 12,
+      "approved": 4,
+      "pending": 8
+    },
+    "residualsPreserved": [
+      "W2-AC-18/PARTIAL",
+      "W2-A11Y-10/NOT_RUN",
+      "MANUAL_SCREENREADER/NOT_COMPLETED",
+      "MOCEF-GAP-05/OPEN",
+      "MOCEF-W1-RES-01/OPEN",
+      "MOCEF-W1-FIND-02/OPEN",
+      "MOCEF-W1-FIND-03/OPEN",
+      "INDEPENDENT_REVIEW/NOT_COMPLETED",
+      "PRODUCTION_ACCEPTANCE/NOT_GRANTED"
+    ],
+    "w3ReadinessDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_READINESS_REPORT.md",
+    "w3OwnerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_PROPOSAL.md",
+    "w3Directory": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/",
+    "nextAction": "OWNER_REVIEW_OF_W3_READINESS_AND_SEMANTIC_REFERENCE_POLICY",
+    "nextActionStatus": "OWNER_REVIEW_PENDING",
+    "historicalW2AndTargetedCorrectionPreserved": true
   }
 }
