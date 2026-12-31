@@ -497,7 +497,7 @@ export function parseHrMocefJson(input: string): HrMocefExchangeV1 {
   }
   let parsed: unknown;
   try {
-    parsed = parseJsonStrict(input);
+    parsed = parseJsonStrict(input, 32, { safeObjectKeys: true });
   } catch (error) {
     if (error instanceof HrMocefContractError) throw error;
     fail("hr_mocef_json_invalid", error instanceof Error ? error.message : "Invalid HR exchange JSON", "$");

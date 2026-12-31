@@ -74,6 +74,50 @@ describe("HR MOCEF Exchange v1 contract", () => {
     expect(() => parseHrMocefJson(" ".repeat(1024 * 1024 + 1))).toThrowError(/exceeds 1048576 bytes/);
   });
 
+  it("rejects prototype-mutating JSON objects on the HR import path", () => {
+    const rootPrototypePayload = `{"__proto__":${serializeHrMocefJson(SYNTHETIC_HR_MOCEF_EXCHANGE_V1)}}`;
+    expect(() => parseHrMocefJson(rootPrototypePayload)).toThrowError(/Unknown field/);
+
+    const validJson = serializeHrMocefJson(SYNTHETIC_HR_MOCEF_EXCHANGE_V1);
+    const nestedPrototypePayload = validJson.replace(
+      '"content":{',
+      '"content":{"__proto__":{"polluted":"yes"},',
+    );
+    expect(nestedPrototypePayload).not.toBe(validJson);
+    expect(() => parseHrMocefJson(nestedPrototypePayload)).toThrowError(/Unknown field/);
+    expect(({} as { polluted?: string }).polluted).toBeUndefined();
+  });
+
+  it("keeps dangerous-looking placeholder names as inert own data keys", () => {
+    const document = structuredClone(SYNTHETIC_HR_MOCEF_EXCHANGE_V1) as unknown as HrMocefExchangeV1;
+    const communication = document.datasets.find((dataset) => dataset.category === "HR-COM");
+    expect(communication?.category).toBe("HR-COM");
+    if (!communication || communication.category !== "HR-COM") throw new Error("Synthetic communication dataset missing");
+    const template = communication.content.templates?.[0];
+    expect(template).toBeDefined();
+    if (!template) throw new Error("Synthetic communication template missing");
+    template.placeholderValues = Object.fromEntries([
+      ["__proto__", "synthetic-proto-value"],
+      ["constructor", "synthetic-constructor-value"],
+      ["prototype", "synthetic-prototype-value"],
+    ]);
+
+    const parsed = parseHrMocefJson(JSON.stringify(document));
+    const parsedCommunication = parsed.datasets.find((dataset) => dataset.category === "HR-COM");
+    expect(parsedCommunication?.category).toBe("HR-COM");
+    if (!parsedCommunication || parsedCommunication.category !== "HR-COM") throw new Error("Parsed communication dataset missing");
+    const parsedValues = parsedCommunication.content.templates?.[0]?.placeholderValues;
+    expect(parsedValues).toBeDefined();
+    expect(Object.getPrototypeOf(parsedValues)).toBe(Object.prototype);
+    expect(Object.prototype.hasOwnProperty.call(parsedValues, "__proto__")).toBe(true);
+    expect(Object.entries(parsedValues ?? {})).toEqual([
+      ["__proto__", "synthetic-proto-value"],
+      ["constructor", "synthetic-constructor-value"],
+      ["prototype", "synthetic-prototype-value"],
+    ]);
+    expect(({} as { polluted?: string }).polluted).toBeUndefined();
+  });
+
   it("keeps Career MOCEF validation separate and treats AI context as inert text", () => {
     const markdown = serializeHrMocefMarkdown(SYNTHETIC_HR_MOCEF_EXCHANGE_V1);
     expect(() => parseMocefMarkdown(markdown)).toThrow();

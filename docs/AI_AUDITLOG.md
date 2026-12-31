@@ -13838,3 +13838,12 @@ LOG: docs/reports/JM-CAREER-DASHBOARD-ANALYTICS-01-EXECUTION-LOG.md
 - Checks at checkpoint: source commit signature and exact HEAD/tree verified; docs JSON/release/reference/audit/verify gates PASS; product tests/build/browser NOT_RUN (no product changes yet).
 - Boundaries: no HR persistence, backend, RIS, external AI, AWS, Terraform, push, PR, merge, release, tag or deployment.
 - Report: `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md`.
+2026-12-31 · M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 — W3 OBJECT-KEY SECURITY GATE
+- Typ: Reproducible untrusted HR-MOCEF JSON parser finding and strictly scoped HR-import-path hardening.
+- Status: **SECURITY BYPASS REPRODUCED / HR INPUT HARDENED / 18 TARGETED HR + CAREER PARSER TESTS PASS / GATE PASS** — prior `parseHrMocefJson` accepted a root `__proto__` carrying a valid exchange as its prototype, allowing inherited contract fields past own-key checks. The existing strict parser gained an opt-in safe object-key mode enabled only by `parseHrMocefJson`; default shared Career/Application parser behavior is unchanged.
+- Security tests: `npx vitest run src/lib/mocef/hr/validator.test.ts` 9/9 PASS (root/nested `__proto__` rejected; own `__proto__`/`constructor`/`prototype` placeholder values remain inert data; no global prototype pollution observed); `npx vitest run src/lib/mocef/parser.test.ts` 9/9 PASS. Pre-fix targeted run was 7 PASS / 1 FAIL and confirmed root prototype-inherited exchange acceptance. No claim of arbitrary code execution/global `Object.prototype` mutation.
+- Scope: `src/lib/mocef/json.ts` backward-compatible optional `safeObjectKeys` parse option; `src/lib/mocef/hr/validator.ts` opts in only for HR-MOCEF; HR validator tests. No contract/types/schema changes, no Career/Application code changes, no dependencies changed.
+- Dependency setup: `npm ci` used unchanged lockfile; npm reported 2 dependency-tree vulnerabilities (1 moderate, 1 high); no `npm audit fix`/dependency remediation performed (out of scope).
+- Other gates: default parser regression green; W3 file UI and W4 apply still pending; `MOCEF-GAP-05` remains open; W4 still requires relevant references verified, conflict review and explicit confirmation.
+- Boundaries: local-only; no upload, external request, HR persistence, backend, RIS, external AI, AWS, Terraform, push, PR, merge, release, tag or deployment.
+- Log: `docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md`.

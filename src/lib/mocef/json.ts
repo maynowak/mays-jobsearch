@@ -1,7 +1,11 @@
 import { MocefError } from "./types";
 
 /** Strict JSON parser with duplicate-key, depth and trailing-data rejection. */
-export function parseJsonStrict(raw: string, maxDepth = 32): unknown {
+export function parseJsonStrict(
+  raw: string,
+  maxDepth = 32,
+  options: { safeObjectKeys?: boolean } = {},
+): unknown {
   let index = 0;
   const text = raw;
   const fail = (message: string): never => {
@@ -47,7 +51,21 @@ export function parseJsonStrict(raw: string, maxDepth = 32): unknown {
         skip();
         if (text[index] !== ":") fail("Expected ':'");
         index += 1;
-        out[key] = value(depth + 1);
+        const parsedValue = value(depth + 1);
+        if (options.safeObjectKeys) {
+          // JSON's "__proto__" is data, not an instruction to change the
+          // prototype of this parser-created object. Opt-in is used only by
+          // the HR-MOCEF local-file boundary; default callers keep the
+          // existing behavior until separately authorized.
+          Object.defineProperty(out, key, {
+            configurable: true,
+            enumerable: true,
+            writable: true,
+            value: parsedValue,
+          });
+        } else {
+          out[key] = parsedValue;
+        }
         skip();
         if (text[index] === "}") { index += 1; return out; }
         if (text[index] !== ",") fail("Expected ',' or '}'");

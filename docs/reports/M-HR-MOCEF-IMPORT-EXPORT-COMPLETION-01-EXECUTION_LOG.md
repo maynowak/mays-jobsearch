@@ -22,7 +22,7 @@
 ```text
 Parent mission M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 (one workstream, sequential)
   G0 Owner decisions registered (docs branch) ── PASS, signed commit 56c67218…
-  G1 W3 import/file/contract/semantic preview ── PENDING
+  G1 W3 import/file/contract/semantic preview ── IN_PROGRESS (security negative gate first)
   G2 W4 gated in-memory apply/conflicts/roundtrip ── BLOCKED until G1 + category reference gates pass
   G3 W5 integrated tests/browser/accessibility ── PENDING
   Final local signed checkpoint ── PENDING
@@ -47,6 +47,10 @@ No subagents; one Commander workstream; no parallel writes.
 | 7 | `npm run release:verify` (docs worktree) | `0` | `PASS` — 6/6 docs/release checks |
 | 8 | `npm test` | `n/a` | `NOT_RUN` — no product test run at checkpoint 0 |
 | 9 | `npm run build` | `n/a` | `NOT_RUN` — no product build run at checkpoint 0 |
+| 10 | `npx vitest run src/lib/mocef/hr/validator.test.ts` | `1` | **`SECURITY_REGRESSION_REPRODUCED`** — 7 passed / 1 failed; crafted root `{"__proto__": <valid W2 exchange>}` was accepted by `parseHrMocefJson`, proving inherited-field schema-validation bypass. The nested-key/global-prototype assertions were not reached in this pre-fix run. |
+| 11 | `npm ci` | `0` | `PASS` — restored the exact lockfile dependencies (139 packages); `package.json`/`package-lock.json` unchanged. npm reported 2 dependency-tree vulnerabilities (1 moderate, 1 high); no `npm audit fix` or dependency change is authorized by this task |
+| 12 | `npx vitest run src/lib/mocef/hr/validator.test.ts` | `0` | `PASS` — 9/9 HR MOCEF tests, including root/nested prototype mutation rejection and inert own `__proto__`/`constructor`/`prototype` placeholder names |
+| 13 | `npx vitest run src/lib/mocef/parser.test.ts` | `0` | `PASS` — Career/Application parser suite 9/9; default `parseJsonStrict` caller behavior regression suite passes |
 
 No browser command was run at checkpoint 0 (`NOT_RUN`).
 
@@ -54,7 +58,7 @@ No browser command was run at checkpoint 0 (`NOT_RUN`).
 
 ### 1. current status
 
-`AUTHORIZED_IN_PROGRESS — CHECKPOINT_0_OWNER_DECISIONS_REGISTERED; product implementation not yet started.`
+`AUTHORIZED_IN_PROGRESS — HR-MOCEF OBJECT-KEY FIX IMPLEMENTED; targeted HR tests PASS 9/9; Career/Application parser regression still pending.`
 
 ### 2. audit date/time
 
@@ -74,13 +78,15 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 - Exact source/feature baseline — `DONE`; source W2 and new branch HEAD/tree verified and signed.
 - W3/W4/W5 implementation — `NOT_STARTED` at checkpoint 0.
 - W3/W4/W5 tests/browser/build — `NOT_RUN` at checkpoint 0.
+- W3 parser dangerous-key security gate — **`PASS` in HR input path** using an opt-in safe-key mode; pre-fix acceptance was reproduced; post-fix HR validator suite passes 9/9 root/nested/dangerous-placeholder tests; Career/Application parser suite passes 9/9 with default parser mode unchanged. npm reported 2 dependency-tree vulnerabilities; packages were not changed.
 
 ### 6. actual findings
 
 - `[INFO]` Exact W2 source is clean and its SSH signature verifies — W2 HEAD/tree in owner record and feature worktree preflight.
 - `[INFO]` W3 decisions are now registered `APPROVED` by explicit Owner directive; original twelve product decisions remain 4 approved / 8 pending — docs owner-decision JSON and decision record.
 - `[OPEN]` `MOCEF-GAP-05` stays open until category-relevant reference coverage is evidenced and reviewed; W4 Apply must block any unverified relevant references.
-- `[OPEN]` `parseJsonStrict` dangerous object keys require negative tests; any narrow input-path hardening must preserve existing contracts and remain within owner scope.
+- `[CONFIRMED AND FIXED IN HR PATH]` Before the fix, `parseHrMocefJson` accepted a root `__proto__` object containing a valid exchange as its prototype; `validateHrMocefExchange` read inherited fields while `Object.keys` saw no own contract fields. Evidence: pre-fix failed `validator.test.ts` security regression at line 79. HR import opts into safe own-key creation; the default shared parser behavior remains unchanged outside HR import.
+- `[VERIFIED]` HR path stores special-looking keys as own inert data; nested `__proto__` is rejected; no `Object.prototype` pollution observed in the test. Career/Application default parser tests remain green. W4 object-merge safety must still be tested in its implementation.
 
 ### 7. evidence / file references
 
@@ -134,4 +140,4 @@ At checkpoint 0 the feature worktree contains only the execution log, append-onl
 
 ### 16. current resume point
 
-`CHECKPOINT_0_OWNER_DECISION_REGISTRATION` — next: commit this report/audit/index-only feature checkpoint, then inspect complete `HrWorkspaceShell`/snapshot types and derive safe per-category apply mappings, then implement the W3 security/file-input gate. Feature branch currently starts at W2 HEAD `1ff250da…`.
+`HR_INPUT_SECURITY_GATE_PASS` — next: inspect complete UI/state boundaries and implement W3 local file detection/preview. W3 external-file handling may proceed only through the safe HR parser path; W4 object-merge/apply gate remains pending. No dependency remediation is in scope.
