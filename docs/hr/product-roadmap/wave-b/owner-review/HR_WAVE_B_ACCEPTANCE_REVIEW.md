@@ -34,6 +34,8 @@
 >
 > **Owner-Scope-Planung (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) genehmigt vier Planungs-/Evidenzaktionen; alle 12 Kriterien bleiben `NOT_STARTED`, `AC_PASS: 0`, `implementationAuthorized: false`; keine Testausführung, `SCREENREADER_TEST: NOT_RUN`, keine WCAG-Behauptung.
 
+> **Unabhängige Browser-Evidenz (2026-12-31, nachgelagert):** Der Browserbericht [`../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md`](../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md) wurde eingeordnet: 12 Browser-Tests (5/5/2), 4 Befunde, 16 konservative Zuordnungszeilen (11 `PARTIAL_EVIDENCE_FOR_AC`, 3 `CONTEXTUAL_EVIDENCE`, 2 `NOT_VERIFIED`, 0 `DIRECT_EVIDENCE_FOR_AC`). **Alle zwölf offiziellen Kriterien bleiben `NOT_STARTED`; 0 PASS / 0 FAIL / 12 NOT_STARTED.** Ein Stichproben-PASS ist kein offizieller AC-PASS; `implementationAuthorized: false`. Details: [`../browser-evidence/HR_WAVE_B_ACCEPTANCE_EVIDENCE_MAPPING.md`](../browser-evidence/HR_WAVE_B_ACCEPTANCE_EVIDENCE_MAPPING.md).
+
 ## 2. Vollständige Kriterienmatrix (12/12)
 
 | acceptanceId | originalRequirement | scopeReference | verificationMethod | currentEvidence | missingEvidence | testEnvironment | expectedResult | priority | ownerDecisionRequired | status |

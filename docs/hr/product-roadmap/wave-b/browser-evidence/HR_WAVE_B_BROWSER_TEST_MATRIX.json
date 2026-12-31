@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "taskId": "M-HR-PRODUCT-ROADMAP-01",
+  "workpackageId": "WAVE-B-BROWSER-EVIDENCE-RECONCILIATION-01",
+  "executionMode": "DOCS_ONLY_EVIDENCE_RECONCILIATION",
+  "generatedAt": "2026-12-31",
+  "baselineBranch": "docs/m-hr-product-roadmap-01",
+  "baselineLocalHead": "b6b37aaffcb8e2264644de08c31f996bfab1cddd",
+  "source": {
+    "sourceId": "WB-BROWSER-2026-12-31",
+    "title": "Mays Jobsearch — HR · Wave B im Browser",
+    "reportDate": "2026-12-31",
+    "expectedFileName": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31(1).pdf",
+    "verifiedLocalPath": "/home/dci-student/Downloads/Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+    "verifiedFileName": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+    "fileNameNote": "Der Auftrag nennt die Variante mit Suffix \"(1)\"; im Commander-Arbeitskontext liegt die einzige vollständige Kopie ohne dieses Suffix. Titel, Datum, Umfang (10 S.) und Inhalt wurden gegen die Auftragsbeschreibung geprüft; keine Inhaltsdifferenz behauptet.",
+    "pdfPages": 10,
+    "fileSizeBytes": 600613,
+    "sha256": "5e8fba34730964a998876cde9eeed51aad98dac956bd04c0261b59496c745dd2",
+    "textExtraction": "pdftotext -layout (nur /tmp/opencode/waveb-browser-evidence/report.txt, nicht im Repository)",
+    "sourceAvailability": "VERIFIED_LOCAL_PDF",
+    "contentIntegrity": "VERIFIED_PAGE_COUNT_TITLE_DATE_TESTED_STATE",
+    "sourceClassification": "INDEPENDENT_BROWSER_STICHPROBE_REPORT",
+    "notCommitted": true,
+    "scope": "Unabhängige Desktop-Browser-Stichprobe; keine vollständige Testsuite, keine formale Wave-B-/R05-Abnahme."
+  },
+  "testedProduct": {
+    "product": "Mays Jobsearch",
+    "previewVersion": "2.18.0",
+    "previewBranch": "feature/jm-hr-ux-search-navigation-01",
+    "previewCommitShort": "a88c2f7",
+    "previewCommitFooter": "feature/jm-hr-ux-search-navigation-01 / a88c2f7",
+    "reportLimitations": [
+      "Desktop-Browser-Stichprobe, DE/EN, synthetische Daten; keine echten Bewerberdaten, kein Versand, kein Export.",
+      "Keine installierte Screenreader-Sitzung; keine systematische Viewport-/Zoomvariation; keine instrumentierte Netzwerk-/Storage-Messung; keine vollständige Testsuite.",
+      "Der Bericht konnte den neueren Dokumentationsstand b6b37aaf über GitHub nicht auflösen; der erreichbare Roadmap-Stand c7a44cdc wurde lesend betrachtet. Die exakte Zuordnung zu WB-AC-01..WB-AC-12 konnte der Bericht nicht verifizieren; die hier vorgenommene Zuordnung ist eine nachträgliche, konservative Governance-Zuordnung anhand der lokalen offiziellen Matrix."
+    ]
+  },
+  "classification": {
+    "DIRECT_BROWSER_OBSERVATION": "Konkrete Beobachtung im Browserbericht, nur für dokumentierte Schritte.",
+    "PROJECT_REPORTED_RESULT": "Vom Projekt berichtete frühere Evidenz; nicht unabhängig neu ausgeführt, nicht widerlegt.",
+    "INDEPENDENTLY_NOT_VERIFIED": "Vom unabhängigen Bericht nicht geprüft.",
+    "RECOMMENDATION_ONLY": "Empfehlung ohne Autorisierungswirkung.",
+    "OWNER_APPROVED_DECISION": "Bestehende Owner-Entscheidung unverändert."
+  },
+  "counts": {
+    "browserTestCases": 12,
+    "passStichprobe": 5,
+    "partial": 5,
+    "notRun": 2,
+    "browserFindings": 4,
+    "mappingRows": 16,
+    "officialAcceptanceTotal": 12,
+    "officialAcceptancePass": 0,
+    "officialAcceptanceFail": 0,
+    "officialAcceptanceNotStarted": 12,
+    "formalWaveBAcceptance": "NOT_STARTED"
+  },
+  "tests": [
+    {
+      "browserTestId": "WB-T01",
+      "theme": "HR-Navigation",
+      "browserResult": "PASS_STICHPROBE",
+      "sourcePage": 3,
+      "observation": "Übersicht, Recruiting, HR-Intelligenz, Prozessverwaltung, Kommunikation, Datenaustausch und Einstellungen geöffnet; lokaler Entwurf blieb beim Wechsel zwischen den geprüften Bereichen verfügbar.",
+      "existingProjectEvidence": "Projektbericht Layout/UX L01–L18 18/18 und UX01–UX16 16/16 (PROJECT_REPORTED_RESULT; nicht unabhängig neu ausgeführt).",
+      "missingEvidence": "Unabhängige Tastatur-/Fokusprüfung aller Navigationswege; vollständige Barrierefreiheits- und Responsive-Abdeckung.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-03"
+      ]
+    },
+    {
+      "browserTestId": "WB-T02",
+      "theme": "F05 / Vorschau",
+      "browserResult": "PARTIAL",
+      "sourcePage": 3,
+      "observation": "Fiktive Stelle bearbeitet; Vorschau-Titel nennt „Bearbeitbare Vorschau“/„Editable preview“; angezeigte Werte im Vorschaubereich schreibgeschützt; Bearbeitung in Quellfeldern; New-Work-Arbeitszeitvorschlag verlangte eigenen Text und Bestätigung.",
+      "existingProjectEvidence": "F05 `WAF-02` LOW/OPEN; Quellprüfung i18n/`HrJobDescriptionWorkspace`; OD-HR-06 PENDING_OWNER; WB-OD-03 Planung APPROVED.",
+      "missingEvidence": "Formale Reproduktion/Disposition und Entscheidung zur kleinsten Begriffs-/Erklärungskorrektur; keine Editierfunktion; formaler AC-01-Nachweis.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-01",
+        "WB-AC-10"
+      ]
+    },
+    {
+      "browserTestId": "WB-T03",
+      "theme": "Back-to-Top",
+      "browserResult": "PARTIAL",
+      "sourcePage": 3,
+      "observation": "In langer Recruiting-Ansicht gescrollt und „Nach oben“ betätigt; Schaltfläche funktionierte; in einer Desktop-Scrollposition lag sie nahe am rechten Rand des Vorschau-Bereichs; Überdeckung des Demo-Reset hier nicht bestätigt.",
+      "existingProjectEvidence": "WAF-03 / WB-02 OBSERVED_NOT_REPRODUCED; Quellprüfung lokaler Demo-Reset; OD-HR-07 PENDING_OWNER; WB-OD-04 REQUEST_MORE_EVIDENCE.",
+      "missingEvidence": "Systematische Viewport-/Fensterhöhen-/Zoom-/Scrollpositionsprüfung mit sichtbarem Demo-Reset; Nachweis einer blockierten Aktion fehlt.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-02"
+      ]
+    },
+    {
+      "browserTestId": "WB-T04",
+      "theme": "Demo-Reset",
+      "browserResult": "PASS_STICHPROBE",
+      "sourcePage": 3,
+      "observation": "In der Übersicht eine Aktivität als erledigt markiert; nach „Demo zurücksetzen“ zurück auf ausstehend; weitere Zustände nicht vollständig geprüft; lokaler Reset im Bericht bestätigt.",
+      "existingProjectEvidence": "Projektbericht/Quellprüfung lokaler Overview-Reset; WAF-03; OD-HR-07; WB-OD-04; keine Abwertung früherer Reset-Belege.",
+      "missingEvidence": "Vollständige Zustands-, Scroll-, Viewport- und Zoomprüfung; Abgrenzung zum globalen Demo-Modus; formaler AC-02-Nachweis.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-02"
+      ]
+    },
+    {
+      "browserTestId": "WB-T05",
+      "theme": "Tastaturbedienung",
+      "browserResult": "PARTIAL",
+      "sourcePage": 4,
+      "observation": "Vom HR-Suchfeld mit Tab und Umschalt+Tab zu Lösch- und Filterelementen navigiert; BLOCK mit Leertaste gewählt; geprüfte Such- und Filterelemente erreichbar; vollständiger Durchlauf aller Module/Dialoge fehlt.",
+      "existingProjectEvidence": "Projektbericht Komponenten-/Preview-Evidenz, `useAccessibleDialog`, Fokus-/Keyboard-Tests; nicht unabhängig neu ausgeführt.",
+      "missingEvidence": "Vollständiger Tastaturdurchlauf aller HR-Module, Dialoge, Formulare und Ergebnisgruppen; sichtbarer Fokusindikator systematisch.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-03"
+      ]
+    },
+    {
+      "browserTestId": "WB-T06",
+      "theme": "Screenreader",
+      "browserResult": "NOT_RUN",
+      "sourcePage": 4,
+      "observation": "Keine NVDA-/Orca-Sitzung verfügbar; Browser-Zugänglichkeitsinformationen ergänzend betrachtet; Live-Meldungen und Lesereihenfolge bleiben offen; kein manueller Screenreader-Test.",
+      "existingProjectEvidence": "WAF-04 / HR_UX_ACCESSIBILITY_REGISTER.md MANUAL_SCREENREADER: NOT_RUN; keine manuelle Screenreader-Evidenz.",
+      "missingEvidence": "Manueller Screenreader-Test mit NVDA+Firefox, Orca+Firefox oder dokumentierter Alternative; Ansagen, Landmarks, Lesereihenfolge, Live-Meldungen.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-05"
+      ]
+    },
+    {
+      "browserTestId": "WB-T07",
+      "theme": "Fokusführung",
+      "browserResult": "PARTIAL",
+      "sourcePage": 4,
+      "observation": "Editierbarer Suchtreffer: Fokus im Textfeld; schreibgeschützter Interview-Treffer: Zielabschnitt geöffnet, Fokus blieb am Suchtreffer; Escape schloss den Vorschlagsdialog und führte zum auslösenden Dialog-Button zurück.",
+      "existingProjectEvidence": "Bestehende Fokus-/Dialogtests/Preview-Evidenz; WB-S03/WB-OD-05 Planung APPROVED; neue Beobachtung als WB-EV-FOCUS-01.",
+      "missingEvidence": "Fokusführungsstrategie für schreibgeschützte Ziele; vollständige Tastatur-/Screenreaderprüfung; Rückkehrverhalten über alle Dialoge/Pfade.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-04",
+        "WB-AC-07"
+      ]
+    },
+    {
+      "browserTestId": "WB-T08",
+      "theme": "Responsive",
+      "browserResult": "NOT_RUN",
+      "sourcePage": 4,
+      "observation": "Desktop live betrachtet; keine kontrollierte Prüfung bei 320, 390, 430, 768 und 1440 px durchgeführt; Projektmatrix meldet frühere responsive PASS-Ergebnisse, die hier nicht unabhängig nachgetestet wurden.",
+      "existingProjectEvidence": "Projektbericht responsive DE/EN 12/12 je Preview (320/390/430/768/1024/1440) — PROJECT_REPORTED_RESULT; nicht widerlegt/gelöscht.",
+      "missingEvidence": "Unabhängige systematische Prüfung über alle sechs Viewports, DE/EN, Scrollpositionen, Overflow, 44 px, lange Beschriftungen, Dialoge/Navigation.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-08"
+      ]
+    },
+    {
+      "browserTestId": "WB-T09",
+      "theme": "DE/EN",
+      "browserResult": "PASS_STICHPROBE",
+      "sourcePage": 5,
+      "observation": "Sprachwechsel EN→DE; HR-Beschriftungen auf Deutsch; Suchvarianten „Abläufe“, „Ablaeufe“, „Ablaufe“, „prozesskoordination“; drei Schreibweisen führten zum Originalwort „Abläufe“; unbekannter Begriff ergab 0 Treffer; Eingabetexte blieben unverändert.",
+      "existingProjectEvidence": "Projektbericht DE/EN-Lokalisierung/Suchmatrix UX01–UX16 16/16 (PROJECT_REPORTED_RESULT).",
+      "missingEvidence": "DE/EN-Prüfung über alle sechs Viewports und weitere Module/Dialoge; systematische lange deutsche Labels; formaler AC-08-Nachweis.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-08",
+        "WB-AC-07"
+      ]
+    },
+    {
+      "browserTestId": "WB-T10",
+      "theme": "Erklärbarkeit",
+      "browserResult": "PASS_STICHPROBE",
+      "sourcePage": 5,
+      "observation": "Fiktive Anforderung mit sensibler Formulierung lokal analysiert; fachlicher Eintrag und sensibler Hinweis angezeigt; UI erläuterte Ausschluss aus Interviewfragen; Prüfliste wechselte von 1 auf 0 und nach Rückgabe wieder auf 1.",
+      "existingProjectEvidence": "Projektbericht Requirements/Safety 124/124; bestehende deterministische Analyse-/Quellhinweise; CG-A01 LOW/PARTIAL.",
+      "missingEvidence": "Unabhängige modulübergreifende Konsistenzprüfung von Basis/Unsicherheiten/Grenzen/Korrekturwegen; keine vollständige Erklärbarkeits-/Rechtskonformitätsaussage.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-10",
+        "WB-AC-11"
+      ]
+    },
+    {
+      "browserTestId": "WB-T11",
+      "theme": "Unsicherheiten",
+      "browserResult": "PASS_STICHPROBE",
+      "sourcePage": 5,
+      "observation": "In Kommunikationsvorlage fiktiven Unternehmensnamen entfernt; ungelöster Platzhalter angezeigt; Kopieren deaktiviert und nach Ergänzung wieder möglich; Arbeitszeitvorschlag verlangte eigene Eingabe; keine Nachricht versendet.",
+      "existingProjectEvidence": "Projektbericht Kommunikationsvorlagen-/Validierungstests; bestehende Platzhalter-/Unsicherheitslogik; CG-A01 LOW/PARTIAL.",
+      "missingEvidence": "Konsistente Sichtbarkeit von Unsicherheiten/Grenzen über alle HR-Module; vollständige Korrekturwege; formaler AC-10-Nachweis.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-10"
+      ]
+    },
+    {
+      "browserTestId": "WB-T12",
+      "theme": "Governance / Isolation",
+      "browserResult": "PARTIAL",
+      "sourcePage": 5,
+      "observation": "Lokaler Datenarbeitsbereich mit synthetischem Datensatz und drei Feldern ausgewählt; Vorschau zeigte lokale Auswahl; nach Rücksetzen 0 ausgewählte Datensätze; nichts exportiert; API-/Storage-Schreibvorgänge technisch nicht vollständig instrumentiert.",
+      "existingProjectEvidence": "Projektbericht Data Workspace read-only Preview/kein Export; WAF-07; bestehende HR-/MOCEF-Evidenz; keine vollständige Netzwerk-/Storage-Messung.",
+      "missingEvidence": "Unabhängige instrumentierte Netzwerk-/Storage-Prüfung (Baseline vs. HR-Aktionen; Session-/Local-Storage; Fehler/Retry); formale Isolations-/Sicherheitsbestätigung.",
+      "mappedOfficialAcceptanceIds": [
+        "WB-AC-11"
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "evidenceId": "WB-EV-001",
+      "browserTestId": "WB-T01",
+      "officialAcceptanceId": "WB-AC-03",
+      "relationship": "CONTEXTUAL_EVIDENCE",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 3,
+      "browserObservation": "Sieben HR-Bereiche öffneten sich; lokaler Entwurf blieb beim Wechsel zwischen den geprüften Bereichen verfügbar.",
+      "existingProjectEvidence": "Projektbericht Layout/UX L01–L18 18/18, UX01–UX16 16/16 (PROJECT_REPORTED_RESULT; nicht unabhängig neu ausgeführt).",
+      "missingEvidence": "Unabhängige Tastatur-/Fokusprüfung aller Navigationswege; vollständige Bedienbarkeit ohne Maus.",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "—",
+      "limitations": "Stichprobe öffnet Module; keine Aussage über Tastaturreihenfolge oder Fokus.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-002",
+      "browserTestId": "WB-T02",
+      "officialAcceptanceId": "WB-AC-01",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "HIGH",
+      "sourcePage": 3,
+      "browserObservation": "Vorschau-Titel nennt „Editable preview“/„Bearbeitbare Vorschau“; Vorschauwerte schreibgeschützt; Bearbeitung in Quellfeldern; Vorschlagsdialog verlangt eigenen Text und Bestätigung.",
+      "existingProjectEvidence": "F05 WAF-02 LOW/OPEN; Quellprüfung i18n/`HrJobDescriptionWorkspace`; OD-HR-06 PENDING_OWNER; WB-OD-03 Planung APPROVED.",
+      "missingEvidence": "Formale Reproduktion/Disposition; Entscheidung zur kleinsten Begriffs-/Erklärungskorrektur; keine Editierfunktion; Abschluss F05 nicht erfolgt.",
+      "linkedScope": "WB-S01",
+      "linkedFinding": "F05",
+      "limitations": "Beobachtung belegt Begriffsabweichung, nicht formale AC-01-Erfüllung; F05 bleibt LOW/OPEN.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-003",
+      "browserTestId": "WB-T02",
+      "officialAcceptanceId": "WB-AC-10",
+      "relationship": "CONTEXTUAL_EVIDENCE",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 3,
+      "browserObservation": "Vorschlagsdialog für New-Work-Arbeitszeitvorschlag verlangt eigenen Text und Bestätigung; Vorschau selbst schreibgeschützt.",
+      "existingProjectEvidence": "Bestehende Bestätigungsdialoge/Quellenangaben; CG-A01 LOW/PARTIAL; HR_WAVE_B_ACCEPTANCE_REVIEW AC-10.",
+      "missingEvidence": "Systematische Konsistenzprüfung Erklärbarkeit/Unsicherheiten über alle HR-Module.",
+      "linkedScope": "WB-S05",
+      "linkedFinding": "—",
+      "limitations": "Einzelne Interaktion; kein vollständiger Human-Centered-/Erklärbarkeitsnachweis.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-004",
+      "browserTestId": "WB-T03",
+      "officialAcceptanceId": "WB-AC-02",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "HIGH",
+      "sourcePage": 3,
+      "browserObservation": "„Nach oben“ funktionierte in langer Recruiting-Ansicht; in einer Desktop-Scrollposition nahe am rechten Rand des Vorschau-Bereichs; Überdeckung des Demo-Reset hier nicht bestätigt.",
+      "existingProjectEvidence": "WAF-03 / WB-02 OBSERVED_NOT_REPRODUCED; Quellprüfung lokaler Demo-Reset; OD-HR-07 PENDING_OWNER; WB-OD-04 REQUEST_MORE_EVIDENCE.",
+      "missingEvidence": "Gezielte Reproduktion über Viewports/Fensterhöhen/Zoom/Scrollpositionen mit sichtbarem Demo-Reset; Nachweis einer blockierten Aktion fehlt.",
+      "linkedScope": "WB-S02",
+      "linkedFinding": "WAF-03 / WB-02",
+      "limitations": "Ein Desktop-Scrollzustand; keine Defektbestätigung; B3 auf S. 6 als Beobachtung.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-005",
+      "browserTestId": "WB-T04",
+      "officialAcceptanceId": "WB-AC-02",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 3,
+      "browserObservation": "Aktivität in Übersicht von ausstehend auf erledigt markiert; nach Demo-Reset zurück auf ausstehend; weitere Zustände nicht vollständig geprüft.",
+      "existingProjectEvidence": "Projektbericht/Quellprüfung lokaler Overview-Reset; WAF-03; OD-HR-07; WB-OD-04.",
+      "missingEvidence": "Vollständige Zustands-/Viewport-/Zoomprüfung; Abgrenzung zum globalen Demo-Modus; vollständige AC-02-Abdeckung.",
+      "linkedScope": "WB-S02",
+      "linkedFinding": "WAF-03 / WB-02",
+      "limitations": "Nur ein Aktivitätszustand; Stichprobe bestätigt keinen vollständigen Reset-/Overlap-Nachweis.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-006",
+      "browserTestId": "WB-T05",
+      "officialAcceptanceId": "WB-AC-03",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 4,
+      "browserObservation": "Vom HR-Suchfeld mit Tab und Umschalt+Tab zu Lösch-/Filterelementen navigiert; BLOCK mit Leertaste gewählt; geprüfte Such-/Filterelemente erreichbar; vollständiger Durchlauf fehlt.",
+      "existingProjectEvidence": "Projektbericht Komponenten-/Preview-Evidenz, useAccessibleDialog, Fokus-/Keyboard-Tests (nicht unabhängig neu ausgeführt).",
+      "missingEvidence": "Vollständiger Tastaturdurchlauf aller Module, Dialoge, Formulare und Ergebnisgruppen; sichtbarer Fokusindikator systematisch.",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "—",
+      "limitations": "Teilpfad Such-/Filterelemente; kein vollständiger Tastaturdurchlauf.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-007",
+      "browserTestId": "WB-T06",
+      "officialAcceptanceId": "WB-AC-05",
+      "relationship": "NOT_VERIFIED",
+      "mappingConfidence": "HIGH",
+      "sourcePage": 4,
+      "browserObservation": "Keine NVDA-/Orca-Sitzung verfügbar; Browser-Zugänglichkeitsinformationen ergänzend betrachtet; Live-Meldungen und Lesereihenfolge offen; kein manueller Screenreader-Test.",
+      "existingProjectEvidence": "WAF-04 / HR_UX_ACCESSIBILITY_REGISTER.md MANUAL_SCREENREADER: NOT_RUN; keine manuelle Screenreader-Evidenz.",
+      "missingEvidence": "Manueller Screenreader-Test mit NVDA+Firefox/Orca+Firefox oder dokumentierter Alternative; Landmarks/Überschriften/Labels/Live-Meldungen/Safety-Status.",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "WAF-04",
+      "limitations": "NOT_RUN; Browserinformationen ersetzen keinen manuellen Screenreader-Test; keine WCAG-Aussage.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-008",
+      "browserTestId": "WB-T07",
+      "officialAcceptanceId": "WB-AC-04",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "HIGH",
+      "sourcePage": 4,
+      "browserObservation": "Bearbeitbarer Suchtreffer: Fokus im Textfeld; schreibgeschützter Interview-Treffer: Zielabschnitt geöffnet, Fokus blieb am Suchtreffer; Escape führte zum auslösenden Dialog-Button zurück.",
+      "existingProjectEvidence": "Bestehende Fokus-/Dialogtests/Preview-Evidenz; WB-S03/WB-OD-05 Planung APPROVED; neue Beobachtung WB-EV-FOCUS-01.",
+      "missingEvidence": "Fokusführungsstrategie für schreibgeschützte Ziele; vollständige Tastatur-/Screenreaderprüfung; Rückkehrverhalten über alle Dialoge/Pfade.",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "WB-EV-FOCUS-01",
+      "limitations": "Ein read-only Interview-Treffer + Escape-Stichprobe; kein vollständiger Fokusnachweis; B2 S. 6.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-009",
+      "browserTestId": "WB-T07",
+      "officialAcceptanceId": "WB-AC-07",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "HIGH",
+      "sourcePage": 4,
+      "browserObservation": "Suche: editierbarer Treffer mit Fokus im Textfeld; schreibgeschützter Interview-Treffer geöffnet ohne Fokuswechsel zum Zielbereich; Escape aus Dialog führte zurück zum Auslöser.",
+      "existingProjectEvidence": "Projektbericht UX01–UX16 16/16 (Preview); bestehende Such-/Fokus-Evidenz; WB-EV-FOCUS-01.",
+      "missingEvidence": "Unabhängige Barrierefreiheitsprüfung der Ergebnisgruppen/Zähler/Filter/Aufklapplimit/Hervorhebung/Fokus/Stale-Hinweis; manueller Screenreader.",
+      "linkedScope": "WB-04, WB-S03",
+      "linkedFinding": "WB-EV-FOCUS-01",
+      "limitations": "Stichprobe zu zwei Suchtreffern; keine vollständige Ergebnisgruppen-/Screenreader-Prüfung.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-010",
+      "browserTestId": "WB-T08",
+      "officialAcceptanceId": "WB-AC-08",
+      "relationship": "NOT_VERIFIED",
+      "mappingConfidence": "HIGH",
+      "sourcePage": 4,
+      "browserObservation": "Desktop live betrachtet; keine kontrollierte Prüfung bei 320, 390, 430, 768 und 1440 px; Projektmatrix meldet frühere responsive PASS-Ergebnisse, hier nicht unabhängig nachgetestet.",
+      "existingProjectEvidence": "Projektbericht responsive DE/EN 12/12 je Preview (PROJECT_REPORTED_RESULT); nicht widerlegt/gelöscht.",
+      "missingEvidence": "Unabhängige systematische Viewport-/DE-EN-Prüfung; mobile/tablet/desktop; Überdeckung/Overflow/44px/lange Labels/Scrollpositionen.",
+      "linkedScope": "WB-04",
+      "linkedFinding": "—",
+      "limitations": "NOT_RUN; Projektangaben bleiben Projektangaben; keine automatische PASS-Ableitung.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-011",
+      "browserTestId": "WB-T09",
+      "officialAcceptanceId": "WB-AC-08",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 5,
+      "browserObservation": "Sprachwechsel EN→DE; HR-Beschriftungen auf Deutsch; Suchvarianten Abläufe/Ablaeufe/Ablaufe/prozesskoordination; drei Schreibweisen führten zum Originalwort Abläufe; unbekannter Begriff 0 Treffer; Eingabetexte unverändert.",
+      "existingProjectEvidence": "Projektbericht DE/EN-Lokalisierung und Suchmatrix UX01–UX16 16/16; nicht unabhängig neu ausgeführt.",
+      "missingEvidence": "DE/EN über alle sechs Viewports und weitere Module/Dialoge; systematische lange deutsche Labels; formaler AC-08-Nachweis.",
+      "linkedScope": "WB-04",
+      "linkedFinding": "—",
+      "limitations": "Ein Sprachwechsel/Suchfälle Desktop; keine responsive Abdeckung.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-012",
+      "browserTestId": "WB-T09",
+      "officialAcceptanceId": "WB-AC-07",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 5,
+      "browserObservation": "Suchvarianten lieferten nachvollziehbare Treffer; unbekannter Begriff 0 Treffer; Eingabetexte unverändert; Prozesskoordination 2 Treffer/2 Bereiche, Prozessdokumentation 4 Treffer/3 Bereiche.",
+      "existingProjectEvidence": "Projektbericht UX01–UX16 16/16; Live-Stichprobe bestätigt Umlaute/Nulltreffer; keine unabhängige komplette Ergebnis-/A11y-Matrix.",
+      "missingEvidence": "Vollständige unabhängige Prüfung Gruppierung/Zähler/Filter/Aufklapplimit/Hervorhebung/Fokus/Stale-Hinweis und Screenreader-Verständlichkeit.",
+      "linkedScope": "WB-04, WB-S03",
+      "linkedFinding": "—",
+      "limitations": "Ausgewählte Suchfälle; keine formale AC-07-Erfüllung.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-013",
+      "browserTestId": "WB-T10",
+      "officialAcceptanceId": "WB-AC-10",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 5,
+      "browserObservation": "Fiktive Anforderung mit sensibler Formulierung lokal analysiert; fachlicher Eintrag und sensibler Hinweis; UI erläuterte Ausschluss aus Interviewfragen; Prüfliste 1→0 und nach Rückgabe wieder 1.",
+      "existingProjectEvidence": "Projektbericht Requirements/Safety 124/124; bestehende deterministische Analyse-/Quellhinweise; CG-A01 LOW/PARTIAL.",
+      "missingEvidence": "Unabhängige modulübergreifende Konsistenzprüfung Basis/Unsicherheiten/Grenzen/Korrekturwege; keine vollständige Erklärbarkeits-/Rechtskonformitätsaussage.",
+      "linkedScope": "WB-S05",
+      "linkedFinding": "CG-A01",
+      "limitations": "Ein synthetischer Anforderungsfall; keine vollständige Human-Centered-/Erklärbarkeitsprüfung.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-014",
+      "browserTestId": "WB-T10",
+      "officialAcceptanceId": "WB-AC-11",
+      "relationship": "CONTEXTUAL_EVIDENCE",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 5,
+      "browserObservation": "Menschliche Prüfung eines sensiblen Hinweises möglich (Prüfliste 1→0→1); keine automatische Entscheidung beobachtet; UI erläutert Interviewausschluss.",
+      "existingProjectEvidence": "Kompetenzmapping/AI-Grenzen OD-HR-12; HR_WAVE_B_ACCEPTANCE_REVIEW AC-11; Target-A-Deterministik.",
+      "missingEvidence": "Vollständige Prüfung aller Human-Review-/Korrekturpfade, Grenzenkommunikation, keine Persistenz/AI; formaler AC-11-Nachweis.",
+      "linkedScope": "WB-S04",
+      "linkedFinding": "—",
+      "limitations": "Ein lokaler Fall; keine vollständige AC-11-Verifikation.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-015",
+      "browserTestId": "WB-T11",
+      "officialAcceptanceId": "WB-AC-10",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 5,
+      "browserObservation": "In Kommunikationsvorlage fiktiven Unternehmensnamen entfernt; ungelöster Platzhalter; Kopieren deaktiviert und nach Ergänzung wieder möglich; Arbeitszeitvorschlag verlangte eigene Eingabe; keine Nachricht versendet.",
+      "existingProjectEvidence": "Projektbericht Kommunikationsvorlagen-/Validierungstests; bestehende Platzhalter-/Unsicherheitslogik; CG-A01 LOW/PARTIAL.",
+      "missingEvidence": "Konsistente Sichtbarkeit von Unsicherheiten/Grenzen über alle HR-Module; vollständige Korrekturwege; formaler AC-10-Nachweis.",
+      "linkedScope": "WB-S05",
+      "linkedFinding": "CG-A01",
+      "limitations": "Ein Platzhalter-/Vorschlagsfall; kein vollständiger Unsicherheitsnachweis.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    },
+    {
+      "evidenceId": "WB-EV-016",
+      "browserTestId": "WB-T12",
+      "officialAcceptanceId": "WB-AC-11",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "mappingConfidence": "MEDIUM",
+      "sourcePage": 5,
+      "browserObservation": "Lokaler Datenarbeitsbereich mit synthetischem Datensatz und drei Feldern ausgewählt; Vorschau zeigte lokale Auswahl; nach Rücksetzen 0 ausgewählte Datensätze; nichts exportiert; API-/Storage-Schreibvorgänge nicht vollständig instrumentiert.",
+      "existingProjectEvidence": "Projektbericht Data Workspace read-only Preview/kein Export; WAF-07; bestehende HR-/MOCEF-Evidenz.",
+      "missingEvidence": "Unabhängige instrumentierte Netzwerk-/Storage-Prüfung (Baseline vs. HR-Aktionen; Session-/Local-Storage; Fehler/Retry); keine externe Übertragung bestätigt.",
+      "linkedScope": "WB-S04",
+      "linkedFinding": "WAF-07",
+      "limitations": "UI-Stichprobe; keine Instrumentierung; keine vollständige Isolations-/Sicherheitsbestätigung.",
+      "formalAcceptanceStatus": "NOT_STARTED",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7"
+    }
+  ],
+  "findings": [
+    {
+      "browserFindingId": "B1",
+      "title": "Vorschau-Bezeichnung",
+      "sourcePage": 6,
+      "reportClassification": "Mittel · Empfehlung (keine formale Fehlerklassifikation)",
+      "observation": "Übergeordnete Vorschau ist als schreibgeschützt bezeichnet, enthält aber die Überschrift „Editable preview“ bzw. „Bearbeitbare Vorschau“; direktes Bearbeiten dort nicht möglich; Beschriftung und Bearbeitungsweg abstimmen.",
+      "linkedExistingOrCandidateFinding": "F05",
+      "linkedScope": "WB-S01",
+      "linkedOwnerDecision": "WB-OD-03 / OD-HR-WAVE-B-SCOPE-01: APPROVED (APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING); implementationAuthorized: false",
+      "reconciliationStatus": "F05 bleibt LOW / OPEN; NEW_EVIDENCE_LINKED; keine automatische Schließung oder Höherstufung",
+      "implementationAuthorized": false
+    },
+    {
+      "browserFindingId": "B2",
+      "title": "Fokus bei Lesetreffern",
+      "sourcePage": 6,
+      "reportClassification": "Mittel · Empfehlung (keine formale Fehlerklassifikation)",
+      "observation": "Beim geprüften Interview-Treffer öffnete sich der Zielabschnitt, der Tastaturfokus blieb jedoch auf dem Suchtreffer; Prüfung, ob fokussierbares Ziel oder verständliche Ankündigung Orientierung verbessert.",
+      "linkedExistingOrCandidateFinding": "WB-EV-FOCUS-01",
+      "linkedScope": "WB-S03 / WB-AC-04 (kontextuell WB-AC-07)",
+      "linkedOwnerDecision": "WB-OD-05 / OD-HR-WAVE-B-SCOPE-01: APPROVED (APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING) unverändert; implementationAuthorized: false",
+      "reconciliationStatus": "Neue Accessibility-Beobachtung als Kandidat PROPOSED_PENDING_REVIEW; kein bestätigter Defekt; keine WCAG-Aussage",
+      "implementationAuthorized": false
+    },
+    {
+      "browserFindingId": "B3",
+      "title": "Schwebende Schaltfläche",
+      "sourcePage": 6,
+      "reportClassification": "Niedrig · Empfehlung (keine formale Fehlerklassifikation)",
+      "observation": "„Nach oben“ lag in einer Desktop-Scrollposition nahe am Vorschau-Rand; eine konkrete blockierte Aktion wurde nicht nachgewiesen; mit kurzen Fenstern, Zoom und Demo-Reset erneut prüfen.",
+      "linkedExistingOrCandidateFinding": "WAF-03 / WB-02",
+      "linkedScope": "WB-S02",
+      "linkedOwnerDecision": "WB-OD-04 / OD-HR-WAVE-B-SCOPE-01: APPROVED (REQUEST_MORE_EVIDENCE); implementationAuthorized: false",
+      "reconciliationStatus": "OBSERVED_NOT_REPRODUCED unverändert; kein Defekt deklariert; keine Layoutänderung",
+      "implementationAuthorized": false
+    },
+    {
+      "browserFindingId": "B4",
+      "title": "Browsermeldungen",
+      "sourcePage": 6,
+      "reportClassification": "Beobachtung · Empfehlung (keine formale Fehlerklassifikation)",
+      "observation": "Browserkonsole enthielt wiederholt „Error sending browser metadata to extension: [object Object]“; Herkunft nicht sicher zugeordnet; Reproduktion in sauberem Browserprofil und Prüfung der Netzwerkprotokolle empfohlen.",
+      "linkedExistingOrCandidateFinding": "WB-EV-CONSOLE-01",
+      "linkedScope": "— (technische Klärung, kein Target-A-Feature)",
+      "linkedOwnerDecision": "Keine bestehende Owner-Entscheidung erweitert; implementationAuthorized: false",
+      "reconciliationStatus": "UNATTRIBUTED_BROWSER_CONSOLE_OBSERVATION; applicationDefectConfirmed: false; rootCauseVerified: false",
+      "implementationAuthorized": false
+    }
+  ],
+  "newEvidenceCandidates": [
+    {
+      "findingId": "WB-EV-FOCUS-01",
+      "findingType": "ACCESSIBILITY_OBSERVATION",
+      "sourceFinding": "B2",
+      "sourcePage": "4, 6",
+      "linkedOfficialAcceptance": [
+        "WB-AC-04",
+        "WB-AC-07"
+      ],
+      "linkedScope": "WB-S03; kontextuell WB-04 (WB-AC-07)",
+      "observedBehavior": {
+        "targetSectionOpened": true,
+        "focusMovedToReadOnlyTarget": false
+      },
+      "impact": {
+        "notFullyVerified": true
+      },
+      "severity": {
+        "status": "PROPOSED_PENDING_REVIEW"
+      },
+      "accessibilityConformance": {
+        "verified": false
+      },
+      "implementationAuthorized": false,
+      "notes": [
+        "Kein bestätigter Defekt und keine WCAG-Verletzung; manuelle Tastatur-/Screenreaderprüfung erforderlich.",
+        "Bestehender Owner-Beschluss WB-OD-05 bleibt unverändert; lediglich NEW_EVIDENCE_LINKED / ADDITIONAL_TEST_PROPOSED / OWNER_REVIEW_RECOMMENDED.",
+        "Andere beobachtete Fokuspfade: editierbarer Treffer setzt Fokus ins Textfeld; Escape führte zum auslösenden Dialog-Button zurück."
+      ]
+    },
+    {
+      "findingId": "WB-EV-CONSOLE-01",
+      "findingType": "UNATTRIBUTED_BROWSER_CONSOLE_OBSERVATION",
+      "sourceFinding": "B4",
+      "sourcePage": "6",
+      "observedMessage": "Error sending browser metadata to extension: [object Object]",
+      "observedFrequency": "wiederholt (laut Bericht B4)",
+      "applicationDefectConfirmed": false,
+      "rootCauseVerified": false,
+      "recommendedNextStep": "CLEAN_BROWSER_PROFILE_REPRODUCTION",
+      "implementationAuthorized": false,
+      "notes": [
+        "Herkunft nicht sicher zugeordnet; mögliche Abhängigkeit von Browsererweiterungen nicht ausgeschlossen, aber nicht bestätigt.",
+        "Benötigt späteren sauberen Browserprofil-Test mit Netzwerk-/Konsolenprotokoll; keine Ursache erfinden.",
+        "Kein Produkt-Finding mit bestätigter Fehlerursache; keine Produktänderung."
+      ]
+    }
+  ],
+  "officialAcceptanceStatus": {
+    "total": 12,
+    "pass": 0,
+    "fail": 0,
+    "notStarted": 12,
+    "status": "NOT_STARTED"
+  },
+  "ownerDecisionAlignment": {
+    "decisionId": "OD-HR-WAVE-B-SCOPE-01",
+    "status": "APPROVED",
+    "unchanged": true,
+    "implementationAuthorizations": 0,
+    "subdecisions": {
+      "WB-OD-03": "APPROVED / APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+      "WB-OD-04": "APPROVED / REQUEST_MORE_EVIDENCE",
+      "WB-OD-05": "APPROVED / APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+      "WB-OD-07": "APPROVED / REQUEST_MORE_EVIDENCE"
+    }
+  },
+  "officialAcceptanceMappingSummary": {
+    "mappingRows": 16,
+    "relationships": {
+      "CONTEXTUAL_EVIDENCE": 3,
+      "PARTIAL_EVIDENCE_FOR_AC": 11,
+      "NOT_VERIFIED": 2
+    },
+    "byAcceptanceId": {
+      "WB-AC-01": [
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-02": [
+        "PARTIAL_EVIDENCE_FOR_AC",
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-03": [
+        "CONTEXTUAL_EVIDENCE",
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-04": [
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-05": [
+        "NOT_VERIFIED"
+      ],
+      "WB-AC-06": [],
+      "WB-AC-07": [
+        "PARTIAL_EVIDENCE_FOR_AC",
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-08": [
+        "NOT_VERIFIED",
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-09": [],
+      "WB-AC-10": [
+        "CONTEXTUAL_EVIDENCE",
+        "PARTIAL_EVIDENCE_FOR_AC",
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-11": [
+        "CONTEXTUAL_EVIDENCE",
+        "PARTIAL_EVIDENCE_FOR_AC"
+      ],
+      "WB-AC-12": []
+    },
+    "acceptanceIdsWithAnyRelation": 9,
+    "acceptanceIdsWithoutBrowserMapping": [
+      "WB-AC-06",
+      "WB-AC-09",
+      "WB-AC-12"
+    ],
+    "formalAcceptanceStatusUnchanged": true
+  },
+  "evidenceTraceability": [
+    {
+      "evidenceId": "WB-EV-001",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 3,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Sieben HR-Bereiche öffneten sich; lokaler Entwurf blieb beim Wechsel zwischen den geprüften Bereichen verfügbar.",
+      "linkedBrowserTest": "WB-T01",
+      "linkedOfficialAcceptance": "WB-AC-03",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "—",
+      "confidence": "MEDIUM",
+      "limitations": "Stichprobe öffnet Module; keine Aussage über Tastaturreihenfolge oder Fokus.",
+      "relationship": "CONTEXTUAL_EVIDENCE",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-002",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 3,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Vorschau-Titel nennt „Editable preview“/„Bearbeitbare Vorschau“; Vorschauwerte schreibgeschützt; Bearbeitung in Quellfeldern; Vorschlagsdialog verlangt eigenen Text und Bestätigung.",
+      "linkedBrowserTest": "WB-T02",
+      "linkedOfficialAcceptance": "WB-AC-01",
+      "linkedScope": "WB-S01",
+      "linkedFinding": "F05",
+      "confidence": "HIGH",
+      "limitations": "Beobachtung belegt Begriffsabweichung, nicht formale AC-01-Erfüllung; F05 bleibt LOW/OPEN.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-003",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 3,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Vorschlagsdialog für New-Work-Arbeitszeitvorschlag verlangt eigenen Text und Bestätigung; Vorschau selbst schreibgeschützt.",
+      "linkedBrowserTest": "WB-T02",
+      "linkedOfficialAcceptance": "WB-AC-10",
+      "linkedScope": "WB-S05",
+      "linkedFinding": "—",
+      "confidence": "MEDIUM",
+      "limitations": "Einzelne Interaktion; kein vollständiger Human-Centered-/Erklärbarkeitsnachweis.",
+      "relationship": "CONTEXTUAL_EVIDENCE",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-004",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 3,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "„Nach oben“ funktionierte in langer Recruiting-Ansicht; in einer Desktop-Scrollposition nahe am rechten Rand des Vorschau-Bereichs; Überdeckung des Demo-Reset hier nicht bestätigt.",
+      "linkedBrowserTest": "WB-T03",
+      "linkedOfficialAcceptance": "WB-AC-02",
+      "linkedScope": "WB-S02",
+      "linkedFinding": "WAF-03 / WB-02",
+      "confidence": "HIGH",
+      "limitations": "Ein Desktop-Scrollzustand; keine Defektbestätigung; B3 auf S. 6 als Beobachtung.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-005",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 3,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Aktivität in Übersicht von ausstehend auf erledigt markiert; nach Demo-Reset zurück auf ausstehend; weitere Zustände nicht vollständig geprüft.",
+      "linkedBrowserTest": "WB-T04",
+      "linkedOfficialAcceptance": "WB-AC-02",
+      "linkedScope": "WB-S02",
+      "linkedFinding": "WAF-03 / WB-02",
+      "confidence": "MEDIUM",
+      "limitations": "Nur ein Aktivitätszustand; Stichprobe bestätigt keinen vollständigen Reset-/Overlap-Nachweis.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-006",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 4,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Vom HR-Suchfeld mit Tab und Umschalt+Tab zu Lösch-/Filterelementen navigiert; BLOCK mit Leertaste gewählt; geprüfte Such-/Filterelemente erreichbar; vollständiger Durchlauf fehlt.",
+      "linkedBrowserTest": "WB-T05",
+      "linkedOfficialAcceptance": "WB-AC-03",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "—",
+      "confidence": "MEDIUM",
+      "limitations": "Teilpfad Such-/Filterelemente; kein vollständiger Tastaturdurchlauf.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-007",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 4,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Keine NVDA-/Orca-Sitzung verfügbar; Browser-Zugänglichkeitsinformationen ergänzend betrachtet; Live-Meldungen und Lesereihenfolge offen; kein manueller Screenreader-Test.",
+      "linkedBrowserTest": "WB-T06",
+      "linkedOfficialAcceptance": "WB-AC-05",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "WAF-04",
+      "confidence": "HIGH",
+      "limitations": "NOT_RUN; Browserinformationen ersetzen keinen manuellen Screenreader-Test; keine WCAG-Aussage.",
+      "relationship": "NOT_VERIFIED",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-008",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 4,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Bearbeitbarer Suchtreffer: Fokus im Textfeld; schreibgeschützter Interview-Treffer: Zielabschnitt geöffnet, Fokus blieb am Suchtreffer; Escape führte zum auslösenden Dialog-Button zurück.",
+      "linkedBrowserTest": "WB-T07",
+      "linkedOfficialAcceptance": "WB-AC-04",
+      "linkedScope": "WB-S03",
+      "linkedFinding": "WB-EV-FOCUS-01",
+      "confidence": "HIGH",
+      "limitations": "Ein read-only Interview-Treffer + Escape-Stichprobe; kein vollständiger Fokusnachweis; B2 S. 6.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-009",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 4,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Suche: editierbarer Treffer mit Fokus im Textfeld; schreibgeschützter Interview-Treffer geöffnet ohne Fokuswechsel zum Zielbereich; Escape aus Dialog führte zurück zum Auslöser.",
+      "linkedBrowserTest": "WB-T07",
+      "linkedOfficialAcceptance": "WB-AC-07",
+      "linkedScope": "WB-04, WB-S03",
+      "linkedFinding": "WB-EV-FOCUS-01",
+      "confidence": "HIGH",
+      "limitations": "Stichprobe zu zwei Suchtreffern; keine vollständige Ergebnisgruppen-/Screenreader-Prüfung.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-010",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 4,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Desktop live betrachtet; keine kontrollierte Prüfung bei 320, 390, 430, 768 und 1440 px; Projektmatrix meldet frühere responsive PASS-Ergebnisse, hier nicht unabhängig nachgetestet.",
+      "linkedBrowserTest": "WB-T08",
+      "linkedOfficialAcceptance": "WB-AC-08",
+      "linkedScope": "WB-04",
+      "linkedFinding": "—",
+      "confidence": "HIGH",
+      "limitations": "NOT_RUN; Projektangaben bleiben Projektangaben; keine automatische PASS-Ableitung.",
+      "relationship": "NOT_VERIFIED",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-011",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 5,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Sprachwechsel EN→DE; HR-Beschriftungen auf Deutsch; Suchvarianten Abläufe/Ablaeufe/Ablaufe/prozesskoordination; drei Schreibweisen führten zum Originalwort Abläufe; unbekannter Begriff 0 Treffer; Eingabetexte unverändert.",
+      "linkedBrowserTest": "WB-T09",
+      "linkedOfficialAcceptance": "WB-AC-08",
+      "linkedScope": "WB-04",
+      "linkedFinding": "—",
+      "confidence": "MEDIUM",
+      "limitations": "Ein Sprachwechsel/Suchfälle Desktop; keine responsive Abdeckung.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-012",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 5,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Suchvarianten lieferten nachvollziehbare Treffer; unbekannter Begriff 0 Treffer; Eingabetexte unverändert; Prozesskoordination 2 Treffer/2 Bereiche, Prozessdokumentation 4 Treffer/3 Bereiche.",
+      "linkedBrowserTest": "WB-T09",
+      "linkedOfficialAcceptance": "WB-AC-07",
+      "linkedScope": "WB-04, WB-S03",
+      "linkedFinding": "—",
+      "confidence": "MEDIUM",
+      "limitations": "Ausgewählte Suchfälle; keine formale AC-07-Erfüllung.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-013",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 5,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Fiktive Anforderung mit sensibler Formulierung lokal analysiert; fachlicher Eintrag und sensibler Hinweis; UI erläuterte Ausschluss aus Interviewfragen; Prüfliste 1→0 und nach Rückgabe wieder 1.",
+      "linkedBrowserTest": "WB-T10",
+      "linkedOfficialAcceptance": "WB-AC-10",
+      "linkedScope": "WB-S05",
+      "linkedFinding": "CG-A01",
+      "confidence": "MEDIUM",
+      "limitations": "Ein synthetischer Anforderungsfall; keine vollständige Human-Centered-/Erklärbarkeitsprüfung.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-014",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 5,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Menschliche Prüfung eines sensiblen Hinweises möglich (Prüfliste 1→0→1); keine automatische Entscheidung beobachtet; UI erläutert Interviewausschluss.",
+      "linkedBrowserTest": "WB-T10",
+      "linkedOfficialAcceptance": "WB-AC-11",
+      "linkedScope": "WB-S04",
+      "linkedFinding": "—",
+      "confidence": "MEDIUM",
+      "limitations": "Ein lokaler Fall; keine vollständige AC-11-Verifikation.",
+      "relationship": "CONTEXTUAL_EVIDENCE",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-015",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 5,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "In Kommunikationsvorlage fiktiven Unternehmensnamen entfernt; ungelöster Platzhalter; Kopieren deaktiviert und nach Ergänzung wieder möglich; Arbeitszeitvorschlag verlangte eigene Eingabe; keine Nachricht versendet.",
+      "linkedBrowserTest": "WB-T11",
+      "linkedOfficialAcceptance": "WB-AC-10",
+      "linkedScope": "WB-S05",
+      "linkedFinding": "CG-A01",
+      "confidence": "MEDIUM",
+      "limitations": "Ein Platzhalter-/Vorschlagsfall; kein vollständiger Unsicherheitsnachweis.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    },
+    {
+      "evidenceId": "WB-EV-016",
+      "sourceDocument": "Mays-Jobsearch-HR-Wave-B-Browserbericht-2026-12-31.pdf",
+      "sourcePage": 5,
+      "sourceType": "DIRECT_BROWSER_OBSERVATION",
+      "testedProductRef": "Mays Jobsearch 2.18.0 / feature/jm-hr-ux-search-navigation-01 @ a88c2f7",
+      "observation": "Lokaler Datenarbeitsbereich mit synthetischem Datensatz und drei Feldern ausgewählt; Vorschau zeigte lokale Auswahl; nach Rücksetzen 0 ausgewählte Datensätze; nichts exportiert; API-/Storage-Schreibvorgänge nicht vollständig instrumentiert.",
+      "linkedBrowserTest": "WB-T12",
+      "linkedOfficialAcceptance": "WB-AC-11",
+      "linkedScope": "WB-S04",
+      "linkedFinding": "WAF-07",
+      "confidence": "MEDIUM",
+      "limitations": "UI-Stichprobe; keine Instrumentierung; keine vollständige Isolations-/Sicherheitsbestätigung.",
+      "relationship": "PARTIAL_EVIDENCE_FOR_AC",
+      "formalAcceptanceStatus": "NOT_STARTED"
+    }
+  ]
+}

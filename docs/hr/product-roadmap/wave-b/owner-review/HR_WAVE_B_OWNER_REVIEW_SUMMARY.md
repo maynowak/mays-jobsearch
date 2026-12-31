@@ -76,4 +76,6 @@ INTEGRATION: 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe
 - [`HR_WAVE_B_PRIORITIZED_SCOPE_PROPOSAL.md`](HR_WAVE_B_PRIORITIZED_SCOPE_PROPOSAL.md)
 - [`HR_WAVE_B_IMPLEMENTATION_READINESS.md`](HR_WAVE_B_IMPLEMENTATION_READINESS.md)
 
+- [`../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md`](../browser-evidence/HR_WAVE_B_BROWSER_RECONCILIATION_REPORT.md) — unabhängige Browser-Evidenz-Reconciliation (2026-12-31)
+
 **Next Action:** `OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE`. **Keine automatische Implementierung; STOP nach lokalem signiertem Docs-only-Checkpoint; kein Push.**
