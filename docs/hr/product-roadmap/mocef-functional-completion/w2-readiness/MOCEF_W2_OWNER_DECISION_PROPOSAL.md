@@ -1,5 +1,6 @@
 # MOCEF W2 Owner Decision Proposal
 
+> **Owner Approval Reconciliation (2026-12-31):** `OD-HR-MOCEF-W2-OWNER-APPROVAL-01` genehmigt `OD-HR-MOCEF-W2-PRIVACY-01` als **P1** (Checkbox + Bestätigungsdialog; `includeSensitiveValues` default `false`), `OD-HR-MOCEF-W2-01` als **staged W2 strategy** und Reference Integrity **OPTION_A (`WARN_AND_DISCLOSE`)**. `W2_IMPLEMENTATION` bleibt **`REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`**; alle W2-AC bleiben `PROPOSED_NOT_EXECUTED`; MC-01–18 `NOT_RUN`. Historische Readiness-/Proposal-Inhalte bleiben erhalten. Aktuelle Reconciliation: [MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md](../MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md).
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-MOCEF-W2-READINESS-01` |
@@ -16,6 +17,16 @@
 | W1 Acceptance | `APPROVED_WITH_RESIDUALS` / `ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`; 12 AC: 11 SUPPORTED / 1 PARTIAL (`W1-AC-09`) / 0 UNSUPPORTED; Findings `MOCEF-W1-FIND-01/02/03`; Residual `MOCEF-W1-RES-01`/`MOCEF-GAP-05` |
 | Governance | `W2_READINESS: AUTHORIZED`; `W2_IMPLEMENTATION: NOT_AUTHORIZED` / `PENDING_OWNER`; `W3_W5: NOT_AUTHORIZED`; `W6: FUTURE_DISCOVERY_ONLY`; `MOCEF_CONTRACT: V1_ALPHA / DRAFT_UNPUBLISHED`; `HR_PERSISTENCE/EXTERNAL_AI/RIS: NOT_AUTHORIZED`; `WAVE_B: UNCHANGED`; `R05: WAITING_FOR_OWNER`; Production-Entscheidungen 12 = 4 APPROVED / 8 PENDING_OWNER |
 | Grenzen | Docs-only Readiness/Planung; keine Produkt-/UI-/Backend-/Persistenz-/RIS-/AWS-/Terraform-Änderung; keine Tests, kein Browser, kein Build; keine W1-Integration; kein Push/PR/Merge/Release/Deployment. |
+
+## 0. Aktueller Entscheidungsstatus (Owner Approval 2026-12-31)
+
+| Entscheidung | Aktueller Status | Entscheidung |
+| --- | --- | --- |
+| `OD-HR-MOCEF-W2-PRIVACY-01` | **`APPROVED`** | `APPROVE_OPTION_P1` — Checkbox + Bestätigungsdialog; finale Labels festgelegt in [`MOCEF_W2_PRIVACY_AND_OPT_IN.md`](MOCEF_W2_PRIVACY_AND_OPT_IN.md) und [`MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md`](../MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md) |
+| `OD-HR-MOCEF-W2-01` | **`APPROVED`** | `APPROVE_PHASED_W2_IMPLEMENTATION_STRATEGY`; Reference Integrity **`OPTION_A — WARN_AND_DISCLOSE`** |
+| `W2_IMPLEMENTATION` | **`REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`** | Keine automatische Codeimplementierung; nächste Aktion `M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION` |
+
+Die ursprünglichen Vorlagen/Statuswerte in Abschnitt 1 bleiben als historischer Readiness-Snapshot erhalten.
 
 ## 1. Owner-Entscheidungsvorlagen (nicht genehmigt)
 

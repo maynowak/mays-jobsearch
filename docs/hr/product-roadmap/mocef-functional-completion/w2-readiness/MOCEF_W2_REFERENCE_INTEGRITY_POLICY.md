@@ -1,5 +1,6 @@
 # MOCEF W2 Reference Integrity Policy
 
+> **Owner Approval Reconciliation (2026-12-31):** `OD-HR-MOCEF-W2-OWNER-APPROVAL-01` genehmigt `OD-HR-MOCEF-W2-PRIVACY-01` als **P1** (Checkbox + Bestätigungsdialog; `includeSensitiveValues` default `false`), `OD-HR-MOCEF-W2-01` als **staged W2 strategy** und Reference Integrity **OPTION_A (`WARN_AND_DISCLOSE`)**. `W2_IMPLEMENTATION` bleibt **`REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`**; alle W2-AC bleiben `PROPOSED_NOT_EXECUTED`; MC-01–18 `NOT_RUN`. Historische Readiness-/Proposal-Inhalte bleiben erhalten. Aktuelle Reconciliation: [MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md](../MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md).
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-MOCEF-W2-READINESS-01` |
@@ -67,3 +68,12 @@ W1 filtert **Top-Level**-Referenzen und Relationships auf ausgewählte Datasets:
 **Empfohlene Option: `OPTION_A`** — transparente Warnung/Anzeige potenzieller Content-Referenzlücken, ohne W1/Validator/Vertrag zu ändern; W3/W4-Abhängigkeit bleibt ausdrücklich bestehen und wird vor W3/W4 separat geklärt. OPTION_A verhindert keine scheinbar gültige Downloaddatei, macht die Einschränkung aber sichtbar; falls der Owner strengere Integrität vorzieht, ist OPTION_B die konservative Alternative.
 
 **Unverändert:** Keine automatische Änderung des Validators, Builders oder MOCEF-v1-Vertrags in W2-Readiness oder ohne separate Freigabe. `MOCEF-GAP-05` bleibt als **`DOCUMENTED_DEFERRED_LIMITATION`** geführt; W2-Akzeptanzkriterium `W2-AC-19` hängt von der gewählten Option ab.
+
+## 5. Aktuelle Owner-Entscheidung (2026-12-31)
+
+**`OD-HR-MOCEF-W2-01` — Reference Integrity `OPTION_A — WARN_AND_DISCLOSE` genehmigt.**
+
+- Vor dem Download müssen mögliche content-interne Referenzlücken verständlich angezeigt werden (betroffene Kategorie/Dataset/Referenzfeld, ohne sensible Inhalte).
+- Keine Behauptung vollständiger semantischer Referenzintegrität; keine automatische Vertrags-/Validatoränderung; keine stille Ergänzung ausgeschlossener Datasets; keine automatische Schließung von `MOCEF-GAP-05`.
+- Gesonderte Klärung/Härtung vor W3/W4 bleibt erforderlich.
+- W2-Implementierung bleibt `REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`; `W2-AC-19` bleibt `PROPOSED_NOT_EXECUTED`.

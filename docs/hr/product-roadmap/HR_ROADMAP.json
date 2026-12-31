@@ -89,7 +89,22 @@
       "MOCEF-W1-RES-01/MOCEF-GAP-05"
     ],
     "mocefW1AcceptanceDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md",
-    "mocefW2ReadinessNextAction": "M-HR-MOCEF-W2-READINESS-01"
+    "mocefW2ReadinessNextAction": "M-HR-MOCEF-W2-READINESS-01",
+    "mocefW2PrivacyDecision": "APPROVED_P1",
+    "mocefW2StrategyDecision": "APPROVED_PHASED_STRATEGY",
+    "mocefW2ReferenceIntegrityPolicy": "OPTION_A_WARN_AND_DISCLOSE",
+    "mocefW2ImplementationAuthorization": "REQUIRES_SEPARATE_EXECUTION_DIRECTIVE",
+    "mocefW2ImplementationAuthorized": false,
+    "mocefW2Acceptance": "NOT_STARTED",
+    "mocefW2AcceptanceProposed": {
+      "total": 20,
+      "proposedNotExecuted": 20,
+      "mcTotal": 18,
+      "mcNotRun": 18
+    },
+    "mocefW2FinalLabelsStatus": "FIXED_IN_W2_SPEC",
+    "mocefW2OwnerApprovalDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md",
+    "mocefW2NextAction": "M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION"
   },
   "waves": [
     {
@@ -409,5 +424,6 @@
     }
   ],
   "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
-  "mocefW1AcceptanceTaskId": "OD-HR-MOCEF-W1-ACCEPTANCE"
+  "mocefW1AcceptanceTaskId": "OD-HR-MOCEF-W1-ACCEPTANCE",
+  "mocefW2OwnerApprovalTaskId": "OD-HR-MOCEF-W2-OWNER-APPROVAL-01"
 }

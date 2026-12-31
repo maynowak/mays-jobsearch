@@ -783,5 +783,120 @@
     "ownerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md",
     "reviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W1_OWNER_REVIEW_REPORT.md",
     "nextAction": "M-HR-MOCEF-W2-READINESS-01"
+  },
+  "mocefW2OwnerApprovalTaskId": "OD-HR-MOCEF-W2-OWNER-APPROVAL-01",
+  "mocefW2OwnerApprovalDecision": {
+    "taskId": "OD-HR-MOCEF-W2-OWNER-APPROVAL-01",
+    "parentTask": "M-HR-MOCEF-FUNCTIONAL-COMPLETION-01",
+    "decisionDate": "2026-12-31",
+    "ownerApproval": "EXPLICITLY_GRANTED",
+    "decisions": {
+      "OD-HR-MOCEF-W2-PRIVACY-01": {
+        "status": "APPROVED",
+        "decision": "APPROVE_OPTION_P1",
+        "option": "P1",
+        "requirements": [
+          "includeSensitiveValues defaults to false",
+          "sensitive HR-COM placeholder values only after explicit selection and confirmation",
+          "any selection change invalidates a previously granted confirmation",
+          "no complete anonymization claim",
+          "W1 API contract reconciled with current specification before W2 implementation",
+          "final DE/EN labels fixed before implementation"
+        ],
+        "finalLabels": {
+          "defaultHint": {
+            "de": "Sensible Platzhalterwerte werden standardmäßig nicht exportiert.",
+            "en": "Sensitive placeholder values are not exported by default."
+          },
+          "checkbox": {
+            "de": "Sensible HR-COM-Platzhalterwerte in den Export einschließen",
+            "en": "Include sensitive HR-COM placeholder values in the export"
+          },
+          "dialogTitle": {
+            "de": "Sensible Platzhalterwerte exportieren?",
+            "en": "Export sensitive placeholder values?"
+          },
+          "dialogBody": {
+            "de": "Der Export enthält ausgewählte Platzhalterwerte aus HR-COM. Bitte bestätigen Sie, dass Sie diese Werte einschließen dürfen.",
+            "en": "The export contains selected placeholder values from HR-COM. Confirm that you are allowed to include these values."
+          },
+          "confirm": {
+            "de": "Ja, Platzhalterwerte exportieren",
+            "en": "Yes, export placeholder values"
+          },
+          "cancel": {
+            "de": "Abbrechen",
+            "en": "Cancel"
+          }
+        },
+        "finalLabelsStatus": "FIXED_IN_W2_SPEC"
+      },
+      "OD-HR-MOCEF-W2-01": {
+        "status": "APPROVED",
+        "decision": "APPROVE_PHASED_W2_IMPLEMENTATION_STRATEGY",
+        "strategy": "PHASED_W2_EXPORT_UI_WITH_REUSE_OF_EXISTING_W1_AND_HR_DATA_WORKSPACE",
+        "referenceIntegrityPolicy": "OPTION_A_WARN_AND_DISCLOSE",
+        "boundaries": [
+          "no claim of complete semantic reference integrity",
+          "no automatic contract or validator change",
+          "no silent addition of excluded datasets",
+          "no automatic closure of MOCEF-GAP-05",
+          "separate clarification/hardening required before W3/W4"
+        ]
+      }
+    },
+    "implementation": {
+      "authorization": "REQUIRES_SEPARATE_EXECUTION_DIRECTIVE",
+      "implementationAuthorized": false,
+      "productCodeChangesAuthorized": false,
+      "testExecutionAuthorized": false,
+      "browserExecutionAuthorized": false,
+      "buildExecutionAuthorized": false,
+      "nextAction": "M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION"
+    },
+    "preservedGovernance": {
+      "W1_ACCEPTANCE": "APPROVED_WITH_RESIDUALS",
+      "W1_AC": {
+        "total": 12,
+        "supported": 11,
+        "partial": 1,
+        "unsupported": 0,
+        "partialCriteria": [
+          "W1-AC-09"
+        ]
+      },
+      "W1_FINDINGS_RESIDUALS": [
+        "MOCEF-W1-FIND-01",
+        "MOCEF-W1-FIND-02",
+        "MOCEF-W1-FIND-03",
+        "MOCEF-W1-RES-01/MOCEF-GAP-05"
+      ],
+      "MOCEF_CONTRACT": {
+        "version": "V1_ALPHA",
+        "publication": "DRAFT_UNPUBLISHED"
+      },
+      "W2_ACCEPTANCE": "NOT_STARTED",
+      "W2_AC": {
+        "total": 20,
+        "proposedNotExecuted": 20,
+        "mcTotal": 18,
+        "mcNotRun": 18
+      },
+      "W3_W5_IMPLEMENTATION": "NOT_AUTHORIZED",
+      "W6_CAREER_STORAGE_REUSE": "FUTURE_DISCOVERY_ONLY",
+      "HR_PERSISTENCE": "NOT_AUTHORIZED",
+      "NEW_BACKEND": "FORBIDDEN",
+      "RIS_EXTENSION": "FORBIDDEN",
+      "EXTERNAL_AI": "FORBIDDEN",
+      "WAVE_B": "UNCHANGED",
+      "R05": {
+        "status": "WAITING_FOR_OWNER",
+        "reviewedCases": 0,
+        "totalCases": 42
+      }
+    },
+    "historicalContentPreserved": true,
+    "ownerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md",
+    "nextAction": "M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION"
   }
 }

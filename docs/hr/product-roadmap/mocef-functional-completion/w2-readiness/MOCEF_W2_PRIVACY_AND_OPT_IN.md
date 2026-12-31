@@ -1,5 +1,6 @@
 # MOCEF W2 Privacy & Opt-In
 
+> **Owner Approval Reconciliation (2026-12-31):** `OD-HR-MOCEF-W2-OWNER-APPROVAL-01` genehmigt `OD-HR-MOCEF-W2-PRIVACY-01` als **P1** (Checkbox + Bestätigungsdialog; `includeSensitiveValues` default `false`), `OD-HR-MOCEF-W2-01` als **staged W2 strategy** und Reference Integrity **OPTION_A (`WARN_AND_DISCLOSE`)**. `W2_IMPLEMENTATION` bleibt **`REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`**; alle W2-AC bleiben `PROPOSED_NOT_EXECUTED`; MC-01–18 `NOT_RUN`. Historische Readiness-/Proposal-Inhalte bleiben erhalten. Aktuelle Reconciliation: [MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md](../MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md).
 | Feld | Wert |
 | --- | --- |
 | Task ID | `M-HR-MOCEF-W2-READINESS-01` |
@@ -23,9 +24,9 @@
 
 **Konflikt in der historischen W1-Spezifikation:** Die auf dem Dokumentationsbranch liegende `MOCEF_W1_IMPLEMENTATION_SPECIFICATION.md` beschreibt an mehreren Stellen noch „`HR-COM.placeholderValues` nur bei expliziter Nennung in `fields`/Feldauswahl“. Das ist mit dem tatsächlichen Schema nicht identisch, weil `placeholderValues` kein Top-Level-Feld von `HR-COM` ist, sondern in `templates[]` verschachtelt liegt; die tatsächliche W1-Option ist `includeSensitiveValues: true`. Der W1-Feature-Report dokumentiert dies bereits; die Governance-Spezifikation ist noch nicht angepasst.
 
-### 1.1 Vorbereitete Dokumentationskorrektur (zur Owner-Prüfung; nicht angewendet)
+### 1.1 Vorbereitete Dokumentationskorrektur (historischer Readiness-Stand; inzwischen in W1-Spezifikation umgesetzt)
 
-Historische W1-Dokumente bleiben unverändert; vorgeschlagene Präzisierung für eine spätere autorisierte Dokumentationskorrektur:
+Historische W1-Aussagen bleiben aufbewahrt; die nachfolgende Präzisierung wurde mit der W2-Genehmigung in `MOCEF_W1_IMPLEMENTATION_SPECIFICATION.md` als aktuelle Spezifikation umgesetzt (historischer Abschnitt dort erhalten):
 
 ```text
 Ersetze in der W1-Spezifikation/Abnahme die Formulierung:
@@ -94,3 +95,23 @@ Vorgeschlagene Arbeitsbeschriftung (finale DE/EN-Wortwahl durch Owner zu bestät
 | Abbrechen | „Abbrechen“ | “Cancel” |
 
 Die finale Wortwahl/Bestätigungslogik bleibt ein eigener Owner-Beschluss (`OD-HR-MOCEF-W2-PRIVACY-01`) und ist in `MOCEF_W2_OWNER_DECISION_PROPOSAL.md` vorbereitet.
+
+## 5. Aktuelle Owner-Entscheidung (2026-12-31)
+
+**`OD-HR-MOCEF-W2-PRIVACY-01` — `APPROVED` / `APPROVE_OPTION_P1`.**
+
+- Checkbox + separater Bestätigungsdialog sind verbindlich; `includeSensitiveValues` bleibt standardmäßig `false`.
+- Jede Auswahländerung invalidiert eine zuvor erteilte Bestätigung; `HR-COM.templates[].placeholderValues` nur nach ausdrücklicher Auswahl und Bestätigung.
+- Keine vollständige Anonymisierungs-/DSGVO-Behauptung; W1-API-Vertrag ist in der aktuellen W1-Spezifikation geklärt.
+- **Finale DE/EN-Labels (festgelegt; Abweichung nur durch dokumentierte Owner-Entscheidung):**
+
+| UI-Element | Deutsch | English |
+| --- | --- | --- |
+| Standard-Hinweis | Sensible Platzhalterwerte werden standardmäßig nicht exportiert. | Sensitive placeholder values are not exported by default. |
+| Checkbox | Sensible HR-COM-Platzhalterwerte in den Export einschließen | Include sensitive HR-COM placeholder values in the export |
+| Dialogtitel | Sensible Platzhalterwerte exportieren? | Export sensitive placeholder values? |
+| Dialogtext | Der Export enthält ausgewählte Platzhalterwerte aus HR-COM. Bitte bestätigen Sie, dass Sie diese Werte einschließen dürfen. | The export contains selected placeholder values from HR-COM. Confirm that you are allowed to include these values. |
+| Bestätigen | Ja, Platzhalterwerte exportieren | Yes, export placeholder values |
+| Abbrechen | Abbrechen | Cancel |
+
+W2-Implementierung bleibt `REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`; aktuelle Gesamtdokumentation: [`MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md`](../MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md).

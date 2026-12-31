@@ -1,5 +1,7 @@
 # MOCEF W1 Implementation Specification
 
+> **Privacy API Clarification (W2-Approval, 2026-12-31):** Die aktuelle W1-Spezifikation verwendet für HR-COM die Selection-Option `includeSensitiveValues: true` (Default `false`). `HR-COM.templates[].placeholderValues` werden standardmäßig ausgeschlossen und nur nach expliziter Auswahl dieser Option in der Selection übernommen. Die frühere Formulierung „explizite Feldauswahl“ war mit dem verschachtelten Schema nicht präzise; sie bleibt als historischer Wortlaut in Abschnitt 9 aufbewahrt. Keine Code-/API-Änderung.
+
 > **W1 Follow-up (2026-12-31):** `OD-HR-MOCEF-W1-01` implementation was subsequently authorized and completed on `feature/jm-mocef-w1-export-builder-01` at `40e77d7780566a1db816dddda30c4141f247cefe`; `OD-HR-MOCEF-W1-ACCEPTANCE` is **`APPROVED_WITH_RESIDUALS`** (`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`; W1-AC 11 SUPPORTED / 1 PARTIAL `W1-AC-09` / 0 UNSUPPORTED; findings/residuals preserved; W2–W5 `NOT_AUTHORIZED`). Historical content below remains preserved. Current record: [MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md](MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md).
 
 > **Owner Decision Reconciliation (2026-12-31):** `OD-HR-08` is **`APPROVED`** (`APPROVED_SCOPE_REFINEMENT`; contract remains `DRAFT_UNPUBLISHED`); `OD-HR-MOCEF-FC-01` Option A is **`APPROVED`** as the phased in-memory development strategy; `OD-HR-MOCEF-W1-01` remains **`PENDING_OWNER`** and W1 implementation is **`NOT_AUTHORIZED`**; W2–W5 implementation is **`NOT_AUTHORIZED`**; W6 is `FUTURE_DISCOVERY_ONLY`. Historical discovery/proposal content below remains preserved as a snapshot. Current record: [MOCEF_SCOPE_APPROVAL_RECONCILIATION.md](MOCEF_SCOPE_APPROVAL_RECONCILIATION.md).
@@ -40,7 +42,7 @@ W1 ist eine **reine, deterministische In-Memory-Bibliotheksfunktion**. Sie proji
 | Leere Kategorien/Quellen | Read-Model erzeugt Datasets nur bei verfügbaren Quellen (HR-REQ/INT/PROC/DEAD/APP/COM bedingt; HR-NW auch bei leerem Job mit `missingData`). `HrDataWorkspace` zeigt leere Kategorien mit Empty-State und erzeugt keine Beispieldatensätze. | W1 erfindet keine Datasets/leeren Kategorien; selektiert nur vorhandene Datasets; leere Auswahl ist Fehler; Kategorien ohne Datasets werden ausgelassen. |
 | Kategorieübergreifende Referenzen | `origin.sourceDatasetIds` und `relationships` können auf nicht ausgewählte Quellen zeigen; Validator verlangt gültige Endpunkte in Output-Datasets. | W1 filtert `origin.sourceDatasetIds` auf ausgewählte Dataset-IDs (omit wenn leer) und Relationships nur mit beiden Endpunkten; Content-Felder werden nicht umgeschrieben (dokumentierte Gap-05-Grenze). |
 | Stabile IDs/Reihenfolge | Read-Model-Reihenfolge entsteht aus Snapshot-Generierung; Selection-/Objekt-Reihenfolge kann variieren. `strict` Validator prüft keine Sortierung. | W1 normalisiert: Datasets nach Kategorie-Rang (`HR_MOCEF_CATEGORIES`) + `datasetId`; Felder lexikalisch; Relationships nach `relationshipId`; `supportedCategories` in Kategorie-Rang; `exchangeId`/`generatedAt` ausschließlich von Caller; keine Uhr/Zufall im Builder. |
-| Sensible/synthetische Inhalte | Read-Model setzt `origin.kind` (`synthetic`/`user-authored`/`derived`) und `sensitivity` (`synthetic`/`internal`/`personal`/`sensitive`); `HR-COM` enthält `placeholderValues` (potenziell personal). | W1 übernimmt `origin`/`sensitivity` unverändert; keine implizite Feldauswahl; `HR-COM.placeholderValues` nur bei expliziter Feldauswahl; keine Redaktion/keine Umbenennung; keine Tokens/Contexts. |
+| Sensible/synthetische Inhalte | Read-Model setzt `origin.kind` (`synthetic`/`user-authored`/`derived`) und `sensitivity` (`synthetic`/`internal`/`personal`/`sensitive`); `HR-COM` enthält verschachtelte `templates[].placeholderValues` (potenziell personal). | W1 übernimmt `origin`/`sensitivity` unverändert; keine implizite Feldauswahl; `HR-COM.templates[].placeholderValues` standardmäßig ausgeschlossen und nur bei expliziter Selection-Option `includeSensitiveValues: true` enthalten; keine Redaktion/keine Umbenennung; keine Tokens/Contexts. |
 | Bestehende Tests/Wiederverwendung | `validator.test.ts` (7 Fälle statisch), `hrWorkspaceData.test.ts` (3 Fälle), `HrWorkspaceNavigation.test.tsx` (Datenbereich/Preview/Reset); keine HR-Export-Builder-Tests; nichts in diesem Auftrag neu ausgeführt. | W1 erhält neue reine Unit-Tests (Vorschlag W1-UT-01..12); bestehende Tests bleiben gültig; keine Produkt-/Browser-Tests in W1. |
 
 ## 3. W1-Spezifikation (YAML-Kurzvertrag)
@@ -136,14 +138,15 @@ errorHandling:
     retain its stable code/path. Errors are library-level only; W2/W3 later own UI translation/logging without content leakage.
 privacyRules:
 - 'No implicit dataset or field selection: unlisted fields/datasets never appear; explicit selection is the opt-in boundary (privacy-safe default).'
-- HR-COM placeholderValues is never auto-included; caller must explicitly list it in the dataset field selection; W1 does not add, merge, infer
-  or redact placeholder values.
+- 'HR-COM templates[].placeholderValues is excluded by default; selected templates include nested placeholderValues only when the selection item
+  explicitly sets includeSensitiveValues: true; this option is bound to the selected HR-COM templates field and is never enabled implicitly. W1
+  does not add, merge, infer or redact placeholder values.'
 - Preserve origin.kind and sensitivity verbatim; synthetic fixtures remain synthetic and are never relabeled user-authored; derived remains derived.
 - No owner/account/auth/consent/token/credential fields added; no logging/console output of content; no AI prompt/instructions/endpoints generated;
   aiTransportContext omitted.
 - No persistence, storage, network/API, external AI or telemetry; all work is pure in-memory projection; no W2/W6 behavior.
-- Redaction/masking and UI privacy warnings remain future W2/owner policy (MOCEF-GAP-06); W1 only guarantees omission-by-explicit-selection and
-  truthful provenance/sensitivity.
+- Redaction/masking and UI privacy warnings remain future W2/owner policy (MOCEF-GAP-06); W1 only guarantees omission-by-explicit-selection, explicit
+  includeSensitiveValues for nested HR-COM placeholderValues, and truthful provenance/sensitivity.
 unitTestsProposed:
 - W1-UT-01 single selected category projects only that dataset/fields; output validates and serializes deterministically
 - W1-UT-02 multiple selected categories projects selected datasets and relationships only; supportedCategories is exact and canonical
@@ -154,7 +157,7 @@ unitTestsProposed:
 - 'W1-UT-07 deterministic canonical ordering: dataset/field/relationship array order independent of caller ordering; fixed metadata => identical
   output/JSON'
 - 'W1-UT-08 validator compatibility: output from valid selections passes validateHrMocefExchange; invalid metadata/shape fails via HrMocefContractError'
-- 'W1-UT-09 privacy: HR-COM placeholderValues absent unless explicitly selected; sensitivity/origin preserved; synthetic never relabeled'
+- 'W1-UT-09 privacy: HR-COM placeholderValues absent unless includeSensitiveValues: true; sensitivity/origin preserved; synthetic never relabeled'
 - 'W1-UT-10 immutability/no side effects: input readModel/selection/metadata unchanged; no fetch/storage/Date/random/console; no optional contexts
   added'
 - 'W1-UT-11 empty category/missing source behavior: no synthetic dataset is invented; category omitted; selecting unknown dataset fails'
@@ -171,8 +174,8 @@ acceptanceCriteria:
   on synthetic cases (W1-UT-08/12)'
 - 'W1-AC-09: reference integrity: origins/relationships filtered to selected endpoints; no dangling top-level refs; content-level refs unchanged
   (W1-UT-06)'
-- 'W1-AC-10: privacy defaults: no implicit datasets/fields; HR-COM placeholderValues only explicit; origin/sensitivity preserved; no credentials/contexts
-  (W1-UT-09)'
+- 'W1-AC-10: privacy defaults: no implicit datasets/fields; HR-COM templates[].placeholderValues only with explicit includeSensitiveValues: true;
+  origin/sensitivity preserved; no credentials/contexts (W1-UT-09)'
 - 'W1-AC-11: pure/in-memory: no input mutation, no HR state/UI change, no persistence, no requests, no external AI, no telemetry (W1-UT-10)'
 - 'W1-AC-12: scope integrity: only W1 library/test files; existing contract/validator/serializer/read-model/UI unchanged; no fabricated datasets
   for empty categories (W1-UT-11/12)'
@@ -180,8 +183,9 @@ dependencies:
 - OD-HR-08 — APPROVED_SCOPE_REFINEMENT (2026-12-31; contract remains DRAFT_UNPUBLISHED; internal deterministic in-memory library functions allowed
   only for separately authorized waves)
 - OD-HR-MOCEF-FC-01 — APPROVED_OPTION_A (2026-12-31; development strategy only; W1–W5 remain separately authorization-gated)
-- OD-HR-MOCEF-W1-01 — PENDING_OWNER (separate W1 implementation authorization not granted)
-- 'W1 privacy default confirmation: explicit field opt-in; HR-COM placeholderValues excluded unless explicitly selected; no W1 redaction claim'
+- OD-HR-MOCEF-W1-01 — PENDING_OWNER in historical snapshot; subsequently APPROVED and implemented on feature commit 40e77d77…
+- 'W1 privacy default confirmation: explicit field opt-in; HR-COM templates[].placeholderValues excluded unless explicit includeSensitiveValues:
+  true; no W1 redaction claim'
 - Existing OD-HR-05 IN_MEMORY_ONLY and OD-HR-12 deterministic local/no external AI (APPROVED; binding)
 - Existing HR contract/schema/validator/serializer/read-model at product source a88c2f7
 risks:
@@ -189,8 +193,8 @@ risks:
   still require separate Owner approvals.'
 - 'Reference filtering may hide unselected provenance: top-level origin/relationship refs are filtered by design; content-level refs are untouched
   and semantic validator gaps (Gap 05) remain documented.'
-- 'Privacy expectation mismatch: W1 does not implement redaction/masking; explicit field opt-in prevents accidental inclusion but HR-COM placeholder
-  opt-in still needs W2 warning and owner policy.'
+- 'Privacy expectation mismatch: W1 does not implement redaction/masking; explicit field opt-in plus explicit includeSensitiveValues for HR-COM
+  nested placeholderValues prevents accidental inclusion, but W2 still needs warning/confirmation and owner policy.'
 - 'Determinism drift: clock/random/caller ordering could break reproducibility; API must require metadata and enforce canonical arrays.'
 - 'Scope creep: UI/download/import/apply/persistence or Career-MOCEF reuse could leak into W1; filesExpected/forbidden boundaries and code review
   must reject.'
@@ -266,12 +270,12 @@ export function buildHrMocefExchange(
 | Metadatenfehler | `validateHrMocefExchange`/Builder lehnt ungültige `exchangeId`/`generatedAt`/`sourceVersion` ab; stabile `HrMocefContractError`-Codes. |
 | Content-Referenzen über Kategorien | Nicht umgeschrieben: z. B. `HR-REP`-Metriken können `sourceDatasetIds` mit unselektierten IDs im Content behalten; v1-Validator prüft diese nicht. Dokumentierte Grenze (`MOCEF-GAP-05`), nicht stillschweigend „reparieren“; W1-AC-09 prüft Top-Level-Integrität. |
 | Optionale Kontexte | In W1 nicht erzeugt/übernommen; kein Dokument-/Diagramm-/AI-Adapter. |
-| `HR-COM`-Platzhalter | `placeholderValues` nur bei expliziter Nennung in `fields`; sonst fehlt das Feld in Content/`includedFields`; `sensitivity`/`origin` bleiben unverändert; keine Redaktionsbehauptung. |
+| `HR-COM`-Platzhalter | `templates[].placeholderValues` sind standardmäßig ausgeschlossen; nur bei explizitem `includeSensitiveValues: true` in der Selection bleiben sie im ausgewählten `templates`-Feld enthalten; `sensitivity`/`origin` bleiben unverändert; keine Redaktionsbehauptung. |
 
 ## 6. Fehler- und Privacy-Regeln (Kurzfassung)
 
 - **Fehler:** `HrMocefContractError` mit stabilen Codes `hr_mocef_selection_empty`, `hr_mocef_selection_dataset_unknown`, `hr_mocef_selection_dataset_duplicate`, `hr_mocef_selection_fields_empty`, `hr_mocef_selection_field_unknown`, `hr_mocef_selection_field_duplicate` (Pfade gemäß Spezifikations-YAML); Validator-Fehler werden mit Code/Path propagiert; keine Rohdaten in Fehlermeldungen; kein Partial-Dokument.
-- **Privacy:** keine implizite Auswahl; sensible Felder nur explizit; `HR-COM`-Platzhalter nur explizit; `origin.kind`/`sensitivity` verbatim; keine Auth-/Consent-/Owner-Tokens; kein Logging/Console; keine Persistenz/Netzwerk/AI; optionale Kontexte ausgelassen; Redaktion/Maskierung bleibt W2/Policy (`MOCEF-GAP-06`).
+- **Privacy:** keine implizite Auswahl; sensible Felder nur explizit; `HR-COM`-Platzhalter nur bei explizitem `includeSensitiveValues: true`; `origin.kind`/`sensitivity` verbatim; keine Auth-/Consent-/Owner-Tokens; kein Logging/Console; keine Persistenz/Netzwerk/AI; optionale Kontexte ausgelassen; Redaktion/Maskierung bleibt W2/Policy (`MOCEF-GAP-06`).
 - **Keine HR-Zustandsänderung:** keine Mutation des Read-Model-/Snapshot-Inputs; keine `HrWorkspaceShell`-/Modul-/UI-Änderung; keine Requests/Storage.
 
 ## 7. Abhängigkeiten und Risiken
@@ -286,3 +290,14 @@ export function buildHrMocefExchange(
 ## 8. Ausdrücklicher Status
 
 `W1_IMPLEMENTATION: NOT_AUTHORIZED` · `implementationAuthorized: false` · `W1_ACCEPTANCE: PROPOSED_NOT_EXECUTED` · keine Datei in `src/` geändert · keine Tests ausgeführt.
+
+## 9. Historische Privacy-Formulierung (vor W2-Korrektur, aufbewahrt)
+
+Zur Nachvollziehbarkeit bleiben die ursprünglichen Formulierungen vor der W2-Genehmigung erhalten; sie beschreiben nicht mehr die aktuelle Spezifikation:
+
+- Ursprüngliche Tabellenzeile `Sensible/synthetische Inhalte`: „W1 übernimmt `origin`/`sensitivity` unverändert; keine implizite Feldauswahl; `HR-COM.placeholderValues` nur bei expliziter Feldauswahl; keine Redaktion/keine Umbenennung; keine Tokens/Contexts.“
+- Ursprüngliche YAML-Regel: „HR-COM placeholderValues is never auto-included; caller must explicitly list it in the dataset field selection; W1 does not add, merge, infer or redact placeholder values.“
+- Ursprüngliche `HR-COM`-Zeile: „`placeholderValues` nur bei expliziter Nennung in `fields`; sonst fehlt das Feld in Content/`includedFields`; `sensitivity`/`origin` bleiben unverändert; keine Redaktionsbehauptung.“
+- Ursprüngliche Kriterienformulierung `W1-AC-10`: „privacy defaults: no implicit datasets/fields; HR-COM placeholderValues only explicit; origin/sensitivity preserved; no credentials/contexts.“
+
+**Aktuelle Auslegung:** `HR-COM.templates[].placeholderValues` werden standardmäßig ausgeschlossen und nur bei explizitem `includeSensitiveValues: true` in der Selection exportiert. Der W1-Code/Feature-Commit `40e77d77…` bleibt unverändert.
