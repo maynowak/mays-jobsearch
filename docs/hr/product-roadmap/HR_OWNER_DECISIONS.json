@@ -1317,8 +1317,60 @@
     "w3ReadinessDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_READINESS_REPORT.md",
     "w3OwnerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_PROPOSAL.md",
     "w3Directory": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/",
-    "nextAction": "OWNER_REVIEW_OF_W3_READINESS_AND_SEMANTIC_REFERENCE_POLICY",
-    "nextActionStatus": "OWNER_REVIEW_PENDING",
+    "nextAction": "OWNER_DECISION_ON_W3_01_TO_W3_05",
+    "nextActionStatus": "OWNER_DECISIONS_PENDING",
     "historicalW2AndTargetedCorrectionPreserved": true
+  },
+  "mocefW3OwnerReview": {
+    "taskId": "M-HR-MOCEF-W3-OWNER-REVIEW-01",
+    "parentTaskId": "M-HR-MOCEF-FUNCTIONAL-COMPLETION-01",
+    "phase": "OWNER_REVIEW_OF_W3_READINESS_AND_SEMANTIC_REFERENCE_POLICY",
+    "executionMode": "DOCS_ONLY_REVIEW",
+    "status": "REVIEW_COMPLETE_RECOMMENDATION_ONLY",
+    "reviewedDocsHead": "66d82de0b1bbd6b838461f5e0941969d8e625c16",
+    "reviewedDocsTree": "25cc39e88109887c949f6d02af31363b3d8fe4b7",
+    "w2FeatureHead": "1ff250da65955e36356b20ee01fe07950bc672fd",
+    "w2FeatureTree": "7bdb042dd56cbddf8ab6bcf68711f28d5ff7cb91",
+    "reviewerIdentity": "openai/gpt-6-luna",
+    "reviewIndependence": "NON_INDEPENDENT_REVIEW",
+    "ownerDecisionsApproved": [],
+    "w3OwnerDecisionsStatus": "PENDING_OWNER",
+    "w3Implementation": "NOT_AUTHORIZED",
+    "w4Implementation": "NOT_AUTHORIZED",
+    "w5Implementation": "NOT_AUTHORIZED",
+    "w6CareerStorageReuse": "FUTURE_DISCOVERY_ONLY",
+    "mocefGap05": "OPEN",
+    "w4SemanticHardening": {
+      "status": "REQUIRED_BEFORE_APPLY",
+      "implementationAuthorized": false
+    },
+    "dangerousJsonObjectKeys": "NOT_VERIFIED",
+    "w3Acceptance": {
+      "total": 24,
+      "proposedNotExecuted": 24,
+      "executed": 0
+    },
+    "w3Accessibility": {
+      "proposedCriteria": 12,
+      "proposedNotExecuted": 12,
+      "manualScreenreader": "NOT_RUN",
+      "wcagClaim": false
+    },
+    "w3OwnerDecisions": [
+      { "decisionId": "OD-HR-MOCEF-W3-01", "recommendation": "READ_ONLY_IMPORT_PREVIEW", "status": "PENDING_OWNER" },
+      { "decisionId": "OD-HR-MOCEF-W3-02", "recommendation": "OPTION_C_LIMITED_IMPORT_POLICY", "status": "PENDING_OWNER" },
+      { "decisionId": "OD-HR-MOCEF-W3-03", "recommendation": "LOCAL_STRICT_LIMITED_IMPORT", "status": "PENDING_OWNER" },
+      { "decisionId": "OD-HR-MOCEF-W3-04", "recommendation": "EPHEMERAL_IN_MEMORY_ONLY", "status": "PENDING_OWNER" },
+      { "decisionId": "OD-HR-MOCEF-W3-05", "recommendation": "FAIL_CLOSED_WITH_SAFE_ERROR_PREVIEW", "status": "PENDING_OWNER" }
+    ],
+    "reviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_READINESS_REVIEW.md",
+    "semanticPolicyDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_SEMANTIC_POLICY_DECISION.md",
+    "fileSafetyDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_FILE_SAFETY_DECISION.md",
+    "stateLifecycleDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_STATE_LIFECYCLE_DECISION.md",
+    "invalidDocumentPolicyDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_INVALID_DOCUMENT_POLICY.md",
+    "decisionMatrixDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_MATRIX.md",
+    "acceptanceReviewMatrixDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_ACCEPTANCE_REVIEW_MATRIX.md",
+    "implementationAuthorizationProposalDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_IMPLEMENTATION_AUTHORIZATION_PROPOSAL.md",
+    "nextAction": "OWNER_DECISION_ON_W3_01_TO_W3_05"
   }
 }

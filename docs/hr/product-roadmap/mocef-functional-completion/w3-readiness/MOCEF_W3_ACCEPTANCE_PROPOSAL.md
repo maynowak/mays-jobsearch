@@ -49,6 +49,8 @@ Dies sind **vorgeschlagene** W3-Akzeptanzkriterien. **Kein W3- oder MC-Test wurd
 
 ## 3. Vorbedingungen / Abhängigkeiten
 
+Die field-by-field Owner-Review-Aufschlüsselung (scope, expected behavior, test method, negative cases, security boundary, dependency) steht in [`MOCEF_W3_ACCEPTANCE_REVIEW_MATRIX.md`](MOCEF_W3_ACCEPTANCE_REVIEW_MATRIX.md). Sie ist ebenfalls ausschließlich vorgeschlagen und nicht ausgeführt.
+
 - `OD-HR-MOCEF-W3-01` (Scope), `OD-HR-MOCEF-W3-02` (semantische Referenzpolitik), `OD-HR-MOCEF-W3-03` (File Safety/Resource Limits), `OD-HR-MOCEF-W3-04` (Preview Privacy/State Lifecycle), `OD-HR-MOCEF-W3-05` (Invalid Document Handling) sind `PENDING_OWNER`.
 - Bestehende W2-Abnahme und Targeted-Correction-Abnahme bleiben erhalten; `MOCEF-GAP-05` bleibt offen; W1-Residuals bleiben offen.
 - W3-Implementierung, W4-Apply, W5-Abnahme, W6-Storage-Reuse sind nicht autorisiert; keine W3-Testergebnisse vorhanden.

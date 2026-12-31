@@ -240,7 +240,20 @@
     },
     "mocefW3ReadinessDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_READINESS_REPORT.md",
     "mocefW3OwnerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_PROPOSAL.md",
-    "mocefW3NextAction": "OWNER_REVIEW_OF_W3_READINESS_AND_SEMANTIC_REFERENCE_POLICY",
+    "mocefW3OwnerReview": {
+      "taskId": "M-HR-MOCEF-W3-OWNER-REVIEW-01",
+      "status": "REVIEW_COMPLETE_RECOMMENDATION_ONLY",
+      "reviewerIdentity": "openai/gpt-6-luna",
+      "reviewIndependence": "NON_INDEPENDENT_REVIEW",
+      "ownerDecisionsApproved": [],
+      "dangerousJsonObjectKeys": "NOT_VERIFIED",
+      "mocefGap05": "OPEN",
+      "w4SemanticHardening": "REQUIRED_BEFORE_APPLY",
+      "w3Implementation": "NOT_AUTHORIZED",
+      "reviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_READINESS_REVIEW.md",
+      "decisionMatrixDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_MATRIX.md"
+    },
+    "mocefW3NextAction": "OWNER_DECISION_ON_W3_01_TO_W3_05",
     "mocefW3Residuals": [
       "W2-AC-18/PARTIAL",
       "W2-A11Y-10/NOT_RUN",

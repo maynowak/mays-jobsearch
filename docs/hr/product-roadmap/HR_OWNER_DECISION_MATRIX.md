@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` (letzte Reconciliation: `M-HR-MOCEF-W3-READINESS-01`; vorherige Owner-Abnahme: `OD-HR-MOCEF-W2-TARGETED-CORRECTION-ACCEPTANCE`) |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (letzte Review: `M-HR-MOCEF-W3-OWNER-REVIEW-01`; W3-Readiness: `M-HR-MOCEF-W3-READINESS-01`) |
 | Phase | `GOVERNANCE_RECONCILIATION` |
 | Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Datum | 2026-12-31 |
@@ -240,10 +240,32 @@ OD-HR-12:
 | W3-Owner-Entscheidungen | `OD-HR-MOCEF-W3-01`..`-05` **`PENDING_OWNER`** (separat, nicht Teil der 12 Produktentscheidungen): Scope; Semantic Reference Integrity; File Safety & Resource Limits; Preview Privacy & State Lifecycle; Invalid Document Handling |
 | Historische Erhaltung | W1-/W2-/Targeted-Correction-Abnahmen und Residuals unverändert; `W2-AC-18: PARTIAL`, `W2-A11Y-10: NOT_RUN`, `MOCEF-W1-RES-01`/`FIND-02`/`FIND-03: OPEN`, `INDEPENDENT_REVIEW: NOT_COMPLETED`, `PRODUCTION_ACCEPTANCE: NOT_GRANTED` |
 | Governance | 12 Produktentscheidungen unverändert 4 `APPROVED` / 8 `PENDING_OWNER`; `WAVE_B: UNCHANGED`; `R05: WAITING_FOR_OWNER`; `HR_PERSISTENCE/NEW_BACKEND/RIS/EXTERNAL_AI: FORBIDDEN/NOT_AUTHORIZED` |
-| Nächster Schritt | **`OWNER_REVIEW_OF_W3_READINESS_AND_SEMANTIC_REFERENCE_POLICY`**; W3-Implementierung erst nach separater Owner-Direktive |
-| Dokumente | [`MOCEF_W3_READINESS_REPORT.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_READINESS_REPORT.md), [`MOCEF_W3_OWNER_DECISION_PROPOSAL.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_PROPOSAL.md), [`MOCEF_W3_SEMANTIC_REFERENCE_MATRIX.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_SEMANTIC_REFERENCE_MATRIX.md) |
+| Nächster Schritt | **`OWNER_DECISION_ON_W3_01_TO_W3_05`**; W3-Implementierung erst nach separater Owner-Direktive |
+| Dokumente | [`MOCEF_W3_READINESS_REPORT.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_READINESS_REPORT.md), [`MOCEF_W3_OWNER_DECISION_PROPOSAL.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_PROPOSAL.md), [`MOCEF_W3_SEMANTIC_REFERENCE_MATRIX.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_SEMANTIC_REFERENCE_MATRIX.md), [`MOCEF_W3_OWNER_READINESS_REVIEW.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_READINESS_REVIEW.md) |
 
 **Abgrenzung:** W3 Readiness ist Dokumentation, keine W3-Implementierung, kein Import, keine HR-Persistenz und keine automatische Schließung von `MOCEF-GAP-05`. Die fünf W3-Entscheidungen sind getrennt von den 12 Produktentscheidungen und alle `PENDING_OWNER`.
+
+## 1.10 W3 Owner Readiness Review (2026-12-31, Dokumentation)
+
+| Feld | Wert |
+| --- | --- |
+| `taskId` | `M-HR-MOCEF-W3-OWNER-REVIEW-01` |
+| Phase / Modus | `OWNER_REVIEW_OF_W3_READINESS_AND_SEMANTIC_REFERENCE_POLICY` / `DOCS_ONLY_REVIEW` |
+| Geprüfte Baselines | Docs `66d82de0b1bbd6b838461f5e0941969d8e625c16` / Tree `25cc39e88109887c949f6d02af31363b3d8fe4b7`; W2 feature `1ff250da65955e36356b20ee01fe07950bc672fd` / Tree `7bdb042dd56cbddf8ab6bcf68711f28d5ff7cb91` |
+| Reviewer / Unabhängigkeit | `openai/gpt-6-luna` / `NON_INDEPENDENT_REVIEW`; keine unabhängige externe Reviewperson |
+| Ergebnis | **`REVIEW_COMPLETE_RECOMMENDATION_ONLY`**; Readiness als Owner-Entscheidungspaket brauchbar, aber keine Owner-Genehmigung/Implementierungsfreigabe |
+| Parser-Reuse | Bestehende HR-JSON-/Markdown-Parser, V3-Validator und Typen/Limits wiederverwenden; kein neuer Parser; File-Reader/Detection/UI fehlen; Error-Message nicht roh ausgeben |
+| Semantik / `MOCEF-GAP-05` | Empfehlung `OPTION_C_LIMITED_IMPORT_POLICY`; W3 zeigt `VALID` nur für benannte geprüfte Klassen, `WARNING` für bekannte unvollständige Bedingung, `INVALID` nur für bindend geprüfte Verletzung, `NOT_FULLY_VERIFIED` für unzureichend geprüfte Klassen. `MOCEF-GAP-05: OPEN`; W4-Härtung `REQUIRED_BEFORE_APPLY`, nicht autorisiert |
+| File Safety | Empfehlung `LOCAL_STRICT_LIMITED_IMPORT`; raw/decoded 1 MiB, fatal UTF-8, Inhalt autoritativ; BOM- und Extension-Mismatch-Regel ausdrücklich zur Owner-Entscheidung; gefährliche JSON-Objekt-Keys **`NOT_VERIFIED`** |
+| Preview-State | Empfehlung `EPHEMERAL_IN_MEMORY_ONLY`; konkrete Machine/Transitions in `MOCEF_W3_STATE_LIFECYCLE_DECISION.md`; keine HR-Draft-/W2-Exportmutation, kein Cross-Workspace-Restore |
+| Ungültige Dokumente | Empfehlung `FAIL_CLOSED_WITH_SAFE_ERROR_PREVIEW`; V1/V2/V3-Fehler ohne Dokumentinhaltsvorschau; V4-Warnungen/`NOT_FULLY_VERIFIED` read-only mit Kennzeichnung |
+| W3-Akzeptanz | `W3-AC-01`..`W3-AC-24`: `PROPOSED_NOT_EXECUTED`, executed `0`; tatsächliche W2-JSON-/Markdown-Wiedereinlesung und Roundtrip-Erfolg nicht behauptet. 12 A11Y-Kriterien ebenfalls `PROPOSED_NOT_EXECUTED` |
+| Entscheidungen | `OD-HR-MOCEF-W3-01`..`-05`: **`PENDING_OWNER`**; `OWNER_DECISIONS_APPROVED: NONE_AUTOMATICALLY`; ursprüngliche 12 Produktentscheidungen unverändert 4/8 |
+| Governance / Residuals | W1/W2-Akzeptanzen unverändert; `W2-AC-18: PARTIAL`; `W2-A11Y-10: NOT_RUN`; manuelle Screenreader-Prüfung offen; unabhängige Review offen; `W3/W4/W5: NOT_AUTHORIZED`; `W6: FUTURE_DISCOVERY_ONLY`; `WAVE_B: UNCHANGED`; `R05: WAITING_FOR_OWNER` |
+| Dokumente | [`MOCEF_W3_OWNER_READINESS_REVIEW.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_READINESS_REVIEW.md), [`MOCEF_W3_SEMANTIC_POLICY_DECISION.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_SEMANTIC_POLICY_DECISION.md), [`MOCEF_W3_FILE_SAFETY_DECISION.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_FILE_SAFETY_DECISION.md), [`MOCEF_W3_STATE_LIFECYCLE_DECISION.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_STATE_LIFECYCLE_DECISION.md), [`MOCEF_W3_INVALID_DOCUMENT_POLICY.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_INVALID_DOCUMENT_POLICY.md), [`MOCEF_W3_OWNER_DECISION_MATRIX.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_MATRIX.md), [`MOCEF_W3_ACCEPTANCE_REVIEW_MATRIX.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_ACCEPTANCE_REVIEW_MATRIX.md), [`MOCEF_W3_IMPLEMENTATION_AUTHORIZATION_PROPOSAL.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_IMPLEMENTATION_AUTHORIZATION_PROPOSAL.md) |
+| Nächster Schritt | **`OWNER_DECISION_ON_W3_01_TO_W3_05`**; danach separate Execution-Direktive erforderlich |
+
+**Abgrenzung:** Diese Review bewertet die Readiness-Dokumentation und den Quellcode read-only. Sie genehmigt keine der fünf Entscheidungen, autorisiert keine W3-Implementierung und schließt `MOCEF-GAP-05` nicht. `__proto__`/`constructor`/`prototype`-Verhalten des Strict-Parsers bleibt `NOT_VERIFIED`; gegebenenfalls nötige Parser-Härtung braucht eine separate Genehmigung.
 
 ## 2. Bestehende, nicht zu überschreibende Entscheidungen und Gates
 
