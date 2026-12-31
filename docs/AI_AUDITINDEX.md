@@ -15,9 +15,9 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 
 | Kennzahl | Wert |
 | --- | --- |
-| Log-Einträge | 969 |
-| Einträge mit Report-Verweis | 921 |
-| Verknüpfte Reports | 882 |
+| Log-Einträge | 970 |
+| Einträge mit Report-Verweis | 922 |
+| Verknüpfte Reports | 883 |
 | Reports ohne Log-Eintrag | 0 |
 | Einträge ohne Statusangabe | 477 |
 
@@ -1086,3 +1086,4 @@ Name oder als relativer Link. Die Vorlage steht unter `docs/templates/`.
 | 2026-12-28 | MAYS-JM-FACE-COMPOSITION-05-NAV-GLASS-ALIGNMENT-02 | **HR COMPACT NAV GLASS ALIGNED TO CAREER / LEFT FACE VISIBLE THROUGH NAV / COMPACT E2E + EXISTING HR BROWSER + BUILD + AUDIT PASS / SCREENSHOTS REFRESHED / OWNER ACCEPTANCE PENDING**. | docs/reports/MAYS-JM-FACE-COMPOSITION-05-NAV-GLASS-ALIGNMENT-02.md |
 | 2026-12-28 | MAYS-HR-DATA-FOUNDATION-DEV-01 | **DISCOVERY COMPLETE / READ-ONLY / NO PRODUCT IMPLEMENTATION / READY_FOR_OWNER_REVIEW**. | docs/reports/MAYS-HR-DATA-FOUNDATION-DEV-01-EXECUTION_LOG.md |
 | 2026-12-28 | MAYS-HR-EXCHANGE-CONTRACT-01 | **CONTRACT/TYPES/SCHEMA/PURE VALIDATOR-SERIALIZER IMPLEMENTED / 7 NEW + 83 EXISTING MOCEF REGRESSION TESTS PASS / BUILD PASS / OWNER REVIEW REQUIRED / NO PRODUCT UI**. | docs/reports/MAYS-HR-EXCHANGE-CONTRACT-01-EXECUTION_LOG.md |
+| 2026-12-31 | M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 | **AUTHORIZED_IN_PROGRESS / CHECKPOINT_0 PASS / PRODUCT IMPLEMENTATION NOT YET STARTED** — five separate W3 decisions approved and registered before product edits; W1/W2 historical acceptance records and residuals preserved; production acceptance not granted. | docs/reports/M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01-EXECUTION_LOG.md |
