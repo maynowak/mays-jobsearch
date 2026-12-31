@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "taskId": "M-HR-PRODUCT-ROADMAP-01",
+  "phase": "WAVE_A_OWNER_ACCEPTANCE",
+  "executionMode": "CONTROLLED_DOCUMENTATION_REVIEW",
+  "generatedAt": "2026-12-31",
+  "commander": "opencode-go/deepseek-v4.1-flash",
+  "baseline": {
+    "branch": "docs/m-hr-product-roadmap-01",
+    "expectedLocalHead": "47365bb85cb299a5acddf0efadba65f3b08e237f",
+    "verifiedLocalHead": "47365bb85cb299a5acddf0efadba65f3b08e237f",
+    "testedProductHead": "0d52660762b82913a2ac87b567b09d327a0ac3ee",
+    "testedPreviewHead": "828f6b41fed64aa9d1d1f3ce0d9074f0125c6e67",
+    "mainHead": "5ad627eaaf4287553759372afe8165bd567e2f36",
+    "r05ProductTarget": "368672c941757c622619c4a97632d0237239af7d"
+  },
+  "evaluationRules": {
+    "PASS": "Nachvollziehbare Evidenz vorhanden; bestehende Tests/Preview-Evidenz und Quellinspektion wurden geprüft; keine neuen Produkt-/Browser-Tests ausgeführt.",
+    "FAIL": "Belegte Abweichung.",
+    "NOT_VERIFIED": "Unzureichende Evidenz."
+  },
+  "ownerRelevanceMeaning": "Ja = Kriterium berührt weiterhin offene Owner-Entscheidungen/Residuals oder Freigabegrenzen; Nein = technisch/dokumentarisch belegt ohne neue Owner-Aktion in Wave A.",
+  "evidenceMethod": "Bestehende Tests/Preview-Evidenz/Quellinspektion + Git-/Dokumentenprüfung; keine neue Test-/Browserausführung; Laufzeitquellcode unverändert seit getestetem Produkt-HEAD 0d526607. Feature-Klassifikation unverändert; 4 fehlerhafte Evidence-Pfadstrings in HR_FEATURE_INVENTORY.json wurden als reine Dokumentationskorrektur bereinigt.",
+  "counts": {
+    "total": 18,
+    "PASS": 18,
+    "FAIL": 0,
+    "NOT_VERIFIED": 0
+  },
+  "acceptanceStatus": "PREPARED / PENDING_OWNER",
+  "criteria": [
+    {
+      "acId": "WA-AC-01",
+      "originalCriterion": "Der Produktumfang entspricht exakt den freigegebenen Target-A-Fähigkeiten; nicht autorisierte Fähigkeiten (Persistenz, Backend, externe AI, Bewerberakten, Versand, ATS/RIS) werden weder implementiert noch behauptet.",
+      "soll": "Produktumfang exakt auf die freigegebenen Target-A-Fähigkeiten begrenzt; nicht autorisierte Fähigkeiten weder implementiert noch behauptet.",
+      "ist": "Abgeglichen: Feature-Inventar (unverändert 24 Einträge, Status unverändert); Target-A-Spezifikation und Produktgrenzen nennen Persistenz, Backend, externe AI, Bewerberakten, Versand sowie ATS/RIS ausdrücklich als nicht autorisiert. Quell-/Doku-Stichprobe zeigt lokale HR-Module ohne HR-Backend/Storage/AI-Pfade; UI-/i18n-Hinweise zu Prozess, Approval und Kommunikation stellen klar, dass keine Ausführung/kein Versand erfolgt.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md",
+        "docs/hr/product-roadmap/HR_GAP_ANALYSIS.md",
+        "src/i18n.tsx",
+        "src/components/HrApprovalWorkflowPanel.tsx",
+        "src/components/HrCommunicationWorkspace.tsx"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; bestehende Grenzen bei späteren Waves nur mit separater Freigabe ändern.",
+      "specEvidenceNote": "Abgleich mit `HR_FEATURE_INVENTORY.json` (unveränderte Status) und dieser Spezifikation; Diff-/Doku-Review.",
+      "specGate": "Wave A / jede spätere Freigabe"
+    },
+    {
+      "acId": "WA-AC-02",
+      "originalCriterion": "HR-Daten bleiben In-Memory-only: keine HR-Daten in localStorage/sessionStorage/Cookies/IndexedDB/URL/Server; keine HR-API-Aufrufe; keine externen AI-Aufrufe; keine zusätzlichen AI-Kosten.",
+      "soll": "HR-Daten ausschließlich In-Memory; keine HR-Daten in Storage/Cookies/IndexedDB/URL/Server; keine HR-API-/Netzwerk-/externen AI-Aufrufe; keine zusätzlichen AI-Kosten.",
+      "ist": "Statische Prüfung der HR-Komponenten/-Bibliotheken und der Workspace-Mode-Dateien findet keine localStorage/sessionStorage/Cookie/IndexedDB/URL-/fetch-/XHR-/AI-Aufrufe; gefundene Clipboard-Nutzung ist eine explizite lokale Nutzeraktion. Bestehende Evidence-Closure dokumentiert 0 zusätzliche API-/externe Requests und 0 suchbedingte Storage-Schreibvorgänge (nur bestehendes UI-Sprachfeld mj-lang beim bewussten Sprachwechsel).",
+      "evidence": [
+        "src/components/HrWorkspaceShell.tsx",
+        "src/lib/workspaceMode.ts",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/mocef/hr/validator.ts",
+        "src/components/HrDemoOverview.test.tsx",
+        "src/components/HrRequirementsWorkspace.test.tsx",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/evidence-closure.json",
+        "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-INTEGRATION-READINESS.md"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; statische Prüfung + bestehende Browser-Evidenz; keine neue Laufzeitausführung.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme; bei jeder späteren Änderung erneut statisch und in isolierter Browser-Evidenz prüfen.",
+      "specEvidenceNote": "Statische Quellprüfung der HR-Pfade + bestehende Browser-Isolationsevidenz (0 zusätzliche Requests, 0 suchbedingte Storage-Schreibvorgänge; `mj-lang` ausgenommen).",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-03",
+      "originalCriterion": "CAREER ist sicherer Standard; HR-Modus ist reine UI-Präferenz; Identitätswechsel/Logout setzt CAREER und HR-State zurück; Career-Overlays sind im HR-Modus nicht sichtbar; Rückkehr zu Career funktioniert ohne Datenleck.",
+      "soll": "CAREER ist sicherer Standard; HR ist reine UI-Präferenz; Identitätswechsel/Logout setzt CAREER/HR-State zurück; Career-Overlays im HR-Modus nicht sichtbar; Rückkehr ohne Datenleck.",
+      "ist": "Quellprüfung: normalizeWorkspaceMode fällt außer bei exakt „HR“ auf CAREER zurück; App setzt workspaceMode bei Auth-Profilwechsel/Logout auf CAREER; DashboardV2 hält Career-/HR-Bereiche getrennt (hidden/inert), hängt HR-Shell mit Identitäts-Key ein und blendet Career-Overlays im HR-Modus aus. Bestehende Tests (WorkspaceMode, DashboardV2.workspaceMode) und Browser-Isolationsevidenz (320/390/430/768/1440, Tastatur, mobile Auswahl, DE/EN, keine zusätzlichen API-Requests) bestehen laut Dokumentation.",
+      "evidence": [
+        "src/lib/workspaceMode.ts",
+        "src/components/WorkspaceModeSection.tsx",
+        "src/components/DashboardV2.tsx",
+        "src/App.tsx",
+        "src/components/DashboardV2.workspaceMode.test.tsx",
+        "src/components/WorkspaceModeSettings.test.tsx",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; bestehende fokussierte Tests und Browser-Isolationsevidenz; historischer Vollsuite-Lauf im Bericht offen, für dieses Kriterium nicht erforderlich.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; UI-Modus bleibt ausdrücklich keine Autorisierung.",
+      "specEvidenceNote": "Bestehende Tests `workspaceMode`, `WorkspaceModeSettings`, `DashboardV2.workspaceMode`; Browser-Evidenz `jm-hr-workspace-isolation-acceptance-01.mjs`.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-04",
+      "originalCriterion": "Flüchtige Lebensdauer ist sichtbar und wahr: Entwürfe gehen bei Reload/Unmount/Identitätswechsel verloren; synthetische Übersicht ist gekennzeichnet; lokaler Demo-Reset betrifft nur den Overview-Snapshot und nicht den globalen Demo-Modus.",
+      "soll": "Flüchtige In-Memory-Lebensdauer sichtbar und wahr; Entwürfe gehen bei Reload/Unmount/Identitätswechsel verloren; Übersicht synthetisch gekennzeichnet; Demo-Reset nur lokaler Overview-Snapshot, nicht globaler Demo-Modus.",
+      "ist": "Quellprüfung: HrDemoOverview hält synthetischen Snapshot lokal, zeigt syntheticNotice/localOnly und setzt beim Reset nur setSnapshot(createHrDemoSnapshot()), ohne globalen Demo-Modus. Bestehende Tests prüfen synthetische Kennzeichnung, lokalen Reset und fehlende Fetch-/Storage-Nutzung; bestehende funktionale Akzeptanz dokumentiert Reload-/Identitäts-Reset und die lokale Reset-Abgrenzung.",
+      "evidence": [
+        "src/components/HrDemoOverview.tsx",
+        "src/lib/hrDemoData.ts",
+        "src/components/HrDemoOverview.test.tsx",
+        "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/evidence-closure.json"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme; Klarstellung der Reset-Abgrenzung bleibt als UX-HR-06 / OD-HR-07 dokumentiert.",
+      "specEvidenceNote": "Bestehende Komponenten-/E2E-Evidenz (`HrDemoOverview.test.tsx`, `MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md`, UI-Hinweise).",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-05",
+      "originalCriterion": "Stellenbeschreibungs-Editor unterstützt lokale Entwürfe, Live-Prüfung, Vorschau und explizit bestätigten Ersatz unter Erhalt der Quelle; keine automatische Änderung.",
+      "soll": "Lokale Stellenentwürfe, Live-Prüfung, Vorschau und explizit bestätigter Ersatz unter Erhalt der Quelle; keine automatische Änderung.",
+      "ist": "Quellprüfung: HrJobDescriptionWorkspace trennt gruppierte Eingabe und Read-only-Vorschau; staged replacement prüft Quelle/exakte Textübereinstimmung und erfordert expliziten Dialog. Tests prüfen Preview/In-Memory-Hinweis und Bestätigung unter Erhalt des Originaltexts; hrJobDescriptionAnalysis-Tests decken Vollständigkeit/Ambiguität/Quellherkunft ab.",
+      "evidence": [
+        "src/components/HrJobDescriptionWorkspace.tsx",
+        "src/lib/hrJobDescriptionAnalysis.ts",
+        "src/components/HrJobDescriptionWorkspace.test.tsx",
+        "src/lib/hrJobDescriptionAnalysis.test.ts"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A.",
+      "specEvidenceNote": "Bestehende Tests `hrJobDescriptionAnalysis.test.ts`, `HrJobDescriptionWorkspace.test.tsx`; Doku-/UI-Review.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-06",
+      "originalCriterion": "Requirements Intelligence erhält Quellherkunft, kategorisiert Anforderungen, meldet Prüfhinweise/Arbeitsformkonflikte, führt Review-Status und verlangt bei Quelländerung explizite Reanalyse vor Korrekturen; keine Rechts-/Semantikgarantie.",
+      "soll": "Requirements Intelligence erhält Quellherkunft, kategorisiert, meldet Prüfhinweise/Arbeitsformkonflikte, führt Review-Status und verlangt bei Quelländerung explizite Reanalyse vor Korrekturen; keine Rechts-/Semantikgarantie.",
+      "ist": "Quellprüfung: HrRequirementsCockpit berechnet current/stale/notRun aus Draft-Key, blockiert Korrekturen/Bewertungen bei stale, zeigt Quell-/Originaltext und nutzt deterministische Kategorien/Prüfhinweise inkl. findHrWorkingArrangementConflicts. Bestehende Tests prüfen Replacement/Duplikat/Review-Status/Stale-Reanalyse sowie keine Fetch-/Storage-Nutzung; Dokumentation grenzt Rechts-/Semantikgarantie ausdrücklich ab.",
+      "evidence": [
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/lib/hrRequirementsAnalysis.ts",
+        "src/components/HrRequirementsWorkspace.test.tsx",
+        "src/lib/hrRequirementsAnalysis.test.ts"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; deterministische Heuristik bleibt als Produktgrenze dokumentiert.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; keine Rechts-/Semantikgarantie ableiten.",
+      "specEvidenceNote": "Bestehende Tests `hrRequirementsAnalysis.test.ts`, `HrRequirementsWorkspace.test.tsx`; Quellprüfung.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-07",
+      "originalCriterion": "New Work Intelligence prüft die vorhandenen 8 Arbeitsdimensionen deterministisch, erfindet keine Arbeitgeberzusagen und übernimmt Text nur nach expliziter Bestätigung in das passende Jobfeld.",
+      "soll": "New Work Intelligence prüft die vorhandenen 8 Arbeitsdimensionen deterministisch, erfindet keine Arbeitgeberzusagen und übernimmt Text nur nach expliziter Bestätigung in das passende Jobfeld.",
+      "ist": "Quellprüfung: hrWorkIntelligence analysiert acht feste Dimensionen mit Status fehlend/ambivalent/genannt und Quelltext; HrWorkIntelligencePanel verlangt bestätigten, vom Nutzer autorisierten Text und schreibt nur in das gemappte Jobfeld. Bestehende Tests decken 8 Dimensionen, Filter, explizite Bestätigung, Abbruch und keine automatische Änderung ab.",
+      "evidence": [
+        "src/lib/hrWorkIntelligence.ts",
+        "src/components/HrWorkIntelligencePanel.tsx",
+        "src/lib/hrWorkIntelligence.test.ts",
+        "src/components/HrWorkIntelligencePanel.test.tsx"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A.",
+      "specEvidenceNote": "Bestehende Tests `hrWorkIntelligence.test.ts`, `HrWorkIntelligencePanel.test.tsx`.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-08",
+      "originalCriterion": "Interview Assistant erzeugt deterministischen Plan/Agenda mit Quellenbezug; Safety blockiert sensible Quellen fail-closed; aus `BLOCK`/`REVIEW` entstehen keine Fragen/Agenda/Toggles; es gibt kein Scoring/Ranking, keinen Kalender und keinen Versand.",
+      "soll": "Interview Assistant: deterministischer Plan/Agenda mit Quellenbezug; Safety blockiert sensible Quellen fail-closed; aus BLOCK/REVIEW keine Fragen/Agenda/Toggles; kein Scoring/Ranking, kein Kalender, kein Versand.",
+      "ist": "Quellprüfung: hrInterviewAssistant trennt Eligibility/Safety (BLOCK vor REVIEW), erzeugt Plan/Agenda nur aus zulässigen Quellen; HrInterviewWorkspace filtert stale/ungültige IDs aus der Agenda. Bestehende Tests: 168 Tests in hrInterviewAssistant.test.ts inkl. 124/124 Matrix; HrInterviewWorkspace-Test prüft fehlende Fragen/Agenda/Toggles für F01/F02/F06/F09–F12 und „never calls fetch or browser storage and exposes no applicant scoring or ranking“; bestehende Preview-Safety-Evidenz vorhanden.",
+      "evidence": [
+        "src/lib/hrInterviewAssistant.ts",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrInterviewAssistant.test.ts",
+        "src/components/HrInterviewWorkspace.test.tsx",
+        "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f09-f12-browser-result.json",
+        "docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/evidence-closure.json"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; F05 bleibt als dokumentierter LOW-Restpunkt separat unter WA-AC-15/OD-HR-06 geführt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; F05-Disposition bleibt OD-HR-06/Wave B.",
+      "specEvidenceNote": "Bestehende Tests `hrInterviewAssistant.test.ts` (168 Tests; 124/124 Matrix), `HrInterviewWorkspace.test.tsx`, Preview-/Safety-Evidenz; Doku-Review.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-09",
+      "originalCriterion": "Prozess-, Redundanz-, Approval-, Deadline- und Dashboard-Funktionen bleiben lokale Denkhilfen: Hinweise als Potenzial/Heuristik, Pflichtfreigaben unangetastet, explizite Bestätigung/Revalidierung, Schätzungen gekennzeichnet, keine tatsächliche Freigabe-/Kalender-/Benachrichtigungsausführung, keine gemessenen Einsparungen.",
+      "soll": "Prozess-, Redundanz-, Approval-, Deadline- und Dashboard-Funktionen bleiben lokale Denkhilfen: Potenzial/Heuristik, Pflichtfreigaben unangetastet, explizite Bestätigung/Revalidierung, Schätzungen gekennzeichnet, keine tatsächliche Freigabe-/Kalender-/Benachrichtigungsausführung, keine gemessenen Einsparungen.",
+      "ist": "Quellprüfung: Analyzer/Bausteine kennzeichnen Hinweise als potenziell/Heuristik, entfernen/abschwächen keine Pflichtfreigaben und führen nichts aus; Dashboard setzt measuredMetricCount=0, Dauern als estimated/unavailable; explizite Dialoge/Revalidierung in Prozess/Redundanz/Deadline. Bestehende Lib-/Komponenten-Tests decken diese Grenzen ab; bestehende i18n-Hinweise sagen „keine Ausführung/Veröffentlichung“ sowie „keine Freigabe ausgeführt/entfernt/gelockert“.",
+      "evidence": [
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessRedundancy.ts",
+        "src/lib/hrApprovalWorkflow.ts",
+        "src/lib/hrDeadlineIntelligence.ts",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrProcessAnalysis.test.ts",
+        "src/lib/hrProcessRedundancy.test.ts",
+        "src/lib/hrApprovalWorkflow.test.ts",
+        "src/lib/hrDeadlineIntelligence.test.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts",
+        "src/components/HrProcessWorkspace.test.tsx",
+        "src/components/HrApprovalWorkflowPanel.test.tsx",
+        "src/components/HrDeadlineWorkspace.test.tsx",
+        "src/components/HrBureaucracyDashboard.test.tsx",
+        "src/i18n.tsx"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; Begriffe Workflow/Approval werden in UI und Doku ausdrücklich als Analyse ohne Ausführung geführt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; Terminologie-Disclaimer beibehalten.",
+      "specEvidenceNote": "Bestehende Tests (`hrProcessAnalysis`, `hrProcessRedundancy`, `hrApprovalWorkflow`, `hrDeadlineIntelligence`, `hrBureaucracyDashboard` inkl. Komponenten); Doku-Review.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-10",
+      "originalCriterion": "Kommunikationsvorlagen umfassen die 7 DE/EN-Vorlagen mit Validierung und unabhängigen lokalen Drafts; kein Versand; Platzhalterwerte werden nicht in der Suche indexiert; Kopieren nur nach gültiger lokaler Vorlage durch Nutzeraktion.",
+      "soll": "7 DE/EN-Kommunikationsvorlagen mit Validierung und unabhängigen lokalen Drafts; kein Versand; Platzhalterwerte nicht in Suche indexiert; Kopieren nur nach gültiger lokaler Vorlage durch Nutzeraktion.",
+      "ist": "Quellprüfung: hrCommunicationTemplates deklariert 7 Vorlagen/DE-EN-Texte/Platzhalter; HrCommunicationWorkspace validiert unbekannte/fehlende/unaufgelöste Werte, hält Drafts pro Vorlage, kopiert nur bei readyToCopy über Clipboard und versendet nichts. Tests decken 7 Vorlagen, Validierung, unabhängige Drafts, Kopierbedingungen und Sprachwechsel ab; hrSearchIndex-Test bestätigt Ausschluss von Platzhalterwerten.",
+      "evidence": [
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.test.ts",
+        "src/components/HrCommunicationWorkspace.test.tsx",
+        "src/components/HrExpansionLocalization.test.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/lib/hrSearchIndex.ts"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; kein Versand.",
+      "specEvidenceNote": "Bestehende Tests `hrCommunicationTemplates.test.ts`, `HrCommunicationWorkspace.test.tsx`, `HrExpansionLocalization.test.tsx`, `hrSearchIndex.test.ts`.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-11",
+      "originalCriterion": "HR-Suche deckt die definierten 11 HR-Bereiche gruppiert/gefiltert ab, unterstützt sichere Hervorhebung und Navigation zu Tabs/Disclosures/Feldern, mutiert keine Daten und persistiert/vernetzt nichts; Data Exchange/Settings/Platzhalterwerte bleiben ausgeschlossen.",
+      "soll": "HR-Suche über definierte 11 Bereiche gruppiert/gefiltert; sichere Hervorhebung und Navigation zu Tabs/Disclosures/Feldern; keine Mutation/Persistenz/Netzwerksuche; Data Exchange/Settings/Platzhalterwerte ausgeschlossen.",
+      "ist": "Quellprüfung: hrSearchIndex definiert 11 Bereiche, schließt Data Exchange/Settings und Kommunikations-Platzhalterwerte aus; HrWorkspaceSearch bietet Label, Filter, Zähler, Gruppenlimit 10 und sichere HighlightedText-Hervorhebung; Navigation öffnet Tabs/Disclosures/Felder ohne Mutation, mit temporärer 5s-Markierung. Bestehende Tests (Index 10, Search 8, Navigation 1) und Preview-Evidenz (UX01–UX16 16/16, Layout L01–L18 18/18, responsive 12/12 je Preview) belegen dies.",
+      "evidence": [
+        "src/lib/hrSearchIndex.ts",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/components/HrWorkspaceShell.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceSearchNavigation.test.tsx",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/evidence-closure.json",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobsearch/ux-result.json",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobmatcher/ux-result.json"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; bestehende Suchgrenzen beibehalten.",
+      "specEvidenceNote": "Bestehende Tests `hrSearchIndex.test.ts`, `HrWorkspaceSearch.test.tsx`, `HrWorkspaceSearchNavigation.test.tsx`; Preview-Evidenz UX01–UX16, Layout L01–L18, responsive 12/12 je Preview.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-12",
+      "originalCriterion": "Lokaler Datenarbeitsbereich zeigt neun MOCEF-HR-Kategorien read-only als Datasets/Beziehungen/Feldauswahl/Vorschau; kein Export/Import/Apply; MOCEF-v1-Vertrag bleibt Draft/unpubliziert; AI-Metadaten werden nicht ausgeführt; keine Redaktions-/Konfliktlösungsbehauptung.",
+      "soll": "Lokaler Datenarbeitsbereich: neun MOCEF-HR-Kategorien read-only als Datasets/Beziehungen/Feldauswahl/Vorschau; kein Export/Import/Apply; MOCEF-v1-Vertrag Draft/unpubliziert; AI-Metadaten nicht ausgeführt; keine Redaktions-/Konfliktlösungsbehauptung.",
+      "ist": "Quellprüfung: HrDataWorkspace zeigt HR_MOCEF_CATEGORIES (9) als Topics, Datasets/Beziehungen/Feldauswahl/Vorschau und den Hinweis „noExportYet“; hrWorkspaceData erzeugt Read-only-Datasets aus aktuellem State. Vertragsdoku/Registry: published=false; Validator testet 9 Kategorien, Ablehnung unbekannter Felder/Versionen und inerten AI-Kontext (7/7). Kein Export/Import/Apply-/Redaktionspfad vorhanden.",
+      "evidence": [
+        "src/components/HrDataWorkspace.tsx",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/mocef/hr/types.ts",
+        "src/lib/mocef/hr/validator.test.ts",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-SCHEMA-REGISTRY-V1.json"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; Data Workspace/MOCEF bleiben gemäß Inventar `IMPLEMENTED_PARTIAL`, Export/Redaktion bleiben OD-HR-08.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme in Wave A; OD-HR-08 bleibt offen.",
+      "specEvidenceNote": "Bestehende Tests `hrWorkspaceData.test.ts`, `HrWorkspaceNavigation.test.tsx`, `mocef/hr/validator.test.ts` (7/7); Vertragsdoku.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-13",
+      "originalCriterion": "Der HR-Settings-Bereich bleibt als „nicht implementiert\" gekennzeichnet; es werden keine HR-Settings-Funktionen versprochen oder vorgetäuscht, solange OD-HR-04 nicht anders entschieden ist.",
+      "soll": "HR-Settings-Bereich bleibt als „nicht implementiert“ gekennzeichnet; keine HR-Settings-Funktionen versprochen/vorgetäuscht, solange OD-HR-04 nicht anders entschieden ist.",
+      "ist": "Quellprüfung: HrWorkspaceShell zeigt für Settings den expliziten Placeholder (data-hr-module-placeholder-status=\"notImplemented\") mit Hinweis auf Career-Kontoeinstellungen; keine Eingabefelder/Aktionen. Bestehende Navigationstests prüfen den Platzhalter und dessen Status; OD-HR-04 ist weiterhin PENDING_OWNER.",
+      "evidence": [
+        "src/components/HrWorkspaceShell.tsx",
+        "src/lib/hrNavigation.ts",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "src/i18n.tsx",
+        "docs/hr/product-roadmap/HR_OWNER_DECISIONS.json"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; Einstellungen bleiben bewusst Platzhalter.",
+      "ownerRelevance": "Ja",
+      "measure": "OD-HR-04 durch Owner entscheiden; bis dahin Platzhalter unverändert lassen.",
+      "specEvidenceNote": "Bestehende Navigation-/Placeholder-Tests; UI-Textprüfung.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-14",
+      "originalCriterion": "Alle sichtbaren HR-Texte sind in DE/EN lokalisiert; keine rohen i18n-Schlüssel; neue Texte nur mit DE/EN-Parität; Quellen bleiben unübersetzt.",
+      "soll": "Alle sichtbaren HR-Texte in DE/EN lokalisiert; keine rohen i18n-Schlüssel; neue Texte nur mit DE/EN-Parität; Quellen bleiben unübersetzt.",
+      "ist": "Bestehende Tests prüfen Lokalisierung ohne rohe i18n-Schlüssel für Navigation, Suche, Expansion/Analysen und Kommunikation; Preview-Evidenz bestätigt DE/EN 12/12 je Preview (6 Breiten) und lokalisierte Such-/Leistungstexte; Quelltexte/Analyseherkunft bleiben unübersetzt. Quellprüfung i18n/Component-Texte stützt dies.",
+      "evidence": [
+        "src/components/HrExpansionLocalization.test.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "src/components/HrCommunicationWorkspace.test.tsx",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/evidence-closure.json",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobsearch/responsive-matrix.json",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobmatcher/responsive-matrix.json"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme; neue Texte in späteren Waves nur mit DE/EN-Parität.",
+      "specEvidenceNote": "Bestehende Lokalisierungs-/Search-/Navigationstests; responsive DE/EN-Matrix 12/12 je Preview.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-15",
+      "originalCriterion": "Bestehende UX-/A11y-Basis bleibt erhalten: semantische Labels/Regionen, Tastatur-/Fokusführung, Dialoge mit Escape/Fokusmanagement, 44-px-Touch-Ziele, responsive 320–1440 px, DE/EN, reduced motion. Offene Punkte F05, Back-to-Top/Demo-Reset und manueller Screenreader-Test bleiben dokumentiert und werden vor einer Release-Freigabe in separat autorisierter Wave B geprüft; keine WCAG-Konformitätsbehauptung.",
+      "soll": "Bestehende UX-/A11y-Basis erhalten: semantische Labels/Regionen, Tastatur-/Fokusführung, Dialoge mit Escape/Fokusmanagement, 44-px-Touch-Ziele, responsive 320–1440 px, DE/EN, reduced motion; offene Punkte F05, Back-to-Top/Demo-Reset und manueller Screenreader bleiben dokumentiert und werden vor Release in separat autorisierter Wave B geprüft; keine WCAG-Konformitätsbehauptung.",
+      "ist": "Bestehende Preview-/Layout-Evidenz: L01–L18 18/18 je Preview, UX01–UX16 16/16 je Preview, responsive 12/12 je Preview; Layout-Evidenz nennt Tastatur/Fokus/Escape/44 px/overflow; useAccessibleDialog-Implementierung/Test belegt Fokusfalle, Escape und Fokuswiederherstellung; HR-CSS/-Shell enthalten 44-px-/Focus-visible- und prefers-reduced-motion-Regeln bzw. reduceMotion-Logik. UX-Register dokumentiert F05 LOW/OPEN, Back-to-Top/Demo-Reset OBSERVED_NOT_REPRODUCED und manuellen Screenreader NOT_RUN; keine WCAG-Behauptung. Offene Punkte sind ausdrücklich Wave B/OD-HR-06/07 zugeordnet.",
+      "evidence": [
+        "src/styles.css",
+        "src/lib/useAccessibleDialog.ts",
+        "src/lib/useAccessibleDialog.test.tsx",
+        "src/components/HrWorkspaceShell.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobsearch/layout-acceptance.json",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/preview/jobmatcher/layout-acceptance.json",
+        "docs/evidence/JM-HR-UX-SEARCH-NAVIGATION-02/results/evidence-closure.json",
+        "docs/hr/product-roadmap/HR_UX_ACCESSIBILITY_REGISTER.md"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung im dokumentierten Rahmen; F05, Back-to-Top/Demo-Reset und manueller Screenreader bleiben offen und sind ausdrücklich in Wave B zu prüfen; keine WCAG-Aussage.",
+      "ownerRelevance": "Ja",
+      "measure": "Wave B gezielt autorisieren: F05/OD-HR-06, Back-to-Top/Demo-Reset/OD-HR-07, manuellen Screenreader-Test ergänzen; vorher keine UI-/Layoutänderung.",
+      "specEvidenceNote": "Bestehende Preview-Evidenz (L01–L18, UX01–UX16, responsive 12/12) und Tests; `HR_UX_ACCESSIBILITY_REGISTER.md`; Wave-B-Planung.",
+      "specGate": "Wave A / Wave B"
+    },
+    {
+      "acId": "WA-AC-16",
+      "originalCriterion": "Die Feature-Klassifikation bleibt unverändert (24 Einträge: 14/2/1/1/3/3/0); jede Aussage in Doku/Produkt ist auf Implementierung und Evidenz rückführbar; keine erfundenen Tests oder Statusaufwertungen.",
+      "soll": "Feature-Klassifikation unverändert (24 Einträge: 14/2/1/1/3/3/0); jede Aussage in Doku/Produkt auf Implementierung/Evidenz rückführbar; keine erfundenen Tests/Statusaufwertungen.",
+      "ist": "Git-Vergleich bestätigt: Status/Klassifikation unverändert (24 Einträge: 14/2/1/1/3/3/0). Im Zuge der Dokumentationsprüfung wurden ausschließlich vier fehlerhafte Evidence-Pfadstrings in HR_FEATURE_INVENTORY.json korrigiert (Dateinamen Unterstriche bzw. schemas/-Unterpfad); keine Status-/Zähländerung. Acceptance-Review fand keine Statusaufwertung/erfundenen Tests; dokumentierte Evidenzpfade/Tests existieren; keine Laufzeit-Produktdatei geändert.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.md",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung der Klassifikation; reine Dokumentationskorrektur von 4 Evidence-Pfaden (kein Status/Count geändert).",
+      "ownerRelevance": "Nein",
+      "measure": "Keine Maßnahme; Klassifikation bleibt eingefroren bis neue technische Evidenz und separates Verfahren vorliegen.",
+      "specEvidenceNote": "Abgleich `HR_FEATURE_INVENTORY.json`/`.md` gegen Baseline; Traceability-Review; Doku-Validierung.",
+      "specGate": "Wave A / jede spätere Änderung"
+    },
+    {
+      "acId": "WA-AC-17",
+      "originalCriterion": "Keine Release-, Produkt-, Main- oder Production-Behauptung: `main` bleibt 2.17.5; R05 bleibt `WAITING_FOR_OWNER`; Version `2.18.0` in Previews ist keine Aufnahmefreigabe; kein Merge/Release/Tag/Deployment ohne separate Owner-Freigabe.",
+      "soll": "Keine Release-/Produkt-/Main-/Production-Behauptung: main bleibt 2.17.5; R05 bleibt WAITING_FOR_OWNER; Preview-Version 2.18.0 ist keine Aufnahmefreigabe; kein Merge/Release/Tag/Deployment ohne separate Owner-Freigabe.",
+      "ist": "Git-/Quellprüfung: main 5ad627ea (2.17.5), Feature-/Docs-Branch 2.18.0; R05-Paket: WAITING_FOR_OWNER, 0/42, Reviewer UNASSIGNED, Ziel 368672c9 unverändert; Release-Doku/Spezifikation weisen Preview 2.18.0 ausdrücklich nicht als Release-Freigabe aus. Baseline-Review bestätigt keine Release-/Merge-/Deployment-Aktion und unveränderte Remote-Refs; Boundary-Scan der Wave-A-Dokumente enthält keine Production-Verfügbarkeitsbehauptung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/r05-review-package.json",
+        "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-INTEGRATION-READINESS.md"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt; Release-/R05-Gates bleiben unverändert nicht autorisiert.",
+      "ownerRelevance": "Ja",
+      "measure": "Release-/R05-/Merge-Freigaben bleiben separaten Owner-Gates vorbehalten.",
+      "specEvidenceNote": "Quell-/Git-/Doku-Prüfung; `HR_RELEASE_DEPENDENCIES.md`; R05-Paket.",
+      "specGate": "Wave A / Wave C + spätere Gates"
+    },
+    {
+      "acId": "WA-AC-18",
+      "originalCriterion": "Offene Entscheidungen bleiben offen: OD-HR-02/03/04/06/07/08/09/10/11 `PENDING_OWNER`; Wave B–F bleiben `PLANNED_NOT_AUTHORIZED`; die drei genehmigten Entscheidungen sind mit Owner-Evidenz dokumentiert; keine stillschweigende Ausweitung.",
+      "soll": "Offene Entscheidungen bleiben offen: OD-HR-02/03/04/06/07/08/09/10/11 PENDING_OWNER; Wave B–F PLANNED_NOT_AUTHORIZED; drei genehmigte Entscheidungen mit Owner-Evidenz dokumentiert; keine stillschweigende Ausweitung.",
+      "ist": "JSON-/Markdown-Abgleich: 3 APPROVED (OD-HR-01, OD-HR-05, OD-HR-12) mit Owner-Evidenz; 9 PENDING_OWNER exakt wie gefordert; Roadmap-JSON: Wave A PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION, Waves B–F unverändert PLANNED_NOT_AUTHORIZED; Produktimplementierung/R05/Release nicht autorisiert. Keine neuen Entscheidungen im Namen des Owners getroffen.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_OWNER_DECISIONS.json",
+        "docs/hr/product-roadmap/HR_OWNER_DECISION_MATRIX.md",
+        "docs/hr/product-roadmap/HR_ROADMAP.json",
+        "docs/hr/product-roadmap/HR_ROADMAP_WAVES_A_F.md",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "result": "PASS",
+      "deviation": "Keine Abweichung festgestellt.",
+      "ownerRelevance": "Ja",
+      "measure": "Owner-Entscheidungen bleiben offen; keine Wave B–F-Aktion ohne separate Freigabe.",
+      "specEvidenceNote": "Abgleich `HR_OWNER_DECISIONS.json`/Matrix; Roadmap-Review; Doku-Validierung.",
+      "specGate": "Wave A"
+    }
+  ],
+  "featureInventoryNote": "Klassifikation unverändert (24 = 14/2/1/1/3/3/0); HR_FEATURE_INVENTORY.json wurde ausschließlich zur Korrektur von 4 nicht auflösbaren Evidence-Pfadstrings angepasst; HR_FEATURE_INVENTORY.md unverändert."
+}

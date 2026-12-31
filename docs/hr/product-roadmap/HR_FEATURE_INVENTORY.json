@@ -57,7 +57,7 @@
       "evidence": {
         "implementation": ["src/lib/workspaceMode.ts", "src/components/WorkspaceModeSection.tsx", "src/components/DashboardV2.tsx", "src/App.tsx"],
         "tests": ["src/lib/workspaceMode.test.ts", "src/components/WorkspaceModeSettings.test.tsx", "src/components/DashboardV2.workspaceMode.test.tsx", "tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs"],
-        "reports": ["docs/reports/JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md", "docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION-LOG.md", "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md"],
+        "reports": ["docs/reports/JM-HR-WORKSPACE-SETTINGS-01-FINAL-ACCEPTANCE.md", "docs/reports/JM-HR-WORKSPACE-ISOLATION-ACCEPTANCE-01-EXECUTION_LOG.md", "docs/reports/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01.md"],
         "commits": ["a9e2754d", "841a1840", "758b519c"]
       }
     },
@@ -80,7 +80,7 @@
       "evidence": {
         "implementation": ["src/components/HrWorkspaceShell.tsx", "src/lib/hrNavigation.ts", "src/styles.css"],
         "tests": ["src/lib/hrNavigation.test.ts", "src/components/HrWorkspaceNavigation.test.tsx", "tests/e2e/jm-hr-workspace-isolation-acceptance-01.mjs", "tests/e2e/mays-hr-dual-layout-design-04.mjs", "tests/e2e/mays-hr-responsive-design-fix-02.mjs"],
-        "reports": ["docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-FINAL-ACCEPTANCE.md", "docs/reports/MAYS-HR-DUAL-LAYOUT-DESIGN-04-EXECUTION-LOG.md", "docs/reports/MAYS-HR-RESPONSIVE-DESIGN-FIX-02-EXECUTION-LOG.md", "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-02-LAYOUT-USABILITY.md"],
+        "reports": ["docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-FINAL-ACCEPTANCE.md", "docs/reports/MAYS-HR-DUAL-LAYOUT-DESIGN-04-EXECUTION_LOG.md", "docs/reports/MAYS-HR-RESPONSIVE-DESIGN-FIX-02-EXECUTION_LOG.md", "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-02-LAYOUT-USABILITY.md"],
         "commits": ["d46adccd", "3bfcc759", "2d87a061", "0d526607"]
       }
     },
@@ -423,7 +423,7 @@
       "ownerDecisionRequired": true,
       "ownerDecisionIds": ["OD-HR-08", "OD-HR-09"],
       "evidence": {
-        "implementation": ["src/lib/mocef/hr/types.ts", "src/lib/mocef/hr/validator.ts", "src/lib/mocef/hr/serializer.ts", "src/lib/mocef/hr/fixtures.ts", "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-WORKSPACE-EXCHANGE-V1.schema.json"],
+        "implementation": ["src/lib/mocef/hr/types.ts", "src/lib/mocef/hr/validator.ts", "src/lib/mocef/hr/serializer.ts", "src/lib/mocef/hr/fixtures.ts", "docs/architecture/hr-intelligence/schemas/MAYS-HR-MOCEF-WORKSPACE-EXCHANGE-V1.schema.json"],
         "tests": ["src/lib/mocef/hr/validator.test.ts"],
         "reports": ["docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md", "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-SCHEMA-REGISTRY-V1.json", "docs/reports/MAYS-HR-INTELLIGENCE-CONSOLIDATION-ORCHESTRA-03-FINAL-REPORT.md"],
         "commits": ["3f3a19dc", "3145b5a1"]
