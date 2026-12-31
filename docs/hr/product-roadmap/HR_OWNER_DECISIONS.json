@@ -626,13 +626,14 @@
     },
     "implementation": {
       "strategyApproved": true,
-      "wave1": "PENDING_OWNER",
+      "wave1": "COMPLETE_REPORTED",
       "wave2": "NOT_AUTHORIZED",
       "wave3": "NOT_AUTHORIZED",
       "wave4": "NOT_AUTHORIZED",
       "wave5": "NOT_AUTHORIZED",
       "implementationAuthorized": false,
-      "implementationAuthorizations": 0
+      "implementationAuthorizations": 0,
+      "wave1OwnerAcceptance": "APPROVED_WITH_RESIDUALS"
     },
     "storage": {
       "persistence": "NOT_AUTHORIZED",
@@ -652,9 +653,19 @@
     },
     "w1Authorization": {
       "decisionId": "OD-HR-MOCEF-W1-01",
-      "status": "PENDING_OWNER",
-      "implementationAuthorized": false,
-      "note": "W1 scope is defined; implementation requires separate explicit Owner authorization after this governance reconciliation."
+      "status": "APPROVED",
+      "implementationAuthorized": true,
+      "note": "W1 implementation was authorized after scope approval and completed on the feature branch; technical acceptance with documented residuals was granted separately via OD-HR-MOCEF-W1-ACCEPTANCE.",
+      "decision": "APPROVE_W1_IMPLEMENTATION",
+      "approvedAt": "2026-12-31",
+      "testExecutionAuthorized": true,
+      "historicalStatusAtScopeApproval": "PENDING_OWNER",
+      "featureBranch": "feature/jm-mocef-w1-export-builder-01",
+      "featureHead": "40e77d7780566a1db816dddda30c4141f247cefe",
+      "featureTree": "9d98c75ad89ccbabb557dc53a70376e8618196df",
+      "base": "a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef",
+      "implementationStatus": "COMPLETE_REPORTED",
+      "ownerAcceptance": "APPROVED_WITH_RESIDUALS"
     },
     "productDecisionCount": {
       "total": 12,
@@ -665,7 +676,112 @@
     "historicalContentPreserved": true,
     "ownerEvidence": "Owner approval: OWNER APPROVAL — OD-HR-MOCEF-SCOPE-APPROVAL-01 (EXPLICITLY_GRANTED, 2026-12-31): OD-HR-08 APPROVED_SCOPE_REFINEMENT; OD-HR-MOCEF-FC-01 OPTION A APPROVED as development strategy; OD-HR-MOCEF-W1-01 PENDING_OWNER; no automatic implementation or test authorization.",
     "ownerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md",
-    "nextAction": "OD-HR-MOCEF-W1-01 — SEPARATE_IMPLEMENTATION_AUTHORIZATION"
+    "nextAction": "M-HR-MOCEF-W2-READINESS-01",
+    "historicalNextAction": "OD-HR-MOCEF-W1-01 — SEPARATE_IMPLEMENTATION_AUTHORIZATION",
+    "followUpDecisionId": "OD-HR-MOCEF-W1-ACCEPTANCE",
+    "followUpDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md"
   },
-  "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01"
+  "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
+  "mocefW1AcceptanceTaskId": "OD-HR-MOCEF-W1-ACCEPTANCE",
+  "mocefW1AcceptanceDecision": {
+    "taskId": "OD-HR-MOCEF-W1-ACCEPTANCE",
+    "decisionId": "OD-HR-MOCEF-W1-ACCEPTANCE",
+    "parentTask": "M-HR-MOCEF-FUNCTIONAL-COMPLETION-01",
+    "relatedImplementationDecisionId": "OD-HR-MOCEF-W1-01",
+    "decisionType": "W1_TECHNICAL_OWNER_ACCEPTANCE",
+    "decision": "ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS",
+    "status": "APPROVED_WITH_RESIDUALS",
+    "ownerAcceptance": "APPROVED_WITH_RESIDUALS",
+    "decisionDate": "2026-12-31",
+    "featureBranch": "feature/jm-mocef-w1-export-builder-01",
+    "featureCommit": "40e77d7780566a1db816dddda30c4141f247cefe",
+    "featureTree": "9d98c75ad89ccbabb557dc53a70376e8618196df",
+    "baseCommit": "a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef",
+    "baseTree": "a1faad6cd06c2a2cb8806877165638c141660cae",
+    "w1Ac": {
+      "total": 12,
+      "supported": 11,
+      "partial": 1,
+      "unsupported": 0,
+      "partialCriteria": [
+        "W1-AC-09"
+      ],
+      "blocking": 0,
+      "high": 0
+    },
+    "reviewIndependence": {
+      "status": "NON_INDEPENDENT_SELF_REVIEW",
+      "reviewerIdentity": "opencode-go/deepseek-v4.1-flash",
+      "note": "Same model/session as implementation; no independent external reviewer."
+    },
+    "tests": {
+      "focused": "22/22 PASS",
+      "mocefSuite": "102/102 PASS",
+      "newTestExecutionDuringAcceptanceReconciliation": false
+    },
+    "scope": "IN_MEMORY_LIBRARY_ONLY",
+    "contract": {
+      "version": "V1_ALPHA",
+      "publication": "DRAFT_UNPUBLISHED"
+    },
+    "findings": [
+      {
+        "findingId": "MOCEF-W1-FIND-01",
+        "severity": "MEDIUM",
+        "status": "ACCEPTED_AS_REQUIRED_RESIDUAL_BEFORE_W2",
+        "requirement": "Specification must be aligned to the actual privacy opt-in semantics includeSensitiveValues; W2 requires explicit user confirmation before exporting sensitive HR-COM placeholder values."
+      },
+      {
+        "findingId": "MOCEF-W1-FIND-02",
+        "severity": "LOW",
+        "status": "DOCUMENTED_LATER_HARDENING_REQUIRES_SEPARATE_AUTHORIZATION",
+        "requirement": "Missing test assertions and metadata edge cases remain documented; later test hardening requires separate execution authorization."
+      },
+      {
+        "findingId": "MOCEF-W1-FIND-03",
+        "severity": "INFORMATIONAL",
+        "status": "DOCUMENTED_CONTRACT_REQUIRED_BEFORE_MUTATING_USE",
+        "requirement": "Shared references of nested objects remain documented; an immutability/copy contract must be established before any mutating use of builder results."
+      }
+    ],
+    "residuals": [
+      {
+        "residualId": "MOCEF-W1-RES-01",
+        "relatedGap": "MOCEF-GAP-05",
+        "status": "DOCUMENTED_DEFERRED_LIMITATION",
+        "affectedAcceptanceCriterion": "W1-AC-09",
+        "requirement": "Content-internal references remain unchanged and may be orphaned on partial selections; semantic reference integrity must be clarified and required hardening separately authorized before W3/W4. No automatic contract or validator change."
+      }
+    ],
+    "dependencies": {
+      "w2": [
+        "MOCEF-W1-FIND-01: align specification to includeSensitiveValues before W2",
+        "W2 explicit user confirmation before exporting sensitive HR-COM placeholder values",
+        "MOCEF-W1-FIND-03 immutability/copy contract before mutating use",
+        "Separate W2 implementation authorization required"
+      ],
+      "w3_w4": [
+        "MOCEF-W1-RES-01 / MOCEF-GAP-05 semantic reference integrity clarification",
+        "Separate authorization for any required hardening",
+        "No automatic contract/validator change",
+        "Separate W3/W4 implementation authorizations required"
+      ]
+    },
+    "w2ImplementationAuthorized": false,
+    "w3W5ImplementationAuthorized": false,
+    "w6CareerStorageReuse": "FUTURE_DISCOVERY_ONLY",
+    "hrPersistenceAuthorized": false,
+    "externalAiAuthorized": false,
+    "risExtensionAuthorized": false,
+    "waveB": "UNCHANGED",
+    "r05": {
+      "status": "WAITING_FOR_OWNER",
+      "reviewedCases": 0,
+      "totalCases": 42
+    },
+    "historicalEvidencePreserved": true,
+    "ownerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md",
+    "reviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W1_OWNER_REVIEW_REPORT.md",
+    "nextAction": "M-HR-MOCEF-W2-READINESS-01"
+  }
 }

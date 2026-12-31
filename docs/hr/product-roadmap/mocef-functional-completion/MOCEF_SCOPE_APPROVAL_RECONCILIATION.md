@@ -1,5 +1,7 @@
 # MOCEF Scope Approval — Reconciliation
 
+> **W1 Follow-up (2026-12-31):** `OD-HR-MOCEF-W1-01` implementation was subsequently authorized and completed on `feature/jm-mocef-w1-export-builder-01` at `40e77d7780566a1db816dddda30c4141f247cefe`; `OD-HR-MOCEF-W1-ACCEPTANCE` is **`APPROVED_WITH_RESIDUALS`** (`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`; W1-AC 11 SUPPORTED / 1 PARTIAL `W1-AC-09` / 0 UNSUPPORTED; findings/residuals preserved; W2–W5 `NOT_AUTHORIZED`). Historical content below remains preserved. Current record: [MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md](MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md).
+
 | Feld | Wert |
 | --- | --- |
 | Task ID | `OD-HR-MOCEF-SCOPE-APPROVAL-01` |

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` (letzte Reconciliation: `OD-HR-MOCEF-SCOPE-APPROVAL-01`) |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (letzte Reconciliation: `OD-HR-MOCEF-W1-ACCEPTANCE`) |
 | Phase | `GOVERNANCE_RECONCILIATION` |
 | Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Datum | 2026-12-31 |
@@ -12,8 +12,9 @@
 | Separate Wave-A-Abnahme | **`OD-HR-WAVE-A-ACCEPTANCE-01` — `ACCEPT_WAVE_A` / `APPROVED` (2026-12-31)**; nicht Teil der 12 Produktentscheidungen; `WAVE_A: OWNER_ACCEPTED` |
 | Separate Wave-B-Scope-Planung | **`OD-HR-WAVE-B-SCOPE-01` — `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS` / `APPROVED` (2026-12-31)**; nicht Teil der 12 Produktentscheidungen; Scope `WB-S01`, `WB-S02`, `WB-S03`, `WB-S05`; `implementationAuthorized: false`; `WAVE_B_DISCOVERY: COMPLETE`; `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`; `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`; `WAVE_B_ACCEPTANCE: NOT_STARTED`; `SCREENREADER_TEST: NOT_RUN` |
 | Separate MOCEF-Scope-/Strategieentscheidung | **`OD-HR-MOCEF-SCOPE-APPROVAL-01`** (2026-12-31): `OD-HR-08` **`APPROVED_SCOPE_REFINEMENT`**; `OD-HR-MOCEF-FC-01` **Option A `APPROVED`** als Entwicklungsstrategie W1–W5; `OD-HR-MOCEF-W1-01` **`PENDING_OWNER`**; Vertrag `DRAFT_UNPUBLISHED`; W1–W5 `NOT_AUTHORIZED`; W6 `FUTURE_DISCOVERY_ONLY`; nicht Teil der 12 Produktentscheidungen |
+| Separate W1 Owner Acceptance | **`OD-HR-MOCEF-W1-ACCEPTANCE`** (2026-12-31): **`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`** / `APPROVED_WITH_RESIDUALS`; Feature-Commit `40e77d77…`; **11/12 `SUPPORTED`**, `W1-AC-09` **`PARTIAL`**, 0 `UNSUPPORTED`, 0 `BLOCKING`, 0 `HIGH`; W2–W5 weiter `NOT_AUTHORIZED` |
 
-> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die **vier** ausdrücklich erteilten Owner-Freigaben (`OD-HR-01`, `OD-HR-05`, `OD-HR-08`, `OD-HR-12`). Acht Produktentscheidungen bleiben `PENDING_OWNER`; keine Zustimmung wird impliziert. Zusätzlich sind die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) und die separate MOCEF-Scope-/Strategieentscheidung `OD-HR-MOCEF-SCOPE-APPROVAL-01` (`OD-HR-08` Scope-Präzisierung, `OD-HR-MOCEF-FC-01` Option A; `OD-HR-MOCEF-W1-01` `PENDING_OWNER`) außerhalb der 12 Produktentscheidungen dokumentiert. Historische `3/9`-Snapshots in früheren Dokumenten bleiben als Historie erhalten.
+> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die **vier** ausdrücklich erteilten Owner-Freigaben (`OD-HR-01`, `OD-HR-05`, `OD-HR-08`, `OD-HR-12`). Acht Produktentscheidungen bleiben `PENDING_OWNER`; keine Zustimmung wird impliziert. Zusätzlich sind die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31), die separate MOCEF-Scope-/Strategieentscheidung `OD-HR-MOCEF-SCOPE-APPROVAL-01` (`OD-HR-08` Scope-Präzisierung, `OD-HR-MOCEF-FC-01` Option A) und die separate W1-Abnahme **`OD-HR-MOCEF-W1-ACCEPTANCE`** (`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`, `APPROVED_WITH_RESIDUALS`) außerhalb der 12 Produktentscheidungen dokumentiert. Historische `3/9`-Snapshots in früheren Dokumenten bleiben als Historie erhalten.
 
 ## 1. Entscheidungsmatrix
 
@@ -136,7 +137,29 @@ OD-HR-12:
 | Historie | Frühere Decision-Vorlage, Optionen und Empfehlung erhalten; frühere 3/9-Snapshots bleiben Historie; aktuelle Zählung 12 = **4 `APPROVED` / 8 `PENDING_OWNER`** |
 | Dokument | [`MOCEF_SCOPE_APPROVAL_RECONCILIATION.md`](mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md) |
 
-**Abgrenzung:** `OD-HR-MOCEF-FC-01` und `OD-HR-MOCEF-W1-01` sind keine zusätzlichen ursprünglichen Produktentscheidungen. Die Strategieentscheidung genehmigt keine Implementierung und keine Tests; jede Welle braucht eine separate Freigabe. Die historische `OD-HR-08`-Empfehlung bleibt nachvollziehbar, wird aber durch die ausdrückliche Scope-Präzisierung ergänzt.
+**Abgrenzung:** `OD-HR-MOCEF-FC-01` und `OD-HR-MOCEF-W1-01` sind keine zusätzlichen ursprünglichen Produktentscheidungen. Die Strategieentscheidung genehmigt keine Implementierung und keine Tests; jede Welle braucht eine separate Freigabe. Die historische `OD-HR-08`-Empfehlung bleibt nachvollziehbar, wird aber durch die ausdrückliche Scope-Präzisierung ergänzt. **Zum Zeitpunkt dieser Scope-Genehmigung war W1 noch `PENDING_OWNER`; die spätere W1-Implementierung und W1-Abnahme sind in Abschnitt 1.5 dokumentiert (historischer Snapshot bleibt erhalten).**
+
+## 1.5 W1 Owner Acceptance (2026-12-31)
+
+| Feld | Wert |
+| --- | --- |
+| `taskId` | `OD-HR-MOCEF-W1-ACCEPTANCE` |
+| `decision` | **`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`** |
+| `status` | **`APPROVED_WITH_RESIDUALS`** |
+| W1-Gegenstand | HR Export Builder & Selection Projection; `W1_SCOPE: IN_MEMORY_LIBRARY_ONLY` |
+| Feature-Branch / Commit / Tree | `feature/jm-mocef-w1-export-builder-01` / `40e77d7780566a1db816dddda30c4141f247cefe` / `9d98c75ad89ccbabb557dc53a70376e8618196df` |
+| Base / Tree | `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` / `a1faad6cd06c2a2cb8806877165638c141660cae` |
+| W1-AC | **12 gesamt: 11 `SUPPORTED`, 1 `PARTIAL` (`W1-AC-09`), 0 `UNSUPPORTED`**; `BLOCKING: 0`, `HIGH: 0` |
+| Tests | 22/22 fokussierte Tests PASS; 102/102 MOCEF-Tests PASS (aus Review; keine neue Testausführung in dieser Reconciliation) |
+| Review-Unabhängigkeit | `NON_INDEPENDENT_SELF_REVIEW` (gleiches Modell/dieselbe Sitzung wie Implementierung) |
+| Verbindliche Findings | `MOCEF-W1-FIND-01` (vor W2), `MOCEF-W1-FIND-02` (spätere Testhärtung nur mit Freigabe), `MOCEF-W1-FIND-03` (Immutabilitätsvertrag vor mutierender Nutzung) |
+| Residual | `MOCEF-W1-RES-01` / `MOCEF-GAP-05` — `DOCUMENTED_DEFERRED_LIMITATION`; vor W3/W4 semantische Referenzintegrität klären und Härtung separat autorisieren; keine automatische Vertrags-/Validatoränderung |
+| Abhängigkeiten | W2: FIND-01-Spezifikationsabgleich + ausdrückliche Benutzerbestätigung für sensible HR-COM-Platzhalterwerte; W3/W4: RES-01/GAP-05 klären; W2–W5 `NOT_AUTHORIZED` |
+| Vertrag | `V1_ALPHA` / `DRAFT_UNPUBLISHED` unverändert |
+| Historien | historische W1-Akzeptanzzeilen (`PROPOSED_NOT_EXECUTED`) und Teststände bleiben unverändert; Abnahme ergänzt |
+| Dokumente | [`MOCEF_W1_OWNER_REVIEW_REPORT.md`](mocef-functional-completion/MOCEF_W1_OWNER_REVIEW_REPORT.md), [`MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md`](mocef-functional-completion/MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md) |
+
+**Abgrenzung:** Die W1-Abnahme ist keine W2-/W3-/W4-/W5-Autorisierung, keine Produkt-/UI-Abnahme und keine Datenschutz-Gesamtfreigabe. `W2–W5` bleiben `NOT_AUTHORIZED`; `W6` bleibt `FUTURE_DISCOVERY_ONLY`; `W1_IMPLEMENTATION: COMPLETE_REPORTED`.
 
 ## 2. Bestehende, nicht zu überschreibende Entscheidungen und Gates
 

@@ -62,10 +62,34 @@
     "mocefStrategyOption": "A",
     "mocefStrategyApproved": true,
     "mocefStrategyImplementationAuthorized": false,
-    "mocefW1Authorization": "PENDING_OWNER",
+    "mocefW1Authorization": "APPROVED",
     "mocefW2W5Implementation": "NOT_AUTHORIZED",
     "mocefW6CareerCvStorageReuse": "FUTURE_DISCOVERY_ONLY",
-    "mocefScopeApprovalDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md"
+    "mocefScopeApprovalDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md",
+    "mocefW1Implementation": "COMPLETE_REPORTED",
+    "mocefW1OwnerAcceptance": "APPROVED_WITH_RESIDUALS",
+    "mocefW1AcceptanceTaskId": "OD-HR-MOCEF-W1-ACCEPTANCE",
+    "mocefW1FeatureCommit": "40e77d7780566a1db816dddda30c4141f247cefe",
+    "mocefW1FeatureTree": "9d98c75ad89ccbabb557dc53a70376e8618196df",
+    "mocefW1Acceptance": {
+      "total": 12,
+      "supported": 11,
+      "partial": 1,
+      "unsupported": 0,
+      "partialCriteria": [
+        "W1-AC-09"
+      ],
+      "blocking": 0,
+      "high": 0
+    },
+    "mocefW1Residuals": [
+      "MOCEF-W1-FIND-01",
+      "MOCEF-W1-FIND-02",
+      "MOCEF-W1-FIND-03",
+      "MOCEF-W1-RES-01/MOCEF-GAP-05"
+    ],
+    "mocefW1AcceptanceDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W1_OWNER_ACCEPTANCE_RECONCILIATION.md",
+    "mocefW2ReadinessNextAction": "M-HR-MOCEF-W2-READINESS-01"
   },
   "waves": [
     {
@@ -384,5 +408,6 @@
       "exitGate": "Go/No-Go-Entscheidung mit eigenem Budget, Recht/Compliance, Architektur und Sicherheitsplan; ohne diese bleibt Wave F außerhalb des Auftrags."
     }
   ],
-  "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01"
+  "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
+  "mocefW1AcceptanceTaskId": "OD-HR-MOCEF-W1-ACCEPTANCE"
 }
