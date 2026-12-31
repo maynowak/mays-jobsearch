@@ -1,0 +1,2267 @@
+{
+  "schemaVersion": 1,
+  "taskId": "HR-FUNCTIONAL-DOMAIN-MAPPING-01",
+  "mission": "HR_DOMAIN_MAPPING_AND_PRODUCT_GAP_ANALYSIS",
+  "executionMode": "DISCOVERY_AND_DOCUMENTATION_ONLY",
+  "generatedAt": "2026-12-31",
+  "commander": "opencode-go/deepseek-v4.1-flash",
+  "baseline": {
+    "branch": "docs/m-hr-product-roadmap-01",
+    "head": "50eea6ba745d68e52cc36d117f0230c040a3eeb5",
+    "expectedHead": "50eea6ba745d68e52cc36d117f0230c040a3eeb5",
+    "worktreeCleanAtStart": true,
+    "signatureVerified": true,
+    "featureInventoryPath": "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+    "featureInventoryStatus": "UNCHANGED — 24 features; classification 14/2/1/1/3/3/0",
+    "ownerDecisions": "OD-HR-01/05/12 APPROVED; 9 PENDING_OWNER; unchanged",
+    "waveAStatusInRepo": "PRODUCT_DEFINITION_COMPLETE / PENDING_VALIDATION; OWNER_ACCEPTANCE PENDING_OWNER (not locally confirmed; unchanged)",
+    "wavesB_F": "PLANNED_NOT_AUTHORIZED (unchanged)",
+    "r05": "WAITING_FOR_OWNER; 0/42; UNASSIGNED; target 368672c941757c622619c4a97632d0237239af7d (unchanged)",
+    "main": "5ad627eaaf4287553759372afe8165bd567e2f36 (2.17.5; unchanged)",
+    "remoteRefs": "feature a88c2f7a…, integration 9a72dab7…, main 5ad627ea…; no remote docs branch (unchanged)"
+  },
+  "sourceReference": {
+    "note": "Seven headlines supplied by Owner from a LinkedIn screenshot of an article titled \"7 Fundamental HR Functions You Must Know in 2023\". The screenshot is not in the repository; no additional article content is invented.",
+    "externalModelOnly": true,
+    "bindingHRStandard": false,
+    "domains": [
+      {
+        "domainId": "HRD-01",
+        "domainName": "Recruitment and Selection",
+        "externalReference": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+        "scopeNote": "Recruiting-Vorbereitung und Stellen-/Interview-/Prozessanalyse; keine Bewerberverwaltung, Auswahlentscheidung oder Kandidatenrangliste."
+      },
+      {
+        "domainId": "HRD-02",
+        "domainName": "Performance Management",
+        "externalReference": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+        "scopeNote": "Prozess-/Organisationsanalyse und Arbeitsrahmendesign; keine Mitarbeiterleistungsbeurteilung, Zielvereinbarung oder Überwachung."
+      },
+      {
+        "domainId": "HRD-03",
+        "domainName": "Career Counseling",
+        "externalReference": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+        "scopeNote": "Career Workspace bleibt separates Career-Produkt; HR-Workspace ist kein Career-Counseling und überträgt keine Career-Funktionen automatisch."
+      },
+      {
+        "domainId": "HRD-04",
+        "domainName": "Employee Relations",
+        "externalReference": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+        "scopeNote": "Kommunikations-/Prozess-/Freigabeanalyse als Vorbereitungshilfe; kein Employee-Relations-Fallmanagement, Konflikt-/Disziplinarverfahren oder Versand."
+      },
+      {
+        "domainId": "HRD-05",
+        "domainName": "Employment Law Compliance",
+        "externalReference": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+        "scopeNote": "Safety-/Requirements-Hinweise sind unterstützende Heuristiken; keine vollständige arbeitsrechtliche Prüfung, keine Rechtsberatung, keine Rechtskonformitätsbehauptung."
+      },
+      {
+        "domainId": "HRD-06",
+        "domainName": "Compensation and Benefits",
+        "externalReference": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+        "scopeNote": "Benefits/Arbeitsbedingungen können im Stellenentwurf dokumentiert/geklärt werden; keine Vergütungs-/Payroll-/Benefits-Administration oder Compensation-Engine."
+      },
+      {
+        "domainId": "HRD-07",
+        "domainName": "Administration, Payroll and HR Systems",
+        "externalReference": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+        "scopeNote": "Lokale Analyse-/Vorbereitungswerkzeuge und Datenvorschau; keine HRIS-/ERP-/Payroll-/Zeiterfassungsadministration, keine Persistenz/Backend-Rollen, keine Systemintegration."
+      }
+    ]
+  },
+  "classificationDefinitions": {
+    "DIRECT_FUNCTIONAL_SUPPORT": "Das bestehende Feature unterstützt unmittelbar eine Teilaufgabe der HR-Domäne; keine Aussage, dass die gesamte Domäne implementiert ist.",
+    "INDIRECT_FUNCTIONAL_SUPPORT": "Das Feature unterstützt angrenzende Aufgaben, deckt die Domäne jedoch nicht unmittelbar ab.",
+    "CONCEPTUAL_OVERLAP": "Thematische Überschneidung, aber keine nachgewiesene funktionale Unterstützung.",
+    "NO_CURRENT_SUPPORT": "Im bestehenden Target-A-Umfang ist keine entsprechende Funktion nachgewiesen.",
+    "NOT_VERIFIED": "Die Evidenz reicht für eine belastbare Zuordnung nicht aus."
+  },
+  "mappingSummary": {
+    "DOMAIN_COUNT": 7,
+    "FEATURE_COUNT": 24,
+    "FEATURES_MAPPED": 24,
+    "FEATURES_UNMAPPED": 0,
+    "UNMAPPED_FEATURE_IDS": [],
+    "MAPPING_ROWS_TOTAL": 50,
+    "DIRECT_FUNCTIONAL_MAPPINGS": 6,
+    "INDIRECT_FUNCTIONAL_MAPPINGS": 31,
+    "CONCEPTUAL_OVERLAPS": 5,
+    "NO_CURRENT_SUPPORT": 8,
+    "NOT_VERIFIED": 0,
+    "coverageNote": "Mapping counts are counts of mapping rows, not completion percentages or product maturity."
+  },
+  "mappings": [
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-WM-01",
+      "FEATURE_NAME": "Arbeitsbereich / Workspace-Einstellungen",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Kontexttrennung Career/HR und lokale Arbeitsbereichsauswahl als Voraussetzung für lokale HR-Werkzeuge",
+      "UNSUPPORTED_SUBTASKS": "HR-Systemadministration, Rollen/Rechte, Payroll/HRIS, Persistenz",
+      "PRODUCT_BOUNDARY": "Reine UI-Präferenz, keine Autorisierung; CAREER-Fail-Safe; kein HR-Backend.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/DashboardV2.tsx",
+        "src/components/WorkspaceModeSection.tsx",
+        "src/components/WorkspaceModeSettings.test.tsx",
+        "src/lib/workspaceMode.test.ts",
+        "src/lib/workspaceMode.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-03",
+      "DOMAIN_NAME": "Career Counseling",
+      "FEATURE_ID": "HR-WM-01",
+      "FEATURE_NAME": "Arbeitsbereich / Workspace-Einstellungen",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine Career-Counseling-Funktion; lediglich explizite Trennung der Produktbereiche CAREER und HR",
+      "UNSUPPORTED_SUBTASKS": "Karriereberatung, Laufbahnentwicklung, Coaching, Bewerbungsunterstützung im HR-Workspace",
+      "PRODUCT_BOUNDARY": "Career Workspace bleibt separates Produkt; keine automatische Übertragung von Career-Funktionen oder -Daten in HR.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/App.tsx",
+        "src/components/DashboardV2.tsx",
+        "src/components/WorkspaceModeSection.tsx",
+        "src/components/WorkspaceModeSettings.test.tsx",
+        "src/lib/workspaceMode.test.ts",
+        "src/lib/workspaceMode.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-NAV-01",
+      "FEATURE_NAME": "HR-Workspace und Navigation",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Navigation und Übersicht über HR-Themenbereiche",
+      "UNSUPPORTED_SUBTASKS": "HR-Systemadministration, externe Portale, Rollen-/Rechteverwaltung, HRIS-Navigation",
+      "PRODUCT_BOUNDARY": "UI-Navigation ohne Daten-/Systemanbindung; keine HRIS-Funktion.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "src/components/HrWorkspaceShell.tsx",
+        "src/lib/hrNavigation.test.ts",
+        "src/lib/hrNavigation.ts",
+        "src/styles.css"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-OVERVIEW-01",
+      "FEATURE_NAME": "HR Overview / Demo-Arbeitsfläche",
+      "FEATURE_IMPLEMENTATION_STATUS": "LOCAL_DEMO_ONLY",
+      "MAPPING_CLASSIFICATION": "CONCEPTUAL_OVERLAP",
+      "SUPPORTED_SUBTASK": "Synthetische Demo-Übersicht von Positionen, Prozessen und Aktivitäten",
+      "UNSUPPORTED_SUBTASKS": "Echte HR-Administration, Personaldaten, Kennzahlen/Reporting, Systemübersicht",
+      "PRODUCT_BOUNDARY": "LOCAL_DEMO_ONLY; synthetische Fixtures; kein echter HR-Datenbestand/keine Admin-Funktion.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md",
+        "src/components/HrDemoOverview.test.tsx",
+        "src/components/HrDemoOverview.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrDemoData.test.ts",
+        "src/lib/hrDemoData.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-JOB-01",
+      "FEATURE_NAME": "Stellenbeschreibungs-Editor",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "DIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Stellenbeschreibung und Anforderungen lokal entwerfen, prüfen, in Vorschau betrachten und explizit bestätigt ersetzen",
+      "UNSUPPORTED_SUBTASKS": "Stellenausschreibung/Vacancy-Management, Veröffentlichung, Bewerberverwaltung, Auswahlentscheidung",
+      "PRODUCT_BOUNDARY": "Lokaler In-Memory-Entwurf; keine Persistenz/Recruiting-Pipeline/HR-Systemanbindung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrJobDescriptionWorkspace.test.tsx",
+        "src/components/HrJobDescriptionWorkspace.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrJobDescriptionAnalysis.test.ts",
+        "src/lib/hrJobDescriptionAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-06",
+      "DOMAIN_NAME": "Compensation and Benefits",
+      "FEATURE_ID": "HR-JOB-01",
+      "FEATURE_NAME": "Stellenbeschreibungs-Editor",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Benefits- und Arbeitsbedingungen im Stellenentwurf dokumentieren und auf Klarheit prüfen",
+      "UNSUPPORTED_SUBTASKS": "Vergütungs-/Gehaltsmanagement, Benefits-Administration, Payroll, Benchmarking, Compensation-Engine",
+      "PRODUCT_BOUNDARY": "Nur Freitextfelder/Hinweise; keine Compensation- oder Benefits-Administration.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrJobDescriptionWorkspace.test.tsx",
+        "src/components/HrJobDescriptionWorkspace.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrJobDescriptionAnalysis.test.ts",
+        "src/lib/hrJobDescriptionAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-REQ-01",
+      "FEATURE_NAME": "Requirements Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "DIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Anforderungen kategorisieren, auf Duplikate/Ambiguität/Konflikte prüfen und menschlichen Review vorbereiten",
+      "UNSUPPORTED_SUBTASKS": "Externe Bewerberbewertung, Kandidaten-Screening/Ranking, Auswahlentscheidung, ATS-Anbindung",
+      "PRODUCT_BOUNDARY": "Heuristische lokale Analyse; Safety-Vorfilter; keine Personenbewertung/Rechtsprüfung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/components/HrRequirementsWorkspace.test.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts",
+        "src/lib/hrRequirementsAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-05",
+      "DOMAIN_NAME": "Employment Law Compliance",
+      "FEATURE_ID": "HR-REQ-01",
+      "FEATURE_NAME": "Requirements Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Regelbasierte Hinweise auf ambivalente/widersprüchliche Anforderungsformulierungen und Arbeitsformkonflikte als Prüfhilfe",
+      "UNSUPPORTED_SUBTASKS": "Arbeitsrechtliche Bewertung, Rechtsberatung, verbindliche Compliance-Freigabe, AGG-/DSGVO-/Betriebsratsprüfung",
+      "PRODUCT_BOUNDARY": "Keine Rechts-/Konformitätsgarantie; Hinweise sind Prüfmaterial, menschliche Prüfung nötig.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/components/HrRequirementsWorkspace.test.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts",
+        "src/lib/hrRequirementsAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-02",
+      "DOMAIN_NAME": "Performance Management",
+      "FEATURE_ID": "HR-WORK-01",
+      "FEATURE_NAME": "New Work Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Analyse von acht Arbeits-/Rahmenbedingungen (Arbeitszeit, Remote, Flexibilität, Entwicklung, Benefits, Rollentransparenz, Autonomie, Zusammenarbeit) als Organisations-/Stellenkontext",
+      "UNSUPPORTED_SUBTASKS": "Mitarbeiterleistungsbeurteilung, Zielvereinbarung, KPI-/Performance-Review, Überwachung, Feedback-/Disziplinarprozesse",
+      "PRODUCT_BOUNDARY": "Bezieht sich auf Jobentwurf/Arbeitsdimensionen, nicht auf individuelle Mitarbeitende; keine Leistungsbewertung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkIntelligencePanel.test.tsx",
+        "src/components/HrWorkIntelligencePanel.tsx",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrWorkIntelligence.test.ts",
+        "src/lib/hrWorkIntelligence.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-06",
+      "DOMAIN_NAME": "Compensation and Benefits",
+      "FEATURE_ID": "HR-WORK-01",
+      "FEATURE_NAME": "New Work Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Benefits-/Entwicklungs-/Arbeitsbedingungen im Jobentwurf sichtbar machen und auf fehlende/ambivalente Angaben prüfen",
+      "UNSUPPORTED_SUBTASKS": "Vergütungsmanagement, Gehaltsbänder, Benefits-Administration, Payroll, Benchmarking",
+      "PRODUCT_BOUNDARY": "Nur Dokumentations-/Klärungshilfe im Stellenentwurf; keine Compensation-Funktion.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkIntelligencePanel.test.tsx",
+        "src/components/HrWorkIntelligencePanel.tsx",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrWorkIntelligence.test.ts",
+        "src/lib/hrWorkIntelligence.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-WORK-01",
+      "FEATURE_NAME": "New Work Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Klärung von Arbeitsbedingungen/Benefits eines Stellenentwurfs für Recruiting-Vorbereitung und Rollenkommunikation",
+      "UNSUPPORTED_SUBTASKS": "Bewerberverwaltung, Auswahlentscheidung, ATS, Kandidatenkommunikation",
+      "PRODUCT_BOUNDARY": "Nur lokaler Jobentwurf; keine Recruiting-Pipeline/Personenbewertung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkIntelligencePanel.test.tsx",
+        "src/components/HrWorkIntelligencePanel.tsx",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrWorkIntelligence.test.ts",
+        "src/lib/hrWorkIntelligence.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-INT-01",
+      "FEATURE_NAME": "Interview Assistant / Agenda",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "DIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Deterministische Interviewvorbereitung: Ziel, Kategorien, Fragen, Follow-ups, Agenda, Dauer und Quellenbezug",
+      "UNSUPPORTED_SUBTASKS": "Bewerberauswahl/-bewertung, Scoring/Ranking, Kandidatenakte, Kalender-/Versandintegration, Interviewprotokoll",
+      "PRODUCT_BOUNDARY": "Nur lokale Vorbereitung; Safety-Eligibility begrenzt Fragen; kein Versand/Kalender/Scoring.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.test.tsx",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrInterviewAssistant.test.ts",
+        "src/lib/hrInterviewAssistant.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-INT-SAFE-01",
+      "FEATURE_NAME": "Interview Safety / Eligibility-Grenze",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "DIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Sichere Interviewkriterien fail-closed filtern (BLOCK/REVIEW) und aus Fragen/Agenda/Toggles ausschließen",
+      "UNSUPPORTED_SUBTASKS": "Rechtskonformitätsprüfung, vollständige Diskriminierungsprüfung, Kandidatenbewertung, Auswahlentscheidung",
+      "PRODUCT_BOUNDARY": "Safety-Regeln sind unterstützende Heuristiken, keine Rechtsberatung; blockierte/geprüfte Quellen erzeugen keine Fragen/Agenda/Toggles.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.test.tsx",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrInterviewAssistant.test.ts",
+        "src/lib/hrInterviewAssistant.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-05",
+      "DOMAIN_NAME": "Employment Law Compliance",
+      "FEATURE_ID": "HR-INT-SAFE-01",
+      "FEATURE_NAME": "Interview Safety / Eligibility-Grenze",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Regelbasierte Warnung vor sensiblen Interviewkriterien als vorbereitende Schutzmaßnahme",
+      "UNSUPPORTED_SUBTASKS": "Arbeitsrechtliche Prüfung/Bewertung, Rechtsberatung, verbindliche Compliance-Freigabe, AGG-/DSGVO-/Betriebsratsprüfung",
+      "PRODUCT_BOUNDARY": "Keine Rechtskonformitätsbehauptung; menschliche Prüfung erforderlich; Safety-Warnungen sind keine vollständige arbeitsrechtliche Prüfung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.test.tsx",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrInterviewAssistant.test.ts",
+        "src/lib/hrInterviewAssistant.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-PROC-01",
+      "FEATURE_NAME": "Process Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "DIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Recruiting-/Auswahlprozess lokal modellieren, Original/Vorschlag vergleichen und Engpässe/Abhängigkeiten als Potenzialhinweise prüfen",
+      "UNSUPPORTED_SUBTASKS": "Bewerber-Pipeline, Kandidatenverwaltung, operative Auswahl, Prozessausführung, ATS-Integration",
+      "PRODUCT_BOUNDARY": "Generischer lokaler Prozessentwurf; keine Ausführung/Personenbezug; Hinweise potenziell.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.test.tsx",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrProcessAnalysis.test.ts",
+        "src/lib/hrProcessAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-02",
+      "DOMAIN_NAME": "Performance Management",
+      "FEATURE_ID": "HR-PROC-01",
+      "FEATURE_NAME": "Process Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Organisatorische Prozess-/Ablaufanalyse und Verbesserungsvorschläge (Potenzial)",
+      "UNSUPPORTED_SUBTASKS": "Mitarbeiterleistungsbewertung, Ziel-/Bonus-/Disziplinarprozesse, individuelle Performance-Daten",
+      "PRODUCT_BOUNDARY": "Prozessverbesserung ≠ Leistungsbeurteilung; keine individuellen Personaldaten.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.test.tsx",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrProcessAnalysis.test.ts",
+        "src/lib/hrProcessAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-04",
+      "DOMAIN_NAME": "Employee Relations",
+      "FEATURE_ID": "HR-PROC-01",
+      "FEATURE_NAME": "Process Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Prozessanalyse als Denkhilfe für HR-Abläufe/Übergaben (u. a. Kommunikations-/Freigabebezüge im weiteren Sinn)",
+      "UNSUPPORTED_SUBTASKS": "Employee-Relations-Fallmanagement, Konfliktbearbeitung, Disziplinarmaßnahmen, rechtliche Bewertung",
+      "PRODUCT_BOUNDARY": "Kein Employee-Relations-/Case-Management; nur lokale Prozessanalyse.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.test.tsx",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrProcessAnalysis.test.ts",
+        "src/lib/hrProcessAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-PROC-01",
+      "FEATURE_NAME": "Process Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Dokumentation/Vergleich von HR-Prozessen und administrativen Abläufen",
+      "UNSUPPORTED_SUBTASKS": "HRIS/ERP/Payroll-Administration, Prozessausführung, Rollen/Rechte, Persistenz",
+      "PRODUCT_BOUNDARY": "Nur In-Memory-Analyse; kein HR-System/Administration.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.test.tsx",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrAlphaContracts.ts",
+        "src/lib/hrProcessAnalysis.test.ts",
+        "src/lib/hrProcessAnalysis.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-RED-01",
+      "FEATURE_NAME": "Redundanzanalyse",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Recruiting-Prozess auf potenzielle Redundanz/unnötige Übergaben als Denkhilfe prüfen",
+      "UNSUPPORTED_SUBTASKS": "Bewerber-Pipeline, Kandidatenverwaltung, operative Auswahl, Prozessausführung, ATS-Integration",
+      "PRODUCT_BOUNDARY": "Potenzialhinweise; keine gemessene Redundanz/Ersparnis; keine Ausführung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessRedundancyPanel.test.tsx",
+        "src/components/HrProcessRedundancyPanel.tsx",
+        "src/lib/hrProcessRedundancy.test.ts",
+        "src/lib/hrProcessRedundancy.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-02",
+      "DOMAIN_NAME": "Performance Management",
+      "FEATURE_ID": "HR-RED-01",
+      "FEATURE_NAME": "Redundanzanalyse",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Potenzielle Redundanzen/vermeidbare manuelle Schritte in Organisationsprozessen als Verbesserungshinweis",
+      "UNSUPPORTED_SUBTASKS": "Leistungsbeurteilung, gemessene Einsparungen, Prozessausführung, individuelle Performance-Daten",
+      "PRODUCT_BOUNDARY": "Heuristische Potenzialhinweise; Pflichtfreigaben unangetastet; keine gemessenen Einsparungen.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessRedundancyPanel.test.tsx",
+        "src/components/HrProcessRedundancyPanel.tsx",
+        "src/lib/hrProcessRedundancy.test.ts",
+        "src/lib/hrProcessRedundancy.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-RED-01",
+      "FEATURE_NAME": "Redundanzanalyse",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Analyse potenzieller Redundanzen in administrativen HR-Prozessen",
+      "UNSUPPORTED_SUBTASKS": "HRIS/Payroll-Ausführung, gemessene Einsparungen, Prozessautomatisierung, Persistenz",
+      "PRODUCT_BOUNDARY": "Nur lokale Analyse; keine Administration/Ausführung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessRedundancyPanel.test.tsx",
+        "src/components/HrProcessRedundancyPanel.tsx",
+        "src/lib/hrProcessRedundancy.test.ts",
+        "src/lib/hrProcessRedundancy.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-APPR-01",
+      "FEATURE_NAME": "Approval-Analyse",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Analyse von Freigabestufen/Engpässen in einem recruitingbezogenen Prozessentwurf als Vorbereitung",
+      "UNSUPPORTED_SUBTASKS": "Bewerberverwaltung, Auswahlentscheidung, operative Freigabe, ATS-Integration",
+      "PRODUCT_BOUNDARY": "Read-only-Analyse; keine Freigabeausführung; Vorschläge werden nicht automatisch angewandt.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrApprovalWorkflowPanel.test.tsx",
+        "src/components/HrApprovalWorkflowPanel.tsx",
+        "src/lib/hrApprovalWorkflow.test.ts",
+        "src/lib/hrApprovalWorkflow.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-04",
+      "DOMAIN_NAME": "Employee Relations",
+      "FEATURE_ID": "HR-APPR-01",
+      "FEATURE_NAME": "Approval-Analyse",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Analyse von Freigabestufen, Engpässen und Verantwortlichkeiten in HR-Abläufen als Vorbereitung",
+      "UNSUPPORTED_SUBTASKS": "Mitarbeiterbeziehungen/Konfliktmanagement, echte Freigabeerteilung, Aufgaben-/Kommunikationsausführung",
+      "PRODUCT_BOUNDARY": "Read-only-Analyse; keine Approval-Ausführung; Pflichtfreigaben werden nie entfernt/abgeschwächt.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrApprovalWorkflowPanel.test.tsx",
+        "src/components/HrApprovalWorkflowPanel.tsx",
+        "src/lib/hrApprovalWorkflow.test.ts",
+        "src/lib/hrApprovalWorkflow.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-APPR-01",
+      "FEATURE_NAME": "Approval-Analyse",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Approval-Stufenanalyse/Engpassidentifikation für administrative HR-Prozesse",
+      "UNSUPPORTED_SUBTASKS": "HRIS-Workflow-Engine, echte Genehmigungen, Rollen-/Rechteausführung, Persistenz",
+      "PRODUCT_BOUNDARY": "Keine Ausführung/HRIS-Anbindung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrApprovalWorkflowPanel.test.tsx",
+        "src/components/HrApprovalWorkflowPanel.tsx",
+        "src/lib/hrApprovalWorkflow.test.ts",
+        "src/lib/hrApprovalWorkflow.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-DEAD-01",
+      "FEATURE_NAME": "Deadline Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Fristen-/Abhängigkeitsanalyse für recruitingbezogene Prozessaktivitäten (überfällig, Terminkonflikt, kritische Abhängigkeit, Schätzung)",
+      "UNSUPPORTED_SUBTASKS": "Kalenderbuchung, Kandidatenkommunikation, operative Terminplanung, ATS",
+      "PRODUCT_BOUNDARY": "Nur explizite Datumseingaben; keine Kalender-/Benachrichtigungsausführung.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDeadlineWorkspace.test.tsx",
+        "src/components/HrDeadlineWorkspace.tsx",
+        "src/lib/hrDeadlineIntelligence.test.ts",
+        "src/lib/hrDeadlineIntelligence.ts",
+        "src/lib/hrExpansionContracts.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-DEAD-01",
+      "FEATURE_NAME": "Deadline Intelligence",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Fristen-/Abhängigkeitsanalyse administrativer HR-Aktivitäten",
+      "UNSUPPORTED_SUBTASKS": "Kalenderbuchung, Benachrichtigung, operative Terminplanung, HRIS-Aufgabenverwaltung, Persistenz",
+      "PRODUCT_BOUNDARY": "Keine Systemuhr/Kalender/Benachrichtigungen; Schätzungen gekennzeichnet.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDeadlineWorkspace.test.tsx",
+        "src/components/HrDeadlineWorkspace.tsx",
+        "src/lib/hrDeadlineIntelligence.test.ts",
+        "src/lib/hrDeadlineIntelligence.ts",
+        "src/lib/hrExpansionContracts.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-02",
+      "DOMAIN_NAME": "Performance Management",
+      "FEATURE_ID": "HR-BUR-01",
+      "FEATURE_NAME": "Bürokratie-Dashboard",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Abgeleitetes Komplexitäts-/Prozessmaß (13 Kennzahlen, Original/Vorschlag/Delta) als Organisationsanalyse",
+      "UNSUPPORTED_SUBTASKS": "Mitarbeiterleistungsmessung, gemessene Einsparungen, Performance-KPIs, individuelle Bewertung",
+      "PRODUCT_BOUNDARY": "Keine gemessenen Werte; measuredMetricCount=0; Schätzungen markiert; kein Savings-Claim.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.test.tsx",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.test.ts",
+        "src/lib/hrBureaucracyDashboard.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-BUR-01",
+      "FEATURE_NAME": "Bürokratie-Dashboard",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Read-only-Bürokratie-/Komplexitätsübersicht für HR-Prozesse",
+      "UNSUPPORTED_SUBTASKS": "HRIS/ERP-Reporting, gemessene Administration, Export/BI, Persistenz",
+      "PRODUCT_BOUNDARY": "Lokale Draft-Ableitung; keine gemessene Administration/HRIS-Funktion.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.test.tsx",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.test.ts",
+        "src/lib/hrBureaucracyDashboard.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-COMM-01",
+      "FEATURE_NAME": "HR-Kommunikationsvorlagen",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "DIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Bewerberbezogene Kommunikationsvorlagen (Bestätigung, Einladung, Umplanung, fehlende Infos, Status, respektvolle Absage) lokal formulieren/validieren/kopieren",
+      "UNSUPPORTED_SUBTASKS": "Nachrichtenversand, E-Mail-/ATS-/CRM-Integration, Bewerberakte, automatische Kommunikation",
+      "PRODUCT_BOUNDARY": "Kein Versand; lokale In-Memory-Entwürfe; menschliche Prüfung nötig; Kopieren nur nach gültiger lokaler Vorlage.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.test.tsx",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.test.ts",
+        "src/lib/hrCommunicationTemplates.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-04",
+      "DOMAIN_NAME": "Employee Relations",
+      "FEATURE_ID": "HR-COMM-01",
+      "FEATURE_NAME": "HR-Kommunikationsvorlagen",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Vorlagen für respektvolle/neutrale Kommunikation und interne Koordination als Entwurfshilfe",
+      "UNSUPPORTED_SUBTASKS": "Mitarbeiterbeziehungen-Fallmanagement, Konfliktbearbeitung, Versand, rechtliche Bewertung",
+      "PRODUCT_BOUNDARY": "Kein Employee-Relations-Fallmanagement/Versand; nur lokale Vorlagen.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.test.tsx",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.test.ts",
+        "src/lib/hrCommunicationTemplates.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-05",
+      "DOMAIN_NAME": "Employment Law Compliance",
+      "FEATURE_ID": "HR-COMM-01",
+      "FEATURE_NAME": "HR-Kommunikationsvorlagen",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "CONCEPTUAL_OVERLAP",
+      "SUPPORTED_SUBTASK": "Neutrale/respektvolle Formulierungen (z. B. Absage) können Compliance-Bewusstsein thematisch berühren",
+      "UNSUPPORTED_SUBTASKS": "Rechtsprüfung, Diskriminierungs-/AGG-/DSGVO-Bewertung, verbindliche Compliance-Freigabe",
+      "PRODUCT_BOUNDARY": "Keine rechtliche Prüfung; nur Vorlagentext.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.test.tsx",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.test.ts",
+        "src/lib/hrCommunicationTemplates.ts"
+      ],
+      "CONFIDENCE": "MEDIUM",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-SEARCH-01",
+      "FEATURE_NAME": "Zentrale HR-Suche",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Suche über Stellenbeschreibung, Anforderungen, Interview- und Kommunikationsinhalte zur Recruiting-Vorbereitung",
+      "UNSUPPORTED_SUBTASKS": "Bewerber-/Kandidatensuche, ATS-Suche, externe Jobbörsen-/Websuche, Bewerberdatenbank",
+      "PRODUCT_BOUNDARY": "Read-only-Suche über lokalen HR-State; keine neue Recruiting-Aktion, kein Netzwerk.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HighlightedText.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/lib/hrSearchIndex.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-02",
+      "DOMAIN_NAME": "Performance Management",
+      "FEATURE_ID": "HR-SEARCH-01",
+      "FEATURE_NAME": "Zentrale HR-Suche",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Suche über New-Work- und Prozessinhalte für organisatorische Analyse",
+      "UNSUPPORTED_SUBTASKS": "Mitarbeiter-/Performance-Daten, Leistungsbeurteilung, HRIS-Suche",
+      "PRODUCT_BOUNDARY": "Nur Suchen vorhandener lokaler Inhalte; keine Performance-Funktion.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HighlightedText.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/lib/hrSearchIndex.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-04",
+      "DOMAIN_NAME": "Employee Relations",
+      "FEATURE_ID": "HR-SEARCH-01",
+      "FEATURE_NAME": "Zentrale HR-Suche",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Suche über Kommunikations-, Prozess- und Freigabeinhalte für HR-Ablaufvorbereitung",
+      "UNSUPPORTED_SUBTASKS": "Employee-Relations-Fälle, Konflikt-/Disziplinardaten, Kommunikationsversand",
+      "PRODUCT_BOUNDARY": "Nur lokale Informationssuche; kein Employee-Relations-Management.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HighlightedText.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/lib/hrSearchIndex.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-05",
+      "DOMAIN_NAME": "Employment Law Compliance",
+      "FEATURE_ID": "HR-SEARCH-01",
+      "FEATURE_NAME": "Zentrale HR-Suche",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Suche über Safety-Warnungen und Anforderungsprüfhinweise als Vorbereitungshilfe",
+      "UNSUPPORTED_SUBTASKS": "Arbeitsrechtliche Recherche/Bewertung, Compliance-Datenbank, Rechtsberatung",
+      "PRODUCT_BOUNDARY": "Keine Compliance-Funktion/Rechtsprüfung; Suche findet nur lokale Hinweise.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HighlightedText.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/lib/hrSearchIndex.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-06",
+      "DOMAIN_NAME": "Compensation and Benefits",
+      "FEATURE_ID": "HR-SEARCH-01",
+      "FEATURE_NAME": "Zentrale HR-Suche",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Suche über Benefits-/Arbeitsbedingungenstexte in Stellen-/New-Work-Inhalten",
+      "UNSUPPORTED_SUBTASKS": "Vergütungs-/Payroll-/Benefits-Administration, Gehaltsdaten, Compensation-Engine",
+      "PRODUCT_BOUNDARY": "Nur Textsuche in lokalen Entwürfen; keine Compensation-Funktion.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HighlightedText.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/lib/hrSearchIndex.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-SEARCH-01",
+      "FEATURE_NAME": "Zentrale HR-Suche",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_AND_TESTED",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Lokale Suche über Prozess-, Fristen-, Dashboard- und Datenvorschauinhalte des HR-Workspace",
+      "UNSUPPORTED_SUBTASKS": "HRIS-/ERP-/Payroll-Suche, Dokumentenmanagement, externe Systeme",
+      "PRODUCT_BOUNDARY": "Read-only-Suche über 11 lokale Bereiche; Data Exchange/Settings/Platzhalterwerte ausgeschlossen; kein Speichern/Netzwerk.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HighlightedText.tsx",
+        "src/components/HrWorkspaceSearch.test.tsx",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.test.ts",
+        "src/lib/hrSearchIndex.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-DATA-01",
+      "FEATURE_NAME": "Lokaler Datenarbeitsbereich / Data Exchange Preview",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_PARTIAL",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Read-only-Vorschau von Job-/Requirements-/New-Work-/Interview-Daten als lokale Datensicht",
+      "UNSUPPORTED_SUBTASKS": "Bewerberdatenbank, ATS-Export, Recruiting-Pipeline, Kandidatenverwaltung",
+      "PRODUCT_BOUNDARY": "Nur lokale Read-only-Vorschau; kein Export/Import/Apply; Datenbereich enthält synthetische/benutzerautorisierte/abgeleitete Daten.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDataWorkspace.tsx",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "src/lib/hrWorkspaceData.test.ts",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/mocef/hr/types.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-04",
+      "DOMAIN_NAME": "Employee Relations",
+      "FEATURE_ID": "HR-DATA-01",
+      "FEATURE_NAME": "Lokaler Datenarbeitsbereich / Data Exchange Preview",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_PARTIAL",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Read-only-Vorschau von Kommunikations-/Freigabedaten als lokale Datensicht",
+      "UNSUPPORTED_SUBTASKS": "Employee-Relations-Falldaten, Versand, HRIS-Dokumentenmanagement",
+      "PRODUCT_BOUNDARY": "Nur Vorschau; keine Kommunikations-/Fallbearbeitung, kein Export.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDataWorkspace.tsx",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "src/lib/hrWorkspaceData.test.ts",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/mocef/hr/types.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-DATA-01",
+      "FEATURE_NAME": "Lokaler Datenarbeitsbereich / Data Exchange Preview",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_PARTIAL",
+      "MAPPING_CLASSIFICATION": "INDIRECT_FUNCTIONAL_SUPPORT",
+      "SUPPORTED_SUBTASK": "Read-only-Vorschau von Prozess-/Fristen-/Report-Kategorien im lokalen Datenarbeitsbereich (9 MOCEF-Kategorien)",
+      "UNSUPPORTED_SUBTASKS": "HRIS/ERP-Datenexport/-import, Datenbank, Redaktion/Konfliktlösung, Persistenz",
+      "PRODUCT_BOUNDARY": "IMPLEMENTED_PARTIAL: Preview/Feldauswahl; kein Export/Import/Apply/Redaktion; MOCEF-Vertrag Draft.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDataWorkspace.tsx",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "src/lib/hrWorkspaceData.test.ts",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/mocef/hr/types.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-08"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-MOCEF-01",
+      "FEATURE_NAME": "HR-MOCEF-Exchange-Contract v1 Alpha",
+      "FEATURE_IMPLEMENTATION_STATUS": "IMPLEMENTED_PARTIAL",
+      "MAPPING_CLASSIFICATION": "CONCEPTUAL_OVERLAP",
+      "SUPPORTED_SUBTASK": "Standardisierter HR-Datenaustauschvertrag/Validator als technische Draft-Bibliothek",
+      "UNSUPPORTED_SUBTASKS": "HRIS-/Payroll-/ATS-Integration, Export/Import/Apply, produktive Datenhaltung, Redaktions-/Konfliktlösung",
+      "PRODUCT_BOUNDARY": "Draft/unpubliziert; nur Typen/Validator/Serializer/Fixtures; keine UI/Transport/Persistenz; OD-HR-08 offen.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/mocef/hr/serializer.ts",
+        "src/lib/mocef/hr/types.ts",
+        "src/lib/mocef/hr/validator.test.ts",
+        "src/lib/mocef/hr/validator.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-08"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-SETTINGS-01",
+      "FEATURE_NAME": "HR-interne Einstellungen",
+      "FEATURE_IMPLEMENTATION_STATUS": "UI_PLACEHOLDER",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine HR-Settings-Funktion; explizit als nicht implementiert gekennzeichneter Platzhalter mit Verweis auf Career-Kontoeinstellungen",
+      "UNSUPPORTED_SUBTASKS": "HR-System-/Kontoeinstellungen, Benutzer-/Rollenverwaltung, HRIS-/Payroll-Konfiguration",
+      "PRODUCT_BOUNDARY": "UI_PLACEHOLDER; keine Eingaben/Daten/API/Persistenz; OD-HR-04 PENDING_OWNER.",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkspaceNavigation.test.tsx",
+        "src/components/HrWorkspaceShell.tsx",
+        "src/lib/hrNavigation.test.ts",
+        "src/lib/hrNavigation.ts"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-04"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-DOC-01",
+      "FEATURE_NAME": "HR-Dokumenterzeugung/Export",
+      "FEATURE_IMPLEMENTATION_STATUS": "DOCUMENTED_ONLY",
+      "MAPPING_CLASSIFICATION": "CONCEPTUAL_OVERLAP",
+      "SUPPORTED_SUBTASK": "Nur documentContext-Metadaten im HR-MOCEF-Vertrag; thematische Nähe zu HR-Dokumentation",
+      "UNSUPPORTED_SUBTASKS": "Dokumentgenerierung, Vorlagen, PDF/DOCX/Markdown-Export, HR-Ablage/DMS",
+      "PRODUCT_BOUNDARY": "DOCUMENTED_ONLY; kein Generator/Download; OD-HR-08 offen.",
+      "SOURCE_EVIDENCE": [
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-08"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-VIZ-01",
+      "FEATURE_NAME": "HR-Visualisierung/Diagramme",
+      "FEATURE_IMPLEMENTATION_STATUS": "DOCUMENTED_ONLY",
+      "MAPPING_CLASSIFICATION": "CONCEPTUAL_OVERLAP",
+      "SUPPORTED_SUBTASK": "Nur visualizationContext-Metadaten; thematische Nähe zu HR-Diagrammen/Visualisierung",
+      "UNSUPPORTED_SUBTASKS": "HR-Dashboards/Organigramme/Diagramme, BI, Export, Renderer",
+      "PRODUCT_BOUNDARY": "DOCUMENTED_ONLY; kein Renderer/Adapter; OD-HR-08 offen.",
+      "SOURCE_EVIDENCE": [
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-08"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-AI-01",
+      "FEATURE_NAME": "Externer HR-AI-Transport",
+      "FEATURE_IMPLEMENTATION_STATUS": "DOCUMENTED_ONLY",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine AI-Transportfunktion in Target A; nur inerte aiTransportContext-Metadaten im MOCEF-Draft",
+      "UNSUPPORTED_SUBTASKS": "Externe AI-/LLM-Dienste, AI-Adapter, Provider-/Consent-/Kostenbetrieb, HR-System-AI",
+      "PRODUCT_BOUNDARY": "DOCUMENTED_ONLY; Target A ausdrücklich ohne externe AI (OD-HR-12 APPROVED: external_ai_calls=false, additional_ai_billing=false); B/C nicht autorisiert.",
+      "SOURCE_EVIDENCE": [
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": false,
+      "OWNER_DECISION_REFS": []
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-BACKEND-01",
+      "FEATURE_NAME": "HR-Persistenz, API, Rollen und Mehrbenutzerbetrieb",
+      "FEATURE_IMPLEMENTATION_STATUS": "NOT_IMPLEMENTED",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine HR-Persistenz/API/Rollen/Mandantenfähigkeit; Target A bleibt lokale React-In-Memory-Anwendung",
+      "UNSUPPORTED_SUBTASKS": "HR-Datenbank/API/HRIS/ERP, Rollen/Rechte, Mehrbenutzerbetrieb, Backup/Retention, Persistenz",
+      "PRODUCT_BOUNDARY": "NOT_IMPLEMENTED; Target A In-Memory-only (OD-HR-05 APPROVED); Zielbild B nicht autorisiert (OD-HR-02 offen).",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-02",
+        "OD-HR-05"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-04",
+      "DOMAIN_NAME": "Employee Relations",
+      "FEATURE_ID": "HR-COLLAB-01",
+      "FEATURE_NAME": "HR-Teamzusammenarbeit und Freigabeprozesse",
+      "FEATURE_IMPLEMENTATION_STATUS": "NOT_IMPLEMENTED",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine Employee-Relations-/Teamkollaborationsfunktionen, keine echten Freigabe-/Konfliktprozesse, keine gemeinsamen Entwürfe/Audit-Historie",
+      "UNSUPPORTED_SUBTASKS": "Employee-Relations-Fallmanagement, Konfliktmanagement, Teamaufgaben, echte Freigaben, Audit",
+      "PRODUCT_BOUNDARY": "NOT_IMPLEMENTED; Zielbild B optional/nicht autorisiert (OD-HR-02 offen).",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-02"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-COLLAB-01",
+      "FEATURE_NAME": "HR-Teamzusammenarbeit und Freigabeprozesse",
+      "FEATURE_IMPLEMENTATION_STATUS": "NOT_IMPLEMENTED",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine Organisations-/Teamverwaltung, Rollen, Aufgaben, echten Freigabeprozesse oder kontrollierten Datenlebenszyklen",
+      "UNSUPPORTED_SUBTASKS": "Organisations-/Rollenmanagement, HRIS-Workflows, Aufgaben-/Statusverwaltung, Audit/Datenlebenszyklus",
+      "PRODUCT_BOUNDARY": "NOT_IMPLEMENTED; Target B nicht autorisiert (OD-HR-02 offen).",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-02"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "FEATURE_ID": "HR-ATS-01",
+      "FEATURE_NAME": "Recruiting-/ATS-Plattform und Integrationen",
+      "FEATURE_IMPLEMENTATION_STATUS": "NOT_IMPLEMENTED",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine Bewerberakten, Recruiting-Pipeline, Kandidatenrangliste, Kommunikationshistorie, Terminverwaltung oder ATS-Schnittstelle",
+      "UNSUPPORTED_SUBTASKS": "Operative Auswahl, Kandidatenverwaltung, Bewerberkommunikation, Kalender, ATS/HRIS-Schnittstellen, mandantenfähiger Betrieb",
+      "PRODUCT_BOUNDARY": "NOT_IMPLEMENTED; Zielbild C Future Option/nicht autorisiert (OD-HR-03 offen).",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-03"
+      ]
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "FEATURE_ID": "HR-ATS-01",
+      "FEATURE_NAME": "Recruiting-/ATS-Plattform und Integrationen",
+      "FEATURE_IMPLEMENTATION_STATUS": "NOT_IMPLEMENTED",
+      "MAPPING_CLASSIFICATION": "NO_CURRENT_SUPPORT",
+      "SUPPORTED_SUBTASK": "Keine ATS-/HRIS-Plattformintegration oder mandantenfähige Recruiting-Administration",
+      "UNSUPPORTED_SUBTASKS": "Systemintegration, Organisationsverwaltung, operativer ATS-Betrieb",
+      "PRODUCT_BOUNDARY": "NOT_IMPLEMENTED; Zielbild C Future Option/nicht autorisiert (OD-HR-03 offen).",
+      "SOURCE_EVIDENCE": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "CONFIDENCE": "HIGH",
+      "ROADMAP_RELATION": "REFERENCE_ONLY",
+      "OWNER_DECISION_REQUIRED": true,
+      "OWNER_DECISION_REFS": [
+        "OD-HR-03"
+      ]
+    }
+  ],
+  "domainCoverage": [
+    {
+      "DOMAIN_ID": "HRD-01",
+      "DOMAIN_NAME": "Recruitment and Selection",
+      "EXTERNAL_REFERENCE": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+      "DIRECT_FUNCTIONAL_SUPPORT_COUNT": 6,
+      "INDIRECT_FUNCTIONAL_SUPPORT_COUNT": 6,
+      "CONCEPTUAL_OVERLAP_COUNT": 0,
+      "NO_CURRENT_SUPPORT_COUNT": 1,
+      "NOT_VERIFIED_COUNT": 0,
+      "TOTAL_MAPPING_ROWS": 13,
+      "SUPPORTED_SUBTASKS": [
+        "Analyse von Freigabestufen/Engpässen in einem recruitingbezogenen Prozessentwurf als Vorbereitung",
+        "Anforderungen kategorisieren, auf Duplikate/Ambiguität/Konflikte prüfen und menschlichen Review vorbereiten",
+        "Bewerberbezogene Kommunikationsvorlagen (Bestätigung, Einladung, Umplanung, fehlende Infos, Status, respektvolle Absage) lokal formulieren/validieren/kopieren",
+        "Deterministische Interviewvorbereitung: Ziel, Kategorien, Fragen, Follow-ups, Agenda, Dauer und Quellenbezug",
+        "Klärung von Arbeitsbedingungen/Benefits eines Stellenentwurfs für Recruiting-Vorbereitung und Rollenkommunikation",
+        "Lokale Fristen-/Abhängigkeitsanalyse für recruitingbezogene Prozessaktivitäten (überfällig, Terminkonflikt, kritische Abhängigkeit, Schätzung)",
+        "Lokale Suche über Stellenbeschreibung, Anforderungen, Interview- und Kommunikationsinhalte zur Recruiting-Vorbereitung",
+        "Read-only-Vorschau von Job-/Requirements-/New-Work-/Interview-Daten als lokale Datensicht",
+        "Recruiting-/Auswahlprozess lokal modellieren, Original/Vorschlag vergleichen und Engpässe/Abhängigkeiten als Potenzialhinweise prüfen",
+        "Recruiting-Prozess auf potenzielle Redundanz/unnötige Übergaben als Denkhilfe prüfen",
+        "Sichere Interviewkriterien fail-closed filtern (BLOCK/REVIEW) und aus Fragen/Agenda/Toggles ausschließen",
+        "Stellenbeschreibung und Anforderungen lokal entwerfen, prüfen, in Vorschau betrachten und explizit bestätigt ersetzen"
+      ],
+      "UNSUPPORTED_SUBTASKS": [
+        "Bewerber-/Kandidatensuche, ATS-Suche, externe Jobbörsen-/Websuche, Bewerberdatenbank",
+        "Bewerber-Pipeline, Kandidatenverwaltung, operative Auswahl, Prozessausführung, ATS-Integration",
+        "Bewerberauswahl/-bewertung, Scoring/Ranking, Kandidatenakte, Kalender-/Versandintegration, Interviewprotokoll",
+        "Bewerberdatenbank, ATS-Export, Recruiting-Pipeline, Kandidatenverwaltung",
+        "Bewerberverwaltung, Auswahlentscheidung, ATS, Kandidatenkommunikation",
+        "Bewerberverwaltung, Auswahlentscheidung, operative Freigabe, ATS-Integration",
+        "Externe Bewerberbewertung, Kandidaten-Screening/Ranking, Auswahlentscheidung, ATS-Anbindung",
+        "Kalenderbuchung, Kandidatenkommunikation, operative Terminplanung, ATS",
+        "Nachrichtenversand, E-Mail-/ATS-/CRM-Integration, Bewerberakte, automatische Kommunikation",
+        "Operative Auswahl, Kandidatenverwaltung, Bewerberkommunikation, Kalender, ATS/HRIS-Schnittstellen, mandantenfähiger Betrieb",
+        "Rechtskonformitätsprüfung, vollständige Diskriminierungsprüfung, Kandidatenbewertung, Auswahlentscheidung",
+        "Stellenausschreibung/Vacancy-Management, Veröffentlichung, Bewerberverwaltung, Auswahlentscheidung"
+      ],
+      "DOMAIN_BOUNDARY": "Recruiting-Vorbereitung und Stellen-/Interview-/Prozessanalyse; keine Bewerberverwaltung, Auswahlentscheidung oder Kandidatenrangliste.",
+      "INTERPRETATION_NOTE": "Counts are mapping-row counts, not completion percentages or product maturity; HRD-03 has no direct/indirect current support."
+    },
+    {
+      "DOMAIN_ID": "HRD-02",
+      "DOMAIN_NAME": "Performance Management",
+      "EXTERNAL_REFERENCE": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+      "DIRECT_FUNCTIONAL_SUPPORT_COUNT": 0,
+      "INDIRECT_FUNCTIONAL_SUPPORT_COUNT": 5,
+      "CONCEPTUAL_OVERLAP_COUNT": 0,
+      "NO_CURRENT_SUPPORT_COUNT": 0,
+      "NOT_VERIFIED_COUNT": 0,
+      "TOTAL_MAPPING_ROWS": 5,
+      "SUPPORTED_SUBTASKS": [
+        "Abgeleitetes Komplexitäts-/Prozessmaß (13 Kennzahlen, Original/Vorschlag/Delta) als Organisationsanalyse",
+        "Analyse von acht Arbeits-/Rahmenbedingungen (Arbeitszeit, Remote, Flexibilität, Entwicklung, Benefits, Rollentransparenz, Autonomie, Zusammenarbeit) als Organisations-/Stellenkontext",
+        "Lokale Suche über New-Work- und Prozessinhalte für organisatorische Analyse",
+        "Organisatorische Prozess-/Ablaufanalyse und Verbesserungsvorschläge (Potenzial)",
+        "Potenzielle Redundanzen/vermeidbare manuelle Schritte in Organisationsprozessen als Verbesserungshinweis"
+      ],
+      "UNSUPPORTED_SUBTASKS": [
+        "Leistungsbeurteilung, gemessene Einsparungen, Prozessausführung, individuelle Performance-Daten",
+        "Mitarbeiter-/Performance-Daten, Leistungsbeurteilung, HRIS-Suche",
+        "Mitarbeiterleistungsbeurteilung, Zielvereinbarung, KPI-/Performance-Review, Überwachung, Feedback-/Disziplinarprozesse",
+        "Mitarbeiterleistungsbewertung, Ziel-/Bonus-/Disziplinarprozesse, individuelle Performance-Daten",
+        "Mitarbeiterleistungsmessung, gemessene Einsparungen, Performance-KPIs, individuelle Bewertung"
+      ],
+      "DOMAIN_BOUNDARY": "Prozess-/Organisationsanalyse und Arbeitsrahmendesign; keine Mitarbeiterleistungsbeurteilung, Zielvereinbarung oder Überwachung.",
+      "INTERPRETATION_NOTE": "Counts are mapping-row counts, not completion percentages or product maturity; HRD-03 has no direct/indirect current support."
+    },
+    {
+      "DOMAIN_ID": "HRD-03",
+      "DOMAIN_NAME": "Career Counseling",
+      "EXTERNAL_REFERENCE": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+      "DIRECT_FUNCTIONAL_SUPPORT_COUNT": 0,
+      "INDIRECT_FUNCTIONAL_SUPPORT_COUNT": 0,
+      "CONCEPTUAL_OVERLAP_COUNT": 0,
+      "NO_CURRENT_SUPPORT_COUNT": 1,
+      "NOT_VERIFIED_COUNT": 0,
+      "TOTAL_MAPPING_ROWS": 1,
+      "SUPPORTED_SUBTASKS": [],
+      "UNSUPPORTED_SUBTASKS": [
+        "Karriereberatung, Laufbahnentwicklung, Coaching, Bewerbungsunterstützung im HR-Workspace"
+      ],
+      "DOMAIN_BOUNDARY": "Career Workspace bleibt separates Career-Produkt; HR-Workspace ist kein Career-Counseling und überträgt keine Career-Funktionen automatisch.",
+      "INTERPRETATION_NOTE": "Counts are mapping-row counts, not completion percentages or product maturity; HRD-03 has no direct/indirect current support."
+    },
+    {
+      "DOMAIN_ID": "HRD-04",
+      "DOMAIN_NAME": "Employee Relations",
+      "EXTERNAL_REFERENCE": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+      "DIRECT_FUNCTIONAL_SUPPORT_COUNT": 0,
+      "INDIRECT_FUNCTIONAL_SUPPORT_COUNT": 5,
+      "CONCEPTUAL_OVERLAP_COUNT": 0,
+      "NO_CURRENT_SUPPORT_COUNT": 1,
+      "NOT_VERIFIED_COUNT": 0,
+      "TOTAL_MAPPING_ROWS": 6,
+      "SUPPORTED_SUBTASKS": [
+        "Analyse von Freigabestufen, Engpässen und Verantwortlichkeiten in HR-Abläufen als Vorbereitung",
+        "Lokale Suche über Kommunikations-, Prozess- und Freigabeinhalte für HR-Ablaufvorbereitung",
+        "Prozessanalyse als Denkhilfe für HR-Abläufe/Übergaben (u. a. Kommunikations-/Freigabebezüge im weiteren Sinn)",
+        "Read-only-Vorschau von Kommunikations-/Freigabedaten als lokale Datensicht",
+        "Vorlagen für respektvolle/neutrale Kommunikation und interne Koordination als Entwurfshilfe"
+      ],
+      "UNSUPPORTED_SUBTASKS": [
+        "Employee-Relations-Falldaten, Versand, HRIS-Dokumentenmanagement",
+        "Employee-Relations-Fallmanagement, Konfliktbearbeitung, Disziplinarmaßnahmen, rechtliche Bewertung",
+        "Employee-Relations-Fallmanagement, Konfliktmanagement, Teamaufgaben, echte Freigaben, Audit",
+        "Employee-Relations-Fälle, Konflikt-/Disziplinardaten, Kommunikationsversand",
+        "Mitarbeiterbeziehungen-Fallmanagement, Konfliktbearbeitung, Versand, rechtliche Bewertung",
+        "Mitarbeiterbeziehungen/Konfliktmanagement, echte Freigabeerteilung, Aufgaben-/Kommunikationsausführung"
+      ],
+      "DOMAIN_BOUNDARY": "Kommunikations-/Prozess-/Freigabeanalyse als Vorbereitungshilfe; kein Employee-Relations-Fallmanagement, Konflikt-/Disziplinarverfahren oder Versand.",
+      "INTERPRETATION_NOTE": "Counts are mapping-row counts, not completion percentages or product maturity; HRD-03 has no direct/indirect current support."
+    },
+    {
+      "DOMAIN_ID": "HRD-05",
+      "DOMAIN_NAME": "Employment Law Compliance",
+      "EXTERNAL_REFERENCE": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+      "DIRECT_FUNCTIONAL_SUPPORT_COUNT": 0,
+      "INDIRECT_FUNCTIONAL_SUPPORT_COUNT": 3,
+      "CONCEPTUAL_OVERLAP_COUNT": 1,
+      "NO_CURRENT_SUPPORT_COUNT": 0,
+      "NOT_VERIFIED_COUNT": 0,
+      "TOTAL_MAPPING_ROWS": 4,
+      "SUPPORTED_SUBTASKS": [
+        "Lokale Suche über Safety-Warnungen und Anforderungsprüfhinweise als Vorbereitungshilfe",
+        "Regelbasierte Hinweise auf ambivalente/widersprüchliche Anforderungsformulierungen und Arbeitsformkonflikte als Prüfhilfe",
+        "Regelbasierte Warnung vor sensiblen Interviewkriterien als vorbereitende Schutzmaßnahme"
+      ],
+      "UNSUPPORTED_SUBTASKS": [
+        "Arbeitsrechtliche Bewertung, Rechtsberatung, verbindliche Compliance-Freigabe, AGG-/DSGVO-/Betriebsratsprüfung",
+        "Arbeitsrechtliche Prüfung/Bewertung, Rechtsberatung, verbindliche Compliance-Freigabe, AGG-/DSGVO-/Betriebsratsprüfung",
+        "Arbeitsrechtliche Recherche/Bewertung, Compliance-Datenbank, Rechtsberatung",
+        "Rechtsprüfung, Diskriminierungs-/AGG-/DSGVO-Bewertung, verbindliche Compliance-Freigabe"
+      ],
+      "DOMAIN_BOUNDARY": "Safety-/Requirements-Hinweise sind unterstützende Heuristiken; keine vollständige arbeitsrechtliche Prüfung, keine Rechtsberatung, keine Rechtskonformitätsbehauptung.",
+      "INTERPRETATION_NOTE": "Counts are mapping-row counts, not completion percentages or product maturity; HRD-03 has no direct/indirect current support."
+    },
+    {
+      "DOMAIN_ID": "HRD-06",
+      "DOMAIN_NAME": "Compensation and Benefits",
+      "EXTERNAL_REFERENCE": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+      "DIRECT_FUNCTIONAL_SUPPORT_COUNT": 0,
+      "INDIRECT_FUNCTIONAL_SUPPORT_COUNT": 3,
+      "CONCEPTUAL_OVERLAP_COUNT": 0,
+      "NO_CURRENT_SUPPORT_COUNT": 0,
+      "NOT_VERIFIED_COUNT": 0,
+      "TOTAL_MAPPING_ROWS": 3,
+      "SUPPORTED_SUBTASKS": [
+        "Benefits- und Arbeitsbedingungen im Stellenentwurf dokumentieren und auf Klarheit prüfen",
+        "Benefits-/Entwicklungs-/Arbeitsbedingungen im Jobentwurf sichtbar machen und auf fehlende/ambivalente Angaben prüfen",
+        "Lokale Suche über Benefits-/Arbeitsbedingungenstexte in Stellen-/New-Work-Inhalten"
+      ],
+      "UNSUPPORTED_SUBTASKS": [
+        "Vergütungs-/Gehaltsmanagement, Benefits-Administration, Payroll, Benchmarking, Compensation-Engine",
+        "Vergütungs-/Payroll-/Benefits-Administration, Gehaltsdaten, Compensation-Engine",
+        "Vergütungsmanagement, Gehaltsbänder, Benefits-Administration, Payroll, Benchmarking"
+      ],
+      "DOMAIN_BOUNDARY": "Benefits/Arbeitsbedingungen können im Stellenentwurf dokumentiert/geklärt werden; keine Vergütungs-/Payroll-/Benefits-Administration oder Compensation-Engine.",
+      "INTERPRETATION_NOTE": "Counts are mapping-row counts, not completion percentages or product maturity; HRD-03 has no direct/indirect current support."
+    },
+    {
+      "DOMAIN_ID": "HRD-07",
+      "DOMAIN_NAME": "Administration, Payroll and HR Systems",
+      "EXTERNAL_REFERENCE": "Owner-provided external orientation model (LinkedIn screenshot headlines); not a binding HR standard",
+      "DIRECT_FUNCTIONAL_SUPPORT_COUNT": 0,
+      "INDIRECT_FUNCTIONAL_SUPPORT_COUNT": 9,
+      "CONCEPTUAL_OVERLAP_COUNT": 4,
+      "NO_CURRENT_SUPPORT_COUNT": 5,
+      "NOT_VERIFIED_COUNT": 0,
+      "TOTAL_MAPPING_ROWS": 18,
+      "SUPPORTED_SUBTASKS": [
+        "Analyse potenzieller Redundanzen in administrativen HR-Prozessen",
+        "Kontexttrennung Career/HR und lokale Arbeitsbereichsauswahl als Voraussetzung für lokale HR-Werkzeuge",
+        "Lokale Approval-Stufenanalyse/Engpassidentifikation für administrative HR-Prozesse",
+        "Lokale Dokumentation/Vergleich von HR-Prozessen und administrativen Abläufen",
+        "Lokale Fristen-/Abhängigkeitsanalyse administrativer HR-Aktivitäten",
+        "Lokale Navigation und Übersicht über HR-Themenbereiche",
+        "Lokale Suche über Prozess-, Fristen-, Dashboard- und Datenvorschauinhalte des HR-Workspace",
+        "Read-only-Bürokratie-/Komplexitätsübersicht für HR-Prozesse",
+        "Read-only-Vorschau von Prozess-/Fristen-/Report-Kategorien im lokalen Datenarbeitsbereich (9 MOCEF-Kategorien)"
+      ],
+      "UNSUPPORTED_SUBTASKS": [
+        "Dokumentgenerierung, Vorlagen, PDF/DOCX/Markdown-Export, HR-Ablage/DMS",
+        "Echte HR-Administration, Personaldaten, Kennzahlen/Reporting, Systemübersicht",
+        "Externe AI-/LLM-Dienste, AI-Adapter, Provider-/Consent-/Kostenbetrieb, HR-System-AI",
+        "HR-Dashboards/Organigramme/Diagramme, BI, Export, Renderer",
+        "HR-Datenbank/API/HRIS/ERP, Rollen/Rechte, Mehrbenutzerbetrieb, Backup/Retention, Persistenz",
+        "HR-System-/Kontoeinstellungen, Benutzer-/Rollenverwaltung, HRIS-/Payroll-Konfiguration",
+        "HR-Systemadministration, Rollen/Rechte, Payroll/HRIS, Persistenz",
+        "HR-Systemadministration, externe Portale, Rollen-/Rechteverwaltung, HRIS-Navigation",
+        "HRIS-/ERP-/Payroll-Suche, Dokumentenmanagement, externe Systeme",
+        "HRIS-/Payroll-/ATS-Integration, Export/Import/Apply, produktive Datenhaltung, Redaktions-/Konfliktlösung",
+        "HRIS-Workflow-Engine, echte Genehmigungen, Rollen-/Rechteausführung, Persistenz",
+        "HRIS/ERP-Datenexport/-import, Datenbank, Redaktion/Konfliktlösung, Persistenz",
+        "HRIS/ERP-Reporting, gemessene Administration, Export/BI, Persistenz",
+        "HRIS/ERP/Payroll-Administration, Prozessausführung, Rollen/Rechte, Persistenz",
+        "HRIS/Payroll-Ausführung, gemessene Einsparungen, Prozessautomatisierung, Persistenz",
+        "Kalenderbuchung, Benachrichtigung, operative Terminplanung, HRIS-Aufgabenverwaltung, Persistenz",
+        "Organisations-/Rollenmanagement, HRIS-Workflows, Aufgaben-/Statusverwaltung, Audit/Datenlebenszyklus",
+        "Systemintegration, Organisationsverwaltung, operativer ATS-Betrieb"
+      ],
+      "DOMAIN_BOUNDARY": "Lokale Analyse-/Vorbereitungswerkzeuge und Datenvorschau; keine HRIS-/ERP-/Payroll-/Zeiterfassungsadministration, keine Persistenz/Backend-Rollen, keine Systemintegration.",
+      "INTERPRETATION_NOTE": "Counts are mapping-row counts, not completion percentages or product maturity; HRD-03 has no direct/indirect current support."
+    }
+  ],
+  "gaps": [
+    {
+      "gapId": "GAP-01",
+      "domainIds": [
+        "HRD-01",
+        "HRD-05"
+      ],
+      "classification": "EXISTING_TARGET_A_GAP",
+      "title": "F05 Dokumentierter LOW-Restpunkt der editierbaren Vorschau",
+      "description": "F05 bleibt als bestehender LOW-Restpunkt der HR-Safety-/UX-Evidenz offen und unverändert; keine neue Bewertung oder Korrektur in dieser Discovery.",
+      "currentState": "LOW / OPEN; im Findings-Register/UX-Register dokumentiert; keine Produktänderung.",
+      "relatedFeatureIds": [
+        "HR-INT-01",
+        "HR-INT-SAFE-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_ACCEPTANCE_MATRIX.json",
+        "docs/hr/product-roadmap/HR_UX_ACCESSIBILITY_REGISTER.md",
+        "docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md"
+      ],
+      "ownerDecisionRequired": true,
+      "ownerDecisionRefs": [
+        "OD-HR-06"
+      ],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Wave B gezielt autorisieren; kein Fix ohne reproduzierten Befund/separate Freigabe."
+    },
+    {
+      "gapId": "GAP-02",
+      "domainIds": [
+        "HRD-07"
+      ],
+      "classification": "EXISTING_TARGET_A_GAP",
+      "title": "Back-to-Top/Demo-Reset mögliche Überdeckung (nicht reproduziert)",
+      "description": "Mögliche Überdeckung zwischen „Nach oben“ und „Demo zurücksetzen“ wurde beobachtet, aber nicht reproduziert; separater Demo-Reset betrifft nur lokalen Overview-Snapshot, nicht globalen Demo-Modus.",
+      "currentState": "OBSERVED_NOT_REPRODUCED; kein Layoutfix; Wave B gezielter Test offen.",
+      "relatedFeatureIds": [
+        "HR-NAV-01",
+        "HR-OVERVIEW-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_UX_ACCESSIBILITY_REGISTER.md",
+        "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md"
+      ],
+      "ownerDecisionRequired": true,
+      "ownerDecisionRefs": [
+        "OD-HR-07"
+      ],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Gezielten Reproduktionstest in Wave B planen; erst bei Befund separaten Fix beantragen."
+    },
+    {
+      "gapId": "GAP-03",
+      "domainIds": [
+        "HRD-01",
+        "HRD-02",
+        "HRD-03",
+        "HRD-04",
+        "HRD-05",
+        "HRD-06",
+        "HRD-07"
+      ],
+      "classification": "EXISTING_TARGET_A_GAP",
+      "title": "Manueller Screenreader-/A11y-Test nicht ausgeführt",
+      "description": "Manueller Screenreader-Test ist NOT_RUN; keine WCAG-Konformitätsbehauptung; bestehende automatisierte UX-/A11y-Evidenz vorhanden.",
+      "currentState": "NOT_RUN; im UX-Register dokumentiert; Wave-B-Prüfung offen.",
+      "relatedFeatureIds": [
+        "HR-WM-01",
+        "HR-NAV-01",
+        "HR-SEARCH-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_WAVE_A_ACCEPTANCE_MATRIX.json",
+        "docs/hr/product-roadmap/HR_UX_ACCESSIBILITY_REGISTER.md"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "In separat autorisierter Wave B gezielte manuelle Screenreader-/Tastaturprüfung ergänzen."
+    },
+    {
+      "gapId": "GAP-30",
+      "domainIds": [
+        "HRD-07"
+      ],
+      "classification": "DOCUMENTATION_CLARIFICATION",
+      "title": "HR-Settings-Platzhalter klar als nicht implementiert kommunizieren",
+      "description": "Der HR-interne Einstellungen-Bereich ist ein UI_PLACEHOLDER ohne Funktion; Verweis auf Career-Kontoeinstellungen; OD-HR-04 ist offen.",
+      "currentState": "UI_PLACEHOLDER / OD-HR-04 PENDING_OWNER; keine HR-Settings-Funktion versprochen.",
+      "relatedFeatureIds": [
+        "HR-SETTINGS-01",
+        "HR-WM-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "src/components/HrWorkspaceShell.tsx"
+      ],
+      "ownerDecisionRequired": true,
+      "ownerDecisionRefs": [
+        "OD-HR-04"
+      ],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Platzhaltertext klären; keine Settings-Funktion ohne OD-HR-04 umsetzen."
+    },
+    {
+      "gapId": "GAP-31",
+      "domainIds": [
+        "HRD-01",
+        "HRD-02",
+        "HRD-04",
+        "HRD-05",
+        "HRD-07"
+      ],
+      "classification": "DOCUMENTATION_CLARIFICATION",
+      "title": "Terminologie Workflow/Approval/Intelligence als Analyse/Vorbereitung schärfen",
+      "description": "Datei-/Komponentennamen können operativ wirken; UI/Doku/i18n stellen bereits klar: lokale Analyse/Vorbereitung, keine Ausführung, kein Versand, keine Freigabeerteilung.",
+      "currentState": "Begriffe vorhanden; Disclaimers in i18n/Quelle/Spezifikation vorhanden; kein Defekt.",
+      "relatedFeatureIds": [
+        "HR-PROC-01",
+        "HR-RED-01",
+        "HR-APPR-01",
+        "HR-REQ-01",
+        "HR-WORK-01",
+        "HR-COMM-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/i18n.tsx",
+        "src/lib/hrApprovalWorkflow.ts",
+        "src/lib/hrProcessRedundancy.ts"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Glossar/Disclaimer in Doku und UI konsistent beibehalten; keine operative Ausführung behaupten."
+    },
+    {
+      "gapId": "GAP-32",
+      "domainIds": [
+        "HRD-03"
+      ],
+      "classification": "DOCUMENTATION_CLARIFICATION",
+      "title": "Career-Workspace und HR-Workspace klar getrennt halten",
+      "description": "Career und HR sind getrennte Produktbereiche; HR-Workspace ist kein Career-Counseling und überträgt keine Career-Funktionen automatisch.",
+      "currentState": "Umschalter/Isolation vorhanden; Career Counseling nicht im HR-Inventar implementiert.",
+      "relatedFeatureIds": [
+        "HR-WM-01",
+        "HR-NAV-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/workspaceMode.ts",
+        "src/components/DashboardV2.tsx"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Produktgrenze in Doku/Kommunikation beibehalten; keine Career-Funktionen in HR verschieben."
+    },
+    {
+      "gapId": "GAP-33",
+      "domainIds": [
+        "HRD-02",
+        "HRD-04",
+        "HRD-05",
+        "HRD-07"
+      ],
+      "classification": "DOCUMENTATION_CLARIFICATION",
+      "title": "Safety-/Prozess-/Anforderungshinweise nicht als Rechts- oder Leistungsurteil darstellen",
+      "description": "Safety-Warnungen/Requirements-/Prozess-/Approval-/Dashboard-Hinweise sind heuristische Vorbereitungshilfen; keine vollständige arbeitsrechtliche Prüfung, kein Performance-Rating, keine operative Freigabe.",
+      "currentState": "In Spezifikation/i18n/Quelle als heuristisch/analytisch gekennzeichnet; keine Rechts-/Compliance-Garantie.",
+      "relatedFeatureIds": [
+        "HR-INT-SAFE-01",
+        "HR-REQ-01",
+        "HR-PROC-01",
+        "HR-APPR-01",
+        "HR-BUR-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/i18n.tsx",
+        "src/lib/hrBureaucracyDashboard.ts"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Disclaimers beibehalten; keine Rechtskonformitäts- oder Performance-Behauptungen."
+    },
+    {
+      "gapId": "GAP-10",
+      "domainIds": [
+        "HRD-01"
+      ],
+      "classification": "OUT_OF_SCOPE_DOMAIN_CAPABILITY",
+      "title": "Bewerberverwaltung, operative Auswahl, Ranking/Scoring, Kommunikationsversand und Terminmanagement fehlen",
+      "description": "Target A deckt Recruiting-Vorbereitung ab, nicht Bewerberakten, Recruiting-Pipeline, Kandidatenrangliste/Scoring, Auswahlentscheidung, automatischen Versand oder Terminbuchung.",
+      "currentState": "Nicht implementiert; HR-ATS-01 NOT_IMPLEMENTED; Zielbild C Future Option/nicht autorisiert.",
+      "relatedFeatureIds": [
+        "HR-ATS-01",
+        "HR-COMM-01",
+        "HR-INT-01",
+        "HR-JOB-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md"
+      ],
+      "ownerDecisionRequired": true,
+      "ownerDecisionRefs": [
+        "OD-HR-03"
+      ],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Keine Implementierung/Ranking-Behauptung in Target A; nur separate Produktcharta für Wave F."
+    },
+    {
+      "gapId": "GAP-11",
+      "domainIds": [
+        "HRD-02"
+      ],
+      "classification": "OUT_OF_SCOPE_DOMAIN_CAPABILITY",
+      "title": "Mitarbeiterleistungsmanagement (Ziele, Beurteilung, KPIs, Feedback/Überwachung) fehlt",
+      "description": "Performance Management ist nicht Teil des Target-A-Umfangs; New Work/Prozessanalyse sind keine Mitarbeiterleistungsbeurteilung.",
+      "currentState": "Nicht implementiert; HR-WORK-01/HR-PROC-01 nur indirekte Prozess-/Arbeitsrahmendiagnose.",
+      "relatedFeatureIds": [
+        "HR-WORK-01",
+        "HR-PROC-01",
+        "HR-BUR-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Nicht als Target-A-Funktion behandeln; keine individuelle Leistungsbewertung/Überwachung vorsehen."
+    },
+    {
+      "gapId": "GAP-12",
+      "domainIds": [
+        "HRD-03"
+      ],
+      "classification": "OUT_OF_SCOPE_DOMAIN_CAPABILITY",
+      "title": "Career Counseling/Coaching/Laufbahnentwicklung fehlt im HR-Workspace",
+      "description": "Career Counseling ist keine HR-Workspace-Funktion; Career Workspace bleibt ein separates Career-Produkt; keine automatische Übertragung von Career-Funktionen.",
+      "currentState": "Keine HR-Career-Counseling-Funktion; HR-WM-01 trennt CAREER/HR.",
+      "relatedFeatureIds": [
+        "HR-WM-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md",
+        "docs/hr/product-roadmap/HR_ARCHITECTURE_REUSE.md"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Produktbereiche getrennt lassen; keine Career-Funktionen in HR übertragen."
+    },
+    {
+      "gapId": "GAP-13",
+      "domainIds": [
+        "HRD-04"
+      ],
+      "classification": "OUT_OF_SCOPE_DOMAIN_CAPABILITY",
+      "title": "Employee-Relations-Fallmanagement, Konflikt-/Disziplinarverfahren und Versand fehlen",
+      "description": "Kommunikationsvorlagen und Prozess-/Freigabeanalysen sind Vorbereitungshilfen; kein Employee-Relations-Fallmanagement, keine Konflikt-/Disziplinarbearbeitung, kein Versand.",
+      "currentState": "Kein Employee-Relations-Modul; HR-COLLAB-01 NOT_IMPLEMENTED; kommunikationsnahe Features nur Entwurf/Analyse.",
+      "relatedFeatureIds": [
+        "HR-COMM-01",
+        "HR-PROC-01",
+        "HR-APPR-01",
+        "HR-COLLAB-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/i18n.tsx"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Keine operative Employee-Relations-/Versandfunktion in Target A."
+    },
+    {
+      "gapId": "GAP-14",
+      "domainIds": [
+        "HRD-05"
+      ],
+      "classification": "OUT_OF_SCOPE_DOMAIN_CAPABILITY",
+      "title": "Vollständige arbeitsrechtliche Compliance-Prüfung/Rechtsberatung fehlt",
+      "description": "Safety-/Requirements-Warnungen sind heuristische Vorbereitungshilfen, keine vollständige arbeitsrechtliche Prüfung, keine Rechtsberatung und keine Rechtskonformitätsgarantie.",
+      "currentState": "Keine Compliance-Engine/Rechtsbewertung; Safety blockiert sensible Interviewkriterien nur regelbasiert.",
+      "relatedFeatureIds": [
+        "HR-INT-SAFE-01",
+        "HR-REQ-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Keine Rechtskonformitäts-/Beratungsbehauptung; ggf. spätere Rechtsprüfung nur separat."
+    },
+    {
+      "gapId": "GAP-15",
+      "domainIds": [
+        "HRD-06"
+      ],
+      "classification": "OUT_OF_SCOPE_DOMAIN_CAPABILITY",
+      "title": "Compensation-/Payroll-/Benefits-Administration, Gehaltsbänder und Benchmarking fehlen",
+      "description": "Benefits/Arbeitsbedingungen können im Stellenentwurf dokumentiert werden; es gibt keine Vergütungs-/Payroll-/Benefits-Administration, Compensation-Engine oder Benchmarking.",
+      "currentState": "Keine Compensation-Engine; HR-JOB/HR-WORK nur Dokumentation/Klärung.",
+      "relatedFeatureIds": [
+        "HR-JOB-01",
+        "HR-WORK-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Außerhalb Target A; nicht als Compensation-Funktion bewerben."
+    },
+    {
+      "gapId": "GAP-16",
+      "domainIds": [
+        "HRD-07"
+      ],
+      "classification": "OUT_OF_SCOPE_DOMAIN_CAPABILITY",
+      "title": "HRIS/ERP/Payroll/Zeit-/Abwesenheitsadministration, Persistenz, Rollen und Systemintegration fehlen",
+      "description": "Target A ist eine lokale In-Memory-Assistenz; keine HRIS-/ERP-/Payroll-/Zeiterfassungsadministration, keine Persistenz/Backend-Rollen, keine HR-Systemintegration.",
+      "currentState": "HR-BACKEND-01 NOT_IMPLEMENTED; HR-COLLAB-01/HR-ATS-01 NOT_IMPLEMENTED; Ziele B/C nicht autorisiert (OD-HR-02/03 offen); OD-HR-05 In-Memory-only APPROVED.",
+      "relatedFeatureIds": [
+        "HR-BACKEND-01",
+        "HR-COLLAB-01",
+        "HR-ATS-01",
+        "HR-MOCEF-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md",
+        "docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md"
+      ],
+      "ownerDecisionRequired": false,
+      "ownerDecisionRefs": [],
+      "roadmapRelation": "REFERENCE_ONLY",
+      "recommendedAction": "Keine HRIS-/Payroll-Administration in Target A; optionale Team-/Integrationsplanung nur Wave D/E/F nach separater Freigabe."
+    },
+    {
+      "gapId": "GAP-20",
+      "domainIds": [
+        "HRD-01",
+        "HRD-05",
+        "HRD-07"
+      ],
+      "classification": "FUTURE_DISCOVERY_CANDIDATE",
+      "title": "Optionales HR-Dokument-/Diagramm-/Export-Werkzeug nur als Discovery-Kandidat",
+      "description": "HR-DOC-01/HR-VIZ-01 sind DOCUMENTED_ONLY; MOCEF-Vertrag ist Draft; kein Generator/Export/Renderer. Ein späteres optionales Werkzeug wäre eine Erweiterung außerhalb Target A.",
+      "currentState": "Nur Metadaten im MOCEF-Vertrag; kein Export/Import/Apply; Registry unpubliziert.",
+      "relatedFeatureIds": [
+        "HR-DOC-01",
+        "HR-VIZ-01",
+        "HR-MOCEF-01",
+        "HR-DATA-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-SCHEMA-REGISTRY-V1.json"
+      ],
+      "ownerDecisionRequired": true,
+      "ownerDecisionRefs": [
+        "OD-HR-08"
+      ],
+      "roadmapRelation": "DISCOVERY_CANDIDATE",
+      "recommendedAction": "Nur als Wave-E-Discovery-Kandidat dokumentieren; keine Implementierung; vorher Feldauswahl/Redaktion/Konfliktregeln/Datenschutz klären."
+    },
+    {
+      "gapId": "GAP-21",
+      "domainIds": [
+        "HRD-04",
+        "HRD-07"
+      ],
+      "classification": "FUTURE_DISCOVERY_CANDIDATE",
+      "title": "Optionales Team Workspace mit Persistenz/Rollen/Audit nur als Discovery-Kandidat",
+      "description": "HR-BACKEND-01/HR-COLLAB-01 sind NOT_IMPLEMENTED; Team-/Persistenz-/Rollen-/Freigabefunktionen sind zukünftige Wave-D-Option, nicht Target A.",
+      "currentState": "Nicht implementiert; OD-HR-02 PENDING_OWNER; Target A In-Memory-only.",
+      "relatedFeatureIds": [
+        "HR-BACKEND-01",
+        "HR-COLLAB-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md"
+      ],
+      "ownerDecisionRequired": true,
+      "ownerDecisionRefs": [
+        "OD-HR-02"
+      ],
+      "roadmapRelation": "DISCOVERY_CANDIDATE",
+      "recommendedAction": "Nur Wave-D-Planungsvariante; vorher Sicherheits-/Datenschutz-/Rollen-/Audit- und Rechtsprüfung; keine Persistenz in Target A."
+    },
+    {
+      "gapId": "GAP-22",
+      "domainIds": [
+        "HRD-01",
+        "HRD-07"
+      ],
+      "classification": "FUTURE_DISCOVERY_CANDIDATE",
+      "title": "Optionale MOCEF-/HR-System-/ATS-Integrationsschnittstelle nur als Discovery-Kandidat",
+      "description": "MOCEF-HR-Vertrag ist Draft; ATS/HRIS-Integrationen sind nicht autorisiert; externe Übertragung ist Target A ausgeschlossen.",
+      "currentState": "Kein Export/Import/Apply; keine Systemintegration; HR-ATS-01 NOT_IMPLEMENTED.",
+      "relatedFeatureIds": [
+        "HR-MOCEF-01",
+        "HR-ATS-01",
+        "HR-DATA-01"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md"
+      ],
+      "ownerDecisionRequired": true,
+      "ownerDecisionRefs": [
+        "OD-HR-08",
+        "OD-HR-03"
+      ],
+      "roadmapRelation": "DISCOVERY_CANDIDATE",
+      "recommendedAction": "Nur als Wave-E/F-Discovery-Kandidat führen; separate Vertrags-/Consent-/Sicherheits-/Rechtsprüfung; keine Integration in Target A."
+    }
+  ],
+  "gapSummary": {
+    "EXISTING_TARGET_A_GAP": 3,
+    "OUT_OF_SCOPE_DOMAIN_CAPABILITY": 7,
+    "FUTURE_DISCOVERY_CANDIDATE": 3,
+    "DOCUMENTATION_CLARIFICATION": 4,
+    "TOTAL_GAPS": 17
+  },
+  "recommendations": [
+    {
+      "recommendationId": "REC-01",
+      "group": "TARGET_A_CLARIFICATION",
+      "domainId": "HRD-07",
+      "relatedDomainIds": [
+        "HRD-01",
+        "HRD-02",
+        "HRD-04",
+        "HRD-05"
+      ],
+      "description": "Terminologie-Glossar und konsistente Disclaimers für „Workflow“, „Approval“ und „Intelligence“ als lokale Analyse/Vorbereitung pflegen; keine operative Ausführung suggerieren.",
+      "rationale": "Dokumentations- und UI-Prüfung zeigte klare Grenzen, aber potenziell missverständliche Komponenten-/Bereichsnamen.",
+      "expectedUserValue": "Nutzer verstehen, dass Vorschläge/Prozessanalysen Denkhilfen sind und keine Freigabe, Leistungsbewertung oder Rechtsprüfung ausführen.",
+      "productScopeImpact": "Reine Klarstellung innerhalb Target A; keine Funktionserweiterung.",
+      "architectureImpact": "Keiner.",
+      "dataImpact": "Keiner.",
+      "legalOrPrivacyReviewNeeded": false,
+      "dependencies": [
+        "HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+        "HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-02",
+      "group": "TARGET_A_CLARIFICATION",
+      "domainId": "HRD-01",
+      "relatedDomainIds": [
+        "HRD-05",
+        "HRD-07"
+      ],
+      "description": "Offene Qualitäts-/A11y-Punkte F05, Back-to-Top/Demo-Reset und manuellen Screenreader-Test in separat autorisierter Wave B gezielt prüfen bzw. evidenzieren.",
+      "rationale": "Wave-A-Acceptance führt diese als bestehende Residuals/OPEN; keine automatische Abnahme von F05/Overlap/Screenreader.",
+      "expectedUserValue": "Höhere Verlässlichkeit und Transparenz lokal angebotener HR-Assistenz; keine unbelegten A11y-/Sicherheitsbehauptungen.",
+      "productScopeImpact": "Innerhalb Target-A-Qualität; keine neue Produktdomäne.",
+      "architectureImpact": "Keiner in Discovery; mögliche kleine UX-/A11y-Korrektur nur nach reproduziertem Befund und separater Freigabe.",
+      "dataImpact": "Keiner.",
+      "legalOrPrivacyReviewNeeded": false,
+      "dependencies": [
+        "OD-HR-06",
+        "OD-HR-07",
+        "Wave B separate Autorisierung",
+        "HR_WAVE_A_FINDINGS_REGISTER.md"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "recommendationId": "REC-03",
+      "group": "TARGET_A_CLARIFICATION",
+      "domainId": "HRD-07",
+      "relatedDomainIds": [
+        "HRD-03"
+      ],
+      "description": "HR-Settings-Platzhalter klar als nicht implementiert und Career-Kontoeinstellungen als getrennten Bereich kommunizieren; OD-HR-04 nicht vorwegnehmen.",
+      "rationale": "Der Navigationsbereich ist UI_PLACEHOLDER; ohne Klarstellung könnten falsche Erwartungen an HR-Systemeinstellungen entstehen.",
+      "expectedUserValue": "Keine irreführenden Erwartungen an HR-Konten/Rollen/Einstellungen.",
+      "productScopeImpact": "Dokumentation/Kommunikation; keine Einstellungsfunktion ohne OD-HR-04.",
+      "architectureImpact": "Keiner.",
+      "dataImpact": "Keiner.",
+      "legalOrPrivacyReviewNeeded": false,
+      "dependencies": [
+        "OD-HR-04",
+        "HR_SETTINGS-01"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "recommendationId": "REC-04",
+      "group": "TARGET_A_CLARIFICATION",
+      "domainId": "HRD-07",
+      "relatedDomainIds": [
+        "HRD-01",
+        "HRD-04"
+      ],
+      "description": "Data-Workspace- und MOCEF-Grenzen klar dokumentieren: nur Read-only-Vorschau/Draft-Bibliothek, kein Export/Import/Apply; Redaktions-/Feldauswahlregeln vor jeder späteren Übertragung.",
+      "rationale": "HR-DATA-01/HR-MOCEF-01 sind IMPLEMENTED_PARTIAL; MOCEF ist Draft/unpubliziert.",
+      "expectedUserValue": "Erwartungen an Datenaustausch/Export werden nicht überhöht; Datenschutzgrenzen bleiben sichtbar.",
+      "productScopeImpact": "Dokumentation/Kommunikation innerhalb Target A; keine Export-/Import-Freigabe.",
+      "architectureImpact": "Keiner in Target A.",
+      "dataImpact": "Keine zusätzliche Datenhaltung/Übertragung.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "OD-HR-08",
+        "HR-DATA-01",
+        "HR-MOCEF-01"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "recommendationId": "REC-05",
+      "group": "TARGET_A_CLARIFICATION",
+      "domainId": "HRD-07",
+      "relatedDomainIds": [
+        "HRD-01",
+        "HRD-02",
+        "HRD-03",
+        "HRD-04",
+        "HRD-05",
+        "HRD-06"
+      ],
+      "description": "Domainenübergreifend klarstellen: Mays HR ist ein lokaler HR-Fachassistent, kein HRIS/Payroll-/ATS-/Performance-Management-/Career-Counseling-/Rechtsberatungsprodukt.",
+      "rationale": "Sieben-Domänen-Abgleich zeigt viele bewusst nicht abgedeckte Domänenaufgaben; Transparenz ist Produktqualität und verhindert Fehlinterpretationen.",
+      "expectedUserValue": "Realistische Erwartung an den lokalen Assistenten; klare Grenzen zu Systemen und Fachgebieten.",
+      "productScopeImpact": "Dokumentation/Kommunikation; keine Scope-Erweiterung.",
+      "architectureImpact": "Keiner.",
+      "dataImpact": "Keiner.",
+      "legalOrPrivacyReviewNeeded": false,
+      "dependencies": [
+        "HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+        "HR_FUNCTIONAL_COVERAGE_MATRIX.md"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-06",
+      "group": "FUTURE_DISCOVERY_CANDIDATE",
+      "domainId": "HRD-07",
+      "relatedDomainIds": [
+        "HRD-01",
+        "HRD-05"
+      ],
+      "description": "Optionales HR-Dokument-/Diagramm-/Export-Werkzeug (z. B. MOCEF-basierte Vorschau/Dokumentation) als Discovery-Kandidat prüfen.",
+      "rationale": "MOCEF-Draft/Validator und documentContext/visualizationContext-Metadaten vorhanden, aber kein Generator/Export/Renderer.",
+      "expectedUserValue": "Später ggf. nachvollziehbare Dokumentation lokaler HR-Vorbereitung; Nutzen noch nicht validiert.",
+      "productScopeImpact": "Erweiterung außerhalb Target A; neue Owner-Freigabe nötig.",
+      "architectureImpact": "Möglicher Export-/Dokument-/Render-Adapter, Redaktions-/Konfliktregeln; nicht implementiert.",
+      "dataImpact": "Datenexport/-weitergabe mit Feldauswahl/Redaktion/Provenienz; Datenschutzprüfung nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "OD-HR-08",
+        "MOCEF-HR-Vertrag/Registry",
+        "Feldauswahl-/Redaktions-/Konfliktregeln"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "recommendationId": "REC-07",
+      "group": "FUTURE_DISCOVERY_CANDIDATE",
+      "domainId": "HRD-04",
+      "relatedDomainIds": [
+        "HRD-07"
+      ],
+      "description": "Optionales Team Workspace (Persistenz, Organisationen/Rollen, Aufgaben, gemeinsame Entwürfe, Audit) als Wave-D-Discovery-Kandidat prüfen.",
+      "rationale": "HR-BACKEND-01/HR-COLLAB-01 sind NOT_IMPLEMENTED; Teamfunktionen sind optionale Zukunftsvariante.",
+      "expectedUserValue": "Später ggf. gemeinsame HR-Vorbereitung in Teams; Wert und rechtliche Zulässigkeit nicht bewertet.",
+      "productScopeImpact": "Neues Produktziel B außerhalb Target A; OD-HR-02 erforderlich.",
+      "architectureImpact": "Neue Persistenz/Backend/Rollen/Audit/Identity-Integration; keine Wiederverwendung von Career-Application-Semantik ohne Prüfung.",
+      "dataImpact": "Persistente HR-/Teamdaten mit Aufbewahrung/Löschung/Audit; DSFA/Rechtsprüfung nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "OD-HR-02",
+        "Wave D",
+        "Sicherheits-/Rollen-/Datenschutzkonzept"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "recommendationId": "REC-08",
+      "group": "FUTURE_DISCOVERY_CANDIDATE",
+      "domainId": "HRD-07",
+      "relatedDomainIds": [
+        "HRD-01"
+      ],
+      "description": "Optionale MOCEF-/HR-System-/ATS-Integrationsschnittstelle als Discovery-Kandidat für Wave E/F prüfen.",
+      "rationale": "Externe Systemanbindung ist Target A ausdrücklich untersagt; MOCEF ist Draft, ATS/HRIS nicht autorisiert.",
+      "expectedUserValue": "Später ggf. kontrollierter Datenaustausch; kein aktueller Produktnutzen freigegeben.",
+      "productScopeImpact": "Neue Integrations-/ATS-Option außerhalb Target A; OD-HR-08/03 erforderlich.",
+      "architectureImpact": "Adapter, Vertrags-/Consent-/Konflikt-/Mandantenmodell; nicht implementiert.",
+      "dataImpact": "Externe Übertragung/Verarbeitung; Datenminimierung, Redaktion, Sicherheit, Rechtsgrundlage nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "OD-HR-08",
+        "OD-HR-03",
+        "Wave E/F",
+        "Vertrags-/Sicherheits-/Datenschutzprüfung"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "recommendationId": "REC-09",
+      "group": "EXPLICITLY_OUT_OF_SCOPE",
+      "domainId": "HRD-01",
+      "relatedDomainIds": [
+        "HRD-07"
+      ],
+      "description": "Produktive Bewerberakten, Recruiting-Pipeline, Kandidatenauswahl/Ranking/Scoring, Kommunikationsversand, Kalenderbuchung und ATS-Integration sind für Target A ausgeschlossen.",
+      "rationale": "Target A ist lokaler Vorbereitungsassistent; Bewerberverwaltung und operative Auswahl sind nicht autorisiert (Zielbild C/Wave F).",
+      "expectedUserValue": "Kein unmittelbarer Target-A-Nutzen; spätere separate Produktcharta nötig.",
+      "productScopeImpact": "Außerhalb Target A; keine Freigabe.",
+      "architectureImpact": "Würde Bewerberdatenplattform/ATS/Mandantentrennung erfordern; nicht autorisiert.",
+      "dataImpact": "Bewerberdaten/Recruitingdaten; rechtliche/ethische/DSFA-Prüfung nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "OD-HR-03",
+        "separate Produktcharta Wave F"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-10",
+      "group": "EXPLICITLY_OUT_OF_SCOPE",
+      "domainId": "HRD-02",
+      "relatedDomainIds": [
+        "HRD-07"
+      ],
+      "description": "Mitarbeiterleistungsmanagement, Zielvereinbarung, Performance-Reviews, KPI-/Überwachungsfunktionen sind für Target A ausgeschlossen.",
+      "rationale": "Target A bietet höchstens indirekte Prozess-/Arbeitsrahmendiagnose; keine individuelle Leistungsbewertung oder Überwachung.",
+      "expectedUserValue": "Kein Target-A-Nutzen; potenziell hohe arbeitsrechtliche/ethische Risiken.",
+      "productScopeImpact": "Außerhalb Target A; keine Freigabe.",
+      "architectureImpact": "Würde Mitarbeiterdaten/Performance-Systeme erfordern; nicht autorisiert.",
+      "dataImpact": "Beschäftigtendaten/Leistungsdaten; Betriebsrat/DSFA/Rechtsprüfung nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "separate Produkt-/Rechtsentscheidung"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-11",
+      "group": "EXPLICITLY_OUT_OF_SCOPE",
+      "domainId": "HRD-03",
+      "relatedDomainIds": [
+        "HRD-01"
+      ],
+      "description": "Career Counseling, Laufbahnberatung, Coaching und Bewerbungsunterstützung im HR-Workspace sind ausgeschlossen; Career Workspace bleibt separates Produkt.",
+      "rationale": "HR- und Career-Produktbereich sind getrennt; keine automatische Übertragung von Career-Funktionen in HR.",
+      "expectedUserValue": "Kein Target-A-Nutzen im HR-Workspace; Career-Funktionen bleiben im Career-Kontext.",
+      "productScopeImpact": "Außerhalb Target A; keine Freigabe.",
+      "architectureImpact": "Keine Übertragung in HR; Career-Architektur bleibt unverändert.",
+      "dataImpact": "Keine HR-Datenübernahme aus Career; Datenschutzgrenzen bleiben getrennt.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "Produktbereichsgrenze Career/HR"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-12",
+      "group": "EXPLICITLY_OUT_OF_SCOPE",
+      "domainId": "HRD-04",
+      "relatedDomainIds": [
+        "HRD-07"
+      ],
+      "description": "Employee-Relations-Fallmanagement, Konflikt-/Disziplinarverfahren, Betriebsrats-/Gewerkschaftsprozesse und echter Nachrichtenversand sind ausgeschlossen.",
+      "rationale": "Kommunikationsvorlagen/Prozess-/Freigabeanalysen sind nur Entwurfs-/Vorbereitungshilfen; kein Case Management/Versand.",
+      "expectedUserValue": "Kein Target-A-Nutzen; hohe Vertraulichkeits-/Rechtsanforderungen.",
+      "productScopeImpact": "Außerhalb Target A; keine Freigabe.",
+      "architectureImpact": "Würde Fallmanagement/Kommunikationsintegration erfordern; nicht autorisiert.",
+      "dataImpact": "Beschäftigten-/Konfliktdaten; Rechts-/Datenschutzprüfung nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "separate Produkt-/Rechtsentscheidung"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-13",
+      "group": "EXPLICITLY_OUT_OF_SCOPE",
+      "domainId": "HRD-05",
+      "relatedDomainIds": [
+        "HRD-01",
+        "HRD-04"
+      ],
+      "description": "Vollständige arbeitsrechtliche Compliance-Prüfung, Rechtsberatung oder verbindliche rechtliche Bewertung sind ausgeschlossen; Safety-Warnungen bleiben heuristische Vorbereitungshilfe.",
+      "rationale": "Keine Rechtskonformitätsbehauptung; Safety/Requirements sind regelbasiert und nicht vollständig.",
+      "expectedUserValue": "Kein Target-A-Nutzen als Rechtsersatz; menschliche/rechtliche Prüfung bleibt erforderlich.",
+      "productScopeImpact": "Außerhalb Target A; keine Freigabe.",
+      "architectureImpact": "Keine Rechts-Engine/Anwaltsintegration in Target A.",
+      "dataImpact": "Keine Rechts-/Compliance-Datenhaltung; hohe Haftungs-/Genauigkeitsanforderungen.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "externe Rechtsprüfung nur separat"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-14",
+      "group": "EXPLICITLY_OUT_OF_SCOPE",
+      "domainId": "HRD-06",
+      "relatedDomainIds": [
+        "HRD-07"
+      ],
+      "description": "Compensation-Engine, Payroll, Benefits-Administration, Gehaltsbänder und Benchmarking sind ausgeschlossen; Benefits bleiben Dokumentation/Klärung im Stellenentwurf.",
+      "rationale": "Target A ist kein Vergütungs-/Payrollsystem; keine Compensation-Daten oder Administration.",
+      "expectedUserValue": "Kein Target-A-Nutzen; hohe finanzielle/arbeitsrechtliche Anforderungen.",
+      "productScopeImpact": "Außerhalb Target A; keine Freigabe.",
+      "architectureImpact": "Würde Payroll-/HR-Systemintegration erfordern; nicht autorisiert.",
+      "dataImpact": "Vergütungs-/Gehaltsdaten; strenge Vertraulichkeit/Rechtsprüfung nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "separate Produkt-/Rechtsentscheidung"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "recommendationId": "REC-15",
+      "group": "EXPLICITLY_OUT_OF_SCOPE",
+      "domainId": "HRD-07",
+      "relatedDomainIds": [
+        "HRD-01",
+        "HRD-04"
+      ],
+      "description": "HRIS-/ERP-/Payroll-/Zeit-/Abwesenheitsadministration, Persistenz, Backend-Rollen, Mehrbenutzerbetrieb und produktive Systemintegrationen sind für Target A ausgeschlossen.",
+      "rationale": "Target A ist lokal/in-memory; OD-HR-05 bestätigt In-Memory-only; B/C sind nicht autorisiert.",
+      "expectedUserValue": "Kein Target-A-Nutzen; Betriebs-/Compliance-Anforderungen außerhalb Auftrags.",
+      "productScopeImpact": "Außerhalb Target A; Wave D/E/F nur optionale Planung nach separater Freigabe.",
+      "architectureImpact": "Neue Persistenz/Backend/Rollen/Integration nötig; nicht implementiert.",
+      "dataImpact": "Persistente HR-/Systemdaten; Sicherheits-/Datenschutz-/Betriebsprüfung nötig.",
+      "legalOrPrivacyReviewNeeded": true,
+      "dependencies": [
+        "OD-HR-02",
+        "OD-HR-03",
+        "Wave D/E/F separate Freigabe"
+      ],
+      "ownerDecisionRequired": false
+    }
+  ],
+  "recommendationSummary": {
+    "TARGET_A_CLARIFICATION": 5,
+    "FUTURE_DISCOVERY_CANDIDATE": 3,
+    "EXPLICITLY_OUT_OF_SCOPE": 7,
+    "TOTAL_RECOMMENDATIONS": 15
+  },
+  "governance": {
+    "productTargetUnchanged": true,
+    "ownerDecisionsUnchanged": true,
+    "waveAAcceptanceUnchanged": true,
+    "wavesBFUnauthorized": true,
+    "r05Unchanged": true,
+    "productCodeChanges": 0,
+    "backendChanges": 0,
+    "risChanges": 0,
+    "awsChanges": 0,
+    "terraformChanges": 0,
+    "newProductTests": 0,
+    "newBrowserTests": 0,
+    "newBuilds": 0
+  }
+}
