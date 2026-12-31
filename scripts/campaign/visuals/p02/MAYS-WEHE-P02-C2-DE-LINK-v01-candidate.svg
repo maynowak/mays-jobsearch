@@ -9,8 +9,8 @@
     </linearGradient>
     <radialGradient id="doorGlow" cx="0.64" cy="0.45" r="0.38">
       <stop offset="0" stop-color="#7df3ff" stop-opacity="0.75"/>
-      <stop offset="0.45" stop-color="#22d3ee" stop-opacity="0.23"/>
-      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#19D1E6" stop-opacity="0.23"/>
+      <stop offset="1" stop-color="#19D1E6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="door" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#d6fdff"/>
@@ -19,7 +19,7 @@
     </linearGradient>
     <linearGradient id="brass2" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#eed9a8"/>
-      <stop offset="0.55" stop-color="#b98a45"/>
+      <stop offset="0.55" stop-color="#927452"/>
       <stop offset="1" stop-color="#6f4a1d"/>
     </linearGradient>
     <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
@@ -46,7 +46,7 @@
 
   <!-- JOBS projection on back wall -->
   <g opacity="0.9">
-    <text x="845" y="190" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="126" font-weight="700" letter-spacing="8" fill="#22d3ee" opacity="0.18" filter="url(#soft2)">JOBS</text>
+    <text x="845" y="190" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="126" font-weight="700" letter-spacing="8" fill="#19D1E6" opacity="0.18" filter="url(#soft2)">JOBS</text>
     <text x="845" y="190" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="126" font-weight="700" letter-spacing="8" fill="none" stroke="#6be9f6" stroke-width="2" opacity="0.72">JOBS</text>
   </g>
 
@@ -74,32 +74,32 @@
 
   <!-- glowing door in center-right -->
   <g>
-    <rect x="782" y="240" width="178" height="302" rx="8" fill="#07151a" stroke="#c9a45c" stroke-width="4"/>
+    <rect x="782" y="240" width="178" height="302" rx="8" fill="#07151a" stroke="#927452" stroke-width="4"/>
     <rect x="798" y="256" width="146" height="286" rx="4" fill="url(#door)" filter="url(#glow2)"/>
     <path d="M834 256v286M876 256v286M798 350h146" stroke="#e8feff" stroke-width="2" opacity="0.38"/>
-    <circle cx="922" cy="398" r="7" fill="#f6edda" stroke="#6f4a1d" stroke-width="2"/>
-    <path d="M766 542h210l20 18H746z" fill="#c9a45c" opacity="0.8"/>
+    <circle cx="922" cy="398" r="7" fill="#F4E9D1" stroke="#6f4a1d" stroke-width="2"/>
+    <path d="M766 542h210l20 18H746z" fill="#927452" opacity="0.8"/>
   </g>
 
   <!-- modern clean desk in front of glowing door -->
   <g>
-    <rect x="790" y="480" width="330" height="18" rx="4" fill="#e8dcc4"/>
+    <rect x="790" y="480" width="330" height="18" rx="4" fill="#E8DABF"/>
     <rect x="810" y="498" width="12" height="54" fill="#6b8f94"/>
     <rect x="1088" y="498" width="12" height="54" fill="#6b8f94"/>
     <g>
       <path d="M884 444h106l10 36H874z" fill="#0e252c" stroke="#6f9da3" stroke-width="3"/>
-      <rect x="894" y="450" width="86" height="24" rx="2" fill="#22d3ee" opacity="0.55"/>
+      <rect x="894" y="450" width="86" height="24" rx="2" fill="#19D1E6" opacity="0.55"/>
       <rect x="862" y="480" width="146" height="8" rx="3" fill="#d6dedc"/>
     </g>
     <g transform="translate(1018 436)">
-      <rect x="0" y="0" width="32" height="44" rx="3" fill="#c9a45c"/>
+      <rect x="0" y="0" width="32" height="44" rx="3" fill="#927452"/>
       <path d="M8 12h16M8 21h16M8 30h10" stroke="#3c2a16" stroke-width="2"/>
     </g>
   </g>
 
   <!-- self-satisfied antique signpost on left -->
   <g>
-    <ellipse cx="300" cy="546" rx="122" ry="20" fill="#061b23" opacity="0.55"/>
+    <ellipse cx="300" cy="546" rx="122" ry="20" fill="#0D1C2A" opacity="0.55"/>
     <rect x="284" y="180" width="34" height="366" rx="6" fill="url(#stone)"/>
     <rect x="292" y="164" width="18" height="26" rx="4" fill="url(#brass2)"/>
     <!-- sign arms -->
@@ -121,28 +121,29 @@
       <path d="M-22 -12q10-8 20 0M4 -12q10-8 20 0" stroke="#3b2612" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path d="M-6 4q8 4 16 0" stroke="#3b2612" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path d="M-20 22q20 16 40 0" stroke="#3b2612" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M-26 -28q12-18 34-18 20 0 34 18" stroke="#b98a45" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-26 -28q12-18 34-18 20 0 34 18" stroke="#927452" stroke-width="4" fill="none" stroke-linecap="round"/>
     </g>
     <path d="M282 520l-26 26M320 520l26 26" stroke="#7a5d37" stroke-width="14" stroke-linecap="round"/>
   </g>
 
   <!-- small calm visitor silhouette near desk -->
   <g>
-    <ellipse cx="690" cy="532" rx="46" ry="12" fill="#061b23" opacity="0.5"/>
+    <ellipse cx="690" cy="532" rx="46" ry="12" fill="#0D1C2A" opacity="0.5"/>
     <path d="M662 440c16-12 38-12 54 0 13 10 18 35 20 78h-94c3-43 8-68 20-78z" fill="#e4d7c1"/>
     <circle cx="689" cy="398" r="28" fill="#e2c3a3"/>
     <path d="M663 392c2-25 18-38 35-35 17 3 27 19 24 41-11-7-20-15-25-25-8 14-20 21-34 19z" fill="#3a2419"/>
   </g>
 
+  <g fill="#FFD526"><circle cx="340" cy="250" r="3.5" opacity="0.9"/><circle cx="900" cy="270" r="2.5" opacity="0.8"/><circle cx="1060" cy="465" r="3" opacity="0.85"/></g>
   <!-- brand/domain lockup always visible -->
   <g>
-    <rect x="44" y="36" width="398" height="72" rx="12" fill="#061b23" opacity="0.72" stroke="#c9a45c" stroke-width="1.5"/>
-    <text x="66" y="68" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#f6edda">Mays-Jobsearch</text>
-    <text x="66" y="92" font-family="Inter, Arial, sans-serif" font-size="17" fill="#67e8f9">www.mays-job-matcher.app</text>
+    <rect x="44" y="36" width="398" height="72" rx="12" fill="#0D1C2A" opacity="0.72" stroke="#927452" stroke-width="1.5"/>
+    <text x="66" y="68" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#F4E9D1">Mays-Jobsearch</text>
+    <text x="66" y="92" font-family="Inter, Arial, sans-serif" font-size="17" fill="#8BE7F0">www.mays-job-matcher.app</text>
   </g>
   <g>
-    <rect x="44" y="536" width="344" height="58" rx="10" fill="#061b23" opacity="0.76"/>
-    <text x="62" y="562" font-family="Inter, Arial, sans-serif" font-size="14" fill="#c9a45c">P02 · Unbekannt?</text>
-    <text x="62" y="583" font-family="Inter, Arial, sans-serif" font-size="13" fill="#f6edda" opacity="0.9">Illustrativer Vorschau-Entwurf · nicht freigegeben</text>
+    <rect x="44" y="536" width="344" height="58" rx="10" fill="#0D1C2A" opacity="0.76"/>
+    <text x="62" y="562" font-family="Inter, Arial, sans-serif" font-size="14" fill="#927452">P02 · Unbekannt?</text>
+    <text x="62" y="583" font-family="Inter, Arial, sans-serif" font-size="13" fill="#F4E9D1" opacity="0.9">Illustrativer Vorschau-Entwurf · nicht freigegeben</text>
   </g>
 </svg>

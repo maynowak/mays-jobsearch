@@ -56,7 +56,17 @@
       "workingHeadings": [
         "13 Motive. Ein Arbeitsbereich."
       ],
-      "status": "PREVIEW_PLACEHOLDER"
+      "status": "PREVIEW_PLACEHOLDER",
+      "heroDraft": {
+        "status": "WORKING_DRAFT_NOT_OWNER_APPROVED",
+        "headline": "Weeeehe!",
+        "lines": [
+          "Weeeehe!",
+          "Aus eigener Jobsuche entstanden,",
+          "um vieles an einem Ort zu wandeln.",
+          "Mays-Jobsearch als helfende Hand."
+        ]
+      }
     },
     "metadata": {
       "de": {

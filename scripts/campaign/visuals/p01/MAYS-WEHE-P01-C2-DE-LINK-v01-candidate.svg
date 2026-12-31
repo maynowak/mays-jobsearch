@@ -3,18 +3,18 @@
   <desc id="desc">Surreale, elegante Büroszene: gelassene Person am Laptop, nervöser antiker Aktenschrank, Papierstapel, leuchtende helfende Hand, digitale JOBS-Wandprojektion und gepunktete Weltkarte. Sichtbar: Mays-Jobsearch und www.mays-job-matcher.app.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#061b23"/>
-      <stop offset="0.55" stop-color="#0b2b34"/>
-      <stop offset="1" stop-color="#123b43"/>
+      <stop offset="0" stop-color="#0D1C2A"/>
+      <stop offset="0.55" stop-color="#112838"/>
+      <stop offset="1" stop-color="#183548"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.72" cy="0.35" r="0.55">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.34"/>
-      <stop offset="0.55" stop-color="#22d3ee" stop-opacity="0.08"/>
-      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0" stop-color="#19D1E6" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#19D1E6" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#19D1E6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e6cf9a"/>
-      <stop offset="0.5" stop-color="#b98a45"/>
+      <stop offset="0" stop-color="#D6B27B"/>
+      <stop offset="0.5" stop-color="#927452"/>
       <stop offset="1" stop-color="#704b1f"/>
     </linearGradient>
     <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
@@ -23,7 +23,7 @@
     </linearGradient>
     <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#eadcc4"/>
-      <stop offset="1" stop-color="#a8906a"/>
+      <stop offset="1" stop-color="#927452"/>
     </linearGradient>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="12"/>
@@ -33,7 +33,7 @@
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <pattern id="paperLines" width="12" height="12" patternUnits="userSpaceOnUse">
-      <rect width="12" height="12" fill="#f6edda"/>
+      <rect width="12" height="12" fill="#F4E9D1"/>
       <path d="M0 4h12M0 8h12" stroke="#c9b592" stroke-width="1"/>
     </pattern>
   </defs>
@@ -47,8 +47,8 @@
 
   <!-- office wall / digital JOBS projection -->
   <g opacity="0.92">
-    <text x="800" y="205" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="700" letter-spacing="10" fill="#22d3ee" opacity="0.18" filter="url(#soft)">JOBS</text>
-    <text x="800" y="205" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="700" letter-spacing="10" fill="none" stroke="#63e6f4" stroke-width="2" opacity="0.78">JOBS</text>
+    <text x="800" y="205" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="700" letter-spacing="10" fill="#19D1E6" opacity="0.18" filter="url(#soft)">JOBS</text>
+    <text x="800" y="205" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="700" letter-spacing="10" fill="none" stroke="#5BE4F2" stroke-width="2" opacity="0.78">JOBS</text>
     <text x="800" y="205" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="700" letter-spacing="10" fill="#c9fbff" opacity="0.10">JOBS</text>
   </g>
 
@@ -61,7 +61,7 @@
     <path d="M866 390c20-5 42 2 56 16 8 9-4 21-21 26-18 5-42 5-55-4-12-9 1-31 20-36z"/>
     <path d="M1018 415c18-6 46-4 58 10 8 9 0 22-19 26-18 4-44 5-57-3-10-7 2-28 18-33z"/>
     <path d="M1088 492c11-3 25 2 28 13 3 12-9 20-23 17-13-3-18-25-5-30z"/>
-    <g fill="none" stroke="#7ff0ff" stroke-width="1.4" stroke-dasharray="2 6" opacity="0.8">
+    <g fill="none" stroke="#8BE7F0" stroke-width="1.4" stroke-dasharray="2 6" opacity="0.8">
       <path d="M702 292C820 160 970 184 1048 270"/>
       <path d="M742 368C830 470 958 448 1018 350"/>
     </g>
@@ -87,9 +87,9 @@
       <circle cx="52" cy="148" r="14"/><circle cx="118" cy="148" r="14"/>
       <circle cx="52" cy="238" r="14"/><circle cx="118" cy="238" r="14"/>
     </g>
-    <circle cx="52" cy="58" r="6" fill="#061b23"/><circle cx="118" cy="58" r="6" fill="#061b23"/>
-    <path d="M74 74q12 7 24 0" stroke="#e6cf9a" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M32 38l16-10M104 38l16-10" stroke="#e6cf9a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="52" cy="58" r="6" fill="#0D1C2A"/><circle cx="118" cy="58" r="6" fill="#0D1C2A"/>
+    <path d="M74 74q12 7 24 0" stroke="#D6B27B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M32 38l16-10M104 38l16-10" stroke="#D6B27B" stroke-width="3" stroke-linecap="round"/>
     <path d="M78 328v12M42 328v16M120 328v16" stroke="#c39a58" stroke-width="5" stroke-linecap="round"/>
     <rect x="-36" y="10" width="36" height="320" rx="3" fill="#1a0f0b" stroke="#8d6a3d" stroke-width="2"/>
   </g>
@@ -109,12 +109,12 @@
       <rect x="-3" y="13" width="130" height="23" fill="url(#paperLines)"/>
       <path d="M14 24h88M10 45h100" stroke="#8f7a59" stroke-width="2" opacity="0.55"/>
     </g>
-    <g fill="#b98a45">
+    <g fill="#927452">
       <rect x="462" y="462" width="42" height="64" rx="3" transform="rotate(-8 462 462)"/>
       <rect x="500" y="452" width="42" height="72" rx="3" transform="rotate(4 500 452)"/>
       <rect x="538" y="466" width="42" height="58" rx="3" transform="rotate(-2 538 466)"/>
     </g>
-    <g fill="#f6edda" opacity="0.78">
+    <g fill="#F4E9D1" opacity="0.78">
       <rect x="468" y="470" width="8" height="25"/><rect x="510" y="460" width="8" height="25"/><rect x="548" y="474" width="8" height="25"/>
     </g>
   </g>
@@ -125,7 +125,7 @@
 
   <!-- calm candidate at laptop -->
   <g>
-    <ellipse cx="315" cy="500" rx="150" ry="18" fill="#061b23" opacity="0.5"/>
+    <ellipse cx="315" cy="500" rx="150" ry="18" fill="#0D1C2A" opacity="0.5"/>
     <!-- chair -->
     <path d="M214 470v-118c0-20 16-34 36-34h28v40h-26c-8 0-14 6-14 14v98z" fill="#173f47" stroke="#2b6b74" stroke-width="2"/>
     <path d="M236 470v30M228 500h46" stroke="#2b6b74" stroke-width="6" stroke-linecap="round"/>
@@ -143,31 +143,32 @@
   <!-- laptop -->
   <g>
     <path d="M368 406h106l22 84H346z" fill="#0e252c" stroke="#5f8f96" stroke-width="3"/>
-    <rect x="380" y="416" width="80" height="58" rx="3" fill="#22d3ee" opacity="0.35"/>
+    <rect x="380" y="416" width="80" height="58" rx="3" fill="#19D1E6" opacity="0.35"/>
     <path d="M334 490h186l12 18H322z" fill="#b9c3c2" stroke="#5f8f96" stroke-width="2"/>
-    <g fill="#22d3ee" opacity="0.85">
+    <g fill="#19D1E6" opacity="0.85">
       <rect x="392" y="426" width="54" height="5" rx="2"/><rect x="392" y="438" width="34" height="5" rx="2"/><rect x="392" y="450" width="44" height="5" rx="2"/>
     </g>
   </g>
 
   <!-- glowing turquoise helping hand from above/right -->
   <g filter="url(#handGlow)" opacity="0.96">
-    <path d="M872 428c-38-30-79-62-105-88-13-13-8-31 9-33 10-1 19 4 27 12l11 10-33-48c-8-13 2-28 17-25 8 2 15 8 21 17l33 53-18-55c-5-14 7-27 21-21 8 3 14 11 18 21l18 56 4-38c1-13 16-19 26-10 7 6 10 15 10 27l-2 49c11-4 25 1 29 13 4 12-2 24-15 34l-52 34-21-8z" fill="#48e6f2" stroke="#d9fdff" stroke-width="3"/>
-    <path d="M824 325c14 22 38 49 65 75" stroke="#d9fdff" stroke-width="3" fill="none" opacity="0.7"/>
-    <circle cx="746" cy="292" r="5" fill="#d9fdff"/><circle cx="788" cy="316" r="4" fill="#d9fdff"/><circle cx="922" cy="388" r="4" fill="#d9fdff"/>
+    <path d="M872 428c-38-30-79-62-105-88-13-13-8-31 9-33 10-1 19 4 27 12l11 10-33-48c-8-13 2-28 17-25 8 2 15 8 21 17l33 53-18-55c-5-14 7-27 21-21 8 3 14 11 18 21l18 56 4-38c1-13 16-19 26-10 7 6 10 15 10 27l-2 49c11-4 25 1 29 13 4 12-2 24-15 34l-52 34-21-8z" fill="#48e6f2" stroke="#E8FAFD" stroke-width="3"/>
+    <path d="M824 325c14 22 38 49 65 75" stroke="#E8FAFD" stroke-width="3" fill="none" opacity="0.7"/>
+    <circle cx="746" cy="292" r="5" fill="#E8FAFD"/><circle cx="788" cy="316" r="4" fill="#E8FAFD"/><circle cx="922" cy="388" r="4" fill="#E8FAFD"/>
   </g>
 
+  <g fill="#FFD526"><circle cx="520" cy="452" r="4" opacity="0.9"/><circle cx="548" cy="430" r="2.5" opacity="0.8"/><circle cx="930" cy="470" r="3" opacity="0.85"/></g>
   <!-- brand/domain lockup always visible -->
   <g>
-    <rect x="44" y="36" width="398" height="72" rx="12" fill="#061b23" opacity="0.72" stroke="#c9a45c" stroke-width="1.5"/>
-    <text x="66" y="68" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#f6edda">Mays-Jobsearch</text>
-    <text x="66" y="92" font-family="Inter, Arial, sans-serif" font-size="17" fill="#67e8f9">www.mays-job-matcher.app</text>
+    <rect x="44" y="36" width="398" height="72" rx="12" fill="#0D1C2A" opacity="0.72" stroke="#927452" stroke-width="1.5"/>
+    <text x="66" y="68" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#F4E9D1">Mays-Jobsearch</text>
+    <text x="66" y="92" font-family="Inter, Arial, sans-serif" font-size="17" fill="#8BE7F0">www.mays-job-matcher.app</text>
   </g>
 
   <!-- motif label (natural capitalization, no invented claims) -->
   <g>
-    <rect x="44" y="536" width="344" height="58" rx="10" fill="#061b23" opacity="0.76"/>
-    <text x="62" y="562" font-family="Inter, Arial, sans-serif" font-size="14" fill="#c9a45c">P01 · Die Entstehungsgeschichte</text>
-    <text x="62" y="583" font-family="Inter, Arial, sans-serif" font-size="13" fill="#f6edda" opacity="0.9">Illustrativer Vorschau-Entwurf · nicht freigegeben</text>
+    <rect x="44" y="536" width="344" height="58" rx="10" fill="#0D1C2A" opacity="0.76"/>
+    <text x="62" y="562" font-family="Inter, Arial, sans-serif" font-size="14" fill="#927452">P01 · Die Entstehungsgeschichte</text>
+    <text x="62" y="583" font-family="Inter, Arial, sans-serif" font-size="13" fill="#F4E9D1" opacity="0.9">Illustrativer Vorschau-Entwurf · nicht freigegeben</text>
   </g>
 </svg>

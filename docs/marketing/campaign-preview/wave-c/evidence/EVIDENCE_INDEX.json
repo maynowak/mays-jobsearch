@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "taskId": "MAYS-MARKETING-CAMPAIGN-01-WAVE-C",
+  "status": "PUBLIC_PREVIEW_DRAFT_DESIGN_EVIDENCE",
+  "finalVisualApproval": "NOT_GRANTED",
+  "note": "Before screenshots from prior public preview; after screenshots from local public-safe Wave C preview build; public-safe evidence only.",
+  "entries": [
+    {
+      "group": "before",
+      "file": "before/hub-1440.png",
+      "width": "1440",
+      "bytes": 1470236,
+      "sha256": "e6938150f6cf6f749405331781a14bf07faa310c661bb438dd8406f14350187e"
+    },
+    {
+      "group": "before",
+      "file": "before/hub-390.png",
+      "width": "390",
+      "bytes": 1150956,
+      "sha256": "531da824b0780c3c314e7b5f5fd62bd46ab34f0d07791c873c0d0357325fe2bb"
+    },
+    {
+      "group": "after",
+      "file": "after/hub-1440.png",
+      "width": "1440",
+      "bytes": 2089544,
+      "sha256": "51d1dd532536717cbd30e7545b74c6b3fcc655ae7619bb6b2e011857213f87e6"
+    },
+    {
+      "group": "after",
+      "file": "after/hub-390.png",
+      "width": "390",
+      "bytes": 1356553,
+      "sha256": "2543ac2a03abd2a04d27df8ee73d233a422ac093bd013b850320c54ce020983d"
+    },
+    {
+      "group": "after",
+      "file": "after/motif-overview-1440.png",
+      "width": "1440",
+      "bytes": 971449,
+      "sha256": "8ab15a677947bccae7c70f91a05387bce157adc689d32ecef667b7a8d0804202"
+    },
+    {
+      "group": "after",
+      "file": "after/motif-overview-390.png",
+      "width": "390",
+      "bytes": 795475,
+      "sha256": "0f0d80d0c46f55a1ce927987236f9860c1e1e13b2f87b77094b046ee73b0352e"
+    },
+    {
+      "group": "after",
+      "file": "after/p01-1440.png",
+      "width": "1440",
+      "bytes": 805605,
+      "sha256": "8f9ac72144332ae3cb4568ddd3b2a5c1a86822b19b819918a9bf9c0b2c35e778"
+    },
+    {
+      "group": "after",
+      "file": "after/p01-390.png",
+      "width": "390",
+      "bytes": 343275,
+      "sha256": "b78986d5e87cf9d385892bcbc46b0ce08f568bb8d0507dc634006d0ab61dfc63"
+    },
+    {
+      "group": "after",
+      "file": "after/p02-1440.png",
+      "width": "1440",
+      "bytes": 624119,
+      "sha256": "b5ab3289752905e60a455c1c4e9a27bbdf62ee3851ee3963cf416a031f1d9b3b"
+    },
+    {
+      "group": "after",
+      "file": "after/p02-390.png",
+      "width": "390",
+      "bytes": 309820,
+      "sha256": "fc36834e4ad69e65691918505e54f15dd6693e8db380b61354e9e59ab03faa9f"
+    },
+    {
+      "group": "desktop",
+      "file": "desktop/hub-1440.png",
+      "width": "1440",
+      "bytes": 2089544,
+      "sha256": "51d1dd532536717cbd30e7545b74c6b3fcc655ae7619bb6b2e011857213f87e6"
+    },
+    {
+      "group": "desktop",
+      "file": "desktop/motif-overview-1440.png",
+      "width": "1440",
+      "bytes": 971449,
+      "sha256": "8ab15a677947bccae7c70f91a05387bce157adc689d32ecef667b7a8d0804202"
+    },
+    {
+      "group": "desktop",
+      "file": "desktop/p01-1440.png",
+      "width": "1440",
+      "bytes": 805605,
+      "sha256": "8f9ac72144332ae3cb4568ddd3b2a5c1a86822b19b819918a9bf9c0b2c35e778"
+    },
+    {
+      "group": "desktop",
+      "file": "desktop/p02-1440.png",
+      "width": "1440",
+      "bytes": 624119,
+      "sha256": "b5ab3289752905e60a455c1c4e9a27bbdf62ee3851ee3963cf416a031f1d9b3b"
+    },
+    {
+      "group": "mobile",
+      "file": "mobile/hub-390.png",
+      "width": "390",
+      "bytes": 1356553,
+      "sha256": "2543ac2a03abd2a04d27df8ee73d233a422ac093bd013b850320c54ce020983d"
+    },
+    {
+      "group": "mobile",
+      "file": "mobile/motif-overview-390.png",
+      "width": "390",
+      "bytes": 795475,
+      "sha256": "0f0d80d0c46f55a1ce927987236f9860c1e1e13b2f87b77094b046ee73b0352e"
+    },
+    {
+      "group": "mobile",
+      "file": "mobile/p01-390.png",
+      "width": "390",
+      "bytes": 343275,
+      "sha256": "b78986d5e87cf9d385892bcbc46b0ce08f568bb8d0507dc634006d0ab61dfc63"
+    },
+    {
+      "group": "mobile",
+      "file": "mobile/p02-390.png",
+      "width": "390",
+      "bytes": 309820,
+      "sha256": "fc36834e4ad69e65691918505e54f15dd6693e8db380b61354e9e59ab03faa9f"
+    }
+  ]
+}
