@@ -1,5 +1,7 @@
 # MOCEF W2 Targeted Correction — Workpackage Preparation
 
+> **W2 Targeted Correction Follow-up (2026-12-31):** `OD-HR-MOCEF-W2-TARGETED-CORRECTION-ACCEPTANCE` — **`ACCEPT_TARGETED_CORRECTION_WITH_RESIDUALS` / `APPROVED_WITH_RESIDUALS`** auf `feature/jm-mocef-w2-targeted-correction-01` @ `1ff250da65955e36356b20ee01fe07950bc672fd` / Tree `7bdb042dd56cbddf8ab6bcf68711f28d5ff7cb91`; alle fünf Findings `VERIFIED_CLOSED — OWNER_ACCEPTED`; technische Kandidatenbewertung 19 SUPPORTED / 1 PARTIAL (`W2-AC-18`, manueller Screenreader `NOT_RUN`); historische W2-Abnahme `18/2` unverändert; `MOCEF-GAP-05` offen; W3–W5 `NOT_AUTHORIZED`; nächster Schritt `M-HR-MOCEF-W3-READINESS-01`. Historical content below remains preserved. Current record: [MOCEF_W2_TARGETED_CORRECTION_ACCEPTANCE_RECONCILIATION.md](../MOCEF_W2_TARGETED_CORRECTION_ACCEPTANCE_RECONCILIATION.md).
+
 | Feld | Wert |
 | --- | --- |
 | Proposed Task ID | `M-HR-MOCEF-W2-TARGETED-CORRECTION-01` |
