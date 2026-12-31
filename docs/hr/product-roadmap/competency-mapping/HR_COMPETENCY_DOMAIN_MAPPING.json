@@ -1,0 +1,1215 @@
+{
+  "schemaVersion": 1,
+  "taskId": "M-HR-PRODUCT-ROADMAP-01",
+  "workpackageId": "HR-COMPETENCY-MAPPING-01",
+  "executionMode": "DISCOVERY_AND_DOCUMENTATION_ONLY",
+  "generatedAt": "2026-12-31",
+  "source": {
+    "title": "30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus",
+    "author": "Alana Fallis",
+    "publicationDate": "2026-05-07",
+    "pdfPathInWorkingContext": "/home/dci-student/Downloads/30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus.pdf",
+    "pdfPages": 19,
+    "pdfSha256": "34f6ad974202c93f588a69815d2ac42edaa677e0f2641046ecfb4a165998e130",
+    "sourceAvailability": "AVAILABLE_LOCAL_PDF",
+    "sourceStatus": "VERIFIED_LOCAL_PDF",
+    "urlHeaderObserved": "https://peoplemanagingpeople.com/de/karriere/personal... (im PDF-Kopf sichtbar, im Extrakt abgeschnitten)",
+    "sourceType": "Fachartikel / externes Orientierungsmodell; kein verbindlicher Compliance-Standard",
+    "noAdditionalArticleClaimsInvented": true
+  },
+  "existingDomainReference": "docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+  "existingDomainMappingUnchanged": true,
+  "domains": [
+    {
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection"
+    },
+    {
+      "domainId": "HRD-02",
+      "domainName": "Performance Management"
+    },
+    {
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling"
+    },
+    {
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations"
+    },
+    {
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance"
+    },
+    {
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits"
+    },
+    {
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems"
+    }
+  ],
+  "mappings": [
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Klare Kommunikation prägt Bewerbungsgespräche, Stellenkommunikation und Kontakt mit Bewerbenden.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Kommunikation ist zentral für Employee-Relations-Gespräche, Rückmeldungen und Konfliktbearbeitung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Administrative HR-Kommunikation und Dokumentation setzt klare Kommunikation voraus.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-02",
+      "competencyName": "Aktives Zuhören",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Aktives Zuhören ist Kern von Employee-Relations-Gesprächen und vertrauensbildenden Dialogen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-02",
+      "competencyName": "Aktives Zuhören",
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Aktives Zuhören ermöglicht Career-Counseling und Coaching auf Augenhöhe.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-02",
+      "competencyName": "Aktives Zuhören",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Aktives Zuhören unterstützt Interviewführung und Bedarfsermittlung im Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-03",
+      "competencyName": "Coaching",
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Coaching ist eine Kernkompetenz von Career Counseling und Laufbahnentwicklung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-03",
+      "competencyName": "Coaching",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Coaching unterstützt Leistungsentwicklung, Feedback und Führungskräfteentwicklung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-03",
+      "competencyName": "Coaching",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Coaching-Techniken können Employee-Relations-Gespräche und Konfliktbegleitung flankieren.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Datengestützte Auswertung und Berichte sind zentrale Grundlage von Performance- und People-Analytics.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "HR-Reporting, Kennzahlen und Berichtswesen gehören zur HR-System- und Verwaltungsarbeit.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Recruiting-Kennzahlen und Berichte unterstützen Auswahl- und Pipelineentscheidungen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Vergütungs- und Benefits-Daten benötigen verständliche Aufbereitung und Berichte.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-05",
+      "competencyName": "Geschäftssinn",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Geschäftssinn hilft, Leistung und Ziele an Unternehmensstrategie auszurichten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-05",
+      "competencyName": "Geschäftssinn",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "HR-Strategie und HR-Administration müssen zum Geschäftsmodell und zu Finanzzielen passen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-05",
+      "competencyName": "Geschäftssinn",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Vergütungs- und Benefits-Entscheidungen benötigen Geschäfts- und Budgetkontext.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Vielfalt und Gleichberechtigung sind zentrale arbeitsrechtliche und compliance-nahe Themen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Faire, inklusive Auswahlprozesse und Stellenformulierungen sind Recruiting-Aufgaben.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Faire Leistungsbeurteilungen und Entwicklungsentscheidungen benötigen DEI-Bewusstsein.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Inklusive Zusammenarbeit und diskriminierungsfreie Employee Relations gehören zur DEI-Praxis.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-07",
+      "competencyName": "Konfliktmanagement",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Konfliktmanagement ist Kern von Employee Relations, Mediation und Konfliktbearbeitung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-07",
+      "competencyName": "Konfliktmanagement",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Konfliktfähigkeit beeinflusst Teamleistung und Feedbackkultur im Performance-Kontext.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-07",
+      "competencyName": "Konfliktmanagement",
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Coaching und Beratung können Konfliktklärung unterstützen, ersetzen aber keine Mediation.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-08",
+      "competencyName": "Emotionale Intelligenz",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Emotionale Intelligenz ist zentral für Employee-Relations-Gespräche und Konfliktbearbeitung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-08",
+      "competencyName": "Emotionale Intelligenz",
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Coaching und Career Counseling erfordern emotionale Wahrnehmung und Regulation.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-08",
+      "competencyName": "Emotionale Intelligenz",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Führung und Leistungsfeedback benötigen emotionale Intelligenz.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-08",
+      "competencyName": "Emotionale Intelligenz",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Interviewführung und Kandidatenkontakt erfordern emotionale Sensibilität.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-09",
+      "competencyName": "Empathie",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Empathie ist eine menschliche Kernkompetenz für Employee Relations und vertrauensvolle Gespräche.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-09",
+      "competencyName": "Empathie",
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Career Counseling und Coaching benötigen Empathie.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-09",
+      "competencyName": "Empathie",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Empathische Interviewführung und Bewerberkommunikation sind Teil des Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-09",
+      "competencyName": "Empathie",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Empathisches Feedback ist für Performance-Gespräche relevant.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "HRIS-Fachwissen ist die Kernkompetenz für HR-Systeme, Personaladministration und Systemdaten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "HRIS unterstützt typischerweise Leistungs- und Entwicklungsprozesse.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "HRIS kann Benefits- und Entgeltadministration unterstützen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "HRIS kann Recruiting- und Bewerberdaten enthalten, ist aber nicht auf Recruiting begrenzt.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Veränderungsmanagement unterstützt Leistungs- und Organisationsentwicklung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Change-Kommunikation und Mitarbeiterbegleitung sind Employee-Relations-Aufgaben.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "HR-Prozess- und Systemänderungen müssen geplant und begleitet werden.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Recruiting-Prozesse können Gegenstand von Change-Initiativen sein.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-12",
+      "competencyName": "Netzwerken",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Netzwerken unterstützt Beziehungsaufbau zu Talenten, Schulen, Partnern und Fachkreisen im Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-12",
+      "competencyName": "Netzwerken",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Beziehungsaufbau intern und mit Stakeholdern unterstützt Employee Relations.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-12",
+      "competencyName": "Netzwerken",
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Berufliche Netzwerke sind für Career Counseling und Laufbahnentwicklung relevant.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-12",
+      "competencyName": "Netzwerken",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Netzwerken zu HR-Trends und Anbietern unterstützt HR-Innovation und Systemauswahl.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-13",
+      "competencyName": "Strategische Planung",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Strategische Personalplanung und Ausrichtung der HR-Ressourcen gehören zur HR-Strategie und -Administration.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-13",
+      "competencyName": "Strategische Planung",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Workforce- und Personalbedarfsplanung bestimmen Recruiting-Prioritäten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-13",
+      "competencyName": "Strategische Planung",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Strategische Planung setzt Ziele für Leistung und Organisationsentwicklung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-13",
+      "competencyName": "Strategische Planung",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Strategische Planung beeinflusst Vergütungs- und Benefits-Rahmen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Managementfähigkeiten sind zentral für Führung, Delegation und Leistungssteuerung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Management von HR-Ressourcen, Prozessen und Administration.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Management von Recruiting-Teams und -Projekten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Managementfähigkeiten prägen Employee-Relations-Entscheidungen und Stakeholderführung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-15",
+      "competencyName": "Führung",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Führung beeinflusst Motivation, Leistung und Entwicklung von Mitarbeitenden.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-15",
+      "competencyName": "Führung",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Führung prägt Kultur, Engagement und Employee Relations.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-15",
+      "competencyName": "Führung",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Führung in Recruiting-Teams und Auswahlprozessen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Projektmanagement organisiert HR-Initiativen, Systemeinführungen und administrative Vorhaben.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Recruiting-Kampagnen und Einstellungsprojekte benötigen Projektmanagement.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Performance- und Change-Projekte werden mit Projektmanagement umgesetzt.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Benefits-/Vergütungsprojekte können Projektmanagement erfordern.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-17",
+      "competencyName": "Teamarbeit",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Teamarbeit und Zusammenarbeit sind Kern von Employee Relations und Arbeitskultur.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-17",
+      "competencyName": "Teamarbeit",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Teamarbeit beeinflusst Leistung, Feedback und Zusammenarbeit.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-17",
+      "competencyName": "Teamarbeit",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Funktionsübergreifende Zusammenarbeit im Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-17",
+      "competencyName": "Teamarbeit",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Projekt- und Verwaltungszusammenarbeit in HR.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-18",
+      "competencyName": "Einflussnahme",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Einflussnahme und Überzeugungskraft sind wichtig für Employee-Relations- und Stakeholder-Dialoge.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-18",
+      "competencyName": "Einflussnahme",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Einflussnahme unterstützt Veränderung und Leistungskultur.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-18",
+      "competencyName": "Einflussnahme",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "HR muss Führungskräfte für HR-Initiativen und Systeme gewinnen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-18",
+      "competencyName": "Einflussnahme",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Überzeugungsarbeit bei Hiring-Managern und Kandidaten im Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Vertraulichkeit und Datenschutz sind zentrale arbeitsrechtliche und compliance-nahe Pflichten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "HR-Systeme und Administration verarbeiten sensible Personal- und Gehaltsdaten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Vertraulichkeit ist Voraussetzung für Employee-Relations-Gespräche.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Vergütungs- und Benefits-Daten sind besonders schutzbedürftig.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Bewerberdaten und Auswahlgespräche erfordern Vertraulichkeit.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Administrative Fähigkeiten sind Kern der HR-Verwaltung, Dokumentation und Systempflege.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Recruiting-Administration und Bewerberprozesse benötigen Genauigkeit und Orga.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Benefits- und Entgeltadministration erfordern administrative Sorgfalt.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Administrative Genauigkeit unterstützt Employee-Relations-Dokumentation.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Auswahl- und Einstellungsentscheidungen sind zentrale Entscheidungen im Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Leistungs-, Entwicklungs- und Führungsentscheidungen gehören zum Performance Management.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Entscheidungen zu Konflikten, Disziplin und Mitarbeiterbeziehungen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Rechtliche und ethische Prüfung beeinflusst faire HR-Entscheidungen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Priorisierung und Entscheidungen in HR-Administration und Systemen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-22",
+      "competencyName": "Anpassungsfähigkeit",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "HR muss sich an neue Systeme, Prozesse und Arbeitsbedingungen anpassen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-22",
+      "competencyName": "Anpassungsfähigkeit",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Anpassungsfähigkeit hilft in Veränderungs- und Employee-Relations-Situationen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-22",
+      "competencyName": "Anpassungsfähigkeit",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Anpassungsfähigkeit unterstützt Lernen und Leistung in Veränderung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-22",
+      "competencyName": "Anpassungsfähigkeit",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Recruiting passt sich an Arbeitsmarkt- und Kandidatenveränderungen an.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Problemlösung ist zentral für Konflikt- und Employee-Relations-Fälle.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Problemlösung in HR-Prozessen, Administration und Systemen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Problemlösung unterstützt Leistungs- und Organisationsverbesserung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Problemlösung bei Recruiting-Herausforderungen und Auswahlprozessen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-24",
+      "competencyName": "Lernen und Entwicklung",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Lernen und Entwicklung ist zentraler Bestandteil von Leistungs- und Talententwicklung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-24",
+      "competencyName": "Lernen und Entwicklung",
+      "domainId": "HRD-03",
+      "domainName": "Career Counseling",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Lern- und Entwicklungsbedarf ist Kern von Career Counseling und Laufbahnentwicklung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-24",
+      "competencyName": "Lernen und Entwicklung",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "HR-Administration organisiert Entwicklungs- und Trainingsangebote.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-24",
+      "competencyName": "Lernen und Entwicklung",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Entwicklung von Recruiting-Kompetenzen und Kandidatenerfahrung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-25",
+      "competencyName": "Technische KI-Aspekte verstehen",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Technisches KI-Verständnis ist für Bewertung und Einsatz von HR-Technologie/HRIS relevant.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-25",
+      "competencyName": "Technische KI-Aspekte verstehen",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Technisches Verständnis unterstützt Governance und Risikoeinschätzung von KI in HR-Prozessen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-25",
+      "competencyName": "Technische KI-Aspekte verstehen",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "KI-gestützte Recruiting-Werkzeuge erfordern technisches Verständnis.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-25",
+      "competencyName": "Technische KI-Aspekte verstehen",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "KI in Performance-/People-Analytics erfordert technisches Verständnis.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Ethische KI und Fairness sind zentrale Compliance- und Governance-Themen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Faire, unvoreingenommene Auswahl und KI-gestütztes Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Ethik, Respekt und faire Behandlung in Employee Relations.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Faire Leistungsbeurteilung und Vermeidung von Bias.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Datenkompetenz ist Grundlage von People Analytics und Performance-Auswertung.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "HR-Daten, Systeme und Berichte benötigen Datenkompetenz.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Recruiting-Analysen und Kandidatenpipeline-Daten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "domainId": "HRD-06",
+      "domainName": "Compensation and Benefits",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Vergütungs- und Benefits-Datenanalyse.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Datenschutz und faire Dateninterpretation.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-28",
+      "competencyName": "KI-Entwicklungen verfolgen",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "HR-Technologie und KI-Innovationen müssen eingeordnet und bewertet werden.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-28",
+      "competencyName": "KI-Entwicklungen verfolgen",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Neue KI-Regulierung und Entwicklungen können Compliance-Anforderungen beeinflussen.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-28",
+      "competencyName": "KI-Entwicklungen verfolgen",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Trends in Recruiting-Technologie und KI-Tools.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "domainId": "HRD-04",
+      "domainName": "Employee Relations",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Menschenzentrierte Gestaltung stellt Mitarbeiterbedürfnisse und würdevolle Behandlung in den Mittelpunkt.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "HR-Prozesse und HR-Systeme sollten menschlich und nutzerorientiert gestaltet werden.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "domainId": "HRD-02",
+      "domainName": "Performance Management",
+      "relationship": "SECONDARY_RELEVANCE",
+      "rationale": "Leistungs- und Entwicklungsprozesse menschlich gestalten.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Menschenzentrierte Kandidatenerfahrung im Recruiting.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-30",
+      "competencyName": "Prompt-Erstellung",
+      "domainId": "HRD-07",
+      "domainName": "Administration, Payroll and HR Systems",
+      "relationship": "PRIMARY_RELEVANCE",
+      "rationale": "Prompt-Kompetenz kann bei der Nutzung von HR-Technologie/Generative-AI-Werkzeugen relevant sein.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-30",
+      "competencyName": "Prompt-Erstellung",
+      "domainId": "HRD-05",
+      "domainName": "Employment Law Compliance",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Klare Anweisungen unterstützen nachvollziehbare und kontrollierte KI-Nutzung, ersetzen aber keine Governance.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    },
+    {
+      "competencyId": "HC-30",
+      "competencyName": "Prompt-Erstellung",
+      "domainId": "HRD-01",
+      "domainName": "Recruitment and Selection",
+      "relationship": "CONTEXTUAL_RELEVANCE",
+      "rationale": "Prompting kann bei KI-gestützten Recruiting-Inhalten relevant sein, ist aber nicht Target-A-Funktion.",
+      "sourceReference": "Fallis (2026), \"30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus\" + bestehendes HR-Domänenmodell docs/hr/product-roadmap/domain-mapping/HR_FUNCTIONAL_DOMAIN_REFERENCE.md",
+      "confidence": "HIGH"
+    }
+  ],
+  "mappingSummary": {
+    "competenciesTotal": 30,
+    "competenciesWithMapping": 30,
+    "mappingRows": 115,
+    "relations": {
+      "PRIMARY_RELEVANCE": 48,
+      "SECONDARY_RELEVANCE": 47,
+      "CONTEXTUAL_RELEVANCE": 20
+    },
+    "domainsReferenced": 7
+  }
+}

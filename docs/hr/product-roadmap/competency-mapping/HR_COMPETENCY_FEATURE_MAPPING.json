@@ -1,0 +1,1860 @@
+{
+  "schemaVersion": 1,
+  "taskId": "M-HR-PRODUCT-ROADMAP-01",
+  "workpackageId": "HR-COMPETENCY-MAPPING-01",
+  "executionMode": "DISCOVERY_AND_DOCUMENTATION_ONLY",
+  "generatedAt": "2026-12-31",
+  "source": {
+    "title": "30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus",
+    "author": "Alana Fallis",
+    "publicationDate": "2026-05-07",
+    "pdfPathInWorkingContext": "/home/dci-student/Downloads/30 wichtige HR-Fähigkeiten für 2026 und darüber hinaus.pdf",
+    "pdfPages": 19,
+    "pdfSha256": "34f6ad974202c93f588a69815d2ac42edaa677e0f2641046ecfb4a165998e130",
+    "sourceAvailability": "AVAILABLE_LOCAL_PDF",
+    "sourceStatus": "VERIFIED_LOCAL_PDF",
+    "urlHeaderObserved": "https://peoplemanagingpeople.com/de/karriere/personal... (im PDF-Kopf sichtbar, im Extrakt abgeschnitten)",
+    "sourceType": "Fachartikel / externes Orientierungsmodell; kein verbindlicher Compliance-Standard",
+    "noAdditionalArticleClaimsInvented": true
+  },
+  "featureInventoryReference": "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+  "featureInventoryUnchanged": true,
+  "classificationDefinitions": {
+    "DIRECT_WORKFLOW_SUPPORT": "Bestehende Funktion unterstützt unmittelbar einen Arbeitsschritt, in dem der Mensch die Kompetenz anwendet; die Kompetenz selbst bleibt menschlich.",
+    "INDIRECT_WORKFLOW_SUPPORT": "Bestehende Funktion unterstützt angrenzende Vorbereitung/Kontext, nicht die Kompetenzausübung selbst.",
+    "CONCEPTUAL_OVERLAP": "Thematische Überschneidung ohne nachgewiesene funktionale Unterstützung.",
+    "NO_CURRENT_SUPPORT": "Keine bestehende Produktfunktion unterstützt die Kompetenzanwendung im Target-A-Umfang.",
+    "NOT_VERIFIED": "Evidenz reicht nicht für eine belastbare Zuordnung."
+  },
+  "mappings": [
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "DIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Vorlagen, Platzhaltervalidierung und Vorschau unterstützen das Formulieren schriftlicher HR-Kommunikation.",
+      "limitation": "Kein Versand; keine Ton-/Beziehungsbewertung; menschliche Kommunikationskompetenz bleibt erforderlich.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "featureId": "HR-INT-01",
+      "featureName": "Interview Assistant / Agenda",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Interviewfragen und Agenda strukturieren die Vorbereitung von Gesprächen.",
+      "limitation": "Führt keine Gespräche und bewertet keine Kommunikationsqualität.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "featureId": "HR-JOB-01",
+      "featureName": "Stellenbeschreibungs-Editor",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Der Editor strukturiert schriftliche Stellenbeschreibungen.",
+      "limitation": "Keine Zielgruppenanalyse oder Kommunikationsqualitätsgarantie.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrJobDescriptionWorkspace.tsx",
+        "src/lib/hrJobDescriptionAnalysis.ts",
+        "src/lib/hrJobDescriptionAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "featureId": "HR-SEARCH-01",
+      "featureName": "Zentrale HR-Suche",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Lokale Suche findet vorhandene Kommunikationsentwürfe und HR-Texte.",
+      "limitation": "Keine Kommunikationsfunktion; keine externe Suche.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.ts",
+        "src/lib/hrSearchIndex.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-02",
+      "competencyName": "Aktives Zuhören",
+      "featureId": "HR-INT-01",
+      "featureName": "Interview Assistant / Agenda",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Interviewvorbereitung ist thematisch mit Gesprächsführung verbunden.",
+      "limitation": "Kein aktives Zuhören durch Software; menschliche Fähigkeit bleibt vollständig beim Nutzer.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-03",
+      "competencyName": "Coaching",
+      "featureId": "HR-WORK-01",
+      "featureName": "New Work Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Dimension professionelle Entwicklung im Jobentwurf berührt Entwicklungsthemen.",
+      "limitation": "Keine Coaching-Funktion oder Coaching-Beziehung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkIntelligencePanel.tsx",
+        "src/lib/hrWorkIntelligence.ts",
+        "src/lib/hrWorkIntelligence.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "featureId": "HR-BUR-01",
+      "featureName": "Bürokratie-Dashboard",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "DIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Das Dashboard berechnet 13 lokale Kennzahlen/Komplexität und zeigt Basis/Quellen für eine strukturierte Prozessdatenbetrachtung.",
+      "limitation": "Keine gemessenen Kennzahlen, kein externes People Analytics, keine Datenanalyse-Engine; measuredMetricCount=0.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "featureId": "HR-REQ-01",
+      "featureName": "Requirements Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Kategorisierte Anforderungen und Prüfhinweise liefern strukturierte Daten-/Berichtsgrundlage.",
+      "limitation": "Heuristische lokale Analyse; keine quantitative Auswertung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/lib/hrRequirementsAnalysis.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "featureId": "HR-DATA-01",
+      "featureName": "Lokaler Datenarbeitsbereich / Data Exchange Preview",
+      "featureImplementationStatus": "IMPLEMENTED_PARTIAL",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Die Datenvorschau zeigt ausgewählte Datasets/Felder zur Sichtung.",
+      "limitation": "Read-only-Vorschau; kein Export/Import/Reporting.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDataWorkspace.tsx",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/hrWorkspaceData.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-05",
+      "competencyName": "Geschäftssinn",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Prozessanalyse betrachtet Abläufe und Verantwortlichkeiten, nicht Finanzen/Geschäftsmodell.",
+      "limitation": "Kein Geschäftssinn oder Finanzverständnis als Softwarefunktion.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-05",
+      "competencyName": "Geschäftssinn",
+      "featureId": "HR-BUR-01",
+      "featureName": "Bürokratie-Dashboard",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Prozesskennzahlen berühren organisatorische Effizienz, ersetzen aber kein Geschäftsverständnis.",
+      "limitation": "Keine Finanz-/Geschäftskennzahlen.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "featureId": "HR-INT-SAFE-01",
+      "featureName": "Interview Safety / Eligibility-Grenze",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Regelbasierte Safety blockiert sensible/dienstleistungsbezogene Interviewkriterien als Schutzmaßnahme.",
+      "limitation": "Keine DEI-Programmfunktion, keine vollständige Diskriminierungsprüfung, keine Rechtskonformität.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "featureId": "HR-REQ-01",
+      "featureName": "Requirements Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Strukturierte Anforderungsprüfung kann unfaire oder unklare Formulierungen sichtbar machen.",
+      "limitation": "Keine DEI-Bewertung oder rechtliche Prüfung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/lib/hrRequirementsAnalysis.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Respektvolle, neutrale Vorlagentexte (z. B. Absage) berühren inklusive Kommunikation.",
+      "limitation": "Keine DEI-Kompetenz oder rechtliche Freigabe durch Vorlagen.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-07",
+      "competencyName": "Konfliktmanagement",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Vorlagen für Umplanung, Status und respektvolle Kommunikation können schwierige Gespräche vorbereiten.",
+      "limitation": "Keine Mediation, Konfliktlösung oder Gesprächsführung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-08",
+      "competencyName": "Emotionale Intelligenz",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Respektvolle Formulierungen berühren emotionale Sensibilität.",
+      "limitation": "Keine emotionale Intelligenz als Softwareeigenschaft.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-08",
+      "competencyName": "Emotionale Intelligenz",
+      "featureId": "HR-INT-01",
+      "featureName": "Interview Assistant / Agenda",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Interviewvorbereitung berührt zwischenmenschliche Wahrnehmung.",
+      "limitation": "Keine Empathie-/EQ-Messung oder -Fähigkeit.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-09",
+      "competencyName": "Empathie",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Vorlagen können zu respektvoller Sprache anregen.",
+      "limitation": "Keine Empathie als Softwareeigenschaft; menschliche Beziehung bleibt Voraussetzung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "featureId": "HR-DATA-01",
+      "featureName": "Lokaler Datenarbeitsbereich / Data Exchange Preview",
+      "featureImplementationStatus": "IMPLEMENTED_PARTIAL",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Lokale Datenvorschau zeigt HR-Datenstrukturen, ist aber kein HRIS.",
+      "limitation": "Keine HRIS-Funktion, kein Personalstamm, keine Berechtigungen.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDataWorkspace.tsx",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/hrWorkspaceData.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "featureId": "HR-MOCEF-01",
+      "featureName": "HR-MOCEF-Exchange-Contract v1 Alpha",
+      "featureImplementationStatus": "IMPLEMENTED_PARTIAL",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Draft-Schema/Validator berühren HR-Datenaustausch, nicht HRIS-Betrieb.",
+      "limitation": "Kein HRIS, kein Export/Import, keine Systemanbindung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/mocef/hr/types.ts",
+        "src/lib/mocef/hr/validator.ts",
+        "src/lib/mocef/hr/validator.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "featureId": "HR-BACKEND-01",
+      "featureName": "HR-Persistenz, API, Rollen und Mehrbenutzerbetrieb",
+      "featureImplementationStatus": "NOT_IMPLEMENTED",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Kein HR-Backend/HRIS/Personalstamm/Systembetrieb implementiert.",
+      "limitation": "NOT_IMPLEMENTED; Target A ausdrücklich In-Memory-only; Zielbild B nicht autorisiert.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Original/Vorschlag und Prozessanalyse unterstützen die Vorbereitung von Prozessänderungen.",
+      "limitation": "Keine Veränderungsstrategie, kein Stakeholder-/Change-Programm, keine Ausführung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "featureId": "HR-BUR-01",
+      "featureName": "Bürokratie-Dashboard",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Komplexitätsvergleich kann Veränderungsbedarf lokal sichtbar machen.",
+      "limitation": "Keine gemessene Wirkung oder Change-Erfolgsmessung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Kommunikationsvorlagen berühren Change-Kommunikation thematisch.",
+      "limitation": "Kein Change-Management und kein Versand.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-13",
+      "competencyName": "Strategische Planung",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Prozessdokumentation und Abhängigkeiten liefern Eingaben für organisatorische Planung.",
+      "limitation": "Keine Personalbedarfsplanung oder Szenariorechnung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-13",
+      "competencyName": "Strategische Planung",
+      "featureId": "HR-BUR-01",
+      "featureName": "Bürokratie-Dashboard",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Komplexitäts-/Prozessübersicht unterstützt strukturierte Planungsdiskussion.",
+      "limitation": "Keine strategische Personalplanung/Workforce-Planung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Rollen, Verantwortlichkeiten, Inputs/Outputs und Abhängigkeiten strukturieren Management von Abläufen.",
+      "limitation": "Keine Personalführung, Delegation oder Budgetverwaltung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "featureId": "HR-APPR-01",
+      "featureName": "Approval-Analyse",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Analyse von Freigabestufen und Engpässen unterstützt Management von Entscheidungswegen.",
+      "limitation": "Keine Approval-Ausführung oder Rollenverantwortung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrApprovalWorkflowPanel.tsx",
+        "src/lib/hrApprovalWorkflow.ts",
+        "src/lib/hrApprovalWorkflow.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "featureId": "HR-DEAD-01",
+      "featureName": "Deadline Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Fristen- und Abhängigkeitsanalyse unterstützt Aufgabenpriorisierung.",
+      "limitation": "Keine Aufgaben-/Projektverwaltung oder Benachrichtigungen.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDeadlineWorkspace.tsx",
+        "src/lib/hrDeadlineIntelligence.ts",
+        "src/lib/hrDeadlineIntelligence.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Interne Koordinationsvorlage unterstützt Managementkommunikation als Entwurf.",
+      "limitation": "Kein Versand, keine Führungsfunktion.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "featureId": "HR-DEAD-01",
+      "featureName": "Deadline Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Explizite Termine, Abhängigkeiten und Konfliktarten unterstützen Projektplanung.",
+      "limitation": "Kein Budget, keine Ressourcenplanung, kein Projektmanagement-Tool.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDeadlineWorkspace.tsx",
+        "src/lib/hrDeadlineIntelligence.ts",
+        "src/lib/hrDeadlineIntelligence.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Prozessschritte/Verantwortlichkeiten strukturieren Projektvorbereitung.",
+      "limitation": "Keine Projektsteuerung oder Dokumentenverwaltung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Interne Koordinationsvorlage berührt Projektkommunikation.",
+      "limitation": "Keine Projektmanagement-Funktion.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-17",
+      "competencyName": "Teamarbeit",
+      "featureId": "HR-COLLAB-01",
+      "featureName": "HR-Teamzusammenarbeit und Freigabeprozesse",
+      "featureImplementationStatus": "NOT_IMPLEMENTED",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Team-/Mehrbenutzerkollaboration, Aufgaben und gemeinsame Entwürfe sind nicht implementiert.",
+      "limitation": "NOT_IMPLEMENTED; Zielbild B nicht autorisiert.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-17",
+      "competencyName": "Teamarbeit",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Interne Koordinationsvorlage berührt Zusammenarbeit sprachlich.",
+      "limitation": "Keine kollaborative Teamfunktion.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "featureId": "HR-WM-01",
+      "featureName": "Arbeitsbereich / Workspace-Einstellungen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Lokaler HR-Modus und Identitäts-Reset begrenzen Datenexposition in der UI.",
+      "limitation": "Keine Autorisierung oder Vertraulichkeitsgarantie; menschliche Vertraulichkeit bleibt erforderlich.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/workspaceMode.ts",
+        "src/components/WorkspaceModeSection.tsx",
+        "src/lib/workspaceMode.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "featureId": "HR-SEARCH-01",
+      "featureName": "Zentrale HR-Suche",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Suche ist read-only und schließt Data Exchange/Settings/Kommunikations-Platzhalterwerte aus.",
+      "limitation": "Keine Vertraulichkeitszertifizierung; lokale UI-Grenze.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkspaceSearch.tsx",
+        "src/lib/hrSearchIndex.ts",
+        "src/lib/hrSearchIndex.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "featureId": "HR-DATA-01",
+      "featureName": "Lokaler Datenarbeitsbereich / Data Exchange Preview",
+      "featureImplementationStatus": "IMPLEMENTED_PARTIAL",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Read-only-Vorschau ohne Export/Import/Apply reduziert Datenweitergabe.",
+      "limitation": "Kein Datenschutz-/Berechtigungssystem; sensible Freitexte möglich.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDataWorkspace.tsx",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/hrWorkspaceData.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Lokale Entwürfe ohne Versand/Storage; Platzhalterwerte werden nicht in Suche indexiert.",
+      "limitation": "Kein Schutz vor lokaler Einsicht/Clipboard-Weitergabe durch den Menschen.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Lokale Prozessdokumentation und Vergleich unterstützen administrative Vorbereitung.",
+      "limitation": "Keine HRIS-/Payroll-/Zeit-/Abwesenheitsadministration.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "featureId": "HR-DEAD-01",
+      "featureName": "Deadline Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Fristen-/Abhängigkeitsübersicht unterstützt administrative Planung.",
+      "limitation": "Keine Terminverwaltung oder Aufgabensysteme.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDeadlineWorkspace.tsx",
+        "src/lib/hrDeadlineIntelligence.ts",
+        "src/lib/hrDeadlineIntelligence.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "featureId": "HR-BUR-01",
+      "featureName": "Bürokratie-Dashboard",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Dashboard fasst Prozesskennzahlen für administrative Reflexion zusammen.",
+      "limitation": "Keine measured Administration; Draft-basiert.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "featureId": "HR-BACKEND-01",
+      "featureName": "HR-Persistenz, API, Rollen und Mehrbenutzerbetrieb",
+      "featureImplementationStatus": "NOT_IMPLEMENTED",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Keine persistente HR-Administration/Backend/Rollen vorhanden.",
+      "limitation": "NOT_IMPLEMENTED; Zielbild B nicht autorisiert.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "featureId": "HR-SETTINGS-01",
+      "featureName": "HR-interne Einstellungen",
+      "featureImplementationStatus": "UI_PLACEHOLDER",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Der Einstellungen-Bereich ist ein UI-Platzhalter ohne HR-Administrationsfunktion.",
+      "limitation": "UI_PLACEHOLDER; OD-HR-04 offen.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkspaceShell.tsx",
+        "src/lib/hrNavigation.ts",
+        "src/components/HrWorkspaceNavigation.test.tsx"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "featureId": "HR-REQ-01",
+      "featureName": "Requirements Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Strukturierte Anforderungsanalyse und Review-Hinweise unterstützen menschliche Entscheidungen.",
+      "limitation": "Keine automatisierte Entscheidung oder Kandidatenbewertung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/lib/hrRequirementsAnalysis.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "featureId": "HR-BUR-01",
+      "featureName": "Bürokratie-Dashboard",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Abgeleitete Prozesskennzahlen können Entscheidungsgrundlage sein.",
+      "limitation": "Keine Entscheidungsautomatik; Werte nur berechnet/geschätzt.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "featureId": "HR-INT-SAFE-01",
+      "featureName": "Interview Safety / Eligibility-Grenze",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Sicherheitsfilter macht sensible Ausschlusskriterien sichtbar und unterstützt faire Entscheidungsvorbereitung.",
+      "limitation": "Keine Rechtskonformitäts- oder Fairnessgarantie.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "featureId": "HR-INT-01",
+      "featureName": "Interview Assistant / Agenda",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Interviewvorbereitung liefert Fragen, trifft aber keine Auswahlentscheidungen.",
+      "limitation": "Kein Scoring/Ranking; menschliche Entscheidung bleibt vollständig.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-22",
+      "competencyName": "Anpassungsfähigkeit",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Vergleich Original/Vorschlag unterstützt Anpassung von Prozessentwürfen.",
+      "limitation": "Keine persönliche Anpassungsfähigkeit als Softwareeigenschaft.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-22",
+      "competencyName": "Anpassungsfähigkeit",
+      "featureId": "HR-WORK-01",
+      "featureName": "New Work Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "New-Work-Dimensionen berühren veränderte Arbeitsbedingungen.",
+      "limitation": "Keine Veränderungs- oder Resilienzfunktion.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkIntelligencePanel.tsx",
+        "src/lib/hrWorkIntelligence.ts",
+        "src/lib/hrWorkIntelligence.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Prozessanalyse meldet mögliche Engpässe, fehlende Verantwortung und Abhängigkeitsprobleme.",
+      "limitation": "Hinweise sind Potenzialanalyse; keine autonome Lösung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "featureId": "HR-REQ-01",
+      "featureName": "Requirements Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Requirements-Analyse erkennt Unklarheiten/Konflikte als Ausgangspunkt menschlicher Problemlösung.",
+      "limitation": "Keine semantische/lawistische Problemlösung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/lib/hrRequirementsAnalysis.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "featureId": "HR-RED-01",
+      "featureName": "Redundanzanalyse",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Redundanzprüfung zeigt potenzielle Redundanzen/Übergabeprobleme.",
+      "limitation": "Potenzialhinweise; keine gemessenen Einsparungen/automatische Änderung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessRedundancyPanel.tsx",
+        "src/lib/hrProcessRedundancy.ts",
+        "src/lib/hrProcessRedundancy.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "featureId": "HR-DEAD-01",
+      "featureName": "Deadline Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Fristenanalyse zeigt Terminkonflikte/ungültige Abhängigkeiten.",
+      "limitation": "Keine Termin-/Kalenderplanung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDeadlineWorkspace.tsx",
+        "src/lib/hrDeadlineIntelligence.ts",
+        "src/lib/hrDeadlineIntelligence.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-24",
+      "competencyName": "Lernen und Entwicklung",
+      "featureId": "HR-WORK-01",
+      "featureName": "New Work Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Dimension professionelle Entwicklung adressiert Entwicklungsmöglichkeiten im Stellenentwurf.",
+      "limitation": "Keine Lern-/Entwicklungsplattform oder Schulungsfunktion.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrWorkIntelligencePanel.tsx",
+        "src/lib/hrWorkIntelligence.ts",
+        "src/lib/hrWorkIntelligence.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-25",
+      "competencyName": "Technische KI-Aspekte verstehen",
+      "featureId": "HR-AI-01",
+      "featureName": "Externer HR-AI-Transport",
+      "featureImplementationStatus": "DOCUMENTED_ONLY",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Target A führt keine externe KI aus; aiTransportContext ist nur inertes Vertragsmetadata.",
+      "limitation": "DOCUMENTED_ONLY; externe AI-Calls verboten; B/C nicht autorisiert.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "featureId": "HR-INT-SAFE-01",
+      "featureName": "Interview Safety / Eligibility-Grenze",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Deterministische Safety-Warnungen machen sensible Interviewkriterien transparent.",
+      "limitation": "Keine ethische KI-Bewertung, kein Fairness-Audit, keine Rechtskonformität.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrExpansionContracts.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "featureId": "HR-REQ-01",
+      "featureName": "Requirements Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Deterministische Anforderungsprüfung macht Risikohinweise nachvollziehbar.",
+      "limitation": "Keine AI-Ethik-/Bias-Prüfung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/lib/hrRequirementsAnalysis.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "featureId": "HR-AI-01",
+      "featureName": "Externer HR-AI-Transport",
+      "featureImplementationStatus": "DOCUMENTED_ONLY",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Keine KI-Governance-/Ethikfunktion; nur inertes Metadatenfeld.",
+      "limitation": "DOCUMENTED_ONLY; keine externe AI-Freigabe.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "featureId": "HR-BUR-01",
+      "featureName": "Bürokratie-Dashboard",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Lokale Kennzahlen/Komplexität mit Basisangaben unterstützen Dateninterpretation.",
+      "limitation": "Keine People-Analytics, keine Datenbank/Import/Export.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrBureaucracyDashboard.tsx",
+        "src/lib/hrBureaucracyDashboard.ts",
+        "src/lib/hrBureaucracyDashboard.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "featureId": "HR-DATA-01",
+      "featureName": "Lokaler Datenarbeitsbereich / Data Exchange Preview",
+      "featureImplementationStatus": "IMPLEMENTED_PARTIAL",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Lokale Dataset-/Feldauswahl und Vorschau unterstützen strukturierte Datensichtung.",
+      "limitation": "Read-only-Vorschau; keine Analyse-Engine.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrDataWorkspace.tsx",
+        "src/lib/hrWorkspaceData.ts",
+        "src/lib/hrWorkspaceData.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "featureId": "HR-REQ-01",
+      "featureName": "Requirements Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Kategorisierung/Prüfhinweise liefern strukturierte Datenpunkte.",
+      "limitation": "Keine quantitative Analyse oder Trendprognose.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrRequirementsCockpit.tsx",
+        "src/lib/hrRequirementsAnalysis.ts",
+        "src/lib/hrRequirementsAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-28",
+      "competencyName": "KI-Entwicklungen verfolgen",
+      "featureId": "HR-AI-01",
+      "featureName": "Externer HR-AI-Transport",
+      "featureImplementationStatus": "DOCUMENTED_ONLY",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Keine KI-News-/Updatefunktion; nur inertes Vertragsmetadata.",
+      "limitation": "DOCUMENTED_ONLY; externe AI/News-Feeds nicht autorisiert.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "featureId": "HR-INT-01",
+      "featureName": "Interview Assistant / Agenda",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Editierbare Agenda, explizite Nutzerkontrolle und sichtbare Quellen unterstützen menschzentrierte Interviewvorbereitung.",
+      "limitation": "Keine menschenzentrierte Designmethode/Usability-Zertifizierung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrInterviewWorkspace.tsx",
+        "src/lib/hrInterviewAssistant.ts",
+        "src/lib/hrInterviewAssistant.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "featureId": "HR-PROC-01",
+      "featureName": "Process Intelligence",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Explizite Vorschlagsbestätigung und Erhalt des Originals stützen menschliche Kontrolle.",
+      "limitation": "Keine vollständige Human-Centered-Design-Prüfung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrProcessWorkspace.tsx",
+        "src/lib/hrProcessAnalysis.ts",
+        "src/lib/hrProcessAnalysis.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Editierbare Vorlagen mit Validierung und lokaler Kontrolle unterstützen nutzerzentrierte Kommunikationsvorbereitung.",
+      "limitation": "Kein Versand, keine Nutzerforschungsmethode.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "featureId": "HR-WM-01",
+      "featureName": "Arbeitsbereich / Workspace-Einstellungen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "INDIRECT_WORKFLOW_SUPPORT",
+      "supportDescription": "Lokale Kontrolle, CAREER-Fail-Safe und klare Grenzen unterstützen sichere Nutzung.",
+      "limitation": "Keine menschenzentrierte Designzertifizierung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/lib/workspaceMode.ts",
+        "src/components/WorkspaceModeSection.tsx",
+        "src/lib/workspaceMode.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-30",
+      "competencyName": "Prompt-Erstellung",
+      "featureId": "HR-AI-01",
+      "featureName": "Externer HR-AI-Transport",
+      "featureImplementationStatus": "DOCUMENTED_ONLY",
+      "classification": "NO_CURRENT_SUPPORT",
+      "supportDescription": "Keine Prompt-/Generative-AI-Funktion; Target A ohne externe AI.",
+      "limitation": "DOCUMENTED_ONLY; Prompt-Erstellung nicht Produktfunktion.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    },
+    {
+      "competencyId": "HC-30",
+      "competencyName": "Prompt-Erstellung",
+      "featureId": "HR-COMM-01",
+      "featureName": "HR-Kommunikationsvorlagen",
+      "featureImplementationStatus": "IMPLEMENTED_AND_TESTED",
+      "classification": "CONCEPTUAL_OVERLAP",
+      "supportDescription": "Parametrisierte Textvorlagen mit Platzhaltern sind keine generativen KI-Prompts.",
+      "limitation": "Keine Prompt-Erstellung oder GenAI-Nutzung.",
+      "evidence": [
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md",
+        "src/components/HrCommunicationWorkspace.tsx",
+        "src/lib/hrCommunicationTemplates.ts",
+        "src/lib/hrCommunicationTemplates.test.ts"
+      ],
+      "confidence": "HIGH",
+      "humanApplicationRemains": true
+    }
+  ],
+  "competencySummaries": [
+    {
+      "competencyId": "HC-01",
+      "competencyName": "Kommunikation",
+      "overallSupport": "DIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-COMM-01",
+        "HR-INT-01",
+        "HR-JOB-01",
+        "HR-SEARCH-01"
+      ],
+      "directFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "indirectFeatureIds": [
+        "HR-INT-01",
+        "HR-JOB-01",
+        "HR-SEARCH-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Kommunikation bleibt menschlich; Vorlagen unterstützen Entwurf/Validierung, nicht Gesprächsführung oder Versand.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-02",
+      "competencyName": "Aktives Zuhören",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-INT-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-INT-01"
+      ],
+      "summary": "Aktives Zuhören ist eine menschliche Kompetenz; keine Funktion führt Gespräche oder misst Zuhören.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-03",
+      "competencyName": "Coaching",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-WORK-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-WORK-01"
+      ],
+      "summary": "Coaching ist menschliche Beziehungskompetenz; keine Coaching- oder Feedbackfunktion vorhanden.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-04",
+      "competencyName": "Datenanalyse und Berichtswesen",
+      "overallSupport": "DIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-BUR-01",
+        "HR-REQ-01",
+        "HR-DATA-01"
+      ],
+      "directFeatureIds": [
+        "HR-BUR-01"
+      ],
+      "indirectFeatureIds": [
+        "HR-REQ-01",
+        "HR-DATA-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Lokale Prozesskennzahlen und strukturierte Hinweise unterstützen Datenreflexion; keine People-Analytics-/Import-/Exportfunktion.",
+      "gapClassification": "D_DOCUMENTATION_CLARIFICATION"
+    },
+    {
+      "competencyId": "HC-05",
+      "competencyName": "Geschäftssinn",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-PROC-01",
+        "HR-BUR-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-PROC-01",
+        "HR-BUR-01"
+      ],
+      "summary": "Geschäftssinn ist menschliche Urteilskompetenz; kein Finanz-/Geschäftsmodell-Feature.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-06",
+      "competencyName": "Vielfalt, Gleichberechtigung und Inklusion",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-INT-SAFE-01",
+        "HR-REQ-01",
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-INT-SAFE-01",
+        "HR-REQ-01"
+      ],
+      "conceptualFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "summary": "Safety-Filter und Anforderungsprüfung unterstützen faire Prüfung; keine DEI-Programm-, Rechts- oder Diskriminierungsgarantie.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-07",
+      "competencyName": "Konfliktmanagement",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Konfliktmanagement bleibt menschlich; Vorlagen können Kommunikation vorbereiten, leisten aber keine Mediation.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-08",
+      "competencyName": "Emotionale Intelligenz",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-COMM-01",
+        "HR-INT-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-COMM-01",
+        "HR-INT-01"
+      ],
+      "summary": "Emotionale Intelligenz ist menschliche Kompetenz; keine Messung oder Softwareeigenschaft.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-09",
+      "competencyName": "Empathie",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "summary": "Empathie ist menschliche Kompetenz; Vorlagen können respektvolle Sprache anregen, nicht Empathie ersetzen.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-10",
+      "competencyName": "HRIS-Fachwissen",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-DATA-01",
+        "HR-MOCEF-01",
+        "HR-BACKEND-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-DATA-01",
+        "HR-MOCEF-01"
+      ],
+      "summary": "Kein HRIS, kein Personalstamm, keine HR-Systemadministration; lokale Datenvorschau ist keine HRIS-Funktion.",
+      "gapClassification": "C_OUT_OF_SCOPE_HR_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-11",
+      "competencyName": "Veränderungsmanagement",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-PROC-01",
+        "HR-BUR-01",
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-PROC-01",
+        "HR-BUR-01"
+      ],
+      "conceptualFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "summary": "Prozess-/Komplexitätsanalyse unterstützt Veränderungsvorbereitung; kein Change-Programm/Stakeholder-Management.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-12",
+      "competencyName": "Netzwerken",
+      "overallSupport": "NO_CURRENT_SUPPORT",
+      "featureIds": [],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [],
+      "summary": "Netzwerken ist menschliche Beziehungskompetenz; keine Netzwerk-/Kontaktfunktion.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-13",
+      "competencyName": "Strategische Planung",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-PROC-01",
+        "HR-BUR-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-PROC-01",
+        "HR-BUR-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Prozess- und Komplexitätsübersicht unterstützt Planungsdenken; keine strategische Personal-/Workforce-Planung.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-14",
+      "competencyName": "Management",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-PROC-01",
+        "HR-APPR-01",
+        "HR-DEAD-01",
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-PROC-01",
+        "HR-APPR-01",
+        "HR-DEAD-01",
+        "HR-COMM-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Prozess-/Approval-/Fristenanalyse unterstützt Managementvorbereitung; keine Personalführung/Delegation/Budgetfunktion.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-15",
+      "competencyName": "Führung",
+      "overallSupport": "NO_CURRENT_SUPPORT",
+      "featureIds": [],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [],
+      "summary": "Führung ist menschliche Kompetenz; keine Führungs-/Motivationsfunktion.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-16",
+      "competencyName": "Projektmanagement",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-DEAD-01",
+        "HR-PROC-01",
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-DEAD-01",
+        "HR-PROC-01"
+      ],
+      "conceptualFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "summary": "Fristen-/Prozesshilfen unterstützen Planung; kein Projektmanagement-/Budget-/Ressourcentool.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-17",
+      "competencyName": "Teamarbeit",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-COLLAB-01",
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "summary": "Teamarbeit ist menschliche Kompetenz; keine Team-/Mehrbenutzerkollaboration implementiert.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-18",
+      "competencyName": "Einflussnahme",
+      "overallSupport": "NO_CURRENT_SUPPORT",
+      "featureIds": [],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [],
+      "summary": "Einflussnahme ist menschliche Kompetenz; keine Überzeugungs-/Stakeholderfunktion.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-19",
+      "competencyName": "Vertraulichkeit",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-WM-01",
+        "HR-SEARCH-01",
+        "HR-DATA-01",
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-WM-01",
+        "HR-SEARCH-01",
+        "HR-DATA-01",
+        "HR-COMM-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Lokale/In-Memory-Schutzmaßnahmen unterstützen Vertraulichkeit; keine Vertraulichkeits-/Berechtigungsgarantie.",
+      "gapClassification": "D_DOCUMENTATION_CLARIFICATION"
+    },
+    {
+      "competencyId": "HC-20",
+      "competencyName": "Administrative Fähigkeiten",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-PROC-01",
+        "HR-DEAD-01",
+        "HR-BUR-01",
+        "HR-BACKEND-01",
+        "HR-SETTINGS-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-PROC-01",
+        "HR-DEAD-01",
+        "HR-BUR-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Lokale Prozess-/Fristen-/Datenhilfen unterstützen administrative Vorbereitung; keine HRIS-/Payroll-/Zeit-/Abwesenheitsadministration.",
+      "gapClassification": "C_OUT_OF_SCOPE_HR_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-21",
+      "competencyName": "Entscheidungsfindung",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-REQ-01",
+        "HR-BUR-01",
+        "HR-INT-SAFE-01",
+        "HR-INT-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-REQ-01",
+        "HR-BUR-01",
+        "HR-INT-SAFE-01"
+      ],
+      "conceptualFeatureIds": [
+        "HR-INT-01"
+      ],
+      "summary": "Strukturierte Hinweise unterstützen menschliche Entscheidungen; kein Scoring/Ranking/automatische Entscheidung.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-22",
+      "competencyName": "Anpassungsfähigkeit",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-PROC-01",
+        "HR-WORK-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-PROC-01"
+      ],
+      "conceptualFeatureIds": [
+        "HR-WORK-01"
+      ],
+      "summary": "Prozessvorschlag unterstützt Anpassung von Abläufen; keine persönliche Resilienz-/Adaptabilitätsfunktion.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-23",
+      "competencyName": "Problemlösung",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-PROC-01",
+        "HR-REQ-01",
+        "HR-RED-01",
+        "HR-DEAD-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-PROC-01",
+        "HR-REQ-01",
+        "HR-RED-01",
+        "HR-DEAD-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Analysehinweise unterstützen strukturiertes Problemlösen; keine autonome Lösung/Entscheidung.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-24",
+      "competencyName": "Lernen und Entwicklung",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-WORK-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-WORK-01"
+      ],
+      "summary": "Entwicklung ist menschliche/organisatorische Kompetenz; keine Lern-/Schulungsplattform.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-25",
+      "competencyName": "Technische KI-Aspekte verstehen",
+      "overallSupport": "NO_CURRENT_SUPPORT",
+      "featureIds": [
+        "HR-AI-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [],
+      "summary": "Keine externe KI und kein KI-Schulungsfeature; nur inerte Metadaten.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-26",
+      "competencyName": "Ethische KI",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-INT-SAFE-01",
+        "HR-REQ-01",
+        "HR-AI-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-INT-SAFE-01",
+        "HR-REQ-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Transparente deterministische Safety-Hinweise unterstützen Fairnessbewusstsein; keine ethische KI-/Bias-/Rechtsprüfung.",
+      "gapClassification": "D_DOCUMENTATION_CLARIFICATION"
+    },
+    {
+      "competencyId": "HC-27",
+      "competencyName": "Datenkompetenz",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-BUR-01",
+        "HR-DATA-01",
+        "HR-REQ-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-BUR-01",
+        "HR-DATA-01",
+        "HR-REQ-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Lokale Datenvorschau und Kennzahlen unterstützen Datenkompetenz; keine People-Analytics-/Datenbankfunktion.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-28",
+      "competencyName": "KI-Entwicklungen verfolgen",
+      "overallSupport": "NO_CURRENT_SUPPORT",
+      "featureIds": [
+        "HR-AI-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [],
+      "summary": "KI-Updates verfolgen ist menschliche Kompetenz; keine News-/Feed-Funktion.",
+      "gapClassification": "E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY"
+    },
+    {
+      "competencyId": "HC-29",
+      "competencyName": "Menschenzentrierte Gestaltung",
+      "overallSupport": "INDIRECT_WORKFLOW_SUPPORT",
+      "featureIds": [
+        "HR-INT-01",
+        "HR-PROC-01",
+        "HR-COMM-01",
+        "HR-WM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [
+        "HR-INT-01",
+        "HR-PROC-01",
+        "HR-COMM-01",
+        "HR-WM-01"
+      ],
+      "conceptualFeatureIds": [],
+      "summary": "Nutzerkontrolle, Editierbarkeit und explizite Bestätigung unterstützen menschzentrierte Nutzung; keine vollständige Designmethode/Zertifizierung.",
+      "gapClassification": "D_DOCUMENTATION_CLARIFICATION"
+    },
+    {
+      "competencyId": "HC-30",
+      "competencyName": "Prompt-Erstellung",
+      "overallSupport": "CONCEPTUAL_OVERLAP",
+      "featureIds": [
+        "HR-AI-01",
+        "HR-COMM-01"
+      ],
+      "directFeatureIds": [],
+      "indirectFeatureIds": [],
+      "conceptualFeatureIds": [
+        "HR-COMM-01"
+      ],
+      "summary": "Prompt-Erstellung für generative KI ist nicht Target A; Textvorlagen sind keine KI-Prompts.",
+      "gapClassification": "C_OUT_OF_SCOPE_HR_CAPABILITY"
+    }
+  ],
+  "counts": {
+    "competenciesTotal": 30,
+    "mappingRows": 69,
+    "DIRECT_WORKFLOW_SUPPORT": 2,
+    "INDIRECT_WORKFLOW_SUPPORT": 42,
+    "CONCEPTUAL_OVERLAP": 17,
+    "NO_CURRENT_SUPPORT": 8,
+    "NOT_VERIFIED": 0,
+    "competencyOverall_DIRECT_WORKFLOW_SUPPORT": 2,
+    "competencyOverall_INDIRECT_WORKFLOW_SUPPORT": 14,
+    "competencyOverall_CONCEPTUAL_OVERLAP": 9,
+    "competencyOverall_NO_CURRENT_SUPPORT": 5,
+    "competencyOverall_NOT_VERIFIED": 0
+  }
+}
