@@ -9,7 +9,9 @@
 | Quellen | bestehende Tests/Preview-Evidenz, `HR_UX_ACCESSIBILITY_REGISTER.md`, Source-Code, Owner-Produktbewertung 2026-12-31 |
 | Screenreader-Test | `NOT_RUN` |
 | WCAG-Behauptung | keine |
-| Wave B | `PLANNED_NOT_AUTHORIZED`; `WAVE_B_ACCEPTANCE: NOT_STARTED` |
+| Wave B | `PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`; `WAVE_B_DISCOVERY: COMPLETE`; `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`; Implementierung `NOT_AUTHORIZED`; `WAVE_B_ACCEPTANCE: NOT_STARTED` |
+
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) bestätigt vier Planungs-/Evidenzaktionen (`WB-OD-03`, `WB-OD-04`, `WB-OD-05`, `WB-OD-07`; `implementationAuthorized: false`). Aktueller Status: `WAVE_B_DISCOVERY: COMPLETE`, `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `AC_TOTAL: 12 / AC_PASS: 0 / AC_FAIL: 0 / AC_NOT_STARTED: 12`, `SCREENREADER_TEST: NOT_RUN`; zwölf Produktentscheidungen unverändert `3 APPROVED / 9 PENDING_OWNER`. Historische Discovery-/Proposal-Snapshots unten bleiben erhalten; aktuelle Entscheidung siehe [`owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md`](owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md).
 
 ## 1. Bestehende Evidenz (referenziert, nicht neu ausgeführt)
 

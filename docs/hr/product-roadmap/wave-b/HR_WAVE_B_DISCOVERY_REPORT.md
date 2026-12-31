@@ -9,12 +9,14 @@
 | Voraussetzung | `HR-COMPETENCY-MAPPING-01` → `COMPETENCY_MAPPING_STATUS: COMPLETE_VERIFIED` |
 | Wave A | `OWNER_ACCEPTED` (18/18 PASS; Owner-Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01`) |
 | Wave B Discovery Status | `COMPLETE / READY_FOR_OWNER_REVIEW` |
-| Wave B | **`PLANNED_NOT_AUTHORIZED`** — Implementierung nicht autorisiert |
+| Wave B | **`PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`** — Scope-Planung `APPROVED` (`OD-HR-WAVE-B-SCOPE-01`), Implementierung `NOT_AUTHORIZED`, Acceptance `NOT_STARTED` |
 | Wave B Acceptance | **`NOT_STARTED`** |
 | Screenreader-Test | **`NOT_RUN`** |
 | Produkt-/Browser-Tests/Build | **nicht ausgeführt** (verboten/nicht erforderlich) |
 
 > **Grenzen:** Wave-B-Discovery ist reine Dokumentation/Planung. Es wurden keine Produktcode-, Backend-, Persistenz-, RIS-, AWS-, Terraform-, Test-, Browser- oder Build-Aktionen und kein Push/Merge/Release/Tag/Deployment durchgeführt. Wave B bleibt `PLANNED_NOT_AUTHORIZED`.
+
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) bestätigt vier Planungs-/Evidenzaktionen (`WB-OD-03`, `WB-OD-04`, `WB-OD-05`, `WB-OD-07`; `implementationAuthorized: false`). Aktueller Status: `WAVE_B_DISCOVERY: COMPLETE`, `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `AC_TOTAL: 12 / AC_PASS: 0 / AC_FAIL: 0 / AC_NOT_STARTED: 12`, `SCREENREADER_TEST: NOT_RUN`; zwölf Produktentscheidungen unverändert `3 APPROVED / 9 PENDING_OWNER`. Historische Discovery-/Proposal-Snapshots unten bleiben erhalten; aktuelle Entscheidung siehe [`owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md`](owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md).
 
 ## 1. Entry Gate
 

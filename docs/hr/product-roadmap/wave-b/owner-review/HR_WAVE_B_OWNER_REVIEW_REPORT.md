@@ -9,16 +9,18 @@
 | Baseline lokal | `0899b72a2b0b11670391741a295c2d1c772f8870` (Tree `c91795253d24a2087a67545e35c9b155ffe447f6`) |
 | Baseline remote | `c7a44cdcd532e65c47dfade66eeb41479341244e` — unverändert, kein Push |
 | Produktziel | `A_LOCAL_HR_ASSISTANT` · `IN_MEMORY_ONLY` · `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` |
-| Wave B | **`PLANNED_NOT_AUTHORIZED`** · Implementation `NOT_AUTHORIZED` · Acceptance `NOT_STARTED` |
-| Owner-Entscheidung | **Vorbereitung only** — keine Genehmigung; `PENDING_OWNER` |
+| Wave B | **`PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`** · `WAVE_B_DISCOVERY: COMPLETE` · `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED` (`OD-HR-WAVE-B-SCOPE-01`) · Implementation `NOT_AUTHORIZED` · Acceptance `NOT_STARTED` |
+| Owner-Entscheidung | **`OD-HR-WAVE-B-SCOPE-01` — `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS` / `APPROVED` (2026-12-31)**; vier Planungs-/Evidenzaktionen genehmigt; historische Vorbereitungsstände als Snapshot erhalten; Implementierung `NOT_AUTHORIZED` |
 | Screenreader | **`NOT_RUN`** — keine WCAG-Konformitätsbehauptung |
 
 > **Grenzen:** Reine Dokumentations-/Entscheidungsvorbereitung. Keine Produkt-, Backend-, Persistenz-, RIS-, AWS- oder Terraform-Änderung; keine Browser-/Produkttests; kein Build; kein Push/PR/Merge/Release/Tag/Deployment. Keine externe AI, keine zusätzlichen Kosten. Bestehende Entscheidungen und Schutzwerte bleiben unverändert.
 
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) bestätigt vier getrennte Planungs-/Evidenzaktionen: `WB-OD-03`/`WB-S01` (`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`; F05 bleibt `LOW/OPEN`), `WB-OD-04`/`WB-S02` (`REQUEST_MORE_EVIDENCE`; `OBSERVED_NOT_REPRODUCED`), `WB-OD-05`/`WB-S03` (`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`; `SCREENREADER_TEST: NOT_RUN`, Ausführung separat), `WB-OD-07`/`WB-S05` (`REQUEST_MORE_EVIDENCE`; `CG-A01 LOW/PARTIAL`). Die historischen Empfehlungen/Statuswerte in diesem Dokument bleiben als Review-Snapshot erhalten; aktuelle Entscheidung: [`HR_WAVE_B_OWNER_SCOPE_DECISION.md`](HR_WAVE_B_OWNER_SCOPE_DECISION.md), [`HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md`](HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md). **Keine Implementierungs-/Produkt-/Browser-/Build-/Release-Freigabe:** `WAVE_B: PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `SCREENREADER_TEST: NOT_RUN`; zwölf Produktentscheidungen unverändert `3 APPROVED / 9 PENDING_OWNER`.
+
 ## 1. Ergebnis der Review-Vorbereitung
 
 - **Scope-Reconciliation:** 9/9 Kandidaten (`WB-S01`–`WB-S09`) vollständig aus den tatsächlichen Repository-Dokumenten reconciled; geschützte Klassifikation bestätigt: 4 `REQUIRES_OWNER_DECISION`, 1 `TARGET_A_DOCUMENTATION_IMPROVEMENT`, 1 `FUTURE_PRODUCT_DISCOVERY`, 3 `OUT_OF_SCOPE`; **keine Überschreibung**.
-- **Owner-Entscheidungen:** 4/4 `REQUIRES_OWNER_DECISION`-Vorschläge als `PENDING_OWNER`-Entscheidungsvorlagen mit Optionen, Empfehlung, Evidenz, Abhängigkeiten, Risiken und `implementationAuthorization: false` vorbereitet (`WB-OD-03`, `WB-OD-04`, `WB-OD-05`, `WB-OD-07`).
+- **Owner-Entscheidungen:** 4/4 `REQUIRES_OWNER_DECISION`-Vorschläge wurden historisch als `PENDING_OWNER`-Entscheidungsvorlagen mit Optionen, Empfehlung, Evidenz, Abhängigkeiten, Risiken und `implementationAuthorization: false` vorbereitet (`WB-OD-03`, `WB-OD-04`, `WB-OD-05`, `WB-OD-07`). Der Owner hat diese vier Planungs-/Evidenzaktionen am 2026-12-31 durch `OD-HR-WAVE-B-SCOPE-01` **`APPROVED`**; **keine Implementierungsautorisierung**; historische Empfehlungen bleiben erhalten.
 - **Kompetenz-Gaps:** 35/35 reconciled; Verteilung unverändert (A1/B1/C3/D7/E23); A-Lücke `CG-A01` gezielt geprüft (LOW/PARTIAL, kein bestätigter Defekt); B nicht Wave B; C ausgeschlossen; D nur Doku; E menschliche Kompetenz.
 - **UX/Accessibility:** F05 `LOW/OPEN`, Back-to-Top/Demo-Reset `OBSERVED_NOT_REPRODUCED`, manueller Screenreader `NOT_RUN`; vorhandene Search/Nav-/Layout-/Responsive-Evidenz referenziert, nicht ohne Anlass wiederholt; konkreter manueller A11y-Prüfplan erstellt; keine WCAG-Behauptung.
 - **Akzeptanz:** 12/12 Kriterien reviewed; `AC_TOTAL: 12`, `AC_PASS: 0`, `AC_FAIL: 0`, `AC_NOT_STARTED: 12`; `implementationAuthorized: false` für alle.
@@ -58,18 +60,18 @@ Vollständige Matrix mit `Original Requirement`, `Current Classification`, `Targ
 
 **Wichtig:** Die bestehenden Klassifikationen wurden nicht überschrieben; die Spalte „Current Classification“ enthält die tatsächlichen Originaltexte; die Prioritäten/Empfehlungen sind Vorschläge.
 
-## 4. Vier Owner-Entscheidungsvorlagen (Mission B)
+## 4. Vier Owner-Entscheidungen — Reconciliation (Mission B)
 
-Details mit Optionen (`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`, `DEFER`, `REJECT`, `REQUEST_MORE_EVIDENCE`), Begründung, Evidenz, Abhängigkeiten und Risiken: [`HR_WAVE_B_OWNER_DECISION_PROPOSALS.md`](HR_WAVE_B_OWNER_DECISION_PROPOSALS.md).
+Details mit historischen Optionen/Empfehlungen, Evidenz, Abhängigkeiten und Risiken: [`HR_WAVE_B_OWNER_DECISION_PROPOSALS.md`](HR_WAVE_B_OWNER_DECISION_PROPOSALS.md). Aktueller Owner-Beschluss: [`HR_WAVE_B_OWNER_SCOPE_DECISION.md`](HR_WAVE_B_OWNER_SCOPE_DECISION.md) · [`HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md`](HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md).
 
-| decisionId | scopeId | Thema | currentStatus | recommendedOption | implementationAuthorization |
-| --- | --- | --- | --- | --- | --- |
-| `WB-OD-03` | `WB-S01` | F05 — Read-only-Vorschau vs. Label | `PENDING_OWNER` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | `false` |
-| `WB-OD-04` | `WB-S02` | Back-to-Top / Demo-Reset | `PENDING_OWNER` | `REQUEST_MORE_EVIDENCE` | `false` |
-| `WB-OD-05` | `WB-S03` | Manuelle Accessibility-Prüfung | `PENDING_OWNER` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | `false` |
-| `WB-OD-07` | `WB-S05` | Konsistenz Erklärbarkeit/Unsicherheiten | `PENDING_OWNER` | `REQUEST_MORE_EVIDENCE` | `false` |
+| decisionId | scopeId | Thema | Historischer Status | Empfehlung (historisch erhalten) | Aktueller Owner-Beschluss | Approved Action | implementationAuthorization |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `WB-OD-03` | `WB-S01` | F05 — Read-only-Vorschau vs. Label | `PENDING_OWNER` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | **`APPROVED`** | **`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`** | `false` |
+| `WB-OD-04` | `WB-S02` | Back-to-Top / Demo-Reset | `PENDING_OWNER` | `REQUEST_MORE_EVIDENCE` | **`APPROVED`** | **`REQUEST_MORE_EVIDENCE`** | `false` |
+| `WB-OD-05` | `WB-S03` | Manuelle Accessibility-Prüfung | `PENDING_OWNER` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | **`APPROVED`** | **`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`** | `false` |
+| `WB-OD-07` | `WB-S05` | Konsistenz Erklärbarkeit/Unsicherheiten | `PENDING_OWNER` | `REQUEST_MORE_EVIDENCE` | **`APPROVED`** | **`REQUEST_MORE_EVIDENCE`** | `false` |
 
-**Keine Entscheidung ist erteilt; `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` ist keine Implementierungsfreigabe.** Bestehende `OD-HR-*`-Status (`3 APPROVED / 9 PENDING_OWNER`) bleiben unverändert.
+**Ein gemeinsamer Owner-Beschluss** (`OD-HR-WAVE-B-SCOPE-01`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31) mit vier Unterentscheidungen; **keine** vier neuen ursprünglichen Produktentscheidungen. Bestehende `OD-HR-*`-Status bleiben `3 APPROVED / 9 PENDING_OWNER` (insbesondere `OD-HR-06`/`OD-HR-07` weiter `PENDING_OWNER`). **Keine Implementierungs-, Browser-, Produkt- oder Release-Freigabe.**
 
 ## 5. Kompetenz-Gap-Review (Mission C)
 
@@ -125,8 +127,12 @@ WAVE_B_IMPLEMENTATION_READINESS:
   risks_documented: true
   evidence_complete: false
 WAVE_B_IMPLEMENTATION_AUTHORIZATION: NOT_GRANTED
-WAVE_B_STATUS: PLANNED_NOT_AUTHORIZED
+WAVE_B_DISCOVERY: COMPLETE
+WAVE_B_OWNER_SCOPE_PLANNING: APPROVED
+WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED
+WAVE_B_STATUS: PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED
 WAVE_B_ACCEPTANCE: NOT_STARTED
+SCREENREADER_TEST: NOT_RUN
 ```
 
 ## 10. Governance Preservation (unverändert)
@@ -138,7 +144,8 @@ WAVE_B_ACCEPTANCE: NOT_STARTED
 | HR-Domänen / Domain-Mapping | 7 / 24 Features / 50 Zeilen / 17 Gaps / 15 Empfehlungen |
 | Kompetenzmapping | 30 Kompetenzen / 115 Domain-Mappings / 69 Feature-Mappings / 35 Gaps (A1/B1/C3/D7/E23) |
 | Produktentscheidungen | 3 APPROVED / 9 PENDING_OWNER (`OD-HR-02/03/04/06/07/08/09/10/11` pending) |
-| Wave B–F | `PLANNED_NOT_AUTHORIZED`; `implementation_authorized: false` |
+| Wave B | `PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED` (Scope-Planung `APPROVED` durch `OD-HR-WAVE-B-SCOPE-01`; Implementierung `NOT_AUTHORIZED`; Acceptance `NOT_STARTED`; Screenreader `NOT_RUN`) |
+| Wave C–F | `PLANNED_NOT_AUTHORIZED`; `implementation_authorized: false` |
 | R05 | `WAITING_FOR_OWNER`, 0/42, Reviewer `UNASSIGNED`, Target `368672c941757c622619c4a97632d0237239af7d` |
 | Main / Integration | `5ad627eaaf4287553759372afe8165bd567e2f36` / `9a72dab7cf1d6d97aa27ae81b2999e137009cbbe` |
 | Residuals | F05 `LOW/OPEN`; Back-to-Top/Demo-Reset `OBSERVED_NOT_REPRODUCED`; manueller Screenreader `NOT_RUN`; keine WCAG-Behauptung |
@@ -157,4 +164,4 @@ WAVE_B_ACCEPTANCE: NOT_STARTED
 
 ## 12. Nächster Schritt
 
-**`OWNER_DECISION_ON_WAVE_B_SCOPE`** — ausschließlich Owner-Entscheidung; keine automatische Wave-B-Implementierung, kein Push/Merge/Release/Deployment. Nach diesem lokalen Dokumentations-Checkpoint stop.
+**`OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE`** — nächste Owner-Review des reconcilierten Scope; der Owner-Beschluss `OD-HR-WAVE-B-SCOPE-01` ist dokumentiert, aber keine automatische Wave-B-Implementierung, kein Push/Merge/Release/Deployment. Nach diesem lokalen Dokumentations-Checkpoint stop.

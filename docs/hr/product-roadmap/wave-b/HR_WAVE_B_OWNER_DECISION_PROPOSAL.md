@@ -6,13 +6,25 @@
 | Ausführungsmodus | `DISCOVERY_AND_DOCUMENTATION_ONLY` |
 | Datum | 2026-12-31 |
 | Baseline | `docs/m-hr-product-roadmap-01` @ `c7a44cdcd532e65c47dfade66eeb41479341244e` |
-| Status | **`PROPOSED_NOT_APPROVED`** — reine Entscheidungsvorlage |
-| Wave B | **`PLANNED_NOT_AUTHORIZED`** |
+| Historischer Vorbereitungsstatus | **`PROPOSED_NOT_APPROVED`** — reine Entscheidungsvorlage (Snapshot vor Owner-Beschluss) |
+| Aktueller Owner-Beschluss | **`OD-HR-WAVE-B-SCOPE-01` — `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS` / `APPROVED` (2026-12-31)** für `WB-OD-03`, `WB-OD-04`, `WB-OD-05`, `WB-OD-07`; Implementierung **`NOT_AUTHORIZED`** |
+| Wave B | **`PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`** — Scope-Planung `APPROVED` (`OD-HR-WAVE-B-SCOPE-01`), Implementierung `NOT_AUTHORIZED`, Acceptance `NOT_STARTED` |
 | Wave B Acceptance | **`NOT_STARTED`** |
 
-> **Keine Entscheidung wird hier vorweggenommen.** Dieses Dokument ändert weder `HR_OWNER_DECISIONS.json` noch bestehende `OD-HR-*`-Status. Es schlägt lediglich separate Owner-Entscheidungen für die nächste Phase vor. Alle Produktentscheidungen bleiben bei `3 APPROVED / 9 PENDING_OWNER`; `OD-HR-WAVE-A-ACCEPTANCE-01` bleibt unverändert `APPROVED` und ist keine Produktentscheidung.
+> **Historischer Vorbereitungsstatus:** Dieses Dokument war die Entscheidungsvorlage vor dem Owner-Beschluss. Die historischen Empfehlungen und `PROPOSED_NOT_APPROVED`-Statuswerte bleiben als Snapshot erhalten; der aktuelle Owner-Beschluss `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) ist in Abschnitt 0 dokumentiert. Er ändert weder die zwölf Produktentscheidungen (`3 APPROVED / 9 PENDING_OWNER`) noch erteilt er eine Implementierungs-, Browser-, Produkt- oder Release-Freigabe.
 
-## 1. Vorgeschlagene Entscheidungen (nicht erteilt)
+## 0. Owner Decision Reconciliation (2026-12-31)
+
+| Unterentscheidung | Scope | Historische Empfehlung | Historischer Vorschlagsstatus | Aktueller Owner-Beschluss | Approved Action | implementationAuthorized |
+| --- | --- | --- | --- | --- | --- | --- |
+| `WB-OD-03` | `WB-S01` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | `PENDING_OWNER` | **`APPROVED`** | **`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`** | `false` |
+| `WB-OD-04` | `WB-S02` | `REQUEST_MORE_EVIDENCE` | `PENDING_OWNER` | **`APPROVED`** | **`REQUEST_MORE_EVIDENCE`** | `false` |
+| `WB-OD-05` | `WB-S03` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | `PENDING_OWNER` | **`APPROVED`** | **`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`** | `false` |
+| `WB-OD-07` | `WB-S05` | `REQUEST_MORE_EVIDENCE` | `PENDING_OWNER` | **`APPROVED`** | **`REQUEST_MORE_EVIDENCE`** | `false` |
+
+**Owner-Beschluss:** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31; `implementationAuthorized: false`). Details: [`owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md`](owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md) und [`owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md`](owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md). Die Vorschläge `WB-OD-01`, `WB-OD-02`, `WB-OD-06`, `WB-OD-08` bleiben unverändert `PROPOSED_NOT_APPROVED` und sind nicht Teil dieses Beschlusses. Die historischen Vorlagen/YAML-Blöcke unten bleiben als Snapshot erhalten.
+
+## 1. Historische Entscheidungsvorlagen (Snapshot vor Owner-Beschluss)
 
 | Proposal-ID | Thema | Vorgeschlagene Frage an den Owner | Empfehlung | Status |
 | --- | --- | --- | --- | --- |
@@ -32,7 +44,8 @@
 - `OD-HR-12` APPROVED — `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`; `external_ai_calls: false`; `additional_ai_billing: false`
 - `OD-HR-WAVE-A-ACCEPTANCE-01` APPROVED — `ACCEPT_WAVE_A` (separate Wave-A-Abnahme, 18/18 PASS)
 - Neun Produktentscheidungen bleiben `PENDING_OWNER`: `OD-HR-02`, `03`, `04`, `06`, `07`, `08`, `09`, `10`, `11` (unverändert).
-- Wave B–F bleiben `PLANNED_NOT_AUTHORIZED`; R05 bleibt `WAITING_FOR_OWNER` (0/42, Reviewer `UNASSIGNED`).
+- `OD-HR-WAVE-B-SCOPE-01` APPROVED (2026-12-31) — vier Wave-B-Scope-Planungs-/Evidenzaktionen (`WB-OD-03/04/05/07`); `implementationAuthorized: false`; keine neue Editierfunktion, kein reproduzierter Defekt, `SCREENREADER_TEST: NOT_RUN`, keine neue KI/Analyse-Engine.
+- Wave B bleibt ohne Implementierungs-/Testfreigabe (`WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`); Wave C–F bleiben `PLANNED_NOT_AUTHORIZED`; R05 bleibt `WAITING_FOR_OWNER` (0/42, Reviewer `UNASSIGNED`).
 - Keine PR, kein Merge, kein Release, kein Tag, kein Deployment, kein Push; keine Produkt-/Browser-/Build-Ausführung.
 
 ## 3. Empfohlener nächster Schritt
@@ -41,4 +54,6 @@
 2. Owner entscheidet separat über `WB-OD-01` bis `WB-OD-08`; ohne Entscheidung bleibt alles unverändert.
 3. Erst danach ggf. neue, isoliert autorisierte Wave-B-Arbeit — nie automatisch.
 
-**Next Action nach dieser Discovery:** `OWNER_REVIEW_OF_COMPETENCY_MAPPING_AND_WAVE_B_DISCOVERY`.
+**Historischer Next Action nach dieser Discovery:** `OWNER_REVIEW_OF_COMPETENCY_MAPPING_AND_WAVE_B_DISCOVERY`.
+
+**Aktueller Next Action nach Owner-Beschluss:** `OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE`.

@@ -9,11 +9,13 @@
 | Baseline lokal | `0899b72a2b0b11670391741a295c2d1c772f8870` (Tree `c91795253d24a2087a67545e35c9b155ffe447f6`) |
 | Baseline remote | `c7a44cdcd532e65c47dfade66eeb41479341244e` — unverändert, kein Push |
 | Produktziel | `A_LOCAL_HR_ASSISTANT` · `IN_MEMORY_ONLY` · `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` |
-| Wave B | **`PLANNED_NOT_AUTHORIZED`** · Implementation `NOT_AUTHORIZED` · Acceptance `NOT_STARTED` |
-| Owner-Entscheidung | **Vorbereitung only** — keine Genehmigung; `PENDING_OWNER` |
+| Wave B | **`PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`** · `WAVE_B_DISCOVERY: COMPLETE` · `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED` (`OD-HR-WAVE-B-SCOPE-01`) · Implementation `NOT_AUTHORIZED` · Acceptance `NOT_STARTED` |
+| Owner-Entscheidung | **`OD-HR-WAVE-B-SCOPE-01` — `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS` / `APPROVED` (2026-12-31)**; vier Planungs-/Evidenzaktionen genehmigt; historische Vorbereitungsstände als Snapshot erhalten; Implementierung `NOT_AUTHORIZED` |
 | Screenreader | **`NOT_RUN`** — keine WCAG-Konformitätsbehauptung |
 
 > **Grenzen:** Reine Dokumentations-/Entscheidungsvorbereitung. Keine Produkt-, Backend-, Persistenz-, RIS-, AWS- oder Terraform-Änderung; keine Browser-/Produkttests; kein Build; kein Push/PR/Merge/Release/Tag/Deployment. Keine externe AI, keine zusätzlichen Kosten. Bestehende Entscheidungen und Schutzwerte bleiben unverändert.
+
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) bestätigt vier getrennte Planungs-/Evidenzaktionen: `WB-OD-03`/`WB-S01` (`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`; F05 bleibt `LOW/OPEN`), `WB-OD-04`/`WB-S02` (`REQUEST_MORE_EVIDENCE`; `OBSERVED_NOT_REPRODUCED`), `WB-OD-05`/`WB-S03` (`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`; `SCREENREADER_TEST: NOT_RUN`, Ausführung separat), `WB-OD-07`/`WB-S05` (`REQUEST_MORE_EVIDENCE`; `CG-A01 LOW/PARTIAL`). Die historischen Empfehlungen/Statuswerte in diesem Dokument bleiben als Review-Snapshot erhalten; aktuelle Entscheidung: [`HR_WAVE_B_OWNER_SCOPE_DECISION.md`](HR_WAVE_B_OWNER_SCOPE_DECISION.md), [`HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md`](HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md). **Keine Implementierungs-/Produkt-/Browser-/Build-/Release-Freigabe:** `WAVE_B: PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `SCREENREADER_TEST: NOT_RUN`; zwölf Produktentscheidungen unverändert `3 APPROVED / 9 PENDING_OWNER`.
 
 ## 1. Geschützte Verteilung (unverändert)
 
@@ -38,7 +40,7 @@
 | Severity / Evidenz | `LOW` / `PARTIAL` — **kein bestätigter Defekt** |
 | Target A | `DIRECT` — betrifft die Qualität/Erklärbarkeit lokaler HR-Analysen |
 | Wave-B-Bezug | `WB-S05` (Erklärbarkeit/Unsicherheiten), `WB-AC-10` (`P2`) |
-| Owner-Entscheidung | `Ja` im Gap-Register; als `WB-OD-07` vorbereitet, `PENDING_OWNER`, `implementationAuthorization: false` |
+| Owner-Entscheidung | `Ja` im Gap-Register; `WB-OD-07` historisch vorbereitet (`PENDING_OWNER`), aktuell durch `OD-HR-WAVE-B-SCOPE-01` **`APPROVED` / `REQUEST_MORE_EVIDENCE`**; `implementationAuthorization: false`; `CG-A01` bleibt `LOW/PARTIAL` |
 | Empfehlung | Zuerst gezielte modulübergreifende Konsistenzprüfung; keine UI-/Produktänderung ohne bestätigten Befund und separate Freigabe. Kein automatischer Abschluss. |
 
 ## 3. B-, C-, D-, E-Einordnung
@@ -82,7 +84,7 @@
 | `CG-HC-28` | `HC-28` | `E_HUMAN_COMPETENCY_NOT_SOFTWARE_CAPABILITY` | LOW | NONE | VERIFIED | Nein | HR-AI-01 | Menschliche Kompetenz – keine Softwarelücke und keine Wave-B-Implementierung; menschliche Verantwortung/Anwendungsgrenze dokumentieren; keine automatische Feature-Ableitung. | `P3` |
 | `CG-HC-29` | `HC-29` | `D_DOCUMENTATION_CLARIFICATION` | LOW | INDIRECT | VERIFIED | Nein | HR-INT-01, HR-PROC-01, HR-COMM-01, HR-WM-01 | Reine Dokumentationsklärung im Rahmen `WB-S04`/ggf. `WB-S05` vorbereiten; keine Produkt-/UI-Änderung; keine automatische Doku-Freigabe; Grenzen/Unsicherheiten klar benennen. | `P2` |
 | `CG-HC-30` | `HC-30` | `C_OUT_OF_SCOPE_HR_CAPABILITY` | LOW | NONE | VERIFIED | Nein | HR-AI-01, HR-COMM-01 | Für Target A/Wave B ausgeschlossen; keine Übernahme; spätere Produktstufe nur bei separater Entscheidung. | `P3` |
-| `CG-A01` | `HC-21` | `A_EXISTING_PRODUCT_GAP` | LOW | DIRECT | PARTIAL | Ja — `WB-OD-07` (`PENDING_OWNER`) | HR-REQ-01, HR-INT-SAFE-01, HR-PROC-01, HR-BUR-01 | Als bestehende Target-A-Qualitäts-/Evidenzlücke LOW/PARTIAL behandeln: zuerst gezielte Konsistenzprüfung (`WB-S05`/`WB-AC-10`) nach Freigabe; kein bestätigter Defekt; keine UI-Änderung ohne Befund. Owner-Entscheidung bleibt `PENDING_OWNER` (`WB-OD-07`). | `P2` |
+| `CG-A01` | `HC-21` | `A_EXISTING_PRODUCT_GAP` | LOW | DIRECT | PARTIAL | Ja — `WB-OD-07`: **`APPROVED` / `REQUEST_MORE_EVIDENCE`** (historisch `PENDING_OWNER`); `CG-A01` bleibt `LOW/PARTIAL` | HR-REQ-01, HR-INT-SAFE-01, HR-PROC-01, HR-BUR-01 | Als bestehende Target-A-Qualitäts-/Evidenzlücke LOW/PARTIAL behandeln: zuerst gezielte Konsistenzprüfung (`WB-S05`/`WB-AC-10`) nach Freigabe; kein bestätigter Defekt; keine UI-Änderung ohne Befund. Owner-Entscheidung bleibt `PENDING_OWNER` (`WB-OD-07`). | `P2` |
 | `CG-B01` | `HC-21` | `B_FUTURE_DISCOVERY_CANDIDATE` | LOW | INDIRECT | PARTIAL | Ja — nur spätere separate Discovery, nicht Wave B | HR-REQ-01, HR-BUR-01, HR-INT-SAFE-01 | Nicht in Wave B/Target A aufnehmen; als optionalen nicht-persistenten Future-Discovery-Kandidaten belassen; spätere separate Entscheidung; keine Implementierung/Persistenz/AI. | `P3` |
 | `CG-D01` | `HC-04` | `D_DOCUMENTATION_CLARIFICATION` | LOW | DIRECT | VERIFIED | Nein | HR-BUR-01, HR-REQ-01, HR-DATA-01 | Reine Dokumentationsklärung im Rahmen `WB-S04`/ggf. `WB-S05` vorbereiten; keine Produkt-/UI-Änderung; keine automatische Doku-Freigabe; Grenzen/Unsicherheiten klar benennen. | `P2` |
 | `CG-D02` | `HC-19` | `D_DOCUMENTATION_CLARIFICATION` | LOW | DIRECT | VERIFIED | Nein | HR-WM-01, HR-COMM-01, HR-DATA-01, HR-AI-01 | Reine Dokumentationsklärung im Rahmen `WB-S04`/ggf. `WB-S05` vorbereiten; keine Produkt-/UI-Änderung; keine automatische Doku-Freigabe; Grenzen/Unsicherheiten klar benennen. | `P2` |

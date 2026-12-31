@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OD-HR-WAVE-B-SCOPE-01",
+  "parentTaskId": "M-HR-PRODUCT-ROADMAP-01",
+  "phase": "OWNER_DECISION_RECONCILIATION",
+  "executionMode": "DOCS_ONLY",
+  "decisionId": "OD-HR-WAVE-B-SCOPE-01",
+  "decisionType": "WAVE_B_SCOPE_PLANNING",
+  "decision": "APPROVE_FOUR_SCOPE_PLANNING_ACTIONS",
+  "status": "APPROVED",
+  "decisionDate": "2026-12-31",
+  "scope": [
+    "WB-S01",
+    "WB-S02",
+    "WB-S03",
+    "WB-S05"
+  ],
+  "implementationAuthorized": false,
+  "productChangesAuthorized": false,
+  "browserExecutionAuthorized": false,
+  "releaseAuthorized": false,
+  "approvedScopeActions": 4,
+  "implementationAuthorizations": 0,
+  "subdecisions": [
+    {
+      "decisionId": "WB-OD-03",
+      "scopeId": "WB-S01",
+      "topic": "F05 — Read-only-Vorschau vs. Label „Bearbeitbare Vorschau“",
+      "historicalRecommendation": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+      "historicalProposalStatus": "PENDING_OWNER",
+      "ownerDecision": "APPROVED",
+      "approvedAction": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+      "existingFinding": {
+        "id": "F05",
+        "severity": "LOW",
+        "status": "OPEN"
+      },
+      "implementationAuthorized": false,
+      "notes": [
+        "Bestehende Vorschau darf für eine spätere Qualitätsverbesserung eingeplant werden.",
+        "Keine neue Editierfunktion autorisiert.",
+        "F05 wird nicht geschlossen; OD-HR-06 bleibt PENDING_OWNER."
+      ]
+    },
+    {
+      "decisionId": "WB-OD-04",
+      "scopeId": "WB-S02",
+      "topic": "Back-to-Top / Demo-Reset",
+      "historicalRecommendation": "REQUEST_MORE_EVIDENCE",
+      "historicalProposalStatus": "PENDING_OWNER",
+      "ownerDecision": "APPROVED",
+      "approvedAction": "REQUEST_MORE_EVIDENCE",
+      "existingFinding": {
+        "status": "OBSERVED_NOT_REPRODUCED"
+      },
+      "implementationAuthorized": false,
+      "notes": [
+        "Ausschließlich spätere Evidenzgewinnung genehmigt.",
+        "Kein Defekt als reproduziert deklariert; keine Layoutänderung.",
+        "OD-HR-07 bleibt PENDING_OWNER."
+      ]
+    },
+    {
+      "decisionId": "WB-OD-05",
+      "scopeId": "WB-S03",
+      "topic": "Manuelle Accessibility-Prüfung",
+      "historicalRecommendation": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+      "historicalProposalStatus": "PENDING_OWNER",
+      "ownerDecision": "APPROVED",
+      "approvedAction": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+      "manualScreenreader": {
+        "status": "NOT_RUN"
+      },
+      "implementationAuthorized": false,
+      "notes": [
+        "Manuelle Accessibility-Verifikation darf geplant werden.",
+        "Tatsächliche Browser- und Screenreader-Testausführung bleibt separat freigabepflichtig.",
+        "Keine WCAG-Konformität behaupten."
+      ]
+    },
+    {
+      "decisionId": "WB-OD-07",
+      "scopeId": "WB-S05",
+      "topic": "Erklärbarkeit / Unsicherheiten",
+      "historicalRecommendation": "REQUEST_MORE_EVIDENCE",
+      "historicalProposalStatus": "PENDING_OWNER",
+      "ownerDecision": "APPROVED",
+      "approvedAction": "REQUEST_MORE_EVIDENCE",
+      "competencyGap": {
+        "id": "CG-A01",
+        "severity": "LOW",
+        "evidenceStatus": "PARTIAL"
+      },
+      "implementationAuthorized": false,
+      "notes": [
+        "Weitere fachliche Evidenzklärung genehmigt.",
+        "Keine neue KI-Funktion oder Analyse-Engine autorisiert.",
+        "CG-A01 bleibt LOW/PARTIAL; kein bestätigter Defekt."
+      ]
+    }
+  ],
+  "waveStatus": {
+    "waveBDiscovery": "COMPLETE",
+    "waveBOwnerScopePlanning": "APPROVED",
+    "waveBImplementation": "NOT_AUTHORIZED",
+    "waveBAcceptance": "NOT_STARTED",
+    "acTotal": 12,
+    "acPass": 0,
+    "acFail": 0,
+    "acNotStarted": 12,
+    "screenreaderTest": "NOT_RUN"
+  },
+  "protectedBaseline": {
+    "unchanged": true,
+    "waveA": {
+      "status": "OWNER_ACCEPTED",
+      "acceptance": "18/18_PASS"
+    },
+    "featureInventory": 24,
+    "domainMapping": {
+      "domains": 7,
+      "mappingRows": 50,
+      "gaps": 17,
+      "recommendations": 15
+    },
+    "competencyMapping": {
+      "competencies": 30,
+      "domainMappings": 115,
+      "featureMappings": 69,
+      "gaps": 35
+    },
+    "productOwnerDecisions": {
+      "total": 12,
+      "approved": 3,
+      "pending": 9
+    },
+    "r05": {
+      "status": "WAITING_FOR_OWNER",
+      "completed": 0,
+      "total": 42,
+      "reviewer": "UNASSIGNED",
+      "target": "368672c941757c622619c4a97632d0237239af7d"
+    },
+    "wavesCF": "NOT_AUTHORIZED",
+    "waveBImplementation": "NOT_AUTHORIZED",
+    "waveBAcceptance": "NOT_STARTED"
+  },
+  "counts": {
+    "originalProductDecisions": 12,
+    "originalProductDecisionsApproved": 3,
+    "originalProductDecisionsPending": 9,
+    "waveBSubdecisions": 4,
+    "approvedScopeActions": 4,
+    "implementationAuthorizations": 0
+  },
+  "reconciliation": {
+    "baselineBranch": "docs/m-hr-product-roadmap-01",
+    "baselineLocalHead": "7abf34dfddab346d1d773265ba9d601b00c7f25f",
+    "expectedRemoteHead": "c7a44cdcd532e65c47dfade66eeb41479341244e",
+    "ownerDecisionDocument": "docs/hr/product-roadmap/wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md",
+    "reconciliationReport": "docs/hr/product-roadmap/wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md",
+    "reconciliationJson": "docs/hr/product-roadmap/wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.json",
+    "ownerDecisionRegistry": "docs/hr/product-roadmap/HR_OWNER_DECISIONS.json",
+    "ownerDecisionMatrix": "docs/hr/product-roadmap/HR_OWNER_DECISION_MATRIX.md",
+    "historicalRecommendationsPreserved": true,
+    "existingFeatureClassificationsUnchanged": true,
+    "waveAUnchanged": true,
+    "r05Unchanged": true,
+    "mainIntegrationUnchanged": true,
+    "productChangesAuthorized": false,
+    "browserExecutionAuthorized": false,
+    "releaseAuthorized": false,
+    "nextAction": "OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE"
+  }
+}

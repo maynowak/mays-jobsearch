@@ -54,7 +54,7 @@
 [Discovery M-HR-PRODUCT-ROADMAP-01]  (dieses Paket, nur Doku)
           │
           ├─→ G1 Target A Owner-Entscheidung (OD-HR-01/05/12)                  [APPROVED; WAVE_A OWNER_ACCEPTED via OD-HR-WAVE-A-ACCEPTANCE-01]
-          ├─→ G2 Wave B Qualitätsprüfung (F05, Back-to-Top/Demo-Reset, A11y)   [NOT_AUTHORIZED]
+          ├─→ G2 Wave B Qualitätsprüfung (F05, Back-to-Top/Demo-Reset, A11y)   [SCOPE_PLANNING_APPROVED via OD-HR-WAVE-B-SCOPE-01; VERIFICATION/IMPLEMENTATION NOT_AUTHORIZED]
           │
           └─→ G3 R05 (unabhängige Reviewerperson; 42 Fälle; Ziel 368672c9)     [WAITING_FOR_OWNER]
                     │
@@ -68,11 +68,13 @@ Kein Gate wird durch dieses Dokument als bestanden erklärt. Feature-Tests und P
 
 ## 4. Release-Checkliste (Vorbereitung; nicht ausgeführt)
 
+> **Hinweis Owner-Scope-Planung:** `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) genehmigt ausschließlich vier Wave-B-Planungs-/Evidenzaktionen (`WB-OD-03/04/05/07`; `implementationAuthorized: false`). Keine Browser-/Screenreader-Testausführung, keine Produktänderung, keine R05-/Merge-/Release-/Deployment-Freigabe; F05 bleibt `LOW/OPEN`, Back-to-Top/Demo-Reset `OBSERVED_NOT_REPRODUCED`, `SCREENREADER_TEST: NOT_RUN`.
+
 | Gate | Erforderliche Evidenz / Entscheidung | Status | Verantwortlich |
 | --- | --- | --- | --- |
 | G0 Discovery/Planung | Roadmap-Paket konsistent, Quelle/Evidenz verlinkt, keine Produktänderung | lokal validiert (siehe Executive Summary) | Commander |
 | G1 Produktziel A | OD-HR-01/05/12 **APPROVED** (`A_LOCAL_HR_ASSISTANT`, `IN_MEMORY_ONLY_FOR_TARGET_A`, `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); Wave A durch separate `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **OWNER_ACCEPTED** (18/18 PASS); Findings/Residuals und OD-HR-04/06/07 weiter offen | `APPROVED / WAVE_A OWNER_ACCEPTED` | Owner |
-| G2 Qualitätsgate | Wave B: F05, Back-to-Top/Demo-Reset, manuelle A11y/Keyboard, Evidenz konsolidiert; Korrekturen nur separat | `PLANNED_NOT_AUTHORIZED` | Owner/QA |
+| G2 Qualitätsgate | Wave B: F05, Back-to-Top/Demo-Reset, manuelle A11y/Keyboard, Evidenz konsolidiert; Korrekturen nur separat; separate Scope-Planung `OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31) für vier Planungs-/Evidenzaktionen; `SCREENREADER_TEST: NOT_RUN` | `SCOPE_PLANNING_APPROVED / IMPLEMENTATION_NOT_AUTHORIZED` | Owner/QA |
 | G3 R05 | Unabhängige Reviewperson benannt; 42 Fälle tatsächlich geprüft; Findings/Report; Owner-Akzeptanz; Ziel unverändert | `WAITING_FOR_OWNER` (0/42, UNASSIGNED) | Owner/Reviewer |
 | G4 Unabhängige Reviews | PR-/Integrationsreview, offene Findings geklärt; Abgrenzung HR-Suche/UX zu R05-Ziel geklärt | offen | Owner/Review |
 | G5 Version/Release | Versionsfahrzeug (2.18.0-Kandidat vs. eigenständig), Changelog/Release-Klassifikation, Release-Approval | `OWNER_DECISION_REQUIRED` | Owner |

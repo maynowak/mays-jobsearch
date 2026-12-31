@@ -7,11 +7,13 @@
 | Datum | 2026-12-31 |
 | Baseline | `docs/m-hr-product-roadmap-01` @ `c7a44cdcd532e65c47dfade66eeb41479341244e` |
 | Ziel | `A_LOCAL_HR_ASSISTANT` — `IN_MEMORY_ONLY` — `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` |
-| Wave B | **`PLANNED_NOT_AUTHORIZED`** — alle Vorschläge sind unverbindlich |
+| Wave B | **`PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`** — Scope-Planung `APPROVED` (`OD-HR-WAVE-B-SCOPE-01`), Implementierung `NOT_AUTHORIZED`, alle Vorschläge bleiben unverbindlich/ohne Implementierungsfreigabe |
 | Wave B Acceptance | **`NOT_STARTED`** |
 | Implementation | **`NOT_AUTHORIZED`** |
 
 > **Verbindlichkeit:** Dieses Dokument ist ein **Vorschlag** zur Owner-Entscheidung. Es autorisiert keine Implementierung, keinen Testlauf, keinen Build, keinen Push und keine Änderung an Produktcode, Backend, Persistenz, RIS, AWS oder Terraform. Jede spätere Umsetzung benötigt eine separate ausdrückliche Owner-Freigabe.
+
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) bestätigt vier Planungs-/Evidenzaktionen (`WB-OD-03`, `WB-OD-04`, `WB-OD-05`, `WB-OD-07`; `implementationAuthorized: false`). Aktueller Status: `WAVE_B_DISCOVERY: COMPLETE`, `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `AC_TOTAL: 12 / AC_PASS: 0 / AC_FAIL: 0 / AC_NOT_STARTED: 12`, `SCREENREADER_TEST: NOT_RUN`; zwölf Produktentscheidungen unverändert `3 APPROVED / 9 PENDING_OWNER`. Historische Discovery-/Proposal-Snapshots unten bleiben erhalten; aktuelle Entscheidung siehe [`owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md`](owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md).
 
 ## 1. Klassifikation der Wave-B-Vorschläge
 

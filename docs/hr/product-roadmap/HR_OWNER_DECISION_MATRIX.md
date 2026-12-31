@@ -10,8 +10,9 @@
 | Maschinenlesbar | [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json) |
 | Entscheidungsstatus (12 Produktentscheidungen) | **3 `APPROVED`** (`OD-HR-01`, `OD-HR-05`, `OD-HR-12`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`) |
 | Separate Wave-A-Abnahme | **`OD-HR-WAVE-A-ACCEPTANCE-01` — `ACCEPT_WAVE_A` / `APPROVED` (2026-12-31)**; nicht Teil der 12 Produktentscheidungen; `WAVE_A: OWNER_ACCEPTED` |
+| Separate Wave-B-Scope-Planung | **`OD-HR-WAVE-B-SCOPE-01` — `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS` / `APPROVED` (2026-12-31)**; nicht Teil der 12 Produktentscheidungen; Scope `WB-S01`, `WB-S02`, `WB-S03`, `WB-S05`; `implementationAuthorized: false`; `WAVE_B_DISCOVERY: COMPLETE`; `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`; `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`; `WAVE_B_ACCEPTANCE: NOT_STARTED`; `SCREENREADER_TEST: NOT_RUN` |
 
-> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die drei ausdrücklich erteilten Owner-Freigaben. Alle anderen Entscheidungen sind weiterhin offen; keine Zustimmung wird impliziert.
+> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die drei ausdrücklich erteilten Owner-Freigaben. Alle anderen Entscheidungen sind weiterhin offen; keine Zustimmung wird impliziert. Zusätzlich ist die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) außerhalb der 12 Produktentscheidungen dokumentiert; sie ändert deren Zählung und Status nicht.
 
 ## 1. Entscheidungsmatrix
 
@@ -83,6 +84,32 @@ OD-HR-12:
 
 **Abgrenzung:** Diese separate Abnahme bestätigt die Wave-A-Produktdefinition (`WAVE_A: OWNER_ACCEPTED`); sie ändert **nicht** die 12 Produktentscheidungen, schließt **keine** Findings/Residuals, autorisiert **keine** Produktimplementierung/Wave B–F und berührt **nicht** R05, Main oder Release. Die Findings bleiben unverändert offen.
 
+## 1.3 Separate Wave-B-Scope-Planungsentscheidung (Owner Decision Reconciliation)
+
+| Feld | Wert |
+| --- | --- |
+| `decisionId` | `OD-HR-WAVE-B-SCOPE-01` |
+| `decisionType` | `WAVE_B_SCOPE_PLANNING` |
+| `decision` | `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS` |
+| `status` | `APPROVED` |
+| `decisionDate` | `2026-12-31` |
+| `scope` | `WB-S01`, `WB-S02`, `WB-S03`, `WB-S05` |
+| `implementationAuthorized` | `false` |
+| `productChangesAuthorized` | `false` |
+| `browserExecutionAuthorized` | `false` |
+| `releaseAuthorized` | `false` |
+
+| Unterentscheidung | Scope | Aktueller Owner-Beschluss | Approved Action | Bestehender Befund/Gap | implementationAuthorized |
+| --- | --- | --- | --- | --- | --- |
+| `WB-OD-03` | `WB-S01` | `APPROVED` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | `F05 LOW / OPEN` (nicht geschlossen; keine Editierfunktion) | `false` |
+| `WB-OD-04` | `WB-S02` | `APPROVED` | `REQUEST_MORE_EVIDENCE` | `OBSERVED_NOT_REPRODUCED` (kein Defekt deklariert) | `false` |
+| `WB-OD-05` | `WB-S03` | `APPROVED` | `APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING` | `SCREENREADER_TEST: NOT_RUN` (Testausführung separat; keine WCAG-Behauptung) | `false` |
+| `WB-OD-07` | `WB-S05` | `APPROVED` | `REQUEST_MORE_EVIDENCE` | `CG-A01 LOW / PARTIAL` (keine neue KI/Analyse-Engine) | `false` |
+
+**Owner-Evidenz:** Owner-Direktive `OD-HR-WAVE-B-SCOPE-01 — Wave B — Owner Decision Reconciliation` (2026-12-31).
+
+**Abgrenzung:** Ein gemeinsamer Owner-Beschluss mit vier Unterentscheidungen; **keine** vier neuen ursprünglichen Produktentscheidungen. Die zwölf Produktentscheidungen bleiben unverändert `3 APPROVED / 9 PENDING_OWNER` (insbesondere `OD-HR-06` und `OD-HR-07` bleiben `PENDING_OWNER`). Keine Implementierungs-/Browser-/Produkt-/Release-Freigabe; `implementationAuthorizations: 0`. Dokumente: [`HR_WAVE_B_OWNER_SCOPE_DECISION.md`](wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md), [`HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md`](wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md), [`HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.json`](wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.json).
+
 ## 2. Bestehende, nicht zu überschreibende Entscheidungen und Gates
 
 Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenziert sie nur:
@@ -93,6 +120,8 @@ Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenzi
 
 ## 3. Empfohlene Owner-Antwortreihenfolge
 
+> Hinweis: Die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) ist in Abschnitt 1.3 dokumentiert; die Reihenfolge der 12 Produktentscheidungen bleibt unverändert.
+
 1. **Bereits erledigt:** `OD-HR-01` (Zielbild A), `OD-HR-05` (In-Memory-only), `OD-HR-12` (AI-Grenze) — **APPROVED am 2026-12-31**; definieren den Target-A-Scope.
 2. **Nächste offene Entscheidungen:** `OD-HR-04` (Settings-Platzhalter), `OD-HR-06` (F05), `OD-HR-07` (Back-to-Top/Demo-Reset) — schließen Wave-A/B-Entscheidungen.
 3. **Unabhängig davon, aber vor jedem Release:** `OD-HR-08` (MOCEF/Export), `OD-HR-09` (Version/Release-Fahrzeug), `OD-HR-10` (R05-Reviewperson), `OD-HR-11` (Integration/Main/Production).
@@ -100,7 +129,7 @@ Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenzi
 
 ## 4. Entscheidungsprotokoll der 12 Produktentscheidungen
 
-> Separate Wave-A-Abnahme `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) ist in Abschnitt 1.2 dokumentiert und nicht Teil dieser 12 Produktentscheidungen.
+> Separate Wave-A-Abnahme `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) ist in Abschnitt 1.2 dokumentiert und nicht Teil dieser 12 Produktentscheidungen. Die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) ist in Abschnitt 1.3 dokumentiert und ebenfalls nicht Teil der 12 Produktentscheidungen.
 
 | ID | Owner-Entscheidung | Datum | Begründung / Scope | Status nach Entscheidung |
 | --- | --- | --- | --- | --- |

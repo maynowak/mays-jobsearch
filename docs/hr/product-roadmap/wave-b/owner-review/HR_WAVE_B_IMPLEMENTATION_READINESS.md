@@ -9,11 +9,13 @@
 | Baseline lokal | `0899b72a2b0b11670391741a295c2d1c772f8870` (Tree `c91795253d24a2087a67545e35c9b155ffe447f6`) |
 | Baseline remote | `c7a44cdcd532e65c47dfade66eeb41479341244e` — unverändert, kein Push |
 | Produktziel | `A_LOCAL_HR_ASSISTANT` · `IN_MEMORY_ONLY` · `EXISTING_DETERMINISTIC_ANALYSIS_ONLY` |
-| Wave B | **`PLANNED_NOT_AUTHORIZED`** · Implementation `NOT_AUTHORIZED` · Acceptance `NOT_STARTED` |
-| Owner-Entscheidung | **Vorbereitung only** — keine Genehmigung; `PENDING_OWNER` |
+| Wave B | **`PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`** · `WAVE_B_DISCOVERY: COMPLETE` · `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED` (`OD-HR-WAVE-B-SCOPE-01`) · Implementation `NOT_AUTHORIZED` · Acceptance `NOT_STARTED` |
+| Owner-Entscheidung | **`OD-HR-WAVE-B-SCOPE-01` — `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS` / `APPROVED` (2026-12-31)**; vier Planungs-/Evidenzaktionen genehmigt; historische Vorbereitungsstände als Snapshot erhalten; Implementierung `NOT_AUTHORIZED` |
 | Screenreader | **`NOT_RUN`** — keine WCAG-Konformitätsbehauptung |
 
 > **Grenzen:** Reine Dokumentations-/Entscheidungsvorbereitung. Keine Produkt-, Backend-, Persistenz-, RIS-, AWS- oder Terraform-Änderung; keine Browser-/Produkttests; kein Build; kein Push/PR/Merge/Release/Tag/Deployment. Keine externe AI, keine zusätzlichen Kosten. Bestehende Entscheidungen und Schutzwerte bleiben unverändert.
+
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) bestätigt vier getrennte Planungs-/Evidenzaktionen: `WB-OD-03`/`WB-S01` (`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`; F05 bleibt `LOW/OPEN`), `WB-OD-04`/`WB-S02` (`REQUEST_MORE_EVIDENCE`; `OBSERVED_NOT_REPRODUCED`), `WB-OD-05`/`WB-S03` (`APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING`; `SCREENREADER_TEST: NOT_RUN`, Ausführung separat), `WB-OD-07`/`WB-S05` (`REQUEST_MORE_EVIDENCE`; `CG-A01 LOW/PARTIAL`). Die historischen Empfehlungen/Statuswerte in diesem Dokument bleiben als Review-Snapshot erhalten; aktuelle Entscheidung: [`HR_WAVE_B_OWNER_SCOPE_DECISION.md`](HR_WAVE_B_OWNER_SCOPE_DECISION.md), [`HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md`](HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md). **Keine Implementierungs-/Produkt-/Browser-/Build-/Release-Freigabe:** `WAVE_B: PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `SCREENREADER_TEST: NOT_RUN`; zwölf Produktentscheidungen unverändert `3 APPROVED / 9 PENDING_OWNER`.
 
 ## 1. Readiness-Bewertung
 
@@ -25,15 +27,19 @@ WAVE_B_IMPLEMENTATION_READINESS:
   dependencies_identified: true
   risks_documented: true
   evidence_complete: false
+WAVE_B_DISCOVERY: COMPLETE
+WAVE_B_OWNER_SCOPE_PLANNING: APPROVED
+WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED
 WAVE_B_IMPLEMENTATION_AUTHORIZATION: NOT_GRANTED
-WAVE_B_STATUS: PLANNED_NOT_AUTHORIZED
+WAVE_B_STATUS: PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED
 WAVE_B_ACCEPTANCE: NOT_STARTED
+SCREENREADER_TEST: NOT_RUN
 ```
 
 | Feld | Wert | Begründung |
 | --- | --- | --- |
 | `scope_defined` | `true` | 9 Scope-Kandidaten vollständig reconciled; 4 `REQUIRES_OWNER_DECISION`, 1 `TARGET_A_DOCUMENTATION_IMPROVEMENT`, 1 `FUTURE_PRODUCT_DISCOVERY`, 3 `OUT_OF_SCOPE`; Matrix vollständig. |
-| `owner_decisions_resolved` | `false` | 9 Produktentscheidungen bleiben `PENDING_OWNER`; vier Scope-Entscheidungen sind nur vorbereitet (`WB-OD-03/04/05/07`, `PENDING_OWNER`); `OD-HR-06/07` bleiben `PENDING_OWNER`. |
+| `owner_decisions_resolved` | `false` | Vier Wave-B-Scope-Planungs-/Evidenzaktionen durch `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) genehmigt (nur Planung/Evidenz, `implementationAuthorized: false`); neun bestehende Produktentscheidungen bleiben `PENDING_OWNER` (inkl. `OD-HR-06/07`); separate Implementierungs-/Ausführungsfreigabe fehlt → für Implementierungsbereitschaft `false`. |
 | `acceptance_criteria_defined` | `true` | 12 Kriterien vollständig reviewed, mit `originalRequirement`, Methode, Evidenz, Lücke, Umgebung, Erwartung, Priorität; alle `NOT_STARTED`. |
 | `dependencies_identified` | `true` | In [`HR_WAVE_B_SCOPE_DECISION_MATRIX.md`](HR_WAVE_B_SCOPE_DECISION_MATRIX.md), [`../HR_WAVE_B_DEPENDENCIES.md`](../HR_WAVE_B_DEPENDENCIES.md) und unten dokumentiert. |
 | `risks_documented` | `true` | Scope-/Evidenz-/Governance-/Risiko-Register in Matrix, Priorisierung und unten dokumentiert. |
@@ -42,7 +48,7 @@ WAVE_B_ACCEPTANCE: NOT_STARTED
 
 ## 2. Voraussetzungen für eine mögliche spätere Implementierung
 
-1. **Owner-Entscheidungen:** Separate ausdrückliche Entscheidung zu den vier Scope-Vorlagen (`WB-S01`, `WB-S02`, `WB-S03`, `WB-S05`) und den bestehenden `OD-HR-*`-Entscheidungen; insbesondere `OD-HR-06`/`OD-HR-07` bleiben `PENDING_OWNER`. Keine automatische Genehmigung.
+1. **Owner-Entscheidungen:** Vier Wave-B-Scope-Planungs-/Evidenzaktionen sind durch `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) genehmigt (Planung/Evidenz; `implementationAuthorized: false`). Die neun bestehenden Produktentscheidungen bleiben `PENDING_OWNER` (insbesondere `OD-HR-06`/`OD-HR-07`); eine separate Implementierungs-/Verifikationsausführungsfreigabe bleibt erforderlich. Keine automatische Genehmigung.
 2. **Evidenz:** Gezielte Verifikation nur nach separater Freigabe; Screenreader-/Tastatur-/Fokus-/Zoom-/Kontrastprüfung, F05-Reproduktion, Back-to-Top-Reproduktion und `CG-A01`-Konsistenzprüfung müssen – soweit freigegeben – mit Ergebnis/Grenzen dokumentiert sein. Bis dahin `evidence_complete: false`.
 3. **Scope-Grenze:** Nur minimale Target-A-Qualitäts-/Doku-Maßnahmen; keine Backend-/Persistenz-/HRIS-/ATS-/AI-Funktionen; keine externe AI; keine automatischen Personenentscheidungen.
 4. **Implementierungsautorisierung:** Separate ausdrückliche Owner-Freigabe und ggf. Release-/R05-Gates (`OD-HR-09/10/11`); R05 bleibt `WAITING_FOR_OWNER` (0/42, Reviewer `UNASSIGNED`).
@@ -62,4 +68,4 @@ WAVE_B_ACCEPTANCE: NOT_STARTED
 
 ## 4. Ergebnis
 
-**Scope definiert, Entscheidungen offen, Evidenz unvollständig → `evidence_complete: false`; `WAVE_B_IMPLEMENTATION_AUTHORIZATION: NOT_GRANTED`.** Jede spätere Implementierung benötigt eine separate ausdrückliche Owner-Freigabe; diese Review ist **keine** solche Freigabe.
+**Scope-Planung genehmigt (`OD-HR-WAVE-B-SCOPE-01` APPROVED), Implementierungs-/Ausführungsentscheidungen offen, Evidenz unvollständig → `evidence_complete: false`; `WAVE_B_IMPLEMENTATION_AUTHORIZATION: NOT_GRANTED`.** Jede spätere Implementierung und jede tatsächliche Browser-/Screenreader-Testausführung benötigt eine separate ausdrückliche Owner-Freigabe; diese Review und der Scope-Beschluss sind **keine** solche Freigabe.

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` (Reconciliation: `OD-HR-WAVE-A-ACCEPTANCE-01`) |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (Reconciliation: `OD-HR-WAVE-A-ACCEPTANCE-01`; Wave-B-Scope: `OD-HR-WAVE-B-SCOPE-01`) |
 | Phase | `GOVERNANCE_RECONCILIATION` |
 | Mission | `HR_PRODUCT_STRATEGY_AND_ROADMAP` |
 | Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` (vorherige Discovery-/Acceptance-Baseline bleibt Evidenz) |
@@ -18,7 +18,8 @@
 | Produktziel C | `FUTURE_OPTION` / `NOT_AUTHORIZED` |
 | Owner-Acceptance | **`OWNER_ACCEPTED`** — separates `OD-HR-WAVE-A-ACCEPTANCE-01`, `ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31 |
 | Wave A | **`OWNER_ACCEPTED`** — [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md); 18/18 PASS, 0 FAIL, 0 NOT_VERIFIED, 0 blocking findings |
-| Wave B–F | `PLANNED_NOT_AUTHORIZED` |
+| Wave B | **Owner-Scope-Planung `APPROVED` (`OD-HR-WAVE-B-SCOPE-01`, 2026-12-31)**; `WAVE_B_DISCOVERY: COMPLETE`; `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`; `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`; `WAVE_B_ACCEPTANCE: NOT_STARTED`; `SCREENREADER_TEST: NOT_RUN` |
+| Wave C–F | `PLANNED_NOT_AUTHORIZED` |
 | Produktcodeänderungen | Keine |
 | RIS-/AWS-/Terraform-Änderungen | Keine |
 | R05 | `WAITING_FOR_OWNER` — 0/42, Reviewer `UNASSIGNED`, Ziel `368672c941757c622619c4a97632d0237239af7d` unverändert |
@@ -28,7 +29,7 @@
 
 Der HR-Arbeitsbereich ist ein umfangreicher, lokal geprüfter **Local HR Assistant**-Prototyp, aber **kein Production-Produkt**: `main`/Production (2.17.5) enthält keinen HR-Arbeitsbereich; der Entwicklungsstand liegt auf Feature-/Integrationsbranches mit Preview-Version `2.18.0`, ohne R05-Abnahme, ohne Merge und ohne Production-Deployment. Der Owner hat **Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory-only (`IN_MEMORY_ONLY_FOR_TARGET_A`) und die bestehende deterministische Analyse ohne externe AI (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) ausdrücklich genehmigt** (OD-HR-01/05/12, 2026-12-31). Die verbindliche Wave-A-Produktspezifikation ist erstellt und durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** angenommen: **`WAVE_A: OWNER_ACCEPTED`**; Findings/Residuals bleiben unverändert offen. Zielbild B (Team Workspace) und C (Recruiting/ATS) bleiben vollständig unautorisierte Planungs- bzw. Langfristoptionen.
 
-**Kernempfehlung:** Wave A ist angenommen (`OWNER_ACCEPTED`); keine Implementierung ohne neue Freigabe. Danach ausschließlich separat autorisierte Wave B (gezielte Qualitäts-/A11y-Prüfung, kein Fix ohne reproduzierten Befund) und Wave C (Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe) erwägen; als nächstes `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION`.
+**Kernempfehlung:** Wave A ist angenommen (`OWNER_ACCEPTED`); keine Implementierung ohne neue Freigabe. Der Owner hat mit `OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31) vier Wave-B-Scope-Planungs-/Evidenzaktionen für `WB-S01`/`WB-S02`/`WB-S03`/`WB-S05` genehmigt; das ist **keine** Implementierungs-, Browser-, Produkt- oder Release-Freigabe. Wave C (Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe) bleibt separat zu erwägen; als nächstes `OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE`.
 
 ## 2. Inventar und Ist-Klassifikation
 
@@ -65,7 +66,7 @@ Bestehende Preview-Evidenz: Layout L01–L18 **18/18 je Preview**, Suche UX01–
 | Wave | Ziel | Status | Aufwand |
 | --- | --- | --- | --- |
 | A | Product Definition (Target A, Scope, Akzeptanzkriterien, Entscheidungen) | **`OWNER_ACCEPTED`** (18/18 PASS) | S |
-| B | Product Quality (gezielte UX-/A11y-Prüfung, Evidenzkonsolidierung) | `PLANNED_NOT_AUTHORIZED` | S |
+| B | Product Quality (gezielte UX-/A11y-Prüfung, Evidenzkonsolidierung) | `PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED` (4 Planungs-/Evidenzaktionen genehmigt; 0 Implementierungsautorisierungen) | S |
 | C | Release Readiness (Abhängigkeiten, Version/Checkliste; keine R05-Ausführung) | `PLANNED_NOT_AUTHORIZED` | S |
 | D | Optional Team Workspace (nur Planungsvariante) | `PLANNED_NOT_AUTHORIZED` | XL |
 | E | Optional Integrations (nur Planungsvariante) | `PLANNED_NOT_AUTHORIZED` | XL |
@@ -73,7 +74,7 @@ Bestehende Preview-Evidenz: Layout L01–L18 **18/18 je Preview**, Suche UX01–
 
 Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.md`](HR_ROADMAP_WAVES_A_F.md) · [`HR_ROADMAP.json`](HR_ROADMAP.json).
 
-**Owner-Entscheidungen:** **3 `APPROVED`** (`OD-HR-01` `A_LOCAL_HR_ASSISTANT`, `OD-HR-05` `IN_MEMORY_ONLY_FOR_TARGET_A`, `OD-HR-12` `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`). Zusätzlich separate Wave-A-Abnahme **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)**; sie ist nicht Teil der 12 Produktentscheidungen und ändert deren Zählung nicht. Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json).
+**Owner-Entscheidungen:** **3 `APPROVED`** (`OD-HR-01` `A_LOCAL_HR_ASSISTANT`, `OD-HR-05` `IN_MEMORY_ONLY_FOR_TARGET_A`, `OD-HR-12` `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); **9 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-08`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`). Zusätzlich separate Wave-A-Abnahme **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** und separate Wave-B-Scope-Planungsentscheidung **`OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31)**; beide sind nicht Teil der 12 Produktentscheidungen und ändern deren Zählung/Status nicht (`OD-HR-06`/`OD-HR-07` bleiben `PENDING_OWNER`). Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json) · [`HR_WAVE_B_OWNER_SCOPE_DECISION.md`](wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md).
 
 ## 7. Validierung (lokal, ohne Produkt-/Browser-Volltests)
 
@@ -96,11 +97,11 @@ Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.
 ## 8. Aktueller Statusblock
 
 ```text
-TASK_ID: M-HR-PRODUCT-ROADMAP-01 (Reconciliation: OD-HR-WAVE-A-ACCEPTANCE-01)
-PHASE: GOVERNANCE_RECONCILIATION
-EXECUTION_MODE: CONTROLLED_DOCUMENTATION_RECONCILIATION
+TASK_ID: M-HR-PRODUCT-ROADMAP-01 (Reconciliation: OD-HR-WAVE-A-ACCEPTANCE-01; last task: OD-HR-WAVE-B-SCOPE-01)
+PHASE: OWNER_DECISION_RECONCILIATION
+EXECUTION_MODE: DOCS_ONLY
 CURRENT_BRANCH: docs/m-hr-product-roadmap-01 (local, unpushed)
-CURRENT_HEAD: 2805f084d5c003f49760d8e79c2102ce05c0e777 baseline -> local signed docs-only reconciliation checkpoint (exact SHA in final handoff)
+CURRENT_BASELINE_HEAD: 7abf34dfddab346d1d773265ba9d601b00c7f25f -> local signed docs-only reconciliation checkpoint (exact SHA in final handoff)
 
 OWNER_DECISION: OD-HR-WAVE-A-ACCEPTANCE-01 — ACCEPT_WAVE_A — APPROVED (2026-12-31)
 OWNER_DECISIONS_APPROVED:
@@ -114,7 +115,12 @@ DATA_MODEL: IN_MEMORY_ONLY
 AI_MODEL: EXISTING_DETERMINISTIC_ANALYSIS_ONLY
 
 WAVE_A: OWNER_ACCEPTED
-WAVES_B_F: NOT_AUTHORIZED
+WAVE_B_DISCOVERY: COMPLETE
+WAVE_B_OWNER_SCOPE_PLANNING: APPROVED (OD-HR-WAVE-B-SCOPE-01, APPROVE_FOUR_SCOPE_PLANNING_ACTIONS, 2026-12-31)
+WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED
+WAVE_B_ACCEPTANCE: NOT_STARTED
+SCREENREADER_TEST: NOT_RUN
+WAVES_C_F: NOT_AUTHORIZED
 FEATURES_INVENTORIED: 24 (classification unchanged: 14/2/1/1/3/3/0)
 
 DOCUMENTATION_VALIDATION: PASS — JSON/Referenzen/Konsistenz; unveränderte Feature-Klassifikation; Wave-A-Acceptance 18/18 PASS erhalten; release:check PASS; release:references PASS (0 new); audit:check PASS; release:verify 6/6 PASS
@@ -126,5 +132,5 @@ PUSH_STATUS: NOT_AUTHORIZED
 R05_STATUS: WAITING_FOR_OWNER (0/42, UNASSIGNED, target 368672c941757c622619c4a97632d0237239af7d unchanged)
 MAIN_STATUS: UNCHANGED (5ad627eaaf4287553759372afe8165bd567e2f36)
 RELEASE_STATUS: NOT_AUTHORIZED
-NEXT_ACTION: OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION
+NEXT_ACTION: OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE
 ```

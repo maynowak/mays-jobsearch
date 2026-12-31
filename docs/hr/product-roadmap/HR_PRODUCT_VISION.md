@@ -131,8 +131,8 @@ Mögliche langfristige Themen: Bewerberakten, Recruiting-Pipeline, Kommunikation
 | Personenbezug | keine Bewerberakten; freie Entwürfe können PII enthalten | Team-/HR-Daten, Rollen, Audit | Bewerberdaten, Pipeline, Kommunikation |
 | Automatisierung | deterministische Hinweise, keine autonomen Entscheidungen | Freigabe-/Aufgabenworkflows nach Design | operative Recruiting-Prozesse |
 | Externe Systeme | keine | optionale Integrationen | ATS/HRIS/Kalender/Kommunikation |
-| Status | `APPROVED` (`A_LOCAL_HR_ASSISTANT`); Wave A `OWNER_ACCEPTED` (`OD-HR-WAVE-A-ACCEPTANCE-01`) | `OPTIONAL_NOT_AUTHORIZED` | `FUTURE_OPTION_NOT_AUTHORIZED` |
-| Nächster Schritt | `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION` (keine Implementierungsfreigabe) | OD-HR-02 | OD-HR-03 / separate Charta |
+| Status | `APPROVED` (`A_LOCAL_HR_ASSISTANT`); Wave A `OWNER_ACCEPTED` (`OD-HR-WAVE-A-ACCEPTANCE-01`); Wave-B-Scope-Planung `APPROVED` (`OD-HR-WAVE-B-SCOPE-01`), Implementierung `NOT_AUTHORIZED` | `OPTIONAL_NOT_AUTHORIZED` | `FUTURE_OPTION_NOT_AUTHORIZED` |
+| Nächster Schritt | `OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE` (keine Implementierungsfreigabe) | OD-HR-02 | OD-HR-03 / separate Charta |
 
 ## 7. Offene Owner-Entscheidungen
 
@@ -151,4 +151,4 @@ Alle Entscheidungen mit Optionen, Empfehlung und Blockierwirkung stehen in [`HR_
 - **OD-HR-11** Integration/main/Production (`PENDING_OWNER`)
 - **OD-HR-12** AI-Grenze — **APPROVED** (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`, 2026-12-31)
 
-**Keine dieser Entscheidungen ist durch dieses Dokument vorweggenommen.** Zusätzlich ist die separate Wave-A-Abnahme `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) dokumentiert; sie ist keine der zwölf Produktentscheidungen und ändert deren Zählung/Status nicht. Findings/Residuals bleiben offen; Wave B–F bleiben nicht autorisiert.
+**Keine dieser Entscheidungen ist durch dieses Dokument vorweggenommen.** Zusätzlich ist die separate Wave-A-Abnahme `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) dokumentiert; sie ist keine der zwölf Produktentscheidungen und ändert deren Zählung/Status nicht. Ebenso ist die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31) dokumentiert; sie bleibt außerhalb der zwölf Produktentscheidungen, ändert deren Zählung/Status nicht und erteilt **keine** Implementierungs-, Browser-, Produkt- oder Release-Freigabe (`WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `SCREENREADER_TEST: NOT_RUN`). Findings/Residuals bleiben offen; Wave B bleibt ohne Implementierungs-/Testfreigabe, Wave C–F bleiben `PLANNED_NOT_AUTHORIZED`.

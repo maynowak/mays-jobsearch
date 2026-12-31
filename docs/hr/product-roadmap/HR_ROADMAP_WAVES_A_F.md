@@ -8,16 +8,16 @@
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
 | Maschinenlesbar | [`HR_ROADMAP.json`](HR_ROADMAP.json) |
-| Planungsstatus | A **`OWNER_ACCEPTED`** (separate Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01`, 2026-12-31); B–F `PLANNED_NOT_AUTHORIZED` |
+| Planungsstatus | A **`OWNER_ACCEPTED`** (separate Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01`, 2026-12-31); B **Scope-Planung `APPROVED`** (`OD-HR-WAVE-B-SCOPE-01`, 2026-12-31), Implementierung `NOT_AUTHORIZED`, Acceptance `NOT_STARTED`, Screenreader `NOT_RUN`; C–F `PLANNED_NOT_AUTHORIZED` |
 | Aufwand | Relative Schätzung `S/M/L/XL`; **keine Termine, keine Versions- oder Budgetzusage** |
 
-> **Verbindliche Grenzen:** Zielbild A ist durch `OD-HR-01` als `A_LOCAL_HR_ASSISTANT` **APPROVED**; In-Memory-only durch `OD-HR-05`; bestehende deterministische Analyse ohne externe AI durch `OD-HR-12` bestätigt. Wave A ist durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** **`OWNER_ACCEPTED`**; die verbindliche Spezifikation bleibt [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md). B–F bleiben `PLANNED_NOT_AUTHORIZED`; es gibt keine Produktimplementierungs-, Merge-, Release-, R05- oder RIS-/AWS-Freigabe. Findings/Residuals bleiben unverändert offen. Jede Umsetzung benötigt eine separate Owner-Freigabe.
+> **Verbindliche Grenzen:** Zielbild A ist durch `OD-HR-01` als `A_LOCAL_HR_ASSISTANT` **APPROVED**; In-Memory-only durch `OD-HR-05`; bestehende deterministische Analyse ohne externe AI durch `OD-HR-12` bestätigt. Wave A ist durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** **`OWNER_ACCEPTED`**; die verbindliche Spezifikation bleibt [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md). Die Wave-B-Scope-Planung ist durch die separate Owner-Entscheidung **`OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31)** genehmigt (`WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `SCREENREADER_TEST: NOT_RUN`); C–F bleiben `PLANNED_NOT_AUTHORIZED`; es gibt keine Produktimplementierungs-, Merge-, Release-, R05- oder RIS-/AWS-Freigabe. Findings/Residuals bleiben unverändert offen. Jede Umsetzung benötigt eine separate Owner-Freigabe.
 
 ## 1. Abhängigkeitsübersicht
 
 ```text
 Wave A (Produktdefinition Target A, nur Planung)
-   ├─→ Wave B (Produktqualität, nur nach bestätigtem Scope / separater Prüf-Freigabe)
+   ├─→ Wave B (Produktqualität; Scope-Planung genehmigt durch OD-HR-WAVE-B-SCOPE-01; Verifikation/Implementierung nicht autorisiert)
    │       └─→ Wave C (Release Readiness / Abhängigkeiten; keine R05-Ausführung)
    │                 └─→ separate Gates: R05 → unabhängiges Review → Merge/Release/Deployment
    ├─ optional/separat: Wave D (Team Workspace, nur Planung nach OD-HR-02)
@@ -68,6 +68,15 @@ EXIT_GATE: Spezifikation erstellt und lokal validiert; Owner hat Wave A mit OD-H
 
 ```text
 WAVE_ID: B
+NAME: Product Quality
+STATUS: PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED
+WAVE_B_DISCOVERY: COMPLETE
+WAVE_B_OWNER_SCOPE_PLANNING: APPROVED — OD-HR-WAVE-B-SCOPE-01, APPROVE_FOUR_SCOPE_PLANNING_ACTIONS (2026-12-31)
+WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED
+WAVE_B_ACCEPTANCE: NOT_STARTED
+SCREENREADER_TEST: NOT_RUN
+AC_TOTAL: 12 / AC_PASS: 0 / AC_FAIL: 0 / AC_NOT_STARTED: 12
+OWNER_SCOPE_ACTIONS: WB-OD-03/WB-S01 APPROVED (APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING); WB-OD-04/WB-S02 APPROVED (REQUEST_MORE_EVIDENCE); WB-OD-05/WB-S03 APPROVED (APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING); WB-OD-07/WB-S05 APPROVED (REQUEST_MORE_EVIDENCE); implementationAuthorized: false
 OBJECTIVE: Bestehende HR-Qualität und Evidenz konsolidieren, offene UX-/A11y-Punkte gezielt prüfen und nur bei reproduzierten Befunden separat autorisierte Korrekturen vorbereiten.
 SCOPE:
 - F05 (editierbare Vorschau, dokumentiert LOW) gezielt reproduzieren/bewerten.
@@ -94,8 +103,8 @@ DATA_IMPACT: Keine Datenänderung; weiterhin lokal/in-memory.
 UX_IMPACT: Gezielte Prüfung von Fokus, Überdeckung, Mobile, Tastatur, Screenreader und Textklarheit; Korrekturen nur nach Reproduktion.
 EFFORT_ESTIMATE: S
 OWNER_DECISIONS: OD-HR-06, OD-HR-07
-ENTRY_GATE: Wave A abgeschlossen; Target-A-Scope bestätigt; Qualitätsauftrag und ggf. separate Implementierungsfreigabe erteilt.
-EXIT_GATE: Alle offenen UX-/A11y-Punkte bewertet; reproduzierte Befunde separat entschieden/korrigiert oder dokumentiert akzeptiert; Evidenz konsolidiert.
+ENTRY_GATE: Wave A abgeschlossen; Target-A-Scope bestätigt; Wave-B-Scope-Planung durch OD-HR-WAVE-B-SCOPE-01 (APPROVED, 2026-12-31) dokumentiert; Verifikations-/Implementierungsausführung weiter separat freizugeben.
+EXIT_GATE: Alle offenen UX-/A11y-Punkte bewertet; reproduzierte Befunde separat entschieden/korrigiert oder dokumentiert akzeptiert; Evidenz konsolidiert; AC_TOTAL: 12 / AC_NOT_STARTED: 12; SCREENREADER_TEST: NOT_RUN; Implementierung/Ausführung nicht autorisiert.
 ```
 
 ## 4. Wave C — Release Readiness
@@ -231,4 +240,4 @@ EXIT_GATE: Go/No-Go-Entscheidung mit eigenem Budget, Recht/Compliance, Architekt
 - Layoutänderung ohne reproduzierten UX-Befund.
 - Unklare Baseline oder Abweichung von den dokumentierten Git-Referenzen.
 
-**Aktueller Status:** Wave A Produktdefinition ist erstellt, lokal validiert und durch separate Owner-Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **`OWNER_ACCEPTED`**; Zielbild A/In-Memory/deterministische Analyse sind durch OD-HR-01/05/12 genehmigt. Keine Wave ist implementiert oder zur Umsetzung freigegeben; Wave B–F bleiben `PLANNED_NOT_AUTHORIZED`; Findings/Residuals und 9 Produktentscheidungen bleiben unverändert. Nächster Schritt: `OWNER_REVIEW_OF_RECONCILED_DOCUMENTATION`.
+**Aktueller Status:** Wave A Produktdefinition ist erstellt, lokal validiert und durch separate Owner-Entscheidung `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **`OWNER_ACCEPTED`**; Zielbild A/In-Memory/deterministische Analyse sind durch OD-HR-01/05/12 genehmigt. Die separate Wave-B-Scope-Planung ist durch `OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31) genehmigt: `WAVE_B_DISCOVERY: COMPLETE`, `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `AC_TOTAL: 12 / AC_NOT_STARTED: 12`, `SCREENREADER_TEST: NOT_RUN`. Keine Wave ist implementiert oder zur Umsetzung freigegeben; Wave B bleibt ohne Implementierungs-/Testfreigabe, Wave C–F bleiben `PLANNED_NOT_AUTHORIZED`; Findings/Residuals und 9 Produktentscheidungen bleiben unverändert. Nächster Schritt: `OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE`.

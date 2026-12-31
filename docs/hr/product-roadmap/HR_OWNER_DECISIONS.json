@@ -75,6 +75,91 @@
       "note": "The separate Wave-A acceptance decision is not part of the twelve product decisions and does not change their count or statuses."
     }
   },
+  "waveBScopeDecision": {
+    "taskId": "OD-HR-WAVE-B-SCOPE-01",
+    "decisionId": "OD-HR-WAVE-B-SCOPE-01",
+    "decisionType": "WAVE_B_SCOPE_PLANNING",
+    "decision": "APPROVE_FOUR_SCOPE_PLANNING_ACTIONS",
+    "status": "APPROVED",
+    "decisionDate": "2026-12-31",
+    "scope": [
+      "WB-S01",
+      "WB-S02",
+      "WB-S03",
+      "WB-S05"
+    ],
+    "implementationAuthorized": false,
+    "productChangesAuthorized": false,
+    "browserExecutionAuthorized": false,
+    "releaseAuthorized": false,
+    "approvedScopeActions": 4,
+    "implementationAuthorizations": 0,
+    "subdecisions": [
+      {
+        "decisionId": "WB-OD-03",
+        "scopeId": "WB-S01",
+        "ownerDecision": "APPROVED",
+        "approvedAction": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+        "historicalRecommendation": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+        "historicalProposalStatus": "PENDING_OWNER",
+        "implementationAuthorized": false,
+        "existingFinding": {
+          "id": "F05",
+          "severity": "LOW",
+          "status": "OPEN"
+        }
+      },
+      {
+        "decisionId": "WB-OD-04",
+        "scopeId": "WB-S02",
+        "ownerDecision": "APPROVED",
+        "approvedAction": "REQUEST_MORE_EVIDENCE",
+        "historicalRecommendation": "REQUEST_MORE_EVIDENCE",
+        "historicalProposalStatus": "PENDING_OWNER",
+        "implementationAuthorized": false,
+        "existingFinding": {
+          "status": "OBSERVED_NOT_REPRODUCED"
+        }
+      },
+      {
+        "decisionId": "WB-OD-05",
+        "scopeId": "WB-S03",
+        "ownerDecision": "APPROVED",
+        "approvedAction": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+        "historicalRecommendation": "APPROVE_FOR_FUTURE_IMPLEMENTATION_PLANNING",
+        "historicalProposalStatus": "PENDING_OWNER",
+        "implementationAuthorized": false,
+        "manualScreenreader": {
+          "status": "NOT_RUN"
+        }
+      },
+      {
+        "decisionId": "WB-OD-07",
+        "scopeId": "WB-S05",
+        "ownerDecision": "APPROVED",
+        "approvedAction": "REQUEST_MORE_EVIDENCE",
+        "historicalRecommendation": "REQUEST_MORE_EVIDENCE",
+        "historicalProposalStatus": "PENDING_OWNER",
+        "implementationAuthorized": false,
+        "competencyGap": {
+          "id": "CG-A01",
+          "severity": "LOW",
+          "evidenceStatus": "PARTIAL"
+        }
+      }
+    ],
+    "productDecisionCountUnchanged": {
+      "total": 12,
+      "approved": 3,
+      "pending": 9,
+      "note": "The separate Wave-B scope planning decision and its four subdecisions are not part of the twelve original product decisions and do not change their count or statuses."
+    },
+    "evidence": "Owner directive: OD-HR-WAVE-B-SCOPE-01 — Wave B — Owner Decision Reconciliation: OWNER_DECISION_ID OD-HR-WAVE-B-SCOPE-01; DECISION APPROVE_FOUR_SCOPE_PLANNING_ACTIONS; STATUS APPROVED; DECISION_DATE 2026-12-31; MODE OWNER_DECISION_RECONCILIATION_ONLY; DOCS_ONLY.",
+    "ownerDecisionDocument": "docs/hr/product-roadmap/wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md",
+    "reconciliationDocument": "docs/hr/product-roadmap/wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.md",
+    "reconciliationJson": "docs/hr/product-roadmap/wave-b/owner-review/HR_WAVE_B_OWNER_SCOPE_RECONCILIATION.json",
+    "nextAction": "OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE"
+  },
   "decisions": [
     {
       "decisionId": "OD-HR-01",

@@ -6,8 +6,10 @@
 | Ausführungsmodus | `DISCOVERY_AND_DOCUMENTATION_ONLY` |
 | Datum | 2026-12-31 |
 | Baseline | `docs/m-hr-product-roadmap-01` @ `c7a44cdcd532e65c47dfade66eeb41479341244e` |
-| Wave B | `PLANNED_NOT_AUTHORIZED` |
+| Wave B | `PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED` (`OD-HR-WAVE-B-SCOPE-01` Scope-Planung `APPROVED`; Implementierung `NOT_AUTHORIZED`; Acceptance `NOT_STARTED`; Screenreader `NOT_RUN`) |
 | Wave B Acceptance | `NOT_STARTED` |
+
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-WAVE-B-SCOPE-01` (`WAVE_B_SCOPE_PLANNING`, `APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`) bestätigt vier Planungs-/Evidenzaktionen (`WB-OD-03`, `WB-OD-04`, `WB-OD-05`, `WB-OD-07`; `implementationAuthorized: false`). Aktueller Status: `WAVE_B_DISCOVERY: COMPLETE`, `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`, `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`, `WAVE_B_ACCEPTANCE: NOT_STARTED`, `AC_TOTAL: 12 / AC_PASS: 0 / AC_FAIL: 0 / AC_NOT_STARTED: 12`, `SCREENREADER_TEST: NOT_RUN`; zwölf Produktentscheidungen unverändert `3 APPROVED / 9 PENDING_OWNER`. Historische Discovery-/Proposal-Snapshots unten bleiben erhalten; aktuelle Entscheidung siehe [`owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md`](owner-review/HR_WAVE_B_OWNER_SCOPE_DECISION.md).
 
 ## 1. Entry-Gate-Abhängigkeiten (erfüllt)
 
@@ -42,7 +44,8 @@
 | Produktentscheidungen | 3 APPROVED / 9 PENDING_OWNER | Unverändert; Wave B erzeugt keine neue Freigabe |
 | Feature-Inventar | 24 (14/2/1/1/3/3/0) | Unverändert |
 | Domain-Mapping | 7 Domänen / 24 Features / 50 Zeilen / 17 Gaps / 15 Empfehlungen | Unverändert, separat |
-| Wave B–F | `PLANNED_NOT_AUTHORIZED` | Wave B bleibt gesperrt |
+| Wave B | `PLANNING_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED`; Scope-Planung `APPROVED` (vier Planungs-/Evidenzaktionen); Implementierung/Ausführung `NOT_AUTHORIZED`; Acceptance `NOT_STARTED` | Wave B bleibt ohne Implementierungs-/Testfreigabe |
+| Wave C–F | `PLANNED_NOT_AUTHORIZED` | Weiterhin gesperrt |
 | R05 | `WAITING_FOR_OWNER`, Reviewer `UNASSIGNED`, 0/42, Target `368672c941757c622619c4a97632d0237239af7d` | Unabhängig, unverändert |
 | Residuals | F05 LOW/OPEN; Back-to-Top/Demo-Reset `OBSERVED_NOT_REPRODUCED`; manueller Screenreader `NOT_RUN` | Unverändert |
 | Main / Integration | Main `5ad627eaaf4287553759372afe8165bd567e2f36`; Integration `9a72dab7cf1d6d97aa27ae81b2999e137009cbbe` | Unverändert |
