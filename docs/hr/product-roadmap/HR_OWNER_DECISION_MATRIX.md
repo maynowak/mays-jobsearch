@@ -267,6 +267,26 @@ OD-HR-12:
 
 **Abgrenzung:** Diese Review bewertet die Readiness-Dokumentation und den Quellcode read-only. Sie genehmigt keine der fünf Entscheidungen, autorisiert keine W3-Implementierung und schließt `MOCEF-GAP-05` nicht. `__proto__`/`constructor`/`prototype`-Verhalten des Strict-Parsers bleibt `NOT_VERIFIED`; gegebenenfalls nötige Parser-Härtung braucht eine separate Genehmigung.
 
+## 1.11 Explizite W3/W4/W5 Owner Authorization (2026-12-31)
+
+| Feld | Wert |
+| --- | --- |
+| `taskId` | `M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01` |
+| Owner evidence | Explizite Owner-Direktive, 2026-12-31 |
+| W3-01 | **`APPROVED`** — `READ_ONLY_IMPORT_PREVIEW` |
+| W3-02 | **`APPROVED`** — `OPTION_C_LIMITED_IMPORT_POLICY`; W3 Preview alone does not authorize Apply |
+| W3-03 | **`APPROVED`** — `STRICT_LOCAL_FILE_SAFETY`: local only, 1 MiB raw/decode, fatal UTF-8, one leading BOM normalize, extension/content mismatch reject, ambiguous/unsupported reject, no content logging/render execution |
+| W3-04 | **`APPROVED`** — `EPHEMERAL_IN_MEMORY_ONLY`; clear on new file/cancel/close/leave HR/Career↔HR/identity/demo reset/unmount; no import/export or HR draft mixing |
+| W3-05 | **`APPROVED`** — `FAIL_CLOSED_INVALID_DOCUMENT_HANDLING`; invalid file/format/contract no structured preview; semantic warnings may be shown read-only |
+| W3/W4/W5 | **Authorized within this task's exact scope**; W4 Apply requires verified relevant references, contract validity, conflict review and explicit confirmation |
+| Security gate | Dangerous JSON object keys must be tested. Narrow input/parser hardening is authorized only if reproducible, contract-compatible, regression-tested and confined to this path; stop for shared contract/out-of-scope change. |
+| `MOCEF-GAP-05` | `OPEN_UNTIL_EVIDENCE_AND_OWNER_REVIEW`; W3-02 Option C is not full semantic integrity or apply clearance |
+| Governance | HR persistence forbidden; no backend/RIS/AI/AWS/Terraform; no extra billing; no push/PR/merge/release/tag/deployment |
+| Original 12 decisions | Unchanged: 4 `APPROVED` / 8 `PENDING_OWNER` |
+| Document | [`MOCEF_W3_OWNER_AUTHORIZATION_DECISION_RECORD.md`](mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_AUTHORIZATION_DECISION_RECORD.md) |
+
+**Abgrenzung:** W3 decisions were previously pending in the historical readiness/review snapshot; the explicit later directive above now approves them. This is not a retrospective change to W1/W2 acceptance matrices and is not production acceptance.
+
 ## 2. Bestehende, nicht zu überschreibende Entscheidungen und Gates
 
 Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenziert sie nur:

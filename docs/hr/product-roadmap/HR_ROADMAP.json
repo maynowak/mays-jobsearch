@@ -199,34 +199,39 @@
       "INDEPENDENT_REVIEW/NOT_COMPLETED",
       "PRODUCTION_ACCEPTANCE/NOT_GRANTED"
     ],
-    "mocefW3Discovery": "FUTURE_SEPARATE_AUTHORIZATION",
+    "mocefW3Discovery": "READINESS_COMPLETE_IMPLEMENTATION_AUTHORIZED_BY_TASK",
     "mocefW3ReadinessTaskId": "M-HR-MOCEF-W3-READINESS-01",
     "mocefW3Readiness": "DOCS_ONLY_COMPLETE",
-    "mocefW3Implementation": "NOT_AUTHORIZED",
-    "mocefW3ImplementationAuthorized": false,
+    "mocefW3Implementation": "AUTHORIZED_BY_M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01",
+    "mocefW3ImplementationAuthorized": true,
     "mocefW3OwnerDecisions": [
       {
         "decisionId": "OD-HR-MOCEF-W3-01",
-        "status": "PENDING_OWNER"
+        "decision": "READ_ONLY_IMPORT_PREVIEW",
+        "status": "APPROVED"
       },
       {
         "decisionId": "OD-HR-MOCEF-W3-02",
-        "status": "PENDING_OWNER"
+        "decision": "OPTION_C_LIMITED_IMPORT_POLICY",
+        "status": "APPROVED"
       },
       {
         "decisionId": "OD-HR-MOCEF-W3-03",
-        "status": "PENDING_OWNER"
+        "decision": "STRICT_LOCAL_FILE_SAFETY",
+        "status": "APPROVED"
       },
       {
         "decisionId": "OD-HR-MOCEF-W3-04",
-        "status": "PENDING_OWNER"
+        "decision": "EPHEMERAL_IN_MEMORY_ONLY",
+        "status": "APPROVED"
       },
       {
         "decisionId": "OD-HR-MOCEF-W3-05",
-        "status": "PENDING_OWNER"
+        "decision": "FAIL_CLOSED_INVALID_DOCUMENT_HANDLING",
+        "status": "APPROVED"
       }
     ],
-    "mocefW3OwnerDecisionsStatus": "PENDING_OWNER",
+    "mocefW3OwnerDecisionsStatus": "APPROVED_BY_EXPLICIT_OWNER_DIRECTIVE",
     "mocefW3Acceptance": {
       "total": 24,
       "proposedNotExecuted": 24,
@@ -253,7 +258,7 @@
       "reviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_READINESS_REVIEW.md",
       "decisionMatrixDocument": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_DECISION_MATRIX.md"
     },
-    "mocefW3NextAction": "OWNER_DECISION_ON_W3_01_TO_W3_05",
+    "mocefW3NextAction": "CHECKPOINT_1_W3_IMPORT_IMPLEMENTATION",
     "mocefW3Residuals": [
       "W2-AC-18/PARTIAL",
       "W2-A11Y-10/NOT_RUN",
@@ -264,7 +269,21 @@
       "MOCEF-W1-FIND-03/OPEN",
       "INDEPENDENT_REVIEW/NOT_COMPLETED",
       "PRODUCTION_ACCEPTANCE/NOT_GRANTED"
-    ]
+    ],
+    "mocefImportExportCompletionAuthorization": {
+      "taskId": "M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01",
+      "status": "AUTHORIZED_IN_PROGRESS",
+      "sourceHead": "1ff250da65955e36356b20ee01fe07950bc672fd",
+      "sourceTree": "7bdb042dd56cbddf8ab6bcf68711f28d5ff7cb91",
+      "featureBranch": "feature/jm-mocef-import-export-completion-01",
+      "w3": "AUTHORIZED",
+      "w4": "AUTHORIZED_WITH_APPLY_SAFETY_GATE",
+      "w5": "AUTHORIZED_WITH_TEST_EVIDENCE_GATES",
+      "allowExtraBilling": false,
+      "w4ApplyPrecondition": "CONTRACT_VALID + RELEVANT_REFERENCES_VERIFIED + CONFLICT_REVIEW + EXPLICIT_CONFIRMATION",
+      "mocefGap05": "OPEN_UNTIL_EVIDENCE_AND_OWNER_REVIEW",
+      "ownerDecisionRecord": "docs/hr/product-roadmap/mocef-functional-completion/w3-readiness/MOCEF_W3_OWNER_AUTHORIZATION_DECISION_RECORD.md"
+    }
   },
   "waves": [
     {
