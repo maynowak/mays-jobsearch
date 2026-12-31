@@ -15,14 +15,14 @@
 | Execution mode | `NATIVE_UNMANAGED` |
 | Cost status | `UNKNOWN` — no managed controller model call was launched; `ALLOW_EXTRA_BILLING=false` |
 | Review verdict | `NOT_REVIEWED` |
-| Checkpoint and resume point | checkpoint `W2 source 1ff250da…; owner decisions registered at docs commit 56c67218…`; resume at W3 architecture/data-model mapping and parser security negative tests |
+| Checkpoint and resume point | owner registration docs commit `56c67218…`; security checkpoint `1f590084f0f7a01b60832c87a556361e7d05148d` / Tree `702b1316c72249665b963c33b9b9f6e85526cc80`; resume at W3 local file detection/preview |
 
 ### Execution graph / orchestration status
 
 ```text
 Parent mission M-HR-MOCEF-IMPORT-EXPORT-COMPLETION-01 (one workstream, sequential)
   G0 Owner decisions registered (docs branch) ── PASS, signed commit 56c67218…
-  G1 W3 import/file/contract/semantic preview ── IN_PROGRESS (security negative gate first)
+  G1 W3 import/file/contract/semantic preview ── IN_PROGRESS (security subgate passed)
   G2 W4 gated in-memory apply/conflicts/roundtrip ── BLOCKED until G1 + category reference gates pass
   G3 W5 integrated tests/browser/accessibility ── PENDING
   Final local signed checkpoint ── PENDING
@@ -58,7 +58,7 @@ No browser command was run at checkpoint 0 (`NOT_RUN`).
 
 ### 1. current status
 
-`AUTHORIZED_IN_PROGRESS — HR-MOCEF OBJECT-KEY FIX IMPLEMENTED; targeted HR tests PASS 9/9; Career/Application parser regression still pending.`
+`AUTHORIZED_IN_PROGRESS — CHECKPOINT_1_SECURITY_GATE PASS; HR parser-key bypass fixed only on opt-in HR path; targeted HR 9/9 and Career/Application parser 9/9 pass; W3 import UI not yet implemented.`
 
 ### 2. audit date/time
 
@@ -66,7 +66,7 @@ No browser command was run at checkpoint 0 (`NOT_RUN`).
 
 ### 3. current Git branch and HEAD
 
-`feature/jm-mocef-import-export-completion-01 @ 1ff250da65955e36356b20ee01fe07950bc672fd` (clean; new branch from exact authorized W2 source).
+`feature/jm-mocef-import-export-completion-01 @ 1f590084f0f7a01b60832c87a556361e7d05148d` (security checkpoint; parent/base W2 `1ff250da65955e36356b20ee01fe07950bc672fd`).
 
 ### 4. audit scope
 
@@ -76,9 +76,9 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 
 - Owner decision registration — `DONE`; all five `OD-HR-MOCEF-W3-01`..`-05` approved in the docs checkpoint before product changes.
 - Exact source/feature baseline — `DONE`; source W2 and new branch HEAD/tree verified and signed.
-- W3/W4/W5 implementation — `NOT_STARTED` at checkpoint 0.
+- W3 file selection/format detection/preview — `NOT_STARTED`; the HR JSON object-key security subgate is implemented and passed.
 - W3/W4/W5 tests/browser/build — `NOT_RUN` at checkpoint 0.
-- W3 parser dangerous-key security gate — **`PASS` in HR input path** using an opt-in safe-key mode; pre-fix acceptance was reproduced; post-fix HR validator suite passes 9/9 root/nested/dangerous-placeholder tests; Career/Application parser suite passes 9/9 with default parser mode unchanged. npm reported 2 dependency-tree vulnerabilities; packages were not changed.
+- W3 parser dangerous-key security gate — **`PASS` in HR input path** using an opt-in safe-key mode; pre-fix acceptance was reproduced; post-fix HR validator suite passes 9/9 root/nested/dangerous-placeholder tests; Career/Application parser suite passes 9/9 with default parser mode unchanged. Signed local implementation checkpoint `1f590084…` (Tree `702b1316…`); npm reported 2 dependency-tree vulnerabilities; packages were not changed.
 
 ### 6. actual findings
 
@@ -98,7 +98,7 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 
 ### 8. GREEN / YELLOW / ORANGE / RED / GRAY classification
 
-`CLASSIFICATION: YELLOW — authorization and W2 baseline are verified; implementation, parser-key negative tests, W3/W4/W5 acceptance and production acceptance remain pending.`
+`CLASSIFICATION: YELLOW — authorization and W2 baseline are verified; W3 file/UI, W4 apply/semantic coverage, W5 integrated acceptance and production acceptance remain pending.`
 
 ### 9. Terraform checks actually executed and their results
 
@@ -106,22 +106,22 @@ W3 local HR MOCEF JSON/Markdown import, file safety, format/contract/semantic va
 
 ### 10. Git status
 
-At checkpoint 0 the feature worktree contains only the execution log, append-only `docs/AI_AUDITLOG.md` entry and generated `docs/AI_AUDITINDEX.md`; no `src/`, test or product files have changed. The docs worktree has the separate signed Owner decision registration checkpoint. These documentation files are committed in the signed checkpoint recorded below.
+Security checkpoint `1f590084…` is clean and contains only the opt-in HR parser hardening, HR validator tests, AI audit entry/index and the execution report version then present. The execution report is being updated with the exact checkpoint/recovery state; W3 UI and W4/W5 files have not yet been changed.
 
 ### 11. files changed, if any
 
-- Feature worktree: this execution log and, after audit append/index generation, `docs/AI_AUDITLOG.md`, `docs/AI_AUDITINDEX.md`.
+- Feature worktree: `src/lib/mocef/json.ts`, `src/lib/mocef/hr/validator.ts`, `src/lib/mocef/hr/validator.test.ts`, `docs/AI_AUDITLOG.md`, generated `docs/AI_AUDITINDEX.md`, this execution log.
 - Docs worktree: owner decision register, roadmap/matrix/executive/gap updates, report index; signed docs commit `56c67218e16d25c1a861d4790eb9ba170a01e472`.
-- No product file changes at checkpoint 0.
+- No HR UI/import/apply code changed yet; parser change is limited to the authorized HR-MOCEF input mode.
 
 ### 12. explicit confirmation when no files were changed
 
-`NOT_APPLICABLE — files changed (see point 11); no product files were changed at checkpoint 0.`
+`NOT_APPLICABLE — files changed (see point 11); the parser hardening and targeted security tests are the only product-path changes so far.`
 
 ### 13. open questions
 
 - Which HR categories can be safely mapped to current HR snapshots without losing provenance/meaning? — Commander, based on existing source types; block categories without a proven mapping.
-- Can `parseJsonStrict` represent `__proto__` as safe own data without changing any shared parser contract? — prove with negative tests; if not, use narrowly scoped HR input hardening or stop for Owner.
+- Is the default shared parser behavior unchanged outside HR? — targeted `src/lib/mocef/parser.test.ts` 9/9 PASS after the opt-in HR-only mode.
 - What is the semantic relation/identity rule for `HR-REQ`, `HR-INT`, `HR-DEAD`, `HR-APP`, `HR-COM`, `HR-REP`? — use only actual v1 types/fixtures and explicit scope; unresolved classes are not applicable for W4.
 
 ### 14. risks
@@ -140,4 +140,4 @@ At checkpoint 0 the feature worktree contains only the execution log, append-onl
 
 ### 16. current resume point
 
-`HR_INPUT_SECURITY_GATE_PASS` — next: inspect complete UI/state boundaries and implement W3 local file detection/preview. W3 external-file handling may proceed only through the safe HR parser path; W4 object-merge/apply gate remains pending. No dependency remediation is in scope.
+`CHECKPOINT_1_SECURITY_GATE_PASS` — next: inspect complete `HrDataWorkspace`/`HrWorkspaceShell` mappings and implement W3 local file detection/preview. W4 object-merge/apply gate remains pending. Resume from security commit `1f590084…` / Tree `702b1316…`; no dependency remediation is in scope.
