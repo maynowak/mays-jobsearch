@@ -49,4 +49,4 @@
 | R05 | `WAITING_FOR_OWNER` / 0/42 / `UNASSIGNED` |
 | Main/Integration | unverändert (`5ad627ea…` / `9a72dab7…`) |
 
-**Nächster Schritt:** `OWNER_REVIEW_OF_TEST_RESULTS_AND_TARGETED_FIX_DECISIONS`. Keine Produktänderung in diesem Auftrag.
+**Nächster Schritt:** `OWNER_REVIEW_OF_TEST_RESULTS_AND_TARGETED_FIX_DECISIONS` → vorbereitet in [`../targeted-fix-review/HR_WAVE_B_OWNER_DECISION_SUMMARY.md`](../targeted-fix-review/HR_WAVE_B_OWNER_DECISION_SUMMARY.md). Keine Produktänderung in diesem Auftrag.

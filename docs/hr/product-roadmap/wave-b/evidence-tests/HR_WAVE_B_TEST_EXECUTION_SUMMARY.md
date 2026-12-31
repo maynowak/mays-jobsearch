@@ -45,4 +45,4 @@
 
 ## 3. Nächster Schritt
 
-`OWNER_REVIEW_OF_TEST_RESULTS_AND_TARGETED_FIX_DECISIONS` · keine Produktänderung, keine automatische Abnahme, kein Push/Merge/Release/Deployment.
+`OWNER_REVIEW_OF_TEST_RESULTS_AND_TARGETED_FIX_DECISIONS` — Entscheidungsvorbereitung: [`../targeted-fix-review/HR_WAVE_B_OWNER_DECISION_SUMMARY.md`](../targeted-fix-review/HR_WAVE_B_OWNER_DECISION_SUMMARY.md) · keine Produktänderung, keine automatische Abnahme, kein Push/Merge/Release/Deployment.
