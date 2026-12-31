@@ -1,0 +1,103 @@
+# MOCEF Implementation Waves (Planung — nicht autorisiert)
+
+| Feld | Wert |
+| --- | --- |
+| Task ID | `M-HR-MOCEF-FUNCTIONAL-COMPLETION-01` |
+| Phase | `FUNCTIONAL_DISCOVERY_AND_COMPLETION_PLANNING` |
+| Execution Mode | `DISCOVERY_ONLY` |
+| Datum | 2026-12-31 |
+| Docs-Branch | `docs/m-hr-product-roadmap-01` |
+| Docs-Baseline | `2b6a5d76d405ec791820fed174ffe622a5c48b6f` · Tree `e1c6506e2ac6562aa2378827763d5257f9a104ff` (erwartet, sauber) |
+| Remote Docs | `c7a44cdcd532e65c47dfade66eeb41479341244e` (unverändert, kein Push) |
+| Analysierte Produktquelle | `Mays Jobsearch 2.18.0` · `feature/jm-hr-ux-search-navigation-01` · `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` — ausschließlich lesend |
+| Main / Integration | `main 5ad627eaaf4287553759372afe8165bd567e2f36` · `integration 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe` — unverändert |
+| Produktziel | `A_LOCAL_HR_ASSISTANT` (`IN_MEMORY_ONLY`) |
+| Governance | `WAVE_A: OWNER_ACCEPTED` · `WAVE_B planning: APPROVED` · `WAVE_B implementation: NOT_AUTHORIZED` · `WAVE_B acceptance: NOT_STARTED` · `MOCEF_IMPLEMENTATION: authorized=false` · `HR_PERSISTENCE: authorized=false` · `R05: WAITING_FOR_OWNER` |
+| Grenzen | Keine Produkt-/UI-/Backend-/Persistenz-/RIS-/AWS-/Terraform-Änderung; keine neuen Produkt-/Browser-/Testausführungen; keine externe AI; kein Push/PR/Merge/Release/Deployment. |
+## 1. Grundsatz
+
+Diese Wellen sind eine **unautorisierte Planung** für eine mögliche spätere MOCEF-Funktionsvervollständigung. Keine Welle ist durch dieses Dokument freigegeben. Jede Welle benötigt einen separaten Owner-Beschluss; `OD-HR-08` bleibt `PENDING_OWNER`, `WAVE_B_IMPLEMENTATION` bleibt `NOT_AUTHORIZED`, `HR_PERSISTENCE` bleibt nicht autorisiert. Es gibt keine Zeit-/Budgetzusage.
+
+**Verbindliche Grenzen:** keine neuen Produktfeatures außerhalb des MOCEF-Datenaustauschs; kein Backend/API/HR-Repository; keine Persistenz; kein RIS; kein AWS/Terraform; keine externe AI; kein CV-Storage-Eingriff; keine Änderung von Career-/Application-MOCEF-Verträgen; alle In-Memory-Daten bleiben synthetisch oder lokal user-authored; keine automatischen Freigaben/Prozessausführungen/Kommunikationssendungen.
+
+## 2. W0 — Discovery (dieser Auftrag, abgeschlossen)
+
+- **Status:** `DOCS_ONLY_DISCOVERY_COMPLETE` (dieses Deliverable-Set).
+- **Ergebnis:** Komponenten-/Kategorieinventar, Gap-Register, Wiederverwendungsanalyse, Akzeptanzvorschlag, Owner-Vorlage; keine Produktänderung, keine Tests.
+- **Exit:** Dokumentationsvalidierung + lokaler signierter Docs-Checkpoint; Owner-Review.
+
+## 3. W1 — Export-Builder & Selection-Projektion (rein/in-memory)
+
+- **Ziel:** Ein reiner, testbarer Builder erzeugt aus Read-Model + lokaler Auswahl ein valides `HrMocefExchangeV1`; Validierung über bestehenden Validator.
+- **Scope:** Selection-Typ (Kategorien/Datasets/Felder), Dokument-Envelope (`format`, `schemaVersion`, `exchangeId`, `generatedAt`, `sourceSystem`, `sourceVersion` soweit Policy, `supportedCategories`, `datasets`, `relationships`), Feldprojektion (`includedFields` exakt = Content-Keys), Relationships-Filter mit gültigen Endpunkten, Kategoriebedingungen/Missing-Data-Semantik, optional Provenance/ContentHash (nur nach Policy). Keine UI, keine Persistenz, keine Requests.
+- **Wiederverwendung:** `src/lib/mocef/hr/{types,validator,serializer}.ts`, `buildHrWorkspaceReadModel`, HR-Typen; neue Datei(en) nur als kleiner Adapter.
+- **Tests (später):** Builder-Unit/Contract-Tests für Einzel-/kombinierte/full-Auswahl, leere/fehlende Quellen, ungültige Auswahl, Field-Projektion, Relationships, Validator-Fehler; keine neuen Tests in diesem Discovery-Auftrag.
+- **Gaps:** `MOCEF-GAP-01`, `04`, `05`, `07`.
+- **Exit:** Builder liefert nur valide Envelope-Objekte oder strukturierte Fehler; keine Änderung an Career-MOCEF; Owner-Gate bestanden.
+
+## 4. W2 — Export-UI/Download (lokal)
+
+- **Ziel:** `HrDataWorkspace` kann die Auswahl an Builder geben; JSON/Markdown über vorhandene Serializer lokal exportieren (Download) mit Vorschau/Umfang/Privacy-Hinweis und expliziter Aktion.
+- **Scope:** Auswahl-Callback/State-Hoisting, Export-Button/Aktionen, Validierungs-/Fehleranzeige (DE/EN), Größen-/1-MiB-Behandlung, keine Auto-Downloads, keine Persistenz/Requests, keine Dateinamen-Heuristik; optional Kopieren/Download analog MOCEF-Muster.
+- **Privacy:** Platzhalterwerte in `HR-COM` standardmäßig nicht exportieren/redigieren oder explizites Opt-in; Sensitivitäts-/Feldwarnungen; Policy vorher mit Owner/Privacy klären (Gap `06`).
+- **Wiederverwendung:** `HrDataWorkspace`, `HrWorkspaceShell`, `serializeHrMocefJson/Markdown`, Download-Muster als Referenz; keine Career-Workspace-Props.
+- **Tests:** Komponenten-/UI-Tests für Auswahl→Export, DE/EN, Fehler, Privatsphäre-Defaults, keine Netzwerk-/Storage-Requests; E2E synthetisch; Akzeptanz `MC-01`–`MC-03`, `06`–`07`, Teile `14`/`16`/`17`.
+- **Gaps:** `MOCEF-GAP-01`, `04`, `06`, `07`.
+- **Exit:** Lokaler Export gültiger Dokumente; keine Persistenz/Requests; Review-/Privacy-Gate.
+
+## 5. W3 — Import-Erkennung/Validierung/Preview (ohne Apply)
+
+- **Ziel:** Externe HR-MOCEF-Dateien (JSON und MOCEF-Markdown) können inhaltsbasiert erkannt, geparst, validiert und read-only in einer Vorschau geprüft werden — ohne jede Schreibwirkung.
+- **Scope:** `ExchangeImportTarget`/Detection um HR erweitern (ohne bestehende Application-/Career-Pfade zu verändern); `parseHrMocefJson`/`parseHrMocefMarkdown` + Validator; Fehlercode-Mapping/DE-EN-Texte; Preview von Kategorien/Datasets/Before/After/Missing/Konflikten; explizite Bestätigung wird erst für Apply benötigt; Größen-/Tiefenlimits; keine Dateinamen-Heuristik; keine HR-Persistenz/Requests.
+- **Wiederverwendung:** `exchangeImportDetection.ts`, `ExchangeImportDialog.tsx`, `importPresentation`-Muster, File-/Epoch-Muster aus MOCEF.
+- **Tests:** Detection-/Parser-/Preview-Komponenten-/Dialogtests, ungültige JSON/Markdown, falsche Version/Unknown Fields, Cross-Target, DE/EN, keine Schreibwirkung; Akzeptanz `MC-02`, `04`, `08`, `11`–`13`, `18` (jeweils soweit ohne Apply prüfbar).
+- **Gaps:** `MOCEF-GAP-02`, `05`, `07`.
+- **Exit:** Read-only-Preview ohne Seiteneffekte; sichere Ablehnung; Career-/Application-Import bleibt unverändert.
+
+## 6. W4 — Expliziter Apply-/Roundtrip-Adapter (minimal, in-memory)
+
+- **Ziel:** Nach ausdrücklicher Bestätigung können definierte Quell-Drafts aus validiertem Import aktualisiert und ein deterministischer Vergleich/Roundtrip durchgeführt werden; abgeleitete Kategorien werden neu berechnet, nicht autoritativ übernommen.
+- **Kategorieplanung (Vorschlag, noch Owner-/Fachprüfung):**
+
+| Kategorie | Geplante Import-/Apply-Behandlung |
+| --- | --- |
+| `HR-JOB` | Quell-Draft als neuer/aktualisierter Job-Draft nach Vorschau/Bestätigung; keine automatische Überschreibung ohne sichtbare Bestätigung. |
+| `HR-INT` | Agenda-Overrides nur nach separater Prüfung; Fragen/Safety werden aus Job/Requirements neu berechnet. |
+| `HR-PROC` | `original`/`proposal` getrennt als Drafts; Original erhalten, Proposal separat; keine Approval-Ausführung. |
+| `HR-DEAD` | Deadline-Draft mit Datums-/Abhängigkeitsprüfung; keine Kalender-/Benachrichtigungswirkung. |
+| `HR-COM` | Nur bekannte Vorlagenfelder/Drafts; keine Sendung; Platzhalterwerte nur mit Privacy-Policy/Opt-in. |
+| `HR-REQ`, `HR-NW`, `HR-APP`, `HR-REP` | Keine autoritative Übernahme; nur read-only Vergleich/Recompute aus Quellen. |
+
+- **Stale/Konflikt:** deterministische Quell-/Preview-Bindung (ContentHash/SourceRevision, soweit entschieden), Fail-Closed bei Konflikten, kein Doppel-Apply, klare Fehlermeldungen; `OD-03` muss vorher geklärt sein.
+- **Tests:** Apply-/Roundtrip-/Recompute-/Konflikt-/Stale-/Reset-/Identity-/keine Request-/keine Persistenz-Tests; synthetische Szenarien; Akzeptanz `MC-05`, `09`, `10`, `14`–`18`.
+- **Gaps:** `MOCEF-GAP-01`–`07`.
+- **Exit:** Kontrollierter, nachvollziehbarer In-Memory-Roundtrip; kein Datenverlust; kein Auto-Apply ohne Bestätigung; Owner-Review.
+
+## 7. W5 — Konsolidierte Abnahme & optionale Vollpaket-Härtung
+
+- **Ziel:** Alle 18 vorgeschlagenen Akzeptanzgruppen ausführen/dokumentieren (nach separater Freigabe), einschließlich Combined/Full-Package und DE/EN/Sonderzeichen; Contract-/Registry-Status gemäß Owner-Entscheidung; finale Gap-Schließung.
+- **Wiederverwendung:** vollständige Suite-/E2E-Muster, HR-Workspace-E2E, bestehende Validatoren.
+- **Gaps:** Restpunkte aus `MC-10`/`MC-14`/`MC-18`, ggf. `MOCEF-GAP-05`.
+- **Exit:** Technische Abnahmeevidenz vollständig; formale Produktabnahme bleibt separater Owner-Beschluss; keine automatische Wave-B-/R05-/Release-Änderung.
+
+## 8. W6 — Future Discovery: Career-Storage-Reuse (nur nach MOCEF-Completion)
+
+- **Status:** `FUTURE_DISCOVERY_ONLY` — **nicht Teil von W0–W5**, keine Implementierungsfreigabe.
+- **Ziel:** Erst nach funktionaler MOCEF-Completion prüfen, ob MOCEF-Dokumente später über bewährte Speichermechanismen für angemeldete Nutzer verwaltet werden könnten.
+- **Offene Fragen (nur Discovery):** Wiederverwendung von Career-CV-/Profil-Speichergrenzen vs. eigenes HR-MOCEF-Repository; Identität/Autorisierung (`(iss, sub)`, BFF/RIS), Benutzerisolation, Verschlüsselung, Retention/Löschung, Backup, Consent/Rechtsgrundlage, Versionierung/Konflikte, Audit; keine automatische Übernahme bestehender Isolation als Nachweis.
+- **Verboten in dieser Phase:** Änderung von CV-Speicherroutinen; neue HR-Persistenz; Backend/Datenbank/RIS/AWS/Terraform; externe AI; Rechts-/Datenschutzbehauptung ohne Prüfung.
+- **Prioritätsreihenfolge:** `MOCEF_FUNCTIONAL_COMPLETION` zuerst; `CAREER_CV_STORAGE_REUSE` danach; `HR_PERSISTENCE` bleibt `NOT_AUTHORIZED`; `OD_HR_05` bleibt `IN_MEMORY_ONLY_FOR_TARGET_A`.
+
+## 9. Wellenübersicht
+
+| Welle | Ziel | Status | Abhängigkeit | Gaps | Owner-Freigabe? |
+| --- | --- | --- | --- | --- | --- |
+| W0 | Discovery/Planung (dieser Auftrag) | `DONE_DOCS_ONLY` | – | – | für Doku ja; keine Impl. |
+| W1 | Export-Builder/Selection-Projektion | `NOT_AUTHORIZED` | W0, OD-HR-08, Privacy-Policy | 01, 04, 05, 07 | ja |
+| W2 | Export-UI/Download | `NOT_AUTHORIZED` | W1, Privacy-Policy | 01, 04, 06, 07 | ja |
+| W3 | Import-Erkennung/Preview | `NOT_AUTHORIZED` | OD-HR-08, W1 (Gegenstück) | 02, 05, 07 | ja |
+| W4 | Apply/Roundtrip | `NOT_AUTHORIZED` | W2/W3, OD-03, Privacy | 01–07 | ja |
+| W5 | Abnahme/Full-Package-Härtung | `NOT_AUTHORIZED` | W1–W4 | Restpunkte | ja |
+| W6 | Career-Storage-Reuse-Discovery | `FUTURE_DISCOVERY_ONLY` | W5 functional completion | – | ja (separate Discovery) |
+
+**Keine Welle ist durch diese Planung autorisiert.** Der nächste Schritt ist ausschließlich `OWNER_REVIEW_OF_MOCEF_FUNCTIONAL_COMPLETION_PLAN`.

@@ -1632,9 +1632,9 @@
     ]
   },
   "linkCheck": {
-    "files": 1112,
-    "links": 897,
-    "localLinks": 744,
+    "files": 1122,
+    "links": 919,
+    "localLinks": 766,
     "broken": [
       {
         "file": "docs/API_VERSIONING_STANDARD.md",
