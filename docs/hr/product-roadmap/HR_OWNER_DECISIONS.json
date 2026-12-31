@@ -48,7 +48,7 @@
       "R05_TARGET_CHANGE": false
     },
     "latestScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
-    "scopeApprovalNote": "OD-HR-08 scope refinement approved 2026-12-31; OD-HR-08 original recommendation/options retained in the decision entry. 12 original product decisions remain 4 APPROVED / 8 PENDING_OWNER; OD-HR-MOCEF-FC-01 and OD-HR-MOCEF-W1-01 are separate decisions outside the 12."
+    "scopeApprovalNote": "OD-HR-08 scope refinement approved 2026-12-31; OD-HR-08 original recommendation/options retained in the decision entry. 12 original product decisions remain 4 APPROVED / 8 PENDING_OWNER; OD-HR-MOCEF-FC-01 and OD-HR-MOCEF-W1-01 are separate decisions outside the 12. OD-HR-MOCEF-W1-ACCEPTANCE, OD-HR-MOCEF-W2-OWNER-APPROVAL-01, OD-HR-MOCEF-W2-ACCEPTANCE and the planned M-HR-MOCEF-W2-TARGETED-CORRECTION-01 workpackage are separate decisions/items outside the 12 original product decisions."
   },
   "reconciliationTaskId": "OD-HR-WAVE-A-ACCEPTANCE-01",
   "reconciliationPhase": "GOVERNANCE_RECONCILIATION",
@@ -627,13 +627,15 @@
     "implementation": {
       "strategyApproved": true,
       "wave1": "COMPLETE_REPORTED",
-      "wave2": "NOT_AUTHORIZED",
+      "wave2": "COMPLETE_REPORTED",
       "wave3": "NOT_AUTHORIZED",
       "wave4": "NOT_AUTHORIZED",
       "wave5": "NOT_AUTHORIZED",
       "implementationAuthorized": false,
       "implementationAuthorizations": 0,
-      "wave1OwnerAcceptance": "APPROVED_WITH_RESIDUALS"
+      "wave1OwnerAcceptance": "APPROVED_WITH_RESIDUALS",
+      "historicalWave2StatusAtScopeApproval": "NOT_AUTHORIZED",
+      "wave2OwnerAcceptance": "APPROVED_WITH_RESIDUALS"
     },
     "storage": {
       "persistence": "NOT_AUTHORIZED",
@@ -897,6 +899,169 @@
     },
     "historicalContentPreserved": true,
     "ownerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md",
-    "nextAction": "M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION"
+    "nextAction": "M-HR-MOCEF-W2-TARGETED-CORRECTION-01",
+    "followUpDecisionId": "OD-HR-MOCEF-W2-ACCEPTANCE",
+    "followUpDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_ACCEPTANCE_RECONCILIATION.md",
+    "followUpReviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_REVIEW_REPORT.md",
+    "followUpAcceptanceStatus": "APPROVED_WITH_RESIDUALS",
+    "historicalNextAction": "M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION"
+  },
+  "mocefW2AcceptanceTaskId": "OD-HR-MOCEF-W2-ACCEPTANCE",
+  "mocefW2AcceptanceDecision": {
+    "taskId": "OD-HR-MOCEF-W2-ACCEPTANCE",
+    "decisionId": "OD-HR-MOCEF-W2-ACCEPTANCE",
+    "parentTask": "M-HR-MOCEF-FUNCTIONAL-COMPLETION-01",
+    "reviewTaskId": "M-HR-MOCEF-W2-OWNER-REVIEW-01",
+    "decisionType": "W2_TECHNICAL_OWNER_ACCEPTANCE",
+    "decision": "ACCEPT_W2_WITH_DOCUMENTED_RESIDUALS",
+    "status": "APPROVED_WITH_RESIDUALS",
+    "ownerAcceptance": "APPROVED_WITH_RESIDUALS",
+    "decisionDate": "2026-12-31",
+    "featureBranch": "feature/jm-mocef-w2-export-ui-01",
+    "featureCommit": "ad16e8c9f31e731243ba9a7a7645bc8dc0c6b30c",
+    "featureTree": "eb170e5c0b96cc6774e252c8a0fdf257cbbe7ea3",
+    "w1BaseCommit": "40e77d7780566a1db816dddda30c4141f247cefe",
+    "w1BaseTree": "9d98c75ad89ccbabb557dc53a70376e8618196df",
+    "w2ProductScope": {
+      "localHrMocefExport": "ACCEPTED_WITH_RESIDUALS",
+      "productionAcceptance": "NOT_GRANTED"
+    },
+    "w2Ac": {
+      "total": 20,
+      "supported": 18,
+      "partial": 2,
+      "unsupported": 0,
+      "partialCriteria": [
+        "W2-AC-18",
+        "W2-AC-19"
+      ]
+    },
+    "findings": {
+      "blocking": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 4,
+      "informational": 1,
+      "open": [
+        "MOCEF-W2-REVIEW-FIND-01",
+        "MOCEF-W2-REVIEW-FIND-02",
+        "MOCEF-W2-REVIEW-FIND-03",
+        "MOCEF-W2-REVIEW-FIND-04",
+        "MOCEF-W2-REVIEW-FIND-05"
+      ]
+    },
+    "w2Accessibility": {
+      "w2Ac18": "PARTIAL",
+      "manualScreenreader": "NOT_RUN",
+      "wcagClaim": false,
+      "total": 12,
+      "pass": 9,
+      "partial": 2,
+      "notRun": 1,
+      "fail": 0,
+      "partialCriteria": [
+        "W2-A11Y-04",
+        "W2-A11Y-11"
+      ],
+      "notRunCriteria": [
+        "W2-A11Y-10"
+      ]
+    },
+    "reviewIndependence": {
+      "status": "NON_INDEPENDENT_SELF_REVIEW",
+      "reviewerIdentity": "opencode-go/deepseek-v4.1-flash",
+      "note": "Same model/session as implementation; no independent external reviewer."
+    },
+    "w2TargetedCorrections": {
+      "status": "PLANNED",
+      "implementationAuthorized": false,
+      "taskId": "M-HR-MOCEF-W2-TARGETED-CORRECTION-01",
+      "document": "docs/hr/product-roadmap/mocef-functional-completion/w2-targeted-correction/MOCEF_W2_TARGETED_CORRECTION_PREPARATION.md"
+    },
+    "residuals": [
+      {
+        "findingId": "MOCEF-W2-REVIEW-FIND-01",
+        "severity": "LOW",
+        "status": "OPEN_RESIDUAL",
+        "requirement": "Privacy opt-in checkbox must reset on HR module switch and Career/HR workspace switch per approved policy; current confirmation-dialog requirement remains."
+      },
+      {
+        "findingId": "MOCEF-W2-REVIEW-FIND-02",
+        "severity": "LOW",
+        "status": "OPEN_RESIDUAL",
+        "requirement": "Reference warning must additionally name the affected category and concrete reference field; MOCEF-GAP-05 remains open."
+      },
+      {
+        "findingId": "MOCEF-W2-REVIEW-FIND-03",
+        "severity": "LOW",
+        "status": "OPEN_RESIDUAL",
+        "requirement": "After automatic cleanup of an invalid selection, an understandable status message must be shown."
+      },
+      {
+        "findingId": "MOCEF-W2-REVIEW-FIND-04",
+        "severity": "LOW",
+        "status": "OPEN_RESIDUAL",
+        "requirement": "Export preview must show the actual file extension .json or .md."
+      },
+      {
+        "findingId": "MOCEF-W2-REVIEW-FIND-05",
+        "severity": "INFORMATIONAL",
+        "status": "OPEN_PLANNED_TEST_HARDENING",
+        "requirement": "Automated tests must cover oversize errors, object-URL release and additional state transitions in a separately authorized task."
+      }
+    ],
+    "preservedLimitations": [
+      "W2-AC-18 PARTIAL — manual screenreader not run (W2-A11Y-10 NOT_RUN)",
+      "W2-AC-19 PARTIAL — reference warning lacks category/reference-field details",
+      "MOCEF-GAP-05 / MOCEF-W1-RES-01 open",
+      "MOCEF-W1-FIND-02 test hardening requires separate authorization",
+      "MOCEF-W1-FIND-03 immutability/copy boundary remains",
+      "No approval for processing productive HR data",
+      "No independent product/security/production acceptance",
+      "No full production/HR-data release"
+    ],
+    "governance": {
+      "w2OwnerAcceptance": "APPROVED_WITH_RESIDUALS",
+      "w2TargetedCorrections": "PLANNED",
+      "w2TargetedCorrectionsImplementationAuthorized": false,
+      "w3W5Implementation": "NOT_AUTHORIZED",
+      "w6CareerStorageReuse": "FUTURE_DISCOVERY_ONLY",
+      "mocefContract": {
+        "version": "V1_ALPHA",
+        "publication": "DRAFT_UNPUBLISHED"
+      },
+      "hrPersistence": "NOT_AUTHORIZED",
+      "externalAi": "NOT_AUTHORIZED",
+      "risExtension": "NOT_AUTHORIZED",
+      "waveB": "UNCHANGED",
+      "r05": {
+        "status": "WAITING_FOR_OWNER",
+        "reviewedCases": 0,
+        "totalCases": 42
+      },
+      "productDecisionCount": {
+        "total": 12,
+        "approved": 4,
+        "pending": 8,
+        "note": "Separate W2 acceptance decision and planned targeted-correction workpackage are not part of the 12 original product decisions."
+      }
+    },
+    "historicalEvidencePreserved": true,
+    "ownerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_ACCEPTANCE_RECONCILIATION.md",
+    "reviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_REVIEW_REPORT.md",
+    "targetedCorrectionDocument": "docs/hr/product-roadmap/mocef-functional-completion/w2-targeted-correction/MOCEF_W2_TARGETED_CORRECTION_PREPARATION.md",
+    "implementationReportReference": {
+      "branch": "feature/jm-mocef-w2-export-ui-01",
+      "commit": "ad16e8c9f31e731243ba9a7a7645bc8dc0c6b30c",
+      "tree": "eb170e5c0b96cc6774e252c8a0fdf257cbbe7ea3",
+      "path": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_IMPLEMENTATION_REPORT.md",
+      "historicalMatrixPreserved": true,
+      "reported": {
+        "pass": 19,
+        "partial": 1,
+        "fail": 0
+      }
+    },
+    "nextAction": "M-HR-MOCEF-W2-TARGETED-CORRECTION-01"
   }
 }

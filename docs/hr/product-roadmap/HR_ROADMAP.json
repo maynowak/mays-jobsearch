@@ -63,7 +63,7 @@
     "mocefStrategyApproved": true,
     "mocefStrategyImplementationAuthorized": false,
     "mocefW1Authorization": "APPROVED",
-    "mocefW2W5Implementation": "NOT_AUTHORIZED",
+    "mocefW2W5Implementation": "W2_ACCEPTED_WITH_RESIDUALS; W3_W5_NOT_AUTHORIZED",
     "mocefW6CareerCvStorageReuse": "FUTURE_DISCOVERY_ONLY",
     "mocefScopeApprovalDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md",
     "mocefW1Implementation": "COMPLETE_REPORTED",
@@ -95,7 +95,21 @@
     "mocefW2ReferenceIntegrityPolicy": "OPTION_A_WARN_AND_DISCLOSE",
     "mocefW2ImplementationAuthorization": "REQUIRES_SEPARATE_EXECUTION_DIRECTIVE",
     "mocefW2ImplementationAuthorized": false,
-    "mocefW2Acceptance": "NOT_STARTED",
+    "mocefW2Acceptance": {
+      "total": 20,
+      "supported": 18,
+      "partial": 2,
+      "unsupported": 0,
+      "partialCriteria": [
+        "W2-AC-18",
+        "W2-AC-19"
+      ],
+      "blocking": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 4,
+      "informational": 1
+    },
     "mocefW2AcceptanceProposed": {
       "total": 20,
       "proposedNotExecuted": 20,
@@ -104,7 +118,32 @@
     },
     "mocefW2FinalLabelsStatus": "FIXED_IN_W2_SPEC",
     "mocefW2OwnerApprovalDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md",
-    "mocefW2NextAction": "M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION"
+    "mocefW2NextAction": "M-HR-MOCEF-W2-TARGETED-CORRECTION-01",
+    "mocefW2Implementation": "COMPLETE_REPORTED",
+    "mocefW2OwnerAcceptance": "APPROVED_WITH_RESIDUALS",
+    "mocefW2AcceptanceTaskId": "OD-HR-MOCEF-W2-ACCEPTANCE",
+    "mocefW2FeatureCommit": "ad16e8c9f31e731243ba9a7a7645bc8dc0c6b30c",
+    "mocefW2FeatureTree": "eb170e5c0b96cc6774e252c8a0fdf257cbbe7ea3",
+    "mocefW2Residuals": [
+      "MOCEF-W2-REVIEW-FIND-01",
+      "MOCEF-W2-REVIEW-FIND-02",
+      "MOCEF-W2-REVIEW-FIND-03",
+      "MOCEF-W2-REVIEW-FIND-04",
+      "MOCEF-W2-REVIEW-FIND-05",
+      "W2-AC-18/PARTIAL/W2-A11Y-10-NOT-RUN",
+      "W2-AC-19/PARTIAL/MOCEF-GAP-05",
+      "MOCEF-W1-FIND-02",
+      "MOCEF-W1-FIND-03",
+      "MOCEF-W1-RES-01/MOCEF-GAP-05"
+    ],
+    "mocefW2AcceptanceDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_ACCEPTANCE_RECONCILIATION.md",
+    "mocefW2ReviewDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_W2_OWNER_REVIEW_REPORT.md",
+    "mocefW2TargetedCorrection": {
+      "taskId": "M-HR-MOCEF-W2-TARGETED-CORRECTION-01",
+      "status": "PLANNED",
+      "implementationAuthorized": false,
+      "document": "docs/hr/product-roadmap/mocef-functional-completion/w2-targeted-correction/MOCEF_W2_TARGETED_CORRECTION_PREPARATION.md"
+    }
   },
   "waves": [
     {
@@ -425,5 +464,6 @@
   ],
   "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
   "mocefW1AcceptanceTaskId": "OD-HR-MOCEF-W1-ACCEPTANCE",
-  "mocefW2OwnerApprovalTaskId": "OD-HR-MOCEF-W2-OWNER-APPROVAL-01"
+  "mocefW2OwnerApprovalTaskId": "OD-HR-MOCEF-W2-OWNER-APPROVAL-01",
+  "mocefW2AcceptanceTaskId": "OD-HR-MOCEF-W2-ACCEPTANCE"
 }

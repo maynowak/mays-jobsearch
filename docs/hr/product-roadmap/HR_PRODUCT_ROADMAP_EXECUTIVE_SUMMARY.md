@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` (Reconciliation: `OD-HR-WAVE-A-ACCEPTANCE-01`; Wave-B-Scope: `OD-HR-WAVE-B-SCOPE-01`; MOCEF-Scope: `OD-HR-MOCEF-SCOPE-APPROVAL-01`; W1-Acceptance: `OD-HR-MOCEF-W1-ACCEPTANCE`; W2-Approval: `OD-HR-MOCEF-W2-OWNER-APPROVAL-01`) |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (Reconciliation: `OD-HR-WAVE-A-ACCEPTANCE-01`; Wave-B-Scope: `OD-HR-WAVE-B-SCOPE-01`; MOCEF-Scope: `OD-HR-MOCEF-SCOPE-APPROVAL-01`; W1-Acceptance: `OD-HR-MOCEF-W1-ACCEPTANCE`; W2-Approval: `OD-HR-MOCEF-W2-OWNER-APPROVAL-01`; W2-Acceptance: `OD-HR-MOCEF-W2-ACCEPTANCE`) |
 | Phase | `GOVERNANCE_RECONCILIATION` |
 | Mission | `HR_PRODUCT_STRATEGY_AND_ROADMAP` |
 | Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` (vorherige Discovery-/Acceptance-Baseline bleibt Evidenz) |
@@ -19,7 +19,7 @@
 | Owner-Acceptance | **`OWNER_ACCEPTED`** — separates `OD-HR-WAVE-A-ACCEPTANCE-01`, `ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31 |
 | Wave A | **`OWNER_ACCEPTED`** — [`HR_WAVE_A_PRODUCT_SPECIFICATION.md`](HR_WAVE_A_PRODUCT_SPECIFICATION.md); 18/18 PASS, 0 FAIL, 0 NOT_VERIFIED, 0 blocking findings |
 | Wave B | **Owner-Scope-Planung `APPROVED` (`OD-HR-WAVE-B-SCOPE-01`, 2026-12-31)**; `WAVE_B_DISCOVERY: COMPLETE`; `WAVE_B_OWNER_SCOPE_PLANNING: APPROVED`; `WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED`; `WAVE_B_ACCEPTANCE: NOT_STARTED`; `SCREENREADER_TEST: NOT_RUN` |
-| MOCEF-Scope / Funktionsstrategie | **`OD-HR-08` `APPROVED_SCOPE_REFINEMENT`**; **`OD-HR-MOCEF-FC-01` Option A `APPROVED`** (Entwicklungsstrategie W1–W5); **W1:** implementiert/komplett gemeldet, **`OD-HR-MOCEF-W1-ACCEPTANCE` `APPROVED_WITH_RESIDUALS`** (11/12 supported, `W1-AC-09` PARTIAL; Feature `40e77d77…`); **W2:** `OD-HR-MOCEF-W2-PRIVACY-01` P1 `APPROVED`, `OD-HR-MOCEF-W2-01` phased strategy `APPROVED`, Reference Integrity `OPTION_A WARN_AND_DISCLOSE`, **`W2_IMPLEMENTATION: REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`**; W2-AC 20 `PROPOSED_NOT_EXECUTED`; Vertrag `DRAFT_UNPUBLISHED`; W2–W5 nicht implementiert; W6 `FUTURE_DISCOVERY_ONLY` |
+| MOCEF-Scope / Funktionsstrategie | **`OD-HR-08` `APPROVED_SCOPE_REFINEMENT`**; **`OD-HR-MOCEF-FC-01` Option A `APPROVED`** (Entwicklungsstrategie W1–W5); **W1:** implementiert/akzeptiert, **`OD-HR-MOCEF-W1-ACCEPTANCE` `APPROVED_WITH_RESIDUALS`** (11/12 supported, `W1-AC-09` PARTIAL; Feature `40e77d77…`); **W2:** Privacy P1/Strategie/OPTION_A genehmigt, auf `ad16e8c9…` implementiert und über **`OD-HR-MOCEF-W2-ACCEPTANCE` `APPROVED_WITH_RESIDUALS`** abgenommen (**18/20 supported**, `W2-AC-18`/`W2-AC-19` PARTIAL, 4 LOW + 1 INFORMATIONAL Findings offen; Feature-Tree `eb170e5c…`); W2-Implementierungsmatrix historisch `19 PASS / 1 PARTIAL`; W2-Targeted-Correction `PLANNED`, nicht autorisiert; Vertrag `DRAFT_UNPUBLISHED`; W3–W5 `NOT_AUTHORIZED`; W6 `FUTURE_DISCOVERY_ONLY` |
 | Wave C–F | `PLANNED_NOT_AUTHORIZED` |
 | Produktcodeänderungen | Keine |
 | RIS-/AWS-/Terraform-Änderungen | Keine |
@@ -28,16 +28,16 @@
 
 ## 1. Kurzfazit
 
-Der HR-Arbeitsbereich ist ein umfangreicher, lokal geprüfter **Local HR Assistant**-Prototyp, aber **kein Production-Produkt**: `main`/Production (2.17.5) enthält keinen HR-Arbeitsbereich; der Entwicklungsstand liegt auf Feature-/Integrationsbranches mit Preview-Version `2.18.0`, ohne R05-Abnahme, ohne Merge und ohne Production-Deployment. Der Owner hat **Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory-only (`IN_MEMORY_ONLY_FOR_TARGET_A`) und die bestehende deterministische Analyse ohne externe AI (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) ausdrücklich genehmigt** (OD-HR-01/05/12, 2026-12-31). Zusätzlich wurde die `OD-HR-08`-Scope-Präzisierung für interne deterministische In-Memory-Bibliotheksfunktionen (Vertrag bleibt `DRAFT_UNPUBLISHED`) sowie die MOCEF-Entwicklungsstrategie Option A (`OD-HR-MOCEF-FC-01`) am 2026-12-31 ausdrücklich genehmigt. W1 wurde auf Feature-Commit `40e77d77…` implementiert und mit **`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`** abgenommen (`OD-HR-MOCEF-W1-ACCEPTANCE`; 11 unterstützt, 1 PARTIAL `W1-AC-09`, Findings/Residuals dokumentiert). Für W2 wurden **`OD-HR-MOCEF-W2-PRIVACY-01`** (P1 Checkbox + Bestätigungsdialog) und **`OD-HR-MOCEF-W2-01`** (stufenweise Strategie, Reference Integrity `OPTION_A — WARN_AND_DISCLOSE`) genehmigt; die W2-Implementierung benötigt eine **separate Execution-Direktive** (`M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION`). Die verbindliche Wave-A-Produktspezifikation ist erstellt und durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** angenommen: **`WAVE_A: OWNER_ACCEPTED`**; Findings/Residuals bleiben unverändert offen. Zielbild B (Team Workspace) und C (Recruiting/ATS) bleiben vollständig unautorisierte Planungs- bzw. Langfristoptionen.
+Der HR-Arbeitsbereich ist ein umfangreicher, lokal geprüfter **Local HR Assistant**-Prototyp, aber **kein Production-Produkt**: `main`/Production (2.17.5) enthält keinen HR-Arbeitsbereich; der Entwicklungsstand liegt auf Feature-/Integrationsbranches mit Preview-Version `2.18.0`, ohne R05-Abnahme, ohne Merge und ohne Production-Deployment. Der Owner hat **Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory-only (`IN_MEMORY_ONLY_FOR_TARGET_A`) und die bestehende deterministische Analyse ohne externe AI (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) ausdrücklich genehmigt** (OD-HR-01/05/12, 2026-12-31). Zusätzlich wurde die `OD-HR-08`-Scope-Präzisierung für interne deterministische In-Memory-Bibliotheksfunktionen (Vertrag bleibt `DRAFT_UNPUBLISHED`) sowie die MOCEF-Entwicklungsstrategie Option A (`OD-HR-MOCEF-FC-01`) am 2026-12-31 ausdrücklich genehmigt. W1 wurde auf Feature-Commit `40e77d77…` implementiert und mit **`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`** abgenommen (`OD-HR-MOCEF-W1-ACCEPTANCE`; 11 unterstützt, 1 PARTIAL `W1-AC-09`, Findings/Residuals dokumentiert). Für W2 wurden **`OD-HR-MOCEF-W2-PRIVACY-01`** (P1 Checkbox + Bestätigungsdialog) und **`OD-HR-MOCEF-W2-01`** (stufenweise Strategie, Reference Integrity `OPTION_A — WARN_AND_DISCLOSE`) genehmigt; die W2-Implementierung wurde auf Feature-Commit `ad16e8c9…` (Tree `eb170e5c…`) umgesetzt und mit **`ACCEPT_W2_WITH_DOCUMENTED_RESIDUALS`** abgenommen (`OD-HR-MOCEF-W2-ACCEPTANCE`; **18/20 SUPPORTED**, 2 PARTIAL `W2-AC-18`/`W2-AC-19`, 0 UNSUPPORTED; 4 LOW + 1 INFORMATIONAL Findings bleiben offen; `W2_PRODUCT_SCOPE: LOCAL_HR_MOCEF_EXPORT_ACCEPTED_WITH_RESIDUALS`, `PRODUCTION_ACCEPTANCE: NOT_GRANTED`). Die gezielte W2-Korrektur ist als **`M-HR-MOCEF-W2-TARGETED-CORRECTION-01`** geplant, aber **nicht autorisiert**; W3–W5 bleiben `NOT_AUTHORIZED`. Die historische W2-Implementierungsmatrix (`19 PASS / 1 PARTIAL`) bleibt auf dem Feature-Branch unverändert. Die verbindliche Wave-A-Produktspezifikation ist erstellt und durch die separate Owner-Entscheidung **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)** angenommen: **`WAVE_A: OWNER_ACCEPTED`**; Findings/Residuals bleiben unverändert offen. Zielbild B (Team Workspace) und C (Recruiting/ATS) bleiben vollständig unautorisierte Planungs- bzw. Langfristoptionen.
 
-**Kernempfehlung:** Wave A ist angenommen (`OWNER_ACCEPTED`); keine Implementierung ohne neue Freigabe. Der Owner hat mit `OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31) vier Wave-B-Scope-Planungs-/Evidenzaktionen für `WB-S01`/`WB-S02`/`WB-S03`/`WB-S05` genehmigt; das ist **keine** Implementierungs-, Browser-, Produkt- oder Release-Freigabe. Wave C (Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe) bleibt separat zu erwägen; als nächstes `OWNER_REVIEW_OF_RECONCILED_WAVE_B_SCOPE`.
+**Kernempfehlung:** Wave A ist angenommen (`OWNER_ACCEPTED`); keine Implementierung ohne neue Freigabe. Der Owner hat mit `OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31) vier Wave-B-Scope-Planungs-/Evidenzaktionen für `WB-S01`/`WB-S02`/`WB-S03`/`WB-S05` genehmigt; das ist **keine** Implementierungs-, Browser-, Produkt- oder Release-Freigabe. Wave C (Release-Vorbereitung ohne R05-Ausführung/vorzeitige Freigabe) bleibt separat zu erwägen; nächster Schritt im MOCEF-Strang ist die separate Owner-Entscheidung über `M-HR-MOCEF-W2-TARGETED-CORRECTION-01` (derzeit `PLANNED`, `implementationAuthorized: false`).
 
 ## 2. Inventar und Ist-Klassifikation
 
 **24 Einträge:** 14 `IMPLEMENTED_AND_TESTED`, 2 `IMPLEMENTED_PARTIAL`, 1 `LOCAL_DEMO_ONLY`, 1 `UI_PLACEHOLDER`, 3 `DOCUMENTED_ONLY`, 3 `NOT_IMPLEMENTED`, 0 `NOT_VERIFIED`.
 
 - **Vollständig implementiert und getestet (lokal):** Workspace-Modus, HR-Shell/Navigation, Stellenbeschreibungs-Editor, Requirements Intelligence, New Work Intelligence, Interview Assistant, Interview Safety/Eligibility, Process Intelligence, Redundanzanalyse, Approval-Analyse, Deadline Intelligence, Bürokratie-Dashboard, Kommunikationsvorlagen, Zentrale HR-Suche.
-- **Teilweise:** Lokaler Datenarbeitsbereich (nur Read-only-Vorschau, kein Export/Import/Apply) und HR-MOCEF-Contract v1 Alpha (Validator/Serializer/Bibliothek, unpubliziert, keine UI/Persistenz).
+- **Teilweise:** Lokaler Datenarbeitsbereich (Baseline-Inventar: Read-only-Vorschau/Persistenzgrenze; W2-Export-UI auf Feature-Branch `ad16e8c9…` mit Residuals abgenommen, nicht in Baseline/Main; kein Import/Apply) und HR-MOCEF-Contract v1 Alpha (Validator/Serializer/Bibliothek, unpubliziert; W2-Export-UI mit Residuals abgenommen, keine Persistenz).
 - **Demo-only:** HR-Übersicht mit synthetischen Fixtures.
 - **Platzhalter:** HR-interner Einstellungen-Bereich (bewusst „nicht implementiert“).
 - **Nur dokumentiert:** HR-Dokumenterzeugung, Visualisierung, externer AI-Transport (nur inerte Metadaten im MOCEF-Vertrag).
@@ -75,23 +75,24 @@ Bestehende Preview-Evidenz: Layout L01–L18 **18/18 je Preview**, Suche UX01–
 
 Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.md`](HR_ROADMAP_WAVES_A_F.md) · [`HR_ROADMAP.json`](HR_ROADMAP.json).
 
-**Owner-Entscheidungen:** **4 `APPROVED`** (`OD-HR-01` `A_LOCAL_HR_ASSISTANT`, `OD-HR-05` `IN_MEMORY_ONLY_FOR_TARGET_A`, `OD-HR-08` `APPROVED_SCOPE_REFINEMENT`, `OD-HR-12` `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); **8 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`). Zusätzlich separate Wave-A-Abnahme **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)**, separate Wave-B-Scope-Planungsentscheidung **`OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31)** und separate MOCEF-Scope-/Strategieentscheidung **`OD-HR-MOCEF-FC-01` Option A `APPROVED`** (2026-12-31; `OD-HR-MOCEF-W1-01` `PENDING_OWNER`); diese sind nicht Teil der 12 Produktentscheidungen. Historische `3/9`-Snapshots bleiben als Historie erhalten. Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json) · [`MOCEF_SCOPE_APPROVAL_RECONCILIATION.md`](mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md).
+**Owner-Entscheidungen:** **4 `APPROVED`** (`OD-HR-01` `A_LOCAL_HR_ASSISTANT`, `OD-HR-05` `IN_MEMORY_ONLY_FOR_TARGET_A`, `OD-HR-08` `APPROVED_SCOPE_REFINEMENT`, `OD-HR-12` `EXISTING_DETERMINISTIC_ANALYSIS_ONLY`); **8 `PENDING_OWNER`** (`OD-HR-02`, `OD-HR-03`, `OD-HR-04`, `OD-HR-06`, `OD-HR-07`, `OD-HR-09`, `OD-HR-10`, `OD-HR-11`). Zusätzlich separate Wave-A-Abnahme **`OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31)**, separate Wave-B-Scope-Planungsentscheidung **`OD-HR-WAVE-B-SCOPE-01` (`APPROVE_FOUR_SCOPE_PLANNING_ACTIONS`, `APPROVED`, 2026-12-31)**, separate MOCEF-Scope-/Strategieentscheidung **`OD-HR-MOCEF-FC-01` Option A `APPROVED`**, W1-Abnahme **`OD-HR-MOCEF-W1-ACCEPTANCE`** (`APPROVED_WITH_RESIDUALS`) und W2-Abnahme **`OD-HR-MOCEF-W2-ACCEPTANCE`** (`APPROVED_WITH_RESIDUALS`; Feature `ad16e8c9…`; 18/20 SUPPORTED / 2 PARTIAL; Targeted Correction `PLANNED`, nicht autorisiert); diese sind nicht Teil der 12 Produktentscheidungen. Historische `3/9`-Snapshots bleiben als Historie erhalten. Details: [`HR_OWNER_DECISION_MATRIX.md`](HR_OWNER_DECISION_MATRIX.md) · [`HR_OWNER_DECISIONS.json`](HR_OWNER_DECISIONS.json) · [`MOCEF_SCOPE_APPROVAL_RECONCILIATION.md`](mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md).
 
 ## 7. Validierung (lokal, ohne Produkt-/Browser-Volltests)
 
 | Prüfung | Ergebnis |
 | --- | --- |
-| Dokumentationskonsistenz / JSON-Syntax | **PASS** — JSON valide; 24 Features/Statuszählung unverändert; 4 Entscheidungen `APPROVED` (`OD-HR-01/05/08/12`), 8 `PENDING_OWNER`; `OD-HR-MOCEF-FC-01` Option A als separate Strategie dokumentiert; `OD-HR-MOCEF-W1-01` `PENDING_OWNER`; alle referenzierten `OD-HR-*`-IDs aufgelöst; 0 fehlende Pflichtfelder; relative Markdown-Links gültig |
+| Dokumentationskonsistenz / JSON-Syntax | **PASS** — JSON valide; 24 Features/Statuszählung unverändert; 4 Entscheidungen `APPROVED` (`OD-HR-01/05/08/12`), 8 `PENDING_OWNER`; `OD-HR-MOCEF-FC-01` Option A als separate Strategie dokumentiert; W1-/W2-Abnahmen (`APPROVED_WITH_RESIDUALS`) und W2-Targeted-Correction (`PLANNED`, nicht autorisiert) als separate Entscheidungen dokumentiert; alle referenzierten `OD-HR-*`-IDs aufgelöst; 0 fehlende Pflichtfelder; relative Markdown-Links gültig |
 | Feature-Status-Abgleich / unveränderte Klassifikation | **PASS** — `HR_FEATURE_INVENTORY.json` und `.md` gegenüber `593cf63d…` unverändert (24 Einträge: 14/2/1/1/3/3/0); bestehende Evidenz referenziert, nicht neu ausgeführt |
 | Roadmap-Abhängigkeiten | **PASS** — Wave A **`OWNER_ACCEPTED`** (separate `OD-HR-WAVE-A-ACCEPTANCE-01`); A → B → C; D/E/F optional/separat und unverändert `PLANNED_NOT_AUTHORIZED`; R05 separat |
-| Owner-Entscheidungen / Historie | **PASS** — 4 Produktentscheidungen `APPROVED`, 8 `PENDING_OWNER`; `OD-HR-08` Scope-Präzisierung und `OD-HR-MOCEF-FC-01` Option A als getrennte Entscheidungen dokumentiert; historische Vorlagen/Empfehlungen erhalten; `W1` `PENDING_OWNER`; Findings/Residuals unverändert |
+| Owner-Entscheidungen / Historie | **PASS** — 4 Produktentscheidungen `APPROVED`, 8 `PENDING_OWNER`; `OD-HR-08` Scope-Präzisierung und `OD-HR-MOCEF-FC-01` Option A als getrennte Entscheidungen dokumentiert; W1- und W2-Abnahme als separate Entscheidungen dokumentiert; historische Vorlagen/Empfehlungen, W2-Implementierungsmatrix (`19 PASS / 1 PARTIAL`) und W2-Readiness-`PROPOSED_NOT_EXECUTED`-Werte erhalten; Findings/Residuals unverändert offen |
 | Keine Produktcode-/RIS-/Release-Änderungen | **PASS** — Änderungen ausschließlich `docs/hr/product-roadmap/**` plus generierter `docs/release-management/REPORT_INDEX.json` (LinkCheck-Zählerstände); kein Produktcode, keine RIS/AWS/Terraform-Datei |
 | `npm run release:check` | **PASS** — Version 2.18.0/Konsistenz, Footer, Changelog 48 Einträge |
 | `npm run release:references` | **PASS** — keine neuen Link-/Referenzregressionen; `new: 0` |
 | `npm run audit:check` | **PASS** — 969 Einträge, 0 neue/known findings, 0 orphans |
 | `npm run release:verify` | **PASS 6/6** — version consistency, build metadata, release readiness, report index (nach `build-report-index --write`), reference integrity, SEO build artifacts (unveränderte bestehende `dist/`-Artefakte; kein neuer Produkt-Build) |
 | W1-Abnahme / Residuals | **PASS** — `OD-HR-MOCEF-W1-ACCEPTANCE` `ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`/`APPROVED_WITH_RESIDUALS`; Feature-Commit `40e77d77…`; 11 SUPPORTED / 1 PARTIAL (`W1-AC-09`) / 0 UNSUPPORTED; Findings/Residuals dokumentiert; keine neue Testausführung in dieser Reconciliation |
-| W2-Genehmigung | **PASS** — `OD-HR-MOCEF-W2-OWNER-APPROVAL-01`: P1 Privacy genehmigt, W2-Strategie/OPTION_A genehmigt, finale DE/EN-Labels festgelegt, W2-Implementierung `REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`; 20 W2-AC `PROPOSED_NOT_EXECUTED`, MC-01–18 `NOT_RUN` |
+| W2-Genehmigung (historisch) | **PASS** — `OD-HR-MOCEF-W2-OWNER-APPROVAL-01`: P1 Privacy genehmigt, W2-Strategie/OPTION_A genehmigt, finale DE/EN-Labels festgelegt; damalige Implementierungsfreigabe `REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`, 20 W2-AC `PROPOSED_NOT_EXECUTED`, MC-01–18 `NOT_RUN` |
+| W2-Abnahme / Residuals | **PASS** — `OD-HR-MOCEF-W2-ACCEPTANCE` `ACCEPT_W2_WITH_DOCUMENTED_RESIDUALS`/`APPROVED_WITH_RESIDUALS`; Feature-Commit `ad16e8c9…` / Tree `eb170e5c…`; 18/20 SUPPORTED, `W2-AC-18`/`W2-AC-19` PARTIAL, 0 UNSUPPORTED; 4 LOW + 1 INFORMATIONAL Findings offen; `W2_PRODUCT_SCOPE: LOCAL_HR_MOCEF_EXPORT_ACCEPTED_WITH_RESIDUALS`, `PRODUCTION_ACCEPTANCE: NOT_GRANTED`; W2-Targeted-Correction `PLANNED`, nicht autorisiert |
 | Build / Produkt-/Browser-Tests | **NICHT AUSGEFÜHRT** in dieser Phase (keine Produktänderung; `CONTROLLED_DOCUMENTATION_ONLY`); keine neuen Browser-/Produkttests, kein neuer Build |
 | Secret-Scan | **PASS** — 0 Treffer in `docs/hr/product-roadmap/**` |
 | Git-Diff-Check | **PASS** — `git diff --check` ohne Whitespace-Fehler |
@@ -100,14 +101,15 @@ Vollständige Wave-Steckbriefe mit allen Pflichtfeldern: [`HR_ROADMAP_WAVES_A_F.
 ## 8. Aktueller Statusblock
 
 ```text
-TASK_ID: M-HR-PRODUCT-ROADMAP-01 (Reconciliation: OD-HR-WAVE-A-ACCEPTANCE-01; last task: OD-HR-WAVE-B-SCOPE-01)
+TASK_ID: M-HR-PRODUCT-ROADMAP-01 (Reconciliation: OD-HR-WAVE-A-ACCEPTANCE-01; last task: OD-HR-MOCEF-W2-ACCEPTANCE)
 PHASE: OWNER_DECISION_RECONCILIATION
 EXECUTION_MODE: DOCS_ONLY
 CURRENT_BRANCH: docs/m-hr-product-roadmap-01 (local, unpushed)
-CURRENT_BASELINE_HEAD: 7abf34dfddab346d1d773265ba9d601b00c7f25f -> local signed docs-only reconciliation checkpoint (exact SHA in final handoff)
+CURRENT_BASELINE_HEAD: 7a75ebdba428bd19acaaed3979e9d6812117dc42 -> local signed docs-only acceptance checkpoint (exact SHA in final handoff)
 
 OWNER_DECISION: OD-HR-WAVE-A-ACCEPTANCE-01 — ACCEPT_WAVE_A — APPROVED (2026-12-31)
-OWNER_SCOPE_APPROVAL: OD-HR-MOCEF-SCOPE-APPROVAL-01 (2026-12-31) — OD-HR-08 APPROVED_SCOPE_REFINEMENT; OD-HR-MOCEF-FC-01 Option A APPROVED (strategy); OD-HR-MOCEF-W1-01 PENDING_OWNER
+OWNER_DECISION_W2_ACCEPTANCE: OD-HR-MOCEF-W2-ACCEPTANCE — ACCEPT_W2_WITH_DOCUMENTED_RESIDUALS — APPROVED_WITH_RESIDUALS (2026-12-31)
+OWNER_SCOPE_APPROVAL: OD-HR-MOCEF-SCOPE-APPROVAL-01 (2026-12-31) — OD-HR-08 APPROVED_SCOPE_REFINEMENT; OD-HR-MOCEF-FC-01 Option A APPROVED (strategy); W1 and W2 accepted with residuals; W3-W5 NOT_AUTHORIZED
 OWNER_DECISIONS_APPROVED:
 - OD-HR-01: APPROVED (A_LOCAL_HR_ASSISTANT)
 - OD-HR-05: APPROVED (IN_MEMORY_ONLY_FOR_TARGET_A)
@@ -126,10 +128,10 @@ WAVE_B_IMPLEMENTATION: NOT_AUTHORIZED
 WAVE_B_ACCEPTANCE: NOT_STARTED
 SCREENREADER_TEST: NOT_RUN
 WAVES_C_F: NOT_AUTHORIZED
-MOCEF_SCOPE: OD-HR-08 APPROVED_SCOPE_REFINEMENT (contract DRAFT_UNPUBLISHED); OD-HR-MOCEF-FC-01 Option A APPROVED strategy; W1 IMPLEMENTATION COMPLETE_REPORTED (40e77d77…), W1_OWNER_ACCEPTANCE APPROVED_WITH_RESIDUALS (11 SUPPORTED / 1 PARTIAL W1-AC-09); W2 PRIVACY P1 APPROVED, W2 STRATEGY OPTION_A WARN_AND_DISCLOSE APPROVED, W2_IMPLEMENTATION REQUIRES_SEPARATE_EXECUTION_DIRECTIVE; W3-W5 NOT_AUTHORIZED; W6 FUTURE_DISCOVERY_ONLY; HR_PERSISTENCE/EXTERNAL_AI/RIS NOT_AUTHORIZED
+MOCEF_SCOPE: OD-HR-08 APPROVED_SCOPE_REFINEMENT (contract DRAFT_UNPUBLISHED); OD-HR-MOCEF-FC-01 Option A APPROVED strategy; W1 IMPLEMENTATION COMPLETE_REPORTED (40e77d77…), W1_OWNER_ACCEPTANCE APPROVED_WITH_RESIDUALS (11 SUPPORTED / 1 PARTIAL W1-AC-09); W2 IMPLEMENTATION COMPLETE_REPORTED (ad16e8c9… / tree eb170e5c…), W2_OWNER_ACCEPTANCE APPROVED_WITH_RESIDUALS (18 SUPPORTED / 2 PARTIAL W2-AC-18/W2-AC-19; 4 LOW + 1 INFORMATIONAL findings open; production acceptance NOT_GRANTED); W2_TARGETED_CORRECTION PLANNED implementationAuthorized=false; W3-W5 NOT_AUTHORIZED; W6 FUTURE_DISCOVERY_ONLY; HR_PERSISTENCE/EXTERNAL_AI/RIS NOT_AUTHORIZED
 FEATURES_INVENTORIED: 24 (classification unchanged: 14/2/1/1/3/3/0)
 
-DOCUMENTATION_VALIDATION: PASS — JSON/Referenzen/Konsistenz; unveränderte Feature-Klassifikation; Wave-A-Acceptance 18/18 PASS erhalten; release:check PASS; release:references PASS (0 new); audit:check PASS; release:verify 6/6 PASS
+DOCUMENTATION_VALIDATION: PASS — JSON/Referenzen/Konsistenz; unveränderte Feature-Klassifikation; Wave-A-Acceptance 18/18 PASS erhalten; W2-Acceptance 18 SUPPORTED / 2 PARTIAL / 0 UNSUPPORTED dokumentiert; release:check PASS; release:references PASS (0 new); audit:check PASS; release:verify 6/6 PASS
 SECRET_SCAN: PASS — 0 Treffer
 GIT_DIFF_CHECK: PASS — nur Docs (docs/hr/product-roadmap/** + generierter REPORT_INDEX.json), keine Produktcode-/RIS-/Release-Änderung
 LOCAL_SIGNED_CHECKPOINT: signed local docs-only reconciliation commit after validation; exact SHA in final handoff
@@ -138,5 +140,5 @@ PUSH_STATUS: NOT_AUTHORIZED
 R05_STATUS: WAITING_FOR_OWNER (0/42, UNASSIGNED, target 368672c941757c622619c4a97632d0237239af7d unchanged)
 MAIN_STATUS: UNCHANGED (5ad627eaaf4287553759372afe8165bd567e2f36)
 RELEASE_STATUS: NOT_AUTHORIZED
-NEXT_ACTION: M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION
+NEXT_ACTION: M-HR-MOCEF-W2-TARGETED-CORRECTION-01
 ```

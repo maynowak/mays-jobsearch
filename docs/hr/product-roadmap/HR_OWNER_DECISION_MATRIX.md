@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Task ID | `M-HR-PRODUCT-ROADMAP-01` (letzte Reconciliation: `OD-HR-MOCEF-W2-OWNER-APPROVAL-01`) |
+| Task ID | `M-HR-PRODUCT-ROADMAP-01` (letzte Reconciliation: `OD-HR-MOCEF-W2-ACCEPTANCE`) |
 | Phase | `GOVERNANCE_RECONCILIATION` |
 | Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Datum | 2026-12-31 |
@@ -14,8 +14,9 @@
 | Separate MOCEF-Scope-/Strategieentscheidung | **`OD-HR-MOCEF-SCOPE-APPROVAL-01`** (2026-12-31): `OD-HR-08` **`APPROVED_SCOPE_REFINEMENT`**; `OD-HR-MOCEF-FC-01` **Option A `APPROVED`** als Entwicklungsstrategie W1–W5; `OD-HR-MOCEF-W1-01` **`PENDING_OWNER`**; Vertrag `DRAFT_UNPUBLISHED`; W1–W5 `NOT_AUTHORIZED`; W6 `FUTURE_DISCOVERY_ONLY`; nicht Teil der 12 Produktentscheidungen |
 | Separate W1 Owner Acceptance | **`OD-HR-MOCEF-W1-ACCEPTANCE`** (2026-12-31): **`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`** / `APPROVED_WITH_RESIDUALS`; Feature-Commit `40e77d77…`; **11/12 `SUPPORTED`**, `W1-AC-09` **`PARTIAL`**, 0 `UNSUPPORTED`, 0 `BLOCKING`, 0 `HIGH`; W2–W5 weiter `NOT_AUTHORIZED` |
 | Separate W2 Owner Approval | **`OD-HR-MOCEF-W2-OWNER-APPROVAL-01`** (2026-12-31): `OD-HR-MOCEF-W2-PRIVACY-01` **`APPROVED_P1`** (Checkbox + Bestätigungsdialog, finale DE/EN-Labels festgelegt); `OD-HR-MOCEF-W2-01` **`APPROVED_PHASED_STRATEGY`**; Reference Integrity **`OPTION_A — WARN_AND_DISCLOSE`**; `W2_IMPLEMENTATION: REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`; W2-AC 20 `PROPOSED_NOT_EXECUTED`; MC-01–18 `NOT_RUN` |
+| Separate W2 Owner Acceptance | **`OD-HR-MOCEF-W2-ACCEPTANCE`** (2026-12-31): **`ACCEPT_W2_WITH_DOCUMENTED_RESIDUALS`** / `APPROVED_WITH_RESIDUALS`; Feature-Commit `ad16e8c9…`; **18/20 `SUPPORTED`**, `W2-AC-18`/`W2-AC-19` **`PARTIAL`**, 0 `UNSUPPORTED`; 4 `LOW` + 1 `INFORMATIONAL` Findings offen; `W2_PRODUCT_SCOPE: LOCAL_HR_MOCEF_EXPORT_ACCEPTED_WITH_RESIDUALS`, `PRODUCTION_ACCEPTANCE: NOT_GRANTED`; W2-Targeted-Correction geplant, nicht autorisiert; W3–W5 `NOT_AUTHORIZED` |
 
-> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die **vier** ausdrücklich erteilten Owner-Freigaben (`OD-HR-01`, `OD-HR-05`, `OD-HR-08`, `OD-HR-12`). Acht Produktentscheidungen bleiben `PENDING_OWNER`; keine Zustimmung wird impliziert. Zusätzlich sind die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31), die separate MOCEF-Scope-/Strategieentscheidung `OD-HR-MOCEF-SCOPE-APPROVAL-01` (`OD-HR-08` Scope-Präzisierung, `OD-HR-MOCEF-FC-01` Option A), die separate W1-Abnahme **`OD-HR-MOCEF-W1-ACCEPTANCE`** (`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`) und die separate W2-Genehmigung **`OD-HR-MOCEF-W2-OWNER-APPROVAL-01`** (P1 Privacy, W2-Strategie, Option A Warn/Disclose; W2-Implementierung `REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`) außerhalb der 12 Produktentscheidungen dokumentiert. Historische `3/9`-Snapshots in früheren Dokumenten bleiben als Historie erhalten.
+> **Verbindlichkeit:** Dieses Dokument dokumentiert Fragen, Optionen, Empfehlungen und die **vier** ausdrücklich erteilten Owner-Freigaben (`OD-HR-01`, `OD-HR-05`, `OD-HR-08`, `OD-HR-12`). Acht Produktentscheidungen bleiben `PENDING_OWNER`; keine Zustimmung wird impliziert. Zusätzlich sind die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31), die separate MOCEF-Scope-/Strategieentscheidung `OD-HR-MOCEF-SCOPE-APPROVAL-01` (`OD-HR-08` Scope-Präzisierung, `OD-HR-MOCEF-FC-01` Option A), die separate W1-Abnahme **`OD-HR-MOCEF-W1-ACCEPTANCE`** (`ACCEPT_W1_WITH_DOCUMENTED_RESIDUALS`), die separate W2-Genehmigung **`OD-HR-MOCEF-W2-OWNER-APPROVAL-01`** (P1 Privacy, W2-Strategie, Option A Warn/Disclose) und die separate W2-Abnahme **`OD-HR-MOCEF-W2-ACCEPTANCE`** (`ACCEPT_W2_WITH_DOCUMENTED_RESIDUALS`, `APPROVED_WITH_RESIDUALS`) außerhalb der 12 Produktentscheidungen dokumentiert. Historische `3/9`-Snapshots in früheren Dokumenten bleiben als Historie erhalten.
 
 ## 1. Entscheidungsmatrix
 
@@ -176,21 +177,43 @@ OD-HR-12:
 | Governance | `W3_W5`: `NOT_AUTHORIZED`; `W6`: `FUTURE_DISCOVERY_ONLY`; `HR_PERSISTENCE/NEW_BACKEND/RIS/EXTERNAL_AI`: nicht autorisiert; 12 Produktentscheidungen 4/8; Wave B/R05 unverändert |
 | Dokumente | [`MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md`](mocef-functional-completion/MOCEF_W2_OWNER_APPROVAL_RECONCILIATION.md), [`MOCEF_W2_PRIVACY_AND_OPT_IN.md`](mocef-functional-completion/w2-readiness/MOCEF_W2_PRIVACY_AND_OPT_IN.md), [`MOCEF_W2_REFERENCE_INTEGRITY_POLICY.md`](mocef-functional-completion/w2-readiness/MOCEF_W2_REFERENCE_INTEGRITY_POLICY.md) |
 
-**Nächster Schritt:** `M-HR-MOCEF-W2-IMPLEMENTATION-01 — SEPARATE_EXECUTION_AUTHORIZATION`.
+**Historischer Snapshot:** Zum Zeitpunkt der W2-Genehmigung war die Implementierung `REQUIRES_SEPARATE_EXECUTION_DIRECTIVE`; die spätere W2-Implementierung und W2-Abnahme sind in Abschnitt 1.7 dokumentiert. Die historischen Statuswerte bleiben erhalten.
+
+## 1.7 W2 Owner Acceptance (2026-12-31)
+
+| Feld | Wert |
+| --- | --- |
+| `taskId` | `OD-HR-MOCEF-W2-ACCEPTANCE` |
+| `decision` | **`ACCEPT_W2_WITH_DOCUMENTED_RESIDUALS`** |
+| `status` | **`APPROVED_WITH_RESIDUALS`** |
+| W2-Gegenstand | Lokale HR-MOCEF-Export-UI und JSON-/Markdown-Downloads; `W2_PRODUCT_SCOPE: LOCAL_HR_MOCEF_EXPORT_ACCEPTED_WITH_RESIDUALS`; `PRODUCTION_ACCEPTANCE: NOT_GRANTED` |
+| Feature-Branch / Commit / Tree | `feature/jm-mocef-w2-export-ui-01` / `ad16e8c9f31e731243ba9a7a7645bc8dc0c6b30c` / `eb170e5c0b96cc6774e252c8a0fdf257cbbe7ea3` |
+| W1-Basis | `40e77d7780566a1db816dddda30c4141f247cefe` / Tree `9d98c75ad89ccbabb557dc53a70376e8618196df` |
+| W2-AC | **20 gesamt: 18 `SUPPORTED`, 2 `PARTIAL` (`W2-AC-18`, `W2-AC-19`), 0 `UNSUPPORTED`** |
+| Findings | `BLOCKING: 0`, `HIGH: 0`, `MEDIUM: 0`, `LOW: 4` (`FIND-01`–`FIND-04`), `INFORMATIONAL: 1` (`FIND-05`); alle offen |
+| Review-Unabhängigkeit | `NON_INDEPENDENT_SELF_REVIEW` (gleiches Modell/dieselbe Sitzung wie Implementierung); keine unabhängige Produkt-/Security-/Produktionsabnahme |
+| Accessibility | `W2-AC-18: PARTIAL`; `W2-A11Y-10` manueller Screenreader `NOT_RUN`; keine WCAG-Behauptung |
+| Verbindliche Residuals | Privacy-Opt-in-Reset bei Modul-/Workspace-Wechsel (`FIND-01`), Kategorie/Referenzfeld in Referenzwarnung (`FIND-02`), Stale-Prune-Statusmeldung (`FIND-03`), Dateiendung in Vorschau (`FIND-04`), Testhärtung (`FIND-05`) |
+| W2-Targeted-Correction | `M-HR-MOCEF-W2-TARGETED-CORRECTION-01`: `PLANNED`, `implementationAuthorized: false`; separate Owner-Direktive erforderlich |
+| Governance | `W3_W5_IMPLEMENTATION: NOT_AUTHORIZED`; `W6: FUTURE_DISCOVERY_ONLY`; `MOCEF_CONTRACT: V1_ALPHA / DRAFT_UNPUBLISHED`; `HR_PERSISTENCE/EXTERNAL_AI/RIS: NOT_AUTHORIZED`; `WAVE_B: UNCHANGED`; `R05: WAITING_FOR_OWNER (0/42)`; 12 Produktentscheidungen unverändert 4/8 |
+| Historien | Historische W2-Implementierungsmatrix (`MOCEF_W2_IMPLEMENTATION_REPORT.md`, `19 PASS / 1 PARTIAL`) und W2-Readiness-`PROPOSED_NOT_EXECUTED`-Werte bleiben unverändert; korrigierte Abnahmematrix `18/2` in der Reconciliation |
+| Dokumente | [`MOCEF_W2_OWNER_REVIEW_REPORT.md`](mocef-functional-completion/MOCEF_W2_OWNER_REVIEW_REPORT.md), [`MOCEF_W2_OWNER_ACCEPTANCE_RECONCILIATION.md`](mocef-functional-completion/MOCEF_W2_OWNER_ACCEPTANCE_RECONCILIATION.md), [`MOCEF_W2_TARGETED_CORRECTION_PREPARATION.md`](mocef-functional-completion/w2-targeted-correction/MOCEF_W2_TARGETED_CORRECTION_PREPARATION.md) |
+
+**Abgrenzung:** Die W2-Abnahme ist eine separate technische Owner-Entscheidung außerhalb der 12 Produktentscheidungen, keine Produktions-/Security-/Datenschutz-Gesamtfreigabe und keine W3-/W4-/W5-Autorisierung. `W2_TARGETED_CORRECTIONS` bleibt `PLANNED` / nicht autorisiert; nächster Schritt ist `M-HR-MOCEF-W2-TARGETED-CORRECTION-01`.
 
 ## 2. Bestehende, nicht zu überschreibende Entscheidungen und Gates
 
 Diese Roadmap ersetzt keine bestehenden Governance-Entscheidungen; sie referenziert sie nur:
 
 - **R05:** `WAITING_FOR_OWNER`; `0/42` Fälle; Reviewer `UNASSIGNED`; Ziel `368672c941757c622619c4a97632d0237239af7d`; `R05_TARGET_CHANGE: FORBIDDEN`. Bestehende Entscheidungen `OD-R05-01` (Human-Review-Pfad) und `OD-R05-02A` (Zielbestätigung) bleiben unverändert. Siehe [`HR_RELEASE_DEPENDENCIES.md`](HR_RELEASE_DEPENDENCIES.md).
-- **MOCEF-HR-Vertrag:** Die dortigen offenen Detailentscheidungen `OD-01` bis `OD-06` (Session-only vs. lokaler Store; Kategorien/Feldauswahl/Redaktion; Konfliktlösung; Dokumentvorlagen; Output-/Transportformate; Visualisierung) bleiben bestehen und sind in `docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md` dokumentiert. `OD-HR-08` ist als `APPROVED_SCOPE_REFINEMENT` genehmigt (Vertrag `DRAFT_UNPUBLISHED`; interne In-Memory-Bibliotheksfunktionen nur nach separater Wellenfreigabe; user-facing Funktionen eigene Freigaben); `OD-HR-MOCEF-FC-01` Option A ist Strategie genehmigt; `OD-HR-MOCEF-W1-01` bleibt `PENDING_OWNER`.
+- **MOCEF-HR-Vertrag:** Die dortigen offenen Detailentscheidungen `OD-01` bis `OD-06` (Session-only vs. lokaler Store; Kategorien/Feldauswahl/Redaktion; Konfliktlösung; Dokumentvorlagen; Output-/Transportformate; Visualisierung) bleiben bestehen und sind in `docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md` dokumentiert. `OD-HR-08` ist als `APPROVED_SCOPE_REFINEMENT` genehmigt (Vertrag `DRAFT_UNPUBLISHED`; interne In-Memory-Bibliotheksfunktionen nur nach separater Wellenfreigabe; user-facing Funktionen eigene Freigaben); `OD-HR-MOCEF-FC-01` Option A ist Strategie genehmigt; `OD-HR-MOCEF-W1-01` ist implementiert und über `OD-HR-MOCEF-W1-ACCEPTANCE` mit Residuals abgenommen; W2 ist über `OD-HR-MOCEF-W2-ACCEPTANCE` mit Residuals abgenommen; W3–W5 bleiben `NOT_AUTHORIZED`.
 - **Governance-Grenzen:** `R05_TARGET_CHANGE: FORBIDDEN`; `FEATURE_INTEGRATION: NOT_AUTHORIZED`; `MAIN_MERGE: NOT_AUTHORIZED`; `PRODUCTION_DEPLOYMENT: NOT_AUTHORIZED`; `RELEASE: NOT_AUTHORIZED`; `TAG: NOT_AUTHORIZED`; RIS-/AWS-Änderungen ohne separate Freigabe unzulässig; `ALLOW_EXTRA_BILLING=false`.
 
 ## 3. Empfohlene Owner-Antwortreihenfolge
 
 > Hinweis: Die separate Wave-B-Scope-Planungsentscheidung `OD-HR-WAVE-B-SCOPE-01` (`APPROVED`, 2026-12-31) ist in Abschnitt 1.3 dokumentiert; die Reihenfolge der 12 Produktentscheidungen bleibt unverändert.
 
-1. **Bereits erledigt:** `OD-HR-01` (Zielbild A), `OD-HR-05` (In-Memory-only), `OD-HR-08` (MOCEF-Scope-Präzisierung), `OD-HR-12` (AI-Grenze) — **APPROVED am 2026-12-31**; `OD-HR-MOCEF-FC-01` Option A ist als Entwicklungsstrategie genehmigt; `OD-HR-MOCEF-W1-01` bleibt separat `PENDING_OWNER`.
+1. **Bereits erledigt:** `OD-HR-01` (Zielbild A), `OD-HR-05` (In-Memory-only), `OD-HR-08` (MOCEF-Scope-Präzisierung), `OD-HR-12` (AI-Grenze) — **APPROVED am 2026-12-31**; `OD-HR-MOCEF-FC-01` Option A ist als Entwicklungsstrategie genehmigt; `OD-HR-MOCEF-W1-01` und W1 sind implementiert/abgenommen (`APPROVED_WITH_RESIDUALS`); W2 ist mit Residuals abgenommen (`OD-HR-MOCEF-W2-ACCEPTANCE`), W3–W5 bleiben `NOT_AUTHORIZED`.
 2. **Nächste offene Entscheidungen:** `OD-HR-04` (Settings-Platzhalter), `OD-HR-06` (F05), `OD-HR-07` (Back-to-Top/Demo-Reset) — schließen Wave-A/B-Entscheidungen; danach ggf. separate W1-Freigabe.
 3. **Unabhängig davon, aber vor jedem Release:** `OD-HR-09` (Version/Release-Fahrzeug), `OD-HR-10` (R05-Reviewperson), `OD-HR-11` (Integration/Main/Production).
 4. **Nur falls B/C gewünscht:** `OD-HR-02`, `OD-HR-03`.
