@@ -95,6 +95,7 @@ try {
       await page.locator('[data-hr-dataset="dataset-job-01"] > label input[type="checkbox"]').check();
       await page.locator('[data-hr-dataset="dataset-job-01"] .hr-data-workspace__fields input[type="checkbox"]').first().check();
       await page.locator('[data-hr-export-validation="valid"]').waitFor({ state: 'visible' });
+      assert.match(await page.locator('[data-hr-export-format-value]').textContent() ?? '', /JSON \(\.json\)/);
     };
 
     // Matrix: 6 viewports x DE/EN with synthetic single-category preview.
@@ -142,6 +143,10 @@ try {
     await page.locator('[data-hr-export-validation="valid"]').waitFor({ state: 'visible' });
     assert.equal(await page.locator('[data-hr-export-dataset-count]').textContent(), '9', `${lang}: all 9 datasets in preview`);
     await page.locator('[data-hr-export-format="markdown"]').check();
+    assert.match(
+      await page.locator('[data-hr-export-format-value]').textContent() ?? '',
+      lang === 'de' ? /MOCEF-Markdown \(\.md\)/ : /MOCEF Markdown \(\.md\)/,
+    );
     const markdown = await clickDownload(page, /^hr-mocef-export-[0-9A-Za-z-]+\.md$/, () => page.locator('[data-hr-export-download]').click());
     assert.ok(markdown.text.includes('## Maschinendaten'), `${lang}: Markdown contains Maschinendaten section`);
     assert.equal((markdown.text.match(/## Maschinendaten/g) || []).length, 1, `${lang}: one Markdown machine section`);
@@ -154,7 +159,13 @@ try {
     await page.locator('[data-hr-dataset="dataset-report-01"] .hr-data-workspace__fields input[type="checkbox"]').first().check();
     await page.locator('[data-hr-export-reference-warnings]').waitFor({ state: 'visible' });
     const warningText = await page.locator('[data-hr-export-reference-warnings]').textContent();
-    assert.ok(warningText?.includes('dataset-process-01'), `${lang}: reference warning names missing dataset`);
+    const warningLabels = lang === 'de'
+      ? ['Kategorie', 'HR-REP', 'Dataset', 'dataset-report-01', 'Referenzfeld', 'metrics[].sourceDatasetIds', 'Fehlende Referenzen', 'dataset-process-01']
+      : ['Category', 'HR-REP', 'Dataset', 'dataset-report-01', 'Reference field', 'metrics[].sourceDatasetIds', 'Missing references', 'dataset-process-01'];
+    for (const expected of warningLabels) {
+      assert.ok(warningText?.includes(expected), `${lang}: reference warning includes ${expected}`);
+    }
+    assert.equal(warningText?.includes('placeholderValues'), false, `${lang}: reference warning has no sensitive content`);
     assert.equal(await page.locator('[data-hr-export-validation="valid"]').count(), 1, `${lang}: OPTION_A keeps document valid with visible warning`);
     assert.equal(await page.locator('[data-hr-export-download]').isEnabled(), true, `${lang}: OPTION_A download remains enabled after warning`);
     if (lang === 'de') {
@@ -226,6 +237,11 @@ try {
     await selectSingleJobExport();
     await page.locator('[data-harness-reset]').click();
     await page.locator('[data-hr-export-selection-notice]').waitFor({ state: 'visible' });
+    assert.equal(
+      (await page.locator('[data-hr-export-selection-notice]').textContent())?.trim(),
+      lang === 'de' ? 'Auswahl aktualisiert.' : 'Selection updated.',
+      `${lang}: stale selection status text is exact`,
+    );
     assert.equal(await page.locator('[data-hr-data-preview-dataset="dataset-job-01"]').count(), 0, `${lang}: stale dataset removed after reset`);
     assert.equal(await page.locator('[data-hr-export-download]').isDisabled(), true, `${lang}: stale selection cannot be downloaded`);
     results.checks.push(`${lang}: stale selection reset and notice`);

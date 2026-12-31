@@ -1,0 +1,112 @@
+{
+  "matrix": [
+    {
+      "lang": "de",
+      "width": 320,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF-Markdown (.md)"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF-Markdown (.md)"
+    },
+    {
+      "lang": "de",
+      "width": 430,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF-Markdown (.md)"
+    },
+    {
+      "lang": "de",
+      "width": 768,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF-Markdown (.md)"
+    },
+    {
+      "lang": "de",
+      "width": 1024,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF-Markdown (.md)"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF-Markdown (.md)"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF Markdown (.md)"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF Markdown (.md)"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF Markdown (.md)"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF Markdown (.md)"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF Markdown (.md)"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "overflow": 0,
+      "formatJson": "JSON (.json)",
+      "formatMarkdown": "MOCEF Markdown (.md)"
+    }
+  ],
+  "scenarios": [
+    {
+      "lang": "de",
+      "detailWidth": 1440,
+      "hrComId": "hr-communication-applicationAcknowledgement",
+      "extraStorage": [],
+      "scenarios": "TC-01..TC-04 + return-to-HR PASS"
+    },
+    {
+      "lang": "en",
+      "detailWidth": 390,
+      "hrComId": "hr-communication-applicationAcknowledgement",
+      "extraStorage": [],
+      "scenarios": "TC-01..TC-04 + return-to-HR PASS"
+    }
+  ],
+  "downloads": [
+    "hr-mocef-export-2026-12-31T16-03-38-178Z.json",
+    "hr-mocef-export-2026-12-31T16-03-44-467Z.json",
+    "hr-mocef-export-2026-12-31T16-03-44-839Z.md",
+    "hr-mocef-export-2026-12-31T16-03-54-744Z.json",
+    "hr-mocef-export-2026-12-31T16-03-58-892Z.json",
+    "hr-mocef-export-2026-12-31T16-03-59-009Z.md"
+  ]
+}

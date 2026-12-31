@@ -1,0 +1,99 @@
+{
+  "cells": [
+    {
+      "lang": "de",
+      "width": 320,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "de",
+      "width": 430,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "de",
+      "width": 768,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "de",
+      "width": 1024,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "de",
+      "width": 1440,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "overflow": 0,
+      "validation": "valid"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "overflow": 0,
+      "validation": "valid"
+    }
+  ],
+  "checks": [
+    "de: all-nine Markdown download hr-mocef-export-2026-12-31T16-04-11-313Z.md",
+    "de: reference warning visible for HR-REP partial package",
+    "de: privacy P1 default exclusion, dialog caption/Escape/focus, invalidation, explicit inclusion",
+    "de: stale selection reset and notice",
+    "de: keyboard category/dataset/field/download flow and empty-field error",
+    "en: all-nine Markdown download hr-mocef-export-2026-12-31T16-04-16-249Z.md",
+    "en: reference warning visible for HR-REP partial package",
+    "en: privacy P1 default exclusion, dialog caption/Escape/focus, invalidation, explicit inclusion",
+    "en: stale selection reset and notice",
+    "en: keyboard category/dataset/field/download flow and empty-field error"
+  ],
+  "downloads": [
+    "hr-mocef-export-2026-12-31T16-04-11-313Z.md",
+    "hr-mocef-export-2026-12-31T16-04-11-978Z.json",
+    "hr-mocef-export-2026-12-31T16-04-12-413Z.json",
+    "hr-mocef-export-2026-12-31T16-04-12-823Z.json",
+    "hr-mocef-export-2026-12-31T16-04-16-249Z.md",
+    "hr-mocef-export-2026-12-31T16-04-16-827Z.json",
+    "hr-mocef-export-2026-12-31T16-04-17-310Z.json",
+    "hr-mocef-export-2026-12-31T16-04-17-706Z.json"
+  ],
+  "errors": []
+}

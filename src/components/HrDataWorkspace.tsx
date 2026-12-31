@@ -19,6 +19,7 @@ interface Props {
   relationships: HrMocefRelationship[];
   onNavigate: (sectionId: string) => void;
   selectionResetRequest: { generation: number; datasetIds: string[] };
+  active?: boolean;
 }
 
 type ExportFormat = 'json' | 'markdown';
@@ -135,15 +136,16 @@ function triggerDownload(fileName: string, content: string, mimeType: string): v
   }
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
+  let anchor: HTMLAnchorElement | null = null;
   try {
-    const anchor = document.createElement('a');
+    anchor = document.createElement('a');
     anchor.href = url;
     anchor.download = fileName;
     anchor.rel = 'noopener';
     document.body.appendChild(anchor);
     anchor.click();
-    anchor.remove();
   } finally {
+    anchor?.remove();
     const revoke = () => {
       try {
         URL.revokeObjectURL(url);
@@ -159,7 +161,7 @@ function triggerDownload(fileName: string, content: string, mimeType: string): v
   }
 }
 
-export default function HrDataWorkspace({ datasets, relationships, onNavigate, selectionResetRequest }: Props) {
+export default function HrDataWorkspace({ datasets, relationships, onNavigate, selectionResetRequest, active = true }: Props) {
   const { lang, t } = useLang();
   const [activeCategory, setActiveCategory] = useState<HrMocefCategory>('HR-JOB');
   const [selectedCategories, setSelectedCategories] = useState<Set<HrMocefCategory>>(() => new Set());
@@ -171,6 +173,7 @@ export default function HrDataWorkspace({ datasets, relationships, onNavigate, s
   const [downloadStatus, setDownloadStatus] = useState<DownloadStatus | null>(null);
   const [selectionNotice, setSelectionNotice] = useState(false);
   const lastResetGeneration = useRef(selectionResetRequest.generation);
+  const previousDatasetsRef = useRef(datasets);
   const privacyDialogRef = useRef<HTMLDivElement>(null);
   useAccessibleDialog(privacyDialogRef, pendingFormat !== null, () => setPendingFormat(null));
 
@@ -212,24 +215,42 @@ export default function HrDataWorkspace({ datasets, relationships, onNavigate, s
   );
 
   useEffect(() => {
+    // Prune only when the HR read model changes, not when the user selects a
+    // category that currently has no connected dataset.
+    if (previousDatasetsRef.current === datasets) return;
+    previousDatasetsRef.current = datasets;
     const availableIds = new Set(datasets.map((dataset) => dataset.datasetId));
     const availableCategories = new Set(datasets.map((dataset) => dataset.category));
+    const datasetById = new Map(datasets.map((dataset) => [dataset.datasetId, dataset]));
+    const hasStaleDataset = [...selectedDatasetIds].some((id) => !availableIds.has(id));
+    const hasStaleCategory = [...selectedCategories].some((category) => !availableCategories.has(category));
+    const hasStaleField = Object.entries(selectedFields).some(([id, fields]) => {
+      const dataset = datasetById.get(id);
+      if (!dataset) return true;
+      const validFields = new Set(dataset.includedFields);
+      return [...fields].some((field) => !validFields.has(field));
+    });
+    if (!hasStaleDataset && !hasStaleCategory && !hasStaleField) return;
     setSelectedDatasetIds((current) => new Set([...current].filter((id) => availableIds.has(id))));
     setSelectedCategories((current) => new Set([...current].filter((category) => availableCategories.has(category))));
     setSelectedFields((current) => Object.fromEntries(
       Object.entries(current)
         .filter(([id]) => availableIds.has(id))
         .map(([id, fields]) => {
-          const dataset = datasets.find((item) => item.datasetId === id);
+          const dataset = datasetById.get(id);
           const validFields = new Set(dataset?.includedFields ?? []);
           return [id, new Set([...fields].filter((field) => validFields.has(field)))];
         }),
     ));
-  }, [datasets]);
+    setSelectionNotice(true);
+  }, [datasets, selectedCategories, selectedDatasetIds, selectedFields]);
 
   useEffect(() => {
     if (selectionResetRequest.generation <= lastResetGeneration.current) return;
     lastResetGeneration.current = selectionResetRequest.generation;
+    setIncludeSensitiveValues(false);
+    setPendingFormat(null);
+    setDownloadStatus(null);
     const resetDatasetIds = new Set(selectionResetRequest.datasetIds);
     if (!resetDatasetIds.size) return;
     const affectsSelection = [...resetDatasetIds].some((id) => selectedDatasetIds.has(id) || Boolean(selectedFields[id]));
@@ -252,6 +273,13 @@ export default function HrDataWorkspace({ datasets, relationships, onNavigate, s
       return next;
     });
   }, [datasets, datasetsByCategory, selectedDatasetIds, selectedFields, selectionResetRequest]);
+
+  useEffect(() => {
+    if (active) return;
+    setIncludeSensitiveValues(false);
+    setPendingFormat(null);
+    setDownloadStatus(null);
+  }, [active]);
 
   // Every relevant selection/read-model change invalidates a prior privacy
   // opt-in/confirmation state; the checkbox must be chosen again explicitly.
@@ -691,10 +719,24 @@ export default function HrDataWorkspace({ datasets, relationships, onNavigate, s
                 <ul>
                   {preview.warnings.map((warning) => (
                     <li key={warning.datasetId} data-hr-export-reference-warning={warning.datasetId}>
-                      {t('workspace.hr.dataWorkspace.export.referenceWarningItem', {
-                        dataset: warning.datasetId,
-                        missing: warning.missingDatasetIds.join(', '),
-                      })}
+                      <dl className="hr-data-workspace__reference-details">
+                        <div>
+                          <dt>{t('workspace.hr.dataWorkspace.export.referenceWarningCategory')}</dt>
+                          <dd data-hr-export-reference-category>{warning.category}</dd>
+                        </div>
+                        <div>
+                          <dt>{t('workspace.hr.dataWorkspace.export.referenceWarningDataset')}</dt>
+                          <dd data-hr-export-reference-dataset>{warning.datasetId}</dd>
+                        </div>
+                        <div>
+                          <dt>{t('workspace.hr.dataWorkspace.export.referenceWarningField')}</dt>
+                          <dd data-hr-export-reference-field>{warning.field}</dd>
+                        </div>
+                        <div>
+                          <dt>{t('workspace.hr.dataWorkspace.export.referenceWarningMissing')}</dt>
+                          <dd data-hr-export-reference-missing>{warning.missingDatasetIds.join(', ')}</dd>
+                        </div>
+                      </dl>
                     </li>
                   ))}
                 </ul>

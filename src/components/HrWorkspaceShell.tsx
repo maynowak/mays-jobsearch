@@ -49,9 +49,10 @@ import DashboardNavigation, {
 
 interface Props {
   onBackToCareer?: () => void;
+  active?: boolean;
 }
 
-const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
+const HrWorkspaceShell = ({ onBackToCareer, active = true }: Props) => {
   const { lang, t } = useLang();
   const [layoutVariant, setLayoutVariant] = useState<'compact' | 'wide'>('compact');
   const [jobDescriptionDraft, setJobDescriptionDraft] = useState<HrJobDescriptionDraft>({
@@ -385,6 +386,7 @@ const HrWorkspaceShell = ({ onBackToCareer }: Props) => {
                 relationships={hrWorkspaceData.relationships}
                 onNavigate={handleSelect}
                 selectionResetRequest={selectionResetRequest}
+                active={active && activeSection === 'dataExchange'}
               />
             </div>
             {!isFunctionalActiveModule ? (

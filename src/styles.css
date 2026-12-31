@@ -26730,6 +26730,36 @@ button.application-status-badge:focus-visible,
   overflow-wrap: anywhere;
 }
 
+.hr-data-workspace__reference-details {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.35rem 0 0;
+}
+
+.hr-data-workspace__reference-details > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.hr-data-workspace__reference-details dt {
+  font-weight: 700;
+}
+
+.hr-data-workspace__reference-details dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 430px) {
+  .hr-data-workspace__reference-details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
 .hr-data-workspace__export-dialog-backdrop {
   position: fixed;
   inset: 0;

@@ -741,6 +741,7 @@ const DashboardV2 = ({
           <HrWorkspaceShell
             key={workspaceIdentityKey ?? (effectiveDemo ? 'demo' : 'anonymous')}
             onBackToCareer={() => changeWorkspaceMode('CAREER')}
+            active={isHrWorkspace}
           />
         </div>
       ) : null}

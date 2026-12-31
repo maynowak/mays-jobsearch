@@ -27,19 +27,37 @@ function readBlob(blob: Blob): Promise<string> {
   });
 }
 
-function renderWorkspace(model = fixtureModel(), lang: 'de' | 'en' = 'en') {
-  localStorage.setItem('mj-lang', lang);
-  const onNavigate = vi.fn();
-  const utils = render(
+interface LayoutOptions {
+  active?: boolean;
+  selectionResetRequest?: { generation: number; datasetIds: string[] };
+}
+
+function workspaceTree(
+  model: ReturnType<typeof fixtureModel>,
+  onNavigate = vi.fn(),
+  options: LayoutOptions = {},
+) {
+  return (
     <LangProvider>
       <HrDataWorkspace
         datasets={model.datasets}
         relationships={model.relationships}
         onNavigate={onNavigate}
-        selectionResetRequest={{ generation: 0, datasetIds: [] }}
+        selectionResetRequest={options.selectionResetRequest ?? { generation: 0, datasetIds: [] }}
+        active={options.active ?? true}
       />
-    </LangProvider>,
+    </LangProvider>
   );
+}
+
+function renderWorkspace(
+  model = fixtureModel(),
+  lang: 'de' | 'en' = 'en',
+  options: LayoutOptions = {},
+) {
+  localStorage.setItem('mj-lang', lang);
+  const onNavigate = vi.fn();
+  const utils = render(workspaceTree(model, onNavigate, options));
   return { ...utils, onNavigate, model };
 }
 
@@ -65,6 +83,20 @@ function selectDatasetAndFirstField(container: HTMLElement, category: string, da
   const fields = fieldCheckboxes(container, datasetId);
   if (fields.length === 0) throw new Error(`Missing fields for ${datasetId}`);
   fireEvent.click(fields[0]);
+}
+
+function sensitiveFixtureModel() {
+  const model = fixtureModel();
+  const communication = model.datasets.find((dataset) => dataset.datasetId === 'dataset-communication-01')!;
+  const templates = (communication.content as unknown as { templates: Array<Record<string, unknown>> }).templates;
+  templates[0] = { ...templates[0], placeholderValues: { candidateName: 'Synthetic Candidate' } };
+  return model;
+}
+
+function selectHrComTemplates(container: HTMLElement) {
+  fireEvent.click(categoryButton(container, 'HR-COM'));
+  fireEvent.click(datasetCheckbox(container, 'dataset-communication-01'));
+  fireEvent.click(fieldCheckboxes(container, 'dataset-communication-01')[0]);
 }
 
 describe('HrDataWorkspace W2 export UI', () => {
@@ -93,6 +125,7 @@ describe('HrDataWorkspace W2 export UI', () => {
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -107,6 +140,7 @@ describe('HrDataWorkspace W2 export UI', () => {
     expect(container.querySelector('[data-hr-export-validation="valid"]')).toBeInTheDocument();
     expect(exportButton).toBeEnabled();
     expect(container.querySelector('[data-hr-export-dataset-count]')).toHaveTextContent('1');
+    expect(container.querySelector('[data-hr-export-format-value]')).toHaveTextContent('JSON (.json)');
 
     fireEvent.click(exportButton);
     expect(downloads).toHaveLength(1);
@@ -151,6 +185,7 @@ describe('HrDataWorkspace W2 export UI', () => {
     expect(datasetChoices.every((input) => input.checked)).toBe(true);
     expect(fieldCheckboxes(container, 'dataset-job-01').every((input) => !input.checked)).toBe(true);
     expect(container.querySelector('[data-hr-export-error="hr_mocef_selection_fields_empty"]')).toBeInTheDocument();
+    expect(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')).toBeDisabled();
 
     for (const dataset of container.querySelectorAll<HTMLElement>('[data-hr-dataset]')) {
       for (const field of dataset.querySelectorAll<HTMLInputElement>('.hr-data-workspace__fields input[type="checkbox"]')) {
@@ -187,7 +222,7 @@ describe('HrDataWorkspace W2 export UI', () => {
     const { container } = renderWorkspace();
     selectDatasetAndFirstField(container, 'HR-JOB', 'dataset-job-01');
     fireEvent.click(container.querySelector<HTMLInputElement>('[data-hr-export-format="markdown"]')!);
-    expect(container.querySelector('[data-hr-export-format-value]')).toHaveTextContent('MOCEF Markdown');
+    expect(container.querySelector('[data-hr-export-format-value]')).toHaveTextContent('MOCEF Markdown (.md)');
     expect(downloads).toHaveLength(0);
     fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
     expect(downloads).toHaveLength(1);
@@ -275,14 +310,21 @@ describe('HrDataWorkspace W2 export UI', () => {
     expect(within(dialog).getByRole('button', { name: 'Abbrechen' })).toHaveFocus();
   });
 
-  it('W2-AC-19 warns about content-internal reference gaps before download under OPTION_A', async () => {
+  it('W2-AC-19/TC-02 warns with category, dataset, reference field and missing references under OPTION_A', async () => {
     const { container } = renderWorkspace();
     selectDatasetAndFirstField(container, 'HR-REP', 'dataset-report-01');
     expect(container.querySelector('[data-hr-export-validation="valid"]')).toBeInTheDocument();
     const warning = container.querySelector<HTMLElement>('[data-hr-export-reference-warnings]');
     expect(warning).toBeInTheDocument();
+    expect(warning).toHaveTextContent('Category');
+    expect(warning).toHaveTextContent('HR-REP');
+    expect(warning).toHaveTextContent('Dataset');
     expect(warning).toHaveTextContent('dataset-report-01');
+    expect(warning).toHaveTextContent('Reference field');
+    expect(warning).toHaveTextContent('metrics[].sourceDatasetIds');
+    expect(warning).toHaveTextContent('Missing references');
     expect(warning).toHaveTextContent('dataset-process-01');
+    expect(warning).not.toHaveTextContent('placeholderValues');
     const download = container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!;
     expect(download).toBeEnabled();
     fireEvent.click(download);
@@ -291,6 +333,22 @@ describe('HrDataWorkspace W2 export UI', () => {
       datasets: Array<{ content: { metrics: Array<{ sourceDatasetIds: string[] }> } }>;
     };
     expect(parsed.datasets[0].content.metrics[0].sourceDatasetIds).toEqual(['dataset-process-01']);
+  });
+
+  it('TC-02 renders German reference warning details without sensitive content', () => {
+    const { container } = renderWorkspace(fixtureModel(), 'de');
+    selectDatasetAndFirstField(container, 'HR-REP', 'dataset-report-01');
+    const warning = container.querySelector<HTMLElement>('[data-hr-export-reference-warnings]')!;
+    expect(warning).toHaveTextContent('Kategorie');
+    expect(warning).toHaveTextContent('HR-REP');
+    expect(warning).toHaveTextContent('Dataset');
+    expect(warning).toHaveTextContent('dataset-report-01');
+    expect(warning).toHaveTextContent('Referenzfeld');
+    expect(warning).toHaveTextContent('metrics[].sourceDatasetIds');
+    expect(warning).toHaveTextContent('Fehlende Referenzen');
+    expect(warning).toHaveTextContent('dataset-process-01');
+    expect(warning).not.toHaveTextContent('placeholderValues');
+    expect(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')).toBeEnabled();
   });
 
   it('W2-AC-11/12/13/14/15 handles stale selection, reset notices, errors and does not mutate inputs or call fetch', () => {
@@ -311,7 +369,7 @@ describe('HrDataWorkspace W2 export UI', () => {
       </LangProvider>,
     );
     expect(container.querySelector('[data-hr-data-preview-dataset="dataset-job-01"]')).not.toBeInTheDocument();
-    expect(container.querySelector('[data-hr-export-selection-notice]')).toBeInTheDocument();
+    expect(container.querySelector('[data-hr-export-selection-notice]')).toHaveTextContent('Selection updated.');
     expect(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')).toBeDisabled();
     expect(container.querySelector('[data-hr-export-empty-state]')).toBeInTheDocument();
     expect(model).toEqual(before);
@@ -330,5 +388,203 @@ describe('HrDataWorkspace W2 export UI', () => {
     fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
     expect(container.querySelector('[data-hr-export-download-status="error"]')).toHaveTextContent('The export could not be prepared');
     expect(container.querySelector('[data-hr-export-download-status="error"]')).toHaveAttribute('role', 'alert');
+  });
+
+  it('TC-01 resets privacy opt-in when the module/workspace becomes inactive and closes a pending dialog without losing selection', () => {
+    const model = sensitiveFixtureModel();
+    const { container, rerender } = renderWorkspace(model, 'en', { active: true });
+    selectHrComTemplates(container);
+    fireEvent.click(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')!);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')).toBeChecked();
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
+    expect(container.querySelector('[data-hr-export-privacy-dialog]')).toBeInTheDocument();
+
+    rerender(workspaceTree(model, vi.fn(), { active: false }));
+    expect(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')).not.toBeChecked();
+    expect(container.querySelector('[data-hr-export-privacy-dialog]')).not.toBeInTheDocument();
+    expect(downloads).toHaveLength(0);
+    expect(container.querySelector('[data-hr-data-preview-dataset="dataset-communication-01"]')).toBeInTheDocument();
+    expect(fieldCheckboxes(container, 'dataset-communication-01')[0]).toBeChecked();
+
+    rerender(workspaceTree(model, vi.fn(), { active: true }));
+    expect(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')).not.toBeChecked();
+    expect(container.querySelector('[data-hr-export-validation="valid"]')).toBeInTheDocument();
+  });
+
+  it('TC-01 resets privacy opt-in on relevant data change and on reset request', () => {
+    const model = sensitiveFixtureModel();
+    const { container, rerender } = renderWorkspace(model, 'en');
+    selectHrComTemplates(container);
+    fireEvent.click(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')!);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')).toBeChecked();
+
+    const changed = structuredClone(model);
+    const changedCommunication = changed.datasets.find((dataset) => dataset.datasetId === 'dataset-communication-01')!;
+    const changedTemplates = (changedCommunication.content as unknown as { templates: Array<Record<string, unknown>> }).templates;
+    changedTemplates[0] = { ...changedTemplates[0], subject: 'Updated synthetic subject' };
+    rerender(workspaceTree(changed));
+    expect(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')).not.toBeChecked();
+    expect(container.querySelector('[data-hr-data-preview-dataset="dataset-communication-01"]')).toHaveTextContent('Updated synthetic subject');
+    expect(container.querySelector('[data-hr-export-selection-notice]')).not.toBeInTheDocument();
+
+    fireEvent.click(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')!);
+    expect(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')).toBeChecked();
+    rerender(workspaceTree(changed, vi.fn(), {
+      selectionResetRequest: { generation: 1, datasetIds: ['dataset-job-01'] },
+    }));
+    expect(container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')).not.toBeChecked();
+    expect(container.querySelector('[data-hr-data-preview-dataset="dataset-communication-01"]')).toBeInTheDocument();
+  });
+
+  it('TC-01/TC-05 resets privacy opt-in on dataset selection change and on field selection change', () => {
+    const model = sensitiveFixtureModel();
+    const { container } = renderWorkspace(model, 'en');
+    selectHrComTemplates(container);
+    const checkbox = () => container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')!;
+    fireEvent.click(checkbox());
+    expect(checkbox()).toBeChecked();
+    fireEvent.click(datasetCheckbox(container, 'dataset-communication-01'));
+    expect(checkbox()).not.toBeChecked();
+    fireEvent.click(datasetCheckbox(container, 'dataset-communication-01'));
+    fireEvent.click(fieldCheckboxes(container, 'dataset-communication-01')[0]);
+    expect(checkbox()).not.toBeChecked();
+    fireEvent.click(checkbox());
+    expect(checkbox()).toBeChecked();
+    fireEvent.click(fieldCheckboxes(container, 'dataset-communication-01')[0]);
+    expect(checkbox()).not.toBeChecked();
+  });
+
+  it('TC-03 shows the stale selection status only after actual read-model pruning and keeps valid selections', () => {
+    const model = fixtureModel();
+    const { container, rerender } = renderWorkspace(model, 'en');
+    selectDatasetAndFirstField(container, 'HR-JOB', 'dataset-job-01');
+    fireEvent.click(categoryButton(container, 'HR-COM'));
+    fireEvent.click(datasetCheckbox(container, 'dataset-communication-01'));
+    fireEvent.click(fieldCheckboxes(container, 'dataset-communication-01')[0]);
+    expect(container.querySelector('[data-hr-export-validation="valid"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-hr-export-selection-notice]')).not.toBeInTheDocument();
+
+    const changed = structuredClone(model);
+    const changedCommunication = changed.datasets.find((dataset) => dataset.datasetId === 'dataset-communication-01')!;
+    const changedTemplates = (changedCommunication.content as unknown as { templates: Array<Record<string, unknown>> }).templates;
+    changedTemplates[0] = { ...changedTemplates[0], subject: 'Changed without pruning' };
+    rerender(workspaceTree(changed));
+    expect(container.querySelector('[data-hr-export-selection-notice]')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-hr-export-validation="valid"]')).toBeInTheDocument();
+
+    const pruned = {
+      datasets: changed.datasets.filter((dataset) => dataset.datasetId !== 'dataset-communication-01'),
+      relationships: changed.relationships.filter(
+        (relationship) => relationship.fromDatasetId !== 'dataset-communication-01'
+          && relationship.toDatasetId !== 'dataset-communication-01',
+      ),
+    };
+    rerender(workspaceTree(pruned));
+    expect(container.querySelector('[data-hr-data-preview-dataset="dataset-communication-01"]')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-hr-data-preview-dataset="dataset-job-01"]')).toBeInTheDocument();
+    expect(fieldCheckboxes(container, 'dataset-job-01')[0]).toBeChecked();
+    expect(container.querySelector('[data-hr-export-validation="valid"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-hr-export-download]')).toBeEnabled();
+    expect(container.querySelector('[data-hr-export-selection-notice]')).toHaveTextContent('Selection updated.');
+  });
+
+  it('TC-03 keeps the German stale selection status exact', () => {
+    const model = fixtureModel();
+    const { container, rerender } = renderWorkspace(model, 'de');
+    selectDatasetAndFirstField(container, 'HR-COM', 'dataset-communication-01');
+    const pruned = {
+      datasets: model.datasets.filter((dataset) => dataset.datasetId !== 'dataset-communication-01'),
+      relationships: model.relationships.filter(
+        (relationship) => relationship.fromDatasetId !== 'dataset-communication-01'
+          && relationship.toDatasetId !== 'dataset-communication-01',
+      ),
+    };
+    rerender(workspaceTree(pruned));
+    expect(container.querySelector('[data-hr-export-selection-notice]')).toHaveTextContent('Auswahl aktualisiert.');
+  });
+
+  it('TC-04 shows the actual file extension in preview and preserves download extensions in German', () => {
+    const { container } = renderWorkspace(undefined, 'de');
+    selectDatasetAndFirstField(container, 'HR-JOB', 'dataset-job-01');
+    expect(container.querySelector('[data-hr-export-format-value]')).toHaveTextContent('JSON (.json)');
+    fireEvent.click(container.querySelector<HTMLInputElement>('[data-hr-export-format="markdown"]')!);
+    expect(container.querySelector('[data-hr-export-format-value]')).toHaveTextContent('MOCEF-Markdown (.md)');
+    expect(container.querySelector('[data-hr-export-format="markdown"]')?.closest('label')).toHaveTextContent('MOCEF-Markdown (.md)');
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
+    expect(downloads[0].fileName).toMatch(/\.md$/);
+  });
+
+  it('TC-05 object URL cleanup covers Escape, cancel, renewed download, normal download and anchor failure', () => {
+    const model = sensitiveFixtureModel();
+    const { container } = renderWorkspace(model, 'en');
+    selectHrComTemplates(container);
+    const sensitiveCheckbox = container.querySelector<HTMLInputElement>('[data-hr-export-include-sensitive]')!;
+    fireEvent.click(sensitiveCheckbox);
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
+    expect(container.querySelector('[data-hr-export-privacy-dialog]')).toBeInTheDocument();
+    expect(vi.mocked(URL.createObjectURL)).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(container.querySelector('[data-hr-export-privacy-dialog]')!, { key: 'Escape' });
+    expect(container.querySelector('[data-hr-export-privacy-dialog]')).not.toBeInTheDocument();
+    expect(vi.mocked(URL.createObjectURL)).not.toHaveBeenCalled();
+
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-dialog-cancel]')!);
+    expect(container.querySelector('[data-hr-export-privacy-dialog]')).not.toBeInTheDocument();
+    expect(vi.mocked(URL.createObjectURL)).not.toHaveBeenCalled();
+
+    vi.useFakeTimers();
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-dialog-confirm]')!);
+    expect(downloads).toHaveLength(1);
+    expect(vi.mocked(URL.createObjectURL)).toHaveBeenCalledTimes(1);
+    expect(document.querySelectorAll('a[download]')).toHaveLength(0);
+    expect(vi.mocked(URL.revokeObjectURL)).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1000);
+    expect(vi.mocked(URL.revokeObjectURL)).toHaveBeenCalledWith('blob:hr-mocef-w2-test');
+    vi.useRealTimers();
+
+    const before = vi.mocked(URL.createObjectURL).mock.calls.length;
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementationOnce(() => {
+      throw new Error('anchor click blocked');
+    });
+    vi.useFakeTimers();
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-dialog-confirm]')!);
+    expect(container.querySelector('[data-hr-export-download-status="error"]')).toHaveTextContent('The export could not be prepared');
+    expect(vi.mocked(URL.createObjectURL).mock.calls.length).toBe(before + 1);
+    expect(document.querySelectorAll('a[download]')).toHaveLength(0);
+    vi.advanceTimersByTime(1000);
+    expect(vi.mocked(URL.revokeObjectURL)).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it('TC-05 oversize export reports a safe error and never triggers a download', () => {
+    const model = fixtureModel();
+    const communication = model.datasets.find((dataset) => dataset.datasetId === 'dataset-communication-01')!;
+    const template = (communication.content as unknown as { templates: Array<Record<string, unknown>> }).templates[0]!;
+    const marker = 'SyntheticSecretMarker';
+    const body = `${'S'.repeat(50_000 - marker.length)}${marker}`;
+    communication.includedFields = ['templates'];
+    communication.content = {
+      templates: Array.from({ length: 22 }, (_, index) => ({
+        ...template,
+        templateId: `bulk-${index}`,
+        subject: 'Synthetic bulk template',
+        body,
+      })),
+    } as unknown as typeof communication.content;
+
+    const { container } = renderWorkspace(model, 'en');
+    selectHrComTemplates(container);
+    expect(container.querySelector('[data-hr-export-validation="valid"]')).toBeInTheDocument();
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[data-hr-export-download]')!);
+    const error = container.querySelector<HTMLElement>('[data-hr-export-download-status="error"]');
+    expect(error).toBeInTheDocument();
+    expect(error).toHaveTextContent('The export exceeds the 1 MB MOCEF limit');
+    expect(error).not.toHaveTextContent(marker);
+    expect(downloads).toHaveLength(0);
+    expect(vi.mocked(URL.createObjectURL)).not.toHaveBeenCalled();
+    expect(document.querySelectorAll('a[download]')).toHaveLength(0);
   });
 });
