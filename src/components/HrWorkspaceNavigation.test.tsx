@@ -471,7 +471,7 @@ describe.each(['de', 'en'] as const)(
       const topics = [...workspace.querySelectorAll<HTMLButtonElement>('[data-hr-data-category]')];
       expect(topics).toHaveLength(9);
       expect(workspace).toHaveTextContent(copy.dataWorkspaceTitle);
-      expect(workspace).toHaveTextContent(lang === 'de' ? 'MOCEF-Export ist hier nicht aktiviert' : 'MOCEF export is not enabled here');
+      expect(workspace).toHaveTextContent(lang === 'de' ? 'Exportvorschau' : 'Export preview');
 
       const jobTopic = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-JOB"]');
       expect(jobTopic).not.toBeNull();
@@ -490,8 +490,11 @@ describe.each(['de', 'en'] as const)(
       expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"]')).toBeInTheDocument();
       const fieldCheckboxes = [...workspace.querySelectorAll<HTMLInputElement>('.hr-data-workspace__fields input[type="checkbox"]')];
       expect(fieldCheckboxes).toHaveLength(4);
+      expect(fieldCheckboxes.every((checkbox) => !checkbox.checked)).toBe(true);
       fireEvent.click(fieldCheckboxes[0]);
-      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"] dl dt')).not.toHaveTextContent('Source');
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"] dl dt')).toHaveTextContent(lang === 'de' ? 'Quelle' : 'Source');
+      fireEvent.click(fieldCheckboxes[0]);
+      expect(workspace.querySelector('[data-hr-data-preview-dataset="hr-process-original"]')).toHaveTextContent(lang === 'de' ? 'Für jedes ausgewählte Dataset mindestens ein Feld auswählen' : 'Select fields for every selected dataset');
       const processTopicAgain = workspace.querySelector<HTMLButtonElement>('[data-hr-data-category="HR-PROC"]');
       expect(processTopicAgain).not.toBeNull();
       fireEvent.click(processTopicAgain!);
