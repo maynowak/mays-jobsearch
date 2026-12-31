@@ -1,5 +1,7 @@
 # MOCEF W1 Acceptance Proposal
 
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-08` is **`APPROVED`** (`APPROVED_SCOPE_REFINEMENT`; contract remains `DRAFT_UNPUBLISHED`); `OD-HR-MOCEF-FC-01` Option A is **`APPROVED`** as the phased in-memory development strategy; `OD-HR-MOCEF-W1-01` remains **`PENDING_OWNER`** and W1 implementation is **`NOT_AUTHORIZED`**; W2–W5 implementation is **`NOT_AUTHORIZED`**; W6 is `FUTURE_DISCOVERY_ONLY`. Historical discovery/proposal content below remains preserved as a snapshot. Current record: [MOCEF_SCOPE_APPROVAL_RECONCILIATION.md](MOCEF_SCOPE_APPROVAL_RECONCILIATION.md).
+
 | Feld | Wert |
 | --- | --- |
 | Task ID | `OD-HR-MOCEF-FC-01` |
@@ -13,7 +15,7 @@
 | Analysierte Produktquelle | `Mays Jobsearch 2.18.0` · `feature/jm-hr-ux-search-navigation-01` · `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` · Tree `a1faad6cd06c2a2cb8806877165638c141660cae` — ausschließlich lesend |
 | Main / Integration | `main 5ad627eaaf4287553759372afe8165bd567e2f36` · `integration 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe` — unverändert |
 | Produktziel | `A_LOCAL_HR_ASSISTANT` (`IN_MEMORY_ONLY`) |
-| Governance | `MOCEF_DISCOVERY: COMPLETE` · `MOCEF_PRODUCT_EXCHANGE: NOT_OPERATIONAL` · `OD-HR-08: PENDING_OWNER` · `OD-HR-MOCEF-FC-01: PENDING_OWNER` · `W1_IMPLEMENTATION: NOT_AUTHORIZED` · `W2–W5: NOT_AUTHORIZED` · `W6: FUTURE_DISCOVERY_ONLY` · `HR_PERSISTENCE: NOT_AUTHORIZED` · `R05: WAITING_FOR_OWNER` |
+| Governance | `MOCEF_DISCOVERY: COMPLETE` · `MOCEF_PRODUCT_EXCHANGE: NOT_OPERATIONAL` · `OD-HR-08: APPROVED_SCOPE_REFINEMENT` · `OD-HR-MOCEF-FC-01: APPROVED_OPTION_A` · `OD-HR-MOCEF-W1-01: PENDING_OWNER` · `W1_IMPLEMENTATION: NOT_AUTHORIZED` · `W2–W5: NOT_AUTHORIZED` · `W6: FUTURE_DISCOVERY_ONLY` · `HR_PERSISTENCE: NOT_AUTHORIZED` · `R05: WAITING_FOR_OWNER` |
 | Grenzen | Keine Produkt-/UI-/Backend-/Persistenz-/RIS-/AWS-/Terraform-/AI-Änderung; keine Tests/Browser-/AI-Ausführung; keine automatische Owner-Genehmigung; kein Push/PR/Merge/Release/Deployment. |
 
 ## 1. Statusregel
@@ -84,7 +86,7 @@ W1 liefert später Bausteine für Teile von `MC-01`/`MC-02`/`MC-03` (Builder-/Va
 
 ## 6. Spätere Ausführungs- und Nachweisregeln
 
-1. Vor Ausführung: `OD-HR-08` geklärt, `OD-HR-MOCEF-FC-01` entschieden, `OD-HR-MOCEF-W1-01` ausdrücklich erteilt; Privacy-Defaults bestätigt.
+1. Vor Ausführung: `OD-HR-08` `APPROVED_SCOPE_REFINEMENT` und `OD-HR-MOCEF-FC-01` Option A `APPROVED` (2026-12-31) sind geklärt; `OD-HR-MOCEF-W1-01` ist weiterhin `PENDING_OWNER` und muss ausdrücklich separat erteilt werden; Privacy-Defaults bestätigt.
 2. Jeder W1-UT-Fall dokumentiert Datum/Commit/Tree, Umgebung, synthetische Testdaten, Kommando und Output; kein PASS aus Codeinspektion allein.
 3. Ein `FAIL` wird nicht durch Umdeutung zu `PARTIAL`/PASS; Korrekturen erfordern eine neue Prüfung.
 4. Nach erfolgreicher W1-Prüfung wird nur W1 als technisch verifiziert dokumentiert; W2–W6, MC-01–18, Wave B, R05 und formale Abnahmen bleiben unverändert.

@@ -86,7 +86,7 @@ Kein Gate wird durch dieses Dokument als bestanden erklärt. Feature-Tests und P
 - **OD-HR-10:** unabhängige R05-Reviewperson und Ausführungsfreigabe; keine Selbstbewertung.
 - **OD-HR-11:** Integration/main/Production nur nach R05/Review und separater Freigabe.
 - **OD-HR-02/03:** Zielbild B/C bleiben nicht autorisiert und blockieren kein Target-A-Qualitätsgate, dürfen aber auch nicht als Release-Inhalt untergeschoben werden.
-- **OD-HR-08:** MOCEF-Export/Import bleibt Draft; keine Freigabe für HR-Datenexport.
+- **OD-HR-08:** `APPROVED_SCOPE_REFINEMENT` (2026-12-31): Vertrag bleibt `DRAFT_UNPUBLISHED`; interne deterministische In-Memory-Bibliotheksfunktionen nur nach separater Wellenfreigabe; user-facing Export/Import/Download/Apply/Konflikte/Veröffentlichung benötigen eigene Freigaben; `OD-HR-MOCEF-W1-01` `PENDING_OWNER`.
 
 ## 6. Offene Risiken und dokumentierte Residuals (nicht umklassifiziert)
 

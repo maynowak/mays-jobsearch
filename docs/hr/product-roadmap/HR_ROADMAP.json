@@ -20,8 +20,22 @@
     "targetA": "APPROVED_LOCAL_HR_ASSISTANT",
     "targetB": "OPTIONAL_NOT_AUTHORIZED",
     "targetC": "FUTURE_OPTION_NOT_AUTHORIZED",
-    "approvedOwnerDecisions": ["OD-HR-01", "OD-HR-05", "OD-HR-12"],
-    "pendingOwnerDecisions": ["OD-HR-02", "OD-HR-03", "OD-HR-04", "OD-HR-06", "OD-HR-07", "OD-HR-08", "OD-HR-09", "OD-HR-10", "OD-HR-11"],
+    "approvedOwnerDecisions": [
+      "OD-HR-01",
+      "OD-HR-05",
+      "OD-HR-12",
+      "OD-HR-08"
+    ],
+    "pendingOwnerDecisions": [
+      "OD-HR-02",
+      "OD-HR-03",
+      "OD-HR-04",
+      "OD-HR-06",
+      "OD-HR-07",
+      "OD-HR-09",
+      "OD-HR-10",
+      "OD-HR-11"
+    ],
     "waveAStatus": "OWNER_ACCEPTED",
     "waveAAcceptanceDecisionId": "OD-HR-WAVE-A-ACCEPTANCE-01",
     "waveAAcceptanceDecision": "ACCEPT_WAVE_A",
@@ -39,7 +53,19 @@
     "r05": "WAITING_FOR_OWNER",
     "main": "UNCHANGED",
     "release": "NOT_AUTHORIZED",
-    "schedulingPolicy": "No fixed delivery dates or version commitments; effort is relative S/M/L/XL planning estimate only."
+    "schedulingPolicy": "No fixed delivery dates or version commitments; effort is relative S/M/L/XL planning estimate only.",
+    "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
+    "mocefScopeApprovalStatus": "APPROVED",
+    "mocefContractVersion": "V1_ALPHA",
+    "mocefContractPublication": "DRAFT_UNPUBLISHED",
+    "mocefStrategy": "PHASED_IN_MEMORY_COMPLETION",
+    "mocefStrategyOption": "A",
+    "mocefStrategyApproved": true,
+    "mocefStrategyImplementationAuthorized": false,
+    "mocefW1Authorization": "PENDING_OWNER",
+    "mocefW2W5Implementation": "NOT_AUTHORIZED",
+    "mocefW6CareerCvStorageReuse": "FUTURE_DISCOVERY_ONLY",
+    "mocefScopeApprovalDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md"
   },
   "waves": [
     {
@@ -51,7 +77,9 @@
       "acceptanceStatus": "APPROVED",
       "acceptedAt": "2026-12-31",
       "objective": "Zielbild A (Local HR Assistant) als verbindliches Produktziel und präzisen Funktionsumfang definieren, Demo-/In-Memory-Grenzen und Akzeptanzkriterien festlegen sowie die notwendigen Owner-Entscheidungen vorbereiten.",
-      "deliverables": ["docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"],
+      "deliverables": [
+        "docs/hr/product-roadmap/HR_WAVE_A_PRODUCT_SPECIFICATION.md"
+      ],
       "ownerDecisionStatus": {
         "OD-HR-01": "APPROVED",
         "OD-HR-04": "PENDING_OWNER",
@@ -70,8 +98,18 @@
         "Persistenz, Backend, Rollen, Teamfunktionen oder ATS-Funktionen.",
         "R05-Ausführung, Merge, Release, Version/Tag, Deployment oder RIS-/AWS-Änderung."
       ],
-      "dependencies": ["M-HR-PRODUCT-ROADMAP-01 Abschluss", "Owner-Entscheidungen OD-HR-01 bis OD-HR-12"],
-      "reuseComponents": ["HR_PRODUCT_VISION.md", "HR_FEATURE_INVENTORY.json", "HR_GAP_ANALYSIS.md", "HR_ARCHITECTURE_REUSE.md", "HR_UX_ACCESSIBILITY_REGISTER.md", "bestehende HR-Berichte und Governance"],
+      "dependencies": [
+        "M-HR-PRODUCT-ROADMAP-01 Abschluss",
+        "Owner-Entscheidungen OD-HR-01 bis OD-HR-12"
+      ],
+      "reuseComponents": [
+        "HR_PRODUCT_VISION.md",
+        "HR_FEATURE_INVENTORY.json",
+        "HR_GAP_ANALYSIS.md",
+        "HR_ARCHITECTURE_REUSE.md",
+        "HR_UX_ACCESSIBILITY_REGISTER.md",
+        "bestehende HR-Berichte und Governance"
+      ],
       "acceptanceCriteria": [
         "Zielbild A ist durch explizite Owner-Entscheidung bestätigt oder abgelehnt.",
         "Scope, Nicht-Ziele, Nutzergruppen, Datenlebensdauer und Sicherheitsgrenzen sind eindeutig dokumentiert.",
@@ -84,7 +122,12 @@
       "dataImpact": "Keine Datenänderung; bestätigt In-Memory-only und verbietet Persistenz ohne separate B-Architektur.",
       "uxImpact": "Definiert sichtbare Local-Only-/Demo-Hinweise, Einstellungen-Erwartung und Nutzergrenzen.",
       "effortEstimate": "S",
-      "ownerDecisions": ["OD-HR-01", "OD-HR-04", "OD-HR-05", "OD-HR-12"],
+      "ownerDecisions": [
+        "OD-HR-01",
+        "OD-HR-04",
+        "OD-HR-05",
+        "OD-HR-12"
+      ],
       "entryGate": "Roadmap-Paket vollständig lokal validiert; Owner-Review begonnen.",
       "exitGate": "Wave-A-Spezifikation erstellt und lokal validiert; Target A durch OD-HR-01 bestätigt; In-Memory und deterministische Analyse durch OD-HR-05/12 bestätigt; Wave A durch OD-HR-WAVE-A-ACCEPTANCE-01 (ACCEPT_WAVE_A, APPROVED, 2026-12-31) OWNER_ACCEPTED; Findings/Residuals und OD-HR-04 weiter PENDING_OWNER; keine Implementierungs-/Wave-B–F-Freigabe."
     },
@@ -96,10 +139,15 @@
       "ownerScopeDecisionId": "OD-HR-WAVE-B-SCOPE-01",
       "ownerScopeDecision": "APPROVE_FOUR_SCOPE_PLANNING_ACTIONS",
       "ownerScopeDecisionDate": "2026-12-31",
-      "scopePlanningScope": ["WB-S01", "WB-S02", "WB-S03", "WB-S05"],
+      "scopePlanningScope": [
+        "WB-S01",
+        "WB-S02",
+        "WB-S03",
+        "WB-S05"
+      ],
       "implementationAuthorization": "NOT_AUTHORIZED",
       "acceptanceStatus": "NOT_STARTED",
-      "ownerScopePlanningNote": "Four planning/evidence actions approved under one separate Owner decision; original 12 product decisions unchanged (3 APPROVED / 9 PENDING_OWNER); implementation, browser tests, build, release and acceptance remain NOT_AUTHORIZED/NOT_STARTED.",
+      "ownerScopePlanningNote": "Four planning/evidence actions approved under one separate Owner decision; original 12 product decisions at time of Wave-B decision: 3 APPROVED / 9 PENDING_OWNER (historical snapshot; after OD-HR-08 scope approval current: 4 APPROVED / 8 PENDING_OWNER); implementation, browser tests, build, release and acceptance remain NOT_AUTHORIZED/NOT_STARTED.",
       "objective": "Bestehende HR-Qualität und Evidenz konsolidieren, offene UX-/Accessibility-Punkte gezielt prüfen und nur bei reproduzierten Befunden separat autorisierte Korrekturen vorbereiten.",
       "scope": [
         "F05-Restpunkt (editierbare Vorschau) gezielt reproduzieren und bewerten.",
@@ -114,8 +162,21 @@
         "Vollständige Neuausführung bereits grüner Suiten ohne konkreten Anlass.",
         "R05, Merge, Release, Deployment."
       ],
-      "dependencies": ["Wave A abgeschlossen oder Target-A-Scope bestätigt", "OD-HR-04", "OD-HR-06", "OD-HR-07", "bestehende Evidenz aus JM-HR-UX-SEARCH-NAVIGATION-01/02 und JM-HR-INTERVIEW-SAFETY-REMEDIATION-01"],
-      "reuseComponents": ["Vitest/jsdom-Komponenten- und Lib-Tests", "Playwright/Chromium-E2E-Muster", "bestehende Evidence-Closure", "useAccessibleDialog", "i18n DE/EN", "Design-System-Tokens/CSS"],
+      "dependencies": [
+        "Wave A abgeschlossen oder Target-A-Scope bestätigt",
+        "OD-HR-04",
+        "OD-HR-06",
+        "OD-HR-07",
+        "bestehende Evidenz aus JM-HR-UX-SEARCH-NAVIGATION-01/02 und JM-HR-INTERVIEW-SAFETY-REMEDIATION-01"
+      ],
+      "reuseComponents": [
+        "Vitest/jsdom-Komponenten- und Lib-Tests",
+        "Playwright/Chromium-E2E-Muster",
+        "bestehende Evidence-Closure",
+        "useAccessibleDialog",
+        "i18n DE/EN",
+        "Design-System-Tokens/CSS"
+      ],
       "acceptanceCriteria": [
         "F05 ist mit reproduzierbarem Befund oder als akzeptierter Restpunkt dokumentiert.",
         "Back-to-Top-/Demo-Reset-Punkt ist mit Messergebnissen je relevantem Viewport entweder reproduziert und separat zur Korrektur freigegeben oder als nicht reproduziert dokumentiert.",
@@ -128,7 +189,10 @@
       "dataImpact": "Keine Datenänderung; weiterhin lokal/in-memory.",
       "uxImpact": "Gezielte Prüfung von Fokus, Überdeckung, Mobile, Tastatur, Screenreader und Textklarheit; Korrekturen nur nach Reproduktion.",
       "effortEstimate": "S",
-      "ownerDecisions": ["OD-HR-06", "OD-HR-07"],
+      "ownerDecisions": [
+        "OD-HR-06",
+        "OD-HR-07"
+      ],
       "entryGate": "Wave A abgeschlossen; Target-A-Scope bestätigt; Wave-B-Scope-Planung durch OD-HR-WAVE-B-SCOPE-01 (APPROVED, 2026-12-31) dokumentiert; Verifikations-/Implementierungsausführung weiter separat freizugeben.",
       "exitGate": "Alle offenen UX-/A11y-Punkte bewertet; reproduzierte Befunde separat entschieden/korrigiert oder dokumentiert akzeptiert; Evidenz konsolidiert."
     },
@@ -149,8 +213,21 @@
         "PR-Review ersetzen, Merge, Release, Tag, Production-Deployment oder RIS/AWS-Änderung.",
         "Automatische Versionserhöhung oder Changelog-Änderung ohne Owner-Freigabe."
       ],
-      "dependencies": ["Wave A definiert", "Wave B Qualitätsgate", "OD-HR-09", "OD-HR-10", "OD-HR-11", "R05 WAITING_FOR_OWNER", "unabhängige Reviews"],
-      "reuseComponents": ["R05-Review-Paket", "docs/release-management/*", "bestehende Governance-/Audit-/Report-Tooling", "bestehende Vercel-Deployment-Policy"],
+      "dependencies": [
+        "Wave A definiert",
+        "Wave B Qualitätsgate",
+        "OD-HR-09",
+        "OD-HR-10",
+        "OD-HR-11",
+        "R05 WAITING_FOR_OWNER",
+        "unabhängige Reviews"
+      ],
+      "reuseComponents": [
+        "R05-Review-Paket",
+        "docs/release-management/*",
+        "bestehende Governance-/Audit-/Report-Tooling",
+        "bestehende Vercel-Deployment-Policy"
+      ],
       "acceptanceCriteria": [
         "Alle Release-/Merge-/Deployment-Abhängigkeiten und nicht autorisierten Schritte sind dokumentiert.",
         "R05-Status und Ziel sind unverändert und nicht als bestanden dargestellt.",
@@ -163,7 +240,11 @@
       "dataImpact": "Keine Datenänderung.",
       "uxImpact": "Keine UI-Änderung; Production-Akzeptanzkriterien für spätere separate Freigabe.",
       "effortEstimate": "S",
-      "ownerDecisions": ["OD-HR-09", "OD-HR-10", "OD-HR-11"],
+      "ownerDecisions": [
+        "OD-HR-09",
+        "OD-HR-10",
+        "OD-HR-11"
+      ],
       "entryGate": "Wave A/B Ergebnisse dokumentiert; Release-Readiness-Auftrag ausdrücklich erteilt.",
       "exitGate": "R05 abgeschlossen und akzeptiert, unabhängige Reviews abgeschlossen, explizite Integrations-/Merge-/Release-/Deployment-Entscheidungen dokumentiert; ohne diese bleibt der Status blockiert."
     },
@@ -183,8 +264,19 @@
         "Tatsächliche Persistenz von HR- oder Bewerberdaten.",
         "Echte Freigabe-/Versandprozesse."
       ],
-      "dependencies": ["OD-HR-02", "separate Architektur-/Sicherheits-/Datenschutz-/Betriebsprüfung", "Zielbild A abgeschlossen"],
-      "reuseComponents": ["bestehende OIDC/Cognito-Identitätsgrenzen", "WorkspaceMode/Dashboard-Shell", "HR-Komponenten", "HR-Contracts", "MOCEF-Low-Level-Utilities erst nach eigenem HR-Contract", "Test-/Governance-Infrastruktur"],
+      "dependencies": [
+        "OD-HR-02",
+        "separate Architektur-/Sicherheits-/Datenschutz-/Betriebsprüfung",
+        "Zielbild A abgeschlossen"
+      ],
+      "reuseComponents": [
+        "bestehende OIDC/Cognito-Identitätsgrenzen",
+        "WorkspaceMode/Dashboard-Shell",
+        "HR-Komponenten",
+        "HR-Contracts",
+        "MOCEF-Low-Level-Utilities erst nach eigenem HR-Contract",
+        "Test-/Governance-Infrastruktur"
+      ],
       "acceptanceCriteria": [
         "Nur Planung; keine Implementierung oder Datenhaltung.",
         "Rollen-/Rechte-/Mandantenmodell, Datenlebenszyklus, Audit und Missbrauchsgrenzen sind als offene Designentscheidungen beschrieben.",
@@ -196,7 +288,11 @@
       "dataImpact": "Würde erstmals persistente HR-/Teamdaten einführen; erfordert Rechtsgrundlage, Lösch-/Aufbewahrungskonzept und Betriebsvereinbarung/Compliance-Prüfung.",
       "uxImpact": "Neue Rollen-, Aufgaben-, Freigabe- und Kollaborationsoberflächen; nicht Teil von Target A.",
       "effortEstimate": "XL",
-      "ownerDecisions": ["OD-HR-02", "OD-HR-05", "OD-HR-11"],
+      "ownerDecisions": [
+        "OD-HR-02",
+        "OD-HR-05",
+        "OD-HR-11"
+      ],
       "entryGate": "Explizite Owner-Entscheidung für B-Planung; Target A abgeschlossen; Recht/Sicherheit/Betrieb einbezogen.",
       "exitGate": "Freigegebene B-Architektur- und Datenschutz-/Sicherheitsentscheidung mit Implementierungsbudget; ohne diese bleibt Wave D Planung."
     },
@@ -215,8 +311,19 @@
         "Externe API-Aufrufe, echte Nachrichten, Kalendereinträge, ATS-Schreibzugriffe oder RIS/AWS-Änderungen.",
         "Aktivieren von MOCEF-Export/Import oder HR-Dokument-/Diagramm-/AI-Adaptern."
       ],
-      "dependencies": ["OD-HR-08", "OD-HR-12", "Wave D oder separate Integrationsarchitektur", "Zielbild-A/B-Grenzen", "separate Datenschutz-/Sicherheitsprüfung"],
-      "reuseComponents": ["MOCEF-HR-Contract/Validator als Draft", "bestehende MOCEF-UI-/Konfliktmuster nur als Referenz", "bestehende Auth-/BFF-Grenzen nur nach Prüfung", "bestehende UI-Tokens/Komponenten"],
+      "dependencies": [
+        "OD-HR-08",
+        "OD-HR-12",
+        "Wave D oder separate Integrationsarchitektur",
+        "Zielbild-A/B-Grenzen",
+        "separate Datenschutz-/Sicherheitsprüfung"
+      ],
+      "reuseComponents": [
+        "MOCEF-HR-Contract/Validator als Draft",
+        "bestehende MOCEF-UI-/Konfliktmuster nur als Referenz",
+        "bestehende Auth-/BFF-Grenzen nur nach Prüfung",
+        "bestehende UI-Tokens/Komponenten"
+      ],
       "acceptanceCriteria": [
         "Nur Planung; kein aktiver Adapter/Export/Import/AI-Aufruf.",
         "Feldauswahl/Redaktion/Konflikt-/Versionierungsregeln sind als offene Entscheidungen sichtbar.",
@@ -228,7 +335,12 @@
       "dataImpact": "Datenexport/-import und externe Verarbeitung; erfordert Datenminimierung, Redaktion, Aufbewahrung/Löschung und Rechtsgrundlage.",
       "uxImpact": "Neue Import-/Export-/Konflikt-/Bestätigungsworkflows und klare externe Wirkungshinweise.",
       "effortEstimate": "XL",
-      "ownerDecisions": ["OD-HR-08", "OD-HR-12", "OD-HR-02", "OD-HR-03"],
+      "ownerDecisions": [
+        "OD-HR-08",
+        "OD-HR-12",
+        "OD-HR-02",
+        "OD-HR-03"
+      ],
       "entryGate": "Explizite Owner-Entscheidung für Integrationsplanung; MOCEF-/Rechts-/Sicherheitsprüfung; Zielbild A/B geklärt.",
       "exitGate": "Freigegebene Integrationsarchitektur, Redaktions-/Consent-Regeln und Sicherheits-/Datenschutzprüfung; keine Implementierung ohne separate Freigabe."
     },
@@ -247,8 +359,13 @@
         "Jede Implementierung, Datenhaltung, Integration, Veröffentlichung oder Freigabe.",
         "Bewerberdaten, Ranking-/Scoring-Funktionen oder operative Recruiting-Workflows."
       ],
-      "dependencies": ["OD-HR-03", "separate Produktcharta, Rechts-/DSFA-/Sicherheitsprüfung, Betriebsmodell"],
-      "reuseComponents": ["nur grundsätzliche UI-/Design-System-/Auth-/Test-Infrastruktur nach Prüfung; keine Career-Application-Semantik ungeprüft"],
+      "dependencies": [
+        "OD-HR-03",
+        "separate Produktcharta, Rechts-/DSFA-/Sicherheitsprüfung, Betriebsmodell"
+      ],
+      "reuseComponents": [
+        "nur grundsätzliche UI-/Design-System-/Auth-/Test-Infrastruktur nach Prüfung; keine Career-Application-Semantik ungeprüft"
+      ],
       "acceptanceCriteria": [
         "Status bleibt FUTURE_OPTION / NOT_AUTHORIZED.",
         "Keine Aussage, dass ATS-/Recruiting-Funktionen verfügbar oder freigegeben sind.",
@@ -260,9 +377,12 @@
       "dataImpact": "Würde Bewerber- und Recruitingdaten verarbeiten; nicht Teil von Target A/B.",
       "uxImpact": "Nicht definiert; würde eigenständige Recruiting-Produktoberflächen erfordern.",
       "effortEstimate": "XL",
-      "ownerDecisions": ["OD-HR-03"],
+      "ownerDecisions": [
+        "OD-HR-03"
+      ],
       "entryGate": "Explizite separate Produktcharta-/Discovery-Entscheidung durch Owner; Zielbild B gereift; Rechts-/Sicherheitsprüfung zugesagt.",
       "exitGate": "Go/No-Go-Entscheidung mit eigenem Budget, Recht/Compliance, Architektur und Sicherheitsplan; ohne diese bleibt Wave F außerhalb des Auftrags."
     }
-  ]
+  ],
+  "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01"
 }

@@ -145,7 +145,7 @@ Alle Entscheidungen mit Optionen, Empfehlung und Blockierwirkung stehen in [`HR_
 - **OD-HR-05** In-Memory-only-Grenze — **APPROVED** (`IN_MEMORY_ONLY_FOR_TARGET_A`, 2026-12-31)
 - **OD-HR-06** F05-Restpunkt (`PENDING_OWNER`)
 - **OD-HR-07** Back-to-Top/Demo-Reset-Reproduktion (`PENDING_OWNER`)
-- **OD-HR-08** MOCEF-Vertrag/Export-Scope (`PENDING_OWNER`)
+- **OD-HR-08** MOCEF-Vertrag/Export-Scope (`APPROVED_SCOPE_REFINEMENT`, 2026-12-31; Vertrag `DRAFT_UNPUBLISHED`; interne In-Memory-Bibliotheksfunktionen nur nach separater Wellenfreigabe; `OD-HR-MOCEF-W1-01` `PENDING_OWNER`)
 - **OD-HR-09** Versions-/Release-Fahrzeug (`PENDING_OWNER`)
 - **OD-HR-10** R05-Reviewer/Ziel (`PENDING_OWNER`)
 - **OD-HR-11** Integration/main/Production (`PENDING_OWNER`)

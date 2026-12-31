@@ -7,7 +7,7 @@
 | Ausführungsmodus | `CONTROLLED_DOCUMENTATION_RECONCILIATION` |
 | Datum | 2026-12-31 |
 | Baseline | `feature/jm-hr-ux-search-navigation-01` @ `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` |
-| Zielbild A | `APPROVED` — `A_LOCAL_HR_ASSISTANT` (OD-HR-01/05/12); Wave A **`OWNER_ACCEPTED`** (`OD-HR-WAVE-A-ACCEPTANCE-01`, 2026-12-31) |
+| Zielbild A | `APPROVED` — `A_LOCAL_HR_ASSISTANT` (OD-HR-01/05/12, plus OD-HR-08 scope refinement for internal MOCEF library functions); Wave A **`OWNER_ACCEPTED`** (`OD-HR-WAVE-A-ACCEPTANCE-01`, 2026-12-31) |
 | Zielbild B | `OPTIONAL_NOT_AUTHORIZED` |
 | Zielbild C | `FUTURE_OPTION_NOT_AUTHORIZED` |
 | Matrixquelle | [`HR_FEATURE_INVENTORY.json`](HR_FEATURE_INVENTORY.json) — unveränderte Feature-Klassifikation |
@@ -46,8 +46,8 @@ Die vollständige Feldmatrix mit `Feature-ID`, `HR-Modul`, `Ist-Funktion`, `Prod
 | `HR-BUR-01` | Bürokratie-Dashboard | 13 abgeleitete Kennzahlen; 0 gemessene Werte | A | `IMPLEMENTED_AND_TESTED` | Reine Ableitung | Keine gemessenen/Ersparnis-Claims | Basis/Quellen sichtbar; DE/EN | Dashboard, Analysen | Keine Historie/BI/Realized Savings | P2 | S | — | `hrBureaucracyDashboard.test.ts`, Dashboard-Test |
 | `HR-COMM-01` | Kommunikationsvorlagen | 7 Vorlagen, Validierung, Kopieren; kein Versand | A | `IMPLEMENTED_AND_TESTED` | In-Memory; Clipboard per Nutzeraktion | Kein Versand; Platzhalter nicht in Suche | Entwürfe/Validierung/Reset; DE/EN | CommunicationWorkspace, Templates | Kein Versand/CRM; Rechtsprüfung offen | P2 | S | OD-HR-01/12 | `hrCommunicationTemplates.test.ts`, Workspace-Tests |
 | `HR-SEARCH-01` | Zentrale HR-Suche | 11 Bereiche, Filter, Navigation; keine Persistenz/URL | A | `IMPLEMENTED_AND_TESTED` | Memo/Component-State | Read-only, keine Mutation/Netzwerk | UX 16/16, L18/18, 12/12 je Preview; SR offen | Search, Index, Shell, Module | Kein Deep-Link; feste 11 Bereiche | P2 | S | OD-HR-01/07 | `hrSearchIndex.test.ts`, Preview-/Closure-Evidenz |
-| `HR-DATA-01` | Datenarbeitsbereich | Preview/Selektion vorhanden; kein Export/Apply | A | `IMPLEMENTED_PARTIAL` | In-Memory-Auswahl | Read-only, keine Autorisation/Redaktion | Preview/Reset; DE/EN | DataWorkspace, hrWorkspaceData, MOCEF | Export/Import/Apply/Redaktion/Konflikte fehlen | P2 | M | OD-HR-08 | `hrWorkspaceData.test.ts`, `MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md` |
-| `HR-MOCEF-01` | HR-MOCEF-Vertrag | Vertrag/Validator/Serializer vorhanden; unpubliziert, keine UI | A/B | `IMPLEMENTED_PARTIAL` | Reine Bibliothek | Allowlist/1 MiB, inert; keine Auth-Tokens | Keine UI | `src/lib/mocef/hr/*` | Registry/UI/Repository/Export/Import fehlen | P3 | M | OD-HR-08/09 | `validator.test.ts` 7/7, Vertragsdoku |
+| `HR-DATA-01` | Datenarbeitsbereich | Preview/Selektion vorhanden; kein Export/Apply | A | `IMPLEMENTED_PARTIAL` | In-Memory-Auswahl | Read-only, keine Autorisation/Redaktion | Preview/Reset; DE/EN | DataWorkspace, hrWorkspaceData, MOCEF | Export/Import/Apply/Redaktion/Konflikte fehlen; W1 `PENDING_OWNER` | P2 | M | OD-HR-08 (APPROVED_SCOPE_REFINEMENT) / W1 pending | `hrWorkspaceData.test.ts`, `MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md` |
+| `HR-MOCEF-01` | HR-MOCEF-Vertrag | Vertrag/Validator/Serializer vorhanden; unpubliziert, keine UI | A/B | `IMPLEMENTED_PARTIAL` | Reine Bibliothek | Allowlist/1 MiB, inert; keine Auth-Tokens | Keine UI | `src/lib/mocef/hr/*` | Registry/UI/Repository/Export/Import fehlen; W1 `PENDING_OWNER` | P3 | M | OD-HR-08 (APPROVED_SCOPE_REFINEMENT) / W1 pending / OD-HR-09 | `validator.test.ts` 7/7, Vertragsdoku |
 | `HR-SETTINGS-01` | HR-Einstellungen | Platzhalter „nicht implementiert“ | A | `UI_PLACEHOLDER` | Keine Daten | Keine Eingaben/API/Storage | Klarer Empty-State; ggf. Navigation verwirrend | Shell, hrNavigation | Keine HR-Settings; Entscheidung nötig | P2 | S | OD-HR-04 | Navigation Platzhalter-Tests |
 | `HR-DOC-01` | Dokument-Export | Nur Vertragshinweise; kein Generator | A/B | `DOCUMENTED_ONLY` | Keine | Keine Ausgabe; CV-PDF nicht HR-Semantik | Keine UI | MOCEF-Vertrag | Vorlagen/Formate/Generator fehlen | P3 | M | OD-HR-08/09 | MOCEF-Vertragsdoku |
 | `HR-VIZ-01` | Visualisierung | Nur Metadaten; kein Renderer | A/B | `DOCUMENTED_ONLY` | Keine | Keine UI/Übertragung | Keine UI | MOCEF-Vertrag | Renderer/Präsentation fehlen | P3 | M | OD-HR-08 | MOCEF-Vertragsdoku |
@@ -63,8 +63,8 @@ Die vollständige Feldmatrix mit `Feature-ID`, `HR-Modul`, `Ist-Funktion`, `Prod
 1. **Target A ist bestätigt; Wave A ist angenommen.** Zielbild A (`A_LOCAL_HR_ASSISTANT`), In-Memory (`IN_MEMORY_ONLY_FOR_TARGET_A`) und deterministische Analyse (`EXISTING_DETERMINISTIC_ANALYSIS_ONLY`) sind durch `OD-HR-01/05/12` **APPROVED**; Wave A ist durch `OD-HR-WAVE-A-ACCEPTANCE-01` (`ACCEPT_WAVE_A`, `APPROVED`, 2026-12-31) **OWNER_ACCEPTED**; Findings/Residuals bleiben offen.
 2. **HR-Settings-Platzhalter.** Der Bereich Einstellungen ist absichtlich leer; ob er in Target A bleibt oder später gefüllt wird, ist offen (`OD-HR-04`).
 3. **Bewusst keine Persistenz.** Target A verliert Entwürfe bei Reload/Unmount; das ist durch `OD-HR-05` bestätigte Designentscheidung, kein Defekt, muss aber klar kommuniziert werden.
-4. **Datenexport nicht aktiv.** Data Workspace ist nur Vorschau; Export/Import/Apply/Redaktion/Konfliktlösung fehlen (`OD-HR-08` offen).
-5. **Dokumente/Diagramme/externe AI nicht implementiert.** Nur Vertragsmetadaten, keine Adapter; externe AI ist für Target A durch `OD-HR-12` ausgeschlossen, MOCEF-/Dokument-/Export-Scope bleibt offen (`OD-HR-08`).
+4. **Datenexport nicht aktiv.** Data Workspace ist nur Vorschau; Export/Import/Apply/Redaktion/Konfliktlösung fehlen. `OD-HR-08` ist als `APPROVED_SCOPE_REFINEMENT` genehmigt (Vertrag bleibt `DRAFT_UNPUBLISHED`; interne In-Memory-Bibliotheksfunktionen nur nach separater Wellenfreigabe); `OD-HR-MOCEF-FC-01` Option A ist als Entwicklungsstrategie genehmigt; `OD-HR-MOCEF-W1-01` bleibt `PENDING_OWNER`.
+5. **Dokumente/Diagramme/externe AI nicht implementiert.** Nur Vertragsmetadaten, keine Adapter; externe AI ist für Target A durch `OD-HR-12` ausgeschlossen; Dokument-/Visualisierungsadapter bleiben P3/Future und benötigen eigene Freigaben.
 6. **Zielbild B/C nicht vorhanden.** Mehrbenutzerrollen, Persistenz, gemeinsame Entwürfe, echte Freigaben, Audit, ATS/Recruiting sind vollständig zukünftige Optionen (`OD-HR-02`, `OD-HR-03` offen).
 
 ### 3.2 Implementierungs-/Qualitätslücken (innerhalb des vorhandenen lokalen Umfangs)
@@ -95,7 +95,7 @@ Die vollständige Feldmatrix mit `Feature-ID`, `HR-Modul`, `Ist-Funktion`, `Prod
 | `OD-HR-05` | In-Memory-only-Grenze | `APPROVED` (2026-12-31) | `IN_MEMORY_ONLY_FOR_TARGET_A`; Persistenz nur als separates B-Projekt |
 | `OD-HR-06` | F05 LOW | `PENDING_OWNER` | In Wave B gezielt reproduzieren/bewerten; kein Fix ohne Befund |
 | `OD-HR-07` | Back-to-Top/Demo-Reset + Reset-Abgrenzung | `PENDING_OWNER` | Gezielter Reproduktionstest in Wave B; kein Layoutfix ohne Befund |
-| `OD-HR-08` | MOCEF-Vertrag/Export/Import Scope | `PENDING_OWNER` | Draft/unpubliziert lassen; kein Export in Target A |
+| `OD-HR-08` | MOCEF-Vertrag/Export/Import Scope | `APPROVED` (2026-12-31) — `APPROVED_SCOPE_REFINEMENT` | Vertrag bleibt `DRAFT_UNPUBLISHED`; interne deterministische In-Memory-Bibliotheksfunktionen nur nach separater Wellenfreigabe; user-facing Export/Import/Download/Apply/Konflikte/Veröffentlichung nur mit eigenen Freigaben |
 | `OD-HR-09` | Versions-/Release-Fahrzeug | `PENDING_OWNER` | Keine Festlegung; 2.18.0-Preview ist keine Aufnahmefreigabe |
 | `OD-HR-10` | R05 Reviewer/Ziel | `PENDING_OWNER` | Unabhängige Reviewperson benennen; Ziel unverändert 368672c9 |
 | `OD-HR-11` | Integration/main/Production | `PENDING_OWNER` | Jetzt nicht autorisieren; nach R05/Review separat entscheiden |
@@ -111,7 +111,7 @@ Vollständige Optionen/Empfehlungen/Blockierwirkungen: [`HR_OWNER_DECISIONS.json
 | 2 | F05 und Back-to-Top/Demo-Reset gezielt prüfen; manuelle A11y-Prüfung ergänzen | UX-HR-01/02/03 | P1/P2 | S | B |
 | 3 | Einstellungen-Text/Demo-Reset-Abgrenzung klären; keine unnötige Feature-Erweiterung | OD-HR-04/07 | P2 | S | B |
 | 4 | R05-/Review-/Integrations-/Versionsgate vorbereiten und separat entscheiden | OD-HR-09/10/11 | P0 | S | C |
-| 5 | Erst danach: optionale B-/C-/Integrationsplanung | OD-HR-02/03/08 | P3 | XL | D/E/F |
+| 5 | Erst danach: optionale B-/C-/Integrationsplanung; MOCEF-Strategie Option A genehmigt, W1 separat `PENDING_OWNER` | OD-HR-02/03; OD-HR-08 APPROVED_SCOPE_REFINEMENT; OD-HR-MOCEF-W1-01 PENDING_OWNER | P3 | XL | D/E/F |
 
 ## 5. Abgrenzung
 

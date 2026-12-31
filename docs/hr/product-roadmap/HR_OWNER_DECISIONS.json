@@ -15,8 +15,22 @@
     "phase": "OWNER_DECISIONS_AND_WAVE_A",
     "approvedBy": "Owner",
     "approvedAt": "2026-12-31",
-    "approvedDecisions": ["OD-HR-01", "OD-HR-05", "OD-HR-12"],
-    "pendingDecisions": ["OD-HR-02", "OD-HR-03", "OD-HR-04", "OD-HR-06", "OD-HR-07", "OD-HR-08", "OD-HR-09", "OD-HR-10", "OD-HR-11"],
+    "approvedDecisions": [
+      "OD-HR-01",
+      "OD-HR-05",
+      "OD-HR-12",
+      "OD-HR-08"
+    ],
+    "pendingDecisions": [
+      "OD-HR-02",
+      "OD-HR-03",
+      "OD-HR-04",
+      "OD-HR-06",
+      "OD-HR-07",
+      "OD-HR-09",
+      "OD-HR-10",
+      "OD-HR-11"
+    ],
     "constraints": {
       "MAX_CONCURRENT_WORKSTREAMS": 2,
       "ALLOW_EXTRA_BILLING": false,
@@ -32,7 +46,9 @@
       "PRODUCTION_DEPLOYMENT": false,
       "R05_STATUS": "WAITING_FOR_OWNER",
       "R05_TARGET_CHANGE": false
-    }
+    },
+    "latestScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
+    "scopeApprovalNote": "OD-HR-08 scope refinement approved 2026-12-31; OD-HR-08 original recommendation/options retained in the decision entry. 12 original product decisions remain 4 APPROVED / 8 PENDING_OWNER; OD-HR-MOCEF-FC-01 and OD-HR-MOCEF-W1-01 are separate decisions outside the 12."
   },
   "reconciliationTaskId": "OD-HR-WAVE-A-ACCEPTANCE-01",
   "reconciliationPhase": "GOVERNANCE_RECONCILIATION",
@@ -176,10 +192,38 @@
       "approvedAt": "2026-12-31",
       "ownerEvidence": "Owner directive: M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition: OD-HR-01 status APPROVED, decision A_LOCAL_HR_ASSISTANT.",
       "priority": "P0",
-      "blockingFor": ["Wave A", "Wave B", "HR release scope"],
-      "relatedFeatures": ["HR-WM-01", "HR-NAV-01", "HR-JOB-01", "HR-REQ-01", "HR-WORK-01", "HR-INT-01", "HR-INT-SAFE-01", "HR-PROC-01", "HR-RED-01", "HR-APPR-01", "HR-DEAD-01", "HR-BUR-01", "HR-COMM-01", "HR-SEARCH-01", "HR-DATA-01"],
-      "relatedWaves": ["A", "B", "C"],
-      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json", "docs/HR_DEVELOPMENT_STATUS.md"]
+      "blockingFor": [
+        "Wave A",
+        "Wave B",
+        "HR release scope"
+      ],
+      "relatedFeatures": [
+        "HR-WM-01",
+        "HR-NAV-01",
+        "HR-JOB-01",
+        "HR-REQ-01",
+        "HR-WORK-01",
+        "HR-INT-01",
+        "HR-INT-SAFE-01",
+        "HR-PROC-01",
+        "HR-RED-01",
+        "HR-APPR-01",
+        "HR-DEAD-01",
+        "HR-BUR-01",
+        "HR-COMM-01",
+        "HR-SEARCH-01",
+        "HR-DATA-01"
+      ],
+      "relatedWaves": [
+        "A",
+        "B",
+        "C"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md",
+        "docs/hr/product-roadmap/HR_FEATURE_INVENTORY.json",
+        "docs/HR_DEVELOPMENT_STATUS.md"
+      ]
     },
     {
       "decisionId": "OD-HR-02",
@@ -193,10 +237,21 @@
       "recommendation": "Vorläufig zurückstellen; keine Implementierungs- oder Persistenzfreigabe, bis Zielbild A spezifiziert und ein separater B-Business-Case mit Recht/Sicherheit vorliegt.",
       "status": "PENDING_OWNER",
       "priority": "P2",
-      "blockingFor": ["Wave D"],
-      "relatedFeatures": ["HR-BACKEND-01", "HR-COLLAB-01", "HR-AI-01"],
-      "relatedWaves": ["D"],
-      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/hr/product-roadmap/HR_ARCHITECTURE_REUSE.md"]
+      "blockingFor": [
+        "Wave D"
+      ],
+      "relatedFeatures": [
+        "HR-BACKEND-01",
+        "HR-COLLAB-01",
+        "HR-AI-01"
+      ],
+      "relatedWaves": [
+        "D"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md",
+        "docs/hr/product-roadmap/HR_ARCHITECTURE_REUSE.md"
+      ]
     },
     {
       "decisionId": "OD-HR-03",
@@ -210,10 +265,19 @@
       "recommendation": "Als nicht autorisierte Langfristoption bestätigen; Target A/B nicht mit ATS-/Bewerberdaten vermischen.",
       "status": "PENDING_OWNER",
       "priority": "P3",
-      "blockingFor": ["Wave F"],
-      "relatedFeatures": ["HR-ATS-01"],
-      "relatedWaves": ["F"],
-      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/hr/product-roadmap/HR_GAP_ANALYSIS.md"]
+      "blockingFor": [
+        "Wave F"
+      ],
+      "relatedFeatures": [
+        "HR-ATS-01"
+      ],
+      "relatedWaves": [
+        "F"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md",
+        "docs/hr/product-roadmap/HR_GAP_ANALYSIS.md"
+      ]
     },
     {
       "decisionId": "OD-HR-04",
@@ -227,10 +291,23 @@
       "recommendation": "Platzhalter beibehalten, Erwartung im Text klären und keine HR-Settings-Funktion in Target A versprechen.",
       "status": "PENDING_OWNER",
       "priority": "P2",
-      "blockingFor": ["Wave A scope", "Wave B UX"],
-      "relatedFeatures": ["HR-SETTINGS-01", "HR-WM-01", "HR-NAV-01"],
-      "relatedWaves": ["A", "B"],
-      "evidence": ["src/components/HrWorkspaceShell.tsx", "docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-FINAL-ACCEPTANCE.md"]
+      "blockingFor": [
+        "Wave A scope",
+        "Wave B UX"
+      ],
+      "relatedFeatures": [
+        "HR-SETTINGS-01",
+        "HR-WM-01",
+        "HR-NAV-01"
+      ],
+      "relatedWaves": [
+        "A",
+        "B"
+      ],
+      "evidence": [
+        "src/components/HrWorkspaceShell.tsx",
+        "docs/reports/JM-HR-WORKSPACE-NAVIGATION-01-FINAL-ACCEPTANCE.md"
+      ]
     },
     {
       "decisionId": "OD-HR-05",
@@ -246,10 +323,27 @@
       "approvedAt": "2026-12-31",
       "ownerEvidence": "Owner directive: M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition: OD-HR-05 status APPROVED, decision IN_MEMORY_ONLY_FOR_TARGET_A.",
       "priority": "P0",
-      "blockingFor": ["Wave A scope", "Target A acceptance criteria", "Wave D"],
-      "relatedFeatures": ["HR-WM-01", "HR-JOB-01", "HR-OVERVIEW-01", "HR-DATA-01", "HR-BACKEND-01"],
-      "relatedWaves": ["A", "B", "D"],
-      "evidence": ["docs/hr/product-roadmap/HR_PRODUCT_VISION.md", "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md"]
+      "blockingFor": [
+        "Wave A scope",
+        "Target A acceptance criteria",
+        "Wave D"
+      ],
+      "relatedFeatures": [
+        "HR-WM-01",
+        "HR-JOB-01",
+        "HR-OVERVIEW-01",
+        "HR-DATA-01",
+        "HR-BACKEND-01"
+      ],
+      "relatedWaves": [
+        "A",
+        "B",
+        "D"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md",
+        "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md"
+      ]
     },
     {
       "decisionId": "OD-HR-06",
@@ -263,10 +357,21 @@
       "recommendation": "In Wave B gezielt reproduzieren und bewerten; keine vorsorgliche Produktänderung ohne reproduzierbaren Befund und Freigabe.",
       "status": "PENDING_OWNER",
       "priority": "P1",
-      "blockingFor": ["Wave B quality gate", "Target A acceptance"],
-      "relatedFeatures": ["HR-INT-01", "HR-INT-SAFE-01"],
-      "relatedWaves": ["B"],
-      "evidence": ["docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md", "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f09-f12-browser-result.json"]
+      "blockingFor": [
+        "Wave B quality gate",
+        "Target A acceptance"
+      ],
+      "relatedFeatures": [
+        "HR-INT-01",
+        "HR-INT-SAFE-01"
+      ],
+      "relatedWaves": [
+        "B"
+      ],
+      "evidence": [
+        "docs/reports/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01-EXECUTION-LOG.md",
+        "docs/evidence/JM-HR-INTERVIEW-SAFETY-REMEDIATION-01/preview-f09-f12-browser-result.json"
+      ]
     },
     {
       "decisionId": "OD-HR-07",
@@ -280,10 +385,23 @@
       "recommendation": "Gezielten Reproduktionstest in Wave B; keine Layoutänderung ohne reproduzierbaren Befund; lokale Reset-Abgrenzung dokumentieren.",
       "status": "PENDING_OWNER",
       "priority": "P2",
-      "blockingFor": ["Wave B UX gate"],
-      "relatedFeatures": ["HR-NAV-01", "HR-OVERVIEW-01", "HR-SEARCH-01"],
-      "relatedWaves": ["B"],
-      "evidence": ["docs/hr/product-roadmap/HR_UX_ACCESSIBILITY_REGISTER.md", "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md", "src/components/HrDemoOverview.tsx", "src/styles.css"]
+      "blockingFor": [
+        "Wave B UX gate"
+      ],
+      "relatedFeatures": [
+        "HR-NAV-01",
+        "HR-OVERVIEW-01",
+        "HR-SEARCH-01"
+      ],
+      "relatedWaves": [
+        "B"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_UX_ACCESSIBILITY_REGISTER.md",
+        "docs/reports/MAYS-HR-DATA-WORKSPACE-02-FUNCTIONAL-ACCEPTANCE.md",
+        "src/components/HrDemoOverview.tsx",
+        "src/styles.css"
+      ]
     },
     {
       "decisionId": "OD-HR-08",
@@ -295,12 +413,69 @@
         "Vertrag/Export/Import jetzt freigeben (nicht empfohlen; Konflikt-, Redaktions- und Datenschutzregeln fehlen)"
       ],
       "recommendation": "Draft/unpubliziert belassen; keine Export-/Import-Funktion in Target A; spätere Freigabe nur mit Redaktions-/Feldautorisierung, Konfliktregeln und Datenschutzprüfung.",
-      "status": "PENDING_OWNER",
+      "status": "APPROVED",
       "priority": "P2",
-      "blockingFor": ["Wave E", "HR-DATA-01 export scope", "HR-MOCEF-01 publication"],
-      "relatedFeatures": ["HR-DATA-01", "HR-MOCEF-01", "HR-DOC-01", "HR-VIZ-01"],
-      "relatedWaves": ["A", "E"],
-      "evidence": ["docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md", "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-SCHEMA-REGISTRY-V1.json"]
+      "blockingFor": [
+        "Wave E",
+        "HR-DATA-01 export scope",
+        "HR-MOCEF-01 publication"
+      ],
+      "relatedFeatures": [
+        "HR-DATA-01",
+        "HR-MOCEF-01",
+        "HR-DOC-01",
+        "HR-VIZ-01"
+      ],
+      "relatedWaves": [
+        "A",
+        "E"
+      ],
+      "evidence": [
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-SCHEMA-REGISTRY-V1.json",
+        "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md"
+      ],
+      "historicalStatus": "PENDING_OWNER",
+      "ownerDecision": "APPROVED_SCOPE_REFINEMENT",
+      "approvedAt": "2026-12-31",
+      "ownerEvidence": "Owner approval: OWNER APPROVAL — OD-HR-MOCEF-SCOPE-APPROVAL-01 (EXPLICITLY_GRANTED, 2026-12-31). mays.hr-workspace-exchange v1 Alpha remains DRAFT_UNPUBLISHED. Internal deterministic in-memory library functions for HR-MOCEF completion are permitted only when the respective implementation wave is separately authorized. User-facing export/import/download/apply/conflict handling/publication require separate Owner approvals. Historical decision template and rationale remain preserved.",
+      "scopeRefinement": {
+        "decision": "APPROVED_SCOPE_REFINEMENT",
+        "contractVersion": "V1_ALPHA",
+        "publication": "DRAFT_UNPUBLISHED",
+        "allowed": [
+          "internal deterministic in-memory library functions for future HR-MOCEF completion, only after separate implementation-wave authorization"
+        ],
+        "requiresSeparateOwnerApproval": [
+          "user-facing export",
+          "import",
+          "download",
+          "apply",
+          "conflict handling",
+          "publication"
+        ],
+        "implementationAuthorized": false,
+        "historicalTemplatePreserved": true
+      },
+      "statusHistory": [
+        {
+          "status": "PENDING_OWNER",
+          "recordedAt": "2026-12-31",
+          "note": "Original roadmap state and recommendation preserved in this entry."
+        },
+        {
+          "status": "APPROVED",
+          "decision": "APPROVED_SCOPE_REFINEMENT",
+          "approvedAt": "2026-12-31",
+          "taskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
+          "ownerApproval": "EXPLICITLY_GRANTED"
+        }
+      ],
+      "scopeApprovalEvidence": [
+        "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md",
+        "Owner approval: OWNER APPROVAL — OD-HR-MOCEF-SCOPE-APPROVAL-01"
+      ],
+      "relatedMOCEFDecisionId": "OD-HR-MOCEF-FC-01"
     },
     {
       "decisionId": "OD-HR-09",
@@ -314,10 +489,22 @@
       "recommendation": "Jetzt keine Versionsfestlegung; 2.18.0-Previews sind keine Aufnahmefreigabe. Entscheidung nach R05-Abschluss und Wave-A/B-Ergebnissen.",
       "status": "PENDING_OWNER",
       "priority": "P2",
-      "blockingFor": ["Wave C", "release preparation"],
-      "relatedFeatures": ["HR-WM-01", "HR-NAV-01", "HR-MOCEF-01"],
-      "relatedWaves": ["C"],
-      "evidence": ["docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md", "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-INTEGRATION-READINESS.md"]
+      "blockingFor": [
+        "Wave C",
+        "release preparation"
+      ],
+      "relatedFeatures": [
+        "HR-WM-01",
+        "HR-NAV-01",
+        "HR-MOCEF-01"
+      ],
+      "relatedWaves": [
+        "C"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md",
+        "docs/reports/JM-HR-UX-SEARCH-NAVIGATION-INTEGRATION-READINESS.md"
+      ]
     },
     {
       "decisionId": "OD-HR-10",
@@ -331,10 +518,20 @@
       "recommendation": "Unabhängige Reviewerin/Reviewer benennen und R05-Ausführung nur nach dokumentierter Unabhängigkeitsbestätigung autorisieren; keine Commander-Selbstbewertung.",
       "status": "PENDING_OWNER",
       "priority": "P0",
-      "blockingFor": ["Wave C", "integration", "release"],
+      "blockingFor": [
+        "Wave C",
+        "integration",
+        "release"
+      ],
       "relatedFeatures": [],
-      "relatedWaves": ["C"],
-      "evidence": ["docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md", "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md", "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-02A-REVIEW-TARGET-CONFIRMATION.md"]
+      "relatedWaves": [
+        "C"
+      ],
+      "evidence": [
+        "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md",
+        "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-01-HUMAN-REVIEWER-AUTHORIZATION.md",
+        "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/OD-R05-02A-REVIEW-TARGET-CONFIRMATION.md"
+      ]
     },
     {
       "decisionId": "OD-HR-11",
@@ -348,10 +545,22 @@
       "recommendation": "Jetzt keine Freigabe; Integrations-, Main- und Production-Entscheidung bleiben getrennte, spätere Gates nach R05/Review.",
       "status": "PENDING_OWNER",
       "priority": "P0",
-      "blockingFor": ["Wave C", "releases", "production"],
-      "relatedFeatures": ["HR-WM-01", "HR-NAV-01"],
-      "relatedWaves": ["C"],
-      "evidence": ["docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md", "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md"]
+      "blockingFor": [
+        "Wave C",
+        "releases",
+        "production"
+      ],
+      "relatedFeatures": [
+        "HR-WM-01",
+        "HR-NAV-01"
+      ],
+      "relatedWaves": [
+        "C"
+      ],
+      "evidence": [
+        "docs/hr/product-roadmap/HR_RELEASE_DEPENDENCIES.md",
+        "docs/evidence/MAYS-JOBSEARCH-MAIN-INTEGRATION-PREPARATION-01/r05-review-package/R05-REVIEW-PACKAGE.md"
+      ]
     },
     {
       "decisionId": "OD-HR-12",
@@ -370,10 +579,93 @@
       "additionalAiBilling": false,
       "ownerEvidence": "Owner directive: M-HR-PRODUCT-ROADMAP-01 — Owner Decisions & Wave A — Product Definition: OD-HR-12 status APPROVED, decision EXISTING_DETERMINISTIC_ANALYSIS_ONLY, external_ai_calls false, additional_ai_billing false.",
       "priority": "P1",
-      "blockingFor": ["Wave A scope", "Wave E/F"],
-      "relatedFeatures": ["HR-AI-01", "HR-INT-01", "HR-INT-SAFE-01", "HR-COMM-01"],
-      "relatedWaves": ["A", "E", "F"],
-      "evidence": ["docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md", "docs/hr/product-roadmap/HR_PRODUCT_VISION.md"]
+      "blockingFor": [
+        "Wave A scope",
+        "Wave E/F"
+      ],
+      "relatedFeatures": [
+        "HR-AI-01",
+        "HR-INT-01",
+        "HR-INT-SAFE-01",
+        "HR-COMM-01"
+      ],
+      "relatedWaves": [
+        "A",
+        "E",
+        "F"
+      ],
+      "evidence": [
+        "docs/architecture/hr-intelligence/MAYS-HR-MOCEF-EXCHANGE-CONTRACT-V1.md",
+        "docs/hr/product-roadmap/HR_PRODUCT_VISION.md"
+      ]
     }
-  ]
+  ],
+  "mocefScopeApprovalDecision": {
+    "taskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01",
+    "decisionId": "OD-HR-MOCEF-FC-01",
+    "relatedProductDecisionId": "OD-HR-08",
+    "decisionType": "MOCEF_FUNCTIONAL_COMPLETION_STRATEGY",
+    "decision": "AUTHORIZE_PHASED_IN_MEMORY_MOCEF_FUNCTIONAL_COMPLETION",
+    "approvedOption": "A",
+    "status": "APPROVED",
+    "decisionDate": "2026-12-31",
+    "ownerApproval": "EXPLICITLY_GRANTED",
+    "scope": {
+      "productTarget": "A_LOCAL_HR_ASSISTANT",
+      "contractVersion": "V1_ALPHA",
+      "contractPublication": "DRAFT_UNPUBLISHED",
+      "strategy": "PHASED_IN_MEMORY_COMPLETION",
+      "waves": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "implementationWaveAuthorizationRequired": true
+    },
+    "implementation": {
+      "strategyApproved": true,
+      "wave1": "PENDING_OWNER",
+      "wave2": "NOT_AUTHORIZED",
+      "wave3": "NOT_AUTHORIZED",
+      "wave4": "NOT_AUTHORIZED",
+      "wave5": "NOT_AUTHORIZED",
+      "implementationAuthorized": false,
+      "implementationAuthorizations": 0
+    },
+    "storage": {
+      "persistence": "NOT_AUTHORIZED",
+      "careerCvReuse": "FUTURE_DISCOVERY_ONLY"
+    },
+    "preservedGovernance": {
+      "OD_HR_05": "IN_MEMORY_ONLY_FOR_TARGET_A",
+      "OD_HR_11": "PENDING_OWNER",
+      "externalAi": "NOT_AUTHORIZED",
+      "risExtension": "NOT_AUTHORIZED",
+      "waveBImplementation": "NOT_AUTHORIZED",
+      "r05": {
+        "status": "WAITING_FOR_OWNER",
+        "reviewedCases": 0,
+        "totalCases": 42
+      }
+    },
+    "w1Authorization": {
+      "decisionId": "OD-HR-MOCEF-W1-01",
+      "status": "PENDING_OWNER",
+      "implementationAuthorized": false,
+      "note": "W1 scope is defined; implementation requires separate explicit Owner authorization after this governance reconciliation."
+    },
+    "productDecisionCount": {
+      "total": 12,
+      "approved": 4,
+      "pending": 8,
+      "note": "OD-HR-08 scope refinement approved; OD-HR-MOCEF-FC-01 and OD-HR-MOCEF-W1-01 are separate decisions outside the 12 original product decisions."
+    },
+    "historicalContentPreserved": true,
+    "ownerEvidence": "Owner approval: OWNER APPROVAL — OD-HR-MOCEF-SCOPE-APPROVAL-01 (EXPLICITLY_GRANTED, 2026-12-31): OD-HR-08 APPROVED_SCOPE_REFINEMENT; OD-HR-MOCEF-FC-01 OPTION A APPROVED as development strategy; OD-HR-MOCEF-W1-01 PENDING_OWNER; no automatic implementation or test authorization.",
+    "ownerDecisionDocument": "docs/hr/product-roadmap/mocef-functional-completion/MOCEF_SCOPE_APPROVAL_RECONCILIATION.md",
+    "nextAction": "OD-HR-MOCEF-W1-01 — SEPARATE_IMPLEMENTATION_AUTHORIZATION"
+  },
+  "mocefScopeApprovalTaskId": "OD-HR-MOCEF-SCOPE-APPROVAL-01"
 }

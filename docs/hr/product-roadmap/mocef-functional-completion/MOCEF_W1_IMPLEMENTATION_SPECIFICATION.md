@@ -1,5 +1,7 @@
 # MOCEF W1 Implementation Specification
 
+> **Owner Decision Reconciliation (2026-12-31):** `OD-HR-08` is **`APPROVED`** (`APPROVED_SCOPE_REFINEMENT`; contract remains `DRAFT_UNPUBLISHED`); `OD-HR-MOCEF-FC-01` Option A is **`APPROVED`** as the phased in-memory development strategy; `OD-HR-MOCEF-W1-01` remains **`PENDING_OWNER`** and W1 implementation is **`NOT_AUTHORIZED`**; W2–W5 implementation is **`NOT_AUTHORIZED`**; W6 is `FUTURE_DISCOVERY_ONLY`. Historical discovery/proposal content below remains preserved as a snapshot. Current record: [MOCEF_SCOPE_APPROVAL_RECONCILIATION.md](MOCEF_SCOPE_APPROVAL_RECONCILIATION.md).
+
 | Feld | Wert |
 | --- | --- |
 | Task ID | `OD-HR-MOCEF-FC-01` |
@@ -13,7 +15,7 @@
 | Analysierte Produktquelle | `Mays Jobsearch 2.18.0` · `feature/jm-hr-ux-search-navigation-01` · `a88c2f7a63873c2e50d2c400b1f60b4e90f5bcef` · Tree `a1faad6cd06c2a2cb8806877165638c141660cae` — ausschließlich lesend |
 | Main / Integration | `main 5ad627eaaf4287553759372afe8165bd567e2f36` · `integration 9a72dab7cf1d6d97aa27ae81b2999e137009cbbe` — unverändert |
 | Produktziel | `A_LOCAL_HR_ASSISTANT` (`IN_MEMORY_ONLY`) |
-| Governance | `MOCEF_DISCOVERY: COMPLETE` · `MOCEF_PRODUCT_EXCHANGE: NOT_OPERATIONAL` · `OD-HR-08: PENDING_OWNER` · `OD-HR-MOCEF-FC-01: PENDING_OWNER` · `W1_IMPLEMENTATION: NOT_AUTHORIZED` · `W2–W5: NOT_AUTHORIZED` · `W6: FUTURE_DISCOVERY_ONLY` · `HR_PERSISTENCE: NOT_AUTHORIZED` · `R05: WAITING_FOR_OWNER` |
+| Governance | `MOCEF_DISCOVERY: COMPLETE` · `MOCEF_PRODUCT_EXCHANGE: NOT_OPERATIONAL` · `OD-HR-08: APPROVED_SCOPE_REFINEMENT` · `OD-HR-MOCEF-FC-01: APPROVED_OPTION_A` · `OD-HR-MOCEF-W1-01: PENDING_OWNER` · `W1_IMPLEMENTATION: NOT_AUTHORIZED` · `W2–W5: NOT_AUTHORIZED` · `W6: FUTURE_DISCOVERY_ONLY` · `HR_PERSISTENCE: NOT_AUTHORIZED` · `R05: WAITING_FOR_OWNER` |
 | Grenzen | Keine Produkt-/UI-/Backend-/Persistenz-/RIS-/AWS-/Terraform-/AI-Änderung; keine Tests/Browser-/AI-Ausführung; keine automatische Owner-Genehmigung; kein Push/PR/Merge/Release/Deployment. |
 
 ## 1. Status und Scope
@@ -173,15 +175,16 @@ acceptanceCriteria:
 - 'W1-AC-12: scope integrity: only W1 library/test files; existing contract/validator/serializer/read-model/UI unchanged; no fabricated datasets
   for empty categories (W1-UT-11/12)'
 dependencies:
-- OD-HR-08 owner scope clarification/resolution (currently PENDING_OWNER; existing recommendation currently limits Target A export/import)
-- OD-HR-MOCEF-FC-01 owner decision (currently PENDING_OWNER; option A recommended, B/C/D alternatives unchanged)
-- OD-HR-MOCEF-W1-01 explicit separate owner authorization (currently NOT_GRANTED)
+- OD-HR-08 — APPROVED_SCOPE_REFINEMENT (2026-12-31; contract remains DRAFT_UNPUBLISHED; internal deterministic in-memory library functions allowed
+  only for separately authorized waves)
+- OD-HR-MOCEF-FC-01 — APPROVED_OPTION_A (2026-12-31; development strategy only; W1–W5 remain separately authorization-gated)
+- OD-HR-MOCEF-W1-01 — PENDING_OWNER (separate W1 implementation authorization not granted)
 - 'W1 privacy default confirmation: explicit field opt-in; HR-COM placeholderValues excluded unless explicitly selected; no W1 redaction claim'
 - Existing OD-HR-05 IN_MEMORY_ONLY and OD-HR-12 deterministic local/no external AI (APPROVED; binding)
 - Existing HR contract/schema/validator/serializer/read-model at product source a88c2f7
 risks:
-- 'Owner scope conflict: OD-HR-08 recommendation currently says no export/import in Target A; W1 must wait for explicit owner resolution and must
-  not be treated as authorized.'
+- 'Scope boundary: OD-HR-08 scope refinement permits internal in-memory library functions only for separately authorized waves; user-facing export/import/download/apply/conflict/publication
+  still require separate Owner approvals.'
 - 'Reference filtering may hide unselected provenance: top-level origin/relationship refs are filtered by design; content-level refs are untouched
   and semantic validator gaps (Gap 05) remain documented.'
 - 'Privacy expectation mismatch: W1 does not implement redaction/masking; explicit field opt-in prevents accidental inclusion but HR-COM placeholder
@@ -273,7 +276,7 @@ export function buildHrMocefExchange(
 
 | Kategorie | Inhalt |
 | --- | --- |
-| Voraussetzungen | `OD-HR-08` Klärung; `OD-HR-MOCEF-FC-01` Entscheidung; `OD-HR-MOCEF-W1-01` separate Freigabe; Privacy-Default-Bestätigung; `OD-HR-05`/`OD-HR-12` bindend; Produktquelle `a88c2f7` als lesende Basis. |
+| Voraussetzungen | `OD-HR-08` `APPROVED_SCOPE_REFINEMENT` und `OD-HR-MOCEF-FC-01` Option A `APPROVED` (2026-12-31); `OD-HR-MOCEF-W1-01` weiter `PENDING_OWNER`/separate Freigabe erforderlich; Privacy-Default-Bestätigung für W1; `OD-HR-05`/`OD-HR-12` bindend; Produktquelle `a88c2f7` als lesende Basis. |
 | Technisch | Bestehende Typen/Validator/Serializer müssen unverändert bleiben; Referenzfilterung und kanonische Reihenfolge müssen mit Validator-Invarianten übereinstimmen; Top-Level-Referenzfilterung vs. Content-Referenzen dokumentieren; keine neue Validator-Semantik in W1. |
 | Risiken | Scope Creep zu UI/Import/Apply/Persistence; falsche Privacy-Erwartung (W1 redigiert nicht); unbemerkte Provenienzverluste durch Filterung; Abhängigkeit von späterer `OD-HR-08`-Scope-Klärung; Tests dürfen nicht als Produkt-/MC-Abnahme gelten. |
 | Gegenmaßnahmen | `filesExpected`/Non-Goals strikt prüfen; explizite Testfälle W1-UT-01..12; `validateHrMocefExchange` als Pflichtgate; keine `Date`/`Math.random`; Code-Review auf unveränderte Bestandsdateien; separate Akzeptanz-/Owner-Gates. |
