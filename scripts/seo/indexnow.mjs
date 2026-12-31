@@ -9,9 +9,16 @@
 import { closeSync, constants, openSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import {
+  PUBLIC_INDEXABLE_ROUTES,
+  SITE_HOST,
+  SITE_ORIGIN,
+  getCampaignAssetRouteMap,
+  getApprovedCampaignRoutes,
+  getPublicIndexableRoutes,
+} from "./public-routes.mjs";
 
-export const SITE_HOST = "www.mays-job-matcher.app";
-export const SITE_ORIGIN = `https://${SITE_HOST}`;
+export { PUBLIC_INDEXABLE_ROUTES, SITE_HOST, SITE_ORIGIN };
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 const HTTP_STATUS_MIN = 100;
 const HTTP_STATUS_MAX = 599;
@@ -29,28 +36,6 @@ function classifyHttpStatus(status) {
   if (status === 202) return "processing";
   return "not_accepted";
 }
-
-export const PUBLIC_INDEXABLE_ROUTES = [
-  "/",
-  "/ki-jobsuche",
-  "/job-matching",
-  "/bewerbungsverwaltung",
-  "/lebenslauf-analyse",
-  "/ats-analyse",
-  "/berufsfelder/softwareentwicklung",
-  "/berufsfelder/cloud-engineering",
-  "/berufsfelder/it-administration",
-  "/berufsfelder/devops",
-  "/berufsfelder/it-security",
-  "/berufsfelder/it-oeffentlicher-dienst",
-  "/regionen/frankfurt-am-main",
-  "/regionen/darmstadt",
-  "/regionen/rhein-main",
-  "/regionen/mainz",
-  "/datenschutz",
-  "/impressum",
-  "/datenschutzprinzipien",
-];
 
 const LEGAL_ROUTES = ["/datenschutz", "/impressum", "/datenschutzprinzipien"];
 
@@ -78,7 +63,7 @@ export function isCanonicalProductionHost(value) {
   );
 }
 
-export function isPublicIndexableUrl(value) {
+export function isPublicIndexableUrl(value, routes = PUBLIC_INDEXABLE_ROUTES) {
   let url;
   try {
     url = new URL(String(value));
@@ -93,15 +78,19 @@ export function isPublicIndexableUrl(value) {
   if (url.search || url.hash) return false;
   const pathname = url.pathname;
   if (pathname.length > 1 && pathname.endsWith("/")) return false;
-  return PUBLIC_INDEXABLE_ROUTES.includes(pathname);
+  return routes.includes(pathname);
 }
 
 /**
  * Maps changed repository files to the public pages they can affect.
  * Private routes and technical files deliberately produce no URL.
+ * Campaign routes are only mapped after all gates + release approval make
+ * them publicly eligible; drafts produce no IndexNow URL.
  */
-export function mapChangedFilesToUrls(files) {
+export function mapChangedFilesToUrls(files, { routesRegistry = null } = {}) {
   const urls = new Set();
+  const approvedCampaignRoutes = getApprovedCampaignRoutes(routesRegistry || undefined);
+  const campaignAssetMap = getCampaignAssetRouteMap(routesRegistry || undefined);
   for (const raw of files) {
     const file = String(raw).trim().replace(/^\.\//, "");
     if (!file) continue;
@@ -171,6 +160,29 @@ export function mapChangedFilesToUrls(files) {
       for (const route of shared) urls.add(canonicalUrl(route));
       continue;
     }
+    // Campaign pages: only approved/eligible routes; unapproved drafts map to nothing.
+    if (file === "public/campaign/campaign.css") {
+      for (const route of approvedCampaignRoutes) urls.add(canonicalUrl(route.path));
+      continue;
+    }
+    if (file.startsWith("public/campaign-assets/")) {
+      const parts = file.split("/");
+      const folder = parts[2] || "";
+      const language = parts[3] || "";
+      for (const entry of campaignAssetMap) {
+        if (entry.assetFolder && entry.assetFolder === folder && entry.language === language) {
+          urls.add(canonicalUrl(entry.path));
+        }
+      }
+      continue;
+    }
+    if (file.startsWith("public/wehe-du-benutzt-es/") || file.startsWith("public/en/wehe-du-benutzt-es/")) {
+      const matched = [...approvedCampaignRoutes]
+        .sort((a, b) => b.path.length - a.path.length)
+        .find((route) => file === `public${route.path}/index.html` || file.startsWith(`public${route.path}/`));
+      if (matched) urls.add(canonicalUrl(matched.path));
+      continue;
+    }
     if (file.startsWith("public/images/") || /^public\/[^/]+\.(webp|png|jpg|jpeg|svg|css|js)$/.test(file)) {
       urls.add(canonicalUrl("/"));
       continue;
@@ -199,8 +211,8 @@ export function loadIndexNowKey(root = process.cwd()) {
   return { key, keyFile: `public/${file}`, keyLocation: `${SITE_ORIGIN}/${file}` };
 }
 
-export function buildPayload(keyInfo, urls) {
-  if (!Array.isArray(urls) || urls.some((url) => !isPublicIndexableUrl(url))) {
+export function buildPayload(keyInfo, urls, routes = PUBLIC_INDEXABLE_ROUTES) {
+  if (!Array.isArray(urls) || urls.some((url) => !isPublicIndexableUrl(url, routes))) {
     throw new Error("refusing non-canonical or non-public URL in payload");
   }
   return {
@@ -216,9 +228,9 @@ export function buildPayload(keyInfo, urls) {
  * is validated at the network boundary and classified into a fixed status; the
  * file never receives arbitrary response headers or bodies.
  */
-export function buildResultFile(result) {
+export function buildResultFile(result, routes = PUBLIC_INDEXABLE_ROUTES) {
   const urls = Array.isArray(result.urls) ? result.urls : [];
-  if (urls.some((url) => !isPublicIndexableUrl(url))) {
+  if (urls.some((url) => !isPublicIndexableUrl(url, routes))) {
     throw new Error("refusing to persist a non-public URL");
   }
   const status = result.statusClass === "processing" ? 202 : result.statusClass === "accepted" ? 200 : 0;
@@ -231,7 +243,7 @@ export function buildResultFile(result) {
   };
 }
 
-export function writeResultFile(root, resultFile, result) {
+export function writeResultFile(root, resultFile, result, routes = PUBLIC_INDEXABLE_ROUTES) {
   if (!resultFile) return null;
   if (typeof resultFile !== "string" || !resultFile.trim() || resultFile.includes("\0") || isAbsolute(resultFile)) {
     throw new Error("result-file must be a relative path inside the repository root");
@@ -259,7 +271,7 @@ export function writeResultFile(root, resultFile, result) {
     throw error;
   }
   try {
-    writeFileSync(fd, `${JSON.stringify(buildResultFile(result), null, 2)}\n`, "utf8");
+    writeFileSync(fd, `${JSON.stringify(buildResultFile(result, routes), null, 2)}\n`, "utf8");
   } finally {
     closeSync(fd);
   }
@@ -274,17 +286,19 @@ export async function runIndexNow({
   fetchImpl = globalThis.fetch,
   root = process.cwd(),
   log = console.log,
+  routesRegistry = null,
 } = {}) {
+  const indexableRoutes = getPublicIndexableRoutes(routesRegistry || undefined);
   const explicit = urls.map((value) => {
-    if (!isPublicIndexableUrl(value)) {
+    if (!isPublicIndexableUrl(value, indexableRoutes)) {
       throw new Error(`refusing non-canonical or non-public URL: ${value}`);
     }
     return value;
   });
-  const initial = allPublic ? PUBLIC_INDEXABLE_ROUTES.map(canonicalUrl) : [];
-  const mapped = mapChangedFilesToUrls(changedFiles);
+  const initial = allPublic ? indexableRoutes.map(canonicalUrl) : [];
+  const mapped = mapChangedFilesToUrls(changedFiles, { routesRegistry });
   for (const url of mapped) {
-    if (!isPublicIndexableUrl(url)) {
+    if (!isPublicIndexableUrl(url, indexableRoutes)) {
       throw new Error(`refusing non-canonical or non-public URL: ${url}`);
     }
   }
@@ -296,7 +310,7 @@ export async function runIndexNow({
   }
 
   const keyInfo = loadIndexNowKey(root);
-  const payload = buildPayload(keyInfo, all);
+  const payload = buildPayload(keyInfo, all, indexableRoutes);
 
   if (!submit) {
     log(`IndexNow dry-run: ${all.length} URL(s); no network request.`);

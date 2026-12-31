@@ -1,0 +1,2754 @@
+{
+  "schemaVersion": 1,
+  "registry": "campaign-routes",
+  "taskId": "MAYS-MARKETING-CAMPAIGN-01-WAVE-B",
+  "baselineSha": "5ad627eaaf4287553759372afe8165bd567e2f36",
+  "baselineVersion": "2.17.5",
+  "source": {
+    "taskId": "MAYS-MARKETING-CAMPAIGN-01-CLEAN-PUBLIC-PREVIEW",
+    "baselineSha": "5ad627eaaf4287553759372afe8165bd567e2f36",
+    "note": "Public preview-safe structural registry; internal campaign materials excluded."
+  },
+  "host": "https://www.mays-job-matcher.app",
+  "releaseApproval": {
+    "approved": false,
+    "approvedAt": null,
+    "approvalRef": null,
+    "scope": null,
+    "productionDeploymentApproved": false,
+    "indexNowApproved": false,
+    "mergeApproved": false,
+    "note": "PUBLICATION = NOT_AUTHORIZED; MERGE = NOT_AUTHORIZED; PRODUCTION_DEPLOYMENT = NOT_AUTHORIZED; INDEXNOW = NOT_AUTHORIZED; RIS = FROZEN."
+  },
+  "gateIds": [
+    "PG01",
+    "PG02",
+    "PG03",
+    "PG04",
+    "PG05",
+    "PG06",
+    "PG07"
+  ],
+  "gateDefinitions": [
+    {
+      "id": "PG01",
+      "name": "Copy und Markenintegrität",
+      "nameEn": "Copy and brand integrity",
+      "appliesTo": "hub and all 13 motifs, per language",
+      "requirement": "Publication readiness review required before any public release.",
+      "evidenceRequired": "Evidence required before any production publication.",
+      "approvalType": "CONTENT_APPROVAL"
+    },
+    {
+      "id": "PG02",
+      "name": "Claims und Preisaussagen",
+      "nameEn": "Claims and pricing",
+      "appliesTo": "hub and all 13 motifs, per language",
+      "requirement": "Publication readiness review required before any public release.",
+      "evidenceRequired": "Evidence required before any production publication.",
+      "approvalType": "CONTENT_APPROVAL"
+    },
+    {
+      "id": "PG03",
+      "name": "Datenschutz, Recht und Tracking",
+      "nameEn": "Privacy, legal and tracking",
+      "appliesTo": "hub and all 13 motifs, per language",
+      "requirement": "Publication readiness review required before any public release.",
+      "evidenceRequired": "Evidence required before any production publication.",
+      "approvalType": "LEGAL_PRIVACY_APPROVAL"
+    },
+    {
+      "id": "PG04",
+      "name": "Visuelles System und versionierte Assets",
+      "nameEn": "Visual system and versioned assets",
+      "appliesTo": "hub and all 13 motifs, per language and format",
+      "requirement": "Publication readiness review required before any public release.",
+      "evidenceRequired": "Evidence required before any production publication.",
+      "approvalType": "VISUAL_APPROVAL"
+    },
+    {
+      "id": "PG05",
+      "name": "HR-Gate und P13-Finale",
+      "nameEn": "HR gate and P13 finale",
+      "appliesTo": "all routes (HR restrictions); P13 additionally mandatory explicit reveal gate",
+      "requirement": "Publication readiness review required before any public release.",
+      "evidenceRequired": "Evidence required before any production publication.",
+      "approvalType": "HR_GATE_APPROVAL"
+    },
+    {
+      "id": "PG06",
+      "name": "Sprache, Metadaten und Indexierbarkeit",
+      "nameEn": "Language, metadata and indexability",
+      "appliesTo": "hub and all 13 motifs, per language route",
+      "requirement": "Publication readiness review required before any public release.",
+      "evidenceRequired": "Evidence required before any production publication.",
+      "approvalType": "PUBLICATION_APPROVAL"
+    },
+    {
+      "id": "PG07",
+      "name": "Release- und Publikationsfreigabe",
+      "nameEn": "Release and publication approval",
+      "appliesTo": "hub and all 13 motifs; per publication cohort and channel",
+      "requirement": "Publication readiness review required before any public release.",
+      "evidenceRequired": "Evidence required before any production publication.",
+      "approvalType": "PUBLICATION_APPROVAL"
+    }
+  ],
+  "lifecycleVocabulary": [
+    "ROUTE_DEFINED",
+    "TEMPLATE_READY",
+    "CONTENT_DRAFT",
+    "ASSET_PENDING",
+    "OWNER_APPROVED",
+    "PREVIEW_READY",
+    "PUBLICATION_READY",
+    "PUBLISHED"
+  ],
+  "conventions": {
+    "canonical": "clean campaign URL, no UTM/query/hash; root brand URL remains https://www.mays-job-matcher.app/",
+    "deRoutePrefix": "/wehe-du-benutzt-es",
+    "enRoutePrefix": "/en/wehe-du-benutzt-es",
+    "hubSlug": "wehe-du-benutzt-es",
+    "pathPattern": "^(/en)?/wehe-du-benutzt-es(?:/[a-z0-9-]+)?$",
+    "sitemapPolicy": "baseline 19 until approved; only routes with PG01-PG07 PASS + explicit release approval + valid lastmod may enter sitemap",
+    "indexNowPolicy": "no live submission; same eligibility as sitemap; separate approval required"
+  },
+  "routes": [
+    {
+      "routeId": "HUB-DE",
+      "kind": "hub",
+      "motifId": null,
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/",
+      "productCtaResolved": "/",
+      "productCtaNote": "Preview-safe structural route.",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es",
+      "hreflangGroup": "campaign-hub",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es",
+        "en": "/en/wehe-du-benutzt-es",
+        "xDefault": "/wehe-du-benutzt-es",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Wehe du benutzt es – Design-Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "Design-Preview des Kampagnen-Hubs mit 13 Motivstrukturen. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p01-weeeehe/de/MAYS-WEHE-P01-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": null,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "HUB-EN",
+      "kind": "hub",
+      "motifId": null,
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/",
+      "productCtaResolved": "/",
+      "productCtaNote": "Preview-safe structural route.",
+      "alternateLanguagePath": "/wehe-du-benutzt-es",
+      "hreflangGroup": "campaign-hub",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es",
+        "en": "/en/wehe-du-benutzt-es",
+        "xDefault": "/wehe-du-benutzt-es",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Wehe du benutzt es – Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet. Design preview only, not published.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p01-weeeehe/en/MAYS-WEHE-P01-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": null,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P01-DE",
+      "kind": "motif",
+      "motifId": "P01",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/weeeehe",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/weeeehe",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/weeeehe/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/",
+      "productCtaResolved": "/",
+      "productCtaNote": "Preview-safe structural route.",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/weeeehe",
+      "hreflangGroup": "campaign-motif-p01",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/weeeehe",
+        "en": "/en/wehe-du-benutzt-es/weeeehe",
+        "xDefault": "/wehe-du-benutzt-es/weeeehe",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "KI-Jobsuche & Bewerbungsmanagement | Mays-Jobsearch",
+      "metaDescriptionReference": "Jobsuche, Matching, ATS-Analyse und Bewerbungsmanagement in einem Arbeitsbereich. Starte die Jobsuche ohne Anmeldung – Konditionen und Grenzen beachten.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p01-weeeehe/de/MAYS-WEHE-P01-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 1,
+      "visualPilot": true,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "BLOCKED",
+          "note": "Claims verification pending before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P01-EN",
+      "kind": "motif",
+      "motifId": "P01",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/weeeehe",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/weeeehe",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/weeeehe/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/",
+      "productCtaResolved": "/",
+      "productCtaNote": "Preview-safe structural route.",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/weeeehe",
+      "hreflangGroup": "campaign-motif-p01",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/weeeehe",
+        "en": "/en/wehe-du-benutzt-es/weeeehe",
+        "xDefault": "/wehe-du-benutzt-es/weeeehe",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "KI-Jobsuche & Bewerbungsmanagement | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p01-weeeehe/en/MAYS-WEHE-P01-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 1,
+      "visualPilot": true,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "BLOCKED",
+          "note": "Claims verification pending before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P02-DE",
+      "kind": "motif",
+      "motifId": "P02",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/unbekannt",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/unbekannt",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/unbekannt/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/ki-jobsuche",
+      "productCtaResolved": "/ki-jobsuche",
+      "productCtaNote": "Preview-safe structural route.",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/unbekannt",
+      "hreflangGroup": "campaign-motif-p02",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/unbekannt",
+        "en": "/en/wehe-du-benutzt-es/unbekannt",
+        "xDefault": "/wehe-du-benutzt-es/unbekannt",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Job-Matching für passende Stellenangebote | Mays-Jobsearch",
+      "metaDescriptionReference": "Job-Matching, ATS-Analyse, Lebenslauf und Bewerbungsverwaltung in einem Arbeitsbereich. Arbeitsstand der Design-Preview.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p02-unbekannt/de/MAYS-WEHE-P02-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 2,
+      "visualPilot": true,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P02-EN",
+      "kind": "motif",
+      "motifId": "P02",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/unbekannt",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/unbekannt",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/unbekannt/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/ki-jobsuche",
+      "productCtaResolved": "/ki-jobsuche",
+      "productCtaNote": "Preview-safe structural route.",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/unbekannt",
+      "hreflangGroup": "campaign-motif-p02",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/unbekannt",
+        "en": "/en/wehe-du-benutzt-es/unbekannt",
+        "xDefault": "/wehe-du-benutzt-es/unbekannt",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Job-Matching | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p02-unbekannt/en/MAYS-WEHE-P02-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 2,
+      "visualPilot": true,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P03-DE",
+      "kind": "motif",
+      "motifId": "P03",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/papier",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/papier",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/papier/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/papier",
+      "hreflangGroup": "campaign-motif-p03",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/papier",
+        "en": "/en/wehe-du-benutzt-es/papier",
+        "xDefault": "/wehe-du-benutzt-es/papier",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P03 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P03. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p03-papier/de/MAYS-WEHE-P03-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 7,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P03-EN",
+      "kind": "motif",
+      "motifId": "P03",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/papier",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/papier",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/papier/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/papier",
+      "hreflangGroup": "campaign-motif-p03",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/papier",
+        "en": "/en/wehe-du-benutzt-es/papier",
+        "xDefault": "/wehe-du-benutzt-es/papier",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P03 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p03-papier/en/MAYS-WEHE-P03-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 7,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P04-DE",
+      "kind": "motif",
+      "motifId": "P04",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/aktenschrank",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/aktenschrank",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/aktenschrank/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/aktenschrank",
+      "hreflangGroup": "campaign-motif-p04",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/aktenschrank",
+        "en": "/en/wehe-du-benutzt-es/aktenschrank",
+        "xDefault": "/wehe-du-benutzt-es/aktenschrank",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P04 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P04. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p04-aktenschrank/de/MAYS-WEHE-P04-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 3,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P04-EN",
+      "kind": "motif",
+      "motifId": "P04",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/aktenschrank",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/aktenschrank",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/aktenschrank/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/aktenschrank",
+      "hreflangGroup": "campaign-motif-p04",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/aktenschrank",
+        "en": "/en/wehe-du-benutzt-es/aktenschrank",
+        "xDefault": "/wehe-du-benutzt-es/aktenschrank",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P04 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p04-aktenschrank/en/MAYS-WEHE-P04-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 3,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P05-DE",
+      "kind": "motif",
+      "motifId": "P05",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/ats",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/ats",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/ats/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/ats",
+      "hreflangGroup": "campaign-motif-p05",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/ats",
+        "en": "/en/wehe-du-benutzt-es/ats",
+        "xDefault": "/wehe-du-benutzt-es/ats",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P05 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P05. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p05-ats/de/MAYS-WEHE-P05-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 4,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P05-EN",
+      "kind": "motif",
+      "motifId": "P05",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/ats",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/ats",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/ats/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/ats",
+      "hreflangGroup": "campaign-motif-p05",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/ats",
+        "en": "/en/wehe-du-benutzt-es/ats",
+        "xDefault": "/wehe-du-benutzt-es/ats",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P05 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p05-ats/en/MAYS-WEHE-P05-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 4,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P06-DE",
+      "kind": "motif",
+      "motifId": "P06",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/anschreiben",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/anschreiben",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/anschreiben/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/anschreiben",
+      "hreflangGroup": "campaign-motif-p06",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/anschreiben",
+        "en": "/en/wehe-du-benutzt-es/anschreiben",
+        "xDefault": "/wehe-du-benutzt-es/anschreiben",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P06 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P06. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p06-anschreiben/de/MAYS-WEHE-P06-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 8,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P06-EN",
+      "kind": "motif",
+      "motifId": "P06",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/anschreiben",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/anschreiben",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/anschreiben/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/anschreiben",
+      "hreflangGroup": "campaign-motif-p06",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/anschreiben",
+        "en": "/en/wehe-du-benutzt-es/anschreiben",
+        "xDefault": "/wehe-du-benutzt-es/anschreiben",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P06 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p06-anschreiben/en/MAYS-WEHE-P06-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 8,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P07-DE",
+      "kind": "motif",
+      "motifId": "P07",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/lebenslauf",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/lebenslauf",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/lebenslauf/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/lebenslauf",
+      "hreflangGroup": "campaign-motif-p07",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/lebenslauf",
+        "en": "/en/wehe-du-benutzt-es/lebenslauf",
+        "xDefault": "/wehe-du-benutzt-es/lebenslauf",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P07 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P07. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p07-lebenslauf/de/MAYS-WEHE-P07-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 9,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P07-EN",
+      "kind": "motif",
+      "motifId": "P07",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/lebenslauf",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/lebenslauf",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/lebenslauf/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/lebenslauf",
+      "hreflangGroup": "campaign-motif-p07",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/lebenslauf",
+        "en": "/en/wehe-du-benutzt-es/lebenslauf",
+        "xDefault": "/wehe-du-benutzt-es/lebenslauf",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P07 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p07-lebenslauf/en/MAYS-WEHE-P07-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 9,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P08-DE",
+      "kind": "motif",
+      "motifId": "P08",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/mocef",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/mocef",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/mocef/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/mocef",
+      "hreflangGroup": "campaign-motif-p08",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/mocef",
+        "en": "/en/wehe-du-benutzt-es/mocef",
+        "xDefault": "/wehe-du-benutzt-es/mocef",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P08 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P08. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p08-mocef/de/MAYS-WEHE-P08-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 5,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P08-EN",
+      "kind": "motif",
+      "motifId": "P08",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/mocef",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/mocef",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/mocef/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/mocef",
+      "hreflangGroup": "campaign-motif-p08",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/mocef",
+        "en": "/en/wehe-du-benutzt-es/mocef",
+        "xDefault": "/wehe-du-benutzt-es/mocef",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P08 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p08-mocef/en/MAYS-WEHE-P08-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 5,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P09-DE",
+      "kind": "motif",
+      "motifId": "P09",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/interview",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/interview",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/interview/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/interview",
+      "hreflangGroup": "campaign-motif-p09",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/interview",
+        "en": "/en/wehe-du-benutzt-es/interview",
+        "xDefault": "/wehe-du-benutzt-es/interview",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P09 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P09. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p09-interview/de/MAYS-WEHE-P09-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 10,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P09-EN",
+      "kind": "motif",
+      "motifId": "P09",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/interview",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/interview",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/interview/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/interview",
+      "hreflangGroup": "campaign-motif-p09",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/interview",
+        "en": "/en/wehe-du-benutzt-es/interview",
+        "xDefault": "/wehe-du-benutzt-es/interview",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P09 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p09-interview/en/MAYS-WEHE-P09-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 10,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P10-DE",
+      "kind": "motif",
+      "motifId": "P10",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/planung",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/planung",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/planung/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/planung",
+      "hreflangGroup": "campaign-motif-p10",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/planung",
+        "en": "/en/wehe-du-benutzt-es/planung",
+        "xDefault": "/wehe-du-benutzt-es/planung",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P10 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P10. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p10-planung/de/MAYS-WEHE-P10-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 11,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P10-EN",
+      "kind": "motif",
+      "motifId": "P10",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/planung",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/planung",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/planung/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/planung",
+      "hreflangGroup": "campaign-motif-p10",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/planung",
+        "en": "/en/wehe-du-benutzt-es/planung",
+        "xDefault": "/wehe-du-benutzt-es/planung",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P10 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p10-planung/en/MAYS-WEHE-P10-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 11,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P11-DE",
+      "kind": "motif",
+      "motifId": "P11",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/diagramme",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/diagramme",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/diagramme/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/diagramme",
+      "hreflangGroup": "campaign-motif-p11",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/diagramme",
+        "en": "/en/wehe-du-benutzt-es/diagramme",
+        "xDefault": "/wehe-du-benutzt-es/diagramme",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P11 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P11. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p11-diagramme/de/MAYS-WEHE-P11-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 6,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P11-EN",
+      "kind": "motif",
+      "motifId": "P11",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/diagramme",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/diagramme",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/diagramme/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/diagramme",
+      "hreflangGroup": "campaign-motif-p11",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/diagramme",
+        "en": "/en/wehe-du-benutzt-es/diagramme",
+        "xDefault": "/wehe-du-benutzt-es/diagramme",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P11 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p11-diagramme/en/MAYS-WEHE-P11-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 6,
+      "visualPilot": false,
+      "visualNextCandidate": true,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P12-DE",
+      "kind": "motif",
+      "motifId": "P12",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/datenschutz",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/datenschutz",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/datenschutz/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/datenschutz",
+      "hreflangGroup": "campaign-motif-p12",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/datenschutz",
+        "en": "/en/wehe-du-benutzt-es/datenschutz",
+        "xDefault": "/wehe-du-benutzt-es/datenschutz",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P12 · Designentwurf | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview für Motiv P12. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p12-datenschutz/de/MAYS-WEHE-P12-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 12,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P12-EN",
+      "kind": "motif",
+      "motifId": "P12",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/datenschutz",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/datenschutz",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/datenschutz/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/datenschutz",
+      "hreflangGroup": "campaign-motif-p12",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/datenschutz",
+        "en": "/en/wehe-du-benutzt-es/datenschutz",
+        "xDefault": "/wehe-du-benutzt-es/datenschutz",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P12 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p12-datenschutz/en/MAYS-WEHE-P12-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 12,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P13-DE",
+      "kind": "motif",
+      "motifId": "P13",
+      "language": "de",
+      "status": "STRUCTURAL_PREPARED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/wehe-du-benutzt-es/hr-ausblick",
+      "canonical": "https://www.mays-job-matcher.app/wehe-du-benutzt-es/hr-ausblick",
+      "plannedStaticFile": "public/wehe-du-benutzt-es/hr-ausblick/index.html",
+      "parentHub": "/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/en/wehe-du-benutzt-es/hr-ausblick",
+      "hreflangGroup": "campaign-motif-p13",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/hr-ausblick",
+        "en": "/en/wehe-du-benutzt-es/hr-ausblick",
+        "xDefault": "/wehe-du-benutzt-es/hr-ausblick",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "P13 · Ausblick in Vorbereitung | Mays-Jobsearch",
+      "metaDescriptionReference": "Designentwurf zur technischen Preview. Dieses Motiv befindet sich in Entwicklung; Inhalte werden vor Veröffentlichung geprüft.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p13-hr-ausblick/de/MAYS-WEHE-P13-C2-DE-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 13,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ASSET_PENDING",
+        "history": [
+          "ROUTE_DEFINED",
+          "TEMPLATE_READY",
+          "CONTENT_DRAFT",
+          "ASSET_PENDING"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "BLOCKED",
+          "note": "HR gate pending before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    },
+    {
+      "routeId": "P13-EN",
+      "kind": "motif",
+      "motifId": "P13",
+      "language": "en",
+      "status": "ROUTE_DEFINED_CONTENT_BLOCKED",
+      "publicationStatus": "NOT_AUTHORIZED",
+      "implementationStatus": "WAVE_B_FOUNDATION_PREVIEW_ONLY",
+      "path": "/en/wehe-du-benutzt-es/hr-ausblick",
+      "canonical": "https://www.mays-job-matcher.app/en/wehe-du-benutzt-es/hr-ausblick",
+      "plannedStaticFile": "public/en/wehe-du-benutzt-es/hr-ausblick/index.html",
+      "parentHub": "/en/wehe-du-benutzt-es",
+      "brandLink": "https://www.mays-job-matcher.app/",
+      "productCtaTarget": "/wehe-du-benutzt-es",
+      "productCtaResolved": "/wehe-du-benutzt-es",
+      "productCtaNote": "Campaign hub overview (preview-safe draft).",
+      "alternateLanguagePath": "/wehe-du-benutzt-es/hr-ausblick",
+      "hreflangGroup": "campaign-motif-p13",
+      "hreflang": {
+        "de": "/wehe-du-benutzt-es/hr-ausblick",
+        "en": "/en/wehe-du-benutzt-es/hr-ausblick",
+        "xDefault": "/wehe-du-benutzt-es/hr-ausblick",
+        "emissionPolicy": "ONLY_WHEN_BOTH_LANGUAGE_ROUTES_ARE_PUBLIC_ELIGIBLE_AND_PUBLISHED"
+      },
+      "seoTitleReference": "Motiv P13 · Design Preview | Mays-Jobsearch",
+      "metaDescriptionReference": "English preview content is not available yet.",
+      "linkPreviewAssetProposed": "https://www.mays-job-matcher.app/campaign-assets/p13-hr-ausblick/en/MAYS-WEHE-P13-C2-EN-LINK-v01.png",
+      "rolloutGroup": "design-preview",
+      "openOwnerDecisions": [
+        "content-review-pending"
+      ],
+      "visualOrder": 13,
+      "visualPilot": false,
+      "visualNextCandidate": false,
+      "lifecycle": {
+        "state": "ROUTE_DEFINED",
+        "history": [
+          "ROUTE_DEFINED"
+        ]
+      },
+      "gates": {
+        "PG01": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG02": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG03": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG04": {
+          "status": "OPEN",
+          "note": "Open publication review required before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG05": {
+          "status": "BLOCKED",
+          "note": "HR gate pending before any public release.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG06": {
+          "status": "BLOCKED",
+          "note": "English content and legal approval pending; no English preview rendered.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        },
+        "PG07": {
+          "status": "OPEN",
+          "note": "Release and publication approval required; no public campaign release authorized.",
+          "evidenceRefs": [],
+          "updatedAt": null
+        }
+      },
+      "lastmod": null,
+      "publicationDecision": "EXCLUDED_FROM_PUBLICATION",
+      "eligibleForPublication": false,
+      "sitemapEligible": false,
+      "indexNowEligible": false,
+      "sitemapStatus": "NOT_LISTED",
+      "indexNowStatus": "NOT_SUBMITTED"
+    }
+  ],
+  "summary": {
+    "totalRoutes": 28,
+    "deRoutes": 14,
+    "enRoutes": 14,
+    "hubRoutes": 2,
+    "motifRoutes": 26,
+    "entities": 14,
+    "gateAssessments": 196,
+    "gateCounts": {
+      "OPEN": 178,
+      "BLOCKED": 18,
+      "PASS": 0
+    },
+    "publicationEligible": 0,
+    "sitemapEligible": 0,
+    "indexNowEligible": 0,
+    "publicationAuthorized": false
+  }
+}

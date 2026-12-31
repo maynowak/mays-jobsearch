@@ -13,6 +13,10 @@ import {
   isCanonicalProductionHost,
   loadIndexNowKey,
 } from "./indexnow.mjs";
+import { isCampaignRoutePath, validateCampaignPage } from "../campaign/lib/validate-page.mjs";
+import { loadCampaignRegistries } from "../campaign/lib/registry.mjs";
+import { evaluateRoute } from "../campaign/lib/gates.mjs";
+import { getApprovedHreflangLinks } from "./public-routes.mjs";
 
 const PRIVATE_PATHS = [
   "/profil",
@@ -51,6 +55,7 @@ export async function validateProduction({
   fetchImpl = globalThis.fetch,
   root = process.cwd(),
   routes = PUBLIC_INDEXABLE_ROUTES,
+  campaign = null,
 } = {}) {
   if (!isCanonicalProductionHost(url)) {
     throw new Error(`not the exact canonical production host: ${url}`);
@@ -128,6 +133,28 @@ export async function validateProduction({
     }
     if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(pageHtml)) {
       throw new Error(`public page ${route} is missing its h1`);
+    }
+    if (isCampaignRoutePath(route)) {
+      const bundle = campaign || loadCampaignRegistries({ root });
+      const routeRecord = bundle.routes.routes.find((candidate) => candidate.path === route);
+      if (!routeRecord) throw new Error(`public campaign route ${route} is not registered`);
+      const eligibility = evaluateRoute(routeRecord, bundle.routes.releaseApproval);
+      if (!eligibility.eligibleForPublication) {
+        throw new Error(`public campaign route ${route} is not publication-eligible: ${eligibility.excludedReasons.join(" | ")}`);
+      }
+      const hreflangLinks = getApprovedHreflangLinks(routeRecord, bundle.routes);
+      const check = validateCampaignPage({
+        html: pageHtml,
+        route: routeRecord,
+        content: bundle.content,
+        assets: bundle.assets,
+        routes: bundle.routes,
+        mode: "public",
+        expectedIndexable: true,
+        hreflangLinks,
+        candidateHrefs: {},
+      });
+      if (!check.ok) throw new Error(`public campaign page ${route} failed validation: ${check.findings.join(" | ")}`);
     }
   }
 

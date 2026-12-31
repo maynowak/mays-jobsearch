@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { buildInfo } from "./buildInfo.ts";
 import { injectBingVerification } from "./src/lib/bingVerification";
 
@@ -15,6 +16,29 @@ export default defineConfig({
           process.env.VITE_BING_SITE_VERIFICATION,
           ctx.path
         );
+      },
+    },
+    {
+      name: "open-design-preview-campaign-pages",
+      async closeBundle() {
+        if (
+          process.env.VERCEL_ENV !== "preview" ||
+          process.env.VERCEL_GIT_COMMIT_REF !== "feature/jm-marketing-campaign-01-preview"
+        ) {
+          return;
+        }
+        try {
+          const previewModuleUrl = pathToFileURL(
+            resolve(process.cwd(), "scripts/campaign/open-preview.mjs")
+          ).href;
+          const previewModule = await import(/* @vite-ignore */ previewModuleUrl);
+          previewModule.generateOpenDesignPreview({
+            outDir: resolve(process.cwd(), "dist"),
+            root: process.cwd(),
+          });
+        } catch (error) {
+          this.error(`Open design preview generation failed: ${error instanceof Error ? error.message : String(error)}`);
+        }
       },
     },
   ],

@@ -1,0 +1,1152 @@
+{
+  "schemaVersion": 1,
+  "registry": "campaign-content",
+  "taskId": "MAYS-MARKETING-CAMPAIGN-01-WAVE-B",
+  "baselineSha": "5ad627eaaf4287553759372afe8165bd567e2f36",
+  "source": {
+    "taskId": "MAYS-MARKETING-CAMPAIGN-01-CLEAN-PUBLIC-PREVIEW",
+    "baselineSha": "5ad627eaaf4287553759372afe8165bd567e2f36",
+    "note": "Public preview-safe content variant; internal copy and governance notes excluded. Original full registry remains in the local internal worktree."
+  },
+  "languagePolicy": {
+    "de": "PRIMARY_WORKING_LANGUAGE",
+    "en": "BLOCKED_NO_OFFICIAL_TRANSLATION_OR_LEGAL_APPROVAL",
+    "copyEn": "MUST_REMAIN_NULL_UNTIL_OWNER_AND_LEGAL_APPROVAL",
+    "inventedEn": "FORBIDDEN"
+  },
+  "globals": {
+    "brandName": "Mays-Jobsearch",
+    "brandDomain": "www.mays-job-matcher.app",
+    "brandLink": "https://www.mays-job-matcher.app/",
+    "legalLinksDe": [
+      {
+        "href": "/datenschutz",
+        "label": "Datenschutz"
+      },
+      {
+        "href": "/impressum",
+        "label": "Impressum"
+      },
+      {
+        "href": "/datenschutzprinzipien",
+        "label": "Datenschutzprinzipien"
+      }
+    ],
+    "legalLinksEnStatus": "EN_LEGAL_PAGES_NOT_AVAILABLE",
+    "noTracking": true,
+    "noExternalScripts": true,
+    "previewBannerDe": "Design-Preview – Arbeitsstand, nicht veröffentlicht, nicht indexierbar."
+  },
+  "hub": {
+    "id": "HUB",
+    "kind": "hub",
+    "routeIdDe": "HUB-DE",
+    "routeIdEn": "HUB-EN",
+    "title": "Wehe du benutzt es",
+    "workingSubtitle": "13 Motive. Ein Arbeitsbereich.",
+    "slug": null,
+    "copyDe": null,
+    "copyDeSha256": null,
+    "copyStatus": "PLACEHOLDER_NOT_OWNER_APPROVED",
+    "copyEn": null,
+    "translationStatus": "NOT_SUPPLIED_BLOCKED",
+    "previewPlaceholder": {
+      "headline": "Wehe du benutzt es",
+      "notice": "Arbeitsstand: Diese Design-Preview zeigt die Struktur der 13 Motive; der endgültige Hub-Text folgt vor einer Veröffentlichung.",
+      "workingHeadings": [
+        "13 Motive. Ein Arbeitsbereich."
+      ],
+      "status": "PREVIEW_PLACEHOLDER"
+    },
+    "metadata": {
+      "de": {
+        "title": "Wehe du benutzt es – Design-Preview | Mays-Jobsearch",
+        "description": "Design-Preview des Kampagnen-Hubs mit 13 Motivstrukturen. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+        "status": "WORKING_DRAFT_NOT_OWNER_APPROVED",
+        "primaryKeyword": "Design-Preview",
+        "secondaryKeywords": []
+      },
+      "en": {
+        "title": "Wehe du benutzt es – Design Preview | Mays-Jobsearch",
+        "description": "English preview content is not available yet; this is a design preview draft only, not published, not indexable.",
+        "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+        "primaryKeyword": "design preview",
+        "secondaryKeywords": []
+      }
+    },
+    "cta": {
+      "de": {
+        "label": "Jobsuche starten",
+        "target": "/",
+        "rawSpec": "Verified baseline product route.",
+        "status": "PREVIEW_SAFE_DRAFT"
+      },
+      "en": {
+        "label": null,
+        "target": "/",
+        "rawSpec": null,
+        "status": "NOT_SUPPLIED_BLOCKED"
+      }
+    },
+    "hubAnchor": null,
+    "legalReviewFlags": [
+      "privacy"
+    ],
+    "claimsFlags": [
+      "no-invented-metrics",
+      "no-success-guarantee"
+    ],
+    "hrFlags": [
+      "NO_HR_AVAILABILITY_CLAIM"
+    ],
+    "ownerApproval": {
+      "approved": false,
+      "approvedAt": null,
+      "approvalRef": null,
+      "approvalType": "CONTENT_APPROVAL"
+    },
+    "altText": {
+      "de": "Design-Preview des Kampagnen-Hubs mit 13 Motivstrukturen und sichtbarer Marke Mays-Jobsearch.",
+      "en": "Design preview of the campaign hub with 13 motif structures.",
+      "status": "WORKING_DRAFT_NOT_APPROVED"
+    }
+  },
+  "motifs": [
+    {
+      "id": "P01",
+      "kind": "motif",
+      "title": "Die Entstehungsgeschichte",
+      "subtitle": "Jobsuche, Matching und Career Workspace",
+      "slug": "weeeehe",
+      "act": "I · P01–P04",
+      "routeIdDe": "P01-DE",
+      "routeIdEn": "P01-EN",
+      "copyDe": "Weeeehe!\nAus eigener Jobsuche entstanden,\num vieles an einem Ort zu wandeln.\nZu viele Portale → Zu viele Klicks → Immer wieder von vorne.\nWo habe ich das noch mal?\nWas habe ich wann und warum gemacht?\nLieber Mays-Jobsearch als helfende Hand!",
+      "copyDeSha256": "146a92e2f543049f1d73eea7acb48bc81eb242df4848b43fbb2c4247bdb01ce9",
+      "copyStatus": "OWNER_VERSION",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "KI-Jobsuche",
+      "secondaryKeywordsDe": [
+        "Jobportale",
+        "Jobsuche vereinfachen",
+        "kostenlose Jobsuche*"
+      ],
+      "primaryKeywordEnWorking": "AI job search",
+      "metadata": {
+        "de": {
+          "title": "KI-Jobsuche & Bewerbungsmanagement | Mays-Jobsearch",
+          "description": "Jobsuche, Matching, ATS-Analyse und Bewerbungsmanagement in einem Arbeitsbereich. Starte die Jobsuche ohne Anmeldung – Konditionen und Grenzen beachten.",
+          "h1Reference": "Weeeehe!",
+          "h2Reference": [
+            "Aus eigener Jobsuche entstanden",
+            "Jobsuche und Bewerbungen verbinden"
+          ],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "KI-Jobsuche",
+          "secondaryKeywords": [
+            "Jobportale",
+            "Jobsuche vereinfachen"
+          ]
+        },
+        "en": {
+          "title": "KI-Jobsuche & Bewerbungsmanagement | Mays-Jobsearch",
+          "description": "English preview content for motif P01 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Weeeehe!",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "job search",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Jobsuche starten",
+          "target": "/",
+          "rawTarget": "/",
+          "rawSpec": "Verified baseline product route.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/",
+          "rawTarget": "/",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#start",
+      "hubAnchorDe": "/wehe-du-benutzt-es#start",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "optional subtle caption/hub hint only; not an HR product availability claim; P13 is the sole explicit HR reveal",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Illustration: gelassene Person am Laptop, antiker Aktenschrank und helfende Hand als Symbol für Mays-Jobsearch.",
+        "en": "Illustration: calm person at a laptop, antique filing cabinet and a helping hand as a symbol for Mays-Jobsearch.",
+        "assetAltTextDe": "Illustration: gelassene Bewerberin am Laptop, nervöser Aktenschrank und helfende Hand als Symbol für Mays-Jobsearch.",
+        "assetAltTextEn": "Illustration: calm job seeker at a laptop, nervous filing cabinet and a helping hand symbol for Mays-Jobsearch.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P02",
+      "kind": "motif",
+      "title": "Unbekannt?",
+      "subtitle": "Bekanntheit, Neugier und breiter Produktnutzen",
+      "slug": "unbekannt",
+      "act": "I · P01–P04",
+      "routeIdDe": "P02-DE",
+      "routeIdEn": "P02-EN",
+      "copyDe": "Unbekannt? Muss ja schlecht sein.\nJobsuche, Matching, ATS-Analyse, Lebenslauf und Bewerbungsmanagement.\nKomisch, oder?",
+      "copyDeSha256": "b29625f8ffd601c6d65c13276600cf21b0301ac36631ae987779f2d64b4b3cf1",
+      "copyStatus": "OWNER_VERSION",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Job-Matching",
+      "secondaryKeywordsDe": [
+        "passende Stellenangebote",
+        "Karriereplanung"
+      ],
+      "primaryKeywordEnWorking": "job matching",
+      "metadata": {
+        "de": {
+          "title": "Job-Matching für passende Stellenangebote | Mays-Jobsearch",
+          "description": "Job-Matching, ATS-Analyse, Lebenslauf und Bewerbungsverwaltung in einem Arbeitsbereich. Arbeitsstand der Design-Preview.",
+          "h1Reference": "Unbekannt?",
+          "h2Reference": [
+            "Bekanntheit, Neugier und breiter Produktnutzen"
+          ],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Job-Matching",
+          "secondaryKeywords": [
+            "passende Stellenangebote",
+            "Karriereplanung"
+          ]
+        },
+        "en": {
+          "title": "Job-Matching | Mays-Jobsearch",
+          "description": "English preview content for motif P02 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Unbekannt?",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "job matching",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Jobs finden",
+          "target": "/ki-jobsuche",
+          "rawTarget": "/ki-jobsuche",
+          "rawSpec": "Verified baseline product route.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/ki-jobsuche",
+          "rawTarget": "/ki-jobsuche",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#suchen",
+      "hubAnchorDe": "/wehe-du-benutzt-es#suchen",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "optional subtle caption/hub hint only; not an HR product availability claim; P13 is the sole explicit HR reveal",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Illustration: antiker Wegweiser, moderne helle Tür und aufgeräumter Arbeitsplatz als Symbol für Orientierung bei der Jobsuche.",
+        "en": "Illustration: antique signpost, bright modern door and tidy workspace as a symbol for orientation in job search.",
+        "assetAltTextDe": "Illustration: selbstgefälliger Wegweiser vor bekannten Wegen, hinter ihm öffnet sich eine türkis leuchtende Tür zu einem modernen Arbeitsplatz.",
+        "assetAltTextEn": "Illustration: smug signpost pointing to familiar paths while a turquoise door opens behind it to a modern workplace.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P03",
+      "kind": "motif",
+      "title": "Motiv P03 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "papier",
+      "act": "I · P01–P04",
+      "routeIdDe": "P03-DE",
+      "routeIdEn": "P03-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P03 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P03. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P03 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P03 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P03 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P03 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#papier",
+      "hubAnchorDe": "/wehe-du-benutzt-es#papier",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P03.",
+        "en": "Neutral design placeholder for motif P03.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P04",
+      "kind": "motif",
+      "title": "Motiv P04 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "aktenschrank",
+      "act": "I · P01–P04",
+      "routeIdDe": "P04-DE",
+      "routeIdEn": "P04-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P04 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P04. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P04 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P04 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P04 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P04 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#aktenschrank",
+      "hubAnchorDe": "/wehe-du-benutzt-es#aktenschrank",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P04.",
+        "en": "Neutral design placeholder for motif P04.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P05",
+      "kind": "motif",
+      "title": "Motiv P05 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "ats",
+      "act": "II · P05–P08",
+      "routeIdDe": "P05-DE",
+      "routeIdEn": "P05-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P05 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P05. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P05 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P05 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P05 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P05 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#ats",
+      "hubAnchorDe": "/wehe-du-benutzt-es#ats",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P05.",
+        "en": "Neutral design placeholder for motif P05.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P06",
+      "kind": "motif",
+      "title": "Motiv P06 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "anschreiben",
+      "act": "II · P05–P08",
+      "routeIdDe": "P06-DE",
+      "routeIdEn": "P06-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P06 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P06. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P06 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P06 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P06 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P06 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#anschreiben",
+      "hubAnchorDe": "/wehe-du-benutzt-es#anschreiben",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P06.",
+        "en": "Neutral design placeholder for motif P06.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P07",
+      "kind": "motif",
+      "title": "Motiv P07 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "lebenslauf",
+      "act": "II · P05–P08",
+      "routeIdDe": "P07-DE",
+      "routeIdEn": "P07-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P07 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P07. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P07 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P07 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P07 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P07 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#lebenslauf",
+      "hubAnchorDe": "/wehe-du-benutzt-es#lebenslauf",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P07.",
+        "en": "Neutral design placeholder for motif P07.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P08",
+      "kind": "motif",
+      "title": "Motiv P08 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "mocef",
+      "act": "II · P05–P08",
+      "routeIdDe": "P08-DE",
+      "routeIdEn": "P08-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P08 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P08. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P08 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P08 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P08 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P08 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#mocef",
+      "hubAnchorDe": "/wehe-du-benutzt-es#mocef",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P08.",
+        "en": "Neutral design placeholder for motif P08.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P09",
+      "kind": "motif",
+      "title": "Motiv P09 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "interview",
+      "act": "III · P09–P12",
+      "routeIdDe": "P09-DE",
+      "routeIdEn": "P09-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P09 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P09. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P09 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P09 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P09 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P09 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#interview",
+      "hubAnchorDe": "/wehe-du-benutzt-es#interview",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P09.",
+        "en": "Neutral design placeholder for motif P09.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P10",
+      "kind": "motif",
+      "title": "Motiv P10 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "planung",
+      "act": "III · P09–P12",
+      "routeIdDe": "P10-DE",
+      "routeIdEn": "P10-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P10 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P10. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P10 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P10 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P10 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P10 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#planung",
+      "hubAnchorDe": "/wehe-du-benutzt-es#planung",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P10.",
+        "en": "Neutral design placeholder for motif P10.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P11",
+      "kind": "motif",
+      "title": "Motiv P11 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "diagramme",
+      "act": "III · P09–P12",
+      "routeIdDe": "P11-DE",
+      "routeIdEn": "P11-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P11 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P11. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P11 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P11 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P11 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P11 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#diagramme",
+      "hubAnchorDe": "/wehe-du-benutzt-es#diagramme",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P11.",
+        "en": "Neutral design placeholder for motif P11.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P12",
+      "kind": "motif",
+      "title": "Motiv P12 · Designentwurf",
+      "subtitle": "Motivstruktur – Inhalt in Vorbereitung",
+      "slug": "datenschutz",
+      "act": "III · P09–P12",
+      "routeIdDe": "P12-DE",
+      "routeIdEn": "P12-EN",
+      "copyDe": "Designentwurf – Inhalt in Vorbereitung.",
+      "copyDeSha256": "610bb88023fa08aa1b0ec26b4e60488376b49e6697d7c45d07e860c4b60d6a36",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "Motiv P12 · Designentwurf | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview für Motiv P12. Arbeitsstand, nicht veröffentlicht, nicht indexierbar.",
+          "h1Reference": "Motiv P12 · Designentwurf",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P12 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P12 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "Motiv P12 · Designentwurf",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#datenschutz",
+      "hubAnchorDe": "/wehe-du-benutzt-es#datenschutz",
+      "legalReviewFlags": [],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee"
+      ],
+      "hrFlags": [
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für Motiv P12.",
+        "en": "Neutral design placeholder for motif P12.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    },
+    {
+      "id": "P13",
+      "kind": "motif",
+      "title": "P13 · Ausblick in Vorbereitung",
+      "subtitle": "In Entwicklung",
+      "slug": "hr-ausblick",
+      "act": "IV · P13",
+      "routeIdDe": "P13-DE",
+      "routeIdEn": "P13-EN",
+      "copyDe": "Dieses Motiv befindet sich in Entwicklung. Inhalte werden vor Veröffentlichung geprüft.",
+      "copyDeSha256": "e8b7887c047fe19dad22a329e7172714790d9760f7527d2ed154d86f2c1ada87",
+      "copyStatus": "DRAFT_REQUIRES_OWNER_APPROVAL",
+      "copyEn": null,
+      "translationStatus": "NOT_APPROVED / NO OFFICIAL EN COPY SUPPLIED",
+      "copyEnStatus": "NOT_SUPPLIED_OWNER_AND_LEGAL_APPROVAL_REQUIRED",
+      "primaryKeywordDe": "Design-Preview",
+      "secondaryKeywordsDe": [],
+      "primaryKeywordEnWorking": "Design preview",
+      "metadata": {
+        "de": {
+          "title": "P13 · Ausblick in Vorbereitung | Mays-Jobsearch",
+          "description": "Designentwurf zur technischen Preview. Dieses Motiv befindet sich in Entwicklung; Inhalte werden vor Veröffentlichung geprüft.",
+          "h1Reference": "P13 · Ausblick in Vorbereitung",
+          "h2Reference": [],
+          "status": "WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "Design-Preview",
+          "secondaryKeywords": []
+        },
+        "en": {
+          "title": "Motiv P13 · Design Preview | Mays-Jobsearch",
+          "description": "English preview content for motif P13 is not available yet; this is a design preview draft only, not published.",
+          "h1Reference": "P13 · Ausblick in Vorbereitung",
+          "h2Reference": [],
+          "status": "EN_WORKING_DRAFT_NOT_APPROVED",
+          "primaryKeyword": "design preview",
+          "secondaryKeywords": []
+        }
+      },
+      "cta": {
+        "de": {
+          "label": "Zur Kampagnen-Übersicht",
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": "Preview-safe hub overview CTA.",
+          "status": "PREVIEW_SAFE_DRAFT"
+        },
+        "en": {
+          "label": null,
+          "target": "/wehe-du-benutzt-es",
+          "rawTarget": "/wehe-du-benutzt-es",
+          "rawSpec": null,
+          "status": "NOT_SUPPLIED_BLOCKED"
+        }
+      },
+      "hubAnchor": "#hr-ausblick",
+      "hubAnchorDe": "/wehe-du-benutzt-es#hr-ausblick",
+      "legalReviewFlags": [
+        "privacy"
+      ],
+      "claimsFlags": [
+        "no-invented-metrics",
+        "no-success-guarantee",
+        "in-development-label-mandatory",
+        "no-hr-availability"
+      ],
+      "hrFlags": [
+        "MANDATORY_IN_ENTWICKLUNG_LABEL",
+        "NO_HR_AVAILABILITY_CLAIM"
+      ],
+      "hrHintUsage": "Generic preview placeholder only; no product availability claim.",
+      "ownerApproval": {
+        "approved": false,
+        "approvedAt": null,
+        "approvalRef": null,
+        "approvalType": "CONTENT_APPROVAL"
+      },
+      "altText": {
+        "de": "Neutraler Designentwurf für das Motiv P13.",
+        "en": "Neutral design placeholder for motif P13.",
+        "status": "WORKING_DRAFT_NOT_APPROVED"
+      }
+    }
+  ],
+  "verification": {
+    "publicPreviewSafeVariant": true,
+    "p01PublicCopyWithoutUnverifiedPriceLine": true,
+    "p02OwnerCopyPreserved": true,
+    "p03ToP13NeutralPlaceholders": true,
+    "hubCopyMissingPlaceholderOnly": true,
+    "copyEnNull": true
+  }
+}

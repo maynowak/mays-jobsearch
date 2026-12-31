@@ -1,36 +1,16 @@
 /**
- * Generates public/sitemap.xml with all indexable pages.
- * Includes the landing page and all three public legal pages.
+ * Generates public/sitemap.xml from the shared registry-derived route truth.
+ * Baseline: 19 public routes preserved exactly (order/lastmod/priorities).
+ * Campaign additions are emitted only for PG01–PG07 PASS + explicit release
+ * approval routes (Wave B: zero approved campaign routes).
  */
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { SITE_ORIGIN, getSitemapEntries } from './seo/public-routes.mjs';
 
-const SITE_URL = 'https://www.mays-job-matcher.app';
 const OUTPUT = resolve('public/sitemap.xml');
 
-const pages = [
-  { path: '/', priority: 1.0 },
-  { path: '/ki-jobsuche', priority: 0.9 },
-  { path: '/job-matching', priority: 0.8 },
-  { path: '/bewerbungsverwaltung', priority: 0.8 },
-  { path: '/lebenslauf-analyse', priority: 0.8 },
-  { path: '/ats-analyse', priority: 0.8 },
-  { path: '/berufsfelder/softwareentwicklung', priority: 0.7 },
-  { path: '/berufsfelder/cloud-engineering', priority: 0.7 },
-  { path: '/berufsfelder/it-administration', priority: 0.7 },
-  { path: '/berufsfelder/devops', priority: 0.7 },
-  { path: '/berufsfelder/it-security', priority: 0.7 },
-  { path: '/berufsfelder/it-oeffentlicher-dienst', priority: 0.7 },
-  { path: '/regionen/frankfurt-am-main', priority: 0.7 },
-  { path: '/regionen/darmstadt', priority: 0.7 },
-  { path: '/regionen/rhein-main', priority: 0.7 },
-  { path: '/regionen/mainz', priority: 0.7 },
-  { path: '/datenschutz', priority: 0.7 },
-  { path: '/impressum', priority: 0.6 },
-  { path: '/datenschutzprinzipien', priority: 0.5 },
-];
-
-const lastmod = new Date().toISOString().split('T')[0];
+const entries = getSitemapEntries();
 
 const escapeXml = (value) =>
   value
@@ -39,21 +19,20 @@ const escapeXml = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-const urlEntries = pages
-  .map((page) => {
-    return `  <url>
-    <loc>${escapeXml(`${SITE_URL}${page.path}`)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${page.priority}</priority>
-  </url>`;
-  })
+const urlEntries = entries
+  .map((entry) => `  <url>
+    <loc>${escapeXml(`${SITE_ORIGIN}${entry.path}`)}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
+    <changefreq>${entry.changefreq}</changefreq>
+    <priority>${entry.priority === 1 ? '1.0' : entry.priority}</priority>
+  </url>`)
   .join('\n');
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urlEntries}
-</urlset>`;
+</urlset>
+`;
 
 writeFileSync(OUTPUT, xml, 'utf8');
-console.log(`Sitemap geschrieben: ${OUTPUT} (${pages.length} URLs)`);
+console.log(`Sitemap geschrieben: ${OUTPUT} (${entries.length} URLs)`);

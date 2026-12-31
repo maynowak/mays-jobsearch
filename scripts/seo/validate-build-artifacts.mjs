@@ -11,6 +11,10 @@
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { isCampaignRoutePath, validateCampaignPage } from '../campaign/lib/validate-page.mjs';
+import { loadCampaignRegistries } from '../campaign/lib/registry.mjs';
+import { evaluateRoute } from '../campaign/lib/gates.mjs';
+import { getApprovedHreflangLinks } from './public-routes.mjs';
 
 export const DEFAULT_ORIGIN = 'https://www.mays-job-matcher.app';
 
@@ -185,6 +189,7 @@ function main() {
   const findings = [];
   const discovery = readSitemapRoutes({ dist: opts.dist, origin: opts.origin });
   findings.push(...discovery.findings);
+  let campaignBundle = null;
   for (const route of discovery.routes) {
     const file = routeToFile(opts.dist, route);
     if (!existsSync(file)) { findings.push(`${route}: build artifact missing (${file})`); continue; }
@@ -193,6 +198,29 @@ function main() {
     catch { findings.push(`${route}: not readable as UTF-8`); continue; }
     const result = validateHtml({ route, html, origin: opts.origin });
     for (const finding of result.findings) findings.push(`${route}: ${finding}`);
+    if (isCampaignRoutePath(route)) {
+      campaignBundle = campaignBundle || loadCampaignRegistries({ root: opts.root });
+      const routeRecord = campaignBundle.routes.routes.find((candidate) => candidate.path === route);
+      if (!routeRecord) findings.push(`${route}: campaign route is not registered`);
+      else {
+        const eligibility = evaluateRoute(routeRecord, campaignBundle.routes.releaseApproval);
+        if (!eligibility.eligibleForPublication) {
+          findings.push(`${route}: campaign route is not publication-eligible (${eligibility.excludedReasons.join(' | ')})`);
+        }
+        const check = validateCampaignPage({
+          html,
+          route: routeRecord,
+          content: campaignBundle.content,
+          assets: campaignBundle.assets,
+          routes: campaignBundle.routes,
+          mode: 'public',
+          expectedIndexable: true,
+          hreflangLinks: getApprovedHreflangLinks(routeRecord, campaignBundle.routes),
+          candidateHrefs: {},
+        });
+        for (const finding of check.findings) findings.push(`${route}: ${finding}`);
+      }
+    }
   }
 
   // Stale build: the bundle named by dist/index.html must carry this version.
